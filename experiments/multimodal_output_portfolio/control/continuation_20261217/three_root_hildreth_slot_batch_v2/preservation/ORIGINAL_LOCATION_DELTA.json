@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.batch-slot-v2-original-archive.exact-delta.v1",
+  "old_source": {
+    "bytes": 18630,
+    "sha256": "f14887ce1413906f2551f7f0058597f0e80569e005c22a8a0ff75636f7f81482",
+    "git_blob": "75cbc7443918b44b453accd63ffb87ddfd51e8f4"
+  },
+  "new_source": {
+    "bytes": 18703,
+    "sha256": "d4cb9c511497541a0528253b6b14b88d00418233d27baaa3f8b49a4dbb2726c6",
+    "git_blob": "94136b3ab8dc6704c53c9e5c29c0c79c5ebc8f7b"
+  },
+  "kind": "unique exact text replacements; no execution or AST",
+  "replacements": [
+    {
+      "name": "description",
+      "before": "\"\"\"Frozen data-only preservation of one margin run; no upload or scientific execution.\"\"\"",
+      "after": "\"\"\"Frozen data-only preservation of one batch-slot V2 run; no upload or scientific execution.\"\"\""
+    },
+    {
+      "name": "fresh_task",
+      "before": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-three-root-hildreth-originals-490-20261218-v1\"",
+      "after": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-three-root-hildreth-slot-batch-originals-490-20261218-v2\""
+    },
+    {
+      "name": "actual_total_input",
+      "before": "INPUT_BYTES, CP_BYTES = 75992784, 3308492",
+      "after": "INPUT_BYTES, CP_BYTES = 76134957, 3308492"
+    },
+    {
+      "name": "actual_manifest_and_root",
+      "before": "    (\"three_root_hildreth_v1\", \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/run_01\",\n     73169, \"2b5cc1078ef37273d4b5ca22b2e273a68931b68aef435512f8f1d9b32150df05\",\n     \"10b74a8bdfec3574199d2ef9453af87bcc4b1b09\",\n     \"hepta.neural-media.three-root-hildreth.parent-artifacts.v1\", 75992784),",
+      "after": "    (\"three_root_hildreth_slot_batch_v2\", \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-slot-batch-20261218-v2/run_01\",\n     73208, \"fb029e9b003a660138bc741ebeeb595e55731753a7d7f1b988356f664af5f213\",\n     \"27b09acbe7b081dee23363a7f89d95c3af121646\",\n     \"hepta.neural-media.three-root-hildreth-slot-batch.parent-artifacts.v2\", 76134957),"
+    },
+    {
+      "name": "receipt_schema",
+      "before": "RESULT = {\"schema\": \"hepta.hildreth-originals-490.delivery.v1\", \"passed\": False,",
+      "after": "RESULT = {\"schema\": \"hepta.hildreth-slot-batch-originals-490.delivery.v2\", \"passed\": False,"
+    },
+    {
+      "name": "actual_unique_totals",
+      "before": "    need(len(unique) == 203 and sum(size for sha, size in unique) == 30238527, \"UNIQUE_TOTAL\")",
+      "after": "    need(len(unique) == 271 and sum(size for sha, size in unique) == 40538762, \"UNIQUE_TOTAL\")"
+    },
+    {
+      "name": "actual_zip_member_gate",
+      "before": "        need(len(infos) == len(expected) == 206 and len({i.filename for i in infos}) == len(infos), \"ZIP_MEMBERS\")",
+      "after": "        need(len(infos) == len(expected) == 274 and len({i.filename for i in infos}) == len(infos), \"ZIP_MEMBERS\")"
+    },
+    {
+      "name": "actual_zip_member_receipt",
+      "before": "            \"members\": 206, \"restored_paths\": 490, \"verified_unique_objects\": len(verified),",
+      "after": "            \"members\": 274, \"restored_paths\": 490, \"verified_unique_objects\": len(verified),"
+    },
+    {
+      "name": "actual_unique_and_xor_final_gate",
+      "before": "                 len(PROGRESS[\"objects\"]) == 203 and\n                 sum(o[\"kind\"] == \"xor-initial-v1\" for o in PROGRESS[\"objects\"].values()) == 6, \"FINAL_INPUT_COUNTS\")",
+      "after": "                 len(PROGRESS[\"objects\"]) == 271 and\n                 sum(o[\"kind\"] == \"xor-initial-v1\" for o in PROGRESS[\"objects\"].values()) == 8, \"FINAL_INPUT_COUNTS\")"
+    },
+    {
+      "name": "index_schema",
+      "before": "            index = {\"schema\": \"hepta.hildreth-originals-490.xor-index.v1\", \"runs\": run_rows,",
+      "after": "            index = {\"schema\": \"hepta.hildreth-slot-batch-originals-490.xor-index.v2\", \"runs\": run_rows,"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true
+}

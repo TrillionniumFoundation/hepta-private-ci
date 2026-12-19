@@ -1,0 +1,104 @@
+{
+  "schema": "policy-only-actual-input-data-review.delivery.v1",
+  "status": "completed_original_data_review_candidate_implementation_pending",
+  "artifacts": {
+    "POLICY_ONLY_ACTUAL_DATA_CHECKS.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_slot_batch_v2/policy_only_actual_input_review/POLICY_ONLY_ACTUAL_DATA_CHECKS.json",
+      "bytes": 51069,
+      "sha256": "4b0b1ad5a5a703047711308585a219a47ca88dcffa8e53db83de92f4ffb46cc3",
+      "git_blob": "05dcd3063bc260ace68ea81b222fa456833ed98c",
+      "created": true,
+      "full_git_readback_same": true
+    },
+    "COUNTS_POSITION_COMPARISON_SUMMARY.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_slot_batch_v2/policy_only_actual_input_review/COUNTS_POSITION_COMPARISON_SUMMARY.json",
+      "bytes": 9969,
+      "sha256": "7ee2f2c5f3233efb66f48ce2dbc042c5c4f81d98d9b8f03b1d0bae9f37f01f90",
+      "git_blob": "9c511857e154a4c9815f33e19745ff80a3686692",
+      "created": true,
+      "full_git_readback_same": true
+    },
+    "POLICY_ONLY_ACTUAL_DATA_REVIEW_ZH.md": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_slot_batch_v2/policy_only_actual_input_review/POLICY_ONLY_ACTUAL_DATA_REVIEW_ZH.md",
+      "bytes": 5497,
+      "sha256": "67a0ebefbe85fe4dc58161817ac8a929eb1db2bd05bedb79a22bc196bca00a7c",
+      "git_blob": "24d6ac38d75f1810ef5fd47e245f31c765596617",
+      "created": true,
+      "full_git_readback_same": true
+    },
+    "verify_policy_original_data.py": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_slot_batch_v2/policy_only_actual_input_review/verify_policy_original_data.py",
+      "bytes": 16804,
+      "sha256": "aea44d07e97b67942d5a6b876a430d5fe08d567d7a1ac70f894fcbbd4318f978",
+      "git_blob": "1300f3a504ede468dbf8a9de2fa3f81af0586841",
+      "created": true,
+      "full_git_readback_same": true
+    }
+  },
+  "fixed_originals": {
+    "manifest": "27b09acbe7b081dee23363a7f89d95c3af121646",
+    "verification": "fb518f4d2fcc2502bbc59d9ec3f544f4f7c54b1b",
+    "root_local_reception_computed_blob": "42b9d3a61de391a98cf502781fee932ab4d2a3c1",
+    "archive_computed_blob": "d4dda38f5108e1a4364184801c5e54114458c7ff",
+    "checkpoint_sha256": "dfa478a6641996d7025a09b2ca87d97b695b013670e8e43ecbc9d66a1d6d604e",
+    "tree_source": "a7a224d1490d709f61f760cd1213bbcb05403793",
+    "model_source": "9c47234440eebd7d399b041f74fb47a5571bd6a1",
+    "worker_source": "a7e901fa7fa4546aee798c36ef16d050a97bdc60"
+  },
+  "actual_scope": {
+    "files": 135,
+    "bytes": 12664527,
+    "trees": 128,
+    "node_occurrences": 1152,
+    "deep_training_nodes": 72,
+    "deep_training_leaves": 584,
+    "train_count_total": 8192,
+    "pure_data_predicates": 29364
+  },
+  "result": {
+    "all_eight_comparisons_counts_changed": 72,
+    "all_eight_comparisons_menu_changed": 0,
+    "before_counts": [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    "after_counts": [
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "observed_five_legal_max_min_ratio": [
+      "15624869",
+      "12870534"
+    ],
+    "conditional_ratio_threshold": [
+      "47",
+      "2"
+    ],
+    "observed_max_count": 4,
+    "conditional_max_count": 10,
+    "actual_weight_nonzero": 110,
+    "actual_bias_nonzero": 5
+  },
+  "operations": {
+    "local_stdlib_data_checker_executed": true,
+    "model_or_candidate_execution": false,
+    "AST_or_compilation": false,
+    "H": false,
+    "tree_commit_ref": false,
+    "immutable_git_blobs_created": true
+  },
+  "limitations": [
+    "No new policy candidate has been reviewed or evaluated.",
+    "The count comparison is at canonical positions; h and generators also changed.",
+    "Saved history digests are not complete original history bytes.",
+    "No new media scoring or strict interval computation.",
+    "ROOT whole490 ZIP reception not repeated here.",
+    "The old unknown pack start retains its history."
+  ]
+}

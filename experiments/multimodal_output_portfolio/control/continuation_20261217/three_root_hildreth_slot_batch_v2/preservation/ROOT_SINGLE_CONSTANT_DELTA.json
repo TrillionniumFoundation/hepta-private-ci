@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.data-preservation.new-request-after-retired-unknown.v1",
+  "original_job_id": "1a28e91e229-774e-8c28",
+  "historical_execution_outcome": "unknown",
+  "future_original_launch_fenced": true,
+  "original_request_replayed": false,
+  "original_scientific_job_replayed": false,
+  "science_source_and_inputs_unchanged": true,
+  "previous_source_blob": "94136b3ab8dc6704c53c9e5c29c0c79c5ebc8f7b",
+  "previous_source_sha256": "d4cb9c511497541a0528253b6b14b88d00418233d27baaa3f8b49a4dbb2726c6",
+  "new_source_bytes": 18706,
+  "new_source_sha256": "c2a9f988c49aa2d5973de26e53b2b5a8b4a7c9a5b255814b0c8fc90bbb72f864",
+  "exact_replacements": [
+    {
+      "before": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-three-root-hildreth-slot-batch-originals-490-20261218-v2\"",
+      "after": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-three-root-hildreth-slot-batch-preservation-490-20261218-v2\""
+    }
+  ],
+  "forward_reverse": true,
+  "new_output_exclusive": true,
+  "past_effects_reverted": false,
+  "current_original_process_quiescence_claimed": false,
+  "boundaries": "A distinct bounded read-only preservation of the already fixed 490 science files, with a new exclusive output directory. No old job identity, output directory, or source is reused or overwritten. Source differs only in the task directory; original historical unknown and retirement are retained.",
+  "limits": {
+    "outer_seconds": 180,
+    "inner_seconds": 170,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "nice": 5,
+    "zip_bytes": 67108864
+  }
+}

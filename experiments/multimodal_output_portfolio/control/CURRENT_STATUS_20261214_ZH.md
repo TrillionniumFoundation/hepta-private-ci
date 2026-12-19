@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [e86ae3d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e86ae3d411c5ea7a46bbd4e04864231c77a9737f)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [a7183a4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a7183a4e67d83b76969366ec1a87193d030722fa)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -23,21 +23,21 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | 原A+B与根margin | 原A+B 12个gated全部HOLD；后续根margin16次applied，三个gated首轮COMMIT、后续HOLD；首轮train文字μ由0升至4356731/6263400。全部490原件已保存 | 根视图正确不覆盖所有反馈状态；仍有BP soft step，未证明完全替代BP。旧评估个别图像/音频/视频下降保留 |
 | 三根视图不等式V1 | [完整490原件](continuation_20261217/three_root_inequality_v1/)与后继诊断保留：16次repair全部拒绝，16次CE通过但B不通过，三gated维持初始，ungated四次soft提交 | 运行成功不等于生成改善。该失败没有通过放宽γ、R8、质量门或删去坏结果消除 |
 | 几何定位 | [实际诊断与保存数据分析](continuation_20261217/three_root_linear_diagnostic_v1/)：270/369负裕量在cast前已存在；24×17增广特征精确rank17。γ与2γ必要编辑范数下界分别约1.7403、2.6795，均小于R8 | 既不能据rank或下界判不可行，也不能据此判存在可行候选；完整统一F32误差界仍缺。旧方案97.48%编辑能量集中在bias，是具体方法改进线索 |
-| 持久成对Hildreth V1 | [实际完整490原件](continuation_20261217/three_root_hildreth_v1/actual/)已完成：16 repair全部在4CPU秒子窗退出，0重构、0应用；462扫、173144组、30981327 rival扫描。16 CE通过/B不通过，12 gated HOLD、4 ungated soft提交。完整75992784B原件经174块接收、CRC、SHA和XOR独立恢复 | 当前结论为预算内求解未完成，不能判F32失败或数学不可行。正推进跨独立槽批处理V2，原质量门/γ/R8不放宽；旧coupled训练仍待独立mask接入 |
-| 批槽Hildreth V2 | [完整新源与实际输入准备](continuation_20261217/three_root_hildreth_slot_batch_v2/)已推e86ae3d；每槽保原依赖顺序，独立槽合批。18文件准备成功，job `1a28e81903b-774e-8b86` 已正常启动 | 实际修复/质量/时间结果尚未到；4CPU/8wall、R8/γ/F32/CE∧B原门不变，不预填提速或成功 |
+| 持久成对Hildreth V1 | [实际完整490原件](continuation_20261217/three_root_hildreth_v1/actual/)已完成：16 repair全部在4CPU秒子窗退出，0重构、0应用；462扫、173144组、30981327 rival扫描。16 CE通过/B不通过，12 gated HOLD、4 ungated soft提交。完整75992784B原件经174块接收、CRC、SHA和XOR独立恢复 | 当前结论为预算内求解未完成，不能判F32失败或数学不可行。后继批槽V2已完成预算内求解；本旧负结果保留，coupled训练仍待独立mask接入 |
+| 批槽Hildreth V2 | [实际结果与全部490原件](continuation_20261217/three_root_hildreth_slot_batch_v2/actual/)已完成：16/16修复完成64扫、重构、24视图F32检查；三个gated组各首轮CE∧B提交。joint训练CE+0.528598、评估+0.215387；wall268.333s、aggregateCPU258.581s。全部76134957B原件已独立复原 | joint仍未严格胜static；factorized略胜joint且音频微降。实际128树节点counts由统一[4,3,3,3,3]变成统一[3,3,3,3,4]；后续检验冻结生成器上的115词策略编辑与状态依赖分配 |
 | 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
 | 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
 | 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
 | SharedFeature与worker修复 | 晚到producer防重插／防generation回退、失败microbatch observation修复c911已应用。c911实际whole worker测试150项成功，13required均通过；旧600秒clippy失败保留。新独立lint1800/fmt120门已随aed8961正常push | Actions run50491930517/job155796229438最近观察queued；仅最终全源原字不变才可组合原150测试。尚无后处理成功结果 |
 | 四crate CI与实际后处理 | [完整原件和审阅](continuation_20261217/four_crate_actions_50474887641/)：source8bb7正常CLI→test→fix→fmt全部exit0；691项成功、nextest另7skip。5份实际后像经全文peer和ROOT当前前像/25hunk正反核后随457e5fb并入 | 原测试绑定8bb7前像，postprocessed_content_tested=false保留；不借691覆盖后来的worker3新叶或NDU菜单3新叶 |
-| NDU菜单容量 | 两源码和3边界回归已在e28122应用；1024合法动作容量和原限内评分/费用/digest保持。新菜单及新条件算子将固定6a6e9一次whole NDU联合验证 | 合并工程门准备中，26个必需叶，不把旧150/691当新源码验证 |
-| 条件递归算子 | [三profile实际Rust实现](continuation_20261217/conditional_operator_shadow_v1/)经双审在6a6e9应用：E净值、固定η CE、g=-βY折现，7解析/边界测试已写入；原语义不改 | 新测试尚未执行。有限单步f64、误差上界None、DENY_ALL；默认owner、真实条件law/费用链及一般g仍待接入 |
+| NDU菜单容量 | 两源码和3边界回归已在e28122应用；1024合法动作容量和原限内评分/费用/digest保持。新菜单及新条件算子将固定6a6e9一次whole NDU联合验证 | 合并门已随a7183a4正常push，run50494218687/job155803330682最近观察queued；26个必需叶，不把旧150/691当新源码验证 |
+| 条件递归算子 | [三profile实际Rust实现](continuation_20261217/conditional_operator_shadow_v1/)经双审在6a6e9应用：E净值、固定η CE、g=-βY折现，7解析/边界测试已写入；原语义不改 | 新测试随联合门排队，尚无执行结果。有限单步f64、误差上界None、DENY_ALL；默认owner、真实条件law/费用链及一般g仍待接入 |
 | Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
 | HIA | 当前再读安装catalog61325aad…、backend8014880e…保持既有合格profile；有限整数/Q24控制核、所有权、预算与2304项VM/native对照有证据 | 仍缺合格的全模态F32张量、梯度和GPU后端；新增工具名字不等于这些能力已实现 |
 
 ## 下一步执行顺序
 
-1. 在已保存的Hildreth V1预算退出基础上实现并验证跨槽批处理V2；保持原4CPU/8wall子窗和F32/质量门，记录新的实际截止前缀及完整结果。
+1. 批槽V2实际修复及全部归档已完成；冻结其首轮joint生成器，以实际训练树检验115词policy-only编辑，比较仅bias更新子集，再独立观察评估，保原F32、整数counts和严格NDU界。
 2. 完成新菜单的whole NDU工程门和固定c911的lint/fmt门；已有150/691成功保留其准确source，不重复旧任务来制造通过数。
 3. 完成已实际写入的三profile条件递归算子验证，再接统一状态、时间、费用和当前权重边界与默认生产调用。
 4. 利用已实现的独立mask/live forest，把能生成合格内容的候选与公共历史底线求解器连接，分别报告连续松弛、整数实现和共享NN可表示性差距。
@@ -48,6 +48,6 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 本次终端消元V2已通过HeptaRuntime实际分配并运行Colab标准CPU：request `ndu-public-history-flow-lp-colab-20261218-v2`，adapter `511718f4-6b56-4ee3-a195-95c2fd890c1f`，COLLECTED且release confirmed。旧Colab/Kaggle失败各保留当时原件，不能用旧状态代替新的可用性事实。
 
-冻结Hildreth包绑定desktop Python3.12.3/Torch2.14.1+cpu、producer原件及可验证1GiB/单CPU组限制。当前Colab3.13.18不是这个执行环境；云版本须显式分开历史encoder来源锁与当前训练环境锁，并取得正常输入/输出通道和远端资源限制。LP的256MiB RLIMIT_AS与ROG管理命令的MemoryMax不证明远端训练具备同义1GiB进程组上限。本轮desktop实验与云可移植合同分别推进。
+冻结Hildreth包绑定desktop Python3.12.3/Torch2.14.1+cpu、producer原件及可验证1GiB/单CPU组限制。当前Colab3.13.18不是这个执行环境；云版本须显式分开历史encoder来源锁与当前训练环境锁，并取得正常输入/输出通道和远端资源限制。LP的256MiB RLIMIT_AS与ROG管理命令的MemoryMax不证明远端训练具备同义1GiB进程组上限。[当前正常Colab源码审计](continuation_20261217/three_root_hildreth_colab_portability_v1/current_interface/)已按实际launcher、dispatcher和当前profile/adapter/runner闭合：私有input在正常入口被拒绝，资源链只有wall/artifact/output字段，未实施原1GiB/单CPU硬组；历史WSP release不能代替当前正常入口。desktop实验与真实云输入/资源接口分别推进，LP Colab成功仍保留。
 
 未创建周期续研任务，未用工作时长替代科学结果；全部blocker、全仓语义审计、全模态基础模型训练、自然总体优势、共享权重全局最优及完全替代BP尚无完成证据。
