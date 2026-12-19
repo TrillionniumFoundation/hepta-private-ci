@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.route-a-group.exact-source-delta.v1",
+  "base": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "changed_files": [
+    {
+      "key": "core",
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "before": null,
+      "after": {
+        "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df",
+        "bytes": 23529,
+        "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+        "lines": 425
+      }
+    },
+    {
+      "key": "tests",
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "before": null,
+      "after": {
+        "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147",
+        "bytes": 16011,
+        "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+        "lines": 266
+      }
+    },
+    {
+      "key": "lib",
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "before": {
+        "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+        "bytes": 13785,
+        "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8",
+        "lines": 361
+      },
+      "after": {
+        "git_blob": "4f2850a72742ef64545c88d3657556b89ff12e1c",
+        "bytes": 14131,
+        "sha256": "c7e05d96f9416a2b1b8a4e4773558662bcab42777be7c907cb0ad9faa0cbe8b7",
+        "lines": 369
+      }
+    },
+    {
+      "key": "cargo",
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "before": {
+        "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+        "bytes": 1544,
+        "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+        "lines": 40
+      },
+      "after": {
+        "git_blob": "93d6054644ff9513e2345448e357868ee0cc2b0d",
+        "bytes": 1602,
+        "sha256": "1f9fcc7c77db7d1362390db181d28b4e5080d48e738890832f32580487b22990",
+        "lines": 41
+      }
+    }
+  ],
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "identity": {
+        "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df",
+        "bytes": 23529,
+        "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+        "lines": 425
+      },
+      "whole_source_added": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "identity": {
+        "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147",
+        "bytes": 16011,
+        "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+        "lines": 266
+      },
+      "whole_source_added": true
+    }
+  ],
+  "replacements": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "before": "mod neuron_observation;\n",
+      "after": "mod neuron_observation;\nmod route_a_group;\n\npub use route_a_group::{\n    RouteAGroupBoundsV1, RouteAGroupConditionalV1, RouteAGroupCostsV1, RouteAGroupHoldV1,\n    RouteAGroupObservedSlotV1, RouteAGroupQueryV1, RouteAGroupRadiiV1, RouteAGroupReportV1,\n    RouteAGroupRoleV1, assess_route_a_group_v1, route_a_group_frame_digest_v1,\n    route_a_group_profile_digest_v1,\n};\n"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "before": "codex-hepta-intelligence-eval = { path = \"../hepta-intelligence-eval\" }\n",
+      "after": "codex-hepta-infer-core = { path = \"../hepta-infer-core\" }\ncodex-hepta-intelligence-eval = { path = \"../hepta-intelligence-eval\" }\n"
+    }
+  ],
+  "changes": {
+    "added": 700,
+    "deleted": 0
+  },
+  "candidate_execution": false
+}

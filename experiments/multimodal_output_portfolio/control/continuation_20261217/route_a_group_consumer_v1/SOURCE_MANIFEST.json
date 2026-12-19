@@ -1,0 +1,248 @@
+{
+  "schema": "hepta.route-a-group.source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "tree": "38f952f06ba1013f982650f7ca23da8ef94f9914",
+  "files": [
+    {
+      "key": "core",
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "before": null,
+      "after": {
+        "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df",
+        "bytes": 23529,
+        "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+        "lines": 425
+      }
+    },
+    {
+      "key": "tests",
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "before": null,
+      "after": {
+        "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147",
+        "bytes": 16011,
+        "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+        "lines": 266
+      }
+    },
+    {
+      "key": "lib",
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "before": {
+        "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+        "bytes": 13785,
+        "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8",
+        "lines": 361
+      },
+      "after": {
+        "git_blob": "4f2850a72742ef64545c88d3657556b89ff12e1c",
+        "bytes": 14131,
+        "sha256": "c7e05d96f9416a2b1b8a4e4773558662bcab42777be7c907cb0ad9faa0cbe8b7",
+        "lines": 369
+      }
+    },
+    {
+      "key": "cargo",
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "before": {
+        "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+        "bytes": 1544,
+        "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+        "lines": 40
+      },
+      "after": {
+        "git_blob": "93d6054644ff9513e2345448e357868ee0cc2b0d",
+        "bytes": 1602,
+        "sha256": "1f9fcc7c77db7d1362390db181d28b4e5080d48e738890832f32580487b22990",
+        "lines": 41
+      }
+    }
+  ],
+  "contract": {
+    "git_blob": "1ebae4ec004828314b6438e38c06dfa1683b5e7c",
+    "bytes": 7304,
+    "sha256": "5209284ebe2c56778d0b4b328385d6b918b54a55e21a00841720570c31105968",
+    "lines": 64
+  },
+  "patch": {
+    "git_blob": "b9cc5ebdd8b463e0e37f16f8e5374dd5e27be772",
+    "bytes": 42245,
+    "sha256": "e916dc485abf647db10e4cd47d04e1656f7863eeaee5af5d982d9794660a4a77",
+    "lines": 736
+  },
+  "exact_delta": {
+    "git_blob": "527b32585da9bcd5f6f1176487e6ef84431810f1",
+    "bytes": 3529,
+    "sha256": "80269ad5788ad8d821bfd9a0c4e373aa55c9b9892bda311624ce29f2097e6df0",
+    "lines": 99
+  },
+  "static_checks": {
+    "git_blob": "cd58cbe4535bed4e854afac058be24c42e26a061",
+    "bytes": 3501,
+    "sha256": "1aaa4a87de4c8f27d246058a001542cb5c892273cf3586f2a0a62acc87d81396",
+    "lines": 181
+  },
+  "scope": {
+    "rust_new_core_lines": 425,
+    "rust_new_test_lines": 266,
+    "source_added": 700,
+    "source_deleted": 0,
+    "source_plus_contract_added": 764,
+    "group_kernel_changed": false,
+    "route_a_sources_changed": false,
+    "training_sources_changed": false,
+    "new_external_dependency": false,
+    "infer_core_existing_workspace_dependency_normal_scope_added": true
+  },
+  "required_test_leaves": [
+    "route_a_group::tests::route_a_group_uses_actual_scalar_values_in_next_continuation_ranking",
+    "route_a_group::tests::route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch"
+  ],
+  "source_references": [
+    {
+      "id": "G",
+      "key": "route_a:deployment:group",
+      "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+      "bytes": 19485,
+      "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+      "lines": 540
+    },
+    {
+      "id": "R",
+      "key": "route_a:candidate:route_a_cell",
+      "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+      "bytes": 14380,
+      "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c",
+      "lines": 322
+    },
+    {
+      "id": "C",
+      "key": "route_a:cell",
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "lines": 311
+    },
+    {
+      "id": "T",
+      "key": "route_a:cell_types",
+      "git_blob": "0debddfe0de6c80a7112ef95c605fca9be869d5d",
+      "bytes": 13023,
+      "sha256": "28948ddff667b6d92794ced937129c2dab952d457d695bc1aeefad09f030abbe",
+      "lines": 392
+    },
+    {
+      "id": "B",
+      "key": "route_a:cell_binding",
+      "git_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "bytes": 8124,
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df",
+      "lines": 224
+    },
+    {
+      "id": "F",
+      "key": "route_a:f32_cell",
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+      "lines": 302
+    },
+    {
+      "id": "E",
+      "key": "route_a:cell_evidence",
+      "git_blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "bytes": 6678,
+      "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2",
+      "lines": 167
+    },
+    {
+      "id": "O",
+      "key": "route_a:neuron_observation",
+      "git_blob": "219b550851dbcdd239498a89af268b749d00471d",
+      "bytes": 1989,
+      "sha256": "a48760b4f120fd0fed5625a3a5aff0e1ad045af633ddb153edb3df9a7b55fc2a",
+      "lines": 54
+    },
+    {
+      "id": "S",
+      "key": "route_a:deployment:cell_circuit_route",
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "bytes": 10511,
+      "sha256": "2006fc82c39ab3c3c0359b5eb96217630d3b06698c4a9cb5705056f2e8d2befe",
+      "lines": 297
+    },
+    {
+      "id": "Tree",
+      "key": "route_a:research_tree",
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "lines": 259
+    },
+    {
+      "id": "common",
+      "key": "route_a:final_common_profile",
+      "git_blob": "0d4f2045212a49917e93d2b99a413f212f383826",
+      "bytes": 29850,
+      "sha256": "80c6da77ab209a29dd332e9985bdac3363c4d2f9c204d63efe2971e7bc6bbc32",
+      "lines": 296
+    }
+  ],
+  "reading_scope": "Prior same-session full reads of references plus targeted rereads of actual request/output identity, owner/journal/fixture and Group ranking/preflight. New core425/test266 and two wiring edits fully hand reviewed. No whole-repository search or semantic claim.",
+  "not_claimed": {
+    "compiled": false,
+    "tested": false,
+    "critic_coverage_authenticated": false,
+    "total_physical_cost_measured": false,
+    "default_agentd_enabled": false,
+    "natural_quality_improved": false,
+    "complete_global_NDU_optimality": false
+  },
+  "new_path_observations": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "ref": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+      "normal_Git_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "ref": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+      "normal_Git_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    }
+  ]
+}

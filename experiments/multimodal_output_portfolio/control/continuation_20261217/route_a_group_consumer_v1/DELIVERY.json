@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.route-a-group.static-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "tree": "38f952f06ba1013f982650f7ca23da8ef94f9914",
+  "artifacts": {
+    "core": {
+      "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df",
+      "bytes": 23529,
+      "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+      "lines": 425,
+      "git_full_byte_readback_equal": true
+    },
+    "tests": {
+      "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147",
+      "bytes": 16011,
+      "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+      "lines": 266,
+      "git_full_byte_readback_equal": true
+    },
+    "lib": {
+      "git_blob": "4f2850a72742ef64545c88d3657556b89ff12e1c",
+      "bytes": 14131,
+      "sha256": "c7e05d96f9416a2b1b8a4e4773558662bcab42777be7c907cb0ad9faa0cbe8b7",
+      "lines": 369,
+      "git_full_byte_readback_equal": true
+    },
+    "cargo": {
+      "git_blob": "93d6054644ff9513e2345448e357868ee0cc2b0d",
+      "bytes": 1602,
+      "sha256": "1f9fcc7c77db7d1362390db181d28b4e5080d48e738890832f32580487b22990",
+      "lines": 41,
+      "git_full_byte_readback_equal": true
+    },
+    "contract": {
+      "git_blob": "1ebae4ec004828314b6438e38c06dfa1683b5e7c",
+      "bytes": 7304,
+      "sha256": "5209284ebe2c56778d0b4b328385d6b918b54a55e21a00841720570c31105968",
+      "lines": 64,
+      "git_full_byte_readback_equal": true
+    },
+    "patch": {
+      "git_blob": "b9cc5ebdd8b463e0e37f16f8e5374dd5e27be772",
+      "bytes": 42245,
+      "sha256": "e916dc485abf647db10e4cd47d04e1656f7863eeaee5af5d982d9794660a4a77",
+      "lines": 736,
+      "git_full_byte_readback_equal": true
+    },
+    "delta": {
+      "git_blob": "527b32585da9bcd5f6f1176487e6ef84431810f1",
+      "bytes": 3529,
+      "sha256": "80269ad5788ad8d821bfd9a0c4e373aa55c9b9892bda311624ce29f2097e6df0",
+      "lines": 99,
+      "git_full_byte_readback_equal": true
+    },
+    "manifest": {
+      "git_blob": "e814c77eebb42f7e6305c0d4ea08dad3fab6fda3",
+      "bytes": 8742,
+      "sha256": "3a0fc588cc0837b08a66121e503cd6523f1553af73d4ad7ed22a709793a0d480",
+      "lines": 248,
+      "git_full_byte_readback_equal": true
+    },
+    "checks": {
+      "git_blob": "cd58cbe4535bed4e854afac058be24c42e26a061",
+      "bytes": 3501,
+      "sha256": "1aaa4a87de4c8f27d246058a001542cb5c892273cf3586f2a0a62acc87d81396",
+      "lines": 181,
+      "git_full_byte_readback_equal": true
+    }
+  },
+  "source_added": 700,
+  "source_deleted": 0,
+  "source_plus_contract": 764,
+  "design_origins": {
+    "proof": "80e02c53d2cf14008ba6ddc55a50b3ac9bbfbfd8",
+    "interface": "01186aff0ceaccc4fafe04e849e905edad42721b",
+    "actual_time_coverage_correction": "Explicit in implementation contract sections3/4 and bounds window, remaining wall-time quote guard; original design body remains historical until separate corrected publication."
+  },
+  "behavior": [
+    "Actual RouteA private attempts supply scalar values; caller cannot replace the scalar by a separate number.",
+    "All same-frame slots retained; same objective/profile/expected scalar roles and full original request checked.",
+    "Unknown coverage/cost, old error/pending/replay or incompatible inputs Hold with original attempts retained.",
+    "Internal conservative candidates feed actual old Group ranking and actual future-cost preflight.",
+    "No Cell journal writes or redispatch; advice never changes an existing commit."
+  ],
+  "tests": {
+    "leaves": 2,
+    "real_FileAnchorWitness_and_CellOwnerJournal": true,
+    "query_frozen_before_actual_calls": true,
+    "rank_change_cases": 2,
+    "uncertainty_baseline": true,
+    "unknown_and_stale_time_hold": true,
+    "pending_and_reopen_no_redispatch": true,
+    "executed": false
+  },
+  "limitations": [
+    "Coverage and full-cost facts are supplied conditional assumptions, not newly authenticated authorization.",
+    "No natural-head coverage or full physical-cost measurement invented.",
+    "Canonical Agentd default wiring and actual future reservation remain separate.",
+    "No AST/import/compiler/tests/H/ref; independent peer and ROOT application pending."
+  ]
+}

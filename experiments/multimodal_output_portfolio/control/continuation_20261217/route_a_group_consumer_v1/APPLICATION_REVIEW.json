@@ -1,0 +1,348 @@
+{
+  "schema": "hepta.route-a-group.authorized-application.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-controlled-generation-20261213",
+  "expected_parent": "0fb386239c9d394f158ae076a97d2e24e2eca531",
+  "base_tree": "781a780476e92d8259f05d0b618d32f8cb93c77b",
+  "status": "FRESH_PREIMAGES_VERIFIED_BEFORE_APPLICATION",
+  "authorization": "ROOT expressly delegated two separate non-force expected-head applications; this is application 2/2. Only the reviewed four Group source files and immutable review records are included. Canonical status files, workflows and other branches are outside scope.",
+  "root_review_scope": "ROOT reported full review of Group core425, tests266, contract64 and the independent peer c5a782d352df2a48ad7cdb2d13c6f6a05a5055f5.",
+  "original_reviewed_delivery": "2d663b8a81006c3c1eea978a6b37c8c31071c4a2",
+  "independent_delivery": "ec32688aaf323c9ae2ea09289a7b12114ceabc82",
+  "ancestor_rules": [
+    {
+      "path": "",
+      "tree": "781a780476e92d8259f05d0b618d32f8cb93c77b",
+      "entries": 56,
+      "agents": {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "size": 22519,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+      },
+      "read": "fresh"
+    },
+    {
+      "path": "codex-rs",
+      "tree": "8809d07d3c2a5182d064af61e7b4c26c6c1664bd",
+      "entries": 166,
+      "agents": null,
+      "read": "fresh"
+    },
+    {
+      "path": "experiments",
+      "tree": "9eb6efac3ab4df7e9ca2cda5442bc186f91c0053",
+      "entries": 3,
+      "agents": null,
+      "read": "fresh"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence",
+      "tree": "f231a51e606d89174c16ac7ad9a238fd03d3104c",
+      "entries": 6,
+      "agents": null,
+      "read": "previous complete tree reused by exact current parent subtree SHA"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio",
+      "tree": "8de8f1b3fdebfae7300473df5531c0f596d52ca7",
+      "entries": 2,
+      "agents": null,
+      "read": "fresh"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src",
+      "tree": "bcfb09fc6a0af7301c299d8a5a73f497b74a98cd",
+      "entries": 40,
+      "agents": null,
+      "read": "previous complete tree reused by exact current parent subtree SHA"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control",
+      "tree": "91ac492dfa0aef404df10331e473ac4580e3a17b",
+      "entries": 25,
+      "agents": null,
+      "read": "fresh"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217",
+      "tree": "6bf1329fda19d4bf6c3fc9330deb05909677e39f",
+      "entries": 255,
+      "agents": null,
+      "read": "fresh"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "kind": "source",
+      "bytes": 23529,
+      "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+      "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "kind": "source",
+      "bytes": 16011,
+      "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+      "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "kind": "source",
+      "bytes": 14131,
+      "sha256": "c7e05d96f9416a2b1b8a4e4773558662bcab42777be7c907cb0ad9faa0cbe8b7",
+      "git_blob": "4f2850a72742ef64545c88d3657556b89ff12e1c",
+      "preimage": {
+        "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+        "bytes": 13785,
+        "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8",
+        "lines": 361
+      },
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "kind": "source",
+      "bytes": 1602,
+      "sha256": "1f9fcc7c77db7d1362390db181d28b4e5080d48e738890832f32580487b22990",
+      "git_blob": "93d6054644ff9513e2345448e357868ee0cc2b0d",
+      "preimage": {
+        "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+        "bytes": 1544,
+        "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+        "lines": 40
+      },
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/CONTRACT_ZH.md",
+      "kind": "review_data",
+      "bytes": 7304,
+      "sha256": "5209284ebe2c56778d0b4b328385d6b918b54a55e21a00841720570c31105968",
+      "git_blob": "1ebae4ec004828314b6438e38c06dfa1683b5e7c",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/SOURCE.patch",
+      "kind": "review_data",
+      "bytes": 42245,
+      "sha256": "e916dc485abf647db10e4cd47d04e1656f7863eeaee5af5d982d9794660a4a77",
+      "git_blob": "b9cc5ebdd8b463e0e37f16f8e5374dd5e27be772",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/EXACT_DELTA.json",
+      "kind": "review_data",
+      "bytes": 3529,
+      "sha256": "80269ad5788ad8d821bfd9a0c4e373aa55c9b9892bda311624ce29f2097e6df0",
+      "git_blob": "527b32585da9bcd5f6f1176487e6ef84431810f1",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/SOURCE_MANIFEST.json",
+      "kind": "review_data",
+      "bytes": 8742,
+      "sha256": "3a0fc588cc0837b08a66121e503cd6523f1553af73d4ad7ed22a709793a0d480",
+      "git_blob": "e814c77eebb42f7e6305c0d4ea08dad3fab6fda3",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/STATIC_CHECKS.json",
+      "kind": "review_data",
+      "bytes": 3501,
+      "sha256": "1aaa4a87de4c8f27d246058a001542cb5c892273cf3586f2a0a62acc87d81396",
+      "git_blob": "cd58cbe4535bed4e854afac058be24c42e26a061",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/DELIVERY.json",
+      "kind": "review_data",
+      "bytes": 4215,
+      "sha256": "caf0cc9b05f15eb410790d6c660302c9dd8dc2360e9dc727da54f132927d2439",
+      "git_blob": "2d663b8a81006c3c1eea978a6b37c8c31071c4a2",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/INDEPENDENT_PEER_ZH.md",
+      "kind": "independent_review",
+      "bytes": 5935,
+      "sha256": "1c90fb529d415ba1d0860b1ed1af272d7689b6d3409e59287c86a093ee203ccc",
+      "git_blob": "c5a782d352df2a48ad7cdb2d13c6f6a05a5055f5",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/INDEPENDENT_CHECKS.json",
+      "kind": "independent_review",
+      "bytes": 8973,
+      "sha256": "129ac467cdfc4eaf13ce76275add8c35af0bcfb10678446577cc4fcaf630c1ac",
+      "git_blob": "186eaf02a5c05482916f8e89da048be4a98276d6",
+      "preimage": null,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_group_consumer_v1/PEER_DELIVERY.json",
+      "kind": "independent_review",
+      "bytes": 1264,
+      "sha256": "2c5d71970b78695a5391f626ebf7c9ed6b4aeae4d719f606b22c55377a94405a",
+      "git_blob": "ec32688aaf323c9ae2ea09289a7b12114ceabc82",
+      "preimage": null,
+      "mode": "100644"
+    }
+  ],
+  "source_change": {
+    "added": 700,
+    "removed": 0,
+    "nonmechanical_source_plus_contract_changed_lines": 764,
+    "new_production_module_lines": 425,
+    "new_test_module_lines": 266,
+    "required_new_test_leaves": [
+      "route_a_group::tests::route_a_group_uses_actual_scalar_values_in_next_continuation_ranking",
+      "route_a_group::tests::route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch"
+    ]
+  },
+  "checks": [
+    {
+      "name": "fresh_parent_is_first_commit",
+      "pass": true
+    },
+    {
+      "name": "root_rules_same",
+      "pass": true
+    },
+    {
+      "name": "all_nested_rules_absent",
+      "pass": true
+    },
+    {
+      "name": "new_review_directory_absent",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group.rs:post_identity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group.rs:normal404",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group.rs:tree_absent",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs:post_identity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs:normal404",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs:tree_absent",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:post_identity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:preidentity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:regular_mode",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:before_unique",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:forward",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:after_unique",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/src/lib.rs:reverse",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:post_identity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:preidentity",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:regular_mode",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:before_unique",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:forward",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:after_unique",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-intelligence/Cargo.toml:reverse",
+      "pass": true
+    },
+    {
+      "name": "source_plus_contract_le_800",
+      "pass": true
+    },
+    {
+      "name": "new_production_module_under_500",
+      "pass": true
+    },
+    {
+      "name": "unique_paths",
+      "pass": true
+    },
+    {
+      "name": "only_authorized_paths",
+      "pass": true
+    }
+  ],
+  "validation": {
+    "text_reconstruction": true,
+    "candidate_AST": false,
+    "compile": false,
+    "test": false,
+    "fmt": false,
+    "bazel_lock_update": false,
+    "H": false
+  },
+  "execution_policy": "Explicit ROOT no-execution instruction and frozen four-source application scope take precedence over local fmt/test/lock-refresh instructions. This preserves the reviewed source bytes; it does not claim Cargo, Bazel, formatting or full engineering validation. The existing local infer-core dependency already appears in this crate's dev dependencies; the reviewed change adds it to normal dependency scope.",
+  "limitations": [
+    "Coverage and full-cost facts are supplied conditional assumptions, not newly authenticated authorization.",
+    "No natural-head coverage or full physical-cost measurement invented.",
+    "Canonical Agentd default wiring and actual future reservation remain separate.",
+    "No AST/import/compiler/tests/H/ref; independent peer and ROOT application pending."
+  ],
+  "next": "Create one separate commit parented by expected_parent, verify exact path comparison, then update only the authorized research branch with force=false and expected_sha=expected_parent."
+}

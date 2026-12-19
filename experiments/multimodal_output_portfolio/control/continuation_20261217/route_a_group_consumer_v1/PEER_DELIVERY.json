@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.route-a-group.independent-peer-delivery.v1",
+  "candidate": "2d663b8a81006c3c1eea978a6b37c8c31071c4a2",
+  "base": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "status": "PASS_STATIC_WITH_ENGINEERING_GATE_PENDING",
+  "artifacts": [
+    {
+      "name": "INDEPENDENT_PEER_ZH.md",
+      "bytes": 5935,
+      "sha256": "1c90fb529d415ba1d0860b1ed1af272d7689b6d3409e59287c86a093ee203ccc",
+      "git_blob": "c5a782d352df2a48ad7cdb2d13c6f6a05a5055f5",
+      "lines": 43
+    },
+    {
+      "name": "INDEPENDENT_CHECKS.json",
+      "bytes": 8973,
+      "sha256": "129ac467cdfc4eaf13ce76275add8c35af0bcfb10678446577cc4fcaf630c1ac",
+      "git_blob": "186eaf02a5c05482916f8e89da048be4a98276d6",
+      "lines": 359
+    }
+  ],
+  "scope": "Four entire candidate sources, contract and exact delta/unified patch; fresh two preimages/two normal 404; full old Group/RouteA/feature and specified Cell owner context.",
+  "checks": 55,
+  "tests_required": [
+    "route_a_group::tests::route_a_group_uses_actual_scalar_values_in_next_continuation_ranking",
+    "route_a_group::tests::route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch"
+  ],
+  "source_changes_requested": false,
+  "execution": false,
+  "H": false,
+  "ref_mutation": false
+}

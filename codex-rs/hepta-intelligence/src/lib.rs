@@ -50,6 +50,14 @@ mod cell_circuit_route;
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
 mod neuron_observation;
+mod route_a_group;
+
+pub use route_a_group::{
+    RouteAGroupBoundsV1, RouteAGroupConditionalV1, RouteAGroupCostsV1, RouteAGroupHoldV1,
+    RouteAGroupObservedSlotV1, RouteAGroupQueryV1, RouteAGroupRadiiV1, RouteAGroupReportV1,
+    RouteAGroupRoleV1, assess_route_a_group_v1, route_a_group_frame_digest_v1,
+    route_a_group_profile_digest_v1,
+};
 mod neuron_runtime;
 mod outcome_credit_v2;
 
