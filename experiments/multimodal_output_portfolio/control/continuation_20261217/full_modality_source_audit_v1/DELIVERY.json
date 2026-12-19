@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.full-modality-source-audit.delivery.v1",
+  "status": "SOURCE_AND_ACTUAL_METADATA_AUDIT_COMPLETE",
+  "local_directory": "/tmp/hepta_ndu_722d298732ac/full_modality_source_audit_v1",
+  "files": [
+    {
+      "name": "FULL_MODALITY_SOURCE_AUDIT_ZH.md",
+      "bytes": 18121,
+      "sha256": "b4369c411f6a3fe50776f6e300debfc0f592661a1dadc9e76382cbc26283d060",
+      "git_blob": "ed9dc8d7aef9b3b9a5bdbd0775b1229d5f81c0c6",
+      "role": "source/actual-forward findings and bounded follow-up options"
+    },
+    {
+      "name": "audit_data.py",
+      "bytes": 15444,
+      "sha256": "20ee981b90871407913186c60cf9805cff34936e8391cbf1c3319411b873d769",
+      "git_blob": "2f751142dc4c4f320b15244f2b93ba004371728c",
+      "role": "stdlib data-only checker; no candidate import or execution"
+    },
+    {
+      "name": "AUDIT_RESULTS.json",
+      "bytes": 152514,
+      "sha256": "4d9f0477bb404cd5d19896f661cd96c124b25c921f2d5938024c6d86cfa5d027",
+      "git_blob": "5422cf05ebbbc746ea6c727223d7cdbc842dfeca",
+      "role": "85 full identities, 64 actual branches, 16 cohorts and exact overlap"
+    },
+    {
+      "name": "AUDIT_CHECKS.json",
+      "bytes": 183693,
+      "sha256": "e1d0cc2b2132291cfbe78bec1645ca6ef9f6afc0ec9bc0e398ef47f009b6f671",
+      "git_blob": "fc60335f1a1ecb05cb9642197830eb2461e568aa",
+      "role": "1924 individual pure-data assertions"
+    },
+    {
+      "name": "audit_input.json",
+      "bytes": 825577,
+      "sha256": "01074e1714002bdb6e2b730a20bb0bbd16cec29288362faec401fbb5d6ab8668",
+      "git_blob": "ed4adf953be47dc860fccd29f984617c6b02fd01",
+      "role": "exact raw strings for 14 source/7 data/64 forward originals; optional reproducibility bundle"
+    }
+  ],
+  "total_bytes": 1195349,
+  "all_git_create_and_full_readback_exact": true,
+  "full_read_source_count": 14,
+  "actual_forward_count": 64,
+  "pure_data_checks": 1924,
+  "failed_final_checks": 0,
+  "findings": {
+    "native_multimodal_encoder_input_verified": true,
+    "actual_hooks": {
+      "audio": 16,
+      "language": 64,
+      "vision": 32
+    },
+    "input_cohort": "16 one-second natural EPIC contexts; eight train, eight evaluation; 16 unique participants",
+    "exact_cross_split_text_overlap": {
+      "evaluation": "P07_18",
+      "training": "P14_03",
+      "narration": "pick up plate",
+      "equal_roles": [
+        "damaged text",
+        "clean text",
+        "text unit768"
+      ]
+    },
+    "model_boundary": "frozen native multimodal encoder; four independent pooled features; typed 4x4 state; small trainable actual-byte output heads",
+    "evaluation_boundary": "no audited direct target feed to actor/encoder or eval-driven in-program update; one exact text overlap and repeated developer evaluation preclude untouched-test claim"
+  },
+  "scope": {
+    "H_calls": 0,
+    "git_ref_mutations": 0,
+    "candidate_import_compile_AST_or_execution": 0,
+    "science_or_model_execution": 0,
+    "payload_media_rehashed_here": false,
+    "hidden_float_words_available": false,
+    "admission_reexecution": false
+  },
+  "audit_checker_correction": {
+    "first_pure_data_run": "failed on an auditor's assumed audio placeholder count24; actual00_audio contains25",
+    "corrected_from_fixed_processor": "99 frames -> ceil/2=50 -> ceil/2=25; source unchanged; this was not a scientific/candidate execution",
+    "candidate_changed": false
+  },
+  "margin_followup": {
+    "root_reported_actual_success": true,
+    "job_id": "1a28d962c9f-774e-7fed",
+    "actual_result_git": "4f4b994e092cda150e04506b45777e75d07d5be9",
+    "examined_in_this_audit": false,
+    "scope": "separate next result interpretation and data-only preservation design"
+  }
+}

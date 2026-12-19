@@ -1,0 +1,4855 @@
+{
+  "schema": "full-modality-source-and-actual-forward-audit-v1",
+  "complete": true,
+  "operation": "pure stdlib JSON/text/hash; no candidate import/compile/AST/model/H/ref",
+  "checks": 1924,
+  "passed": 1924,
+  "failed": [],
+  "source_full_read_count": 14,
+  "actual_forward_json_count": 64,
+  "original_source_identity_count": 85,
+  "source_identities": [
+    {
+      "role": "E_encoder",
+      "git_blob": "07ba1c6ca18c173835879fe355edb44ce5f7bd21",
+      "bytes": 21015,
+      "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+      "lines": 359,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "P_prepare",
+      "git_blob": "d803671691b91416f0c6ee7f7b22a0aa0fc53502",
+      "bytes": 26171,
+      "sha256": "e7127660ebcacf0269cb15bfc654613e4bfc4dab8bcf4348613bb1373bb036e3",
+      "lines": 386,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "P_media",
+      "git_blob": "4cb5612adcb230f6de51143502be0525395e6af1",
+      "bytes": 14653,
+      "sha256": "2af49e70d84bd9806bd1a181c76af956bc2f6fbd7ce275edf5686c2b04eb5adc",
+      "lines": 264,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "P_support",
+      "git_blob": "596b95927f701b6469535990a843d64197625f70",
+      "bytes": 6452,
+      "sha256": "e6fdf682a5a8cc7a135866a87c5c84e50f9f1516093731e27ca54e926a985dcf",
+      "lines": 172,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "P_codec",
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "lines": 194,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "train_model",
+      "git_blob": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+      "bytes": 20923,
+      "sha256": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+      "lines": 411,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "train_worker",
+      "git_blob": "f68d986eab4690f0190275914694321b2f8c6361",
+      "bytes": 27500,
+      "sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+      "lines": 510,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "train_tree",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+      "bytes": 18204,
+      "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+      "lines": 359,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "train_codec",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "lines": 292,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "official_processor",
+      "git_blob": "bb8e30a10de574acd6f34f4fdd7b95f9d4f84866",
+      "bytes": 20321,
+      "sha256": "6bc770072c6c1df02c3cde4f79c65720c84e1d7f76ca4092baa0dbd217151b52",
+      "lines": 410,
+      "repository": "huggingface/transformers"
+    },
+    {
+      "role": "official_model",
+      "git_blob": "0a3a1b0ddfd79b8945a803484f438647774e7c9a",
+      "bytes": 43805,
+      "sha256": "132d8714852fa8f0c376af797229e7b48fe94e0cf6cae6f6640681e934062923",
+      "lines": 933,
+      "repository": "huggingface/transformers"
+    },
+    {
+      "role": "official_video",
+      "git_blob": "edd2c4011842e683ca8a1eab86bb7f3d40fd7f46",
+      "bytes": 15288,
+      "sha256": "77e0866c0fbcc61476a4601ad6cddceb90f70cb4cb6aae3b7aed7f0ea56ac864",
+      "lines": 374,
+      "repository": "huggingface/transformers"
+    },
+    {
+      "role": "official_audio",
+      "git_blob": "e1259fea2cc92e6052491ef376717c34ef3792ce",
+      "bytes": 13988,
+      "sha256": "40545340a144aad4d74c6cedb4eae5daa4efd54ae432649583e19b5d756c02c7",
+      "lines": 297,
+      "repository": "huggingface/transformers"
+    },
+    {
+      "role": "official_image",
+      "git_blob": "f48515ebb8bd9d35d29d4045601c39aa46554d9b",
+      "bytes": 10845,
+      "sha256": "5d280d5448b1c219183a27e95b6aa7178b350275772d07881c91c65f13fa815e",
+      "lines": 277,
+      "repository": "huggingface/transformers"
+    },
+    {
+      "role": "E_RESULT",
+      "git_blob": "d43d32b08b4043cf9b0917f7a477cf4fc61aa946",
+      "bytes": 51958,
+      "sha256": "66d6c7023862f056758b1f1eabff7d594eabad79cf20dc8cb7515cc80e5e5346",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "BANK_MANIFEST",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431",
+      "bytes": 61803,
+      "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "P_RESULT",
+      "git_blob": "426be53f88f6fddd68de196095832cdc64c5a37b",
+      "bytes": 25986,
+      "sha256": "183505307d517a381032a1665358de8598506c5216d2c07ecdef6848ba5c6d8b",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "MEDIA_MANIFEST",
+      "git_blob": "3d9d8d2cbba7e0d78a37137432fea477756fc232",
+      "bytes": 23320,
+      "sha256": "17f1c78bb36e3ab4c7853b14030e470425956acdc88264ee9a4f1ea2a77b4ef8",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "CANDIDATES",
+      "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+      "bytes": 37741,
+      "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed",
+      "lines": 992,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "ROOT_RECEPTION",
+      "git_blob": "cc4c7386439c66fe6a9d4a58f4ed9336e9907e18",
+      "bytes": 122567,
+      "sha256": "ce198bd820a1ba684f4e0f625fa66eaaa14f3e243c0c459403490e6bab32209a",
+      "lines": 2517,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "MODEL_API",
+      "git_blob": "666e56891299a6b1e8bda3674c1d46bca97e3237",
+      "bytes": 6684,
+      "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "00_text",
+      "git_blob": "973368d15f7d5bf46edb78538d2bd0ca80d9f9de",
+      "bytes": 1477,
+      "sha256": "88606bc51baa6953941bf2d530b775e17d880d43fd332db9f4ce00a7a1c2161f",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "00_image",
+      "git_blob": "da8757ccf45bec4bae3cf39f84cca105349cfc2e",
+      "bytes": 2200,
+      "sha256": "b51706c41c8c2ff8db75aed02d8ec90028697f79b7d7216f85b8deba238495d6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "00_audio",
+      "git_blob": "60d636ab19262a5077c250952e937d8c31ec1a26",
+      "bytes": 1848,
+      "sha256": "a39da1a0b78235f2b5f772f4fa3ed4c3d991209335446c55eb1a64afc416d31f",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "00_video",
+      "git_blob": "dd2ea5260ded1943a823cdf722c77f9c6be6879e",
+      "bytes": 4126,
+      "sha256": "ffd600c2bf2935dde84e5a81b0ac9aa4c76036aad50fa4093bad580882193812",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "01_text",
+      "git_blob": "b888ffd9dbcd509d016354734fdccf52cbb43b85",
+      "bytes": 1445,
+      "sha256": "34bd8545acda86a22ae0882ab74540fbcae41aeeaa0d85f4bb3a0a300171e18d",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "01_image",
+      "git_blob": "9bff8dd53e3b414834378d2bf6254b1a76eb4083",
+      "bytes": 2201,
+      "sha256": "3390b991c03e8a25f2bf6173ba61adfe3ff7b03116ca0157ed065f0a5417ff9b",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "01_audio",
+      "git_blob": "73a44d54de00827090d53047d0ceb7b1a4552a2e",
+      "bytes": 1849,
+      "sha256": "e81a84683b30853e01a49a7f9e8e7e2760d68c2505e520ce9e1e6cd73b1aba59",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "01_video",
+      "git_blob": "dc618d2496fc9d37b149bed69b8f6e22a2ed9ea2",
+      "bytes": 4128,
+      "sha256": "0369c6802900782c3d673220a611b68a769e95cb355988464608d13d8ae9efcb",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "02_text",
+      "git_blob": "eb4d1c9738b052c7016f5f38a9b5910d454a03a5",
+      "bytes": 1473,
+      "sha256": "3b994a5ba33ed4564bd938a5e42e1802d23ff0bb433108276ad97086f53cc644",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "02_image",
+      "git_blob": "ec4e23a0289c6e425578708a3fed9af9ea297fee",
+      "bytes": 2199,
+      "sha256": "ccf6b87964e76b248cc968f5db24e05002a4a1de6a548bf7d0fcc3705176d69e",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "02_audio",
+      "git_blob": "866e32ba4c0f5c2654012a6b17e90abd338a5e89",
+      "bytes": 1850,
+      "sha256": "904d757aaaa980e4fa97b94be95805f5aaf03883d056af13e3e24fc115ad52db",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "02_video",
+      "git_blob": "e6c1fc5f2a9f3b0b6ee2eef94c0fb151886323cf",
+      "bytes": 4129,
+      "sha256": "1137bb0ba215aac99e81d1ea3e95387b4fe4789a479fb1e1adb0a9a3d200b8c4",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "03_text",
+      "git_blob": "48f51ed39007155d3c8a88b219f852d8df9715fd",
+      "bytes": 1475,
+      "sha256": "92765aa881dd085b9875001e1f2defb7a81f76b7e6d2f966f5bd652b24e7055c",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "03_image",
+      "git_blob": "62da5f36f5d4f58027262c5500e52a26ead0f58a",
+      "bytes": 2201,
+      "sha256": "7f9e0748c762fb1c6cd3b90f6c4b799691c13b9b5b118605e05f8cfaf39c70a6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "03_audio",
+      "git_blob": "eb0bb0538cbcf105596376d82152b39f251af81e",
+      "bytes": 1850,
+      "sha256": "044ca5d033446413b34bc7984ce3b6dd43470e2cb5d27182af876f3156a92cd6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "03_video",
+      "git_blob": "2f6c3b2347e772338e0789d2d46bf4c66bcfe40f",
+      "bytes": 4129,
+      "sha256": "02aa28608855b79258994e562eef40f18a5bdd5e9090c2c542ce20a37850094c",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "04_text",
+      "git_blob": "ce76779fd5039baf992fcda7d8f9e79699db55aa",
+      "bytes": 1413,
+      "sha256": "06f1e20538a3975f06f395820326e6589456fca58db4fab87bf5c9d5b11a8976",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "04_image",
+      "git_blob": "e42f73b8f3df76f96ac2371fe2fbd3da320a9bf4",
+      "bytes": 2201,
+      "sha256": "4473d5cd7aa6c1dd5f07a7abcddadc252ad4e20cb14126779678e65ba3f60e6e",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "04_audio",
+      "git_blob": "7ee5d30423a7f831898fb02b3445e520de3bc771",
+      "bytes": 1848,
+      "sha256": "9a7e4ef35abaa937ca893c7255465f1c61587e239f61e57a2c9279aef46808f9",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "04_video",
+      "git_blob": "d782b344175227223354f94b21de43ad5dd83edb",
+      "bytes": 4129,
+      "sha256": "730319c3f4917623742d6533696e61933e25fd60c0b22088517621b4eeebb620",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "05_text",
+      "git_blob": "87b6912cd27ec1ee368f19d767f28fb2582da01b",
+      "bytes": 1424,
+      "sha256": "f2d0b94821693331af79fadebd3d456b53501c75960282f801c8ea146e77eab0",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "05_image",
+      "git_blob": "56a141a16948b909d4b801298c5d06cd10f063ac",
+      "bytes": 2202,
+      "sha256": "c3a4844dac45b0b24f707fb09c4d11bb399e0eac12a588ad677c2977a2142029",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "05_audio",
+      "git_blob": "93716a219ceda846f2523dbb3be6828262b73dd6",
+      "bytes": 1850,
+      "sha256": "593570970f46342ce28ff5856bbddb8b3024c811fd671909eef4fe4c98bbbb6a",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "05_video",
+      "git_blob": "843f3fc20a0e5a62ccdf911b2af9c64f25806827",
+      "bytes": 4128,
+      "sha256": "b5436a441c116c6f65e3b9a2578f07af3eb8eb294b8605a5f1dfe2a8c05c3555",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "06_text",
+      "git_blob": "51425a819d9a93396745c3a92322807bb1f1a249",
+      "bytes": 1449,
+      "sha256": "bb6e320267e58c45128b9237cecea8c486b07a2e25659d06769b1f72ce39f63a",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "06_image",
+      "git_blob": "4e423e0c9c59da0d5404eee4d7aec60adf267aa0",
+      "bytes": 2201,
+      "sha256": "b04c527e2fda32b13909bc620c93a3b7ebd78a7e30b735742489d098e141f275",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "06_audio",
+      "git_blob": "279001d7a5f77b33af9bcf4dd6fec5b72b38fa33",
+      "bytes": 1849,
+      "sha256": "52e41ea28cffdd42df4a6e5afe5ec84365eeb7a5713bed2f4c52f64095e291c6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "06_video",
+      "git_blob": "19d78348c79d66b64af189a2da88db350f244887",
+      "bytes": 4128,
+      "sha256": "3200363b66ece48000a380a34eb45e6d7f7f1f09313dc9f8ff4dfba8b00ed934",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "07_text",
+      "git_blob": "30cb2f827348381b3ee5e1f0084a4e7e604f9e4e",
+      "bytes": 1422,
+      "sha256": "e357f46eea54df45f05895b12a8d2394c453fcf1da7923c9ccb21af40d175061",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "07_image",
+      "git_blob": "e436b47cdaee3a017301fb6d700c5e3f9bc6d2dc",
+      "bytes": 2201,
+      "sha256": "d3eb4c9c21835946c8b82150075b9f3ca1382b782d313b40d6947d6a7039c1ae",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "07_audio",
+      "git_blob": "edb4c0501438c083b0aabec7ab2745c53ed6b924",
+      "bytes": 1850,
+      "sha256": "d1b6dabd997acedadb1d53e7f8f2e784eb699a7bf7baad754f14bb8370263471",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "07_video",
+      "git_blob": "9a7c5e01be9b72ad7365353b7464d6c425b1396b",
+      "bytes": 4129,
+      "sha256": "540979be9ecbf38d4768703eb26ff4b48d57f56294aa6e26b7999f6712c03f0a",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "08_text",
+      "git_blob": "18a503df47b6a3c4c692cece52797facb04f823a",
+      "bytes": 1405,
+      "sha256": "346d1786ac0dce56eed0538c5186ca2954a740b68f81c0c3fb57066bab585d84",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "08_image",
+      "git_blob": "e766e8d9b8ad4e8c388c4f89795e4b866b337b5c",
+      "bytes": 2200,
+      "sha256": "53c7d6bf21914672c7505bc78d2ceec690e7cd17b491ce462629375841ed6297",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "08_audio",
+      "git_blob": "ec0a96194ec3de66c5b083560dacb5e6485ab690",
+      "bytes": 1849,
+      "sha256": "9de9441e3cf1bd1be92361db8b64627130b36935849f31a1b0a11fd4147296fb",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "08_video",
+      "git_blob": "c7727435ff62480d89649c303958b687954fac94",
+      "bytes": 4128,
+      "sha256": "675d2010bbf791384e51b111d70deec79687ac8d2a661272de6b6fd20f893980",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "09_text",
+      "git_blob": "e973a839209ed4c62d340f0f924eac40fa8c589d",
+      "bytes": 1431,
+      "sha256": "3a186f66c41440cfea035d1f5ba29a564ceff77a9dd2ecba21b63585e20fddeb",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "09_image",
+      "git_blob": "4f502472f2843aad9541524e5d347d816ea9cc74",
+      "bytes": 2201,
+      "sha256": "08dfd9ee62c29d2050c9f16940d17b0156925d2226595da400c3f9f21c9d1fb9",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "09_audio",
+      "git_blob": "338f52e47a570ae83c342efcc182d2b8c5ec0925",
+      "bytes": 1850,
+      "sha256": "8f0ad4138fc8482dc7fe973a505f75cc762e8d1d8b105bdfb18f62b4f363fd8a",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "09_video",
+      "git_blob": "0f8fffb7a0c83dbd757109b0c8e4eba7f0dd5076",
+      "bytes": 4128,
+      "sha256": "7f202865812e33bf796db6e99b65ab88071cdd1bf9e51241afe24cdbff140292",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "10_text",
+      "git_blob": "e92aa39045d6e1d00fea95b8ce197abb2ca74cfa",
+      "bytes": 1423,
+      "sha256": "4dddcd37398797d97f7f96d3333c929f7c45439c0c2786c868d43fcce7c9ac87",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "10_image",
+      "git_blob": "3b572adc71f2a814f14d88b518435ca98830fdf7",
+      "bytes": 2202,
+      "sha256": "400231b5eca89c8962439fb8764f91169c4f31b937c144da0ebcc18cb16caa80",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "10_audio",
+      "git_blob": "081bfa1dc57d065acc340a4847ed9d0cb7f6fc09",
+      "bytes": 1851,
+      "sha256": "e463e5e42f3a7fff2f5e8fba1c5bd4868da6557802db5599c913686b3da9bc1a",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "10_video",
+      "git_blob": "330e2a58d5119a3a447a7ff443f114a5801f1414",
+      "bytes": 4129,
+      "sha256": "4c3a27390c3da6916ace8e229e23696efd6a78c07d9f5e13ed7d021af0f974f1",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "11_text",
+      "git_blob": "bc7d9bca6c511f28c3a4c64efc0dcba742a09b54",
+      "bytes": 1397,
+      "sha256": "0002f189555d8ea33c3bec7b1d4977fbd7adc853be3e47f51bbba9402ba2b936",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "11_image",
+      "git_blob": "990d1e644f5f4010de86527faf09d2b830ada50f",
+      "bytes": 2202,
+      "sha256": "14ae1b6d7d2011f9732bcd765e7e71cb92b8b75416bd15cafa8756c5e96851f7",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "11_audio",
+      "git_blob": "805944d594519a877e07d68044f169601ce22c83",
+      "bytes": 1851,
+      "sha256": "a5db78cd56131d9514956a7fa445178ca5cec30bfa06987971dbe801459facfc",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "11_video",
+      "git_blob": "fd67261a13e6a3648c281e6c0f8d950638500b01",
+      "bytes": 4128,
+      "sha256": "580ceb27c393f667a91905dacd90190dccf1a25a6069085e4137a91a25f6c8cf",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "12_text",
+      "git_blob": "fcb47b92202cfbf352c3bacb4dc46edf3f68031c",
+      "bytes": 1509,
+      "sha256": "5dda17e66139544f2c0684c2f175642e7a010bb96df7b1966ef4b8680ed6c690",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "12_image",
+      "git_blob": "5d331c45489a3b3e157a3a089a544c60c18d9139",
+      "bytes": 2202,
+      "sha256": "ca959fdd7f27c6e1bbfbbf3a9eaa18a5ad741a7558cf3100f30e05cab60a205e",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "12_audio",
+      "git_blob": "263781ae55d1c41076246bc08e5f6ccc71354c85",
+      "bytes": 1851,
+      "sha256": "151a27d1713976125231ddb6b16a80e37ecd4083294a462f9b2eef1082a5e2df",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "12_video",
+      "git_blob": "9502850da73c32654bced87fb48ed2a4e1250b43",
+      "bytes": 4127,
+      "sha256": "9733cb9bbe77dc6b406ba50742a693514f0d0dc601f718baa9f9758eeb4e3ca6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "13_text",
+      "git_blob": "408f8c7e6e7059b930a17899fc5beaedf1c93fae",
+      "bytes": 1483,
+      "sha256": "1d7269377b0bca749f1c5759b92dbf58d8bf5324f509e418d45e78ee4f30a688",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "13_image",
+      "git_blob": "c72dfc06384b0f74382d6536b4bdf4b2fbbcc290",
+      "bytes": 2203,
+      "sha256": "6b65fbde133de22e27cbe25d45815371a9f27f76f555644a65dd64f2fa5c56ff",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "13_audio",
+      "git_blob": "7e8693259002833f77420dcd33c4cbfadf96e17a",
+      "bytes": 1851,
+      "sha256": "2a92cbaf63cc14364e39976949f6a37adb4a653985c253da83b74b185c06b2d7",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "13_video",
+      "git_blob": "8e3e4b202465a1c27bde1eb71d370923248d1f41",
+      "bytes": 4130,
+      "sha256": "5eb6144886b5102a9ebe80301a86eb1a9a933e5d1612d8697981418c7c323bc6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "14_text",
+      "git_blob": "225146e95466b45ef9a6dab067edb2494de3a97c",
+      "bytes": 1433,
+      "sha256": "9a3f7b178eea48ab45a4c6af57f378e184c9e7dc8407979309b96d1299a37761",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "14_image",
+      "git_blob": "5c93387fb165b6a4354a81933b1f71320be39e72",
+      "bytes": 2202,
+      "sha256": "ca32cd99dcb2bcc65ae905f901edd581e7ed7a6709d7ad5c8b8ab70c8b09cbe6",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "14_audio",
+      "git_blob": "d70a2a93a5509274a0cceadf1c3ea044fbf70dd1",
+      "bytes": 1851,
+      "sha256": "b5d1b128688214ae530111f0e6600ec90df389a4c420dd5788460a40c321dcd5",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "14_video",
+      "git_blob": "3fee8bd580c0bd630493ec9c4b64d684efa2f02b",
+      "bytes": 4130,
+      "sha256": "0765d3736da4a2d8658b7fd8b44084e7a4e176f88060b29998df06b0e9b02146",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "15_text",
+      "git_blob": "2c832b842d03b91b0e89695ca92e66ad8899e76d",
+      "bytes": 1416,
+      "sha256": "345c8b180a58b0ec382cb4581e1cac78dc2229f7236d4db964241b3875fc610e",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "15_image",
+      "git_blob": "cefda230fbce3cf99130b93fc8b9e144d149810e",
+      "bytes": 2202,
+      "sha256": "8389dff1f1e2f8ebfa9518102c0a87b405a5b2993a01170f91be50a8452207c4",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "15_audio",
+      "git_blob": "26d19077b2dfd71cff775478f5a606e1aabdad3f",
+      "bytes": 1851,
+      "sha256": "1fddf52a021a1d8e1f228e9d04737915eee3a97484bfe09d053cdc4c84f39f23",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    {
+      "role": "15_video",
+      "git_blob": "14e6fa5dbde50cd42606c8156307f4b53620e81d",
+      "bytes": 4129,
+      "sha256": "0d5630ebe3c5548f4a2d2c9a048561164190f1c626c5a46e7251d38e9f6779c8",
+      "lines": 1,
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    }
+  ],
+  "actual_hooks": {
+    "audio": 16,
+    "language": 64,
+    "vision": 32
+  },
+  "cohort": [
+    {
+      "index": 0,
+      "id": "P03_26",
+      "participant_id": "P03",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "put plates on the side",
+      "damaged_text": "p_t p_a_e_ _n t_e s_d_",
+      "original_bytes": 42750590,
+      "original_sha256": "0158a5c22a0af6e6034d530fa5591696c23a0539ebb8d77dd325e42d02fac45a",
+      "inputs_sha256": [
+        "738b42028dd7ad1bbf84f4005f14808e810c02557efb29e1ddb85553e9002896",
+        "aa45f89017bea121dcf5c1ca4cf373bded23f3993a97aa45127899767bc9f665",
+        "8a92e1e3fe93aeee0f57c7bc204f14db17dca9560688d0884d2990f3541ee19a",
+        "f418678095964ee66b32f979a3b23c47f82c35ef43f284c86e1161a4e3a41f70"
+      ],
+      "targets_sha256": [
+        "bf51a029eee66c0c43cab3589cc6c8353d584481859d2b538d8678c781b920ff",
+        "6ed290ce917b3b1df07deca2b75462ef75b14293c0006820be4393ddd3397ac4",
+        "4aca5ee77979ac99625e641d1a84a432c2c31f0127425d9087c11ccad18cd21e",
+        "5d4df4a88f59996757c8ec4940bc17ebcfdd3ef8a50f13b7464c25098dddb119"
+      ],
+      "unit_half_sha256": [
+        "a2e234d09736d4b5172e96ea66488e9ee52fed7fce3fde14fd70a469438941be",
+        "3a1b6ecf0a7ece4d9f5f9bccea333e85b8302705d6dcdb2442c00c6a5c05a817",
+        "2190610bf76184c5c8541ee4c1fcd78631ddad019f4d8a9b529d4e7e48bf369e",
+        "b0ab51df50adb02a6e20ca44963867a486bce323b6219886bc0e9ec34248ca9a"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "P26_30",
+      "participant_id": "P26",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "pick up small pot",
+      "damaged_text": "p_c_ _p s_a_l p_t",
+      "original_bytes": 58297794,
+      "original_sha256": "ce68fda55b9278ed3bc8fd1c1f990a52c4e2c2ac8f80a1dff72387f47d781463",
+      "inputs_sha256": [
+        "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+        "9621f733cfd53d5d4436858956e03a1b8f36091bf26f04a0f5601172da98f59b",
+        "44c1d2ce2b002fc15fd2f1f2a5bb39021f61bafa212524041ccdb181d3e32eee",
+        "51f2031a37cb0415cac3bf7706a4c35cafe41b68f8b5e71eff14320e6887e78f"
+      ],
+      "targets_sha256": [
+        "8ae459de9366942a6388e33c7b0235e1b8ae2a89f02537aa116f387f46d67f9b",
+        "0ebc2ee8de6e217472be2cfe3dfe2df39845c664d5e529229e72eda16bec452a",
+        "7ad196a14bbb638ace273d68bb47f8e493f512c1b6d9148f4f99ad326bc9a02d",
+        "52c360d4f24af0d03bcf321788cfea6b035545545d9b5e3933410b624c1920ee"
+      ],
+      "unit_half_sha256": [
+        "61a93cec24c5481c181f7f2c4382f4afd6f56a1add927ca0f98aa24669183a13",
+        "9706f3533a4c2ed4638f1ccf71a9bd672f245b9a2ab0f8c49012ce29e5bd0424",
+        "b63653877d721eb26e20367f953dd912536158d4528f0308fe89ad04c5762c1f",
+        "895b92c2fcd83267da01a62280e1188174dd81827b533f9dbb19ce25a6e33bce"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "P28_23",
+      "participant_id": "P28",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "take dish with wraps",
+      "damaged_text": "t_k_ _i_h w_t_ _r_p_",
+      "original_bytes": 95260341,
+      "original_sha256": "23e85d0da62e4999cb762b9e153ec8017fdb4e265c94bb705706e93cf10651ca",
+      "inputs_sha256": [
+        "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+        "f0e73993e0811f7f9391fe4786ffc7f077f82eba82bf52ddc5a8b1c2272c5cd1",
+        "3554628db9dc397b05048d5ebe30bd9cec82946bc590b983c3f165546202b9fb",
+        "fe2f44b0bfaa4a04000ed51b7dcba663ba94e5552a9491ec90c0962d1e655da6"
+      ],
+      "targets_sha256": [
+        "b19940726e4d398e36428d293952dcfc8d40af1bc10f6e5cf5af93e9b576c0ec",
+        "57d1ed0fa7296865feed9800118d7380728df5925f5319d2a7d344f5255a9d78",
+        "570a97148e4d402d4e83ba8ea31db17bf8892866bd2ba2e36b21d1c6c4eccd4a",
+        "523baf6e669e2d439d22fcfa7b2405afbf8a8e7d779f3a781b21a19d208be341"
+      ],
+      "unit_half_sha256": [
+        "581218c9adcc09f6c396494ca0cc35a1566c965979d24a8a53b3ec5542158a72",
+        "c532adcf8dda32c67cf3bfc9f13d7f90e0cce14c07a0c68aa211041168958b4d",
+        "71fd53c4dcc26225e37171adf2cba2266034e8e2fd4098108e701e44e41486c8",
+        "395699510ad7f624bc2b8715f13fff09e346dfdb84462a11554c2ec63e0f686b"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "P32_07",
+      "participant_id": "P32",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "open sandwich bread",
+      "damaged_text": "o_e_ _a_d_i_h b_e_d",
+      "original_bytes": 109790478,
+      "original_sha256": "91a3d41b991ce68e2dd3c1ef91d525d213ba830e5242b5567cf62543c40f9e7e",
+      "inputs_sha256": [
+        "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+        "b28361a7499eb223145f10a3ceffcd6f3c78b637f4121d8841f5cc2a7bc2a262",
+        "75e5ceb6f86627534fa11834dd8e922e256f5fda28aaee8c85d40160c099e15d",
+        "6223beb5acd651e65677ab98f62c02a543502435ac7a571927b3c636a9b30d7c"
+      ],
+      "targets_sha256": [
+        "3aa1943fee8540c3ec119a6c2f73c73424be480f0cf5a2c364c1259d7fa2dbb6",
+        "3d98a8b9d1898aeb253c5e5107ace787c7ce7f567768da6e81c803fe8716053b",
+        "726ab481aa4e103a743c2c81fecdb116f821e254668d0d48deab0fd4e3484e6c",
+        "2634b3a26c5a18a49fbd057ab4a814b1429169ac6ebfbd6fe46a41eb5e997bf1"
+      ],
+      "unit_half_sha256": [
+        "d1824855eb59d5d603a6ed9ab7b0cfb4e86b0c27ed048ae6cbe529b4b268f97e",
+        "8f7ebce6095450b01f5f59b630aa552254a03617db80f2e1bfcedc5a14865862",
+        "ed66c30043e548598577b9bc2a365060c07024f9b2e5313ea62e728e8d815549",
+        "a2c5371e68fcbad43ee483337f2b36d2863637fde0b9365bec1379d6589ac368"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "P02_13",
+      "participant_id": "P02",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "pick up tray",
+      "damaged_text": "p_c_ _p t_a_",
+      "original_bytes": 111407806,
+      "original_sha256": "c040246adb40262d4b821454e19b2e950a9884f98d6af103cf4318c1d63da5a9",
+      "inputs_sha256": [
+        "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+        "99809ec9e1e0abc6b50c69ef6ec3ad260c6b72a287116249a6c6cc90888c2fa4",
+        "2c856960afedd15d2f8520679c9c6b96a21b5819857f26a04717d5211554e9c4",
+        "efc62fcf2e37fd89bf5dfe6910ecc3210942bcbf8f5bc5ce7feab96add72add2"
+      ],
+      "targets_sha256": [
+        "b3fb8ddfad102a093afa69e15d629746e0b6705e5cd54837d868f1d0824d2c6e",
+        "7bd87b1b6bfe0bcf795211d68defa2c153cb0371f5f12bfffbcb54f2c9f3681b",
+        "7ed6c6b60b5511f127e07a8c403904655ad9b2534283508f164e478ce3676012",
+        "b5635757fabb8a620595a1456be27e71e5a50aa88623929a04a6cb9d0443b12c"
+      ],
+      "unit_half_sha256": [
+        "fb12cfad888cc5e1b61d33ec93be3565ba84353ce40709a8303856acc7327914",
+        "d62a8d5db5fbcb413d2322873cb8cd1b0e7c9e52bdb60ce03ddb9844fb80c61a",
+        "0cf3b94e377b21958419bf10b608d8d04a7a63811e8b54f9b2050e6a4005a378",
+        "e02cfc574894c413e89d11d2b478b63fa121d1f7cb463ea8357d5d00761dc666"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "P11_21",
+      "participant_id": "P11",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "pouring kale",
+      "damaged_text": "p_u_i_g k_l_",
+      "original_bytes": 116161689,
+      "original_sha256": "215f70b94f111f89c0ce6e96a5e9e11d872e7a8b6344efb00252b3b386cbbe6c",
+      "inputs_sha256": [
+        "d352a4bf9f7c2f5ddc3e24bbba474c78c0d05a41182b8f0ad5c72cc7dce800e4",
+        "c9353bd238fa78eabdf5e69baee372effcb713996fe7559489195b6ae824e8d1",
+        "ee28394fab32f02520b10ae09d52b3fda0d8642e213481987f3913f3d1cf6a4c",
+        "1e69dd936661acdb22ccf00416783763fa63af31a35c78b28a26b14ca76f8982"
+      ],
+      "targets_sha256": [
+        "33a692a1a633d325f6d97c8abb9c94137a764f43381529061c921c2fd3005167",
+        "013bb97ce947e907a69d1fed3c59c3b271b678eec5f4a16ef471efcdc66b98c4",
+        "e4b6b639e5c629f2c24d4e63547e644ff46aafed0558aa0f797d9653e6aee012",
+        "fcd8fb964e425d2a1e4c36c5ad63686e7002ae0e65536b1a95f6d07e7a611f2c"
+      ],
+      "unit_half_sha256": [
+        "2fc1e05a53d103e96cd6a9b7b752dbc9b35b19b0382ee5ea479f2c77997cbd00",
+        "7a9283330643d708ffb0636bcadda2271c253a7dbcc424af347ad9354bb3738e",
+        "fa43743ee90980edc207ba723eea51b952e23acf6cb83887bb6e6279051defd9",
+        "01050f68e7551d260fa560b7df3943991c1e48ca464311f3b15b5a7ae33a2d97"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "P04_26",
+      "participant_id": "P04",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "pick up chillies",
+      "damaged_text": "p_c_ _p c_i_l_e_",
+      "original_bytes": 139539166,
+      "original_sha256": "2063ff5de4d749fb93fd6a769cf2af0a0e241e1453cae98a6d263a84be2af8b3",
+      "inputs_sha256": [
+        "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+        "5126b0a0e81f6b0a6001476fc3232243f407b973b154bc0dda61a1e5343219be",
+        "4b612a50d66ec086c567cd1c27caec6b7d3cae6cec1e770b35306b1a9b4f2c48",
+        "3a4d3aaa70db0b012cac42ea3abacd5da3a29a69c0d28dbcaa36ef140b8f7997"
+      ],
+      "targets_sha256": [
+        "0216d9382d53f7860371f37b2823ad3f048b3e5febb412d9df8113303834f5cb",
+        "9e5690e17681251ce319fbfbc53e248acdc307b1cd74851a15e4d62b3f9b6483",
+        "a043edcc079157034ced66c0eb577fd3242f8857710cfd6667096710985d7ba0",
+        "607ce0232c10ddb69bd5195057b360751f2acf3797f90f590e613ef1ca2b913a"
+      ],
+      "unit_half_sha256": [
+        "5f422735da23a0c640c930181fbf04d80f5dff5f9a1c7e83eb8945e6117ac355",
+        "831f0e69d03db4152c6eec19c9f644f8250c0fe50769208270d80892d6fcde8d",
+        "540c70d03b050618c8fc903f2ff532dbd563818c70e1f169d45368a236f75483",
+        "7f5a4bd54c14ff3cae300a9d9e7d8c680102339bd781771c1ce647d83b23b50c"
+      ]
+    },
+    {
+      "index": 7,
+      "id": "P07_18",
+      "participant_id": "P07",
+      "split": "eval",
+      "source_annotation_split": "validation",
+      "caption": "pick up plate",
+      "damaged_text": "p_c_ _p p_a_e",
+      "original_bytes": 153575988,
+      "original_sha256": "779c4a64cbff627b603670fc11655c13ee953097394f99bec7b01766916b3050",
+      "inputs_sha256": [
+        "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "e041cf67b9ca6278a77b17acb486c09af8212273e61692b18a5256df383d48aa",
+        "611570043c480f6244bceea6ff2ab7f5f0e3292655eb0a31c260586224120065",
+        "4717e61b54f17d41df24a79eb16c269f241cf0e5e36d46e6d61a00dcfad40e8e"
+      ],
+      "targets_sha256": [
+        "14da9470aa742d143a5a99b68a8e6b63b7d81189028cc4332d2a939bf2a1cc2b",
+        "6422b1edd45ca97dae95fe8b37d9bc4aeecd6b262457fd078ce119dc9cea2a53",
+        "9713a3a2f314522ea38e84a98106db0626375d4bc7ac3ae842c61f4ca46782d5",
+        "aa77a126f66a8d13053568c9caa60840ecb197593b07ed72dba92437550645f3"
+      ],
+      "unit_half_sha256": [
+        "d910b844c35029e93f09e2b45cd9075f60cd50064890dd325f915a25b056a357",
+        "a547619d16f018031739bc82acebcb8b1b30958ae5ed810ca465a2e8b12eb43f",
+        "b78690753a770ab5ba7b99c1ee6157ba528910a281e5b25f95d9980989ff70fe",
+        "b52a42e716402265e7fee622d029f3a560537900cf34e442d48a08ca915392c4"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "P06_02",
+      "participant_id": "P06",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "carry bowl",
+      "damaged_text": "c_r_y b_w_",
+      "original_bytes": 52556185,
+      "original_sha256": "683775c69b9ccce5e5585c67ddeaf88db8a50ba42fc866576837f6259668e210",
+      "inputs_sha256": [
+        "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+        "37931052beb11299d7de4014f32627f223ff600225c9d691e0ecee68b1f400bd",
+        "7197a7817d9746ed1e20dba739299086562343eaea1e61018e4bd2552dbfe849",
+        "13f8e5b9e18c0823b137f52e925005d2858f01f8271fc200e373627f8dbd06d3"
+      ],
+      "targets_sha256": [
+        "509e319eb8177aa3d09b48fd352c87445c948147a7e81756e10b9f099301472e",
+        "be36426491507c90dadf76733764516249f827ae10bf86e36d839c25c23fa407",
+        "d975092475856ed0c6f4ca6fc4ba8942235896c16078820400cfcfcd19d29acc",
+        "68d28140b3a4acc3565f084832ad14fe79da82b2f5619d83add579f230db6010"
+      ],
+      "unit_half_sha256": [
+        "f8cb2dbd83f1c60993e9cf64ed446c596a912c3c74a1f30f00284e50c1096e54",
+        "7b9ec6e4f1985c7b42b60417282f7c83810fe85dc3b7d1dfa630ff563c796fff",
+        "3110eb6bccb84118c289905829e00270b374a13ef88b6b868b6af2e5148fbb40",
+        "08df65c23ebb306ca1ba54ea6054ada6ddb0d81e8452add05b9f82e08baff87b"
+      ]
+    },
+    {
+      "index": 9,
+      "id": "P09_01",
+      "participant_id": "P09",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "pick up teapot",
+      "damaged_text": "p_c_ _p t_a_o_",
+      "original_bytes": 54214497,
+      "original_sha256": "c6ebc450326216f33f883af8fc6dc02950abd450a0cabead17f7e838594dca69",
+      "inputs_sha256": [
+        "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+        "b163ff0a8ba328229337bc2f8b180e676eb2c16027168dda03937a3658a8471f",
+        "737d2121f306459cb25f4209f0246d5ff21923b4c334a8768e172afb4d02ff79",
+        "071c53e61f11fd346b67f62b0672e4b4321bf48f80a50e4f5bc1a82c8b749d14"
+      ],
+      "targets_sha256": [
+        "e5cc24793b3623e101e38d7ff2f655394413c7387ceac8ff42270aa05af60426",
+        "477d658c8c0afa80691fed5bae2fbbd2d6de3098feedb3cc841a99c962070777",
+        "674a5204eafe8bb7887a50253a0705f62e72a46affe39aed37b71300afad3584",
+        "2702cecb963be9eb60969718544313dd307c1b8164e0713de118204592ef7c8b"
+      ],
+      "unit_half_sha256": [
+        "f64ef46541d41f53a4fcb8153b49265fe8e57c1411bbf60eb77ac0a74de7f252",
+        "7bb34f1eb4389a5ae13691bffd010838926caf1de87920452667cc03bcb19eb4",
+        "680475ec8a4168fc8d0d08925040f835736a5947be038122971079496408a596",
+        "31d6df55e39cfedfb1437dbe4130b57d8abb44a88e09b599579d553341ed6909"
+      ]
+    },
+    {
+      "index": 10,
+      "id": "P14_03",
+      "participant_id": "P14",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "pick up plate",
+      "damaged_text": "p_c_ _p p_a_e",
+      "original_bytes": 75977051,
+      "original_sha256": "ff82977e9309a14e55a60a9c8d6ccf3ef61c9948bf6c0fc86899094eb6a786cb",
+      "inputs_sha256": [
+        "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+        "0e779bef88ea3a5d21e371e56ad3a06c90a5157d20b6ab772200bbe3d7f85a85",
+        "b014988c1c852fc96cae126871c798f883df66af0527936074886905617a65c1",
+        "ac029e50c2a61237c68c97bfe516543971447eba1999793355b1bbe77bf8cac2"
+      ],
+      "targets_sha256": [
+        "14da9470aa742d143a5a99b68a8e6b63b7d81189028cc4332d2a939bf2a1cc2b",
+        "283e33016dfe8eadb02e64c1ec95cd58b113d4023d68e4f7d523b1d0e798cfdb",
+        "6c68915cc237f96fdebe00bdd8c4d2cce371282abd5b8a3a3cf605670af31c9e",
+        "869996a643140b406a11549d2c77990d2a909db4509131391c4422a10667cc2a"
+      ],
+      "unit_half_sha256": [
+        "d910b844c35029e93f09e2b45cd9075f60cd50064890dd325f915a25b056a357",
+        "ce1484c5afae0c584d3c1c2ea7c57c418ae56b671667076c2966ad253c92e45d",
+        "832a0ae74ec90e5668549f2e21bad7d9238a43e28cfed6186e24d7eb552723af",
+        "c3da3c07d2620b45f5c18d2d4d9aa12bf994c83017a6d916b3dcc76b4a1f4e06"
+      ]
+    },
+    {
+      "index": 11,
+      "id": "P08_25",
+      "participant_id": "P08",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "get plate",
+      "damaged_text": "g_t p_a_e",
+      "original_bytes": 81667850,
+      "original_sha256": "5302ed960fbacac3acd624f132706e74e9ddf87df3b8c1469f0484967c72fb4d",
+      "inputs_sha256": [
+        "97dcd479ff540ecdc9b2ce19cc6df622307bbe5a9745a84501c3e061f132a77b",
+        "09766123b2c31157093b2c752e5dd272e57fc1ef419007d5885e602aeaff0518",
+        "bb25826fd9cd590158273699ccbdeeabd0468ccd0a1bdd81b1f4e0c2f5cdc76b",
+        "b1c0b5796d41088ac37111002051d43eeee6300c1713e1ea3ccbfa31616c328f"
+      ],
+      "targets_sha256": [
+        "2731fb5d6b344d959e787c6f063146cef391ff23afc5e3d86c25cb6b7c1377ae",
+        "8e4d44143557445082e5b548195995f85c0e5dab5eeec1ce49c8fdcacfaf23b2",
+        "786f6d3225902b4fbad3f32c5a24a9b839726a311c869dbfe9724e638dae1a2b",
+        "bf0e14bbf840e6c3564caf57577e1aab3c21979be01477bf10af8f93fdae3277"
+      ],
+      "unit_half_sha256": [
+        "fbc013a8efb0a1dac2c0b8076fd5bd5d788d29657e52edf0231ff4178eefca4c",
+        "9b5153a328df0cf63b7d3445149fb21b8939b79101e2a87e78a35c78acdc28a9",
+        "3c95901c0ae6042893525e41c877eb65c16859d2b0d95f1450e3a30ac9be19e5",
+        "3930ebcca4d00c3d1d143862e914f92fc73dbef1f93ce641af36d1bced2dbd9d"
+      ]
+    },
+    {
+      "index": 12,
+      "id": "P15_11",
+      "participant_id": "P15",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "stir frying pan contents",
+      "damaged_text": "s_i_ _r_i_g p_n c_n_e_t_",
+      "original_bytes": 104172401,
+      "original_sha256": "7c79577f649c1f52d43b944c8715b9dc23a634c57d36cc2eb835a475f1a5be8d",
+      "inputs_sha256": [
+        "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+        "94d8499bdb154009be20a7184c6e69b13e74395806921b90cdc079b8009d757e",
+        "e56c154b8a5f26100aa7ee429d318ac8c66533af99e84e64d8424b64af8e0c5c",
+        "84032b70277471bba3528149e4b8358c12bed4a3b2fbae46ecaa6f27f5218eea"
+      ],
+      "targets_sha256": [
+        "e9c358d60d915096a6ac07b2671e20835c81c93886ee71e973a4be7b1caa9c1e",
+        "8f47c269525bb97e8f40cf4fe6c2ec593dc634d6e5571f8f738415d5d9ca7160",
+        "b430738699ae6078bdc7b5bbf1381a651f7b6ff9ff14af350ab3e3e6c95d3795",
+        "ef42151dcf9afc81df7ac820a9c173165b6c5458a4343f8e02e56d971744ed85"
+      ],
+      "unit_half_sha256": [
+        "a1b8f658fd680d1bdefca8a2f8737cad1893058ce2e1d9a7f0ae43255766a9fd",
+        "caf9b8d0b9f24a09a77e937a0dae57c6baf491a43206bedbc4ba03adc97ead77",
+        "2df0f1c01f0e50d81330f8068faf30eb261d2adcca1e9216e4cf1c965f13273e",
+        "f027205374dd49146fbeb2915aea94ddf02f7b80891076897f4b4bf8c91c639b"
+      ]
+    },
+    {
+      "index": 13,
+      "id": "P16_02",
+      "participant_id": "P16",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "walk into the kitchen",
+      "damaged_text": "w_l_ _n_o t_e k_t_h_n",
+      "original_bytes": 210533900,
+      "original_sha256": "74f984e302ed6d191933922112745cafbb391dacd5e3733758d197b3c2b3d697",
+      "inputs_sha256": [
+        "323f83365afa8536319b633c43eab6fb7292441642d1c1d9f1d81136fd4a073b",
+        "b63e4f7d7ba3923693d04eb94e56f5522ba1098d5d6a48e07a19ebfe76024474",
+        "7cc4e96103007d18f33f4a5d8758979d6d5a41610f8957d42962e39536ac7263",
+        "9904941f36d36fb00e61cfdbc61ab082c5101c17b375a41641ed51cf455c8be4"
+      ],
+      "targets_sha256": [
+        "2f6fad931657ac0a852782957fdc1e7caeaf65fbefa1fca0e528b205f7d8c06c",
+        "8bae69cc8406062a8074823104a5ab12585189a85c91cee9ed3bbda0f21d9559",
+        "87cf54e5ccede8f1ea923d7b553fd9de7e8e34f7321c1f66efff4256c8a618ea",
+        "ab56d0fde5882f7f73d1c6eb35e6f623722a5ded5b0766ac8201ae28d2af28df"
+      ],
+      "unit_half_sha256": [
+        "0d7010fd18c1a4e74566036a0535dcdb164d120646d717ef85da6317a1f00845",
+        "dbf99dc3a3536c9c17b6d4e9a8b6e16ebc5cab790118d6c7e2692e30ad09bc1a",
+        "35dda3a11bc869b18f4343124cb145cb5dc9e394ff6b79b4e0e0c333a6465357",
+        "1a63ba2a9b4d01bf4163984e9cabea8536f7eb3b50eeebf2161fa8b53a358c8f"
+      ]
+    },
+    {
+      "index": 14,
+      "id": "P12_05",
+      "participant_id": "P12",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "enter kitchen",
+      "damaged_text": "e_t_r k_t_h_n",
+      "original_bytes": 341606802,
+      "original_sha256": "4890ee9951af470fae9a4ce98a76c0264235281d6241bbe50e89f80c54715d8e",
+      "inputs_sha256": [
+        "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+        "23dd87eb6a8b620c5f92c300d149533a2930eef1e8d569298bd56c5610c590e5",
+        "081d731b6da17f8e9dd30bc8214b531ca30810d91ba291a2d7f70a9eda5003d0",
+        "58fba01b64a2903fd239b5d5fbe5f01209e9209d5689869428e37c38191eed93"
+      ],
+      "targets_sha256": [
+        "a84007f3cd73cccd49f314abb6de723f41880eabf350e96fa31d5d514a2c73d7",
+        "5183141cde3e6a6734ab0119e0e468d186906806abf3b64f54a0489a5fc55f11",
+        "89ab23a216222296cfb7caec4881dbfd609bd93e007701a053f585f7edb8b75a",
+        "73776bed9a854b5b6bfa6fb3163e2bf88606bb6ee2803b53ce3177cda4b7c6a5"
+      ],
+      "unit_half_sha256": [
+        "c177ba88a61b1ec62328b8ec09cd5439be9f8405a5a9abdd24bdc608fc71441b",
+        "ed1c54e8519879c6e164d3ab1e5a6875ac3511bbb2644887b15648ffa094c5ac",
+        "2ceb27d12b3bc9ca3c3a4b3605f7b074a2badbc9a28b1ce3f6415488f0e97a89",
+        "bd5f4f6704f9d7b021527044e7c046edd173ca33bce4c9e301e07f935815591d"
+      ]
+    },
+    {
+      "index": 15,
+      "id": "P22_105",
+      "participant_id": "P22",
+      "split": "train",
+      "source_annotation_split": "train",
+      "caption": "open fridge",
+      "damaged_text": "o_e_ _r_d_e",
+      "original_bytes": 208872238,
+      "original_sha256": "b28efe0fca51993bbb4fd4e2b0e3bb556eba849bb700cac554191bace72c7d50",
+      "inputs_sha256": [
+        "6797ed3142b850c1f35dfc6914403e2c1d13b3c6418da46e1420c9fd0da20306",
+        "dfdf969308de6aca53da32e13e630be906c88ba70159798004db2f00c727839f",
+        "920203cb8d50d809658725046ac74698bbb3cbadcd22591993d45c8df57bac3e",
+        "bb4b10782f4948f27149af94ca559af884f3a3396f8319890a2aa2bc57ea2432"
+      ],
+      "targets_sha256": [
+        "0738c915ad185936b954ba3b13ebc5a6ffcc6f5ea40e3c868d7e4133137f4d44",
+        "85497c3b6200716c299f7f4a647adb153c781b33ea681c37f4da8756e27cf774",
+        "ec599b6f7d83d49307c5215bf1fa16cf4014cdcaac7456fb4b0bce80695dd1eb",
+        "9af728df31716cde7db807b77b6e3df0a78ab89f5eac607d53a50cb9f850289e"
+      ],
+      "unit_half_sha256": [
+        "4fc3344ba4b1b47897c7ee535fea95e7dd574cb20c31196d064423572b60bbfe",
+        "f899ffde8c47329a2c376ba761a3d30ad2afdd409ece38e5d8852c452b8767ac",
+        "68b5876f87e0c29f0e8fb54a7d8ed750b662f6b2c19169d8caab59754b0d3740",
+        "739a1dcdee6ddf83e4a3a9717fc86f297c9bf9e4618c1578da8f3e5498b4b65a"
+      ]
+    }
+  ],
+  "forward_summary": [
+    {
+      "packet_index": 0,
+      "video_id": "P03_26",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "973368d15f7d5bf46edb78538d2bd0ca80d9f9de",
+      "record_bytes": 1477,
+      "record_sha256": "88606bc51baa6953941bf2d530b775e17d880d43fd332db9f4ce00a7a1c2161f",
+      "input_sha256": "738b42028dd7ad1bbf84f4005f14808e810c02557efb29e1ddb85553e9002896",
+      "input_bytes": 22,
+      "sequence_length": 20,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "9edc6c2722e35d348c7966e1b56fd87be5db35a2176efcacf1ea0f6e50a2f775",
+          "shape": [
+            1,
+            20
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c344a34d9b9aca31b4a81d740c32b5d8dd1ada01b86d87a22fc7921ca1b66050",
+          "shape": [
+            1,
+            20
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.2636014446616173,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 0,
+      "video_id": "P03_26",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "da8757ccf45bec4bae3cf39f84cca105349cfc2e",
+      "record_bytes": 2200,
+      "record_sha256": "b51706c41c8c2ff8db75aed02d8ec90028697f79b7d7216f85b8deba238495d6",
+      "input_sha256": "aa45f89017bea121dcf5c1ca4cf373bded23f3993a97aa45127899767bc9f665",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "16c00f2e93e06929ef65d6691848b9d16f1cb48352017497344773d8df5c7805",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.084788950160146,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 0,
+      "video_id": "P03_26",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "60d636ab19262a5077c250952e937d8c31ec1a26",
+      "record_bytes": 1848,
+      "record_sha256": "a39da1a0b78235f2b5f772f4fa3ed4c3d991209335446c55eb1a64afc416d31f",
+      "input_sha256": "8a92e1e3fe93aeee0f57c7bc204f14db17dca9560688d0884d2990f3541ee19a",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "d43e78fda541e7c822ada51445480d8c6ee6dbd2682078a5f01c616bc0eb5b55",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7814412731677294,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 0,
+      "video_id": "P03_26",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "dd2ea5260ded1943a823cdf722c77f9c6be6879e",
+      "record_bytes": 4126,
+      "record_sha256": "ffd600c2bf2935dde84e5a81b0ac9aa4c76036aad50fa4093bad580882193812",
+      "input_sha256": "f418678095964ee66b32f979a3b23c47f82c35ef43f284c86e1161a4e3a41f70",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "6d37031b5ebbcc73c066a300875c5c56dd78b12a0d9572bacc7e87925129e49b",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.57968322187662,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 1,
+      "video_id": "P26_30",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "b888ffd9dbcd509d016354734fdccf52cbb43b85",
+      "record_bytes": 1445,
+      "record_sha256": "34bd8545acda86a22ae0882ab74540fbcae41aeeaa0d85f4bb3a0a300171e18d",
+      "input_sha256": "10592868b2677cfe2fe994acfaf43f762686119094fe1fd5768a7b40c982c69b",
+      "input_bytes": 17,
+      "sequence_length": 16,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "cb9cb8229f3a322017b0d7644744ea14809f2f738decf88632f232fd5a12bb9c",
+          "shape": [
+            1,
+            16
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "be91b4c2c8fbf7ee1d0a6094519d9685d91bf571d5d0f95212a28f4dbace90e2",
+          "shape": [
+            1,
+            16
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.18695932626724243,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 1,
+      "video_id": "P26_30",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "9bff8dd53e3b414834378d2bf6254b1a76eb4083",
+      "record_bytes": 2201,
+      "record_sha256": "3390b991c03e8a25f2bf6173ba61adfe3ff7b03116ca0157ed065f0a5417ff9b",
+      "input_sha256": "9621f733cfd53d5d4436858956e03a1b8f36091bf26f04a0f5601172da98f59b",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "b6a580207fe332de219dd40b92c84d006f1524d933d8de0adf482d45420e8ebd",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.1821733908727765,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 1,
+      "video_id": "P26_30",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "73a44d54de00827090d53047d0ceb7b1a4552a2e",
+      "record_bytes": 1849,
+      "record_sha256": "e81a84683b30853e01a49a7f9e8e7e2760d68c2505e520ce9e1e6cd73b1aba59",
+      "input_sha256": "44c1d2ce2b002fc15fd2f1f2a5bb39021f61bafa212524041ccdb181d3e32eee",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "3030a938bdaba5d1ea8aa119cc9900af6bd053f331b296f57422d16ccc3abfef",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.8239068770781159,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 1,
+      "video_id": "P26_30",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "dc618d2496fc9d37b149bed69b8f6e22a2ed9ea2",
+      "record_bytes": 4128,
+      "record_sha256": "0369c6802900782c3d673220a611b68a769e95cb355988464608d13d8ae9efcb",
+      "input_sha256": "51f2031a37cb0415cac3bf7706a4c35cafe41b68f8b5e71eff14320e6887e78f",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "edf0108cb0ab2ef06792c7937b86cc8693ae6521f1699415c0acf5d6b8d3b283",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.691890201997012,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 2,
+      "video_id": "P28_23",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "eb4d1c9738b052c7016f5f38a9b5910d454a03a5",
+      "record_bytes": 1473,
+      "record_sha256": "3b994a5ba33ed4564bd938a5e42e1802d23ff0bb433108276ad97086f53cc644",
+      "input_sha256": "e6c2d2b5cdbc5a35ad5f4e7c616d9418618ec3a2a7ba05b5f9eaf45de6f0c54c",
+      "input_bytes": 20,
+      "sequence_length": 19,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "71abaaa065c52e925b405818f0e8dfc4af012a3dd317f0dacf647e88ec000013",
+          "shape": [
+            1,
+            19
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "b0c898ebccfde37422e2e1973ba01a3ef78aba8f61ef84802caad5519e48f200",
+          "shape": [
+            1,
+            19
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.20323064923286438,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 2,
+      "video_id": "P28_23",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "ec4e23a0289c6e425578708a3fed9af9ea297fee",
+      "record_bytes": 2199,
+      "record_sha256": "ccf6b87964e76b248cc968f5db24e05002a4a1de6a548bf7d0fcc3705176d69e",
+      "input_sha256": "f0e73993e0811f7f9391fe4786ffc7f077f82eba82bf52ddc5a8b1c2272c5cd1",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "f50f034727c7f08b75b21529c3faa1bb0f550a791900a9cb0aa9173887986232",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.04130652314052,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 2,
+      "video_id": "P28_23",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "866e32ba4c0f5c2654012a6b17e90abd338a5e89",
+      "record_bytes": 1850,
+      "record_sha256": "904d757aaaa980e4fa97b94be95805f5aaf03883d056af13e3e24fc115ad52db",
+      "input_sha256": "3554628db9dc397b05048d5ebe30bd9cec82946bc590b983c3f165546202b9fb",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "eeb92cd6918bc53f9d96553796e77014667bed96767a4f1bfbce0301183ac5d7",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.6909683239646256,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 2,
+      "video_id": "P28_23",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "e6c1fc5f2a9f3b0b6ee2eef94c0fb151886323cf",
+      "record_bytes": 4129,
+      "record_sha256": "1137bb0ba215aac99e81d1ea3e95387b4fe4789a479fb1e1adb0a9a3d200b8c4",
+      "input_sha256": "fe2f44b0bfaa4a04000ed51b7dcba663ba94e5552a9491ec90c0962d1e655da6",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "e6f4a02ce2fb51b59a4d367443808a182b9285c30d6d428cdf8cfefd902038a6",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.709422893822193,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 3,
+      "video_id": "P32_07",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "48f51ed39007155d3c8a88b219f852d8df9715fd",
+      "record_bytes": 1475,
+      "record_sha256": "92765aa881dd085b9875001e1f2defb7a81f76b7e6d2f966f5bd652b24e7055c",
+      "input_sha256": "0716b5d9b45e91d19025ae4b49386b3d268149ba0c49acbb4d7da295d0c9bcb5",
+      "input_bytes": 19,
+      "sequence_length": 19,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "71abaaa065c52e925b405818f0e8dfc4af012a3dd317f0dacf647e88ec000013",
+          "shape": [
+            1,
+            19
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "a140706f61ed0cd1399b16020e27d15e41e385932fb8e19bf1bef913b1e7a8e0",
+          "shape": [
+            1,
+            19
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.2011828520335257,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 3,
+      "video_id": "P32_07",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "62da5f36f5d4f58027262c5500e52a26ead0f58a",
+      "record_bytes": 2201,
+      "record_sha256": "7f9e0748c762fb1c6cd3b90f6c4b799691c13b9b5b118605e05f8cfaf39c70a6",
+      "input_sha256": "b28361a7499eb223145f10a3ceffcd6f3c78b637f4121d8841f5cc2a7bc2a262",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "a6b8d82b6bf8458c70f619193281aa3c4fa52275ed76b3431819e375a5a2b8f5",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.039021429140121,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 3,
+      "video_id": "P32_07",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "eb0bb0538cbcf105596376d82152b39f251af81e",
+      "record_bytes": 1850,
+      "record_sha256": "044ca5d033446413b34bc7984ce3b6dd43470e2cb5d27182af876f3156a92cd6",
+      "input_sha256": "75e5ceb6f86627534fa11834dd8e922e256f5fda28aaee8c85d40160c099e15d",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "24e8a20b8cfedc5149996826357b1d676e487d56b16bdc1555e33084d308d80e",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7031102078035474,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 3,
+      "video_id": "P32_07",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "2f6c3b2347e772338e0789d2d46bf4c66bcfe40f",
+      "record_bytes": 4129,
+      "record_sha256": "02aa28608855b79258994e562eef40f18a5bdd5e9090c2c542ce20a37850094c",
+      "input_sha256": "6223beb5acd651e65677ab98f62c02a543502435ac7a571927b3c636a9b30d7c",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "58ffa30309375232921a5093603bc599df5d3cb5ce8455b80af75051e8e03156",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.784155028872192,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 4,
+      "video_id": "P02_13",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "ce76779fd5039baf992fcda7d8f9e79699db55aa",
+      "record_bytes": 1413,
+      "record_sha256": "06f1e20538a3975f06f395820326e6589456fca58db4fab87bf5c9d5b11a8976",
+      "input_sha256": "8d0289bcf710e01b9ac3e3de4ae45174e4296338f3950ff2986df5325968bdac",
+      "input_bytes": 12,
+      "sequence_length": 12,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "99bb8dface617aff037e050e6c51d0f8c4adb7bad06498d69e24f9d58c2adfc5",
+          "shape": [
+            1,
+            12
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "58724337ab9eec6f5a2c8a02584b3f1b4925ba42580697e92c2915c369b398e9",
+          "shape": [
+            1,
+            12
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.17996236542239785,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 4,
+      "video_id": "P02_13",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "e42f73b8f3df76f96ac2371fe2fbd3da320a9bf4",
+      "record_bytes": 2201,
+      "record_sha256": "4473d5cd7aa6c1dd5f07a7abcddadc252ad4e20cb14126779678e65ba3f60e6e",
+      "input_sha256": "99809ec9e1e0abc6b50c69ef6ec3ad260c6b72a287116249a6c6cc90888c2fa4",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "ae983b03a4711b4fef3aa6c44d59e2b088d3d0d3d7704d181f8993c06f26fef7",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.034182711970061,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 4,
+      "video_id": "P02_13",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "7ee5d30423a7f831898fb02b3445e520de3bc771",
+      "record_bytes": 1848,
+      "record_sha256": "9a7e4ef35abaa937ca893c7255465f1c61587e239f61e57a2c9279aef46808f9",
+      "input_sha256": "2c856960afedd15d2f8520679c9c6b96a21b5819857f26a04717d5211554e9c4",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "1970423ee3e82b1b8fe46b76c7893f31cc3987308d0041448734736c9af053e8",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.701836789958179,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 4,
+      "video_id": "P02_13",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "d782b344175227223354f94b21de43ad5dd83edb",
+      "record_bytes": 4129,
+      "record_sha256": "730319c3f4917623742d6533696e61933e25fd60c0b22088517621b4eeebb620",
+      "input_sha256": "efc62fcf2e37fd89bf5dfe6910ecc3210942bcbf8f5bc5ce7feab96add72add2",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "672d9121ae065fbeb3f507a387ae3f3b188d0fb784a671668fcf280ebbd1b56f",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.555345617700368,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 5,
+      "video_id": "P11_21",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "87b6912cd27ec1ee368f19d767f28fb2582da01b",
+      "record_bytes": 1424,
+      "record_sha256": "f2d0b94821693331af79fadebd3d456b53501c75960282f801c8ea146e77eab0",
+      "input_sha256": "d352a4bf9f7c2f5ddc3e24bbba474c78c0d05a41182b8f0ad5c72cc7dce800e4",
+      "input_bytes": 12,
+      "sequence_length": 13,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "e643d128879129246c169d590108d33572d98df92b6746e6fdee2ee0feea19ea",
+          "shape": [
+            1,
+            13
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "a154e20149ba2fed6babd570327f6ec823b9297ae71d0e22202145e5e7614e3e",
+          "shape": [
+            1,
+            13
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.18155480781570077,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 5,
+      "video_id": "P11_21",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "56a141a16948b909d4b801298c5d06cd10f063ac",
+      "record_bytes": 2202,
+      "record_sha256": "c3a4844dac45b0b24f707fb09c4d11bb399e0eac12a588ad677c2977a2142029",
+      "input_sha256": "c9353bd238fa78eabdf5e69baee372effcb713996fe7559489195b6ae824e8d1",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "599e20c1493251dd278df054cce9c75f55310489b67a2d604ca2a2d9d9091be0",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.1166423237882555,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 5,
+      "video_id": "P11_21",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "93716a219ceda846f2523dbb3be6828262b73dd6",
+      "record_bytes": 1850,
+      "record_sha256": "593570970f46342ce28ff5856bbddb8b3024c811fd671909eef4fe4c98bbbb6a",
+      "input_sha256": "ee28394fab32f02520b10ae09d52b3fda0d8642e213481987f3913f3d1cf6a4c",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "853373f959a305f1f1d78a7dbe3431596cdcaab72cdb2370b63fee1f48c7ed5a",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7278269720263779,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 5,
+      "video_id": "P11_21",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "843f3fc20a0e5a62ccdf911b2af9c64f25806827",
+      "record_bytes": 4128,
+      "record_sha256": "b5436a441c116c6f65e3b9a2578f07af3eb8eb294b8605a5f1dfe2a8c05c3555",
+      "input_sha256": "1e69dd936661acdb22ccf00416783763fa63af31a35c78b28a26b14ca76f8982",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "a9f931fb1eacac616a1680a09001a804f2f8ba221abfab95c81bd2ffb17d2cfe",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.83994710119441,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 6,
+      "video_id": "P04_26",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "51425a819d9a93396745c3a92322807bb1f1a249",
+      "record_bytes": 1449,
+      "record_sha256": "bb6e320267e58c45128b9237cecea8c486b07a2e25659d06769b1f72ce39f63a",
+      "input_sha256": "dcf96c57a667a82fb2bd68fde282947c014fb6f2ddc3db9ca0de4f4e2823f2d6",
+      "input_bytes": 16,
+      "sequence_length": 16,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "cb9cb8229f3a322017b0d7644744ea14809f2f738decf88632f232fd5a12bb9c",
+          "shape": [
+            1,
+            16
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "96d82e99baa557e7575b122d019b1d3897bceb3586b97793771156e780b167e0",
+          "shape": [
+            1,
+            16
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.20335754891857505,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 6,
+      "video_id": "P04_26",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "4e423e0c9c59da0d5404eee4d7aec60adf267aa0",
+      "record_bytes": 2201,
+      "record_sha256": "b04c527e2fda32b13909bc620c93a3b7ebd78a7e30b735742489d098e141f275",
+      "input_sha256": "5126b0a0e81f6b0a6001476fc3232243f407b973b154bc0dda61a1e5343219be",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "1794162ea698bb454033eaeacf336da35cfcc181f70141483e2cab0c844e9951",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.081450216006488,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 6,
+      "video_id": "P04_26",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "279001d7a5f77b33af9bcf4dd6fec5b72b38fa33",
+      "record_bytes": 1849,
+      "record_sha256": "52e41ea28cffdd42df4a6e5afe5ec84365eeb7a5713bed2f4c52f64095e291c6",
+      "input_sha256": "4b612a50d66ec086c567cd1c27caec6b7d3cae6cec1e770b35306b1a9b4f2c48",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "ae95760d6c25c0da1a8377ac9a25199e6286b6577e9fe6f7994b7daa62371330",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7155843428336084,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 6,
+      "video_id": "P04_26",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "19d78348c79d66b64af189a2da88db350f244887",
+      "record_bytes": 4128,
+      "record_sha256": "3200363b66ece48000a380a34eb45e6d7f7f1f09313dc9f8ff4dfba8b00ed934",
+      "input_sha256": "3a4d3aaa70db0b012cac42ea3abacd5da3a29a69c0d28dbcaa36ef140b8f7997",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "6813db4f3eb4d0ef7c6392e09ee0b628e07ef96c73cfad433e7ab224a73dbc63",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.76993949431926,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 7,
+      "video_id": "P07_18",
+      "split": "eval",
+      "modality": "text",
+      "record_git_blob": "30cb2f827348381b3ee5e1f0084a4e7e604f9e4e",
+      "record_bytes": 1422,
+      "record_sha256": "e357f46eea54df45f05895b12a8d2394c453fcf1da7923c9ccb21af40d175061",
+      "input_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+      "input_bytes": 13,
+      "sequence_length": 13,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "e643d128879129246c169d590108d33572d98df92b6746e6fdee2ee0feea19ea",
+          "shape": [
+            1,
+            13
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "d8f333854064cab2b68026d5b2a05b30745e636d014d51947a8e2f1442f0cdf2",
+          "shape": [
+            1,
+            13
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.18621217692270875,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 7,
+      "video_id": "P07_18",
+      "split": "eval",
+      "modality": "image",
+      "record_git_blob": "e436b47cdaee3a017301fb6d700c5e3f9bc6d2dc",
+      "record_bytes": 2201,
+      "record_sha256": "d3eb4c9c21835946c8b82150075b9f3ca1382b782d313b40d6947d6a7039c1ae",
+      "input_sha256": "e041cf67b9ca6278a77b17acb486c09af8212273e61692b18a5256df383d48aa",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "f5ffe5b30dc40c5d3a6c127fb788fd45f984f86568b164dc84be01afd4d6e799",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.064475504215807,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 7,
+      "video_id": "P07_18",
+      "split": "eval",
+      "modality": "audio",
+      "record_git_blob": "edb4c0501438c083b0aabec7ab2745c53ed6b924",
+      "record_bytes": 1850,
+      "record_sha256": "d1b6dabd997acedadb1d53e7f8f2e784eb699a7bf7baad754f14bb8370263471",
+      "input_sha256": "611570043c480f6244bceea6ff2ab7f5f0e3292655eb0a31c260586224120065",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "22aaf8ce984cd6f4a0ae81c1941359deaa7ddfc90fa4a083d0c7eb74a1d49bd0",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7033273889683187,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 7,
+      "video_id": "P07_18",
+      "split": "eval",
+      "modality": "video",
+      "record_git_blob": "9a7c5e01be9b72ad7365353b7464d6c425b1396b",
+      "record_bytes": 4129,
+      "record_sha256": "540979be9ecbf38d4768703eb26ff4b48d57f56294aa6e26b7999f6712c03f0a",
+      "input_sha256": "4717e61b54f17d41df24a79eb16c269f241cf0e5e36d46e6d61a00dcfad40e8e",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "ce045ef1211fd6271335ab68901319aa3b88369163abbd8fcdece6f3a28f3344",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.769050017930567,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 8,
+      "video_id": "P06_02",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "18a503df47b6a3c4c692cece52797facb04f823a",
+      "record_bytes": 1405,
+      "record_sha256": "346d1786ac0dce56eed0538c5186ca2954a740b68f81c0c3fb57066bab585d84",
+      "input_sha256": "edb52498a23d5d44be57772a9e8d7285b08aae757e323915292d6cc48ca2ba20",
+      "input_bytes": 10,
+      "sequence_length": 11,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "70358c29a3bdcd7f2f99db37283e95413a6ef04096f6fedffb8d3afa0ffab4e3",
+          "shape": [
+            1,
+            11
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "8b557109630c143ce8c0433b9583542ada021f527a7468ccf343e6ca89945eb8",
+          "shape": [
+            1,
+            11
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.1773396311327815,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 8,
+      "video_id": "P06_02",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "e766e8d9b8ad4e8c388c4f89795e4b866b337b5c",
+      "record_bytes": 2200,
+      "record_sha256": "53c7d6bf21914672c7505bc78d2ceec690e7cd17b491ce462629375841ed6297",
+      "input_sha256": "37931052beb11299d7de4014f32627f223ff600225c9d691e0ecee68b1f400bd",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "76e8ba2a50eb65fcb1d54bff6932022b3f68c4bb1c7819ea132a639381b2be5e",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.133599935565144,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 8,
+      "video_id": "P06_02",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "ec0a96194ec3de66c5b083560dacb5e6485ab690",
+      "record_bytes": 1849,
+      "record_sha256": "9de9441e3cf1bd1be92361db8b64627130b36935849f31a1b0a11fd4147296fb",
+      "input_sha256": "7197a7817d9746ed1e20dba739299086562343eaea1e61018e4bd2552dbfe849",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "7cf354e4644851b8032c5197e6ea801be0c7daeabb6988fa307f0676a445ca0d",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.741243785712868,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 8,
+      "video_id": "P06_02",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "c7727435ff62480d89649c303958b687954fac94",
+      "record_bytes": 4128,
+      "record_sha256": "675d2010bbf791384e51b111d70deec79687ac8d2a661272de6b6fd20f893980",
+      "input_sha256": "13f8e5b9e18c0823b137f52e925005d2858f01f8271fc200e373627f8dbd06d3",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "8fb11793d4fc188e019ec231d04c2eb078a6825d42d67872380f04520347cbec",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.93260509800166,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 9,
+      "video_id": "P09_01",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "e973a839209ed4c62d340f0f924eac40fa8c589d",
+      "record_bytes": 1431,
+      "record_sha256": "3a186f66c41440cfea035d1f5ba29a564ceff77a9dd2ecba21b63585e20fddeb",
+      "input_sha256": "363bdb31c4cfb21a03baa6c518a27e557a14b1e7996a1303490a0fdbe2b861d1",
+      "input_bytes": 14,
+      "sequence_length": 14,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "f53447c40b0e5a50d8f3ffeae755f8f455b0eb8b734530fa5102152ce347bf9f",
+          "shape": [
+            1,
+            14
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "525cf7e403aebcb2c58e63d8f2afd13afa295d19e81e6df7cacc257c0ae56a7a",
+          "shape": [
+            1,
+            14
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.19484468922019005,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 9,
+      "video_id": "P09_01",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "4f502472f2843aad9541524e5d347d816ea9cc74",
+      "record_bytes": 2201,
+      "record_sha256": "08dfd9ee62c29d2050c9f16940d17b0156925d2226595da400c3f9f21c9d1fb9",
+      "input_sha256": "b163ff0a8ba328229337bc2f8b180e676eb2c16027168dda03937a3658a8471f",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "4b46bcd4c1a41a9bd707f8448600fcd97044c38c33df08a6c2d0346f1e1ec385",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.055244353134185,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 9,
+      "video_id": "P09_01",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "338f52e47a570ae83c342efcc182d2b8c5ec0925",
+      "record_bytes": 1850,
+      "record_sha256": "8f0ad4138fc8482dc7fe973a505f75cc762e8d1d8b105bdfb18f62b4f363fd8a",
+      "input_sha256": "737d2121f306459cb25f4209f0246d5ff21923b4c334a8768e172afb4d02ff79",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "75d6a6b89f03581635da0a4fe7e5ffcd1f8b569781cde5eab362efa5d7870144",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7322804448194802,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 9,
+      "video_id": "P09_01",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "0f8fffb7a0c83dbd757109b0c8e4eba7f0dd5076",
+      "record_bytes": 4128,
+      "record_sha256": "7f202865812e33bf796db6e99b65ab88071cdd1bf9e51241afe24cdbff140292",
+      "input_sha256": "071c53e61f11fd346b67f62b0672e4b4321bf48f80a50e4f5bc1a82c8b749d14",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "d9e44b5c485d245967bb33a58bfbad2a2dd2050eeaec90f6e33fb4dcef291182",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.90266870474443,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 10,
+      "video_id": "P14_03",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "e92aa39045d6e1d00fea95b8ce197abb2ca74cfa",
+      "record_bytes": 1423,
+      "record_sha256": "4dddcd37398797d97f7f96d3333c929f7c45439c0c2786c868d43fcce7c9ac87",
+      "input_sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+      "input_bytes": 13,
+      "sequence_length": 13,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "e643d128879129246c169d590108d33572d98df92b6746e6fdee2ee0feea19ea",
+          "shape": [
+            1,
+            13
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "d8f333854064cab2b68026d5b2a05b30745e636d014d51947a8e2f1442f0cdf2",
+          "shape": [
+            1,
+            13
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.18964416813105345,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 10,
+      "video_id": "P14_03",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "3b572adc71f2a814f14d88b518435ca98830fdf7",
+      "record_bytes": 2202,
+      "record_sha256": "400231b5eca89c8962439fb8764f91169c4f31b937c144da0ebcc18cb16caa80",
+      "input_sha256": "0e779bef88ea3a5d21e371e56ad3a06c90a5157d20b6ab772200bbe3d7f85a85",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "ba4df1fd86a2d6e292b6fe0838ebe49d0fd496d64cf682084b581595a6eedd11",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.086122076958418,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 10,
+      "video_id": "P14_03",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "081bfa1dc57d065acc340a4847ed9d0cb7f6fc09",
+      "record_bytes": 1851,
+      "record_sha256": "e463e5e42f3a7fff2f5e8fba1c5bd4868da6557802db5599c913686b3da9bc1a",
+      "input_sha256": "b014988c1c852fc96cae126871c798f883df66af0527936074886905617a65c1",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "8829ecbea935a888dca014b7c507f5ac232bb544f2c3b45eb3b18890b258b85b",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7112482013180852,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 10,
+      "video_id": "P14_03",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "330e2a58d5119a3a447a7ff443f114a5801f1414",
+      "record_bytes": 4129,
+      "record_sha256": "4c3a27390c3da6916ace8e229e23696efd6a78c07d9f5e13ed7d021af0f974f1",
+      "input_sha256": "ac029e50c2a61237c68c97bfe516543971447eba1999793355b1bbe77bf8cac2",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "036d4ee007fbfe23e29a3327a8ba087a653b606d516cce81ea267c44ed214cd1",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 19.96805180143565,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 11,
+      "video_id": "P08_25",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "bc7d9bca6c511f28c3a4c64efc0dcba742a09b54",
+      "record_bytes": 1397,
+      "record_sha256": "0002f189555d8ea33c3bec7b1d4977fbd7adc853be3e47f51bbba9402ba2b936",
+      "input_sha256": "97dcd479ff540ecdc9b2ce19cc6df622307bbe5a9745a84501c3e061f132a77b",
+      "input_bytes": 9,
+      "sequence_length": 10,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "2a852b73e5f58e0a800b0beba12978687e46397cfa4f71e3d90a6f8cb13d99a0",
+          "shape": [
+            1,
+            10
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "85e702831d02b7811fc6fbd12744f20d4f73cfe7600c27c625df09f0dc3a3c0a",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.16589247761294246,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 11,
+      "video_id": "P08_25",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "990d1e644f5f4010de86527faf09d2b830ada50f",
+      "record_bytes": 2202,
+      "record_sha256": "14ae1b6d7d2011f9732bcd765e7e71cb92b8b75416bd15cafa8756c5e96851f7",
+      "input_sha256": "09766123b2c31157093b2c752e5dd272e57fc1ef419007d5885e602aeaff0518",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "0210a9b3cf0b8b99e0185bc10f9d4fa99d203f29df499054bfbfe31bd1bedbbe",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.135631917975843,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 11,
+      "video_id": "P08_25",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "805944d594519a877e07d68044f169601ce22c83",
+      "record_bytes": 1851,
+      "record_sha256": "a5db78cd56131d9514956a7fa445178ca5cec30bfa06987971dbe801459facfc",
+      "input_sha256": "bb25826fd9cd590158273699ccbdeeabd0468ccd0a1bdd81b1f4e0c2f5cdc76b",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "b96da1712f770467c47e4d2fc3441204599ef12638eb778f77c4d409f9be292e",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7270913883112371,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 11,
+      "video_id": "P08_25",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "fd67261a13e6a3648c281e6c0f8d950638500b01",
+      "record_bytes": 4128,
+      "record_sha256": "580ceb27c393f667a91905dacd90190dccf1a25a6069085e4137a91a25f6c8cf",
+      "input_sha256": "b1c0b5796d41088ac37111002051d43eeee6300c1713e1ea3ccbfa31616c328f",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "4e14a91d4cd7d7af24ce2dfbcf61a169aae17171728bba78fc0947ba628536ea",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 20.37741786800325,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 12,
+      "video_id": "P15_11",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "fcb47b92202cfbf352c3bacb4dc46edf3f68031c",
+      "record_bytes": 1509,
+      "record_sha256": "5dda17e66139544f2c0684c2f175642e7a010bb96df7b1966ef4b8680ed6c690",
+      "input_sha256": "4c2156a3fc79d9d541f2b231477e245d2a918dce336c249c5164a47fc9c6d023",
+      "input_bytes": 24,
+      "sequence_length": 23,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "23167a3479d57167d90baa090e22256eacb0be4c607df2d4ce0a7234a80aa4cc",
+          "shape": [
+            1,
+            23
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "04331e792f8b2449700d83a46eb5086e93b6b621ec359fa87251fbee91f18c75",
+          "shape": [
+            1,
+            23
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.2236923179589212,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 12,
+      "video_id": "P15_11",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "5d331c45489a3b3e157a3a089a544c60c18d9139",
+      "record_bytes": 2202,
+      "record_sha256": "ca959fdd7f27c6e1bbfbbf3a9eaa18a5ad741a7558cf3100f30e05cab60a205e",
+      "input_sha256": "94d8499bdb154009be20a7184c6e69b13e74395806921b90cdc079b8009d757e",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "d9a44f6d708dc48aff19b3b746a6229c4aad075991decd9734504e53c653ec20",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.206519458908588,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 12,
+      "video_id": "P15_11",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "263781ae55d1c41076246bc08e5f6ccc71354c85",
+      "record_bytes": 1851,
+      "record_sha256": "151a27d1713976125231ddb6b16a80e37ecd4083294a462f9b2eef1082a5e2df",
+      "input_sha256": "e56c154b8a5f26100aa7ee429d318ac8c66533af99e84e64d8424b64af8e0c5c",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "0f12bfe8339260c30af016959c1f6fab9abcaad9357da8c864eaaf34a409c112",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7415325380861759,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 12,
+      "video_id": "P15_11",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "9502850da73c32654bced87fb48ed2a4e1250b43",
+      "record_bytes": 4127,
+      "record_sha256": "9733cb9bbe77dc6b406ba50742a693514f0d0dc601f718baa9f9758eeb4e3ca6",
+      "input_sha256": "84032b70277471bba3528149e4b8358c12bed4a3b2fbae46ecaa6f27f5218eea",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "3fd7dc6b84a406fee3c0a22907b0b51fe5d037f470a515357b56b139630afbd7",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 20.4712981171906,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 13,
+      "video_id": "P16_02",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "408f8c7e6e7059b930a17899fc5beaedf1c93fae",
+      "record_bytes": 1483,
+      "record_sha256": "1d7269377b0bca749f1c5759b92dbf58d8bf5324f509e418d45e78ee4f30a688",
+      "input_sha256": "323f83365afa8536319b633c43eab6fb7292441642d1c1d9f1d81136fd4a073b",
+      "input_bytes": 21,
+      "sequence_length": 20,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "9edc6c2722e35d348c7966e1b56fd87be5db35a2176efcacf1ea0f6e50a2f775",
+          "shape": [
+            1,
+            20
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "97ff6712283a8dc58a2c59dc10eaae217f5e10ab1cbc2d6ac02325be489aa435",
+          "shape": [
+            1,
+            20
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.22015229612588882,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 13,
+      "video_id": "P16_02",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "c72dfc06384b0f74382d6536b4bdf4b2fbbcc290",
+      "record_bytes": 2203,
+      "record_sha256": "6b65fbde133de22e27cbe25d45815371a9f27f76f555644a65dd64f2fa5c56ff",
+      "input_sha256": "b63e4f7d7ba3923693d04eb94e56f5522ba1098d5d6a48e07a19ebfe76024474",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "35c7bf91e459ed1e88ca7030ef6cb099d3bc59d733e2e367099cc06e0993a1d2",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.2263745022937655,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 13,
+      "video_id": "P16_02",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "7e8693259002833f77420dcd33c4cbfadf96e17a",
+      "record_bytes": 1851,
+      "record_sha256": "2a92cbaf63cc14364e39976949f6a37adb4a653985c253da83b74b185c06b2d7",
+      "input_sha256": "7cc4e96103007d18f33f4a5d8758979d6d5a41610f8957d42962e39536ac7263",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "f7b8426e30e9a2f8a69078bcccca0464669376ec109b626088fea5f530da5cad",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7168893818743527,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 13,
+      "video_id": "P16_02",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "8e3e4b202465a1c27bde1eb71d370923248d1f41",
+      "record_bytes": 4130,
+      "record_sha256": "5eb6144886b5102a9ebe80301a86eb1a9a933e5d1612d8697981418c7c323bc6",
+      "input_sha256": "9904941f36d36fb00e61cfdbc61ab082c5101c17b375a41641ed51cf455c8be4",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "46345582f158f25d452c3b94f98c1c8688f2cec71af329e08aab92769ff36e83",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 20.533930995035917,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 14,
+      "video_id": "P12_05",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "225146e95466b45ef9a6dab067edb2494de3a97c",
+      "record_bytes": 1433,
+      "record_sha256": "9a3f7b178eea48ab45a4c6af57f378e184c9e7dc8407979309b96d1299a37761",
+      "input_sha256": "c26395d1fe263e06d7e64f19b18da0c4a1b96eb4aa0a4a75e650e4ddeab818dc",
+      "input_bytes": 13,
+      "sequence_length": 14,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "f53447c40b0e5a50d8f3ffeae755f8f455b0eb8b734530fa5102152ce347bf9f",
+          "shape": [
+            1,
+            14
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "48b51b46580272bf0c1a72aa529dc6d5499b33c0c7268a72b361c2c795acd800",
+          "shape": [
+            1,
+            14
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.18860863707959652,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 14,
+      "video_id": "P12_05",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "5c93387fb165b6a4354a81933b1f71320be39e72",
+      "record_bytes": 2202,
+      "record_sha256": "ca32cd99dcb2bcc65ae905f901edd581e7ed7a6709d7ad5c8b8ab70c8b09cbe6",
+      "input_sha256": "23dd87eb6a8b620c5f92c300d149533a2930eef1e8d569298bd56c5610c590e5",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "7a75a16a89c427425319bc14ac0b45a6e0f0591950919b252e0a99a960d359af",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.200084856245667,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 14,
+      "video_id": "P12_05",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "d70a2a93a5509274a0cceadf1c3ea044fbf70dd1",
+      "record_bytes": 1851,
+      "record_sha256": "b5d1b128688214ae530111f0e6600ec90df389a4c420dd5788460a40c321dcd5",
+      "input_sha256": "081d731b6da17f8e9dd30bc8214b531ca30810d91ba291a2d7f70a9eda5003d0",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "eb8d3d4648a8da41e1da01a47b7479b78f1465e1620563a53f45d25aa22e52ba",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7276232750155032,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 14,
+      "video_id": "P12_05",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "3fee8bd580c0bd630493ec9c4b64d684efa2f02b",
+      "record_bytes": 4130,
+      "record_sha256": "0765d3736da4a2d8658b7fd8b44084e7a4e176f88060b29998df06b0e9b02146",
+      "input_sha256": "58fba01b64a2903fd239b5d5fbe5f01209e9209d5689869428e37c38191eed93",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "06c81f9dca62e86c5e1cb9291f3531d47d43024a862dfd33565fea680901d082",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 20.377081173937768,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 15,
+      "video_id": "P22_105",
+      "split": "train",
+      "modality": "text",
+      "record_git_blob": "2c832b842d03b91b0e89695ca92e66ad8899e76d",
+      "record_bytes": 1416,
+      "record_sha256": "345c8b180a58b0ec382cb4581e1cac78dc2229f7236d4db964241b3875fc610e",
+      "input_sha256": "6797ed3142b850c1f35dfc6914403e2c1d13b3c6418da46e1420c9fd0da20306",
+      "input_bytes": 11,
+      "sequence_length": 12,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "99bb8dface617aff037e050e6c51d0f8c4adb7bad06498d69e24f9d58c2adfc5",
+          "shape": [
+            1,
+            12
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "18383e729d6859287e6ec578328a3928770908c41e1c56422f6589c26f3483d9",
+          "shape": [
+            1,
+            12
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 0.1765489811077714,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 15,
+      "video_id": "P22_105",
+      "split": "train",
+      "modality": "image",
+      "record_git_blob": "cefda230fbce3cf99130b93fc8b9e144d149810e",
+      "record_bytes": 2202,
+      "record_sha256": "8389dff1f1e2f8ebfa9518102c0a87b405a5b2993a01170f91be50a8452207c4",
+      "input_sha256": "dfdf969308de6aca53da32e13e630be906c88ba70159798004db2f00c727839f",
+      "input_bytes": 3172,
+      "sequence_length": 68,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "6b1c01b016ed6bf07e954f235be9bbbe3baca538b9d60562ded6df5cf4277648",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "image_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "6303c3dc1a66ebb413637029c053a7f0f2a86c9d41f10d5dd319d96e652ece3c",
+          "shape": [
+            1,
+            630,
+            2
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "e8e4e730116e06efb06e949c4ff82c56b637cede0af949958b0d74af6ed6c812",
+          "shape": [
+            1,
+            68
+          ]
+        },
+        "pixel_values": {
+          "dtype": "torch.float32",
+          "sha256": "c7bb75d66d7511aeb1b3bda963b5bded9a7d21566f139d20d644ce609ea44c67",
+          "shape": [
+            1,
+            630,
+            768
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 64,
+        "audio": 0,
+        "video": 0
+      },
+      "elapsed_seconds": 4.123846537899226,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 15,
+      "video_id": "P22_105",
+      "split": "train",
+      "modality": "audio",
+      "record_git_blob": "26d19077b2dfd71cff775478f5a606e1aabdad3f",
+      "record_bytes": 1851,
+      "record_sha256": "1fddf52a021a1d8e1f228e9d04737915eee3a97484bfe09d053cdc4c84f39f23",
+      "input_sha256": "920203cb8d50d809658725046ac74698bbb3cbadcd22591993d45c8df57bac3e",
+      "input_bytes": 32044,
+      "sequence_length": 29,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "dbc98745bb89574fe808968d7aafdc064cc3716ca2659f29141f428aa5be64c5",
+          "shape": [
+            1,
+            29
+          ]
+        },
+        "input_features": {
+          "dtype": "torch.float32",
+          "sha256": "f6f99772c7d6e6ec8907874597b65e32dcf0c971d8a6fc0bf86cbaca79469675",
+          "shape": [
+            1,
+            99,
+            128
+          ]
+        },
+        "input_features_mask": {
+          "dtype": "torch.bool",
+          "sha256": "754b58164ca4660ee2d2ad3b87d97a9f086b1f6dca6621808cdcc8db87741de0",
+          "shape": [
+            1,
+            99
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "521c7f6832c842dffda402964dc69e93f9a7a97423f9faab1fe8536c960dc654",
+          "shape": [
+            1,
+            29
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 1,
+        "language": 1,
+        "vision": 0
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 25,
+        "video": 0
+      },
+      "elapsed_seconds": 0.7139816302806139,
+      "hidden_tensor_words_available": false
+    },
+    {
+      "packet_index": 15,
+      "video_id": "P22_105",
+      "split": "train",
+      "modality": "video",
+      "record_git_blob": "14e6fa5dbde50cd42606c8156307f4b53620e81d",
+      "record_bytes": 4129,
+      "record_sha256": "0d5630ebe3c5548f4a2d2c9a048561164190f1c626c5a46e7251d38e9f6779c8",
+      "input_sha256": "bb4b10782f4948f27149af94ca559af884f3a3396f8319890a2aa2bc57ea2432",
+      "input_bytes": 12616,
+      "sequence_length": 266,
+      "processor_tensors": {
+        "attention_mask": {
+          "dtype": "torch.int64",
+          "sha256": "eead9fd20f89a0b0922cc9251d685800995bdb6f001d93baeb0fe1d3301584f3",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "input_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c8155654619058990117d1f2618670fc0864f2b3d726d36b273352ffa6efe677",
+          "shape": [
+            1,
+            266
+          ]
+        },
+        "num_frames_per_video": {
+          "dtype": "torch.int64",
+          "sha256": "f0a0278e4372459cca6159cd5e71cfee638302a7b9ca9b05c34181ac0a65ac5d",
+          "shape": [
+            1
+          ]
+        },
+        "pixel_values_videos": {
+          "dtype": "torch.float32",
+          "sha256": "a3ecface704637cbe77a8de93eb32009ce1308e6ba8351fb58c0777ca431d10b",
+          "shape": [
+            4,
+            630,
+            768
+          ]
+        },
+        "video_position_ids": {
+          "dtype": "torch.int64",
+          "sha256": "c74fe96abb98d6b26b8546966e4df311fc9db484c896abd796414919615e42db",
+          "shape": [
+            4,
+            630,
+            2
+          ]
+        }
+      },
+      "tower_calls": {
+        "audio": 0,
+        "language": 1,
+        "vision": 1
+      },
+      "placeholder_counts": {
+        "image": 0,
+        "audio": 0,
+        "video": 256
+      },
+      "elapsed_seconds": 20.009723528288305,
+      "hidden_tensor_words_available": false
+    }
+  ],
+  "cross_split_exact_hash_overlap": [
+    {
+      "eval": "P07_18",
+      "train": "P14_03",
+      "field": "inputs_sha256",
+      "modality": "text",
+      "sha256": "06f039516b81290a8600ad81e5db08e757f1c49991ff579619c4ea03d53f261b",
+      "text_if_applicable": "pick up plate"
+    },
+    {
+      "eval": "P07_18",
+      "train": "P14_03",
+      "field": "targets_sha256",
+      "modality": "text",
+      "sha256": "14da9470aa742d143a5a99b68a8e6b63b7d81189028cc4332d2a939bf2a1cc2b",
+      "text_if_applicable": "pick up plate"
+    },
+    {
+      "eval": "P07_18",
+      "train": "P14_03",
+      "field": "unit_half_sha256",
+      "modality": "text",
+      "sha256": "d910b844c35029e93f09e2b45cd9075f60cd50064890dd325f915a25b056a357",
+      "text_if_applicable": "pick up plate"
+    }
+  ],
+  "api_vs_runtime_parameter_counts": {
+    "api_safetensors_total": 744371512,
+    "runtime_parameters": 744371488,
+    "difference": 24,
+    "cause_independently_determined": false
+  },
+  "scope": {
+    "payload_vectors_rehashed_here": false,
+    "hidden_or_processor_float_words_available": false,
+    "new_encoder_forward": false,
+    "new_scientific_result": false,
+    "margin_result_received": false,
+    "upstream_model_pretraining_overlap_known": false
+  },
+  "input_sha256": "01074e1714002bdb6e2b730a20bb0bbd16cec29288362faec401fbb5d6ab8668"
+}
