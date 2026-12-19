@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.ndu-portfolio-architecture.math-clarifications.v1",
+  "before": "ee1c4f2314dcc174a725d8003579abd568792fe3",
+  "after": "d1184d29dbb362f9a0948af775308edf4eecedc3",
+  "changes": [
+    {
+      "before": "在适当的可测性、可解性、比较条件下，且策略允许按状态拼接，光滑 Markov 值函数满足",
+      "after": "在适当的可测性、可解性、比较条件下，且策略允许按状态拼接，光滑 Markov 值函数满足（此处把共同时间 t 作为外部变量，生成元只作用于其余状态坐标，不再次微分时钟；自主增广写法则将时钟导数收入生成元并删除外部时间导数）",
+      "count": 1
+    },
+    {
+      "before": "对已有 affine 离散 profile，设 \\(p_i\\ge0,\\sum p_i=1\\)",
+      "after": "对已有 affine 离散 profile，设已知步长 \\(\\Delta>0\\)，\\(p_i\\ge0,\\sum p_i=1\\)",
+      "count": 1
+    }
+  ],
+  "candidate_executed": false
+}

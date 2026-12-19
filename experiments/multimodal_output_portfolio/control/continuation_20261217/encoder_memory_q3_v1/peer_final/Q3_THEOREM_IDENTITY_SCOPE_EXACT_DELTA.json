@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.q3.identity-scope.exact-delta.v1",
+  "before": {
+    "git_blob": "5e4734af4b192acbf52673cb88a08b5e5ae7a2dd",
+    "bytes": 7850,
+    "lines": 103,
+    "sha256": "3fb6aa9ec0154fb72c251e8ffef3cb8d2af80dcde859d246cee622dbaee05d66"
+  },
+  "after": {
+    "git_blob": "628c38c234ebb190e6b80d0302ef90719da0c52c",
+    "bytes": 8203,
+    "lines": 105,
+    "sha256": "3575502b51e069c700259e047e9750606eb658d5cc564c2fb32ee82f1e184cce"
+  },
+  "old": "相同checkpoint字节不代表同一功能模型。须共同绑定完整weights SHA、M/T/codec/scorer源码SHA、\ntext路由profile、c来源/状态语义、输入布局与数值环境，形成版本化functional_model_id。\n",
+  "new": "相同checkpoint字节不代表同一功能模型。本轮functional_model_id是在固定外围契约下的路由模型标识：\n它直接哈希checkpoint SHA、M/codec/T路由源码SHA、entrypoint与route，并不直接哈希全部环境字段。\n完整可复查身份须结合此id与source manifest、RUN、runtime及实际layout记录；T/codec固定scorer，M固定布局定义，外层核真实布局与数值运行域。\nc来源/状态语义由被绑定的T与实际c记录确定。该组合也不证明跨环境F32逐字等价，实际原字不变性仍要fresh核对。\n",
+  "count": 1,
+  "reason": "ROOT identified distinction between route-model identity hash and its fixed surrounding source/RUN/runtime/layout contract; no theorem hypothesis or formula changed.",
+  "candidate_source_changed": false
+}
