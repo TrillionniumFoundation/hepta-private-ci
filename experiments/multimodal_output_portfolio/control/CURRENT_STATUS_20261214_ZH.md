@@ -1,10 +1,12 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [d87d6e0a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d87d6e0a916d378605d8e0346dd3524107fb02ad)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [529bface](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/529bfacebcf1f6e5f4027675cf5a700294184c20)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 最新实际更新
 
-[持久初态训练单步](continuation_20261217/memory_generator_law_floor_v1/actual/REPORT_ZH.md)完整101原件已收齐并通过独立保存数据核验：CE严格改善但8项条件质量下降，候选HOLD。后继[音频反馈保持选择器](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)已实际找到64对共享PCM改变量，全部152训练音频SSE严格下降，最小573888，反馈字保持。当前推进原head2_b的实际权重实现与24棵完整生成树验收；accepted仍为95899/6d982。
+[持久初态训练单步](continuation_20261217/memory_generator_law_floor_v1/actual/REPORT_ZH.md)完整101原件已收齐并通过独立保存数据核验：CE严格改善但8项条件质量下降，候选HOLD。后继[音频反馈保持选择器](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)已实际找到64对共享PCM改变量，全部152训练音频SSE严格下降，最小573888，反馈字保持。后继[原head2_b逆求解](continuation_20261217/audio_bias_inverse_v1/failed_actual/REPORT_ZH.md)已实现全部64对原幅度修正、128个F32偏置词改变并生成16棵完整训练树；保存CE严格增益下界4.856471382270302e−9。原作业随后因CE端点格式转换以exit1终止，32floor/完整方法验收和判后8dev正在独立恢复。完整59件失败前缀已打包保全，最近accepted仍为95899/6d982。
+
+主调用链审计同时推进[Agentd返回时原租约复核修复](continuation_20261217/agentd_context_lease_return_v1/CONTRACT_ZH.md)：在awaited core读取完成后再次验证原租约，并在registry锁内采样时间。已审两处生产修改和两项隔离回归，正常whole-crate测试待新源提交后执行；旧CI不覆盖本次字节。数学上新增[共享参数可行步及反馈零空间](continuation_20261217/feedback_parameter_feasible_step_v1/FEEDBACK_PARAMETER_FEASIBLE_STEP.md)，明确输出可行方向还须属于原参数Jacobian的像，并给二阶底线/目标误差条件及正核非负传播条件。
 
 ## 研究结论与可实现模型
 

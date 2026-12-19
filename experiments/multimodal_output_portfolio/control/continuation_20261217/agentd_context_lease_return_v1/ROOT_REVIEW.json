@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.agentd-return-lease.root-review.v1",
+  "source_head": "529bfacebcf1f6e5f4027675cf5a700294184c20",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "before": "3fc00b99c1f4a63e35712b4307f782179c815471",
+      "after": "1b5ca292b7725d4f08edda8ac59fdd3f3ac078ed"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "before": "2aa44bc51ffe0c9a36b727bc71123aa99463d3a4",
+      "after": "a4be9ba63351396590a31532ad67edad029da762"
+    }
+  ],
+  "checks": [
+    {
+      "name": "codex-rs/hepta-agentd/src/cognitive_context.rs exact preimage",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/cognitive_context.rs whole changed source",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs exact preimage",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs whole changed source",
+      "pass": true
+    }
+  ],
+  "review": "Changed implementation, all appended tests, original caller/core boundary and AGENTS reviewed. Original lease is checked after final await and Instant sampled under registry lock. Only private patched regression fixtures; no old-version reproduction or external target.",
+  "tests_executed": false,
+  "postpatch_ci_pending": true
+}

@@ -285,7 +285,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
-    core::revalidate_with_retrieval_context(
+    let revalidation = core::revalidate_with_retrieval_context(
         store,
         owner,
         snapshot_digest,
@@ -297,7 +297,22 @@ pub(crate) async fn revalidate_with_retrieval_context(
         body_generation,
         current_retrieval,
     )
-    .await
+    .await?;
+    // Owner and provider reads may have outlasted the original publication lease.
+    // Recheck at this return boundary, after the last await, without renewing it.
+    validate_plan_lease(
+        context_plans,
+        owner,
+        body_generation,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        retrieval_context_digest,
+        ranker_policy_digest,
+    )?;
+    Ok(revalidation)
 }
 
 fn authenticated_records(
@@ -441,11 +456,11 @@ fn validate_plan_lease(
         items,
         plan,
     );
-    let now = Instant::now();
     let leases = context_plans
         .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+    let now = Instant::now();
     let lease = leases
         .get(&key)
         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;

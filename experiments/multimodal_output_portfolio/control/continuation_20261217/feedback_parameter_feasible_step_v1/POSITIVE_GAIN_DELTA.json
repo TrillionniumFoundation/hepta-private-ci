@@ -1,0 +1,12 @@
+{
+  "schema": "hepta.single-literal-mathematical-condition-correction.v1",
+  "before": "c624bdc15ba176043daa9903a9dcce1429812582",
+  "before_text": "若每叶增益≥δ、各层正核质量下界为d_k，则",
+  "after_text": "若每叶增益≥δ≥0、各层核质量下界为d_k≥0，则",
+  "occurrences": 1,
+  "reason": "For negative terminal lower gain, multiplying only a lower kernel-mass bound reverses the useful comparison; delta>=0 and d_k>=0 are explicit sufficient conditions. No source/model/experiment changes.",
+  "forward_reverse_equal": true,
+  "after": "989e4e606ab911b82bb437daacbe95710465aa78",
+  "after_bytes": 12229,
+  "after_sha256": "b96f9d8314412bb0b3e54fbefba66653505d70e008fb6d9a96cc5eb7ed782191"
+}

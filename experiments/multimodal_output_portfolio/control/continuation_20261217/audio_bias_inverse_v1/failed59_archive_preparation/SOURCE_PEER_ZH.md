@@ -1,0 +1,13 @@
+# failed59 STORED 保全独立窄审
+
+结论：在此固定失败前缀/请求范围内未发现静态阻断。完整读 source05b8ac1d4bf7b2bfe481e9fc8cd3400770f24f03（188行/9983B）、13行合同cb91f5cb0f7d63caa81c1d365d201222b849bd08、PROCESS136a8d9bfc2f52dd4c4f9fd76b3e26654f6d77c3、当前CREATE与实际metadata。未执行候选、压缩、模型、AST、H或ref，也未接收全部59大原件。
+
+独立按delta37ae2d630f2340185279f4e49f7fbf5d1c02d130逐项核11唯一替换，前向重建全文、反向恢复d13b3a9a3681bf8bb4c0d2fd2f29369a5a56a75c原字；10通用helper相同。names只收紧101→59，主变化为真实list manifest与失败receipt/verification的负状态，而非伪造正常85文件清单。
+
+实际manifest517e156…的58条、自身7950B、receipt a086328…已完整正常Git取回。59名称/23,352,245B及receipt原顺序前缀一致；normal terminal81e885…确认原作业failed/exit1且日志完整。打包receipt.complete只能表示数据保全完成；source显式保留scientific_complete=false、exit1、committed=false、deployment=false。终态/日志单列，不混入59。
+
+逐目录NOFOLLOW、regular/nlink1、七项stat/完整SHA、开始结束精确namespace、所有原件末读均保留；不存在执行归档Python的路径。它们是逐文件稳定检查，不是原子快照。写入独立create-only目录/ZIP，成员原名字节，STORED/1980/0600，末尾59名/CRC与全ZIP SHA/Git。ASCII名称独算ZIP头7930B，投影23,360,175B，仍需实际运行后核，不预填ZIP/XZ身份。
+
+正常120s/256MiB/CPU100/nice15；内110alarm、CPU60/61、FSIZE96MiB、原件单4MiB均不增加。CREATE原字base64解出完整source，当前工具metadata字段data_base64与absent已核。Receipt没有另设小硬cap，不能称目录总配额；异常可能只留下partial，不能重试或把保全成功变成科学成功。没有部署、更改旧科学、补decision或dev输出。
+
+51项独立纯文字/身份/JSON/整数检查 c520670f8985ee3f5ef56eb7683dd8c7409664a0 均通过；不继承作者89核计数，不把manifest身份核称所有媒体/模型重算。后继XZ必须等真实STORED ZIP size/SHA再冻结正常请求。

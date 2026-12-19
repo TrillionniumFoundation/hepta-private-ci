@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.literal-source-delta.v1",
+  "baseline": {
+    "bytes": 8205,
+    "sha256": "7d1f34c7b82bb62e55f19fb0f117e1a7944f2b52ffc909ba420a7dabcfda2c92",
+    "git_blob": "d13b3a9a3681bf8bb4c0d2fd2f29369a5a56a75c"
+  },
+  "after": {
+    "bytes": 9983,
+    "sha256": "45b500ec59d502f229c3350efef9ffb6c62fde5c34e17897299bf53dc9658773",
+    "git_blob": "05b8ac1d4bf7b2bfe481e9fc8cd3400770f24f03"
+  },
+  "groups": 11,
+  "replacements": [
+    {
+      "label": "docscope",
+      "before": "\"\"\"Preserve 101 completed memory-generator originals as ZIP_STORED; no archived code runs.\"\"\"",
+      "after": "\"\"\"Preserve 59 saved originals of a failed audio-bias run; no archived code runs.\"\"\"",
+      "occurrences": 1
+    },
+    {
+      "label": "sourcePath",
+      "before": "SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-memory-generator-law-floor-preserve-20261218-v1.py')",
+      "after": "SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-preserve-20261218-v1.py')",
+      "occurrences": 1
+    },
+    {
+      "label": "rootPath",
+      "before": "ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-memory-generator-law-floor-20261218-v1/run_01')",
+      "after": "ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-audio-bias-inverse-20261218-v1/run_01')",
+      "occurrences": 1
+    },
+    {
+      "label": "outputPath",
+      "before": "OUT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-memory-generator-law-floor-preservation-20261218-v1')",
+      "after": "OUT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-preservation-20261218-v1')",
+      "occurrences": 1
+    },
+    {
+      "label": "namespaceBound",
+      "before": "need(len(result) <= 101, 'bounded namespace')",
+      "after": "need(len(result) <= 59, 'bounded namespace')",
+      "occurrences": 1
+    },
+    {
+      "label": "fixedManifest",
+      "before": "    need(0 < mp['bytes'] <= 131072, 'parent manifest cap')",
+      "after": "    need(mp == {'bytes': 7950, 'sha256': '0bb08a33046c930f7ef71852085eba1eb05a2f15e6c1477806636dbabcb29037'}, 'actual failed-prefix manifest pin')",
+      "occurrences": 1
+    },
+    {
+      "label": "actualFailedManifestAndReceipt",
+      "before": "        need(manifest['schema'] == 'hepta.neural-media.memory-generator-law-floor.parent-artifacts.v1' and manifest['manifest_excludes_itself'] is True, 'original parent manifest')\n        pins = manifest['files']\n        need(type(pins) is dict and len(pins) == 100 and 'ARTIFACT_MANIFEST.json' not in pins, '100 plus manifest')\n        pins = {**pins, 'ARTIFACT_MANIFEST.json': mp}\n        expected = set(pins)\n        need(names(fd) == expected, 'complete exact 101-file namespace')\n        total = sum(p['bytes'] for p in pins.values())\n        need(0 < total <= RAW_CAP, 'original total cap')\n        parent = parse(read(fd, 'parent_receipt.json', pins['parent_receipt.json'])[0])\n        need(parent['passed'] is True and parent['all_admitted_originals_after_verified'] is True and parent['group_absent'] is True, 'completed original parent')",
+      "after": "        need(manifest['schema'] == 'audio-bias-inverse-artifact-manifest.v1'\n             and manifest['manifest_excludes_itself'] is True and manifest['complete'] is False\n             and manifest['expected_success_file_count_including_manifest'] == 85,\n             'actual manifest records an incomplete scientific run')\n        entries = manifest['files']\n        need(type(entries) is list and len(entries) == 58\n             and all(type(e) is dict and set(e) == {'name', 'bytes', 'sha256'} for e in entries),\n             '58 actual saved entries')\n        pins = {e['name']: {'bytes': e['bytes'], 'sha256': e['sha256']} for e in entries}\n        need(len(pins) == 58 and 'ARTIFACT_MANIFEST.json' not in pins, 'unique original names')\n        pins = {**pins, 'ARTIFACT_MANIFEST.json': mp}\n        expected = set(pins)\n        need(names(fd) == expected, 'complete exact 59-file failed-prefix namespace')\n        total = sum(p['bytes'] for p in pins.values())\n        need(total == 23352245 <= RAW_CAP and manifest['total_before_manifest'] == total-mp['bytes'],\n             'actual saved-prefix bytes, not the 85-file success schedule')\n        receipt = parse(read(fd, 'process_receipt.json', pins['process_receipt.json'])[0])\n        verification = parse(read(fd, 'verification.json', pins['verification.json'])[0])\n        need(receipt['schema'] == 'audio-bias-inverse-single-process-receipt.v1'\n             and receipt['complete'] is False and receipt['program_exit_code'] == 1\n             and receipt['committed'] is False and receipt['deployment_accepted'] is False\n             and receipt['completed_before_receipt'] == [e for e in entries if e['name'] != 'process_receipt.json']\n             and receipt['bytes_before_receipt'] == total-mp['bytes']-pins['process_receipt.json']['bytes'],\n             'preserve the actual failed scientific receipt and its prefix')\n        need(verification['schema'] == 'neural-media-audio-bias-inverse-verification.v1'\n             and verification['complete'] is False and verification['program_exit_code'] == 1\n             and verification['committed'] is False and verification['deployment_accepted'] is False\n             and manifest['verification_sha256'] == pins['verification.json']['sha256'],\n             'failed verification is not scientific acceptance')",
+      "occurrences": 1
+    },
+    {
+      "label": "zipName",
+      "before": "archive, rows = OUT / 'originals_101.zip', []",
+      "after": "archive, rows = OUT / 'originals_59_failed_prefix.zip', []",
+      "occurrences": 1
+    },
+    {
+      "label": "actualZIPCRC",
+      "before": "need(len(z.infolist()) == 101 and {i.filename for i in z.infolist()} == expected and all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist()) and z.testzip() is None, '101 stored original CRCs')",
+      "after": "need(len(z.infolist()) == 59 and {i.filename for i in z.infolist()} == expected and all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist()) and z.testzip() is None, '59 stored failed-prefix CRCs')",
+      "occurrences": 1
+    },
+    {
+      "label": "projectionBound",
+      "before": "need(0 < size <= ZIP_CAP, 'archive cap')",
+      "after": "need(size == 23360175 <= ZIP_CAP, 'actual STORED ZIP projection and cap')",
+      "occurrences": 1
+    },
+    {
+      "label": "receiptScope",
+      "before": "receipt = {'schema': 'hepta.memory-generator-law-floor.preservation.v1', 'complete': True,",
+      "after": "receipt = {'schema': 'hepta.audio-bias-inverse.failed-prefix-preservation.v1', 'complete': True, 'original_scope': 'all59_saved_failed_prefix_only', 'scientific_complete': False, 'scientific_program_exit_code': 1, 'scientific_committed': False, 'deployment_accepted': False,",
+      "occurrences": 1
+    }
+  ],
+  "whole_forward_reverse_equal": true,
+  "Python_AST_compilation_or_execution": false
+}

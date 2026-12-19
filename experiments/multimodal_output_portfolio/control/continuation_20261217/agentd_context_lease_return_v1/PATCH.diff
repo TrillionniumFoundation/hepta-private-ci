@@ -1,0 +1,181 @@
+diff --git a/codex-rs/hepta-agentd/src/cognitive_context.rs b/codex-rs/hepta-agentd/src/cognitive_context.rs
+index 3fc00b9..1b5ca29 100644
+--- a/codex-rs/hepta-agentd/src/cognitive_context.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context.rs
+@@ -285,7 +285,7 @@
+         retrieval_context_digest,
+         ranker_policy_digest,
+     )?;
+-    core::revalidate_with_retrieval_context(
++    let revalidation = core::revalidate_with_retrieval_context(
+         store,
+         owner,
+         snapshot_digest,
+@@ -297,7 +297,22 @@
+         body_generation,
+         current_retrieval,
+     )
+-    .await
++    .await?;
++    // Owner and provider reads may have outlasted the original publication lease.
++    // Recheck at this return boundary, after the last await, without renewing it.
++    validate_plan_lease(
++        context_plans,
++        owner,
++        body_generation,
++        snapshot_digest,
++        read_digest,
++        omitted_records,
++        items,
++        plan,
++        retrieval_context_digest,
++        ranker_policy_digest,
++    )?;
++    Ok(revalidation)
+ }
+ 
+ fn authenticated_records(
+@@ -441,11 +456,11 @@
+         items,
+         plan,
+     );
+-    let now = Instant::now();
+     let leases = context_plans
+         .leases
+         .lock()
+         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
++    let now = Instant::now();
+     let lease = leases
+         .get(&key)
+         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
+diff --git a/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs b/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
+index 2aa44bc..a4be9ba 100644
+--- a/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
+@@ -432,3 +432,126 @@
+         "owner drift must fail publication: {result:?}"
+     );
+ }
++
++#[derive(Clone, Copy)]
++enum FinalUseLeaseBoundary {
++    StillCurrent,
++    ExpiredDuringCoreRead,
++}
++
++struct FinalUseLeaseContext {
++    owner: AgentId,
++    context: RetrievalExecutionContextV1,
++    plans: Arc<crate::cognitive_context::ContextPlanningHostV1>,
++    calls: Arc<AtomicUsize>,
++    boundary: FinalUseLeaseBoundary,
++}
++
++impl CurrentMemoryRetrievalContext for FinalUseLeaseContext {
++    fn current(
++        &self,
++        owner: &AgentId,
++        body_generation: u64,
++    ) -> Result<RetrievalExecutionContextV1, String> {
++        if owner != &self.owner || body_generation != 1 {
++            return Err("wrong retrieval host identity".to_string());
++        }
++        let call = self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
++        if call == 1 && matches!(self.boundary, FinalUseLeaseBoundary::ExpiredDuringCoreRead) {
++            // Advance only this private fixture's lease boundary while the
++            // real core read is awaiting its retrieval-context provider.
++            let mut leases = self.plans.leases.lock().unwrap();
++            assert_eq!(leases.len(), 1);
++            leases.values_mut().next().unwrap().expires_at = std::time::Instant::now();
++        }
++        Ok(self.context.clone())
++    }
++}
++
++async fn check_final_use_lease_boundary(boundary: FinalUseLeaseBoundary) {
++    let (_temp, store, owner, context, _) = fixture(/*suffix*/ 137).await;
++    let plans = Arc::new(crate::cognitive_context::ContextPlanningHostV1::default());
++    let stable: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(SwitchingContext {
++        owner: owner.clone(),
++        generation: 1,
++        first: context.clone(),
++        later: context.clone(),
++        switch_after_first: false,
++        calls: Arc::default(),
++    });
++    let response = crate::cognitive_context::read_with_retrieval_context_and_learning(
++        &plans,
++        &store,
++        &owner,
++        /*body_generation*/ 1,
++        "lemon",
++        /*limit*/ 4,
++        /*ranker*/ None,
++        Some(&stable),
++        /*learning_sink*/ None,
++        /*request_id*/ None,
++    )
++    .await
++    .unwrap();
++    {
++        // Control the fixture clock boundary without sleeps or a global lease.
++        let mut leases = plans.leases.lock().unwrap();
++        assert_eq!(leases.len(), 1);
++        leases.values_mut().next().unwrap().expires_at = std::time::Instant::now()
++            .checked_add(std::time::Duration::from_secs(/*secs*/ 3_600))
++            .unwrap();
++    }
++    let calls = Arc::new(AtomicUsize::default());
++    let provider: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(FinalUseLeaseContext {
++        owner: owner.clone(),
++        context,
++        plans: Arc::clone(&plans),
++        calls: Arc::clone(&calls),
++        boundary,
++    });
++    let result = crate::cognitive_context::revalidate_with_retrieval_context(
++        &plans,
++        &store,
++        &owner,
++        &response.snapshot_digest,
++        &response.read_digest,
++        response.omitted_records,
++        &response.items,
++        response.plan.as_ref(),
++        /*ranker*/ None,
++        /*body_generation*/ 1,
++        Some(&provider),
++    )
++    .await;
++    assert_eq!(calls.load(Ordering::SeqCst), 2);
++    match boundary {
++        FinalUseLeaseBoundary::StillCurrent => assert_eq!(
++            result.unwrap(),
++            crate::CognitiveContextRevalidation {
++                snapshot_digest: response.snapshot_digest,
++                read_digest: response.read_digest,
++                verified_item_count: u16::try_from(response.items.len()).unwrap(),
++            }
++        ),
++        FinalUseLeaseBoundary::ExpiredDuringCoreRead => {
++            let error = result.unwrap_err();
++            let CognitiveContextError::Store(
++                codex_hepta_memory::CognitiveStoreError::Conflict(message),
++            ) = error
++            else {
++                panic!("expected the original lease conflict, got {error:?}");
++            };
++            assert_eq!(message, "context plan monotonic lease expired");
++        }
++    }
++}
++
++#[tokio::test]
++async fn final_use_rejects_lease_expired_during_awaited_core_read() {
++    check_final_use_lease_boundary(FinalUseLeaseBoundary::ExpiredDuringCoreRead).await;
++}
++
++#[tokio::test]
++async fn final_use_preserves_success_while_original_lease_is_current() {
++    check_final_use_lease_boundary(FinalUseLeaseBoundary::StillCurrent).await;
++}

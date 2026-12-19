@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.agentd.cognitive-context-return-lease.review-package.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_source": "529bfacebcf1f6e5f4027675cf5a700294184c20",
+  "source_tree": "57bcd6be46192439a5ea84d8e3afc7e9d407db38",
+  "artifacts": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "bytes": 21132,
+      "sha256": "cade12e1c376305cdac568056e9ab996270dd066d1bf00e9d9b5e3629c7c18f3",
+      "git_blob": "1b5ca292b7725d4f08edda8ac59fdd3f3ac078ed",
+      "role": "product_source",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "bytes": 19746,
+      "sha256": "d06af76cb8b6b4442489aad1b19afbe3168257c52b680dfd4cd62e7a42ffb00b",
+      "git_blob": "a4be9ba63351396590a31532ad67edad029da762",
+      "role": "product_source",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/PATCH.diff",
+      "name": "PATCH.diff",
+      "bytes": 6350,
+      "sha256": "1d94466488d9e9f68ad8529c80fdef77557c8a6f66743323b8d40b29fc478cbf",
+      "git_blob": "ea412441b9fe5a5d9feaa7d62731598309b37c42",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/EXACT_DELTA.json",
+      "name": "EXACT_DELTA.json",
+      "bytes": 7533,
+      "sha256": "725689842b7b0af5b8baf3143a4204eefc16166537fb9e578a6b70ebebc33b57",
+      "git_blob": "935abf83a264f07de7860bc84129006b273b6ebf",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/CONTRACT_ZH.md",
+      "name": "CONTRACT_ZH.md",
+      "bytes": 4335,
+      "sha256": "3f7d9ff8e8b363b7b6d012b6ec5d420275c5346f94e12c8e614163f1f0c33b60",
+      "git_blob": "b0cb4cb5eb66c430913037213acbb6749e92f959",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/READ_LEDGER.json",
+      "name": "READ_LEDGER.json",
+      "bytes": 8558,
+      "sha256": "caa0e88d6140c256abad130e6e3be733031253c95558fb87c6b79be6dc872956",
+      "git_blob": "3165627917153431c10b3c112d35fba352ffc149",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/SOURCE_MANIFEST.json",
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 1919,
+      "sha256": "e8db569345e8bf3132c582cd79324370942de943b1c9749a026d89500bda4d0b",
+      "git_blob": "9c652985d7f98af81501f4402dded720af3feb23",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_return_v1/STATIC_CHECKS.json",
+      "name": "STATIC_CHECKS.json",
+      "bytes": 2738,
+      "sha256": "3e60905317b19478a57bb3bec1a2d2ce0df3023ab23f23c0d8b2132e2b422bd2",
+      "git_blob": "1e078b22e54d7a793f5db52ba5d41d8caca20350",
+      "role": "static_review_original",
+      "full_git_text_readback": true
+    }
+  ],
+  "change": {
+    "product_paths": 2,
+    "exact_edits": 3,
+    "unified_hunks": 4,
+    "added": 141,
+    "removed": 3,
+    "new_tests": 2,
+    "old_hnmf_tests_preserved": 6
+  },
+  "claims": {
+    "static_author_review_complete": true,
+    "independent_peer_complete": false,
+    "tests_executed": false,
+    "ast_or_compiler_executed": false,
+    "old_version_reproduction": false,
+    "h_executed": false,
+    "ref_mutation": false,
+    "ci_source": null
+  },
+  "parent_instructions": "ROOT applies with fresh exact preimages and owns normal CI; preserve owner/DENY_ALL and old result history."
+}

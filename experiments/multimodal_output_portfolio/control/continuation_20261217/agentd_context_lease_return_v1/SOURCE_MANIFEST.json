@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.agentd.cognitive-context-return-lease.source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": "529bfacebcf1f6e5f4027675cf5a700294184c20",
+  "root_tree": "57bcd6be46192439a5ea84d8e3afc7e9d407db38",
+  "patches": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "before": {
+        "bytes": 20664,
+        "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+        "git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      },
+      "after": {
+        "bytes": 21132,
+        "sha256": "cade12e1c376305cdac568056e9ab996270dd066d1bf00e9d9b5e3629c7c18f3",
+        "git_blob": "1b5ca292b7725d4f08edda8ac59fdd3f3ac078ed"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "before": {
+        "bytes": 15409,
+        "sha256": "0eb992186999dafb362235bf5a6d5472401e43210d792dde5e034b939b24e7eb",
+        "git_blob": "2aa44bc51ffe0c9a36b727bc71123aa99463d3a4"
+      },
+      "after": {
+        "bytes": 19746,
+        "sha256": "d06af76cb8b6b4442489aad1b19afbe3168257c52b680dfd4cd62e7a42ffb00b",
+        "git_blob": "a4be9ba63351396590a31532ad67edad029da762"
+      }
+    }
+  ],
+  "stats": {
+    "added": 141,
+    "removed": 3,
+    "hunks": 4,
+    "files": 2,
+    "details": [
+      {
+        "added": 18,
+        "removed": 3,
+        "hunks": 3
+      },
+      {
+        "added": 123,
+        "removed": 0,
+        "hunks": 1
+      }
+    ]
+  },
+  "required_new_leaves": [
+    "cognitive_context::core::tests::hnmf::final_use_rejects_lease_expired_during_awaited_core_read",
+    "cognitive_context::core::tests::hnmf::final_use_preserves_success_while_original_lease_is_current"
+  ],
+  "old_tests_preserved": 6,
+  "expected_total_test_count": null,
+  "default_authority_changed": false,
+  "public_api_changed": false,
+  "ci_source": null,
+  "tests_passed": null
+}

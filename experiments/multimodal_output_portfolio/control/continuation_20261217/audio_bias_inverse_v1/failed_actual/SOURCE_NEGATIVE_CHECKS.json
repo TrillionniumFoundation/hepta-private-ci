@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.audio-bias-inverse.static-review-with-actual-interface-failure.v1",
+  "source": "7fe646452363a4ba4cc6828d836d6ba19ef671be",
+  "input": "b8f42dd6859b75c30ba731894b829bd5d566f34d",
+  "process": "4c1c2a9b0ba2934483824573b6a8f894011cb007",
+  "contract": "d23f46fd5aae84f751c57534997874cfa6126db3",
+  "budget": "0eac345bc2af9c06377233553d1b8af329ac939b",
+  "checks": [
+    {
+      "name": "worker_full_identity",
+      "passed": true
+    },
+    {
+      "name": "input_full_identity",
+      "passed": true
+    },
+    {
+      "name": "process_stdin_exact_original",
+      "passed": true
+    },
+    {
+      "name": "process_source_and_input_binding",
+      "passed": true
+    },
+    {
+      "name": "normal_bounds",
+      "passed": true
+    },
+    {
+      "name": "role_count_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "deferred_named_dev_roles",
+      "passed": true,
+      "detail": "Parent metadata can contain historical dev summaries."
+    },
+    {
+      "name": "unchanged_dependency_audio_bias_inverse",
+      "passed": true
+    },
+    {
+      "name": "unchanged_dependency_codec",
+      "passed": true
+    },
+    {
+      "name": "unchanged_dependency_legacy_model",
+      "passed": true
+    },
+    {
+      "name": "unchanged_dependency_tree",
+      "passed": true
+    },
+    {
+      "name": "unchanged_dependency_worker_helpers",
+      "passed": true
+    },
+    {
+      "name": "six_source_bytes",
+      "passed": true
+    },
+    {
+      "name": "helper_used_as_module_not_old_main",
+      "passed": true
+    },
+    {
+      "name": "single_core_call",
+      "passed": true
+    },
+    {
+      "name": "no_bp_or_proposal_call",
+      "passed": true
+    },
+    {
+      "name": "correct_h_and_sigma_domain",
+      "passed": true
+    },
+    {
+      "name": "canonical_76_audio19",
+      "passed": true
+    },
+    {
+      "name": "inverse_count_formula",
+      "passed": true
+    },
+    {
+      "name": "full_pcm_words",
+      "passed": true
+    },
+    {
+      "name": "checkpoint_offsets",
+      "passed": true,
+      "detail": "Runtime compares actual loader layout and outside-bias slices."
+    },
+    {
+      "name": "fresh_schedule",
+      "passed": true
+    },
+    {
+      "name": "F64_feedback_exact_sum",
+      "passed": true,
+      "detail": "Same fixed bin denominator; integer/dyadic partial sums exact."
+    },
+    {
+      "name": "realized_SSE_formula",
+      "passed": true
+    },
+    {
+      "name": "selector_gain_not_inherited",
+      "passed": true
+    },
+    {
+      "name": "path_correspondence_not_history_identity",
+      "passed": true
+    },
+    {
+      "name": "all_nonaudio_and_audio_verified",
+      "passed": true
+    },
+    {
+      "name": "four_way_acceptance",
+      "passed": true
+    },
+    {
+      "name": "baseline32_equality",
+      "passed": true
+    },
+    {
+      "name": "old_B_separate",
+      "passed": true
+    },
+    {
+      "name": "decision_before_named_dev",
+      "passed": true
+    },
+    {
+      "name": "HOLD_whole_original",
+      "passed": true
+    },
+    {
+      "name": "inverse_subwindow_from_START",
+      "passed": true
+    },
+    {
+      "name": "work_and_outer_limits",
+      "passed": true
+    },
+    {
+      "name": "exact85_caps",
+      "passed": true
+    },
+    {
+      "name": "budget_input_caps_same",
+      "passed": true
+    },
+    {
+      "name": "failure_reserve",
+      "passed": true
+    },
+    {
+      "name": "bundle_checkpoint_caps",
+      "passed": true
+    },
+    {
+      "name": "normal_resources_consistent",
+      "passed": true
+    },
+    {
+      "name": "no_R8_claim",
+      "passed": true
+    },
+    {
+      "name": "prefix_not_success",
+      "passed": true,
+      "detail": "Corrected keyword-syntax probe; original reader false negative retained separately."
+    },
+    {
+      "name": "CE_denominators",
+      "passed": true
+    },
+    {
+      "name": "two_Q32_errors_plus_widths",
+      "passed": true,
+      "detail": "Sufficient diagnostic only; actual strict interval and32 floor gates still required."
+    },
+    {
+      "name": "keeps_failed_and_zero_count_paths",
+      "passed": true,
+      "detail": "Manual T source: constructs all73 leaves; strict_batch includes every positive-mass failure at -1."
+    },
+    {
+      "name": "actual_interval_endpoint_interface",
+      "passed": false,
+      "detail": "Confirmed fixed e51 rational_record returns {numerator,denominator}; worker753/754 and820/821 iterate dict keys via map(int,...), causing ValueError. ROOT reports actual exit1 at753. T.rational at21–22 is the correct existing object parser."
+    }
+  ],
+  "passed": 44,
+  "blocking": 1,
+  "reader_false_negative_corrected": {
+    "original": {
+      "name": "prefix_not_success",
+      "passed": false
+    },
+    "reason": "Reviewer text probe incorrectly searched dict syntax; source uses REPORT.update keyword arguments. This was a reader false negative, not a candidate-source defect.",
+    "corrected_by": "literal keyword syntax and full read lines894–904"
+  },
+  "actual_interface_failure": {
+    "source": "7fe646452363a4ba4cc6828d836d6ba19ef671be",
+    "actual_reported_by": "/root",
+    "job": "1a290260670-774e-9c4d",
+    "report": "failed exit1; core5472 returned heads; fresh baseline+candidate16trees/1216media saved; actual receipts not independently received here yet",
+    "defect": "Object CE endpoints treated as2-element sequence",
+    "affected_source_lines": [
+      753,
+      754,
+      820,
+      821
+    ],
+    "frozen_interval_source": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+    "rational_record_lines": [
+      152,
+      159
+    ],
+    "tree_rational_lines": [
+      21,
+      22
+    ],
+    "earlier_review_correction": "Reviewer had full-read938 and incorrectly reported no static blocker while inheriting numeric intent without checking concrete endpoint schema. That claim is withdrawn; no formal PASS peer was published.",
+    "existing_original_unchanged": true,
+    "model_or_AST_or_process_executed_by_reviewer": false
+  },
+  "no_candidate_AST_model_H_or_ref_execution": true,
+  "actual_failure_receipt_independently_received": false
+}

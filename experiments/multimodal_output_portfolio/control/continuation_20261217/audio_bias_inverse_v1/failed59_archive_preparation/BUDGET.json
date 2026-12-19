@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.audio-bias-inverse.failed-prefix.resources.v1",
+  "normal_process": {
+    "timeout_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "internal": {
+    "alarm_seconds": 110,
+    "RLIMIT_CPU": [
+      60,
+      61
+    ],
+    "RLIMIT_FSIZE": 100663296,
+    "RLIMIT_CORE": 0,
+    "only_tighten_inherited": true
+  },
+  "input": {
+    "files": 59,
+    "bytes": 23352245,
+    "each_cap": 4194304,
+    "namespace_from_actual_manifest": true,
+    "normal_terminal_and_logs_external": true
+  },
+  "output": {
+    "names": [
+      "originals_59_failed_prefix.zip",
+      "receipt.json"
+    ],
+    "ZIP_STORED_no_ZIP64": true,
+    "header_projection_bytes": 7930,
+    "projected_zip_bytes": 23360175,
+    "zip_cap_bytes": 100663296,
+    "zip_cap_remaining_bytes": 77303121,
+    "receipt_independent_small_hard_cap": null,
+    "receipt_shares_RLIMIT_FSIZE": true,
+    "aggregate_directory_quota_claimed": false
+  },
+  "XZ_next_stage": {
+    "baseline_source": {
+      "bytes": 8701,
+      "sha256": "5d3b03d71d65d380412f8f4249dd62f381ebb0f7ef8c9c08a83f9fb8214b7b8d",
+      "git_blob": "76f3a60efc975d81e5405006093f0ad7a37f55cd"
+    },
+    "bind_only_after_actual_ZIP_success": true,
+    "actual_input_SHA256": null,
+    "normal_seconds": 120,
+    "alarm_seconds": 110,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "nice": 15,
+    "dictionary_bytes": 16777216,
+    "decode_memlimit_bytes": 67108864,
+    "compressed_cap_bytes": 67108864,
+    "receipt_cap_bytes": 131072,
+    "single_stream_CRC64": true
+  },
+  "actual_time_RSS_or_compression_ratio": null
+}
