@@ -38,7 +38,8 @@ tokio = { workspace = true, features = ["time"] }
 unicode-segmentation = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-rustix = { workspace = true, features = ["fs", "process"] }
+codex-hepta-hos2-io = { path = "../hepta-hos2-io" }
+rustix = { workspace = true, features = ["fs", "process", "time"] }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }

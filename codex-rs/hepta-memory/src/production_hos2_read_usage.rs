@@ -1,18 +1,12 @@
 //! Closed ReadUsage transport for CPU admission. No caller-supplied code is
 //! invoked here. The only native frame this module can issue has opcode 2.
 
+use codex_hepta_hos2_io::Hos2ProcessFile;
 use std::collections::VecDeque;
-use std::fs::File;
-use std::os::fd::AsRawFd;
 use std::sync::Arc;
 use std::sync::Mutex;
 
 use crate::HOS2_CPU_PERIOD_NS;
-
-#[cfg(target_env = "musl")]
-const HOS2_IOCTL: libc::c_int = libc::c_int::from_ne_bytes(0xc020_4802_u32.to_ne_bytes());
-#[cfg(not(target_env = "musl"))]
-const HOS2_IOCTL: libc::c_ulong = 0xc020_4802;
 
 /// Read-only data from one correlated HOS2 observation. This value conveys no
 /// install capability, delivery sequence, native qualification or authority.
@@ -47,18 +41,19 @@ pub struct Hos2ReadScript {
     pub requests: Vec<Vec<u8>>,
 }
 
-/// A closed transport: either a retained file used by a fixed ReadUsage ioctl,
-/// or inert scripted fixture data. Arbitrary transport implementations cannot
-/// be registered. Scripted data must never be reported as native evidence.
+/// A closed transport: either a typed HOS2 process file used by a fixed
+/// ReadUsage ioctl, or inert scripted fixture data. Arbitrary transport
+/// implementations cannot be registered. Scripted data must never be reported
+/// as native evidence.
 pub struct Hos2ReadOnlyTransport(ReadOnlyTransport);
 
 enum ReadOnlyTransport {
-    Native(File),
+    Native(Hos2ProcessFile),
     Scripted(Arc<Mutex<Hos2ReadScript>>),
 }
 
 impl Hos2ReadOnlyTransport {
-    pub fn from_file(file: File) -> Self {
+    pub fn from_process_file(file: Hos2ProcessFile) -> Self {
         Self(ReadOnlyTransport::Native(file))
     }
 
@@ -115,22 +110,11 @@ impl Hos2CpuUsageReader {
         let mut output = [0_u8; 128];
         match &self.transport.0 {
             ReadOnlyTransport::Native(file) => {
-                let mut descriptor = [0_u8; 32];
-                descriptor[..8].copy_from_slice(&(input.as_ptr() as u64).to_le_bytes());
-                descriptor[8..16].copy_from_slice(&(output.as_mut_ptr() as u64).to_le_bytes());
-                descriptor[16..20].copy_from_slice(&(input.len() as u32).to_le_bytes());
-                descriptor[20..24].copy_from_slice(&(output.len() as u32).to_le_bytes());
-                // SAFETY: fixed, initialized buffers and this descriptor remain
-                // live for this synchronous ioctl. The retained File owns its
-                // descriptor. The device copies both frames before returning.
-                let result =
-                    unsafe { libc::ioctl(file.as_raw_fd(), HOS2_IOCTL, descriptor.as_mut_ptr()) };
-                if result != 0 {
-                    return Err(format!(
-                        "HOS2 ioctl did not return a complete result: {}",
-                        std::io::Error::last_os_error()
-                    ));
-                }
+                output = file
+                    .read_usage(self.observe_slot, self.observe_generation)
+                    .map_err(|error| {
+                        format!("HOS2 ioctl did not return a complete result: {error}")
+                    })?;
             }
             ReadOnlyTransport::Scripted(state) => {
                 let mut script = state.lock().map_err(|error| error.to_string())?;

@@ -2,7 +2,9 @@
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
+use std::io::Write;
 use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::Stdio;
@@ -81,7 +83,10 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
     let executable = std::fs::read(peer_proc.join("exe"))?;
     let cgroup = std::fs::read(peer_proc.join("cgroup"))?;
     let boot_id = std::fs::read("/proc/sys/kernel/random/boot_id")?;
-    let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
+    // This test owns the child it just started. Its expected identity is
+    // provisioned into protected configuration before the production connect;
+    // production code never learns a pin from a connected, untrusted peer.
+    let config = FinalUseAuthorizerConfig {
         issuer_socket: socket,
         issuer_uid: rustix::process::geteuid().as_raw(),
         signer_id: "authority-owner".to_string(),
@@ -96,7 +101,16 @@ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Resu
             cgroup_sha256: format!("{:x}", Sha256::digest(cgroup.trim_ascii_end())),
             boot_id_sha256: format!("{:x}", Sha256::digest(boot_id.trim_ascii_end())),
         }),
-    })?;
+    };
+    let config_path = directory.path().join("final-use-authorizer.json");
+    let mut config_file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&config_path)?;
+    config_file.write_all(&serde_json::to_vec(&config)?)?;
+    drop(config_file);
+    let authorizer = UnixFinalUseAuthorizer::open_production(&config_path)?;
     let server_signer = signer.clone();
     let server = tokio::spawn(async move {
         issuer_fixture::serve_connection(

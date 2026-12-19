@@ -18,6 +18,7 @@ use codex_hepta_contracts::HostAuthorityPeerPolicy;
 use codex_hepta_contracts::HostIssuerPeer;
 use codex_hepta_contracts::HostIssuerTransportError;
 use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_hos2_io::Hos2ProcessFile;
 use codex_hepta_memory::HOS2_DESTINATION_V1;
 use codex_hepta_memory::HOS2_INSTALL_TOPIC_V1;
 use codex_hepta_memory::Hos2DeliveryId;
@@ -29,7 +30,6 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
-use std::fs::File;
 use std::path::Path;
 use std::time::Duration;
 
@@ -56,10 +56,12 @@ pub(super) enum Command {
 
 pub(super) fn run(
     boot: Boot,
-    control: File,
+    control: Hos2ProcessFile,
     launch: &Path,
     requests: &Path,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    // The native acquisition boundary has already established control's HOS2
+    // ABI safety. No bootstrap or QueryAbi probe can establish that premise.
     // Authenticate the actual native image before relinquishing Root. This
     // read-only attach creates neither a source owner nor a FinalUse grant.
     let discovery = std::sync::Arc::new(

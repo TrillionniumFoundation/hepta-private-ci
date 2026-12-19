@@ -35,7 +35,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             envelope_digest: binding.envelope_digest,
         });
     let agent_id = AgentId::parse(options.agent_id)?;
-    let final_use_authorizer = UnixFinalUseAuthorizer::open(&options.final_use_authority_config)?;
+    let final_use_authorizer =
+        UnixFinalUseAuthorizer::open_production(&options.final_use_authority_config)?;
     let driver = AppServerModelDriver::new(NativeWorkerConfig {
         agentd_socket: options.agentd_socket,
         agent_id,

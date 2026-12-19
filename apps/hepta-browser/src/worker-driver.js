@@ -1,16 +1,21 @@
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { constants } from "node:fs";
-import { mkdir, open, rm } from "node:fs/promises";
+import { mkdir, open } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 
+import { WorkerProcessOwner } from "./worker-process-owner.js";
+
 import {
+  BROWSER_OPERATION_RECEIPT_SCHEMA,
   WorkerFrameDecoder,
   buildWorkerFrame,
   encodeWorkerFrame,
+  workerPayloadDigest,
 } from "./worker-protocol.js";
 
 const DIGEST = /^[0-9a-f]{64}$/;
+const ZERO_DIGEST = "0".repeat(64);
 const MAX_WORKER_ARTIFACT_BYTES = 512 * 1024 * 1024;
 const MAX_ABANDONED_RESPONSES = 1024;
 
@@ -30,6 +35,62 @@ function expectedDigest(value, name) {
     throw new TypeError(`${name} must be a lowercase SHA-256 digest`);
   }
   return value;
+}
+
+function operationIdentity(input) {
+  return Object.freeze({
+    operationId: input.operationId,
+    operationPayloadDigest: workerPayloadDigest(input),
+  });
+}
+
+function validateOperationObservation(observed, expected) {
+  const observation = requireRecord(observed, "worker operation observation");
+  if (observation.operationId !== expected.operationId) {
+    throw new TypeError(
+      "worker operation observation crossed operation identity",
+    );
+  }
+  if (observation.operationPayloadDigest !== expected.operationPayloadDigest) {
+    throw new TypeError(
+      "worker operation observation crossed payload identity",
+    );
+  }
+  if (
+    !Number.isSafeInteger(observation.observedPageGeneration) ||
+    observation.observedPageGeneration < 0
+  ) {
+    throw new TypeError(
+      "worker operation observation page generation is invalid",
+    );
+  }
+  if (
+    (observation.observedDocumentDigest !== null &&
+      (typeof observation.observedDocumentDigest !== "string" ||
+        !DIGEST.test(observation.observedDocumentDigest) ||
+        observation.observedDocumentDigest === ZERO_DIGEST)) ||
+    (observation.observedPageGeneration === 0 &&
+      observation.observedDocumentDigest !== null)
+  ) {
+    throw new TypeError(
+      "worker operation observation document digest is invalid",
+    );
+  }
+  if (typeof observation.terminalObserved !== "boolean") {
+    throw new TypeError("worker operation observation terminality is invalid");
+  }
+  if (
+    observation.terminalObserved &&
+    (!["succeeded", "failed"].includes(observation.status) ||
+      typeof observation.outcomeDigest !== "string" ||
+      !DIGEST.test(observation.outcomeDigest) ||
+      observation.outcomeDigest === ZERO_DIGEST)
+  ) {
+    throw new TypeError(
+      "worker operation observation terminal receipt is invalid",
+    );
+  }
+  return observation;
 }
 
 function requestId(kind, semanticId) {
@@ -174,21 +235,30 @@ class PrivateWorkerClient {
   #pending = new Map();
   #abandoned = new Set();
   #closed = false;
+  #onFailure;
 
-  constructor({ child, sessionId, generation }) {
+  constructor({ child, sessionId, generation, onFailure }) {
     this.#child = child;
     this.#sessionId = sessionId;
     this.#generation = generation;
+    this.#onFailure = onFailure;
     child.stdout.on("data", (chunk) => this.#onBytes(chunk));
     child.stdout.on("end", () => {
       try {
         this.#decoder.end();
       } catch (error) {
-        this.#failAll(error);
+        this.#failChannel(error);
       }
     });
-    child.on("error", (error) => this.#failAll(error));
-    child.on("exit", (code, signal) => {
+    child.on("error", (error) => this.#failChannel(error));
+    child.stdin.on("error", (error) => this.#failChannel(error));
+    child.stdout.on("error", (error) => this.#failChannel(error));
+    child.stderr?.on("error", (error) => this.#failChannel(error));
+    child.on("exit", () => {
+      // Exit may precede the final framed reply still buffered in stdout.
+      this.#closed = true;
+    });
+    child.on("close", (code, signal) => {
       this.#closed = true;
       this.#failAll(
         new Error(
@@ -220,16 +290,21 @@ class PrivateWorkerClient {
     const encoded = encodeWorkerFrame(frame);
     return new Promise((resolve, reject) => {
       let writeStarted = false;
-      const entry = { resolve, reject, cleanup: null };
+      let dispatched = false;
+      const markDispatched = () => {
+        if (dispatched) return;
+        dispatched = true;
+        onDispatched?.();
+      };
+      const entry = { resolve, reject, cleanup: null, markDispatched };
       const abort = () => {
         if (!this.#pending.delete(id)) return;
         entry.cleanup?.();
         if (writeStarted) {
           if (this.#abandoned.size >= MAX_ABANDONED_RESPONSES) {
-            this.#failAll(
+            this.#failChannel(
               new Error("browser worker abandoned-response capacity exhausted"),
             );
-            this.#child.kill("SIGKILL");
           } else {
             this.#abandoned.add(id);
           }
@@ -246,29 +321,50 @@ class PrivateWorkerClient {
         }
       }
       writeStarted = true;
-      this.#child.stdin.write(encoded, (error) => {
-        if (error) {
-          if (this.#pending.delete(id)) {
-            entry.cleanup?.();
-            reject(error);
+      try {
+        this.#child.stdin.write(encoded, (error) => {
+          if (error) {
+            if (this.#pending.delete(id)) {
+              entry.cleanup?.();
+              // A failed completion does not prove that no bytes entered the
+              // channel. Keep the same bounded late-response identity used
+              // by cancellation; reconciliation, not retry, observes outcome.
+              if (this.#abandoned.size >= MAX_ABANDONED_RESPONSES) {
+                this.#failChannel(
+                  new Error(
+                    "browser worker abandoned-response capacity exhausted",
+                  ),
+                );
+              } else {
+                this.#abandoned.add(id);
+              }
+              reject(error);
+            }
+            return;
           }
-          return;
-        }
-        try {
-          onDispatched?.();
-        } catch (callbackError) {
-          if (this.#pending.delete(id)) {
-            entry.cleanup?.();
-            reject(callbackError);
+          try {
+            markDispatched();
+          } catch (callbackError) {
+            if (this.#pending.delete(id)) {
+              entry.cleanup?.();
+              reject(callbackError);
+            }
           }
-        }
-      });
+        });
+      } catch (error) {
+        this.#failChannel(error);
+        reject(error);
+      }
     });
   }
 
   close() {
     this.#closed = true;
-    this.#child.stdin.end();
+    try {
+      this.#child.stdin.end();
+    } catch {
+      /* Owner still awaits actual exit. */
+    }
     this.#failAll(new Error("browser worker channel closed"));
     this.#abandoned.clear();
   }
@@ -278,8 +374,7 @@ class PrivateWorkerClient {
     try {
       frames = this.#decoder.push(chunk);
     } catch (error) {
-      this.#failAll(error);
-      this.#child.kill("SIGKILL");
+      this.#failChannel(error);
       return;
     }
     for (const frame of frames) {
@@ -287,57 +382,68 @@ class PrivateWorkerClient {
         frame.sessionId !== this.#sessionId ||
         frame.generation !== this.#generation
       ) {
-        this.#failAll(
+        this.#failChannel(
           new TypeError(
             "browser worker response crossed session or generation",
           ),
         );
-        this.#child.kill("SIGKILL");
         return;
       }
       if (frame.sequence !== this.#lastIncomingSequence + 1) {
-        this.#failAll(
+        this.#failChannel(
           new TypeError("browser worker response sequence is not monotonic"),
         );
-        this.#child.kill("SIGKILL");
         return;
       }
       this.#lastIncomingSequence = frame.sequence;
       if (frame.kind !== "response") {
-        this.#failAll(
+        this.#failChannel(
           new TypeError(
             "browser worker emitted an unexpected non-response frame",
           ),
         );
-        this.#child.kill("SIGKILL");
         return;
       }
       const pending = this.#pending.get(frame.requestId);
       if (!pending) {
         if (this.#abandoned.delete(frame.requestId)) continue;
-        this.#failAll(
+        this.#failChannel(
           new TypeError("browser worker response has no pending request"),
         );
-        this.#child.kill("SIGKILL");
         return;
       }
       this.#pending.delete(frame.requestId);
       pending.cleanup?.();
-      const payload = requireRecord(frame.payload, "worker response payload");
-      if (payload.ok === true) {
-        pending.resolve(
-          requireRecord(payload.observation, "worker observation"),
-        );
-      } else if (payload.ok === false && typeof payload.error === "string") {
-        pending.reject(
-          new Error(`browser worker rejected request: ${payload.error}`),
-        );
-      } else {
-        pending.reject(
-          new TypeError("browser worker response payload is invalid"),
-        );
+      try {
+        // A complete response bound to this pending request proves that its
+        // bytes crossed the channel even when the write callback is later.
+        // A rejected or malformed observation is still post-dispatch.
+        pending.markDispatched();
+        const payload = requireRecord(frame.payload, "worker response payload");
+        if (payload.ok === true) {
+          pending.resolve(
+            requireRecord(payload.observation, "worker observation"),
+          );
+        } else if (payload.ok === false && typeof payload.error === "string") {
+          pending.reject(
+            new Error(`browser worker rejected request: ${payload.error}`),
+          );
+        } else {
+          pending.reject(
+            new TypeError("browser worker response payload is invalid"),
+          );
+        }
+      } catch (error) {
+        pending.reject(error);
       }
     }
+  }
+
+  #failChannel(error) {
+    if (this.#closed) return;
+    this.#closed = true;
+    this.#failAll(error);
+    this.#onFailure(error);
   }
 
   #failAll(error) {
@@ -361,6 +467,9 @@ export class SubprocessBrowserDriver {
   #sessionId = null;
   #generation = null;
   #processId = null;
+  #owner = null;
+  #ready = false;
+  #stopRequested = false;
 
   constructor({ workerPath, workerDigest, profileRoot, launcher }) {
     if (!isAbsolute(workerPath))
@@ -389,28 +498,43 @@ export class SubprocessBrowserDriver {
   }
 
   async start(input, { signal } = {}) {
-    if (this.#child) throw new TypeError("browser worker is already started");
-    const verifiedWorkerBytes = await this.#readVerifiedWorkerArtifact();
-    await mkdir(this.#profileRoot, { recursive: true, mode: 0o700 });
-    this.#profileDir = join(
-      this.#profileRoot,
-      `${input.profileId}.${input.generation}.${randomUUID()}`,
-    );
-    await mkdir(this.#profileDir, { mode: 0o700 });
-    this.#verifiedWorkerPath = join(this.#profileDir, ".verified-worker");
-    await this.#writePrivateVerifiedWorker(verifiedWorkerBytes);
+    if (signal?.aborted) throw abortError();
+    if (this.#owner && !this.#owner.released) {
+      throw new TypeError(
+        "browser worker is already started or its owner is retained",
+      );
+    }
+    // Synchronous reservation also excludes two starts racing before their
+    // first await. Only this owner's own exit/close may release the slot.
+    const owner = new WorkerProcessOwner();
+    this.#owner = owner;
+    this.#child = null;
+    this.#client = null;
+    this.#ready = false;
+    this.#stopRequested = false;
     this.#sessionId = input.profileId;
     this.#generation = input.generation;
+    this.#processId = null;
     try {
+      const verifiedWorkerBytes = await this.#readVerifiedWorkerArtifact();
+      if (signal?.aborted) throw abortError();
+      await mkdir(this.#profileRoot, { recursive: true, mode: 0o700 });
+      this.#profileDir = join(
+        this.#profileRoot,
+        `${input.profileId}.${input.generation}.${randomUUID()}`,
+      );
+      await mkdir(this.#profileDir, { mode: 0o700 });
+      owner.ownProfile(this.#profileDir);
+      this.#verifiedWorkerPath = join(this.#profileDir, ".verified-worker");
+      await this.#writePrivateVerifiedWorker(verifiedWorkerBytes);
+      if (signal?.aborted) throw abortError();
+      owner.beginSpawn();
       this.#child = this.#launcher.spawn({
         workerPath: this.#verifiedWorkerPath,
         profileDir: this.#profileDir,
       });
-      if (
-        !this.#child?.stdin ||
-        !this.#child?.stdout ||
-        typeof this.#child.on !== "function"
-      ) {
+      owner.bindChild(this.#child);
+      if (!this.#child?.stdin || !this.#child?.stdout) {
         throw new TypeError(
           "launcher did not return a pipe-connected child process",
         );
@@ -420,22 +544,45 @@ export class SubprocessBrowserDriver {
         child: this.#child,
         sessionId: this.#sessionId,
         generation: this.#generation,
+        onFailure: () => {
+          if (this.#owner === owner) {
+            this.#ready = false;
+            this.#stopRequested = true;
+          }
+          owner.requestCleanup();
+          owner.requestTermination("SIGKILL");
+        },
       });
       const observed = await this.#client.request(
         "start",
         `${input.profileId}.${input.generation}`,
-        input,
+        { ...input, operationReceiptSchema: BROWSER_OPERATION_RECEIPT_SCHEMA },
         { signal },
       );
       if (observed.started !== true)
         throw new TypeError("worker did not acknowledge start");
+      if (
+        observed.operationReceiptSchema !== BROWSER_OPERATION_RECEIPT_SCHEMA
+      ) {
+        throw new TypeError(
+          "worker did not confirm the bound operation receipt contract",
+        );
+      }
+      if (signal?.aborted) throw abortError();
+      if (this.#stopRequested || owner.processEnded) {
+        throw new TypeError("browser worker ended or was fenced during start");
+      }
+      this.#ready = true;
       return { started: true, processId: this.#processId };
     } catch (error) {
-      this.#child?.kill?.("SIGKILL");
-      await this.#cleanupProfile();
-      this.#child = null;
-      this.#client = null;
+      this.#ready = false;
+      this.#stopRequested = true;
+      this.#client?.close();
+      owner.requestCleanup();
+      owner.requestTermination("SIGKILL");
       throw error;
+    } finally {
+      owner.finishPreparation();
     }
   }
 
@@ -448,24 +595,22 @@ export class SubprocessBrowserDriver {
 
   async dispatch(input, { signal } = {}) {
     this.#requireSession(input);
+    const expected = operationIdentity(input);
     let crossed = false;
     let resolveBoundary;
     const boundary = new Promise((resolve) => {
       resolveBoundary = resolve;
     });
-    const response = this.#client.request(
-      "dispatch",
-      input.operationId,
-      input,
-      {
+    const response = this.#client
+      .request("dispatch", input.operationId, input, {
         signal,
         onDispatched: () => {
           if (crossed) return;
           crossed = true;
           resolveBoundary();
         },
-      },
-    );
+      })
+      .then((observed) => validateOperationObservation(observed, expected));
     let earlyError = null;
     const settled = response.then(
       () => "resolved",
@@ -495,30 +640,48 @@ export class SubprocessBrowserDriver {
 
   async reconcile(input, { signal } = {}) {
     this.#requireSession(input);
-    return this.#client.request("reconcile", input.operationId, input, {
-      signal,
-    });
+    const expected = operationIdentity(input);
+    const observed = await this.#client.request(
+      "reconcile",
+      input.operationId,
+      input,
+      {
+        signal,
+      },
+    );
+    return validateOperationObservation(observed, expected);
   }
 
   async stop(input, { signal } = {}) {
-    this.#requireSession(input);
-    try {
-      const observed = await this.#client.request(
-        "stop",
-        `${input.profileId}.${input.generation}`,
-        input,
-        { signal },
-      );
-      if (observed.stopped !== true)
-        throw new TypeError("worker did not acknowledge stop");
-      return { stopped: true };
-    } finally {
-      this.#client?.close();
-      this.#child?.kill?.("SIGTERM");
-      this.#client = null;
-      this.#child = null;
-      await this.#cleanupProfile();
+    this.#requireIdentity(input);
+    if (signal?.aborted) throw abortError();
+    const owner = this.#owner;
+    const client = this.#client;
+    if (!this.#stopRequested) {
+      this.#stopRequested = true;
+      this.#ready = false;
+      try {
+        if (!owner.processEnded) {
+          const observed = await client.request(
+            "stop",
+            `${input.profileId}.${input.generation}`,
+            input,
+            { signal },
+          );
+          if (observed.stopped !== true)
+            throw new TypeError("worker did not acknowledge stop");
+        }
+      } finally {
+        client?.close();
+        owner.requestCleanup();
+        owner.requestTermination("SIGTERM");
+      }
     }
+    // The acknowledgement is only a protocol response. Actual same-child
+    // exit and closed stdio, then profile cleanup, establish stopped=true.
+    // Cancelling this wait leaves the owner and its event observers retained.
+    await owner.waitForCleanup(signal);
+    return { stopped: true };
   }
 
   async #readVerifiedWorkerArtifact() {
@@ -565,8 +728,18 @@ export class SubprocessBrowserDriver {
   }
 
   #requireSession(input) {
-    if (!this.#child || !this.#client)
+    if (
+      !this.#ready ||
+      !this.#child ||
+      !this.#client ||
+      this.#owner.processEnded
+    )
       throw new TypeError("browser worker is not started");
+    this.#requireIdentity(input);
+  }
+
+  #requireIdentity(input) {
+    if (!this.#owner) throw new TypeError("browser worker is not started");
     const generation = input.generation ?? input.profileGeneration;
     if (
       input.profileId !== this.#sessionId ||
@@ -577,13 +750,5 @@ export class SubprocessBrowserDriver {
     if (input.processId !== undefined && input.processId !== this.#processId) {
       throw new TypeError("browser worker process identity mismatch");
     }
-  }
-
-  async #cleanupProfile() {
-    if (!this.#profileDir) return;
-    const profileDir = this.#profileDir;
-    this.#profileDir = null;
-    this.#verifiedWorkerPath = null;
-    await rm(profileDir, { recursive: true, force: true });
   }
 }

@@ -291,3 +291,111 @@ fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
     assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
     Ok(())
 }
+
+fn write_production_config(path: &Path, value: &FinalUseAuthorizerConfig) -> Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(path)?;
+    file.write_all(&serde_json::to_vec(value)?)?;
+    Ok(())
+}
+
+fn production_fixture_config(root: &Path, socket: PathBuf) -> FinalUseAuthorizerConfig {
+    let signer = SigningKey::from_bytes(&[47; 32]);
+    let value = config(root, socket, signer.verifying_key().to_bytes());
+    // These structurally valid fixture values must never reach a peer in the
+    // permission/ancestry rejection tests below.
+    #[cfg(target_os = "linux")]
+    let value = FinalUseAuthorizerConfig {
+        issuer_process_identity: Some(IssuerProcessIdentityConfig {
+            executable_sha256: "a".repeat(64),
+            cgroup_sha256: "b".repeat(64),
+            boot_id_sha256: "c".repeat(64),
+        }),
+        ..value
+    };
+    value
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn production_open_requires_a_configured_linux_pin_before_state_creation() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let signer = SigningKey::from_bytes(&[48; 32]);
+    let value = config(
+        directory.path(),
+        directory.path().join("unused.sock"),
+        signer.verifying_key().to_bytes(),
+    );
+    let config_path = directory.path().join("production.json");
+    write_production_config(&config_path, &value)?;
+    let Err(error) = UnixFinalUseAuthorizer::open_production(&config_path) else {
+        return Err("production entry accepted a missing Linux process pin".into());
+    };
+    assert!(
+        error
+            .to_string()
+            .contains("requires a configured Linux issuer process identity")
+    );
+    assert!(!value.authority_state_dir.exists());
+    // The separate legacy interface keeps its original active compatibility test.
+    drop(UnixFinalUseAuthorizer::open(&config_path)?);
+    Ok(())
+}
+
+#[test]
+fn production_open_requires_protected_configuration_before_state_creation() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let value = production_fixture_config(directory.path(), directory.path().join("unused.sock"));
+    let config_path = directory.path().join("production.json");
+    write_production_config(&config_path, &value)?;
+    std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o666))?;
+    let Err(error) = UnixFinalUseAuthorizer::open_production(&config_path) else {
+        return Err("production entry accepted writable authority configuration".into());
+    };
+    assert!(
+        error
+            .to_string()
+            .contains("protected root/owner regular file")
+    );
+    assert!(!value.authority_state_dir.exists());
+    Ok(())
+}
+
+#[tokio::test]
+async fn production_exchange_rejects_writable_intermediate_socket_ancestor() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let root = directory.path().canonicalize()?;
+    std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700))?;
+    let intermediate = root.join("intermediate");
+    let private_socket_root = intermediate.join("socket-owner");
+    std::fs::create_dir_all(&private_socket_root)?;
+    std::fs::set_permissions(&intermediate, std::fs::Permissions::from_mode(0o700))?;
+    std::fs::set_permissions(&private_socket_root, std::fs::Permissions::from_mode(0o700))?;
+    let (_listener, socket) = listener(&private_socket_root, "a.sock").await?;
+    let value = production_fixture_config(&root, socket.clone());
+    let config_path = root.join("production.json");
+    write_production_config(&config_path, &value)?;
+    let authorizer = UnixFinalUseAuthorizer::open_production(&config_path)?;
+    // The safe immediate parent is insufficient when an earlier ancestor can
+    // be rewritten. Both checks use the real owned temporary directories.
+    validate_pinned_issuer_ancestors(&private_socket_root, value.issuer_uid)?;
+    std::fs::set_permissions(&intermediate, std::fs::Permissions::from_mode(0o777))?;
+    validate_issuer_socket(&socket, value.issuer_uid)?;
+    let Err(error) = authorizer.request_grant(&binding(51)).await else {
+        return Err("production exchange accepted unsafe socket ancestry".into());
+    };
+    assert!(
+        error
+            .to_string()
+            .contains("final-use issuer socket ancestry is not protected")
+    );
+    Ok(())
+}

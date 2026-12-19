@@ -5,7 +5,7 @@
 //! supply its original authenticated five-lane inputs and the descriptor this
 //! same native image opened before credential drop. It grants no kernel role.
 
-use std::fs::File;
+use codex_hepta_hos2_io::Hos2ProcessFile;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -181,6 +181,8 @@ impl AgentdG2NativeOperationHost {
 
 /// Attach the actual G2 device to the original protected production composition.
 ///
+/// The trusted native boundary supplies an already typed HOS2 process file.
+/// Its unsafe ABI acquisition is not inferred from discovery or QueryAbi.
 /// Device discovery validates the actual PID/parent/image/bootstrap and QueryAbi
 /// before opening any writer. The original Root composition retains its live
 /// verifier, Current/material recovery and original Device/Notes frontier owners.
@@ -189,7 +191,7 @@ impl AgentdG2NativeOperationHost {
 pub async fn attach_g2_native_operation_host(
     config: &mut AgentdConfig,
     inputs: AgentdRootProductionInputs,
-    descriptor: File,
+    descriptor: Hos2ProcessFile,
     image: AgentdG2NativeImage<'_>,
 ) -> Result<AgentdG2NativeOperationHost, AgentdError> {
     attach_native_host(config, inputs, descriptor, image, Admission::Native).await
@@ -201,7 +203,7 @@ pub async fn attach_g2_native_operation_host(
 pub async fn attach_g2_native_cpu_policy_host(
     config: &mut AgentdConfig,
     inputs: AgentdRootProductionInputs,
-    descriptor: File,
+    descriptor: Hos2ProcessFile,
     image: AgentdG2NativeImage<'_>,
 ) -> Result<AgentdG2NativeOperationHost, AgentdError> {
     attach_native_host(config, inputs, descriptor, image, Admission::CpuPolicy).await
@@ -215,7 +217,7 @@ enum Admission {
 async fn attach_native_host(
     config: &mut AgentdConfig,
     inputs: AgentdRootProductionInputs,
-    descriptor: File,
+    descriptor: Hos2ProcessFile,
     image: AgentdG2NativeImage<'_>,
     admission: Admission,
 ) -> Result<AgentdG2NativeOperationHost, AgentdError> {

@@ -4,7 +4,7 @@
 //! Bootstrap values only select existing slots; opening a file or supplying
 //! different identifiers never grants a native capability.
 
-use std::fs::File;
+use codex_hepta_hos2_io::Hos2ProcessFile;
 use std::os::fd::AsRawFd;
 
 #[path = "hos2_device_bootstrap.rs"]
@@ -70,14 +70,14 @@ trait ControlTransport: Send + Sync {
 }
 
 struct FileTransport {
-    file: File,
+    file: Hos2ProcessFile,
 }
 
 impl ControlTransport for FileTransport {
     fn read_only_transport(&self) -> Result<codex_hepta_memory::Hos2ReadOnlyTransport, String> {
         self.file
             .try_clone()
-            .map(codex_hepta_memory::Hos2ReadOnlyTransport::from_file)
+            .map(codex_hepta_memory::Hos2ReadOnlyTransport::from_process_file)
             .map_err(|error| error.to_string())
     }
     fn exchange(&self, input: &[u8], output: &mut [u8]) -> Result<(), String> {
@@ -89,7 +89,9 @@ impl ControlTransport for FileTransport {
         // SAFETY: both borrowed, initialized frame buffers and this descriptor
         // remain live for this synchronous ioctl. The lengths describe their
         // actual bounds. HOS2 snapshots input and copies output before return;
-        // it retains no Rust reference. The File retains the process binding.
+        // it retains no Rust reference. Hos2ProcessFile's unsafe acquisition
+        // establishes this ABI before any probe; QueryAbi only checks protocol
+        // and role data. The retained typed file preserves the process binding.
         let result =
             unsafe { libc::ioctl(self.file.as_raw_fd(), HOS2_IOCTL, descriptor.as_mut_ptr()) };
         if result != 0 {
@@ -120,7 +122,9 @@ impl AgentdHos2Device {
     /// Attach only through an explicitly supplied, already-open process file
     /// and the existing HOS2BOOT v2 page. No environment switch enables effects
     /// and no authority, writer or signer is manufactured by this constructor.
-    pub fn from_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+    /// The typed file's unsafe ABI acquisition must precede this safe protocol
+    /// check; bootstrap contents and QueryAbi cannot establish memory safety.
+    pub fn from_bootstrap(file: Hos2ProcessFile, bootstrap: &[u8]) -> Result<Self, String> {
         Self::attach(Box::new(FileTransport { file }), bootstrap)
     }
 
@@ -128,7 +132,10 @@ impl AgentdHos2Device {
     /// process-bound file and the sealed HOS2BOOT v3 page. Root must remain PID 1
     /// and the actual parent. QueryAbi must independently match this image's
     /// capability space. This does not create a writer, issuer or FinalUse grant.
-    pub fn from_g2_initial_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+    pub fn from_g2_initial_bootstrap(
+        file: Hos2ProcessFile,
+        bootstrap: &[u8],
+    ) -> Result<Self, String> {
         Self::attach_profile(
             Box::new(FileTransport { file }),
             bootstrap,
@@ -140,7 +147,10 @@ impl AgentdHos2Device {
     /// declared bytes). The generation is kernel discovery, not a Supervisor
     /// registry generation or proof of saved retirement. History-only role 5
     /// is deliberately outside this management constructor.
-    pub fn from_g2_successor_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+    pub fn from_g2_successor_bootstrap(
+        file: Hos2ProcessFile,
+        bootstrap: &[u8],
+    ) -> Result<Self, String> {
         Self::attach_profile(
             Box::new(FileTransport { file }),
             bootstrap,

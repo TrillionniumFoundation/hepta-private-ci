@@ -90,29 +90,63 @@ pub struct FinalUseAuthorizerConfig {
     #[serde(default)]
     pub revoked_grant_ids: BTreeSet<String>,
     pub issuer_timeout_ms: u64,
-    /// Optional Linux process pin. Unpinned legacy configurations keep their existing checks.
+    /// Linux process pin required by `open_production`. Legacy `open` and
+    /// `from_config` retain their optional-pin compatibility contract.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issuer_process_identity: Option<IssuerProcessIdentityConfig>,
 }
 
-/// Production runtime.codex authorizer. The independent endpoint decides
-/// whether to issue a grant; this process only verifies and consumes it.
+/// runtime.codex authorizer. Production callers use `open_production` with
+/// protected external configuration. The independent endpoint decides whether
+/// to issue a grant; this process only verifies and consumes it.
 pub struct UnixFinalUseAuthorizer {
     issuer_socket: PathBuf,
     issuer_uid: u32,
     issuer_timeout: Duration,
+    #[cfg(unix)]
+    production_socket_ancestry: bool,
     #[cfg(target_os = "linux")]
     issuer_process_identity: Option<IssuerProcessIdentityConfig>,
     authority: FinalUseAuthority,
 }
 
 impl UnixFinalUseAuthorizer {
+    /// Open the production authority port from protected external configuration.
+    ///
+    /// Linux requires a configured process identity before authority state is
+    /// opened. No identity is learned from the peer. Every Unix production
+    /// exchange checks the complete socket ancestry before connecting.
+    #[cfg(unix)]
+    pub fn open_production(config_path: &Path) -> Result<Self> {
+        let config: FinalUseAuthorizerConfig =
+            serde_json::from_slice(&read_private_config(config_path)?)?;
+        #[cfg(target_os = "linux")]
+        if config.issuer_process_identity.is_none() {
+            return Err(
+                "production final-use authority requires a configured Linux issuer process identity"
+                    .into(),
+            );
+        }
+        let mut authorizer = Self::from_config(config)?;
+        authorizer.production_socket_ancestry = true;
+        Ok(authorizer)
+    }
+
+    #[cfg(not(unix))]
+    pub fn open_production(_config_path: &Path) -> Result<Self> {
+        Err("runtime.codex final-use authority configuration requires Unix".into())
+    }
+
+    /// Compatibility constructor. Unpinned legacy configurations retain their
+    /// existing checks; production executable callers use `open_production`.
     pub fn open(config_path: &Path) -> Result<Self> {
         let config: FinalUseAuthorizerConfig =
             serde_json::from_slice(&read_private_config(config_path)?)?;
         Self::from_config(config)
     }
 
+    /// Compatibility constructor for an explicitly supplied host configuration.
+    /// This does not confer the production executable's protected-file policy.
     pub fn from_config(config: FinalUseAuthorizerConfig) -> Result<Self> {
         if !config.issuer_socket.is_absolute() || !config.authority_state_dir.is_absolute() {
             return Err("final-use authority socket and state directory must be absolute".into());
@@ -141,6 +175,8 @@ impl UnixFinalUseAuthorizer {
             issuer_socket: config.issuer_socket,
             issuer_uid: config.issuer_uid,
             issuer_timeout,
+            #[cfg(unix)]
+            production_socket_ancestry: false,
             #[cfg(target_os = "linux")]
             issuer_process_identity: config.issuer_process_identity,
             authority,
@@ -168,8 +204,10 @@ impl UnixFinalUseAuthorizer {
     #[cfg(unix)]
     async fn request_grant(&self, binding: &FinalUseBinding) -> Result<IssuerResponse> {
         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        let check_ancestors = self.production_socket_ancestry;
         #[cfg(target_os = "linux")]
-        if self.issuer_process_identity.is_some() {
+        let check_ancestors = check_ancestors || self.issuer_process_identity.is_some();
+        if check_ancestors {
             let parent = self
                 .issuer_socket
                 .parent()
@@ -523,7 +561,7 @@ fn validate_issuer_socket(path: &Path, issuer_uid: u32) -> Result<()> {
     Ok(())
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 fn validate_pinned_issuer_ancestors(parent: &Path, issuer_uid: u32) -> Result<()> {
     use std::os::unix::fs::MetadataExt;
 

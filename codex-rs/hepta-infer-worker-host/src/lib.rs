@@ -14,6 +14,16 @@ pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+// Keep the original numerical reference driver outside default product builds.
+// Unit tests exercise its original receipt and rejection oracles on the current
+// worker contract; the explicit legacy feature exposes the qualification API.
+#[cfg(any(test, feature = "legacy-local-model-boundary"))]
+mod memory_cell_driver;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellBindingV1;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellDriver;
+
 pub mod final_use_authorizer;
 #[cfg(feature = "experimental-local-model")]
 pub mod local_model;

@@ -11,6 +11,9 @@ publish = false
 default = ["codex-hepta-agentd/default"]
 # This driver boundary is not part of the default product runtime.
 experimental-local-model = []
+# Optional numerical reference driver. This feature is qualification-only and
+# does not admit a provider, issue authority, or enable the product runtime.
+legacy-local-model-boundary = []
 
 [lib]
 name = "codex_hepta_infer_worker_host"

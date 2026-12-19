@@ -118,7 +118,7 @@ async fn main() -> Result<()> {
         .as_deref()
         .map(UnixOutputProtector::open)
         .transpose()?;
-    let authorizer = UnixFinalUseAuthorizer::open(&final_use_authority_config)?;
+    let authorizer = UnixFinalUseAuthorizer::open_production(&final_use_authority_config)?;
     let driver = AppServerModelDriver::new(NativeWorkerConfig {
         agentd_socket,
         agent_id: agent_id.clone(),

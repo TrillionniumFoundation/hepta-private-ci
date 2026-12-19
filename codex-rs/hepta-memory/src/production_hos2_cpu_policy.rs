@@ -35,18 +35,9 @@ impl Hos2CpuPolicyClock {
     pub fn read(&self) -> Result<u64, String> {
         match &self.0 {
             ClockSource::Boottime => {
-                let mut value = libc::timespec {
-                    tv_sec: 0,
-                    tv_nsec: 0,
-                };
-                // SAFETY: value is initialized and writable for this synchronous
-                // OS call. This path invokes no embedding-supplied callback.
-                if unsafe { libc::clock_gettime(libc::CLOCK_BOOTTIME, &mut value) } != 0 {
-                    return Err(format!(
-                        "CLOCK_BOOTTIME observation failed: {}",
-                        std::io::Error::last_os_error()
-                    ));
-                }
+                let value =
+                    rustix::time::clock_gettime_dynamic(rustix::time::DynamicClockId::Boottime)
+                        .map_err(|error| format!("CLOCK_BOOTTIME observation failed: {error}"))?;
                 let seconds = u64::try_from(value.tv_sec)
                     .map_err(|_| "CLOCK_BOOTTIME seconds are negative".to_string())?;
                 let nanos = u64::try_from(value.tv_nsec)

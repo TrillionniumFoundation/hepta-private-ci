@@ -7,6 +7,7 @@ use super::FileTransport;
 use super::ProcessIdentity;
 use super::read16;
 use super::read64;
+use codex_hepta_hos2_io::Hos2ProcessFile;
 use codex_hepta_memory::HOS2_CPU_PERIOD_NS;
 use codex_hepta_memory::Hos2DeliveryId;
 use codex_hepta_memory::Hos2DeliveryObservation;
@@ -16,7 +17,6 @@ use codex_hepta_memory::Hos2InstallContradiction;
 use codex_hepta_memory::Hos2InstallOutcome;
 use codex_hepta_memory::Hos2RetirementObservation;
 use codex_hepta_memory::Hos2RetirementPermit;
-use std::fs::File;
 
 // The retained original G2 request profile, not a grant to this successor.
 const ORIGINAL_MANAGE_SLOT: u64 = 2;
@@ -38,7 +38,12 @@ impl AgentdHos2HistoryDevice {
     /// receiving another image's file does not transfer kernel capabilities.
     /// QueryAbi must report this successor's local space, not either old D space.
     /// No writer, issuer, FinalUse owner, grant or terminal state is created.
-    pub fn from_g2_successor_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+    /// The typed file already carries the unsafe native ABI premise; this
+    /// constructor validates protocol and role data, not that premise.
+    pub fn from_g2_successor_bootstrap(
+        file: Hos2ProcessFile,
+        bootstrap: &[u8],
+    ) -> Result<Self, String> {
         Self::attach(
             Box::new(FileTransport { file }),
             bootstrap,
