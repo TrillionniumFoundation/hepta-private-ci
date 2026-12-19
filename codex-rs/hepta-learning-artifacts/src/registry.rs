@@ -234,22 +234,35 @@ impl ArtifactRegistry {
         let entry = self.artifacts.get(&change.artifact_id).ok_or_else(|| {
             ArtifactRegistryError::ArtifactNotFound(change.artifact_id.to_string())
         })?;
-        if entry.manifest.producer_id == change.evaluator_id {
-            return Err(ArtifactRegistryError::ProducerSelfEvaluates(
-                change.artifact_id.to_string(),
-            ));
+        #[cfg(feature = "hia-native")]
+        {
+            crate::transition_native::registry(
+                entry.state,
+                next,
+                &entry.manifest.producer_id,
+                &change.evaluator_id,
+                &change.artifact_id,
+            )
         }
-        if entry.state == ArtifactState::Revoked {
-            return Err(ArtifactRegistryError::RevokedArtifactCannotTransition(
-                change.artifact_id.to_string(),
-            ));
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if entry.manifest.producer_id == change.evaluator_id {
+                return Err(ArtifactRegistryError::ProducerSelfEvaluates(
+                    change.artifact_id.to_string(),
+                ));
+            }
+            if entry.state == ArtifactState::Revoked {
+                return Err(ArtifactRegistryError::RevokedArtifactCannotTransition(
+                    change.artifact_id.to_string(),
+                ));
+            }
+            if entry.state == next {
+                return Err(ArtifactRegistryError::StateAlreadyApplied(
+                    change.artifact_id.to_string(),
+                ));
+            }
+            Ok(())
         }
-        if entry.state == next {
-            return Err(ArtifactRegistryError::StateAlreadyApplied(
-                change.artifact_id.to_string(),
-            ));
-        }
-        Ok(())
     }
 
     fn lineage_is_eligible(&self, artifact_id: &StableId) -> bool {
@@ -409,3 +422,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "registry_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "registry_native_tests.rs"]
+mod native_tests;

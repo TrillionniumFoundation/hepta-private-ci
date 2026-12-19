@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "artifact-lifecycle",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -212,3 +213,8 @@ pub use neuron_sparse::neuron_sparse;
 mod memory_cell_q12;
 #[cfg(feature = "memory-cell-q12")]
 pub use memory_cell_q12::memory_cell_q12;
+
+#[cfg(feature = "artifact-lifecycle")]
+mod artifact_lifecycle;
+#[cfg(feature = "artifact-lifecycle")]
+pub use artifact_lifecycle::artifact_lifecycle;

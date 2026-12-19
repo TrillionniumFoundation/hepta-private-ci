@@ -83,4 +83,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
     }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
+        link_native("artifact_lifecycle");
+    }
 }
