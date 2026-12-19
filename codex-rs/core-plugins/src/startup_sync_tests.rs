@@ -1345,6 +1345,59 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
 }
 
 #[test]
+fn curated_zip_rejects_duplicate_entry_without_overwriting_first_file() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    let options = SimpleFileOptions::default();
+    writer.start_file("root/manifest.json", options).unwrap();
+    writer.write_all(b"original").unwrap();
+    // Zip versions may reject duplicate names during creation instead of
+    // leaving both entries for the extraction boundary to reject.
+    let duplicate_rejected = match writer.start_file("root/manifest.json", options) {
+        Ok(()) => {
+            writer.write_all(b"replacement").unwrap();
+            false
+        }
+        Err(zip::result::ZipError::InvalidArchive(error))
+            if error == "Duplicate filename" || error.starts_with("Duplicate filename: ") =>
+        {
+            true
+        }
+        Err(error) => panic!("unexpected duplicate ZIP admission result: {error}"),
+    };
+    // When the ZIP writer rejects a duplicate name, that writer is poisoned:
+    // finish() can return the same InvalidArchive error. Rebuild the original
+    // single-entry archive independently to exercise extraction without
+    // mistaking writer finalization for an extraction-boundary failure.
+    let zip = if duplicate_rejected {
+        let mut clean_writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        clean_writer
+            .start_file("root/manifest.json", options)
+            .unwrap();
+        clean_writer.write_all(b"original").unwrap();
+        clean_writer.finish().unwrap().into_inner()
+    } else {
+        writer.finish().unwrap().into_inner()
+    };
+    let dir = tempdir().unwrap();
+    let extracted = extract_zipball_to_dir(&zip, dir.path());
+    if duplicate_rejected {
+        extracted.expect("single-entry archive must extract");
+        assert_eq!(
+            std::fs::read(dir.path().join("manifest.json")).unwrap(),
+            b"original",
+        );
+    } else {
+        assert!(
+            extracted.is_err(),
+            "extraction must reject duplicate ZIP names"
+        );
+        // The current extractor rejects duplicate names before creating entries.
+        assert!(!dir.path().join("manifest.json").exists());
+    }
+}
+
+#[test]
 fn curated_archive_entry_types_must_match_files_and_directories() {
     assert!(supported_zip_entry_type(
         /*unix_mode*/ None, /*is_directory*/ false
@@ -1583,10 +1636,17 @@ fn extract_zipball_masks_special_permission_bits() {
     let destination = tempdir().expect("destination");
 
     extract_zipball_to_dir(&bytes, destination.path()).expect("extract archive");
-    let mode = std::fs::metadata(destination.path().join("plugin"))
-        .expect("plugin metadata")
-        .permissions()
-        .mode();
+    let extracted = destination.path().join("plugin");
+    let metadata = std::fs::symlink_metadata(&extracted).expect("plugin metadata");
+    assert!(
+        metadata.file_type().is_file(),
+        "extracted entry is a regular file"
+    );
+    assert_eq!(
+        std::fs::read(&extracted).expect("plugin content"),
+        b"plugin"
+    );
+    let mode = metadata.permissions().mode();
     assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
     assert_eq!(mode & 0o777, 0o755);
 }

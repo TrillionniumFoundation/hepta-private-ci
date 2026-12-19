@@ -1716,3 +1716,6 @@ fn subunit_covariance_counts_against_zero_risk_budget() {
         select_output_portfolio_v1(&context, &constraints, &candidates).expect("bounded selection");
     assert_eq!(receipt.disposition, OutputPortfolioDispositionV1::NoChange);
 }
+
+#[path = "output_portfolio_original_replay_tests.rs"]
+mod original_replay;

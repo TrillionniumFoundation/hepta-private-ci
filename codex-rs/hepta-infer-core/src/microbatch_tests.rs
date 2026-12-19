@@ -811,3 +811,6 @@ fn benchmark_64_256_1024_4096_scopes() {
         );
     }
 }
+
+#[path = "microbatch_original_clock_tests.rs"]
+mod original_clock;

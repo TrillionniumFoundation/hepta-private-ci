@@ -98,14 +98,14 @@ impl FeatureCacheV1 {
             encoder_digest: snapshot.encoder_digest(),
             input_digest: snapshot.input_digest(),
         };
-        // One generation, scope, encoder and input must have exactly one
-        // immutable feature value.  Replacing it silently would let different
-        // cells consume conflicting representations under the same binding.
+        // One scope, encoder and input must have exactly one immutable snapshot.
+        // A changed generation requires explicit invalidation of this key before
+        // replacement; otherwise cells could consume conflicting representations.
         if let Some(existing) = self.entries.get(&key) {
             if existing.generation().get() > snapshot.generation().get() {
                 return Err(CellWorkerError::StaleFeatureGeneration);
             }
-            if existing.generation() == snapshot.generation() && existing != &snapshot {
+            if existing != &snapshot {
                 return Err(CellWorkerError::FeatureSnapshotConflict);
             }
         } else if self.entries.len() >= MAX_INDEX_ENTRIES {
@@ -207,6 +207,9 @@ pub struct CompatibleModelKeyV1 {
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct CompatibleModelIndexV1 {
     entries: BTreeMap<CompatibleModelKeyV1, BTreeSet<StableId>>,
+    // Each live cell is bound to exactly one compatible model/encoder shape.
+    // Explicit retirement is required before re-registering a different key.
+    cell_bindings: BTreeMap<StableId, CompatibleModelKeyV1>,
     entry_count: usize,
 }
 
@@ -219,18 +222,25 @@ impl CompatibleModelIndexV1 {
         if key.model_digest.is_zero() || key.encoder_digest.is_zero() || key.output_width == 0 {
             return Err(CellWorkerError::InvalidModelKey);
         }
-        let already_registered = self
-            .entries
-            .get(&key)
-            .is_some_and(|cells| cells.contains(&cell_id));
-        if !already_registered && self.entry_count >= MAX_INDEX_ENTRIES {
+        if let Some(existing_key) = self.cell_bindings.get(&cell_id) {
+            if existing_key != &key {
+                return Err(CellWorkerError::CellModelConflict);
+            }
+            // Re-registering the identical identity is idempotent and does not
+            // consume additional capacity.
+            return Ok(());
+        }
+        if self.entry_count >= MAX_INDEX_ENTRIES {
             return Err(CellWorkerError::IndexCapacity);
         }
-        if self.entries.entry(key).or_default().insert(cell_id) {
-            // Keep registration O(log N): scanning all sets on every insert
-            // made the model's "second index" O(N^2) for large cell fleets.
-            self.entry_count += 1;
-        }
+        self.entries
+            .entry(key.clone())
+            .or_default()
+            .insert(cell_id.clone());
+        self.cell_bindings.insert(cell_id, key);
+        // Keep registration O(log N): scanning all sets on every insert
+        // made the model's "second index" O(N^2) for large cell fleets.
+        self.entry_count += 1;
         Ok(())
     }
 
@@ -246,6 +256,9 @@ impl CompatibleModelIndexV1 {
     /// cell must not remain discoverable after a generation-fenced cutover.
     /// Idempotent retries cannot decrement the capacity accounting twice.
     pub fn unregister(&mut self, key: &CompatibleModelKeyV1, cell_id: &StableId) -> bool {
+        if self.cell_bindings.get(cell_id) != Some(key) {
+            return false;
+        }
         let Some(cells) = self.entries.get_mut(key) else {
             return false;
         };
@@ -253,6 +266,7 @@ impl CompatibleModelIndexV1 {
             return false;
         }
         let empty = cells.is_empty();
+        self.cell_bindings.remove(cell_id);
         self.entry_count -= 1;
         if empty {
             self.entries.remove(key);
@@ -272,6 +286,8 @@ impl CompatibleModelIndexV1 {
                 true
             }
         });
+        self.cell_bindings
+            .retain(|_, key| key.model_digest != model_digest);
         self.entry_count -= removed;
         removed
     }
@@ -387,6 +403,7 @@ pub enum CellWorkerError {
     FeatureSnapshotConflict,
     StaleFeatureGeneration,
     InvalidModelKey,
+    CellModelConflict,
     ZeroBatchSize,
     Queue(CellBatchError),
 }

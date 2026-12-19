@@ -272,6 +272,9 @@ fn cache_rejects_same_generation_equivocation_and_older_rewrites() {
     );
 
     cache
+        .invalidate_scope_generation(scope.clone(), generation(/*value*/ 3))
+        .expect("explicit forward generation cutover");
+    cache
         .insert(scope.clone(), snapshot(3, vec![4, 5, 6]))
         .expect("forward generation replacement");
     assert_eq!(
@@ -664,3 +667,6 @@ fn retired_model_and_cell_eviction_are_idempotent() {
     assert_eq!(index.invalidate_model(new_model), MAX_INDEX_ENTRIES - 1);
     assert_eq!(index.entry_count, 1);
 }
+
+#[path = "cell_worker_original_owner_tests.rs"]
+mod original_owners;

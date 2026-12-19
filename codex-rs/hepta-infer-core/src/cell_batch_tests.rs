@@ -12,9 +12,28 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
+fn fixture_snapshot(
+    generation: Generation,
+    encoder_digest: Digest32,
+    source_input: &str,
+    features: Vec<i64>,
+) -> Result<ImmutableFeatureSnapshotV1, CellBatchError> {
+    ImmutableFeatureSnapshotV1::new_for_input(
+        generation,
+        encoder_digest,
+        digest(source_input),
+        features,
+    )
+}
+
 fn snapshot() -> ImmutableFeatureSnapshotV1 {
-    ImmutableFeatureSnapshotV1::new(generation(/*value*/ 1), digest("encoder"), vec![1, 2, 3])
-        .expect("snapshot")
+    fixture_snapshot(
+        generation(/*value*/ 1),
+        digest("encoder"),
+        "src:123",
+        vec![1, 2, 3],
+    )
+    .expect("snapshot")
 }
 
 #[test]
@@ -23,6 +42,7 @@ fn zero_delta_preserves_the_no_update_baseline() {
         id("cell:a"),
         id("organ:a"),
         generation(/*value*/ 1),
+        digest("encoder"),
         vec![2, 3, 5],
         /*bias*/ 7,
     )
@@ -38,6 +58,7 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
         id("cell:a"),
         id("organ:a"),
         generation(/*value*/ 1),
+        digest("encoder"),
         vec![1, 1, 1],
         /*bias*/ 0,
     )
@@ -46,6 +67,7 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
         id("cell:b"),
         id("organ:a"),
         generation(/*value*/ 1),
+        digest("encoder"),
         vec![1, 1, 1],
         /*bias*/ 0,
     )
@@ -64,9 +86,13 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
             .feature_generation,
         generation(/*value*/ 1)
     );
-    let stale =
-        ImmutableFeatureSnapshotV1::new(generation(/*value*/ 2), digest("encoder"), vec![1, 2, 3])
-            .expect("successor snapshot");
+    let stale = fixture_snapshot(
+        generation(/*value*/ 2),
+        digest("encoder"),
+        "src:123",
+        vec![1, 2, 3],
+    )
+    .expect("successor snapshot");
     assert_eq!(
         first.activate(&stale),
         Err(CellBatchError::GenerationMismatch)
@@ -76,14 +102,19 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
 #[test]
 fn feature_and_activation_batches_preserve_generation() {
     let first = snapshot();
-    let second =
-        ImmutableFeatureSnapshotV1::new(generation(/*value*/ 1), digest("encoder"), vec![3, 2, 1])
-            .expect("snapshot");
+    let second = fixture_snapshot(
+        generation(/*value*/ 1),
+        digest("encoder"),
+        "src:321",
+        vec![3, 2, 1],
+    )
+    .expect("snapshot");
     let batch = FeatureBatchV1::new(vec![first, second]).expect("feature batch");
     let head = CellAdapterHeadV1::new(
         id("cell:a"),
         id("organ:a"),
         generation(/*value*/ 1),
+        digest("encoder"),
         vec![1, 1, 1],
         /*bias*/ 0,
     )
@@ -180,3 +211,6 @@ fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
     assert_eq!(second[0].scope_id, id("scope:1"));
     assert!(queue.queues.is_empty());
 }
+
+#[path = "cell_batch_original_owner_tests.rs"]
+mod original_owners;

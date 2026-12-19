@@ -505,7 +505,14 @@ async fn thread_start_history_mode_accepts_legacy_and_paginated() -> Result<()> 
 #[tokio::test]
 async fn thread_start_accepts_absolute_runtime_workspace_roots() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let mut home_builder = tempfile::Builder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        home_builder.permissions(std::fs::Permissions::from_mode(0o700));
+    }
+    let codex_home = home_builder.prefix("codex-home-").tempdir()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let cwd_tmp = TempDir::new()?;

@@ -17,6 +17,10 @@ use crate::Generation;
 use crate::StableId;
 
 pub const EXECUTION_CONTRACT_VERSION_V1: &str = "hepta.execution.contract.v1";
+/// The supported Codex protocol is a wire contract, not an upstream crate dependency.
+pub const CODEX_APP_SERVER_V2_PROTOCOL_ID_V1: &str = "codex.app-server.v2";
+/// Keep pure Cell admission at the same bound as the legacy App Server adapter.
+pub const MAX_CODEX_APP_SERVER_VERSION_BYTES_V1: usize = 128;
 
 /// The execution surface requested by a cell.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -90,6 +94,13 @@ impl GenerationFenceWitnessV1 {
         if self.predecessor_generation == Some(self.generation) {
             return Err(ExecutionContractError::GenerationSelfPredecessor);
         }
+        // A writer handoff names the exact generation that was fenced.
+        let Some(predecessor) = self.predecessor_generation else {
+            return Err(ExecutionContractError::NonSuccessorGeneration);
+        };
+        if predecessor.get().checked_add(1) != Some(self.generation.get()) {
+            return Err(ExecutionContractError::NonSuccessorGeneration);
+        }
         if !self.old_writer_fenced || !self.route_cutover_observed {
             return Err(ExecutionContractError::FenceNotComplete);
         }
@@ -115,6 +126,17 @@ impl CodexTurnBindingV1 {
     pub fn validate(&self) -> Result<(), ExecutionContractError> {
         if self.app_server_version.is_empty() {
             return Err(ExecutionContractError::EmptyText("app server version"));
+        }
+        if self.app_server_version.len() > MAX_CODEX_APP_SERVER_VERSION_BYTES_V1
+            || self
+                .app_server_version
+                .bytes()
+                .any(|byte| byte.is_ascii_control())
+        {
+            return Err(ExecutionContractError::InvalidAppServerVersion);
+        }
+        if self.protocol_id.as_str() != CODEX_APP_SERVER_V2_PROTOCOL_ID_V1 {
+            return Err(ExecutionContractError::UnsupportedProtocol);
         }
         if self.source_admission_digest.is_zero() {
             return Err(ExecutionContractError::ZeroDigest("source admission"));
@@ -259,7 +281,12 @@ pub struct ToolOutcomeV1 {
 
 impl ToolOutcomeV1 {
     pub fn validate(&self) -> Result<(), ExecutionContractError> {
-        if self.terminal_observed && self.stdout_digest.is_none() && self.stderr_digest.is_none() {
+        // A silent process can still provide an observed terminal exit.
+        if self.terminal_observed
+            && self.exit_code.is_none()
+            && self.stdout_digest.is_none()
+            && self.stderr_digest.is_none()
+        {
             return Err(ExecutionContractError::MissingTerminalOutcome);
         }
         if self.stdout_digest.is_some_and(Digest32::is_zero)
@@ -434,6 +461,7 @@ impl RuntimeReceiptV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RuntimeExecutionError {
     InvalidIntent(ExecutionContractError),
+    InvalidReceipt(ExecutionContractError),
     Rejected,
     Indeterminate,
     Transport(String),
@@ -460,12 +488,44 @@ pub trait NativeExecutionAdapter: Send + Sync {
     ) -> impl Future<Output = Result<RuntimeReceiptV1, RuntimeExecutionError>> + Send;
 }
 
+/// Admit a native tool call through the shared structural safety gate.
+///
+/// Unlike calling `NativeExecutionAdapter::execute` directly, this entry
+/// rejects an invalid or expired intent before any backend invocation and
+/// rechecks the returned receipt against the exact tool, arguments, host,
+/// idempotency key, generation and payload before forwarding it to the caller.
+///
+/// This does not authenticate physical host evidence, grant Final-use, or
+/// replace the production writer / independent observer.
+pub async fn execute_native_tool_intent<A: NativeExecutionAdapter>(
+    adapter: &A,
+    now_ms: u64,
+    intent: RuntimeToolIntentV1,
+) -> Result<RuntimeReceiptV1, RuntimeExecutionError> {
+    intent
+        .validate()
+        .map_err(RuntimeExecutionError::InvalidIntent)?;
+    if now_ms >= intent.cell.deadline_ms {
+        return Err(RuntimeExecutionError::InvalidIntent(
+            ExecutionContractError::ExpiredDeadline,
+        ));
+    }
+
+    let receipt = adapter.execute(intent.clone()).await?;
+    receipt
+        .validate_against(&intent)
+        .map_err(RuntimeExecutionError::InvalidReceipt)?;
+    Ok(receipt)
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ExecutionContractError {
     EmptyText(&'static str),
     ExpiredDeadline,
     ZeroDigest(&'static str),
     ZeroConnection,
+    InvalidAppServerVersion,
+    UnsupportedProtocol,
     PayloadScopeMismatch,
     ToolPayloadMismatch,
     WrongIntentKind,
@@ -478,6 +538,7 @@ pub enum ExecutionContractError {
     StatusRecoveryMismatch,
     WriterIdentityCollision,
     GenerationSelfPredecessor,
+    NonSuccessorGeneration,
     FenceNotComplete,
 }
 

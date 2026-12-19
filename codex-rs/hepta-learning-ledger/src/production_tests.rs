@@ -1141,3 +1141,6 @@ mod binding_audit;
 
 #[path = "production_unlearning_recovery_tests.rs"]
 mod production_unlearning_recovery_tests;
+
+#[path = "production_observed_outcome_tests.rs"]
+mod observed_outcome;

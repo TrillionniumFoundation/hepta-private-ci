@@ -39,12 +39,25 @@ use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
 
+fn create_codex_home(parent: &TempDir) -> std::io::Result<std::path::PathBuf> {
+    let home = parent.path().join("codex_home");
+    let mut builder = std::fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+
+        // SQLite state requires that other users cannot modify the fixture home.
+        builder.mode(0o700);
+    }
+    builder.create(&home)?;
+    Ok(home)
+}
+
 #[tokio::test]
 async fn thread_shell_command_history_responses_exclude_persisted_command_executions() -> Result<()>
 {
     let tmp = TempDir::new()?;
-    let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    let codex_home = create_codex_home(&tmp)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -166,8 +179,7 @@ async fn thread_shell_command_history_responses_exclude_persisted_command_execut
 #[tokio::test]
 async fn thread_shell_command_returns_error_when_local_environment_is_disabled() -> Result<()> {
     let tmp = TempDir::new()?;
-    let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    let codex_home = create_codex_home(&tmp)?;
     let server = create_mock_responses_server_sequence(vec![]).await;
     MockResponsesConfig::new(&server.uri()).write(&codex_home)?;
 
@@ -201,8 +213,7 @@ async fn thread_shell_command_returns_error_when_local_environment_is_disabled()
 #[tokio::test]
 async fn thread_shell_command_uses_existing_active_turn() -> Result<()> {
     let tmp = TempDir::new()?;
-    let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    let codex_home = create_codex_home(&tmp)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 

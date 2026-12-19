@@ -41,12 +41,13 @@ type RecordedRequests = Arc<Mutex<Vec<JSONRPCRequest>>>;
 type RecordingAppServer = (AppServerSession, RecordedRequests, JoinHandle<Result<()>>);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum HistoryCapabilities {
+pub(super) enum HistoryCapabilities {
     Current,
     LegacyOnly,
     LegacyOnlyUnsupportedVariant,
     LegacyDynamicToolsAndHistory,
     ForkHydrationFails,
+    ResumeFails,
 }
 
 /// Returns and resets `(thread/loaded/list, thread/read)` request counts.
@@ -80,7 +81,7 @@ pub(super) async fn start_recording_app_server(
 }
 
 /// Proxies a real app server while optionally rejecting modern pagination like an older server.
-async fn start_recording_app_server_with_history(
+pub(super) async fn start_recording_app_server_with_history(
     config: &Config,
     history_capabilities: HistoryCapabilities,
     mut blocked_thread_list: Option<(ThreadId, oneshot::Sender<()>, oneshot::Receiver<()>)>,
@@ -168,7 +169,18 @@ async fn start_recording_app_server_with_history(
                             .is_some_and(|tools| {
                                 tools.iter().any(|tool| tool["type"] == "namespace")
                             });
-                    let response = if reject_dynamic_tools {
+                    let response = if history_capabilities == HistoryCapabilities::ResumeFails
+                        && request.method == "thread/resume"
+                    {
+                        JSONRPCMessage::Error(JSONRPCError {
+                            id: request_id,
+                            error: JSONRPCErrorError {
+                                code: -32603,
+                                data: None,
+                                message: "forced thread/resume failure".to_string(),
+                            },
+                        })
+                    } else if reject_dynamic_tools {
                         JSONRPCMessage::Error(JSONRPCError {
                             id: request_id,
                             error: JSONRPCErrorError {

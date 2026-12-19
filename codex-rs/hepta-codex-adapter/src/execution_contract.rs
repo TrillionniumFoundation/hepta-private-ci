@@ -14,7 +14,12 @@ pub use codex_hepta_types::RuntimeExecutionError;
 pub use codex_hepta_types::RuntimeReceiptV1;
 pub use codex_hepta_types::RuntimeToolIntentV1;
 pub use codex_hepta_types::ToolOutcomeV1;
+pub use codex_hepta_types::execute_native_tool_intent;
 
 #[cfg(test)]
 #[path = "execution_contract_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "execution_contract_branch_tests.rs"]
+mod branch_tests;
