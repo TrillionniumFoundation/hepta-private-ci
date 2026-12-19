@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [46fac2b2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/46fac2b2bfa7e8351652c0ba1e14a5cb4676969c)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [7e0cc410](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7e0cc410393fe42dc79dc3f8dcaae7419de94eb3)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -43,8 +43,8 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | NDU菜单容量 | 两源码和3边界回归已在e28122应用；1024合法动作容量和原限内评分/费用/digest保持。新菜单及新条件算子将固定6a6e9一次whole NDU联合验证 | [正常联合门](continuation_20261217/conditional_graph_ndu_actions_v1/actual/)run50494218687/job155803330682已成功：165项/26必需叶全部通过；test43.769s/fix17.156s/fmt0.215s均退出0，完整608成员archive已收 |
 | 条件递归算子 | [三profile实际Rust实现](continuation_20261217/conditional_operator_shadow_v1/)经双审在6a6e9应用：E净值、固定η CE、g=-βY折现，7解析/边界测试已写入；原语义不改 | 7新叶已在固定6a6e的165测试中成功；实际两文件后像经审阅应用，postprocessed_content_tested=false保留。有限单步f64、误差上界None、DENY_ALL；默认owner、真实条件law/费用链及一般g仍待接入 |
 | Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
-| 持久初态的训练梯度 | [实际完整梯度验证](continuation_20261217/memory_consistent_training_v1/actual/REPORT_ZH.md)正常exit0：4280head、28autograd；旧/default和memory/独立H2展开两对完整827136梯度词原字相同；24解析探针maxabs4.84e−9；wall24.722s/CPU21.292s/RSS418,615,296B | 18件13,887,410B输出完整保存，独立逐字接收进行中；本轮未产生参数候选。软质量/feedback/连续policy与实际字节law仍需完整候选验收 |
-| 饱和文本与新单步协议 | 原strict-all-B在当前text=1下不可能再通过。单独冻结当前6d982/95899基线下32个context×modality实际law有理底线；有限命题为候选自身law的CE严格改善且32均值非降。旧门独立保留false | 最终W974818已完成ROOT896行全读/16组正反差异及154项独审；canonical末LF缺陷已最小修复。父程序P和完整梯度原件接收继续，正常训练未启动 |
+| 持久初态的训练梯度 | [实际完整梯度验证](continuation_20261217/memory_consistent_training_v1/actual/REPORT_ZH.md)正常exit0：4280head、28autograd；旧/default和memory/独立H2展开两对完整827136梯度词原字相同；24解析探针maxabs4.84e−9；wall24.722s/CPU21.292s/RSS418,615,296B | 18件13,887,410B已全部逐字收齐；132项独立数据核通过，4×827136 F32全有限，两对全梯度逐字相同，24×16解析探针复核通过；本轮验证未产生参数候选。软质量/feedback/连续policy与实际字节law仍需完整候选验收 |
+| 饱和文本与新单步协议 | 原strict-all-B在当前text=1下不可能再通过。单独冻结当前6d982/95899基线下32个context×modality实际law有理底线；有限命题为候选自身law的CE严格改善且32均值非降。旧门独立保留false | 最终W974818及P63c217均已全文审阅，canonical末LF缺陷已修；18项414608B执行输入正常落盘，10新文件/8已有原字同，无覆盖。单步科学执行仍待正式启动；原验证梯度范数old0.00158043、memory0.00161363不等于训练收益 |
 | HIA | [Q32 U/Z修正工作负载](continuation_20261217/q3_affine_hia_q32_v1/corrected_actual/)正常执行512案例，作业1a28fc2d8fe-774e-97cd终态成功、outcome unchanged、完整工作负载回执；同一Core的baseline/candidate均13,800B direct ELF，原先两处arity失败和修正保全 | 完整1,699,312B逐例测量已收齐，512×四路独核通过，每路472返回/40越界；ROOT7607核与独审均通过，80个原生SIGABRT隔离终止原样保留。有限整数符合性闭合；F32张量、梯度、GPU、普遍refinement及生产连接仍开放 |
 
 ## 本轮推导与当前后继
@@ -58,6 +58,10 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 5. [隐藏context有符号承诺证明](continuation_20261217/hidden_context_signed_promises_v1/HIDDEN_CONTEXT_SIGNED_PROMISES_ZH.md)的32行现已有当前基线的精确有理底线。直接finite-tree准入不等于共享actor已实现promise-state Bellman。原strict-all-B不改名，不回写历史HOLD。
 6. HIA bounded Q32 U/Z两个export的修正512工作负载及26页完整测量已接收，baseline/candidate的VM/native四路逐例一致。大于2^53的12个参数原整数保持，带符号除法和有向舍入独立BigInt重算。旧arity、原未知读取和SSH255均保留；unchanged不产生速度收益或adopt。
 7. [持久文字三支持与稳定域](continuation_20261217/memory_text_support_v1/SUPPORT_AND_STABILITY_ZH.md)已独审：8×3探针覆盖152次发生；exact-real条件 M√(1+E²)r_A+√34 r_T<μ 可保持唯一argmax。冻结adapter/text四块留下535088生成词供后继研究；实际F32误差、正margin及新候选收益仍分别待核。当前14块训练不改动。
+
+8. [候选law与可扩展验收](continuation_20261217/candidate_law_scaling_v1/CANDIDATE_LAW_SCALING_ZH.md)明确实际离散事件目标与soft梯度之别、固定目标严格接受次数上界、CE抽样区间和饱和floor=1的功效边界。score恒等式须共同正支持，原稿缺少这一条件的反例与修正保留。
+9. [Merton形式局部组合](continuation_20261217/merton_local_quadratic_v1/MERTON_LOCAL_QUADRATIC_ZH.md)推导并行共同创新或严格凸成本下的Q矩阵、正定条件和四维活动集解；给定近似critic的局部QP不等于真实全局最优。尚未执行新QP或改变本轮32质量门。
+10. [当前完整H2的必要质量界](continuation_20261217/candidate_law_necessary_bounds_v1/NECESSARY_BOUNDS.md)在9节点全部五动作合法的域内给文字三支持正质量下界、错误文字的精确质量缺口、其余payload/均值的必要界及CE<=105/128。32底线有理变换已独立复核；不宣称严格改善存在。
 
 ## 云资源与执行事实
 

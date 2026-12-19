@@ -1,0 +1,93 @@
+{
+  "scope": "Independent pure text/manual rational review; no solver, model, AST, H, CI or ref operation.",
+  "source_git": "786066c412d4e7605f4758f9d25dfcb23698559c",
+  "checks": [
+    {
+      "id": "source_identity",
+      "passed": true
+    },
+    {
+      "id": "common_brownian_quadratic",
+      "passed": true,
+      "reason": "Expand Sigma(w)Sigma(w)^T and ||Sigma(w)^Tp||^2 with the same Brownian coordinates; coefficients give the stated Q_ij."
+    },
+    {
+      "id": "Q_symmetry",
+      "passed": true,
+      "reason": "H symmetric implies tr(Sigma_i Sigma_j^T H)=tr(Sigma_j Sigma_i^T H)."
+    },
+    {
+      "id": "Q_psd_condition",
+      "passed": true,
+      "reason": "For A=sum z_i Sigma_i, z^TQz=eta||A^Tp||^2-tr(AA^TH)+lambda||z||^2; H<=0 makes the trace term nonnegative."
+    },
+    {
+      "id": "KKT_inactive_sign",
+      "passed": true,
+      "reason": "max concave: mu-Qw-nu*1<=0 on inactive coordinates, equals zero on positive coordinates, nu>=0 and nu(sum w-1)=0."
+    },
+    {
+      "id": "strict_concavity_uniqueness",
+      "passed": true,
+      "reason": "The stated exact objective-difference identity plus complementarity gives strict negativity at every other feasible point when Q>0."
+    },
+    {
+      "id": "idle_zero_case",
+      "passed": true,
+      "reason": "At w=0 every nonnegative coordinate direction is feasible, so mu_j<=0 is necessary and sufficient."
+    },
+    {
+      "id": "example1_sum",
+      "passed": true,
+      "value": "1"
+    },
+    {
+      "id": "example1_mu_dot",
+      "passed": true,
+      "value": "30/48=5/8"
+    },
+    {
+      "id": "example1_norm",
+      "passed": true,
+      "value": "66/144=11/24"
+    },
+    {
+      "id": "example1_objective",
+      "passed": false,
+      "reader_only": true,
+      "reason": "Draft 30*3-66==24 did not compute the displayed objective. Superseded by the explicit common-denominator check; no source value changed."
+    },
+    {
+      "id": "example1_objective_exact",
+      "passed": true,
+      "value": "19/48"
+    },
+    {
+      "id": "example1_inactive",
+      "passed": true,
+      "value": "1/8 <= 1/6"
+    },
+    {
+      "id": "example2_objective",
+      "passed": true,
+      "value": "(1/16+1/64)/2=5/128"
+    },
+    {
+      "id": "scope",
+      "passed": true,
+      "reason": "No empirical Sigma/B/p/H, no 32-floor feasibility, no actual QP implementation or global neural optimum is inferred."
+    },
+    {
+      "id": "example1_common_denominator",
+      "passed": true,
+      "value": "5/8-66/288=(180-66)/288=19/48"
+    },
+    {
+      "id": "example2_common_denominator",
+      "passed": true,
+      "value": "mu.w=5/64, ||w||^2=5/64, f=(10-5)/128=5/128"
+    }
+  ],
+  "unresolved_source_blockers": [],
+  "reader_negative_resolved": true
+}

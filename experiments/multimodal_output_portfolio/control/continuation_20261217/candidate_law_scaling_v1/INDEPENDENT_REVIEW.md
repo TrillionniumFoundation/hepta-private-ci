@@ -1,0 +1,27 @@
+# Independent mathematical review: discrete-event objective and Merton-form local allocation
+Reviewer: /root/control_theory. This is a static proof review; no candidate, model, optimizer, AST/import, H process, CI or ref operation.
+## Read scope and immutable identities
+The original event-objective draft 63fa028ff272829de29aa696fa34791e82aed944 was read completely (90 LF / 7335 bytes). Its final a304f223abb5b70921a745a92230a83d44054ab0 was read completely (92 LF / 7753 bytes, SHA256 7a8afab7a6cc48c7f8f7afd352b4470940e8504d532229f52bc5dc6c56e2d3ed).
+The Merton-form note 786066c412d4e7605f4758f9d25dfcb23698559c was read completely (90 LF / 5962 bytes, SHA256 88c6bcecff42aeab0c2c18070279f685d66342b48eabbdf2665e33d66069a27c).
+This review reuses the prior full source reviews of Mfc39/Tae8ae/codec1e6/W974818. It does not claim a fresh read of the external primary papers cited by the notes.
+## Event-objective draft: one actual assumption defect, now corrected
+The old fixed-dominating-measure condition alone did not justify a score formula at a changing-support boundary. For p(theta)=(1-theta,theta), fixed rewards(0,1), eta=1, theta=0, the true one-sided derivative is 1-exp(-1), whereas integrating the score only under the current tilted support gives 1.
+The final note explicitly uses an open parameter neighborhood, common positive support, zero density off that support and the required integrable differentiation/interchange conditions. It also preserves the boundary counterexample. Exactly two text changes reconstruct the final from the original and reverse to the original; no training source or rule changed.
+Under those conditions, differentiating Z directly gives dJ=E_Q[dR-(1/eta)dlog p] with the stated sign. It is not an actual D16 gradient identity when a softmax score is substituted for the integer law.
+The local-constant proposition is correct for the continuous-real extension within a finite common strict branch region. It fixes media, counts, fees and FAIL outcomes; it does not fix continuous hidden states or hashes and does not make the F32 checkpoint domain differentiable.
+For a fixed objective and latest accepted incumbent, strict certified improvements >2^-32 telescope in [-1,1] to at most 2^33-1 acceptances. This neither bounds rejected attempts nor proves finite runtime, stationarity or global optimality.
+The positive-mean CE interval reverses endpoints correctly. The log Lipschitz bound yields (e^2-1)*sqrt(log(2K/alpha)/(2n)), hence the displayed n>=8(e^2-1)^2*log(2K/alpha)/g^2. Both printed numerical calibrations agree. This n is a sufficient bound for the displayed endpoint deviation, not a necessary lower complexity bound or an acceptance guarantee.
+The K=34 interpretation requires the stated within-item sampling conditions, fixed mixture/conditional targets and exact frozen thresholds. Cross-item independence is unnecessary for the union bound; adaptively changing context frequencies or noisy thresholds needs a different accounting.
+The saturated-floor argument is valid for a uniformly level-alpha finite-sample rule: the bad-event probability can approach zero, so observing only successes cannot yield uniformly high acceptance power at mean1 without structural information.
+Fresh conditional audits with summable alpha_t have the stated sequence bound. Fixed-n bounds do not automatically cover optional sample stopping or repeated development-data selection.
+## Merton-form local allocation
+Expanding the same-Brownian covariance gives Q_ij=eta*(Sigma_i^T p)^T*(Sigma_j^T p)-tr(Sigma_i Sigma_j^T H)+lambda*delta_ij. Symmetric H makes Q symmetric.
+For A=sum_i z_i Sigma_i, z^TQz=eta*||A^T p||^2-tr(AA^T H)+lambda*||z||^2. H negative semidefinite and lambda>0 imply positive definiteness; no such sign is supplied by an arbitrary neural critic.
+The independent sqrt(u) time-change model and the linearly mixed Sigma(w) model are different controlled laws. A strictly convex quadratic resource cost can also supply a concave quadratic term, but it must be an explicit objective ingredient.
+All active-set KKT signs are correct: positive coordinates satisfy mu-Qw=nu, inactive coordinates have mu-Qw<=nu, nu>=0 and nu*(sum w-1)=0. The empty-set case is mu<=0. Exact checks of the 15 nonempty supports plus empty support suffice in dimension4 under Q>0.
+The stated objective-difference identity proves uniqueness, independently of any approximate inverse. Example1 gives w=(7/12,1/3,1/12,0), nu=1/6, mu.w=5/8, ||w||^2=11/24 and value19/48. Example2 gives slack capacity3/8 and value5/128.
+Idle capacity is not STOP, instantaneous capacity is not the remaining total budget, and the local QP has no automatic 32-floor feasibility or global neural optimum guarantee. Conditional SDE/BSDE well-posedness, public information/state sufficiency and boundaries remain assumptions.
+## Evidence and conclusion
+Event-objective checks: 93d7897a0a440e999e775982f67164c8d47b22e9, 13 positive text/manual-formula checks.
+Merton checks: 2ec15c0ca0a23d1377cf37494145685fff610a62, 16 positive records plus one preserved reader-only draft arithmetic check that did not establish its label; the corrected common-denominator equalities supersede that reader record. No source example was altered.
+No remaining mathematical blocker was found within the final notes' stated conditional scopes. Sampling, QP execution, new trained weights, population improvement and adoption remain unperformed/unproved here.

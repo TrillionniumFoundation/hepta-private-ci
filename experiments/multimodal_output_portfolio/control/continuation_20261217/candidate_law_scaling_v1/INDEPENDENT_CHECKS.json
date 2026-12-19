@@ -1,0 +1,74 @@
+{
+  "schema": "independent-event-objective-math-review.v1",
+  "old_source": "63fa028ff272829de29aa696fa34791e82aed944",
+  "final_source": "a304f223abb5b70921a745a92230a83d44054ab0",
+  "old_support_gap_preserved": true,
+  "checks": [
+    {
+      "id": "two_exact_source_changes",
+      "passed": true
+    },
+    {
+      "id": "score_identity_sign",
+      "passed": true,
+      "proof": "dJ=-(1/eta) dZ/Z; dZ=int exp(-eta R)(dp-eta p dR), hence EQ[dR-(1/eta)dlog p]."
+    },
+    {
+      "id": "support_boundary_counterexample",
+      "passed": true,
+      "proof": "Z=1-theta+theta exp(-1); at theta=0, J'_+=1-exp(-1); Q mass at first atom gives score result 1, so the old assumptions were insufficient there."
+    },
+    {
+      "id": "local_constant_domain",
+      "passed": true,
+      "proof": "All finite strict comparisons and quantization branches stable in the continuous-real extension; feedback/media/law fixed, even though hidden states and hashes may vary."
+    },
+    {
+      "id": "finite_acceptance_bound",
+      "passed": true,
+      "proof": "For positive N accepted strict increments, N epsilon < J_N-J_0 <=2; rejected attempts are unbounded."
+    },
+    {
+      "id": "CE_interval_orientation",
+      "passed": true,
+      "proof": "-log is decreasing on positive means, so [ell,u] maps to [-log u/eta,-log ell/eta]."
+    },
+    {
+      "id": "Hoeffding_transform",
+      "passed": true,
+      "proof": "Each clipped endpoint differs from sample mean by at most r; log derivative <=1/a_X. For eta=1,R in[-1,1], width/a_X=e^2-1."
+    },
+    {
+      "id": "sample_formula",
+      "passed": true,
+      "proof": "(e^2-1)*sqrt(log(2K/alpha)/(2n)) <= g/4 is implied by n>=8(e^2-1)^2 log(2K/alpha)/g^2."
+    },
+    {
+      "id": "sample_n_2pow_minus32",
+      "passed": true,
+      "diagnostic_double": 4.346442040376507e+22,
+      "scope": "closed-form arithmetic check only; sufficient upper calibration, not lower sample complexity or a run"
+    },
+    {
+      "id": "sample_n_001",
+      "passed": true,
+      "diagnostic_double": 2356210951.3792686
+    },
+    {
+      "id": "saturated_floor_power",
+      "passed": true,
+      "proof": "For fixed n, all-one likelihood tends to 1 as bad-event probability delta decreases to 0; uniform size alpha over every delta>0 forces acceptance on the all-one boundary data <=alpha."
+    },
+    {
+      "id": "adaptive_alpha",
+      "passed": true,
+      "proof": "For t>=0, sum 6alpha/[pi^2(t+1)^2]=alpha; conditional coverage plus union bound applies after each candidate is frozen and with fresh audit samples."
+    },
+    {
+      "id": "not_current_protocol",
+      "passed": true,
+      "proof": "No switch from frozen full enumeration, no implicit population/finite-stopping/stationarity/global optimum result."
+    }
+  ],
+  "model_or_solver_executed": false
+}
