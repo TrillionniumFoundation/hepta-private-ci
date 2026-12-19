@@ -1,0 +1,338 @@
+{
+  "schema": "hcsn.hia.capability-observation.v1",
+  "observation_date": "2026-12-19",
+  "initial_discovery_observation": "Transport unavailable; original job was observed and returned a complete report. No replacement execution was launched.",
+  "manifest": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "cold_start": [
+      "read assembly_grammar/core_language and an exact opcode catalog",
+      "retain workload, objective and cost-policy JSON as artifacts",
+      "freeze context using discovered profiles",
+      "import or patch an explicit Core candidate",
+      "verify requested claims for the exact subject",
+      "emit using canonical lowering or a checked explicit machine plan",
+      "verify actual encoding and, when admitted, independent native refinement",
+      "evaluate baseline and candidate on the entire frozen workload",
+      "adopt only with qualifying receipts and expected generation/epoch"
+    ],
+    "cold_start_learning_or_net_benefit_proved": false,
+    "consumer_api": "HIAAgentService.acquire_slot/invoke_lease/release_slot",
+    "execution_authority": "administrator-installed runtime provider, never supplied context",
+    "initial_slot": "expected 0/0 retains the evaluation baseline at generation 0; candidate starts generation 1",
+    "installation": {
+      "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+      "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+      "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+    },
+    "profile_manifests": {
+      "artifact": {
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+      },
+      "backend": {
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      },
+      "compiler": {
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+      },
+      "lowering": {
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      },
+      "plan": {
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+      },
+      "target": {
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+      },
+      "validation": {
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+      }
+    },
+    "profiles": {
+      "artifact": {
+        "id": "hia-artifact-v1",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+      },
+      "backend": {
+        "id": "hia-backend-v1",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      },
+      "compiler": {
+        "id": "hia-compiler-v1",
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+      },
+      "lowering": {
+        "id": "hia-lowering-v1",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      },
+      "plan": {
+        "id": "hia-plan-v1",
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+      },
+      "target": {
+        "id": "hia-target-v1",
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+      },
+      "validation": {
+        "id": "hia-validation-v1",
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+      }
+    },
+    "resources": {
+      "assembly_grammar": {
+        "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732"
+      },
+      "byte_bootstrap_guide": {
+        "sha256": "0a0fbf2ef511ced354e93a042aa1e241038a91b81471c287dbaabc9f6445d353"
+      },
+      "core_language": {
+        "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65"
+      },
+      "cost_policy_schema": {
+        "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972"
+      },
+      "diagnostics": {
+        "sha256": "8b20629e36cd0548d2a8940e032e96573ae0ec64304ae193d0a2bad2032552b2"
+      },
+      "examples": {
+        "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9"
+      },
+      "machine_plan_guide": {
+        "sha256": "3e3a3c5d6d222e5f80fcf4c49ce3a0e6852d03dad08c4311a5eab764d7693ee4"
+      },
+      "machine_validation_guide": {
+        "sha256": "4c679d0e198c3b0b3b8f81c02b03626d4179405955f3f474aa7f67e2b1f9381e"
+      },
+      "macro_policy": {
+        "sha256": "ffd360aa4e0500ba136bca5105348cd96c40951c653b41f36ab267701c93c7c9"
+      },
+      "macro_policy_guide": {
+        "sha256": "18ae4193ef82c47ae8f657e23ec0170b8062c4ed9aa7b1f9456bd2d5f04de89c"
+      },
+      "objective_schema": {
+        "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894"
+      },
+      "plan_schema": {
+        "sha256": "712240f254dfbf621ccd2b23f9997753b0e3e2b1aa7b8da8ae41078030ab67e5"
+      },
+      "proof_contract": {
+        "sha256": "ac47613dcc4700dbef3ad1fd42a5e4c42efe953ff0c38f73891b52189376883c"
+      },
+      "proof_contract_guide": {
+        "sha256": "94b994d8cec3abe8fda89852ca2c9ad6b67d519f48f86f328303a3e0eb480601"
+      },
+      "schema_registry": {
+        "sha256": "7786dd8b4f789cd85ecb2002e8f43ce77f5396aebf1075e402699f7599ecb835"
+      },
+      "self_hosting_core_guide": {
+        "sha256": "dfd8a17190f3c134050030f5f90a425373d94ecd454894c77f88025fdaa174ae"
+      },
+      "self_hosting_core_support": {
+        "sha256": "69202c3ecc52b0783cd3a73335c91d13adb50f1880390193e5278322c0e472ea"
+      },
+      "workload_schema": {
+        "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4"
+      }
+    },
+    "schema": "hepta.hia.agent.manifest.v1",
+    "status": "implemented_bounded_profiles",
+    "unknown_external_costs": "null and incomplete, never inferred as zero"
+  },
+  "profiles": {
+    "backend": {
+      "request_sha256": "b1c1b3e98200f6249e2d871f779461f26291d1f3528164a565c8078cd993c17c",
+      "artifact": {
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      },
+      "profile": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "external_abi": "integer/bool scalar inputs, at most one scalar/unit result",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "max_exports": 128,
+        "max_stack_frame_bytes": 65536,
+        "native_resource_limits": "disposable child wall/CPU/address-space limits; no VM tick guarantee",
+        "object_emission_external_tool": false,
+        "opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+        "runtime_imports": [
+          "abort",
+          "calloc",
+          "free",
+          "malloc",
+          "memcpy",
+          "memmove",
+          "memset"
+        ],
+        "schema": "hepta.hia.agent.backend-profile.v1",
+        "self_hosted": false,
+        "shared_linker": "GNU ld only",
+        "target": "x86_64-unknown-linux-gnu",
+        "universal_backend_refinement_proved": false
+      }
+    },
+    "target": {
+      "request_sha256": "3d65952e6f530ce8c3df17835359b16ca663437d6d23820e0436a0818e4e274f",
+      "artifact": {
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+      },
+      "profile": {
+        "abi": "SysV AMD64 LP64 scalar entries",
+        "features": [
+          "baseline-x86-64"
+        ],
+        "isa": "x86-64",
+        "max_memory_bytes": "4294967296",
+        "min_memory_bytes": "67108864",
+        "operating_system": "Linux",
+        "schema": "hepta.hia.agent.target-profile.v1",
+        "triple": "x86_64-unknown-linux-gnu"
+      }
+    },
+    "compiler": {
+      "request_sha256": "9e5d93a10d3eee69d504b053b21586a25adb8ee293c57ba10c30ed5ff6c30d1d",
+      "artifact": {
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+      },
+      "profile": {
+        "backend": "hia-direct",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "external_assembler": false,
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "implicit_profitability_optimizer": false,
+        "llvm_codegen": false,
+        "schema": "hepta.hia.agent.compiler-profile.v1"
+      }
+    }
+  },
+  "scope": "The installed bounded profile observed through h tools; does not describe every source branch or every HIA backend. No HCSN native performance experiment was launched in this observation.",
+  "publication_redaction": {
+    "description": "Removed internal artifact locator id/uri pairs. Public profile identifiers, content hashes and capability data are retained. Original observation is preserved outside the repository.",
+    "original_sha256": "90829dd3574104b08947d09f517554fb36bdbd0b10a367f930c504cd0da79e53",
+    "removed_paths": [
+      "manifest.profile_manifests.artifact.id",
+      "manifest.profile_manifests.artifact.uri",
+      "manifest.profile_manifests.backend.id",
+      "manifest.profile_manifests.backend.uri",
+      "manifest.profile_manifests.compiler.id",
+      "manifest.profile_manifests.compiler.uri",
+      "manifest.profile_manifests.lowering.id",
+      "manifest.profile_manifests.lowering.uri",
+      "manifest.profile_manifests.plan.id",
+      "manifest.profile_manifests.plan.uri",
+      "manifest.profile_manifests.target.id",
+      "manifest.profile_manifests.target.uri",
+      "manifest.profile_manifests.validation.id",
+      "manifest.profile_manifests.validation.uri",
+      "manifest.resources.assembly_grammar.id",
+      "manifest.resources.assembly_grammar.uri",
+      "manifest.resources.byte_bootstrap_guide.id",
+      "manifest.resources.byte_bootstrap_guide.uri",
+      "manifest.resources.core_language.id",
+      "manifest.resources.core_language.uri",
+      "manifest.resources.cost_policy_schema.id",
+      "manifest.resources.cost_policy_schema.uri",
+      "manifest.resources.diagnostics.id",
+      "manifest.resources.diagnostics.uri",
+      "manifest.resources.examples.id",
+      "manifest.resources.examples.uri",
+      "manifest.resources.machine_plan_guide.id",
+      "manifest.resources.machine_plan_guide.uri",
+      "manifest.resources.machine_validation_guide.id",
+      "manifest.resources.machine_validation_guide.uri",
+      "manifest.resources.macro_policy.id",
+      "manifest.resources.macro_policy.uri",
+      "manifest.resources.macro_policy_guide.id",
+      "manifest.resources.macro_policy_guide.uri",
+      "manifest.resources.objective_schema.id",
+      "manifest.resources.objective_schema.uri",
+      "manifest.resources.plan_schema.id",
+      "manifest.resources.plan_schema.uri",
+      "manifest.resources.proof_contract.id",
+      "manifest.resources.proof_contract.uri",
+      "manifest.resources.proof_contract_guide.id",
+      "manifest.resources.proof_contract_guide.uri",
+      "manifest.resources.schema_registry.id",
+      "manifest.resources.schema_registry.uri",
+      "manifest.resources.self_hosting_core_guide.id",
+      "manifest.resources.self_hosting_core_guide.uri",
+      "manifest.resources.self_hosting_core_support.id",
+      "manifest.resources.self_hosting_core_support.uri",
+      "manifest.resources.workload_schema.id",
+      "manifest.resources.workload_schema.uri",
+      "profiles.backend.artifact.id",
+      "profiles.backend.artifact.uri",
+      "profiles.target.artifact.id",
+      "profiles.target.artifact.uri",
+      "profiles.compiler.artifact.id",
+      "profiles.compiler.artifact.uri"
+    ]
+  }
+}

@@ -196,8 +196,18 @@ V^*=\sup_\pi J^\pi.
 
 ### 5.4 可积性、终端项与性能结论
 
-固定正 r_i 排除单 cell 的 Zeno 干预；有限 cell 数使有限时间内总干预数有限。c_i(t) 至多线性增长。活动 Brownian 积分的二次变差≤σ_i²t，重置只把 X_i 置于固定 H_i，因此对任意合法策略有
-\(\mathbb E|X_{i,t}|\le A_i+B_it+C_i\sqrt t\)。
+固定正 r_i 排除单 cell 的 Zeno 干预；有限 cell 数使有限时间内总干预数有限。c_i(t) 至多线性增长。明确令
+\[
+M_{i,t}=\int_0^t\sigma_i1_{i,\mathrm{active}}(s-)\,dW_{i,s},
+\qquad \langle M_i\rangle_t\le\sigma_i^2t.
+\]
+在当前活动区间，X_i 从 x_i,0 或最后释放的固定 H_i 出发；两者之间只累积该区间的漂移和 M_i 增量。因此逐路径有
+\[
+|X_{i,t}|\le\max(|x_{i,0}|,|H_i|)+|\mu_i|t+
+2\sup_{s\le t}|M_{i,s}|.
+\]
+不应期的 X 可按记账约定置于 H_i；奖励和候选函数不读取其冻结的旧值。由 Doob 的 L² 不等式，\(\mathbb E\sup_{s\le t}|M_{i,s}|\le2\sigma_i\sqrt t\)，故对任意合法策略有
+\(\mathbb E|X_{i,t}|\le\max(|x_{i,0}|,|H_i|)+|\mu_i|t+4\sigma_i\sqrt t\)。随机初态时相应要求有限一阶矩。
 U_i 在 x 和 c 上至多线性增长：其 x 导数在 [0,a_i/ρ]，c 导数由 (11) 控制。故折现绝对收益可积，成本和由 r_i 的正间距控制，且
 \(e^{-\rho T}\mathbb E|\Phi_T|\to0\)。
 活动期空间导数有界，使有限时间局部 martingale 项可在期望下消去。U 在运动阈值处整体 C¹、分段 C²；smooth fit 消除空间 local-time 项。c 是有限变差，故没有额外的 c 二次变差或 X–c 交叉变差项。
