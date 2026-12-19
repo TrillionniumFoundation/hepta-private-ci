@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.compute-rate-proof.exact-text-delta.v1",
+  "old": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/COMPUTE_RATE_SQRT_DIFFUSION_NDU_INNER_ALLOCATION_ZH.md",
+    "lines": 220,
+    "bytes": 18963,
+    "sha256": "b95fb9e9f10031483168990e4410587c197eb12cff9730e765a1260812dc8e73",
+    "git_blob": "332f43f55163e07cc2e82064bdf1c0155fe8fdc9"
+  },
+  "new": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/COMPUTE_RATE_SQRT_DIFFUSION_NDU_INNER_ALLOCATION_ZH.md",
+    "lines": 221,
+    "bytes": 19272,
+    "sha256": "6af873e99b311b22b9d5f68167c0a56a69e21c6882e34490723bb1265d849843",
+    "git_blob": "96fe84425bc7502558d2f417e823e57e95ec9ea3"
+  },
+  "replacements": [
+    {
+      "before": "这里 \\(e_H\\) 必须控制 \\(V,DV,D^2V\\) 及完整 driver 输入；仅 \\(\\|\\widehat V-V\\|_\\infty\\) 小通常不控制二阶项。",
+      "after": "这里 \\(e_H\\) 必须控制 \\(V,DV,D^2V\\) 及完整 driver 输入；仅 \\(\\|\\widehat V-V\\|_\\infty\\) 小通常不控制二阶项。\n例如无额外导数约束时，\\(\\widehat V-V=\\varepsilon\\sin(x/\\varepsilon^2)\\) 的值误差至多 \\(\\varepsilon\\)，但一阶、二阶导数的最大绝对值分别为 \\(1/\\varepsilon\\)、\\(1/\\varepsilon^3\\)。"
+    },
+    {
+      "before": "既有 HIA 材料中的有界整数 allocation／budget／interval 能力只能按已证明接口使用；本页未实现或执行 \\(\\sqrt q\\)、浮点张量、SDE／BSDE 或一般 NDU 求解核。",
+      "after": "既有 HIA 验收范围是有界整数控制核及 native／VM 对照；本页 grid allocation、严格开方和区间计算各须另作实际接口与实现绑定，Python／Fraction 区间参考不等于 HIA 实现。本文未实现 HIA 浮点张量、SDE／BSDE 或一般 NDU 求解核。"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "equations_1_through_14_unchanged": true,
+  "no_execution": true
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.separable-sqrt-grid-proof.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "self-contained mathematical proof independently reviewed; numerical implementation not executed",
+  "subject": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/SEPARABLE_SQRT_GRID_ALLOCATION_ZH.md",
+    "lines": 115,
+    "bytes": 8015,
+    "sha256": "67a38cf612f99cb90baf393efb63bfbf8f7d0712a592518093a8691e4fb80ac0",
+    "git_blob": "5ff221a768710921c199c06446161aedf0b2e054"
+  },
+  "peer": {
+    "git_blob": "c4a4be820a2957185627a7c6f1d1c8c796567914",
+    "bytes": 3033,
+    "sha256": "9ea6e8d7389a5ced8f8dcc9fa183abe099cd62b2d8647d0f21f77e72cf3af681",
+    "lines": 29
+  },
+  "parent_proof": {
+    "git_blob": "d9519c3b023d27402ee43ae5afffc7a4d69fae99",
+    "delivery": "fb8321e1870a94e6cd3a842ebfff50e0caf6e19f"
+  },
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/SEPARABLE_SQRT_GRID_ALLOCATION_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ff221a768710921c199c06446161aedf0b2e054"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/SEPARABLE_SQRT_GRID_ALLOCATION_PEER_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4a4be820a2957185627a7c6f1d1c8c796567914"
+    }
+  ],
+  "claims": [
+    {
+      "name": "exact_greedy",
+      "domain": "fixed separable F with d_i>=0, integer N, sum q=R",
+      "result": "global grid optimum with exact frontier comparisons"
+    },
+    {
+      "name": "interval_greedy",
+      "domain": "simultaneous valid frontier intervals, choose max lower endpoint",
+      "result": "grid regret bounded by sum of recorded upper frontier gaps; not automatically exact optimality"
+    },
+    {
+      "name": "fixed_reference_domain",
+      "m": 4,
+      "R": 1,
+      "N": 64,
+      "p": 24,
+      "h_range": [
+        -1024,
+        1024
+      ],
+      "d_range": [
+        0,
+        1024
+      ],
+      "scale": "2^30",
+      "grid_gap_upper_bound": "2^-10",
+      "objective_interval_width_upper_bound": "2^-15"
+    },
+    {
+      "name": "integer_bounds",
+      "radicand_upper_bound": "2^54",
+      "listed_products_upper_bound": "2^40",
+      "cumulative_endpoint_absolute_bound": "<2^47",
+      "cumulative_gap_upper_bound": "<2^48",
+      "final_value_numerator_absolute_bound": "<=2^43",
+      "scope": "specified expressions only, not arbitrary isqrt internals"
+    }
+  ],
+  "readback": {
+    "source_exact": true,
+    "peer_git_sha1_sha256_bytes_recomputed": true
+  },
+  "not_claimed": [
+    "reference program execution",
+    "new owner or replay authority",
+    "new HIA implementation or execution",
+    "identification of a natural generation model",
+    "global neural training optimality"
+  ],
+  "actions": {
+    "new_h_process": false,
+    "scientific_execution": false,
+    "candidate_ast_import": false,
+    "git_ref": false,
+    "only_text_math_git_blob_operations": true
+  }
+}

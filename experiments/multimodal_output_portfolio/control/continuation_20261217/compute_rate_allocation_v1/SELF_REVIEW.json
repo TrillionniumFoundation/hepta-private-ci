@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.compute-rate-ndu.proof-self-review.v1",
+  "subject": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/COMPUTE_RATE_SQRT_DIFFUSION_NDU_INNER_ALLOCATION_ZH.md",
+    "lines": 221,
+    "bytes": 19287,
+    "sha256": "01c0842d3562927418f11a571e686ee130a2bdf364ea58fa93b9daa8bec1ab73",
+    "git_blob": "d9519c3b023d27402ee43ae5afffc7a4d69fae99"
+  },
+  "review_kind": "manual mathematical derivation plus pure text/UTF-8/Git identity checks",
+  "equations": {
+    "first": 1,
+    "last": 14,
+    "sequential": true
+  },
+  "manual_review": [
+    {
+      "id": "clock-law",
+      "conclusion": "sqrt(q) follows from the stated orthogonal bracket contract; arbitrary adaptive time changes are not asserted independent",
+      "conditions": "predictable admissible scheduling, correct filtration and common information"
+    },
+    {
+      "id": "physical-model",
+      "conclusion": "linear q loading remains legitimate for a different physical-exposure model",
+      "conditions": "do not identify compute-rate, action probability and portfolio exposure"
+    },
+    {
+      "id": "cost-units",
+      "conclusion": "w=cq requires b/c, B/sqrt(c), A/c and substitution in all other q-dependent terms",
+      "conditions": "fixed c_i>0"
+    },
+    {
+      "id": "local-consistency",
+      "conclusion": "frozen Euler generator error is O(sqrt(h)) by second-order Taylor and a Gaussian third absolute moment",
+      "conditions": "bounded relevant coefficients/control, fixed dimension, C_b^3 test function; not a global convergence claim"
+    },
+    {
+      "id": "entropic-inner",
+      "conclusion": "independent block noise makes the quadratic-z contribution linear in q; simplex maximum occurs on maximizing vertices",
+      "conditions": "quadratic BSDE verification is separate; common feasible completion constraints remain"
+    },
+    {
+      "id": "affine-inner",
+      "conclusion": "all d_i>0 and sum q_i=R>0 give one interior KKT root and one global inner optimum",
+      "conditions": "sum q_i<=R has an additional nonnegative multiplier/complementarity condition; negative d is not generally concave"
+    },
+    {
+      "id": "congestion",
+      "conclusion": "physical quadratic congestion makes the linear inner problem a strictly concave QP",
+      "conditions": "general K requires coupled active-set conditions; retaining sqrt terms is not a QP"
+    },
+    {
+      "id": "grid",
+      "conclusion": "largest remainder gives L1 error <=mR/N, hence the stated half-Holder error plus 2*epsilon_num+delta_opt",
+      "conditions": "all selected grid values have a simultaneous valid error bound"
+    },
+    {
+      "id": "diffusion",
+      "conclusion": "block Frobenius squared difference is bounded by max_i||B_i||_F^2*||q-r||_1",
+      "conditions": "same independent block coordinate convention"
+    },
+    {
+      "id": "residual",
+      "conclusion": "Ito along the same candidate forward has driver g+D; positive Gamma represents the value gap",
+      "conditions": "verified true smooth V, common terminal/boundary, PRP, S2/H2, bounded y/z linearization and a deterministic residual bound"
+    },
+    {
+      "id": "linearization",
+      "conclusion": "two-block y/z radial difference quotient yields vector |b|<=L_z without a dimension factor",
+      "conditions": "Euclidean z-Lipschitz constant; zero difference handled by zero quotient"
+    },
+    {
+      "id": "limits",
+      "conclusion": "critic/model/encoder/cost/STOP/reset/class errors remain separate; accepted HIA scope is bounded integer control and native/VM comparison, not this grid/sqrt/interval or floating tensor implementation",
+      "conditions": "no global neural optimality, deployed scheduler or HIA sqrt/tensor capability established"
+    },
+    {
+      "id": "critic-derivatives",
+      "conclusion": "epsilon*sin(x/epsilon^2) has value sup epsilon, derivative sup 1/epsilon, second derivative sup 1/epsilon^3",
+      "conditions": "analytic counterexample only; no derivative regularity uniform in epsilon"
+    }
+  ],
+  "source_identities": [
+    {
+      "source": "general_ndu",
+      "git_blob": "36379dc312b6d3b3e73d632354f23522c8493995",
+      "bytes": 21655,
+      "sha256": "5a9aa90d1b43ba1de188242b0fdabcbb14c381dc7fb942486dec4258544c6dec",
+      "lines": 309
+    },
+    {
+      "source": "model_error",
+      "git_blob": "72ff1b2d2f92cf35dabba316bebf6d54072f4739",
+      "bytes": 16313,
+      "sha256": "6675b7ed795f0c9bd364f7c930f5eb3970f4a6b101a5c7094045465aa0d8626a",
+      "lines": 233
+    },
+    {
+      "source": "sufficiency",
+      "git_blob": "563885ed02b1b663f536ea202e0e571e1c862a2c",
+      "bytes": 21909,
+      "sha256": "2c8c30549d9a6a47463b7d96f11ce008e0eb902674b241f2b44a6d545bf7abc1",
+      "lines": 321
+    },
+    {
+      "source": "unknown_cost",
+      "git_blob": "1881ee4fe2cfd11dcfbd3442b0444767fe8b0273",
+      "bytes": 16670,
+      "sha256": "1dd260b90038a2d80cc24d73e925398a68fee6aefce83dc0169dbfd8f2fcc6b7",
+      "lines": 210
+    }
+  ],
+  "primary_paper": {
+    "citation": "R. C. Merton, Journal of Economic Theory 3(4), 373-413 (1971)",
+    "doi": "https://doi.org/10.1016/0022-0531(71)90038-X",
+    "journal_page": "https://www.sciencedirect.com/science/article/abs/pii/002205317190038X",
+    "original_article_academic_mirror": "https://www.sfu.ca/~kkasa/Merton_71.pdf",
+    "reading_scope": "Publisher metadata and original article's opening Ito/generator/covariance discussion; not claimed full 41-page semantic review",
+    "attribution_scope": "Historical continuous-control/physical-portfolio context only; the compute-clock and allocation claims are derived in the subject"
+  },
+  "identity_checks": {
+    "original_sources_git_sha1_recomputed": true,
+    "subject_git_sha1_recomputed": true,
+    "subject_sha256_recomputed": true,
+    "subject_github_readback_exact": true,
+    "physical_lines": 221,
+    "line_target": [
+      180,
+      240
+    ]
+  },
+  "execution": {
+    "new_arithmetic_or_random_experiment": false,
+    "candidate_ast_or_import": false,
+    "model_or_training": false,
+    "h_process_or_mutation": false,
+    "git_tree_commit_or_ref": false,
+    "only_git_blob_create_and_readback": true
+  },
+  "peer_review": "repo_audit_v2 read all 221 lines and equations (1)-(14), requested explicit qhat in G_N, now incorporated; final peer artifact pending at this self-review creation",
+  "implementation_status": "proof only; no new solver or acceptance of actual model/encoder/compute law",
+  "root_requested_narrow_delta": {
+    "git_blob": "d0fb7424791467b66762e8c4b00e49adbcaf5280",
+    "replacements": 2,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "equations_unchanged": true
+  },
+  "peer_requested_domain_delta": {
+    "git_blob": "9375915264c0ff14452f7c734360407996605495",
+    "replacements": 1,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "equations_unchanged": true,
+    "condition": "output qhat explicitly belongs to G_N"
+  },
+  "not_a_test_receipt": true
+}
