@@ -97,8 +97,10 @@ impl ObjectiveSource {
 
     pub async fn configure(&self, config: AgentdConfig, root: &Path) -> TestResult<AgentdConfig> {
         let identity = config.identity();
-        let trust_file = root.join("objective-authbus-trust.json");
-        let profile_file = root.join("objective-profile.json");
+        // Admission reads both owner-managed files from the canonical Agent
+        // home. The independent replay checkpoint stays outside that home.
+        let trust_file = identity.home_root.join("objective-authbus-trust.json");
+        let profile_file = identity.home_root.join("objective-profile.json");
         let checkpoint_file = root.join("objective-authbus-checkpoint.json");
         let public_key_hex = self
             .issuer

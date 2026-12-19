@@ -133,25 +133,6 @@ impl CognitiveRankHoldoutSourceV1 for Source {
         if nuisance.predictions.len() != 1 || nuisance.predictions[0].outcomes.len() != 3 {
             return Err(ProductProviderErrorV1::Rejected);
         }
-        for row in inputs
-            .observations
-            .candidate_observations
-            .iter_mut()
-            .chain(&mut inputs.observations.baseline_observations)
-        {
-            let value = if row.chosen_action == self.reward_action {
-                FixedQ32::ONE
-            } else {
-                FixedQ32::ZERO
-            };
-            row.finalized_outcome = Some(value);
-            row.outcome_observed_at = started;
-            let mut evidence = b"qualification.same-domain.independent-context-label.v1\0".to_vec();
-            evidence.extend_from_slice(row.decision_id.as_str().as_bytes());
-            evidence.extend_from_slice(row.chosen_action.as_str().as_bytes());
-            evidence.extend_from_slice(&value.raw().to_be_bytes());
-            row.outcome_evidence = Digest32::of_bytes(&evidence);
-        }
         let sampled = clock()
             .map_err(|_| ProductProviderErrorV1::Rejected)?
             .evidence_unix_micros();
@@ -169,6 +150,27 @@ impl CognitiveRankHoldoutSourceV1 for Source {
             .is_none_or(|elapsed| elapsed < MIN_WINDOW_MICROS)
         {
             return Err(ProductProviderErrorV1::Rejected);
+        }
+        // Observe independent labels at the actual end of the original window.
+        // A coincident decision and outcome must remain invalid.
+        for row in inputs
+            .observations
+            .candidate_observations
+            .iter_mut()
+            .chain(&mut inputs.observations.baseline_observations)
+        {
+            let value = if row.chosen_action == self.reward_action {
+                FixedQ32::ONE
+            } else {
+                FixedQ32::ZERO
+            };
+            row.finalized_outcome = Some(value);
+            row.outcome_observed_at = ended;
+            let mut evidence = b"qualification.same-domain.independent-context-label.v1\0".to_vec();
+            evidence.extend_from_slice(row.decision_id.as_str().as_bytes());
+            evidence.extend_from_slice(row.chosen_action.as_str().as_bytes());
+            evidence.extend_from_slice(&value.raw().to_be_bytes());
+            row.outcome_evidence = Digest32::of_bytes(&evidence);
         }
         *self
             .timing
