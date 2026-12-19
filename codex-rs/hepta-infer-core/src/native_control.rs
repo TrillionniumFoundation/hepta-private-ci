@@ -12,6 +12,12 @@ use super::Error;
 use super::validate_digest;
 use super::validate_identity;
 
+#[path = "native_dispatch_admission.rs"]
+mod dispatch_admission;
+
+#[path = "native_event_admission.rs"]
+mod event_admission;
+
 #[path = "native_reserve_admission.rs"]
 mod reserve_admission;
 
@@ -575,127 +581,17 @@ impl NativeJournal {
                 if record.state != NativeReservationState::Reserved {
                     return Err(Error::InvalidTransition);
                 }
-                validate_identity(&dispatch.thread_id, "native thread")?;
-                validate_identity(&dispatch.model_provider, "native provider")?;
-                validate_digest(&dispatch.context_digest, "native context")?;
-                if let Some(owner_context_digest) = &dispatch.owner_context_digest {
-                    validate_digest(owner_context_digest, "native owner context")?;
-                }
-                let codex_fields = [
-                    dispatch.codex_payload_digest.is_some(),
-                    dispatch.codex_request_digest.is_some(),
-                    dispatch.app_server_version.is_some(),
-                    dispatch.protocol_id.is_some(),
-                ];
-                if codex_fields.iter().any(|present| *present)
-                    && !codex_fields.iter().all(|present| *present)
-                {
-                    return Err(Error::InvalidIdentity("native codex dispatch binding"));
-                }
-                let extended_codex_fields = [
-                    dispatch.codex_source_admission_digest.is_some(),
-                    dispatch.codex_home_digest.is_some(),
-                    dispatch.codex_connection_id.is_some(),
-                    dispatch.codex_session_id.is_some(),
-                    dispatch.codex_deadline_ms.is_some(),
-                    dispatch.codex_authority_witness_sha256.is_some(),
-                ];
-                if extended_codex_fields.iter().any(|present| *present)
-                    && (!codex_fields.iter().all(|present| *present)
-                        || !extended_codex_fields.iter().all(|present| *present))
-                {
-                    return Err(Error::InvalidIdentity(
-                        "native codex extended dispatch binding",
-                    ));
-                }
-                let frontier_fields = [
-                    dispatch.codex_authority_epoch.is_some(),
-                    dispatch.codex_revocation_revision.is_some(),
-                    dispatch.codex_revocation_head_sha256.is_some(),
-                ];
-                if frontier_fields.iter().any(|present| *present)
-                    && (!extended_codex_fields.iter().all(|present| *present)
-                        || !frontier_fields.iter().all(|present| *present))
-                {
-                    return Err(Error::InvalidIdentity(
-                        "native codex authority frontier binding",
-                    ));
-                }
-                if let Some(digest) = &dispatch.codex_payload_digest {
-                    validate_digest(digest, "native codex payload")?;
-                }
-                if let Some(digest) = &dispatch.codex_request_digest {
-                    validate_digest(digest, "native codex request")?;
-                }
-                if let Some(version) = &dispatch.app_server_version
-                    && (version.is_empty()
-                        || version.len() > 128
-                        || version.bytes().any(|byte| byte.is_ascii_control()))
-                {
-                    return Err(Error::InvalidIdentity("native app server version"));
-                }
-                if let Some(protocol_id) = &dispatch.protocol_id {
-                    validate_identity(protocol_id, "native app server protocol")?;
-                }
-                if let Some(digest) = &dispatch.codex_source_admission_digest {
-                    validate_digest(digest, "native codex source admission")?;
-                }
-                if let Some(digest) = &dispatch.codex_home_digest {
-                    validate_digest(digest, "native codex home")?;
-                }
-                if dispatch.codex_connection_id == Some(0) {
-                    return Err(Error::InvalidIdentity("native codex connection"));
-                }
-                if let Some(session_id) = &dispatch.codex_session_id {
-                    validate_identity(session_id, "native codex session")?;
-                }
-                if dispatch.codex_deadline_ms == Some(0) {
-                    return Err(Error::InvalidIdentity("native codex deadline"));
-                }
-                if dispatch.codex_authority_epoch == Some(0) {
-                    return Err(Error::InvalidIdentity("native codex authority epoch"));
-                }
-                if dispatch.codex_revocation_revision == Some(0) {
-                    return Err(Error::InvalidIdentity("native codex revocation revision"));
-                }
-                if let Some(digest) = &dispatch.codex_revocation_head_sha256 {
-                    validate_digest(digest, "native codex revocation head")?;
-                }
-                if let Some(digest) = &dispatch.codex_authority_witness_sha256 {
-                    validate_digest(digest, "native codex authority witness")?;
-                }
+                dispatch_admission::validate(&dispatch)?;
                 record.dispatch = Some(dispatch);
                 record.state = NativeReservationState::Dispatching;
             }
             Event::Started { turn_id, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.dispatch_rejection.is_some()
-                {
-                    return Err(Error::InvalidTransition);
-                }
-                validate_identity(&turn_id, "native turn")?;
+                event_admission::started(record, &turn_id)?;
                 record.turn_id = Some(turn_id);
                 record.state = NativeReservationState::Running;
             }
             Event::RejectBeforeStart { rejection, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.turn_id.is_some()
-                    || record.observation.is_some()
-                    || rejection.reason.is_empty()
-                    || rejection.reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
-                validate_digest(&rejection.response_digest, "native dispatch rejection")?;
-                if rejection.retry_safe_before_admission
-                    && !matches!(
-                        rejection.status,
-                        NativeDispatchRejectionStatus::Overloaded
-                            | NativeDispatchRejectionStatus::Unavailable
-                    )
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::reject_before_start(record, &rejection)?;
                 let safe_before_admission = rejection.retry_safe_before_admission;
                 record.dispatch_rejection = Some(rejection);
                 record.state = if safe_before_admission {
@@ -705,36 +601,17 @@ impl NativeJournal {
                 };
             }
             Event::Cancel { .. } => {
-                if record.state == NativeReservationState::Released
-                    || record.state == NativeReservationState::Reserved
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::cancel(record)?;
                 record.cancel_requested = true;
                 record.state = NativeReservationState::Cancelling;
             }
             Event::Stop { reason, .. } => {
-                if record.state != NativeReservationState::Reserved
-                    || record.turn_id.is_some()
-                    || reason.is_empty()
-                    || reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::stop(record, &reason)?;
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
             }
             Event::AbortBeforeEffect { reason, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.turn_id.is_some()
-                    || record.observation.is_some()
-                    || record.dispatch_rejection.is_some()
-                    || record.cancel_requested
-                    || reason.is_empty()
-                    || reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::abort_before_effect(record, &reason)?;
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
             }

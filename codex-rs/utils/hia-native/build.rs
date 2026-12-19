@@ -17,6 +17,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
         link_native("native_reserve_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_DISPATCH_ADMISSION").is_some() {
+        link_native("native_dispatch_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_EVENT_ADMISSION").is_some() {
+        link_native("native_event_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
         link_native("neuron_runtime_config");
     }
