@@ -587,7 +587,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_build_receipt.py", "test_seek_sequence.py",
-                          "test_fd_transfer_build.py") and "RUSTC" in base:
+                          "test_fd_transfer_build.py", "test_supervisor_restart_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = ((build, rust, oracle) if script in
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py")

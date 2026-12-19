@@ -210,6 +210,11 @@ mod numeric_rescale;
 #[cfg(feature = "numeric-rescale")]
 pub use numeric_rescale::numeric_rescale;
 
+#[cfg(feature = "supervisor-restart")]
+mod supervisor_restart;
+#[cfg(feature = "supervisor-restart")]
+pub use supervisor_restart::supervisor_restart;
+
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
 
