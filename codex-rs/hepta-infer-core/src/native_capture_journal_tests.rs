@@ -457,7 +457,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() -> 
         let current = owner.settle_native("complete", refined.clone())?;
         assert_eq!(current.observation, Some(refined));
         assert_ne!(current.revision, native.revision);
-        assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
+        assert_eq!(
+            owner.native_capture_record("complete"),
+            Err(Error::Conflict)
+        );
         assert_eq!(
             owner.historical_native_capture_response_v1("complete")?,
             Some(&stored)
@@ -469,7 +472,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() -> 
         refined.observed_output_tokens = Some(9);
         owner.settle_native("pending", refined)?;
         assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
-        assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
+        assert_eq!(
+            owner.historical_native_capture_response_v1("pending")?,
+            None
+        );
     }
     let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
     let bytes = fs::read(directory.path())?;
@@ -477,7 +483,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() -> 
         owner.historical_native_capture_response_v1("complete")?,
         Some(&stored)
     );
-    assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
+    assert_eq!(
+        owner.native_capture_record("complete"),
+        Err(Error::Conflict)
+    );
     assert_eq!(
         owner.begin_native_capture(original.clone()),
         Err(Error::Conflict)
@@ -491,7 +500,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() -> 
         ),
         Err(Error::Conflict)
     );
-    assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
+    assert_eq!(
+        owner.historical_native_capture_response_v1("pending")?,
+        None
+    );
     assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
     assert_eq!(fs::read(directory.path())?, bytes);
     Ok(())

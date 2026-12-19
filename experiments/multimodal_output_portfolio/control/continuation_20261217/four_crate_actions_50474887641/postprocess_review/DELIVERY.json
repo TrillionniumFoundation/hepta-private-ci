@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.four-crate-postprocess.review-delivery.v1",
+  "review_scope": "Complete actual after_fix and final patches, five actual pre/post images and observed current applicability. Not a re-run or full archive acceptance.",
+  "current_observed_source": "30bdd336e8cbaa0bf84f9cc66519f448e425fd89",
+  "original_ci": {
+    "run": 50474887641,
+    "event": "b16de36239db44f9feddb5aa0fe320b65ec431d8",
+    "source": "8bb7cbbd3a7f6febd787b23226546614663a245c",
+    "tests_xml": 691,
+    "nextest_separate_skips": 7,
+    "postprocessed_content_tested": false
+  },
+  "artifacts": [
+    {
+      "path": "POSTPROCESS_REVIEW_ZH.md",
+      "bytes": 6986,
+      "sha256": "73bfcc57156ef885030af03107e1909180c9b4c232e4e0379e9f221412eb53ea",
+      "git_blob": "5d8c719ff2104a7d40b4ceb15f40699f9033d646"
+    },
+    {
+      "path": "INDEPENDENT_CHECKS.json",
+      "bytes": 15833,
+      "sha256": "8424041a2af6c6f6db66db625c3759185f5f78e43b99a11cba040e11b355f7ee",
+      "git_blob": "777e0c4f6acffbe8a444d6a2f460033dee783401"
+    },
+    {
+      "path": "ACTUAL_RECEIPT_EXTRACT.json",
+      "bytes": 16976,
+      "sha256": "a3dfd0ed0617401e99a66f2b3f43994ed1479848acffcc6821f750c0f10938a2",
+      "git_blob": "3274091e867d99e1a2827798074cfa4305c9be48"
+    },
+    {
+      "path": "AFTER_FIX.patch",
+      "bytes": 974,
+      "sha256": "6d642643e866234b95f271e8d7a5d827f8d736a17bb68f6b228b22dabf26e6f3",
+      "git_blob": "98322a46427cb0f38e9b8bf7cfcbf7ca32d08400"
+    },
+    {
+      "path": "FINAL.patch",
+      "bytes": 71973,
+      "sha256": "7dc912e7e17f5bab89fc6f547bb7a9a2abc4678b8ffe1e52631a03b68497329f",
+      "git_blob": "2fdeec76f20b33a3234863471a59bc902d045c0b"
+    },
+    {
+      "path": "files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "bytes": 5119,
+      "sha256": "9f76165bf199720e788fb45067118b73b8815eb29e8f47c04705327f6b7f8699",
+      "git_blob": "a72df5f1b64fb929693c05148a69a391a838df71"
+    },
+    {
+      "path": "files/codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+      "bytes": 17687,
+      "sha256": "2d813b4ae9009e97460d6d0efd4210a166dca046159eb1586d4dce3b840355d6",
+      "git_blob": "9fedee3347fd61f6f03832eda335e236c453052d"
+    },
+    {
+      "path": "files/codex-rs/hepta-intelligence/src/lib.rs",
+      "bytes": 14363,
+      "sha256": "f54446abc00d22c8b35b107ed8e98afa93c91d634bd41bf4f986d70064e04829",
+      "git_blob": "6372c11131f5de8371f3bb98a346e21eadd3f506"
+    },
+    {
+      "path": "files/codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "bytes": 26897,
+      "sha256": "93372561410de68ef38ef29bbc95ffe23147b4ba3349178c348f101f46c6038c",
+      "git_blob": "dcd6e94911e6275b803269ad381d4dc615b03dce"
+    },
+    {
+      "path": "files/codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "bytes": 18970,
+      "sha256": "9a5be6d3469d936583087cd04b3cfa320df52e1da9cc8db2648df992901b4f7b",
+      "git_blob": "7521e598794b073a78ddff10058be8bcc276c942"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 4786,
+        "sha256": "8b26fc1f6481e9afd42ddfcd5550811cfcb7ddbeb33ba8d0b7be499f99481b9c",
+        "git_blob": "484c4fe1b06fd34309e9f282fc3f1dc405b51a9b"
+      },
+      "after": {
+        "bytes": 5119,
+        "sha256": "9f76165bf199720e788fb45067118b73b8815eb29e8f47c04705327f6b7f8699",
+        "git_blob": "a72df5f1b64fb929693c05148a69a391a838df71"
+      },
+      "hunks": 3,
+      "old_lines": 115,
+      "new_lines": 134
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 17575,
+        "sha256": "9b8d10758b93da2d6e8b0b3a038fd5d23753f20c3cc59609aec205c19b7b4da6",
+        "git_blob": "339123dd75d47ebab67f6b32d791d968965bde1c"
+      },
+      "after": {
+        "bytes": 17687,
+        "sha256": "2d813b4ae9009e97460d6d0efd4210a166dca046159eb1586d4dce3b840355d6",
+        "git_blob": "9fedee3347fd61f6f03832eda335e236c453052d"
+      },
+      "hunks": 4,
+      "old_lines": 498,
+      "new_lines": 510
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 14131,
+        "sha256": "c7e05d96f9416a2b1b8a4e4773558662bcab42777be7c907cb0ad9faa0cbe8b7",
+        "git_blob": "4f2850a72742ef64545c88d3657556b89ff12e1c"
+      },
+      "after": {
+        "bytes": 14363,
+        "sha256": "f54446abc00d22c8b35b107ed8e98afa93c91d634bd41bf4f986d70064e04829",
+        "git_blob": "6372c11131f5de8371f3bb98a346e21eadd3f506"
+      },
+      "hunks": 1,
+      "old_lines": 369,
+      "new_lines": 375
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 23529,
+        "sha256": "5a819753e11877062aef5e2a2f6d8cc4bf8c14301bae88cf7e9a175afa85ffc5",
+        "git_blob": "11034211e18a394e2337e11eb5077ea21f9ba4df"
+      },
+      "after": {
+        "bytes": 26897,
+        "sha256": "93372561410de68ef38ef29bbc95ffe23147b4ba3349178c348f101f46c6038c",
+        "git_blob": "dcd6e94911e6275b803269ad381d4dc615b03dce"
+      },
+      "hunks": 11,
+      "old_lines": 425,
+      "new_lines": 712
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 16011,
+        "sha256": "5777776fd9b9364ecc9e6730a34760b5c0d66cf76a22cceddd320c2685a33539",
+        "git_blob": "0cc9668284b864bb97a221537b50bbb752dc0147"
+      },
+      "after": {
+        "bytes": 18970,
+        "sha256": "9a5be6d3469d936583087cd04b3cfa320df52e1da9cc8db2648df992901b4f7b",
+        "git_blob": "7521e598794b073a78ddff10058be8bcc276c942"
+      },
+      "hunks": 6,
+      "old_lines": 266,
+      "new_lines": 525
+    }
+  ],
+  "additional_primary_source": {
+    "owner_terminal_observed": {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "bytes": 5884,
+      "sha256": "37aef541b455c294d71e8078a36afafe9f4c216f2ee8abbb5acef652510429f0",
+      "git_blob": "51b42dca2ca29c70a583771f74d7c093d2e61302",
+      "read_scope": "full 165 LF lines"
+    },
+    "bellman_lib": {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "bytes": 13360,
+      "sha256": "1c80587f5bb264ca3723da4f46e0b0145746f63f979fe8278f2565c9382767ce",
+      "git_blob": "b7388f706bc62a1095c0614a1b20b8c670fead20",
+      "read_scope": "actual public TerminalCellFitWorkV1 re-export block"
+    }
+  },
+  "all_created_and_read_back_exact": true,
+  "static_blockers": [],
+  "automatic_application_authorized": false,
+  "limits": {
+    "candidate_execution": false,
+    "AST": false,
+    "H": false,
+    "tree_commit_ref": false
+  },
+  "next_step": "ROOT fresh-check the five expected preimages before applying the five actual CI postimages. No claim these postimages were retested."
+}

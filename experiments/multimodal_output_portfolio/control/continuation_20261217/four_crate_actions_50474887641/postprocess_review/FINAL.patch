@@ -1,0 +1,1567 @@
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs b/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
+index 484c4fe1b06fd34309e9f282fc3f1dc405b51a9b..a72df5f1b64fb929693c05148a69a391a838df71 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
+@@ -48,13 +48,17 @@ impl SharedTerminalTrainingAttemptV1 {
+     }
+ 
+     pub(crate) fn before_fit(error: SharedTerminalCellError) -> Self {
+-        Self { outcome: Err(error), fit_work: None }
++        Self {
++            outcome: Err(error),
++            fit_work: None,
++        }
+     }
+ 
+     pub(crate) fn control_error(error: WorkControlError) -> SharedTerminalCellError {
+         TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
+             LearnedOperatorError::WorkControl(error),
+-        )).into()
++        ))
++        .into()
+     }
+ 
+     /// Preserve an earlier fit error. A later owner refusal destroys a successful
+@@ -67,8 +71,13 @@ impl SharedTerminalTrainingAttemptV1 {
+ 
+     pub(crate) fn finish_control(&mut self, control: &WorkControlV1) {
+         if self.outcome.is_ok() {
+-            let check = self.fit_work.as_ref().and_then(|work| work.required_units())
+-                .ok_or(SharedTerminalCellError::Binding("missing observed fit work"))
++            let check = self
++                .fit_work
++                .as_ref()
++                .and_then(codex_hepta_bellman_operator::TerminalCellFitWorkV1::required_units)
++                .ok_or(SharedTerminalCellError::Binding(
++                    "missing observed fit work",
++                ))
+                 .and_then(|units| control.checkpoint(units).map_err(Self::control_error));
+             if let Err(error) = check {
+                 self.reject_candidate(error);
+@@ -91,18 +100,28 @@ impl AgentdSharedReplayHostV1 {
+     ) -> SharedTerminalTrainingAttemptV1 {
+         let mut fit_work = None;
+         let outcome = (|| {
+-            control.checkpoint(0).map_err(SharedTerminalTrainingAttemptV1::control_error)?;
++            control
++                .checkpoint(0)
++                .map_err(SharedTerminalTrainingAttemptV1::control_error)?;
+             let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
+             let records = ledger.read_dataset_records(dataset, now)?;
+             let digest = verify_decision_replay_bindings_v1(
+-                &source, source.consumer(), dataset, &records, ledger.verifier(), &bindings, now,
++                &source,
++                source.consumer(),
++                dataset,
++                &records,
++                ledger.verifier(),
++                &bindings,
++                now,
+             )?;
+             drop(records);
+             let (outcome, work) = frozen.fit_observed_v3(ledger, now, control).into_parts();
+             fit_work = Some(work);
+             let artifact = outcome?;
+             let candidate = SharedTerminalCandidateV1::from_artifact(
+-                artifact, dataset, source,
++                artifact,
++                dataset,
++                source,
+                 SharedTerminalSourceRelationV1::GeneratorAttested { bindings, digest },
+             )?;
+             candidate.revalidate_ledger(ledger, now)?;
+diff --git a/codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs b/codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs
+index 339123dd75d47ebab67f6b32d791d968965bde1c..9fedee3347fd61f6f03832eda335e236c453052d 100644
+--- a/codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs
++++ b/codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs
+@@ -457,7 +457,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() ->
+         let current = owner.settle_native("complete", refined.clone())?;
+         assert_eq!(current.observation, Some(refined));
+         assert_ne!(current.revision, native.revision);
+-        assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
++        assert_eq!(
++            owner.native_capture_record("complete"),
++            Err(Error::Conflict)
++        );
+         assert_eq!(
+             owner.historical_native_capture_response_v1("complete")?,
+             Some(&stored)
+@@ -469,7 +472,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() ->
+         refined.observed_output_tokens = Some(9);
+         owner.settle_native("pending", refined)?;
+         assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
+-        assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
++        assert_eq!(
++            owner.historical_native_capture_response_v1("pending")?,
++            None
++        );
+     }
+     let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+     let bytes = fs::read(directory.path())?;
+@@ -477,7 +483,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() ->
+         owner.historical_native_capture_response_v1("complete")?,
+         Some(&stored)
+     );
+-    assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
++    assert_eq!(
++        owner.native_capture_record("complete"),
++        Err(Error::Conflict)
++    );
+     assert_eq!(
+         owner.begin_native_capture(original.clone()),
+         Err(Error::Conflict)
+@@ -491,7 +500,10 @@ fn completed_history_survives_usage_refinement_but_pending_remains_current() ->
+         ),
+         Err(Error::Conflict)
+     );
+-    assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
++    assert_eq!(
++        owner.historical_native_capture_response_v1("pending")?,
++        None
++    );
+     assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
+     assert_eq!(fs::read(directory.path())?, bytes);
+     Ok(())
+diff --git a/codex-rs/hepta-intelligence/src/lib.rs b/codex-rs/hepta-intelligence/src/lib.rs
+index 4f2850a72742ef64545c88d3657556b89ff12e1c..6372c11131f5de8371f3bb98a346e21eadd3f506 100644
+--- a/codex-rs/hepta-intelligence/src/lib.rs
++++ b/codex-rs/hepta-intelligence/src/lib.rs
+@@ -52,12 +52,18 @@ mod ndu_stochastic_admission;
+ mod neuron_observation;
+ mod route_a_group;
+ 
+-pub use route_a_group::{
+-    RouteAGroupBoundsV1, RouteAGroupConditionalV1, RouteAGroupCostsV1, RouteAGroupHoldV1,
+-    RouteAGroupObservedSlotV1, RouteAGroupQueryV1, RouteAGroupRadiiV1, RouteAGroupReportV1,
+-    RouteAGroupRoleV1, assess_route_a_group_v1, route_a_group_frame_digest_v1,
+-    route_a_group_profile_digest_v1,
+-};
++pub use route_a_group::RouteAGroupBoundsV1;
++pub use route_a_group::RouteAGroupConditionalV1;
++pub use route_a_group::RouteAGroupCostsV1;
++pub use route_a_group::RouteAGroupHoldV1;
++pub use route_a_group::RouteAGroupObservedSlotV1;
++pub use route_a_group::RouteAGroupQueryV1;
++pub use route_a_group::RouteAGroupRadiiV1;
++pub use route_a_group::RouteAGroupReportV1;
++pub use route_a_group::RouteAGroupRoleV1;
++pub use route_a_group::assess_route_a_group_v1;
++pub use route_a_group::route_a_group_frame_digest_v1;
++pub use route_a_group::route_a_group_profile_digest_v1;
+ mod neuron_runtime;
+ mod outcome_credit_v2;
+ 
+diff --git a/codex-rs/hepta-intelligence/src/route_a_group.rs b/codex-rs/hepta-intelligence/src/route_a_group.rs
+index 11034211e18a394e2337e11eb5077ea21f9ba4df..dcd6e94911e6275b803269ad381d4dc615b03dce 100644
+--- a/codex-rs/hepta-intelligence/src/route_a_group.rs
++++ b/codex-rs/hepta-intelligence/src/route_a_group.rs
+@@ -2,18 +2,31 @@
+ //! Supplied coverage/cost documents remain claims of their existing fact owner.
+ //! This module checks bindings and arithmetic; it does not establish their truth.
+ 
+-use codex_hepta_infer_core::{NeuronFeatureTerminalStatusV1, verify_neuron_feature_receipt_v1};
+-use codex_hepta_ndu::{
+-    GroupBudgetPreflightErrorV1, GroupBudgetPreflightV1, GroupCellObservationV1, GroupContinuationCandidateV1,
+-    GroupDecisionTraceV1, GroupNduSubjectV1, GroupSubjectClassV1, GroupSystem2DecisionV1, GroupSystem2Error,
+-    canonical_group_candidate_set_digest_v1, canonical_group_subject_binding_digest_v1,
+-    decide_bound_group_continuation_v1, preflight_bound_group_future_cost_v1,
+-};
+-use codex_hepta_neuron::{
+-    CellCandidateKindV1, CellDefinitionV1, LocalModelRuntimeReceiptV1, RouteACellAttemptV1, RouteACellInputV1,
+-    canonical_cell_step_request_digest_v1, canonical_model_output_digest_v1,
+-};
+-use codex_hepta_types::{AuthorityPosture, Digest32, StableId};
++use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
++use codex_hepta_infer_core::verify_neuron_feature_receipt_v1;
++use codex_hepta_ndu::GroupBudgetPreflightErrorV1;
++use codex_hepta_ndu::GroupBudgetPreflightV1;
++use codex_hepta_ndu::GroupCellObservationV1;
++use codex_hepta_ndu::GroupContinuationCandidateV1;
++use codex_hepta_ndu::GroupDecisionTraceV1;
++use codex_hepta_ndu::GroupNduSubjectV1;
++use codex_hepta_ndu::GroupSubjectClassV1;
++use codex_hepta_ndu::GroupSystem2DecisionV1;
++use codex_hepta_ndu::GroupSystem2Error;
++use codex_hepta_ndu::canonical_group_candidate_set_digest_v1;
++use codex_hepta_ndu::canonical_group_subject_binding_digest_v1;
++use codex_hepta_ndu::decide_bound_group_continuation_v1;
++use codex_hepta_ndu::preflight_bound_group_future_cost_v1;
++use codex_hepta_neuron::CellCandidateKindV1;
++use codex_hepta_neuron::CellDefinitionV1;
++use codex_hepta_neuron::LocalModelRuntimeReceiptV1;
++use codex_hepta_neuron::RouteACellAttemptV1;
++use codex_hepta_neuron::RouteACellInputV1;
++use codex_hepta_neuron::canonical_cell_step_request_digest_v1;
++use codex_hepta_neuron::canonical_model_output_digest_v1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
+ 
+ const MAX_SLOTS: usize = 128;
+ const MAX_DOCUMENT: usize = 4096;
+@@ -72,10 +85,21 @@ pub struct RouteAGroupObservedSlotV1 {
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub enum RouteAGroupHoldV1 {
+-    InvalidQuery, IncompleteSlots, MissingObservation, OriginalCellError,
+-    NativeUnresolved, BindingMismatch, FrameMismatch, DeadlineOrAbstention,
+-    UnknownBounds, UnknownCosts, InvalidBounds, InvalidCosts, Arithmetic,
+-    GroupRejected(GroupSystem2Error), FutureBudgetRejected(GroupBudgetPreflightErrorV1),
++    InvalidQuery,
++    IncompleteSlots,
++    MissingObservation,
++    OriginalCellError,
++    NativeUnresolved,
++    BindingMismatch,
++    FrameMismatch,
++    DeadlineOrAbstention,
++    UnknownBounds,
++    UnknownCosts,
++    InvalidBounds,
++    InvalidCosts,
++    Arithmetic,
++    GroupRejected(GroupSystem2Error),
++    FutureBudgetRejected(GroupBudgetPreflightErrorV1),
+ }
+ 
+ /// All raw inputs survive both conditional selection and a hold, including errors.
+@@ -88,11 +112,21 @@ pub struct RouteAGroupReportV1 {
+ }
+ 
+ impl RouteAGroupReportV1 {
+-    pub fn slots(&self) -> &[RouteAGroupObservedSlotV1] { &self.slots }
+-    pub fn bounds(&self) -> Option<&RouteAGroupBoundsV1> { self.bounds.as_ref() }
+-    pub fn costs(&self) -> Option<&RouteAGroupCostsV1> { self.costs.as_ref() }
+-    pub fn outcome(&self) -> &Result<RouteAGroupConditionalV1, RouteAGroupHoldV1> { &self.outcome }
+-    pub const fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub fn slots(&self) -> &[RouteAGroupObservedSlotV1] {
++        &self.slots
++    }
++    pub fn bounds(&self) -> Option<&RouteAGroupBoundsV1> {
++        self.bounds.as_ref()
++    }
++    pub fn costs(&self) -> Option<&RouteAGroupCostsV1> {
++        self.costs.as_ref()
++    }
++    pub fn outcome(&self) -> &Result<RouteAGroupConditionalV1, RouteAGroupHoldV1> {
++        &self.outcome
++    }
++    pub const fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
+ }
+ 
+ /// This is a next-continuation suggestion, never a rewrite of a committed Cell.
+@@ -107,59 +141,107 @@ pub struct RouteAGroupConditionalV1 {
+ }
+ 
+ impl RouteAGroupConditionalV1 {
+-    pub fn intervals_q32(&self) -> &[[i64; 2]] { &self.intervals_q32 }
+-    pub fn candidates(&self) -> &[GroupContinuationCandidateV1] { &self.candidates }
+-    pub fn trace(&self) -> &GroupDecisionTraceV1 { &self.trace }
+-    pub fn decision(&self) -> &GroupSystem2DecisionV1 { &self.decision }
+-    pub fn budget(&self) -> &GroupBudgetPreflightV1 { &self.budget }
++    pub fn intervals_q32(&self) -> &[[i64; 2]] {
++        &self.intervals_q32
++    }
++    pub fn candidates(&self) -> &[GroupContinuationCandidateV1] {
++        &self.candidates
++    }
++    pub fn trace(&self) -> &GroupDecisionTraceV1 {
++        &self.trace
++    }
++    pub fn decision(&self) -> &GroupSystem2DecisionV1 {
++        &self.decision
++    }
++    pub fn budget(&self) -> &GroupBudgetPreflightV1 {
++        &self.budget
++    }
+     /// Conditional on the supplied simultaneous coverage and common feasibility.
+-    pub fn gap_upper_q32(&self) -> u64 { self.gap_upper_q32 }
+-    pub const fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub fn gap_upper_q32(&self) -> u64 {
++        self.gap_upper_q32
++    }
++    pub const fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
+ }
+ 
+ pub fn route_a_group_profile_digest_v1(contract: &[u8]) -> Digest32 {
+-    Digest32::of_parts(&[b"hepta.route-a.group-root-net-unit-one.robust-gain.v1", contract])
++    Digest32::of_parts(&[
++        b"hepta.route-a.group-root-net-unit-one.robust-gain.v1",
++        contract,
++    ])
+ }
+ 
+ impl RouteAGroupQueryV1 {
+     pub fn new(
+-        subject: GroupNduSubjectV1, roles: Vec<RouteAGroupRoleV1>, contract: Vec<u8>,
++        subject: GroupNduSubjectV1,
++        roles: Vec<RouteAGroupRoleV1>,
++        contract: Vec<u8>,
+     ) -> Result<Self, RouteAGroupHoldV1> {
+         if subject.subject_class != GroupSubjectClassV1::Agent
+-            || subject.subject_id.is_empty() || subject.group_id.is_empty()
+-            || subject.subject_id.len() > 256 || subject.group_id.len() > 256
+-            || subject.generation == 0 || subject.resource_ceiling_micros == 0
+-            || subject.objective_digest.is_zero() || subject.encoder_digest.is_zero()
+-            || !document(&contract) || roles.is_empty() || roles.len() > MAX_SLOTS
++            || subject.subject_id.is_empty()
++            || subject.group_id.is_empty()
++            || subject.subject_id.len() > 256
++            || subject.group_id.len() > 256
++            || subject.generation == 0
++            || subject.resource_ceiling_micros == 0
++            || subject.objective_digest.is_zero()
++            || subject.encoder_digest.is_zero()
++            || !document(&contract)
++            || roles.is_empty()
++            || roles.len() > MAX_SLOTS
+             || subject.utility_profile_digest != route_a_group_profile_digest_v1(&contract)
+-        { return Err(RouteAGroupHoldV1::InvalidQuery); }
++        {
++            return Err(RouteAGroupHoldV1::InvalidQuery);
++        }
+         let mut bytes = b"hepta.route-a.group-query.v1".to_vec();
+         bytes.extend_from_slice(canonical_group_subject_binding_digest_v1(&subject).as_array());
+         bytes.extend_from_slice(&(roles.len() as u64).to_be_bytes());
+         for (index, role) in roles.iter().enumerate() {
+-            let action = role.definition.candidates.iter().find(|c| c.candidate_id == role.candidate_id)
++            let action = role
++                .definition
++                .candidates
++                .iter()
++                .find(|c| c.candidate_id == role.candidate_id)
+                 .ok_or(RouteAGroupHoldV1::InvalidQuery)?;
+             if (action.kind == CellCandidateKindV1::Abstain) != (index == 0) {
+                 return Err(RouteAGroupHoldV1::InvalidQuery);
+             }
+-            let definition = role.definition.semantic_digest()
++            let definition = role
++                .definition
++                .semantic_digest()
+                 .map_err(|_| RouteAGroupHoldV1::InvalidQuery)?;
+             if role.scalar_head_digest.is_zero()
+                 || role.definition.runtime.generation.get() != subject.generation
+                 || role.definition.runtime.encoder_digest != subject.encoder_digest
+-                || roles[..index].iter().any(|old| old.candidate_id == role.candidate_id
+-                    || old.definition.cell_id == role.definition.cell_id)
+-            { return Err(RouteAGroupHoldV1::InvalidQuery); }
++                || roles[..index].iter().any(|old| {
++                    old.candidate_id == role.candidate_id
++                        || old.definition.cell_id == role.definition.cell_id
++                })
++            {
++                return Err(RouteAGroupHoldV1::InvalidQuery);
++            }
+             append(&mut bytes, role.candidate_id.as_str().as_bytes());
+             bytes.extend_from_slice(definition.as_array());
+             bytes.extend_from_slice(role.scalar_head_digest.as_array());
+         }
+         let digest = Digest32::of_bytes(&bytes);
+-        Ok(Self { subject, roles, contract, digest })
++        Ok(Self {
++            subject,
++            roles,
++            contract,
++            digest,
++        })
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn subject(&self) -> &GroupNduSubjectV1 {
++        &self.subject
++    }
++    pub fn contract(&self) -> &[u8] {
++        &self.contract
+     }
+-    pub fn digest(&self) -> Digest32 { self.digest }
+-    pub fn subject(&self) -> &GroupNduSubjectV1 { &self.subject }
+-    pub fn contract(&self) -> &[u8] { &self.contract }
+ }
+ 
+ /// Identity of actual shared bytes and full recurrent feature values; not provenance.
+@@ -171,53 +253,95 @@ pub fn route_a_group_frame_digest_v1(slot: &RouteAGroupObservedSlotV1) -> Option
+     for text in [input.scope.agent_id.as_str(), input.scope.run_id.as_str()] {
+         append(&mut bytes, text.as_bytes());
+     }
+-    for digest in [input.scope.principal_digest, input.objective_digest, input.source_frontier,
+-        input.ndu_snapshot_digest, observed.request().encoder_digest]
+-    { bytes.extend_from_slice(digest.as_array()); }
++    for digest in [
++        input.scope.principal_digest,
++        input.objective_digest,
++        input.source_frontier,
++        input.ndu_snapshot_digest,
++        observed.request().encoder_digest,
++    ] {
++        bytes.extend_from_slice(digest.as_array());
++    }
+     append(&mut bytes, &input.observation);
+     bytes.extend_from_slice(&input.monotonic_micros.to_be_bytes());
+     bytes.extend_from_slice(&input.deadline_micros.to_be_bytes());
+     bytes.extend_from_slice(&(input.candidates.len() as u64).to_be_bytes());
+     for mask in &input.candidates {
+-        append(&mut bytes, mask.candidate_id.as_str().as_bytes()); bytes.push(u8::from(mask.allowed));
++        append(&mut bytes, mask.candidate_id.as_str().as_bytes());
++        bytes.push(u8::from(mask.allowed));
+     }
+     bytes.extend_from_slice(&(observed.request().feature_vector_q24.len() as u64).to_be_bytes());
+-    for value in &observed.request().feature_vector_q24 { bytes.extend_from_slice(&value.to_be_bytes()); }
++    for value in &observed.request().feature_vector_q24 {
++        bytes.extend_from_slice(&value.to_be_bytes());
++    }
+     Some(Digest32::of_bytes(&bytes))
+ }
+ 
+-fn document(bytes: &[u8]) -> bool { !bytes.is_empty() && bytes.len() <= MAX_DOCUMENT }
++fn document(bytes: &[u8]) -> bool {
++    !bytes.is_empty() && bytes.len() <= MAX_DOCUMENT
++}
+ fn append(bytes: &mut Vec<u8>, value: &[u8]) {
+-    bytes.extend_from_slice(&(value.len() as u64).to_be_bytes()); bytes.extend_from_slice(value);
++    bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
++    bytes.extend_from_slice(value);
+ }
+ 
+ fn validate_slots(
+-    query: &RouteAGroupQueryV1, slots: &[RouteAGroupObservedSlotV1], now: u64,
++    query: &RouteAGroupQueryV1,
++    slots: &[RouteAGroupObservedSlotV1],
++    now: u64,
+ ) -> Result<Digest32, RouteAGroupHoldV1> {
+     use RouteAGroupHoldV1 as H;
+-    if slots.len() != query.roles.len() { return Err(H::IncompleteSlots); }
++    if slots.len() != query.roles.len() {
++        return Err(H::IncompleteSlots);
++    }
+     let base = slots[0].input.original();
+     let original = base.step_input();
+     if original.candidates.len() != query.roles.len()
+-        || original.candidates.iter().any(|mask| !query.roles.iter().any(|r| r.candidate_id == mask.candidate_id))
+-    { return Err(H::IncompleteSlots); }
+-    let first = slots[0].attempt.observation().ok_or(H::MissingObservation)?;
++        || original.candidates.iter().any(|mask| {
++            !query
++                .roles
++                .iter()
++                .any(|r| r.candidate_id == mask.candidate_id)
++        })
++    {
++        return Err(H::IncompleteSlots);
++    }
++    let first = slots[0]
++        .attempt
++        .observation()
++        .ok_or(H::MissingObservation)?;
+     let frame = route_a_group_frame_digest_v1(&slots[0]).ok_or(H::MissingObservation)?;
+     for (slot, role) in slots.iter().zip(&query.roles) {
+-        let receipt = slot.attempt.result().as_ref().map_err(|_| H::OriginalCellError)?;
++        let receipt = slot
++            .attempt
++            .result()
++            .as_ref()
++            .map_err(|_| H::OriginalCellError)?;
+         let observed = slot.attempt.observation().ok_or(H::MissingObservation)?;
+-        let scalar = observed.scalar().as_ref().map_err(|_| H::NativeUnresolved)?;
+-        let native = observed.native().ok_or(H::NativeUnresolved)?
+-            .as_ref().map_err(|_| H::NativeUnresolved)?;
++        let scalar = observed
++            .scalar()
++            .as_ref()
++            .map_err(|_| H::NativeUnresolved)?;
++        let native = observed
++            .native()
++            .ok_or(H::NativeUnresolved)?
++            .as_ref()
++            .map_err(|_| H::NativeUnresolved)?;
+         let bound = slot.input.original();
+         let input = bound.step_input();
+         let request = observed.request();
+         let definition = &role.definition;
+         let runtime = &definition.runtime;
+-        if slot.attempt.replayed() || receipt.deadline_exceeded || scalar.abstain
+-            || now < input.monotonic_micros || now >= input.deadline_micros
+-        { return Err(H::DeadlineOrAbstention); }
+-        if bound.stem() != base.stem() || bound.state() != base.state()
++        if slot.attempt.replayed()
++            || receipt.deadline_exceeded
++            || scalar.abstain
++            || now < input.monotonic_micros
++            || now >= input.deadline_micros
++        {
++            return Err(H::DeadlineOrAbstention);
++        }
++        if bound.stem() != base.stem()
++            || bound.state() != base.state()
+             || bound.feature_vector_q24() != base.feature_vector_q24()
+             || input.scope.agent_id != original.scope.agent_id
+             || input.scope.run_id != original.scope.run_id
+@@ -227,29 +351,39 @@ fn validate_slots(
+             || input.ndu_snapshot_digest != original.ndu_snapshot_digest
+             || input.monotonic_micros != original.monotonic_micros
+             || input.deadline_micros != original.deadline_micros
+-            || input.observation != original.observation || input.candidates != original.candidates
++            || input.observation != original.observation
++            || input.candidates != original.candidates
+             || request.feature_vector_q24 != first.request().feature_vector_q24
+             || route_a_group_frame_digest_v1(slot) != Some(frame)
+-        { return Err(H::FrameMismatch); }
++        {
++            return Err(H::FrameMismatch);
++        }
+         if input.scope.agent_id.as_str() != query.subject.subject_id.as_str()
+             || input.scope.cell_id != definition.cell_id
+             || input.objective_digest != query.subject.objective_digest
+-            || scalar.cell_id != definition.cell_id || scalar.head_digest != role.scalar_head_digest
++            || scalar.cell_id != definition.cell_id
++            || scalar.head_digest != role.scalar_head_digest
+             || scalar.action_logits_q24.len() != definition.candidates.len()
+             || observed.bundle_digest() != definition.bundle_digest
+-            || request.generation != runtime.generation || request.model_id != runtime.model_id
+-            || request.encoder_digest != runtime.encoder_digest || request.head_digest != runtime.head_digest
++            || request.generation != runtime.generation
++            || request.model_id != runtime.model_id
++            || request.encoder_digest != runtime.encoder_digest
++            || request.head_digest != runtime.head_digest
+             || request.weights_digest != runtime.weights_digest
+             || request.expected_output_width != runtime.state_width
+             || request.feature_vector_q24.len() != runtime.input_feature_dimension
+-            || receipt.operation_id != input.operation_id || receipt.scope != input.scope
++            || receipt.operation_id != input.operation_id
++            || receipt.scope != input.scope
+             || receipt.source_frontier != input.source_frontier
+             || receipt.bundle_digest != definition.bundle_digest
+             || receipt.operation_digest != request.input_digest
+-            || receipt.semantic_request_digest != canonical_cell_step_request_digest_v1(definition, input)
+-                .map_err(|_| H::BindingMismatch)?
++            || receipt.semantic_request_digest
++                != canonical_cell_step_request_digest_v1(definition, input)
++                    .map_err(|_| H::BindingMismatch)?
+             || receipt.authority.grants_any()
+-        { return Err(H::BindingMismatch); }
++        {
++            return Err(H::BindingMismatch);
++        }
+         verify_neuron_feature_receipt_v1(request, native).map_err(|_| H::BindingMismatch)?;
+         let tuple = &native.runtime_tuple;
+         if native.status != NeuronFeatureTerminalStatusV1::Succeeded
+@@ -257,47 +391,77 @@ fn validate_slots(
+             || tuple.tokenizer_digest != runtime.tokenizer_digest
+             || tuple.preprocessor_digest != runtime.preprocessor_digest
+             || tuple.quantization_digest != runtime.quantization_digest
+-            || tuple.runtime_digest != runtime.runtime_digest || tuple.device_digest != runtime.device_digest
++            || tuple.runtime_digest != runtime.runtime_digest
++            || tuple.device_digest != runtime.device_digest
+             || native.drive_q24 != receipt.representation.drive_q24
+             || native.prediction_q24 != receipt.representation.prediction_q24
+             || native.latency_micros != receipt.cost.model_latency_micros
+             || native.observed_memory_bytes != receipt.cost.resident_bytes
+             || native.transient_allocation_bytes != receipt.cost.transient_allocation_bytes
+             || native.queue_age_micros > receipt.cost.queue_age_micros
+-        { return Err(H::BindingMismatch); }
++        {
++            return Err(H::BindingMismatch);
++        }
+         let local = LocalModelRuntimeReceiptV1 {
+-            model_id: tuple.model_id.clone(), model_manifest_digest: tuple.model_manifest_digest,
+-            weights_digest: tuple.weights_digest, tokenizer_digest: tuple.tokenizer_digest,
++            model_id: tuple.model_id.clone(),
++            model_manifest_digest: tuple.model_manifest_digest,
++            weights_digest: tuple.weights_digest,
++            tokenizer_digest: tuple.tokenizer_digest,
+             preprocessor_digest: tuple.preprocessor_digest,
+             quantization_id: StableId::new(format!("quantization:{}", tuple.quantization_digest))
+                 .map_err(|_| H::BindingMismatch)?,
+             quantization_digest: tuple.quantization_digest,
+             backend_id: StableId::new(format!("runtime:{}", tuple.runtime_digest))
+                 .map_err(|_| H::BindingMismatch)?,
+-            runtime_digest: tuple.runtime_digest, device_identity_digest: tuple.device_digest,
+-            latency_micros: native.latency_micros, resident_bytes: native.observed_memory_bytes,
++            runtime_digest: tuple.runtime_digest,
++            device_identity_digest: tuple.device_digest,
++            latency_micros: native.latency_micros,
++            resident_bytes: native.observed_memory_bytes,
+         };
+-        if receipt.model_output_digest != canonical_model_output_digest_v1(
+-            &native.drive_q24, &native.prediction_q24, &local,
+-        ).map_err(|_| H::BindingMismatch)?
++        if receipt.model_output_digest
++            != canonical_model_output_digest_v1(&native.drive_q24, &native.prediction_q24, &local)
++                .map_err(|_| H::BindingMismatch)?
+             || receipt.policy.len() != input.candidates.len()
+-            || receipt.policy.iter().zip(&input.candidates).any(|(p, mask)| {
+-                p.candidate_id != mask.candidate_id || p.allowed != mask.allowed
+-                    || p.probability_ppm != if p.candidate_id == receipt.selected_candidate { 1_000_000 } else { 0 }
+-            })
+-            || !receipt.policy.iter().any(|p| p.candidate_id == receipt.selected_candidate && p.allowed)
+-        { return Err(H::BindingMismatch); }
++            || receipt
++                .policy
++                .iter()
++                .zip(&input.candidates)
++                .any(|(p, mask)| {
++                    p.candidate_id != mask.candidate_id
++                        || p.allowed != mask.allowed
++                        || p.probability_ppm
++                            != if p.candidate_id == receipt.selected_candidate {
++                                1_000_000
++                            } else {
++                                0
++                            }
++                })
++            || !receipt
++                .policy
++                .iter()
++                .any(|p| p.candidate_id == receipt.selected_candidate && p.allowed)
++        {
++            return Err(H::BindingMismatch);
++        }
+     }
+     Ok(frame)
+ }
+ 
+ /// No operation is invoked here. Raw attempts remain accessible on every return.
+ pub fn assess_route_a_group_v1(
+-    query: &RouteAGroupQueryV1, slots: Vec<RouteAGroupObservedSlotV1>,
+-    bounds: Option<RouteAGroupBoundsV1>, costs: Option<RouteAGroupCostsV1>, now_micros: u64,
++    query: &RouteAGroupQueryV1,
++    slots: Vec<RouteAGroupObservedSlotV1>,
++    bounds: Option<RouteAGroupBoundsV1>,
++    costs: Option<RouteAGroupCostsV1>,
++    now_micros: u64,
+ ) -> RouteAGroupReportV1 {
+     let outcome = assess(query, &slots, bounds.as_ref(), costs.as_ref(), now_micros);
+-    RouteAGroupReportV1 { slots, bounds, costs, outcome }
++    RouteAGroupReportV1 {
++        slots,
++        bounds,
++        costs,
++        outcome,
++    }
+ }
+ 
+ fn widen(value: i128) -> Result<i64, RouteAGroupHoldV1> {
+@@ -305,8 +469,11 @@ fn widen(value: i128) -> Result<i64, RouteAGroupHoldV1> {
+ }
+ 
+ fn assess(
+-    query: &RouteAGroupQueryV1, slots: &[RouteAGroupObservedSlotV1],
+-    bounds: Option<&RouteAGroupBoundsV1>, costs: Option<&RouteAGroupCostsV1>, now: u64,
++    query: &RouteAGroupQueryV1,
++    slots: &[RouteAGroupObservedSlotV1],
++    bounds: Option<&RouteAGroupBoundsV1>,
++    costs: Option<&RouteAGroupCostsV1>,
++    now: u64,
+ ) -> Result<RouteAGroupConditionalV1, RouteAGroupHoldV1> {
+     use RouteAGroupHoldV1 as H;
+     let frame = validate_slots(query, slots, now)?;
+@@ -315,25 +482,46 @@ fn assess(
+     let radii = match &bounds.radii {
+         RouteAGroupRadiiV1::ExplicitQ24(values) if values.len() == slots.len() => values.clone(),
+         RouteAGroupRadiiV1::ExplicitQ24(_) => return Err(H::InvalidBounds),
+-        RouteAGroupRadiiV1::HeadUncertainty => slots.iter().map(|slot| slot.attempt.observation()
+-            .and_then(|o| o.scalar().as_ref().ok()).map(|s| s.uncertainty_q24)
+-            .ok_or(H::MissingObservation)).collect::<Result<Vec<_>, _>>()?,
++        RouteAGroupRadiiV1::HeadUncertainty => slots
++            .iter()
++            .map(|slot| {
++                slot.attempt
++                    .observation()
++                    .and_then(|o| o.scalar().as_ref().ok())
++                    .map(|s| s.uncertainty_q24)
++                    .ok_or(H::MissingObservation)
++            })
++            .collect::<Result<Vec<_>, _>>()?,
+     };
+-    if bounds.query_digest != query.digest || bounds.frame_digest != frame
++    if bounds.query_digest != query.digest
++        || bounds.frame_digest != frame
+         || radii.iter().any(|r| *r < 0)
+-        || bounds.valid_from_micros > now || now >= bounds.valid_until_micros
++        || bounds.valid_from_micros > now
++        || now >= bounds.valid_until_micros
+         || !document(&bounds.coverage_document)
+-    { return Err(H::InvalidBounds); }
+-    if costs.query_digest != query.digest || costs.frame_digest != frame
+-        || costs.charged_micros.len() != slots.len() || costs.future_micros.len() != slots.len()
+-        || costs.future_micros[0] != 0 || !document(&costs.scope_document)
+-    { return Err(H::InvalidCosts); }
++    {
++        return Err(H::InvalidBounds);
++    }
++    if costs.query_digest != query.digest
++        || costs.frame_digest != frame
++        || costs.charged_micros.len() != slots.len()
++        || costs.future_micros.len() != slots.len()
++        || costs.future_micros[0] != 0
++        || !document(&costs.scope_document)
++    {
++        return Err(H::InvalidCosts);
++    }
+     let mut intervals = Vec::with_capacity(slots.len());
+     let mut cells = Vec::with_capacity(slots.len());
+     let mut outcome_bytes = b"hepta.route-a.group-original-outcomes.v1".to_vec();
+     let mut behavior = b"hepta.route-a.group-supplied-claims.v1".to_vec();
+-    for digest in [query.digest, frame] { behavior.extend_from_slice(digest.as_array()); }
+-    behavior.push(u8::from(matches!(&bounds.radii, RouteAGroupRadiiV1::HeadUncertainty)));
++    for digest in [query.digest, frame] {
++        behavior.extend_from_slice(digest.as_array());
++    }
++    behavior.push(u8::from(matches!(
++        &bounds.radii,
++        RouteAGroupRadiiV1::HeadUncertainty
++    )));
+     append(&mut behavior, &bounds.coverage_document);
+     append(&mut behavior, &costs.scope_document);
+     for time in [now, bounds.valid_from_micros, bounds.valid_until_micros] {
+@@ -341,15 +529,32 @@ fn assess(
+     }
+     let mut charged_total = 0_u64;
+     for (index, slot) in slots.iter().enumerate() {
+-        let receipt = slot.attempt.result().as_ref().map_err(|_| H::OriginalCellError)?;
++        let receipt = slot
++            .attempt
++            .result()
++            .as_ref()
++            .map_err(|_| H::OriginalCellError)?;
+         let observation = slot.attempt.observation().ok_or(H::MissingObservation)?;
+-        let scalar = observation.scalar().as_ref().map_err(|_| H::NativeUnresolved)?;
+-        let native = observation.native().ok_or(H::NativeUnresolved)?
+-            .as_ref().map_err(|_| H::NativeUnresolved)?;
+-        let metered = receipt.cost.model_latency_micros.checked_add(receipt.cost.queue_age_micros)
++        let scalar = observation
++            .scalar()
++            .as_ref()
++            .map_err(|_| H::NativeUnresolved)?;
++        let native = observation
++            .native()
++            .ok_or(H::NativeUnresolved)?
++            .as_ref()
++            .map_err(|_| H::NativeUnresolved)?;
++        let metered = receipt
++            .cost
++            .model_latency_micros
++            .checked_add(receipt.cost.queue_age_micros)
++            .ok_or(H::Arithmetic)?;
++        if costs.charged_micros[index] < metered {
++            return Err(H::InvalidCosts);
++        }
++        charged_total = charged_total
++            .checked_add(costs.charged_micros[index])
+             .ok_or(H::Arithmetic)?;
+-        if costs.charged_micros[index] < metered { return Err(H::InvalidCosts); }
+-        charged_total = charged_total.checked_add(costs.charged_micros[index]).ok_or(H::Arithmetic)?;
+         let value = i128::from(scalar.value_q24);
+         let radius = i128::from(radii[index]);
+         intervals.push([widen(value - radius)?, widen(value + radius)?]);
+@@ -358,65 +563,147 @@ fn assess(
+         behavior.extend_from_slice(&costs.future_micros[index].to_be_bytes());
+         let mut evidence = b"hepta.route-a.group-cell-facts.v1".to_vec();
+         for digest in [
+-            receipt.semantic_request_digest, receipt.operation_digest, receipt.bundle_digest,
+-            receipt.model_output_digest, receipt.checkpoint_before, receipt.checkpoint_after,
+-            scalar.head_digest, scalar.action_digest, native.receipt_digest,
+-        ] { evidence.extend_from_slice(digest.as_array()); }
+-        for value in [receipt.cost.model_latency_micros, receipt.cost.queue_age_micros] {
++            receipt.semantic_request_digest,
++            receipt.operation_digest,
++            receipt.bundle_digest,
++            receipt.model_output_digest,
++            receipt.checkpoint_before,
++            receipt.checkpoint_after,
++            scalar.head_digest,
++            scalar.action_digest,
++            native.receipt_digest,
++        ] {
++            evidence.extend_from_slice(digest.as_array());
++        }
++        for value in [
++            receipt.cost.model_latency_micros,
++            receipt.cost.queue_age_micros,
++        ] {
+             evidence.extend_from_slice(&value.to_be_bytes());
+         }
+         let evidence_digest = Digest32::of_bytes(&evidence);
+         outcome_bytes.extend_from_slice(evidence_digest.as_array());
+         cells.push(GroupCellObservationV1 {
+-            cell_id: scalar.cell_id.as_str().to_owned(), head_digest: scalar.head_digest,
+-            action_digest: scalar.action_digest, evidence_digest,
+-            value_q32: widen(value)?, uncertainty_q32: widen(i128::from(scalar.uncertainty_q24))?,
+-            cost_micros: costs.charged_micros[index], abstain: scalar.abstain,
++            cell_id: scalar.cell_id.as_str().to_owned(),
++            head_digest: scalar.head_digest,
++            action_digest: scalar.action_digest,
++            evidence_digest,
++            value_q32: widen(value)?,
++            uncertainty_q32: widen(i128::from(scalar.uncertainty_q24))?,
++            cost_micros: costs.charged_micros[index],
++            abstain: scalar.abstain,
+         });
+     }
+-    let remaining = query.subject.resource_ceiling_micros.checked_sub(charged_total)
++    let remaining = query
++        .subject
++        .resource_ceiling_micros
++        .checked_sub(charged_total)
++        .ok_or(H::InvalidCosts)?;
++    let wall_remaining = slots[0]
++        .input
++        .original()
++        .step_input()
++        .deadline_micros
++        .checked_sub(now)
+         .ok_or(H::InvalidCosts)?;
+-    let wall_remaining = slots[0].input.original().step_input().deadline_micros
+-        .checked_sub(now).ok_or(H::InvalidCosts)?;
+     let masks = &slots[0].input.original().step_input().candidates;
+-    let legal: Vec<bool> = query.roles.iter().map(|role| masks.iter()
+-        .any(|mask| mask.candidate_id == role.candidate_id && mask.allowed)).collect();
+-    if !legal[0] || costs.future_micros.iter().enumerate().skip(1).any(|(i, cost)| {
+-        if legal[i] { *cost == 0 || *cost > remaining || *cost > wall_remaining } else { *cost != 0 }
+-    }) { return Err(H::InvalidCosts); }
++    let legal: Vec<bool> = query
++        .roles
++        .iter()
++        .map(|role| {
++            masks
++                .iter()
++                .any(|mask| mask.candidate_id == role.candidate_id && mask.allowed)
++        })
++        .collect();
++    if !legal[0]
++        || costs
++            .future_micros
++            .iter()
++            .enumerate()
++            .skip(1)
++            .any(|(i, cost)| {
++                if legal[i] {
++                    *cost == 0 || *cost > remaining || *cost > wall_remaining
++                } else {
++                    *cost != 0
++                }
++            })
++    {
++        return Err(H::InvalidCosts);
++    }
+     let baseline_upper = intervals[0][1];
+-    let candidates: Vec<_> = query.roles.iter().enumerate().map(|(index, role)| {
+-        GroupContinuationCandidateV1 {
++    let candidates: Vec<_> = query
++        .roles
++        .iter()
++        .enumerate()
++        .map(|(index, role)| GroupContinuationCandidateV1 {
+             candidate_id: role.candidate_id.as_str().to_owned(),
+             current_value_q32: baseline_upper,
+-            continuation_value_q32: if index == 0 { baseline_upper } else { intervals[index][0] },
+-            cost_q32: 0, risk_q32: 0, legal: legal[index], abstain: index == 0,
+-        }
+-    }).collect();
++            continuation_value_q32: if index == 0 {
++                baseline_upper
++            } else {
++                intervals[index][0]
++            },
++            cost_q32: 0,
++            risk_q32: 0,
++            legal: legal[index],
++            abstain: index == 0,
++        })
++        .collect();
+     let trace = GroupDecisionTraceV1 {
+-        run_id: slots[0].input.original().step_input().scope.run_id.as_str().to_owned(),
+-        subject_id: query.subject.subject_id.clone(), input_digest: frame,
+-        generation: query.subject.generation, route_digest: query.digest,
++        run_id: slots[0]
++            .input
++            .original()
++            .step_input()
++            .scope
++            .run_id
++            .as_str()
++            .to_owned(),
++        subject_id: query.subject.subject_id.clone(),
++        input_digest: frame,
++        generation: query.subject.generation,
++        route_digest: query.digest,
+         complete_candidate_set_digest: canonical_group_candidate_set_digest_v1(&candidates)
+             .map_err(H::GroupRejected)?,
+         behavior_digest: Digest32::of_bytes(&behavior),
+-        terminal_outcome_digest: Digest32::of_bytes(&outcome_bytes), cells,
++        terminal_outcome_digest: Digest32::of_bytes(&outcome_bytes),
++        cells,
+     };
+     let subject_binding = canonical_group_subject_binding_digest_v1(&query.subject);
+-    let decision = decide_bound_group_continuation_v1(
+-        &query.subject, &trace, &candidates, subject_binding,
+-    ).map_err(H::GroupRejected)?;
+-    let selected = candidates.iter().position(|candidate| candidate.candidate_id == decision.selected_candidate_id)
++    let decision =
++        decide_bound_group_continuation_v1(&query.subject, &trace, &candidates, subject_binding)
++            .map_err(H::GroupRejected)?;
++    let selected = candidates
++        .iter()
++        .position(|candidate| candidate.candidate_id == decision.selected_candidate_id)
+         .ok_or(H::BindingMismatch)?;
+     let budget = preflight_bound_group_future_cost_v1(
+-        &query.subject, &trace, &candidates, subject_binding, &decision, costs.future_micros[selected],
+-    ).map_err(H::FutureBudgetRejected)?;
+-    let largest_upper = intervals.iter().zip(&legal).filter(|(_, legal)| **legal)
+-        .map(|(interval, _)| interval[1]).max().ok_or(H::BindingMismatch)?;
+-    let gap_upper_q32 = u64::try_from(i128::from(largest_upper) - i128::from(intervals[selected][0]))
+-        .map_err(|_| H::Arithmetic)?;
++        &query.subject,
++        &trace,
++        &candidates,
++        subject_binding,
++        &decision,
++        costs.future_micros[selected],
++    )
++    .map_err(H::FutureBudgetRejected)?;
++    let largest_upper = intervals
++        .iter()
++        .zip(&legal)
++        .filter(|(_, legal)| **legal)
++        .map(|(interval, _)| interval[1])
++        .max()
++        .ok_or(H::BindingMismatch)?;
++    let gap_upper_q32 =
++        u64::try_from(i128::from(largest_upper) - i128::from(intervals[selected][0]))
++            .map_err(|_| H::Arithmetic)?;
+     Ok(RouteAGroupConditionalV1 {
+-        intervals_q32: intervals, candidates, trace, decision, budget, gap_upper_q32,
++        intervals_q32: intervals,
++        candidates,
++        trace,
++        decision,
++        budget,
++        gap_upper_q32,
+     })
+ }
+ 
+diff --git a/codex-rs/hepta-intelligence/src/route_a_group_tests.rs b/codex-rs/hepta-intelligence/src/route_a_group_tests.rs
+index 0cc9668284b864bb97a221537b50bbb752dc0147..7521e598794b073a78ddff10058be8bcc276c942 100644
+--- a/codex-rs/hepta-intelligence/src/route_a_group_tests.rs
++++ b/codex-rs/hepta-intelligence/src/route_a_group_tests.rs
+@@ -1,101 +1,206 @@
++use super::RouteAGroupBoundsV1;
++use super::RouteAGroupCostsV1;
++use super::RouteAGroupHoldV1;
++use super::RouteAGroupObservedSlotV1;
++use super::RouteAGroupQueryV1;
++use super::RouteAGroupRadiiV1;
++use super::RouteAGroupRoleV1;
++use super::assess_route_a_group_v1;
++use super::route_a_group_frame_digest_v1;
++use super::route_a_group_profile_digest_v1;
++use codex_hepta_infer_core::*;
++use codex_hepta_ndu::GroupNduSubjectV1;
++use codex_hepta_ndu::GroupSubjectClassV1;
++use codex_hepta_ndu::canonical_group_subject_binding_digest_v1;
++use codex_hepta_ndu::decide_bound_group_continuation_v1;
++use codex_hepta_neuron::*;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use std::fs;
+ use std::fs::OpenOptions;
+ use std::sync::Arc;
+-use codex_hepta_infer_core::*;
+-use codex_hepta_neuron::*;
+-use codex_hepta_ndu::{
+-    GroupNduSubjectV1, GroupSubjectClassV1, canonical_group_subject_binding_digest_v1,
+-    decide_bound_group_continuation_v1,
+-};
+-use codex_hepta_types::{AuthorityPosture, Digest32, Generation, StableId};
+-use super::{
+-    RouteAGroupBoundsV1, RouteAGroupCostsV1, RouteAGroupHoldV1, RouteAGroupObservedSlotV1,
+-    RouteAGroupQueryV1, RouteAGroupRadiiV1, RouteAGroupRoleV1, assess_route_a_group_v1,
+-    route_a_group_frame_digest_v1, route_a_group_profile_digest_v1,
+-};
+ 
+ const Q: i64 = 1 << 24;
+ fn checked<T, E: std::fmt::Debug>(value: Result<T, E>) -> T {
+-    match value { Ok(value) => value, Err(error) => panic!("{error:?}") }
++    match value {
++        Ok(value) => value,
++        Err(error) => panic!("{error:?}"),
++    }
++}
++fn id(value: &str) -> StableId {
++    checked(StableId::new(value))
++}
++fn d(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
+ }
+-fn id(value: &str) -> StableId { checked(StableId::new(value)) }
+-fn d(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
+ 
+ fn definition(cell: &str) -> CellDefinitionV1 {
+     let native = SparseConfig {
+-        model_digest: d("head"), normalization_digest: d("normalizer"),
+-        generation: checked(Generation::new(1)), width: 5, top_k: 1,
+-        temporal_decay_q24: Q / 2, inhibition_gain_q24: Q, inhibition: vec![],
+-        activity_decay_q24: 0, target_activity_q24: Q / 8, threshold_rate_q24: Q / 8,
+-        threshold_min_q24: -Q, threshold_max_q24: Q, eligibility_decay_q24: Q / 2,
++        model_digest: d("head"),
++        normalization_digest: d("normalizer"),
++        generation: checked(Generation::new(1)),
++        width: 5,
++        top_k: 1,
++        temporal_decay_q24: Q / 2,
++        inhibition_gain_q24: Q,
++        inhibition: vec![],
++        activity_decay_q24: 0,
++        target_activity_q24: Q / 8,
++        threshold_rate_q24: Q / 8,
++        threshold_min_q24: -Q,
++        threshold_max_q24: Q,
++        eligibility_decay_q24: Q / 2,
+     };
+     let runtime = NeuronRuntimeConfigV1 {
+-        config_id: id("config"), generation: native.generation, model_id: id("model"),
+-        model_manifest_digest: d("manifest"), encoder_digest: d("encoder"),
+-        head_digest: native.model_digest, weights_digest: d("weights"),
+-        tokenizer_digest: d("tokenizer"), preprocessor_digest: d("preprocessor"),
+-        quantization_digest: d("quantization"), runtime_digest: d("runtime"),
+-        device_digest: d("device"), normalization_digest: native.normalization_digest,
+-        native_config_digest: checked(native.digest()), input_feature_dimension: 2,
+-        state_width: 5, modulator_dimension: 1,
++        config_id: id("config"),
++        generation: native.generation,
++        model_id: id("model"),
++        model_manifest_digest: d("manifest"),
++        encoder_digest: d("encoder"),
++        head_digest: native.model_digest,
++        weights_digest: d("weights"),
++        tokenizer_digest: d("tokenizer"),
++        preprocessor_digest: d("preprocessor"),
++        quantization_digest: d("quantization"),
++        runtime_digest: d("runtime"),
++        device_digest: d("device"),
++        normalization_digest: native.normalization_digest,
++        native_config_digest: checked(native.digest()),
++        input_feature_dimension: 2,
++        state_width: 5,
++        modulator_dimension: 1,
+         calibration: NeuronCalibrationProfileV1 {
+-            calibration_artifact_digest: d("calibration"), ood_artifact_digest: d("ood"),
+-            generation: native.generation, valid_from_sequence: 1, expires_after_sequence: 32,
+-            zero_confidence_error_q24: 16 * Q, maximum_in_domain_error_q24: 8 * Q,
+-            minimum_confidence_ppm: 500_000, maximum_ood_ppm: 500_000,
+-            minimum_active_ppm: 100_000, maximum_active_ppm: 300_000,
+-            maximum_projection_count: 8, measured_ece_ppm: 1000, maximum_ece_ppm: 50_000,
+-            measured_false_acceptance_ppm: 1000, maximum_false_acceptance_ppm: 20_000,
++            calibration_artifact_digest: d("calibration"),
++            ood_artifact_digest: d("ood"),
++            generation: native.generation,
++            valid_from_sequence: 1,
++            expires_after_sequence: 32,
++            zero_confidence_error_q24: 16 * Q,
++            maximum_in_domain_error_q24: 8 * Q,
++            minimum_confidence_ppm: 500_000,
++            maximum_ood_ppm: 500_000,
++            minimum_active_ppm: 100_000,
++            maximum_active_ppm: 300_000,
++            maximum_projection_count: 8,
++            measured_ece_ppm: 1000,
++            maximum_ece_ppm: 50_000,
++            measured_false_acceptance_ppm: 1000,
++            maximum_false_acceptance_ppm: 20_000,
+         },
+         resource_envelope: NeuronResourceEnvelopeV1 {
+-            p95_latency_micros: 1000, p99_latency_micros: 2000,
+-            transient_allocation_bytes: 16384, checkpoint_bytes: 8192,
++            p95_latency_micros: 1000,
++            p99_latency_micros: 2000,
++            transient_allocation_bytes: 16384,
++            checkpoint_bytes: 8192,
+             write_amplification_ppm: 4_000_000,
+         },
+     };
+     CellDefinitionV1 {
+-        cell_id: id(cell), bundle_digest: d("bundle"), state_schema_digest: d("schema"),
+-        runtime, native,
++        cell_id: id(cell),
++        bundle_digest: d("bundle"),
++        state_schema_digest: d("schema"),
++        runtime,
++        native,
+         candidates: vec![
+-            CellCandidateV1 { candidate_id: id("a"), activation_index: 0, kind: CellCandidateKindV1::Action },
+-            CellCandidateV1 { candidate_id: id("b"), activation_index: 1, kind: CellCandidateKindV1::SlowPath },
+-            CellCandidateV1 { candidate_id: id("abstain"), activation_index: 4, kind: CellCandidateKindV1::Abstain },
++            CellCandidateV1 {
++                candidate_id: id("a"),
++                activation_index: 0,
++                kind: CellCandidateKindV1::Action,
++            },
++            CellCandidateV1 {
++                candidate_id: id("b"),
++                activation_index: 1,
++                kind: CellCandidateKindV1::SlowPath,
++            },
++            CellCandidateV1 {
++                candidate_id: id("abstain"),
++                activation_index: 4,
++                kind: CellCandidateKindV1::Abstain,
++            },
+         ],
+-        max_input_bytes: 4096, max_queue_age_micros: 1000, max_resident_bytes: 16384,
++        max_input_bytes: 4096,
++        max_queue_age_micros: 1000,
++        max_resident_bytes: 16384,
+     }
+ }
+ 
+-struct Control { calls: usize, fail_third: bool }
++struct Control {
++    calls: usize,
++    fail_third: bool,
++}
+ impl NeuronInferenceControlPort for Control {
+-    fn execute_feature(&mut self, r: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++    fn execute_feature(
++        &mut self,
++        r: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         self.calls += 1;
+-        if self.fail_third && self.calls == 3 { return Err(NeuronModelError::Indeterminate); }
+-        Ok(checked(build_neuron_feature_receipt_v1(r, NeuronModelRuntimeTupleV1 {
+-            model_id: r.model_id.clone(), model_manifest_digest: d("manifest"),
+-            weights_digest: r.weights_digest, tokenizer_digest: d("tokenizer"),
+-            preprocessor_digest: d("preprocessor"), quantization_digest: d("quantization"),
+-            runtime_digest: d("runtime"), device_digest: d("device"),
+-        }, NeuronFeatureObservationV1 {
+-            encoder_digest: r.encoder_digest, head_digest: r.head_digest,
+-            drive_q24: vec![Q, Q / 2, 0, 0, 0], prediction_q24: vec![0; 5],
+-            observed_memory_bytes: 4096, transient_allocation_bytes: 4096,
+-            queue_age_micros: 3, latency_micros: 20, status: NeuronFeatureTerminalStatusV1::Succeeded,
+-        })))
++        if self.fail_third && self.calls == 3 {
++            return Err(NeuronModelError::Indeterminate);
++        }
++        Ok(checked(build_neuron_feature_receipt_v1(
++            r,
++            NeuronModelRuntimeTupleV1 {
++                model_id: r.model_id.clone(),
++                model_manifest_digest: d("manifest"),
++                weights_digest: r.weights_digest,
++                tokenizer_digest: d("tokenizer"),
++                preprocessor_digest: d("preprocessor"),
++                quantization_digest: d("quantization"),
++                runtime_digest: d("runtime"),
++                device_digest: d("device"),
++            },
++            NeuronFeatureObservationV1 {
++                encoder_digest: r.encoder_digest,
++                head_digest: r.head_digest,
++                drive_q24: vec![Q, Q / 2, 0, 0, 0],
++                prediction_q24: vec![0; 5],
++                observed_memory_bytes: 4096,
++                transient_allocation_bytes: 4096,
++                queue_age_micros: 3,
++                latency_micros: 20,
++                status: NeuronFeatureTerminalStatusV1::Succeeded,
++            },
++        )))
+     }
+ }
+ 
+-fn open_owner(dir: &tempfile::TempDir, role: &RouteAGroupRoleV1, input: &CellStepInputV1)
+-    -> CellOwnerJournalV1<FileAnchorWitnessStore>
+-{
+-    let file = |name: &str| checked(OpenOptions::new().read(true).write(true)
+-        .create(true).truncate(false).open(dir.path().join(name)));
+-    let witness = checked(FileAnchorWitnessStore::open(file("witness"), JournalScope {
+-        scope_digest: d("group fixture journal"), objective_digest: d("group fixture owner"),
+-    }, role.definition.runtime.generation, 64));
+-    checked(CellOwnerJournalV1::open(file("journal"), witness, vec![CellJournalPartitionV1 {
+-        scope: input.scope.clone(), definition: role.definition.clone(),
+-        source_frontier: input.source_frontier, writer_epoch: 1,
+-    }], 64))
++fn open_owner(
++    dir: &tempfile::TempDir,
++    role: &RouteAGroupRoleV1,
++    input: &CellStepInputV1,
++) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
++    let file = |name: &str| {
++        checked(
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create(true)
++                .truncate(false)
++                .open(dir.path().join(name)),
++        )
++    };
++    let witness = checked(FileAnchorWitnessStore::open(
++        file("witness"),
++        JournalScope {
++            scope_digest: d("group fixture journal"),
++            objective_digest: d("group fixture owner"),
++        },
++        role.definition.runtime.generation,
++        64,
++    ));
++    checked(CellOwnerJournalV1::open(
++        file("journal"),
++        witness,
++        vec![CellJournalPartitionV1 {
++            scope: input.scope.clone(),
++            definition: role.definition.clone(),
++            source_frontier: input.source_frontier,
++            writer_epoch: 1,
++        }],
++        64,
++    ))
+ }
+ 
+ struct Case {
+@@ -106,72 +211,164 @@ struct Case {
+ }
+ fn run_case(values: [i64; 3], radii: [i64; 3], fail_third: bool) -> Case {
+     let generation = checked(Generation::new(1));
+-    let projectors = ["text", "image", "audio", "video"].into_iter().map(|name| {
+-        let weights = vec![0; 4 * 768]; let bias = vec![0; 4];
+-        let digest = canonical_modality_projector_digest_v1(&id(name), generation, 768, 4, &weights, &bias);
+-        checked(ModalityProjectorV1::new(id(name), generation, digest, 768, 4, weights, bias))
+-    }).collect();
+-    let stem = checked(F32WordStemProfileV1::new(checked(MultimodalStemProjectionV1::new(generation, projectors))));
++    let projectors = ["text", "image", "audio", "video"]
++        .into_iter()
++        .map(|name| {
++            let weights = vec![0; 4 * 768];
++            let bias = vec![0; 4];
++            let digest = canonical_modality_projector_digest_v1(
++                &id(name),
++                generation,
++                768,
++                4,
++                &weights,
++                &bias,
++            );
++            checked(ModalityProjectorV1::new(
++                id(name),
++                generation,
++                digest,
++                768,
++                4,
++                weights,
++                bias,
++            ))
++        })
++        .collect();
++    let stem = checked(F32WordStemProfileV1::new(checked(
++        MultimodalStemProjectionV1::new(generation, projectors),
++    )));
+     let raw = checked(stem.project(&[
+-        F32WordSlotV1::Present { modality_id: id("text"), kind: F32WordKindV1::Raw,
+-            source_digest: d("fixture raw"), producer_digest: d("declared fixture producer"),
+-            words: Arc::new([0; 768]) },
+-        F32WordSlotV1::Missing, F32WordSlotV1::Missing, F32WordSlotV1::Missing,
++        F32WordSlotV1::Present {
++            modality_id: id("text"),
++            kind: F32WordKindV1::Raw,
++            source_digest: d("fixture raw"),
++            producer_digest: d("declared fixture producer"),
++            words: Arc::new([0; 768]),
++        },
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
+     ]));
+-    let mut slots = Vec::new(); let mut roles = Vec::new(); let mut journals = Vec::new();
++    let mut slots = Vec::new();
++    let mut roles = Vec::new();
++    let mut journals = Vec::new();
+     let mut inputs = Vec::new();
+-    let mut control = Control { calls: 0, fail_third };
++    let mut control = Control {
++        calls: 0,
++        fail_third,
++    };
+     for (index, candidate) in ["abstain", "a", "b"].iter().enumerate() {
+         let mut def = definition(&format!("cell:{candidate}"));
+-        let base = checked(F32WordCellProfileV1::new(stem.clone(), [0, 0, 0],
+-            def.candidates.iter().map(|c| c.candidate_id.clone()).collect()));
++        let base = checked(F32WordCellProfileV1::new(
++            stem.clone(),
++            [0, 0, 0],
++            def.candidates
++                .iter()
++                .map(|c| c.candidate_id.clone())
++                .collect(),
++        ));
+         let profile = checked(RouteAFrameProfileV1::new(base, 5));
+         def.runtime.encoder_digest = profile.encoder_digest();
+         def.runtime.input_feature_dimension = profile.feature_width();
+         def.state_schema_digest = profile.state_schema_digest();
+         let weights = vec![0; 5 * profile.feature_width()];
+         let bias = vec![0, 0, 0, values[index], radii[index]];
+-        let head_digest = canonical_cell_head_digest_v1(&def.cell_id, generation,
+-            profile.encoder_digest(), profile.feature_width(), 3, &weights, &bias, 8 * Q);
+-        let head = checked(CellHeadV1::new(def.cell_id.clone(), generation, profile.encoder_digest(),
+-            head_digest, profile.feature_width(), 3, weights, bias, 8 * Q));
++        let head_digest = canonical_cell_head_digest_v1(
++            &def.cell_id,
++            generation,
++            profile.encoder_digest(),
++            profile.feature_width(),
++            3,
++            &weights,
++            &bias,
++            8 * Q,
++        );
++        let head = checked(CellHeadV1::new(
++            def.cell_id.clone(),
++            generation,
++            profile.encoder_digest(),
++            head_digest,
++            profile.feature_width(),
++            3,
++            weights,
++            bias,
++            8 * Q,
++        ));
+         let bundle = checked(RouteACellBundleV1::new(profile, def, head));
+         let template = CellStepInputV1 {
+-            operation_id: id("op"), scope: CellScopeV1 {
+-                agent_id: id("agent"), cell_id: bundle.definition().cell_id.clone(),
+-                run_id: id("group-run"), principal_digest: d("principal"),
++            operation_id: id("op"),
++            scope: CellScopeV1 {
++                agent_id: id("agent"),
++                cell_id: bundle.definition().cell_id.clone(),
++                run_id: id("group-run"),
++                principal_digest: d("principal"),
+             },
+-            source_frontier: d("frontier"), objective_digest: d("objective"),
+-            ndu_snapshot_digest: d("ndu"), monotonic_micros: 10, deadline_micros: 100,
+-            observation: vec![], candidates: bundle.definition().candidates.iter().map(|c| {
+-                CellCandidateMaskV1 { candidate_id: c.candidate_id.clone(), allowed: true }
+-            }).collect(),
++            source_frontier: d("frontier"),
++            objective_digest: d("objective"),
++            ndu_snapshot_digest: d("ndu"),
++            monotonic_micros: 10,
++            deadline_micros: 100,
++            observation: vec![],
++            candidates: bundle
++                .definition()
++                .candidates
++                .iter()
++                .map(|c| CellCandidateMaskV1 {
++                    candidate_id: c.candidate_id.clone(),
++                    allowed: true,
++                })
++                .collect(),
+         };
+-        let bound = checked(bundle.bind(&raw, &template, &F32WordCellStateV1 {
+-            remaining_micros: 90, decoder: None, context: None, generated_prefix: None,
+-        }));
++        let bound = checked(bundle.bind(
++            &raw,
++            &template,
++            &F32WordCellStateV1 {
++                remaining_micros: 90,
++                decoder: None,
++                context: None,
++                generated_prefix: None,
++            },
++        ));
+         let role = RouteAGroupRoleV1 {
+-            candidate_id: id(candidate), definition: bundle.definition().clone(), scalar_head_digest: head_digest,
++            candidate_id: id(candidate),
++            definition: bundle.definition().clone(),
++            scalar_head_digest: head_digest,
+         };
+-        roles.push(role); journals.push(checked(tempfile::tempdir())); inputs.push(bound);
++        roles.push(role);
++        journals.push(checked(tempfile::tempdir()));
++        inputs.push(bound);
+     }
+     // Exact fixture: each continuation returns its constant bias; no utility fees.
+     // Budget charges native latency plus queue, not total physical machine resources.
+-    let contract = b"finite constant returns; g=0; unit=1; comparison time [17,18); root-net".to_vec();
++    let contract =
++        b"finite constant returns; g=0; unit=1; comparison time [17,18); root-net".to_vec();
+     let subject = GroupNduSubjectV1 {
+-        subject_id: "agent".into(), subject_class: GroupSubjectClassV1::Agent,
+-        group_id: "group".into(), generation: 1, objective_digest: d("objective"),
++        subject_id: "agent".into(),
++        subject_class: GroupSubjectClassV1::Agent,
++        group_id: "group".into(),
++        generation: 1,
++        objective_digest: d("objective"),
+         encoder_digest: roles[0].definition.runtime.encoder_digest,
+-        utility_profile_digest: route_a_group_profile_digest_v1(&contract), resource_ceiling_micros: 1000,
++        utility_profile_digest: route_a_group_profile_digest_v1(&contract),
++        resource_ceiling_micros: 1000,
+     };
+     let query = checked(RouteAGroupQueryV1::new(subject, roles, contract));
+     for ((bound, role), dir) in inputs.into_iter().zip(&query.roles).zip(&journals) {
+         let mut owner = open_owner(dir, role, bound.original().step_input());
+         let mut times = [10, 11, 14, 15, 16].into_iter();
+         let attempt = bound.execute(&mut owner, &mut control, || times.next().expect("clock"));
+-        slots.push(RouteAGroupObservedSlotV1 { input: bound, attempt });
++        slots.push(RouteAGroupObservedSlotV1 {
++            input: bound,
++            attempt,
++        });
++    }
++    Case {
++        query,
++        slots,
++        journals,
++        control,
+     }
+-    Case { query, slots, journals, control }
+ }
+ 
+ fn statements(case: &Case) -> (RouteAGroupBoundsV1, RouteAGroupCostsV1) {
+@@ -195,10 +392,20 @@ fn statements(case: &Case) -> (RouteAGroupBoundsV1, RouteAGroupCostsV1) {
+ fn route_a_group_uses_actual_scalar_values_in_next_continuation_ranking() {
+     for (values, expected) in [([0, 3 * Q / 4, Q / 4], "a"), ([0, Q / 4, 3 * Q / 4], "b")] {
+         let case = run_case(values, [Q / 32, Q / 16, Q / 16], false);
+-        let before: Vec<_> = case.journals.iter().map(|dir| checked(fs::read(dir.path().join("journal")))).collect();
++        let before: Vec<_> = case
++            .journals
++            .iter()
++            .map(|dir| checked(fs::read(dir.path().join("journal"))))
++            .collect();
+         let (bounds, costs) = statements(&case);
+         assert_eq!(costs.charged_micros, vec![26, 26, 26]);
+-        let report = assess_route_a_group_v1(&case.query, case.slots.clone(), Some(bounds), Some(costs), 17);
++        let report = assess_route_a_group_v1(
++            &case.query,
++            case.slots.clone(),
++            Some(bounds),
++            Some(costs),
++            17,
++        );
+         let assessed = report.outcome().as_ref().expect("conditional comparison");
+         assert_eq!(assessed.decision().selected_candidate_id, expected);
+         assert_eq!(assessed.decision().net_value_q32, 21 * (1_i64 << 32) / 32);
+@@ -209,9 +416,12 @@ fn route_a_group_uses_actual_scalar_values_in_next_continuation_ranking() {
+         // Negative control: old Group does not rank these trace values.
+         let mut trace = assessed.trace().clone();
+         let old = trace.cells[1].value_q32;
+-        trace.cells[1].value_q32 = trace.cells[2].value_q32; trace.cells[2].value_q32 = old;
++        trace.cells[1].value_q32 = trace.cells[2].value_q32;
++        trace.cells[2].value_q32 = old;
+         let unchanged = checked(decide_bound_group_continuation_v1(
+-            case.query.subject(), &trace, assessed.candidates(),
++            case.query.subject(),
++            &trace,
++            assessed.candidates(),
+             canonical_group_subject_binding_digest_v1(case.query.subject()),
+         ));
+         assert_eq!(unchanged.selected_candidate_id, expected);
+@@ -226,26 +436,62 @@ fn route_a_group_uses_actual_scalar_values_in_next_continuation_ranking() {
+ fn route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch() {
+     let mut case = run_case([0, 3 * Q / 4, Q / 4], [Q / 32, Q, Q / 2], false);
+     let (bounds, costs) = statements(&case);
+-    let report = assess_route_a_group_v1(&case.query, case.slots.clone(), Some(bounds.clone()), Some(costs.clone()), 17);
++    let report = assess_route_a_group_v1(
++        &case.query,
++        case.slots.clone(),
++        Some(bounds.clone()),
++        Some(costs.clone()),
++        17,
++    );
+     let assessed = report.outcome().as_ref().expect("bounded baseline");
+     assert_eq!(assessed.decision().selected_candidate_id, "abstain");
+     assert_eq!(assessed.decision().net_value_q32, 0);
+     assert_eq!(assessed.intervals_q32()[1][0], -(1_i64 << 30));
+     assert_eq!(assessed.budget().requested_future_micros, 0);
+-    let unknown = assess_route_a_group_v1(&case.query, case.slots.clone(), None, Some(costs.clone()), 17);
++    let unknown = assess_route_a_group_v1(
++        &case.query,
++        case.slots.clone(),
++        None,
++        Some(costs.clone()),
++        17,
++    );
+     assert_eq!(unknown.outcome(), &Err(RouteAGroupHoldV1::UnknownBounds));
+-    let unknown = assess_route_a_group_v1(&case.query, case.slots.clone(), Some(bounds.clone()), None, 17);
++    let unknown = assess_route_a_group_v1(
++        &case.query,
++        case.slots.clone(),
++        Some(bounds.clone()),
++        None,
++        17,
++    );
+     assert_eq!(unknown.outcome(), &Err(RouteAGroupHoldV1::UnknownCosts));
+-    let mut late_quote = costs.clone(); late_quote.future_micros[1] = 84;
+-    let late = assess_route_a_group_v1(&case.query, case.slots.clone(), Some(bounds.clone()), Some(late_quote), 17);
++    let mut late_quote = costs.clone();
++    late_quote.future_micros[1] = 84;
++    let late = assess_route_a_group_v1(
++        &case.query,
++        case.slots.clone(),
++        Some(bounds.clone()),
++        Some(late_quote),
++        17,
++    );
+     assert_eq!(late.outcome(), &Err(RouteAGroupHoldV1::InvalidCosts));
+-    let stale = assess_route_a_group_v1(&case.query, case.slots.clone(), Some(bounds), Some(costs), 18);
++    let stale = assess_route_a_group_v1(
++        &case.query,
++        case.slots.clone(),
++        Some(bounds),
++        Some(costs),
++        18,
++    );
+     assert_eq!(stale.outcome(), &Err(RouteAGroupHoldV1::InvalidBounds));
+     let bound = case.slots[0].input.clone();
+-    let mut owner = open_owner(&case.journals[0], &case.query.roles[0], bound.original().step_input());
++    let mut owner = open_owner(
++        &case.journals[0],
++        &case.query.roles[0],
++        bound.original().step_input(),
++    );
+     let replay = bound.execute(&mut owner, &mut case.control, || 17);
+     assert!(replay.replayed() && replay.observation().is_none());
+-    let mut replayed = case.slots.clone(); replayed[0].attempt = replay;
++    let mut replayed = case.slots.clone();
++    replayed[0].attempt = replay;
+     let held = assess_route_a_group_v1(&case.query, replayed, None, None, 17);
+     assert_eq!(held.outcome(), &Err(RouteAGroupHoldV1::MissingObservation));
+     assert_eq!(case.control.calls, 3);
+@@ -253,12 +499,25 @@ fn route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch()
+     let mut failed = run_case([0, 3 * Q / 4, Q / 4], [0; 3], true);
+     let report = assess_route_a_group_v1(&failed.query, failed.slots.clone(), None, None, 17);
+     assert_eq!(report.outcome(), &Err(RouteAGroupHoldV1::OriginalCellError));
+-    assert_eq!(report.slots()[2].attempt.result(), &Err(CellExecutionError::Backend(NeuronModelError::Indeterminate)));
+-    assert_eq!(report.slots()[2].attempt.observation().expect("actual head").native(),
+-        Some(&Err(NeuronModelError::Indeterminate)));
++    assert_eq!(
++        report.slots()[2].attempt.result(),
++        &Err(CellExecutionError::Backend(NeuronModelError::Indeterminate))
++    );
++    assert_eq!(
++        report.slots()[2]
++            .attempt
++            .observation()
++            .expect("actual head")
++            .native(),
++        Some(&Err(NeuronModelError::Indeterminate))
++    );
+     assert!(report.costs().is_none());
+     let bound = failed.slots[2].input.clone();
+-    let mut owner = open_owner(&failed.journals[2], &failed.query.roles[2], bound.original().step_input());
++    let mut owner = open_owner(
++        &failed.journals[2],
++        &failed.query.roles[2],
++        bound.original().step_input(),
++    );
+     assert!(checked(owner.pending_inference(&bound.original().step_input().scope)).is_some());
+     let held = bound.execute(&mut owner, &mut failed.control, || 17);
+     assert_eq!(held.result(), &Err(CellExecutionError::InferencePending));

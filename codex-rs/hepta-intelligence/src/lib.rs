@@ -52,12 +52,18 @@ mod ndu_stochastic_admission;
 mod neuron_observation;
 mod route_a_group;
 
-pub use route_a_group::{
-    RouteAGroupBoundsV1, RouteAGroupConditionalV1, RouteAGroupCostsV1, RouteAGroupHoldV1,
-    RouteAGroupObservedSlotV1, RouteAGroupQueryV1, RouteAGroupRadiiV1, RouteAGroupReportV1,
-    RouteAGroupRoleV1, assess_route_a_group_v1, route_a_group_frame_digest_v1,
-    route_a_group_profile_digest_v1,
-};
+pub use route_a_group::RouteAGroupBoundsV1;
+pub use route_a_group::RouteAGroupConditionalV1;
+pub use route_a_group::RouteAGroupCostsV1;
+pub use route_a_group::RouteAGroupHoldV1;
+pub use route_a_group::RouteAGroupObservedSlotV1;
+pub use route_a_group::RouteAGroupQueryV1;
+pub use route_a_group::RouteAGroupRadiiV1;
+pub use route_a_group::RouteAGroupReportV1;
+pub use route_a_group::RouteAGroupRoleV1;
+pub use route_a_group::assess_route_a_group_v1;
+pub use route_a_group::route_a_group_frame_digest_v1;
+pub use route_a_group::route_a_group_profile_digest_v1;
 mod neuron_runtime;
 mod outcome_credit_v2;
 

@@ -48,13 +48,17 @@ impl SharedTerminalTrainingAttemptV1 {
     }
 
     pub(crate) fn before_fit(error: SharedTerminalCellError) -> Self {
-        Self { outcome: Err(error), fit_work: None }
+        Self {
+            outcome: Err(error),
+            fit_work: None,
+        }
     }
 
     pub(crate) fn control_error(error: WorkControlError) -> SharedTerminalCellError {
         TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
             LearnedOperatorError::WorkControl(error),
-        )).into()
+        ))
+        .into()
     }
 
     /// Preserve an earlier fit error. A later owner refusal destroys a successful
@@ -67,8 +71,13 @@ impl SharedTerminalTrainingAttemptV1 {
 
     pub(crate) fn finish_control(&mut self, control: &WorkControlV1) {
         if self.outcome.is_ok() {
-            let check = self.fit_work.as_ref().and_then(|work| work.required_units())
-                .ok_or(SharedTerminalCellError::Binding("missing observed fit work"))
+            let check = self
+                .fit_work
+                .as_ref()
+                .and_then(codex_hepta_bellman_operator::TerminalCellFitWorkV1::required_units)
+                .ok_or(SharedTerminalCellError::Binding(
+                    "missing observed fit work",
+                ))
                 .and_then(|units| control.checkpoint(units).map_err(Self::control_error));
             if let Err(error) = check {
                 self.reject_candidate(error);
@@ -91,18 +100,28 @@ impl AgentdSharedReplayHostV1 {
     ) -> SharedTerminalTrainingAttemptV1 {
         let mut fit_work = None;
         let outcome = (|| {
-            control.checkpoint(0).map_err(SharedTerminalTrainingAttemptV1::control_error)?;
+            control
+                .checkpoint(0)
+                .map_err(SharedTerminalTrainingAttemptV1::control_error)?;
             let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
             let records = ledger.read_dataset_records(dataset, now)?;
             let digest = verify_decision_replay_bindings_v1(
-                &source, source.consumer(), dataset, &records, ledger.verifier(), &bindings, now,
+                &source,
+                source.consumer(),
+                dataset,
+                &records,
+                ledger.verifier(),
+                &bindings,
+                now,
             )?;
             drop(records);
             let (outcome, work) = frozen.fit_observed_v3(ledger, now, control).into_parts();
             fit_work = Some(work);
             let artifact = outcome?;
             let candidate = SharedTerminalCandidateV1::from_artifact(
-                artifact, dataset, source,
+                artifact,
+                dataset,
+                source,
                 SharedTerminalSourceRelationV1::GeneratorAttested { bindings, digest },
             )?;
             candidate.revalidate_ledger(ledger, now)?;

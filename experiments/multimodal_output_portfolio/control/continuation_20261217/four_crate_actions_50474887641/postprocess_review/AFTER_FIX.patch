@@ -1,0 +1,13 @@
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs b/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
+index 484c4fe1b06fd34309e9f282fc3f1dc405b51a9b..c924dbeb761f470dad1b606cf5b44167ad0c841d 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
+@@ -67,7 +67,7 @@ impl SharedTerminalTrainingAttemptV1 {
+ 
+     pub(crate) fn finish_control(&mut self, control: &WorkControlV1) {
+         if self.outcome.is_ok() {
+-            let check = self.fit_work.as_ref().and_then(|work| work.required_units())
++            let check = self.fit_work.as_ref().and_then(codex_hepta_bellman_operator::TerminalCellFitWorkV1::required_units)
+                 .ok_or(SharedTerminalCellError::Binding("missing observed fit work"))
+                 .and_then(|units| control.checkpoint(units).map_err(Self::control_error));
+             if let Err(error) = check {
