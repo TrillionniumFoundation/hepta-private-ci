@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.ndu.fixed-l1-path-fix-root-review.v1",
+  "fixed_source": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "original_controller": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+  "new_controller": "a28c3e38e5f2044713af36f941fe043825ffe8a8",
+  "tree": "5edb51487d8cfcea5388e5f6708e8b4c662944a3",
+  "workflow": {
+    "path": ".github/workflows/hepta-ndu-l1-native.yml",
+    "bytes": 8650,
+    "sha256": "d24e5e599678d27c8315bcf8ab014d1b9668618620f18a21c1ed82168155443b",
+    "git_blob": "baf0b03d09aabc95effa880344bc29ed0f14f476",
+    "remote_exact": true
+  },
+  "delta": {
+    "added_lines": 2,
+    "deleted_lines": 0,
+    "remove_exact_new_lines_restores_original": true,
+    "source_changed": false,
+    "driver_changed": false,
+    "limits_changed": false,
+    "test_ignore_changed": false
+  },
+  "validation": {
+    "yaml_parse": true,
+    "all_ten_run_shell_syntax": true,
+    "independent_code_peer": true,
+    "root_log_and_receipt_read": true,
+    "old_run_native_phases_not_dispatched": true
+  },
+  "upstream_sources": [
+    {
+      "repository": "dtolnay/rust-toolchain",
+      "commit": "d86e0fa8f147d6539442c26a61ebba8becc19489",
+      "path": "action.yml",
+      "blob": "338ed753f97127a4771468d5a5a04b64b6969906",
+      "finding": "CARGO_HOME/bin is appended to GITHUB_PATH only in the rustup-absent branch."
+    },
+    {
+      "repository": "taiki-e/install-action",
+      "commit": "44c6d64aa62cd779e873306675c7a58e86d6d532",
+      "path": "action.yml",
+      "blob": "98cadc334c15b33dab5b9750af33506e151f5850",
+      "finding": "Original log confirms cargo-binstall installed just in the configured task Cargo home."
+    }
+  ],
+  "prior_failure": {
+    "run_id": 50454115020,
+    "job_id": 155678723068,
+    "artifact_sha256": "c72f850501688a19a4737f669f0cfc176e837e0c8196393f6977081ffb640768",
+    "native_test_executed": false
+  },
+  "publication": {
+    "parent_readback": true,
+    "tree_readback": true,
+    "workflow_readback": true,
+    "expected_parent_ref_update": true,
+    "pull_request": 8651
+  },
+  "new_run": {
+    "id": 50457442651,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50457442651",
+    "status_at_publication": "queued",
+    "head_sha": "a28c3e38e5f2044713af36f941fe043825ffe8a8",
+    "created_at": "2026-12-19T07:01:10Z",
+    "conclusion": null
+  },
+  "native_pass_claimed": false
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "status": "original_formatter_child_reviewed",
+  "source_commit": "19550fd5764f6a420914973fec35f10251b9789f",
+  "source_tree": "33e424da0b96a350b8f66382f9ab3a833447c683",
+  "scope": "All 14 selected M0/M1 changed Rust files relative to L1; 11 format-only postimages, 3 unchanged.",
+  "root_checks": [
+    "Full input and output byte counts, SHA256 and Git blob identities checked for all 14 source files.",
+    "Actual original just fmt and just fmt --check both exit zero; recorded command stdout/stderr hashes match complete archive.",
+    "Exact original helper selection before and after matches 14 approved paths; changes confined to 11.",
+    "Read the full controller delta from the previously reviewed N v2 controller: only pins, input set and strict owning-crate checks change.",
+    "Reviewed patch change families across all 11 file sections; original formatter expands inherited compact source as well as new code.",
+    "Applied the entire original 187371-byte patch to exact prefmt bytes in a task-owned temporary materialization; resulting 14 files equal the complete delivered postimages byte for byte.",
+    "This review trusts the pinned original rustfmt operation; it is not a Rust AST semantic proof or compiled test result."
+  ],
+  "canonical_job": "1a28d10ade4-774e-79ff",
+  "archive_sha256": "ca020c9a5fd4f5b6ad4e33dfd1889fc968ffff4fdfb007072a7413c5a4943f7c",
+  "patch_sha256": "d88eaac922ab3139dc8fcb6ca53b222a2159f7ae2b4f5c930aa9fe837f06ca7b",
+  "collection_review_sha256": "f2726686fd0ffffc2312d62a3fcd896e23c49f20dede2bae45e0a8b7ab15fa23",
+  "final_files": [
+    {
+      "bytes": 16674,
+      "changed": true,
+      "git_blob": "96ae6466866a3642a692ce801b6b6ae8f9fb5e1b",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "sha256": "38e15f1c25f3eb92bb8469afad5aa688ffb8ca936856faa5b819bcc95f856e7e",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 18461,
+      "changed": true,
+      "git_blob": "6ecfa2e03b86f407235e74e025f3cde72d823900",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
+      "sha256": "3b01ebe24092177a96637b9e8d645d040b41bd732af9f124faf1f5b7fe4463bb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 14988,
+      "changed": true,
+      "git_blob": "0bf6bc71a85d7bc99c4745e4571bb27c5faf6abe",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
+      "sha256": "c6dccc67223bdd990ad2043d6a0d5b14ea8e7e1f5f785108367be1294d8b19fb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 17716,
+      "changed": true,
+      "git_blob": "397e81c1bbffe1919fa86b5eda23563a2a0729a2",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
+      "sha256": "587bdfa2135278ed79e3ff075d55d05285bc0004482ca65cccd308c8a1d148b0",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 13122,
+      "changed": true,
+      "git_blob": "dbf06a251b9e7ef8c7313687c198d551a207a4bc",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "sha256": "a807cc159d5160b5719246e4cf4d4a8c3393892bf1a20af0d632c58fea06700a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 9589,
+      "changed": true,
+      "git_blob": "ad4cb13f522c4b63198b7e1b39ff282e91001933",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "sha256": "9bd9ecabc1d9e75885eb645d9540c48abf326d52dc186c247cda2b83f9ac67c0",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 11186,
+      "changed": true,
+      "git_blob": "1446b30bffbf3bb26e8278da371d158a09848617",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "sha256": "6f8a903550b293d738daf170b5b12775111e752af2272065b5ac22024fa8034a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 20291,
+      "changed": true,
+      "git_blob": "135e8480f1a0b9517f3493ee3fc4280f21116502",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "ac9d10335c68fe99b83ee57259d95e9ea93f39dbcd445a803081435d1846210a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 19456,
+      "changed": true,
+      "git_blob": "c2fc93c7828fd8e46dd5901174d5c65b53ae7402",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "e50dcbc9ce949da11b3c47f14fab30973fad0a3e2a0a1e053c1613e2a547d02b",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 12085,
+      "changed": false,
+      "git_blob": "c898451aaa03d059f86c2735ee750071ee087cb5",
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "352af8ed966aae2640d9881a8008954f9e2d8655b97fbe32730c051c762d1d0c",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 4255,
+      "changed": false,
+      "git_blob": "aa147cd7ee2632fa5c58165e67366a51ff6b94d0",
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical.rs",
+      "sha256": "12f07d82fffaa83ebb0da5c119dffe41cb39946fc0d968d96c4f57062ede95bb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6191,
+      "changed": true,
+      "git_blob": "ed7536d86ddfcb1a4c6eb3f8f5d38e4c581f69e7",
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
+      "sha256": "281421970c93f3b172d99268401d649510c1316a1baaa6eb64bda8b92b061482",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6980,
+      "changed": false,
+      "git_blob": "189285098d956737a42176a768cdd00ff6913877",
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "sha256": "b7bb87aff8679b0a7d7667239db60057071a8073f082ffd0df9f8e794e6e427f",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 18360,
+      "changed": true,
+      "git_blob": "504af15622b199c5ccd8da111ff4076e7b26666d",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "93cdebad38813a247ee74e00f0a83c53a37017a34f0ab7c022139deac1d4dcad",
+      "staged_and_read_back": true
+    }
+  ],
+  "original_just_fmt_exit_code": 0,
+  "original_just_fmt_check_exit_code": 0,
+  "native_build_tests_or_science_executed": false,
+  "old_frozen_reviews_modified": false
+}

@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-19 06:49:34 UTC",
+  "controller_commit": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+  "fixed_source": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "jobs": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 155678723068,
+        "run_id": 50454115020,
+        "workflow_name": "Hepta fixed L1 four-package native",
+        "head_branch": "ci/ndu-l1-native-20261219-1786",
+        "run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50454115020",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTrgxoM8AAAAkPyzL_A",
+        "head_sha": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/155678723068",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50454115020/job/155678723068",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-19T06:24:28Z",
+        "started_at": "2026-12-19T06:48:43Z",
+        "completed_at": null,
+        "name": "native",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-19T06:48:44Z",
+            "completed_at": "2026-12-19T06:48:45Z"
+          },
+          {
+            "name": "Initialize task-owned evidence, target and short temporary paths",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-19T06:48:45Z",
+            "completed_at": "2026-12-19T06:48:45Z"
+          },
+          {
+            "name": "Checkout reviewed gate driver",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-19T06:48:45Z",
+            "completed_at": "2026-12-19T06:48:47Z"
+          },
+          {
+            "name": "Checkout fixed L1 source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-19T06:48:47Z",
+            "completed_at": "2026-12-19T06:49:06Z"
+          },
+          {
+            "name": "Verify source tree and driver syntax before native setup",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-19T06:49:06Z",
+            "completed_at": "2026-12-19T06:49:06Z"
+          },
+          {
+            "name": "Prepare runner disk using the existing bounded policy",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 6,
+            "started_at": "2026-12-19T06:49:06Z",
+            "completed_at": null
+          },
+          {
+            "name": "Install existing native prerequisites",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Install fixed source toolchain",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Install repository-pinned just and nextest",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Install repository-pinned DotSlash",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Make DotSlash available to original integration fixtures",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Fetch the exact formatting comparison snapshot",
+            "status": "pending",
+            "conclusion": null,
+            "number": 12,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Resolve original checksum-verified V8 inputs",
+            "status": "pending",
+            "conclusion": null,
+            "number": 13,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Run one fixed four-package native gate",
+            "status": "pending",
+            "conclusion": null,
+            "number": 14,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Record disk after native work",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Preserve final workflow phase outcomes",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Retain all original native logs and failures",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout fixed L1 source",
+            "status": "pending",
+            "conclusion": null,
+            "number": 33,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout reviewed gate driver",
+            "status": "pending",
+            "conclusion": null,
+            "number": 34,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/155678723068",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000125408,
+        "runner_name": "GitHub Actions 1000125408",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "interpretation": "Actual runner started and completed checkout/source validation; native build/test gate step is pending at this observation. Not a native pass."
+}

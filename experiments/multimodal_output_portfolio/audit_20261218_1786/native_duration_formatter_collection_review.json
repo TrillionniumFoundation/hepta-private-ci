@@ -1,0 +1,498 @@
+{
+  "schema": 1,
+  "status": "original_formatter_and_check_completed",
+  "source_commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+  "source_tree": "5393eb4d80bee51770569431da06af7d6b7cd296",
+  "canonical_attempt": "v2",
+  "native_build_or_tests_executed": false,
+  "scientific_experiments_executed": false,
+  "source_worktree_or_original_reviews_modified": false,
+  "scope": "Six fixed source files plus seven unchanged original helper/configuration/manifest inputs in an independent Mac materialization.",
+  "selected_paths": [
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs"
+  ],
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "git_blob": "0d8eeda32b23e9b91d804d191c173b1af73f1af2",
+      "sha256": "1c774ca35f8b7f4dcc859c1e5f7b7067d388dc51d04777c45b7b6b9c1312fa17",
+      "bytes": 68018
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "git_blob": "0bc6dc4230789a010ed6eda6a88d56df20fee5e4",
+      "sha256": "7847fa9d55a5f34633765b3dbf2c847dc6dad790102063cf6823957eead5b458",
+      "bytes": 10678
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "git_blob": "9e0c8bea248740702ec45cbcf839515be36ff863",
+      "sha256": "90447675a1e4745064daf6b7a809a8f798633c5b2da75d136738a0092f360416",
+      "bytes": 8036
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "git_blob": "aaff1e653bfe113980e79c1f1d19f48943fb0f2e",
+      "sha256": "05e4df3c213c82c7542ff4789bb22ba5627b7fad5122bf8a48a3721c654a930f",
+      "bytes": 36997
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "git_blob": "8eabd94cde554d7c90e2d0302e30809d952bca5d",
+      "sha256": "cdafe1452d10b81d9f0c037280cc1696a4c86d7875bd787c8f1da500ab8d12cb",
+      "bytes": 10886
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "git_blob": "2d190496db3d6d9f8793ba972a258f2a51f1c845",
+      "sha256": "42f139ee789201068768b469b313fc62eaa0c3fd24f08cd871897be2773c77d9",
+      "bytes": 5851
+    },
+    {
+      "path": "justfile",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "bytes": 7838
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "bytes": 2030
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "bytes": 18117
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "bytes": 78
+    },
+    {
+      "path": "codex-rs/rustfmt.toml",
+      "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "bytes": 164
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "bytes": 23519
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "sha256": "ef7b277b730b9e5812fbdb2adf67123f019dfd86d8ff58595383fde940e78746",
+      "bytes": 1694
+    }
+  ],
+  "tools": {
+    "format_build_or_test_run": false,
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "rustfmt_actual_binary": {
+      "bytes": 4476072,
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+      "sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+      "version": {
+        "command": [
+          "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+      }
+    },
+    "rustup_auto_install": "0",
+    "rustup_toolchain": "1.96.0",
+    "rustup_which": {
+      "command": [
+        "/opt/homebrew/opt/rustup/bin/rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "rustfmt"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt\n"
+    },
+    "schema": 1,
+    "scope": "read_only_installed_formatter_probe",
+    "source_files_written": false,
+    "tools": {
+      "just": {
+        "bytes": 5110880,
+        "realpath": "/opt/homebrew/Cellar/just/1.58.0/bin/just",
+        "sha256": "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+        "version": {
+          "command": [
+            "/opt/homebrew/bin/just",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "just 1.58.0\n"
+        },
+        "which": "/opt/homebrew/bin/just"
+      },
+      "rustc": {
+        "bytes": 11188704,
+        "realpath": "/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init",
+        "sha256": "a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72",
+        "version": {
+          "command": [
+            "/opt/homebrew/opt/rustup/bin/rustc",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n"
+        },
+        "which": "/opt/homebrew/opt/rustup/bin/rustc"
+      },
+      "rustfmt": {
+        "bytes": 11188704,
+        "realpath": "/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init",
+        "sha256": "a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72",
+        "version": {
+          "command": [
+            "/opt/homebrew/opt/rustup/bin/rustfmt",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+        },
+        "which": "/opt/homebrew/opt/rustup/bin/rustfmt"
+      }
+    }
+  },
+  "controller": {
+    "v1": {
+      "archive": "/tmp/ndu-1786-delivery/native_duration_formatter/native_duration_formatter_input_v1.zip",
+      "bytes": 49160,
+      "sha256": "62bff50bb0ddeb86a87dbedd4fddeddd4dfbe8bf6fb68dea9ca107e2ac855bfc",
+      "runner_sha256": "d9d0c7972d46f464780e48527cafffdd74c1cbef27adbaa50e7932a3d702a9c5",
+      "runner_lines": 192,
+      "input_count": 13,
+      "input_source_bytes": 193906,
+      "ast_passed": true,
+      "all_input_bytes_match_fixed_commit_github_blobs": true
+    },
+    "v2": {
+      "path": "/tmp/ndu-1786-delivery/native_duration_formatter_v2/native_duration_formatter_input_v2.zip",
+      "bytes": 49211,
+      "sha256": "157d4ed1c29f74dcd463738ba0aabc527849f5170391bd02b8a2892018c58587",
+      "runner_sha256": "b9291f26c395dd31c438f928b6ce2e460e1d35491f130695625f2ba63a2a3300",
+      "runner_lines": 200,
+      "input_json_sha256": "25b4b0b47b928d1e8c8394e2503e346ce3c1658c41c83156da88290fb43fb742",
+      "ast_passed": true
+    },
+    "v2_path_prefix": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin",
+    "v2_path_assertion": "Path(shutil.which('rustfmt')).resolve() == fixed RUSTFMT binary; actual binary SHA verified before and after formatting"
+  },
+  "attempts": [
+    {
+      "label": "v1",
+      "host": "mac",
+      "job_id": "1a28d05efef-774e-7985",
+      "idempotency_key": "ndu-duration-original-fmt-1786-20261219-v1",
+      "request_digest": "229d495b4942e6235960a453cc294b619264d0eda41963707da74c276ea866b6",
+      "status": {
+        "at_unix_ms": 1797662307247,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a28d05efef-774e-7985",
+        "launch_nonce": "83b3d385f1252dcb82bbfd456f15eed0",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 391,
+            "stored": 391
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"delivery\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-duration-formatter-1786-20261219-v1/FORMAT_DELIVERY.zip\", \"delivery_bytes\": 75189, \"delivery_sha256\": \"1ee5f53a4fb545cf133179c6ffb1bca8e288f409513a5efbad9a3a1105d7c45c\", \"exit_code\": 0, \"receipt\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-duration-formatter-1786-20261219-v1/evidence/FORMAT_RECEIPT.json\", \"status\": \"formatted_and_check_passed\"}\n",
+      "stderr": "",
+      "local_collection": {
+        "archive": "/tmp/ndu-1786-delivery/native_duration_formatter_v1_delivery.zip",
+        "sha256": "1ee5f53a4fb545cf133179c6ffb1bca8e288f409513a5efbad9a3a1105d7c45c",
+        "crc_all_passed": true,
+        "receipt": "/tmp/ndu-1786-delivery/native_duration_formatter_v1_delivery/FORMAT_RECEIPT.json",
+        "commands": [
+          [
+            "tool-just",
+            0
+          ],
+          [
+            "tool-rustfmt",
+            0
+          ],
+          [
+            "rustup-which",
+            0
+          ],
+          [
+            "git-3",
+            0
+          ],
+          [
+            "git-4",
+            0
+          ],
+          [
+            "git-5",
+            0
+          ],
+          [
+            "git-6",
+            0
+          ],
+          [
+            "just-fmt",
+            0
+          ],
+          [
+            "just-fmt-check",
+            0
+          ]
+        ],
+        "selected_count": 6,
+        "changed_count": 6,
+        "patch_bytes": 23065
+      },
+      "limitation": "Passed original formatter; exact PATH binary assertion was added in the later v2 attempt, so v2 is the canonical result. This complete original result is preserved."
+    },
+    {
+      "label": "v2",
+      "host": "mac",
+      "job_id": "1a28d082fdf-774e-799f",
+      "idempotency_key": "ndu-duration-original-fmt-1786-20261219-v2",
+      "request_digest": "48bcfce82542aebdc4edb51028a31a52ce69fba7b743f96eae129deacd530744",
+      "status": {
+        "at_unix_ms": 1797662454842,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a28d082fdf-774e-799f",
+        "launch_nonce": "9438506e5e1e3a1def182f3c80d7633f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 391,
+            "stored": 391
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"delivery\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-duration-formatter-1786-20261219-v2/FORMAT_DELIVERY.zip\", \"delivery_bytes\": 75186, \"delivery_sha256\": \"1a6c35034e3b1cdb3341b08cb46552b94498e3a9d53cd44f866a622f2ff9ec45\", \"exit_code\": 0, \"receipt\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-duration-formatter-1786-20261219-v2/evidence/FORMAT_RECEIPT.json\", \"status\": \"formatted_and_check_passed\"}\n",
+      "stderr": "",
+      "local_collection": {
+        "archive": "/tmp/ndu-1786-delivery/native_duration_formatter_v2_delivery.zip",
+        "sha256": "1a6c35034e3b1cdb3341b08cb46552b94498e3a9d53cd44f866a622f2ff9ec45",
+        "crc_all_passed": true,
+        "receipt": "/tmp/ndu-1786-delivery/native_duration_formatter_v2_delivery/FORMAT_RECEIPT.json",
+        "receipt_sha256": "92a85e9a2ba0ce0027ad52a2a3a60c317dbf4991acdeacf4d2f629d4605e78d7",
+        "commands": [
+          [
+            "tool-just",
+            0
+          ],
+          [
+            "tool-rustfmt",
+            0
+          ],
+          [
+            "rustup-which",
+            0
+          ],
+          [
+            "git-3",
+            0
+          ],
+          [
+            "git-4",
+            0
+          ],
+          [
+            "git-5",
+            0
+          ],
+          [
+            "git-6",
+            0
+          ],
+          [
+            "just-fmt",
+            0
+          ],
+          [
+            "just-fmt-check",
+            0
+          ]
+        ],
+        "selected_count": 6,
+        "changed_count": 6,
+        "patch_bytes": 23065,
+        "patch_sha256": "a9a96929e4c3cf88521ab64d8d2283a8f9e0cb71668a1cd78fd59baac15055e5",
+        "all_v1_v2_postimages_and_patch_equal": true,
+        "postimages": [
+          {
+            "bytes": 68018,
+            "git_blob": "6d0500c2b1870a3eb465463cb68d53cbd4db6695",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+            "sha256": "ebf85d7d5a064831201509ae4f836fd1359c16b0749cb914c639a4e41db38af1"
+          },
+          {
+            "bytes": 37375,
+            "git_blob": "387a4c176c3ed13029fe21238e25ab47d8407396",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+            "sha256": "9ab331aa48a2cfc46215ead4d6af84111ad74c05076bab9dc1fa3e9980402ffb"
+          },
+          {
+            "bytes": 10794,
+            "git_blob": "51d07848425aee6a3dc6de122671e58fac91477f",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+            "sha256": "938d2b63cca39bc904aa9f5ed9cfac3e7af3185c0ea8013d0ac6ade80caf67ba"
+          },
+          {
+            "bytes": 10921,
+            "git_blob": "e40a2eb46934220a1306b322a3c0185c34ca0e38",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+            "sha256": "518ccfbdbcd952f39e910929c6e221f67aee18cdd187a7aef0c87d497ea5745b"
+          },
+          {
+            "bytes": 8476,
+            "git_blob": "8a369286db62e121af8a204ff05e1aae91146cf0",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+            "sha256": "b9fd164ddb6a6448430e7e202e334027421aa00256b6756449b0f68f0c4af7b1"
+          },
+          {
+            "bytes": 6407,
+            "git_blob": "f6884c79c0b2fad4ea99ffd0cf731c4862ed4288",
+            "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+            "sha256": "a79baf694f14fa73eddbadf7e51518fc9fb7b77c6b1afeaeb6c76e02952de159"
+          }
+        ]
+      }
+    }
+  ],
+  "final_files": [
+    {
+      "bytes": 68018,
+      "git_blob": "6d0500c2b1870a3eb465463cb68d53cbd4db6695",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "ebf85d7d5a064831201509ae4f836fd1359c16b0749cb914c639a4e41db38af1",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 37375,
+      "git_blob": "387a4c176c3ed13029fe21238e25ab47d8407396",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "9ab331aa48a2cfc46215ead4d6af84111ad74c05076bab9dc1fa3e9980402ffb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 10794,
+      "git_blob": "51d07848425aee6a3dc6de122671e58fac91477f",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "sha256": "938d2b63cca39bc904aa9f5ed9cfac3e7af3185c0ea8013d0ac6ade80caf67ba",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 10921,
+      "git_blob": "e40a2eb46934220a1306b322a3c0185c34ca0e38",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "sha256": "518ccfbdbcd952f39e910929c6e221f67aee18cdd187a7aef0c87d497ea5745b",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 8476,
+      "git_blob": "8a369286db62e121af8a204ff05e1aae91146cf0",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "sha256": "b9fd164ddb6a6448430e7e202e334027421aa00256b6756449b0f68f0c4af7b1",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6407,
+      "git_blob": "f6884c79c0b2fad4ea99ffd0cf731c4862ed4288",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "sha256": "a79baf694f14fa73eddbadf7e51518fc9fb7b77c6b1afeaeb6c76e02952de159",
+      "staged_and_read_back": true
+    }
+  ],
+  "checks": {
+    "all_13_input_bytes_bound_to_fixed_github_blobs": true,
+    "both_archives_whole_sha_and_all_zip_crcs": true,
+    "prefmt_blobs_preserved_in_index_and_delivery": true,
+    "exact_six_selected_before_and_after": true,
+    "original_just_fmt_exit_code": 0,
+    "original_just_fmt_check_exit_code": 0,
+    "no_helper_config_or_tool_bytes_changed": true,
+    "v1_and_v2_six_postimages_and_patch_byte_identical": true,
+    "git_blobs_created_without_ref_mutation_and_exactly_read_back": true
+  },
+  "limitations": [
+    "This is formatting evidence only; no Rust compile, tests, CLI build or scientific training was run.",
+    "The isolated support-baseline Git commit is not represented as a full checkout of the source commit.",
+    "Original frozen N source and source peer remain unchanged; formatted bytes are proposed only as a separate child commit.",
+    "Original repository scripts determine Rust edition and flags; no tool installation, shared toolchain change, native test limit change or old A target operation was performed."
+  ]
+}

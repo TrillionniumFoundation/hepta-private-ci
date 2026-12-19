@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "static_path_fix_peer_passed",
+  "original_workflow_commit": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+  "original_workflow_blob": "a900b9e901f88f3e8b9c119b6195be656e5cc817",
+  "original_workflow_sha256": "33d93acb050c2971e00c786de2e5f85901ef843f53a21a95afafc1a23ae1cc7d",
+  "candidate_path": "/tmp/ndu-1786-delivery/native_gate_path_fix/hepta-ndu-l1-native.yml",
+  "candidate_sha256": "d24e5e599678d27c8315bcf8ab014d1b9668618620f18a21c1ed82168155443b",
+  "exact_reverse_delta_to_original_verified": true,
+  "change": "Only one comment and echo \"$task_cargo/bin\" >> \"$GITHUB_PATH\" added in Initialize. The task CARGO_HOME and this directory are identical; later install and driver steps inherit it.",
+  "failure": {
+    "driver_sha256": "115a0ef6abc747acc6ba35d9fac43e39d9493fd25b686db9c836561513c839c7",
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: 'just'",
+    "exit_code": 1,
+    "junit": [],
+    "log_sha256": "05ff087aeabfc8dc84d0740666346d1b9fc5efe600eb5175d80c1d1390570a26",
+    "phases": {
+      "cli": {
+        "reason": "earlier prerequisite failed",
+        "status": "not_dispatched"
+      },
+      "fix": {
+        "reason": "earlier prerequisite failed",
+        "status": "not_dispatched"
+      },
+      "fmt": {
+        "reason": "earlier prerequisite failed",
+        "status": "not_dispatched"
+      },
+      "metadata": {
+        "reason": "earlier prerequisite failed",
+        "status": "not_dispatched"
+      },
+      "test": {
+        "reason": "earlier prerequisite failed",
+        "status": "not_dispatched"
+      }
+    },
+    "source_sha": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "source_tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+    "status": "failed",
+    "versions": {
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+    }
+  },
+  "evidence": "Original log line 938 records cargo-binstall placing just in the custom task Cargo home. The gate's first just version probe raises FileNotFoundError. All five native phases remain not_dispatched, with no JUnit results.",
+  "unchanged": [
+    "Fixed L1 commit/tree",
+    "Gate driver",
+    "Tool versions",
+    "Four packages",
+    "Formatting/native limits",
+    "Original tests and skips",
+    "Failure artifact collection"
+  ],
+  "new_workflow_or_native_run_dispatched_by_peer": false
+}

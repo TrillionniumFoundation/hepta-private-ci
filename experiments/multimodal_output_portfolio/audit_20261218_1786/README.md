@@ -478,7 +478,7 @@ N=1 时令 α=||x||²/λ、r0=xᵀp−y，问题只剩严格单调标量方程 z
 
 固定提交 [cbbf94e6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/cbbf94e6bba3c47519a57044092e7d4fee0e388a) 的 CE 参数编辑对比已在普通 hepta-runtime Colab 实际完成。65 个参数、N∈{1,8,64}、η∈{1/2,1}，同一 loss、prior 和停止精度，对比解析全批梯度、dense Newton、Woodbury Newton 与样本空间 dual Newton。六种确定性输入、四种方法、各 11 次重复的全部 264 次拟合均已开始、完成、收敛并通过冻结 80 位参考值检查；没有 abort 或补跑，原始开始/结束日志保留全部 528 条记录。
 
-下表单位为毫秒，各方法为 11 次 wall time 中位数。最后一列是逐次配对的 dual / 最快原始问题方法之比的中位数和范围；它不是前两列中位数相除。六格最快原始问题方法均为 Woodbury。
+下表单位为毫秒，各方法为 11 次 wall time 中位数。每格先按这 11 次观测的中位数选出较快的 primal 方法，再按相同 repeat 身份计算 dual / 该方法的逐次比值；最后一列报告这些配对比值的中位数及最小/最大值，不是两个方法中位数相除，也不在每次重复后改换比较方法。六格选中的 primal 方法均为 Woodbury。
 
 | N | η | 梯度下降 | dense Newton | Woodbury | dual | 配对 dual/最快 primal |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -490,6 +490,10 @@ N=1 时令 α=||x||²/λ、r0=xᵀp−y，问题只剩严格单调标量方程 z
 | 64 | 1 | 4.714013 | 1.640698 | 1.589438 | 3.072216 | 1.863267 (1.054605–2.985356) |
 
 Dual 在六格中都快于梯度下降，但仅在 N=1 的中位数上快于 Woodbury，且这两格的重复范围跨过 1；N=8、64 时反而更慢。这支持按 N、特征维数和结构选择求解器，不支持宣称 dual 普遍更快。这里的梯度是固定 affine critic 的解析梯度，不能称为测量了完整大模型 BP 被替代后的加速。
+
+![固定特征 CE 求解的实际计时与逐次配对比值](CE_DUAL_EDIT_TIMING_20261218.png)
+
+图保留全部 264 个已保存 fit 的 wall time；右图每格显示 11 个配对点和中位数，横线是观测范围，不是置信区间。这些是六组固定数据上的计时重复，不能解释为新增独立数据集。完整绘图数据和源身份见 [计时数据](CE_DUAL_EDIT_TIMING_20261218_DATA.json)，可用 [原件绘图脚本](generate_ce_timing_figure.py) 从原 ZIP 重建；绘图没有运行优化器或采样。
 
 每次求解计入实际 Gram 等准备开销；import、参考值和输出归档由整次过程计时另行覆盖。原 science 进程 wall 5.297293 秒、CPU 2.485720 秒、峰值 RSS 54,632 KiB；264 次中只有 24 个不同的最终参数向量/参考身份，其余是计时重复。记录含 4,664 个 trace 行。部分亚毫秒 CPU 差读为零，原不适用的 CPU 配对比值保持不适用，没有补造精度或删除首轮。
 
@@ -804,6 +808,45 @@ fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查
 
 九个最终文件经作者、独立 peer 和根审阅；原文件恢复、三处最终修正及六个继承文件的差异均逐字核对。GitHub 回读为 668 增加、1 删除，九个 blob/SHA256 与冻结文件一致。新增代码未执行 fit、encoder、Cell transition 或行为采用；这是 eta=0 selected-action 的描述性留出指标。原生测试尚未运行，尚无基于真实后续留出数据的收益结果。详见 [M1 发布回执](CELL_TERMINAL_HELDOUT_METRIC_M1_PUBLICATION_RECEIPT.json)、[独立 peer](cell_terminal_cohort_metric_M1_peer_review_20261218.json) 和 [根审阅](cell_terminal_cohort_metric_M1_root_review_20261219.json)。
 
+M1 的固定源随后完成真实原 formatter：job 1a28d10ade4-774e-79ff 对相对 L1 的 14 份 M0/M1 Rust 文件运行原 just fmt 与 just fmt --check，均 exit 0；11 份发生 import/排版改变，3 份逐字不变。格式子提交 [9e805eb6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9e805eb6b5023146ef9e5dea0bcee605cc33fd11) 已推到原 PR #8650，父版本精确为 19550fd5。完整原件 ZIP 为 136,750 字节，SHA256 ca020c9a5fd4f5b6ad4e33dfd1889fc968ffff4fdfb007072a7413c5a4943f7c；根验证全部 before/after 字节身份，并在独立临时目录应用完整 187,371 字节 patch，14 份结果与原工具输出逐字一致。格式化展开了既有紧凑行，因此该 child 为机械 2,124 增加 / 724 删除；原 M1 实现的 668 / 1 数量与原审阅保持不变。生产模块仍低于 500 行目标，501 行的独立 tests 属于原规则明确排除的测试文件。编译和七项新增 fixture 仍未实际执行。见[格式化原件](runtime_evidence/m1_original_formatter_v1_delivery.zip)、[根核验](m1_original_formatter_root_review.json)与[发布回执](M1_FORMAT_PUBLICATION_RECEIPT.json)。
+
+### 6.21 实际宿主发送到关联终局的前瞻时长
+
+已发布 [PR #8652](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8652)：实现提交 5532c4e3 以固定 L1 为父，随后原 formatter 的格式子提交为 f24a18f814175fd2b8ce8a3f7b8047d7ef00c5fe。新的 run_with_duration 与 run_intelligence_with_duration 在原 settled output 旁返回独立的 live 时长观察。开始点位于原 FinalUse.enter 成功后、宿主 submission 前；结束点只在原 opaque event 已通过请求终局关联后取得。两点来自同一次 live 调用的 std::time::Instant，并核对原 connection、request digest、thread、turn 和 correlation。
+
+已测得值采用私有字段，没有反序列化或外部时间戳构造入口；缺少起点、缺少相关终局、来源不符、时间逆序和整数溢出分别保持 Unknown，合法的零时长则保留。它记录宿主观察区间，不能当成远端 GPU 执行时间或账单。取消、owner loss 以及原失败状态不会被时长转换为成功；原 settle/publish 返回错误时，新接口继续传播同一错误。
+
+旧 run 和 run_intelligence 使用 Disabled sampler，不增加时钟采样或摘要计算。原 NativeRunOutput、journal、序列化和 ACK 没有变更，cold reopen/reconciliation 返回原结果与时长未知，不重新派发物理请求。根独立移除精确新增 API、参数和两处 hook 后，两个生产父文件都逐字恢复固定 L1 原件。
+
+原实现六文件为 427 增加、9 删除；新增四项 unit 用例，并扩展三个已有 fixture，用于检查真实 Agentd/AppServer/同源码 CLI fixture 的 fresh 来源绑定、外层实际时长包络、drop/reopen 原结果保持以及 provider 仍只请求一次。作者、独立 peer 与根审阅完成，六个远端文件和 commit/tree/parent 已逐字核对。测试源码尚未取得实际 Rust 执行结果。
+
+原本地 just fmt 因工具缺失返回 127；随后 Mac 的实际原 formatter 已完成。固定工具链 Rust 1.96 的 rustfmt 本体、PATH 解析、原 justfile/format.py/config/manifest 和六份输入均逐字绑定，原 just fmt 与 just fmt --check 均 exit 0。最终 v2 job 为 1a28d082fdf-774e-799f，完整 75,186 字节 ZIP 的 SHA256 为 1a6c35034e3b1cdb3341b08cb46552b94498e3a9d53cd44f866a622f2ff9ec45。首个已完成 v1 和补齐实际 PATH 断言的 v2 原件同时保留，六份 postimage 及格式 patch 逐字一致。根完整审阅 23,065 字节 patch，仅有 import 整理与原 rustfmt 排版；格式子提交的六份 Git blob、SHA256、单父和 tree 全部读回一致。最终 PR 相对 L1 为 556 增加、9 删除。
+
+这次是固定文件的实际格式化，未运行编译、CLI 或原生测试，不能代替固定源码门。接口仍未持久化时长，也没有构成完整 Segment、费用 profile、successor 或 Observer 标签。详见 [原实现发布回执](NATIVE_TURN_DURATION_V1_PUBLICATION_RECEIPT.json)、[独立代码审阅](native_turn_duration_v1_code_peer_review.json)、[原实现根审阅](native_turn_duration_v1_root_review.json)、[格式化完整原件](runtime_evidence/native_duration_formatter_v2_delivery.zip)、[格式化根审阅](native_duration_formatter_root_review.json) 与 [格式子提交回执](NATIVE_DURATION_FORMAT_PUBLICATION_RECEIPT.json)。
+
+### 6.22 从真实宿主时长到递归目标的完整误差界
+
+新的[桥接推导](duration_affine_target_error_bridge_zh.md)把上一节 live 观测与原 affine-y 目标、实际 Q32 递归核及 Q24 标签转换逐项对齐。它沿用既有 affine-y 表示，增加真实时间窗口、信息滤过、单位、离散费用和数值误差的明确条件。最终文档 SHA256 为 c1b7cc659ba9dfd47b511e28d32873a79683331cee2fe6a2918bf7b066e7e435；作者、独立数学 peer、独立来源接口 peer 和根均已审阅。
+
+常系数段 \(g(y)=c-\delta y,\ \delta\ge0\) 有
+\[
+D=e^{-\delta\Delta},\qquad
+B=c\int_0^\Delta e^{-\delta s}\,ds,\qquad
+T=B+D\,T_{\rm next}.
+\]
+本文给出 duration/系数区间到 \(D,B\) 的包络和导数界，以及带显式余项的指数与积分多项式方案。模型时钟定义为整数纳秒除以 \(10^9\) 时，这个有理数的表示精确；若声称实际物理秒，则仍需要校准区间。两种解释的单位、目标和误差不能混用。
+
+将输入/数值误差记为 \(\epsilon_B,\epsilon_D\)，真实 continuation 界为 \(M_{i+1}\)，原 Q32 最近偶数乘法的半格为 \(2^{-33}\)，实际投影偏移为 \(p_i\)，逐路径误差满足
+\[
+e_i\le\widehat D_i e_{i+1}
++\epsilon_{B,i}+M_{i+1}\epsilon_{D,i}+2^{-33}+p_i .
+\]
+若另已证明真实值在投影区间内，可由非扩张性去掉 \(p_i\)。完整路径按折扣乘积累积；只有实际证明严格折扣才可使用收缩界。最终 Q24 导出另加一次 \(2^{-25}\)，没有把每个递归步骤误写成 Q24。事件费用、原输入域和 checked 运算仍要逐项成立。
+
+时间边界尤其影响用户提出的 encoder 初值。若初值定义在早于宿主采样的 Decision 时点，完整目标应为 \(B_{\rm pre}+D_{\rm pre}T_{\rm host}\)，此前编码/排队/计算费用与折扣不能由后面的宿主 duration 补齐。若效用来自模型停止后的实际反馈，还需要真实成熟终点与尾段；遗漏正折扣尾段会产生严格非零的目标差异，增加时钟精度不能修复。Actor 可见信息与更大物理滤过也须分别声明，隐藏 evaluator target 不能成为可用控制信息。
+
+源码接口审查确认三个可精确匹配的键：原 operation、Codex request digest 和 terminal correlation。未来组合必须在同一次 duration-enabled 执行后复用原 capture；当前 with_learning 仍走 Disabled 的旧调用。公开 ACK、历史 Outcome 查询或 prepared commit 句柄均不能代替当前 owner 对有效 terminal/Memory/原 native 关系的读取。最小下一实现是只读当前来源验证加 live 单终局组合；持久化、successor 和多步 selected path 继续需要实际 producer。详见[数学 peer](duration_affine_target_error_bridge_runtime_peer.json)、[来源接口 peer](native_duration_terminal_join_peer_review.json)与[根审阅](duration_affine_target_error_bridge_root_review.json)。
+
 ## 7. 已有研究结果怎样影响当前决策
 
 ### 7.1 四媒体有限联合训练有正结果
@@ -848,7 +891,11 @@ fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查
 
 模型输出来自实际可训练神经 head，任务来自受损自然媒体；这仍是冻结大 encoder、短输出、有限控制深度和声明 fee 单位下的小规模恢复试验。没有据此宣称 foundation encoder 训练、自然总体改善或完整模型全局最优。proposal 明确使用 BP，当前 CE critic 的直接编辑结论不能替代这段 decoder/状态核训练。
 
-最新 V13 报告已有视频组装成功原件和 39 个 wheel 的恢复记录，并已启动真实 P 媒体准备，后续为 E64 encoder bank 与训练。根审查当前训练 admission 脚本仍发现旧 installation receipt 的固定 SHA；新的真实恢复环境需要先形成对应的冻结准入修订。当前线程没有重新运行这些原科学任务，也没有把外部分支的报告数值计入本线程已独立验收的训练次数。完整九源审查记录为 ndu-audit-evidence/controlled_natural16_root_source_review_20261219.json。
+最新 V13 来源已有视频组装原件和 39 个 wheel 的环境恢复记录。本轮继续只读追到原 P job 1a28cab7734-774e-765c 的真实终态：desktop 上 failed / exit 1，非超时，stdout 完整，stderr 为零。原 result 明确 decoded_contexts=0、encoder_forwards=0、complete=false、accepted=false；第一个 context 为 P03_26。失败位置是固定 epic_media_windows.py 第 107 行：对 PyAV 19.1.0 的 side_data 直接迭代得到 Type key，再取 s.type 抛 AttributeError。它是源码/API 不兼容，不是可以当作基础设施异常重复运行的科学结果。
+
+原 result 已记录 16 个视频的事前完整 hash；停止前形成六份元数据文件、222,086 字节，原进程 CPU 18.0253 秒、whole-process wall 18.530837 秒、peak RSS 87,011,328 字节。这些是原 producer 的资源记录，本轮未重算外层总开销，也没有据此声称自然 encoder 或 decoder 训练已执行。固定 source、原 start/terminal/stdout/stderr/result、新环境 receipt/runtime_lock 共 15 原件已封入 [完整失败包](runtime_evidence/NATURAL16_P4_ORIGINAL_FAILURE.zip)，根重新核过全部成员 SHA、字节与 ZIP CRC；归档 SHA256 为 6b727cafcab83be61607eeceb4ab6fdaece1a9c70a9177127f191611153ddea6。
+
+安装恢复成功仍不等于旧训练准入已通过：原 runtime_lock 的 SHA d42873ef…不变，新成功安装 receipt 为 fd1e3610…，训练脚本却仍精确要求旧 1d388151… receipt。修订须核真实安装结果、工具解释器/RECORD 与包内容、版本图、原输入和 lock，再形成新的冻结来源，不能只把一个 SHA 改成相等。后续修复和小范围解码诊断使用独立版本，原失败包不变。本节只确定这一个固定 P 作业，不断言其他独立的新 P/E64 作业不存在；完整 64 encoder forwards、295 文件 bank 和训练终态仍需原件验收。详见 [P4 真实失败与准入核查](NATURAL16_P4_FAILURE_READBACK_SUMMARY.json)及 [九源审查](controlled_natural16_root_source_review_20261219.json)。
 
 ### 7.4 相关 Weight-Space Programming 复现已经能支持哪些结论
 
@@ -890,9 +937,9 @@ HIA 对该方向有实际用途，优先落点是明确、可界定的小型控�
 | 有限联合动态控制 | solver 已移植，路径预算与真实 owner 测试已补 | 接实际生成器、正确状态映射与实测成本 |
 | 资源时钟与共同因子 | 本轮解析模型与固定采样诊断 | 自然模型的条件 joint law 识别和校准 |
 | 完整训练批次 | 多来源 cohort、全批终局标签、masked 拟合、参数发布/真实冷加载，以及 prior/candidate 来源分离留出评价源码已发布 | 固定源原生门、实际后续留出数据、同预算收益比较 |
-| 递归 critic | 既有凸目标、264 次 CE 编辑对照；均值矩不足性、一般线性化目标及仿射路径目标已推导 | 当前部署的非零风险核、真实 Segment/费用/successor、冻结 continuation 与总体误差 |
+| 递归 critic | 既有凸目标、264 次 CE 编辑对照；一般/仿射目标、时间窗口与全路径定点误差推导；实际宿主时长源与 formatter 已发布 | 非零风险部署核、时长原生门、实际 profile/当前 terminal、持久 Segment/费用/successor、冻结 continuation |
 | 四媒体联合学习机制 | 有限 codec、两个共享参数的实际正结果 | 可学习的多模态神经 decoder 与 encoder |
-| 自然任务 | 真实特征实验存在；自然 decoder/训练源码已完整复核，实际训练终态待验 | 冻结来源分离的配对数据、完整输出、评价与同预算对照 |
+| 自然任务 | 九份神经训练源已核；固定 P 实际因 PyAV API 失败，0 decoded / 0 encoder，原件完整 | 修复解码与真实安装准入，再完成 P/E64/bank、全部输出与同预算对照 |
 | 端到端收益 | 多项原费用下结果无净收益 | 同样预算下稳定改善自然任务联合质量，完整计费 |
 | 生产更新闭环 | selected-action learner、owner 参数发布与文件重开源码已补 | 固定源原生门、daemon 来源恢复、checkpoint 采用、取消/回滚和后续独立评价 |
 | HIA 完整承载 | 有界控制核与独立上游工作 | 张量、设备、训练语义和端到端成本验证 |
@@ -945,9 +992,11 @@ NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；�
 | [#8646](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8646) | 多来源参数发布、真实文件冷加载与当前只读评价 | 八项真实 owner 用例源码、三方审阅及七个远端 blob 核对，原生待执行 |
 | [#8647](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8647) | 真实 source Fleet 注册与双工作区冷重开 fixture | 上游两文件精确整合、独立审阅与远端 blob 核对，原生待执行 |
 | [#8648](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8648) | 共享 checked affine 核的历史预测与原 live 语义兼容 | 四项新增用例、独立摘要核对和源码互审，原生待执行 |
-| [#8650](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8650) | 完整来源分离的 prior/candidate 留出指标 | 七项新增用例、九文件三方审阅与远端逐字回读，原生待执行 |
+| [#8650](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8650) | 完整来源分离的 prior/candidate 留出指标 | 七项新增用例源码、原 formatter/check 实际通过、14文件逐字回读，原生待执行 |
+| [#8651](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8651) | 固定 L1 四包普通 GitHub Actions 原生门 | 首跑在工具探测失败；PATH 修正已发布，新固定源门已排队 |
+| [#8652](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8652) | 实际 live 宿主时长及冷重开 Unknown | 六文件三方审阅、原 formatter/check 实际通过与远端回读，原生待执行 |
 
-#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 接在 #8635 后；#8638–#8648 再按表中顺序叠加，#8650 接在 #8648 后。当前表中共 22 个 PR：前五个非 draft，后十七个保留 draft 等待原生门；尚未合入受保护 main。
+#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 接在 #8635 后；#8638–#8648 再按表中顺序叠加，#8650 接在 #8648 后。当前表中共 24 个 PR：前五个非 draft，后十九个保留 draft 等待对应原生门。#8651 的 gate controller 和 #8652 的 duration 源码均独立以 L1 为父版本；它们不改动 M0/M1，也未把后者纳入固定 L1 的测试来源。尚未合入受保护 main。
 
 固定 450722de 的实际最终状态已经推进：v8-canary run 50421615451、architecture convergence run 50421615481、blocking-ci run 50421615545 均 completed/success，blocking-ci 的四个 native shard 与最后 CI required job 155641105470 也全部 success。原始完整状态见 [450722 最终 CI 回读](workflow_required_success_450722_20261219.json)。该结果只属于这个早期集成来源。另一个固定候选 L1 的 run 50448386938，在 2026-12-19 06:15:51 UTC 的读取中，scope 和 blob policy 两项 queued，codespell 已 in_progress，没有原生执行记录；不能把它当成四包门完成，也不能由前一来源通过推断后续 Cell 源码通过。GitHub mergeable 字段会暂态变化，单次 false 不作为实际冲突证据。
 
@@ -957,10 +1006,14 @@ F32WordCell adapter 的实际 A 验证绑定 ad3fbbbf 与原 just fmt 补丁 cae
 
 短 TMPDIR 后续尝试在开始任何测试前发现同一私有 target 已不存在，tests_started=false；checkout 与依赖缓存仍在，不能描述为整个工作目录消失。该次 8 件原件、24,673 字节 ZIP（SHA256 add714d789851d25ade9145a2e0b0543d4945bdb6b4fdb3c045fc8fb01df81dc）也已核对。源码、原驱动和 launcher 的只读检查没有找到能解释 target 消失的清理路径，原因仍未知。目前没有 A 原生任务在运行，未再次盲目重建 CLI。
 
-最终集成候选已固定为 L1 956a8b50，继承完整来源、终局多行拟合、参数发布/冷加载、精确单样本求解与最后读取时钟，并补齐双 owner Fleet fixture。最终四包门尚未启动，需先确定可保留工具链、源码与构建产物的实际执行路径。A 与最终候选分别记录，未执行的中间候选不计独立通过门；M0 历史预测和 M1 heldout 接口已另行发布，不移动这份已选定的 L1 验证来源。现有 PR 范围选择器不等同于显式指定四包，正在准备对同一原始 L1 运行的普通 GitHub Actions 四包门；格式检查、源码身份、同源 CLI 和失败原件保持分别记录。
+固定四包测试来源仍是 L1 956a8b50，继承完整来源、终局多行拟合、参数发布/冷加载、精确单样本求解与最后读取时钟，并补齐双 owner Fleet fixture。[#8651](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8651) 的首个 controller 为 bb6d8bea；其 [run 50454115020](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50454115020) 已在 2026-12-19 06:50:38 UTC 以 failure 完成。实际安装器已把 just 放入任务的 CARGO_HOME/bin，但该目录没有进入后续 PATH，driver 的版本探测抛出 FileNotFoundError。fmt、metadata、CLI、test、fix 五阶段全部 not_dispatched，源码和 Cargo.lock 未变；这次没有任何原生测试执行。完整 8 件原件的 9,775 字节 ZIP、132,324 字节原 job log、最终 job 状态与逐项核对结果均保留，详见[失败根审阅](L1_NATIVE_FIRST_FAILURE_ROOT_REVIEW.json)及[原始归档](runtime_evidence/L1_NATIVE_FIRST_FAILURE_50454115020.zip)。
+
+已发布两行修正 a28c3e38e5f2044713af36f941fe043825ffe8a8，在初始化中把同一 task_cargo/bin 追加到 GITHUB_PATH；源码、driver、工具版本、测试和限制均保持原值。逆删这两行逐字恢复原 workflow；YAML、全部十个 shell 片段、独立 peer 与远端文件/单父/tree 核对完成。新 push 自动触发 [run 50457442651](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50457442651)，发布时为 queued，尚无编译或测试结论。详见[修正发布回执](L1_NATIVE_PATH_FIX_PUBLICATION_RECEIPT.json)和[独立 peer](l1_native_cargo_path_fix_peer.json)。
+
+该 workflow 单独完整检出固定 L1，并保留原 source/tree/lock 身份、同源 CLI 构建及 artifact owner 核验、四个明确 package 的原 just test/just fix、原 nextest profile 和执行限制。格式检查失败会留下非通过结果；若源码仍未改变，则继续收取诊断，任何源码变化、缺失 JUnit 或异常中断均不能变成通过。短 task-owned TMPDIR 在执行前建立，完整阶段记录与原 stdout/stderr、lock、patch、JUnit 保留。两文件共 436 行，YAML/Python/shell 语法检查及三方源码审阅完成；来源与原件见 [门发布回执](FIXED_L1_NATIVE_GATE_PUBLICATION_RECEIPT.json) 和 [根审阅](fixed_l1_native_gate_root_review_20261219.json)。A 与 L1 分别记录，M0、M1 和后续 duration 各自的固定源门仍需要完成。
 
 计算提供方按实际安装核查。普通 hepta-runtime Colab 已承担本轮科学实验；其只读环境盘点实际完成并释放资源，所查实例没有 rustc/cargo/just/nextest/rustfmt/clippy，也没有列出的 Rustup/Cargo 缓存。ROG 上实际 hepta-compute 入口固定到 v13 release，四个安装文件与 runtime-files manifest 已核；其中 Colab 源码限制 262,144 字节、任务 wall 上限 600 秒，且不支持 private_input_manifest/显式网络/input refs。没有为 Rust 编译更改这些限制，也没有把 GitHub main 当作已安装版本。详见 [实际安装契约](runtime_evidence/NATIVE_L1_COLAB_INSTALLED_CONTRACT_READBACK.json)。
 
 原 Mac supervisor 的确切 request 未启用 engine_scratch_protocol，相关清理路径只针对 Linux 原 job 的 engine-scratch；该路径不能解释此 Mac 任务 target 丢失，原因仍未知。Kaggle 的早先三项检查返回 HTTP_ERROR，后续只读 evaluate 管理记录仍未取得确定的原历史结果；没有据此派发科学或原生任务。当前 Rust 执行路径需在符合原工具和测试约束的环境中完成，不把 provider 可用等同于完整四包可运行。
 
-本轮 workspace 执行器曾离线，M1 沿已保存的完整源码读取记录和 Git 原始 blob 完成逐字核对与发布。执行器恢复后，两份数学原稿、source/root reviews、旧数值 reader 的失败与成功结果及原发布回执均已按先前 SHA 原样读取，没有从摘要重造。当前仓库报告与所引用原始归档是本次更新的交付；Library 中先前报告与 evidence ZIP 的替换另按实际上传结果记录。
+本轮 workspace 执行器曾离线，M1 沿已保存的完整源码读取记录和 Git 原始 blob 完成逐字核对与发布。执行器恢复后，两份数学原稿、source/root reviews、旧数值 reader 的失败与成功结果及原发布回执均已按先前 SHA 原样读取，没有从摘要重造。上一固定 9c 报告与完整证据包已实际替换 Library 原文件为第 5 / 第 4 版，原 IDs 不变，保存后的文件属性和 SHA 已核对。当前增量在独立目录组装，按明确文件清单与新的 Git 身份核验，再更新同一 Library 文件；上传完成只按实际回执记录。

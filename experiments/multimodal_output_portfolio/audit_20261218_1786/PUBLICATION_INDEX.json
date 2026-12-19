@@ -51,7 +51,7 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "3110634f234b461c2b661ee073e8c11c6d609977",
+      "previous_audit_checkpoint_commit": "9c06119463da7cd948569fc5637a17d4c6608400",
       "latest_frozen_benchmark_source_commit": "cbbf94e6bba3c47519a57044092e7d4fee0e388a"
     },
     {
@@ -217,12 +217,36 @@
     {
       "number": 8650,
       "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8650",
-      "published_source_commit": "19550fd5764f6a420914973fec35f10251b9789f",
+      "published_source_commit": "9e805eb6b5023146ef9e5dea0bcee605cc33fd11",
       "branch": "research/ndu-cell-heldout-metric-20261218-1786",
       "base": "research/ndu-cell-historical-prediction-20261218-1786",
       "purpose": "Complete-source held-out comparison of original prior and cold-loaded candidate",
       "native_gate": "pending",
+      "draft_at_publication": true,
+      "implementation_source_commit": "19550fd5764f6a420914973fec35f10251b9789f",
+      "formatting": "original just fmt and check passed"
+    },
+    {
+      "number": 8651,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8651",
+      "published_source_commit": "a28c3e38e5f2044713af36f941fe043825ffe8a8",
+      "branch": "ci/ndu-l1-native-20261219-1786",
+      "base": "fix/ndu-shared-source-workspace-20261218-1786",
+      "purpose": "Explicit four-package GitHub Actions gate for separately fixed L1 source",
+      "native_gate": "First run failed before native dispatch; PATH fix published and replacement run queued",
       "draft_at_publication": true
+    },
+    {
+      "number": 8652,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8652",
+      "published_source_commit": "f24a18f814175fd2b8ce8a3f7b8047d7ef00c5fe",
+      "branch": "research/ndu-native-duration-20261219-1786",
+      "base": "fix/ndu-shared-source-workspace-20261218-1786",
+      "purpose": "Prospective same-live-invocation native host duration beside original settled output",
+      "native_gate": "pending",
+      "draft_at_publication": true,
+      "implementation_source_commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+      "formatting": "original just fmt and check passed"
     }
   ],
   "completed_new_native_gate": {
@@ -370,7 +394,7 @@
       "codex-hepta-neuron",
       "codex-hepta-agentd"
     ],
-    "status": "Fixed L1 unchanged. Explicit four-package GitHub Actions source gate is being prepared because the queued differential scope workflow is not itself proof of full four-package coverage. M0/M1 are published separately and do not move this gate."
+    "status": "Fixed L1 remains unchanged. Explicit four-package workflow controller bb6d8bea published; push run50454115020 and job155678723068 queued at 2026-12-19 06:33:28 UTC. M0, M1 and duration remain separate sources with native gates pending."
   },
   "hia_resource_kernel": {
     "source_sha256": "ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059",
@@ -870,7 +894,20 @@
       }
     ],
     "native_completed": false,
-    "real_future_heldout_benefit_measured": false
+    "real_future_heldout_benefit_measured": false,
+    "implementation_commit": "19550fd5764f6a420914973fec35f10251b9789f",
+    "formatted_commit": "9e805eb6b5023146ef9e5dea0bcee605cc33fd11",
+    "formatting": {
+      "original_just_fmt_exit_code": 0,
+      "original_just_fmt_check_exit_code": 0,
+      "selected_files": 14,
+      "changed_files": 11,
+      "unchanged_files": 3,
+      "job": "1a28d10ade4-774e-79ff",
+      "original_archive_sha256": "ca020c9a5fd4f5b6ad4e33dfd1889fc968ffff4fdfb007072a7413c5a4943f7c",
+      "receipt": "M1_FORMAT_PUBLICATION_RECEIPT.json"
+    },
+    "native_gate_executed": false
   },
   "general_recursive_target_synthesis": {
     "report_sections": [
@@ -927,11 +964,111 @@
     "new_science_run": false
   },
   "delivery_update": {
-    "previous_audit_commit": "3110634f234b461c2b661ee073e8c11c6d609977",
-    "report_sha256": "ede078a141270584103b8610e3b170f57d58d9dafd2a299addfe72446eda5f98",
+    "previous_audit_commit": "9c06119463da7cd948569fc5637a17d4c6608400",
+    "report_sha256": "bbbd9b3bd1e00c31da6b43badf0b46c93544a79577d5fda53e6b04960a62c7b1",
     "repository_publication_method": "Reviewed exact cached and retrieved UTF-8 plus original archive blobs; parent-checked Git ref update",
-    "local_workspace": "Restored; original local files re-read and original hashes matched.",
+    "local_workspace": "Existing frozen source remains readable. New temporary artifacts staged in separate task-owned /tmp while the workspace volume is full.",
     "library_replacements_completed": false,
-    "repository_is_primary_current_delivery": true
+    "repository_is_primary_current_delivery": true,
+    "previous_library_save": {
+      "fixed_audit_commit": "9c06119463da7cd948569fc5637a17d4c6608400",
+      "report_version": 5,
+      "evidence_version": 4,
+      "report_sha256": "ede078a141270584103b8610e3b170f57d58d9dafd2a299addfe72446eda5f98",
+      "evidence_sha256": "ba5125aae55807be7e9f4f1591b5749dcb0dfa86b228e444149275dde15da0e8",
+      "saved_and_xattrs_verified": true
+    }
+  },
+  "fixed_L1_native_workflow": {
+    "controller_commit": "a28c3e38e5f2044713af36f941fe043825ffe8a8",
+    "source_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "run_id": 50457442651,
+    "status": "queued_at_publication",
+    "native_steps_observed": 0,
+    "native_completed": false,
+    "receipt": "L1_NATIVE_PATH_FIX_PUBLICATION_RECEIPT.json",
+    "previous_failure": {
+      "controller_commit": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+      "run_id": 50454115020,
+      "job_id": 155678723068,
+      "completed_at": "2026-12-19T06:50:38Z",
+      "error": "FileNotFoundError: just absent from PATH",
+      "all_five_native_phases": "not_dispatched",
+      "source_and_lock_unchanged": true,
+      "root_review": "L1_NATIVE_FIRST_FAILURE_ROOT_REVIEW.json",
+      "archive": "runtime_evidence/L1_NATIVE_FIRST_FAILURE_50454115020.zip",
+      "archive_sha256": "c72f850501688a19a4737f669f0cfc176e837e0c8196393f6977081ffb640768"
+    },
+    "path_fix": {
+      "workflow_sha256": "d24e5e599678d27c8315bcf8ab014d1b9668618620f18a21c1ed82168155443b",
+      "only_two_lines_added": true,
+      "exact_reverse_to_original": true,
+      "original_execution_contracts_unchanged": true,
+      "peer": "l1_native_cargo_path_fix_peer.json"
+    }
+  },
+  "native_turn_duration": {
+    "commit": "f24a18f814175fd2b8ce8a3f7b8047d7ef00c5fe",
+    "parent": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "files": 6,
+    "additions": 427,
+    "deletions": 9,
+    "source_review_passed": true,
+    "root_full_old_production_files_byte_preservation": true,
+    "native_tests_executed": false,
+    "durable_timing": false,
+    "authority": "DENY_ALL",
+    "receipt": "NATIVE_TURN_DURATION_V1_PUBLICATION_RECEIPT.json",
+    "implementation_commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+    "format_child_parent": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+    "final_additions": 556,
+    "final_deletions": 9,
+    "formatting": {
+      "job": "1a28d082fdf-774e-799f",
+      "just_fmt_exit_code": 0,
+      "just_fmt_check_exit_code": 0,
+      "archive_sha256": "1a6c35034e3b1cdb3341b08cb46552b94498e3a9d53cd44f866a622f2ff9ec45",
+      "receipt": "NATIVE_DURATION_FORMAT_PUBLICATION_RECEIPT.json",
+      "native_executed": false
+    }
+  },
+  "ce_timing_figure": {
+    "source_archive_sha256": "d76dcbd2ce8d698a7e69885b18bfc5fedf62869aab53336f440842dd5f639f0a",
+    "fits": 264,
+    "cases": 6,
+    "methods": 4,
+    "repetitions": 11,
+    "new_fits": 0,
+    "new_samples": 0,
+    "figure": "CE_DUAL_EDIT_TIMING_20261218.png",
+    "data": "CE_DUAL_EDIT_TIMING_20261218_DATA.json",
+    "generator": "generate_ce_timing_figure.py",
+    "readback": "CE_DUAL_EDIT_TIMING_20261218_READBACK.json"
+  },
+  "duration_affine_target_bridge": {
+    "document": "duration_affine_target_error_bridge_zh.md",
+    "sha256": "c1b7cc659ba9dfd47b511e28d32873a79683331cee2fe6a2918bf7b066e7e435",
+    "source_commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+    "author_root_math_source_peer_complete": true,
+    "implemented_combined_api": false,
+    "new_fit_or_native_execution": false,
+    "prefix_tail_information_and_units_explicit": true
+  },
+  "natural16_original_P4_readback": {
+    "job": "1a28cab7734-774e-765c",
+    "host": "desktop",
+    "state": "failed",
+    "exit_code": 1,
+    "timed_out": false,
+    "decoded_contexts": 0,
+    "encoder_forwards": 0,
+    "error_type": "AttributeError",
+    "error": "'Type' object has no attribute 'type'",
+    "fixed_source_sha256": "91c54659e75a8d8ecc4e5bd2c54dcf44202b2ab4a06ffe34fe6f05b7cafc7c35",
+    "original_archive_sha256": "6b727cafcab83be61607eeceb4ab6fdaece1a9c70a9177127f191611153ddea6",
+    "summary": "NATURAL16_P4_FAILURE_READBACK_SUMMARY.json",
+    "root_all15_original_file_hashes_checked": true,
+    "new_scientific_execution": false,
+    "training_admission_old_receipt_mismatch": true
   }
 }
