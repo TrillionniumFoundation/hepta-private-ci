@@ -1,0 +1,687 @@
+{
+  "schema": "hepta.exact-source-text-delta.v1",
+  "base": {
+    "git_blob": "bc8b79af30fd5d7dabfb4dfc3235d10939535b02",
+    "bytes": 25638,
+    "sha256": "3358c1b6304cafe1005d902bdb8a2fa8685f9740f951b7f06963a51480b22ad1"
+  },
+  "target": {
+    "git_blob": "fc27b10df397aba2643c424a0d1f2f08b0f0a535",
+    "bytes": 37767,
+    "sha256": "96dcdefa0db25a603e89bc5d9095bc35805fd26e29e9dfad82ab7d89cd1b47f3"
+  },
+  "line_indices": "zero-based split newline, including final empty line",
+  "hunks": [
+    {
+      "old_start": 0,
+      "new_start": 0,
+      "old_lines": [
+        "\"\"\"One explicit e224 recovery from a failed fragmented phase; four entirely new 2 MiB ranges.\"\"\""
+      ],
+      "new_lines": [
+        "\"\"\"Four fixed one-MiB recovery choices; preserve failed and unknown histories.\"\"\""
+      ]
+    },
+    {
+      "old_start": 8,
+      "new_start": 8,
+      "old_lines": [
+        "SOURCE = TASK.parent / \"ndu-fixed-input-epic15-subranges-20261218-v1.py\""
+      ],
+      "new_lines": [
+        "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery-20261218-v1.py\""
+      ]
+    },
+    {
+      "old_start": 10,
+      "new_start": 10,
+      "old_lines": [
+        "OUT = TASK / \"recovery_epic15_01\""
+      ],
+      "new_lines": [
+        "OUT = None"
+      ]
+    },
+    {
+      "old_start": 15,
+      "new_start": 15,
+      "old_lines": [
+        "IDS = (\"e224\",)",
+        "OLD_BYTES = (0,)",
+        "ORIGINAL_RECORD_PINS = {\"e224\":{\"bytes\":858,\"sha256\":\"ad8881f1ee5696ad1e01de7731b3ee22a36f142c1fe077f24229e1832e1695da\",\"git_blob\":\"f7385eaec2aef0a3a9c104f1a54f318e1979be11\"},\"e224_p0\":{\"bytes\":1759,\"sha256\":\"fd74c8aece443320264e40f63d9b002c5c12f5fb50e74251e9aac9386cf60fa8\",\"git_blob\":\"80f5f1426a572da800882f8029c37f02045e4294\"},\"e224_p1\":{\"bytes\":998,\"sha256\":\"21cfbfdc6160df5caefc57e6a1e502a0d9ef8ba406b6ed752d7ec05a567285f2\",\"git_blob\":\"0febfef72248b31095e4640b8d5ef3fa4b4c6010\"},\"e224_p2\":{\"bytes\":1759,\"sha256\":\"4f4d0c815700fc5fe2c835dbd6b0f77750d18b5d3b2e95e036514f6b8f2e71f1\",\"git_blob\":\"bc63088a41b5a41b25d9c7c064fc94f51a5eb556\"},\"e224_p3\":{\"bytes\":1760,\"sha256\":\"7816612b0b1eae696a95c937dcae3f31b4d3f5e6d563aa9df3f297a2071ef213\",\"git_blob\":\"5e648a2cd2666e29aff92be2827a889306dad52a\"}}"
+      ],
+      "new_lines": [
+        "PARENTS = {\"phase14\":{\"root\":\"fragmented_phase_14_v1_successor_01\",\"job_id\":\"1a28b7d412d-774e-6815\",\"schema\":\"hepta.fixed-inputs.fragmented-phase-successor.v1\",\"source\":{\"bytes\":26373,\"git_blob\":\"43708f82f2a1efabc8c51e860ad08ed1dea3d0fe\",\"sha256\":\"6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44\"},\"receipt\":{\"bytes\":209300,\"sha256\":\"8dea509a73bbc4029696e5f01a6855e0ef55df008d6af298a93505e25c0c7660\",\"git_blob\":\"13e12c27769794be8da3b87a91f30119f0e1af70\"},\"status\":{\"bytes\":732,\"sha256\":\"4297b90e0b4638866a581fa2fcb97174ba95873d7f4c4c7bdd517ead032518fd\",\"git_blob\":\"3da6af34e54648899fbfd12676fd8b6f1b1879f9\"},\"failed_ids\":[\"e200\",\"e201\"],\"failed_part_ids\":[\"e200_p2\",\"e201_p2\"],\"failed_part_bytes\":[1048576,1556191],\"written_body_bytes\":130531039},\"phase15\":{\"root\":\"fragmented_phase_15_v1\",\"job_id\":\"1a28b2b59b1-774e-6687\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":204693,\"sha256\":\"77ea9f9a6d5bddb191558b27c54c39a12d1fb14a8a46c59698123541f438eec6\",\"git_blob\":\"21b0371f7d991d7a0499868dcfc412d3fa37b6d2\"},\"status\":{\"bytes\":732,\"sha256\":\"cc927afeb5237899a87ad987ccc292d61bafae5bf112681e0e745b4c7f66941f\",\"git_blob\":\"6d047a396a0e5917904fbfd1cb50dd877bcf5d25\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[0],\"written_body_bytes\":127241073},\"recovery15\":{\"root\":\"recovery_epic15_01\",\"job_id\":\"1a28b831068-774e-6844\",\"schema\":\"hepta.fixed-inputs.epic-subrange-recovery.v1\",\"source\":{\"bytes\":25638,\"git_blob\":\"bc8b79af30fd5d7dabfb4dfc3235d10939535b02\",\"sha256\":\"3358c1b6304cafe1005d902bdb8a2fa8685f9740f951b7f06963a51480b22ad1\"},\"receipt\":{\"bytes\":16099,\"sha256\":\"4260478694b4bdd63f35c327a5ba96c5eef1fd5d63b9aa568b8f4282241b336b\",\"git_blob\":\"0de2126077814c2a552f72fd703565c2e50e7aae\"},\"status\":{\"bytes\":730,\"sha256\":\"9ca13311ff851d7800c5fd454da6e23c1a1881bc789f9e321cb14c7b4f18b170\",\"git_blob\":\"2fa6b3e15b2a8f711e6816faf4bce3b05b2329e0\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[1048576],\"written_body_bytes\":7340032},\"phase11\":{\"root\":\"phase_11_successor_01\",\"job_id\":\"1a28afc1ee8-774e-65b7\",\"schema\":\"hepta.fixed-inputs.extent-phase-successor.v1\",\"source\":{\"bytes\":13702,\"git_blob\":\"9e8f39ef751f610713b86726eb16254982cfcb47\",\"sha256\":\"01494d10cf5fbf853172e788d409b272fb122c62696055879514956d5a8e5ae6\"},\"receipt\":{\"bytes\":38843,\"sha256\":\"d6d91f68c06937a68d6de0a350323e787df26477b86a53a734a3a17ab3089593\",\"git_blob\":\"6db949f3e41393301a8749d7cae2425b139c2f29\"},\"status\":{\"bytes\":730,\"sha256\":\"689daccb1e44dae0c118c59efb2e72328f405806ea593d05fbdf26dde99ca2aa\",\"git_blob\":\"deb105cf73091792d23f392e0b9868203d676d6c\"},\"failed_ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"failed_transfer_bytes\":[7340032,7340032,2097152,6291456,4194304],\"written_body_bytes\":108031390},\"phase17\":{\"root\":\"fragmented_phase_17_v1\",\"job_id\":\"1a28b860446-774e-685e\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":203619,\"sha256\":\"5105b313ce8af43553bd3a004e70d985eb4bdd42e713a441a843a13fccb894cf\",\"git_blob\":\"e372d60345a5b093936f159a109ebe793e7a6bfa\"},\"status\":{\"bytes\":732,\"sha256\":\"c6116a69fe0b9a32ccfcd6e601237f0f75e0e87d762515c8add8f491c2294eef\",\"git_blob\":\"ee4bad1a9a2b3fa7b5383b1ceb88677af402d823\"},\"failed_ids\":[\"e248\",\"e252\",\"e260\"],\"failed_part_ids\":[\"e248_p0\",\"e248_p2\",\"e252_p1\",\"e260_p1\"],\"failed_part_bytes\":[1048576,1965788,1048576,1048576],\"written_body_bytes\":130940636}}",
+        "REPAIRS = {\"epic14_01\":{\"phase_index\":14,\"ids\":[\"e200\",\"e201\"],\"parents\":[\"phase14\"],\"output\":\"recovery_epic14_mib_01\",\"body_bytes\":14558986,\"requests\":14},\"epic15_02\":{\"phase_index\":15,\"ids\":[\"e224\"],\"parents\":[\"phase15\",\"recovery15\"],\"output\":\"recovery_epic15_mib_02\",\"body_bytes\":8388608,\"requests\":8},\"epic11_03\":{\"phase_index\":11,\"ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"parents\":[\"phase11\"],\"output\":\"recovery_epic11_mib_03\",\"body_bytes\":41943040,\"requests\":40},\"epic17_01\":{\"phase_index\":17,\"ids\":[\"e248\",\"e252\",\"e260\"],\"parents\":[\"phase17\"],\"output\":\"recovery_epic17_mib_01\",\"body_bytes\":25165824,\"requests\":24}}",
+        "OLD_JOB = \"1a28b3267c8-774e-66af\"",
+        "OLD_DIGEST = \"476203052c2016f8bef5b5037cf0d11a20f188ee7b262b57383893396d5b6b97\"",
+        "HISTORY_PINS = {\"original_start\":{\"bytes\":1520,\"sha256\":\"cf71dab39a5921fa2dea1f5887bb634813a8162476474c9d39f2450722634c79\",\"git_blob\":\"b507eea141299fbfc7553786fc1d485ff49a5495\"},\"original_reconciliation\":{\"bytes\":1496,\"sha256\":\"e602a09f1bda5c26b8780852c4b2a1e9c19c4a4ec1fc685ce3158af45e1ad9db\",\"git_blob\":\"ee12808c7799e5948cd94e5a3b7cf55a51864b0b\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"e2bcd68f475c79949a07db3f3e82fb3ea681e3b6d1ff041404a26e358ea10fc6\",\"git_blob\":\"c08871380ae67bbd08bf8591e4895ef81d7d7294\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"3fdf8bba218abd6f553476cf71f074679065869d316395a602f31f4bffef2971\",\"git_blob\":\"ea59b5eec47509b4aa0d1379322cffdca55cce8d\"},\"old_output_observation\":{\"bytes\":135,\"sha256\":\"19bb0a6eae09701c1731db8b46e2dad2fa080330adcc1b2b9c3ba315c4659742\",\"git_blob\":\"5c5a14f67f4366c177695a9b7c6a86ff273a2a68\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"ac2a8d450c303be9e0daeff17effba64ca2ce4e23ad8d70cd41c8bd4e0b4ba01\",\"git_blob\":\"0598902e82f8f883e2691a9dd35d059f70a0bc2c\"},\"original_process\":{\"bytes\":13637,\"sha256\":\"99fba0f918180f71344d011738bc7f1b52d948e2a01cf40897370f344e56e5ee\",\"git_blob\":\"28b1ee8f205bdb53327c6e40e6af1fe42533fc10\"},\"original_binding\":{\"bytes\":11550,\"sha256\":\"b5d5d30ed743315865c034dc1df52481784735eb2e6dc36e05c4171ac52c090a\",\"git_blob\":\"308f1a3d1465ce36a821512029aa2a1c47920335\"}}"
+      ]
+    },
+    {
+      "old_start": 20,
+      "new_start": 22,
+      "old_lines": [
+        "R = {\"schema\": \"hepta.fixed-inputs.epic-subrange-recovery.v1\", \"recovery_id\": \"epic15_01\",",
+        "     \"complete\": False, \"original_phase_index\": 15, \"recovery_extent_ids\": list(IDS),",
+        "     \"parts\": [], \"extents\": [], \"heads\": {}, \"network_retries\": 0, \"automatic_next_stage\": False,",
+        "     \"old_partial_read\": False, \"old_partial_reused\": False, \"old_files_modified\": False,",
+        "     \"original_plan_unchanged\": True, \"additional_planned_body_bytes\": 8388608,",
+        "     \"new_payload_storage_bytes\": 16777216,",
+        "     \"original_complete_subrange_payloads_read\": False, \"original_complete_subrange_payloads_reused\": False,",
+        "     \"original_complete_subrange_bytes_not_reused\": 6291456, \"full_model_verified\": False,",
+        "     \"all_epic16_verified\": False, \"model_loaded\": False, \"encoder_accepted\": False, \"science_executed\": False}"
+      ],
+      "new_lines": [
+        "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery.v1\", \"complete\": False, \"parts\": [], \"extents\": [],",
+        "     \"heads\": {}, \"network_retries\": 0, \"automatic_next_stage\": False,",
+        "     \"recovery_attempt_supersession\": None,",
+        "     \"old_payload_read\": False, \"old_payload_reused\": False, \"old_files_modified\": False,",
+        "     \"original_plan_unchanged\": True, \"all_epic16_verified\": False, \"model_loaded\": False,",
+        "     \"encoder_accepted\": False, \"science_executed\": False}"
+      ]
+    },
+    {
+      "old_start": 61,
+      "new_start": 60,
+      "old_lines": [
+        ""
+      ],
+      "new_lines": []
+    },
+    {
+      "old_start": 70,
+      "new_start": 68,
+      "old_lines": [
+        "        need(re.fullmatch(r\"e[0-9]{3}_p[0-3]\", spec[\"id\"]) and spec[\"bytes\"] == 2097152, \"FIXED_SUBRANGE\")"
+      ],
+      "new_lines": [
+        "        need(re.fullmatch(r\"e[0-9]{3}_q[0-7]\", spec[\"id\"]) and type(spec[\"bytes\"]) is int and 0 < spec[\"bytes\"] <= 1048576, \"FIXED_SUBRANGE\")"
+      ]
+    },
+    {
+      "old_start": 137,
+      "new_start": 135,
+      "old_lines": [
+        "    row = {\"schema\": \"hepta.fixed-inputs.fragmented-extent.v1\", \"id\": spec[\"id\"], \"canonical_spec\": spec,",
+        "           \"method\": \"disk_assembly_of_four_new_subranges\", \"complete\": False, \"written_bytes\": 0,"
+      ],
+      "new_lines": [
+        "    row = {\"schema\": \"hepta.fixed-inputs.fragmented-extent.v3\", \"id\": spec[\"id\"], \"canonical_spec\": spec,",
+        "           \"method\": \"disk_assembly_of_new_mib_subranges\", \"complete\": False, \"written_bytes\": 0,"
+      ]
+    },
+    {
+      "old_start": 143,
+      "new_start": 141,
+      "old_lines": [
+        "        need(len(rows) == 4 and all(p[\"complete\"] for p in rows), \"SUBRANGES_INCOMPLETE\")"
+      ],
+      "new_lines": [
+        "        need(len(rows) == (spec[\"bytes\"]+1048575)//1048576 and all(p[\"complete\"] for p in rows), \"SUBRANGES_INCOMPLETE\")"
+      ]
+    },
+    {
+      "old_start": 150,
+      "new_start": 148,
+      "old_lines": [
+        "                 and part[\"first\"] == cursor and part[\"last\"]+1 == cursor+2097152, \"ORDERED_COVERAGE\")"
+      ],
+      "new_lines": [
+        "                 and part[\"first\"] == cursor and part[\"last\"]+1 == cursor+part[\"bytes\"]",
+        "                 and 0 < part[\"bytes\"] <= 1048576, \"ORDERED_COVERAGE\")"
+      ]
+    },
+    {
+      "old_start": 152,
+      "new_start": 151,
+      "old_lines": [
+        "            observed = N[\"disk_hash\"](path, 2097152, C)"
+      ],
+      "new_lines": [
+        "            observed = N[\"disk_hash\"](path, part[\"bytes\"], C)"
+      ]
+    },
+    {
+      "old_start": 159,
+      "new_start": 158,
+      "old_lines": [
+        "                while copied < 2097152:"
+      ],
+      "new_lines": [
+        "                while copied < part[\"bytes\"]:"
+      ]
+    },
+    {
+      "old_start": 161,
+      "new_start": 160,
+      "old_lines": [
+        "                    block = os.read(source_fd, min(1048576, 2097152-copied))"
+      ],
+      "new_lines": [
+        "                    block = os.read(source_fd, min(1048576, part[\"bytes\"]-copied))"
+      ]
+    },
+    {
+      "old_start": 182,
+      "new_start": 181,
+      "old_lines": [
+        "        need(cursor == spec[\"last\"]+1 and row[\"written_bytes\"] == spec[\"bytes\"] == 8388608, \"FULL_CANONICAL_EXTENT\")"
+      ],
+      "new_lines": [
+        "        need(cursor == spec[\"last\"]+1 and row[\"written_bytes\"] == spec[\"bytes\"] and 0 < spec[\"bytes\"] <= 8388608, \"FULL_CANONICAL_EXTENT\")"
+      ]
+    },
+    {
+      "old_start": 184,
+      "new_start": 183,
+      "old_lines": [
+        "        need(os.fstat(fd).st_size == 8388608, \"ASSEMBLY_SIZE\")"
+      ],
+      "new_lines": [
+        "        need(os.fstat(fd).st_size == spec[\"bytes\"], \"ASSEMBLY_SIZE\")"
+      ]
+    },
+    {
+      "old_start": 191,
+      "new_start": 190,
+      "old_lines": [
+        "        observed = N[\"disk_hash\"](final, 8388608, C)"
+      ],
+      "new_lines": [
+        "        observed = N[\"disk_hash\"](final, spec[\"bytes\"], C)"
+      ]
+    },
+    {
+      "old_start": 218,
+      "new_start": 217,
+      "old_lines": [
+        "def expected_plan(specs):"
+      ],
+      "new_lines": [
+        "def expected_plan(repair_id, cfg, specs):"
+      ]
+    },
+    {
+      "old_start": 221,
+      "new_start": 220,
+      "old_lines": [
+        "        for i in range(4):",
+        "            first = e[\"first\"]+i*2097152",
+        "            parts.append({\"id\": e[\"id\"]+\"_p\"+str(i), \"parent_extent_id\": e[\"id\"], \"part_index\": i,",
+        "                \"first\": first, \"last\": first+2097151, \"bytes\": 2097152, \"url\": e[\"url\"], \"etag\": e[\"etag\"],"
+      ],
+      "new_lines": [
+        "        need(e[\"collection\"] == \"epic16\" and e[\"method\"] == \"range_get\"",
+        "             and 0 < e[\"bytes\"] <= 8388608 and e[\"last\"]+1-e[\"first\"] == e[\"bytes\"], \"CANONICAL_INPUT\")",
+        "        for i in range((e[\"bytes\"]+1048575)//1048576):",
+        "            first = e[\"first\"]+i*1048576",
+        "            size = min(1048576, e[\"last\"]+1-first)",
+        "            parts.append({\"id\": e[\"id\"]+\"_q\"+str(i), \"parent_extent_id\": e[\"id\"], \"part_index\": i,",
+        "                \"first\": first, \"last\": first+size-1, \"bytes\": size, \"url\": e[\"url\"], \"etag\": e[\"etag\"],"
+      ]
+    },
+    {
+      "old_start": 227,
+      "new_start": 229,
+      "old_lines": [
+        "    return {\"schema\": \"hepta.fixed-inputs.epic15-subrange-plan.v1\", \"canonical_plan_sha256\": PLAN_SHA,",
+        "        \"failed_phase_index\": 15, \"failed_extent_ids\": list(IDS), \"max_subrange_bytes\": 2097152,",
+        "        \"max_concurrent_http_requests\": 2, \"total_get_requests\": 4, \"total_http_body_bytes\": 8388608,",
+        "        \"new_payload_storage_bytes\": 16777216, \"outer_seconds\": 900, \"checkpoint_seconds\": 840,",
+        "        \"memory_bytes\": 1073741824, \"cpu_quota_percent\": 100, \"network_retries\": 0,",
+        "        \"automatic_next_task\": False, \"old_partials_reused\": False, \"parts\": parts}"
+      ],
+      "new_lines": [
+        "    body = sum(e[\"bytes\"] for e in specs)",
+        "    need(len(parts) == cfg[\"requests\"] <= 40 and body == cfg[\"body_bytes\"] <= 41943040, \"EXACT_NEW_WORK\")",
+        "    return {\"schema\": \"hepta.fixed-inputs.mib-recovery-plan.v1\", \"repair_id\": repair_id,",
+        "        \"canonical_plan_sha256\": PLAN_SHA, \"original_phase_index\": cfg[\"phase_index\"],",
+        "        \"canonical_ids\": cfg[\"ids\"], \"max_subrange_bytes\": 1048576, \"max_concurrent_http_requests\": 2,",
+        "        \"total_get_requests\": len(parts), \"total_http_body_bytes\": body, \"new_payload_storage_bytes\": 2*body,",
+        "        \"outer_seconds\": 900, \"checkpoint_seconds\": 840, \"memory_bytes\": 1073741824,",
+        "        \"cpu_quota_percent\": 100, \"network_retries\": 0, \"automatic_next_task\": False,",
+        "        \"old_payload_reused\": False, \"parts\": parts}",
+        "",
+        "def parent_originals(key, status_text, specs, originals, unchanged):",
+        "    rule, root = PARENTS[key], TASK/PARENTS[key][\"root\"]",
+        "    status_raw = status_text.encode()",
+        "    need(C[\"identity\"](status_raw) == rule[\"status\"], \"EXACT_PARENT_H_ORIGINAL\")",
+        "    status = json.loads(status_raw)",
+        "    need(status[\"job_id\"] == rule[\"job_id\"] and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2",
+        "         and status[\"timed_out\"] is False and status[\"cancelled\"] is False",
+        "         and status[\"output_complete\"] is True and status[\"output_durable\"] is True",
+        "         and status[\"terminal_publication_confirmed\"] is True, \"FAILED_PARENT_TERMINAL\")",
+        "    raw, _ = C[\"read_small\"](root/\"receipt.json\", 262144)",
+        "    need(C[\"identity\"](raw) == rule[\"receipt\"], \"FULL_FROZEN_PARENT_RECEIPT\")",
+        "    need(status[\"log_bytes\"][\"stdout\"][\"seen\"] == status[\"log_bytes\"][\"stdout\"][\"stored\"] == len(raw)",
+        "         and status[\"log_bytes\"][\"stderr\"][\"seen\"] == status[\"log_bytes\"][\"stderr\"][\"stored\"] == 0, \"PARENT_LOG_LENGTH\")",
+        "    old = json.loads(raw)",
+        "    legacy = key == \"phase11\"",
+        "    rows_key = \"transfers\" if legacy else \"extents\"",
+        "    unchanged_key = \"source_helper_prefix_receipt_unchanged\" if legacy else \"source_and_original_metadata_unchanged\"",
+        "    written_key = \"written_payload_bytes\" if legacy else \"written_network_payload_bytes\"",
+        "    need(old[\"schema\"] == rule[\"schema\"] and old[\"source\"] == rule[\"source\"]",
+        "         and old[\"complete\"] is False and old[\"exit_code\"] == 2",
+        "         and old[\"producer\"][\"sha256\"] == PRODUCER_SHA and old[\"producer\"][\"git_blob\"] == PRODUCER_GIT",
+        "         and old[\"plan\"][\"sha256\"] == PLAN_SHA and old[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA",
+        "         and old[unchanged_key] is True",
+        "         and [v[\"id\"] for v in old[rows_key] if not v[\"complete\"]] == rule[\"failed_ids\"]",
+        "         and old[written_key] == rule[\"written_body_bytes\"], \"FIXED_PARENT_FAILURE_SET\")",
+        "    if legacy:",
+        "        need([v[\"written_bytes\"] for v in old[\"transfers\"] if not v[\"complete\"]] == rule[\"failed_transfer_bytes\"],",
+        "             \"FIXED_LEGACY_FAILURE_BYTES\")",
+        "    else:",
+        "        need([v[\"id\"] for v in old[\"parts\"] if not v[\"complete\"]] == rule[\"failed_part_ids\"]",
+        "             and [v[\"written_bytes\"] for v in old[\"parts\"] if not v[\"complete\"]] == rule[\"failed_part_bytes\"],",
+        "             \"FIXED_FRAGMENT_FAILURE_SET\")",
+        "    evidence = {v[\"path\"]: v for v in old[\"evidence\"]}",
+        "    need(len(evidence) == len(old[\"evidence\"]), \"UNIQUE_PARENT_METADATA\")",
+        "    originals.extend([(\"parents/\"+key+\"/receipt.original.json\", raw),",
+        "                      (\"parents/\"+key+\"/status.original.json\", status_raw)])",
+        "    unchanged.append((root/\"receipt.json\", raw))",
+        "    def take(name, expected, cap=65536):",
+        "        path = root/name",
+        "        body, _ = C[\"read_small\"](path, cap)",
+        "        identity = C[\"identity\"](body)",
+        "        need(identity == expected and all(identity[k] == evidence[name][k] for k in (\"bytes\", \"sha256\")),",
+        "             \"PARENT_METADATA_IDENTITY\")",
+        "        originals.append((\"parents/\"+key+\"/\"+name, body))",
+        "        unchanged.append((path, body))",
+        "        return body",
+        "    take(\"source.original.py\", rule[\"source\"])",
+        "    records, parts = [], []",
+        "    for spec in specs:",
+        "        row = next(v for v in old[rows_key] if v[\"id\"] == spec[\"id\"])",
+        "        if legacy:",
+        "            need(all(row[k] == v for k, v in spec.items()) and row[\"complete\"] is False",
+        "                 and row[\"retained_path\"] == \"extents/\"+spec[\"id\"]+\".partial\"",
+        "                 and row[\"partial_identity_verified\"] is False, \"FROZEN_LEGACY_FAILED_ROW\")",
+        "            body = take(\"records/\"+spec[\"id\"]+\".json\", row[\"record_original_identity\"], 16384)",
+        "            expected = dict(row)",
+        "            del expected[\"record_original_identity\"]",
+        "            need(json.loads(body) == expected, \"ORIGINAL_LEGACY_ROW\")",
+        "            records.append({\"id\": spec[\"id\"], \"record\": C[\"identity\"](body),",
+        "                \"reported_written_bytes\": row[\"written_bytes\"], \"payload_read_or_reused\": False})",
+        "            continue",
+        "        need(row[\"canonical_spec\"] == spec and row[\"complete\"] is False and row[\"written_bytes\"] == 0",
+        "             and row[\"ordered_parts\"] == [] and \"retained_path\" not in row",
+        "             and row[\"partial_identity_verified\"] is False, \"NO_FAILED_CANONICAL_PAYLOAD\")",
+        "        body = take(\"extent_records/\"+spec[\"id\"]+\".json\", row[\"record_original_identity\"], 16384)",
+        "        expected = dict(row)",
+        "        del expected[\"record_original_identity\"]",
+        "        need(json.loads(body) == expected, \"ORIGINAL_CANONICAL_ROW\")",
+        "        records.append({\"id\": spec[\"id\"], \"record\": C[\"identity\"](body), \"payload_path\": None, \"written_bytes\": 0})",
+        "        rows = [v for v in old[\"parts\"] if v[\"parent_extent_id\"] == spec[\"id\"]]",
+        "        need(len(rows) == (spec[\"bytes\"]+2097151)//2097152, \"ALL_OLD_PARENT_PARTS\")",
+        "        for i, row in enumerate(rows):",
+        "            first = spec[\"first\"]+i*2097152",
+        "            size = min(2097152, spec[\"last\"]+1-first)",
+        "            need(row[\"id\"] == spec[\"id\"]+\"_p\"+str(i) and row[\"part_index\"] == i",
+        "                 and row[\"first\"] == first and row[\"last\"] == first+size-1 and row[\"bytes\"] == size,",
+        "                 \"ORIGINAL_PARENT_RANGE\")",
+        "            body = take(\"part_records/\"+row[\"id\"]+\".json\", row[\"record_original_identity\"], 16384)",
+        "            expected = dict(row)",
+        "            del expected[\"record_original_identity\"]",
+        "            need(json.loads(body) == expected, \"ORIGINAL_PARENT_PART_ROW\")",
+        "            parts.append({\"id\": row[\"id\"], \"record\": C[\"identity\"](body), \"complete\": row[\"complete\"],",
+        "                \"reported_written_bytes\": row[\"written_bytes\"], \"payload_read_or_reused\": False})",
+        "    unknown = None",
+        "    if key in (\"phase11\", \"phase14\"):",
+        "        need(old[\"original_historical_execution_outcome\"] == \"unknown\" and old[\"original_cost\"] is None",
+        "             and old[\"current_process_quiescence_verified\"] is False and old[\"future_original_launch_fenced\"] is True",
+        "             and old[\"original_request_replayed\"] is False, \"OLD_UNKNOWN_HISTORY_PRESERVED\")",
+        "        unknown = {k: old[k] for k in (\"original_job_id\", \"original_request_digest\",",
+        "            \"original_historical_execution_outcome\", \"original_cost\", \"current_process_quiescence_verified\",",
+        "            \"future_original_launch_fenced\", \"original_request_replayed\", \"original_observations\")}",
+        "    if key == \"recovery15\":",
+        "        need(old[\"original_failed_receipt\"] == PARENTS[\"phase15\"][\"receipt\"]",
+        "             and old[\"original_failed_status\"] == PARENTS[\"phase15\"][\"status\"]",
+        "             and old[\"original_failed_job_id\"] == PARENTS[\"phase15\"][\"job_id\"]",
+        "             and old[\"original_complete_subrange_payloads_read\"] is False",
+        "             and old[\"original_complete_subrange_payloads_reused\"] is False, \"TWO_DISTINCT_FAILED_PARENTS\")",
+        "    return {\"key\": key, \"path\": str(root), \"job_id\": rule[\"job_id\"], \"status\": rule[\"status\"],",
+        "        \"receipt\": rule[\"receipt\"], \"source\": rule[\"source\"], \"state\": \"failed\", \"exit_code\": 2,",
+        "        \"canonical_records\": records, \"parent_part_records\": parts, \"legacy_unknown\": unknown,",
+        "        \"reported_written_network_bytes\": old[written_key],",
+        "        \"reported_elapsed_seconds\": old[\"elapsed_seconds\"], \"reported_cpu_seconds\": old[\"cpu_seconds\"],",
+        "        \"old_payload_read_or_reused\": False, \"old_failed_receipt_rewritten\": False}",
+        "",
+        "def verify_unknown_recovery(b):",
+        "    need(set(b[\"observations\"]) == set(HISTORY_PINS), \"EXACT_UNKNOWN_RECOVERY_OBSERVATIONS\")",
+        "    bodies = {}",
+        "    for name, pin in HISTORY_PINS.items():",
+        "        body = b[\"observations\"][name]",
+        "        need(type(body) is str and C[\"identity\"](body.encode()) == pin, \"UNKNOWN_RECOVERY_ORIGINAL_IDENTITY\")",
+        "        suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"",
+        "        bodies[name+suffix] = body.encode()",
+        "    original = json.loads(b[\"observations\"][\"original_process\"])",
+        "    original_binding = json.loads(b[\"observations\"][\"original_binding\"])",
+        "    old = json.loads(b[\"observations\"][\"original_start\"])[\"job\"]",
+        "    again = json.loads(b[\"observations\"][\"original_reconciliation\"])",
+        "    fence = json.loads(b[\"observations\"][\"retirement\"])",
+        "    service = json.loads(b[\"observations\"][\"service_status\"])[\"services\"]",
+        "    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"",
+        "         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]",
+        "         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]",
+        "         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152",
+        "         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20",
+        "         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040",
+        "         and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]",
+        "         and original[\"host\"] == \"desktop\" and original[\"executable\"] == sys.executable",
+        "         and original[\"cwd\"] == str(TASK.parent) and original[\"timeout_seconds\"] == 900",
+        "         and original[\"memory_max_bytes\"] == 1073741824 and original[\"cpu_quota_percent\"] == 100",
+        "         and original[\"nice\"] == 5",
+        "         and original[\"env\"] == {\"PYTHONUNBUFFERED\": \"1\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}",
+        "         and original[\"args\"] == [\"-I\", \"-S\", \"-B\", \"-u\",",
+        "             str(TASK.parent/\"ndu-fixed-input-epic11-subranges-20261218-v1.py\"),",
+        "             \"640948d8c36217df9c15c4b08d654490b4037374f8c1320aeaae77b6384e479c\",",
+        "             HISTORY_PINS[\"original_binding\"][\"sha256\"]], \"EXACT_UNKNOWN_RECOVERY_PROCESS\")",
+        "    need(old[\"id\"] == OLD_JOB and old[\"request_digest\"] == OLD_DIGEST and old[\"launch_state\"] == \"launch_unknown\"",
+        "         and old[\"args\"] == original[\"args\"] and old[\"executable\"] == original[\"executable\"]",
+        "         and old[\"idempotency_key\"] == original[\"idempotency_key\"], \"EXACT_UNKNOWN_RECOVERY_LAUNCH\")",
+        "    need(again[\"job\"] == old and again[\"reused\"] is True and again[\"retried_launch\"] is False",
+        "         and again[\"status\"][\"job_id\"] == OLD_JOB and again[\"status\"][\"state\"] == \"status_unavailable\"",
+        "         and again[\"status\"][\"outcome\"] == \"unknown\" and again[\"status\"][\"status_authoritative\"] is False",
+        "         and again[\"status\"][\"automatic_retry\"] is False, \"ORIGINAL_RECONCILIATION_NOT_RELAUNCH\")",
+        "    need(fence[\"job_id\"] == OLD_JOB and fence[\"request_digest\"] == OLD_DIGEST",
+        "         and fence[\"state\"] == \"retired_unobserved\" and fence[\"future_original_launch_fenced\"] is True",
+        "         and fence[\"original_request_must_not_be_replayed\"] is True and fence[\"retirement_publication_confirmed\"] is True",
+        "         and fence[\"historical_execution_outcome\"] == \"unknown\"",
+        "         and fence[\"current_process_quiescence_verified\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")",
+        "    need(len(service) == 1 and service[0][\"name\"] == \"hepta-runtime-job-\"+OLD_JOB+\".service\"",
+        "         and service[0][\"resolution\"] == \"not_found\" and service[0][\"resolution_complete\"] is True",
+        "         and len(service[0][\"observations\"]) == 2",
+        "         and {v[\"scope\"] for v in service[0][\"observations\"]} == {\"system\", \"user\"}",
+        "         and all(v[\"observation_complete\"] is True and v[\"properties\"][\"LoadState\"] == \"not-found\"",
+        "                 and v[\"properties\"][\"ActiveState\"] == \"inactive\" and v[\"properties\"][\"MainPID\"] == \"0\"",
+        "                 for v in service[0][\"observations\"]), \"LIMITED_RECOVERY_UNIT_OBSERVATION\")",
+        "    need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_PRESENT\")",
+        "    R[\"recovery_attempt_supersession\"].update(history_verified=True, future_original_launch_fenced=True,",
+        "        original_output_absent_before_network=True, original_observations=HISTORY_PINS,",
+        "        observations_are_bounded_not_global_quiescence=True)",
+        "    return bodies"
+      ]
+    },
+    {
+      "old_start": 235,
+      "new_start": 399,
+      "old_lines": [
+        "    global N, C, CREATED"
+      ],
+      "new_lines": [
+        "    global N, C, CREATED, OUT"
+      ]
+    },
+    {
+      "old_start": 250,
+      "new_start": 414,
+      "old_lines": [
+        "        need(set(b) == {\"schema\", \"failed_status_original\", \"failed_receipt\", \"subrange_plan\"}",
+        "             and b[\"schema\"] == \"hepta.fixed-inputs.epic15-subrange-binding.v1\", \"BINDING_SCHEMA\")",
+        "        status_raw = b[\"failed_status_original\"].encode()",
+        "        need(C[\"identity\"](status_raw)[\"git_blob\"] == \"6d047a396a0e5917904fbfd1cb50dd877bcf5d25\", \"FAILED_H_ORIGINAL\")",
+        "        status = json.loads(status_raw)",
+        "        need(status[\"job_id\"] == \"1a28b2b59b1-774e-6687\" and status[\"state\"] == \"failed\"",
+        "             and status[\"exit_code\"] == 2 and status[\"timed_out\"] is False and status[\"cancelled\"] is False",
+        "             and status[\"output_complete\"] is True and status[\"output_durable\"] is True",
+        "             and status[\"terminal_publication_confirmed\"] is True, \"NORMAL_FAILED_TERMINAL\")",
+        "        plan_path, prefix_path, failed_path = (TASK/\"verify_01/plan.original.json\",",
+        "            TASK/\"verify_01/receipt.json\", TASK/\"fragmented_phase_15_v1/receipt.json\")"
+      ],
+      "new_lines": [
+        "        need(set(b) == {\"schema\", \"repair_id\", \"parent_status_originals\", \"subrange_plan\", \"observations\"}",
+        "             and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"",
+        "             and type(b[\"repair_id\"]) is str and b[\"repair_id\"] in REPAIRS, \"BINDING_SCHEMA\")",
+        "        cfg = REPAIRS[b[\"repair_id\"]]",
+        "        need(type(b[\"observations\"]) is dict and",
+        "             set(b[\"observations\"]) == (set(HISTORY_PINS) if b[\"repair_id\"] == \"epic11_03\" else set()),",
+        "             \"EXACT_HISTORY_CASE\")",
+        "        need(type(b[\"parent_status_originals\"]) is dict and set(b[\"parent_status_originals\"]) == set(cfg[\"parents\"]),",
+        "             \"EXACT_PARENT_SET\")",
+        "        OUT = TASK/cfg[\"output\"]",
+        "        N[\"OUT\"] = OUT",
+        "        plan_path, prefix_path = TASK/\"verify_01/plan.original.json\", TASK/\"verify_01/receipt.json\""
+      ]
+    },
+    {
+      "old_start": 263,
+      "new_start": 428,
+      "old_lines": [
+        "        failed_raw, _ = C[\"read_small\"](failed_path, 262144)"
+      ],
+      "new_lines": []
+    },
+    {
+      "old_start": 266,
+      "new_start": 430,
+      "old_lines": [
+        "        plan, old = json.loads(plan_raw), json.loads(failed_raw)"
+      ],
+      "new_lines": [
+        "        plan = json.loads(plan_raw)"
+      ]
+    },
+    {
+      "old_start": 268,
+      "new_start": 432,
+      "old_lines": [
+        "        pin = b[\"failed_receipt\"]",
+        "        need(type(pin) is dict and set(pin) == {\"bytes\", \"sha256\", \"git_blob\"} and type(pin[\"bytes\"]) is int",
+        "             and pin[\"bytes\"] == 204693 and type(pin[\"sha256\"]) is str and re.fullmatch(\"[0-9a-f]{64}\", pin[\"sha256\"])",
+        "             and type(pin[\"git_blob\"]) is str and re.fullmatch(\"[0-9a-f]{40}\", pin[\"git_blob\"])",
+        "             and C[\"identity\"](failed_raw) == pin, \"EXTERNALLY_FROZEN_FULL_FAILED_RECEIPT\")",
+        "        need(status[\"log_bytes\"][\"stdout\"][\"seen\"] == status[\"log_bytes\"][\"stdout\"][\"stored\"] == len(failed_raw)",
+        "             and status[\"log_bytes\"][\"stderr\"][\"seen\"] == status[\"log_bytes\"][\"stderr\"][\"stored\"] == 0,",
+        "             \"COMPLETE_FAILED_LOG_LENGTH\")",
+        "        phase = plan[\"phases\"][14]",
+        "        old_ids = phase[\"extent_ids\"]",
+        "        old_part_ids = [key+\"_p\"+str(i) for key in old_ids for i in range(",
+        "            (next(x for x in plan[\"extents\"] if x[\"id\"] == key)[\"bytes\"]+2097151)//2097152)]",
+        "        need(old[\"schema\"] == \"hepta.fixed-inputs.fragmented-phase.v1\" and old[\"phase_index\"] == 15",
+        "             and old[\"complete\"] is False and old[\"exit_code\"] == 2 and old[\"collection\"] == \"epic16\"",
+        "             and old[\"source\"] == {\"bytes\": 21004, \"sha256\": \"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\",",
+        "                 \"git_blob\": \"630996a99244305fe210ffe8b5208ba0437436b9\"}",
+        "             and old[\"producer\"][\"sha256\"] == PRODUCER_SHA and old[\"producer\"][\"git_blob\"] == PRODUCER_GIT",
+        "             and old[\"plan\"][\"sha256\"] == PLAN_SHA and old[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA",
+        "             and old[\"requested_extent_ids\"] == old_ids and [x[\"id\"] for x in old[\"extents\"]] == old_ids",
+        "             and [x[\"id\"] for x in old[\"extents\"] if not x[\"complete\"]] == list(IDS)",
+        "             and old[\"successful_extent_ids\"] == [x for x in old_ids if x not in IDS]",
+        "             and [x[\"id\"] for x in old[\"parts\"]] == old_part_ids",
+        "             and [x[\"id\"] for x in old[\"parts\"] if not x[\"complete\"]] == [\"e224_p1\"]",
+        "             and old[\"successful_subrange_ids\"] == [x for x in old_part_ids if x != \"e224_p1\"]",
+        "             and old[\"total_planned_get_requests\"] == len(old_part_ids) == 62",
+        "             and old[\"requested_body_bytes\"] == phase[\"body_bytes\"]",
+        "             and old[\"written_network_payload_bytes\"] == phase[\"body_bytes\"]-2097152,",
+        "             \"ONLY_ONE_CANONICAL_AND_ONE_SUBRANGE_FAILURE_BEFORE_ANY_GET\")",
+        "        specs = [next(x for x in plan[\"extents\"] if x[\"id\"] == key) for key in IDS]",
+        "        expected = expected_plan(specs)",
+        "        need(encode(b[\"subrange_plan\"]) == encode(expected), \"EXACT_FOUR_SUBRANGES\")"
+      ],
+      "new_lines": [
+        "        specs = [next(e for e in plan[\"extents\"] if e[\"id\"] == key) for key in cfg[\"ids\"]]",
+        "        expected = expected_plan(b[\"repair_id\"], cfg, specs)",
+        "        need(encode(b[\"subrange_plan\"]) == encode(expected), \"EXACT_ONE_MIB_PLAN\")"
+      ]
+    },
+    {
+      "old_start": 302,
+      "new_start": 438,
+      "old_lines": [
+        "            (\"original_failed_receipt.json\", failed_raw), (\"original_failed_status.json\", status_raw),"
+      ],
+      "new_lines": []
+    },
+    {
+      "old_start": 305,
+      "new_start": 440,
+      "old_lines": [
+        "                     (plan_path, plan_raw), (prefix_path, prefix_raw), (failed_path, failed_raw)]",
+        "        old_records, original_parts = [], []",
+        "        for spec, count in zip(specs, OLD_BYTES):",
+        "            row = next(x for x in old[\"extents\"] if x[\"id\"] == spec[\"id\"])",
+        "            need(spec[\"collection\"] == \"epic16\" and spec[\"method\"] == \"range_get\" and spec[\"bytes\"] == 8388608",
+        "                 and spec[\"last\"]+1-spec[\"first\"] == 8388608 and row[\"canonical_spec\"] == spec",
+        "                 and row[\"complete\"] is False and row[\"written_bytes\"] == count == 0",
+        "                 and row[\"error\"] == {\"code\": \"SUBRANGES_INCOMPLETE\", \"errno\": None, \"type\": \"RuntimeError\"}",
+        "                 and row[\"ordered_parts\"] == [] and \"retained_path\" not in row, \"FAILED_FRAGMENTED_CANONICAL\")",
+        "            path = TASK/\"fragmented_phase_15_v1/extent_records\"/(spec[\"id\"]+\".json\")",
+        "            record_raw, _ = C[\"read_small\"](path, 16384)",
+        "            without_identity = dict(row)",
+        "            del without_identity[\"record_original_identity\"]",
+        "            need(C[\"identity\"](record_raw) == row[\"record_original_identity\"] == ORIGINAL_RECORD_PINS[spec[\"id\"]]",
+        "                 and json.loads(record_raw) == without_identity, \"ACTUAL_FAILED_CANONICAL_RECORD\")",
+        "            originals.append((\"original_failed_records/\"+spec[\"id\"]+\".json\", record_raw))",
+        "            unchanged.append((path, record_raw))",
+        "            old_records.append({\"id\": spec[\"id\"], \"record\": C[\"identity\"](record_raw),",
+        "                \"unread_partial_path\": None, \"partial_bytes_not_reused\": 0})",
+        "        for i in range(4):",
+        "            key = \"e224_p\"+str(i)",
+        "            row = next(x for x in old[\"parts\"] if x[\"id\"] == key)",
+        "            path = TASK/\"fragmented_phase_15_v1/part_records\"/(key+\".json\")",
+        "            body, _ = C[\"read_small\"](path, 16384)",
+        "            without_identity = dict(row)",
+        "            del without_identity[\"record_original_identity\"]",
+        "            need(C[\"identity\"](body) == row[\"record_original_identity\"] == ORIGINAL_RECORD_PINS[key]",
+        "                 and json.loads(body) == without_identity and row[\"bytes\"] == 2097152",
+        "                 and row[\"parent_extent_id\"] == \"e224\" and row[\"part_index\"] == i, \"ACTUAL_PARENT_PART_METADATA\")",
+        "            if i == 1:",
+        "                need(row[\"complete\"] is False and row[\"written_bytes\"] == row[\"response_read_bytes\"] == 0",
+        "                     and row[\"responses\"] == [] and row[\"request_attempts\"] == 1",
+        "                     and row[\"error\"][\"type\"] == \"RemoteDisconnected\", \"EXACT_ZERO_BYTE_DISCONNECT\")",
+        "            else:",
+        "                need(row[\"complete\"] is True and row[\"partial_identity_verified\"] is True",
+        "                     and row[\"written_bytes\"] == row[\"response_read_bytes\"] == 2097152, \"COMPLETE_OLD_PART_NOT_REUSED\")",
+        "            originals.append((\"original_parent_part_records/\"+key+\".json\", body))",
+        "            unchanged.append((path, body))",
+        "            original_parts.append({\"part_id\": key, \"record\": C[\"identity\"](body),",
+        "                \"payload_read_or_reused\": False, \"old_written_bytes\": row[\"written_bytes\"]})"
+      ],
+      "new_lines": [
+        "                     (plan_path, plan_raw), (prefix_path, prefix_raw)]",
+        "        parents = [parent_originals(key, b[\"parent_status_originals\"][key], specs, originals, unchanged)",
+        "                   for key in cfg[\"parents\"]]",
+        "        if b[\"repair_id\"] == \"epic11_03\":",
+        "            R[\"recovery_attempt_supersession\"] = {\"attempt_id\": cfg[\"output\"], \"original_job_id\": OLD_JOB,",
+        "                \"original_request_digest\": OLD_DIGEST, \"historical_execution_outcome\": \"unknown\", \"original_cost\": None,",
+        "                \"current_process_quiescence_verified\": False, \"original_request_replayed\": False,",
+        "                \"future_original_launch_fenced\": False, \"history_verified\": False,",
+        "                \"original_output_absent_before_network\": None, \"original_output_absent_after_network\": None}",
+        "            history = verify_unknown_recovery(b)",
+        "            originals.extend((\"recovery_attempt_history/\"+k, v) for k, v in history.items())"
+      ]
+    },
+    {
+      "old_start": 346,
+      "new_start": 452,
+      "old_lines": [
+        "        need(resources[\"free_disk_bytes\"] >= plan[\"new_resources\"][\"new_payload_storage_bytes\"]+1073741824+16777216,"
+      ],
+      "new_lines": [
+        "        need(resources[\"free_disk_bytes\"] >= plan[\"new_resources\"][\"new_payload_storage_bytes\"]+1073741824+2*cfg[\"body_bytes\"],"
+      ]
+    },
+    {
+      "old_start": 348,
+      "new_start": 454,
+      "old_lines": [
+        "        R.update(source=C[\"identity\"](source_raw), producer=C[\"identity\"](producer_raw), helper=C[\"identity\"](helper_raw),"
+      ],
+      "new_lines": [
+        "        R.update(repair_id=b[\"repair_id\"], original_phase_index=cfg[\"phase_index\"], recovery_extent_ids=cfg[\"ids\"],",
+        "            source=C[\"identity\"](source_raw), producer=C[\"identity\"](producer_raw), helper=C[\"identity\"](helper_raw),"
+      ]
+    },
+    {
+      "old_start": 350,
+      "new_start": 457,
+      "old_lines": [
+        "            subrange_plan=C[\"identity\"](encode(expected)), original_failed_receipt=C[\"identity\"](failed_raw),",
+        "            original_failed_status=C[\"identity\"](status_raw), original_failed_job_id=status[\"job_id\"],",
+        "            original_failed_records=old_records, original_failed_partial_bytes_not_reused=sum(OLD_BYTES),",
+        "            original_parent_part_records=original_parts, old_failed_canonical_payload_path=None,",
+        "            resources=resources, max_network_threads=2, total_planned_get_requests=4,",
+        "            per_socket_timeout_max_seconds=20, normal_H_authentication=\"ROOT authenticated the fixed original failed status\")"
+      ],
+      "new_lines": [
+        "            subrange_plan=C[\"identity\"](encode(expected)), parents=parents, resources=resources,",
+        "            max_subrange_bytes=1048576, max_network_threads=2, total_planned_get_requests=cfg[\"requests\"],",
+        "            additional_planned_body_bytes=cfg[\"body_bytes\"], new_payload_storage_bytes=2*cfg[\"body_bytes\"],",
+        "            per_socket_timeout_max_seconds=20, normal_H_authentication=\"ROOT authenticated each fixed original failed status\")"
+      ]
+    },
+    {
+      "old_start": 359,
+      "new_start": 464,
+      "old_lines": [
+        "        for name in (\"parts\", \"part_records\", \"extents\", \"extent_records\", \"original_failed_records\", \"original_parent_part_records\"):"
+      ],
+      "new_lines": [
+        "        for name in (\"parts\", \"part_records\", \"extents\", \"extent_records\", \"parents\"):"
+      ]
+    },
+    {
+      "old_start": 362,
+      "new_start": 467,
+      "old_lines": [],
+      "new_lines": [
+        "            (OUT/name).parent.mkdir(mode=0o700, parents=True, exist_ok=True)"
+      ]
+    },
+    {
+      "old_start": 381,
+      "new_start": 487,
+      "old_lines": [],
+      "new_lines": [
+        "        if b[\"repair_id\"] == \"epic11_03\":",
+        "            need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_APPEARED\")",
+        "            R[\"recovery_attempt_supersession\"][\"original_output_absent_after_network\"] = True"
+      ]
+    },
+    {
+      "old_start": 384,
+      "new_start": 493,
+      "old_lines": [
+        "        R[\"complete\"] = len(R[\"extents\"]) == 1 and all(x[\"complete\"] for x in R[\"extents\"])"
+      ],
+      "new_lines": [
+        "        R[\"complete\"] = len(R[\"extents\"]) == len(cfg[\"ids\"]) and all(x[\"complete\"] for x in R[\"extents\"])"
+      ]
+    }
+  ],
+  "forward_text_exact": true,
+  "reverse_text_exact": true,
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "old_equals_final": true,
+      "sha256": "dbe1b403041199b9d65699794e7f974e591871524fb4693a0c3098791cfabf0e"
+    },
+    {
+      "name": "failure",
+      "old_equals_final": true,
+      "sha256": "c18e8dc57cd59a7fa8e813174ae3b7f7d20e8b62df7bb1c43a7b0d50e147c3d4"
+    },
+    {
+      "name": "encode",
+      "old_equals_final": true,
+      "sha256": "7cf5e4f364e338e495709e3ea4fab76ec3732e81b79bfdd609cbc5b60a70bb86"
+    },
+    {
+      "name": "frozen_producer",
+      "old_equals_final": true,
+      "sha256": "92991fda243f5efd8139e1400850e0c9efac134b523c71ff90c2aed5294ceb45"
+    }
+  ],
+  "transfer_original_to_mib_only_condition": true,
+  "assembly_mib_text_unchanged": true,
+  "history_base": "ad8de639198f21615c5a467dee268eb759cfda56",
+  "history_exact_changes": [
+    [
+      "    expected = {k: b[k] for k in (\"failed_status_original\", \"failed_receipt\", \"subrange_plan\")}\n    expected[\"schema\"] = \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n    need(original_binding == expected and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]",
+      "    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]\n         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040\n         and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]"
+    ]
+  ],
+  "candidate_executed": false,
+  "AST_or_import_run": false
+}
