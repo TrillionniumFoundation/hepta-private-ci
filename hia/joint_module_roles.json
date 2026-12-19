@@ -1889,6 +1889,38 @@
       "source_revision": "39187b1710e5ebfac638e8c0f0a15f62e3b6f367",
       "source_git_blob": "ef426c41afdd322b580f28515c31499421ae3b78",
       "source_sha256": "c21eeef5ee49befc21188b9753a5efccc20b818d74ea9c53e36910a0acbabfa0"
+    },
+    {
+      "module": "tabular_grid_lookup",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_grid_lookup.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original loaded rectangular table under hia-native delegates complete sensor/action binary search and row-major cell-index selection to HIA. CURRENT-fenced Agentd ranking uses ordered windows of at most 512 within its original 1024-candidate limit. The existing owners retain full admission, authoritative Q32 values/evidence, original UnsupportedCell abstention and CURRENT recovery, metrics, final stable ordering and all writers. Native failures propagate without a Rust search fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_grid_lookup_abi.py",
+      "source_revision": "1b6264858b0ac397041f5858154949892d670439",
+      "source_git_blob": "28c2779b767c555d34a27d7de5451eff3ae7e41c",
+      "source_sha256": "759985d4848a71cb45c75065406cedef71103444b0580a9c496034e7be45cf84"
     }
   ],
   "platform_components": [
