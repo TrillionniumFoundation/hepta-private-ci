@@ -16,13 +16,14 @@
 | 跨层边界BP | [离线两层](coupled_boundary_bp/RESULTS_ZH.md)：96分量通过；[因果网络](../hcsn_continuation_20261218/causal_network/RESULTS_ZH.md)：192分量最大差4.412e-10 |
 | 完整流式状态 | [78项资格](../hcsn_continuation_20261218/streaming_renewal/RESULTS_ZH.md)：保存密度、延迟队列、计数、边界及完整反向链 |
 | 当前控制器直接辨识 | [一次冻结实验](../hcsn_continuation_20261218/controller_learning/RESULTS_ZH.md)：14参数无噪声误差7.736e-14，全部有噪声与9组Adam保留 |
+| 原始四通道直接校准 | [有限窗口逆解](../hcsn_continuation_20261218/affine_identification/RESULTS_ZH.md)：两事件子域恢复x/sigma/r/kappa，80点最大误差2.754e-14；逆导数、噪声与浮点失效域均保留 |
 | 仿射再生解析算子 | [33记录](../hcsn_continuation_20261218/affine_renewal/RESULTS_ZH.md)：完整计数/密度有限和，连续不应期导数，270偏导最大差2.842e-14 |
 | 当前Colab T4 | [实际运行及收集](../hcsn_continuation_20261218/native/README.md)：44数值/梯度对照与6计时记录完成，资源已释放 |
 | 可微共享空间核 | [第二次T4及独立原始复核](../hcsn_continuation_20261218/causal_network/FACTORIZED_RAW_REVIEW_ZH.md)：133/133记录通过，最大梯度差1.088e-14；16步batch32新增分配峰值683.13→19.20 MB，绝对峰值750.25→86.32 MB；时间比接近1 |
 | 当前HIA原生执行 | 同上：实际质量传输Q31 MAC与影子状态VJP，330/330案例符合预期；批量整层尚未实现 |
 
 只有内部边界监督时，直接控制器解才具有本轮验证的线性结构。普通标签下的
-UCI HAR原始信号比较正在准备，尚未产生本轮任务训练结果。当前剩余问题、
+UCI HAR原始信号比较已冻结源/协议，独立资格先于任务训练，尚未产生本轮标签任务结果。当前剩余问题、
 条件和验收见[更新清单](../hcsn_continuation_20261218/BLOCKERS_ZH.md)。
 
 ## 1. 结论与交付
@@ -644,6 +645,7 @@ sigma。[再生率/变异性推导](RENEWAL_RATE_VARIABILITY_INVERSE_ZH.md) 已�
 | [WeightCode v2](https://arxiv.org/abs/2611.25476v2)，2026-11-26，预印本 | 冻结 LLM 编写可执行权重程序，为已有训练模型安装新计算，检验保留能力 | 可考虑可复用校准/门控程序；已有权重、任务知识、样例和验证成本仍是输入 |
 | [ALTER](https://arxiv.org/abs/2612.16706)，2026-12-10，预印本 | VLA 先用有梯度 LoRA 学新任务，再让 agent 写无梯度程序减轻旧任务遗忘 | 支持“学习后编辑”的混合路线；新任务学习本身仍使用梯度 |
 | [AlphaEdit，ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html) | 将知识编辑扰动投影到被保护键的零空间 | 为保护子空间设计提供依据；冻结键值层面的约束不等于从零学习全部表示 |
+| [开放权重WSP比较](https://arxiv.org/abs/2612.27474)，2026-12-16，预印本 | 14个模型的权重阅读、修复、编写与工具/推理预算比较 | 新证据及本轮直接求解成本接口见[后续更新](../hcsn_continuation_20261218/WEIGHT_EDITING_UPDATE_ZH.md) |
 
 12月17日的 HAR 预印本用三种 Claude 为零初始化固定 1D-CNN 写权重：三个任务达
 79–81%，四任务仍均落后仅用10%数据的 GD；各模型平均39–62分钟，GD约100秒。
