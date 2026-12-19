@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.independent-mask-tree.static-checks.v2",
+  "mode": "pure text only, no AST/import/Torch/test execution",
+  "exact_replay": [
+    {
+      "index": 0,
+      "forward_occurrences": 1,
+      "reverse_occurrences": 1
+    },
+    {
+      "index": 1,
+      "forward_occurrences": 1,
+      "reverse_occurrences": 1
+    },
+    {
+      "index": 2,
+      "forward_occurrences": 1,
+      "reverse_occurrences": 1
+    },
+    {
+      "index": 3,
+      "forward_occurrences": 1,
+      "reverse_occurrences": 1
+    },
+    {
+      "index": 4,
+      "forward_occurrences": 1,
+      "reverse_occurrences": 1
+    }
+  ],
+  "unchanged_top_level_functions": [
+    {
+      "name": "pair",
+      "unchanged": true
+    },
+    {
+      "name": "rational",
+      "unchanged": true
+    },
+    {
+      "name": "public_digest",
+      "unchanged": true
+    },
+    {
+      "name": "legal_actions",
+      "unchanged": true
+    },
+    {
+      "name": "integer_policy",
+      "unchanged": true
+    },
+    {
+      "name": "evaluate_tree",
+      "unchanged": true
+    },
+    {
+      "name": "strict_batch",
+      "unchanged": true
+    },
+    {
+      "name": "improvement",
+      "unchanged": true
+    },
+    {
+      "name": "oracle",
+      "unchanged": true
+    },
+    {
+      "name": "content_summary",
+      "unchanged": true
+    },
+    {
+      "name": "content_improvement",
+      "unchanged": true
+    }
+  ],
+  "source_lines": 388,
+  "test_lines": 125,
+  "new_non_test_file_under_500": true,
+  "legacy_old_science_blob": {
+    "bytes": 18204,
+    "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+    "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+  },
+  "new_source": {
+    "bytes": 19951,
+    "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+    "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+  },
+  "legacy_behavior_scope": "Static dataflow and exact unchanged-body evidence; runtime equivalence is a proposed regression, not observed.",
+  "regression_correction": {
+    "old_draft": "1ca503209bfabd0db9520639a474a654cf482815",
+    "new_tests": {
+      "bytes": 6702,
+      "sha256": "571269603e916433b8bc803dc71bc70109948792cff7c380d0bcb605e8b26bf6",
+      "git_blob": "be27b009e295701a2de08c59b3c66a54096434a8"
+    },
+    "reason": "Position-zero EOS is excluded by actual codec; explicit x/y rivals replace incorrect blank-output expectation."
+  },
+  "actual_execution": null
+}

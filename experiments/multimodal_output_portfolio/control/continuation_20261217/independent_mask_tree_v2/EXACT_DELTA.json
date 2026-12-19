@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.independent-mask-tree.exact-text-delta.v2",
+  "preimage": {
+    "name": "neural_media_tree.py",
+    "bytes": 18204,
+    "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+    "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+  },
+  "postimage": {
+    "name": "independent_mask_tree.py",
+    "bytes": 19951,
+    "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+    "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+  },
+  "replacements": [
+    {
+      "before": "def build_tree(model, embedding, mask, shared_public):\n",
+      "after": "def build_tree(model, embedding, mask, shared_public, *, input_available=None):\n"
+    },
+    {
+      "before": "    h0 = model.initial(embedding, mask)\n    requested = tuple(bool(v) for v in mask.tolist())\n    root_key = (tensor_words(h0), tensor_words(mask))\n",
+      "after": "    separate = input_available is not None\n    available = input_available if separate else mask\n    if separate:\n        for value in (available, mask):\n            codec.need(isinstance(value, torch.Tensor) and tuple(value.shape) == (4,)\n                       and value.dtype == torch.float32 and value.device.type == \"cpu\"\n                       and bool(torch.all((value == 0) | (value == 1)))\n                       and bool(value.any()), \"independent nonempty F32 masks\")\n    h0 = model.initial(embedding, available)\n    requested = tuple(bool(v) for v in mask.tolist())\n    root_key = ((tensor_words(h0), tensor_words(available), tensor_words(mask))\n                if separate else (tensor_words(h0), tensor_words(mask)))\n"
+    },
+    {
+      "before": "    return {\"root_key\": root_key, \"root_legal_actions\": root_legal,\n            \"requested_modalities\": requested, \"payloads\": payloads, \"nodes\": nodes,\n            \"leaves\": leaves, \"branches\": branches}\n\n\ndef evaluate_tree(tree, targets):",
+      "after": "    result = {\"root_key\": root_key, \"root_legal_actions\": root_legal,\n              \"requested_modalities\": requested, \"payloads\": payloads, \"nodes\": nodes,\n              \"leaves\": leaves, \"branches\": branches}\n    if separate:\n        result.update(input_available_modalities=tuple(bool(v) for v in available.tolist()),\n                      public_root_layout=\"h0-input-available-requested-v2\")\n    return result\n\n\ndef build_tree_with_masks(model, embedding, input_available, requested_output, shared_public):\n    \"\"\"Input availability gates fusion; output request gates policy and completion.\n    Masks are caller-supplied facts, without new provenance or deployment authority.\n    \"\"\"\n    codec.need(input_available is not None and requested_output is not None,\n               \"both independent masks are required\")\n    return build_tree(model, embedding, requested_output, shared_public,\n                      input_available=input_available)\n\n\ndef evaluate_tree(tree, targets):"
+    },
+    {
+      "before": "    return {\"schema\": \"neural-media-actual-tree-completion-v1\",\n",
+      "after": "    record = {\"schema\": \"neural-media-actual-tree-completion-v1\",\n"
+    },
+    {
+      "before": "            \"policy_calls\": 9, \"leaf_scores\": 73, \"rng_calls\": 0}\n\n\ndef strict_batch(core, trees):",
+      "after": "            \"policy_calls\": 9, \"leaf_scores\": 73, \"rng_calls\": 0}\n    if \"input_available_modalities\" in tree:\n        record.update(schema=\"neural-media-actual-tree-independent-masks-v2\",\n                      input_available_modalities=list(tree[\"input_available_modalities\"]),\n                      public_root_layout=tree[\"public_root_layout\"],\n                      initial_public_components_hex=[raw.hex() for raw in tree[\"root_key\"]])\n    return record\n\n\ndef strict_batch(core, trees):"
+    }
+  ],
+  "new_files": [
+    {
+      "name": "independent_mask_tree_tests.py",
+      "bytes": 6702,
+      "sha256": "571269603e916433b8bc803dc71bc70109948792cff7c380d0bcb605e8b26bf6",
+      "git_blob": "be27b009e295701a2de08c59b3c66a54096434a8"
+    }
+  ],
+  "legacy_science_files_mutated": false,
+  "candidate_executed": false
+}
