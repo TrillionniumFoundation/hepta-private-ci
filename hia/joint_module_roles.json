@@ -1675,6 +1675,48 @@
       "source_revision": "c2de36a0ab2b2a8dee9e5c3ec30654cf59a8f60c",
       "source_git_blob": "5bb74236cce8f9cfc306cacbad0042aad5fdd200",
       "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b"
+    },
+    {
+      "module": "ledger_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ledger_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure outcome-state, retrieval-assignment and exact credit-conservation predicates; the existing Ledger remains the sole authoritative writer and durable recovery owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ledger_validation_abi.py",
+      "source_revision": "91bd22c250ff257b72eb1dbd87ccac79a9233d1d",
+      "source_git_blob": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350",
+      "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b"
     }
   ],
   "platform_components": [
