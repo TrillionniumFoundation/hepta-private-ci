@@ -46,6 +46,8 @@ jobs:
             echo "TMPDIR=$task_tmp"
             echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE/l1-source"
           } >> "$GITHUB_ENV"
+          # Fallback-installed just uses the task Cargo home even when rustup already exists.
+          echo "$task_cargo/bin" >> "$GITHUB_PATH"
           python3 - "$task_output" <<'PY'
           import json, os, sys
           from pathlib import Path
