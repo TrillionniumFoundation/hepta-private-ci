@@ -104,7 +104,7 @@ def video_pixels(path, row, av, np, check):
                     "rgb_conversion": "PyAV rgb24/threads=1; colorspace=None/frame, color-range=None/UNSPECIFIED",
                     "x_source_indices": xs, "y_source_indices": ys,
                     "resize": "floor((2*j+1)*source_size/64), clamp at last pixel",
-                    "side_data_types": [str(s.type) for s in chosen.side_data],
+                    "side_data_types": [str(s.type) for s in chosen.side_data[:]],
                     "display_matrix_auto_applied": False,
                     "rgb32_sha256": hashlib.sha256(raw).hexdigest()})
             if not queries:
