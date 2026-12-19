@@ -461,7 +461,7 @@ x=10^{11}+[0,1,2]2^{-16},\qquad U=3(x-10^{11})
 
 源码审计发现，已有通用 control journal 仅保存输出摘要，而 Cell 恢复需要原始完整 feature receipt。于是推理成功后、Cell 尚未完成 commit 就崩溃的情况，不能靠摘要恢复 drive/prediction 或原资源费用。本轮直接扩展现有 owner 的日志与同一 writer/fsync 机制，冻结完整 typed request、runtime tuple、reservation/assignment 绑定，并在派发前预留响应日志容量。只有原 owner session 产生的不可复制 permit 能保存实际观测；重启读回不能重新产生派发许可。取消意图在后续物理成功或通用 Completed settlement 后仍保留。
 
-host adapter 连接实际 DurableInferenceControl 和已加载 InferenceWorker，分别校验 typed request digest、worker payload digest、独立 lease、worker generation、完整模型/设备 runtime tuple，以及 Unix 毫秒和 Cell 单调微秒两个时钟域。持久化 Begin 后重新取时钟并检查全部 deadline，防止 fsync 等待耗尽期限。实际 worker 输出、失败状态、内存、瞬时分配、延迟和已观测 queue age 在返回 Cell 前写入日志；恢复只读原结果，不增加一次新计算或重新计时。原 reservation 的 token 使用仍需原 owner 的真实独立观测，本适配器没有伪造零 token settlement。
+host adapter 连接实际 DurableInferenceControl 和已加载 InferenceWorker，分别校验 typed request digest、worker payload digest、独立 lease、worker generation、完整模型/设备 runtime tuple，以及 Unix 毫秒和 Cell 单调微秒两个时钟域。持久化 Begin 后重新取时钟并检查全部 deadline，防止 fsync 等待耗尽期限。对 worker 实际返回且通过校验的 typed receipt，将其状态及原资源观测持久化后再返回 Cell；没有可验证 receipt 的错误保持 pending，不补造结果或费用。恢复只读原结果，不增加一次新计算或重新计时。原 reservation 的 token 使用仍需原 owner 的真实独立观测，本适配器没有伪造零 token settlement。
 
 核心日志为 [9f4ad6bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9f4ad6bcaab8490e34bab366e4d8c4778d0a5595)，host/Cell 接线为 [ad3fbbbf](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ad3fbbbf8233abb0c7ccb3d937155619ede50adc)，均基于固定 09c 前沿。源级互审和 diff 检查已通过，新增 9 个核心用例和 6 个 host 集成用例。固定 00da neuron 基线已真实通过 314 项测试（含 5 项 F32WordCell），0 skipped，工作树与 Cargo.lock 未变化；它验证 00da，不替代新 adapter 的测试。新候选使用独立 COW 依赖缓存及独立 target，格式化 exit 0；首个离线门在编译前因缺少锁定的 assert-json-diff 2.0.2 而退出，随后在同一独立缓存中通过原生 Cargo 按锁文件下载缺项并进入三 crate 编译。目前尚无候选测试完成结论。
 
@@ -471,7 +471,7 @@ host adapter 连接实际 DurableInferenceControl 和已加载 InferenceWorker�
 
 在固定 09c 源码上继续追踪，owner terminal 数据能从真实 Decision/Outcome 配对取得已选 action 的 terminal scalar。当前 terminal operator 按固定 sensor/action 计算均值；joint 版本可计算逐 action 经验 entropic CE，却把 continuation 固定为零。它们都没有从输入 feature 回归一般全局 NDU。
 
-现有 HeadStatisticsV1 每行需要完整 A 维 action target，且只有 Gram/RHS，没有参数求解器。真实被选 action 的 scalar 不能复制到全部 action，也不能把未观察 action 的 target 填零。下一数值块需显式 action mask、每个 action 的统计与覆盖情况，再进行有界参数求解和实际 Q24 部署检查。数据接线还需在现有 Memory/Generator 来源机制基础上补齐 Cell operation 与 Ledger Decision 的 typed 关系，把原 frozen features、Cell operation/receipt 与同一 episode 的 Decision/Outcome 联结；单纯 evidence digest 成员关系并不能证明标签语义。
+原 HeadStatisticsV1 每行需要完整 A 维 action target，且只有 Gram/RHS，没有参数求解器。真实被选 action 的 scalar 不能复制到全部 action，也不能把未观察 action 的 target 填零。本轮 §6.7 已补显式 action mask、逐 action 统计、有界参数求解和实际 Q24 部署检查。真实 owner 数据接线已由 §6.9 补入未来新 Decision 的 Cell 来源关系；后续数值 freezer 还需把原 frozen features 与同一 episode 的有效 terminal Outcome 联结。单纯 evidence digest 成员关系不能证明标签语义。
 
 维度也必须明确：当前统计 feature 上限 64、action 上限 16；CellHead 有 A 个 action 行外加 value/uncertainty 两行；gated worker 则需要各 state_width 行的 drive/prediction。F32WordCell 输入最高 512 维，不能不经声明就套入 64 维统计。实际训练 elapsed/steps/memory 的缺项也不能填零。这些具体缺口决定了真实 learner 的接口和实现顺序。
 
@@ -479,18 +479,32 @@ host adapter 连接实际 DurableInferenceControl 和已加载 InferenceWorker�
 
 ### 6.7 已发布的历史数据读取与真实 masked 参数求解
 
-历史数据接口 [24cac9c2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/24cac9c2131a8455b5b7b19b6069c836dc847f0d) 新增 witnessed_admission_history，直接从原 Cell journal 读回 commit 实际消费的完整 frozen model request，包括所有 feature 原字。它复用完整后缀验证、最终 witness 与游标恢复；完整 admission、前后 checkpoint 及 commit 材料一起计入 1 MiB source-material 上限，最多 64 个明确查询。旧日志未知 queue 保持 None，没有新日志格式或写入。源级审查完成，3 个新流程用例及 2 个扩展用例等待联合原生门。
+历史数据接口 [24cac9c2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/24cac9c2131a8455b5b7b19b6069c836dc847f0d) 新增 witnessed_admission_history，直接从原 Cell journal 读回 commit 实际消费的完整 frozen model request，包括派发时的全部 Q24 特征整数。它复用完整后缀验证、最终 witness 与游标恢复；完整 admission、前后 checkpoint 及 commit 材料一起计入 1 MiB source-material 上限，最多 64 个明确查询。旧日志未知 queue 保持 None，没有新日志格式或写入。这些返回值是可信 host 的历史观测；共享或训练仍需当前 Memory Replay 用途、来源关系和撤回状态校验，历史 witness 不授予训练权限。源级审查完成，3 个新流程用例及 2 个扩展用例等待联合原生门。
 
 masked learner [f9f91976](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f9f91976e15bb6af025e7192cab313d1747ae842) 实现了参数求解：每个 action 独立累积 N、G、h，对非重叠 sample identity 精确合并，以原 head 为 prior 求 ridge，bias 也纳入正则。浮点 Cholesky 只用于产生候选；ties-to-even 量化后的 Q24 参数通过 checked i128 残差检验。
 
-令 Q=2^24、lambda=P/Q>0，部署参数原字为 that，则
+令 Q=2^24、lambda=P/Q>0，部署参数原字为 \(\widehat t\)，则
 \[
 R=(G+NPQ I)\widehat t-Qh-NPQ t_0,\qquad
 \|\widehat t-t^*\|_2\le\frac{\|R\|_1}{NPQ}.
 \]
 Gram 只能由已验证数值行或不相交合并产生，保持半正定；向上取整、范围和所有整数算术均检查。未观察 action、value/uncertainty 两行和 abstain threshold 原样保留。6 个确定性用例包括非零 prior、多 action 手算解、重复样本拒绝、量化误差阈值，以及原 F32 API 的 43 维真实布局数值绑定与 512 维布局明确拒绝。
 
-这是固定特征、eta=0、CellHead action-row ABI 的真实数值学习核。它的残差界针对当前经验 ridge 参数，运行时输出域仍由原 CellHead.evaluate 检查；它没有取得 owner 训练授权、没有补齐 Cell 与 Ledger 的 typed 来源关系，也没有自动采用新 head。历史数据块与 learner 的 lib 导出已实际三方合并，联合候选固定为 f9f91976，包含前述 control/worker 接线；该候选的原生编译/测试待执行。
+这是固定特征、eta=0、CellHead action-row ABI 的真实数值学习核。它的残差界针对当前经验 ridge 参数，运行时输出域仍由原 CellHead.evaluate 检查；该数值核不认证 owner 来源，也不自动采用新 head；§6.9 的新 adapter 另行验证 Cell 与 Ledger 的 typed 来源关系。历史数据块与 learner 的 lib 导出已实际三方合并，联合候选固定为 f9f91976，包含前述 control/worker 接线；该候选的原生编译/测试待执行。
+
+### 6.8 参数字节的编码与固定摘要加载
+
+求解后的 CellHead 现已增加明确版本的 canonical payload codec 和 pinned loader，发布于 [PR #8637](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8637)，固定候选 c5980584ac67f2196539859da9d4329ad6492d0b，包含此前 history 和 masked learner。完整 payload SHA 与原 semantic head digest 分开，外部 pin 还绑定 cell、generation、encoder 和 shape。加载先检查整体长度和完整字节摘要，再检查形状及精确剩余长度，最后调用原 CellHead 构造器恢复参数与范围约束。现有 caps 对应最大 590,196 字节；未知版本、截断和尾随字节均拒绝。
+
+实现和测试经过两次独立源码审查，root 按原 canonical 公式重新构造 208 字节 fixture，核对两个黄金摘要。六个新回归调用真实 CellHead.evaluate 检查恢复后的结果、generation/encoder/cell/width 绑定，以及负 uncertainty 和输出越界。C 已被包含新 Agentd adapter 的 D 集成候选覆盖；未单独执行的 B/C 门不重复计数。参数字节 codec 复用已有 artifact owner/pinned reader 的职责边界，实际 publication、当前 registry 用途校验及 head 采用仍需宿主接线。
+
+### 6.9 新 Decision 与原 Cell、当前 Memory 的真实来源关联
+
+[PR #8638](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8638) 的集成源码 3994a5ddf1d99d011b9bb7cd0481eae6f4110a41 叠加于 C。从真实 witnessed Cell commit 及原语义输入生成的有界 manifest，保存完整 preimage、journal header、commit anchor、definition、typed model request 和 feature commitment。它经现有 Memory 写入权限成为新的 revision；冷读由当前 Memory owner 提供原引用。
+
+prepare/append 使用现有 Replay host 和唯一 LedgerWriter，将原 Memory support 与 Cell manifest 一同纳入新 Decision support，由原 Generator 签署。policy、conditioning snapshot、propensity 原样保留；一次 one-hot 结果不被推为行为概率 1。late-abstain 和实际费用保持原值。只读 observation 核对当前 Memory、准确 frozen dataset、原 Generator 身份与 Cell history；最后一次 Memory await 后再次校验 Ledger 关系。已知提交后的来源错误保留 AppendReceipt，witness 不确定错误完整传播，不自动重派或重试。
+
+五条回归覆盖冷重开与撤回、签名域错配、late-abstain、真实 witness 写入失败，以及合法旧 Decision/Replay 签名不能证明新 Cell 关系。journal、witness、Memory、Ed25519 和 Ledger 使用真实实现，数值控制输出是明确的 qualification fixture。root 与独立 peer 完整审查通过；D 四 package 原生门待执行。多 owner 的逐次当前观测不等于原子快照，后续 fit/publication/use 仍须重读。daemon composition、terminal scalar 数值行、递归 NDU target 和实际 head 采用正在继续接线。
 
 ## 7. 已有研究结果怎样影响当前决策
 
@@ -530,6 +544,8 @@ HIA 对该方向有实际用途，优先落点是明确、可界定的小型控�
 学习更新有意改变模型输出；编译优化则要忠实执行所声明的模型语义。策略变好不要求与旧策略行为相同，编译器也不能通过偷偷更换参数来“证明”实现更优。两类接受条件应分别作用于参数更新和实现变换。
 
 全 encoder/decoder 训练还需要张量、精度、设备、自动微分/替代梯度、算子覆盖和实际性能。现有 HIA 标量核或预算验证结果不会自动扩展为这些能力。合理工程路线是保持上层模型和目标清楚，将适合的控制核逐个迁入 HIA，逐步用实际设备数据验证收益。
+
+本轮另外实际读取已安装 HIA catalog 和 direct backend：当前 x86-64 标量入口及 8/16/32/64 位整数指令适合预算控制。masked learner 合法 Gram 项可达 2^70，而其量化残差的 L1 上界小于 2^111，因此 i128 不能直接降为 i64；需要保留原算术或验证多字实现。已经编写一个先比较再做 checked subtraction 的 HIA emission-reserve 核及 15 个冻结边界案例。该主机目前 SSH timeout，原请求保留，尚未取得 Core/native 执行结果。具体范围证明、目录身份和原执行状态见 [HIA_NDU_ARITHMETIC_ZH.md](HIA_NDU_ARITHMETIC_ZH.md)；这是一项实际推进中的接口工作。
 
 本任务相关分支的 HIA 边界来源：[HIA 与 NDU 训练合同审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f430cbd333d46f53f505372a935e78e062937b0c/experiments/multimodal_output_portfolio/control/continuation_20261217/HIA_NDU_TRAINING_BOUNDARY_20261218_ZH.md)。该文所固定的上游提交只代表其审阅时的来源，不代表本轮更新了所有设备安装。
 
@@ -583,7 +599,9 @@ NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；�
 | [#8633](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8633) | 真实 worker/Cell adapter 和只读恢复 | 源码互审与实际三方合并通过，原生验证待完成，draft |
 | [#8634](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8634) | 已提交 Cell 的原始 admission/feature 历史读取 | 3 个新流程与 2 个扩展用例，源码互审通过，原生待执行 |
 | [#8635](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8635) | selected-action masked ridge 与 Q24 残差界 | 6 个确定性回归、数学与源码互审通过，原生待执行 |
+| [#8637](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8637) | 完整 CellHead 参数字节与外部固定摘要加载 | 六个真实 evaluate/容量/编码用例，独立字节黄金值与源码互审，原生待执行 |
+| [#8638](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8638) | 新 Decision 与当前 Memory/原 Cell 的真实关联 | 五个真实 owner 流程用例及签名域互审，原生待执行 |
 
-#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加。上述源码、完整科学输出与推导已在远端。最近读取的前七个 PR 均可合并，前五个非 draft；#8627–#8629 的 v8-canary 已成功，blocking-ci 仍 queued，其他门 pending/queued 或运行中，尚未合入受保护 main。
+#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 再叠加于 #8635，#8638 叠加于 #8637。上述源码、完整科学输出与推导已在远端。前五个 PR 非 draft，后六个待原生门；#8627–#8629 的 v8-canary 已成功，blocking-ci 仍 queued，其他门 pending/queued 或运行中，尚未合入受保护 main。GitHub mergeable 字段会暂态变化，不能把单次 false 当成实际冲突；2026-12-18 21:30:50 America/New_York 对 #8632 复核为 true，base 仍为固定 09c。
 
-F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 原生候选固定为 ad3fbbbf，随后联合候选为 f9f91976；两者各自记录执行结果。Agentd 启动、生产模型加载、真实训练来源的 typed 连接和完整 CellUpdate 尚未闭合。工程结果按源级完成、原生门和真实任务收益分别记录。
+F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 当前实际编译字节是 ad3fbbbf 加已归档 just fmt 补丁（SHA256 caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0）；包含 history、masked learner、payload codec 与来源 adapter 的新集成候选为 3994a5dd，需绑定其实际格式化结果。A 与最终集成候选各自记录，未执行的 B/C 不计独立门。Agentd 启动、生产模型加载、数值行和完整 CellUpdate 仍在继续。工程结果按源级完成、原生门和真实任务收益分别记录。

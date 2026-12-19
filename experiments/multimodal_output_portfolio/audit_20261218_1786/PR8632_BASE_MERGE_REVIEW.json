@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.pr-base-merge-review.v1",
+  "reviewed_at_utc": "2026-12-19 02:31:44 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 8632,
+  "api": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "unstable",
+    "rebaseable": true,
+    "merge_commit_sha": "d84b445b2387c816fcf8c6c25a4df7ffa58c9be0",
+    "base_ref": "research/ndu-controlled-generation-20261213",
+    "base_sha": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "head_ref": "research/ndu-feature-owner-journal-20261218-1786",
+    "head_sha": "9f4ad6bcaab8490e34bab366e4d8c4778d0a5595",
+    "commits": 1,
+    "changed_files": 5
+  },
+  "git": {
+    "base_commit": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "base_tree": "189de9a87ff0bc978220626d25322cb2ec7f5c06",
+    "upstream_changes_from_09c": [],
+    "head_commit": "9f4ad6bcaab8490e34bab366e4d8c4778d0a5595",
+    "head_parents": [
+      "09c83d7406bae8e0b063f4b094f0c233a5d60326"
+    ],
+    "head_tree": "8de5c8033f503363b369077e838f8740f3054c2a",
+    "merge_base": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "head_changed_files": [
+      "M\tcodex-rs/hepta-infer-core/src/durable_control.rs",
+      "M\tcodex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "A\tcodex-rs/hepta-infer-core/src/neuron_feature_control.rs",
+      "A\tcodex-rs/hepta-infer-core/src/neuron_feature_control_tests.rs",
+      "A\tcodex-rs/hepta-infer-core/src/neuron_feature_control_wire.rs"
+    ],
+    "working_head_preserved": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "frozen_history_source_sha256_matches": {
+      "codex-rs/hepta-neuron/src/cell_journal.rs": true,
+      "codex-rs/hepta-neuron/src/cell_journal_history.rs": true,
+      "codex-rs/hepta-neuron/src/cell_journal_admission_history_tests.rs": true,
+      "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs": true,
+      "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs": true,
+      "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs": true,
+      "codex-rs/hepta-neuron/src/lib.rs": true
+    }
+  },
+  "conclusion": "No upstream delta from 09c. The exact base is the only parent of the PR head. No source overlap or three-way conflict exists at this snapshot, and no merge patch or PR base change is needed.",
+  "previous_normalized_false": "A previous normalized get_pr_info read reported false; its underlying raw state was not captured. Do not infer a concrete conflict or a specific cause from that read.",
+  "effects": {
+    "fetch_exact_objects_only": true,
+    "checkout_or_reset": false,
+    "pr_base_change": false,
+    "native_candidate_A_or_B_modified": false,
+    "all_seven_frozen_history_hashes_preserved": true
+  }
+}
