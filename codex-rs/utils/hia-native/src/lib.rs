@@ -74,6 +74,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-context-delivery",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
+    feature = "ndu-preference",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
     feature = "memory-cell-q12"
@@ -194,6 +195,11 @@ pub use ndu_pareto::ndu_pareto;
 mod ndu_scalarization;
 #[cfg(feature = "ndu-scalarization")]
 pub use ndu_scalarization::ndu_scalarization;
+
+#[cfg(feature = "ndu-preference")]
+mod ndu_preference;
+#[cfg(feature = "ndu-preference")]
+pub use ndu_preference::ndu_preference;
 
 #[cfg(feature = "numeric-rescale")]
 mod numeric_rescale;

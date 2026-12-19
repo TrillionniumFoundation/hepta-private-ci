@@ -71,6 +71,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NDU_SCALARIZATION").is_some() {
         link_native("ndu_scalarization");
     }
+    if std::env::var_os("CARGO_FEATURE_NDU_PREFERENCE").is_some() {
+        link_native("ndu_preference");
+    }
     if std::env::var_os("CARGO_FEATURE_NUMERIC_RESCALE").is_some() {
         link_native("numeric_rescale");
     }
