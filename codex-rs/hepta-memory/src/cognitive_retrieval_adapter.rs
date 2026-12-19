@@ -16,6 +16,8 @@ use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
 use codex_hepta_memory_retrieval::EngramSnapshotV1;
 use codex_hepta_memory_retrieval::GeneratedCandidateInputV1;
 use codex_hepta_memory_retrieval::GeneratedRecallV1;
+use codex_hepta_memory_retrieval::GeneratorErrorV1;
+use codex_hepta_memory_retrieval::RecallErrorV1;
 use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_memory_retrieval::RetrievalChannelCandidateV1;
 use codex_hepta_memory_retrieval::RetrievalChannelV1;
@@ -165,7 +167,12 @@ pub fn execute_owner_observation(
         &context.engram_snapshot,
         &context.dynamics_policy,
     )
-    .map_err(|error| CognitiveStoreError::Conflict(error.to_string()))?;
+    .map_err(|error| match error {
+        GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+            CognitiveStoreError::NativeBoundary("native candidate score/OOD admission failed".into())
+        }
+        error => CognitiveStoreError::Conflict(error.to_string()),
+    })?;
     let assignment =
         observe_retrieval_assignment(&cue, &context.retrieval_policy, &generated, &recall)
             .map_err(|error| CognitiveStoreError::Conflict(error.to_string()))?;

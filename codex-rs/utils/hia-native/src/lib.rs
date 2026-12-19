@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "memory-candidate-admission",
     feature = "artifact-lifecycle",
     feature = "ledger-validation",
     feature = "wire-negotiation",
@@ -236,3 +237,8 @@ pub use artifact_lifecycle::artifact_lifecycle;
 mod ledger_validation;
 #[cfg(feature = "ledger-validation")]
 pub use ledger_validation::ledger_validation;
+
+#[cfg(feature = "memory-candidate-admission")]
+mod memory_candidate_admission;
+#[cfg(feature = "memory-candidate-admission")]
+pub use memory_candidate_admission::memory_candidate_admission;
