@@ -7,6 +7,7 @@ struct Driver {
     indeterminate: bool,
     corrupt_neuron_head: bool,
     feature_transient_bytes: Option<u64>,
+    feature_resident_bytes: Option<u64>,
     load_error: Option<Error>,
     run_observation: Option<DriverRunObservation>,
     invalid_handle: bool,
@@ -129,7 +130,7 @@ impl NeuronFeatureDriver for Driver {
             } else {
                 vec![0; request.expected_output_width]
             },
-            observed_memory_bytes: 1_024,
+            observed_memory_bytes: self.feature_resident_bytes.unwrap_or(1_024),
             transient_allocation_bytes: self.feature_transient_bytes.unwrap_or(2_048),
             queue_age_micros: 11,
             latency_micros: 17,
@@ -485,6 +486,34 @@ fn load_passes_aggregate_remaining_budget_and_cleans_up_overreport() {
     assert_eq!(worker.driver.unload_calls, 1);
     assert_eq!(worker.models.len(), 1);
     assert_eq!(worker.driver.loaded, 1);
+}
+
+#[test]
+fn single_observations_keep_the_loaded_model_residency() {
+    for (reported, expected) in [(512, 1024), (1536, 1536)] {
+        let driver = Driver {
+            run_observation: Some(DriverRunObservation {
+                terminal_observed: true,
+                succeeded: true,
+                output_digest: Some("9".repeat(64)),
+                consumed_tokens: 16,
+                observed_memory_bytes: reported,
+            }),
+            feature_resident_bytes: Some(reported),
+            ..Driver::default()
+        };
+        let mut worker =
+            InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver).expect("worker");
+        worker.load_model(100, manifest()).expect("load");
+        let text = worker.run(100, "model.1", request()).expect("run");
+        let feature = worker
+            .run_neuron_features(100, "model.1", neuron_feature_request())
+            .expect("features");
+        assert_eq!(
+            [text.observed_memory_bytes, feature.observed_memory_bytes],
+            [expected; 2]
+        );
+    }
 }
 
 #[test]
