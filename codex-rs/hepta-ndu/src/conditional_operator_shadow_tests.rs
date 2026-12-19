@@ -5,7 +5,10 @@ fn digest(text: &str) -> Digest32 {
     Digest32::of_bytes(text.as_bytes())
 }
 
-fn request(values: &[f64], profile: ConditionalNduProfileShadowV1) -> ConditionalNduRequestShadowV1 {
+fn request(
+    values: &[f64],
+    profile: ConditionalNduProfileShadowV1,
+) -> ConditionalNduRequestShadowV1 {
     let history_bytes = b"public root and completed prior observations".to_vec();
     ConditionalNduRequestShadowV1 {
         context: InformationContextV1 {
@@ -54,7 +57,9 @@ fn three_profiles_have_distinct_analytic_values_and_linear_y_shift() {
     );
     let linear_y = request(
         &[1.0, 3.0],
-        ConditionalNduProfileShadowV1::LinearYDiscountedExpected { beta: FixedQ32::ONE },
+        ConditionalNduProfileShadowV1::LinearYDiscountedExpected {
+            beta: FixedQ32::ONE,
+        },
     );
     close(value(&expected), 2.0);
     close(value(&entropic), 2.0 - 1.0_f64.cosh().ln());
@@ -76,7 +81,9 @@ fn three_profiles_have_distinct_analytic_values_and_linear_y_shift() {
 fn right_end_fees_are_inside_discount_and_unknown_never_becomes_zero() {
     let mut input = request(
         &[2.0],
-        ConditionalNduProfileShadowV1::LinearYDiscountedExpected { beta: FixedQ32::ONE },
+        ConditionalNduProfileShadowV1::LinearYDiscountedExpected {
+            beta: FixedQ32::ONE,
+        },
     );
     input.atoms[0].terminal_fee = InformationCostObservationV1::Measured(FixedQ32::ONE);
     close(value(&input), 1.0 / std::f64::consts::E);
@@ -85,7 +92,10 @@ fn right_end_fees_are_inside_discount_and_unknown_never_becomes_zero() {
     let mut zero_weight = input.atoms[0].clone();
     zero_weight.atom_id = digest("zero-weight but unsettled");
     zero_weight.weight = ProbabilityQ32::from_raw(0).unwrap();
-    for fee in [InformationCostObservationV1::Pending, InformationCostObservationV1::Unknown] {
+    for fee in [
+        InformationCostObservationV1::Pending,
+        InformationCostObservationV1::Unknown,
+    ] {
         zero_weight.terminal_fee = fee;
         let mut unsettled = input.clone();
         unsettled.atoms.push(zero_weight.clone());
@@ -101,7 +111,9 @@ fn fixed_profile_two_step_backup_matches_the_same_flat_law() {
     for profile in [
         ConditionalNduProfileShadowV1::AdditiveExpected,
         ConditionalNduProfileShadowV1::EntropicFixedEta { eta: FixedQ32::ONE },
-        ConditionalNduProfileShadowV1::LinearYDiscountedExpected { beta: FixedQ32::ONE },
+        ConditionalNduProfileShadowV1::LinearYDiscountedExpected {
+            beta: FixedQ32::ONE,
+        },
     ] {
         let mut left = request(&[0.0, 2.0], profile);
         let mut right = request(&[4.0, 6.0], profile);
@@ -149,10 +161,13 @@ fn conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk() {
 fn request_bytes_and_profile_are_bound_without_promoting_authority() {
     let input = request(&[1.0], ConditionalNduProfileShadowV1::AdditiveExpected);
     let original = evaluate_conditional_ndu_shadow_v1(&input).unwrap();
-    assert_eq!(original, evaluate_conditional_ndu_shadow_v1(&input).unwrap());
+    assert_eq!(
+        original,
+        evaluate_conditional_ndu_shadow_v1(&input).unwrap()
+    );
     assert_eq!(original.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(original.rounding_error_upper, None);
-    let mut changed = input.clone();
+    let mut changed = input;
     changed.history_bytes.push(0);
     assert_eq!(
         evaluate_conditional_ndu_shadow_v1(&changed),
@@ -177,8 +192,12 @@ fn request_bytes_and_profile_are_bound_without_promoting_authority() {
 fn invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected() {
     let mut input = request(&[1.0], ConditionalNduProfileShadowV1::AdditiveExpected);
     for profile in [
-        ConditionalNduProfileShadowV1::EntropicFixedEta { eta: FixedQ32::ZERO },
-        ConditionalNduProfileShadowV1::LinearYDiscountedExpected { beta: FixedQ32::from_raw(-1) },
+        ConditionalNduProfileShadowV1::EntropicFixedEta {
+            eta: FixedQ32::ZERO,
+        },
+        ConditionalNduProfileShadowV1::LinearYDiscountedExpected {
+            beta: FixedQ32::from_raw(-1),
+        },
     ] {
         input.profile = profile;
         assert_eq!(

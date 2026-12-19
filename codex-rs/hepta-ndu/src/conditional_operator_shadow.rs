@@ -28,9 +28,13 @@ const MAX_MAGNITUDE: f64 = 64.0;
 pub enum ConditionalNduProfileShadowV1 {
     AdditiveExpected,
     /// Fixed eta across a recursive composition; admitted range [1/256, 16].
-    EntropicFixedEta { eta: FixedQ32 },
+    EntropicFixedEta {
+        eta: FixedQ32,
+    },
     /// Analytic g(t,y,z) = -beta*y, beta in [0,16] per second, no running cash.
-    LinearYDiscountedExpected { beta: FixedQ32 },
+    LinearYDiscountedExpected {
+        beta: FixedQ32,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq)]

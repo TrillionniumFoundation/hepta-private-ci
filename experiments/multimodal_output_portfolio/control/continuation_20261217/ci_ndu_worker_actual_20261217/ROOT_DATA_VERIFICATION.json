@@ -1,0 +1,108 @@
+[
+  {
+    "name": "ndu_conditional_graph_50494218687",
+    "source_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "event_sha": "a7183a4e67d83b76969366ec1a87193d030722fa",
+    "manifest_files_verified": 602,
+    "patch_forward_reverse": [
+      {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+        "hunks": 1,
+        "before": {
+          "bytes": 9189,
+          "sha256": "47965e89f1416881271a9bd74c4b4f1f795e52ff120e3b9e7161ccfa32ea80a2",
+          "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd"
+        },
+        "after": {
+          "bytes": 9215,
+          "sha256": "6446578eb21b3c58ea2e9d2c0bb081d8f13eac3681a6725c94a831e8ecf1c1c3",
+          "git_blob": "e9d12973adcf901dbaec3a80eff5af63f1da6368"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "hunks": 7,
+        "before": {
+          "bytes": 9148,
+          "sha256": "a4e1c47561776187f765903f074a93733e4bfe4388d2df6ed5b3ee6412518818",
+          "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6"
+        },
+        "after": {
+          "bytes": 9301,
+          "sha256": "629037cc0508a0d0ef7b009c29aad2b5809e7ccccbffbe022d4eee5e9c2aad13",
+          "git_blob": "ada573094b2977fd7fb220607b83b5b4ba7ff68a"
+        }
+      }
+    ],
+    "junit": {
+      "tests": 165,
+      "required": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phase_exits": {
+      "just_fix": 0,
+      "just_fmt": 0,
+      "just_test": 0
+    },
+    "phase_seconds": {
+      "just_fix": 17.15619730949402,
+      "just_fmt": 0.21471762657165527,
+      "just_test": 43.769357681274414
+    },
+    "gate_passed": true,
+    "postprocessed_content_tested": false,
+    "original_tests_combined_with_new_source": false,
+    "archive_code_executed_by_this_verifier": false
+  },
+  {
+    "name": "ndu_worker_postprocess_50491930517",
+    "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+    "event_sha": "aed896111215a0c735d807837df18a145c4ff21a",
+    "manifest_files_verified": 1783,
+    "patch_forward_reverse": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+        "hunks": 1,
+        "before": {
+          "bytes": 3787,
+          "sha256": "548bbdd9711f550e220582b7454d45587a9ec5229c1c739f76de39ef712c0e82",
+          "git_blob": "a029928cc1c50f86adbce6c5928bb2c0364a670b"
+        },
+        "after": {
+          "bytes": 3736,
+          "sha256": "50ad47b3c1dcbcf628ee073e5c15b1903b74409dd05be10cf6e6d77880e5e8ed",
+          "git_blob": "8da848d6cf583f26fca65f96924d1214b2b187be"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+        "hunks": 7,
+        "before": {
+          "bytes": 32359,
+          "sha256": "2f5b05d418703f65a777eca36ffd809deae31f4813f06701af38ad2390ccfe9a",
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        },
+        "after": {
+          "bytes": 33548,
+          "sha256": "6dd2652cea139489e885931a05abd5bf302e5a46c742d6480128686827363b11",
+          "git_blob": "cca1ead63a962c24725a0e63aca6f8e6f160767c"
+        }
+      }
+    ],
+    "junit": null,
+    "phase_exits": {
+      "just_fix": 0,
+      "just_fmt": 0
+    },
+    "phase_seconds": {
+      "just_fix": 484.84866976737976,
+      "just_fmt": 0.21471190452575684
+    },
+    "gate_passed": true,
+    "postprocessed_content_tested": false,
+    "original_tests_combined_with_new_source": false,
+    "archive_code_executed_by_this_verifier": false
+  }
+]

@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [a7183a4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a7183a4e67d83b76969366ec1a87193d030722fa)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [e95221f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e95221f8a39a3d53c8c1111edb2ee1c50aca15d4)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -28,17 +28,17 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
 | 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
 | 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
-| SharedFeature与worker修复 | 晚到producer防重插／防generation回退、失败microbatch observation修复c911已应用。c911实际whole worker测试150项成功，13required均通过；旧600秒clippy失败保留。新独立lint1800/fmt120门已随aed8961正常push | Actions run50491930517/job155796229438最近观察queued；仅最终全源原字不变才可组合原150测试。尚无后处理成功结果 |
+| SharedFeature与worker修复 | 晚到producer防重插／防generation回退、失败microbatch observation修复c911已应用。c911实际whole worker测试150项成功，13required均通过；旧600秒clippy失败保留。新独立lint1800/fmt120门已随aed8961正常push | [实际后处理](continuation_20261217/microbatch_worker_postprocess_c911_v1/actual/)fix484.849s/fmt0.215s均退出0，完整1789成员archive已收。两文件格式化后像经差异审阅应用；原150仅绑定c911前像，postprocessed_content_tested=false保留 |
 | 四crate CI与实际后处理 | [完整原件和审阅](continuation_20261217/four_crate_actions_50474887641/)：source8bb7正常CLI→test→fix→fmt全部exit0；691项成功、nextest另7skip。5份实际后像经全文peer和ROOT当前前像/25hunk正反核后随457e5fb并入 | 原测试绑定8bb7前像，postprocessed_content_tested=false保留；不借691覆盖后来的worker3新叶或NDU菜单3新叶 |
-| NDU菜单容量 | 两源码和3边界回归已在e28122应用；1024合法动作容量和原限内评分/费用/digest保持。新菜单及新条件算子将固定6a6e9一次whole NDU联合验证 | 合并门已随a7183a4正常push，run50494218687/job155803330682最近观察queued；26个必需叶，不把旧150/691当新源码验证 |
-| 条件递归算子 | [三profile实际Rust实现](continuation_20261217/conditional_operator_shadow_v1/)经双审在6a6e9应用：E净值、固定η CE、g=-βY折现，7解析/边界测试已写入；原语义不改 | 新测试随联合门排队，尚无执行结果。有限单步f64、误差上界None、DENY_ALL；默认owner、真实条件law/费用链及一般g仍待接入 |
+| NDU菜单容量 | 两源码和3边界回归已在e28122应用；1024合法动作容量和原限内评分/费用/digest保持。新菜单及新条件算子将固定6a6e9一次whole NDU联合验证 | [正常联合门](continuation_20261217/conditional_graph_ndu_actions_v1/actual/)run50494218687/job155803330682已成功：165项/26必需叶全部通过；test43.769s/fix17.156s/fmt0.215s均退出0，完整608成员archive已收 |
+| 条件递归算子 | [三profile实际Rust实现](continuation_20261217/conditional_operator_shadow_v1/)经双审在6a6e9应用：E净值、固定η CE、g=-βY折现，7解析/边界测试已写入；原语义不改 | 7新叶已在固定6a6e的165测试中成功；实际两文件后像经审阅应用，postprocessed_content_tested=false保留。有限单步f64、误差上界None、DENY_ALL；默认owner、真实条件law/费用链及一般g仍待接入 |
 | Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
 | HIA | 当前再读安装catalog61325aad…、backend8014880e…保持既有合格profile；有限整数/Q24控制核、所有权、预算与2304项VM/native对照有证据 | 仍缺合格的全模态F32张量、梯度和GPU后端；新增工具名字不等于这些能力已实现 |
 
 ## 下一步执行顺序
 
 1. 批槽V2实际修复及全部归档已完成；冻结其首轮joint生成器，以实际训练树检验115词policy-only编辑，比较仅bias更新子集，再独立观察评估，保原F32、整数counts和严格NDU界。
-2. 完成新菜单的whole NDU工程门和固定c911的lint/fmt门；已有150/691成功保留其准确source，不重复旧任务来制造通过数。
+2. 已完成新菜单/条件算子的whole NDU工程门与固定c911的lint/fmt门；下一步验证新affine-yz算子，旧165/150/691均保留准确source。
 3. 完成已实际写入的三profile条件递归算子验证，再接统一状态、时间、费用和当前权重边界与默认生产调用。
 4. 利用已实现的独立mask/live forest，把能生成合格内容的候选与公共历史底线求解器连接，分别报告连续松弛、整数实现和共享NN可表示性差距。
 5. 新建未用于研发选参的评估设计，覆盖语义、跨模态一致性、视频时序、停止质量、实际延迟/内存/能耗和逐臂成本，才讨论全模态基础模型优势。

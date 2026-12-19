@@ -80,16 +80,14 @@ impl NeuronMicrobatchWorkerV1 {
     ) -> NeuronMicrobatchErrorV1 {
         // Move the original returned buffers, including rejected values. No
         // successful-result copy or additional backend invocation is needed.
-        self.failed_backend_observation = Some(Arc::new(
-            NeuronMicrobatchFailureObservationV1 {
-                plan: plan.clone(),
-                returned,
-                backend_call_elapsed_micros,
-                host_sample,
-                worker_error,
-                proposed_metric,
-            },
-        ));
+        self.failed_backend_observation = Some(Arc::new(NeuronMicrobatchFailureObservationV1 {
+            plan: plan.clone(),
+            returned,
+            backend_call_elapsed_micros,
+            host_sample,
+            worker_error,
+            proposed_metric,
+        }));
         worker_error
     }
 }

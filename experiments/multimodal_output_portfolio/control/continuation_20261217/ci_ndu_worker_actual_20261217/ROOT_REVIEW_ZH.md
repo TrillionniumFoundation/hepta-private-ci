@@ -1,0 +1,19 @@
+# 两项正常 CI 的实际结果与源码后处理
+
+whole NDU 正常 run 50494218687 / job 155803330682，工程事件 a7183a4e67d83b76969366ec1a87193d030722fa，固定测试源码 6a6e9c0d5569af86f5b7842150af0e639d0d0be0。原 JUnit 165项全部通过，无失败、错误或skip；26个必需叶各恰一次，包含新菜单3项和条件递归7项。just test 43.769357681秒、fix 17.156197309秒、fmt 0.214717627秒均退出0。未重放命令。
+
+worker 后处理正常 run 50491930517 / job 155796229438，事件 aed896111215a0c735d807837df18a145c4ff21a，源码 c911cf56783ae461e2ec4093f47adedd97829958。fix 484.848669767秒、fmt 0.214711905秒均退出0；原150测试材料被完整验证，本作业没有再次执行测试。旧600秒超时记录保留。
+
+## 实际源码
+
+ROOT 完整读取两个最终patch，复核变更函数、16个hunk逐字正反恢复，并在应用前通过正常Git固定当前e95221f8a39a3d53c8c1111edb2ee1c50aca15d4全文读取四个前像，均与原测试/后处理基线一致。只应用CI实际产生的四个后像，不手工猜测rustfmt结果。
+
+NDU production core仅调整enum字段换行；tests除格式外，将最后使用的input.clone()改为move，之后只使用changed与先前receipt，不依赖原input。worker observation与tests均为布局、空白及可省末逗号变化，未改错误优先级、计费、调用次数、权限或恢复行为。lib原字未变，后继affine导出可另行核对叠加。
+
+两个receipt的postprocessed_content_tested=false保留。worker的same_source_test_evidence_applicable与combined_fixed_source_validation_complete也仍false，因为原字发生变化；不把前像150测试直接改写成后像测试。新增affine-yz尚不属于本轮165测试。
+
+## 完整原件
+
+NDU ZIP 2184757B，SHA256 4b06786713d6ea5d75c3cdc53bf2c6766584e90f2f68ced9882bc3505963c22b，608成员、8558077B解压原字；Git ff01476a018728a29d5a1de122fbad12c8d94e84。worker ZIP 7248732B，SHA256 64378b706bbada1dda9a36e78b0d5888231c9254c5aa24254d74ca4a95b8b93b，1789成员、30156231B解压原字；Git ef65f4d41fdcd32b0dd3a1f0a8af27571e6fc2d4。
+
+ROOT 独立核两ZIP全部CRC/成员路径、重复名、文件型别及容量；随后核manifest的602和1783件完整字节、SHA256及Git身份。receipt/manifest/工作流context/steps/最终patch及NDU原JUnit另存便于审阅。收件及比较没有执行归档内源码、模型或测试。平台原始时间保留，未由其推算本会话研究时长。

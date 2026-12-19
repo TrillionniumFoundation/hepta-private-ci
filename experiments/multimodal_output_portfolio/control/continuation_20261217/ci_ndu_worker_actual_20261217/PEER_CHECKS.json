@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.actual-ci-postprocess-peer.static.v1",
+  "scope": {
+    "ndu_run": 50494218687,
+    "worker_run": 50491930517,
+    "source_files": 4,
+    "hunks": 16,
+    "source_bytes_read_exact": true,
+    "semantic_reading": "NDU both complete after images; worker observation complete and tests affected tail 703-1054; complete patches"
+  },
+  "patches": [
+    {
+      "group": "ndu",
+      "git": "d3c59670089cbe6b0304cd6692df3b935a46e11a",
+      "sha256": "d5e5fd283ac1d24601ad2de0ac058ac28306af402d4af00ade4c13ecd3d8a9aa",
+      "bytes": 5483
+    },
+    {
+      "group": "worker",
+      "git": "7260eb54c1c7343685d3b6684a914884ce9515ef",
+      "sha256": "1e3e7626ca20b0c4653cf52808afc43ffdc60f1c85eb4813668da14f18c751b9",
+      "bytes": 13769
+    }
+  ],
+  "files": [
+    {
+      "group": "ndu",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "hunks": 1,
+      "before": {
+        "git": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+        "sha256": "47965e89f1416881271a9bd74c4b4f1f795e52ff120e3b9e7161ccfa32ea80a2",
+        "bytes": 9189,
+        "lines": 231
+      },
+      "after": {
+        "git": "e9d12973adcf901dbaec3a80eff5af63f1da6368",
+        "sha256": "6446578eb21b3c58ea2e9d2c0bb081d8f13eac3681a6725c94a831e8ecf1c1c3",
+        "bytes": 9215,
+        "lines": 235
+      },
+      "index_before_match": true,
+      "index_after_match": true,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "formatting_plus_declared_move_or_trailing_comma_only": false,
+      "mode": "100644",
+      "whitespace_optional_trailing_commas_declared_move_normalized_equal": true
+    },
+    {
+      "group": "ndu",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "hunks": 7,
+      "before": {
+        "git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "sha256": "a4e1c47561776187f765903f074a93733e4bfe4388d2df6ed5b3ee6412518818",
+        "bytes": 9148,
+        "lines": 224
+      },
+      "after": {
+        "git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "sha256": "629037cc0508a0d0ef7b009c29aad2b5809e7ccccbffbe022d4eee5e9c2aad13",
+        "bytes": 9301,
+        "lines": 243
+      },
+      "index_before_match": true,
+      "index_after_match": true,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "formatting_plus_declared_move_or_trailing_comma_only": false,
+      "mode": "100644",
+      "move_occurrences_before": 1,
+      "move_occurrences_after": 1,
+      "input_identifier_after_move_absent": true,
+      "whitespace_optional_trailing_commas_declared_move_normalized_equal": true
+    },
+    {
+      "group": "worker",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+      "hunks": 1,
+      "before": {
+        "git": "a029928cc1c50f86adbce6c5928bb2c0364a670b",
+        "sha256": "548bbdd9711f550e220582b7454d45587a9ec5229c1c739f76de39ef712c0e82",
+        "bytes": 3787,
+        "lines": 95
+      },
+      "after": {
+        "git": "8da848d6cf583f26fca65f96924d1214b2b187be",
+        "sha256": "50ad47b3c1dcbcf628ee073e5c15b1903b74409dd05be10cf6e6d77880e5e8ed",
+        "bytes": 3736,
+        "lines": 93
+      },
+      "index_before_match": true,
+      "index_after_match": true,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "formatting_plus_declared_move_or_trailing_comma_only": true,
+      "mode": "100644",
+      "whitespace_optional_trailing_commas_declared_move_normalized_equal": true
+    },
+    {
+      "group": "worker",
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+      "hunks": 7,
+      "before": {
+        "git": "11244345f3b9ecab592ec14d3283c3080a945e49",
+        "sha256": "2f5b05d418703f65a777eca36ffd809deae31f4813f06701af38ad2390ccfe9a",
+        "bytes": 32359,
+        "lines": 945
+      },
+      "after": {
+        "git": "cca1ead63a962c24725a0e63aca6f8e6f160767c",
+        "sha256": "6dd2652cea139489e885931a05abd5bf302e5a46c742d6480128686827363b11",
+        "bytes": 33548,
+        "lines": 1054
+      },
+      "index_before_match": true,
+      "index_after_match": true,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "formatting_plus_declared_move_or_trailing_comma_only": false,
+      "mode": "100644",
+      "whitespace_optional_trailing_commas_declared_move_normalized_equal": true
+    }
+  ],
+  "reader_notes": [
+    {
+      "issue": "First whitespace-only normalized comparison correctly remained unequal for added/removed legal trailing commas.",
+      "resolution": "Recorded false preliminary fields; final independent normalization explicitly permits only optional commas before closing delimiters and the single declared clone-to-move. All 16 hunks also manually reviewed; normalization is not an AST or semantic proof."
+    }
+  ],
+  "known_limitations": {
+    "current_ref_fetch_this_review": false,
+    "junit_reparsed_this_review": false,
+    "postprocessed_content_tested": false,
+    "compiler_or_tests_executed": false
+  },
+  "verdict": "no_static_blocker_in_reviewed_delta"
+}
