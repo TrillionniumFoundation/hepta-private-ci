@@ -4,8 +4,8 @@ import argparse, hashlib, json, os, platform, resource, shutil, signal, subproce
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-SOURCE = "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183"
-TREE = "a423ae90eff68fb5be8a2b07a9a3fa9bc75b09ea"
+SOURCE = "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d"
+TREE = "0af932e739cd61cafaea22cda4b12e3adf6170a2"
 BASE = "856d7e28dbc5bc5a542535f05688f4f2808e360e"
 GATE = "experiments/multimodal_output_portfolio/control/continuation_20261217/cell_owner_three_crate_actions_v1"
 WORKFLOW = ".github/workflows/ndu-cell-owner-three-crate-engineering-v1.yml"
@@ -36,6 +36,7 @@ REQUIRED = {
         "v3_sixteen_segments_keep_global_id_and_witness_caps",
         "v3_byte_reservation_can_reject_before_the_segment_count_cap",
         "native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results",
+        "native_source_memory_preserves_a_complete_reloadable_fleet",
     ),
     "codex-hepta-ndu": (
         "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
@@ -62,8 +63,8 @@ REQUIRED = {
 }
 PIN_COUNT = 275
 CHANGED_RUST_COUNT = 64
-SOURCE_BASE_DISTANCE = 33
-ALL_CHANGED_COUNT = 715
+SOURCE_BASE_DISTANCE = 61
+ALL_CHANGED_COUNT = 1687
 ARCHIVED_RUST_COUNT = 18
 SNAPSHOT_PATH_LIMIT = 320
 

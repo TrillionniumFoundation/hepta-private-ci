@@ -1,0 +1,581 @@
+{
+  "schema": "hepta.control-theory.three-crate-fixture-gate.static-review.v1",
+  "candidate_source": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+  "candidate_tree": "0af932e739cd61cafaea22cda4b12e3adf6170a2",
+  "inputs": [
+    {
+      "role": "helper",
+      "git_blob": "eb24458dcf0294a1dd6cc4a03fc0eaf4efc1669e",
+      "bytes": 32275,
+      "sha256": "8d9077c5fdb0d112fa830e794caaefacdc11b6b94b038b83a278f84e8983b00d"
+    },
+    {
+      "role": "workflow",
+      "git_blob": "1e955c0b963ee31d23d7c204bf4c717f09336e2a",
+      "bytes": 4781,
+      "sha256": "1e4bb2f585d270e5fd4f7d319bd5df673df6919ffdd5b9b42f4ee1f2d7681739"
+    },
+    {
+      "role": "protocol",
+      "git_blob": "237394afcf3e3339da6c3a58941c02d9c9bf3f92",
+      "bytes": 11594,
+      "sha256": "862216d31475cc8aee753f096c646dc824d86c26b61982dea57688a2090b60d9"
+    },
+    {
+      "role": "delta",
+      "git_blob": "5e26d319b69f6409ef1dc9971df15064dade3894",
+      "bytes": 572447,
+      "sha256": "18e680c125e5d5a9f5e98946fd0c29e3ba5525226c71f4d8a130d475cd009184"
+    },
+    {
+      "role": "run",
+      "git_blob": "ebe5295fde89f14cbc68008c9aa4453a51328d65",
+      "bytes": 355507,
+      "sha256": "b20cddbdf4018f726762210c57acce2e52b6e9e21d011f65858421616423fe4c"
+    },
+    {
+      "role": "old_helper",
+      "git_blob": "e11d72d5447950ad7dad3da0b8320a403085fbe6",
+      "bytes": 32204,
+      "sha256": "54657eb59411f0575bb061b8398a0c28e74ff509aec173f733d33a9aa9723645"
+    },
+    {
+      "role": "old_workflow",
+      "git_blob": "b62250af29ee10668b439f1b24a42dcafe8ccc16",
+      "bytes": 4781,
+      "sha256": "afbf9a41553ab4a1363f737ce9325f4c1fb553a6f6e39b533bd2bd2d020b3625"
+    },
+    {
+      "role": "old_run",
+      "git_blob": "38373aa0488f9ac2ada87421e5dafa136850dcbd",
+      "bytes": 205424,
+      "sha256": "deee8dce7a1dc2c0f94363ebd3a100b1d92dc43dcffba0628b8ca6c19a4a803f"
+    },
+    {
+      "role": "old_protocol",
+      "git_blob": "ef274f55568ce386f4eb7bf3c21746e3b0e0ed0f",
+      "bytes": 10002,
+      "sha256": "eba88baa4e2daf103ba2316393e86df7561ba53c565cdbcb56ce274e964c538b"
+    }
+  ],
+  "scope": "Pure normal Git reads; text/JSON identity and exact forward/reverse replacements. No Python parsing/import/execution or Rust execution; no H or ref mutation.",
+  "prior_fixture_peer": "4bce4c18376a76c573a10ae5015ae71997e231e4",
+  "tree_proof_author_supplied": "2bfc6c660b699bbef78fc7ec2320ac1079a842b4",
+  "tree_proof_all268_jsons_independently_reread": false,
+  "retained_check_attempt": {
+    "scope": "pure JavaScript text/JSON comparison; no candidate import or execution",
+    "failed_check": "16 helper function definitions",
+    "actual_top_level_definition_count": 5,
+    "actual_definitions": [
+      "def need(ok, message):",
+      "def identity(raw):",
+      "def binary_identity(path, cutoff):",
+      "def owned(name):",
+      "def main():"
+    ],
+    "reason_pending": "Author phrase 16 definitions needs comparison to original definition inventory; all-body equality already true."
+  },
+  "attempt_explanation": "The initial authored counter looked only for column-zero def and saw five definitions. The corrected pure text counter includes eleven nested definitions: sixteen total. This was a reviewer check failure, not candidate execution or a source defect.",
+  "checks": [
+    {
+      "name": "helper replacement unique 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper replacement unique 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper replacement unique 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper replacement unique 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper replacement unique 4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper full forward bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper reverse unique 6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper reverse unique 7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper reverse unique 8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper reverse unique 9",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper reverse unique 10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "helper full reverse bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow replacement unique 12",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow replacement unique 13",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow full forward bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow reverse unique 15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow reverse unique 16",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workflow full reverse bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 18",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 19",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 20",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 21",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 22",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 23",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 24",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 25",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 26",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 27",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 28",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 29",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 30",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 31",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol replacement unique 32",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol full forward bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol exact append",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 35",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 36",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 37",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 38",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 39",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 41",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 43",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 45",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 47",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol reverse unique 49",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "protocol full reverse bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all helper functions exact from first def",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "16 total textual function definitions including nested",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field source_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field source_tree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field all_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field source_base_distance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field selected_source_pin_bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field required_tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field required_test_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field required_test_source_bindings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field capture_limits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field engineering_sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field source_includes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN before field execution_campaign",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN forward raw",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field execution_campaign",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field source_includes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field engineering_sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field capture_limits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field required_test_source_bindings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field required_test_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field required_tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field selected_source_pin_bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field source_base_distance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field all_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field source_tree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN after field source_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN reverse raw",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RUN exactly 13 changed fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pin path set unique275",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only 2 fixture pin changes",
+      "passed": true,
+      "detail": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+          "git_blob": "4ca48c359de539063afced4416202e8e91eb834e",
+          "bytes": 12651,
+          "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+          "git_blob": "951733238cbbe569379f747c7411dd726099bfd9",
+          "bytes": 18135,
+          "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1"
+        }
+      ]
+    },
+    {
+      "name": "all pin bytes6053507",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seven source copies42374549",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same limits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "same capture limits except actual byte total",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "whole test count remains null",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all41 required unchanged exactly plusnew",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new leaf42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "64 Rust sets and18 archives unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1687paths including715",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "base/source/distance pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "engineering identity helper",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "engineering identity workflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "whole suite no new posttested assertion",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "runtime_or_test_pass_claimed": false,
+  "verdict": "NO_STATIC_BLOCKER_IN_THE_DECLARED_NARROW_DELTA"
+}
