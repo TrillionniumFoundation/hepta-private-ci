@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [76385558](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/76385558c524bd9fdaf1db88920c2c35104934e2)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [81aa71db](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/81aa71dbec842a6f50cfba07221619cc55edb293)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -25,9 +25,11 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | 几何定位 | [实际诊断与保存数据分析](continuation_20261217/three_root_linear_diagnostic_v1/)：270/369负裕量在cast前已存在；24×17增广特征精确rank17。γ与2γ必要编辑范数下界分别约1.7403、2.6795，均小于R8 | 既不能据rank或下界判不可行，也不能据此判存在可行候选；完整统一F32误差界仍缺。旧方案97.48%编辑能量集中在bias，是具体方法改进线索 |
 | 持久成对Hildreth V1 | [实际完整490原件](continuation_20261217/three_root_hildreth_v1/actual/)已完成：16 repair全部在4CPU秒子窗退出，0重构、0应用；462扫、173144组、30981327 rival扫描。16 CE通过/B不通过，12 gated HOLD、4 ungated soft提交。完整75992784B原件经174块接收、CRC、SHA和XOR独立恢复 | 当前结论为预算内求解未完成，不能判F32失败或数学不可行。后继批槽V2已完成预算内求解；本旧负结果保留，coupled训练仍待独立mask接入 |
 | 批槽Hildreth V2 | [实际结果与全部490原件](continuation_20261217/three_root_hildreth_slot_batch_v2/actual/)已完成：16/16修复完成64扫、重构、24视图F32检查；三个gated组各首轮CE∧B提交。joint训练CE+0.528598、评估+0.215387；wall268.333s、aggregateCPU258.581s。全部76134957B原件已独立复原 | joint仍未严格胜static；factorized略胜joint且音频微降。实际128树节点counts由统一[4,3,3,3,3]变成统一[3,3,3,3,4]；后续检验冻结生成器上的115词策略编辑与状态依赖分配 |
-| 固定生成器策略内层 | [实际920候选与60原件](continuation_20261217/policy_coordinate_inner_v1/actual/ACTUAL_RESULT_ZH.md)已完成：66,600 actor/6原reference，wall32.117s/CPU28.123s；train CE约+0.0311384，eval约+0.0203871；全部原件CRC/SHA恢复通过 | 所选为本cohort恒定文字mask的STOP偏置，实数等同bias对照；eval文字期望质量微降，原strict B=false。640个h16候选无严格收益；后继固定已选115词更新生成器并重建law |
+| 固定生成器策略内层 | [实际920候选与60原件](continuation_20261217/policy_coordinate_inner_v1/actual/ACTUAL_RESULT_ZH.md)已完成：66,600 actor/6原reference，wall32.117s/CPU28.123s；train CE约+0.0311384，eval约+0.0203871；全部原件CRC/SHA恢复通过 | 所选为本cohort恒定文字mask的STOP偏置，实数等同bias对照；eval文字期望质量微降，原strict B=false。640个h16候选无严格收益；后继固定已选115词的Q1生成器更新已实际执行，结果HOLD，见下一行 |
+| 固定策略生成器Q1 | [实际决定与五主件](continuation_20261217/policy_fixed_generator_q1_v1/actual/ACTUAL_RESULT_ZH.md)：64扫根repair已应用，24根视图通过；32树/2432媒体，wall47.097s/总CPU41.547s，普通作业成功 | 科学HOLD：文字固定μ精确−1/1533，另三项正；CE下界−0.000226534未过strict门。accepted仍ef11，95899仅拒绝候选。120件38832479B在运行端完整归档，外部全量接收进行中 |
+| 联合候选与152视图 | [两份已审推导](continuation_20261217/joint_lookahead_and_fixed_feedback_v1/DELIVERY.json)：联合lookahead可越过单块停滞，但Q1整行因B负项无法由policy扫描修复；固定根原字的head0-only152视图给严格NDU条件改善界 | 可行性、共同R8相对95899、实际F32裕量及新预算内求解仍需Q2检验。该条件定理不是已得到新候选；ef11仍是最终接受基线 |
 | 策略输入与可辨识性 | 原72×23输入纯Fraction rank18/h16rank16/核5；五动作仿射映射核25；完整子式、核、原词保存。两候选实际增量同为1+61/2^31 | 当前cohort的实数关系不证明通用mask无用或F32可合并；训练子组仅事后普查，不据eval改选，不推共享NN全局最优 |
-| 仿射yz条件步 | [实际Rust源](continuation_20261217/affine_yz_step_shadow_v1/)在4e336应用：联合创新/费用、Y与Z、正倾斜核、正交残差和外向Q32；11新测试已写入。新工程门76385558普通push，run50501371957/job155825261147 | 当前正常观察仍queued，新实际测试结果未知；37required=旧26+新11，旧165不能代新结果。有限影子算子、DENY_ALL和连续误差未给界保留 |
+| 仿射yz条件步 | [原正常运行全部620原件](continuation_20261217/affine_yz_ndu_actions_v1/actual/)：source4e336的176测试/37必需叶成功，test/fix/fmt均exit0；old gate=false，因为formatter改变DENY_ALL断言的物理行。实际两格式后像已经审阅在0a263应用 | 原保护门未放宽；[第二次正常门](continuation_20261217/affine_yz_ndu_actions_v2/)已推81aa71db，run50508622291当前queued，固定source0a263。旧176不代新后像结果。有限影子算子、DENY_ALL和连续误差未给界保留 |
 | 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
 | 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
 | 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
@@ -40,9 +42,9 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 ## 下一步执行顺序
 
-1. policy-only920与完整60原件已完成；加载其实际选中checkpoint，固定115词policy，实施单个generator-only候选并重建真实law，按最新incumbent的原CE∧B提交。分别记录两种更新类型，固定μ等号不冒称旧strict B通过。
-2. 已完成新菜单/条件算子的whole NDU工程门与固定c911的lint/fmt门；新affine-yz整个crate工程门已正常排队，接收实际结果后核源码与后处理，旧165/150/691均保留准确source。
-3. 完成已实际写入的三profile条件递归算子验证，再接统一状态、时间、费用和当前权重边界与默认生产调用。
+1. Q1已实际HOLD并保留原件；接收还原全部120文件后独立重算保存数据。Q2以拒绝的95899作head0-only编辑中心，覆盖152训练视图，原ef11仍为CE∧B比较基线；不重跑BP或920扫描。新source与资源合同正在准备，尚无新实际候选。
+2. 新affine-yz旧门的176测试通过及格式保护失败已完整处理；修正格式后的source0a263已提交正常whole-crate门，等待run50508622291实际结果。旧176/165/150/691均保留准确source，不跨版本借用。
+3. 已完成三profile条件递归算子及新affine-yz前像验证，继续将统一状态、时间、费用、当前权重边界接入默认生产调用；有限shadow通过不替代生产链验收。
 4. 利用已实现的独立mask/live forest，把能生成合格内容的候选与公共历史底线求解器连接，分别报告连续松弛、整数实现和共享NN可表示性差距。
 5. 新建未用于研发选参的评估设计，覆盖语义、跨模态一致性、视频时序、停止质量、实际延迟/内存/能耗和逐臂成本，才讨论全模态基础模型优势。
 6. HIA先承接状态、缓存、所有权、预算和已合格数值核；浮点/张量/GPU按真实后端逐项实现与验证。
