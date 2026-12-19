@@ -104,7 +104,8 @@ pub fn evaluate_candidates_with_policy(
     #[cfg(not(feature = "hia-native"))]
     let grouped = group_contributions(set.contributions, &profile, &validated_policy)?;
     #[cfg(feature = "hia-native")]
-    let grouped = aggregation_native::group_contributions(set.contributions, &profile, &validated_policy)?;
+    let grouped =
+        aggregation_native::group_contributions(set.contributions, &profile, &validated_policy)?;
     if grouped.len() > MAX_CANDIDATES {
         return Err(NduError::CandidateLimitExceeded);
     }
