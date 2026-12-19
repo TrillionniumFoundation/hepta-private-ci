@@ -1,0 +1,102 @@
+{
+  "schema": "boundary-adoption-checks-v1",
+  "scope": "Saved-result validation plus declared invalid-state controls; no new trajectories or fitting.",
+  "adoption_protocol_sha256": "43f6627391fad3249b39aca8bfa016668e656c21e184fd2d9a0713968452417d",
+  "accepted_saved_predictions": [
+    {
+      "case": 0,
+      "fit": "0.01:0.0:0",
+      "label": "fitted"
+    },
+    {
+      "case": 0,
+      "fit": "0.01:0.0:0",
+      "label": "zero_edges"
+    },
+    {
+      "case": 0,
+      "fit": "0.01:1e-08:301",
+      "label": "fitted"
+    },
+    {
+      "case": 0,
+      "fit": "0.01:1e-08:301",
+      "label": "zero_edges"
+    },
+    {
+      "case": 1,
+      "fit": "0.01:0.0:0",
+      "label": "fitted"
+    },
+    {
+      "case": 1,
+      "fit": "0.01:0.0:0",
+      "label": "zero_edges"
+    },
+    {
+      "case": 1,
+      "fit": "0.01:1e-08:301",
+      "label": "fitted"
+    },
+    {
+      "case": 1,
+      "fit": "0.01:1e-08:301",
+      "label": "zero_edges"
+    }
+  ],
+  "rejected_controls": [
+    {
+      "case": "negative_recovery",
+      "reason": "inferred recovery outside [0, gain]"
+    },
+    {
+      "case": "excess_recovery",
+      "reason": "inferred recovery outside [0, gain]"
+    },
+    {
+      "case": "negative_cropped_h0",
+      "reason": "cropped initial recovery outside [0, gain]"
+    },
+    {
+      "case": "excess_cropped_h0",
+      "reason": "cropped initial recovery outside [0, gain]"
+    },
+    {
+      "case": "margin_below_box",
+      "reason": "margin outside the proved invariant box"
+    },
+    {
+      "case": "adaptation_above_box",
+      "reason": "adaptation outside the proved invariant box"
+    },
+    {
+      "case": "nonfinite_state",
+      "reason": "nonfinite inferred state"
+    },
+    {
+      "case": "future_inference_time",
+      "reason": "inconsistent prefix timing"
+    },
+    {
+      "case": "self_connection",
+      "reason": "self-connections are fixed to zero"
+    },
+    {
+      "case": "excess_row_budget",
+      "reason": "connection row outside the proved adoption budget"
+    },
+    {
+      "case": "nonpositive_gain",
+      "reason": "gain outside the proved adoption budget"
+    },
+    {
+      "case": "excess_gain",
+      "reason": "gain outside the proved adoption budget"
+    },
+    {
+      "case": "nonfinite_gain",
+      "reason": "nonfinite parameters"
+    }
+  ],
+  "all_pass": true
+}
