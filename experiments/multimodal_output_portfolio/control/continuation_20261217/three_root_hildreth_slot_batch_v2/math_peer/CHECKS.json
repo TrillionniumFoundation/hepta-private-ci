@@ -1,0 +1,445 @@
+{
+  "schema": "hepta.hildreth-slot-batch.model-independent-checks.v2",
+  "reviewed_package": "35bc85aaa2d1aa814b7e2834cca14f8d9bef1257",
+  "model": {
+    "git_blob": "9c47234440eebd7d399b041f74fb47a5571bd6a1",
+    "bytes": 39375,
+    "sha256": "518debc6cb7ae2c087b563b62e8630a07687d305c31d821968711053c7d57292"
+  },
+  "status": "no_static_blocker_in_review_scope",
+  "count": 51,
+  "checks": [
+    {
+      "key": "frozen_new_identity",
+      "pass": true,
+      "evidence": {
+        "bytes": 39375,
+        "sha256": "518debc6cb7ae2c087b563b62e8630a07687d305c31d821968711053c7d57292",
+        "git": "9c47234440eebd7d399b041f74fb47a5571bd6a1"
+      }
+    },
+    {
+      "key": "frozen_old_identity",
+      "pass": true,
+      "evidence": {
+        "bytes": 33294,
+        "sha256": "98c4fe96963c4080cf0f8707a786ec8b1c9df44cc49b03a02213977ba4241943",
+        "git": "b004898b17f7009d9dc299ac0dde498530b3bf6e"
+      }
+    },
+    {
+      "key": "six_forward_reverse_unique",
+      "pass": true,
+      "evidence": "Complete bytes restored both ways."
+    },
+    {
+      "key": "all_prior_code_unchanged",
+      "pass": true,
+      "evidence": "Imports, full NeuralMedia class and prior functions through NNQP unchanged."
+    },
+    {
+      "key": "atomic_final_gate_unchanged",
+      "pass": true,
+      "evidence": "Combined head, R8/F32/bytes/feature/nontext checks and return byte-identical."
+    },
+    {
+      "key": "propose_only_cost_label",
+      "pass": true,
+      "evidence": "Soft gradient/step/clip and outer lifecycle unchanged."
+    },
+    {
+      "key": "full_module_read",
+      "pass": true,
+      "evidence": "All 741 physical lines read; changed generator 268–557 and remaining sections read separately; no candidate execution."
+    },
+    {
+      "key": "same_fixed_views",
+      "pass": true,
+      "evidence": "Eight fixed training roots, 24 private views, 369 target groups, 66027 legal rivals."
+    },
+    {
+      "key": "same_group_indices",
+      "pass": true,
+      "evidence": "Position-major group construction and distance/group-index partner tie unchanged."
+    },
+    {
+      "key": "same_partner_map",
+      "pass": true,
+      "evidence": "indexed[position][target], reciprocal legality and distance then group index preserve old map."
+    },
+    {
+      "key": "independent_wave_coordinates",
+      "pass": true,
+      "evidence": "Unique positions per wave, at most one group per slot, target excluded from rivals."
+    },
+    {
+      "key": "same_slot_relative_order",
+      "pass": true,
+      "evidence": "Views 0..23 preserve old same-slot order; only cross-slot interleaving changes."
+    },
+    {
+      "key": "exact_real_commutation",
+      "pass": true,
+      "evidence": "Maps act on disjoint (work,residual,lambda) per slot; no cross-slot generation projection."
+    },
+    {
+      "key": "not_budget_prefix_equivalence",
+      "pass": true,
+      "evidence": "Only full exact-real sweeps commute; global clock can select different prefixes."
+    },
+    {
+      "key": "dense_zero_semantics",
+      "pass": true,
+      "evidence": "Zero means no support; only legal first and reciprocal second entries acquire mass."
+    },
+    {
+      "key": "safe_id_no_update",
+      "pass": true,
+      "evidence": "Placeholder group0 only read; missing partner d2=0 and no paired write."
+    },
+    {
+      "key": "legal_separation_tie",
+      "pass": true,
+      "evidence": "Illegal/target priority=-1, active |deficit|, inactive max(deficit,0); lowest token tie."
+    },
+    {
+      "key": "active_lambda_descent",
+      "pass": true,
+      "evidence": "Negative active deficit remains selected and can lower lambda, including non-pair."
+    },
+    {
+      "key": "pair_rhs",
+      "pass": true,
+      "evidence": "G diag=2||z||², cross=-2z·z2; rhs=deficit+G lambda_old=b-A(D-AJ^T lambdaJ)."
+    },
+    {
+      "key": "shared_lambda_current",
+      "pass": true,
+      "evidence": "Partner is same slot and no other group of that slot occurs within the wave."
+    },
+    {
+      "key": "writes_no_alias",
+      "pass": true,
+      "evidence": "Positions unique; target!=rival; reciprocal group distinct; other slots use different rows/groups."
+    },
+    {
+      "key": "box_invariant",
+      "pass": true,
+      "evidence": "D+v=A^T lambda; two row clip from work+v±change and v'=unclipped-clipped retain invariant."
+    },
+    {
+      "key": "nnqp_limits",
+      "pass": true,
+      "evidence": "Original SPD threshold/current/origin/edges/interior and finite single-coordinate fallback unchanged."
+    },
+    {
+      "key": "full_reconstruction",
+      "pass": true,
+      "evidence": "All positive multipliers enumerated, support exact equality and drift gate; sorted dense enumeration matches old dict sort."
+    },
+    {
+      "key": "point_dual_scope",
+      "pass": true,
+      "evidence": "Hash-only lambda and float dual do not furnish a strict independently replayable bound."
+    },
+    {
+      "key": "f64_difference",
+      "pass": true,
+      "evidence": "bmm/reduction/Gram cache may change rounded scores, choices, stops, proposals; original actual gates independent."
+    },
+    {
+      "key": "geometry_count_scope",
+      "pass": true,
+      "evidence": "300 setup Gram dots only; reconstruction dots and all floating work are additional."
+    },
+    {
+      "key": "logical_peak_scope",
+      "pass": true,
+      "evidence": "Per-update logical first/paired support peak differs from transient batched tensor support peak."
+    },
+    {
+      "key": "scored_wave_prefix",
+      "pass": true,
+      "evidence": "Calls increment before bmm; scored only after finite separation; groups/scan then record the whole wave."
+    },
+    {
+      "key": "partial_update_prefix",
+      "pass": true,
+      "evidence": "Nonfinite NNQP/y can return after complete wave scoring before writes; visits may stop mid-wave."
+    },
+    {
+      "key": "clock_scope",
+      "pass": true,
+      "evidence": "4 CPU/8 wall includes setup/waves/reconstruction; bounded/native steps between checks are cooperative."
+    },
+    {
+      "key": "fallback_preserves_soft",
+      "pass": true,
+      "evidence": "Only completed/stationary after full reconstruction returns generated; known finite failures return None."
+    },
+    {
+      "key": "unexpected_failures",
+      "pass": true,
+      "evidence": "Outer check and unexpected Torch/math failures propagate, not converted to zero-cost success."
+    },
+    {
+      "key": "no_tree_eval_change",
+      "pass": true,
+      "evidence": "Fixed training targets only; no extra full-tree call; original actual CE and four-modality B remain."
+    },
+    {
+      "key": "no_execution",
+      "pass": true,
+      "evidence": "Git/text/hash/manual algebra only; no AST/import/model/solver/H/ref."
+    },
+    {
+      "key": "work_bounds",
+      "pass": true,
+      "evidence": {
+        "slot_batch_cap": 1536,
+        "group_cap": 23616,
+        "legal_scan_cap": 4225728,
+        "score_word_cap": 6069312,
+        "multiplier_cells": 94833,
+        "geometry_dot_cap": 300,
+        "support_cap": 47232,
+        "box_calls_cap": 47232,
+        "nnqp_score_cap": 118080
+      }
+    },
+    {
+      "key": "dense_cells",
+      "pass": true,
+      "evidence": "369*257 F64 cells =758664 bytes, excluding tensor/list/runtime overhead."
+    },
+    {
+      "key": "explicit_f64_scope",
+      "pass": true,
+      "evidence": "Source metadata rejects bitwise-equivalence claim."
+    },
+    {
+      "key": "no_generation_ball",
+      "pass": true,
+      "evidence": "Combined R8 is final F32 gate only."
+    },
+    {
+      "key": "worker_delta_replay",
+      "pass": true,
+      "evidence": {
+        "changes": 11,
+        "forward": true,
+        "reverse": true
+      }
+    },
+    {
+      "key": "parent_delta_replay",
+      "pass": true,
+      "evidence": {
+        "changes": 16,
+        "forward": true,
+        "reverse": true
+      }
+    },
+    {
+      "key": "parent_wave_prefix_manual",
+      "pass": true,
+      "evidence": "Full inspect_root_repairs read: groups per scored wave, one position0 deficit in each, score words per attempted call, exact per-slot visits and stage/reconstruction linkage all match model."
+    },
+    {
+      "key": "worker_same_actual_acceptance",
+      "pass": true,
+      "evidence": "All11 source replacements read; original CE∧B, four arms/four rounds, whole-tree counts and output operations are byte-identical outside metadata/counter additions."
+    },
+    {
+      "key": "proposal_complete_shape",
+      "pass": true,
+      "evidence": {
+        "compact_plus_LF": 29165,
+        "cap": 32768,
+        "headroom": 3603,
+        "mutually_exclusive_union": true
+      }
+    },
+    {
+      "key": "output_caps",
+      "pass": true,
+      "evidence": {
+        "files": 485,
+        "cap_sum": 100104332,
+        "parent_reserve": 524288,
+        "total": 100628620,
+        "limit": 100663296,
+        "headroom": 34676
+      }
+    },
+    {
+      "key": "process_bound_source_and_plan",
+      "pass": true,
+      "evidence": {
+        "source": "ae470c33d31e04f5cfa6350786b864bd8752cba7",
+        "plan": "0e882b44af3fca1f9f9fc6158cdfa712cff80558",
+        "normal_request": "9ddbbeaf91ba41cb2e17b43219d5befd8e1b1d41"
+      }
+    },
+    {
+      "key": "preserved_limits",
+      "pass": true,
+      "evidence": {
+        "whole_seconds": 600,
+        "child_absolute_offset_seconds": 576,
+        "cleanup_seconds": 2,
+        "cpu_soft_seconds": 480,
+        "cpu_hard_seconds": 481,
+        "memory_bytes": 1073741824,
+        "cpus": 1,
+        "output_bytes": 100663296,
+        "parent_reserve_bytes": 524288,
+        "log_bytes_per_stream": 32768,
+        "online_included": false
+      }
+    },
+    {
+      "key": "source_closure",
+      "pass": true,
+      "evidence": "Nine exact source definitions, 180114B; producer separate, 5 old unchanged code tuples retained. Full18 materializer inputs not reread in this model peer."
+    },
+    {
+      "key": "new_task_no_actual_result",
+      "pass": true,
+      "evidence": "Fresh slot-batch-v2 task/key; prepared normal request only; actual start/terminal/resources unset."
+    },
+    {
+      "key": "contract_closes_counter_scope",
+      "pass": true,
+      "evidence": "Contract17–18 and budget state logical peak and setup-only Gram dots; no actual transient memory/cost claim."
+    },
+    {
+      "key": "separate_resource_peer_scope",
+      "pass": true,
+      "evidence": "repo_audit_v2 owns full worker/parent/materializer resource peer; this review establishes core mathematics and exact new interface."
+    }
+  ],
+  "model_delta": {
+    "forward": [
+      {
+        "i": 0,
+        "occurrences": 1
+      },
+      {
+        "i": 1,
+        "occurrences": 1
+      },
+      {
+        "i": 2,
+        "occurrences": 1
+      },
+      {
+        "i": 3,
+        "occurrences": 1
+      },
+      {
+        "i": 4,
+        "occurrences": 1
+      },
+      {
+        "i": 5,
+        "occurrences": 1
+      }
+    ],
+    "backward": [
+      {
+        "i": 5,
+        "occurrences": 1
+      },
+      {
+        "i": 4,
+        "occurrences": 1
+      },
+      {
+        "i": 3,
+        "occurrences": 1
+      },
+      {
+        "i": 2,
+        "occurrences": 1
+      },
+      {
+        "i": 1,
+        "occurrences": 1
+      },
+      {
+        "i": 0,
+        "occurrences": 1
+      }
+    ],
+    "newEquals": true,
+    "oldEquals": true,
+    "from": {
+      "bytes": 33294,
+      "sha256": "98c4fe96963c4080cf0f8707a786ec8b1c9df44cc49b03a02213977ba4241943",
+      "git": "b004898b17f7009d9dc299ac0dde498530b3bf6e"
+    },
+    "to": {
+      "bytes": 39375,
+      "sha256": "518debc6cb7ae2c087b563b62e8630a07687d305c31d821968711053c7d57292",
+      "git": "9c47234440eebd7d399b041f74fb47a5571bd6a1"
+    },
+    "functions": [
+      {
+        "name": "tensor_words",
+        "equal": true
+      },
+      {
+        "name": "soft_feedback",
+        "equal": true
+      },
+      {
+        "name": "soft_quality",
+        "equal": true
+      },
+      {
+        "name": "soft_partition",
+        "equal": true
+      },
+      {
+        "name": "f32_units",
+        "equal": true
+      },
+      {
+        "name": "text_probe",
+        "equal": true
+      },
+      {
+        "name": "nonnegative_two_block",
+        "equal": true
+      },
+      {
+        "name": "sparse_text_candidate",
+        "equal": false
+      },
+      {
+        "name": "repair_text_roots",
+        "equal": false
+      },
+      {
+        "name": "propose",
+        "equal": false
+      }
+    ]
+  },
+  "bounds": {
+    "slot_batch_cap": 1536,
+    "group_cap": 23616,
+    "legal_scan_cap": 4225728,
+    "score_word_cap": 6069312,
+    "multiplier_cells": 94833,
+    "geometry_dot_cap": 300,
+    "support_cap": 47232,
+    "box_calls_cap": 47232,
+    "nnqp_score_cap": 118080
+  },
+  "candidate_execution": false,
+  "AST": false,
+  "H": false,
+  "ref_write": false
+}

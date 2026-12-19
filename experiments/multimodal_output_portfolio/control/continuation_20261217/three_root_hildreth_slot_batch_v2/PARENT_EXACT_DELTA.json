@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.exact-text-replacements.v1",
+  "from": {
+    "bytes": 33666,
+    "sha256": "b548502e6f540f51bc7443ca70b7cb2a714d3afd5fd762c50239d7b32bf58d3c",
+    "git_blob": "21d8a51d85ecda8c7c1d9ee8e6c6b8da1aa886ab",
+    "lines": 523
+  },
+  "to": {
+    "bytes": 36444,
+    "sha256": "63a3f1ca19c7940d73f8c3a158730846b905a3c4b0d50e2f2e91c810fc717db3",
+    "git_blob": "ae470c33d31e04f5cfa6350786b864bd8752cba7",
+    "lines": 561
+  },
+  "replacements": [
+    {
+      "old": "\"\"\"One three-root Hildreth training child; unchanged gates, limits and lifecycle.\"\"\"",
+      "new": "\"\"\"One slot-batched Hildreth child; same gates, limits and owned lifecycle.\"\"\""
+    },
+    {
+      "old": "MANIFEST_SHA = \"c6937d7aff07e023fcd362fd10b99640e3624fd41b6256171e29375c458a7002\"",
+      "new": "MANIFEST_SHA = \"43ab1f3e83652d14c1355623e685dacae36a9fb1327876e83aa085bc9e79e854\""
+    },
+    {
+      "old": "\"post-soft-three-root-hildreth-v1\"",
+      "new": "\"post-soft-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "\"persistent-nnqp2-box-dykstra-v1\"",
+      "new": "\"persistent-nnqp2-slot-batch-v2\""
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-three-root-hildreth-v1\"",
+      "new": "\"neural-media-artifact-manifest-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-three-root-hildreth-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-hildreth.parent.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth-slot-batch.parent.v2\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-hildreth.training-plan.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth-slot-batch.training-plan.v2\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-hildreth.parent-artifacts.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth-slot-batch.parent-artifacts.v2\""
+    },
+    {
+      "old": "(\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\"))\n",
+      "new": "(\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\"),\n              (\"slot_batch_calls\", \"proposal_solver_slot_batch_calls\"),\n              (\"slot_batches_scored\", \"proposal_solver_slot_batches_scored\"),\n              (\"batched_score_words\", \"proposal_solver_full_score_words\"),\n              (\"geometry_dot_calls\", \"proposal_solver_geometry_dots\"))\n"
+    },
+    {
+      "old": "    group_positions = [p for p in range(25) for length in lengths for _ in (0, -1, 1)\n                       if p <= length]\n",
+      "new": "    batch_positions = [list(range(length+1)) for length in lengths for _ in (0, -1, 1)]\n    batch_sizes = [len(row) for row in batch_positions]\n"
+    },
+    {
+      "old": "                 and (row[\"sweep_cap\"], row[\"group_cap\"], row[\"constraint_scan_cap\"]) == (64, 23616, 4225728)\n",
+      "new": "                 and (row[\"sweep_cap\"], row[\"group_cap\"], row[\"constraint_scan_cap\"]) == (64, 23616, 4225728)\n                 and (row[\"slot_batch_cap\"], row[\"full_score_word_cap\"], row[\"batch_size_cap\"],\n                      row[\"dense_multiplier_cells\"], row[\"geometry_dot_cap\"]) == (1536, 6069312, 25, 94833, 300)\n                 and row[\"solver_order\"] == \"view wavefront; ascending position; same per-slot view order\"\n                 and row[\"per_slot_order_unchanged\"] is True\n                 and row[\"cross_slot_F64_bitidentical_claimed\"] is False\n"
+    },
+    {
+      "old": "            n, sweeps = row[\"groups_visited\"], row[\"sweeps_completed\"]\n            whole, tail = divmod(n, 369)\n            need(0 <= n <= 23616 and 0 <= sweeps <= 64 and sweeps <= whole <= sweeps+1\n                 and row[\"constraints_scanned\"] == n*179-whole*24-min(24, tail)\n                 and 0 <= row[\"dual_block_changes\"] <= row[\"dual_block_visits\"] <= n\n                 and row[\"paired_block_solves\"]+row[\"single_block_solves\"] == row[\"dual_block_visits\"]\n                 and 0 <= row[\"degenerate_pair_fallbacks\"] <= row[\"single_block_solves\"]\n                 and row[\"box_projection_calls\"] == 2*row[\"dual_block_changes\"]\n                 and row[\"paired_block_solves\"] <= row[\"nnqp_candidates_compared\"] <= 5*row[\"paired_block_solves\"]\n                 and 0 <= row[\"active_multipliers\"] <= row[\"active_multiplier_peak\"]\n                     <= min(66027, 2*row[\"dual_block_changes\"])\n                 and 0 <= row[\"reconstruction_groups_completed\"] <= 369\n                 and 0 <= row[\"reconstruction_support_entries\"] <= row[\"active_multipliers\"]\n                 and type(row[\"dual_reconstruction_completed\"]) is bool,\n                 \"bounded ordered sparse work prefix\")\n",
+      "new": "            n, sweeps = row[\"groups_visited\"], row[\"sweeps_completed\"]\n            scored, calls = row[\"slot_batches_scored\"], row[\"slot_batch_calls\"]\n            whole, tail = divmod(scored, 24)\n            call_whole, call_tail = divmod(calls, 24)\n            expected_groups = whole*369+sum(batch_sizes[:tail])\n            expected_words = 257*(call_whole*369+sum(batch_sizes[:call_tail]))\n            largest = max(batch_sizes[:min(calls, 24)], default=0)\n            need(0 <= scored <= calls <= 1536 and calls <= scored+1\n                 and 0 <= n == expected_groups <= 23616\n                 and 0 <= sweeps <= 64 and sweeps <= whole <= sweeps+1\n                 and row[\"constraints_scanned\"] == n*179-scored\n                 and row[\"batched_score_words\"] == expected_words <= 6069312\n                 and type(row[\"max_batch_size\"]) is int and row[\"max_batch_size\"] == largest <= 25\n                 and 24 <= row[\"geometry_dot_calls\"] <= 300\n                 and 0 <= row[\"dual_block_changes\"] <= row[\"dual_block_visits\"] <= n\n                 and row[\"paired_block_solves\"]+row[\"single_block_solves\"] == row[\"dual_block_visits\"]\n                 and 0 <= row[\"degenerate_pair_fallbacks\"] <= row[\"single_block_solves\"]\n                 and row[\"box_projection_calls\"] == 2*row[\"dual_block_changes\"]\n                 and row[\"paired_block_solves\"] <= row[\"nnqp_candidates_compared\"] <= 5*row[\"paired_block_solves\"]\n                 and 0 <= row[\"active_multipliers\"] <= row[\"active_multiplier_peak\"]\n                     <= min(66027, 2*row[\"dual_block_changes\"])\n                 and 0 <= row[\"reconstruction_groups_completed\"] <= 369\n                 and 0 <= row[\"reconstruction_support_entries\"] <= row[\"active_multipliers\"]\n                 and type(row[\"dual_reconstruction_completed\"]) is bool,\n                 \"bounded scored wavefront prefix, not the old position-major prefix\")\n            stage = row[\"solver_stage\"]\n            need(stage in (\"setup\", \"sweeps\", \"reconstruction\", \"completed_reconstruction\"),\n                 \"finite solver stage\")\n            if stage == \"setup\":\n                need(calls == scored == n == sweeps == 0\n                     and row[\"setup_cpu_seconds_f64_bits\"] is None\n                     and row[\"setup_wall_seconds_f64_bits\"] is None,\n                     \"setup may stop before the first wavefront\")\n            else:\n                need(row[\"geometry_dot_calls\"] == 300\n                     and hx(row[\"setup_cpu_seconds_f64_bits\"], 16)\n                     and hx(row[\"setup_wall_seconds_f64_bits\"], 16),\n                     \"all setup and geometry included in the same solver clock\")\n            if stage in (\"setup\", \"sweeps\"):\n                need(row[\"reconstruction_groups_completed\"] == row[\"reconstruction_support_entries\"] == 0\n                     and row[\"dual_reconstruction_completed\"] is False,\n                     \"no reconstruction before the sweep loop finishes\")\n            need(row[\"dual_reconstruction_completed\"] is (stage == \"completed_reconstruction\"),\n                 \"stage and reconstruction observation agree\")\n"
+    },
+    {
+      "old": "                visited = whole*active+group_positions[:tail].count(position)\n",
+      "new": "                visited = whole*active+sum(position in positions for positions in batch_positions[:tail])\n"
+    },
+    {
+      "old": "\"every slot ordered prefix diagnostic\"",
+      "new": "\"every slot has the exact scored view prefix\""
+    },
+    {
+      "old": "\"fixed three-root Hildreth source manifest\"",
+      "new": "\"fixed slot-batched Hildreth source manifest\""
+    }
+  ]
+}

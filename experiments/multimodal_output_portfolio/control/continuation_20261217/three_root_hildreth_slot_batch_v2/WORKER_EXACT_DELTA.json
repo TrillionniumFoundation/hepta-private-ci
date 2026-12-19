@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.exact-text-replacements.v1",
+  "from": {
+    "bytes": 31839,
+    "sha256": "2399a9e6e264766c5238e9b7f43d8c5d0f5b5627e514e6d1362eeb797bee4500",
+    "git_blob": "918b9ac785932df0dc97e65e075d972037c5792b",
+    "lines": 562
+  },
+  "to": {
+    "bytes": 33502,
+    "sha256": "f7b09c7d8d9fc3b078b45048fd472e40355fe273c549e0d1f34553c565c267d7",
+    "git_blob": "a7e901fa7fa4546aee798c36ef16d050a97bdc60",
+    "lines": 580
+  },
+  "replacements": [
+    {
+      "old": "\"\"\"Three-root Hildreth V1: persistent paired duals, original soft step and unchanged gates.",
+      "new": "\"\"\"Three-root slot-batched Hildreth V2: same paired duals, soft step and gates."
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-three-root-hildreth-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "\"post-soft-three-root-hildreth-v1\"",
+      "new": "\"post-soft-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-three-root-hildreth-v1\"",
+      "new": "\"neural-media-artifact-manifest-three-root-hildreth-slot-batch-v2\""
+    },
+    {
+      "old": "                   \"proposal_solver_reconstruction_support\": 0,\n",
+      "new": "                   \"proposal_solver_reconstruction_support\": 0,\n                   \"proposal_solver_slot_batch_calls\": 0, \"proposal_solver_slot_batches_scored\": 0,\n                   \"proposal_solver_full_score_words\": 0, \"proposal_solver_geometry_dots\": 0,\n"
+    },
+    {
+      "old": "                 and 0 <= repair[\"constraints_scanned\"] <= 4225728\n",
+      "new": "                 and 0 <= repair[\"constraints_scanned\"] <= 4225728\n                 and 0 <= repair[\"slot_batches_scored\"] <= repair[\"slot_batch_calls\"] <= 1536\n                 and repair[\"slot_batch_calls\"] <= repair[\"slot_batches_scored\"]+1\n                 and 0 <= repair[\"batched_score_words\"] <= 6069312\n                 and 0 <= repair[\"max_batch_size\"] <= 25 and 24 <= repair[\"geometry_dot_calls\"] <= 300\n                 and repair[\"per_slot_order_unchanged\"] is True\n                 and repair[\"cross_slot_F64_bitidentical_claimed\"] is False\n"
+    },
+    {
+      "old": "                                        (\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\")):\n",
+      "new": "                                        (\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\"),\n                                        (\"slot_batch_calls\", \"proposal_solver_slot_batch_calls\"),\n                                        (\"slot_batches_scored\", \"proposal_solver_slot_batches_scored\"),\n                                        (\"batched_score_words\", \"proposal_solver_full_score_words\"),\n                                        (\"geometry_dot_calls\", \"proposal_solver_geometry_dots\")):\n"
+    },
+    {
+      "old": "\"one original soft step then one bounded persistent paired-dual text candidate\"",
+      "new": "\"one original soft step then one bounded slot-batched persistent paired-dual text candidate\""
+    },
+    {
+      "old": "\"repair_solver\": {\"method\": \"persistent-nnqp2-box-dykstra-v1\",",
+      "new": "\"repair_solver\": {\"method\": \"persistent-nnqp2-slot-batch-v2\","
+    },
+    {
+      "old": "                                      \"persistent_multipliers\": True, \"persistent_box_residual\": True,\n",
+      "new": "                                      \"persistent_multipliers\": True, \"persistent_box_residual\": True,\n                                      \"slot_batch_cap\": 1536, \"batch_size_cap\": 25,\n                                      \"full_score_word_cap\": 6069312, \"geometry_dot_cap\": 300,\n                                      \"per_slot_order_unchanged\": True, \"F64_bitidentical_claimed\": False,\n"
+    },
+    {
+      "old": "          and 0 <= REPORT[\"proposal_solver_reconstruction_support\"] <= 755712\n",
+      "new": "          and 0 <= REPORT[\"proposal_solver_reconstruction_support\"] <= 755712\n          and 0 <= REPORT[\"proposal_solver_slot_batches_scored\"] <= REPORT[\"proposal_solver_slot_batch_calls\"] <= 24576\n          and 0 <= REPORT[\"proposal_solver_full_score_words\"] <= 97108992\n          and 384 <= REPORT[\"proposal_solver_geometry_dots\"] <= 4800\n"
+    }
+  ]
+}
