@@ -362,7 +362,7 @@ HIA 可承担确定语义的状态更新、单位转换、约束过滤、线性�
 ## 参考文献与核验范围
 
 - **R1.** R. C. Merton (1971), “Optimum Consumption and Portfolio Rules in a Continuous-Time Model,” *Journal of Economic Theory* 3, 373–413. DOI: <https://doi.org/10.1016/0022-0531(71)90038-X>. 已核验正式文章，重点为其财富动态和动态规划结构：<https://www.sfu.ca/~kkasa/Merton_71.pdf>。
-- **R2.** D. Duffie and L. G. Epstein (1992), “Stochastic Differential Utility,” *Econometrica* 60(2), 353–394. DOI: <https://doi.org/10.2307/2951600>. 已核验作者公开的正式文章：<https://people.bu.edu/lepstein/files-research/SDU1992.pdf>。本文仅引用递归效用与 smooth Markov HJB 的基础关系；本文的跳跃模型另列其条件。
+- **R2.** D. Duffie and L. G. Epstein (1992), “Stochastic Differential Utility,” *Econometrica* 60(2), 353–394. DOI: <https://doi.org/10.2307/2951600>. 已核验作者公开的正式文章：<https://doi.org/10.2307/2951600>。本文仅引用递归效用与 smooth Markov HJB 的基础关系；本文的跳跃模型另列其条件。
 - **R3.** M. Royer (2006), “Backward Stochastic Differential Equations with Jumps and Related Non-Linear Expectations,” *Stochastic Processes and their Applications* 116(10), 1358–1376. DOI: <https://doi.org/10.1016/j.spa.2006.02.009>. 核验出版社元数据与摘要，作为 Brownian/Poisson nonlinear expectation 的来源，不将未逐项核验的完整定理条件代入 Hepta。
 - **R4.** N. El Karoui, C. Kapoudjian, E. Pardoux, S. Peng and M. C. Quenez (1997), “Reflected Solutions of Backward SDE's, and Related Obstacle Problems for PDE's,” *Annals of Probability* 25(2), 702–737. DOI: <https://doi.org/10.1214/aop/1024404416>. 核验正式文章的作者公开正文，作为反射 BSDE、停止与 obstacle 问题的基础来源。
 - **R5.** Y. Lipman et al. (2023), “Flow Matching for Generative Modeling,” *ICLR 2023*. <https://openreview.net/pdf?id=PqvMRDCJT9t>. 已核验官方已发表 PDF 的索引内容；全文直接打开触发 OpenReview browser check。本轮引用仅涉及 conditional vector-field regression 的公开摘要/引言范围。

@@ -68,7 +68,7 @@ F=\{\text{任务完成},\ Q_i\ge\tau_i\ (\forall i),\ S\ge\tau_s\},\quad
 
 [1] Boyd & Vandenberghe, *Convex Optimization*, §4.7：[作者正式书稿](https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)。仅引用标量化/Pareto 基础；上述门判据为本文推导。
 
-[2] Duffie & Epstein (1992), *Stochastic Differential Utility*, Econometrica 60:353–394：[作者保存正式论文](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)。支持递归效用的条件性质；不证明本神经模型已最优。
+[2] Duffie & Epstein (1992), *Stochastic Differential Utility*, Econometrica 60:353–394：[作者保存正式论文](https://doi.org/10.2307/2951600)。支持递归效用的条件性质；不证明本神经模型已最优。
 
 [3] Damen et al. (2022), *Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100*, IJCV 130:33–55：[正式发表版本](https://doi.org/10.1007/s11263-021-01531-2)。作者机构保存的发表版及元数据已核对。仅作标注/评估起点，不意味着原数据已具备本设计的全模态语义真值。
 

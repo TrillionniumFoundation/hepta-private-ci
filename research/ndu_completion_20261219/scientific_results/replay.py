@@ -172,7 +172,7 @@ def main():
 
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     output = output.resolve()
-    receipt = {"schema": "hepta.ndu.offline-data-replay.v1", "passed": False,
+    receipt = {"schema": "hepta.ndu.offline-data-replay.v2", "passed": False,
                "model_execution": False, "frozen_source_imports": False,
                "network_access_by_replay": False, "training_or_inference_repeated": False,
                "bundle_index": identity(index_raw), "output": str(output), "archives": {}}
@@ -193,6 +193,16 @@ def main():
             "library_file_id": target_info["library_file_id"]}
         source = BASE.parent
         audit_script = BASE / "independent_review/audit_s32.py"
+        reference_raw = (BASE / "independent_review/AUDIT_REFERENCE.json").read_bytes()
+        reference = parse(reference_raw)
+        require(reference["schema"] == "hepta.ndu.retained-independent-audit.v1",
+                "unsupported retained audit reference")
+        checked_bytes(audit_script, reference["script_identity"])
+        original_manifest = parse((BASE / "independent_review/ARTIFACT_SHA256.json").read_bytes())
+        require(reference["result_identity"] == original_manifest["audit_results.json"]
+                and reference["script_identity"] == original_manifest["audit_s32.py"],
+                "retained reference differs from original audit identities")
+        receipt["retained_audit_reference"] = identity(reference_raw)
         command = [sys.executable, "-I", "-B", str(audit_script),
                    "--recovered", str(output),
                    "--s32-source", str(source / "persistent_s32/task"),
@@ -204,15 +214,19 @@ def main():
         receipt["audit_exit_code"] = completed.returncode
         require(completed.returncode == 0, "independent audit failed; see audit.stdout and audit.stderr")
         actual_raw = (output / "review/audit_results.json").read_bytes()
-        expected_raw = (BASE / "independent_review/audit_results.json").read_bytes()
-        actual, expected = parse(actual_raw), parse(expected_raw)
+        actual = parse(actual_raw)
         receipt["audit_results"] = identity(actual_raw)
-        receipt["published_audit_results"] = identity(expected_raw)
-        receipt["audit_json_identical_to_published"] = actual == expected
-        receipt["audit_bytes_identical_to_published"] = actual_raw == expected_raw
+        receipt["retained_audit_results"] = reference["result_identity"]
+        receipt["audit_byte_identity_matches_retained"] = identity(actual_raw) == reference["result_identity"]
         receipt["checks"] = sum(actual["checks_by_category"].values())
         require(actual["passed"] and actual["failures"] == [], "independent audit found inconsistencies")
-        require(actual == expected, "recalculated audit differs from the published audit JSON")
+        require(receipt["audit_byte_identity_matches_retained"],
+                "recalculated audit differs from the retained original byte identity")
+        require(receipt["checks"] == reference["checks"], "audit check count changed")
+        checked_bytes(output / "review/AUDIT_ZH.md", original_manifest["AUDIT_ZH.md"])
+        require((output / "review/ARTIFACT_SHA256.json").read_bytes()
+                == (BASE / "independent_review/ARTIFACT_SHA256.json").read_bytes(),
+                "recalculated artifact manifest differs from the original")
         receipt["passed"] = True
     except Exception as error:
         receipt["error"] = {"type": type(error).__name__, "message": str(error)}
@@ -222,8 +236,7 @@ def main():
         write_new(output / "REPLAY_RECEIPT.json",
                   (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode())
     print(json.dumps({"passed": True, "checks": receipt["checks"],
-                      "audit_json_identical_to_published": True,
-                      "audit_bytes_identical_to_published": receipt["audit_bytes_identical_to_published"],
+                      "audit_byte_identity_matches_retained": receipt["audit_byte_identity_matches_retained"],
                       "output": str(output), "elapsed_seconds": receipt["elapsed_seconds"]}, indent=2))
     return 0
 

@@ -32,7 +32,7 @@
 ## 正式来源
 
 - Merton: <https://doi.org/10.1016/0022-0531(71)90038-X>；作者公开正式版 <https://www.sfu.ca/~kkasa/Merton_71.pdf>。
-- Duffie–Epstein: <https://doi.org/10.2307/2951600>；作者正式版 <https://people.bu.edu/lepstein/files-research/SDU1992.pdf>。
+- Duffie–Epstein: <https://doi.org/10.2307/2951600>；作者正式版 <https://doi.org/10.2307/2951600>。
 - Flow Matching: <https://openreview.net/pdf?id=PqvMRDCJT9t>。
 - Transfusion: <https://proceedings.iclr.cc/paper_files/paper/2025/hash/12678c3948153f4bc391f51e2082bd6e-Abstract-Conference.html>。
 - OmniFlow: <https://openaccess.thecvf.com/content/CVPR2025/papers/Li_OmniFlow_Any-to-Any_Generation_with_Multi-Modal_Rectified_Flows_CVPR_2025_paper.pdf>。

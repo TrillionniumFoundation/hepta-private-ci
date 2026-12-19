@@ -113,3 +113,9 @@ bytes 评分；树记录的完整算术核对与 192 个代表媒体的实际 by
 17 个 S32 和 9 个纯监督大 checkpoint 继续保留在远端，仅有完整文件身份和收集回执；
 离线复算不会把它们声明为已在本地重新哈希。父控执行成功也不等于科学内容成功。
 这里没有新的 encoder forward、训练、推理、总体置信区间或全局神经最优性结论。
+
+## 完整审计结果的保留位置与源码大小限制
+
+原始完整审计 JSON 为 902,858 bytes，超过仓库现有的 512,000-byte blob 限制。原 bytes 已保留为 [Hepta_NDU_S32_Pure_Independent_Audit_20261219.json](https://chatgpt.com/library?file_id=libfile_fde3_f-e98257c5a360819195c266b89b77582d_8da960a3c0b48191a74898256d846263&account_id=personal)；源码树使用 `independent_review/AUDIT_REFERENCE.json` 记录其原始 SHA-256、字节数、检查数及保存身份。`ARTIFACT_SHA256.json` 与原审计脚本保持原样。
+
+当前 replay v2 在本地重建完整 JSON，必须与原记录的字节数及 SHA-256 完全一致，并复核中文审阅和完整产物 hash 清单。无需下载第四份参考文件，也没有删除检查项、调整数值或放宽仓库大小规则。早先 replay_validation 记录对应 257d63a3 的 v1；本次验证记录另行保存。
