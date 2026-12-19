@@ -12,6 +12,7 @@ use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_paths::HeptaAgentLayout;
@@ -38,6 +39,8 @@ pub struct CognitiveCheckpointImage {
     sha256: Sha256Digest,
     bytes: u64,
     file: File,
+    // Last: the original writer stays held until the image descriptor closes.
+    writer_custody: Option<Arc<File>>,
 }
 
 impl CognitiveCheckpointImage {
@@ -67,6 +70,38 @@ impl CognitiveStore {
         expected: &CognitiveRecoveryAnchor,
         expected_sha256: &Sha256Digest,
     ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
+        Self::verify_retained_checkpoint_image_with_custody(
+            path,
+            expected,
+            expected_sha256,
+            /*writer_custody*/ None,
+        )
+        .await
+    }
+
+    /// Verify the same retained image while every SQLite worker retains this
+    /// exact original writer file. No grant or recovery witness is introduced.
+    pub async fn verify_retained_checkpoint_image_with_writer_custody(
+        path: &Path,
+        expected: &CognitiveRecoveryAnchor,
+        expected_sha256: &Sha256Digest,
+        writer_custody: Arc<File>,
+    ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
+        Self::verify_retained_checkpoint_image_with_custody(
+            path,
+            expected,
+            expected_sha256,
+            Some(writer_custody),
+        )
+        .await
+    }
+
+    async fn verify_retained_checkpoint_image_with_custody(
+        path: &Path,
+        expected: &CognitiveRecoveryAnchor,
+        expected_sha256: &Sha256Digest,
+        writer_custody: Option<Arc<File>>,
+    ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
         let owner = rustix::process::geteuid().as_raw();
         let _directory = private_directory(
             path.parent()
@@ -89,7 +124,7 @@ impl CognitiveStore {
                 "retained material differs from Root's pre-crash digest",
             ));
         }
-        validate_image(path, expected).await?;
+        validate_image(path, expected, writer_custody.as_ref()).await?;
         if private_file(path, owner)? != identity || digest_image(&file)?.0 != digest {
             return Err(invalid("retained material changed during verification"));
         }
@@ -99,6 +134,7 @@ impl CognitiveStore {
             sha256: digest,
             bytes,
             file,
+            writer_custody,
         })
     }
 
@@ -118,6 +154,42 @@ impl CognitiveStore {
         source_uid: u32,
         expected: &CognitiveRecoveryAnchor,
         destination: &Path,
+    ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
+        Self::capture_live_checkpoint_image_with_custody(
+            layout,
+            source_uid,
+            expected,
+            destination,
+            /*writer_custody*/ None,
+        )
+        .await
+    }
+
+    /// Capture under the same original writer file through SQL, blocking image
+    /// synchronization and the returned image's eventual installation or drop.
+    pub async fn capture_live_checkpoint_image_with_writer_custody(
+        layout: &HeptaAgentLayout,
+        source_uid: u32,
+        expected: &CognitiveRecoveryAnchor,
+        destination: &Path,
+        writer_custody: Arc<File>,
+    ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
+        Self::capture_live_checkpoint_image_with_custody(
+            layout,
+            source_uid,
+            expected,
+            destination,
+            Some(writer_custody),
+        )
+        .await
+    }
+
+    async fn capture_live_checkpoint_image_with_custody(
+        layout: &HeptaAgentLayout,
+        source_uid: u32,
+        expected: &CognitiveRecoveryAnchor,
+        destination: &Path,
+        writer_custody: Option<Arc<File>>,
     ) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
         super::validate_requirement(
             layout,
@@ -151,16 +223,12 @@ impl CognitiveStore {
         let config = SqliteConfig::from_sqlite_home(
             AbsolutePathBuf::try_from(root.to_path_buf()).map_err(unavailable)?,
         );
-        let pool = config
-            .open_read_only_pool(&source)
-            .await
-            .map_err(unavailable)?;
+        let destination_text = destination
+            .to_str()
+            .ok_or_else(|| invalid("non-UTF8 image path"))?;
+        let pool = open_image_pool(&config, &source, writer_custody.as_ref()).await?;
         let copied = sqlx::query("VACUUM INTO ?")
-            .bind(
-                destination
-                    .to_str()
-                    .ok_or_else(|| invalid("non-UTF8 image path"))?,
-            )
+            .bind(destination_text)
             .execute(&pool)
             .await;
         pool.close().await;
@@ -176,28 +244,21 @@ impl CognitiveStore {
                 "new image path no longer names its retained descriptor",
             ));
         }
-        validate_image(destination, expected).await?;
+        validate_image(destination, expected, writer_custody.as_ref()).await?;
         let path = destination.to_path_buf();
         let cut = expected.clone();
-        tokio::task::spawn_blocking(move || {
-            image.sync_all().map_err(unavailable)?;
-            directory.sync_all().map_err(unavailable)?;
-            let (sha256, bytes) = digest_image(&image)?;
-            if private_file(&path, owner)? != current_image {
-                return Err(invalid(
-                    "image changed after independent semantic verification",
-                ));
-            }
-            Ok(CognitiveCheckpointImage {
-                path,
-                cut,
-                sha256,
-                bytes,
-                file: image,
-            })
-        })
-        .await
-        .map_err(unavailable)?
+        let finish = CapturedImage {
+            image,
+            directory,
+            path,
+            cut,
+            owner,
+            current_image,
+            writer_custody,
+        };
+        tokio::task::spawn_blocking(move || finish.synchronize())
+            .await
+            .map_err(unavailable)?
     }
 }
 
@@ -208,6 +269,7 @@ pub use install::InstalledRootCheckpointImage;
 async fn validate_image(
     path: &Path,
     expected: &CognitiveRecoveryAnchor,
+    writer_custody: Option<&Arc<File>>,
 ) -> Result<(), CognitiveRecoveryError> {
     for suffix in ["-wal", "-shm", "-journal"] {
         match PathBuf::from(format!("{}{suffix}", path.display())).symlink_metadata() {
@@ -224,11 +286,12 @@ async fn validate_image(
         )
         .map_err(unavailable)?,
     );
-    let pool = config
-        .open_read_only_pool(path)
-        .await
-        .map_err(unavailable)?;
+    let pool = open_image_pool(&config, path, writer_custody).await?;
     let checked = async {
+        #[cfg(test)]
+        crate::cognitive_store::custody_test_support::pause_if_armed(&pool, path)
+            .await
+            .map_err(unavailable)?;
         let mut transaction = pool.begin().await.map_err(unavailable)?;
         let observed = capture_recovery_anchor(&mut transaction, &expected.owner_agent_id)
             .await
@@ -252,6 +315,55 @@ async fn validate_image(
     .await;
     pool.close().await;
     checked
+}
+
+async fn open_image_pool(
+    config: &SqliteConfig,
+    path: &Path,
+    writer_custody: Option<&Arc<File>>,
+) -> Result<sqlx::SqlitePool, CognitiveRecoveryError> {
+    match writer_custody {
+        Some(writer) => {
+            config
+                .open_read_only_pool_with_custody(path, Arc::clone(writer))
+                .await
+        }
+        None => config.open_read_only_pool(path).await,
+    }
+    .map_err(unavailable)
+}
+
+// One owned closure value fixes drop order on errors as well as cancellation:
+// image/directory descriptors close before the original writer is released.
+struct CapturedImage {
+    image: File,
+    directory: File,
+    path: PathBuf,
+    cut: CognitiveRecoveryAnchor,
+    owner: u32,
+    current_image: (u64, u64, u64, i64, i64),
+    writer_custody: Option<Arc<File>>,
+}
+
+impl CapturedImage {
+    fn synchronize(self) -> Result<CognitiveCheckpointImage, CognitiveRecoveryError> {
+        self.image.sync_all().map_err(unavailable)?;
+        self.directory.sync_all().map_err(unavailable)?;
+        let (sha256, bytes) = digest_image(&self.image)?;
+        if private_file(&self.path, self.owner)? != self.current_image {
+            return Err(invalid(
+                "image changed after independent semantic verification",
+            ));
+        }
+        Ok(CognitiveCheckpointImage {
+            path: self.path,
+            cut: self.cut,
+            sha256,
+            bytes,
+            file: self.image,
+            writer_custody: self.writer_custody,
+        })
+    }
 }
 
 fn private_directory(path: &Path, owner: u32) -> Result<File, CognitiveRecoveryError> {

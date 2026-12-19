@@ -50,6 +50,16 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_store_open.rs"]
+mod open;
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_custody_test_support.rs"]
+mod custody_test_support;
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_custody_tests.rs"]
+mod custody_tests;
+
 #[path = "cognitive_store_gate.rs"]
 mod gate;
 pub(crate) use gate::CognitiveCommitGate;
@@ -390,56 +400,17 @@ impl CognitiveStore {
     /// descendants and the main file are created with current-user ownership;
     /// existing objects are validated without repairing their owner or ACL.
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, CognitiveStoreError> {
-        let root = create_private_directory(layout.cognitive_root())?;
-        let open_guard = CognitiveStoreOpenGuard::acquire_shared(&root)?;
-        let path = resolve_active_database_path(&root)?;
-        let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
-            .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
-        let sqlite_config = SqliteConfig::from_sqlite_home(sqlite_home);
-        // Newly opened SQLite sidecars inherit the main database permissions.
-        #[cfg(unix)]
-        sqlite_config
-            .prepare_private_bootstrap_database(&path)
-            .map_err(unavailable)?;
-        #[cfg(windows)]
-        windows::prepare_private_bootstrap_database(&root, &path)?;
-        let commit_gate = gate::CognitiveCommitGate::default();
-        let pool_gate = commit_gate.clone();
-        let pool = sqlite_config
-            .open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed())
-            .await
-            .map_err(unavailable)?;
-        let mut migration = pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        MIGRATOR
-            .run_direct(/*target*/ None, &mut *migration, /*skip*/ false)
-            .await
-            .map_err(classify_migrate_error)?;
-        migration.commit().await.map_err(unavailable)?;
-        #[cfg(not(unix))]
-        protect_database_file(&path)?;
-        sqlx::query(
-            "INSERT INTO cognitive_meta (singleton, schema_version, owner_agent_id)
-             VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
-        )
-        .bind(i64::from(COGNITIVE_SCHEMA_VERSION))
-        .bind(layout.agent_id().as_str())
-        .execute(&pool)
-        .await
-        .map_err(unavailable)?;
-        verify_store(&pool, layout.agent_id()).await?;
-        Ok(Self {
-            pool,
-            observation_pool: None,
-            checkpoint_barrier: None,
-            bound_publication: None,
-            owner_agent_id: layout.agent_id().clone(),
-            commit_gate,
-            path,
-            _open_guard: Some(open_guard),
-        })
+        open::open(layout, open::WriterCustody::Unretained).await
+    }
+
+    /// Open with the caller's already-held original writer file retained by
+    /// every SQLite connection until the actual handle closes. This adds no
+    /// authority or recovery witness; all existing open checks still apply.
+    pub async fn open_with_writer_custody(
+        layout: &HeptaAgentLayout,
+        writer_custody: Arc<File>,
+    ) -> Result<Self, CognitiveStoreError> {
+        open::open(layout, open::WriterCustody::Retained(writer_custody)).await
     }
 
     /// Close the shared connection pool before releasing this handle's store fence.

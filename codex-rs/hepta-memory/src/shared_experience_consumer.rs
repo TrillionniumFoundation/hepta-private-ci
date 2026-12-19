@@ -10,6 +10,7 @@ use crate::CognitiveStoreError as E;
 use crate::FederationConsumerAccess;
 use crate::cognitive_model::MAX_MEMORY_BYTES;
 use crate::cognitive_model::MAX_SOURCE_BYTES;
+use crate::cognitive_store::CognitiveCommitGate;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
 use codex_hepta_contracts::Sha256Digest;
@@ -63,6 +64,7 @@ impl SharedReplaySourceEvidenceV1 {
 /// No decoder, public constructor or returned receipt can recreate this entry.
 pub struct SharedReplayConsumerEntryV1 {
     sources: Vec<SharedReplaySourceEvidenceV1>,
+    owner_gates: Vec<CognitiveCommitGate>,
     deadline: Instant,
 }
 
@@ -74,8 +76,12 @@ impl SharedReplayConsumerEntryV1 {
 
     /// Recheck elapsed and wall-clock windows at an actual nested use boundary.
     /// SQLite excludes Memory/grant mutations until the whole callback returns.
+    /// The same original pool generation must also remain unfenced.
     /// This does not grant ModelUpdate or interpret the parameter-scope string.
     pub fn check_current(&self) -> Result<(), E> {
+        for gate in &self.owner_gates {
+            gate.require_open()?;
+        }
         if Instant::now() >= self.deadline {
             return Err(E::Unavailable("shared Replay consumer deadline".into()));
         }
@@ -136,7 +142,10 @@ pub async fn with_shared_replay_sources_v1<T>(
     });
     let mut ids = BTreeSet::new();
     let mut total = 0;
+    let mut owner_gates = Vec::with_capacity(ordered.len());
     for owner in &ordered {
+        owner.store.commit_gate.require_open()?;
+        owner_gates.push(owner.store.commit_gate.clone());
         if owner.expected.is_empty() || owner.expected.len() > 16 {
             return Err(E::Invalid("shared Replay grant count".into()));
         }
@@ -164,14 +173,10 @@ pub async fn with_shared_replay_sources_v1<T>(
         let mut sources = Vec::with_capacity(total);
         let mut remaining = budget.maximum_content_bytes;
         for owner in ordered {
-            transactions.push(
-                owner
-                    .store
-                    .pool
-                    .begin_with("BEGIN IMMEDIATE")
-                    .await
-                    .map_err(unavailable)?,
-            );
+            // The existing managed barrier owns this same database's real
+            // writer lock without acquiring a Dirty ACK or granting commits.
+            // Legacy stores retain their original BEGIN IMMEDIATE behavior.
+            transactions.push(owner.store.begin_checkpoint_barrier().await?);
             let tx = transactions
                 .last_mut()
                 .ok_or_else(|| E::Unavailable("shared Replay transaction missing".into()))?;
@@ -185,7 +190,11 @@ pub async fn with_shared_replay_sources_v1<T>(
                 );
             }
         }
-        let entry = SharedReplayConsumerEntryV1 { sources, deadline };
+        let entry = SharedReplayConsumerEntryV1 {
+            sources,
+            owner_gates,
+            deadline,
+        };
         entry.check_current()?;
         Ok::<_, E>(entry)
     })
@@ -273,7 +282,11 @@ async fn read_evidence(
     {
         return Err(E::Corrupt("shared Replay source content bounds".into()));
     }
-    let bytes = memory_bytes as u64 + sizes.iter().map(|n| n.unwrap_or(0) as u64).sum::<u64>();
+    let bytes = memory_bytes as u64
+        + sizes
+            .iter()
+            .map(|n| n.unwrap_or(/*default*/ 0) as u64)
+            .sum::<u64>();
     *remaining = remaining
         .checked_sub(bytes)
         .ok_or_else(|| E::Invalid("shared Replay content budget".into()))?;

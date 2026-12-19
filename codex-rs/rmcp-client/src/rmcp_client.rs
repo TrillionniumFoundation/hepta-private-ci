@@ -7,6 +7,7 @@ use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
 use std::sync::OnceLock;
 use std::sync::PoisonError;
+use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -126,6 +127,7 @@ enum ClientState {
     Ready {
         service: Arc<RunningService<RoleClient, ElicitationClientService>>,
         oauth: Option<OAuthPersistor>,
+        retained_lifetime: crate::retained_tool_session::RetainedSessionLifetime,
     },
     Closed,
 }
@@ -161,6 +163,7 @@ enum TransportRecipe {
         auth_provider: Option<SharedAuthProvider>,
         redirect_mode: StreamableHttpRedirectMode,
         initialize_deadline: Arc<StdMutex<Option<Instant>>>,
+        single_attempt_requests: Arc<AtomicBool>,
     },
 }
 
@@ -385,6 +388,70 @@ impl RmcpClient {
         self.protocol_mode
     }
 
+    /// Retain the exact initialized peer for calls which must never be repaired
+    /// or replayed. HTTP becomes strictly non-redirecting on the original peer;
+    /// OAuth transports (including access-token-only fallback) and opaque
+    /// delegated HTTP credentials are refused. The original HTTP capability
+    /// must explicitly support sending once below its authentication layer.
+    pub async fn retain_tool_session(&self) -> Result<crate::RetainedMcpToolSession> {
+        let state = self.state.lock().await;
+        let transport_allowed = match &self.transport_recipe {
+            TransportRecipe::InProcess { .. } | TransportRecipe::Stdio { .. } => true,
+            TransportRecipe::StreamableHttp {
+                bearer_token,
+                http_headers,
+                env_http_headers,
+                pinned_credential_store,
+                http_client,
+                auth_provider,
+                ..
+            } => {
+                pinned_credential_store.get().is_none()
+                    && auth_provider.is_none()
+                    && !matches!(
+                        bearer_token,
+                        Some(StreamableHttpBearerToken::ProvidedByHttpClient)
+                    )
+                    && http_client.supports_single_attempt_requests()
+                    && (bearer_token.is_some()
+                        || http_headers
+                            .as_ref()
+                            .is_some_and(|headers| !headers.is_empty())
+                        || env_http_headers
+                            .as_ref()
+                            .is_some_and(|headers| !headers.is_empty()))
+            }
+        };
+        if !transport_allowed || self.protocol_mode != McpProtocolMode::Legacy {
+            return Err(anyhow!(
+                "MCP transport does not support retained single-attempt calls"
+            ));
+        }
+        match &*state {
+            ClientState::Ready {
+                service,
+                retained_lifetime,
+                ..
+            } => {
+                if let TransportRecipe::StreamableHttp {
+                    single_attempt_requests,
+                    ..
+                } = &self.transport_recipe
+                {
+                    // Monotonic for this original peer: subsequent HTTP posts use
+                    // the existing transport's no-retry capability, never a new client.
+                    single_attempt_requests.store(true, Ordering::Release);
+                }
+                Ok(crate::RetainedMcpToolSession {
+                    service: Arc::clone(service),
+                    lifetime: retained_lifetime.0.clone(),
+                })
+            }
+            ClientState::Connecting { .. } => Err(anyhow!("MCP client not initialized")),
+            ClientState::Closed => Err(anyhow!("MCP client is shut down")),
+        }
+    }
+
     pub async fn new_in_process_client(
         factory: Arc<dyn InProcessTransportFactory>,
     ) -> io::Result<Self> {
@@ -563,6 +630,7 @@ impl RmcpClient {
             auth_provider,
             redirect_mode,
             initialize_deadline: Arc::new(StdMutex::new(None)),
+            single_attempt_requests: Arc::default(),
         };
         let transport = Self::create_pending_transport(&transport_recipe).await?;
         Ok(Self {
@@ -634,6 +702,7 @@ impl RmcpClient {
             *guard = ClientState::Ready {
                 service,
                 oauth: oauth_persistor.clone(),
+                retained_lifetime: Default::default(),
             };
         }
 
@@ -1020,6 +1089,7 @@ impl RmcpClient {
                 auth_provider,
                 redirect_mode,
                 initialize_deadline,
+                single_attempt_requests,
             } => {
                 let has_configured_headers = matches!(
                     bearer_token,
@@ -1143,8 +1213,11 @@ impl RmcpClient {
                         Err(err) => Err(err),
                     }
                 } else {
+                    // Session repair belongs to RmcpClient, where replacing the peer
+                    // revokes retained handles. The SDK must never replay an effect.
                     let mut http_config =
-                        StreamableHttpClientTransportConfig::with_uri(url.clone());
+                        StreamableHttpClientTransportConfig::with_uri(url.clone())
+                            .reinit_on_expired_session(/*enable*/ false);
                     if let Some(StreamableHttpBearerToken::Resolved(bearer_token)) = bearer_token {
                         http_config = http_config.auth_header(bearer_token.clone());
                     }
@@ -1157,7 +1230,8 @@ impl RmcpClient {
                             has_configured_headers,
                             *redirect_mode,
                             Arc::clone(initialize_deadline),
-                        ),
+                        )
+                        .with_single_attempt_requests(Arc::clone(single_attempt_requests)),
                         http_config,
                     );
                     Ok(PendingTransport::StreamableHttp { transport })
@@ -1472,6 +1546,7 @@ impl RmcpClient {
             *guard = ClientState::Ready {
                 service,
                 oauth: oauth_persistor.clone(),
+                retained_lifetime: Default::default(),
             };
         }
 

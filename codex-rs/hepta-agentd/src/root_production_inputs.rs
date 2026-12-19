@@ -61,16 +61,89 @@ pub async fn receive_root_production_inputs(
     timeout: Duration,
     lifetime: Duration,
 ) -> Result<AgentdRootProductionInputs, AgentdError> {
+    if lifetime.is_zero() || lifetime > Duration::from_secs(300) {
+        return Err(refused("bounded original Root bootstrap timing required"));
+    }
+    let end = Instant::now()
+        .checked_add(lifetime)
+        .ok_or_else(|| refused("original Root bootstrap deadline overflow"))?;
+    receive_root_production_inputs_until(bootstrap, root_pidfd, writer, expected, timeout, end)
+        .await
+}
+
+/// The production launcher supplies its already captured session end.
+/// The opaque three-right descriptor remains the only late-writer source.
+pub(crate) async fn receive_root_production_inputs_until(
+    bootstrap: File,
+    root_pidfd: OwnedFd,
+    writer: &crate::RootProductionWriterDescriptor,
+    expected: &AgentdIdentity,
+    timeout: Duration,
+    end: Instant,
+) -> Result<AgentdRootProductionInputs, AgentdError> {
+    require_receive_timing(timeout, end)?;
+    let writer_file = writer.retain_for(expected)?;
+    receive_retaining_writer(bootstrap, root_pidfd, writer_file, expected, timeout, end).await
+}
+
+/// Fresh startup retains the original Config's prepared file description.
+/// This accepts only that opaque preparation, never an arbitrary File or DTO.
+pub(crate) async fn receive_prepared_root_production_inputs(
+    bootstrap: File,
+    root_pidfd: OwnedFd,
+    prepared: &crate::PreparedRootAgentdConfig,
+    timeout: Duration,
+    end: Instant,
+) -> Result<AgentdRootProductionInputs, AgentdError> {
+    require_receive_timing(timeout, end)?;
+    let writer_file = prepared.retain_writer_for_receive()?;
+    receive_retaining_writer(
+        bootstrap,
+        root_pidfd,
+        writer_file,
+        prepared.identity(),
+        timeout,
+        end,
+    )
+    .await
+}
+
+fn require_receive_timing(timeout: Duration, end: Instant) -> Result<(), AgentdError> {
     if timeout.is_zero()
         || timeout > Duration::from_millis(500)
-        || lifetime.is_zero()
-        || lifetime > Duration::from_secs(300)
+        || remaining(end)? > Duration::from_secs(300)
     {
         return Err(refused("bounded original Root bootstrap timing required"));
     }
-    let end = Instant::now() + lifetime;
+    Ok(())
+}
+
+async fn receive_retaining_writer(
+    bootstrap: File,
+    root_pidfd: OwnedFd,
+    writer_file: Arc<File>,
+    expected: &AgentdIdentity,
+    timeout: Duration,
+    end: Instant,
+) -> Result<AgentdRootProductionInputs, AgentdError> {
+    tokio::time::timeout_at(
+        tokio::time::Instant::from_std(end),
+        receive_retaining_writer_before(bootstrap, root_pidfd, writer_file, expected, timeout, end),
+    )
+    .await
+    .map_err(|_| refused("original Root bootstrap deadline elapsed"))?
+}
+
+async fn receive_retaining_writer_before(
+    bootstrap: File,
+    root_pidfd: OwnedFd,
+    writer_file: Arc<File>,
+    expected: &AgentdIdentity,
+    timeout: Duration,
+    end: Instant,
+) -> Result<AgentdRootProductionInputs, AgentdError> {
+    remaining(end)?;
     let bundle = read_bootstrap(bootstrap, expected)?;
-    let writer_file = writer.retain_for(expected)?;
     let root = &bundle.root;
     crate::root_observation_stream::check_lifetime(&root_pidfd).map_err(protocol)?;
     // The original server accepts all fixed lanes before serving any request.

@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::CognitiveSourceOutboxTarget;
+use crate::ProductionAndroidTextTarget;
 use crate::ProductionCalculatorTarget;
 use crate::ProductionHos2Target;
 use crate::ProductionNotesTarget;
@@ -16,6 +17,7 @@ pub struct ProductionTargetEntry<'a>(EntryKind<'a>);
 #[derive(Clone, Copy)]
 enum EntryKind<'a> {
     Unsupported,
+    Android(&'a ProductionAndroidTextTarget),
     Notes(&'a ProductionNotesTarget),
     Calculator(&'a ProductionCalculatorTarget),
     Hos2(&'a ProductionHos2Target),
@@ -25,6 +27,10 @@ enum EntryKind<'a> {
 impl<'a> ProductionTargetEntry<'a> {
     pub(crate) fn unsupported() -> Self {
         Self(EntryKind::Unsupported)
+    }
+
+    pub(crate) fn android(target: &'a ProductionAndroidTextTarget) -> Self {
+        Self(EntryKind::Android(target))
     }
 
     pub(crate) fn notes(target: &'a ProductionNotesTarget) -> Self {
@@ -52,6 +58,9 @@ impl<'a> ProductionTargetEntry<'a> {
     ) -> Result<(), ProductionWriterError> {
         let valid = match self.0 {
             EntryKind::Unsupported => false,
+            EntryKind::Android(target) => {
+                destination == target.destination_id() && topic == crate::ANDROID_SET_TEXT_TOPIC_V1
+            }
             EntryKind::Notes(target) => {
                 destination == target.destination_id()
                     && crate::production_notes::is_notes_topic(topic)
@@ -91,6 +100,7 @@ impl<'a> ProductionTargetEntry<'a> {
         request: ProductionDispatchRequest,
     ) -> Result<ProductionDispatchFuture<'a>, ProductionWriterError> {
         match self.0 {
+            EntryKind::Android(target) => Ok(target.dispatch(request)),
             EntryKind::Notes(target) => Ok(target.dispatch(request)),
             EntryKind::Calculator(target) => Ok(target.dispatch(request)),
             EntryKind::Hos2(target) => Ok(target.dispatch(request)),

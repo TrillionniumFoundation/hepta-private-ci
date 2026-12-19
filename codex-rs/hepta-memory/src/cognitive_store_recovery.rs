@@ -109,6 +109,10 @@ impl CognitiveStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(unavailable)?;
+        #[cfg(all(test, unix))]
+        super::custody_test_support::pause_acquired_if_armed(&mut *transaction, &self.path)
+            .await
+            .map_err(unavailable)?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
         // Observation cannot publish Current or reopen the commit gate.
         transaction.rollback().await.map_err(unavailable)?;
