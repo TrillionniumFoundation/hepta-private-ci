@@ -12,6 +12,7 @@ use codex_config::types::McpServerConfig;
 use codex_config::types::McpServerTransportConfig;
 use codex_core::TurnInputRequest;
 use codex_core::config::Config;
+use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ToolPolicyContributor;
 use codex_features::Feature;
@@ -21,7 +22,10 @@ use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::HookEventName;
 use codex_protocol::protocol::HookOutputEntryKind;
 use codex_protocol::protocol::HookRunStatus;
+use codex_protocol::protocol::ThreadSettingsOverrides;
+use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
+use core_test_support::PathExt;
 use core_test_support::hooks::trust_discovered_hooks;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -34,6 +38,8 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_wine_exec;
 use core_test_support::stdio_server_bin;
+use core_test_support::submit_thread_settings;
+use core_test_support::test_codex::local;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event;
 use core_test_support::wait_for_mcp_server;
@@ -424,6 +430,21 @@ async fn run_mcp_permission_request_hook_test(outcome: PermissionRequestHookOutc
         });
     let test = builder.build_with_remote_and_local_env(&server).await?;
     wait_for_mcp_server(&test.codex, RMCP_SERVER).await?;
+    // Legacy command hooks run on the controller; retain the remote MCP selection.
+    let mut environments = test.codex.environment_selections().await;
+    environments.retain(|environment| environment.environment_id != LOCAL_ENVIRONMENT_ID);
+    environments.insert(0, local(test.cwd.path().abs()));
+    submit_thread_settings(
+        &test.codex,
+        ThreadSettingsOverrides {
+            environments: Some(TurnEnvironmentSelections::new(
+                test.cwd.path().abs(),
+                environments,
+            )),
+            ..Default::default()
+        },
+    )
+    .await?;
 
     let responses = mount_sse_sequence(
         &server,
