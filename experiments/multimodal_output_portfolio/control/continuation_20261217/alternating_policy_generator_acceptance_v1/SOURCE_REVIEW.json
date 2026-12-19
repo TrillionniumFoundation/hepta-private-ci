@@ -1,0 +1,345 @@
+{
+  "schema": "hepta.alternating-policy-generator.static-source-review.v1",
+  "document": {
+    "git_blob": "757193c718b09e277b5571e44a8ad4afdbb133be",
+    "bytes": 16937,
+    "sha256": "d38135c7419bca6bef777e03c3d100433ade421b01b881d138fdddb4f307415a",
+    "lf_lines": 208,
+    "full_git_readback_equal": true
+  },
+  "notation": {
+    "theta": "generator/non-policy parameter block",
+    "phi": "shared policy_w/b 115 F32 words",
+    "g": "recursive driver"
+  },
+  "existing_proofs_and_reports": [
+    {
+      "role": "joint-model-policy prior proof",
+      "git_blob": "6925356adbc596d4a3f064b65b810f79d42e5338",
+      "bytes": 14057,
+      "sha256": "b2f7040c66ddb4dd30af178a552d2a4f7e528f49f0799121feb19037a00fb565",
+      "lines": 190,
+      "reading_scope": "full 190 LF lines"
+    },
+    {
+      "role": "local-policy prior proof",
+      "git_blob": "c268834fd0ff8c61260dbb7e1b2330cbf3486b06",
+      "bytes": 8460,
+      "sha256": "dfcb621fb540b6bb0e556bdf78a4f2e74cf5f80f6b175f4eb3386a033ffe9265",
+      "lines": 123,
+      "reading_scope": "full 123 LF lines"
+    },
+    {
+      "role": "minimal wiring prior interface",
+      "git_blob": "ef60495a36e08d82a252141de6074f3915f409b9",
+      "bytes": 13376,
+      "sha256": "55bd55fbcdc2c5813c83ed2534d36b1eec5bf0877ed3275f5d689a19e683b04a",
+      "lines": 89,
+      "reading_scope": "full 89 LF lines; parameter-symbol roles translated explicitly"
+    },
+    {
+      "role": "rank report",
+      "git_blob": "ceaccc0a53e43029361b72e3be1d5fb8553d9e29",
+      "bytes": 4406,
+      "sha256": "eeb2bfc163934ee3393a8555c91791d61795b9d20261806b3822b7ad0c307496",
+      "lines": 35,
+      "reading_scope": "full 35 LF lines; no recomputation of rank elimination"
+    },
+    {
+      "role": "rank exact data",
+      "git_blob": "a8f1fb368643567b2b9ae89e91d04c15b3da8926",
+      "bytes": 35334,
+      "sha256": "6fcc11cc734c651e9f7e0a82948734766ec0eb82fc47aa6519525c053b259d74",
+      "lines": 2992,
+      "reading_scope": "full original hash and selected dimension/minor/nullspace/scope fields; no claim of independent full determinant or RREF recomputation"
+    },
+    {
+      "role": "saved 72 actor input words",
+      "git_blob": "2fb707efa2563f85903cebce47b9948a7d13e19e",
+      "bytes": 31510,
+      "sha256": "a74064cea087326348c797b2123c7664cc7aa9a23c020e47582f0933da761c48",
+      "reading_scope": "full bytes/hash/JSON; all 72 rows' exact constant masks/bias/budget relation and 40 unique input words checked as data"
+    }
+  ],
+  "implementation_inherited": [
+    {
+      "role": "policy-only",
+      "git_blob": "1aa2b4939347819ecc38388c1aa908db726eac60",
+      "reading_scope": "prior complete static peer; this task re-read legal/integer policy, baseline validation/replay, quantities, selection, checkpoint patch and post-selection evaluation"
+    },
+    {
+      "role": "policy protocol",
+      "git_blob": "50b9a72d825a21c3214500ace783c025dde6102e",
+      "reading_scope": "full final protocol"
+    },
+    {
+      "role": "model",
+      "git_blob": "9c47234440eebd7d399b041f74fb47a5571bd6a1",
+      "reading_scope": "prior complete static review; current reasoning uses its fixed role split and actual actor inputs"
+    },
+    {
+      "role": "tree",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+      "reading_scope": "prior complete static review; exact score/cost/count functions also re-read from the byte-identical policy implementation"
+    },
+    {
+      "role": "worker",
+      "git_blob": "a7e901fa7fa4546aee798c36ef16d050a97bdc60",
+      "reading_scope": "existing complete peer and interface report; no claim of a fresh full-body read in this task"
+    },
+    {
+      "role": "quality promises",
+      "git_blob": "9d380d1b4cd3ccf9bf42aaef28d087e217df1b6a",
+      "reading_scope": "previous complete proof review inherited, cited for scopes and online conditional promises"
+    },
+    {
+      "role": "public occupancy relaxation",
+      "git_blob": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717",
+      "reading_scope": "previous complete proof review inherited; shared-NN relaxation boundary only"
+    },
+    {
+      "role": "finite affine policy comparison",
+      "git_blob": "bd066349e26d69959e02e283f3927f1e01ae52dd",
+      "reading_scope": "existing authored finite-operator proof, not a claim that current CE training uses general BSDE"
+    }
+  ],
+  "actual_data_observations": {
+    "schema": "hepta.alternating-policy-generator.actual-binding-notes.v1",
+    "sources": {
+      "actual_result": {
+        "git_blob": "41cc00eeb4114dbbd632c24fd472c9888f13fb81",
+        "bytes": 10785,
+        "sha256": "bcb37d6f4c028c3f292bdad704e19670253a0c840dcdbb43ec204f7d64d121c3"
+      },
+      "actual_manifest": {
+        "git_blob": "835e84ccf34e3716e31287fe39b1e36964955c2b",
+        "bytes": 8831,
+        "sha256": "b4e1b3cd0f485cf50fa85259691f9535ee62ecb48bb889f0775e0cba58c35117"
+      },
+      "actual_selection": {
+        "git_blob": "766ac9fd7e4d8ebb0f2f99ce34293cececfabb31",
+        "bytes": 22933,
+        "sha256": "9a11814583fd32104bdec5cdb1fbbae3f4491455eb62542fbe3eb06ae028eece"
+      },
+      "actual_evaluation": {
+        "git_blob": "eb246aec098e3dea2f159028dfcc0f48a10c74dc",
+        "bytes": 34271,
+        "sha256": "c430129827556ee6aa9b5c117da650a909722114e6f222b49045cf0600c80f1d"
+      },
+      "actual_word_diff": {
+        "git_blob": "feb6b55e44e4ac65f0ae774f512a699ff2969585",
+        "bytes": 15606,
+        "sha256": "3a158a53e1afe0d90a0c730da61564c91a30dc9aaa472043c02e961e2f10c7a5"
+      },
+      "rank": {
+        "git_blob": "ceaccc0a53e43029361b72e3be1d5fb8553d9e29",
+        "bytes": 4406,
+        "sha256": "eeb2bfc163934ee3393a8555c91791d61795b9d20261806b3822b7ad0c307496",
+        "lines": 35
+      },
+      "rank_exact": {
+        "git_blob": "a8f1fb368643567b2b9ae89e91d04c15b3da8926",
+        "bytes": 35334,
+        "sha256": "6fcc11cc734c651e9f7e0a82948734766ec0eb82fc47aa6519525c053b259d74",
+        "lines": 2992
+      }
+    },
+    "scope": "Five new original JSON files and existing rank evidence; no 60-file or payload rescore/reexecution assertion.",
+    "selected_checkpoint_sha256": "ef11b38c9b2db74c51930b042ece9f682d333faf52c8dfce958d58ab7334fee2",
+    "actual_parameter_delta": [
+      "2147483709",
+      "2147483648"
+    ],
+    "eval_all_text_weighted_delta": [
+      "-76591",
+      "8149729280"
+    ],
+    "train_gain_lower": [
+      "48864758696119343926106528323405103168750668027156550255",
+      "1569275433846670190958947355801916604025588861116008628224"
+    ],
+    "train_counts_all_bias_equal": true,
+    "old_strict_B_passed": false,
+    "checks": [
+      {
+        "name": "manifest_matches:result.json",
+        "passed": true
+      },
+      {
+        "name": "manifest_matches:selection.json",
+        "passed": true
+      },
+      {
+        "name": "manifest_matches:evaluation.json",
+        "passed": true
+      },
+      {
+        "name": "manifest_matches:policy_word_diff.json",
+        "passed": true
+      },
+      {
+        "name": "manifest_59_plus_self",
+        "passed": true
+      },
+      {
+        "name": "actual_920_counts",
+        "passed": true
+      },
+      {
+        "name": "actual_flags_scope",
+        "passed": true
+      },
+      {
+        "name": "actual_winners",
+        "passed": true
+      },
+      {
+        "name": "train_count_law_equal",
+        "passed": true
+      },
+      {
+        "name": "train_interval_equal",
+        "passed": true
+      },
+      {
+        "name": "train_mu_equal:best_all_policy",
+        "passed": true
+      },
+      {
+        "name": "eval_mu_equal:best_all_policy",
+        "passed": true
+      },
+      {
+        "name": "complete_counts:best_all_policy",
+        "passed": true
+      },
+      {
+        "name": "gain_report:best_all_policy",
+        "passed": true
+      },
+      {
+        "name": "unquantized_margin:best_all_policy",
+        "passed": true
+      },
+      {
+        "name": "train_mu_equal:best_bias_update",
+        "passed": true
+      },
+      {
+        "name": "eval_mu_equal:best_bias_update",
+        "passed": true
+      },
+      {
+        "name": "complete_counts:best_bias_update",
+        "passed": true
+      },
+      {
+        "name": "gain_report:best_bias_update",
+        "passed": true
+      },
+      {
+        "name": "unquantized_margin:best_bias_update",
+        "passed": true
+      },
+      {
+        "name": "actual_word_diff_one_each",
+        "passed": true
+      },
+      {
+        "name": "same_actual_parameter_words",
+        "passed": true
+      },
+      {
+        "name": "exact_word_delta",
+        "passed": true
+      },
+      {
+        "name": "72_raw_input_rows",
+        "passed": true
+      },
+      {
+        "name": "four_masks_bias_one_and_budget_sum",
+        "passed": true
+      },
+      {
+        "name": "40_unique_input_words",
+        "passed": true
+      },
+      {
+        "name": "eval_all_text_weighted_drop",
+        "passed": true
+      }
+    ],
+    "checks_count": 27,
+    "all_passed": true
+  },
+  "scientific_limits": {
+    "same_eta_one_finite_root_mixture_only": true,
+    "old_strict_B_unchanged": true,
+    "fixed_mu_tie_passes_old_B": false,
+    "optional_policy_weighted_floor_current_implementation": false,
+    "new_G_actual_result": null,
+    "all_60_originals_independently_received": false,
+    "model_or_actor_reexecution": false,
+    "payload_rescoring": false,
+    "rank_algorithm_reexecution": false,
+    "offline_search_cost_in_current_J": false,
+    "natural_population_uniform_error": null,
+    "deployment_or_owner_authority": false
+  },
+  "mathematical_review": {
+    "proof1": "Endpoint comparison telescopes only along the latest complete accepted state; fixed-mu inequalities use the same canonical measure.",
+    "proof2": "Predeclared floor feasibility is preserved by checking each newly accepted state of both blocks; no floor is retroactively attributed.",
+    "exact_counterexamples": "Manual symbolic algebra only: stale outer baseline; fixed-mu tie with policy-weighted floor loss; alternating block trap despite a better joint candidate. No model, sampling or numerical solver run.",
+    "q32_margin": "Each terminal rounding error is at most 2^-33; entropic sup-norm stability yields the original pair margin 2^-32.",
+    "peer_status": "The 87aa full-text peer 023b32a583f2c887425a62237315420d59ef02ca remains historical. Only the third analytic example was strengthened by exact delta dd66679657d4ba51d0f83793a3f35802b66daf11; its independent final peer is referenced separately by DELIVERY.",
+    "block_trap_domain": "Theta consists of exactly the two named generators; Phi is the complete positive-count D16 class for two legal actions. The old generator's unique policy optimum is p=15/16, the alternative generator is rejected there, yet the joint alternative with p=1/16 strictly improves CE and all four fixed-mu qualities. No claim about continuous generator conditional optimality or actual F32/Q32 experiment.",
+    "block_trap_manual_algebra": {
+      "c": "ln(2)/2",
+      "terminal_rewards_theta0": [
+        "0",
+        "-c"
+      ],
+      "terminal_rewards_theta1": [
+        "-c",
+        "c"
+      ],
+      "quality_domain": "0 < c < 2c = ln(2) < 1",
+      "fixed_fee": "c on both complete actions under both generators",
+      "theta0_partition": "p + (1-p)*sqrt(2); strictly decreasing",
+      "theta1_partition": "p*sqrt(2) + (1-p)/sqrt(2); strictly increasing",
+      "G_rejection": "16*(Z1(15/16)-Z0(15/16))=(sqrt(2)-1)*(14-1/sqrt(2))>0",
+      "joint_improvement": "16*(Z0(15/16)-Z1(1/16))=15*(1-1/sqrt(2))>0",
+      "fixed_mu": "(1/2,1/2); each modality mean c/2 -> c",
+      "scientific_execution": false
+    }
+  },
+  "operations": {
+    "git_read": true,
+    "create_blob": true,
+    "pure_text_json_hash_and_saved_data_arithmetic": true,
+    "ast": false,
+    "candidate_import": false,
+    "model_execution": false,
+    "H": false,
+    "ref_mutation": false
+  },
+  "historical_document_before_scope": {
+    "git_blob": "4120451792b3b05822962e94b06659c01075cdb2",
+    "bytes": 16311,
+    "sha256": "5a5a484f86de38f6bdccd937ebe9301efe574895203ebe0243aab0f636180308",
+    "lf_lines": 203
+  },
+  "historical_document_before_full_D16": {
+    "git_blob": "87aa2c6263b188ecf0df41bc3f89d97d017b0cb8",
+    "bytes": 16394,
+    "sha256": "19c6b9ffb8e0663988b52d9cdff7688a06ac8ec586b269aa726f5a5e7d0ed176",
+    "lf_lines": 203
+  },
+  "full_D16_exact_delta": {
+    "git_blob": "dd66679657d4ba51d0f83793a3f35802b66daf11",
+    "bytes": 3251,
+    "sha256": "3367ae441e04c60b47f3fc31239d1f47cecce809d061ee479d7dbf840fb8405b",
+    "full_git_readback_equal": true
+  }
+}

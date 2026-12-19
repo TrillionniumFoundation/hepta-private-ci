@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.exact-text-replacement.v1",
+  "before": {
+    "git_blob": "87aa2c6263b188ecf0df41bc3f89d97d017b0cb8",
+    "bytes": 16394,
+    "sha256": "19c6b9ffb8e0663988b52d9cdff7688a06ac8ec586b269aa726f5a5e7d0ed176",
+    "lf_lines": 203
+  },
+  "after": {
+    "git_blob": "757193c718b09e277b5571e44a8ad4afdbb133be",
+    "bytes": 16937,
+    "sha256": "d38135c7419bca6bef777e03c3d100433ade421b01b881d138fdddb4f307415a",
+    "lf_lines": 208
+  },
+  "replacements": [
+    {
+      "before": "即使忽略NN，两个预先限定的两点更新块也能停在其联合类的非最优点。这里只取Θ={θ_0,θ_1}、Φ={φ_0,φ_1}，不称它们穷尽整个D16两动作类：\nθ_0的q_A=1/2,q_B=0；θ_1的q_A=0,q_B=1；四品质均为q，费用0。\nφ_0=(7/8,1/8)，φ_1=(1/8,7/8)，令x=e^{-1/2}。\n从(θ_0,φ_0)只换φ，partition增6(1−x)/8；只换θ，partition增(1−x)(6−x)/8，均使CE下降。\n同时换为(θ_1,φ_1)却使partition减7x(1−x)/8，四个μ从1/4升1/2。\n严格交替拒绝两单步不排除联合好候选；命题1只证明已接受链改善，不是联合求最优定理。",
+      "after": "即使对完整两合法动作D16策略类作条件最优，两个块也可能均HOLD而存在更好联合点。\n只限制生成器Θ={θ_0,θ_1}；策略为全部p=n_A/16、n_A∈{1,…,15}，不声称覆盖连续生成器类。\n取η=1、c=ln(2)/2，所有动作都支付同一费用c且全部完成；四品质分量相同为q，故原joint quality恰为q。\nθ_0的(q_A,q_B)=(c,0)，θ_1为(0,2c)；0<c<2c=ln2<1，固定μ=(1/2,1/2)的四品质从c/2严格升到c。\n令s=e^c=√2。θ_0的partition Z_0(p)=p+(1−p)s严格递减，故p_0=15/16是整个D16内唯一最优；\nθ_1的partition Z_1(p)=ps+(1−p)/s严格递增，故其唯一最优p_1=1/16。\n从(θ_0,p_0)出发，P无严格改善；只换θ时，\n16[Z_1(p_0)−Z_0(p_0)]=14s+1/s−15=(s−1)(14−1/s)>0，G因CE下降被拒，尽管B四项严格提高。\n联合换为(θ_1,p_1)却有16[Z_0(p_0)−Z_1(p_1)]=15(1−1/s)>0，同时通过严格B。\n因此完整D16的策略条件最优与此两点生成器类的条件拒绝，仍不推出联合最优。\n这是费用/质量均已声明的精确解析例，不是当前Q32、F32或920候选的执行结果；命题1只证明已接受链改善。"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "scope": "Only the third analytic counterexample: complete two-action D16 policy domain with Theta={theta_0,theta_1}. No actual data, code, gate or other theorem change.",
+  "manual_derivation": {
+    "theta0_partition": "p+(1-p)*sqrt(2), strictly decreasing on p=1/16,...,15/16",
+    "theta1_partition": "p*sqrt(2)+(1-p)/sqrt(2), strictly increasing",
+    "fixed_policy_partition_difference_times_16": "(sqrt(2)-1)*(14-1/sqrt(2))>0",
+    "joint_partition_decrease_times_16": "15*(1-1/sqrt(2))>0",
+    "quality": "all four fixed-mu means change c/2 -> c with c=ln(2)/2 and 0<2c<1",
+    "domain": "Theta exactly two named generators; Phi complete positive-count D16 for two legal actions; same eta, same fee c for both actions, complete terminal outcomes"
+  },
+  "execution": {
+    "candidate": false,
+    "model": false,
+    "AST": false,
+    "H": false,
+    "ref": false
+  }
+}

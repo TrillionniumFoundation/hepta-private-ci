@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.alternating-pg.full-d16-peer-checks.v1",
+  "source": {
+    "bytes": 16937,
+    "sha256": "d38135c7419bca6bef777e03c3d100433ade421b01b881d138fdddb4f307415a",
+    "git_blob": "757193c718b09e277b5571e44a8ad4afdbb133be",
+    "lines": 208
+  },
+  "before": {
+    "bytes": 16394,
+    "sha256": "19c6b9ffb8e0663988b52d9cdff7688a06ac8ec586b269aa726f5a5e7d0ed176",
+    "git_blob": "87aa2c6263b188ecf0df41bc3f89d97d017b0cb8",
+    "lines": 203
+  },
+  "delta": {
+    "bytes": 3251,
+    "sha256": "3367ae441e04c60b47f3fc31239d1f47cecce809d061ee479d7dbf840fb8405b",
+    "git_blob": "dd66679657d4ba51d0f83793a3f35802b66daf11",
+    "lines": 39
+  },
+  "checks": [
+    {
+      "name": "one block",
+      "passed": true
+    },
+    {
+      "name": "old identity",
+      "passed": true
+    },
+    {
+      "name": "final identity",
+      "passed": true
+    },
+    {
+      "name": "old block unique",
+      "passed": true
+    },
+    {
+      "name": "new block unique",
+      "passed": true
+    },
+    {
+      "name": "forward full byte equality",
+      "passed": true
+    },
+    {
+      "name": "reverse full byte equality",
+      "passed": true
+    },
+    {
+      "name": "All15positive-count two-action policies are covered: p=n/16,n=1..15.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "Theta remains exactly the two named generators.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "0<c<2c=ln2<1 gives bounded qualities; constantfee c preserves one reward contract.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "theta0 rewards (0,-c) give partition p+(1-p)s.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "theta1 rewards (-c,c) give partition ps+(1-p)/s.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "Since1-s<0,theta0 has unique policy optimum15/16.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "Sinces-1/s>0,theta1 has unique policy optimum1/16.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "16(ZG-Z0)=(s-1)(14-1/s)>0,so fixed-policy G worsens CE.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "16(Z0-Zjoint)=15(1-1/s)>0,so the joint alternative improves CE.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "Eachfixedmu quality risesc/2 toc,so B holds for the joint alternative.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    },
+    {
+      "name": "The example remains analytic; no literal F32/Q32 or bounded-tanh representation claim.",
+      "passed": true,
+      "kind": "independent manual algebra"
+    }
+  ],
+  "check_count": 18,
+  "prior_peer": "023b32a583f2c887425a62237315420d59ef02ca",
+  "superseded": "Only its third-example two-point-policy review is replaced by the complete-D16 example; all unchanged conditions remain covered.",
+  "execution": {
+    "candidate": false,
+    "AST": false,
+    "model": false,
+    "H": false,
+    "ref": false
+  }
+}

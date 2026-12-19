@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.alternating-policy-generator.independent-math-checks.v1",
+  "final_proof": {
+    "bytes": 16394,
+    "sha256": "19c6b9ffb8e0663988b52d9cdff7688a06ac8ec586b269aa726f5a5e7d0ed176",
+    "git_blob": "87aa2c6263b188ecf0df41bc3f89d97d017b0cb8",
+    "lines": 203
+  },
+  "history_proof": {
+    "bytes": 16311,
+    "sha256": "5a5a484f86de38f6bdccd937ebe9301efe574895203ebe0243aab0f636180308",
+    "git_blob": "4120451792b3b05822962e94b06659c01075cdb2",
+    "lines": 203
+  },
+  "scope_delta": {
+    "bytes": 1132,
+    "sha256": "aa0c8ccfb42d1523b5a0fe5cbe20e7df6a91b45e6f6ded81eb441ad6926d88f4",
+    "git_blob": "cf74cb332249e28bb4b56d30e91cd2a40e042148",
+    "lines": 25
+  },
+  "full_final_lines_read": 203,
+  "checks": [
+    {
+      "name": "before identity",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "final identity",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "one replacement only",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "unique before text",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "unique after text",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "forward full original equality",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "reverse full original equality",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "203 LF lines unchanged",
+      "passed": true,
+      "kind": "pure text/data"
+    },
+    {
+      "name": "same task and latest incumbent",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "J bounds, units, cohort, law and cost rules bind both endpoints; accepted-state telescoping is valid"
+    },
+    {
+      "name": "P/G distinct gates",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "P fixed theta gives exact canonical-M equality but not strict-positive B; G fixed selected phi retains original CE and four strictly positive M gains"
+    },
+    {
+      "name": "Q32 bound",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "nearest reward error <=2^-33; monotone/cash-invariant CE changes by at most this error for each law; subtract2^-32 across laws"
+    },
+    {
+      "name": "no uniform gap inference",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "raw strict threshold>2^-32 yields corrected positive gamma but no uniform corrected gamma lower bound"
+    },
+    {
+      "name": "old baseline counterexample",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "ZG-ZP=(1-t)(6t-1)/8>0, Z0-ZG=7(1-t)/8>0; t=e^-1/4>3/4"
+    },
+    {
+      "name": "weighted floor counterexample",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "text weighted quality changes7/8 to1/8, fixed Mtext=1/2, partition drops6(e^1/8-1)/8"
+    },
+    {
+      "name": "two-point joint example",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "P-only deltaZ=6(1-x)/8; G-only=(1-x)(6-x)/8; joint=-7x(1-x)/8 for0<x=e^-1/2<1"
+    },
+    {
+      "name": "example scope correction",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "Theta/Phi restricted to their two named values; no conditional optimality claim over entire D16 class"
+    },
+    {
+      "name": "optional floor induction",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "initial feasible plus both accepted types satisfying fixed new-law floors gives feasible chain"
+    },
+    {
+      "name": "mixture versus per-context",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "population/mixture floor alone does not prove every initial-state floor"
+    },
+    {
+      "name": "hold and costs",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "unchanged accepted parameters do not erase search CPU/wall; current finite J omits offline search costs"
+    },
+    {
+      "name": "rank and floating-point scope",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "real affine rank18/90 cannot certify F32/count class dimension or equal accumulation"
+    },
+    {
+      "name": "new loader roles",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "old baseline layout still binds dfa478; selected checkpoint ef11 and phi dc100b separately bind full new state"
+    },
+    {
+      "name": "source interface",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "freezing phi updates must retain phi(h) derivative with respect to h and must rebuild whole new generator tree/law"
+    },
+    {
+      "name": "no optimization or population overclaim",
+      "passed": true,
+      "kind": "independent manual derivation/text review",
+      "reason": "no guaranteed G candidate, finite-termination, parameter convergence, global optimum or population gain follows"
+    }
+  ],
+  "check_count": 23,
+  "actual_data_peer_delivery": "9060f7eefea18f2835cb95975e621df3e62ac90b",
+  "formula_or_model_executed": false,
+  "AST_used": false,
+  "H_used": false,
+  "refs_modified": false,
+  "original_scope_issue": {
+    "line": 139,
+    "issue": "At theta0, policy(15,1)/16 beats example's(14,2)/16 in the full D16 two-action set; original two-step example alone must not be read as conditional optimality there.",
+    "resolved_by": "Explicit two-point Cartesian candidate class in final87aa",
+    "algorithm_modified": false
+  }
+}

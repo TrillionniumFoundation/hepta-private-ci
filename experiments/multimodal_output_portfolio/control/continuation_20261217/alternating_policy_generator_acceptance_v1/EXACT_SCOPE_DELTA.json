@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.alternating-policy-generator.exact-scope-delta.v1",
+  "before": {
+    "git_blob": "4120451792b3b05822962e94b06659c01075cdb2",
+    "bytes": 16311,
+    "sha256": "5a5a484f86de38f6bdccd937ebe9301efe574895203ebe0243aab0f636180308",
+    "lf_lines": 203
+  },
+  "after": {
+    "git_blob": "87aa2c6263b188ecf0df41bc3f89d97d017b0cb8",
+    "bytes": 16394,
+    "sha256": "19c6b9ffb8e0663988b52d9cdff7688a06ac8ec586b269aa726f5a5e7d0ed176",
+    "lf_lines": 203
+  },
+  "changes": [
+    {
+      "old": "即使忽略NN，两个受限更新块也能卡在非全局最优点。沿同一两动作count域：",
+      "new": "即使忽略NN，两个预先限定的两点更新块也能停在其联合类的非最优点。这里只取Θ={θ_0,θ_1}、Φ={φ_0,φ_1}，不称它们穷尽整个D16两动作类：",
+      "occurrences": 1
+    }
+  ],
+  "forward_and_reverse_original_equal": true,
+  "formulas_and_actual_observations_unchanged": true,
+  "reason": "Independent peer: the example restricts each block to its two named parameter choices; it does not establish conditional optimality over the entire two-action D16 class."
+}
