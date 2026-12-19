@@ -1,0 +1,192 @@
+name: sdk-bfea-22661
+
+on:
+  push:
+    branches:
+      - integration/rust-sdk-bfea-22661-v1
+
+permissions:
+  contents: read
+
+env:
+  SDK_SOURCE_SHA: bfea64e5d50ee56e85402688d7c5c6bd5e8c23b7
+  SDK_SOURCE_TREE: a83bed5a5d5da9aa9ceeffcb46aed85ccaaf7fe1
+
+# Copy only the original TypeScript SDK test job from the pinned source.
+# The separate Python SDK and release workflows remain outside this run.
+jobs:
+  sdks:
+    runs-on: ubuntu-24.04
+    # The private cold LLVM/V8 and Rust build exceeded three hours before SDK checks.
+    # The separate Python SDK job and every SDK build, lint, and test command stay unchanged.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 180 }}
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: bfea64e5d50ee56e85402688d7c5c6bd5e8c23b7
+
+      - name: Verify immutable SDK source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${SDK_SOURCE_SHA}"
+          test "$(git rev-parse 'HEAD^{tree}')" = "${SDK_SOURCE_TREE}"
+          test -z "$(git status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"
+          printf 'SDK source: %s\nSDK source tree: %s\nWorkflow commit: %s\n' \
+            "${SDK_SOURCE_SHA}" "${SDK_SOURCE_TREE}" "${GITHUB_SHA}"
+
+      - name: Install Linux bwrap build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288 # v5
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up Bazel CI
+        id: setup_bazel
+        uses: ./.github/actions/setup-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+
+      - name: Build codex and code-mode host with Bazel
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          codex_target="//codex-rs/cli:codex"
+          code_mode_host_target="//codex-rs/code-mode-host:codex-code-mode-host"
+
+          # Use the shared CI wrapper so fork PRs fall back cleanly when
+          # BuildBuddy credentials are unavailable. The SDK tests need both
+          # executables on disk because codex resolves code-mode-host as a
+          # sibling process at runtime.
+          ./.github/scripts/run-bazel-ci.sh \
+            --remote-download-toplevel \
+            -- \
+            build \
+            --build_metadata=COMMIT_SHA=${SDK_SOURCE_SHA} \
+            --build_metadata=TAG_job=sdk \
+            -- \
+            "${codex_target}" \
+            "${code_mode_host_target}"
+
+          # Resolve exact output files through the same wrapper/config path as
+          # the build instead of relying on Bazel convenience symlinks.
+          resolve_bazel_executable() {
+            local target="$1"
+            local executable_name="$2"
+            local cquery_output=""
+            local candidate
+            local resolved_output
+
+            while IFS= read -r candidate; do
+              if [[ "${candidate}" != /* && "${candidate}" != bazel-out/* ]]; then
+                continue
+              fi
+              if [[ "$(basename "${candidate}")" == "${executable_name}" ]]; then
+                cquery_output="${candidate}"
+              fi
+            done < <(
+              ./.github/scripts/run-bazel-ci.sh \
+                -- \
+                cquery \
+                --output=files \
+                -- \
+                "${target}"
+            )
+
+            if [[ -z "${cquery_output}" ]]; then
+              echo "Bazel did not report ${executable_name} for ${target}." >&2
+              return 1
+            fi
+
+            if [[ "${cquery_output}" = /* ]]; then
+              resolved_output="${cquery_output}"
+            else
+              resolved_output="${GITHUB_WORKSPACE}/${cquery_output}"
+            fi
+            if [[ ! -e "${resolved_output}" ]]; then
+              echo "Unable to locate ${target} at ${resolved_output}." >&2
+              return 1
+            fi
+            printf '%s\n' "${resolved_output}"
+          }
+
+          codex_bazel_output_path="$(resolve_bazel_executable "${codex_target}" codex)"
+          code_mode_host_bazel_output_path="$(
+            resolve_bazel_executable \
+              "${code_mode_host_target}" \
+              codex-code-mode-host
+          )"
+
+          # Stage both sibling executables into one stable workspace directory.
+          # The tests spawn codex repeatedly; codex then discovers the host next
+          # to itself without requiring a source checkout or a Bazel invocation.
+          install_dir="${GITHUB_WORKSPACE}/.tmp/sdk-ci"
+          mkdir -p "${install_dir}"
+          install -m 755 "${codex_bazel_output_path}" "${install_dir}/codex"
+          install -m 755 \
+            "${code_mode_host_bazel_output_path}" \
+            "${install_dir}/codex-code-mode-host"
+          echo "CODEX_EXEC_PATH=${install_dir}/codex" >> "$GITHUB_ENV"
+
+      - name: Warm up Bazel-built SDK executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          "${CODEX_EXEC_PATH}" --version
+          "${CODEX_EXEC_PATH%/*}/codex-code-mode-host" --help >/dev/null
+
+      - name: Record SDK toolchain and executable identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          pnpm --version
+          bazel --version
+          just --version
+          dotslash --version
+          python3 --version
+          git --version
+          sha256sum -- "${CODEX_EXEC_PATH}" "${CODEX_EXEC_PATH%/*}/codex-code-mode-host"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build SDK packages
+        run: pnpm -r --filter ./sdk/typescript run build
+
+      - name: Lint SDK packages
+        run: pnpm -r --filter ./sdk/typescript run lint
+
+      - name: Test SDK packages
+        run: pnpm -r --filter ./sdk/typescript run test
+
+      - name: Save bazel repository cache
+        if: always() && !cancelled() && steps.setup_bazel.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.setup_bazel.outputs.repository-cache-path }}
+          key: bazel-cache-x86_64-unknown-linux-gnu-${{ hashFiles('MODULE.bazel', 'codex-rs/Cargo.lock', 'codex-rs/Cargo.toml') }}
+
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
