@@ -118,13 +118,35 @@ impl DurableInferenceControl {
         if required <= super::MAX_JOURNAL_BYTES {
             return Ok(true);
         }
-        // Historical native admission had no per-run liability. Recover it
-        // without admitting new work or spending any other family's reserve.
-        let old_native = self.native.required_headroom_bytes()?;
-        let current_required =
-            self.required_append_bytes(self.journal_bytes, self.generation.reserved_bytes()?)?;
+        // Historical native admission had no per-run liability. Every already
+        // admitted family may still consume its own reservation: no component
+        // may grow, and the exact append must fit in responsibility released by
+        // this transition. A net decrease cannot finance a different family.
+        let previous = [
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+            self.native.required_headroom_bytes()?,
+        ];
+        let next = [
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+        ];
+        let mut released = 0_u64;
+        for (before, after) in previous.into_iter().zip(next) {
+            let Some(reduction) = before.checked_sub(after) else {
+                return Ok(false);
+            };
+            released = released
+                .checked_add(reduction)
+                .ok_or(Error::ArithmeticOverflow)?;
+        }
+        let current_required = self.required_append_bytes(self.journal_bytes, previous[2])?;
         Ok(current_required > super::MAX_JOURNAL_BYTES
-            && native_reserved < old_native
+            && released > 0
+            && encoded.len() as u64 <= released
             && other_required <= super::MAX_JOURNAL_BYTES)
     }
 }

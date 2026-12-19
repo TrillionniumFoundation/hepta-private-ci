@@ -481,12 +481,14 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
 
     let response_space = control.capture.pending_response_bytes();
     let material_space = control.material.pending_completion_bytes();
+    let native_space = control.native.required_headroom_bytes().unwrap();
     assert!(response_space > material_space && material_space > 0);
-    // Actual valid nonterminal observations fill the file; counters and limits
-    // are never replaced. Omitting either reservation would admit this input.
+    assert!(native_space > 2 * MAX_JOURNAL_LINE_BYTES as u64);
+    // Actual valid nonterminal observations fill the file without replacing
+    // counters or limits. Preserve every native reservation as well as both
+    // optional ones; omitting either optional reservation would admit the input.
     let admission_boundary =
-        MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64 - response_space - 2 * material_space
-            + material_space / 2;
+        MAX_JOURNAL_BYTES - native_space - response_space - 2 * material_space + material_space / 2;
     fill_with_native_observations(&mut control, admission_boundary);
     let before = control.file.metadata().unwrap().len();
     assert_eq!(
@@ -500,9 +502,7 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     );
     assert_eq!(control.file.metadata().unwrap().len(), before);
 
-    let dispatch_boundary = MAX_JOURNAL_BYTES
-        - 2 * MAX_JOURNAL_LINE_BYTES as u64
-        - (response_space + material_space) / 2;
+    let dispatch_boundary = MAX_JOURNAL_BYTES - native_space - response_space - material_space;
     fill_with_native_observations(&mut control, dispatch_boundary);
     let before = control.file.metadata().unwrap().len();
     assert!(before <= MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64);
@@ -510,17 +510,25 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
         control.reserve_native(request("r5"), /*maximum_in_flight*/ 4),
         Err(Error::CapacityExceeded)
     );
-    assert_eq!(
-        control.dispatch_native("r4", dispatch()),
-        Err(Error::CapacityExceeded)
-    );
     assert_eq!(control.native_record("r5"), None);
     assert_eq!(control.native_record("r4"), Some(&reserved));
     assert_eq!(control.file.metadata().unwrap().len(), before);
+    // r4 was already admitted. Its own metadata liability pays for dispatch;
+    // unlike the former shared-margin oracle, no optional reserve is borrowed.
+    let dispatched = control.dispatch_native("r4", dispatch()).unwrap();
+    let native_after_dispatch = control.native.required_headroom_bytes().unwrap();
+    let dispatch_bytes = control.file.metadata().unwrap().len() - before;
+    assert_eq!(dispatched.state, NativeReservationState::Dispatching);
+    assert_eq!(dispatched.request, reserved.request);
+    assert!(dispatch_bytes > 0);
+    assert!(native_after_dispatch < native_space);
+    assert!(dispatch_bytes <= native_space - native_after_dispatch);
+    assert_eq!(control.capture.pending_response_bytes(), response_space);
+    assert_eq!(control.material.pending_completion_bytes(), material_space);
 
     fill_with_native_observations(
         &mut control,
-        MAX_JOURNAL_BYTES - response_space - material_space,
+        MAX_JOURNAL_BYTES - native_after_dispatch - response_space - material_space,
     );
     assert_native_append_keeps_optional_reservations(&mut control);
     let response_json =
@@ -536,15 +544,27 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     assert!(response.response.is_some());
     assert_eq!(control.capture.pending_response_bytes(), 0);
     assert_eq!(control.material.pending_completion_bytes(), material_space);
-    fill_with_native_observations(&mut control, MAX_JOURNAL_BYTES - material_space);
+    fill_with_native_observations(
+        &mut control,
+        MAX_JOURNAL_BYTES - native_after_dispatch - material_space,
+    );
     assert_native_append_keeps_optional_reservations(&mut control);
     let completed = control
         .complete_native_turn_material("r1", /*observed*/ None)
         .unwrap();
     assert_eq!(control.material.pending_completion_bytes(), 0);
+    assert_eq!(
+        control.native.required_headroom_bytes().unwrap(),
+        native_after_dispatch
+    );
     assert!(control.file.metadata().unwrap().len() <= MAX_JOURNAL_BYTES);
     drop(control);
     let control = DurableInferenceControl::open(&path, /*capacity*/ 6).unwrap();
+    assert_eq!(
+        control.native.required_headroom_bytes().unwrap(),
+        native_after_dispatch
+    );
+    assert_eq!(control.native_record("r4"), Some(&dispatched));
     assert_eq!(
         control.native_capture_record("r1").unwrap(),
         Some(&response)
@@ -685,3 +705,6 @@ fn typed_digest_material_round_trips_real_journal_and_rejects_noncanonical_wire(
 
 #[path = "generation_optional_budget_tests.rs"]
 mod generation_budget_tests;
+
+#[path = "native_cross_family_liability_tests.rs"]
+mod cross_family_liability;

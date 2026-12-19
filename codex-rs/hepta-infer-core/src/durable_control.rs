@@ -652,9 +652,15 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES
-            || self.required_append_bytes(next_bytes, generation_reserved)? > MAX_JOURNAL_BYTES
-        {
+        // Generation preflight and the eventual append use the same exact
+        // component budget predicate, including historical native overcommit.
+        if !self.append_fits_with_liabilities(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            generation_reserved,
+            self.native.required_headroom_bytes()?,
+        )? {
             return Err(Error::CapacityExceeded);
         }
         Ok(next_bytes)

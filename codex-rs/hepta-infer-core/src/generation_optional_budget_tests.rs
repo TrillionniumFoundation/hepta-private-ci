@@ -54,10 +54,12 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
     let response_space = control.capture.pending_response_bytes();
     let material_space = control.material.pending_completion_bytes();
     let generation_space = control.generation.reserved_bytes().unwrap();
+    let native_space = control.native.required_headroom_bytes().unwrap();
     assert!(response_space > 0 && material_space > 0 && generation_space > 0);
+    assert!(native_space > 0);
     assert_eq!(
         control.journal_capacity_status().reserved_headroom_bytes,
-        response_space + material_space + generation_space,
+        response_space + material_space + generation_space + native_space,
     );
     let before = control.file.metadata().unwrap().len();
     assert_eq!(control.compact_journal(), Err(Error::InvalidTransition));
@@ -70,7 +72,7 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
 
     fill_with_native_observations(
         &mut control,
-        MAX_JOURNAL_BYTES - response_space - material_space - generation_space,
+        MAX_JOURNAL_BYTES - native_space - response_space - material_space - generation_space,
     );
     assert_native_append_keeps_optional_reservations(&mut control);
     control
@@ -86,7 +88,7 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
 
     fill_with_native_observations(
         &mut control,
-        MAX_JOURNAL_BYTES - response_space - material_space,
+        MAX_JOURNAL_BYTES - native_space - response_space - material_space,
     );
     assert_native_append_keeps_optional_reservations(&mut control);
     let response_json = serde_json::json!({
@@ -105,16 +107,35 @@ fn generation_capture_and_material_keep_each_others_completion_space() {
     assert_eq!(control.capture.pending_response_bytes(), 0);
     assert_eq!(control.material.pending_completion_bytes(), material_space);
 
-    fill_with_native_observations(&mut control, MAX_JOURNAL_BYTES - material_space);
+    fill_with_native_observations(
+        &mut control,
+        MAX_JOURNAL_BYTES - native_space - material_space,
+    );
     assert_native_append_keeps_optional_reservations(&mut control);
     let material = control
         .complete_native_turn_material("r1", /*observed*/ None)
         .unwrap();
-    assert_eq!(control.journal_capacity_status().reserved_headroom_bytes, 0);
+    // Optional completions release only their own liability. The unresolved
+    // native filler and unknown terminal usage must retain their original space.
+    assert_eq!(control.material.pending_completion_bytes(), 0);
+    assert_eq!(control.generation.reserved_bytes().unwrap(), 0);
+    assert_eq!(control.capture.pending_response_bytes(), 0);
+    assert_eq!(
+        control.native.required_headroom_bytes().unwrap(),
+        native_space
+    );
+    assert_eq!(
+        control.journal_capacity_status().reserved_headroom_bytes,
+        native_space
+    );
     assert!(control.file.metadata().unwrap().len() <= MAX_JOURNAL_BYTES);
     drop(control);
 
     let control = DurableInferenceControl::open(&path, /*capacity*/ 6).unwrap();
+    assert_eq!(
+        control.journal_capacity_status().reserved_headroom_bytes,
+        native_space
+    );
     assert_eq!(
         control.generation_record(&binding).unwrap(),
         Some(&generation)
