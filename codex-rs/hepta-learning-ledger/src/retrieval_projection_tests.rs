@@ -28,6 +28,7 @@ use crate::SignedLearningTrustDistributionV1;
 use crate::TrustedLearningSignerV1;
 use crate::UnlearningLineageEventV1;
 use crate::activate_learning_trust;
+use crate::production::LedgerBackend;
 
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(value: Result<T, E>) -> T {
@@ -188,10 +189,13 @@ impl Fixture {
         ))
     }
 
-    fn bytes(&self) -> (Vec<u8>, Vec<u8>) {
+    fn bytes(&self, writer: &mut LedgerWriter) -> (Vec<u8>, Vec<u8>) {
+        let LedgerBackend::Durable(ledger) = &mut writer.backend else {
+            panic!("retrieval projection fixture requires a durable ledger");
+        };
         (
-            must(fs::read(self.root.join("ledger"))),
-            must(fs::read(self.root.join("witness"))),
+            must(ledger.bytes_for_test()),
+            must(writer.witness.bytes_for_test()),
         )
     }
 }
@@ -234,7 +238,7 @@ fn witnessed_projection_is_read_only_and_survives_owner_reopen() {
     let append = must(writer.append_retrieval_assignment_current(assignment.clone()));
     let records = must(writer.records());
     let witness = must(writer.witness_frontier());
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     for _ in 0..3 {
         let view = must(writer.current_retrieval_assignment(
             fixture.binding,
@@ -251,21 +255,21 @@ fn witnessed_projection_is_read_only_and_survives_owner_reopen() {
             (fixture.binding, &records[0], &assignment, witness),
         );
     }
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
     assert!(
         writer
             .verify_active_decision_binding(&assignment.record_id, &assignment.episode_id)
             .is_err()
     );
     drop(writer);
-    let writer = fixture.reopen(fixture.file("witness"));
+    let mut writer = fixture.reopen(fixture.file("witness"));
     let view = must(writer.current_retrieval_assignment(
         fixture.binding,
         &assignment.record_id,
         append.event_digest,
     ));
     assert_eq!((view.record(), view.witness()), (&records[0], witness));
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
 }
 
 #[test]
@@ -278,7 +282,7 @@ fn foreign_binding_refuses_even_identical_durable_assignment_events() {
     let aa = must(a.append_retrieval_assignment_current(assignment.clone()));
     let bb = must(b.append_retrieval_assignment_current(assignment.clone()));
     assert_eq!(aa.event_digest, bb.event_digest);
-    let before = second.bytes();
+    let before = second.bytes(&mut b);
     assert!(
         b.current_retrieval_assignment(first.binding, &assignment.record_id, aa.event_digest)
             .is_err()
@@ -289,7 +293,7 @@ fn foreign_binding_refuses_even_identical_durable_assignment_events() {
         bb.event_digest,
     ));
     assert_eq!(view.ledger_binding_digest(), second.binding);
-    assert_eq!(second.bytes(), before);
+    assert_eq!(second.bytes(&mut b), before);
 }
 
 #[test]
@@ -298,7 +302,7 @@ fn wrong_digest_missing_record_and_wrong_event_kind_do_not_write() {
     let mut writer = fixture.writer();
     let assignment = assignment();
     let append = must(writer.append_retrieval_assignment_current(assignment.clone()));
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     for (binding, record, event) in [
         (
             Digest32::ZERO,
@@ -322,7 +326,7 @@ fn wrong_digest_missing_record_and_wrong_event_kind_do_not_write() {
                 .current_retrieval_assignment(binding, &record, event)
                 .is_err()
         );
-        assert_eq!(fixture.bytes(), before);
+        assert_eq!(fixture.bytes(&mut writer), before);
     }
     // Seed a real administrative event through the existing private owner commit.
     // No untyped production append entry point is added by this test.
@@ -335,7 +339,7 @@ fn wrong_digest_missing_record_and_wrong_event_kind_do_not_write() {
             reason_digest: digest("withdrawal"),
         }),
     ));
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     assert!(matches!(
         writer.current_retrieval_assignment(
             fixture.binding,
@@ -346,7 +350,7 @@ fn wrong_digest_missing_record_and_wrong_event_kind_do_not_write() {
             "retrieval assignment record kind"
         )),
     ));
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
 }
 
 #[derive(Clone, Copy)]
@@ -393,7 +397,7 @@ fn revocation_and_unlearning_refuse_fresh_views_but_keep_historical_bytes() {
         // Administrative admission is tested by the existing writer suite.
         // Here its real durable/core state transition precedes the read boundary.
         must(writer.commit(append.chain_digest, event));
-        let before = fixture.bytes();
+        let before = fixture.bytes(&mut writer);
         assert!(
             writer
                 .current_retrieval_assignment_from_receipt(&assignment.record_id, &append)
@@ -409,9 +413,9 @@ fn revocation_and_unlearning_refuse_fresh_views_but_keep_historical_bytes() {
                 .is_err()
         );
         assert_eq!(must(writer.records())[0], historical);
-        assert_eq!(fixture.bytes(), before);
+        assert_eq!(fixture.bytes(&mut writer), before);
         drop(writer);
-        let writer = fixture.reopen(fixture.file("witness"));
+        let mut writer = fixture.reopen(fixture.file("witness"));
         assert!(
             writer
                 .current_retrieval_assignment(
@@ -421,7 +425,7 @@ fn revocation_and_unlearning_refuse_fresh_views_but_keep_historical_bytes() {
                 )
                 .is_err()
         );
-        assert_eq!(fixture.bytes(), before);
+        assert_eq!(fixture.bytes(&mut writer), before);
     }
 }
 
@@ -429,13 +433,18 @@ fn revocation_and_unlearning_refuse_fresh_views_but_keep_historical_bytes() {
 fn real_witness_failure_is_never_repaired_by_projection_or_recovery_read() {
     let fixture = Fixture::new("unacknowledged");
     drop(fixture.writer());
-    let mut writer = fixture.reopen(must(File::open(fixture.root.join("witness"))));
+    let mut writer = fixture.reopen(fixture.file("witness"));
+    // Recover and sync through the writable owner before injecting the real
+    // read-only append failure. Windows requires write access for recovery sync.
+    writer
+        .witness
+        .use_append_file_for_test(must(File::open(fixture.root.join("witness"))));
     let assignment = assignment();
     let append = match writer.append_retrieval_assignment_current(assignment.clone()) {
         Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. }) => receipt,
         other => panic!("expected real read-only witness failure: {other:?}"),
     };
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     assert!(
         writer
             .current_retrieval_assignment_from_receipt(&assignment.record_id, &append)
@@ -450,9 +459,12 @@ fn real_witness_failure_is_never_repaired_by_projection_or_recovery_read() {
             )
             .is_err()
     );
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
     drop(writer);
-    let writer = fixture.reopen(must(File::open(fixture.root.join("witness"))));
+    let mut writer = fixture.reopen(fixture.file("witness"));
+    writer
+        .witness
+        .use_append_file_for_test(must(File::open(fixture.root.join("witness"))));
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
     assert!(matches!(
         writer.current_retrieval_assignment_from_receipt(&assignment.record_id, &append),
@@ -466,7 +478,7 @@ fn real_witness_failure_is_never_repaired_by_projection_or_recovery_read() {
         ),
         Err(ProductionLedgerError::WitnessLag),
     ));
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
 }
 
 #[test]
@@ -478,7 +490,7 @@ fn empty_ack_remains_an_unexposed_assignment_without_decision_or_reward() {
     assignment.context_exposed = false;
     assignment.published_context_digest = None;
     let append = must(writer.append_retrieval_assignment_current(assignment.clone()));
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     let view = must(writer.current_retrieval_assignment(
         fixture.binding,
         &assignment.record_id,
@@ -491,7 +503,7 @@ fn empty_ack_remains_an_unexposed_assignment_without_decision_or_reward() {
             .is_err()
     );
     assert_eq!(must(writer.records()).len(), 1);
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
 }
 
 #[test]
@@ -504,7 +516,7 @@ fn original_append_receipt_selects_its_row_and_never_substitutes_the_current_tai
     second.record_id = id("another-assignment");
     second.episode_id = id("another-episode");
     let later = must(writer.append_retrieval_assignment_current(second));
-    let before = fixture.bytes();
+    let before = fixture.bytes(&mut writer);
     let view = must(writer.current_retrieval_assignment_from_receipt(&first.record_id, &receipt));
     assert_eq!(view.record().sequence, receipt.sequence);
     assert_eq!(view.record().chain_digest, receipt.chain_digest);
@@ -523,5 +535,5 @@ fn original_append_receipt_selects_its_row_and_never_substitutes_the_current_tai
             .current_retrieval_assignment_from_receipt(&first.record_id, &wrong_chain)
             .is_err()
     );
-    assert_eq!(fixture.bytes(), before);
+    assert_eq!(fixture.bytes(&mut writer), before);
 }

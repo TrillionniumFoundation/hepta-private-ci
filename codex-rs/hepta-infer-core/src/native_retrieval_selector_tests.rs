@@ -16,6 +16,7 @@ use crate::durable_control::native::NativeOwnerAuthority;
 use crate::durable_control::native::NativeRequest;
 use crate::durable_control::native::NativeRunOutput;
 use crate::durable_control::native::NativeRunStatus;
+use crate::durable_control::tests::journal_bytes;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
@@ -157,7 +158,7 @@ fn original_selector_and_real_started_terminal_survive_reopen_without_writes() -
     owner.native_started("one", "fixture-turn".to_string())?;
     owner.settle_native("one", output(NativeRunStatus::Completed))?;
     let record_digest = physical(&owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     let view = owner.current_native_retrieval_assignment_terminal("one", record_digest, binding)?;
     assert_eq!(view.selector(), &ack_selector());
     assert_eq!(view.terminal().started_revision(), 3);
@@ -184,7 +185,7 @@ fn original_selector_and_real_started_terminal_survive_reopen_without_writes() -
             .selector(),
         &ack_selector()
     );
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&reopened.file)?, original);
     Ok(())
 }
 
@@ -196,7 +197,7 @@ fn exact_binding_retry_is_read_only_different_selector_cannot_replace_it_and_abo
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let token = prepare(&mut owner, "one")?;
     let binding = owner.retain_native_retrieval_selector(&token, ack_selector())?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     assert_eq!(
         owner.retain_native_retrieval_selector(&token, ack_selector())?,
         binding
@@ -209,7 +210,7 @@ fn exact_binding_retry_is_read_only_different_selector_cannot_replace_it_and_abo
             .unwrap_err(),
         Error::Conflict
     );
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&owner.file)?, original);
     let stopped =
         owner.abort_native_before_effect(token, "cancelled before model dispatch".to_string())?;
     assert_eq!(stopped.state, NativeReservationState::Released);
@@ -231,7 +232,7 @@ fn two_real_journals_with_equal_request_and_revision_reject_each_others_live_tok
     let first_token = prepare(&mut first, "same")?;
     let second_token = prepare(&mut second, "same")?;
     assert_eq!(first.native_record("same"), second.native_record("same"));
-    let original = fs::read(second_directory.journal())?;
+    let original = journal_bytes(&second.file)?;
     assert_eq!(
         second
             .retain_native_retrieval_selector(&first_token, ack_selector())
@@ -245,7 +246,7 @@ fn two_real_journals_with_equal_request_and_revision_reject_each_others_live_tok
             .unwrap_err(),
         Error::InvalidTransition
     );
-    assert_eq!(fs::read(second_directory.journal())?, original);
+    assert_eq!(journal_bytes(&second.file)?, original);
     second.abort_native_before_effect(second_token, "same live owner".to_string())?;
     Ok(())
 }
@@ -257,7 +258,7 @@ fn reopening_never_revives_the_old_pre_effect_token_even_when_the_record_is_unch
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let token = prepare(&mut owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     drop(owner);
     let mut reopened = DurableInferenceControl::open(&path, 4)?;
     assert_eq!(
@@ -272,7 +273,7 @@ fn reopening_never_revives_the_old_pre_effect_token_even_when_the_record_is_unch
             .unwrap_err(),
         Error::InvalidTransition
     );
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&reopened.file)?, original);
     Ok(())
 }
 
@@ -282,7 +283,7 @@ fn wrong_owner_generation_publication_or_context_never_persists_a_selector() -> 
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let token = prepare(&mut owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     let mut variants = Vec::new();
     let mut value = ack_selector();
     value.owner_agent_id = "another-agent".to_string();
@@ -314,7 +315,7 @@ fn wrong_owner_generation_publication_or_context_never_persists_a_selector() -> 
             .native_retrieval_selector_binding_digest("one")
             .is_err()
     );
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&owner.file)?, original);
     Ok(())
 }
 
@@ -358,7 +359,7 @@ fn failed_binding_append_poisons_writer_without_publishing_the_derived_index() -
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let token = prepare(&mut owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     let lock = owner.file.try_clone()?;
     owner.file = File::open(&path)?;
     assert!(
@@ -368,7 +369,7 @@ fn failed_binding_append_poisons_writer_without_publishing_the_derived_index() -
     );
     assert!(owner.poisoned);
     assert!(!owner.retrieval_selectors.records.contains_key("one"));
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&lock)?, original);
     drop(owner);
     drop(lock);
     let reopened = DurableInferenceControl::open(&path, 4)?;

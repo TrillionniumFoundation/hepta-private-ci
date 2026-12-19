@@ -606,16 +606,31 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
     );
 }
 
+fn journal_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    // The test probe shares the owner's file object and preserves its cursor.
+    let offset = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(offset))?;
+    result.map(|_| bytes)
+}
+
 #[test]
 fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
     let fixture = Fixture::new();
     let domain = digest("principal-run-start-scope");
+    let file = fixture.file();
+    let file_probe = file.try_clone().expect("journal byte probe");
     let mut journal =
-        DurableRunStartJournal::create(fixture.file(), domain, /*max_records*/ 16)
-            .expect("journal");
+        DurableRunStartJournal::create(file, domain, /*max_records*/ 16).expect("journal");
     let profile = profile();
     let original = envelope();
-    let before = fs::read(fixture.root.join("run-start")).expect("empty journal bytes");
+    let before = journal_bytes(&file_probe).expect("empty journal bytes");
     for (index, (observed, deadline, expected_field)) in [
         ("2100-02-29T10:00:00Z", "2026-09-08T10:05:00Z", "observedAt"),
         ("2026-09-08T10:00:60Z", "2026-09-08T10:05:00Z", "observedAt"),
@@ -657,7 +672,7 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
                 .is_none()
         );
         pretty_assertions::assert_eq!(
-            fs::read(fixture.root.join("run-start")).expect("rejected journal bytes"),
+            journal_bytes(&file_probe).expect("rejected journal bytes"),
             before
         );
     }

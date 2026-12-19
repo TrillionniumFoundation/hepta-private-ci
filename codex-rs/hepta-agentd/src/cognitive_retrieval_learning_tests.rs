@@ -180,6 +180,17 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
 pub(crate) fn sink_with_capacity(
     max_records: usize,
 ) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+    let (directory, sink, _probes) = sink_with_file_probes(max_records);
+    (directory, sink)
+}
+
+pub(crate) fn sink_with_file_probes(
+    max_records: usize,
+) -> (
+    tempfile::TempDir,
+    CognitiveRetrievalLearningSink,
+    LedgerFileProbes,
+) {
     let temp = tempfile::tempdir().expect("temp");
     let binding = digest("agentd-retrieval-learning");
     let ledger_path = temp.path().join("learning.ledger");
@@ -196,6 +207,10 @@ pub(crate) fn sink_with_capacity(
         .write(true)
         .open(&witness_path)
         .expect("witness file");
+    let probes = LedgerFileProbes {
+        ledger: ledger_file.try_clone().expect("ledger probe"),
+        witness: witness_file.try_clone().expect("witness probe"),
+    };
     let ledger = DurableLedger::create(ledger_file, binding, max_records).expect("ledger");
     let witness = LedgerWitnessStore::create(witness_file, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(temp.path()).expect("ledger directory");
@@ -208,7 +223,39 @@ pub(crate) fn sink_with_capacity(
         &witness_directory,
     )
     .expect("product writer");
-    (temp, CognitiveRetrievalLearningSink::new(writer))
+    (temp, CognitiveRetrievalLearningSink::new(writer), probes)
+}
+
+pub(crate) struct LedgerFileProbes {
+    ledger: File,
+    witness: File,
+}
+
+impl LedgerFileProbes {
+    pub(crate) fn bytes(&self, sink: &CognitiveRetrievalLearningSink) -> (Vec<u8>, Vec<u8>) {
+        // The probes share the original owners' file positions. Serialize each
+        // full read with the writer and restore both positions before release.
+        let _writer = sink.writer.lock().expect("test writer");
+        (
+            Self::file_bytes(&self.ledger),
+            Self::file_bytes(&self.witness),
+        )
+    }
+
+    fn file_bytes(mut file: &File) -> Vec<u8> {
+        use std::io::Read;
+        use std::io::Seek;
+        use std::io::SeekFrom;
+
+        let offset = file.stream_position().expect("owner position");
+        file.rewind().expect("rewind owner probe");
+        let mut bytes = Vec::new();
+        let result = file.read_to_end(&mut bytes);
+        file.seek(SeekFrom::Start(offset))
+            .expect("restore owner position");
+        result.expect("read original owner bytes");
+        bytes
+    }
 }
 
 impl CognitiveRetrievalLearningSink {

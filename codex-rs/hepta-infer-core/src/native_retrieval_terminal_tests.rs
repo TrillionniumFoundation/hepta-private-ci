@@ -11,6 +11,7 @@ use crate::durable_control::native::NativeDispatch;
 use crate::durable_control::native::NativeRequest;
 use crate::durable_control::native::NativeRunOutput;
 use crate::durable_control::native::NativeRunStatus;
+use crate::durable_control::tests::journal_bytes;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
@@ -122,7 +123,7 @@ fn exact_owner_view_survives_reopen_without_appending_or_inventing_usage() -> Te
     start(&mut owner, "one")?;
     let record = owner.settle_native("one", output(NativeRunStatus::Completed))?;
     let selected = selector(&owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     for _ in 0..2 {
         let view = owner.current_native_retrieval_terminal(
             "one",
@@ -139,7 +140,7 @@ fn exact_owner_view_survives_reopen_without_appending_or_inventing_usage() -> Te
             (&record, selected, digest("published-owner-context"), 3)
         );
     }
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&owner.file)?, original);
     drop(owner);
     let reopened = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
     let view = reopened.current_native_retrieval_terminal(
@@ -156,7 +157,7 @@ fn exact_owner_view_survives_reopen_without_appending_or_inventing_usage() -> Te
             .observed_output_tokens,
         None
     );
-    assert_eq!(fs::read(path)?, original);
+    assert_eq!(journal_bytes(&reopened.file)?, original);
     Ok(())
 }
 
@@ -170,7 +171,7 @@ fn terminal_backfilled_turn_id_does_not_invent_a_started_event() -> TestResult {
     let record = owner.settle_native("one", output(NativeRunStatus::Completed))?;
     assert_eq!(record.turn_id.as_deref(), Some("fixture-turn"));
     let selected = selector(&owner, "one")?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     assert_eq!(
         owner
             .current_native_retrieval_terminal("one", selected, digest("published-owner-context"))
@@ -185,7 +186,7 @@ fn terminal_backfilled_turn_id_does_not_invent_a_started_event() -> TestResult {
             .unwrap_err(),
         Error::TerminalObservationMissing
     );
-    assert_eq!(fs::read(path)?, original);
+    assert_eq!(journal_bytes(&reopened.file)?, original);
     Ok(())
 }
 
@@ -203,7 +204,7 @@ fn stale_record_and_foreign_context_selectors_are_rejected_after_real_usage_refi
     let current = owner.settle_native("one", refined)?;
     let selected = selector(&owner, "one")?;
     assert_ne!(prior, selected);
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     assert_eq!(
         owner
             .current_native_retrieval_terminal("one", prior, digest("published-owner-context"))
@@ -232,7 +233,7 @@ fn stale_record_and_foreign_context_selectors_are_rejected_after_real_usage_refi
             .record(),
         &current
     );
-    assert_eq!(fs::read(path)?, original);
+    assert_eq!(journal_bytes(&owner.file)?, original);
     Ok(())
 }
 
@@ -277,7 +278,7 @@ fn missing_terminal_context_and_owner_authority_remain_ineligible() -> TestResul
             }
             owner.settle_native("one", observed)?;
         }
-        let original = fs::read(&path)?;
+        let original = journal_bytes(&owner.file)?;
         assert_eq!(
             owner
                 .current_native_retrieval_terminal(
@@ -288,7 +289,7 @@ fn missing_terminal_context_and_owner_authority_remain_ineligible() -> TestResul
                 .unwrap_err(),
             Error::TerminalObservationMissing
         );
-        assert_eq!(fs::read(path)?, original);
+        assert_eq!(journal_bytes(&owner.file)?, original);
     }
     Ok(())
 }
@@ -329,7 +330,7 @@ fn failed_started_append_never_publishes_the_derived_index_and_poisoned_reads_fa
     let complete = selector(&owner, "complete")?;
     owner.reserve_native(request("pending"), /*maximum_in_flight*/ 1)?;
     owner.dispatch_native("pending", dispatch())?;
-    let original = fs::read(&path)?;
+    let original = journal_bytes(&owner.file)?;
     // Keep the original exclusive descriptor alive while forcing a real write
     // failure through a read-only descriptor, without changing journal bytes.
     let writable = std::mem::replace(&mut owner.file, File::open(&path)?);
@@ -348,7 +349,7 @@ fn failed_started_append_never_publishes_the_derived_index_and_poisoned_reads_fa
         Error::WriterUnavailable
     );
     assert!(!owner.native.started_revisions.contains_key("pending"));
-    assert_eq!(fs::read(&path)?, original);
+    assert_eq!(journal_bytes(&writable)?, original);
     owner.file = writable;
     drop(owner);
     let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
