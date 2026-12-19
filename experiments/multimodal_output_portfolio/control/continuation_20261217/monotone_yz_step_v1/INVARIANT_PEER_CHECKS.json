@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.monotone-invariant-domain-independent-checks.v1",
+  "paper": "2d00cb72ac04e1b72135a5fca15a866840278287",
+  "base": "96e48ebbffc80084d341d53029f9b4f06f5681c9",
+  "peer": "bbdc371d1b40198121a9c0649bfaddadf01fa87c",
+  "checks": [
+    {
+      "name": "v2 exact whole prefix",
+      "passed": true
+    },
+    {
+      "name": "lhs .5*(63/64)+.5*(63/64)^2",
+      "passed": true,
+      "value": [
+        "8001",
+        "8192"
+      ]
+    },
+    {
+      "name": "lower closure slack positive",
+      "passed": true,
+      "value": [
+        "646053887",
+        "1073741824"
+      ]
+    },
+    {
+      "name": "lower grid barrier",
+      "passed": true,
+      "value": "-4227858432"
+    },
+    {
+      "name": "upper grid barrier",
+      "passed": true,
+      "value": "4294967296"
+    },
+    {
+      "name": "F(lower) at minimum coefficients",
+      "passed": true,
+      "value": [
+        "-40257",
+        "32768"
+      ]
+    },
+    {
+      "name": "lower C to F barrier gap positive",
+      "passed": true,
+      "value": [
+        "646053887",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "upper F to C gap positive",
+      "passed": true,
+      "value": [
+        "805306367",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "q=8/9 at beta dt lower",
+      "passed": true,
+      "value": [
+        "8",
+        "9"
+      ]
+    },
+    {
+      "name": "error amplification 1/(1-q)",
+      "passed": true,
+      "value": [
+        "9",
+        "1"
+      ]
+    },
+    {
+      "name": "(1+q)/(1-q)=17",
+      "passed": true,
+      "value": [
+        "17",
+        "4294967296"
+      ]
+    },
+    {
+      "name": "two endpoints width bound",
+      "passed": true,
+      "value": [
+        "34",
+        "4294967296"
+      ]
+    }
+  ],
+  "scope": "text and exact integers only; no source execution; scalar error bound does not certify unknown model errors"
+}

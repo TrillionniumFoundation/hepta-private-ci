@@ -1,0 +1,21 @@
+# 103份保存原件：独立CI实际验收
+
+正常 GitHub Actions run [50548295509](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50548295509)，job155971400931，在工程事件 b3efb84fe14f70a5b1689261acb14887c8fff00a 上完成并成功。数据固定 fe66932432d7967e2e50e3b19487f3f2a215a502 的原失败59件与恢复44件两份XZ；新来源不替代原任务日期、终态和资源记录。
+
+## 实际验收
+
+独立保存数据程序完成19,565项检查。两份完整XZ解包后的103件合计35,347,143B，覆盖24棵树、24个完整bundle和1,824段媒体（21,818,270B有效载荷），并逐字核验三份3,308,492B权重。candidate与retained同为677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8，functional identity为c836a1be573d0fca8623ee02feaba025ad17cb27e0d7ecae7c19ef24e26cfca1。
+
+全部128个改变词均属head2_b；其余参数及115词策略保持。2,432,000个已保存PCM词的共同残差与15组反馈和通过，456份非音频媒体原字保持。原95899/6d982来源的32项条件期望质量底线全部通过：8音频项严格改善，24项精确相等。参数差的精确平方范数保存在REPORT，近似范数0.01179428868934378；此数不等于PCM残差范数，原实验也没有以旧R8门作为新准入条件。
+
+保存训练CE区间的端点差下界为4.856471382270302e-9；计入一个Q32量化差误差后下界为4.623640738616432e-9。程序只复算已保存有理字段、字节、概率law和端点差，没有重新执行模型、target SSE/codec评分或指数/对数科学计算。完整报告明确scientific_execution=false。
+
+原失败作业1a290260670-774e-9c4d仍为exit1/failed，异常为CE端点字典误作整数转换；独立恢复作业1a29038a7a0-774e-9d1a为exit0/succeeded/COMMIT。旧strict-all-B仍为false。判后development整体量化CE下界+6.821925872603018e-10，既有逐场景3正5负与开发集适用范围保持；deployment_accepted=false。
+
+## 原件接收
+
+REPORT.json共59,393B，SHA256 71d687365440ff953c82179abd5b4bc3a4ec67cab812bdb622378c8eba9a12ce；FINAL.json共276B，SHA256 f4c96a4285cc552ff609279bf76ce490d8e3f3232515398682cb7f6290d3c42d。正常日志的8+1个base64块已按连续序号、每块长度/SHA、全件长度/SHA及首尾记录重新装配，保留ASCII原字。FINAL与REPORT内容绑定一致。正常jobs与artifact metadata另存；完整CI artifact ZIP尚未独立下载解包，不能把其上传成功说成全部CI工程原件已收。
+
+ROOT另做188项接收和交叉检查：包含精确BigInt重算32行差值、训练CE端点差/1Q32误差、全部128个F32差的平方范数、正常终态与artifact事件绑定。它们与CI的19,565项检查分开计数，不能相加解释为独立实验数量。
+
+CI程序记录wall1.237342084s、CPU1.235988607s、publication前peak RSS96,026,624B；这是保存数据核验耗时，不是训练速度。H正常写入仍审计拒派，未通过旁路启动原H任务；本次正常GitHub只读数据作业不冒称同义MemoryMax/CPUQuota。
