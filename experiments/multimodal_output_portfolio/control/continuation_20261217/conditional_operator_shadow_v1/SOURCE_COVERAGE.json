@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.conditional-operator-shadow.source-ledger.v1",
+  "base": "457e5fb502e5986ac32d3f219ea12863ba8fed63",
+  "root_tree": "a4522de7bf3d9493aa75f373e20bd3c0a35d4c58",
+  "scope": "Additional exact one-step conditional scalar prototype; not whole-repo semantic coverage.",
+  "rule": {
+    "path": "AGENTS.md",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "read": "full; static-only ROOT directive overrides test/fix/fmt execution now"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "read": "full 484 lines, fresh identical at base",
+      "finding": "unknown cost and unnormalized old raw-weight backup are unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "read": "full 143 lines",
+      "finding": "old zero-noise Q32 projection is not replaced"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "git_blob": "10100ae1139fa19d983398f7e0354be80de91335",
+      "read": "lines 1-180 this round",
+      "finding": "existing authority-free f64 shadow convention; no whole-source fresh claim"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "git_blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+      "read": "full 201 lines",
+      "finding": "no existing cross-organ AggregationOperator variant added"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "d92e9dceb3aa0d92880aedec4530bdbd8f6a0009",
+      "read": "full 204 lines; fresh base"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "read": "full; no dependency change"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/BUILD.bazel",
+      "git_blob": "61062234fe806ebb92fef76eb2f0d598295eed35",
+      "read": "full; no compile_data or include_bytes added"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "read": "lines 1-125",
+      "finding": "actual existing type constructors"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "read": "full; fresh same",
+      "finding": "Copy/Ord and is_zero(self) shape"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+      "read": "full",
+      "finding": "raw Q32 conversions and probability admission"
+    }
+  ],
+  "new_paths": [
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "before": null,
+      "after": {
+        "bytes": 9189,
+        "sha256": "47965e89f1416881271a9bd74c4b4f1f795e52ff120e3b9e7161ccfa32ea80a2",
+        "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "before": null,
+      "after": {
+        "bytes": 9148,
+        "sha256": "a4e1c47561776187f765903f074a93733e4bfe4388d2df6ed5b3ee6412518818",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6"
+      }
+    }
+  ],
+  "lib_after": {
+    "bytes": 9189,
+    "sha256": "5e1c7dc5a064be7ff2cfd9bab153183c18805b89a9ec10d1767132703c0272e5",
+    "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a"
+  },
+  "required_tests": [
+    "conditional_operator_shadow::tests::three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+    "conditional_operator_shadow::tests::right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+    "conditional_operator_shadow::tests::fixed_profile_two_step_backup_matches_the_same_flat_law",
+    "conditional_operator_shadow::tests::conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+    "conditional_operator_shadow::tests::request_bytes_and_profile_are_bound_without_promoting_authority",
+    "conditional_operator_shadow::tests::invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+    "conditional_operator_shadow::tests::entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary"
+  ],
+  "validation": {
+    "required_next": "normal whole codex-hepta-ndu test, then scoped fix and fmt at ROOT-applied source",
+    "executed": false,
+    "total_case_count": null
+  },
+  "known_boundaries": [
+    "No production producer, decoder, Group candidate, model, policy or owner integration.",
+    "Input hashes and Measured tags do not authenticate complete costs or the conditional law.",
+    "Duration is a caller-declared interval, not an observed current clock, budget, or deadline admission.",
+    "No strict float error bound and no HIA/native-lowering claim."
+  ]
+}

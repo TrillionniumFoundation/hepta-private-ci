@@ -11,6 +11,7 @@
 
 mod coefficient_profile;
 mod conditional_moments;
+mod conditional_operator_shadow;
 mod covariance;
 mod covariance_profile;
 mod error;
@@ -44,6 +45,12 @@ pub use coefficient_profile::project_z_estimate_to_coefficient_q24;
 pub use conditional_moments::ConditionalMomentSampleV1;
 pub use conditional_moments::ConditionalMomentsV1;
 pub use conditional_moments::estimate_conditional_moments;
+pub use conditional_operator_shadow::ConditionalNduAtomShadowV1;
+pub use conditional_operator_shadow::ConditionalNduErrorShadowV1;
+pub use conditional_operator_shadow::ConditionalNduProfileShadowV1;
+pub use conditional_operator_shadow::ConditionalNduReceiptShadowV1;
+pub use conditional_operator_shadow::ConditionalNduRequestShadowV1;
+pub use conditional_operator_shadow::evaluate_conditional_ndu_shadow_v1;
 pub use covariance::ZEstimateV1;
 pub use covariance::solve_backward_regression;
 pub use covariance_profile::AdmittedCovarianceProfileV1;
