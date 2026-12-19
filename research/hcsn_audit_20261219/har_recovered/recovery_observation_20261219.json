@@ -1,0 +1,65 @@
+{
+  "schema": "hcsn.har.read-only-recovery-observation.v1",
+  "recorded_at_utc": "2026-12-19T05:19:54Z",
+  "scope": "Read-only observation of pre-existing HAR research-profile V2 controller jobs; no scientific execution.",
+  "public_record_policy": "Whitelisted transport outcome and public seed/source identities only; no account, host alias, profile path, endpoint, kernel or remote job identifiers.",
+  "original_job_output_observations": [
+    {
+      "purpose": "Read existing first-seed inspect-key output",
+      "tool_operation": "process_read",
+      "read_succeeded": false,
+      "error_code": "INVALID_ARGUMENT",
+      "error": "direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "purpose": "Read existing retained-artifact directory listing output",
+      "tool_operation": "process_read",
+      "read_succeeded": false,
+      "error_code": "INVALID_ARGUMENT",
+      "error": "direct SSH original deadline expired; no automatic retry"
+    },
+    {
+      "purpose": "Observe existing first-seed inspection process status",
+      "tool_operation": "process_status",
+      "read_succeeded": false,
+      "error_code": "INVALID_ARGUMENT",
+      "error": "direct SSH original deadline expired; no automatic retry"
+    }
+  ],
+  "transport_health_observation": {
+    "schema": "hepta-host-health-v1",
+    "reachable": false,
+    "authenticated": false,
+    "diagnostics_redacted": true,
+    "status": "ssh_failed",
+    "transport": "ssh",
+    "timeout_ms": 10000,
+    "ssh_roundtrip_ms": 8891.417208,
+    "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT."
+  },
+  "seed_state": [
+    {
+      "seed": 20261218,
+      "scientific_state_independently_observed": null,
+      "current_artifacts_recovered": false
+    },
+    {
+      "seed": 20261219,
+      "scientific_state_independently_observed": null,
+      "current_artifacts_recovered": false
+    },
+    {
+      "seed": 20261220,
+      "scientific_state_independently_observed": null,
+      "current_artifacts_recovered": false
+    }
+  ],
+  "scientific_comparison_available": false,
+  "blocker": "Current SSH transport cannot read existing controller jobs or retained artifacts. A historical released provisioning phase alone does not establish scientific completion or a returned result.",
+  "runtime_mutations": 0,
+  "scientific_submissions": 0,
+  "scientific_runs": 0,
+  "allocations": 0,
+  "releases": 0,
+  "next_step": "After the existing transport recovers or an authorized existing artifact mirror becomes available, read the same original inspection and directory-listing jobs, recover original bytes, verify official receipts and archive manifests, then independently verify saved predictions. Do not create or replay scientific jobs."
+}
