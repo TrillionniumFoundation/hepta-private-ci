@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.exact-positioned-text-delta.v1",
+  "name": "sources/neural_media_model.py",
+  "offset_units": "Unicode code units; these Python sources are ASCII",
+  "apply_order": "descending offsets, with exact removed-string equality",
+  "before": {
+    "bytes": 42699,
+    "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+    "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+    "lines": 799
+  },
+  "after": {
+    "bytes": 37754,
+    "sha256": "176ce6c07590594e2807421046af5da29f8467efcb1f5cd45fab57af1eb58ce1",
+    "git_blob": "5619316db09fa2d7ae4e907d5b47ad8d66a55568",
+    "lines": 696
+  },
+  "changes": [
+    {
+      "before_offset": 0,
+      "after_offset": 0,
+      "before": "\"\"\"Policy-fixed generator continuation V1 over the reviewed Hildreth V2 kernel.\nThe legacy initializer/propose default remain defined; this successor loads full bytes.\n",
+      "after": "\"\"\"Q2: one head0 edit at fixed actual Q1 feedback states.\nNo optimizer or soft-gradient proposal is called by this source.\n"
+    },
+    {
+      "before_offset": 212,
+      "after_offset": 167,
+      "before": "",
+      "after": "import json\n"
+    },
+    {
+      "before_offset": 7372,
+      "after_offset": 7339,
+      "before": "def soft_feedback(mode, raw):\n    if mode == 0:\n        words = raw.new_tensor([i / 127.5 - 1 for i in range(256)] + [0.0])\n        values = torch.softmax(raw, dim=-1) @ words\n    else:\n        values = raw\n    means = [values[len(values)*k//15:len(values)*(k+1)//15].mean() for k in range(15)]\n    return torch.stack(means + [raw.new_tensor(1.0)])\n\n\ndef soft_quality(mode, raw, target):\n    values = target[1]\n    if mode == 0:\n        tokens = torch.tensor(list(values) + [256], dtype=torch.int64, device=\"cpu\")\n        loss = TF.cross_entropy(raw[:len(tokens)], tokens)\n        return 1 / (1 + loss)\n    expected = raw.new_tensor(values)\n    expected = expected / 32768 if mode == 2 else expected / 127.5 - 1\n    return (1 - ((raw - expected) ** 2).mean() / 4).clamp(0, 1)\n\n\ndef soft_partition(model, packets, factorized=False):\n    def terminal(qualities, depth):\n        q = torch.stack(qualities)\n        charge = float(codec.fee(depth))\n        if factorized:\n            return torch.exp(charge - q).mean()\n        return torch.exp(charge - (q.mean() + q.min()) / 2)\n\n    def visit(h, qualities, remaining, mask, targets):\n        depth = 2 - remaining\n        if remaining == 0:\n            return terminal(qualities, depth)\n        p = model.policy(h, remaining, mask)\n        result = p[4] * terminal(qualities, depth)\n        for action in range(4):\n            for sigma in (-1, 1):\n                output = model.head(h, action, sigma)\n                changed = list(qualities)\n                changed[action] = soft_quality(action, output, targets[action])\n                if remaining == 1:\n                    child = terminal(changed, 2)\n                else:\n                    next_h = model.advance(h, action, soft_feedback(action, output),\n                                           remaining - 1, mask)\n                    child = visit(next_h, changed, remaining - 1, mask, targets)\n                result = result + p[action] * child / 2\n        return result\n\n    values = []\n    for packet in packets:\n        h = model.initial(packet[\"embedding\"], packet[\"mask\"])\n        qualities = [soft_quality(m, model.head(h, m), packet[\"targets\"][m]) for m in range(4)]\n        values.append(visit(h, qualities, 2, packet[\"mask\"], packet[\"targets\"]))\n    return torch.stack(values).mean()\n\n\n",
+      "after": ""
+    },
+    {
+      "before_offset": 9775,
+      "after_offset": 7432,
+      "before": "TEXT_SOLVER_CPU_SECONDS = 4\nTEXT_SOLVER_WALL_SECONDS = 8\n",
+      "after": "TEXT_SOLVER_CPU_SECONDS = 32\nTEXT_SOLVER_WALL_SECONDS = 60\n"
+    },
+    {
+      "before_offset": 10367,
+      "after_offset": 8026,
+      "before": "def text_probe(model, views, targets, check):\n    \"\"\"Actual three-view F32 heads; targets are used only by the certificate.\"\"\"\n    rows, all_passed, compared = [], True, 0\n",
+      "after": "def text_probe(model, views, targets, check, save, prefix, information, expected=None):\n    \"\"\"All actual saved-state F32 words; target margins use exact integer units.\"\"\"\n    rows, all_passed, compared, group_raw = [], True, 0, []\n    information[prefix] = rows\n"
+    },
+    {
+      "before_offset": 10670,
+      "after_offset": 8420,
+      "before": "",
+      "after": "        information[prefix+\"_head_calls\"] += 1\n"
+    },
+    {
+      "before_offset": 10921,
+      "after_offset": 8718,
+      "before": "",
+      "after": "        group_raw.append(raw)\n"
+    },
+    {
+      "before_offset": 11209,
+      "after_offset": 9036,
+      "before": "            own = f32_units(words[257 * position + token])\n            competitors = [f32_units(words[257 * position + other])\n                           for other in allowed if other != token]\n            codec.need(competitors, \"nontrivial fixed target margin\")\n            gap = own - max(competitors)\n",
+      "after": "            own = f32_units(words[257*position+token])\n            competitors = [f32_units(words[257*position+other]) for other in allowed if other != token]\n            codec.need(competitors, \"nontrivial target margin\")\n            gap = own-max(competitors)\n"
+    },
+    {
+      "before_offset": 11706,
+      "after_offset": 9490,
+      "before": "        tokens = codec.utf8_tokens(row.tolist() for row in logits)\n        payload = codec.emit(0, tokens)\n",
+      "after": "        payload = codec.emit(0, codec.utf8_tokens(row.tolist() for row in logits))\n        information[prefix+\"_byte_decodes\"] += 1\n"
+    },
+    {
+      "before_offset": 11856,
+      "after_offset": 9665,
+      "before": "        codec.need(codec.output_complete(0, decoded), \"actual root text is structurally complete\")\n",
+      "after": "        codec.need(codec.output_complete(0, decoded), \"actual text is structurally complete\")\n"
+    },
+    {
+      "before_offset": 11991,
+      "after_offset": 9795,
+      "before": "        rows.append([view_index, codec.digest(raw), payload.hex(), codec.digest(payload),\n                     str(minimum), matched])\n",
+      "after": "        row = [view_index, codec.digest(raw), payload.hex(), codec.digest(payload), str(minimum), matched]\n        rows.append(row)\n        if expected is not None:\n            old = expected[view_index]\n            codec.need(row[1] == old[\"head_f32_sha256\"] and payload == old[\"raw\"],\n                       \"full seed text head and actual codec byte identity\")\n            if view_index % 19 < 3:\n                codec.need(matched, \"three seed root text outputs already match target\")\n"
+    },
+    {
+      "before_offset": 12196,
+      "after_offset": 10354,
+      "before": "    codec.need(compared == 66027 and len(rows) == 24, \"fixed 369 anchors / 66027 competitors\")\n",
+      "after": "        if view_index % 19 == 18:\n            complete = b\"\".join(group_raw)\n            codec.need(len(complete) == 1250048, \"one full 19-view F32 logit block\")\n            save(f\"logits/{prefix}_{packet_index:02d}.f32le\", complete, 1250048)\n            information[prefix+\"_complete_logit_files\"] += 1\n            group_raw = []\n        check()\n    codec.need(compared == 418171 and len(rows) == 152 and not group_raw,\n               \"all 2337 target slots and 418171 legal rivals\")\n"
+    },
+    {
+      "before_offset": 12320,
+      "after_offset": 10868,
+      "before": "\n",
+      "after": ""
+    },
+    {
+      "before_offset": 13779,
+      "after_offset": 12326,
+      "before": "def sparse_text_candidate(original, views, targets, information, check):\n",
+      "after": "def sparse_text_candidate(original, views, targets, information, check, clock):\n"
+    },
+    {
+      "before_offset": 13938,
+      "after_offset": 12492,
+      "before": "    cpu_start, wall_start = time.process_time(), time.monotonic()\n",
+      "after": "    cpu_start, wall_start = clock\n"
+    },
+    {
+      "before_offset": 17277,
+      "after_offset": 15799,
+      "before": "    codec.need(len(groups) == 369 and sum(len(x[3]) for x in groups) == 66027,\n",
+      "after": "    codec.need(len(groups) == 2337 and sum(len(x[3]) for x in groups) == 418171,\n"
+    },
+    {
+      "before_offset": 18030,
+      "after_offset": 16554,
+      "before": "    gram = [[0.0]*24 for _ in range(24)]\n    for first in range(24):\n",
+      "after": "    gram = [[0.0]*152 for _ in range(152)]\n    for first in range(152):\n"
+    },
+    {
+      "before_offset": 18229,
+      "after_offset": 16756,
+      "before": "        for second in range(first+1, 24):\n",
+      "after": "        for second in range(first+1, 152):\n"
+    },
+    {
+      "before_offset": 19400,
+      "after_offset": 17928,
+      "before": "    for view in range(24):\n",
+      "after": "    for view in range(152):\n"
+    },
+    {
+      "before_offset": 19947,
+      "after_offset": 18476,
+      "before": "    codec.need(sum(len(x[1]) for x in batches) == 369, \"complete wavefront coverage\")\n",
+      "after": "    codec.need(sum(len(x[1]) for x in batches) == 2337, \"complete wavefront coverage\")\n"
+    },
+    {
+      "before_offset": 29475,
+      "after_offset": 28005,
+      "before": "               <= min(66027, 2*counts[\"dual_block_changes\"]), \"retained multiplier support\")\n",
+      "after": "               <= min(418171, 2*counts[\"dual_block_changes\"]), \"retained multiplier support\")\n"
+    },
+    {
+      "before_offset": 30372,
+      "after_offset": 28903,
+      "before": "def repair_text_roots(candidate, packets, check):\n    \"\"\"One train-only three-root-view candidate, then exact actual certification.\"\"\"\n    codec.need(len(packets) == 8\n",
+      "after": "@torch.no_grad()\ndef repair_fixed_feedback(seed, packets, records, bundles, save, check, information):\n    \"\"\"One train-only, head-only candidate. A finite rejected trial is preserved.\"\"\"\n    clock = time.process_time(), time.monotonic()\n    word = lambda value: struct.pack(\">d\", float(value)).hex()\n    information.update({\n        \"schema\": \"fixed-feedback-head152-hildreth-v1\", \"candidate_exists\": False,\n        \"candidate_admissible\": False, \"applied\": False, \"generation_completed\": False,\n        \"accepted_state_changed_by_this_function\": False,\n        \"gamma\": \"1/256\", \"generation_margin\": \"1/128\", \"radius\": \"8\",\n        \"radius_center\": \"rejected_Q1_seed\", \"views\": 152, \"anchors\": 2337,\n        \"legal_competitors_per_probe\": 418171, \"generation_sweeps\": 64,\n        \"solver_cpu_seconds\": 32, \"solver_wall_seconds\": 60,\n        \"clock_includes_view_setup_before_solver_after\": True,\n        \"solver_stop\": None, \"solver_stage\": \"before_observations\",\n        \"dual_reconstruction_completed\": False, \"dual_lower_bound_certified\": False,\n        \"actual_uniform_kernel_error_bound\": None,\n        \"solver_time_fields_are_shared_repair_elapsed\": True,\n        \"generation_ball_projection\": False, \"dense_multiplier_cells\": 600609,\n        \"before_head_calls\": 0, \"after_head_calls\": 0,\n        \"before_byte_decodes\": 0, \"after_byte_decodes\": 0,\n        \"before_complete_logit_files\": 0, \"after_complete_logit_files\": 0,\n        \"private_feature_views_constructed\": 0, \"private_feature_files\": 0,\n        \"root_initial_calls\": 0, \"lstsq_calls\": 0, \"backprop_calls\": 0,\n        \"before\": [], \"after\": [], \"rejection\": None,\n        \"counter_scope\": \"completed operations; interrupted native work is not reconstructed\"})\n    def bounded():\n        check()\n        if time.process_time()-clock[0] >= TEXT_SOLVER_CPU_SECONDS:\n            raise TimeoutError(\"repair_cpu_budget\")\n        if time.monotonic()-clock[1] >= TEXT_SOLVER_WALL_SECONDS:\n            raise TimeoutError(\"repair_wall_budget\")\n    codec.need(len(packets) == len(records) == len(bundles) == 8\n"
+    },
+    {
+      "before_offset": 30615,
+      "after_offset": 31047,
+      "before": "               and all(p[\"split\"] == \"train\" for p in packets), \"fixed training roots only\")\n",
+      "after": "               and all(p[\"split\"] == \"train\" for p in packets),\n               \"fixed train-only seed views\")\n"
+    },
+    {
+      "before_offset": 30889,
+      "after_offset": 31338,
+      "before": "               and all(all(v < 128 for v in target) for target in targets),\n               \"fixed ASCII training targets; output language remains full UTF-8\")\n    features, views, roots = [], [], []\n    for packet, target in zip(packets, targets):\n        check()\n        h = candidate.initial(packet[\"embedding\"], packet[\"mask\"]).detach()\n        codec.need(tuple(h.shape) == (16,) and h.dtype == torch.float32\n                   and bool(torch.isfinite(h).all()), \"finite frozen post-soft root\")\n        features.append(h)\n        roots.append([packet[\"video_id\"], codec.digest(tensor_words(h)),\n                      codec.digest(target), len(target)])\n        delta = h.new_tensor([(2*i-15)/240 for i in range(16)])\n        for sigma in TEXT_VIEW_ORDER:\n",
+      "after": "               and all(all(v < 128 for v in t) for t in targets), \"frozen valid ASCII target bytes\")\n    views, expected, mapping = [], [], []\n    for packet_index, (record, bundle) in enumerate(zip(records, bundles)):\n        bounded()\n        nodes = record[\"policy_nodes\"]\n        codec.need(len(nodes) == 9, \"nine actual public states\")\n        choices = [(0, sigma, payload) for sigma, payload in zip(TEXT_VIEW_ORDER, (0, 4, 13))]\n        choices += [(b+1, sigma, 5+9*b+j) for b in range(8)\n                    for j, sigma in enumerate((-1, 1))]\n        private_words = []\n        for node_index, sigma, payload_id in choices:\n            public_raw = bytes.fromhex(nodes[node_index][\"state_f32_hex\"])\n            codec.need(len(public_raw) == 64, \"complete public F32 state\")\n            values = struct.unpack(\"<16f\", public_raw)\n            codec.need(all(math.isfinite(x) and abs(x) <= 1 for x in values), \"finite saved state\")\n            h = torch.tensor(values, dtype=torch.float32, device=\"cpu\")\n            codec.need(tensor_words(h) == public_raw, \"exact saved state reload\")\n            delta = h.new_tensor([(2*i-15)/240 for i in range(16)])\n"
+    },
+    {
+      "before_offset": 31716,
+      "after_offset": 32567,
+      "before": "            views.append((len(features)-1, sigma, h, private.detach()))\n    before, before_passed = text_probe(candidate, views, targets, check)\n    information = {\n        \"schema\": \"post-soft-three-root-hildreth-slot-batch-v2\",\n        \"method\": \"persistent-nnqp2-slot-batch-v2\",\n        \"dtype\": \"torch.float64\", \"gamma\": \"1/256\", \"generation_margin\": \"1/128\",\n        \"combined_edit_radius\": \"8\", \"generation_ball_projection\": False,\n        \"radius_is_new_proposal_parameter\": True, \"old_step_applies_to_soft_part_only\": True,\n        \"full_inequality_qp_minimum_claimed\": False, \"infeasibility_claimed\": False,\n        \"f32_edit_minimum_claimed\": False, \"root_scope\": \"eight train roots x (0,-1,+1)\",\n        \"anchors\": 369, \"legal_competitors_per_probe\": 66027, \"slots\": 25,\n        \"view_order\": list(TEXT_VIEW_ORDER),\n        \"root_columns\": [\"video_id\", \"base_h_f32_sha256\", \"target_sha256\", \"target_bytes\"],\n        \"roots\": roots,\n        \"view_columns\": [\"packet_index\", \"innovation\", \"private_feature_f32_sha256\"],\n        \"views\": [[i, sigma, codec.digest(tensor_words(private))]\n                  for i, sigma, _h, private in views],\n        \"probe_columns\": [\"view_index\", \"head_f32_sha256\", \"payload_hex\", \"payload_sha256\",\n                          \"minimum_margin_integer_units_2pow_minus149\", \"target_equal\"],\n        \"before\": before, \"before_certified\": before_passed, \"after\": [],\n        \"probe_whole_finite_head_required\": True,\n        \"root_initial_calls\": 8, \"root_head_calls\": 24, \"root_byte_decodes\": 24,\n        \"private_feature_views_constructed\": 24, \"lstsq_calls\": 0,\n        \"sweep_cap\": 64, \"group_cap\": 23616, \"constraint_scan_cap\": 4225728,\n        \"solver_cpu_cap_seconds\": 4, \"solver_wall_cap_seconds\": 8,\n        \"solver_caps_are_cooperative_and_share_outer_deadline\": True,\n        \"solver_order\": \"view wavefront; ascending position; same per-slot view order\",\n        \"slot_batch_cap\": 1536, \"full_score_word_cap\": 6069312,\n        \"batch_size_cap\": 25, \"dense_multiplier_cells\": 94833,\n        \"geometry_dot_cap\": 300,\n        \"setup_cpu_seconds_f64_bits\": None, \"setup_wall_seconds_f64_bits\": None,\n        \"per_slot_order_unchanged\": True, \"cross_slot_F64_bitidentical_claimed\": False,\n        \"rival_tie_rule\": \"largest projected KKT residual, then smallest token ID\",\n        \"partner_rule\": \"nearest F64 feature distance, then group index\",\n        \"normalized_gram_determinant_floor\": \"1/1099511627776\",\n        \"dual_reconstruction_relative_tolerance\": \"1/4294967296\",\n        \"persistent_shared_multipliers\": True, \"persistent_box_residual\": True,\n        \"active_multiplier_cap\": 47232, \"dual_reconstruction_group_cap\": 369,\n        \"dual_reconstruction_support_cap\": 47232, \"dual_reconstruction_completed\": False,\n        \"multiplier_values_saved\": False, \"dual_lower_bound_certified\": False,\n        \"exact_floating_dual_invariant_claimed\": False, \"ball_projection_calls\": 0,\n        \"solver_slot_columns\": [\"position\", \"active_views\", \"groups_visited\",\n                                \"dual_block_changes\", \"maximum_observed_deficit_f64_bits\"],\n        \"solver_slots\": [], \"applied\": False, \"fallback\": \"unchanged soft candidate\",\n        \"actual_tree_evaluations_added\": 0, \"evaluation_targets_used\": False,\n        \"soft_checkpoint_saved\": False, \"external_radius_replay_from_final_checkpoint_alone\": False,\n        \"external_full_margin_replay_from_hashes_alone\": False,\n        \"parameter_word_layout\": \"64x257x17: 16 weights then bias\",\n    }\n    combined = torch.cat((candidate.weights[\"head0_w\"].reshape(64, 257, 16),\n                          candidate.weights[\"head0_b\"].reshape(64, 257, 1)), dim=2)\n    codec.need(bool(torch.isfinite(combined).all()) and float(combined.abs().max()) <= 4,\n               \"bounded soft text parameters\")\n    information[\"soft_text_parameter_sha256\"] = codec.digest(tensor_words(combined))\n    generated = sparse_text_candidate(combined[:25], views, targets, information, check)\n    if generated is None:\n",
+      "after": "            private_raw = tensor_words(private)\n            payload = record[\"payloads\"][payload_id]\n            offset = record[\"payload_storage\"][\"offsets\"][payload_id]\n            raw = bundle[offset:offset+payload[\"bytes\"]]\n            codec.need(payload[\"mode\"] == \"text\" and codec.digest(raw) == payload[\"sha256\"],\n                       \"saved actual text view, no invented feedback\")\n            views.append((packet_index, sigma, h, private))\n            expected.append({\"raw\": raw, \"head_f32_sha256\": payload[\"head_f32_sha256\"]})\n            private_words.append(private_raw)\n            mapping.append({\"view\": len(views)-1, \"packet\": packet_index,\n                            \"node\": node_index, \"sigma\": sigma, \"payload_id\": payload_id,\n                            \"public_state_f32_hex\": public_raw.hex(),\n                            \"private_f32_sha256\": codec.digest(private_raw),\n                            \"seed_payload_sha256\": payload[\"sha256\"]})\n            information[\"private_feature_views_constructed\"] += 1\n        body = b\"\".join(private_words)\n        codec.need(len(body) == 1216, \"19 complete private F32 rows\")\n        save(f\"views/packet_{packet_index:02d}.private.f32le\", body, 1216)\n        information[\"private_feature_files\"] += 1\n    view_map = {\"schema\": \"fixed-seed-public-and-private-view-map.v1\", \"views\": mapping,\n                \"contexts\": [{\"packet\": i, \"video_id\": p[\"video_id\"],\n                              \"target_hex\": targets[i].hex(), \"target_sha256\": codec.digest(targets[i])}\n                             for i, p in enumerate(packets)],\n                \"bias_f32le_hex\": \"0000803f\", \"feature_dimension\": 16,\n                \"private_features_are_not_inputs_to_head_again\": True}\n    save(\"views/view_map.json\", (json.dumps(view_map, sort_keys=True,\n         separators=(\",\", \":\"), allow_nan=False)+\"\\n\").encode(), 131072)\n    before, _ = text_probe(seed, views, targets, bounded, save, \"before\", information, expected)\n    information[\"all_before_head_sha_and_payloads_matched\"] = True\n    center = torch.cat((seed.weights[\"head0_w\"].reshape(64, 257, 16),\n                        seed.weights[\"head0_b\"].reshape(64, 257, 1)), dim=2)\n    proposed = sparse_text_candidate(center[:25], views, targets, information, check, clock)\n    bounded()\n    if proposed is None:\n"
+    },
+    {
+      "before_offset": 35782,
+      "after_offset": 34952,
+      "before": "        return candidate, information\n    tentative = combined.clone()\n    tentative[:25] = generated.to(torch.float32)\n    bounded = bool(torch.isfinite(tentative).all()) and float(tentative.abs().max()) <= 4\n    information[\"all_parameters_in_box\"] = bounded\n    if not bounded:\n        information[\"rejection\"] = \"F32 parameter box; no post-certificate clamp\"\n        return candidate, information\n    codec.need(torch.equal(tentative[25:], combined[25:]), \"unmodified text parameter tail\")\n    old_raw, new_raw = tensor_words(combined[:25]), tensor_words(tentative[:25])\n    squared, count = 0, 0\n    for old, new in zip(struct.iter_unpack(\"<I\", old_raw), struct.iter_unpack(\"<I\", new_raw)):\n        if count % 4096 == 0:\n            check()\n        change = f32_units(new[0])-f32_units(old[0])\n        squared += change*change\n        count += 1\n    codec.need(count == 25*257*17, \"all changed-slot F32 words checked\")\n    information[\"edit_squared_integer_units_2pow_minus298\"] = str(squared)\n    information[\"radius_squared_integer_bound\"] = str((TEXT_EDIT_RADIUS**2) << 298)\n    information[\"edited_words_compared\"] = count\n    information[\"unchanged_tail_exact\"] = True\n    information[\"radius_passed_exact_f32\"] = squared <= ((TEXT_EDIT_RADIUS**2) << 298)\n    information[\"trial_text_parameter_sha256\"] = codec.digest(tensor_words(tentative))\n    if not information[\"radius_passed_exact_f32\"]:\n        information[\"rejection\"] = \"combined exact F32 head edit exceeds radius\"\n        return candidate, information\n    check()\n    trial = copy.deepcopy(candidate)\n    trial.weights[\"head0_w\"].copy_(tentative[:, :, :16].reshape(16448, 16))\n    trial.weights[\"head0_b\"].copy_(tentative[:, :, 16].reshape(16448))\n    codec.need(all(torch.equal(trial.weights[name], candidate.weights[name])\n                   for name, _ in SHAPES if name not in (\"head0_w\", \"head0_b\")),\n               \"all nontext parameters unchanged from soft candidate\")\n    for packet, frozen in zip(packets, features):\n        check()\n        fresh = trial.initial(packet[\"embedding\"], packet[\"mask\"])\n        information[\"root_initial_calls\"] += 1\n        codec.need(torch.equal(fresh, frozen), \"root features unchanged by head-only repair\")\n    after, passed = text_probe(trial, views, targets, check)\n    information[\"root_head_calls\"] += 24\n    information[\"root_byte_decodes\"] += 24\n    information[\"after\"], information[\"after_certified\"] = after, passed\n    if not passed:\n        information[\"rejection\"] = \"actual F32 legal margin or decoded target mismatch\"\n        return candidate, information\n    information[\"applied\"] = True\n    information[\"fallback\"] = None\n    information[\"nontext_parameters_unchanged\"] = True\n    information[\"certified_retained_text_paths_per_context\"] = 57\n    information[\"root_certificate_is_not_full_tree_acceptance\"] = True\n    return trial, information\n\n\ndef propose(model, training_packets, factorized=False, *, check, generator_only=False):\n    codec.need(len(training_packets) == 8, \"eight fixed training packets\")\n    frozen_policy = policy_words(model) if generator_only else None\n    active_shapes = GENERATOR_SHAPES if generator_only else SHAPES\n    if generator_only:\n        codec.need(not factorized and not model.static\n                   and all(not model.weights[n].requires_grad for n in POLICY_NAMES)\n                   and all(model.weights[n].requires_grad for n, _ in GENERATOR_SHAPES),\n                   \"joint generator-only gradient with fixed policy; h is not detached\")\n    loss = soft_partition(model, training_packets, factorized)\n    codec.need(bool(torch.isfinite(loss)), \"finite surrogate\")\n    parameters = [model.weights[name] for name, _ in active_shapes]\n    gradients = torch.autograd.grad(loss, parameters, create_graph=False)\n    codec.need(all(bool(torch.isfinite(g).all()) for g in gradients), \"finite active gradient\")\n    squared = sum(float((g.double() ** 2).sum()) for g in gradients)\n    codec.need(math.isfinite(squared) and squared >= 0, \"finite gradient norm\")\n    norm = math.sqrt(squared)\n    scale = STEP / max(1.0, norm)\n    candidate = copy.deepcopy(model)\n    summary, accumulator = [], hashlib.sha256()\n    with torch.no_grad():\n        for (name, _), gradient in zip(active_shapes, gradients):\n            raw = tensor_words(gradient)\n            accumulator.update(name.encode(\"ascii\") + b\"\\0\" + raw)\n            summary.append({\"name\": name, \"gradient_sha256\": codec.digest(raw),\n                            \"gradient_bytes\": len(raw)})\n            candidate.weights[name].sub_(scale * gradient).clamp_(-4, 4)\n        if candidate.static:\n            candidate.weights[\"flow1_w\"][:, 21:37].zero_()\n    check()\n    repair_cpu, repair_wall = time.process_time(), time.monotonic()\n    with torch.no_grad():\n        candidate, repair = repair_text_roots(candidate, training_packets, check)\n    repair_cpu, repair_wall = time.process_time()-repair_cpu, time.monotonic()-repair_wall\n    check()\n    if generator_only:\n        codec.need(policy_words(model) == frozen_policy == policy_words(candidate),\n                   \"all 460 frozen policy bytes survive soft step and head repair\")\n    word = lambda v: struct.pack(\">d\", float(v)).hex()\n    repair[\"total_repair_cpu_seconds_f64_bits\"] = word(repair_cpu)\n    repair[\"total_repair_wall_seconds_f64_bits\"] = word(repair_wall)\n    repair[\"repair_cost_included_in_worker_total\"] = True\n    repair[\"cost_scope\"] = \"post-soft probes, slot-batched dual/box updates, reconstruction, exact F32 certificate and copy\"\n    information = {\n        \"objective\": \"continuous-soft-policy-factorized\" if factorized\n                     else \"continuous-soft-policy-joint\",\n        \"surrogate_value_f64_bits\": word(loss.detach()),\n        \"gradient_l2_f64_bits\": word(norm), \"scale_f64_bits\": word(scale),\n        \"step\": \"1/8\", \"global_norm_cap\": \"1/1\", \"parameter_clip\": [\"-4\", \"4\"],\n        \"gradient_commitment_sha256\": accumulator.hexdigest(),\n        \"gradient_blocks\": summary, \"full_gradient_arrays_saved\": False,\n        \"actual_serialized_objective_gradient_claimed\": False,\n        \"self_normalized_ratio_gradient\": False,\n        \"soft_step_metadata_scope\": \"pre-repair candidate only\",\n        \"nominal_soft_step_and_new_edit_radius\": [\"1/8\", \"8\"],\n        \"total_proposal_norm_certified\": False,\n        \"root_text_repair\": repair,\n    }\n    if generator_only:\n        information.update({\"generator_step_schema\": \"fixed-policy-generator-soft-step.v1\",\n            \"gradient_scope\": \"14 generator blocks; fixed policy derivatives through h retained\",\n            \"generator_parameters\": GENERATOR_PARAMETERS, \"frozen_policy_parameters\": 115,\n            \"gradient_block_count\": len(active_shapes), \"policy_bytes_unchanged\": True,\n            \"frozen_policy_sha256\": codec.digest(frozen_policy),\n            \"policy_probabilities_and_count_law_frozen\": False})\n    return candidate, information\n\n",
+      "after": "        information[\"repair_cpu_seconds_f64_bits\"] = word(time.process_time()-clock[0])\n        information[\"repair_wall_seconds_f64_bits\"] = word(time.monotonic()-clock[1])\n        return None\n    information[\"generation_completed\"] = True\n    cast = proposed.to(dtype=torch.float32)\n    finite_box = bool(torch.isfinite(cast).all()) and float(cast.abs().max()) <= 4\n    information[\"all_parameters_in_box\"] = finite_box\n    if not finite_box:\n        information[\"rejection\"] = \"nonfinite_or_out_of_box_trial\"\n        return None\n    trial = copy.deepcopy(seed)\n    combined = center.clone()\n    combined[:25] = cast\n    trial.weights[\"head0_w\"].copy_(combined[:, :, :16].reshape(16448, 16))\n    trial.weights[\"head0_b\"].copy_(combined[:, :, 16].reshape(16448))\n    codec.need(tensor_words(combined[25:]) == tensor_words(center[25:]),\n               \"all 39 unedited text slots unchanged\")\n    unchanged = all(tensor_words(trial.weights[name]) == tensor_words(seed.weights[name])\n                    for name, _shape in SHAPES if name not in (\"head0_w\", \"head0_b\"))\n    codec.need(unchanged, \"all non-head0 parameters including policy unchanged\")\n    old_words = struct.unpack(\"<109225I\", tensor_words(center[:25]))\n    new_words = struct.unpack(\"<109225I\", tensor_words(combined[:25]))\n    squared = 0\n    for index, (old, new) in enumerate(zip(old_words, new_words)):\n        if index % 4096 == 0:\n            bounded()\n        squared += (f32_units(new)-f32_units(old))**2\n    information.update(candidate_exists=True, edited_words_compared=109225,\n                       unchanged_tail_exact=True, nonhead_parameters_unchanged=True,\n                       edit_squared_integer_units_2pow_minus298=str(squared),\n                       radius_squared_integer_bound=str(64 << 298),\n                       radius_passed_exact_f32=squared <= (64 << 298))\n    after, certified = text_probe(trial, views, targets, bounded, save, \"after\", information)\n    root_same = all(after[i][2] == before[i][2] for i in range(152) if i % 19 < 3)\n    information.update(after_certified=certified, root_text_original_bytes_unchanged=root_same,\n                       certificate_scope=\"saved seed states; fresh tree invariants still required\")\n    information[\"candidate_admissible\"] = bool(certified and root_same and squared <= (64 << 298))\n    information[\"applied\"] = information[\"candidate_admissible\"]\n    if not information[\"applied\"]:\n        information[\"rejection\"] = (\"combined exact F32 head edit exceeds radius\"\n            if squared > (64 << 298) else \"actual F32 margin, target bytes, or root identity\")\n    information[\"repair_cpu_seconds_f64_bits\"] = word(time.process_time()-clock[0])\n    information[\"repair_wall_seconds_f64_bits\"] = word(time.monotonic()-clock[1])\n    bounded()\n    return trial\n"
+    }
+  ],
+  "forward_and_inverse_equal": true,
+  "execution_performed": false
+}

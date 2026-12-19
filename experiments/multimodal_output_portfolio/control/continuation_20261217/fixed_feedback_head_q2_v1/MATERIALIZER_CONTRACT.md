@@ -1,0 +1,7 @@
+# Q2 exact input materialization
+The original Q1 108-line stager is reused with only its10 literal scientific TASK paths changed to the independent Q2 root. The8 existing origin paths and all functions remain byte-identical.
+Normal mkdir creates only control/sources directories. The normal stager executes only stdlib byte/JSON/base64/hash/file operations under60wall/128MiB/CPU100/nice15; internal50s alarm and original1MiB stdin/512KiB raw staging/262144B item caps remain.
+Input is exactly18 payloads:10 source/manifest/RUN files at the new Q2 TASK, and8 existing external original JSON files. Total raw370527 B;10 new files222764 B; exact stdin498958 B. Existing same files are fully verified, never overwritten; create-only output is mode0600 and fully reread.
+Q1 terminal729B is already ROOT-staged at its separate fixed path. It is one of51 scientific-read continuation originals and is not added to the18 stager items.
+CREATE has only host/path/data_base64/expected_version=absent. Source lives outside TASK, preventing CAS side-lock artifacts from entering the strict scientific namespace. PROCESS carries exactly the same code and complete stdin hashes.
+No model import, candidate execution, source AST/compile, H call or ref change was performed in preparing this package. ROOT owns actual staging and the later independent scientific PROCESS. Failure keeps actual partial files without retry or unverified overwrite.

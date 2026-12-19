@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.q2.review-target-context-delta.v1",
+  "changes": {
+    "sources/neural_media_model.py": {
+      "schema": "hepta.exact-positioned-text-delta.v1",
+      "name": "sources/neural_media_model.py",
+      "offset_units": "Unicode code units; these Python sources are ASCII",
+      "apply_order": "descending offsets, with exact removed-string equality",
+      "before": {
+        "bytes": 37517,
+        "sha256": "d5964e555511c2e8b1d0b9312130d67d1892d73e218a6d730d3967fa0c69b125",
+        "git_blob": "81c92bc4bb8403fdb0292792afae99942c6c8357",
+        "lines": 693
+      },
+      "after": {
+        "bytes": 37754,
+        "sha256": "176ce6c07590594e2807421046af5da29f8467efcb1f5cd45fab57af1eb58ce1",
+        "git_blob": "5619316db09fa2d7ae4e907d5b47ad8d66a55568",
+        "lines": 696
+      },
+      "changes": [
+        {
+          "before_offset": 33925,
+          "after_offset": 33925,
+          "before": "",
+          "after": "                \"contexts\": [{\"packet\": i, \"video_id\": p[\"video_id\"],\n                              \"target_hex\": targets[i].hex(), \"target_sha256\": codec.digest(targets[i])}\n                             for i, p in enumerate(packets)],\n"
+        }
+      ],
+      "forward_and_inverse_equal": true,
+      "execution_performed": false
+    },
+    "control/run_training_parent.py": {
+      "schema": "hepta.exact-positioned-text-delta.v1",
+      "name": "control/run_training_parent.py",
+      "offset_units": "Unicode code units; these Python sources are ASCII",
+      "apply_order": "descending offsets, with exact removed-string equality",
+      "before": {
+        "bytes": 45284,
+        "sha256": "aedaf4df0fb2073e0e52857acbd5dba5334450b0d06afe89bd318c8e67dbb367",
+        "git_blob": "f94b706cfd6d184a439329f704979ebaff63bebc",
+        "lines": 704
+      },
+      "after": {
+        "bytes": 45595,
+        "sha256": "126afbe772c977f857b531195cbe08b66ebfc5efed106f6af2551c836cdb8c96",
+        "git_blob": "c686e35bda587b4457bf5b7851abbe2278953da6",
+        "lines": 708
+      },
+      "changes": [
+        {
+          "before_offset": 574,
+          "after_offset": 574,
+          "before": "MANIFEST_SHA = \"9a918f7426433ce2dd0b5693193316e719a5aa3f72933b66be1760735bcfe039\"\n",
+          "after": "MANIFEST_SHA = \"1b19bcaaafc5d9ca381d489a5c2034450a1c35ca18c37c7b361e65a9bc16f581\"\n"
+        },
+        {
+          "before_offset": 12294,
+          "after_offset": 12294,
+          "before": "",
+          "after": "         and len(view_map[\"contexts\"]) == 8\n"
+        },
+        {
+          "before_offset": 12725,
+          "after_offset": 12769,
+          "before": "",
+          "after": "        need(view_map[\"contexts\"][packet] == {\"packet\": packet, \"video_id\": record[\"video_id\"],\n             \"target_hex\": target.hex(), \"target_sha256\": ident(target)[\"sha256\"]},\n             \"explicit actual training target identity for independent margin replay\")\n"
+        }
+      ],
+      "forward_and_inverse_equal": true,
+      "execution_performed": false
+    },
+    "sources/SOURCE_MANIFEST.json": {
+      "schema": "hepta.exact-positioned-text-delta.v1",
+      "name": "sources/SOURCE_MANIFEST.json",
+      "offset_units": "Unicode code units; these Python sources are ASCII",
+      "apply_order": "descending offsets, with exact removed-string equality",
+      "before": {
+        "bytes": 1221,
+        "sha256": "9a918f7426433ce2dd0b5693193316e719a5aa3f72933b66be1760735bcfe039",
+        "git_blob": "3119d050a3cafb052112d7d90e51e3f85cf01b07",
+        "lines": 35
+      },
+      "after": {
+        "bytes": 1221,
+        "sha256": "1b19bcaaafc5d9ca381d489a5c2034450a1c35ca18c37c7b361e65a9bc16f581",
+        "git_blob": "197e9b767745edb9316b08b68b83279f61eb2485",
+        "lines": 35
+      },
+      "changes": [
+        {
+          "before_offset": 339,
+          "after_offset": 339,
+          "before": "      \"git_blob\": \"81c92bc4bb8403fdb0292792afae99942c6c8357\",\n      \"bytes\": 37517,\n      \"lines\": 693,\n      \"sha256\": \"d5964e555511c2e8b1d0b9312130d67d1892d73e218a6d730d3967fa0c69b125\"\n",
+          "after": "      \"git_blob\": \"5619316db09fa2d7ae4e907d5b47ad8d66a55568\",\n      \"bytes\": 37754,\n      \"lines\": 696,\n      \"sha256\": \"176ce6c07590594e2807421046af5da29f8467efcb1f5cd45fab57af1eb58ce1\"\n"
+        }
+      ],
+      "forward_and_inverse_equal": true,
+      "execution_performed": false
+    }
+  },
+  "model_algorithm_changed": false,
+  "worker_changed": false
+}
