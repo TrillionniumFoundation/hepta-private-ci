@@ -1,0 +1,79 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "90ac8c7d73c484dda69bac4aa15cf7472977a7bc",
+  "source_ref": "staging/hepta-pon-five-boundary-reviewed-bytes-20261011",
+  "original_parent": "e518fcdb6b25e2d6ef1320f80842d3bb8a606230",
+  "unique_history": [
+    "90ac8c7d73c484dda69bac4aa15cf7472977a7bc"
+  ],
+  "review_base": "89d7f3dceb483f068eecc1badaa8e9296f5ff200",
+  "staging_parent": "1de5c3af9723a66ecd6c9f68103a3e93d46f78a4",
+  "original_commit_raw": {
+    "bytes": 383,
+    "sha256": "070e6f75957f16c8cefa9961ee91e94d331eb35d1d68ad384b275287e2312373"
+  },
+  "original_parent_patch": {
+    "bytes": 28602,
+    "sha256": "8e7127880835bc06cc713ff03af7e4ed14a569d6350681048a9fe08b137dc290"
+  },
+  "purpose": "The production wrapper parent delta is applied to the current source, retaining current native-cache and Windows transport behavior. The original PoN pair candidate remains inert text pinned to the recorded historical Chain revisions.",
+  "files": [
+    {
+      "original_path": ".github/scripts/pon-pair-review-candidate.txt",
+      "original_mode": "100644",
+      "original_git_blob": "d851b4a0c58ce8f427140975a6a897569c0892ba",
+      "original_bytes": 22866,
+      "original_sha256": "b7436ea39c64373cbd528956ac19bda593e4ab19ff819670166afa6fa1e5e2c8",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/90ac8c7d73c484dda69bac4aa15cf7472977a7bc/.github/scripts/pon-pair-review-candidate.txt"
+    },
+    {
+      "original_path": ".github/scripts/run-bazel-ci.sh",
+      "original_mode": "100755",
+      "original_git_blob": "6607bae39394c8b40fa04828ca2e79ee69f7f2f7",
+      "original_bytes": 14461,
+      "original_sha256": "1447689a77a78b63be040ce78e03c711837aa03b5566804c53edcb56b863e51f",
+      "disposition": "active_exact_parent_delta_adapted_to_current_wrapper",
+      "destination": ".github/scripts/run-bazel-ci.sh"
+    },
+    {
+      "original_path": ".github/scripts/test_run_bazel_failure_status.py",
+      "original_mode": "100644",
+      "original_git_blob": "a1670b34b7e5da4337982bbaa7fa53ca65a5091e",
+      "original_bytes": 3104,
+      "original_sha256": "0e5acb66eea065dfc528f3db89bba8c75b6857e767ee6cbce7539021575dbce6",
+      "disposition": "active_original_four_methods_with_additional_action_summary_regression",
+      "destination": ".github/scripts/test_run_bazel_failure_status.py"
+    }
+  ],
+  "historical_workflow_or_candidate_executed": false,
+  "existing_active_workflows_changed": false,
+  "current_wrapper_validation": {
+    "normal_tree": "747c1540eb2aa44177ecfbeec834a51c4dc992cb",
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      ".github/scripts",
+      "-p",
+      "test_run_bazel*.py",
+      "-v"
+    ],
+    "report_sha256": "01580aa9da279174068f66c02f614f2b0dc7730dbc58164d92bf7eeb0ad4abf3",
+    "discovered_and_reported": 113,
+    "executed_passed": 101,
+    "original_platform_skipped": 12,
+    "failed_or_error": 0,
+    "original_four_test_method_asts_retained": true,
+    "new_action_summary_failure_control_passed": true,
+    "original_unmodified_wrapper_observation": {
+      "passed": 2,
+      "failed": 2,
+      "cause": "capture failure returned success; test-log diagnostic exit replaced the primary Bazel failure"
+    },
+    "scope": "Real Bash/Python wrappers with the repository recording child on macOS. Twelve unchanged namespace-launcher controls require PowerShell; two of those additionally require native cmd.exe. No real Bazel build, Rust execution, or Windows execution is claimed."
+  }
+}
