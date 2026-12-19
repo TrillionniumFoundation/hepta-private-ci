@@ -47,6 +47,22 @@ mod same_domain_candidate_loop;
 #[path = "support/native_capture_evaluated_ranker.rs"]
 mod evaluated_ranker;
 
+#[path = "support/native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "support/native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "support/native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "support/native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "support/native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "support/native_objective_product_source.rs"]
+mod objective_source;
+
+#[path = "support/native_objective_product_path_tests.rs"]
+mod objective_product_path;
+
 fn now_pair() -> TestResult<(u64, u64)> {
     let elapsed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?;
     Ok((

@@ -42,6 +42,16 @@ pub(super) struct PreparedRanker {
 pub(super) type EvaluatedRankerFactory =
     fn(&Path, AgentId, u64, &[CognitiveContextItem]) -> TestResult<PreparedRanker>;
 
+enum ObjectiveEntry {
+    ExistingFixture,
+    PublicIngress,
+}
+
+pub(super) struct ObjectivePublication {
+    pub record_digest: codex_hepta_types::Digest32,
+    pub chain_digest: codex_hepta_types::Digest32,
+}
+
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
@@ -51,6 +61,8 @@ pub(super) struct DriverHost {
     pub replay_source: Arc<CognitiveStore>,
     pub replay_source_use: SharedExperienceUseV1,
     pub original: NativeTerminalDecisionV1,
+    pub objective_owner: Option<Arc<super::objective_owner::ObjectiveOwner>>,
+    pub objective_publication: Option<ObjectivePublication>,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
     pub evaluated_ranker: Option<Arc<PinnedCognitiveRanker>>,
@@ -89,11 +101,39 @@ impl DriverHost {
         Self::start_profile(base_url, true, Some(factory), true).await
     }
 
+    pub async fn start_with_objective(base_url: &str) -> TestResult<Self> {
+        Self::start_profile_with_entry(
+            base_url,
+            /*retrieval_enabled*/ true,
+            /*evaluated*/ None,
+            /*context_actions*/ false,
+            ObjectiveEntry::PublicIngress,
+        )
+        .await
+    }
+
     async fn start_profile(
         base_url: &str,
         retrieval_enabled: bool,
         evaluated: Option<EvaluatedRankerFactory>,
         context_actions: bool,
+    ) -> TestResult<Self> {
+        Self::start_profile_with_entry(
+            base_url,
+            retrieval_enabled,
+            evaluated,
+            context_actions,
+            ObjectiveEntry::ExistingFixture,
+        )
+        .await
+    }
+
+    async fn start_profile_with_entry(
+        base_url: &str,
+        retrieval_enabled: bool,
+        evaluated: Option<EvaluatedRankerFactory>,
+        context_actions: bool,
+        objective_entry: ObjectiveEntry,
     ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
@@ -185,28 +225,48 @@ impl DriverHost {
         )?;
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
-        let (writer, signing) = owners::learning(
-            &canonical.join("learning"),
-            owners::WitnessMode::Writable,
-            now,
-        )?;
+        let objective_source = match objective_entry {
+            ObjectiveEntry::ExistingFixture => None,
+            ObjectiveEntry::PublicIngress => Some(Arc::new(
+                super::objective_source::ObjectiveSource::new(now)?,
+            )),
+        };
+        let (writer, signing) = if let Some(source) = &objective_source {
+            owners::learning_with_objective(
+                &canonical.join("learning"),
+                owners::WitnessMode::Writable,
+                now,
+                digest("native-ledger-binding"),
+                source.objective_digest,
+            )?
+        } else {
+            owners::learning(
+                &canonical.join("learning"),
+                owners::WitnessMode::Writable,
+                now,
+            )?
+        };
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
             body_generation,
             Arc::clone(&signing.verifier),
-            AgentdIntuitionPolicyPinsV2 {
-                policy_profile_digest: digest("native-policy-profile"),
-                policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
-                objective_class_digest: digest("native-objective-class"),
-                model_artifact_digest: digest("native-model"),
-                scorer_contract_digest: digest("native-scorer"),
-                calibration_artifact_digest: digest("native-calibration"),
-                ood_artifact_digest: digest("native-ood"),
-                risk_rule_digest: digest("native-risk-rule"),
-                rng_owner_digest: None,
+            if objective_source.is_some() {
+                super::objective_policy::pins(&super::objective_policy::profile()?)?
+            } else {
+                AgentdIntuitionPolicyPinsV2 {
+                    policy_profile_digest: digest("native-policy-profile"),
+                    policy_digest: digest("native-policy"),
+                    policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
+                    objective_class_digest: digest("native-objective-class"),
+                    model_artifact_digest: digest("native-model"),
+                    scorer_contract_digest: digest("native-scorer"),
+                    calibration_artifact_digest: digest("native-calibration"),
+                    ood_artifact_digest: digest("native-ood"),
+                    risk_rule_digest: digest("native-risk-rule"),
+                    rng_owner_digest: None,
+                }
             },
             Arc::clone(&learning),
         )?);
@@ -240,14 +300,43 @@ impl DriverHost {
             4,
         )?;
         let config = config
-            .with_intuition_policy_host(policy_host)?
+            .with_intuition_policy_host(Arc::clone(&policy_host))?
             .with_shared_terminal_runtime(bootstrap)?;
         let mut evaluated_ranker = None;
         let mut learned_context_order = Vec::new();
         let mut initial_recall_order = Vec::new();
         let mut ranker_payload_digest = None;
         let mut retained_retrieval_context = None;
-        let config = if retrieval_enabled {
+        let mut objective_owner = None;
+        let config = if let Some(source) = objective_source {
+            let seed = CognitiveStore::open(&record.layout).await?;
+            let memory = super::objective_memory::seed(
+                &seed,
+                &canonical,
+                now,
+                body_generation,
+                source.objective_digest,
+            )
+            .await?;
+            retained_retrieval_context = Some(memory.current.current(&agent, body_generation)?);
+            initial_recall_order = vec![memory.evidence.context_item.clone()];
+            let owner = Arc::new(super::objective_owner::ObjectiveOwner::new(
+                Arc::clone(&source),
+                memory.evidence,
+                Arc::clone(&policy_host),
+                Arc::clone(&signing),
+                now,
+            )?);
+            drop(seed);
+            let config = config
+                .with_cognitive_retrieval_mode(CognitiveRetrievalMode::HnmfRequired)
+                .with_cognitive_retrieval_context(memory.current)?
+                .with_cognitive_retrieval_learning(memory.learning)?;
+            let config = source.configure(config, &canonical).await?;
+            let config = owner.configure(config, &canonical)?;
+            objective_owner = Some(owner);
+            config
+        } else if retrieval_enabled {
             let seed = CognitiveStore::open(&record.layout).await?;
             let (current, retrieval, items) = if evaluated.is_some() {
                 retrieval_profile::enroll_ranked(&seed, &canonical, now, body_generation).await?
@@ -365,7 +454,79 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) = if context_actions {
+        let mut objective_publication = None;
+        let (original, intelligence) = if let Some(owner) = &objective_owner {
+            use codex_hepta_types::Digest32;
+            use std::str::FromStr;
+            let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
+                .call(SharedTerminalRuntimeRequestV1::Snapshot)
+                .await?
+            else {
+                return Err("original Objective predecessor Snapshot missing".into());
+            };
+            if !snapshot.records().is_empty() {
+                return Err("Objective writer was not fresh".into());
+            }
+            owner.arm_original_predecessor(snapshot.head_digest)?;
+            // This public ingress publishes the authenticated RunStart and runs
+            // Objective/NDU/Neuron/Prompt/Intuition/Context/Evaluation. There is
+            // no fixture run_start, context attachment, or Decision append here.
+            let ObjectiveStartOutcome::Admitted { receipt } = client
+                .objective_start(owner.source.request(&identity)?)
+                .await?
+            else {
+                return Err("real ObjectiveStart was not admitted".into());
+            };
+            let published = owner.published()?;
+            if receipt.disposition != "canonical_ready"
+                || receipt.idempotent
+                || receipt.run_id != published.record.snapshot.run_id.as_str()
+                || receipt.objective_digest
+                    != published.record.snapshot.objective_digest.to_string()
+                || receipt.hard_constraint_digest
+                    != published.record.snapshot.hard_constraint_digest.to_string()
+            {
+                return Err(
+                    "actual Objective publication did not complete all canonical owners".into(),
+                );
+            }
+            let record_digest = Digest32::from_str(&receipt.publication_digest)?;
+            let chain_digest = Digest32::from_str(&receipt.chain_digest)?;
+            if record_digest.is_zero() || chain_digest.is_zero() {
+                return Err("actual Objective publication lacks durable receipt".into());
+            }
+            let attached = client
+                .run_status(receipt.run_id.clone())
+                .await?
+                .ok_or("canonical run owner did not retain the Objective run")?;
+            let context_digest = attached
+                .context_digest
+                .clone()
+                .ok_or("canonical run lacks its actual context")?;
+            let envelope_digest = attached
+                .compilation_receipt_digest
+                .clone()
+                .ok_or("canonical run lacks its actual compilation receipt")?;
+            if attached.phase != AgentRunPhase::ContextAttached
+                || context_digest != published.expected.context_digest.to_string()
+                || Digest32::from_str(&envelope_digest)?.is_zero()
+            {
+                return Err("actual run/context receipt differs from owner composition".into());
+            }
+            objective_publication = Some(ObjectivePublication {
+                record_digest,
+                chain_digest,
+            });
+            (
+                published.original,
+                NativeIntelligenceRunBinding {
+                    run_id: receipt.run_id,
+                    expected_revision: attached.revision,
+                    context_digest,
+                    envelope_digest,
+                },
+            )
+        } else if context_actions {
             admit_context_action(
                 &handle,
                 &signing,
@@ -397,6 +558,8 @@ impl DriverHost {
             replay_source: source,
             replay_source_use,
             original,
+            objective_owner,
+            objective_publication,
             intelligence,
             driver,
             evaluated_ranker,

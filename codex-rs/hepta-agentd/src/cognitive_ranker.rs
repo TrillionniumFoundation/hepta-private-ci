@@ -442,15 +442,15 @@ impl PinnedCognitiveRanker {
             }
         };
         let result = match candidate.with_current(current, |_| {
-            if let Some(selection) = &self.selection {
-                if let Err(error) = selection.require_current() {
-                    self.metrics
-                        .revalidation_failures
-                        .fetch_add(1, Ordering::Relaxed);
-                    // Do not restore the taken cache after current-trust or
-                    // expiry failure. Retaining an old Arc cannot revive it.
-                    return Err(error);
-                }
+            if let Some(selection) = &self.selection
+                && let Err(error) = selection.require_current()
+            {
+                self.metrics
+                    .revalidation_failures
+                    .fetch_add(1, Ordering::Relaxed);
+                // Do not restore the taken cache after current-trust or
+                // expiry failure. Retaining an old Arc cannot revive it.
+                return Err(error);
             }
             consume()
         }) {

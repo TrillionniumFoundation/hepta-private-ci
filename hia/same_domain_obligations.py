@@ -17,6 +17,7 @@ BELLMAN = 'codex-hepta-bellman-operator'
 BINARY = AGENTD + '::native_retrieval_terminal_capture_durable'
 PARENT = (BINARY, 'same_domain_candidate_loop::same_query_memory_choices_reach_physical_learning_actual_evaluation_and_cold_selected_rank')
 CHILD = (BINARY, 'same_domain_candidate_loop::cold_child_reopens_admitted_host_and_revalidates_original_selection')
+OBJECTIVE_PHYSICAL = (BINARY, 'objective_product_path::published_objective_memory_kg_ndu_context_output_and_learning_reach_next_candidate')
 ORIGINAL_PHYSICAL = (
     (BINARY, 'retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1'),
     (BINARY, 'candidate_loop::actual_retrieval_output_to_acknowledged_learning_and_next_candidate_without_replay'),
@@ -59,7 +60,7 @@ def admit_agentd_plan(plan):
     require(plan.get('schema') == 'codex.hia.agentd-offline-plan.v1'
             and set(plan.get('profiles', {})) == set(PROFILE_NAMES),
             'the original full three-profile plan is required')
-    required = {PARENT, *ORIGINAL_PHYSICAL, *AGENTD_UNIT}
+    required = {PARENT, OBJECTIVE_PHYSICAL, *ORIGINAL_PHYSICAL, *AGENTD_UNIT}
     selected = {}
     for profile in PROFILE_NAMES:
         row = plan['profiles'][profile]
@@ -67,7 +68,7 @@ def admit_agentd_plan(plan):
                 'Agentd profile identity differs')
         compiled = exact_ids(row['compiled_test_ids'])
         selected[profile] = exact_ids(row['selected_test_ids'])
-        require({PARENT, CHILD, *ORIGINAL_PHYSICAL, *AGENTD_UNIT} <= compiled,
+        require({PARENT, CHILD, OBJECTIVE_PHYSICAL, *ORIGINAL_PHYSICAL, *AGENTD_UNIT} <= compiled,
                 'new or original exact Agentd identity is missing from actual compiled inventory')
         require(CHILD not in selected[profile], 'cold child cannot run as a standalone test')
         require(row.get('same_domain_child_parent_ids') == [list(CHILD), list(PARENT)],

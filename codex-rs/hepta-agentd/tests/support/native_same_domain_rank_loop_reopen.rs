@@ -2,32 +2,44 @@
 //! The existing Cognitive/Automation/App Server owners reopen after retirement.
 //! No learning sink, effect host, Observer, registry writer or model turn is added.
 use std::fs::File;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
 use codex_arg0::Arg0DispatchPaths;
-use codex_hepta_agentd::{
-    AgentdClient, AgentdConfig, AgentdError, CognitiveContextItem, CognitiveRetrievalMode,
-    CurrentCognitiveSelectionTrust, CurrentMemoryRetrievalContext, PinnedCognitiveRanker,
-};
+use codex_hepta_agentd::AgentdClient;
+use codex_hepta_agentd::AgentdConfig;
+use codex_hepta_agentd::AgentdError;
+use codex_hepta_agentd::CognitiveContextItem;
+use codex_hepta_agentd::CognitiveRetrievalMode;
+use codex_hepta_agentd::CurrentCognitiveSelectionTrust;
+use codex_hepta_agentd::CurrentMemoryRetrievalContext;
+use codex_hepta_agentd::PinnedCognitiveRanker;
 use codex_hepta_contracts::AgentId;
-use codex_hepta_fleet::{AgentLifecycle, AgentRecord, FleetRegistry};
+use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentRecord;
+use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
 use codex_hepta_learning_artifacts::PinnedCandidateSpec;
-use codex_hepta_learning_ledger::{
-    ActivatedLearningTrustV1, LearningTrustRootV1, SignedLearningTrustDistributionV1,
-    activate_learning_trust,
-};
+use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
+use codex_hepta_learning_ledger::LearningTrustRootV1;
+use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
+use codex_hepta_learning_ledger::activate_learning_trust;
 use codex_hepta_memory::RetrievalExecutionContextV1;
 use codex_hepta_paths::HeptaFleetRoot;
-use codex_hepta_types::{Digest32, Generation};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
-use serde_json::{Value, json};
+use serde_json::Value;
+use serde_json::json;
 
+use super::TestResult;
+use super::evaluation;
+use super::registry;
+use super::wire;
 use super::wire::Wire;
-use super::{TestResult, evaluation, registry, wire};
 
 // These assertions return through the original runtime-retirement path. A
 // panic would otherwise drop a live JoinHandle before its owner lock is joined.
@@ -259,7 +271,7 @@ pub(super) async fn query(
             }
         }).await.map_err(|error| format!("cold original 10s readiness failed: {error}; {last_health:?}; {last_error:?}"))??;
         let observed = client.cognitive_context(query.to_owned(), 2).await?;
-        check!(&observed.items == expected);
+        check!(observed.items == expected);
         check!(observed.omitted_records == 0);
         check!(observed.plan.as_ref().is_some_and(|plan| plan.read_allowed));
         let revalidated = client.revalidate_cognitive_context(&observed).await?;

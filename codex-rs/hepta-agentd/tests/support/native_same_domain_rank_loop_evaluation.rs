@@ -3,23 +3,37 @@
 //! It uses the original fenced owner and unchanged estimator/selection gates.
 use std::fs::OpenOptions;
 use std::io::Write;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex};
-use std::time::{Duration, SystemTime};
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::Mutex;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
+use std::time::Duration;
+use std::time::SystemTime;
 
-use super::super::evaluation::*;
-use super::{TestResult, evaluation_owners};
+use super::TestResult;
+use super::evaluation_owners;
 use codex_hepta_agentd::CognitiveContextItem;
+use codex_hepta_agentd::CognitiveRankArtifactHoldoutProviderV1;
+use codex_hepta_agentd::CognitiveRankEvaluationContextV1;
+use codex_hepta_agentd::CognitiveRankHoldoutInputsV1;
+use codex_hepta_agentd::CognitiveRankHoldoutSourceV1;
 use codex_hepta_agentd::cognitive_action_id;
-use codex_hepta_bellman_operator::{
-    TabularOperatorArtifactV1, TabularPayloadPinV1, encode_tabular_payload_v1,
-};
+use codex_hepta_agentd::cognitive_rank_context_digest_v1;
+use codex_hepta_agentd::cognitive_rank_evaluation_semantics_v1;
+use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
+use codex_hepta_bellman_operator::TabularPayloadPinV1;
+use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_intelligence_eval::*;
-use codex_hepta_learning_ledger::{
-    DatasetSnapshotReceiptV3, LearningEvidenceRoleV1, LedgerSnapshot, SignedLearningEvidenceV1,
-};
-use codex_hepta_types::{Digest32, FixedQ32, ProbabilityQ32, StableId};
+use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
+use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_learning_ledger::LedgerSnapshot;
+use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 const ROWS: usize = 4096;

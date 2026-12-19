@@ -27,7 +27,7 @@ fn frozen_context_binds_query_decision_order_and_exact_memory_revision_content()
         cognitive_rank_context_digest_v1(std::slice::from_ref(&original)).expect("same context"),
         digest
     );
-    let mut variants = vec![original.clone(); 6];
+    let mut variants = vec![original; 6];
     variants[0].query = "another original query".into();
     variants[1].decision_id = StableId::new("different-original-decision").expect("fixture id");
     variants[2].items.reverse();
@@ -128,11 +128,12 @@ fn grammar_model(
     context: &CognitiveRankEvaluationContextV1,
     count: usize,
 ) -> LoadedTabularOperatorV1 {
-    use codex_hepta_bellman_operator::{
-        TabularOperatorPlanV1, TabularOperatorSampleV1, encode_tabular_payload_v1,
-        fit_tabular_operator_strict_v2,
-    };
-    use codex_hepta_types::{FixedQ32, Generation};
+    use codex_hepta_bellman_operator::TabularOperatorPlanV1;
+    use codex_hepta_bellman_operator::TabularOperatorSampleV1;
+    use codex_hepta_bellman_operator::encode_tabular_payload_v1;
+    use codex_hepta_bellman_operator::fit_tabular_operator_strict_v2;
+    use codex_hepta_types::FixedQ32;
+    use codex_hepta_types::Generation;
     let id = |s: &str| StableId::new(s).expect("unit id");
     let sensor = cognitive_sensor_id(&context.query).expect("actual query codec");
     let actions = context
