@@ -236,7 +236,9 @@
         "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
         "hia/tests/test_tabular_cell_bounds_abi.py",
         "hia/tests/tabular_cell_bounds_original.py",
-        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "load_pinned_tabular_operator_v1",
@@ -257,9 +259,13 @@
         {
           "path": "hia/tabular_cell_bounds.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "KeyIndex::from_admitted_cells"
         }
       ],
-      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification. After the same full admission, the native feature builds an immutable index from the original sensor row heads and first action row. The original cells, payload bounds and authority checks remain unchanged; no prediction or storage effect occurs during index construction."
     },
     {
       "operation": "admit_operator_regularity",
@@ -360,6 +366,80 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true
+    },
+    {
+      "operation": "predict_loaded_tabular_operator_v1",
+      "designOperation": "predict_loaded_tabular_operator_v1",
+      "nativeSymbol": "pub fn predict(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "symbol": "pub fn predict(",
+        "buildTarget": "codex-hepta-bellman-operator"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "find_indices"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+          "symbol": "tabular_grid_lookup"
+        },
+        {
+          "path": "hia/tabular_grid_lookup.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs"
+      ],
+      "sourceSemantics": "The original single-cell prediction entrypoint resolves the same sensor/action pair. After the existing full payload, pin and rectangular-grid admission, the opt-in hia-native path lends an immutable sensor/action key index to HIA for complete search and row-major index computation. Rust does not search or sort as a native fallback. The typed decoder verifies complete framing, input preservation, ordinal and outcome fields, and the returned original cell identities before copying that cell's signed Q32 value, evidence digest and prediction metadata. Missing keys remain UnsupportedCell; transport or malformed native results remain NativeBoundary. The 64 MiB payload, 262144-cell, 4096-sensor, 128-action and 128-byte StableId limits remain. The original default Rust search and original validators are retained. No state owner, CURRENT authority or learning writer moves to this kernel; full integrated execution and performance qualification remain separate."
+    },
+    {
+      "operation": "predict_loaded_tabular_batch_v1",
+      "designOperation": "predict_loaded_tabular_batch_v1",
+      "nativeSymbol": "pub fn predict_batch(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "symbol": "pub fn predict_batch(",
+        "buildTarget": "codex-hepta-bellman-operator"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "find_indices"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+          "symbol": "tabular_grid_lookup"
+        },
+        {
+          "path": "hia/tabular_grid_lookup.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs"
+      ],
+      "sourceSemantics": "The ordered batch API admits at most 512 actions per transport window and returns the first input-ordinal error. After the existing full payload, pin and rectangular-grid admission, the opt-in hia-native path lends an immutable sensor/action key index to HIA for complete search and row-major index computation. Rust does not search or sort as a native fallback. The typed decoder verifies complete framing, input preservation, ordinal and outcome fields, and the returned original cell identities before copying that cell's signed Q32 value, evidence digest and prediction metadata. Missing keys remain UnsupportedCell; transport or malformed native results remain NativeBoundary. The 64 MiB payload, 262144-cell, 4096-sensor, 128-action and 128-byte StableId limits remain. The original default Rust search and original validators are retained. No state owner, CURRENT authority or learning writer moves to this kernel; full integrated execution and performance qualification remain separate."
     }
   ],
   "repositoryControlledGaps": [
@@ -397,24 +477,32 @@
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
     "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+    "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
     "codex-rs/hepta-bellman-operator",
     "codex-rs/hepta-bellman-operator/Cargo.toml",
     "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
     "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+    "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+    "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
     "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+    "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
     "codex-rs/utils/hia-native/src/tabular_statistics.rs",
     "hia/cargo_build.rs",
     "hia/joint_module_roles.json",
     "hia/tabular_cell_bounds.buffer_contract.json",
     "hia/tabular_cell_bounds.hepta",
+    "hia/tabular_grid_lookup.buffer_contract.json",
+    "hia/tabular_grid_lookup.hepta",
     "hia/tabular_statistics.buffer_contract.json",
     "hia/tabular_statistics.hepta",
     "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
     "hia/tests/tabular_cell_bounds_original.py",
     "hia/tests/test_tabular_cell_bounds_abi.py",
+    "hia/tests/test_tabular_grid_lookup_abi.py",
     "hia/toolchain.json"
   ],
   "productCallers": [
@@ -426,8 +514,12 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+      "object": "da7ccb40af61c023fde100a23f5d01a139f733b0"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "614765690fd2e70e7bad2601840fc7e733bfbbe4"
+      "object": "7342b1c234d8b4780caa4c000de7fa6880ef918c"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -435,7 +527,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator",
-      "object": "d5f10bc092953448eb48a56f4bed1e91eb9b3c56"
+      "object": "efb568c1a7b4e46d8a625e6396a7daece8b36d96"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
@@ -475,7 +567,19 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
-      "object": "5897971b93e1769c56cad9a6c6226465c159ec6d"
+      "object": "c2e1f1dd8bf25bba47761986385d2393960e0e54"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+      "object": "be1ad1ab5d3b4f82a315aa9263507c62d6bedb6b"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+      "object": "5dc576c12cd33c6905a23142b7fcd1b1e7c87f99"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "object": "629b36757ff16637cd85030418afead577849dc5"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
@@ -494,16 +598,24 @@
       "object": "28b7d59e7b725e439a0ec5effbc8f975f705e930"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+      "object": "621f3efc93dae852c54d631dc8a539b497da2459"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/tabular_statistics.rs",
       "object": "f4394d5806998f7d3728a32fc746c3c279e41950"
     },
     {
       "path": "docs/modules/learning.operator/TECHNICAL.md",
-      "object": "bb1f6c3ee9c050d0de078fa0141fdf87cfe42df8"
+      "object": "becde025d33546a0a751623047d1b22f1c0460e1"
     },
     {
       "path": "hia/tabular_cell_bounds.hepta",
       "object": "f3a9739186d54ae40602c5eb4291075974225ca0"
+    },
+    {
+      "path": "hia/tabular_grid_lookup.hepta",
+      "object": "28c2779b767c555d34a27d7de5451eff3ae7e41c"
     },
     {
       "path": "hia/tabular_statistics.hepta",
@@ -528,6 +640,10 @@
     {
       "path": "hia/tests/test_tabular_cell_bounds_abi.py",
       "object": "cacd2522902dee57355e3c1690a0c4d677ea9984"
+    },
+    {
+      "path": "hia/tests/test_tabular_grid_lookup_abi.py",
+      "object": "07db032c5f3a3ce063b8d4fc0992ae5774b13e01"
     },
     {
       "path": "hia/tests/test_tabular_statistics_abi.py",

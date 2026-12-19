@@ -686,6 +686,25 @@ fixture protocols, and the real Agentd consumers still require qualification on
 the actual integrated source. This pure computation does not transfer state
 ownership or establish a complete product pass.
 
+The loaded Bellman lookup increment adds `tabular_grid_lookup` under the
+existing opt-in `hia-native` route. It performs complete read-only key search
+over an index built after the original pinned-payload and rectangular-grid
+admission. The typed bridge binds each returned index back to the original cell;
+signed Q32 values, evidence digests, missing-key abstention and all original
+limits remain. Agentd retains CURRENT authority, a 1,024-candidate owner bound,
+512-action transport windows, input-order error precedence and the existing
+stable learned ordering. The original default search remains the comparison
+implementation, and native boundary errors do not select it as a fallback.
+
+The public current-locked raw gate, complete Bellman and Agentd packages in
+both modes, three actual CURRENT owner cases and the retained physical
+Objective-to-output-to-learning cases must bind the final source and retained
+executables. Earlier isolated differential success does not satisfy these
+product gates. Complete-owner performance measurements still show a slowdown;
+the lookup increment makes no performance, state-ownership or default-activation
+claim. See the [Bellman guide](modules/learning.operator/TECHNICAL.md) and
+[Agentd guide](modules/runtime.agentd/TECHNICAL.md).
+
 Required evidence includes the complete current module/FD build and original
 admission checks, public current-bundle raw gates, complete default/native owner
 packages with zero retries and exact compiled-to-JUnit identity equality, and

@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "tabular-grid-lookup",
     feature = "knowledge-query-rules",
     feature = "automation-interval-math",
     feature = "supervisor-restart",
@@ -260,3 +261,8 @@ pub use automation_interval_math::automation_interval_math;
 mod knowledge_query_rules;
 #[cfg(feature = "knowledge-query-rules")]
 pub use knowledge_query_rules::knowledge_query_rules;
+
+#[cfg(feature = "tabular-grid-lookup")]
+mod tabular_grid_lookup;
+#[cfg(feature = "tabular-grid-lookup")]
+pub use tabular_grid_lookup::tabular_grid_lookup;

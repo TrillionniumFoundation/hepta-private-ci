@@ -693,3 +693,6 @@ fn loaded_model_preserves_negative_values_and_original_order_for_ties() {
         snapshot_before
     );
 }
+
+#[path = "cognitive_rank_grid_owner_tests.rs"]
+mod grid_owner_tests;

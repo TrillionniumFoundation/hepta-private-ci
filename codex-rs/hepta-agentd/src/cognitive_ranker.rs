@@ -42,6 +42,10 @@ pub use evaluation::cognitive_rank_evaluation_semantics_v1;
 #[path = "cognitive_learned_order_native.rs"]
 mod learned_order_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_rank_batch_native.rs"]
+mod rank_batch_native;
+
 /// The artifact authority, not the model or a caller-supplied receipt,
 /// determines currentness. Implementations must return an opaque view issued
 /// only after signed CURRENT verification and exact snapshot binding.
@@ -505,7 +509,9 @@ impl PinnedCognitiveRanker {
             }
         };
         self.with_current(|| {
+            #[cfg(not(feature = "hia-native"))]
             let mut scored = Vec::with_capacity(items.len());
+            #[cfg(not(feature = "hia-native"))]
             for (index, item) in items.iter().enumerate() {
                 let action = match cognitive_action_id(item) {
                     Ok(action) => action,
@@ -539,6 +545,27 @@ impl PinnedCognitiveRanker {
                     }
                 }
             }
+            #[cfg(feature = "hia-native")]
+            let scored =
+                match rank_batch_native::score(&self.model, &sensor, items, cognitive_action_id) {
+                    Ok(scored) => scored,
+                    Err(rank_batch_native::BatchScoreError::UnsupportedCell) => {
+                        self.metrics
+                            .unsupported_abstentions
+                            .fetch_add(1, Ordering::Relaxed);
+                        return Ok(CognitiveRankObservation {
+                            policy_digest: self.policy_digest,
+                            propensity: ProbabilityQ32::ONE,
+                            applied: false,
+                        });
+                    }
+                    Err(rank_batch_native::BatchScoreError::Prediction(error)) => {
+                        self.metrics
+                            .prediction_failures
+                            .fetch_add(1, Ordering::Relaxed);
+                        return Err(error);
+                    }
+                };
             #[cfg(feature = "hia-native")]
             let order = learned_order_native::order(&scored).inspect_err(|_| {
                 self.metrics

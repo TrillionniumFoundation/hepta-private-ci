@@ -541,3 +541,28 @@ Each context-planning host supplies one monotonic clock to publication, lease ad
 The Unix control listener owns its admitted connection tasks. Cancellation stops new admission, then joins the existing two-second connection envelopes; listener completion therefore includes release of their connection permits and captured state references. The shutdown regression uses a real local socket with a partial frame and the existing three-second runtime grace. Blocking operations retain their separate owners and completion rules.
 
 Bounded RPC errors include frame classification and byte count without payload contents. Worker regressions attach operation context to failures while preserving their original assertions, effect order, deadlines and retry counts. These source changes require fresh default and native preparation and consumer execution. The retained failures remain failures of their original source commits.
+
+### Complete native lookup under the existing rank owner
+
+With `hia-native`, `PinnedCognitiveRanker::rank` uses
+`cognitive_rank_batch_native::score` to pass at most 512 ordered actions per call
+to the loaded Bellman model. HIA performs the complete grid lookup through
+`LoadedTabularOperatorV1::predict_batch`; the existing learned-order kernel then
+orders the signed Q32 results. The owner still rejects more than 1,024
+candidates before consuming CURRENT, and commits no partial reorder.
+
+An unsupported cell keeps the existing whole-ranking abstention and successful
+CURRENT cache-restoration path. Other prediction failures keep the original
+error propagation, prediction-failure counter and cache behavior. A later
+action-encoding error is delayed behind preceding predictions in the same
+window. Stable ties retain original candidate order. Native transport or
+malformed-result failures never fall back to Rust search.
+
+The three cases in `cognitive_rank_grid_owner_tests.rs` use the real pinned
+ranker and CURRENT witness: complete 1,024-item ranking with negative scores and
+stable ties; a missing cell in the second window followed by a valid rank; and
+1,025-item rejection before a subsequent valid rank. They extend the retained
+default and native owner suite. The existing Objective/Memory-KG/NDU/Context
+physical-output, Observer, Freeze/Train and cold-read integration cases remain
+mandatory consumers of the integrated source. Source registration does not
+establish those runtime results or transfer any durable writer.
