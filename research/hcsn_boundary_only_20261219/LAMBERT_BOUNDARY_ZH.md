@@ -114,4 +114,10 @@ b_i=B_i(s_i+\sum_jW_{ij}b_j),\qquad\mathcal C(b)-Wb=s
 
 ## 7. 数值开发核对
 
-对应有限网格是公式开发与数值域核对，不是训练、性能比较或新资格实验。完整配置、执行原件和结果在完成后以原始记录附入，不改变本文件中的精确算术命题。
+已在 `hepta_runtime_rog_cpu` 完成一次预声明的 120 点开发核对，覆盖 epsilon=1e−8 至 0.9、两 regime 与极大 margin。本地执行器中断发生在写入阶段，未运行；随后使用不可变提交的四份原文完成远程迁移，恢复后未本地重跑。
+
+80 位物理输入 oracle 在全部 120 点完成，代回统一逆式的最大绝对残差约 9.72e−63。直接分段 SciPy 式返回 117 个有限实输出、3 个 NaN；采用预声明描述容限 1e−10 + 1e−12|b_oracle|，12 点超容限或非有限。现有 binary64 参考接受 104 点、拒绝 16 点，已接受点中有 7 点超同一容限。84 个物理正 gap 点的 W−1 均为负 gap。
+
+三个 NaN 对应 SciPy 1.16.3、tol=1e−12 的合法实域参数，同参数高精度 W0 有限，不能解释为公式无实解。极小 epsilon 下的中心舍入又是另一种误差；本次保留了物理、已舍入系数和同 W 参数的三组 oracle。原样保存失败，不将求根结果混充直接 Lambert 输出。
+
+这是公式开发与数值域核对，不是训练、性能比较或新资格。当前证据不足以用该直接式统一替换已有求根器；两个 binary64 路径的全域舍入误差也仍需单独处理。[逐项说明](evidence/LAMBERT_DEVELOPMENT_FINDINGS_ZH.md)、[完整原件](evidence/lambert_boundary_development_rog_v1.tar.gz)、[独立算术复核](evidence/LAMBERT_DEVELOPMENT_REVIEW.json)。

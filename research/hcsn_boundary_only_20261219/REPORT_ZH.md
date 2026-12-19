@@ -63,6 +63,8 @@ b_2=c_0+\alpha B\tanh\!\left[\kappa\operatorname{sigmoid}(w^\top s+\theta)\right
 \frac{qF(\lambda(H-b)_+)}{\lambda(1-q)},
 \qquad 1-q\le\mathfrak b'(c)\le1.
 \]
+正 gap 的 Lambert W 闭式已见于继承理论，本轮将它整理为收益中心的两 regime 前向表达，并补充 \(\max(t,z_0)\le z\le\min(t+q,t/(1-q))\) 的稳定求根区间；该整理不计为新的单元 QVI 解。随后的一次 120 点开发核对中，SciPy 分段直接式有 3 个 NaN、共 12 点超预声明描述误差容限或非有限；现有浮点参考接受 104 点、拒绝 16 点，接受点中也有 7 点超同一容限。高精度 oracle 与误差分解均保留，原有数值 API 未被替换。此结果补充了常规单元测试之外的极端参数数值限制。[解析表达与数值域](LAMBERT_BOUNDARY_ZH.md)、[原始结果与归因](evidence/LAMBERT_DEVELOPMENT_FINDINGS_ZH.md)。
+
 因此可把输入映射到目标参数，再求真实单元自由边界，而非任意设计阈值之后追加“最优”解释。冻结本地特征 s 时，自洽层
 \[
 b_i=\mathfrak b_i(s_i+\textstyle\sum_jW_{ij}b_j)
@@ -140,7 +142,7 @@ BP 两臂均使用 4 条 24 步训练轨迹与 3 条 40 步 heldout，已知完�
 
 ### Colab 与实际计算归属
 
-优先请求的 Colab runtime 分配成功后，在绑定／kernel 提交前失败。官方最终状态为 `CLEANED_NOT_EXECUTED`、`phase=released`、`never_dispatched=true`、`kernel_submit_attempts=0`、`resource_released=true`。该请求没有科学结果；本轮上述结果全部来自 **local CPU fallback**。没有把云资源分配、等待或清理写成有效训练时间。[脱敏生命周期证据](evidence/CLOUD_FINAL_REDACTED.json)。
+优先请求的 Colab runtime 分配成功后，在绑定／kernel 提交前失败。官方最终状态为 `CLEANED_NOT_EXECUTED`、`phase=released`、`never_dispatched=true`、`kernel_submit_attempts=0`、`resource_released=true`。该请求没有科学结果；本节 v1/v2 训练资格均来自 **local CPU fallback**。后续 Lambert 的 120 点小型开发核对单独通过 `hepta_runtime_rog_cpu` 执行一次，没有重新分配 Colab/Kaggle 资源。没有把云资源分配、等待或清理写成有效训练时间。[脱敏生命周期证据](evidence/CLOUD_FINAL_REDACTED.json)。
 
 ## 7. HAR 继承结果与 SNN／Transformer 比较
 
@@ -196,6 +198,7 @@ Hepta 更直接的优势候选是：已有解析反演使某些权重程序具�
 | 输入驱动的真实单元 QVI 边界 | 隐式层与慢变次优界完成 | 一般快速反馈的联合非平稳 QVI 未求解 |
 | 五参数事件监督联合训练 | v1 为 1/3；改进 v2 在新种子上 3/3，有限资格门通过 | 保留两版原始结果；更广泛稳定性、噪声和规模仍须检验 |
 | 连续概率流与 BP 的对应 | 有限离散 VJP 已有 | 联合密度适定性、边界／reset 源伴随及网格梯度极限 |
+| QVI 极端参数的浮点数值域 | 常规测试通过；120 点开发核对保留 NaN、拒绝与超描述容限结果 | 稳定参数坐标、特殊函数准入与整体舍入误差控制 |
 | 全模态质量与训练优势 | 未证明 | 合格现代基线、同等质量全成本、规模与泛化实验 |
 | HIA 与产品 worker | 有实际受限 profile、独立 CPU 路径 | 数值 backend、worker 执行、身份／资格／发布链整体验收 |
 
