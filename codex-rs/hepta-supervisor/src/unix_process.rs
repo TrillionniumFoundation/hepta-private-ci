@@ -6,7 +6,6 @@ use super::UnixManagedProcess;
 use super::UnixProcessHandle;
 use super::poll_adopted_process;
 use super::query_agent_drain_once;
-use super::send_signal;
 use crate::ManagedProcess;
 use crate::ProcessDriverError;
 use crate::ProcessExit;
@@ -43,6 +42,8 @@ impl ManagedProcess for UnixManagedProcess {
                     code: status.code(),
                 }),
                 UnixProcessHandle::Adopted { process_id } => poll_adopted_process(*process_id)?,
+                #[cfg(target_os = "linux")]
+                UnixProcessHandle::Precreated(child) => child.poll()?,
             };
             if let Some(exit) = exit {
                 self.reaped_exit = Some(ReapedExit {
@@ -104,13 +105,13 @@ impl ManagedProcess for UnixManagedProcess {
         if self.reaped_exit.is_some() {
             return Ok(());
         }
-        send_signal(self.handle.process_id(), libc::SIGTERM)
+        self.handle.signal(libc::SIGTERM)
     }
 
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
         if self.reaped_exit.is_some() {
             return Ok(());
         }
-        send_signal(self.handle.process_id(), libc::SIGKILL)
+        self.handle.signal(libc::SIGKILL)
     }
 }

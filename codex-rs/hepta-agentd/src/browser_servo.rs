@@ -8,21 +8,30 @@
 //! dispatch boundary. Remote page/effect terminality is observed later through
 //! reconciliation without holding the authority mutex.
 
+#[cfg(unix)]
+#[path = "browser_servo_pipe_write.rs"]
+mod pipe_write;
+
+#[path = "browser_servo_process_owner.rs"]
+mod process_owner;
+
+#[path = "browser_servo_replay.rs"]
+mod retained_replay;
+
 use std::fmt;
 use std::fs;
 use std::io::BufReader;
 use std::io::Read;
+#[cfg(not(unix))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
-use std::process::Child;
 use std::process::ChildStdin;
 use std::process::ChildStdout;
 use std::process::Command;
 use std::process::Stdio;
 use std::sync::Mutex;
 use std::sync::mpsc;
-use std::thread;
 use std::time::Duration;
 
 use codex_hepta_contracts::FinalUseAuthority;
@@ -178,21 +187,24 @@ impl<T: BrowserServoTransport> BrowserServoPort<T> {
             &request_id,
             json!({
                 "method": call.method.wire_name(),
-                "input": call.input,
+                "input": &call.input,
             }),
         )?;
 
         let first = receive_frame(&mut state)?;
         if call.method.requires_final_use() {
+            let invocation = call.final_use.as_ref().ok_or_else(|| {
+                BrowserServoError::Invalid("missing Browser final-use invocation".into())
+            })?;
+            if first.kind == "operation_replay" {
+                return retained_replay::result(first, &request_id, &call.input, invocation);
+            }
             if first.kind != "authority_challenge" || first.request_id != request_id {
                 return Err(BrowserServoError::Protocol(
                     "effect Browser call did not begin with the matching authority challenge"
                         .into(),
                 ));
             }
-            let invocation = call.final_use.as_ref().ok_or_else(|| {
-                BrowserServoError::Invalid("missing Browser final-use invocation".into())
-            })?;
             self.authorize_dispatch_boundary(&mut state, &request_id, &first, invocation)?;
             let response = receive_frame(&mut state)?;
             response_result(response, &request_id)
@@ -422,7 +434,7 @@ fn receive_frame<T: BrowserServoTransport>(
         .ok_or_else(|| BrowserServoError::Protocol("Browser frame kind is missing".into()))?;
     if !matches!(
         kind,
-        "response" | "authority_challenge" | "dispatch_boundary"
+        "response" | "authority_challenge" | "dispatch_boundary" | "operation_replay"
     ) {
         return Err(BrowserServoError::Protocol(
             "Browser emitted an unregistered frame kind".into(),
@@ -651,16 +663,15 @@ impl BrowserServoProcessConfig {
 }
 
 pub struct ChildBrowserTransport {
-    child: Child,
-    stdin: ChildStdin,
-    frames: mpsc::Receiver<Result<Vec<u8>, BrowserServoError>>,
-    reader: Option<thread::JoinHandle<()>>,
+    owner: process_owner::BrowserProcessOwner,
+    stdin: Option<ChildStdin>,
+    frames: Option<mpsc::Receiver<Result<Vec<u8>, BrowserServoError>>>,
 }
 
 impl fmt::Debug for ChildBrowserTransport {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("ChildBrowserTransport")
-            .field("pid", &self.child.id())
+            .field("owner", &self.owner)
             .finish_non_exhaustive()
     }
 }
@@ -687,55 +698,74 @@ impl ChildBrowserTransport {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit());
-        let mut child = command.spawn().map_err(|error| {
-            BrowserServoError::Unavailable(format!("failed to spawn Browser service: {error}"))
-        })?;
-        let stdin = child.stdin.take().ok_or_else(|| {
-            BrowserServoError::Unavailable("Browser child stdin was not piped".into())
-        })?;
-        let stdout = child.stdout.take().ok_or_else(|| {
-            BrowserServoError::Unavailable("Browser child stdout was not piped".into())
-        })?;
-        let (sender, frames) = mpsc::sync_channel(1);
-        let reader = thread::Builder::new()
-            .name("hepta-browser-private-reader".to_string())
-            .spawn(move || {
-                let mut stdout = BufReader::new(stdout);
-                loop {
-                    let result = read_child_frame(&mut stdout);
-                    let terminal = result.is_err();
-                    if sender.send(result).is_err() || terminal {
-                        break;
-                    }
-                }
-            })
-            .map_err(|error| {
-                BrowserServoError::Unavailable(format!(
-                    "failed to start Browser private-channel reader: {error}"
-                ))
-            })?;
-        Ok(Self {
-            child,
-            stdin,
-            frames,
-            reader: Some(reader),
-        })
+        process_owner::spawn(
+            &mut command,
+            Duration::from_millis(config.driver_timeout_ms),
+        )
+    }
+
+    #[cfg(unix)]
+    fn write_frame_until(
+        &mut self,
+        bytes: &[u8],
+        deadline: std::time::Instant,
+    ) -> Result<(), BrowserServoError> {
+        if bytes.len() < 5 || bytes.len() > MAX_FRAME_BYTES + 4 {
+            return Err(BrowserServoError::Protocol(
+                "Browser output frame bytes are outside bounds".into(),
+            ));
+        }
+        let result = match self.stdin.as_mut() {
+            Some(stdin) => pipe_write::write_frame_until(stdin, bytes, deadline),
+            None => Err(BrowserServoError::Indeterminate(
+                "Browser private-channel input is closed".into(),
+            )),
+        };
+        if result.is_err() {
+            // Some or all of the frame may already have crossed this pipe.
+            // Closing the original input permanently fences further writes;
+            // it does not prove non-entry or authorize retrying the operation.
+            drop(self.stdin.take());
+            self.owner.begin_shutdown();
+        }
+        result
+    }
+
+    /// Close service admission and retain this process until its original
+    /// service children and readers have settled. Call after all ports drop.
+    ///
+    /// This is a process-exit boundary, separate from a business call's budget
+    /// and result. Unknown child exit may keep the process alive indefinitely;
+    /// neither a cleanup deadline nor a signal establishes business success.
+    pub fn finish_process_shutdown() {
+        process_owner::finish_process_shutdown();
     }
 }
 
 impl BrowserServoTransport for ChildBrowserTransport {
+    #[cfg(unix)]
+    fn write_frame(&mut self, bytes: &[u8]) -> Result<(), BrowserServoError> {
+        self.write_frame_until(bytes, std::time::Instant::now() + MAX_DISPATCH_CHANNEL_WAIT)
+    }
+
+    // Preserve the existing non-Unix implementation. Its synchronous write
+    // deadline remains unqualified; the Unix fix does not claim otherwise.
+    #[cfg(not(unix))]
     fn write_frame(&mut self, bytes: &[u8]) -> Result<(), BrowserServoError> {
         if bytes.len() < 5 || bytes.len() > MAX_FRAME_BYTES + 4 {
             return Err(BrowserServoError::Protocol(
                 "Browser output frame bytes are outside bounds".into(),
             ));
         }
-        self.stdin.write_all(bytes).map_err(|error| {
+        let stdin = self.stdin.as_mut().ok_or_else(|| {
+            BrowserServoError::Indeterminate("Browser private-channel input is closed".into())
+        })?;
+        stdin.write_all(bytes).map_err(|error| {
             BrowserServoError::Indeterminate(format!(
                 "Browser private-channel write failed: {error}"
             ))
         })?;
-        self.stdin.flush().map_err(|error| {
+        stdin.flush().map_err(|error| {
             BrowserServoError::Indeterminate(format!(
                 "Browser private-channel flush failed: {error}"
             ))
@@ -743,7 +773,10 @@ impl BrowserServoTransport for ChildBrowserTransport {
     }
 
     fn read_frame(&mut self) -> Result<Vec<u8>, BrowserServoError> {
-        match self.frames.recv_timeout(MAX_DISPATCH_CHANNEL_WAIT) {
+        let frames = self.frames.as_ref().ok_or_else(|| {
+            BrowserServoError::Indeterminate("Browser private-channel receiver is closed".into())
+        })?;
+        match frames.recv_timeout(MAX_DISPATCH_CHANNEL_WAIT) {
             Ok(result) => result,
             Err(mpsc::RecvTimeoutError::Timeout) => Err(BrowserServoError::Indeterminate(
                 "Browser private-channel response deadline exceeded".into(),
@@ -757,11 +790,13 @@ impl BrowserServoTransport for ChildBrowserTransport {
 
 impl Drop for ChildBrowserTransport {
     fn drop(&mut self) {
-        let _ = self.child.kill();
-        let _ = self.child.wait();
-        if let Some(reader) = self.reader.take() {
-            let _ = reader.join();
-        }
+        // EOF lets the Node owner fence admission and stop the same worker.
+        drop(self.stdin.take());
+        // A full sync_channel must release its blocked sender before any join.
+        drop(self.frames.take());
+        // The pre-reserved owner keeps the actual child and reader until both
+        // settle. Drop itself never waits on a reader or fabricates an exit.
+        self.owner.begin_shutdown();
     }
 }
 
@@ -1138,5 +1173,207 @@ mod tests {
             .expect("response");
         let result = call.join().expect("call thread").expect("result");
         assert_eq!(result["origin"], "https://example.com");
+    }
+
+    fn retained_replay_input() -> Value {
+        json!({
+            "profileId":"profile.1", "principalId":"principal.1", "generation":1,
+            "operationId":"operation.1", "finalPayloadDigest":hex_lower(&[0x33; 32]),
+            "authorityEpoch":7,
+        })
+    }
+
+    fn retained_replay_payload(invocation: &BrowserFinalUseInvocation, status: &str) -> Value {
+        let grant = &invocation.signed_grant.grant;
+        let witness = browser_witness_digest(
+            &invocation.binding.request_sha256,
+            &grant.grant_id,
+            &grant.nonce,
+            grant.authority_epoch,
+        );
+        let terminal = status != "indeterminate";
+        json!({
+            "record":{
+                "kind":"BrowserStoredOperationV1", "profileId":"profile.1",
+                "principalId":"principal.1", "profileGeneration":1, "operationId":"operation.1",
+                "requestDigest":hex_lower(&invocation.binding.request_sha256),
+                "finalPayloadDigest":hex_lower(&invocation.binding.payload_sha256),
+                "semanticDigest":hex_lower(&[0x55; 32]), "authorityEpoch":grant.authority_epoch,
+                "verifiedUseTokenWitnessDigest":hex_lower(&witness),
+            },
+            "result":{
+                "kind":"BrowserEffectObservationV1", "profileId":"profile.1", "operationId":"operation.1",
+                "semanticDigest":hex_lower(&[0x55; 32]), "status":status,
+                "outcomeDigest":if terminal { Some(hex_lower(&[0x66; 32])) } else { None },
+                "terminalObserved":terminal, "observationReason":if terminal { "terminal_observed" } else { "terminal_not_observed" },
+                "networkAuthority":false, "filesystemAuthority":false, "credentialExportAuthority":false,
+            },
+        })
+    }
+
+    #[test]
+    fn exact_retained_pending_and_terminal_observations_do_not_reenter_a_revoked_grant() {
+        let harness = harness();
+        harness
+            .authority
+            .update_revocations(FinalUseRevocations {
+                authority_epoch: 7,
+                revision: 2,
+                revoked_grant_ids: BTreeSet::from(["browser-grant.1".to_string()]),
+            })
+            .expect("revoke new effects");
+        for (index, status) in ["indeterminate", "succeeded", "failed"]
+            .into_iter()
+            .enumerate()
+        {
+            let payload = retained_replay_payload(&harness.invocation, status);
+            let request_id = format!("browser.agentd.{}", index + 1);
+            harness
+                .inbound
+                .send(inbound_frame(
+                    (index + 1) as u64,
+                    "operation_replay",
+                    &request_id,
+                    payload.clone(),
+                ))
+                .expect("retained observation");
+            let result = harness
+                .port
+                .call(
+                    BrowserServoCall::effect(retained_replay_input(), harness.invocation.clone())
+                        .expect("existing effect identity"),
+                )
+                .expect("read retained operation");
+            assert_eq!(result, payload["result"]);
+            let outbound = decode_outbound(&harness.outbound.recv().expect("request"));
+            assert_eq!(outbound["kind"], "request");
+            assert_eq!(outbound["requestId"], request_id);
+            assert!(matches!(
+                harness.outbound.try_recv(),
+                Err(mpsc::TryRecvError::Empty)
+            ));
+        }
+        assert!(
+            claim_final_use(
+                &harness.authority,
+                &harness.invocation.signed_grant,
+                &harness.invocation.binding
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn retained_replay_rejects_identity_payload_witness_and_terminal_drift() {
+        let changes = [
+            ("/record/kind", json!("BrowserNewOperationV1")),
+            ("/record/profileId", json!("profile.other")),
+            ("/record/principalId", json!("principal.other")),
+            ("/record/profileGeneration", json!(2)),
+            ("/record/operationId", json!("operation.other")),
+            ("/record/requestDigest", json!(hex_lower(&[0x99; 32]))),
+            ("/record/finalPayloadDigest", json!(hex_lower(&[0x99; 32]))),
+            ("/record/semanticDigest", json!(hex_lower(&[0x99; 32]))),
+            ("/record/authorityEpoch", json!(8)),
+            (
+                "/record/verifiedUseTokenWitnessDigest",
+                json!(hex_lower(&[0x99; 32])),
+            ),
+            ("/result/kind", json!("BrowserProfileClosedV1")),
+            ("/result/profileId", json!("profile.other")),
+            ("/result/operationId", json!("operation.other")),
+            ("/result/semanticDigest", json!(hex_lower(&[0x99; 32]))),
+            ("/result/status", json!("succeeded")),
+            ("/result/terminalObserved", json!(true)),
+            ("/result/outcomeDigest", json!(hex_lower(&[0x66; 32]))),
+            ("/result/networkAuthority", json!(true)),
+            ("/result/filesystemAuthority", json!(true)),
+            ("/result/credentialExportAuthority", json!(true)),
+        ];
+        let harness = harness();
+        for (index, (path, value)) in changes.into_iter().enumerate() {
+            let mut payload = retained_replay_payload(&harness.invocation, "indeterminate");
+            *payload.pointer_mut(path).expect("existing field") = value;
+            let request_id = format!("browser.agentd.{}", index + 1);
+            harness
+                .inbound
+                .send(inbound_frame(
+                    (index + 1) as u64,
+                    "operation_replay",
+                    &request_id,
+                    payload,
+                ))
+                .expect("changed replay");
+            assert!(
+                harness
+                    .port
+                    .call(
+                        BrowserServoCall::effect(
+                            retained_replay_input(),
+                            harness.invocation.clone(),
+                        )
+                        .expect("effect identity")
+                    )
+                    .is_err(),
+                "{path}"
+            );
+            assert_eq!(
+                decode_outbound(&harness.outbound.recv().expect("request"))["kind"],
+                "request"
+            );
+            assert!(matches!(
+                harness.outbound.try_recv(),
+                Err(mpsc::TryRecvError::Empty)
+            ));
+        }
+    }
+
+    #[test]
+    fn new_effect_cannot_use_an_unmarked_success_or_another_replay_request_id() {
+        let harness = harness();
+        harness
+            .inbound
+            .send(inbound_frame(
+                /*sequence*/ 1,
+                "response",
+                "browser.agentd.1",
+                json!({"ok":true,"result":{"status":"succeeded","terminalObserved":true}}),
+            ))
+            .expect("unmarked direct success");
+        assert!(matches!(
+            harness.port.call(
+                BrowserServoCall::effect(retained_replay_input(), harness.invocation.clone(),)
+                    .expect("effect call")
+            ),
+            Err(BrowserServoError::Protocol(_))
+        ));
+        assert_eq!(
+            decode_outbound(&harness.outbound.recv().expect("request"))["kind"],
+            "request"
+        );
+        harness
+            .inbound
+            .send(inbound_frame(
+                /*sequence*/ 2,
+                "operation_replay",
+                "browser.agentd.1",
+                retained_replay_payload(&harness.invocation, "succeeded"),
+            ))
+            .expect("stale request ID");
+        assert!(matches!(
+            harness.port.call(
+                BrowserServoCall::effect(retained_replay_input(), harness.invocation.clone(),)
+                    .expect("effect call")
+            ),
+            Err(BrowserServoError::Protocol(_))
+        ));
+        assert_eq!(
+            decode_outbound(&harness.outbound.recv().expect("request"))["kind"],
+            "request"
+        );
+        assert!(matches!(
+            harness.outbound.try_recv(),
+            Err(mpsc::TryRecvError::Empty)
+        ));
     }
 }

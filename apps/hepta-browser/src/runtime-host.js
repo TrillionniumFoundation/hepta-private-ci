@@ -24,16 +24,25 @@ export class BrowserProfileHost {
   #authority;
   #journal;
   #clock;
+  #setTimer;
+  #clearTimer;
   #driverCallTimeoutMs;
   #profiles = new Map();
   #openingProfiles = new Set();
   #locks = new Map();
+  #executionFenced = false;
 
   constructor({
     driver,
     authority,
     journal,
     clock = () => Date.now(),
+    setTimer = (callback, delayMs) => {
+      const handle = setTimeout(callback, delayMs);
+      handle.unref?.();
+      return handle;
+    },
+    clearTimer = (handle) => clearTimeout(handle),
     driverCallTimeoutMs = DEFAULT_DRIVER_CALL_TIMEOUT_MS,
   }) {
     requireRecord(driver, "driver");
@@ -65,18 +74,39 @@ export class BrowserProfileHost {
     }
     if (typeof clock !== "function")
       throw new TypeError("clock must be a function");
+    if (typeof setTimer !== "function" || typeof clearTimer !== "function") {
+      throw new TypeError(
+        "profile lease scheduler must provide setTimer and clearTimer",
+      );
+    }
     positiveInteger(driverCallTimeoutMs, "driverCallTimeoutMs");
     this.#driver = driver;
     this.#authority = authority;
     this.#journal = journal;
     this.#clock = clock;
+    this.#setTimer = setTimer;
+    this.#clearTimer = clearTimer;
     this.#driverCallTimeoutMs = driverCallTimeoutMs;
+  }
+
+  fenceExecution() {
+    this.#executionFenced = true;
+    for (const state of this.#profiles.values()) {
+      state.fenced = true;
+      state.stopReason ??= "service_shutdown";
+      if (state.leaseTimer !== null) {
+        this.#clearTimer(state.leaseTimer);
+        state.leaseTimer = null;
+      }
+    }
   }
 
   async openProfile(input) {
     requireRecord(input, "input");
     const profileId = stableId(input.profileId, "profileId");
     return exclusive(this.#locks, profileId, async () => {
+      if (this.#executionFenced)
+        throw new TypeError("Browser service execution is fenced");
       if (
         this.#profiles.has(profileId) ||
         this.#openingProfiles.has(profileId)
@@ -155,8 +185,22 @@ export class BrowserProfileHost {
           allowedOrigins,
           effectGrants,
           operations: new Map(),
+          fenced: false,
+          stopped: false,
+          stopReason: null,
+          stopError: null,
+          stopPromise: null,
+          leaseTimer: null,
         };
         this.#profiles.set(profileId, state);
+        if (this.#executionFenced) {
+          state.fenced = true;
+          state.stopReason = "service_shutdown";
+          throw new TypeError(
+            "Browser service execution was fenced during start",
+          );
+        }
+        this.#scheduleLease(state);
         return freezeResult({
           kind: "BrowserSessionV1",
           profileId,
@@ -256,13 +300,18 @@ export class BrowserProfileHost {
     });
   }
 
-  async navigateOrAct(input) {
+  async navigateOrAct(input, { onRetainedObservation } = {}) {
+    if (
+      onRetainedObservation !== undefined &&
+      typeof onRetainedObservation !== "function"
+    ) {
+      throw new TypeError("retained-operation observer must be a function");
+    }
     requireRecord(input, "input");
     const profileId = stableId(input.profileId, "profileId");
     return exclusive(this.#locks, profileId, async () => {
-      const state = this.#profile(input, true);
-      const { operationId, requestSemantics, requestDigest } =
-        admitNewOperation(state, input, this.#clock());
+      const state = this.#profile(input, false);
+      const operationId = stableId(input.operationId, "operationId");
       let prior = state.operations.get(operationId);
       if (!prior) {
         const durable = await this.#journal.getOperation(
@@ -270,10 +319,18 @@ export class BrowserProfileHost {
           state.generation,
           operationId,
         );
-        if (durable) prior = this.#entryFromDurable(durable, requestSemantics);
+        if (durable) {
+          prior = this.#entryFromDurable(
+            durable,
+            this.#requestSemanticsFromDurableInput(state, input, durable),
+          );
+        }
       }
       if (prior) {
-        if (prior.requestDigest !== requestDigest) {
+        if (
+          prior.requestDigest !==
+          reconciliationRequestDigest(state, input, prior.semantics)
+        ) {
           throw new TypeError(
             "operation identity was reused with changed semantics",
           );
@@ -284,8 +341,32 @@ export class BrowserProfileHost {
         ) {
           state.operations.set(operationId, prior);
         }
+        // Only this existing, fully matched entry can produce replay evidence.
+        // It is observation of the original dispatch, not a new authority use.
+        onRetainedObservation?.(
+          Object.freeze({
+            kind: "BrowserStoredOperationV1",
+            profileId: state.profileId,
+            principalId: state.principalId,
+            profileGeneration: state.generation,
+            operationId,
+            requestDigest: prior.requestDigest,
+            finalPayloadDigest: prior.semantics.finalPayloadDigest,
+            semanticDigest: prior.semanticDigest,
+            authorityEpoch: prior.semantics.authorityEpoch,
+            verifiedUseTokenWitnessDigest:
+              prior.semantics.verifiedUseTokenWitnessDigest,
+            receipt: prior.receipt,
+          }),
+        );
         return prior.receipt;
       }
+      this.#assertNewEffectAllowed(state);
+      const { requestSemantics, requestDigest } = admitNewOperation(
+        state,
+        input,
+        this.#clock(),
+      );
       if (this.#activeOperationCount(state) >= MAX_OUTSTANDING_OPERATIONS) {
         throw new TypeError("profile operation capacity is exhausted");
       }
@@ -297,6 +378,8 @@ export class BrowserProfileHost {
             Object.freeze({ ...requestSemantics, requestDigest }),
             requestSemantics.deadlineMs,
             async (verified) => {
+              this.#assertNewEffectAllowed(state);
+              futureDeadline(requestSemantics.deadlineMs, this.#clock());
               requireRecord(verified, "verified-use witness");
               if (verified.authorized !== true) {
                 throw new TypeError("final-use authority was denied");
@@ -347,6 +430,11 @@ export class BrowserProfileHost {
                 this.#durableRecord(state, entry),
               );
               state.operations.set(operationId, entry);
+              // Lease expiry may stop the worker while the durable write is
+              // pending. Preserve that intent, but never dispatch its late
+              // continuation into a fenced or expired profile.
+              this.#assertNewEffectAllowed(state);
+              futureDeadline(requestSemantics.deadlineMs, this.#clock());
               return this.#callDriver(
                 "dispatch",
                 semantics,
@@ -550,20 +638,7 @@ export class BrowserProfileHost {
           "profile has indeterminate browser effects requiring reconciliation",
         );
       }
-      const observed = requireRecord(
-        await this.#callDriver(
-          "stop",
-          {
-            profileId: state.profileId,
-            processId: state.processId,
-            generation: state.generation,
-          },
-          this.#clock() + this.#driverCallTimeoutMs,
-        ),
-        "driver stop observation",
-      );
-      if (observed.stopped !== true)
-        throw new TypeError("driver did not observe profile stop");
+      await this.#stopState(state, "explicit_close");
       this.#profiles.delete(state.profileId);
       return freezeResult({
         kind: "BrowserProfileClosedV1",
@@ -571,6 +646,10 @@ export class BrowserProfileHost {
         processId: state.processId,
         generation: state.generation,
         terminalObserved: true,
+        executionStopped: true,
+        retired: true,
+        unresolvedOperationCount: 0,
+        stopReason: state.stopReason,
       });
     });
   }
@@ -585,10 +664,75 @@ export class BrowserProfileHost {
     if (input.generation !== state.generation) {
       throw new TypeError("profile generation mismatch");
     }
-    if (requireLiveGrant && this.#clock() >= state.expiresAtMs) {
-      throw new TypeError("profile grant has expired");
-    }
+    if (requireLiveGrant) this.#assertNewEffectAllowed(state);
     return state;
+  }
+
+  #assertNewEffectAllowed(state) {
+    if (
+      this.#executionFenced ||
+      this.#clock() >= state.expiresAtMs ||
+      state.fenced ||
+      state.stopped
+    ) {
+      throw new TypeError("profile grant has expired or execution is fenced");
+    }
+  }
+
+  #scheduleLease(state) {
+    if (state.leaseTimer !== null || state.fenced || state.stopped) return;
+    const remaining = Math.max(0, state.expiresAtMs - this.#clock());
+    const delayMs = Math.min(remaining, 2_147_483_647);
+    state.leaseTimer = this.#setTimer(() => {
+      state.leaseTimer = null;
+      if (this.#profiles.get(state.profileId) !== state || state.stopped)
+        return;
+      if (this.#clock() < state.expiresAtMs) {
+        this.#scheduleLease(state);
+        return;
+      }
+      // Stop is owner cleanup, not a new effect. Do not queue it behind a
+      // blocked journal/authority await. Only fencing/stop state changes here;
+      // all operation identities stay in their existing serialization domain.
+      void this.#stopState(state, "profile_expired").catch(() => {});
+    }, delayMs);
+  }
+
+  async #stopState(state, reason) {
+    state.fenced = true;
+    state.stopReason ??= reason;
+    if (state.leaseTimer !== null) {
+      this.#clearTimer(state.leaseTimer);
+      state.leaseTimer = null;
+    }
+    if (state.stopped) return;
+    if (state.stopPromise !== null) return state.stopPromise;
+    const stopping = this.#callDriver(
+      "stop",
+      {
+        profileId: state.profileId,
+        processId: state.processId,
+        generation: state.generation,
+      },
+      this.#clock() + this.#driverCallTimeoutMs,
+    ).then((value) => {
+      const observed = requireRecord(value, "driver stop observation");
+      if (observed.stopped !== true)
+        throw new TypeError("driver did not observe profile stop");
+      state.stopped = true;
+      state.stopError = null;
+    });
+    state.stopPromise = stopping;
+    try {
+      await stopping;
+    } catch (error) {
+      // Unknown exit retains the profile and the driver's exact child owner.
+      // A later explicit close may observe that owner again; no timer retries.
+      state.stopError = String(error?.message ?? error).slice(0, 512);
+      throw error;
+    } finally {
+      if (state.stopPromise === stopping) state.stopPromise = null;
+    }
   }
 
   #activeOperationCount(state) {

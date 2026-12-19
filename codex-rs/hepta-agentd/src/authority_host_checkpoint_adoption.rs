@@ -79,8 +79,7 @@ impl HostCognitiveCheckpoint {
         registration: HostCognitiveCheckpointRegistration,
         successor: &RetainedCheckpointPublisher,
         clock: Arc<dyn AuthorityClock>,
-        profile: RootMaterialProfile,
-        writer_custody: Arc<std::fs::File>,
+        (profile, writer_custody): (RootMaterialProfile, Arc<std::fs::File>),
     ) -> Result<Self, AuthorityTrustError> {
         Self::adopt_current_with_predecessor(
             directory,

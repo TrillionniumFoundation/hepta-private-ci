@@ -53,6 +53,18 @@ mod process;
 
 use process::ReapedExit;
 
+#[cfg(target_os = "linux")]
+#[path = "precreated.rs"]
+mod precreated;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedProcessDriver;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn_with_descriptor;
+
 const LOG_CHUNK_BYTES: usize = 4_096;
 const HEALTH_PROBE_INTERVAL: Duration = Duration::from_millis(50);
 const HEALTH_PROBE_IO_TIMEOUT: Duration = Duration::from_millis(200);
@@ -88,7 +100,11 @@ pub struct UnixManagedProcess {
 
 enum UnixProcessHandle {
     Child(Child),
-    Adopted { process_id: u32 },
+    Adopted {
+        process_id: u32,
+    },
+    #[cfg(target_os = "linux")]
+    Precreated(precreated::PinnedChild),
 }
 
 impl UnixProcessHandle {
@@ -96,7 +112,17 @@ impl UnixProcessHandle {
         match self {
             Self::Child(child) => child.id(),
             Self::Adopted { process_id } => *process_id,
+            #[cfg(target_os = "linux")]
+            Self::Precreated(child) => child.pid,
         }
+    }
+
+    fn signal(&self, signal: i32) -> Result<(), ProcessDriverError> {
+        #[cfg(target_os = "linux")]
+        if let Self::Precreated(child) = self {
+            return child.signal(signal);
+        }
+        send_signal(self.process_id(), signal)
     }
 }
 

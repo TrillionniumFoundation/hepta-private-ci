@@ -1,13 +1,14 @@
 mod operation_receipt;
+mod operation_registry;
 
 use operation_receipt::PendingScript;
 use operation_receipt::TerminalReceipt;
 use operation_receipt::advance_page_generation;
 use operation_receipt::operation_receipt;
+use operation_registry::OperationRegistry;
 
 use std::cell::Cell;
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::collections::HashSet;
 use std::io::Read;
 use std::io::Write;
@@ -220,7 +221,7 @@ struct Browser {
     requested_load_revision: u64,
     seen_load_revision: u64,
     reserved_load_revision: Option<u64>,
-    operations: HashMap<String, StoredOperation>,
+    operations: OperationRegistry,
 }
 
 impl Browser {
@@ -261,7 +262,7 @@ impl Browser {
             requested_load_revision: 0,
             seen_load_revision: 0,
             reserved_load_revision: None,
-            operations: HashMap::new(),
+            operations: OperationRegistry::new(),
         };
         let deadline = Instant::now() + Duration::from_secs(5);
         while !browser.current_load_is_complete() {
@@ -331,10 +332,10 @@ impl Browser {
 
     fn dispatch(&mut self, frame: &Frame) -> Result<Value, String> {
         let operation_id = string_field(&frame.payload, "operationId")?;
-        if let Some(prior) = self.operations.get(operation_id) {
-            if prior.payload_digest != frame.payload_digest {
-                return Err("operation identity was reused with changed worker payload".to_string());
-            }
+        if let Some(prior) = self
+            .operations
+            .replay(operation_id, &frame.payload_digest)?
+        {
             return Ok(operation_receipt(
                 operation_id,
                 prior,
@@ -353,15 +354,8 @@ impl Browser {
             .ok_or_else(|| "typedAction.kind must be a string".to_string())?;
         // Reserve the immutable identity before any WebView effect. A timeout
         // or evaluation error must not turn a later duplicate into redispatch.
-        self.operations.insert(
-            operation_id.to_string(),
-            StoredOperation {
-                payload_digest: frame.payload_digest.clone(),
-                terminal: None,
-                pending_navigation: None,
-                pending_script: None,
-            },
-        );
+        self.operations
+            .reserve(operation_id, &frame.payload_digest)?;
         let (receipt, pending_navigation) = match kind {
             "navigate" => self.navigate(operation_id, action, &frame.payload)?,
             "click" => (

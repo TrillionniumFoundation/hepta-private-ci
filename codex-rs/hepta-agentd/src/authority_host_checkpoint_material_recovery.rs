@@ -39,8 +39,7 @@ impl InstalledMaterialRecovery {
             recovery.registration,
             &recovery.successor,
             recovery.clock,
-            recovery.profile,
-            Arc::clone(&recovery.writer_custody),
+            (recovery.profile, Arc::clone(&recovery.writer_custody)),
         )?;
         Ok((backend, self.installed))
     }

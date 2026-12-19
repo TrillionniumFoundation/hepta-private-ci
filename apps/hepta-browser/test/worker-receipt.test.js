@@ -8,6 +8,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { SubprocessBrowserDriver } from "../src/worker-driver.js";
+import { BrowserProfileHost } from "../src/runtime.js";
+import { MemoryBrowserOperationJournal } from "../src/journal.js";
 import {
   BROWSER_OPERATION_RECEIPT_SCHEMA,
   WorkerFrameDecoder,
@@ -128,7 +130,7 @@ async function fixture(t, options = {}) {
             )
               controls.release = reply;
             else reply();
-            if (request.kind === "stop")
+            if (request.kind === "stop" && !options.holdStopExit)
               queueMicrotask(() => {
                 child.exitCode = 0;
                 child.emit("exit", 0, null);
@@ -334,4 +336,85 @@ test("write completion error retains the original reply route without redispatch
   assert.equal(receipt.status, "succeeded");
   assert.deepEqual(controls.kinds, ["start", "dispatch", "reconcile"]);
   assert.deepEqual(signals, []);
+});
+
+test("lease stop acknowledgement retains the exact child profile until matching exit and close", async (t) => {
+  const { driver, controls } = await fixture(t, { holdStopExit: true });
+  let now = 1_000;
+  let expire;
+  const host = new BrowserProfileHost({
+    driver,
+    authority: {
+      async withVerifiedUse() {
+        throw new Error("no effect requested");
+      },
+    },
+    journal: new MemoryBrowserOperationJournal(),
+    clock: () => now,
+    setTimer(callback) {
+      expire = callback;
+      return callback;
+    },
+    clearTimer() {},
+    driverCallTimeoutMs: 1_000,
+  });
+  const identity = {
+    profileId: "profile.receipt",
+    principalId: "principal.1",
+    generation: 1,
+  };
+  await host.openProfile({
+    ...identity,
+    manifestDigest: D1,
+    grantDigest: D1,
+    expiresAtMs: 10_000,
+    allowedOrigins: ["https://example.com"],
+    effectGrants: [],
+  });
+  const child = controls.child;
+  const profileDir = controls.profileDir;
+  now = 10_000;
+  expire();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(controls.kinds, ["start", "stop"]);
+  assert.equal(child.exitCode, null);
+  assert.equal(
+    await readFile(join(profileDir, ".verified-worker"), "utf8"),
+    "receipt protocol fixture",
+  );
+  await assert.rejects(
+    driver.start({
+      profileId: "profile.receipt",
+      generation: 1,
+      allowedOrigins: ["https://example.com"],
+    }),
+    /owner is retained/,
+  );
+  let closed = null;
+  const closing = host.closeProfile(identity).then((value) => {
+    closed = value;
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(closed, null);
+  assert.strictEqual(controls.child, child);
+  assert.equal(controls.profileDir, profileDir);
+  child.exitCode = 0;
+  child.emit("exit", 0, null);
+  child.emit("close", 1, null);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(closed, null);
+  assert.equal(
+    await readFile(join(profileDir, ".verified-worker"), "utf8"),
+    "receipt protocol fixture",
+  );
+  child.stdout.end();
+  child.stderr.end();
+  child.emit("close", 0, null);
+  await closing;
+  assert.equal(closed.executionStopped, true);
+  assert.equal(closed.retired, true);
+  assert.deepEqual(controls.kinds, ["start", "stop"]);
+  await assert.rejects(readFile(join(profileDir, ".verified-worker")), {
+    code: "ENOENT",
+  });
 });

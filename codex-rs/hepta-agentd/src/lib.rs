@@ -6,6 +6,12 @@
 
 mod android_runtime;
 mod app_runtime;
+#[cfg(test)]
+#[path = "native_g2_entry/command_runtime.rs"]
+mod native_g2_command_runtime;
+#[cfg(all(test, target_os = "linux"))]
+#[path = "native_g2_entry/socket_publication.rs"]
+mod native_g2_socket_publication;
 #[cfg(target_os = "linux")]
 mod native_hos2_owner;
 #[cfg(target_os = "linux")]
@@ -2779,3 +2785,7 @@ pub use terminal_learning_types::TerminalLearningSourceLineageV1;
 #[cfg(all(test, target_os = "linux"))]
 #[path = "authority_host_learning_service_root_tests.rs"]
 mod authority_host_learning_service_root_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "authority_host_q24_model_service_root_tests.rs"]
+mod authority_host_q24_model_service_root_tests;

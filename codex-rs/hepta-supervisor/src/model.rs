@@ -12,7 +12,8 @@ use serde::Serialize;
 
 use crate::SupervisorError;
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, PartialEq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct AgentCommand {
     pub program: PathBuf,
     pub args: Vec<OsString>,

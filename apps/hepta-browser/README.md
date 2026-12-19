@@ -21,6 +21,12 @@ After a dispatch may have crossed the worker boundary, exceptions and timeouts b
 
 `FileBrowserOperationJournal` is append-only, checksum-bound, size-bounded, fsynced and mode-0600 on Unix. A process restart can use `reconcilePersistedOperation()` without issuing another effect. Terminal operations are bounded in memory while durable tombstones remain available for replay.
 
+An exact existing identity is checked against its original request and document before new-effect admission. Its saved observation can therefore be replayed after the page, grant or deadline changes; changed semantics are still rejected. The actual Agentd service now emits a distinct `operation_replay` frame only from that matched in-memory or durable record. Rust binds its request ID, original operation/profile/principal/generation, request and final-payload digests, authority epoch and original grant witness, then validates that the recorded receipt is still pending or a matching observed terminal. An unmarked direct success still cannot replace the authority challenge for a new effect. This observation does not re-enter, renew or validate a new authority use, and never proves non-entry.
+
+`ReconcileOperation` and `ReconcilePersistedOperation` remain the separate read-only recovery routes. Older peers that do not understand the new replay frame reject it; no mixed-version effect fallback or automatic redispatch is introduced. Their existing reconciliation route remains available. The Node constructor accepts the actual `BrowserProfileHost` instance created by the service entrypoint, while all wire payloads retain the original plain-object checks.
+
+The profile lease also schedules physical worker stop. Expiry fences new effects and requests cleanup of the same worker even while an operation is awaiting a durable write. That operation retains its durable identity, and its late continuation cannot dispatch after fencing. A failed or unconfirmed stop retains the profile and child owner; there is no automatic retry or replacement. Explicit `closeProfile()` remains strict retirement: unresolved operations are retained and reject close before an explicit stop, while the independent lease can still stop expired execution. Stopping a worker does not resolve an unknown browser effect or make it recoverable after worker loss.
+
 ## Worker boundary
 
 `src/worker-protocol.js` implements the private protocol: four-byte big-endian length prefix, at most 1 MiB canonical JSON, payload digest, session ID, generation, monotonic sequence and request identity. Unknown/non-canonical frames fail closed.
@@ -35,6 +41,10 @@ Worker receipts are retained by one live worker instance. The durable host journ
 
 A stop acknowledgement or a delivered signal is not a process exit. The driver retains the original Child and profile until it observes that child's exit and closed pipes, then completes profile cleanup. A cancelled wait, signal error or failed cleanup keeps the owner and refuses replacement. Sixty-four process-owner slots are reserved before profile preparation or spawn; unknown children cannot be evicted for new work. This is process cleanup evidence, separate from the terminality of any browser operation. `closeProfile()` still requires all outstanding effects to be reconciled.
 
+The Agentd service entrypoint fences new execution when its input reaches EOF or its channel fails, then observes one cleanup request on the same subprocess owner. It also reaches an owner still preparing a profile before that profile has entered the host's map. Cleanup uses the existing configured driver-call timeout; it does not renew the operation deadline, allocate a replacement, retry a failed stop or turn a stop acknowledgement into exit evidence. A blocked durable write retains its operation record and cannot dispatch after the fence. Explicit profile close keeps its stricter unresolved-operation check.
+
+Service and cleanup failures are preserved separately. If cleanup cannot confirm the original child's exit, matching pipe close and profile removal, the retained owner remains occupied. This Node service boundary does not establish the lifetime of a separately dropped Rust transport or the outcome of an unresolved browser operation.
+
 ## Verification
 
 Run from the repository root:
@@ -46,5 +56,7 @@ node --test apps/hepta-browser/test/*.test.js
 The focused suite covers canonical URL/proposal parsing, typed actions, proposal-to-effect bridging, duplicate-dispatch exclusion, post-dispatch failures, deadline-expired reconciliation, final-use fencing, durable recovery, journal tamper rejection, bounded retention, private framing, artifact binding and the Linux sandbox command posture.
 
 The worker receipt tests exercise the real framed JavaScript consumer. A separate lifecycle fixture starts a real local Node child, holds it after stop acknowledgement and signal delivery, and checks that cancellation retains its profile until actual exit. It uses a test launcher and does not qualify Bubblewrap or Servo. Rust receipt tests are registered beside the unchanged navigation regressions and require the pinned Servo build; passing the JavaScript suite does not execute those tests or prove browser effects. Use Node 22 for the existing journal-child fixture, whose original `--experimental-default-type=module` argument is no longer supported by Node 24.
+
+Service cleanup regressions additionally run the actual channel, service, host and subprocess-driver code with controlled child events. They separate acknowledgement, exit and matching close, retain the original pending journal record, and exercise EOF during preparation and during a durable write. These controlled events do not claim an operating-system failure or a native Servo run.
 
 For the module completion boundary and remaining Servo artifact gates, see `docs/modules/browser.servo/TECHNICAL.md`, `docs/modules/browser.servo/SERVO_WORKER.md` and `qualification/module-execution-dossiers/detail/browser.servo.md`.

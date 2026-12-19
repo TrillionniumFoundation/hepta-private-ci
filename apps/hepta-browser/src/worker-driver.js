@@ -470,6 +470,7 @@ export class SubprocessBrowserDriver {
   #owner = null;
   #ready = false;
   #stopRequested = false;
+  #shutdownRequested = false;
 
   constructor({ workerPath, workerDigest, profileRoot, launcher }) {
     if (!isAbsolute(workerPath))
@@ -499,6 +500,8 @@ export class SubprocessBrowserDriver {
 
   async start(input, { signal } = {}) {
     if (signal?.aborted) throw abortError();
+    if (this.#shutdownRequested)
+      throw new TypeError("browser worker owner is shut down");
     if (this.#owner && !this.#owner.released) {
       throw new TypeError(
         "browser worker is already started or its owner is retained",
@@ -650,6 +653,27 @@ export class SubprocessBrowserDriver {
       },
     );
     return validateOperationObservation(observed, expected);
+  }
+
+  async shutdown({ signal } = {}) {
+    // The service owner supplies no external PID or replacement identity.
+    // start reserves these fields and the exact owner before its first await.
+    this.#shutdownRequested = true;
+    this.#ready = false;
+    if (!this.#owner) return { stopped: true };
+    if (this.#client === null) {
+      // Preparation has reserved the owner but may still be reading the
+      // verified artifact. Cancellation prevents beginSpawn; retain the same
+      // owner until preparation and its profile cleanup actually settle.
+      this.#stopRequested = true;
+      this.#owner.requestCleanup();
+      await this.#owner.waitForCleanup(signal);
+      return { stopped: true };
+    }
+    return this.stop(
+      { profileId: this.#sessionId, generation: this.#generation },
+      { signal },
+    );
   }
 
   async stop(input, { signal } = {}) {

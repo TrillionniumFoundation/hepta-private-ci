@@ -122,7 +122,7 @@ async fn cancelled_terminal_wait_keeps_original_file_until_native_work_retires()
         let _ = retired.send(());
         result
     });
-    let observer = tokio::spawn(async move { native.await });
+    let observer = tokio::spawn(native);
     drop(writer);
     let entered = tokio::time::timeout(WATCHDOG, entry).await;
     observer.abort();
