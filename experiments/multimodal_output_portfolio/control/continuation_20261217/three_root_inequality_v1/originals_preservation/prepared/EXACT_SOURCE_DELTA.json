@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.margin490.three-root-input-binding-exact-delta.v1",
+  "old": {
+    "bytes": 18584,
+    "sha256": "1f6d0ea4ef663f39a013a1acdc161f4f048a8ffaf49c953ecd0c3d0eccdb133d",
+    "git_blob": "2b0dab51467d9e874eb80522176e31784bb4bc22",
+    "lines": 373
+  },
+  "new": {
+    "bytes": 18634,
+    "sha256": "f0bf43dc6557c4914f41c2af0c16857695c6d18bffdc1887085919ae342749ad",
+    "git_blob": "c28f9327ea850a88838a25bb3db1045197695b26",
+    "lines": 373
+  },
+  "replacements": [
+    {
+      "before": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-margin-originals-490-20261218-v1\"",
+      "after": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-three-root-inequality-originals-490-20261218-v1\""
+    },
+    {
+      "before": "INPUT_BYTES, CP_BYTES = 76191937, 3308492",
+      "after": "INPUT_BYTES, CP_BYTES = 76072868, 3308492"
+    },
+    {
+      "before": "    (\"margin_v1\", \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/run_01\",\n     73189, \"d8e8b1dd5d9bc8dbfbba41c18b88121f588caae3944373a894698adef7f07119\",\n     \"b57848e82d427da5f642134bfef605a5375c57fe\",\n     \"hepta.neural-media.root-margin.parent-artifacts.v1\", 76191937),",
+      "after": "    (\"three_root_inequality_v1\", \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/run_01\",\n     73171, \"6c97e35aa1a45a60d07989235391c9d995475adb1b3164cbd6812609997c5d22\",\n     \"f26844f45d3bb71e25e04693b90642c4b47cf8ca\",\n     \"hepta.neural-media.three-root-inequality.parent-artifacts.v1\", 76072868),"
+    },
+    {
+      "before": "need(len(unique) == 265 and sum(size for sha, size in unique) == 40422706, \"UNIQUE_TOTAL\")",
+      "after": "need(len(unique) == 203 and sum(size for sha, size in unique) == 30318611, \"UNIQUE_TOTAL\")"
+    },
+    {
+      "before": "len(infos) == len(expected) == 268",
+      "after": "len(infos) == len(expected) == 206"
+    },
+    {
+      "before": "\"members\": 268, \"restored_paths\": 490",
+      "after": "\"members\": 206, \"restored_paths\": 490"
+    },
+    {
+      "before": "len(PROGRESS[\"objects\"]) == 265 and",
+      "after": "len(PROGRESS[\"objects\"]) == 203 and"
+    },
+    {
+      "before": "sum(o[\"kind\"] == \"xor-initial-v1\" for o in PROGRESS[\"objects\"].values()) == 8",
+      "after": "sum(o[\"kind\"] == \"xor-initial-v1\" for o in PROGRESS[\"objects\"].values()) == 6"
+    }
+  ],
+  "count": 8,
+  "whole_forward_equal": true,
+  "whole_reverse_equal": true,
+  "old_scientific_run_preserved": true,
+  "archive_schema_retained_as_same_data_format": true,
+  "scope": "Only TASK path, run identity/manifest/schema/totals, and manifest-derived exact unique/XOR/member guards; archive algorithm/resource caps unchanged."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "root.pure-data-restore-history.v1",
+  "initial_result": {
+    "chunk_id": "1d8e62",
+    "wall_time_seconds": 0.194999833,
+    "exit_code": 1,
+    "original_token_count": 71,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/hepta_ndu_20261217/verify_three_archive_reception.py\", line 27, in <module>\n    assert o[\"kind\"]==\"xor\" and o[\"base_sha256\"]==index[\"base_sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "correction": "Exact recorded representation discriminator is xor-initial-v1, not xor; only that expected string changed",
+  "corrected_result": {
+    "chunk_id": "d813fb",
+    "wall_time_seconds": 2.412184612,
+    "exit_code": 0,
+    "original_token_count": 160,
+    "output": "{\"schema\": \"root.independent.three-view-490-reception.v1\", \"all_originals_restored\": true, \"archive_bytes\": 8013346, \"archive_sha256\": \"7458a92d0188871fc96f4b6c28c85600b426aaf51f42b0871734d1f884887bd2\", \"archive_git_blob\": \"1a8f41473c9d2f87ddc41afed34acecbf124f12a\", \"zip_crc_all_passed\": true, \"zip_members\": 206, \"unique_objects\": 203, \"xor_checkpoints\": 6, \"unique_original_bytes\": 30318611, \"original_files\": 490, \"original_bytes\": 76072868, \"manifests\": [{\"run\": \"three_root_inequality_v1\", \"manifest_entries\": 489, \"all_match\": true}], \"candidate_execution\": false, \"original_remote_stat_claimed_unchanged_by_local_restore\": false}\n"
+  },
+  "scientific_execution": false
+}
