@@ -1,0 +1,16 @@
+# Q2 STORED ZIP 整流 XZ：独立窄审
+
+结论：所读范围未见静态阻断；未压缩、解压、运行候选/模型/AST/H 或改 ref。
+来源包107ee5173fee688e4ba1445aaf3af6b74de3c7d3；完整新源 ad488d4360c0cc64202c0ca34437bc97c9ae3afb（177行/8651B）及16行合同已读。
+旧源 a17c53ca35d0eb9d8a965937d717948bb45f7c67 与10组/13次delta1673b77e01f4a0ca4f3b073d1e2d841773148680已逐字正反恢复；五helper全文原字不变。
+29项独立文字/JSON/身份记录 d201cf262d902406236c22f7ee229b2975c30ae3 全过；不把源码词法核称运行。
+
+新input为ROOT已报告成功的48,398,874B STORED ZIP，SHA34e96fcb0445c70d284e29ba278bfe6090912b22181d86a42def242d4e5ccd18；本peer未收该ZIP或其完整archive receipt，实际盘字节由wrapper首读/压缩重读完整SHA核。
+只改变任务/路径/原ZIP身份、XZ文件标签、明确32→64MiB新传输cap及STORED声明。该cap不是原科学96MiB或磁盘quota；加128KiB receipt合67,239,936B。继承FSIZE只降，更低继承限可使其失败。
+正常PROCESS941b3c7ccc6b1f79e8dc02ea9fe30bb813f915ac仍120s/256MiB/CPU100/nice15；110s alarm不保证抢占C压缩调用，需正常外层监督。16MiB字典不等于RSS保证，未承诺压缩率/完成时间。
+当前CREATE1e4f35ce2ca5759644405ba47293ed1756808fe4已对当前metadata核data_base64；四键、absent、path及完整解码SHA同源，不继承旧content_base64错误。
+
+输入/输出祖先nofollow，普通单链接文件；raw完整两读和descriptor/path stat门保留。新独占目录仅XZ与receipt，不写原ZIP。
+压缩flush/fsync后释放compressor；完整XZ再读计算SHA/Git身份，并以64MiB memlimit流反解、单块≤65536、输出总量不超原长度。CRC64/EOF/unused_data空及完整原SHA全部要求，拒绝拼接或尾缀。
+receipt只在完整roundtrip后写，原resource snapshot在出版前；receipt需ROOT再接收核。失败可留下partial、可无receipt，不以文件存在或孤立complete字段冒充成功。
+原148原件仍须独立manifest/CRC/SHA验收；此包装不改变Q2科学HOLD或accepted ef11，也不更新任何gate/科学资源。

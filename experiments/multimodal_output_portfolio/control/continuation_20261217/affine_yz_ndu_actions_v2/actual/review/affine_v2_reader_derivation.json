@@ -1,0 +1,98 @@
+{
+  "old_source_bytes": 18412,
+  "new_source_bytes": 21180,
+  "new_source_sha256": "8703b4a512bf29c7d11a8e88bccee0ba6cb28f0b45be974db6512f7df9357c5e",
+  "changes": [
+    {
+      "before": "50501371957",
+      "after": "50508622291",
+      "count": 4
+    },
+    {
+      "before": "4e336548538f5fce0751622efe953872c9a4bad2",
+      "after": "0a263443d951ba28eb2f989f0dc9767625af5423",
+      "count": 1
+    },
+    {
+      "before": "37daa4a5fb3482e775fcee68203fe7c41572302b",
+      "after": "83d6357c137b7c63753484de8c49229f63d07ef3",
+      "count": 1
+    },
+    {
+      "before": "76385558c524bd9fdaf1db88920c2c35104934e2",
+      "after": "81aa71dbec842a6f50cfba07221619cc55edb293",
+      "count": 1
+    },
+    {
+      "before": "affine_yz_ndu_actions_v1",
+      "after": "affine_yz_ndu_actions_v2",
+      "count": 1
+    },
+    {
+      "before": "ndu-affine-yz-engineering-v1",
+      "after": "ndu-affine-yz-engineering-v2",
+      "count": 1
+    },
+    {
+      "before": "2250577",
+      "after": "2235703",
+      "count": 1
+    },
+    {
+      "before": "cce27da265480c32b4ad1364df670ea25bae6a452f6cedb168c3a43e5ab67941",
+      "after": "90c20c6a04a7c452c91a31028d6f4c65c34f0fb9eb5bc4f62d37a779ba1924c8",
+      "count": 1
+    },
+    {
+      "before": "6ccf8f4bdfc526eec86080003a7f92874fb604e4",
+      "after": "4b21475b9d264a409d480458a112ce8261b7b07b",
+      "count": 1
+    },
+    {
+      "before": "8835004",
+      "after": "8829907",
+      "count": 1
+    },
+    {
+      "before": "1100535",
+      "after": "1102362",
+      "count": 1
+    },
+    {
+      "before": "OUT.mkdir(exist_ok=True)",
+      "after": "OUT.mkdir(exist_ok=False)",
+      "count": 1
+    },
+    {
+      "before": "check(\"exact two postimages\",",
+      "after": "check(\"exact zero changed postimages\",",
+      "count": 1
+    },
+    {
+      "before": "check(\"historical gate remains failed\", receipt[\"gate_passed\"] is False and receipt[\"allowed_fix_scope\"] is False\n      and receipt[\"postprocessed_content_tested\"] is False and receipt[\"patch_requires_review\"] is True)\ncheck(\"exact failure predicate\", receipt[\"error\"] ==\n      \"ValueError('format preserves protected lines and only the three permitted affine Rust paths')\")\ncheck(\"only tests protected line failed\", len(snapshot_summary[\"final\"][\"protected_failures\"])==1\n      and snapshot_summary[\"final\"][\"protected_failures\"][0][\"path\"].endswith(\"/affine_yz_step_shadow_tests.rs\"))",
+      "after": "check(\"new original gate passed without relaxing protected lines\", receipt[\"gate_passed\"] is True\n      and receipt[\"allowed_fix_scope\"] is True and receipt[\"postprocessed_content_tested\"] is False\n      and receipt[\"patch_requires_review\"] is False and receipt[\"final_worktree_clean\"] is True)\ncheck(\"no original gate exception\", \"error\" not in receipt)\ncheck(\"all five snapshots preserve all protected lines\", all(not x[\"protected_failures\"] for x in snapshot_summary.values()))\ncheck(\"all five snapshots are exact tested source\", all(not x[\"changed\"] for x in snapshot_summary.values()))\ncheck(\"all five patches empty\", all(data[\"gate/stages/\"+s+\"/source.patch\"] == b\"\" for s in snapshot_summary))\ncheck(\"no semantic or formatting postimage exists\", not delta)\nfor stage in snapshot_summary:\n    check(\"complete worktree raw status empty \" + stage, data[\"gate/stages/\"+stage+\"/status.nul\"] == b\"\"\n          and data[\"gate/\"+commands[stage+\"_status\"][\"stdout\"][\"path\"]] == b\"\"\n          and data[\"gate/\"+commands[stage+\"_names\"][\"stdout\"][\"path\"]] == b\"\"\n          and data[\"gate/\"+commands[stage+\"_untracked\"][\"stdout\"][\"path\"]] == b\"\")\n    check(\"snapshot fixed HEAD \" + stage, data[\"gate/\"+commands[stage+\"_head\"][\"stdout\"][\"path\"]].decode().strip() == SOURCE)\n    check(\"archived paths explicitly absent \" + stage, receipt[\"snapshots\"][stage][\"archived_paths_absent\"] is True)\nhelper = data[ENG+\"run_affine_yz_ndu_ci.py\"]\nold_helper = (BASE / \"affine_yz_ndu_50501371957_originals/gate/engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/run_affine_yz_ndu_ci.py\").read_bytes()\ndef protected_body(raw):\n    start = raw.index(b\"def protected_lines(raw):\")\n    end = raw.index(b\"\\ndef \", start+1)\n    return raw[start:end]\ncheck(\"protected_lines complete function unchanged from original failed gate\", protected_body(helper) == protected_body(old_helper))\ncheck(\"externally fetched event helper exact\", identity(helper) == {\"bytes\":31524,\"sha256\":\"edc1900ee775cc46be853daeafdfa4afea4c34864b32f96feee93c7e6fb5bfa7\",\"git_blob\":\"cdcf495e621c9fd7f9cd064a4c8cae42f84c1051\"})\ncheck(\"externally fetched event RUN exact\", identity(data[ENG+\"RUN_ACTIONS.json\"]) == {\"bytes\":87503,\"sha256\":\"789ead8561fd05001fe40ea2ad238edf68b26cef6f30a6247913b33820bef896\",\"git_blob\":\"c8824a7dedd85065b69b27c0ed8870f5b92dbf68\"})\ncheck(\"externally fetched event workflow exact\", identity(data[\"gate/engineering/.github/workflows/ndu-affine-yz-engineering-v2.yml\"]) == {\"bytes\":4657,\"sha256\":\"e0bfb70a0a365b5d81bb4c98a8cfa10d3638f9e1e3bbe3411db97e73701b13d9\",\"git_blob\":\"28bf1d242fc393406f8fbe0f8eafbbf5661f0297\"})\ncomputed_gate = all(receipt.get(k) for k in (\"tests_passed\",\"test_source_unchanged\",\"fix_exit_zero\",\"fmt_exit_zero\",\"final_capture_complete\",\"allowed_fix_scope\",\"junit_original_complete\")) and \"junit\" in receipt and not any(k in receipt for k in (\"error\",\"final_observation_error\",\"junit_retention_error\")) and all(x[\"group_absent\"] for x in receipt[\"commands\"])\ncheck(\"full final gate predicate independently reproduced\", computed_gate is True and computed_gate == receipt[\"gate_passed\"])\ncheck(\"production and scientific authority stay false\", receipt[\"production_authority\"] is False and receipt[\"scientific_trial\"] is False)",
+      "count": 1
+    },
+    {
+      "before": "\"source_tested\":True,\"original_gate_passed\":False,\"postimages_tested\":False,",
+      "after": "\"source_tested\":True,\"original_gate_passed\":True,\"postprocessed_content_tested\":False,\"final_bytes_equal_tested_source\":True,\"new_postimages\":False,",
+      "count": 1
+    },
+    {
+      "before": "hepta.affine-ci-original-data-verification.v1",
+      "after": "hepta.affine-ci-original-data-verification.v2",
+      "count": 1
+    },
+    {
+      "before": "hepta.affine-ci-independent-data-checks.v1",
+      "after": "hepta.affine-ci-independent-data-checks.v2",
+      "count": 1
+    },
+    {
+      "before": "hepta.affine-ci-actual-format-delta.v1",
+      "after": "hepta.affine-ci-actual-format-delta.v2",
+      "count": 1
+    }
+  ],
+  "candidate_or_archive_sources_executed": false
+}

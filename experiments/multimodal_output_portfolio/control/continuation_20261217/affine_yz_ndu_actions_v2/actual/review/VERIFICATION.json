@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.affine-ci-original-data-verification.v2",
+  "archive": {
+    "bytes": 2235703,
+    "sha256": "90c20c6a04a7c452c91a31028d6f4c65c34f0fb9eb5bc4f62d37a779ba1924c8",
+    "git_blob": "4b21475b9d264a409d480458a112ce8261b7b07b"
+  },
+  "members": 620,
+  "expanded_bytes": 8829907,
+  "manifest_members": 614,
+  "outside_manifest": [
+    "gate/artifact_manifest.json",
+    "setup/rustup.stderr",
+    "setup/rustup.stdout",
+    "workflow_context.json",
+    "workflow_metadata.sha256",
+    "workflow_steps.json"
+  ],
+  "source_commit": "0a263443d951ba28eb2f989f0dc9767625af5423",
+  "source_tree": "83d6357c137b7c63753484de8c49229f63d07ef3",
+  "event": "81aa71dbec842a6f50cfba07221619cc55edb293",
+  "format_base": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+  "source_pins": 74,
+  "source_bytes": 1102362,
+  "source_and_engineering_pins": 76,
+  "commands": 50,
+  "snapshot_files_each": 74,
+  "snapshot_count": 5,
+  "junit": {
+    "cases": 176,
+    "passed": 176,
+    "failures": [],
+    "skipped": [],
+    "required": 37,
+    "nextest_skipped": 0,
+    "by_binary": {
+      "codex-hepta-ndu": 170,
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": 6
+    }
+  },
+  "source_tested": true,
+  "original_gate_passed": true,
+  "postprocessed_content_tested": false,
+  "final_bytes_equal_tested_source": true,
+  "new_postimages": false,
+  "snapshots": {
+    "before_test": {
+      "changed": [],
+      "allowed_fix_scope": true,
+      "protected_failures": []
+    },
+    "after_test": {
+      "changed": [],
+      "allowed_fix_scope": true,
+      "protected_failures": []
+    },
+    "after_fix": {
+      "changed": [],
+      "allowed_fix_scope": true,
+      "protected_failures": []
+    },
+    "after_fmt": {
+      "changed": [],
+      "allowed_fix_scope": true,
+      "protected_failures": []
+    },
+    "final": {
+      "changed": [],
+      "allowed_fix_scope": true,
+      "protected_failures": []
+    }
+  },
+  "delta": {
+    "bytes": 427,
+    "sha256": "ad3e022389dd984a3e57843bc0399b667a13285226f5934b96c1f27055791842",
+    "git_blob": "6cfdcbaa47d1d83564ca58333e816af63372eb15"
+  },
+  "actual_phases": {
+    "just_fix": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 17.859198331832886,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fix",
+      "pgid": 5307,
+      "pid": 5307,
+      "start_unix": 1797698918.8048484,
+      "state": "completed",
+      "stderr": {
+        "bytes": 2223,
+        "git_blob": "b64cce688666299dab948dc399d7a9f1ecd906cc",
+        "path": "logs/33_just_fix.stderr",
+        "sha256": "79a87e9acc5c4143839a91e66aeb698ef86b295a2eae5ed1b33a41b6b90447f5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/33_just_fix.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 600
+    },
+    "just_fmt": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "85399b21ad734277bd969a55d9e6491fc4c35b84"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 0.36536264419555664,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fmt",
+      "pgid": 5770,
+      "pid": 5770,
+      "start_unix": 1797698936.8901763,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/39_just_fmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/39_just_fmt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 120
+    },
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 51.542805671691895,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_test",
+      "pgid": 2660,
+      "pid": 2660,
+      "start_unix": 1797698867.0352464,
+      "state": "completed",
+      "stderr": {
+        "bytes": 29737,
+        "git_blob": "3f484800b1282abf3c1e0d7348d736b1df6181d8",
+        "path": "logs/27_just_test.stderr",
+        "sha256": "cda2b909c69fc341a7e51aba02402d1b8216624d2f9141647fe7fda502ca6060"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/27_just_test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 1200
+    }
+  },
+  "usage_before_publication": {
+    "reaped_children": {
+      "maxrss_bytes": 581468160,
+      "system_cpu_seconds": 9.224013,
+      "user_cpu_seconds": 57.366177
+    },
+    "self": {
+      "maxrss_bytes": 25636864,
+      "system_cpu_seconds": 0.07462099999999999,
+      "user_cpu_seconds": 0.2617
+    }
+  },
+  "pre_publication_elapsed_seconds": 71.90310131299998,
+  "aggregate_reaped_cpu_seconds": 66.926511,
+  "checks": 3688,
+  "failed_checks": [],
+  "candidate_executed_here": false,
+  "AST_or_compiler_used": false,
+  "normal_H_called": false,
+  "scope": "ZIP/raw bytes/hash/XML/JSON/original logs/exact textual patch only; no rerun or retroactive gate pass",
+  "checks_identity": {
+    "bytes": 1205032,
+    "sha256": "8d933d585e3912a7d590109f5885952e3c9e517d3c7ac770498f8f6ecb8e5350",
+    "git_blob": "bc678cd590360bf3496cc7bc7304f50816fbc040"
+  }
+}
