@@ -1,0 +1,442 @@
+{
+  "schema": "hepta.audit.ndu-multimodal-plan-production.goal-matrix.v1",
+  "research_ref": "f335b68b3397897336f259b0512a033628fc6702",
+  "main_ref": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+  "rows": [
+    {
+      "goal": "Registered NDU objective and bounded numerical conventions",
+      "state": "implemented_bounded_components; general learned FBSDE and source qualification separate",
+      "actual": "Original3a8 NDU153 XML cases passed; not global efficacy.",
+      "gap": "General driver, coefficient provenance, conditioning and stopped/jump model are not obtained by the deterministic recursive API.",
+      "next": "Preserve explicit profiles and owner admission; apply coordinate gate only to already-solved original Z.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/NDU_FBSDE_SPEC.md",
+          "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/readiness/NDU_SYSTEM_EXECUTION.md",
+          "git_blob": "9e21bd587e229de3a0b51d11c3d6e8de81505c6b",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/ALGORITHM_SPECS.json",
+          "git_blob": "776421a7477af1e71f181cf613e245e10fd9b9f7",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": [
+        {
+          "path": "codex-rs/hepta-ndu/src/recursive.rs",
+          "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+          "git_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ]
+    },
+    {
+      "goal": "Joint conditional noise and Z coordinate consistency",
+      "state": "actual coordinate defect fixed by ROOT428e; engineering acceptance pending",
+      "actual": "Old exact algebra tests passed; new two regression cases not executed.",
+      "gap": "Centered sample moments do not certify filtration, conditional IID or joint-driver identification.",
+      "next": "Fixed428e whole NDU gate with two new leaves; no generic converter change.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/NDU_FBSDE_SPEC.md",
+          "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+          "git_blob": "7bcf8d6c5982da82db202d13e71ab753ced918e2",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": [
+        {
+          "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+          "git_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/covariance.rs",
+          "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+          "git_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+          "git_blob": "64ce0c612f4212fa0465177a74036b1cf3667e22",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ]
+    },
+    {
+      "goal": "Shared multimodal representation with deployable weights",
+      "prior_sources": [
+        "codex-rs/hepta-neuron/src/f32_word_stem.rs@d17d1b8b9fd56cafa92a47bb0c7244530103f4ed",
+        "codex-rs/hepta-neuron/src/f32_word_cell.rs@f7ce561a45552df8f075f8ecb0a55ed13b734f96"
+      ],
+      "state": "real numeric adapter; common learned profile and authenticated producer remain separate",
+      "actual": "first12 and finite research histories retained; no claim of a received natural64-bank from this audit.",
+      "gap": "typed16/tanh, stem20 and extended Cell state are different functions; caller metadata is not producer authentication.",
+      "next": "Control-owned RouteA export contract, real frozen projector/head, explicit mask/range/time scaling and calibration.",
+      "plan_sources": [
+        {
+          "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+          "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/SHARED_ENCODER_STEM_CELL_EXPERIMENT.md",
+          "git_blob": "63972d4e099cc64cf9f7205db8b1505b19cb7be4",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/SHARED_ENCODER_EXPERIMENT_ARMS.json",
+          "git_blob": "11cfb65843002d05550caf8d5d24ed98eb6f0b99",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": []
+    },
+    {
+      "goal": "Inference clock, remaining resources and decoder context",
+      "prior_sources": [
+        "f32_word_cell.rs@f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+        "cell_inference.rs@a4dc3d0947cd6ea1101ce6cf2d37df3d28d64f8a",
+        "cell_journal.rs@2807a61ca0345820f3ff1f3a43f1812129d2d4e7"
+      ],
+      "state": "real request-time state and later owner deadline gates",
+      "actual": "No new clock execution in this audit.",
+      "gap": "Queue samples do not retroactively update features; commit sampling is not ACK/effect freshness; solver dt and utility discount require declared units.",
+      "next": "Keep exact clock/profile and next-decision stage; require effect-owner current admission where applicable.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/NDU_FBSDE_SPEC.md",
+          "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/readiness/NEURON_RUNTIME_EXECUTION.md",
+          "git_blob": "4e5c6f9f19af21ae21ac76e9ba25f588e4002a3a",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/CELL_EXECUTION_IMPLEMENTATION.md",
+          "git_blob": "a3b96a3f5dd619ad89520f4849b58f7e37fe5211",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": [
+        {
+          "path": "codex-rs/hepta-ndu/src/group.rs",
+          "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+          "git_blob": "5131aa8155846acaa848fadbb985afeddaf9216a",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ]
+    },
+    {
+      "goal": "Policy-bound evaluation of complete joint generation outcomes",
+      "state": "real current-main offline adapter to existing evaluator, not authenticated production activation",
+      "actual": "Eight test definitions read, not executed here or covered by old3a8.",
+      "gap": "Caller TSV and metric/support digests do not authenticate model execution or statistical uncertainty.",
+      "next": "Use a registered owner producer/observer before treating rows as production evidence; keep main/research identities separate.",
+      "plan_sources": [
+        {
+          "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+          "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/ARTIFACTS.json",
+          "git_blob": "ac2df6e72356bdc3fe200a3945519dbd3bad7d3d",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": [
+        {
+          "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+          "git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+          "fixed_ref": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+          "git_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+          "fixed_ref": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/lib.rs",
+          "git_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+          "fixed_ref": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573"
+        }
+      ]
+    },
+    {
+      "goal": "Real cost/unknown failure statistics",
+      "prior_sources": [
+        "neuron_observation.rs@219b550851dbcdd239498a89af268b749d00471d",
+        "cell_types.rs@0debddfe0de6c80a7112ef95c605fca9be869d5d"
+      ],
+      "state": "measured/unknown arithmetic and durable-attempt pieces exist with different scopes",
+      "actual": "Old information13 and Group17 tests uniquely passed on same blobs; not a combined owner pipeline test.",
+      "gap": "Group requires known u64 time; information journal is memory-only; failed-call observation, calibrated price, reservation and censored statistical row are not one existing object.",
+      "next": "Versioned owner adapter preserving Measured/Unknown/Pending, no null-to-zero, no automatic redispatch, exact phase/units and dataset watermark.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/LEARNING_SYSTEM.json",
+          "git_blob": "69586987a4e1eb734f36f301ddc8cf2982fc9e99",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/NDU_FBSDE_SPEC.md",
+          "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": [
+        {
+          "path": "codex-rs/hepta-ndu/src/information_action.rs",
+          "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+          "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/group.rs",
+          "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+          "git_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ]
+    },
+    {
+      "goal": "Training, holdout, immutable next-snapshot deployment",
+      "prior_sources": [
+        "prior53 production ledger a1c72aba469a920fe78c7af49cdd9a1b7e80207b",
+        "ROOT applied carry645aa9e4724c38eda9284b0ce0ed22b5d16152ff"
+      ],
+      "state": "real narrow terminal source/fit/publish chain; general multimodal path open",
+      "actual": "Existing signed fixtures and old runs are scoped individually; no new natural efficacy result.",
+      "gap": "Raw producer, calibrated common profile, holdout, behavior propensity, correction lineage and independent outcome must all match.",
+      "next": "Use actual owner-generated candidate/receipt and holdout sources; do not replace missing evidence with a manifest.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/LEARNING_SYSTEM.json",
+          "git_blob": "69586987a4e1eb734f36f301ddc8cf2982fc9e99",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/ARTIFACTS.json",
+          "git_blob": "ac2df6e72356bdc3fe200a3945519dbd3bad7d3d",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/EXPERIMENTS.json",
+          "git_blob": "0e25d1a2d525d963b8c3b1f9f288693eba6a024b",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/PAPER_EVIDENCE_BINDINGS.json",
+          "git_blob": "ec3fce8a57b3a992d6717e8459b46d5629563020",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": []
+    },
+    {
+      "goal": "Pure prepare followed by admitted numerical consumption",
+      "prior_sources": [
+        "645 carry final DELIVERY 296d38f7f1f77c46ce520e262dbe2f10fe1eed98",
+        "codex-rs/hepta-agentd/src/intelligence_product.rs@5297152542df570a018154ab223a12daa592df19",
+        "codex-rs/hepta-agentd/src/intelligence_product_runner.rs@000796ac5ea0ee3a1b8bae48406bb11b4e79a0cd",
+        "codex-rs/hepta-agentd/src/lib.rs@b7d016f7b2653e42971ed0220dc9ddc2a77bd86b",
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs@2b1bc4ec7d2ce05559bbf54f8bdfbf55e32c50ca",
+        "codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs@7cb99049bfa33fc7c854bb3dba319df9aacca79d",
+        "codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs@3d3e76d6501f24db73c6995778f41a320ac5f6b9"
+      ],
+      "state": "ROOT applied real private carry of NDU EvaluationReceipt and Sparse checkpoint/signal",
+      "actual": "645 new gate frozen45required; no result claimed.",
+      "gap": "Utility precedes neural in the staged path; getters do not create same-round neural-to-utility feedback.",
+      "next": "Explicit post-observation or next-decision conversion, preserving original owner checks and complete candidate set.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/CELL_EXECUTION_IMPLEMENTATION.md",
+          "git_blob": "a3b96a3f5dd619ad89520f4849b58f7e37fe5211",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/readiness/NEURON_RUNTIME_EXECUTION.md",
+          "git_blob": "4e5c6f9f19af21ae21ac76e9ba25f588e4002a3a",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": []
+    },
+    {
+      "goal": "Source-grounded research/theory claims",
+      "state": "registry accurately scopes many claims; full-paper/theorem work has separate provenance",
+      "actual": "No new paper or theorem execution; scope checks only.",
+      "gap": "Abstract metadata does not establish general control, global optimization, biology or natural efficacy.",
+      "next": "Keep exact source scopes and mathematical assumptions, and attach common-profile/unknown-cost proofs only to their actual models.",
+      "plan_sources": [
+        {
+          "path": "docs/learning/PAPER_TRACEABILITY.json",
+          "git_blob": "58fc422b753dce1992bb95b80a79adeea72d486e",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/PAPER_EVIDENCE_BINDINGS.json",
+          "git_blob": "ec3fce8a57b3a992d6717e8459b46d5629563020",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/ALGORITHM_STATUS.md",
+          "git_blob": "321043a74fb2984955228a740ed10d585f59eb75",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "docs/learning/ALGORITHM_SPECS.json",
+          "git_blob": "776421a7477af1e71f181cf613e245e10fd9b9f7",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        },
+        {
+          "path": "experiments/multimodal_output_portfolio/control/README.md",
+          "git_blob": "3aab2f1160ccba6b16f6e974b29ca88f86ddaabb",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": []
+    },
+    {
+      "goal": "Current progress truthful to actual originals",
+      "state": "two current-snapshot statements stale, minimal document proposal prepared",
+      "actual": "3a8 gate failed814/788/26 plus6 runner skip; V10 full69 business originals/complete logs; ROOT428e applied Z.",
+      "gap": "Current645 result still unverified in this audit; historical snapshots are not current status.",
+      "next": "Apply only exact8-replacement status patch; preserve entire historical/negative section.",
+      "plan_sources": [
+        {
+          "path": "experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md",
+          "git_blob": "d4fbc14fde35edfc010dc58c07d3e646b9b37cdf",
+          "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702"
+        }
+      ],
+      "implementation_sources": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "estimate_conditional_moments",
+      "to": "solve_backward_regression",
+      "kind": "real_value_input",
+      "source_keys": [
+        "conditional_moments",
+        "covariance"
+      ],
+      "scope": "centered B and covariance, original-coordinate Z"
+    },
+    {
+      "from": "project_z_estimate_to_coefficient_q24",
+      "to": "convert_z_to_original_q24",
+      "kind": "real_call",
+      "source_keys": [
+        "coefficient_profile",
+        "z_conversion"
+      ],
+      "scope": "coordinate mismatch fixed by candidate later applied428e"
+    },
+    {
+      "from": "admit_ndu_stochastic_candidate_v1",
+      "to": "projection/profile/current artifacts/evaluator",
+      "kind": "checked_consumer_scope",
+      "source_keys": [
+        "stochastic_admission",
+        "stochastic_admission_tests"
+      ],
+      "scope": "does not rederive Z coordinates or authenticate sample conditioning"
+    },
+    {
+      "from": "ndu-group-control main",
+      "to": "evaluate_recursive_utility",
+      "kind": "real_call",
+      "source_keys": [
+        "group_control_cli",
+        "recursive"
+      ],
+      "scope": "bounded research arithmetic; no production owner"
+    },
+    {
+      "from": "ndu-group-replay main",
+      "to": "evaluate_recursive_utility",
+      "kind": "real_call",
+      "source_keys": [
+        "group_replay_cli",
+        "recursive"
+      ],
+      "scope": "offline replay; no effect"
+    },
+    {
+      "from": "evaluate_generation_rollout_v1",
+      "to": "evaluate_candidates_with_policy",
+      "kind": "real_call",
+      "source_keys": [
+        "main_generation_rollout"
+      ],
+      "scope": "currentmain pure evaluator; caller pins not attestation"
+    },
+    {
+      "from": "information_pre_spend_v1",
+      "to": "in-memory InformationCostJournalV1",
+      "kind": "real_argument_and_branch",
+      "source_keys": [
+        "information_action"
+      ],
+      "scope": "durable pre-dispatch obligation remains with caller"
+    },
+    {
+      "from": "Group decision/preflight",
+      "to": "trace observed cost and caller future quote",
+      "kind": "real_checked_arithmetic",
+      "source_keys": [
+        "group",
+        "group_tests"
+      ],
+      "scope": "DENY_ALL; no reservation or unknown-cost default"
+    }
+  ],
+  "source_scope": "Edges are source-read call/value relationships, not executed traces. Prior53 sources are references, not newly counted full reads.",
+  "new_code_delivered": "d612c91db4ea9c939ac05d7cf65ef2f16c097c62",
+  "root_applied_code": "428e2a64f20735bbf05ddaa560ee40251677462e",
+  "no_whole_repository_completion_claim": true
+}

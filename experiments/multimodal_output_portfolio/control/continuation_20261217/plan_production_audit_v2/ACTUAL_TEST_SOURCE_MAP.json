@@ -1,0 +1,833 @@
+{
+  "schema": "hepta.audit.ndu-multimodal-plan-production.original-test-map.v1",
+  "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+  "engineering_event": "3ab02f1b009bc71ccb839010b476541123ddcebe",
+  "workflow_run": "50426317393",
+  "execution_receipt": {
+    "git_blob": "eb555741ada9be73b8279c1e851b08d772d388f8",
+    "bytes": 567191,
+    "sha256": "1d731ac52f14f6551597b668a3060a141859f5ba334b0fa00091566534baa1e8"
+  },
+  "junit": {
+    "testcases": 814,
+    "failures": 26,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 788,
+    "bytes": 252388,
+    "sha256": "1a66cb2bf0e20740bea957f838674f65bc03332584b5db825f18d2d93209e844",
+    "git_blob": "ead3fa5ee72f95a6d48fc6a4726d7a77d9dfa792",
+    "scope": "Only reported XML cases; runner omitted/skipped cases not inferred."
+  },
+  "reported_family_counts": {
+    "codex-hepta-agentd": {
+      "count": 343,
+      "passed": 317,
+      "failure": 26,
+      "error": 0,
+      "skipped": 0
+    },
+    "codex-hepta-ndu": {
+      "count": 153,
+      "passed": 153,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "codex-hepta-neuron": {
+      "count": 318,
+      "passed": 318,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    }
+  },
+  "runner_summary": {
+    "stderr_git_blob": "533920ee06de09d912e7364447807a1e4b76405a",
+    "stderr_sha256": "ae819bb649341401b4925c97e0c1639f00d695e2640265c629dd46565d613968",
+    "lines": [
+      {
+        "line": 1139,
+        "text": "    Starting 814 tests across 35 binaries (6 tests skipped)"
+      },
+      {
+        "line": 9402,
+        "text": "     Summary [ 134.096s] 814 tests run: 788 passed, 26 failed, 6 skipped"
+      }
+    ],
+    "runner_skipped": 6,
+    "xml_skipped": 0,
+    "different_scopes": true
+  },
+  "original_command_outcomes": {
+    "build_codex": {
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 824.195191860199
+    },
+    "just_fix": {
+      "state": "not_started",
+      "exit_code": null,
+      "elapsed_seconds": null
+    },
+    "just_fmt": {
+      "state": "not_started",
+      "exit_code": null,
+      "elapsed_seconds": null
+    },
+    "just_test": {
+      "state": "completed",
+      "exit_code": 100,
+      "elapsed_seconds": 873.6569027900696
+    }
+  },
+  "source_pin_comparison": [
+    {
+      "key": "coefficient_profile_tests",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "audit_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "actual_pin": {
+        "bytes": 5149,
+        "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "scope": "source",
+        "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475"
+      },
+      "same": true
+    },
+    {
+      "key": "covariance_tests",
+      "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "audit_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "actual_pin": {
+        "bytes": 10932,
+        "git_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+        "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+        "scope": "source",
+        "sha256": "b4eb83f3a3acd7e9de165fc864355e6f1a2cde3abeaee0a8618fe6833249386a"
+      },
+      "same": true
+    },
+    {
+      "key": "information_action_tests",
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "audit_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "actual_pin": {
+        "bytes": 14658,
+        "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+        "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+        "scope": "source",
+        "sha256": "417a02d09cb58194ae57c036d96d64d36e94aef3bedb0cfa186cf0b8c820d812"
+      },
+      "same": true
+    },
+    {
+      "key": "group_tests",
+      "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+      "audit_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+      "actual_pin": {
+        "bytes": 16851,
+        "git_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+        "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+        "scope": "source",
+        "sha256": "a973f960b439e0f04f566e825917ae50873fdc299376395a5dca5120947b97f8"
+      },
+      "same": true
+    },
+    {
+      "key": "recursive_tests",
+      "path": "codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "audit_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "actual_pin": {
+        "bytes": 6118,
+        "git_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+        "path": "codex-rs/hepta-ndu/src/recursive_tests.rs",
+        "scope": "source",
+        "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187"
+      },
+      "same": true
+    },
+    {
+      "key": "coefficient_profile",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "audit_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+      "actual_pin": {
+        "bytes": 7871,
+        "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "scope": "source",
+        "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a"
+      },
+      "same": true
+    },
+    {
+      "key": "covariance",
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "audit_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "actual_pin": {
+        "bytes": 8695,
+        "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+        "path": "codex-rs/hepta-ndu/src/covariance.rs",
+        "scope": "source",
+        "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150"
+      },
+      "same": true
+    },
+    {
+      "key": "information_action",
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "audit_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "actual_pin": {
+        "bytes": 17267,
+        "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+        "path": "codex-rs/hepta-ndu/src/information_action.rs",
+        "scope": "source",
+        "sha256": "d6dbc8dbdd11af470781903e7cd92dacd6722d0a613ce9fac0fd000f87fe97a2"
+      },
+      "same": true
+    },
+    {
+      "key": "group",
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "audit_blob": "5557036931785474c250d74253cac1226d8104fe",
+      "actual_pin": {
+        "bytes": 19485,
+        "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+        "path": "codex-rs/hepta-ndu/src/group.rs",
+        "scope": "source",
+        "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8"
+      },
+      "same": true
+    },
+    {
+      "key": "recursive",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "audit_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "actual_pin": {
+        "bytes": 5219,
+        "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+        "path": "codex-rs/hepta-ndu/src/recursive.rs",
+        "scope": "source",
+        "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+      },
+      "same": true
+    }
+  ],
+  "five_defined_test_groups": [
+    {
+      "source": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "source_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+      "names": [
+        {
+          "name": "coefficient_profile_binds_covariance_conversion_units_and_dimensions",
+          "cases": [
+            {
+              "name": "coefficient_profile::tests::coefficient_profile_binds_covariance_conversion_units_and_dimensions",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "q24_projection_requires_exact_covariance_provenance",
+          "cases": [
+            {
+              "name": "coefficient_profile::tests::q24_projection_requires_exact_covariance_provenance",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "expired_coefficient_profile_rejects_projection",
+          "cases": [
+            {
+              "name": "coefficient_profile::tests::expired_coefficient_profile_rejects_projection",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "semantic_scope": "Name matching of the retained original XML only; no rerun and no claim that later candidates were tested."
+    },
+    {
+      "source": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "source_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+      "names": [
+        {
+          "name": "scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds",
+          "cases": [
+            {
+              "name": "covariance::tests::scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "centers_both_terms_and_recovers_correlated_goldens",
+          "cases": [
+            {
+              "name": "covariance::tests::centers_both_terms_and_recovers_correlated_goldens",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "identity_covariance_reduces_to_cross_moment_over_dt",
+          "cases": [
+            {
+              "name": "covariance::tests::identity_covariance_reduces_to_cross_moment_over_dt",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "zero_cross_moment_returns_zero_sensitivity",
+          "cases": [
+            {
+              "name": "covariance::tests::zero_cross_moment_returns_zero_sensitivity",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance",
+          "cases": [
+            {
+              "name": "covariance::tests::rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning",
+          "cases": [
+            {
+              "name": "covariance::tests::sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "admission_binds_units_convention_and_bounds_without_silent_migration",
+          "cases": [
+            {
+              "name": "covariance::tests::admission_binds_units_convention_and_bounds_without_silent_migration",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "external_moments_are_revalidated_and_actual_values_are_digest_bound",
+          "cases": [
+            {
+              "name": "covariance::tests::external_moments_are_revalidated_and_actual_values_are_digest_bound",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "full_pilot_dimensions_solve_multiple_utilities",
+          "cases": [
+            {
+              "name": "covariance::tests::full_pilot_dimensions_solve_multiple_utilities",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "semantic_scope": "Name matching of the retained original XML only; no rerun and no claim that later candidates were tested."
+    },
+    {
+      "source": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "source_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+      "names": [
+        {
+          "name": "certain_fee_is_not_scaled_by_stored_branch_mass",
+          "cases": [
+            {
+              "name": "information_action::tests::certain_fee_is_not_scaled_by_stored_branch_mass",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "original_graph_solver_agrees_on_fee_placement",
+          "cases": [
+            {
+              "name": "information_action::tests::original_graph_solver_agrees_on_fee_placement",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "exact_backup_does_not_round_away_half_a_q32_unit",
+          "cases": [
+            {
+              "name": "information_action::tests::exact_backup_does_not_round_away_half_a_q32_unit",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "positive_planning_fee_breaks_single_state_free_keep_guarantee",
+          "cases": [
+            {
+              "name": "information_action::tests::positive_planning_fee_breaks_single_state_free_keep_guarantee",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "missing_units_normalization_or_price_never_becomes_zero_cost",
+          "cases": [
+            {
+              "name": "information_action::tests::missing_units_normalization_or_price_never_becomes_zero_cost",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law",
+          "cases": [
+            {
+              "name": "information_action::tests::same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "stale_theta_or_accounting_contract_abstains_before_spending",
+          "cases": [
+            {
+              "name": "information_action::tests::stale_theta_or_accounting_contract_abstains_before_spending",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "no_implicit_multi_axis_scalarization_or_law_average",
+          "cases": [
+            {
+              "name": "information_action::tests::no_implicit_multi_axis_scalarization_or_law_average",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "unknown_outcome_is_not_refunded_replayed_or_called_free_abstain",
+          "cases": [
+            {
+              "name": "information_action::tests::unknown_outcome_is_not_refunded_replayed_or_called_free_abstain",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "successful_inverse_adds_its_cost_and_does_not_erase_failed_plan",
+          "cases": [
+            {
+              "name": "information_action::tests::successful_inverse_adds_its_cost_and_does_not_erase_failed_plan",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "phase_cannot_mix_new_model_or_units_under_the_original_intent",
+          "cases": [
+            {
+              "name": "information_action::tests::phase_cannot_mix_new_model_or_units_under_the_original_intent",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "cost_overrun_is_observed_not_clipped_and_fences_new_reservations",
+          "cases": [
+            {
+              "name": "information_action::tests::cost_overrun_is_observed_not_clipped_and_fences_new_reservations",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "overflowing_utility_difference_is_unknown_and_not_a_plan",
+          "cases": [
+            {
+              "name": "information_action::tests::overflowing_utility_difference_is_unknown_and_not_a_plan",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "semantic_scope": "Name matching of the retained original XML only; no rerun and no claim that later candidates were tested."
+    },
+    {
+      "source": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+      "source_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+      "names": [
+        {
+          "name": "positive_continuation_is_selected",
+          "cases": [
+            {
+              "name": "group::tests::positive_continuation_is_selected",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "non_positive_continuation_abstains",
+          "cases": [
+            {
+              "name": "group::tests::non_positive_continuation_abstains",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "candidate_set_digest_is_bound_and_deterministic",
+          "cases": [
+            {
+              "name": "group::tests::candidate_set_digest_is_bound_and_deterministic",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "missing_abstain_and_zero_digest_fail_closed",
+          "cases": [
+            {
+              "name": "group::tests::missing_abstain_and_zero_digest_fail_closed",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "duplicate_cell_observations_fail_closed",
+          "cases": [
+            {
+              "name": "group::tests::duplicate_cell_observations_fail_closed",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "trace_identity_and_generation_mismatch_fail_closed",
+          "cases": [
+            {
+              "name": "group::tests::trace_identity_and_generation_mismatch_fail_closed",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "legal_abstain_with_higher_net_prevents_worse_positive_continuation",
+          "cases": [
+            {
+              "name": "group::tests::legal_abstain_with_higher_net_prevents_worse_positive_continuation",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "equal_net_preference_fails_closed_to_abstain",
+          "cases": [
+            {
+              "name": "group::tests::equal_net_preference_fails_closed_to_abstain",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "malformed_abstain_net_cannot_hide_behind_positive_continuation",
+          "cases": [
+            {
+              "name": "group::tests::malformed_abstain_net_cannot_hide_behind_positive_continuation",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "stable_group_ids_reject_control_and_noncanonical_tokens",
+          "cases": [
+            {
+              "name": "group::tests::stable_group_ids_reject_control_and_noncanonical_tokens",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "owner_bound_advisory_preserves_the_existing_v1_receipt",
+          "cases": [
+            {
+              "name": "group::tests::owner_bound_advisory_preserves_the_existing_v1_receipt",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "owner_bound_advisory_rejects_different_owner_fields",
+          "cases": [
+            {
+              "name": "group::tests::owner_bound_advisory_rejects_different_owner_fields",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "existing_resource_use_at_the_ceiling_only_advises_abstention",
+          "cases": [
+            {
+              "name": "group::tests::existing_resource_use_at_the_ceiling_only_advises_abstention",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "bound_preflight_accepts_only_a_positive_fitting_continuation_quote",
+          "cases": [
+            {
+              "name": "group::tests::bound_preflight_accepts_only_a_positive_fitting_continuation_quote",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "bound_preflight_at_the_ceiling_accepts_only_zero_cost_abstention",
+          "cases": [
+            {
+              "name": "group::tests::bound_preflight_at_the_ceiling_accepts_only_zero_cost_abstention",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "bound_preflight_rejects_mismatched_current_owner_or_decision",
+          "cases": [
+            {
+              "name": "group::tests::bound_preflight_rejects_mismatched_current_owner_or_decision",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "exhausted_budget_is_aggregated_across_distinct_cells",
+          "cases": [
+            {
+              "name": "group::tests::exhausted_budget_is_aggregated_across_distinct_cells",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "semantic_scope": "Name matching of the retained original XML only; no rerun and no claim that later candidates were tested."
+    },
+    {
+      "source": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "source_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "execution_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+      "names": [
+        {
+          "name": "reproduces_ndu_gv_001_exact_q32_backward_values",
+          "cases": [
+            {
+              "name": "recursive::tests::reproduces_ndu_gv_001_exact_q32_backward_values",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "replay_is_exact_and_input_is_immutable",
+          "cases": [
+            {
+              "name": "recursive::tests::replay_is_exact_and_input_is_immutable",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "zero_discount_discards_continuation",
+          "cases": [
+            {
+              "name": "recursive::tests::zero_discount_discards_continuation",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "unit_discount_is_allowed_only_as_finite_horizon_arithmetic",
+          "cases": [
+            {
+              "name": "recursive::tests::unit_discount_is_allowed_only_as_finite_horizon_arithmetic",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "negative_utility_uses_signed_rounding",
+          "cases": [
+            {
+              "name": "recursive::tests::negative_utility_uses_signed_rounding",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "utility_projection_is_explicit_and_counted",
+          "cases": [
+            {
+              "name": "recursive::tests::utility_projection_is_explicit_and_counted",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "missing_outcome_or_context_never_becomes_zero_reward",
+          "cases": [
+            {
+              "name": "recursive::tests::missing_outcome_or_context_never_becomes_zero_reward",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "horizon_is_bounded",
+          "cases": [
+            {
+              "name": "recursive::tests::horizon_is_bounded",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "order_and_event_identity_are_validated",
+          "cases": [
+            {
+              "name": "recursive::tests::order_and_event_identity_are_validated",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "malformed_numerical_domain_is_rejected",
+          "cases": [
+            {
+              "name": "recursive::tests::malformed_numerical_domain_is_rejected",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "wide_intermediate_projection_does_not_overflow_i64",
+          "cases": [
+            {
+              "name": "recursive::tests::wide_intermediate_projection_does_not_overflow_i64",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "name": "actual_numbers_and_preference_revision_are_digest_bound",
+          "cases": [
+            {
+              "name": "recursive::tests::actual_numbers_and_preference_revision_are_digest_bound",
+              "classname": "codex-hepta-ndu",
+              "result": "passed"
+            }
+          ]
+        }
+      ],
+      "semantic_scope": "Name matching of the retained original XML only; no rerun and no claim that later candidates were tested."
+    }
+  ],
+  "later_coordinate_candidate_tests": {
+    "source_commit_applied_by_root": "428e2a64f20735bbf05ddaa560ee40251677462e",
+    "names": [
+      "solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion"
+    ],
+    "executed": false,
+    "covered_by_645_gate": false
+  },
+  "main_rollout_tests": {
+    "source": "3573a3563a4d01de6092816b9402c446bb48f23c",
+    "names": [
+      "completed_joint_rollout_reaches_actual_policy_bound_owner",
+      "high_utility_cannot_override_missing_required_output_or_hard_violation",
+      "modeled_units_and_physical_time_have_independent_hard_ceilings",
+      "frozen_scope_pins_and_per_row_scope_digest_reject_transplants",
+      "exact_abstain_is_required_and_cannot_be_a_hidden_generation",
+      "fabricated_zero_time_and_duplicate_support_are_not_admitted",
+      "replay_is_deterministic_but_changed_execution_changes_native_receipt",
+      "transport_rejects_ambiguous_numbers_extra_fields_and_empty_rows"
+    ],
+    "executed_in_this_audit": false,
+    "covered_by_original_3a8_run": false
+  },
+  "current_engineering_contract": {
+    "source": "645aa9e4724c38eda9284b0ce0ed22b5d16152ff",
+    "event": "7ff9f589df37f749516012f453e64ed727470555",
+    "run_blob": "44573ad0c27da35df74e937e0e7ef1bb15a946f3",
+    "required_tests": 45,
+    "pins": 280,
+    "source_bytes": 6153854,
+    "whole_case_count": null,
+    "new_results_in_this_audit": null
+  },
+  "new_or_repeated_test_execution": false
+}

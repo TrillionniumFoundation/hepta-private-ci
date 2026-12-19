@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.original-byte-export-delivery.v1",
+  "state": "PREPARED_STATIC_ONLY_ROOT_OWNS_EXECUTION",
+  "purpose": "Receive exactly the remaining 66 P v11 original files through bounded UTF8 JSONL parts; no scientific execution",
+  "source_original_preserved": true,
+  "files": [
+    {
+      "role": "SOURCE",
+      "bytes": 11504,
+      "lines": 279,
+      "sha256": "16bed2ebae2a40cbaa232fc3f831cacccc842a88cff6a4a30c26d75f3f7a4b1f",
+      "git_blob": "13cb066d12ac8d520c4671c995b81c7ea61b5093"
+    },
+    {
+      "role": "INPUT",
+      "bytes": 11156,
+      "sha256": "37a98b4f0e4b494f35b055e74df58a1f97169372c30e26c23b8af0d4b1d240af",
+      "git_blob": "9fab0ed01647c01030b74635b6f4c0f3b4caafc8"
+    },
+    {
+      "role": "PROCESS",
+      "bytes": 12699,
+      "sha256": "f47f28eaa51a46c8b3651a7c61e123c61d0d084f0ba1f08dd39a0f0a06c954c9",
+      "git_blob": "b9af2a5872ba332d7138458cb65baeadd68d28f9"
+    },
+    {
+      "role": "CREATE",
+      "bytes": 15502,
+      "sha256": "a10d5ba9ee49a4d212084ea78a25156eeeee13ef2b7b3490ecc827eab4e486e6",
+      "git_blob": "5e8c01fbd261eb39ead0de835fdbc877bf1c75c0"
+    },
+    {
+      "role": "PROTOCOL",
+      "bytes": 9412,
+      "sha256": "d9d2e79255c2c15dac50bdb543f19f336d9e0ab484ad4cecaac9704189cfefef",
+      "git_blob": "ea51c25d54657a49c15bad7b2c69c45c9f57b6ab"
+    },
+    {
+      "role": "TOOL_CONTRACTS",
+      "bytes": 14861,
+      "sha256": "7e30f85da00c647c71455d572d905ac156523de2d97567a27ce6e334aef2822c",
+      "git_blob": "1d596e24ad4f1275752650bf18f47c3b8563e489"
+    },
+    {
+      "role": "CHECKS",
+      "bytes": 3186,
+      "sha256": "aa580493c32e4a7e4d5a6e2a04be04222ec8426a21991afd218392d73ae310b7",
+      "git_blob": "1ac510933b1cb47826d5a7435901386e6c6b49b2"
+    }
+  ],
+  "exact_input": {
+    "files": 66,
+    "original_bytes": 1081176,
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/media_01",
+    "output_dir": "/home/qian-qi/HeptaRuntimeTasks/ndu-byte-export-p11-remaining66-20261218-v1",
+    "remaining_list_git": "9081f831aff4f73aca9aa214b391c1f15c6da926"
+  },
+  "normal_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "limits": {
+    "shared_checkpoint_seconds": 50,
+    "input_bytes": 8388608,
+    "single_input_bytes": 1048576,
+    "part_bytes": 49152,
+    "parts": 256,
+    "package_bytes_including_manifest_and_reserved_failed_partial": 12582912,
+    "manifest_bytes": 262144
+  },
+  "review_scope": {
+    "static_text_and_actual_metadata_only": true,
+    "checks": 24,
+    "actual_export": null,
+    "actual_received_payload_validation_pending": true,
+    "extra_namespace_absence_not_proved": true
+  },
+  "async_capacity": {
+    "documented_default_owner_key_retention": 128,
+    "actual_current_owner_usage": null,
+    "actual_current_effective_capacity": null,
+    "read_completion_does_not_release_key": true,
+    "default_global_retention": 512,
+    "normal_batch_parts": 4,
+    "each_batch_native_response_cap": 262144,
+    "capacity_or_owner_policy_change": false
+  },
+  "future_E": {
+    "same_source_may_accept_approved_v11_bank_root": true,
+    "actual_manifest_and_files_required": true,
+    "root_freezes_new_input_output_request": true,
+    "automatic_stage": false
+  },
+  "author_actions": {
+    "H_calls": 0,
+    "candidate_executions": 0,
+    "science_executions": 0,
+    "AST": 0,
+    "ref_mutations": 0
+  }
+}

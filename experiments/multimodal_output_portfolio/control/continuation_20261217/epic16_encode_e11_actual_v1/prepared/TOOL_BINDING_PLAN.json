@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.epic16.E-v11-normal-read-binding-plan.v2",
+  "template_only": true,
+  "author_H_calls": 0,
+  "normal_host": "desktop",
+  "no_process_start_in_this_document": true,
+  "no_H_mutation_in_this_document": true,
+  "source_review": {
+    "E": "07ba1c6ca18c173835879fe355edb44ce5f7bd21",
+    "support": "596b95927f701b6469535990a843d64197625f70",
+    "P": "d803671691b91416f0c6ee7f7b22a0aa0fc53502",
+    "shim": "f6d21fb5fef8b0213dd7828c26c5f120c57f41dd",
+    "closure": "eb64b5551820aa2f75b2cd2e0e02f98cc16d02e2",
+    "scope": "Complete E359/support172 and P run/finally; tool schemas only, no H invocation."
+  },
+  "before_E": [
+    {
+      "tool": "h.process_status",
+      "request": {
+        "host": "desktop",
+        "job_id": "1a28cbe464c-774e-773b"
+      },
+      "must_observe": "succeeded, integer exit0, not timed_out/cancelled, complete/durable, terminal_publication_confirmed; preserve errors/unknown observations"
+    },
+    {
+      "tool": "h.process_read",
+      "request": {
+        "host": "desktop",
+        "job_id": "1a28cbe464c-774e-773b",
+        "stdout_offset": 0,
+        "stderr_offset": 0,
+        "limit": 16384
+      },
+      "continuation": "Independent returned byte cursors to both EOF; full lengths equal authoritative status. Exact raw responses retained; exec_intent is not terminal."
+    },
+    {
+      "tool": "h.file_info",
+      "requests": [
+        {
+          "host": "desktop",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/media_01/result.json"
+        },
+        {
+          "host": "desktop",
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/media_01/MEDIA_MANIFEST.json"
+        }
+      ],
+      "must_observe": "Regular complete files each<=262144; freeze exact size/SHA/version."
+    },
+    {
+      "tool": "h.binary_read",
+      "request_template": {
+        "host": "desktop",
+        "path": null,
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": null
+      },
+      "binding_rules": "Only either preceding exact P path and its opaque version string; use next_offset without gaps/overlap to EOF/size. Verify chunk and whole SHA; preserve raw/base64 plus exact bytes."
+    },
+    {
+      "tool": "h.read_multiple_files",
+      "request_template": {
+        "host": "desktop",
+        "paths": [],
+        "max_file_bytes": 65536,
+        "max_response_bytes": 262144
+      },
+      "scope": "Optional1..16 identity-bound UTF8 P files; serialized budget includes escaping. Reject traversal/symlinks/extras/changed identities. Binary or large originals use bounded binary_read, never truncation."
+    }
+  ],
+  "materialize_E_binding": {
+    "template": {
+      "git_blob": "e396c2e10df9e1d1a3331619d1ddba85b3a8640e",
+      "bytes": 919,
+      "sha256": "e69bcb884289f14d103a53d2a9d7a9244c30d0969a43cbbd3c4b25da201c22af",
+      "lines": 16
+    },
+    "process_template": {
+      "git_blob": "40c6dcd5e3095848d6fe1dd7653d82cd5c2e04f4",
+      "bytes": 656,
+      "sha256": "eda86ddc01535a029a1a0d3eba0a65838730a81a023db508e01c110c123281df",
+      "lines": 24
+    },
+    "mutable_after_ROOT_actual_acceptance": [
+      "arguments.media-manifest-sha256",
+      "arguments.media-result-sha256"
+    ],
+    "required_evidence": "Complete same-job P terminal/logs and all152 exact scientific files, complete/exit0/16contexts/zero forward/source unchanged/originals unchanged/same new closure. MemoryMax=12884901888 is already explicitly frozen by ROOT; this alone does not authorize E execution.",
+    "exact_updates": [
+      "Keep the ROOT-frozen integer memory_max_bytes=12884901888 in both binding and normal PROCESS.",
+      "Serialize final binding once; preserve UTF8 newline; verbatim PROCESS.stdin and its SHA256 in args[6].",
+      "args[4]/args[5] remain the pinned v11 shim path/SHA. Other fixed arguments, model directory, interpreter,600s/CPU100/nice5 and metadata_input_budget=null unchanged.",
+      "Freeze ROOT's actual normal START raw job/digest; do not guess future ID."
+    ],
+    "current_memory_max_bytes": 12884901888,
+    "current_media_manifest_sha256": null,
+    "current_media_result_sha256": null,
+    "ready": false,
+    "ROOT_memory_decision": {
+      "git_blob": "2ba782a7ca5a5e050ce31d66ec539e0947b45082",
+      "bytes": 580,
+      "sha256": "fad7ccceb0ab67ac0a0beb9d5338ec8335ade3cc332e47a990995570c95fa576",
+      "lines": 1
+    }
+  },
+  "after_E": [
+    {
+      "tool": "h.process_status",
+      "request_template": {
+        "host": "desktop",
+        "job_id": null
+      },
+      "scope": "ROOT's actual E job ID only. Same success predicates as P; no restart/key change in a receiver."
+    },
+    {
+      "tool": "h.process_read",
+      "request_template": {
+        "host": "desktop",
+        "job_id": null,
+        "stdout_offset": 0,
+        "stderr_offset": 0,
+        "limit": 16384
+      },
+      "scope": "Exact full stdout/stderr to authoritative stored sizes. accepted=false is expected; exec_intent is not completion."
+    },
+    {
+      "tool": "h.file_info",
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01/result.json"
+      },
+      "scope": "Bind exact size/SHA/version on success or failure if present; result cap262144. Missing publication stays missing."
+    },
+    {
+      "tool": "h.binary_read",
+      "request_template": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01/result.json",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": null
+      },
+      "scope": "All pages use original version; verify full original body before deriving completed_files."
+    },
+    {
+      "tool": "h.file_info + h.binary_read or h.read_multiple_files",
+      "request_templates": "Names only from pinned result, checked against frozen E layout and P's144 original names. Canonical relative paths under one bank root.",
+      "scope": "Receive all294 declared completed files plus result; original sizes/SHA/versions/chunks retained. Binary vectors use binary_read; UTF8 optional batches. Result own identity is external to its completed_files."
+    }
+  ],
+  "receiver_pure_data_predicates": [
+    "Exact success namespace295, unique294 list plus result; sum original bytes including result<=8388608 and each per-file cap.",
+    "All64 original forward JSON/6144-byte F32LE pairs, exact modality/index/packet/input identity equal P mapping.",
+    "Each vector1536 finite F32 words, first/last3072-byte raw/unit SHA match records; unit norm point check within1e-5.",
+    "Each packet12288 bytes equals four exact3072-byte unit tails in text/image/audio/video order.",
+    "BANK_MANIFEST/result/evidence/media_manifest/media_result/source_manifest/runtime_lock/model_api full-byte linkage to the new closure and fixed model revision.",
+    "vision32/audio16/language64, attempts=completed64, packets16, pending_forward/output null, source_unchanged/inputs_unchanged/bank_format_ready true.",
+    "accepted=false/model_parameters_changed=false/training_executed=false expected; format success does not prove natural quality or NDU benefit.",
+    "Failures preserve actual completed prefix/diagnostics; no invented files, model rerun, modified output, or inferred success."
+  ],
+  "scope_limits": {
+    "no_model_or_hidden_tensor_recomputation": true,
+    "no_weight_export": true,
+    "no_immutable_lease_claim": true,
+    "no_group_absent_from_same_PID_exit": true,
+    "scientific_dir_cap_excludes_original_H_wrappers_and_logs": true,
+    "large_stat_tokens_preserved_as_raw_not_JS_numbers": true,
+    "version_is_opaque_string": true
+  }
+}

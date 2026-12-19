@@ -1,0 +1,406 @@
+{
+  "schema": "epic16-E-v11-ROOT-memory-only-delta.v1",
+  "base_delivery": {
+    "git_blob": "d423c2c811b4e1e19c7588831c196cfc95024664",
+    "bytes": 3986,
+    "sha256": "0a6728bc722497695c18e48eb5c351a890c683d5e99201d0963a09a7439dfd83",
+    "lines": 109
+  },
+  "authorization": {
+    "git_blob": "2ba782a7ca5a5e050ce31d66ec539e0947b45082",
+    "bytes": 580,
+    "sha256": "fad7ccceb0ab67ac0a0beb9d5338ec8335ade3cc332e47a990995570c95fa576",
+    "lines": 1
+  },
+  "no_source_change": true,
+  "json_deltas": [
+    {
+      "name": "BINDING_TEMPLATE",
+      "old": {
+        "git_blob": "42dcf4bc8cb0ecd8429ee9db66a9f57d325144b6",
+        "bytes": 912,
+        "sha256": "2db6277fe56edb123b8d9bff303c0d55fe9f1df2830ab6786c00253baa1fda0f",
+        "lines": 16
+      },
+      "new": {
+        "git_blob": "e396c2e10df9e1d1a3331619d1ddba85b3a8640e",
+        "bytes": 919,
+        "sha256": "e69bcb884289f14d103a53d2a9d7a9244c30d0969a43cbbd3c4b25da201c22af",
+        "lines": 16
+      },
+      "changes": [
+        {
+          "path": [
+            "memory_max_bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": null,
+          "new_value": 12884901888
+        }
+      ]
+    },
+    {
+      "name": "PROCESS_TEMPLATE",
+      "old": {
+        "git_blob": "b823ff233c6f8a9381edb172c720fa8ea60f9fde",
+        "bytes": 649,
+        "sha256": "7f82ee471ecac37a5c3bf6031306a605be0e6c1610e39e2f57143ff9b53049de",
+        "lines": 24
+      },
+      "new": {
+        "git_blob": "40c6dcd5e3095848d6fe1dd7653d82cd5c2e04f4",
+        "bytes": 656,
+        "sha256": "eda86ddc01535a029a1a0d3eba0a65838730a81a023db508e01c110c123281df",
+        "lines": 24
+      },
+      "changes": [
+        {
+          "path": [
+            "memory_max_bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": null,
+          "new_value": 12884901888
+        }
+      ]
+    },
+    {
+      "name": "DEPENDENCIES",
+      "old": {
+        "git_blob": "5f46fce76bddf4a3de06cfe7ec37f39bd317372b",
+        "bytes": 6528,
+        "sha256": "47c76e7105f52fd35b481e43de01a792c6652accbd1dbc0191de034fbefdf8dd",
+        "lines": 166
+      },
+      "new": {
+        "git_blob": "ba7a2f70fd0f5f44c3728d49b94bca64cff27e6b",
+        "bytes": 6946,
+        "sha256": "473b7bf69db317226f29c0f21f29fa9278892c17f6a2e7be361e190cb108f272",
+        "lines": 174
+      },
+      "changes": [
+        {
+          "path": [
+            "schema"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "epic16-E-preexecution-dependency-contract-v2",
+          "new_value": "epic16-E-preexecution-dependency-contract-v3"
+        },
+        {
+          "path": [
+            "required_actual_P",
+            "current_observation_note"
+          ],
+          "old_present": false,
+          "new_present": true,
+          "new_value": "ROOT reports the original v11 P job was launched; subsequent status/read transport failed. No new business terminal is inferred, and no replay is authorized by this document."
+        },
+        {
+          "path": [
+            "proposed_E_H_memory_for_ROOT_review"
+          ],
+          "old_present": true,
+          "new_present": false,
+          "old_value": {
+            "bytes": 12884901888,
+            "GiB": 12,
+            "approved": false,
+            "reason": "ROOT previously used 12 GiB for first12. Frozen model API declares 744371512 BF16 parameters, so F32 parameter payload alone is 2977486048 bytes. Loading/allocator/processor/activations add memory not fully bounded here. Proposed finite OS ceiling, not a proof or reservation.",
+            "actual_new_peak_rss": null
+          }
+        },
+        {
+          "path": [
+            "fixed_limits",
+            "memory_max_bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": null,
+          "new_value": 12884901888
+        },
+        {
+          "path": [
+            "E_binding_template",
+            "git_blob"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "42dcf4bc8cb0ecd8429ee9db66a9f57d325144b6",
+          "new_value": "e396c2e10df9e1d1a3331619d1ddba85b3a8640e"
+        },
+        {
+          "path": [
+            "E_binding_template",
+            "bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": 912,
+          "new_value": 919
+        },
+        {
+          "path": [
+            "E_binding_template",
+            "sha256"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "2db6277fe56edb123b8d9bff303c0d55fe9f1df2830ab6786c00253baa1fda0f",
+          "new_value": "e69bcb884289f14d103a53d2a9d7a9244c30d0969a43cbbd3c4b25da201c22af"
+        },
+        {
+          "path": [
+            "E_process_template",
+            "git_blob"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "b823ff233c6f8a9381edb172c720fa8ea60f9fde",
+          "new_value": "40c6dcd5e3095848d6fe1dd7653d82cd5c2e04f4"
+        },
+        {
+          "path": [
+            "E_process_template",
+            "bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": 649,
+          "new_value": 656
+        },
+        {
+          "path": [
+            "E_process_template",
+            "sha256"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "7f82ee471ecac37a5c3bf6031306a605be0e6c1610e39e2f57143ff9b53049de",
+          "new_value": "eda86ddc01535a029a1a0d3eba0a65838730a81a023db508e01c110c123281df"
+        },
+        {
+          "path": [
+            "normal_E_H_memory_frozen_by_ROOT"
+          ],
+          "old_present": false,
+          "new_present": true,
+          "new_value": {
+            "bytes": 12884901888,
+            "GiB": 12,
+            "approved": true,
+            "authorization_source": "ROOT collaboration instruction; this is a resource decision, not a new H or scientific observation.",
+            "authorization_original": {
+              "git_blob": "2ba782a7ca5a5e050ce31d66ec539e0947b45082",
+              "bytes": 580,
+              "sha256": "fad7ccceb0ab67ac0a0beb9d5338ec8335ade3cc332e47a990995570c95fa576",
+              "lines": 1
+            },
+            "reason": "Prior actual encoder costs inform the finite OS ceiling. No guarantee of 64-forward peak or completion, no physical reservation.",
+            "actual_new_peak_rss": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "TOOL_BINDING_PLAN",
+      "old": {
+        "git_blob": "30775f11009f506425a671569ae1660a107d3f60",
+        "bytes": 7478,
+        "sha256": "3ce8c6c19e6f686d8fcd1bbe2a97596dc153c7bf58c5108f6e6819154a5c6ef5",
+        "lines": 166
+      },
+      "new": {
+        "git_blob": "b187399150258048dda0866f656fe0dcc6683f3a",
+        "bytes": 7775,
+        "sha256": "f4e7576ae48ec349dd121573a66d0ec63cefdb25677218217570ca848877c970",
+        "lines": 171
+      },
+      "changes": [
+        {
+          "path": [
+            "schema"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "hepta.epic16.E-v11-normal-read-binding-plan.v1",
+          "new_value": "hepta.epic16.E-v11-normal-read-binding-plan.v2"
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "template",
+            "git_blob"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "42dcf4bc8cb0ecd8429ee9db66a9f57d325144b6",
+          "new_value": "e396c2e10df9e1d1a3331619d1ddba85b3a8640e"
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "template",
+            "bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": 912,
+          "new_value": 919
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "template",
+            "sha256"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "2db6277fe56edb123b8d9bff303c0d55fe9f1df2830ab6786c00253baa1fda0f",
+          "new_value": "e69bcb884289f14d103a53d2a9d7a9244c30d0969a43cbbd3c4b25da201c22af"
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "process_template",
+            "git_blob"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "b823ff233c6f8a9381edb172c720fa8ea60f9fde",
+          "new_value": "40c6dcd5e3095848d6fe1dd7653d82cd5c2e04f4"
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "process_template",
+            "bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": 649,
+          "new_value": 656
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "process_template",
+            "sha256"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "7f82ee471ecac37a5c3bf6031306a605be0e6c1610e39e2f57143ff9b53049de",
+          "new_value": "eda86ddc01535a029a1a0d3eba0a65838730a81a023db508e01c110c123281df"
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "mutable_after_ROOT_actual_acceptance"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": [
+            "memory_max_bytes",
+            "arguments.media-manifest-sha256",
+            "arguments.media-result-sha256"
+          ],
+          "new_value": [
+            "arguments.media-manifest-sha256",
+            "arguments.media-result-sha256"
+          ]
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "required_evidence"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": "Complete same-job P terminal/logs and all152 exact scientific files, complete/exit0/16contexts/zero forward/source unchanged/originals unchanged/same new closure; E MemoryMax explicitly approved by ROOT.",
+          "new_value": "Complete same-job P terminal/logs and all152 exact scientific files, complete/exit0/16contexts/zero forward/source unchanged/originals unchanged/same new closure. MemoryMax=12884901888 is already explicitly frozen by ROOT; this alone does not authorize E execution."
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "exact_updates"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": [
+            "Same approved integer memory in binding and normal PROCESS.",
+            "Serialize final binding once; preserve UTF8 newline; verbatim PROCESS.stdin and its SHA256 in args[6].",
+            "args[4]/args[5] remain the pinned v11 shim path/SHA. Other fixed arguments, model directory, interpreter,600s/CPU100/nice5 and metadata_input_budget=null unchanged.",
+            "Freeze ROOT's actual normal START raw job/digest; do not guess future ID."
+          ],
+          "new_value": [
+            "Keep the ROOT-frozen integer memory_max_bytes=12884901888 in both binding and normal PROCESS.",
+            "Serialize final binding once; preserve UTF8 newline; verbatim PROCESS.stdin and its SHA256 in args[6].",
+            "args[4]/args[5] remain the pinned v11 shim path/SHA. Other fixed arguments, model directory, interpreter,600s/CPU100/nice5 and metadata_input_budget=null unchanged.",
+            "Freeze ROOT's actual normal START raw job/digest; do not guess future ID."
+          ]
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "current_memory_max_bytes"
+          ],
+          "old_present": true,
+          "new_present": true,
+          "old_value": null,
+          "new_value": 12884901888
+        },
+        {
+          "path": [
+            "materialize_E_binding",
+            "ROOT_memory_decision"
+          ],
+          "old_present": false,
+          "new_present": true,
+          "new_value": {
+            "git_blob": "2ba782a7ca5a5e050ce31d66ec539e0947b45082",
+            "bytes": 580,
+            "sha256": "fad7ccceb0ab67ac0a0beb9d5338ec8335ade3cc332e47a990995570c95fa576",
+            "lines": 1
+          }
+        }
+      ]
+    }
+  ],
+  "protocol_exact_replacements": [
+    [
+      "E_BINDING_TEMPLATE只允许未来填三个值：ROOT明确准入的memory_max_bytes、实际P MEDIA_MANIFEST SHA、实际P result SHA。",
+      "E_BINDING_TEMPLATE已固定ROOT明确准入的memory_max_bytes=12884901888；未来只填实际P MEDIA_MANIFEST SHA与实际P result SHA。"
+    ],
+    [
+      "12GiB仅待ROOT明确的有限上限提案，正式memory仍null；参数F32本体2977486048B不含allocator/activation等，不能证明足够或已预留。MemAvailable>=8GiB只是运行时观察。",
+      "ROOT现明确冻结MemoryMax=12884901888（12GiB）。该决定参考既往encoder实际成本；参数F32本体2977486048B不含allocator/activation等，不能证明64forward足够或物理预留。MemAvailable>=8GiB只是运行时观察，原RLIMIT不提高。"
+    ],
+    [
+      "本包没有新receiver代码、训练、科学执行或H mutation。",
+      "ROOT报告原P11已启动后的status/read遇到SSH运输错误，尚无新终态；本包不把断连推为科学失败或允许重启。\n本包没有新receiver代码、训练、科学执行或H mutation。"
+    ]
+  ],
+  "protocol_old": {
+    "git_blob": "c12447dc06bfa1024206b2df3f31251a6909afd0",
+    "bytes": 5283,
+    "sha256": "c0f0e1a3ee7fa7597ebc1413a55d7f481839a09553b9017ea7cd09406d825348",
+    "lines": 35
+  },
+  "protocol_new": {
+    "git_blob": "6b7887506870bfdf1aab9df5d43f78869307db29",
+    "bytes": 5488,
+    "sha256": "5d34e43b3298551e24e1819a4220f190a1f2590f8dea3b5ad6aeae8557ed35f6",
+    "lines": 36
+  },
+  "unchanged_receive_contract": {
+    "git_blob": "364a3fa208d05c0a5fb82523e42419978700b58a",
+    "bytes": 3462,
+    "sha256": "be936e729ca4b6a8b663f7ac4ecb78ec4b0bf57ae90b1c354361cdc00629d49d",
+    "lines": 101
+  },
+  "not_ready": true
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "epic16-E-output-reception-schema-v2",
+  "output_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01",
+  "expected_successful_count": 295,
+  "output_byte_cap": 8388608,
+  "success_count_derivation": {
+    "evidence_originals": 5,
+    "inputs_targets_provenance": 144,
+    "forward_F32LE_vectors": 64,
+    "forward_JSON_records": 64,
+    "packet_4x768_unit_embeddings": 16,
+    "BANK_MANIFEST": 1,
+    "result": 1
+  },
+  "evidence_original_names": [
+    "evidence/media_manifest.original.json",
+    "evidence/media_result.original.json",
+    "evidence/runtime_lock.original.json",
+    "evidence/model_api.original.json",
+    "evidence/source_manifest.original.json"
+  ],
+  "media_copy_paths_rule": "exact 16 packets in P MEDIA_MANIFEST; each all 4 inputs + 4 targets + one provenance retain their original relative names, each <=65536 bytes; no guessed paths",
+  "forward_paths": {
+    "indices": "00 through 15",
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "vectors": "forwards/{two_digit_index}_{modality}.f32le",
+    "records": "forwards/{two_digit_index}_{modality}.json",
+    "vectors_bytes": 6144,
+    "vector_layout": "768 raw F32LE followed by 768 unit F32LE",
+    "record_max_bytes": 32768
+  },
+  "packet_embedding": {
+    "path": "packets/{two_digit_index}/unit4x768.f32le",
+    "bytes": 12288,
+    "order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ]
+  },
+  "result": {
+    "path": "result.json",
+    "max_bytes": 262144,
+    "listed_completed_files_on_success": 294,
+    "listed_completed_file_bytes_excludes_result": true,
+    "own_identity_must_be_added_by_receiver": true,
+    "required_fields": {
+      "complete": true,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "inputs_unchanged": true,
+      "forward_attempts": 64,
+      "completed_forwards": 64,
+      "completed_packets": 16,
+      "bank_format_ready": true,
+      "actual_tower_calls": {
+        "vision": 32,
+        "audio": 16,
+        "language": 64
+      }
+    },
+    "accepted_is_false_by_design": true
+  },
+  "root_receiving_order": [
+    "normal H terminal + full stdout/stderr (exec_intent is not terminal)",
+    "pinned result.json full raw identity; retain result on failure",
+    "all declared completed files plus own result identity; verify complete raw sizes/SHA",
+    "on success verify295 set/total<=8MiB/64 records+f32/finite+norm from saved vectors/packet vectors exact concatenations",
+    "preserve failure prefix and pending_output; no absent files marked complete; no model rerun"
+  ],
+  "raw_vectors_total_bytes": 393216,
+  "packet_embedding_total_bytes": 196608,
+  "no_weights_exported": true,
+  "no_natural_semantic_quality_claim": true,
+  "no_training_execution_claim": true,
+  "no_group_absent_claim": true,
+  "no_new_receiver_code_or_execution": true,
+  "producer_source_manifest": {
+    "git_blob": "eb64b5551820aa2f75b2cd2e0e02f98cc16d02e2",
+    "bytes": 7102,
+    "sha256": "5801486f0a43fc245ce9667ff7bb04eba383a4e953e2df38dea0f0ef1cd887b5"
+  },
+  "pending_fields_on_complete_must_be_null": [
+    "pending_forward",
+    "pending_output"
+  ],
+  "additional_required_false_fields": [
+    "model_parameters_changed",
+    "training_executed",
+    "natural_semantic_quality_established",
+    "portfolio_improvement_established"
+  ],
+  "receiving_is_not_native_resource_meter": true,
+  "actual_receiver_execution": false
+}

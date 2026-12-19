@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.p-reception-doc-correction.v1",
+  "scope": "Two documentation replacements only; source, INPUT, PROCESS, CREATE, actual raw files and budgets unchanged",
+  "old": {
+    "bytes": 9412,
+    "sha256": "d9d2e79255c2c15dac50bdb543f19f336d9e0ab484ad4cecaac9704189cfefef",
+    "git_blob": "ea51c25d54657a49c15bad7b2c69c45c9f57b6ab"
+  },
+  "new": {
+    "bytes": 9716,
+    "sha256": "73e498d27602cba8aef96f238b7fec341daada680586e979c16ff93f7cf7c66d",
+    "git_blob": "e85cbe07bf750234cc2f1c183f1793572839fe6d"
+  },
+  "replacements": [
+    {
+      "old": "06. 151名称白名单必须精确等于6个evidence、16×(4inputs+4targets+1provenance)、MEDIA_MANIFEST；规范化名不得绝对路径、空组件、点/点点、反斜杠或重复。白名单只证明声明集合，不证明物理目录无extra。",
+      "new": "06. 151名称白名单必须精确等于6个evidence、128个packets/ii/{inputs|targets}.{text|image|audio|video}.{txt|png|wav|avi}、16个provenance/ii.json、MEDIA_MANIFEST；ii=00..15，mode/扩展按原固定配对，provenance不在packets/ii下。规范化名不得绝对路径、空组件、点/点点、反斜杠或重复。白名单只证明声明集合，不证明物理目录无extra。"
+    },
+    {
+      "old": "17. metadata_input_receipt实际445 distinct/5728332 B≤8388608；index保其来源边界，selected708 part正文P未独立读、failed-parent正文按原合同；失败/unknown不改成功。accepted/semantic_quality_established/readonly_lease仍false，不能由本接收判大模型或训练通过。",
+      "new": "17. 本次实际result的metadata_input_receipt是445 distinct/5730161 B≤8388608，含重复与末重读的总量14223531 B/1001 calls；旧说明的5728332不是本次v11实际值，历史保留但不得作本次通过值。index保其来源边界，selected708 part正文P未独立读、failed-parent正文按原合同；失败/unknown不改成功。accepted/semantic_quality_established/readonly_lease仍false，不能由本接收判大模型或训练通过。"
+    }
+  ],
+  "inverse_exact": true,
+  "original_result": {
+    "bytes": 25986,
+    "sha256": "183505307d517a381032a1665358de8598506c5216d2c07ecdef6848ba5c6d8b",
+    "git_blob": "426be53f88f6fddd68de196095832cdc64c5a37b"
+  },
+  "actual_metadata_input_receipt": {
+    "actual_distinct_paths": 445,
+    "actual_unique_complete_bytes": 5730161,
+    "cap_bytes": 8388608,
+    "complete_bytes_including_duplicates_and_rechecks": 14223531,
+    "complete_read_calls_including_rechecks": 1001,
+    "output_cap_bytes_unchanged": 4194304,
+    "output_file_count_bound_unchanged": 152,
+    "pre_execution_additional_required_bytes_unknown": true,
+    "pre_execution_distinct_path_lower_bound": 305,
+    "pre_execution_unique_bytes_lower_bound": 4265845,
+    "previous_cap_bytes": 4194304,
+    "scope": "explicit worker input metadata; runtime package/system reads and media bodies excluded",
+    "total_is_pre_execution_lower_bound": false
+  },
+  "original_manifest": {
+    "bytes": 23320,
+    "sha256": "17f1c78bb36e3ab4c7853b14030e470425956acdc88264ee9a4f1ea2a77b4ef8",
+    "git_blob": "3d9d8d2cbba7e0d78a37137432fea477756fc232"
+  },
+  "all_16_provenance_names_exact": true,
+  "code_executions": 0,
+  "H_calls": 0
+}
