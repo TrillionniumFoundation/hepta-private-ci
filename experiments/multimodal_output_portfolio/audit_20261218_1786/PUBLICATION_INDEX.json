@@ -7,7 +7,8 @@
     "main": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
     "recursive_research": "9a87046655d881b34b52817bd753d9cffdc3b17a",
     "controlled_generation_experiment_pin": "f430cbd333d46f53f505372a935e78e062937b0c",
-    "controlled_generation_supplemental_source_review": "09c83d7406bae8e0b063f4b094f0c233a5d60326"
+    "controlled_generation_supplemental_source_review": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "controlled_generation_latest_research_review": "e65be614366869213b4d49268a9af89b0e90114b"
   },
   "pull_requests": [
     {
@@ -49,7 +50,7 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "ecff3ca1f860da26676c58a934b46b5305b77efa"
+      "previous_audit_checkpoint_commit": "8a966fd1cc1302108984d7f26ba00c3b83dff22f"
     },
     {
       "number": 8632,
@@ -108,6 +109,16 @@
       "branch": "research/ndu-cell-decision-source-20261218-1786",
       "purpose": "Signed prospective Cell, Decision and current Replay source relation",
       "base": "research/ndu-cell-head-payload-20261218-1786",
+      "native_gate": "pending",
+      "draft_at_publication": true
+    },
+    {
+      "number": 8639,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8639",
+      "published_source_commit": "d8a26c1aac33956999375a1846f766b493e242ca",
+      "branch": "research/ndu-cell-terminal-head-20261218-1786",
+      "purpose": "Current owner-derived terminal labels and scope-bound selected critic fit",
+      "base": "research/ndu-cell-decision-source-20261218-1786",
       "native_gate": "pending",
       "draft_at_publication": true
     }
@@ -169,7 +180,7 @@
       "codex-hepta-infer-worker-host",
       "codex-hepta-neuron"
     ],
-    "state": "Tracked include restored from exact fixed source; native compile completed and 564 tests executing. Final summary and scoped fix pending."
+    "state": "First test execution: 563 passed, 1 failed, 1 skipped; failed fixture needs same-source codex binary absent from isolated target. Same-source CLI build in progress before repeating original scoped gate; fix not started."
   },
   "completed_neuron_baseline_gate": {
     "source_commit": "00da7b1316e0db5ba2db218314d1d927231971ec",
@@ -184,11 +195,12 @@
     "stderr_sha256": "af6a083cb2be4acf71a54ee3770d345d1c4bd57bb8cde67d3b9e7d941a67f823"
   },
   "integrated_candidate_next": {
-    "source_commit": "3994a5ddf1d99d011b9bb7cd0481eae6f4110a41",
-    "tree": "1b5114058af3e0e929cad70629b4a3202b32f009",
+    "source_commit": "d8a26c1aac33956999375a1846f766b493e242ca",
+    "tree": "2c04763f5ab5b9dfe536c959ae112a318d3d8f1b",
     "supersedes_unexecuted_candidates": [
       "f9f91976e15bb6af025e7192cab313d1747ae842",
-      "c5980584ac67f2196539859da9d4329ad6492d0b"
+      "c5980584ac67f2196539859da9d4329ad6492d0b",
+      "3994a5ddf1d99d011b9bb7cd0481eae6f4110a41"
     ],
     "packages": [
       "codex-hepta-infer-core",
@@ -196,7 +208,7 @@
       "codex-hepta-neuron",
       "codex-hepta-agentd"
     ],
-    "status": "source published; awaiting A completion then D native gate"
+    "status": "E published; awaiting A completion then integrated native gate"
   },
   "hia_resource_kernel": {
     "source_sha256": "ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059",

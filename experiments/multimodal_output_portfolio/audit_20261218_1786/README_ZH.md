@@ -12,6 +12,8 @@
 
 ## 2. 审计对象与覆盖
 
+追加远端复核中，main 和递归前沿仍是下表固定提交；受控生成前沿已到 e65be614366869213b4d49268a9af89b0e90114b。09c 之后新增 5 个提交、127 个文件，全部位于原研究目录，没有改动 codex-rs。已补读独立计算时钟、平方根内层分配、严格整数贪心证明及其实际参考源码/报告，并核对环境恢复和自然视频来源接收的当前范围。因此本轮 A–E 原生验证继续使用各自固定源码；新增研究材料作为独立补充，不把它们计为这些 Rust 候选已执行的结果。
+
 | 对象 | 固定提交 | 主要用途 |
 |---|---|---|
 | hepta-private-ci main | 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7 | 全仓文件、模块注册表、现行开发文档和 NDU 主线 |
@@ -230,6 +232,14 @@ h(u)=b(u)-\rho\|\sigma(u)\|^2/2.
 常值最大化控制达到上界；h 在可行集上有唯一最大点时，所有最优适应控制在 \(dt\times dP\) 意义下几乎处处等于这个常值。上表两份分配的份额集合为凸集，h 严格凹，满足这个唯一性条件。因此它们在各自声明的模型内也解决了适应控制问题。证明没有改变采样范围，完整条件见[适应控制推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6c2bcabb964adb6ebca2d44d41003dd0b80af93d/experiments/multimodal_output_portfolio/common_clock_covariance/COMMON_CLOCK_ADAPTED_CONTROL_ZH.md)。
 
 这个结论要求执行器实现相同的可行域和费用。若实际只能取两个顶点，并按瞬时顶点收取原二次费用，最优值变为 −107/400，策略是持续使用第一通道；不能直接执行平均模型的 95% 瞬时分配。增加免费 STOP 也会改变原负值模型的最优解。
+
+### 4.5 独立计算时钟下，内部最优分配也可能退化到单通道
+
+对独立 operational 创新，正确的墙钟协方差是 \(A_q=\sum_iq_iB_iB_i^\top\)。在 drift、运行收益都对速率线性、driver 为标量 entropic 且仅受等式 simplex 约束时，局部 Hamiltonian 对 q 也是线性的。最优值是 \(R\max_i h_i\)，最大系数唯一时瞬时解全部分给该通道。这说明“全模态组合”本身不保证每一时刻都有内部混合解；跨模态完成需求、联合反馈、真实拥塞费用或相关创新会改变实际问题，必须在原可行域与原费用下分析。
+
+另一个可解子类来自 affine-z driver，在固定局部状态和真实值函数导数下得到 \(F(q)=\sum_i h_iq_i+\sum_i d_i\sqrt{q_i}\)。若 \(d_i>0\)、\(\sum_iq_i=R>0\)，唯一内点解满足 \(q_i=d_i^2/[4(\nu-h_i)^2]\)，且 \(\nu>\max_i h_i\) 由总和确定。对 \(d_i\ge0\) 的等式整数格点，递减边际的前沿贪心可求格点最优；区间比较产生的每步误差按交换证明累加。存在负 d 时不具有该保证。完整固定域与证明见 [e65 前沿推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e65be614366869213b4d49268a9af89b0e90114b/experiments/multimodal_output_portfolio/control/continuation_20261217/SEPARABLE_SQRT_GRID_ALLOCATION_ZH.md)。
+
+该前沿的原实际报告记录：4 通道、N=64、16 组输入、12 项域拒绝、766,480 个独立格点参考枚举和 6,575 项内部检查；报告与源码 SHA256 相符。本轮读取并复核了源码、报告和 manifest 的数量/身份，没有重新运行或读取其全部 19 叶输出，原前沿仍明确有 18 叶持久化接收待补。这一结果限定于有界数值内核；自然多模态训练及 HIA 执行状态保持独立。
 
 ## 5. 训练如何与推理接起来
 
@@ -518,6 +528,14 @@ prepare/append 使用现有 Replay host 和唯一 LedgerWriter，将原 Memory s
 
 五条回归覆盖冷重开与撤回、签名域错配、late-abstain、真实 witness 写入失败，以及合法旧 Decision/Replay 签名不能证明新 Cell 关系。journal、witness、Memory、Ed25519 和 Ledger 使用真实实现，数值控制输出是明确的 qualification fixture。root 与独立 peer 完整审查通过；D 四 package 原生门待执行。多 owner 的逐次当前观测不等于原子快照，后续 fit/publication/use 仍须重读。daemon composition、terminal scalar 数值行、递归 NDU target 和实际 head 采用正在继续接线。
 
+### 6.10 签署终局 Outcome 到独立 critic 候选
+
+[PR #8639](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8639) 已发布 d8a26c1aac33956999375a1846f766b493e242ca，在 D 之上新增四文件、661 行。freeze 直接读取当前三个 owner，将原 Cell 完整 feature、实际 selected action、原 Decision 和当前唯一有效的同 episode Terminal Outcome 关联。Replay 参数 scope 精确绑定 critic 契约、行为策略、运行快照与 delay；候选动作 ID 采用契约中的明确行序。旧许可下换 prior 或改动作顺序会被拒绝。
+
+原签署 Q32 Outcome 保留，先检查原值处于 [-8,8]，再按最近偶数规则量化到 Q24，每标签误差至多 \(2^{-25}\) 实数单位。缺失、Pending、Censored、单位或 delay 不匹配不生成训练标签。更正或重新 freeze 保持同一 Decision 样本 ID，旧新标签不能在统计合并中重复累计；更正后需按当前有效记录重建相应统计。
+
+fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查结果和实测数值阶段 wall elapsed。七个测试源码接通真实 owner、masked ridge、payload 和 CellHead.evaluate，包括独立 critic generation 7→8 与行为 Cell generation 1 的分离。Root 和 theory 全文互审通过，原生 gate 待执行。这是 η=0 的已选动作终局均值 critic；实际参数发布、采用及一般 NDU continuation 训练继续按各自接口推进。
+
 ## 7. 已有研究结果怎样影响当前决策
 
 ### 7.1 四媒体有限联合训练有正结果
@@ -613,7 +631,8 @@ NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；�
 | [#8635](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8635) | selected-action masked ridge 与 Q24 残差界 | 6 个确定性回归、数学与源码互审通过，原生待执行 |
 | [#8637](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8637) | 完整 CellHead 参数字节与外部固定摘要加载 | 六个真实 evaluate/容量/编码用例，独立字节黄金值与源码互审，原生待执行 |
 | [#8638](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8638) | 新 Decision 与当前 Memory/原 Cell 的真实关联 | 五个真实 owner 流程用例及签名域互审，原生待执行 |
+| [#8639](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8639) | 签署终局 Outcome、精确 Replay scope 与 selected-action critic fit | 七个 owner/数值/payload 流程用例和双重源码审阅，原生待执行 |
 
-#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 再叠加于 #8635，#8638 叠加于 #8637。上述源码、完整科学输出与推导已在远端。前五个 PR 非 draft，后六个待原生门；#8627–#8629 的 v8-canary 已成功，blocking-ci 仍 queued，其他门 pending/queued 或运行中，尚未合入受保护 main。GitHub mergeable 字段会暂态变化，不能把单次 false 当成实际冲突；2026-12-18 21:30:50 America/New_York 对 #8632 复核为 true，base 仍为固定 09c。
+#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 再叠加于 #8635，#8638 叠加于 #8637，#8639 叠加于 #8638。上述源码、完整科学输出与推导已在远端。前五个 PR 非 draft，后七个待原生门；#8627–#8629 的 v8-canary 已成功，blocking-ci 仍 queued，其他门 pending/queued 或运行中，尚未合入受保护 main。GitHub mergeable 字段会暂态变化，不能把单次 false 当成实际冲突；2026-12-18 21:30:50 America/New_York 对 #8632 复核为 true，base 仍为固定 09c。
 
-F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 当前实际编译字节是 ad3fbbbf 加已归档 just fmt 补丁（SHA256 caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0）；包含 history、masked learner、payload codec 与来源 adapter 的新集成候选为 3994a5dd，需绑定其实际格式化结果。A 与最终集成候选各自记录，未执行的 B/C 不计独立门。Agentd 启动、生产模型加载、数值行和完整 CellUpdate 仍在继续。工程结果按源级完成、原生门和真实任务收益分别记录。
+F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 当前实际编译字节是 ad3fbbbf 加已归档 just fmt 补丁（SHA256 caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0）。A 的首次测试执行得到 563 passed、1 failed、1 skipped；唯一失败是既有 app-server fixture 在隔离 target 找不到同源码 codex 二进制，当前正在补建该 CLI 后完成原测试门，fix 尚未开始。该次完整负结果保留。包含 history、masked learner、payload、来源及终局监督 adapter 的新集成候选为 d8a26c1a，需绑定其实际格式化结果。A 与最终集成候选各自记录，未执行的 B/C/D 不计独立门。Agentd 启动、生产模型加载、参数发布采用和完整 CellUpdate 仍在继续。工程结果按源级完成、原生门和真实任务收益分别记录。

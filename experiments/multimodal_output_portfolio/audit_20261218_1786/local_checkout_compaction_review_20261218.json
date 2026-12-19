@@ -1,0 +1,92 @@
+{
+  "operation": "task-owned sparse checkout narrowing",
+  "worktrees": [
+    {
+      "worktree": "ndu-controlled",
+      "preserved_modified": {},
+      "scope": [
+        "codex-rs/hepta-ndu"
+      ]
+    },
+    {
+      "worktree": "ndu-latest",
+      "preserved_modified": {},
+      "scope": [
+        "codex-rs/hepta-ndu"
+      ]
+    },
+    {
+      "worktree": "ndu-cell-history-admission",
+      "preserved_modified": {
+        "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs": "987433a438094bb9a97aa7d6de61229a5cc5988b0e5dc996ded3c1230200e99e",
+        "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs": "d07462ae85074a13a233e0552a2c86e2b65fe638697e140dc680ed2c5b46611a",
+        "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs": "54b291bc1303818b623001f736b6f6e53ac0862537c7c64f25ca4223d3a7d03e",
+        "codex-rs/hepta-neuron/src/cell_journal.rs": "29e5d700f07eaa09287830e3658015a4cbf03d136506d1bbe1cfab14f411fe91",
+        "codex-rs/hepta-neuron/src/cell_journal_admission_history_tests.rs": "f1bb1513d514a6a54cca6d86e74ca035fee1acfb34d196d9858d51ef120271d6",
+        "codex-rs/hepta-neuron/src/lib.rs": "602b84c6ffad19ac2b49b25f69fcd3863d860fa31f747cf314679ca8d1c62d03",
+        "codex-rs/hepta-neuron/src/cell_journal_history.rs": "db750cbe0479acd4451d65c574bd3de780dfbe009d653e65c69c77c8be962e1d"
+      },
+      "scope": [
+        "codex-rs/hepta-neuron"
+      ]
+    },
+    {
+      "worktree": "ndu-cell-head-payload",
+      "preserved_modified": {
+        "codex-rs/hepta-neuron/src/cell_head_payload_tests.rs": "aea0ab44a364737ea09263cb762245e565b1addcaadfea4f866bab4b7c55d79a",
+        "codex-rs/hepta-neuron/src/lib.rs": "503bfd5262b8baa82392e9f63403902961fe32ad2447f34c70f53a375b778814",
+        "codex-rs/hepta-neuron/src/cell_head_payload.rs": "264ec1cd49e73601774cbb70f4c605518ea59f13ee224e44331c1f73362c7689"
+      },
+      "scope": [
+        "codex-rs/hepta-neuron"
+      ]
+    },
+    {
+      "worktree": "ndu-cell-decision-source",
+      "preserved_modified": {
+        "codex-rs/hepta-agentd/src/cell_decision_replay.rs": "6cadc3504d8cba665ca36dcaadd59f28bd92227a09282b8d6667ea39c9e4a3fc",
+        "codex-rs/hepta-agentd/src/cell_decision_source_test_support.rs": "f7f994ca906c3ba95d8dbc989f6b38b9f0aadf68bd9be04b94eb760553039071",
+        "codex-rs/hepta-agentd/src/cell_decision_source_tests.rs": "8f0ae5ea639b830a3eeda2b5656c10dd2bee787bf0296115d66b8c9462b0a22d",
+        "codex-rs/hepta-agentd/src/lib.rs": "393fc019347cc69b1dc199d87d7e40a78439e47211cfc4049236b8523e395da7",
+        "codex-rs/hepta-agentd/src/cell_decision_source.rs": "c929233f73628e76fd0c2d7d57265c79b196c86a1cd01207c4b44d3c82b0944b"
+      },
+      "scope": [
+        "codex-rs/hepta-agentd",
+        "codex-rs/hepta-neuron"
+      ]
+    },
+    {
+      "worktree": "ndu-f32-control-owner",
+      "preserved_modified": {
+        "codex-rs/hepta-infer-core/src/neuron_feature.rs": "7c95324147a227bcd65ea35fe5c7b3d4c0015187c762ed5d4e271e2cf2224432",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control.rs": "cd711ae0920b7d5332154c69f769b320b07f3bd8b19ca19f9e8efc5b0c7a5b87",
+        "codex-rs/hepta-infer-worker-host/src/model_worker.rs": "d7fe57725c5aa64475d92523e2849c9fd9bfbe6d45654c3d37457a2dfac62a8f",
+        "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_tests.rs": "04bca927bdc02625769c079548897971acb41354f4e3cf220101cba70ddb5fda",
+        "codex-rs/hepta-infer-core/src/neuron_feature_control_wire.rs": "5727eb7e74d99f28b9dac9214ef66d204f5d91b2c5e8afc46b8f1b6d18af9e08",
+        "codex-rs/hepta-neuron/src/cell_types.rs": "8e8725937e18a773e01ab14e26e94b2959912d800b77619a7ef61c89600d9626",
+        "codex-rs/hepta-infer-core/src/neuron_feature_control.rs": "69366cca87fa31010f880683654a436e95a7124b96c96c5088a9aa5b4c24e9c0",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "b18cc16470745330ac948b411f4d4ef13d5ebad4cf8e977d0234cb7fac70aead",
+        "codex-rs/hepta-infer-core/src/neuron_feature_control_tests.rs": "cc3ec8f5d9ecb8043fbbff0027299fe194de9a7a64fef7a05853633c47ec9156"
+      },
+      "scope": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-infer-worker-host",
+        "codex-rs/hepta-neuron"
+      ]
+    },
+    {
+      "worktree": "ndu-masked-head-learner",
+      "preserved_modified": {
+        "codex-rs/hepta-neuron/src/masked_head_learning.rs": "e28d239721ec0b80b788973e46e7f5bcf606dc1babdcf8f69abc60a3e907ecce",
+        "codex-rs/hepta-neuron/src/masked_head_learning_tests.rs": "6edd93bb944feaca9a6fea4bce3b23922733ba950629b4ff94cac8e7afac5ddc",
+        "codex-rs/hepta-neuron/src/masked_head_ridge.rs": "179f6e7dd4d0b3cc6bc07ddc07e0f46a0a40d0bb70f2feb5d75de6d4bded04ee",
+        "codex-rs/hepta-neuron/src/lib.rs": "1e0be55add556728a6930ae6d75b4be803342cd2caf4911b96bbadb6a4912290",
+        "codex-rs/hepta-neuron/src/masked_head_f32_tests.rs": "a97d820c46f0d8c0a060f7918d9f3ac8406cd33d3cd82372c558523007503db6"
+      },
+      "scope": [
+        "codex-rs/hepta-neuron"
+      ]
+    }
+  ],
+  "source_changes_preserved": true
+}
