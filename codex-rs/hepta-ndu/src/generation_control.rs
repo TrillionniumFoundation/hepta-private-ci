@@ -160,35 +160,7 @@ impl GenerationControlSolutionV1 {
             if successors.len() != refinement.outcomes.len() {
                 continue;
             }
-            let mass: f64 = successors.iter().map(|(p, _)| p).sum();
-            let mean: f64 = successors.iter().map(|(p, v)| p * v / mass).sum();
-            let continuation = match self.model.utility {
-                GenerationUtilityV1::ExpectedValue => mean,
-                GenerationUtilityV1::Entropic { risk_aversion } => {
-                    let spread = successors
-                        .iter()
-                        .map(|(_, v)| (risk_aversion * (v - mean)).abs())
-                        .fold(0.0_f64, f64::max);
-                    if spread < 0.5 {
-                        // Preserve the expectation limit for small eta.
-                        let centered: f64 = successors
-                            .iter()
-                            .map(|(p, v)| p / mass * (-risk_aversion * (v - mean)).exp_m1())
-                            .sum();
-                        mean - centered.ln_1p() / risk_aversion
-                    } else {
-                        let shift = successors
-                            .iter()
-                            .map(|(_, v)| -risk_aversion * (v - mean))
-                            .fold(f64::NEG_INFINITY, f64::max);
-                        let total: f64 = successors
-                            .iter()
-                            .map(|(p, v)| p / mass * (-risk_aversion * (v - mean) - shift).exp())
-                            .sum();
-                        mean - (shift + total.ln()) / risk_aversion
-                    }
-                }
-            };
+            let continuation = continuation_value_v1(self.model.utility, &successors);
             let value = continuation - refinement.utility_charge;
             if !value.is_finite() {
                 return Err(GenerationControlError::NonFiniteValue);
@@ -200,6 +172,42 @@ impl GenerationControlSolutionV1 {
             });
         }
         Ok(actions)
+    }
+}
+
+/// Shared numerical rule; both callers admit positive masses and bounded values.
+pub(crate) fn continuation_value_v1(
+    utility: GenerationUtilityV1,
+    successors: &[(f64, f64)],
+) -> f64 {
+    let mass: f64 = successors.iter().map(|(p, _)| p).sum();
+    let mean: f64 = successors.iter().map(|(p, v)| p * v / mass).sum();
+    match utility {
+        GenerationUtilityV1::ExpectedValue => mean,
+        GenerationUtilityV1::Entropic { risk_aversion } => {
+            let spread = successors
+                .iter()
+                .map(|(_, v)| (risk_aversion * (v - mean)).abs())
+                .fold(0.0_f64, f64::max);
+            if spread < 0.5 {
+                // Preserve the expectation limit for small eta.
+                let centered: f64 = successors
+                    .iter()
+                    .map(|(p, v)| p / mass * (-risk_aversion * (v - mean)).exp_m1())
+                    .sum();
+                mean - centered.ln_1p() / risk_aversion
+            } else {
+                let shift = successors
+                    .iter()
+                    .map(|(_, v)| -risk_aversion * (v - mean))
+                    .fold(f64::NEG_INFINITY, f64::max);
+                let total: f64 = successors
+                    .iter()
+                    .map(|(p, v)| p / mass * (-risk_aversion * (v - mean) - shift).exp())
+                    .sum();
+                mean - (shift + total.ln()) / risk_aversion
+            }
+        }
     }
 }
 
