@@ -386,6 +386,30 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                     "failed Bazel must release its target file",
                 )
 
+    def test_native_windows_preserves_explicit_host_platform(self) -> None:
+        platform = "//:custom_windows_host"
+        for override in (
+            (f"--host_platform={platform}",),
+            ("--host_platform", platform),
+        ):
+            with self.subTest(override=override):
+                self.log.unlink(missing_ok=True)
+                result, calls = self.run_wrapper(
+                    "--windows-msvc-host-platform",
+                    "--",
+                    "build",
+                    *override,
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                args = calls[0]
+                offset = args.index(override[0])
+                self.assertEqual(args[offset : offset + len(override)], list(override))
+                self.assertNotIn("--host_platform=//:local_windows_msvc", args)
+                self.assertEqual(args[args.index("--") + 1 :], ["//fake:target"])
+
     def test_native_windows_forwards_required_msvc_environment(self) -> None:
         result, calls = self.run_wrapper(
             "--windows-msvc-host-platform",
