@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.recursive-ndu-menu-bound-proposal.v1",
+  "baseline": {
+    "commit": "b45ee9b0ecba603a79ba7d3fd363c953b6dd802b",
+    "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+    "bytes": 12588,
+    "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68",
+    "git_blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471"
+  },
+  "candidate": {
+    "bytes": 12792,
+    "sha256": "6d10ec8f9d4a58f7a86e0456ac74c71c1430cc20aa40f5dce980080c2a328e56",
+    "git_blob": "8ce4645bcec18e2477d9ebba5a8018023bc47d44"
+  },
+  "replacements": [
+    {
+      "old": "const MAX_SNG_GRAPH_EDGES: usize = 1024;\n",
+      "new": "const MAX_SNG_GRAPH_EDGES: usize = 1024;\n// Bound the separately supplied menu as well as the graph topology.\nconst MAX_SNG_GRAPH_LEGAL_ACTIONS: usize = MAX_SNG_GRAPH_EDGES;\n"
+    },
+    {
+      "old": "    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len()) {\n",
+      "new": "    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len())\n        || graph.legal_actions.len() > MAX_SNG_GRAPH_LEGAL_ACTIONS\n    {\n"
+    }
+  ],
+  "rationale": "The separately supplied legal_actions set is traversed before scoring and again for the complete input digest; the existing node/edge/branch limits do not bound its cardinality. Bound it before any complete traversal or input digest.",
+  "proposed_limit": 1024,
+  "preserved": "No changed score, probability rule, tie ordering, graph topology validation, evidence digest serialization for admitted inputs, DENY_ALL, or public enum/API layout.",
+  "compatibility": "Previously accepted menus exceeding 1024 names are rejected with the existing GraphSize. This is an explicit admission tightening; caller-owned set construction remains outside this function's allocation bound.",
+  "not_performed": {
+    "candidate_AST": false,
+    "compile": false,
+    "test": false,
+    "H": false,
+    "tree_or_ref": false
+  },
+  "required_next_tests": [
+    {
+      "proposed_name": "legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+      "meaning": "An otherwise valid small graph with 1024 legal names, including unused names, preserves the old returned value and receipt digest; this checks admission compatibility."
+    },
+    {
+      "proposed_name": "legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+      "meaning": "1025 legal names returns GraphSize before the loop; retain malformed-name precedence explicitly in the new boundary case."
+    },
+    {
+      "proposed_name": "chance_expectation_and_lexicographic_tie_behavior_are_unchanged",
+      "meaning": "Reuse and inspect the existing graph tests, then add boundary coverage without weakening their expectation and tie assertions."
+    }
+  ],
+  "test_module_not_full_read_this_round": true,
+  "ready_for_normal_engineering_gate": false,
+  "stats": {
+    "old_lines": 371,
+    "new_lines": 375,
+    "unique_replacements": 2,
+    "literal_old_lines": 2,
+    "literal_new_lines": 6,
+    "unified_additions": 5,
+    "unified_deletions": 1
+  },
+  "metadata_correction": "One preliminary console-only stat said +6/-1; exact text accounting is +5/-1 (net +4), or 2 old literal lines replaced by 6. No source bytes changed to correct the label."
+}

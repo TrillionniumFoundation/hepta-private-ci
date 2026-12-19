@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.recursive-ndu-operator-state-cost-matrix.v1",
+  "rows": [
+    {
+      "name": "general registered recursive operator",
+      "kind": "mathematical_contract",
+      "operator": "R_J(S,u,conditional law of continuation)",
+      "state": "actual sufficient state/information plus objective and domain; augmented X,H,P,B,theta",
+      "cost": "declared net driver, accumulated state or actual event/terminal; counted once; unknown not zero",
+      "solver_implemented_by_named_files": false,
+      "pin": "d7ecc62df03eb1cf9456787b5cc7d916c414b258"
+    },
+    {
+      "name": "general scalar Brownian extension",
+      "kind": "conditional_proof",
+      "operator": "dY=-g(t,X,Y,Z,a)dt+Z.dW",
+      "state": "X with encoder initial information; Markov/HJB only under sufficiency",
+      "cost": "same law/time/units and g/terminal profile; no generic final fee subtraction",
+      "forward_controlled_sigma": true,
+      "quadratic_CE_is_subset": true,
+      "pin": "36379dc312b6d3b3e73d632354f23522c8493995"
+    },
+    {
+      "name": "deterministic recursive Q32",
+      "kind": "pure_library",
+      "operator": "clip(instant + round_ties_even(discount * next))",
+      "horizon": 512,
+      "state": "immutable ordered path with supplied terminal/context digests",
+      "cost": "upstream normalized instant; no measured-cost object",
+      "noise": false,
+      "arbitrary_g": false,
+      "pin": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d"
+    },
+    {
+      "name": "additive DAG",
+      "kind": "synthetic_shadow",
+      "operator": "terminal u; chance sum pV; decision max(reward-cost+next)",
+      "nodes": 256,
+      "edges": 1024,
+      "depth": 64,
+      "branches_per_node": 128,
+      "probability_tolerance": 1e-10,
+      "original_legal_menu_count_cap": null,
+      "state": "caller node IDs and legal menu; no public-history or remaining budget coordinate",
+      "cost": "declared nonnegative finite f64 at each decision edge",
+      "eta": false,
+      "g_y_g_z": false,
+      "pin": "b6d10c1645f6d66546bfe89e3530a5bdb4132471"
+    },
+    {
+      "name": "depth shadow",
+      "kind": "threshold_fixture",
+      "operator": "one step if risk/uncertainty trigger and available budget/depth; otherwise Hold/Abstain",
+      "depth": 64,
+      "budget_micros": 10000000,
+      "state": "request digests and current numeric depth/budget/value/risk/uncertainty",
+      "cost": "declared per-step micros, not an observed receipt",
+      "critic_evaluation": false,
+      "pin": "745b6943c1b649d05848df60306d61fcf1aff540"
+    },
+    {
+      "name": "finite entropic tree",
+      "kind": "frozen_experiment",
+      "operator": "-log sum count/8192 * exp(-Q32(reward))",
+      "eta": 1,
+      "contexts": 8,
+      "canonical_leaves_per_context": 73,
+      "canonical_mu_denominator": 584,
+      "policy_count_denominator_per_node": 16,
+      "cost": "fee(depth)=(8+5depth+1+(depth<2))/64; incomplete net reward=-1; real OS costs separate",
+      "general_g": false,
+      "finite_empirical": true,
+      "pins": [
+        "a7a224d1490d709f61f760cd1213bbcb05403793",
+        "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+        "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+      ]
+    }
+  ],
+  "distinctions": [
+    "cross-organ aggregation is not time recursion",
+    "fixed generator/raw-history oracle is not shared NN attainability",
+    "clock/checkpoint identity is not Markov sufficiency",
+    "Z regression is not parameter gradient",
+    "finite empirical CE is not general continuous solver",
+    "the proposed menu admission bound is not an executable general-g implementation"
+  ]
+}
