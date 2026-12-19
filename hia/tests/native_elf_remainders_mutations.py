@@ -34,11 +34,31 @@ def rebind_hashes(directory):
         recipe["output_buffer_sha256"] = sha(calls / (operation + ".output.bin"))
         write(path, recipe)
         backend["recipe_" + operation + "_sha256"] = sha(path)
+    if cli:
+        calls = root / "producer_entry_packing/calls/producer_entry_packing"
+        recipe_path = root / "producer_entry_packing.json"
+        recipe = json.loads(recipe_path.read_bytes())
+        invocation_path, driver_path = calls / "invocation.json", calls / "driver.json"
+        invocation, driver = json.loads(invocation_path.read_bytes()), json.loads(driver_path.read_bytes())
+        request_hash = sha(calls / "request.json")
+        invocation["request_sha256"] = request_hash
+        write(invocation_path, invocation)
+        driver["request_sha256"] = request_hash
+        driver["invocation_sha256"] = sha(invocation_path)
+        write(driver_path, driver)
+        recipe["kernel_receipt_sha256"] = backend["kernel_producer_entry_packing_sha256"]
+        recipe["request_sha256"] = request_hash
+        recipe["invocation_sha256"] = sha(invocation_path)
+        recipe["driver_sha256"] = sha(driver_path)
+        recipe["product_sha256"] = sha(directory / "native-producer/execution.elf")
+        write(recipe_path, recipe)
+        backend["recipe_producer_entry_packing_sha256"] = sha(recipe_path)
     build["platform_components"]["fd_transfer"]["adapter_naming_recipe_sha256"] = backend["recipe_fd_adapter_sha256"]
     if cli:
         producer_path = directory / "native-producer/producer-receipt.json"
         producer = json.loads(producer_path.read_bytes())
         producer["launcher_text_recipe_sha256"] = backend["recipe_launcher_text_sha256"]
+        producer["entry_packing_recipe_sha256"] = backend["recipe_producer_entry_packing_sha256"]
         producer["execution_image_sha256"] = sha(directory / "native-producer/execution.elf")
         write(producer_path, producer)
         digest = sha(producer_path)
@@ -154,6 +174,63 @@ def rejected_cases(directory, check):
         for field, value in (("schema", "codex.hia.native-source-producer.v2"),
                              ("startup_text_backend", "gnu-objcopy")):
             add("producer-" + field, producer_path, (field,), value)
+    if cli:
+        calls = root / "producer_entry_packing/calls/producer_entry_packing"
+        for label, field, value in (
+            ("role", "operation", "launcher_text"),
+            ("kernel", "kernel", "launcher_text"),
+            ("input-size-type", "input_image_bytes", True),
+            ("capacity", "per_buffer_capacity", (1 << 20) + 1),
+            ("window-limit", "maximum_window_bytes", 1 << 20),
+            ("reset", "per_segment_limit_reset", True),
+            ("process", "one_process_for_complete_operation", False),
+            ("coverage", "ordered_coverage", False),
+            ("final-offset", "final_offset", 0),
+            ("window-count", "window_count", 0),
+            ("wall", "budget_wall_seconds", 21),
+            ("cpu", "budget_cpu_seconds", 11),
+        ):
+            add("packing-recipe-" + label, root / "producer_entry_packing.json", (field,), value)
+        for label, fields, value in (
+            ("descriptor", ("source_fd",), 2),
+            ("seal", ("source_identity", "seals"), 7),
+            ("source-size", ("source_bytes",), True),
+            ("extra", ("unexpected",), True),
+        ):
+            add("packing-request-" + label, calls / "request.json", fields, value)
+        for label, fields, value in (
+            ("status", ("status",), "failed"),
+            ("cpu-limit", ("limits", "0"), [11, 11]),
+            ("cpu-total", ("cpu_user_seconds",), 11),
+            ("wall", ("elapsed_ns",), 20_000_000_001),
+            ("seal", ("source_identity", "seals"), 7),
+            ("pid-type", ("pid",), True),
+            ("window-offset", ("chunks", 0, "offset"), 1),
+            ("window-count", ("chunks", 0, "written"), 0),
+            ("window-pid", ("chunks", 0, "pid"), 0),
+            ("window-abi", ("chunks", 0, "abi_status"), 1),
+            ("window-frame", ("chunks", 0, "input_sha256"), "0" * 64),
+            ("window-buffer", ("chunks", 0, "output_buffer_sha256"), "0" * 64),
+            ("window-tail", ("chunks", 0, "output_guards_unchanged"), False),
+            ("window-workspace", ("chunks", 0, "workspace_bytes"), 1),
+            ("window-duration", ("chunks", 0, "native_elapsed_ns"), 20_000_000_001),
+        ):
+            add("packing-invocation-" + label, calls / "invocation.json", fields, value)
+        for label, fields, value in (
+            ("status", ("status",), "failed"),
+            ("return", ("returncode",), 1),
+            ("reset", ("per_segment_limit_reset",), True),
+            ("cpu", ("budget_cpu_seconds",), 11),
+            ("wall", ("elapsed_seconds",), 21),
+            ("stdout-count", ("stdout_bytes",), 0),
+            ("seal", ("source_identity", "seals"), 7),
+            ("isolation", ("command", 1), "-B"),
+        ):
+            add("packing-driver-" + label, calls / "driver.json", fields, value)
+        add("producer-packing-backend", directory / "native-producer/producer-receipt.json",
+            ("entry_packing_backend",), "python-struct-pack")
+        add("producer-old-native-schema", directory / "native-producer/producer-receipt.json",
+            ("schema",), "codex.hia.native-source-producer.v3")
     paths = {directory / "build.json", *directory.glob("*.link")}
     for parent in ("native-elf-remainders", "native-elf-naming", "native-archive"):
         paths.update((directory / parent).rglob("*.json"))

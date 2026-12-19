@@ -10,7 +10,7 @@ LIMITS = {"cpu_seconds": 10, "address_bytes": 256 << 20, "stack_bytes": 8 << 20,
           "member_output_capacity": 1 << 20, "compiler_workspace_bytes": 1 << 20}
 
 
-def wrap(image, output, *, text_builder=None):
+def wrap(image, output, *, text_builder=None, entry_packer=None):
     """Accept only the qualified source builder's closed static ELF layout."""
     header = struct.unpack_from("<16sHHIQQQIHHHHHH", image)
     expected = (b"\x7fELF\x02\x01\x01\0" + b"\0" * 8, 2, 62, 1,
@@ -34,13 +34,16 @@ def wrap(image, output, *, text_builder=None):
     stub = bytearray(binary.read_bytes())
     if not 0 < len(stub) <= 1024 or stub[-8:] != b"\0" * 8:
         raise ValueError("fixed budget adapter shape differs")
-    struct.pack_into("<Q", stub, len(stub) - 8, header[4])
-    raw = bytearray(image)
-    raw += b"\0" * (-len(raw) % 16)
-    entry = 0x400000 + len(raw)
-    raw += stub
-    struct.pack_into("<Q", raw, 24, entry)
-    struct.pack_into("<QQ", raw, 96, len(raw), len(raw))
+    if entry_packer is None:
+        struct.pack_into("<Q", stub, len(stub) - 8, header[4])
+        raw = bytearray(image)
+        raw += b"\0" * (-len(raw) % 16)
+        entry = 0x400000 + len(raw)
+        raw += stub
+        struct.pack_into("<Q", raw, 24, entry)
+        struct.pack_into("<QQ", raw, 96, len(raw), len(raw))
+    else:
+        raw = entry_packer.pack(image, bytes(stub), output)
     if source.read_bytes() != captured:
         raise ValueError("budget adapter changed during assembly")
     return bytes(raw), commands
