@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.signed-sqrt-global.peer-scope-delta.v1",
+  "initial_blob": "15808e85bd49be6bac5f90e0ebf5ce4385185de7",
+  "final_blob": "4952261ed464d5120805702179c5f5a4dadb3f87",
+  "replacements": [
+    {
+      "before": "固定 m<∞、R≥0、h_i,d_i∈R",
+      "after": "固定正整数 m、R≥0、h_i,d_i∈R"
+    },
+    {
+      "before": "令 N≥1、q_i=Rk_i/N",
+      "after": "令正整数 N≥1、q_i=Rk_i/N"
+    },
+    {
+      "before": "令 Γ_s 为前 s 步排除当步赢家后累计的非负边际误差上界；",
+      "after": "令 Γ_0=0，Γ_s 为前 s 步排除当步赢家后累计的非负边际误差上界；\n若 |P|=1，没有竞争通道，每步边际误差按0定义。"
+    }
+  ],
+  "formula_changes": false,
+  "execution": false
+}
