@@ -14,6 +14,8 @@
 | 实际 T4 | 44 项 CPU/CUDA/独立伴随对照和 6 项配对计时；原始文件已收集，运行资源已释放 | [native](native/README.md) |
 | 可微共享核 | 第二次 T4 冻结作业 133/133 项通过；N=16、batch=32 新增分配峰值从 683,128,832 降至 19,198,464 字节，绝对峰值从 750,249,984 降至 86,319,616 字节 | [独立原始复核](causal_network/FACTORIZED_RAW_REVIEW_ZH.md) |
 | 仿射完整再生闭式解 | 计数、强度、方差、完整密度及质量有限和；连续不应期梯度；33 条原始记录全部完成 | [affine_renewal](affine_renewal/RESULTS_ZH.md) |
+| 连续时间误差 | 常系数精确空间下，原延迟递推的全时间值/物理灵敏度界；66 条固定资格通过，1024 步强度最大差 1.222e-15 | [continuum_time](continuum_time/RESULTS_ZH.md) |
+| HAR 解析层 T4 资格 | 203 个参数点、四种分类器；独立复算 2,436 个值与 9,744 个梯度分量，80 项审查通过 | [资格结果](task_benchmark/QUALIFICATION_RESULT_ZH.md) |
 | 当前控制器直接辨识 | 14 个未知参数，无噪声最大误差 7.736e-14；有噪声面板和全部九组 32 步 Adam 保留 | [controller_learning](controller_learning/RESULTS_ZH.md) |
 | 原始四通道物理校准 | 两次事件子域唯一逆解；80 点恢复最大误差2.754e-14，256个逆导数分量通过；400个噪声观测及稀有事件拒绝保留 | [affine_identification](affine_identification/RESULTS_ZH.md) |
 | 旧 ODE 的边界观测学习 | 14 个面板、噪声/可识别性/新初态外推；21 个参数的条件恢复 | [boundary_learning](boundary_learning/README.md) |
@@ -27,8 +29,10 @@
 
 `task_benchmark` 已冻结 subject-disjoint UCI HAR 原始惯性信号实验：标签监督，
 同一输入划分和预算，比较仿射解析 encoder、GELU、明确配置的 LIF、Transformer
-及冻结特征直接 readout。源与协议已发布于 `f4dc8da7`，独立无数据资格先于训练；
-当前没有标签训练结果。最新权重编程文献、直接解和成本含义见
+及冻结特征直接 readout。源与协议已发布于 `f4dc8da7`，T4 无数据资格和独立
+复算已完成；三个种子的执行包发布于 `3e03a4b5`。首个种子在下载官方大文件时
+触发运行时单文件大小限制，尚未进入科学训练，失败产物保留且运行时已释放。
+当前正在接入正式支持的数据输入路径，保持数据身份和科学协议。最新权重编程文献、直接解和成本含义见
 [权重编辑更新](WEIGHT_EDITING_UPDATE_ZH.md)。
 
 因果传输的零漂移核分解已经保留扩散参数的完整梯度并通过原始 oracle、暖态、

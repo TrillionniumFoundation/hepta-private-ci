@@ -4,6 +4,9 @@
 完整推导在 [CONTINUUM_TIME_ERROR_ZH.md](../causal_network/CONTINUUM_TIME_ERROR_ZH.md)。
 它实例化旧审阅的条件误差框架，验证正距离首达核的正则性并给出可计算常数。
 
+源码发布后的首次 66 条资格及全部保存数组的独立复核已经通过，见
+[实际结果](RESULTS_ZH.md)和[原始复核](INDEPENDENT_RAW_REVIEW_ZH.md)。
+
 ## 数学与实现
 
 `volterra.py` 实现原整数延迟的内点 Volterra 递推，保留初始点源、延迟释放
