@@ -35,6 +35,12 @@ fn private_authority_parent(temp: &TempDir) -> std::path::PathBuf {
     }
     #[cfg(not(windows))]
     {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt as _;
+
+            std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+        }
         temp.path().canonicalize().unwrap()
     }
 }

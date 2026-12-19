@@ -1052,3 +1052,6 @@ fn product_runner_rejects_changed_plans_before_consuming_or_releasing_holdout() 
         }
     }
 }
+
+#[path = "product_final_window_original_tests.rs"]
+mod original_final_windows;

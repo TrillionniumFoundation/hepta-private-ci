@@ -1,0 +1,59 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "e254830b01ec8a2c0a1765b0b35dcf148048c946",
+  "source_ref": "fix/hepta-rustls-02346-security-20261016",
+  "original_parent": "87b583c841eed77753e66f34ec6bc435e80575e1",
+  "unique_history": [
+    "87b583c841eed77753e66f34ec6bc435e80575e1",
+    "e254830b01ec8a2c0a1765b0b35dcf148048c946"
+  ],
+  "review_base": "0980a42bdd35edcae36c24856a5db09ab5d9f8c9",
+  "original_history": [
+    {
+      "sha": "87b583c841eed77753e66f34ec6bc435e80575e1",
+      "parents": [
+        "eadf41df098807eb36fda850a908334416c9cb08"
+      ],
+      "message": "ci: repin exact Chain #317 V3 owner recovery fix and real merge",
+      "raw_sha256": "1693b353d1a9a61c51ca610c23237f392aa3f23e5b1f2ffe090da7574da8da24",
+      "patch_sha256": "92f508a464f88f90de99d8ddeaf446585b2f2412e8b5d93a5768484fca5e07ed"
+    },
+    {
+      "sha": "e254830b01ec8a2c0a1765b0b35dcf148048c946",
+      "parents": [
+        "87b583c841eed77753e66f34ec6bc435e80575e1"
+      ],
+      "message": "security(deps): update rustls to 0.23.46 for RUSTSEC 2026-0346-0349",
+      "raw_sha256": "75ab29e9118e8b98d2948be7f96976f7fc959e88a59ceeb56544318304d911a4",
+      "patch_sha256": "765888d69400b51fc7f11c1d9b2c49f9d5e15bb24e68b3395a92029332d41586"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "98c0529e84df4be23501ef9cb466dca65ab8c344",
+      "original_bytes": 34778,
+      "original_sha256": "fee9650fb0785fc8d964dced9480b0b50c230cce1e017861d5cf3b245941de54",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/e254830b01ec8a2c0a1765b0b35dcf148048c946/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The current workspace manifest and Cargo lock already retain rustls 0.23.46 with the exact registry checksum from the original changes. The Bazel rustls_0.23.46 metadata is byte-equal to the original regenerated entry.",
+      "The exact historical workflow bytes are retained under their source commit. Its old toolchain and paired Chain pins are inactive. Current blocking CI continues to select the full workspace for shared Cargo manifest/lock changes and executes locked native test commands."
+    ],
+    "represented_current_dependency_paths": [
+      "codex-rs/Cargo.toml",
+      "codex-rs/Cargo.lock",
+      "MODULE.bazel.lock"
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}
