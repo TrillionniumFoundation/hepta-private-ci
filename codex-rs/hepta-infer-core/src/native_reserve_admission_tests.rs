@@ -2,6 +2,9 @@ use super::super::DurableInferenceControl;
 use super::super::Event;
 use super::super::NativeJournal;
 use super::*;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 
 mod original {
@@ -271,6 +274,17 @@ impl Drop for Fixture {
     }
 }
 
+fn snapshot(control: &DurableInferenceControl) -> Vec<u8> {
+    // Read through the owner handle, preserving the shared cursor and exclusive lock.
+    let mut file = control.file.try_clone().unwrap();
+    let position = file.stream_position().unwrap();
+    file.seek(SeekFrom::Start(0)).unwrap();
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes).unwrap();
+    file.seek(SeekFrom::Start(position)).unwrap();
+    bytes
+}
+
 #[test]
 fn pure_failures_never_append_and_invalid_replay_never_rewrites() {
     for kind in 0..5 {
@@ -287,7 +301,7 @@ fn pure_failures_never_append_and_invalid_replay_never_rewrites() {
         assert_eq!(control.native.maximum_in_flight, None);
         assert_eq!(control.journal_bytes, 0);
         assert!(!control.poisoned);
-        assert_eq!(std::fs::read(&fixture.path).unwrap(), b"");
+        assert_eq!(snapshot(&control), b"");
         drop(control);
         let json = serde_json::to_string(&Event::Reserve {
             request: value,
@@ -310,7 +324,7 @@ fn pure_failures_never_append_and_invalid_replay_never_rewrites() {
     let committed = control
         .reserve_native(value.clone(), /*maximum_in_flight*/ 256)
         .unwrap();
-    let bytes = std::fs::read(&fixture.path).unwrap();
+    let bytes = snapshot(&control);
     drop(control);
     let mut reopened = DurableInferenceControl::open(&fixture.path, /*capacity*/ 8).unwrap();
     assert_eq!(
@@ -319,7 +333,7 @@ fn pure_failures_never_append_and_invalid_replay_never_rewrites() {
             .unwrap(),
         committed
     );
-    assert_eq!(std::fs::read(&fixture.path).unwrap(), bytes);
+    assert_eq!(snapshot(&reopened), bytes);
 }
 
 #[test]
@@ -372,13 +386,13 @@ fn existing_outer_errors_still_precede_the_pure_validator() {
         control.reserve_native(duplicate, /*maximum_in_flight*/ 1),
         Err(Error::Conflict)
     );
-    let before = std::fs::read(&fixture.path).unwrap();
+    let before = snapshot(&control);
     control.capacity = 1;
     assert_eq!(
         control.reserve_native(invalid, /*maximum_in_flight*/ 1),
         Err(Error::CapacityExceeded)
     );
-    assert_eq!(std::fs::read(&fixture.path).unwrap(), before);
+    assert_eq!(snapshot(&control), before);
 
     let legacy_fixture = Fixture::new();
     let mut legacy = DurableInferenceControl::open(&legacy_fixture.path, /*capacity*/ 8).unwrap();
@@ -430,7 +444,7 @@ fn corrupt_native_reply_cannot_append_poison_or_rewrite_on_reopen() {
     control
         .reserve_native(request(), /*maximum_in_flight*/ 2)
         .unwrap();
-    let before = std::fs::read(&fixture.path).unwrap();
+    let before = snapshot(&control);
     let records = control.native.records.clone();
     let mut next = request();
     next.request_id = "next".into();
@@ -447,12 +461,12 @@ fn corrupt_native_reply_cannot_append_poison_or_rewrite_on_reopen() {
         assert_eq!(control.native.maximum_in_flight, Some(2));
         assert_eq!(control.journal_bytes, before.len() as u64);
         assert!(!control.poisoned);
-        assert_eq!(std::fs::read(&fixture.path).unwrap(), before);
+        assert_eq!(snapshot(&control), before);
     }
     control
         .reserve_native(next, /*maximum_in_flight*/ 2)
         .unwrap();
-    let committed = std::fs::read(&fixture.path).unwrap();
+    let committed = snapshot(&control);
     drop(control);
     REPLY_FAULT.set(Some(0));
     assert!(
@@ -466,5 +480,5 @@ fn corrupt_native_reply_cannot_append_poison_or_rewrite_on_reopen() {
     let reopened = DurableInferenceControl::open(&fixture.path, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native.records.len(), 2);
     assert!(!reopened.poisoned);
-    assert_eq!(std::fs::read(&fixture.path).unwrap(), committed);
+    assert_eq!(snapshot(&reopened), committed);
 }

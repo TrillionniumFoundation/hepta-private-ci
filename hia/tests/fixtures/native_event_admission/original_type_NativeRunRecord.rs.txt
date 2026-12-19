@@ -1,0 +1,14 @@
+pub struct NativeRunRecord {
+    pub request: NativeRequest,
+    pub revision: u64,
+    pub state: NativeReservationState,
+    pub dispatch: Option<NativeDispatch>,
+    pub turn_id: Option<String>,
+    pub cancel_requested: bool,
+    /// A locally proven pre-dispatch stop releases a slot without pretending
+    /// to have observed a provider terminal event or zero token consumption.
+    pub pre_dispatch_stop: Option<String>,
+    #[serde(default)]
+    pub dispatch_rejection: Option<NativeDispatchRejection>,
+    pub observation: Option<NativeRunOutput>,
+}
