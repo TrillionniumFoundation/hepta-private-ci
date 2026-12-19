@@ -19,8 +19,8 @@ use tokio::io::AsyncWriteExt;
 use tokio::net::UnixListener;
 use tokio::sync::Notify;
 
-use crate::TestResult;
-use crate::observer::Observer;
+use super::TestResult;
+use super::observer::Observer;
 
 pub(super) enum ReplyMode {
     Immediate,

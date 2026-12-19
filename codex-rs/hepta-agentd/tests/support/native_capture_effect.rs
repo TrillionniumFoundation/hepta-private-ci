@@ -16,7 +16,7 @@ use ed25519_dalek::SigningKey;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 
-use crate::TestResult;
+use super::TestResult;
 
 pub(super) async fn start(
     root: &Path,

@@ -101,6 +101,12 @@ pub enum SharedTerminalRuntimeRequestV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
+    TrainRetrievalSupportedBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Train {
         policy_id: Sha256Digest,
         dataset: Box<DatasetSnapshotReceiptV3>,
@@ -302,12 +308,22 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         | SharedTerminalRuntimeRequestV1::TrainRetrievalBound {
             source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound {
+            source_bindings, ..
         } = &request
             && !(1..=4096).contains(&source_bindings.len())
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
             ));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound { profile, .. } =
+            &request
+        {
+            profile
+                .validate_bounds()
+                .map_err(SharedTerminalCellError::from)?;
         }
         let (response, receive) = oneshot::channel();
         self.sender

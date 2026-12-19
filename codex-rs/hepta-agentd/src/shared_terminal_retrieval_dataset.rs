@@ -416,4 +416,30 @@ impl AgentdSharedReplayHostV1 {
         candidate.retrieval_training_profile = Some(original_profile);
         Ok(candidate)
     }
+
+    pub(crate) fn fit_retrieval_supported_bound_from_source(
+        source: SharedExperienceUseV1,
+        learning: &LedgerWriter,
+        retrieval: &LedgerWriter,
+        dataset: SharedRetrievalDatasetV1,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        bindings: Vec<SignedDecisionReplayBindingV1>,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        dataset.require_source(&source)?;
+        dataset.revalidate(learning, retrieval, now)?;
+        let mut candidate = Self::fit_supported_bound_from_source(
+            source,
+            learning,
+            dataset.dataset(),
+            profile,
+            bindings,
+            now,
+        )?;
+        candidate.retrieval_dataset = Some(Box::new(dataset));
+        // HRTART01 encodes the legacy complete-coverage profile only.
+        // Keep that export unavailable; never serialize this profile as legacy.
+        debug_assert!(candidate.retrieval_training_profile.is_none());
+        Ok(candidate)
+    }
 }

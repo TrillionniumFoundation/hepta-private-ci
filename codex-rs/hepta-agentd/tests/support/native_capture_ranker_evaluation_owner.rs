@@ -24,6 +24,8 @@ pub(super) struct Signing {
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 4],
     unit: u64,
+    pub root: LearningTrustRootV1,
+    pub distribution: SignedLearningTrustDistributionV1,
 }
 
 impl Signing {
@@ -80,8 +82,8 @@ pub(super) fn open_directory(path: &Path) -> File {
     }
 }
 
-pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signing) {
-    std::fs::create_dir(path).expect("ledger directory");
+/// Only independent signing/trust setup. This opens no Ledger or witness.
+pub(super) fn signing(now: u64, unit: u64) -> (ActivatedLearningTrustV1, Signing) {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
@@ -150,8 +152,25 @@ pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signi
         .sign(&distribution.signing_bytes().expect("distribution"))
         .to_bytes();
     let activated =
-        activate_learning_trust(&root, distribution, None, now).expect("activated trust");
+        activate_learning_trust(&root, distribution.clone(), None, now).expect("activated trust");
     let verifier = Arc::new(activated.verifier().clone());
+    (
+        activated,
+        Signing {
+            now,
+            verifier,
+            principals,
+            keys,
+            unit,
+            root,
+            distribution,
+        },
+    )
+}
+
+pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signing) {
+    std::fs::create_dir(path).expect("ledger directory");
+    let (activated, signing) = signing(now, unit);
     let create = |name: &str| {
         OpenOptions::new()
             .create_new(true)
@@ -167,16 +186,7 @@ pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signi
     let parent = open_directory(path);
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
         .expect("sole writer");
-    (
-        writer,
-        Signing {
-            now,
-            verifier,
-            principals,
-            keys,
-            unit,
-        },
-    )
+    (writer, signing)
 }
 
 impl Signing {

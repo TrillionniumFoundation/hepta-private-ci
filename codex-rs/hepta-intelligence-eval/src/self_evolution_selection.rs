@@ -234,9 +234,73 @@ pub fn prepare_self_evolution_selection_v1(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
+    prepare_selection_with_owner_clocks(
+        policy,
+        request,
+        evaluation_bundle,
+        metric_roles,
+        evaluation_evidence,
+        longitudinal_time,
+        dataset_receipt,
+        ledger_snapshot,
+        verifier,
+        now,
+        now,
+    )
+}
+
+/// Revalidate a native millisecond Ledger receipt and microsecond evaluation
+/// evidence at the same host instant. Signed fields and digest preimages keep
+/// their original units. Use a fresh host sample, never a time from history.
+#[allow(clippy::too_many_arguments)]
+pub fn prepare_self_evolution_selection_for_native_ledger_v1(
+    policy: &SelfEvolutionSelectionPolicyV1,
+    request: SelfEvolutionSelectionRequestV1,
+    evaluation_bundle: IndependentEvaluationBundleV1,
+    metric_roles: Vec<MetricRoleContractV2>,
+    evaluation_evidence: &SignedEvaluationEvidenceV1,
+    longitudinal_time: &LongitudinalTimeEvidenceV1,
+    dataset_receipt: &DatasetSnapshotReceiptV3,
+    ledger_snapshot: &LedgerSnapshot,
+    verifier: &LearningEvidenceVerifierV1,
+    clock: crate::SelfEvolutionSelectionClockV1,
+) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
+    prepare_selection_with_owner_clocks(
+        policy,
+        request,
+        evaluation_bundle,
+        metric_roles,
+        evaluation_evidence,
+        longitudinal_time,
+        dataset_receipt,
+        ledger_snapshot,
+        verifier,
+        clock.ledger_unix_millis(),
+        clock.evidence_unix_micros(),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prepare_selection_with_owner_clocks(
+    policy: &SelfEvolutionSelectionPolicyV1,
+    request: SelfEvolutionSelectionRequestV1,
+    evaluation_bundle: IndependentEvaluationBundleV1,
+    metric_roles: Vec<MetricRoleContractV2>,
+    evaluation_evidence: &SignedEvaluationEvidenceV1,
+    longitudinal_time: &LongitudinalTimeEvidenceV1,
+    dataset_receipt: &DatasetSnapshotReceiptV3,
+    ledger_snapshot: &LedgerSnapshot,
+    verifier: &LearningEvidenceVerifierV1,
+    dataset_now: u64,
+    now: u64,
+) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
     validate_policy(policy)?;
     validate_request(policy, &request)?;
-    verify_dataset_snapshot_receipt_against_ledger_v3(dataset_receipt, ledger_snapshot, now)?;
+    verify_dataset_snapshot_receipt_against_ledger_v3(
+        dataset_receipt,
+        ledger_snapshot,
+        dataset_now,
+    )?;
     if dataset_receipt.snapshot.source_record_digests.len()
         < policy.minimum_dataset_records as usize
     {

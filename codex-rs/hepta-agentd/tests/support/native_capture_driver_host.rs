@@ -23,12 +23,12 @@ use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
-use crate::TestResult;
-use crate::effect;
-use crate::observer::Observer;
-use crate::owners::Signing;
-use crate::owners::digest;
-use crate::owners::{self};
+use super::TestResult;
+use super::effect;
+use super::observer::Observer;
+use super::owners::Signing;
+use super::owners::digest;
+use super::owners::{self};
 
 #[path = "native_capture_retrieval_profile.rs"]
 mod retrieval_profile;
@@ -57,6 +57,7 @@ pub(super) struct DriverHost {
     pub learned_context_order: Vec<CognitiveContextItem>,
     pub initial_recall_order: Vec<CognitiveContextItem>,
     pub ranker_payload_digest: Option<codex_hepta_types::Digest32>,
+    pub retained_retrieval_context: Option<RetrievalExecutionContextV1>,
     registry: FleetRegistry,
     retrieval_enabled: bool,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
@@ -65,24 +66,34 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        Self::start_profile(base_url, false, None).await
+        Self::start_profile(base_url, false, None, false).await
     }
 
     pub async fn start_with_retrieval(base_url: &str) -> TestResult<Self> {
-        Self::start_profile(base_url, true, None).await
+        Self::start_profile(base_url, true, None, false).await
     }
 
     pub async fn start_with_evaluated_ranker(
         base_url: &str,
         factory: EvaluatedRankerFactory,
     ) -> TestResult<Self> {
-        Self::start_profile(base_url, true, Some(factory)).await
+        Self::start_profile(base_url, true, Some(factory), false).await
+    }
+
+    /// The original Generator signs the exact query/Memory action domain before
+    /// the physical request. No post-hoc relabeling of read/abstain records.
+    pub async fn start_with_context_action_ranker(
+        base_url: &str,
+        factory: EvaluatedRankerFactory,
+    ) -> TestResult<Self> {
+        Self::start_profile(base_url, true, Some(factory), true).await
     }
 
     async fn start_profile(
         base_url: &str,
         retrieval_enabled: bool,
         evaluated: Option<EvaluatedRankerFactory>,
+        context_actions: bool,
     ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
@@ -235,6 +246,7 @@ impl DriverHost {
         let mut learned_context_order = Vec::new();
         let mut initial_recall_order = Vec::new();
         let mut ranker_payload_digest = None;
+        let mut retained_retrieval_context = None;
         let config = if retrieval_enabled {
             let seed = CognitiveStore::open(&record.layout).await?;
             let (current, retrieval, items) = if evaluated.is_some() {
@@ -258,6 +270,7 @@ impl DriverHost {
                 evaluated_ranker = Some(Arc::clone(&selected.ranker));
                 config = config.with_cognitive_ranker(selected.ranker)?;
             }
+            retained_retrieval_context = Some(current.current(&agent, body_generation)?);
             // The real daemon owns this CognitiveStore after startup.
             drop(seed);
             config
@@ -352,15 +365,29 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) = admit(
-            &handle,
-            &signing,
-            &identity,
-            &registry,
-            "capture-first",
-            "read",
-        )
-        .await?;
+        let (original, intelligence) = if context_actions {
+            admit_context_action(
+                &handle,
+                &signing,
+                &identity,
+                &registry,
+                "context-action-first",
+                "kumquat",
+                &initial_recall_order,
+                0,
+            )
+            .await?
+        } else {
+            admit(
+                &handle,
+                &signing,
+                &identity,
+                &registry,
+                "capture-first",
+                "read",
+            )
+            .await?
+        };
         Ok(Self {
             root,
             identity,
@@ -376,6 +403,7 @@ impl DriverHost {
             learned_context_order,
             initial_recall_order,
             ranker_payload_digest,
+            retained_retrieval_context,
             registry,
             retrieval_enabled,
             runtime,
@@ -399,6 +427,23 @@ impl DriverHost {
             &self.registry,
             name,
             action,
+        )
+        .await?;
+        self.original = original;
+        self.intelligence = intelligence;
+        Ok(())
+    }
+
+    pub async fn admit_named_context_action(&mut self, name: &str, index: usize) -> TestResult<()> {
+        let (original, intelligence) = admit_context_action(
+            &self.handle,
+            &self.signing,
+            &self.identity,
+            &self.registry,
+            name,
+            "kumquat",
+            &self.initial_recall_order,
+            index,
         )
         .await?;
         self.original = original;
@@ -443,6 +488,41 @@ impl DriverHost {
         Ok(snapshot.records().to_vec())
     }
 
+    /// The two physical effects and their independent Observer ACKs must have
+    /// completed before this fixture method is called. The original Fleet
+    /// owner retires the process; the runtime's existing task host joins every
+    /// required service before the next process can acquire the same writer.
+    pub async fn shutdown_preserving_files(self) -> TestResult<PathBuf> {
+        let current = self.registry.load_agent(&self.identity.agent_id)?.lifecycle;
+        if current.lifecycle != AgentLifecycle::Running {
+            return Err("physical parent must finish in its original Running state".into());
+        }
+        let draining = self.registry.compare_and_transition(
+            &self.identity.agent_id,
+            current.generation,
+            AgentLifecycle::Draining,
+        )?;
+        self.registry.compare_and_transition(
+            &self.identity.agent_id,
+            draining.generation,
+            AgentLifecycle::Stopped,
+        )?;
+        match self.runtime.await? {
+            Err(AgentdError::GenerationFenced(_)) => {}
+            observed => {
+                return Err(format!(
+                    "original Fleet retirement did not fence and join runtime: {observed:?}"
+                )
+                .into());
+            }
+        }
+        // Both completed physical turns were already ACKed. The fixture's
+        // otherwise idle external authorization endpoint retains no new work.
+        self.issuer.abort();
+        let _ = self.issuer.await;
+        Ok(self.root.keep())
+    }
+
     pub async fn shutdown(self) {
         self.runtime.abort();
         let _ = self.runtime.await;
@@ -473,6 +553,70 @@ async fn admit(
     {
         return Err("fixture action is outside the original complete candidate set".into());
     }
+    admit_decision(
+        handle, signing, identity, registry, name, decision, snapshot,
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn admit_context_action(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+    query: &str,
+    items: &[CognitiveContextItem],
+    index: usize,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+    use codex_hepta_learning_ledger::candidate_ids_digest_v2;
+    use codex_hepta_learning_ledger::candidate_order_digest_v2;
+    let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
+        .call(SharedTerminalRuntimeRequestV1::Snapshot)
+        .await?
+    else {
+        return Err("original Snapshot reply".into());
+    };
+    let actions = items
+        .iter()
+        .map(cognitive_action_id)
+        .collect::<Result<Vec<_>, _>>()?;
+    let selected = actions
+        .get(index)
+        .ok_or("unknown original Memory choice")?
+        .clone();
+    let mut decision = owners::decision(name)?;
+    decision.candidate_ids = actions.clone();
+    decision.candidate_ids.push(owners::id("abstain")?);
+    decision.selected_candidate_id = selected;
+    decision.completeness.state_digest =
+        codex_hepta_types::Digest32::of_bytes(cognitive_sensor_id(query)?.as_str().as_bytes());
+    decision.completeness.candidates_digest = candidate_ids_digest_v2(&decision.candidate_ids);
+    decision.completeness.canonical_order_digest =
+        candidate_order_digest_v2(&decision.candidate_ids);
+    decision.completeness.candidate_count = decision.candidate_ids.len().try_into()?;
+    let context = CognitiveRankEvaluationContextV1 {
+        decision_id: decision.record_id.clone(),
+        query: query.to_owned(),
+        items: items.to_vec(),
+    };
+    decision.support_digest = cognitive_rank_context_digest_v1(&[context])?;
+    admit_decision(
+        handle, signing, identity, registry, name, decision, snapshot,
+    )
+    .await
+}
+
+async fn admit_decision(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+    decision: codex_hepta_learning_ledger::ProductionDecisionV2,
+    snapshot: Box<codex_hepta_learning_ledger::LedgerSnapshot>,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let evidence = signing.sign(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,

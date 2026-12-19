@@ -56,7 +56,7 @@ pub struct LedgerWitnessStore {
     acknowledged_history: Vec<LedgerWitnessFrontier>,
     length: u64,
     poisoned: bool,
-    #[cfg(feature = "qualification-legacy-write")]
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
     qualification_append_file: Option<File>,
 }
 
@@ -82,7 +82,7 @@ impl LedgerWitnessStore {
             acknowledged_history: vec![LedgerWitnessFrontier::empty()],
             length: HEADER as u64,
             poisoned: false,
-            #[cfg(feature = "qualification-legacy-write")]
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
         })
     }
@@ -143,7 +143,7 @@ impl LedgerWitnessStore {
             acknowledged_history,
             length: cursor,
             poisoned: false,
-            #[cfg(feature = "qualification-legacy-write")]
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
         })
     }
@@ -198,7 +198,7 @@ impl LedgerWitnessStore {
         let frame = encode_frontier(next)?;
         self.poisoned = true;
         let file: &mut File = &mut self.file;
-        #[cfg(feature = "qualification-legacy-write")]
+        #[cfg(any(test, feature = "qualification-legacy-write"))]
         let file = self.qualification_append_file.as_mut().unwrap_or(file);
         if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);

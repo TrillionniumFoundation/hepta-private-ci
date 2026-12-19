@@ -32,8 +32,13 @@ jobs:
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        feature_mode: [default, native]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
       CARGO_BUILD_JOBS: "2"
       # Keep disposable build outputs bounded across owners and both feature modes.
       CARGO_INCREMENTAL: "0"
@@ -152,6 +157,7 @@ jobs:
         working-directory: source
         run: |
           python3 hia/tests/test_validate.py
+          python3 hia/tests/test_qualification_custody.py
           python3 hia/tests/test_consumer_runtime.py
           python3 hia/tests/test_agentd_fixture_policy.py
           python3 hia/tests/test_platform_manifest.py
@@ -167,25 +173,27 @@ jobs:
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
         run: |
-          python3 source/hia/validate.py \
+          timeout 7200s python3 source/hia/validate.py \
+            --feature-mode "${{ matrix.feature_mode }}" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
-            --output "${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
+            --output "${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
 
       - name: Retain compact qualification evidence
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: "hia-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+          name: "hia-native-evidence-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.json
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-agentd-nextest.toml
           if-no-files-found: warn
           retention-days: 14
 
@@ -193,16 +201,23 @@ jobs:
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          name: "hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
+          name: "hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/policy
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/worker-codex
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
-            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/policy
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-codex-policy
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/worker-codex
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/agentd-codex
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/preserved
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/source.tar
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/source-inventory.json
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
+            ${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-agentd-nextest.toml
           if-no-files-found: warn
           retention-days: 14

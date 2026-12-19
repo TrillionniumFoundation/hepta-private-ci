@@ -41,6 +41,9 @@ mod candidate_loop;
 #[path = "support/native_evaluated_retrieval_candidate_loop_tests.rs"]
 mod evaluated_candidate_loop;
 
+#[path = "support/native_same_domain_rank_loop.rs"]
+mod same_domain_candidate_loop;
+
 #[path = "support/native_capture_evaluated_ranker.rs"]
 mod evaluated_ranker;
 

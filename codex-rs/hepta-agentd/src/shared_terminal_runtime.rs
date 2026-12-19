@@ -427,6 +427,22 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )
                 .await?,
             )),
+            Request::TrainRetrievalSupportedBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => Reply::Candidate(Box::new(
+                self.train_retrieval_supported_bound(
+                    policy_id,
+                    *dataset,
+                    profile,
+                    source_bindings,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {

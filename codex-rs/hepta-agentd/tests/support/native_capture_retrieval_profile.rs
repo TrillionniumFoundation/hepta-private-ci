@@ -21,8 +21,8 @@ use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
-use crate::TestResult;
-use crate::owners;
+use super::TestResult;
+use super::owners;
 
 struct CurrentRetrieval {
     owner: AgentId,

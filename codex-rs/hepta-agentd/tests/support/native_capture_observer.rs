@@ -15,16 +15,24 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use tokio::sync::Notify;
 
-use crate::owners::Signing;
-use crate::owners::digest;
-use crate::owners::id;
-use crate::owners::{self};
+use super::owners::Signing;
+use super::owners::digest;
+use super::owners::id;
+use super::owners::{self};
 
 pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
     /// Independent deterministic evaluation target for this test only. Physical
     /// completion alone still follows the unchanged Censored profile.
+    /// A same-domain controlled Memory choice, tied to the original signed
+    /// Decision. This is observed fixture task reward, not population utility.
+    ExactContextChoiceFixture {
+        expected: String,
+        decision_record_id: codex_hepta_types::StableId,
+        decision_support_digest: Digest32,
+        value: FixedQ32,
+    },
     ExactOutputFixture {
         expected: &'static str,
         value: FixedQ32,
@@ -138,6 +146,20 @@ impl NativeTerminalObserverV1 for Observer {
                 ObserverMode::ExactOutputFixture { expected, value } => {
                     if output.output != *expected {
                         return Err("independent fixture output evaluation refused".into());
+                    }
+                    Some(*value)
+                }
+                ObserverMode::ExactContextChoiceFixture {
+                    expected,
+                    decision_record_id,
+                    decision_support_digest,
+                    value,
+                } => {
+                    if output.output != *expected
+                        || binding.decision_record_id != *decision_record_id
+                        || binding.decision_support_digest != *decision_support_digest
+                    {
+                        return Err("original Decision/physical Memory choice differs".into());
                     }
                     Some(*value)
                 }

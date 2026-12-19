@@ -1,6 +1,6 @@
 use super::*;
 use crate::cognitive_retrieval_learning::tests::observation;
-use crate::cognitive_retrieval_learning::tests::sink_with_capacity;
+use crate::cognitive_retrieval_learning::tests::sink_with_file_probes;
 use codex_hepta_learning_ledger::AppendDisposition;
 use codex_hepta_types::ProbabilityQ32;
 
@@ -34,16 +34,9 @@ fn assignment(label: &str, exposed: bool) -> RetrievalAssignmentFact {
     .expect("prepared assignment")
 }
 
-fn bytes(directory: &std::path::Path) -> (Vec<u8>, Vec<u8>) {
-    (
-        std::fs::read(directory.join("learning.ledger")).expect("ledger bytes"),
-        std::fs::read(directory.join("learning.witness")).expect("witness bytes"),
-    )
-}
-
 #[test]
 fn retained_append_keeps_original_sequence_chain_and_disposition_after_tail_advances() {
-    let (directory, sink) = sink_with_capacity(16);
+    let (_directory, sink, probes) = sink_with_file_probes(/*max_records*/ 16);
     let retained = sink
         .append_prepared_assignment(assignment("first", true))
         .expect("append");
@@ -52,7 +45,7 @@ fn retained_append_keeps_original_sequence_chain_and_disposition_after_tail_adva
     let selector = retained.selector(&owner(), 7).expect("original selector");
     sink.append_prepared_assignment(assignment("second", true))
         .expect("second append");
-    let before = bytes(directory.path());
+    let before = probes.bytes(&sink);
     let observed = sink
         .current_assignment_selector(&owner(), &selector)
         .expect("current original row");
@@ -67,13 +60,13 @@ fn retained_append_keeps_original_sequence_chain_and_disposition_after_tail_adva
         observed.selector.chain_digest,
         original.chain_digest.to_string()
     );
-    assert_eq!(bytes(directory.path()), before);
+    assert_eq!(probes.bytes(&sink), before);
     assert_eq!(sink.append_attempt_count(), 2);
 }
 
 #[test]
 fn equal_client_wire_ids_keep_distinct_owner_publications_and_cannot_be_exchanged() {
-    let (directory, sink) = sink_with_capacity(16);
+    let (_directory, sink, probes) = sink_with_file_probes(/*max_records*/ 16);
     let first = sink
         .append_prepared_assignment(assignment("first", true))
         .expect("first");
@@ -85,24 +78,24 @@ fn equal_client_wire_ids_keep_distinct_owner_publications_and_cannot_be_exchange
     assert_eq!(first.original_request_id, second.original_request_id);
     assert_ne!(first.publication_id, second.publication_id);
     assert_ne!(first.record_id, second.record_id);
-    let before = bytes(directory.path());
+    let before = probes.bytes(&sink);
     let mut exchanged = first;
     exchanged.event_digest = second.event_digest;
     assert!(
         sink.current_assignment_selector(&owner(), &exchanged)
             .is_err()
     );
-    assert_eq!(bytes(directory.path()), before);
+    assert_eq!(probes.bytes(&sink), before);
 }
 
 #[test]
 fn changed_binding_event_original_chain_or_owner_is_rejected_without_writes() {
-    let (directory, sink) = sink_with_capacity(16);
+    let (_directory, sink, probes) = sink_with_file_probes(/*max_records*/ 16);
     let retained = sink
         .append_prepared_assignment(assignment("first", true))
         .expect("append");
     let original = retained.selector(&owner(), 7).expect("selector");
-    let before = bytes(directory.path());
+    let before = probes.bytes(&sink);
     let mut variants = Vec::new();
     let mut value = original.clone();
     value.ledger_binding_digest = digest("foreign-ledger").to_string();
@@ -140,20 +133,20 @@ fn changed_binding_event_original_chain_or_owner_is_rejected_without_writes() {
             "accepted {value:?}"
         );
     }
-    assert_eq!(bytes(directory.path()), before);
+    assert_eq!(probes.bytes(&sink), before);
     assert_eq!(sink.append_attempt_count(), 1);
 }
 
 #[test]
 fn empty_ack_keeps_no_exposure_and_no_decision_or_reward_event() {
-    let (directory, sink) = sink_with_capacity(16);
+    let (_directory, sink, probes) = sink_with_file_probes(/*max_records*/ 16);
     let retained = sink
         .append_prepared_assignment(assignment("empty", false))
         .expect("empty ACK");
     let selected = retained.selector(&owner(), 7).expect("selector");
     assert!(!selected.context_exposed);
     assert_eq!(selected.published_context_digest, None);
-    let before = bytes(directory.path());
+    let before = probes.bytes(&sink);
     let observed = sink
         .current_assignment_selector(&owner(), &selected)
         .expect("current empty assignment");
@@ -163,5 +156,5 @@ fn empty_ack_keeps_no_exposure_and_no_decision_or_reward_event() {
     assert!(
         matches!(&snapshot.records()[0].event, codex_hepta_learning_ledger::LedgerEvent::RetrievalAssignment(fact) if !fact.context_exposed)
     );
-    assert_eq!(bytes(directory.path()), before);
+    assert_eq!(probes.bytes(&sink), before);
 }

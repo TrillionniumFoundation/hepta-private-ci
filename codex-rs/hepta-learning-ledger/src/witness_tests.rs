@@ -8,6 +8,12 @@ use std::sync::atomic::Ordering;
 
 use pretty_assertions::assert_eq;
 
+impl LedgerWitnessStore {
+    pub(crate) fn use_append_file_for_test(&mut self, file: File) {
+        self.qualification_append_file = Some(file);
+    }
+}
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {

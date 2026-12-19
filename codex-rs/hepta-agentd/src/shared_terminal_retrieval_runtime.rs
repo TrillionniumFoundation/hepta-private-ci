@@ -227,4 +227,48 @@ impl SharedTerminalRuntimeOwnerV1 {
             .await?;
         Ok(candidate)
     }
+
+    pub(super) async fn train_retrieval_supported_bound(
+        &self,
+        policy_id: Sha256Digest,
+        dataset: SharedRetrievalDatasetV1,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalRuntimeErrorV1> {
+        dataset.require_owner(&self.agent_id)?;
+        let source = self.replay.read_source(&policy_id).await?;
+        let clock = SharedTerminalClockV1::NativeMilliseconds;
+        let candidate = Self::with_retrieval_owners(
+            &self.learning,
+            state,
+            cancellation,
+            clock,
+            |learning, retrieval, now| {
+                AgentdSharedReplayHostV1::fit_retrieval_supported_bound_from_source(
+                    source,
+                    learning,
+                    retrieval,
+                    dataset,
+                    profile,
+                    source_bindings,
+                    now,
+                )
+            },
+        )?;
+        let mut check = |candidate: &SharedTerminalCandidateV1, _| {
+            Self::revalidate_candidate_from_owners(
+                &self.learning,
+                state,
+                cancellation,
+                candidate,
+                clock,
+            )
+        };
+        self.replay
+            .revalidate_with_ledger_check(&candidate, clock, &mut check)
+            .await?;
+        Ok(candidate)
+    }
 }
