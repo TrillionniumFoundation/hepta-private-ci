@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.ablation58.reader-history.v1",
+  "scientific_originals_changed": false,
+  "normal_h_errors": [
+    {
+      "index": 7,
+      "error": "Error: native read error",
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q3-seed-oldroute-dev-xz-20261218-v1/originals_58.zip.xz",
+        "expected_version": "2050:57061072:4359436:1797707381698886221:1797707381698886221",
+        "offset": 458745,
+        "limit": 65535
+      }
+    },
+    {
+      "index": 17,
+      "error": "Error: native read error",
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q3-seed-oldroute-dev-xz-20261218-v1/originals_58.zip.xz",
+        "expected_version": "2050:57061072:4359436:1797707381698886221:1797707381698886221",
+        "offset": 1114095,
+        "limit": 65535
+      }
+    },
+    {
+      "index": 60,
+      "error": "Error: native read error",
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q3-seed-oldroute-dev-xz-20261218-v1/originals_58.zip.xz",
+        "expected_version": "2050:57061072:4359436:1797707381698886221:1797707381698886221",
+        "offset": 3932100,
+        "limit": 65535
+      }
+    },
+    {
+      "index": 61,
+      "error": "Error: native read error",
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q3-seed-oldroute-dev-xz-20261218-v1/originals_58.zip.xz",
+        "expected_version": "2050:57061072:4359436:1797707381698886221:1797707381698886221",
+        "offset": 3997635,
+        "limit": 65535
+      }
+    }
+  ],
+  "local_reader_notes": [
+    {
+      "kind": "exploratory_saved_schema_key",
+      "tool_chunk": "66b710",
+      "observed_error": "KeyError: nodes",
+      "cause": "The saved tree uses policy_nodes/first_branches; the exploratory inspector used live-object nodes. Corrected before the independent data verification. Full raw console was not separately preserved."
+    },
+    {
+      "stage": "pure local reference-copy preparation",
+      "copies": [
+        "BANK",
+        "RUN",
+        "SOURCE_MANIFEST",
+        "INPUT43"
+      ],
+      "cause": "apply_patch Add File supplied an extra terminal blank line; detected by exact size/SHA before data validation",
+      "candidate_or_received_originals_changed": false,
+      "tool_chunk": "281a82",
+      "correction": "Remove exactly one extra LF only after checking original expected size and SHA."
+    },
+    {
+      "kind": "corrected_JS_object_key_typo",
+      "error": "Cannot read properties of undefined (reading 'json')",
+      "cause": "Used dotted access on a filename ending .json only in final summary count; all group hashes had already passed.",
+      "correction": "Bracket access / count existing parsed groups; no original or candidate modified."
+    }
+  ],
+  "final_saved_data_checks": {
+    "count": 17222,
+    "passed": true
+  },
+  "final_transport_checks": {
+    "count": 1093,
+    "passed": true
+  },
+  "no_candidate_executed": true
+}

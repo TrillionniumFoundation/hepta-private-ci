@@ -1,0 +1,9 @@
+{
+  "schema": "hepta.root.saved-data-reader-negative.v1",
+  "phase": "page5 saved log byte comparison",
+  "error": "Using Uint8Array.map for hex strings coerced those strings to bytes, producing a false text-bytes mismatch",
+  "corrected": "Array.from(utf8(body), hex mapper) preserves strings",
+  "candidate_source_changed": false,
+  "H_reexecuted": false,
+  "corrected_equal": true
+}

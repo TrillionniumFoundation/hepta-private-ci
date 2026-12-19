@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.memory-generator.root-static-admission-defect.v1",
+  "execution": false,
+  "worker_old": "b3d602fff72b32659071986c65aa7069432cbc09",
+  "worker_latest": "9b5c57c31624858191ab6fddec6e5ab07e47193e",
+  "run": "2c6a10f668aa9651c99b8be9667a0b1a09df686c",
+  "issue": "canonical(spec) appends LF while CONTINUATION_SHA binds the compact JSON without LF",
+  "canonical_function": "def canonical(obj):\n    return (json.dumps(obj, sort_keys=True, separators=(\",\", \":\"), allow_nan=False)+\"\\n\").encode()\n\n",
+  "guard": "    need(sha(canonical(spec)) == CONTINUATION_SHA",
+  "expected_sha256": "b63107bf45e468c16c6e585df72499e4a3375f484ae340feadc547284711d01e",
+  "actual_with_LF": {
+    "bytes": 15997,
+    "sha256": "9c6393836f4ba434fa8bc270fd2bd43433de673c7ea4251038c83ba0a211a2a5"
+  },
+  "actual_without_LF": {
+    "bytes": 15996,
+    "sha256": "b63107bf45e468c16c6e585df72499e4a3375f484ae340feadc547284711d01e"
+  },
+  "static_result": "BLOCKED_BEFORE_EXECUTION",
+  "scope": "digest admission only; no claim about candidate scientific quality",
+  "source_changes_required": true,
+  "science_inputs_or_resource_change_required": false
+}
