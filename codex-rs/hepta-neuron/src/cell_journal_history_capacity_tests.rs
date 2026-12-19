@@ -4,6 +4,22 @@ use pretty_assertions::assert_eq;
 
 const Q: i64 = 1 << 24;
 
+struct WideEncoder;
+
+impl CellInputEncoderV1 for WideEncoder {
+    fn encode(
+        &self,
+        request: &CellEncodingRequestV1<'_>,
+    ) -> Result<CellEncodedInputV1, CellExecutionError> {
+        Ok(CellEncodedInputV1 {
+            encoder_digest: request.encoder_digest,
+            feature_vector_q24: (0..512).map(|value| value * 1024).collect(),
+            consumed_bytes: request.observation.len(),
+            truncated_bytes: 0,
+        })
+    }
+}
+
 struct WideModel;
 
 impl NeuronInferenceControlPort for WideModel {
@@ -45,6 +61,7 @@ fn real_wide_history_exceeds_material_budget_without_poisoning_the_owner() {
     definition.native.width = 256;
     definition.native.top_k = 16;
     definition.runtime.state_width = 256;
+    definition.runtime.input_feature_dimension = 512;
     definition.runtime.native_config_digest = checked(definition.native.digest());
     definition.runtime.resource_envelope.checkpoint_bytes = 65536;
     definition.max_resident_bytes = 131072;
@@ -84,6 +101,7 @@ fn real_wide_history_exceeds_material_budget_without_poisoning_the_owner() {
     ));
     let mut queries = Vec::new();
     let mut expected = Vec::new();
+    let mut expected_admissions = Vec::new();
     let mut pending = None;
     for index in 0..=24 {
         let now = 10 + index * 10;
@@ -102,11 +120,14 @@ fn real_wide_history_exceeds_material_budget_without_poisoning_the_owner() {
         let prepared = checked(prepare_cell_step(
             &definition,
             &journal,
-            &Encoder,
+            &WideEncoder,
             request,
             now,
         ));
         let inferred = checked(infer_cell(prepared, &mut journal, &mut WideModel, now + 1));
+        let admission_at_commit = checked(
+            checked(journal.pending_inference(&scope("run1"))).ok_or("wide admission"),
+        );
         let proposed = checked(decide_cell(inferred, now + 2));
         if index == 24 {
             pending = Some(proposed);
@@ -115,6 +136,10 @@ fn real_wide_history_exceeds_material_budget_without_poisoning_the_owner() {
         let receipt = checked(commit_cell_step(&mut journal, proposed, now + 3));
         let (query, state) = capture(&journal, &receipt);
         queries.push(query);
+        expected_admissions.push(CellHistoricalAdmissionV1 {
+            checkpoint: state.clone(),
+            admission_at_commit,
+        });
         expected.push(state);
     }
     checked(journal.file.seek(SeekFrom::Start(13)));
@@ -126,6 +151,20 @@ fn real_wide_history_exceeds_material_budget_without_poisoning_the_owner() {
     assert_eq!(
         checked(journal.witnessed_history(&queries[..8])).checkpoints,
         expected[..8]
+    );
+    assert_eq!(
+        checked(journal.witnessed_admission_history(&queries[..8])).admissions,
+        expected_admissions[..8]
+    );
+    // The original commit/checkpoint export fits, but adding original features
+    // and before-state material must reject this same set of real operations.
+    assert_eq!(
+        checked(journal.witnessed_history(&queries[..18])).checkpoints,
+        expected[..18]
+    );
+    assert_eq!(
+        journal.witnessed_admission_history(&queries[..18]),
+        Err(CellExecutionError::CapacityExceeded)
     );
     assert_eq!(
         journal.witnessed_history(&queries),

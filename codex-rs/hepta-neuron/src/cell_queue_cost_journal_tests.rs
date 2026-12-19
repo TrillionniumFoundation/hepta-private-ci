@@ -236,6 +236,16 @@ fn legacy_committed_history_replays_but_all_unmeasured_pending_history_holds() {
         let mut journal = fixture.open();
         match committed {
             Some(receipt) => {
+                let history = checked(journal.witnessed_admission_history(&[
+                    CellHistoricalCheckpointQueryV1 {
+                        commit_frame_anchor: checked(journal.head.ok_or("legacy commit")),
+                        scope: receipt.scope.clone(),
+                        operation_id: receipt.operation_id.clone(),
+                        semantic_request_digest: receipt.semantic_request_digest,
+                    },
+                ]));
+                assert_eq!(history.admissions[0].admission_at_commit, admission);
+                assert_eq!(history.admissions[0].checkpoint.receipt, receipt);
                 assert_eq!(
                     checked(journal.lookup(
                         &receipt.scope,

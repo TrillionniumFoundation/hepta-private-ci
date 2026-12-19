@@ -1,6 +1,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "cell_journal_admission_history_tests.rs"]
+mod admission;
+
 fn commit<W: AnchorWitnessStore>(
     journal: &mut CellOwnerJournalV1<W>,
     input: CellStepInputV1,
