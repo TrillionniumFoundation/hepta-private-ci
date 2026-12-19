@@ -260,7 +260,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 status,
                 drive_q24: observed.drive_q24,
                 prediction_q24: observed.prediction_q24,
-                observed_memory_bytes: observed.observed_memory_bytes,
+                observed_memory_bytes: loaded_selected_bytes.max(observed.observed_memory_bytes),
                 transient_allocation_bytes: observed.transient_allocation_bytes,
                 queue_age_micros: observed.queue_age_micros,
                 latency_micros: observed.latency_micros,
@@ -308,6 +308,7 @@ mod tests {
     #[derive(Default)]
     struct BatchMock {
         reported_transient_bytes: Option<u64>,
+        reported_resident_bytes: Option<u64>,
         batches: usize,
         single_calls: usize,
         truncated: bool,
@@ -376,7 +377,7 @@ mod tests {
                         },
                         drive_q24: vec![1 << 24; req.expected_output_width],
                         prediction_q24: vec![0; req.expected_output_width],
-                        observed_memory_bytes: 2048,
+                        observed_memory_bytes: self.reported_resident_bytes.unwrap_or(2048),
                         transient_allocation_bytes: self.reported_transient_bytes.unwrap_or(128),
                         queue_age_micros: 3,
                         latency_micros: 10,
@@ -482,6 +483,28 @@ mod tests {
         assert_eq!(worker.driver.single_calls, 0);
         assert!(worker.active_requests.is_empty());
         assert_eq!(worker.models["model.v2"].active_requests, 0);
+    }
+
+    #[test]
+    fn batch_observations_keep_the_loaded_model_residency() {
+        let mut worker = worker(BatchMock {
+            reported_resident_bytes: Some(512),
+            ..BatchMock::default()
+        });
+        let results = worker
+            .run_neuron_features_batch(
+                100,
+                "model.v2",
+                vec![feature("request.1", 'b'), feature("request.2", 'c')],
+            )
+            .expect("batch");
+        assert_eq!(
+            results
+                .iter()
+                .map(|result| result.observed_memory_bytes)
+                .collect::<Vec<_>>(),
+            [1024, 1024]
+        );
     }
 
     #[test]
