@@ -66,6 +66,10 @@ pub(crate) use work::OriginalQ24TrainingWorkObservedV1;
 #[cfg(test)]
 pub(crate) use work::original_q24_work_contract;
 
+#[cfg(test)]
+#[path = "cell_composed_q24_training_owner_test_support.rs"]
+mod test_support;
+
 /// Owns one exact frozen Dataset cut and its bounded native optimizer. Transfer
 /// exclusive file ownership; writable duplicate descriptors are not supported.
 /// The witness must retain its original independent rollback domain on reopen.

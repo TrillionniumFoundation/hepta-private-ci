@@ -35,14 +35,17 @@ fn q24_anchored_training_observation_preserves_actual_result_and_refuses_rebound
             data.clone(),
             rule,
         )?;
-        let empty = fs::read(root.path().join("job"))?;
+        let empty = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
         assert!(matches!(
             owner.read_learning_observation(&prefix),
             Err(OwnerError::Store(
                 ProductEvaluationExecutionStoreErrorV1::Missing
             ))
         ));
-        assert_eq!(fs::read(root.path().join("job"))?, empty);
+        assert_eq!(
+            owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+            empty
+        );
         let result = owner.fit_or_readback(&AtomicBool::new(/*v*/ false))?;
         let identity = result_identity(&result)?;
         let observed = owner.read_learning_observation(&prefix)?;
@@ -104,7 +107,7 @@ fn q24_anchored_training_observation_preserves_actual_result_and_refuses_rebound
             }
             _ => anyhow::bail!("owner manufactured another role's outcome"),
         }
-        let saved = fs::read(root.path().join("job"))?;
+        let saved = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
         for change in ["source", "weights", "dataset", "budget"] {
             let mut rebound = prefix.clone();
             match change {
@@ -120,7 +123,10 @@ fn q24_anchored_training_observation_preserves_actual_result_and_refuses_rebound
                 owner.read_learning_observation(&rebound),
                 Err(OwnerError::Binding(_))
             ));
-            assert_eq!(fs::read(root.path().join("job"))?, saved);
+            assert_eq!(
+                owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+                saved
+            );
         }
         drop(owner);
         let plan = original_plan(baseline, &prefix, &data, rule)?;
@@ -132,7 +138,10 @@ fn q24_anchored_training_observation_preserves_actual_result_and_refuses_rebound
             rule,
         )?;
         assert_eq!(owner.read_learning_observation(&prefix)?, observed);
-        assert_eq!(fs::read(root.path().join("job"))?, saved);
+        assert_eq!(
+            owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+            saved
+        );
         assert_eq!(fs::read(root.path().join("heads"))?, original_heads);
         let mut coordinator = LearningIterationCoordinatorV1::from_snapshot(prefix)?;
         let mut receipt = learning_test_receipt(&coordinator, observed.observation().clone());

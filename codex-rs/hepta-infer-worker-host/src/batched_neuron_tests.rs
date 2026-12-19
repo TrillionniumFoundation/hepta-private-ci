@@ -185,8 +185,9 @@ fn runner_with_batch_size_unbound(
     };
     #[cfg(unix)]
     prepare_private_authority_directory(directory);
+    // Let the real owner create the leaf with private Windows ownership and ACLs.
     let authority = FinalUseAuthority::open_state_dir(
-        directory,
+        &directory.join("final-use-state"),
         "security-owner".into(),
         signing_key.verifying_key().to_bytes(),
         head,
@@ -748,8 +749,9 @@ fn elapsed_planning_and_claim_time_cannot_dispatch_an_expired_request() {
     request.authorization.deadline_ms = 110;
     #[cfg(unix)]
     prepare_private_authority_directory(directory.path());
+    // Match the shared fixture: the real owner creates the private state leaf.
     let authority = FinalUseAuthority::open_state_dir(
-        directory.path(),
+        &directory.path().join("final-use-state"),
         "security-owner".into(),
         signer.verifying_key().to_bytes(),
         FinalUseRevocations {

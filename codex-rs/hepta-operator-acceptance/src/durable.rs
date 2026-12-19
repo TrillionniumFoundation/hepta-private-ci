@@ -407,6 +407,13 @@ fn open_sidecar_lock(root: &Path, create: bool) -> Result<SidecarLock, Acceptanc
     }
     #[cfg(windows)]
     windows::verify_unchanged(&file, &path, &windows_before, "sidecar lock")?;
+    #[cfg(windows)]
+    file.try_lock().map_err(|error| match error {
+        std::fs::TryLockError::WouldBlock => {
+            invalid("another operator-acceptance process holds the sidecar lock")
+        }
+        std::fs::TryLockError::Error(error) => error.into(),
+    })?;
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;
@@ -543,3 +550,7 @@ fn sort_value(value: &mut Value) {
 fn invalid(message: impl Into<String>) -> AcceptanceError {
     AcceptanceError::Invalid(message.into())
 }
+
+#[cfg(test)]
+#[path = "durable_lock_tests.rs"]
+mod lock_tests;

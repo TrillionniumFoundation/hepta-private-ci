@@ -283,12 +283,16 @@ fn q24_feature_original_pending_reopens_control_and_cell_without_native_reexecut
         &mut control,
         /*now_micros*/ 14,
     )?;
+    // Read the physical files after both owners release their OS locks.
+    // The recovered inference is owned data; committing below uses a cold Cell.
+    drop((cell, control));
     assert_eq!(
         fs::read(root.path().join("control.journal"))?,
         control_bytes
     );
     assert_eq!(fs::read(root.path().join("cell.journal"))?, cell_bytes);
     assert_eq!(fs::read(root.path().join("cell.witness"))?, witness_bytes);
+    let mut cell = journal(root.path(), &definition, &input)?;
     let committed = commit_cell_step(
         &mut cell,
         decide_cell(inferred, /*now_micros*/ 14)?,

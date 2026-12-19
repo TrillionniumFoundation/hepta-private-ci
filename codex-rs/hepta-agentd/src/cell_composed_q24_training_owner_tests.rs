@@ -107,7 +107,7 @@ fn q24_training_owner_cold_readback_preserves_candidate_and_no_update() -> anyho
             target == Q
         );
         let expected = result_identity(&original)?;
-        let saved = fs::read(root.path().join("job"))?;
+        let saved = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
         assert_eq!(
             result_identity(&owner.fit_or_readback(&AtomicBool::new(/*v*/ true))?)?,
             expected
@@ -132,7 +132,10 @@ fn q24_training_owner_cold_readback_preserves_candidate_and_no_update() -> anyho
             let before = predict(&baseline, &selected, [Q / 4, Q / 8], "cold-baseline")?;
             assert_eq!((&after[1..], after[0]), (&before[1..], 7 * Q / 8));
         }
-        assert_eq!(fs::read(root.path().join("job"))?, saved);
+        assert_eq!(
+            owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+            saved
+        );
         assert_eq!(fs::read(root.path().join("heads"))?, original_heads);
     }
     Ok(())
@@ -167,7 +170,7 @@ fn q24_training_owner_cancelled_admission_never_retrains_after_reopen() -> anyho
         owner.fit_or_readback(&AtomicBool::new(/*v*/ true)),
         Err(OwnerError::Training(CellQ24TrainingErrorV1::Cancelled))
     ));
-    let admitted = fs::read(root.path().join("job"))?;
+    let admitted = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
     drop(owner);
     let plan = original_plan(baseline, &prefix, &data, rule)?;
     let mut recovered = CellQ24TrainingOwnerV1::recover(
@@ -186,7 +189,10 @@ fn q24_training_owner_cancelled_admission_never_retrains_after_reopen() -> anyho
         recovered.read_learning_observation(&prefix),
         Err(OwnerError::Pending)
     ));
-    assert_eq!(fs::read(root.path().join("job"))?, admitted);
+    assert_eq!(
+        recovered.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+        admitted
+    );
     Ok(())
 }
 
@@ -261,7 +267,7 @@ fn q24_training_owner_recovers_lost_admission_and_completion_witness_acks() -> a
                 owner.read_learning_observation(&prefix),
                 Err(OwnerError::CommitUncertain)
             ));
-            let saved = fs::read(root.path().join("job"))?;
+            let saved = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
             drop(owner);
             let plan = original_plan(baseline, &prefix, &data, rule)?;
             let mut owner = CellQ24TrainingOwnerV1::recover(
@@ -283,7 +289,10 @@ fn q24_training_owner_recovers_lost_admission_and_completion_witness_acks() -> a
                     result_identity(&recovered)?
                 );
             }
-            assert_eq!(fs::read(root.path().join("job"))?, saved);
+            assert_eq!(
+                owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?,
+                saved
+            );
         }
     }
     Ok(())
@@ -314,9 +323,9 @@ fn q24_training_owner_rejects_changed_binding_rollback_and_torn_completion() -> 
         data.clone(),
         rule,
     )?;
-    let genesis = fs::read(root.path().join("job"))?;
+    let genesis = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
     owner.fit_or_readback(&AtomicBool::new(/*v*/ false))?;
-    let completed = fs::read(root.path().join("job"))?;
+    let completed = owner.qualification_file_bytes(/*maximum_bytes*/ 8 * 1024 * 1024)?;
     drop(owner);
     // Different data under the same operation and source-dataset label still
     // changes its frozen rule and complete job binding; it is not a new claim.

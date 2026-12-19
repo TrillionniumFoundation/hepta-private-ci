@@ -4,6 +4,7 @@
 use std::os::unix::fs::MetadataExt;
 use std::sync::Mutex;
 
+use super::owner_observation::CurrentObservationFenceV1;
 use super::*;
 
 #[path = "owner_selection_files.rs"]
@@ -31,6 +32,7 @@ pub struct LearningArtifactReadViewV1 {
     root: PathBuf,
     consumer_uid: u32,
     directories: Vec<DirectoryPin>,
+    observation_fence: CurrentObservationFenceV1,
     verifier: ArtifactOwnerVerifierV1,
     state: Mutex<ReadState>,
 }
@@ -50,10 +52,12 @@ impl LearningArtifactReadViewV1 {
             .into_iter()
             .map(|relative| directory(&root, relative, consumer_uid))
             .collect::<Result<Vec<_>, _>>()?;
+        let observation_fence = CurrentObservationFenceV1::open_existing(&root)?;
         let reader = Self {
             root,
             consumer_uid,
             directories,
+            observation_fence,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             state: Mutex::new(ReadState {
                 floor: retained_floor,
@@ -113,6 +117,7 @@ impl LearningArtifactReadViewV1 {
         }
         state.fenced = true;
         self.require_directories()?;
+        let observation = self.observation_fence.acquire_bounded()?;
         let view = current_reader::ArtifactOwnerStoreReader {
             root: &self.root,
             verifier: &self.verifier,
@@ -121,6 +126,7 @@ impl LearningArtifactReadViewV1 {
         if !view.recovery_required_operations()?.is_empty() {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
+        observation.require_acknowledged(&view)?;
         let before = view
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
@@ -132,6 +138,7 @@ impl LearningArtifactReadViewV1 {
             return Err(ArtifactOwnerHostError::Indeterminate);
         }
         self.require_directories()?;
+        observation.validate()?;
         state.floor = after.signed;
         state.observed_at = now;
         state.fenced = false;
@@ -150,6 +157,13 @@ impl LearningArtifactReadViewV1 {
         }
         state.fenced = true;
         self.require_directories()?;
+        let observation = self.observation_fence.acquire_bounded()?;
+        let view = current_reader::ArtifactOwnerStoreReader {
+            root: &self.root,
+            verifier: &self.verifier,
+            required_current_head: Some(&state.floor),
+        };
+        observation.require_acknowledged(&view)?;
         let (binding, floor) = state
             .withdrawal
             .as_ref()
@@ -163,6 +177,7 @@ impl LearningArtifactReadViewV1 {
             *binding,
         )?;
         self.require_directories()?;
+        observation.validate()?;
         state.withdrawal = Some((*binding, current.clone()));
         state.fenced = false;
         Ok(current)
@@ -199,3 +214,7 @@ fn directory(
         mode: metadata.mode(),
     })
 }
+
+#[cfg(test)]
+#[path = "owner_original_reader_tests.rs"]
+mod tests;
