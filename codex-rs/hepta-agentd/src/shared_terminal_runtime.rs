@@ -24,20 +24,22 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
-#[path = "shared_terminal_pen_runtime.rs"]
-mod pen;
-#[path = "shared_terminal_runtime_observed.rs"]
-mod observed;
-#[path = "shared_terminal_process_memory.rs"]
-mod process_memory;
 #[path = "shared_terminal_attempt_settlement.rs"]
 mod attempt_settlement;
-pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};
+#[path = "shared_terminal_runtime_observed.rs"]
+mod observed;
+#[path = "shared_terminal_pen_runtime.rs"]
+mod pen;
+#[path = "shared_terminal_process_memory.rs"]
+mod process_memory;
+pub use attempt_settlement::TerminalAttemptCheckpointV3;
+pub use attempt_settlement::TerminalAttemptHistoryV3;
+pub use attempt_settlement::TerminalAttemptOpenV1;
+pub use attempt_settlement::TerminalAttemptReadbackV1;
+pub use attempt_settlement::TerminalAttemptStoreErrorV1;
+pub use attempt_settlement::TerminalLegacyTrainingOutcomeV2;
 #[path = "shared_terminal_table_update_runtime.rs"]
 mod table_update;
-pub use table_update::TerminalTableUpdateAttemptV2;
-pub use table_update::TerminalTableUpdateErrorV2;
-pub use table_update::TerminalTableUpdateRequestV2;
 pub use process_memory::ProcessMemoryObservationErrorV2;
 pub use process_memory::ProcessMemoryRefusalV2;
 pub use process_memory::ProcessMemorySampleV2;
@@ -46,6 +48,9 @@ pub use process_memory::SharedTerminalProcessTrainingAttemptV2;
 pub use process_memory::SharedTerminalProcessTrainingErrorV2;
 pub use process_memory::SharedTerminalProcessTrainingRequestV2;
 pub use process_memory::SharedTerminalProcessWorkV2;
+pub use table_update::TerminalTableUpdateAttemptV2;
+pub use table_update::TerminalTableUpdateErrorV2;
+pub use table_update::TerminalTableUpdateRequestV2;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -264,9 +269,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
-            Request::ObserveCurrentNativeTerminal(request) => Reply::CurrentNativeTerminal(Box::new(
-                self.observe_current_native_terminal(*request, state, cancellation).await?,
-            )),
+            Request::ObserveCurrentNativeTerminal(request) => {
+                Reply::CurrentNativeTerminal(Box::new(
+                    self.observe_current_native_terminal(*request, state, cancellation)
+                        .await?,
+                ))
+            }
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,
@@ -418,24 +426,42 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Reply::Candidate(Box::new(candidate))
             }
             request @ Request::TrainBoundObserved { .. } => {
-                self.train_bound_observed(request, state, cancellation).await?
+                self.train_bound_observed(request, state, cancellation)
+                    .await?
             }
             Request::TrainBoundProcessObservedV2(request) => {
-                self.train_bound_process_observed_v2(*request, state, cancellation).await
+                self.train_bound_process_observed_v2(*request, state, cancellation)
+                    .await
             }
-            Request::TrainWithAttemptV2 { .. } => return Err(SharedTerminalRuntimeErrorV1::Binding("nested training envelope")),
-            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,
+            Request::TrainWithAttemptV2 { .. } => {
+                return Err(SharedTerminalRuntimeErrorV1::Binding(
+                    "nested training envelope",
+                ));
+            }
+            Request::ReadTerminalAttemptV1 { attempt_id } => {
+                self.read_terminal_attempt_v1(&attempt_id)?
+            }
             Request::ReadTerminalAttemptStoreV3 => self.read_terminal_attempt_store_v3()?,
-            Request::ResumeTerminalAttemptsV3 { expected } => self.manage_terminal_attempt_v3(&expected, false)?,
-            Request::RollTerminalAttemptSegmentV3 { expected } => self.manage_terminal_attempt_v3(&expected, true)?,
-            Request::TrainTerminalTableSettledV1 { attempt_id, request } => {
-                self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?
+            Request::ResumeTerminalAttemptsV3 { expected } => {
+                self.manage_terminal_attempt_v3(&expected, false)?
+            }
+            Request::RollTerminalAttemptSegmentV3 { expected } => {
+                self.manage_terminal_attempt_v3(&expected, true)?
+            }
+            Request::TrainTerminalTableSettledV1 {
+                attempt_id,
+                request,
+            } => {
+                self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation)
+                    .await?
             }
             Request::TrainTerminalTableV2(request) => {
-                self.train_terminal_table_update_v2(*request, state, cancellation).await
+                self.train_terminal_table_update_v2(*request, state, cancellation)
+                    .await
             }
             Request::PublishTerminalTableV2 { candidate, request } => {
-                self.publish_terminal_table_update_v2(*candidate, *request, state, cancellation).await?
+                self.publish_terminal_table_update_v2(*candidate, *request, state, cancellation)
+                    .await?
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay
