@@ -231,9 +231,18 @@ fn agentd_neuron_owner_commits_feature_output_and_reopens_durable_state() {
         checked(recovered.runtime().current_anchor()),
         Some(first_anchor)
     );
-    // A stale checkpoint must be rejected before the product inference port.
+    // Zero is invalid after bootstrap, before checkpoint matching.
     assert_eq!(
         recovered.tick(input(2, Digest32::ZERO)),
+        Err(NeuronRuntimeError::InvalidInput)
+    );
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    let stale_checkpoint = Digest32::of_bytes(b"stale checkpoint");
+    assert_ne!(stale_checkpoint, Digest32::ZERO);
+    assert_ne!(stale_checkpoint, first_anchor.checkpoint_digest);
+    // A stale checkpoint must be rejected before the product inference port.
+    assert_eq!(
+        recovered.tick(input(2, stale_checkpoint)),
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
     assert_eq!(calls.load(Ordering::SeqCst), 1);
