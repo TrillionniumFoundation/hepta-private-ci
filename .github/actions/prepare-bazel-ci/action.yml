@@ -89,6 +89,14 @@ runs:
         CACHE_CONFIG: ${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'BUILD.bazel', 'defs.bzl', 'codex-rs/Cargo.toml', 'codex-rs/Cargo.lock', 'codex-rs/rust-toolchain.toml', '.github/actions/setup-ci/action.yml', '.github/actions/setup-bazel-ci/action.yml', '.github/scripts/run-bazel-ci.sh', '.github/scripts/run_bazel_with_buildbuddy.py', '.github/workflows/bazel.yml') }}
       run: |
         set -euo pipefail
+        # The hosted macOS release exhausted its disk while outputs accumulated.
+        # Avoid copying those outputs into an additional unbounded action CAS.
+        # Keep the existing CI disk-cache policy; repository/remote caches remain.
+        if [[ "${RUNNER_OS}" == "macOS" && "${RUNNER_ENVIRONMENT:-}" == "github-hosted" ]]; then
+          printf 'BAZEL_NATIVE_DISK_CACHE=\n' >> "${GITHUB_ENV}"
+          echo "Hosted macOS keeps the Bazel output tree without a second action CAS."
+          exit 0
+        fi
         native_disk_cache="${CI_BUILD_ROOT}/bazel-native-action-cache/${RUNNER_OS}-${RUNNER_ARCH}/${TARGET}/${CACHE_SCOPE}"
         mkdir -p "${native_disk_cache}"
         cache_prefix="bazel-native-actions-v1-${RUNNER_OS}-${RUNNER_ARCH}-${ImageOS:-unknown}-${ImageVersion:-unknown}-${TARGET}-${CACHE_SCOPE}-${CACHE_CONFIG}-"

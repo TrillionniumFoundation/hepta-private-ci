@@ -679,6 +679,23 @@ jobs:
           target: ${{ matrix.target }}
           cache-scope: bazel-${{ github.job }}
 
+      - name: Record hosted macOS disk capacity before release build
+        if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && runner.os == 'macOS' && runner.environment == 'github-hosted'
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          # Observe the selected toolchain; no Xcode, SDK, or build input is removed.
+          xcode-select -p
+          xcrun --sdk macosx --show-sdk-path
+          df -Pk "${GITHUB_WORKSPACE}" "${RUNNER_TEMP}" "${CI_BUILD_ROOT}"
+          for path in "${BAZEL_OUTPUT_BASE}" "${BAZEL_REPOSITORY_CACHE}" \
+            "${BAZEL_REPO_CONTENTS_CACHE}" "${CI_BUILD_ROOT}/bazel-native-action-cache"; do
+            if [[ -d "${path}" ]]; then
+              du -sk "${path}"
+            fi
+          done
+
       - name: bazel build verify-release-build targets
         id: bazel_execution
         env:
@@ -720,6 +737,20 @@ jobs:
             "${bazel_build_args[@]}" \
             -- \
             "${bazel_targets[@]}"
+
+      - name: Record hosted macOS disk capacity after release build
+        if: always() && !cancelled() && github.repository == 'TrillionniumFoundation/hepta-private-ci' && runner.os == 'macOS' && runner.environment == 'github-hosted'
+        continue-on-error: true
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          df -Pk "${GITHUB_WORKSPACE}" "${RUNNER_TEMP}" "${CI_BUILD_ROOT}"
+          for path in "${BAZEL_OUTPUT_BASE}" "${BAZEL_REPOSITORY_CACHE}" \
+            "${BAZEL_REPO_CONTENTS_CACHE}" "${CI_BUILD_ROOT}/bazel-native-action-cache"; do
+            if [[ -d "${path}" ]]; then
+              du -sk "${path}"
+            fi
+          done
 
       - name: Verify Bazel builds bwrap
         if: runner.os == 'Linux'
