@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.cell-owner-after-control.api-impact.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_repository_directory": "publication_queue/repo_audit_v2/cell_api_impact_3a8",
+  "source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+  "tree": "a423ae90eff68fb5be8a2b07a9a3fa9bc75b09ea",
+  "parent": "00da7b1316e0db5ba2db218314d1d927231971ec",
+  "result": "NO_STATIC_IN_REPOSITORY_API_BLOCKER_FOUND_WITH_ENGINEERING_PENDING",
+  "patch_prepared": false,
+  "reason_no_patch": "No concrete fixed-tree missing match arm, derive, Display, serialization requirement or Cargo dependency defect was established.",
+  "files": [
+    {
+      "filename": "SOURCE_READING_LEDGER.json",
+      "bytes": 250639,
+      "sha256": "997d6af9e8527c396119d8ad97b033f316a08bbf5db3e07c8c44795c47d48f2f",
+      "git_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f",
+      "lines": 7624,
+      "git_readback_equal": true
+    },
+    {
+      "filename": "CI_READONLY_OBSERVATION.json",
+      "bytes": 487474,
+      "sha256": "29e30ef96593bc59a7c0a8ee8a41fd29d902ee5717324a1a8a348332dcd465a8",
+      "git_blob": "4179531c55b1012bebf0aa7d1995020fde1bfc50",
+      "lines": 522,
+      "git_readback_equal": true
+    },
+    {
+      "filename": "CELL_OWNER_AFTER_CONTROL_API_IMPACT_ZH.md",
+      "bytes": 8325,
+      "sha256": "41de50ec5bf61e3f5bfcefaa170d5f00241253a68e36f8487a9f88ea43a3bb95",
+      "git_blob": "da66d1a9b17aa5d0b6fb62ca53a7d849854324b6",
+      "lines": 75,
+      "git_readback_equal": true
+    }
+  ],
+  "coverage": {
+    "lexical_rust_files": 425,
+    "lexical_rust_bytes": 5779895,
+    "new_full_source_reads": 7,
+    "direct_reverse_dependency_crates": 3,
+    "whole_repository_semantic_audit": false
+  },
+  "observations": {
+    "new_combined_run": 50426317393,
+    "new_combined_status": "queued",
+    "old_joint_run": 50417917466,
+    "old_joint_status": "queued",
+    "prompt_run": 50406283311,
+    "prompt_status": "completed/failure",
+    "rollover_run": 50410430082,
+    "rollover_status": "completed/failure",
+    "clock_after_non_atomic_reads": "2026-12-19 01:41:36 UTC"
+  },
+  "restrictions": {
+    "candidate_executed": false,
+    "ast_or_import": false,
+    "compiled_or_tested": false,
+    "H_used": false,
+    "git_tree_commit_ref_written": false,
+    "downloaded_zip": false,
+    "local_materialization_claimed": false
+  },
+  "boundaries": [
+    "Current in-repository scope only; unseen exhaustive matches may require a new enum arm.",
+    "Display delegates to Debug; Error::source remains default None.",
+    "No new serde/wire/durable error codec, no settled-cost or producer authority inference.",
+    "Old failure substage unknown without actual logs/ZIP; platform digests are metadata only."
+  ]
+}

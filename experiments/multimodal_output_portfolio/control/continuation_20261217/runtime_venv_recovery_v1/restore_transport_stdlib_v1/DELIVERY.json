@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.fixed-transport-stdlib-restore-delivery.v2",
+  "prepared_only": true,
+  "restore_executed_by_author": false,
+  "root_is_only_dispatch_owner": true,
+  "diagnostic_actual_stdout": {
+    "git_blob": "3815957a8b57c5927b07c108e4c25086410c8f3c",
+    "bytes": 1721,
+    "sha256": "e79092d883d1bfb48dabf7d25f68bef7f0d66d27d694584e8fe5bd9cc8badf9b"
+  },
+  "diagnostic_status_git": "d2696de29d653d12b93b2ee968cae610388c0860",
+  "artifacts": [
+    {
+      "path": "restore_transport_stdlib.py",
+      "git_blob": "f54aebf2b3d2418b2e29a579c92c664aa89292a0",
+      "bytes": 5138,
+      "sha256": "28ebd50cbe85eb604cf6b93e2c4d7ff6a82ea353ddfb374cd5c0cccc7a0291d2"
+    },
+    {
+      "path": "PROCESS.json",
+      "git_blob": "445d9ce86410b91cd528f584b64b230cc5dcad49",
+      "bytes": 5886,
+      "sha256": "e86375346caa6bfaa0d54eb8f36dbeb4cfacfbf027c49168340503b122fec81b"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "git_blob": "3caa1eafa7ab817e820031b45079075b61846bb0",
+      "bytes": 3819,
+      "sha256": "d23dc674d26bd88e71fb7029d7eda74875c0785b9817a7b81c1ee51b92c768fc"
+    }
+  ],
+  "source_readback_verified": true,
+  "process_readback_verified": true,
+  "protocol_readback_verified": true,
+  "import_closure_report": {
+    "git_blob": "35181aab1acf2145c8a5eac913dfbd93a279792a",
+    "bytes": 3780,
+    "sha256": "c4fca024d0167671454b4ceb4032d301421cb21c22e5153ae5c9044c6f7d91d0"
+  },
+  "independent_peer": {
+    "git_blob": "ef84a89f3fc633a9740ede245c88a44ba21643fa",
+    "bytes": 3625,
+    "sha256": "8756a287827fc573a90833294c551bdbdc2dc4b6c1e153c0272a0641cc0eaca0",
+    "conclusion": "PASS_STATIC_WITH_ACTUAL_CREATION_REQUIRED",
+    "full_text_read_by_author": true
+  },
+  "notes": [
+    "The failed original phase18 exit127 and complete empty logs remain unchanged.",
+    "The transport source chain has only stdlib imports; no old third-party environment is claimed to be restored.",
+    "V6 scientific environment remains absent and requires a separate complete fixed 39-distribution recovery.",
+    "No candidate execution, AST/import, H mutation, or ref write was performed in this preparation."
+  ],
+  "preceding_pending_delivery": "73aab1c69b875fbaae8d5f34311b5b9839a660aa",
+  "root_dispatch": {
+    "job_id": "1a28bf97aa8-774e-6d61",
+    "request_digest": "e78ceabb35a48df3bfdd8ab3dd5d9b2a4652422f0015a5776598f73963cbdf03",
+    "state": "launched",
+    "source": "ROOT normal H observation; authoritative terminal still pending at delivery"
+  }
+}

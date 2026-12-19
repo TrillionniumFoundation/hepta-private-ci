@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.fixed-transport-stdlib-source-observations.v1",
+  "candidate_execution": false,
+  "source_reading_only": true,
+  "sources": [
+    {
+      "label": "phase18_successor",
+      "git_blob": "f219101c32f6a76d1265359de80a530282e1d652",
+      "bytes": 39378,
+      "imports": [
+        {
+          "line": 2,
+          "text": "import concurrent.futures as cf"
+        },
+        {
+          "line": 3,
+          "text": "import hashlib, json, os, re, resource, stat, sys, threading, time"
+        },
+        {
+          "line": 4,
+          "text": "from pathlib import Path"
+        }
+      ],
+      "load_sites": [
+        {
+          "line": 56,
+          "text": "    exec(compile(raw, str(PRODUCER), \"exec\"), namespace)"
+        }
+      ]
+    },
+    {
+      "label": "e302_recovery",
+      "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c",
+      "bytes": 30750,
+      "imports": [
+        {
+          "line": 2,
+          "text": "import concurrent.futures as cf"
+        },
+        {
+          "line": 3,
+          "text": "import hashlib, json, os, re, resource, stat, sys, threading, time"
+        },
+        {
+          "line": 4,
+          "text": "from pathlib import Path"
+        }
+      ],
+      "load_sites": [
+        {
+          "line": 53,
+          "text": "    exec(compile(raw, str(PRODUCER), \"exec\"), namespace)"
+        }
+      ]
+    },
+    {
+      "label": "mib_v2",
+      "git_blob": "3b635188abb806bb553a347c40689cf29eec8c6a",
+      "bytes": 38638,
+      "imports": [
+        {
+          "line": 2,
+          "text": "import concurrent.futures as cf"
+        },
+        {
+          "line": 3,
+          "text": "import hashlib, json, os, re, resource, stat, sys, threading, time"
+        },
+        {
+          "line": 4,
+          "text": "from pathlib import Path"
+        }
+      ],
+      "load_sites": [
+        {
+          "line": 56,
+          "text": "    exec(compile(raw, str(PRODUCER), \"exec\"), namespace)"
+        }
+      ]
+    },
+    {
+      "label": "frozen_phase_producer",
+      "git_blob": "c34e5632a15202da95986d1bd7819b5e8caa1271",
+      "bytes": 19194,
+      "imports": [
+        {
+          "line": 2,
+          "text": "import concurrent.futures as cf"
+        },
+        {
+          "line": 3,
+          "text": "import hashlib, json, os, re, resource, stat, sys, threading, time"
+        },
+        {
+          "line": 4,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 5,
+          "text": "from urllib.error import HTTPError, URLError"
+        },
+        {
+          "line": 6,
+          "text": "from urllib.parse import urljoin, urlsplit"
+        },
+        {
+          "line": 7,
+          "text": "from urllib.request import Request, HTTPRedirectHandler, build_opener"
+        }
+      ],
+      "load_sites": [
+        {
+          "line": 55,
+          "text": "    exec(compile(raw, str(HELPER), \"exec\"), namespace)"
+        }
+      ]
+    },
+    {
+      "label": "frozen_prefix_helper",
+      "git_blob": "fab5d10da45bc458e50031f3ff1cdae2b91c3bee",
+      "bytes": 14150,
+      "imports": [
+        {
+          "line": 2,
+          "text": "import hashlib, json, os, resource, shutil, stat, sys, time"
+        },
+        {
+          "line": 3,
+          "text": "from pathlib import Path"
+        }
+      ],
+      "load_sites": []
+    }
+  ],
+  "statement": "All explicit imports in these five fixed complete source texts are Python standard-library modules. The only dynamic loads are the pinned c34 producer and pinned fab5 helper, in a non-main namespace; no third-party package installation is required by these transport sources. This does not claim current TLS connectivity, certificate-store availability, source-file presence, or successful transfer."
+}
