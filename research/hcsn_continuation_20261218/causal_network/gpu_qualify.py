@@ -46,19 +46,36 @@ def main(payload):
     environment = {"python": platform.python_version(), "numpy": np.__version__,
                    "torch": torch.__version__, "torch_cuda": torch.version.cuda}
 
+    def persist(summary):
+        np.savez_compressed("hcsn_gpu_arrays.partial.npz", **arrays)
+        Path("hcsn_gpu_arrays.partial.npz").replace("hcsn_gpu_arrays.npz")
+        temporary = Path("hcsn_gpu_results.partial.json")
+        temporary.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+        temporary.replace("hcsn_gpu_results.json")
+
     def emit(name, passed, **data):
         records.append({"name": name, "passed": bool(passed), **data})
+        persist({"status": "running", "passed": False, "protocol": protocol,
+                 "environment": environment, "records": records,
+                 "elapsed_seconds": time.perf_counter() - start,
+                 "payload_sha256": payload["payload_sha256"], "sources": payload["source_hashes"]})
         print(json.dumps({"stage": name, "passed": bool(passed)}), flush=True)
 
     def compare(name, actual, expected, gradient=False):
         actual, expected = np.asarray(actual), np.asarray(expected)
         prefix = "gradient" if gradient else "value"
-        error = np.abs(actual - expected)
-        allowed = protocol[prefix + "_atol"] + protocol[prefix + "_rtol"] * np.abs(expected)
         arrays[name + "_actual"] = actual
         arrays[name + "_expected"] = expected
-        emit(name, actual.shape == expected.shape and np.all(error <= allowed),
-             maximum_error=float(error.max()), shape=list(actual.shape))
+        finite = np.isfinite(actual).all() and np.isfinite(expected).all()
+        shape_match = actual.shape == expected.shape
+        if finite and shape_match:
+            error = np.abs(actual - expected)
+            allowed = protocol[prefix + "_atol"] + protocol[prefix + "_rtol"] * np.abs(expected)
+            passed, maximum = bool(np.all(error <= allowed)), float(error.max())
+        else:
+            passed, maximum = False, None
+        emit(name, passed, maximum_error=maximum, finite=bool(finite), shape_match=shape_match,
+             shape=list(actual.shape), expected_shape=list(expected.shape))
 
     def numpy(value):
         return value.detach().cpu().numpy()
@@ -159,11 +176,10 @@ def main(payload):
                      scope=protocol["timing_scope"])
     except Exception as exc:
         failure = {"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc()}
-    summary = {"passed": failure is None and bool(records) and all(r["passed"] for r in records),
+    summary = {"status": "complete", "passed": failure is None and bool(records) and all(r["passed"] for r in records),
                "protocol": protocol, "environment": environment, "records": records,
                "failure": failure, "elapsed_seconds": time.perf_counter() - start,
                "payload_sha256": payload["payload_sha256"], "sources": payload["source_hashes"]}
-    np.savez_compressed("hcsn_gpu_arrays.npz", **arrays)
-    Path("hcsn_gpu_results.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    persist(summary)
     print(json.dumps({"complete": True, "passed": summary["passed"], "failure": failure}), flush=True)
     return summary
