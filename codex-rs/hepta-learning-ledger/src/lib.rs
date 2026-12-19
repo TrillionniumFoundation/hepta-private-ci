@@ -30,6 +30,13 @@ mod segments;
 mod shadow;
 mod signed_evidence;
 mod trust_distribution;
+#[cfg(feature = "hia-native")]
+mod validation_native;
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "validation_native_recovery_tests.rs"]
+mod validation_native_recovery_tests;
+#[cfg(all(test, feature = "hia-native"))]
+mod validation_native_test_support;
 mod witness;
 
 #[cfg(feature = "qualification-ack-only-recovery")]
@@ -110,11 +117,20 @@ pub use model::UnlearningLineageEventV1;
 pub use production::DatasetFreezePlanV2;
 pub use production::HistoricalAppendReceiptV1;
 pub use production::HistoricalAppendStateV1;
+pub use production::HistoricalRetrievalDatasetLineageV1;
 pub use production::LedgerWriter;
+pub use production::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
 pub use production::ProductionDecisionV2;
 pub use production::ProductionLedgerError;
+pub use production::RetrievalDatasetLineageReceiptV1;
+pub use production::RetrievalDatasetRecordV1;
+pub use production::RetrievalDatasetSourceV1;
+pub use production::RetrievalOutcomeRelationRequestV1;
 pub use production::UnlearningLineageReceiptV1;
 pub use production::UnlearningLineageRequestV1;
+pub use production::VerifiedRetrievalAssignmentV1;
+pub use production::VerifiedRetrievalDatasetLineageV1;
+pub use production::VerifiedRetrievalOutcomeRelationV1;
 pub use production::candidate_ids_digest_v2;
 pub use production::candidate_order_digest_v2;
 pub use production::credit_batch_signing_payload_v2;

@@ -1,0 +1,1902 @@
+{
+  "schema": "codex.hia.joint-module-roles.v1",
+  "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+  "integration_baseline": "5d2675d280af50bc653fcd5dddec83af27f2c699",
+  "historical_qualification_transferred": false,
+  "qualification_policy": "Build, ABI, current consumer and installed product results are produced independently for the current committed tree. Source selection does not transfer historical passes.",
+  "modules": [
+    {
+      "module": "seek_sequence",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/seek_sequence.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "seek_sequence",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "a67e4089177b94a1b4bb0f066c8f0faff76c666c",
+      "source_sha256": "6e5933d271073e4bb526c26e269863c8347eb14e4461d6d9e380cc5f3753f71c"
+    },
+    {
+      "module": "utf8_boundaries",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "utf8_prefix",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_boundaries.hepta",
+      "production_link_sites": [],
+      "production_entry": "take_bytes_at_char_boundary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fad44da7e56a70b94b823a1acaf85fc1c74a6b04",
+      "source_sha256": "52afe38653a3c145a7f25c457f06d276e9b06ee5e4a7f19d670dcd635fe027a3"
+    },
+    {
+      "module": "utf8_prefix",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_prefix.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "take_bytes_at_char_boundary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "353dd2d16f0dbd9189e702d93d5b8da21645d727",
+      "source_sha256": "a80d29ca048d723232e9178c8960959a6908ce30d182f26cece2208d244db2e9"
+    },
+    {
+      "module": "metric_tag",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/metric_tag.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "sanitize_metric_tag_value",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c148420d5422a7e81260b44f5d5ec76cbdcc510e",
+      "source_sha256": "00859a6a0e9f43f25dd43bd73cdc563a7fc9f02dc6d66d84cbfac6e54ce24abe"
+    },
+    {
+      "module": "markdown_location",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/markdown_location.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "normalize_markdown_hash_location_suffix",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "71cd6f3e0bc9e4f27ed6ce1979946fb9e284eb2a",
+      "source_sha256": "7e7ac2af1e42cea783aaed234da18bc6fb4f6df4a952b501e94ea2e728feeebe"
+    },
+    {
+      "module": "ascii_json_fragment",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ascii_json_fragment.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "AsciiJsonFormatter::write_string_fragment",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fd48b7ad074fb48496eece4a4c484e7329d2b479",
+      "source_sha256": "97990d5e58da77639dfd248f62e0b77597e060b4bd5b188b3f30ffc7f0f8df5a"
+    },
+    {
+      "module": "truncate",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/truncate.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/truncate.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e3e1b632507592422e4d62a110865ccab06d76bf",
+      "source_sha256": "9eb40af80a77e5c7658de82cb13580e133931c0273a9cb0466e43c25bc2d1744"
+    },
+    {
+      "module": "token_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "u64-pair-to-u64-v1",
+      "hia_source": "hia/token_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/truncate.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "67ebbc7ceaa9acdef2ab25512509649649a8f539",
+      "source_sha256": "44090a84b91590a53ef3b1ffe92b7674b218044091f0ebd838d29517e3102bda"
+    },
+    {
+      "module": "source_file",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/source_file.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/text_file.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c69934fbfb5acc1d08b2d37f596554d439522e73",
+      "source_sha256": "773bd290570ecd9e404ea3a393a2974981f4ac3f194daf452d79ffc21af71d70"
+    },
+    {
+      "module": "file_update",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/file_update.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/file_update.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b20d0ba7a397adc7914ef1935d8e2c0d0f7bf956",
+      "source_sha256": "aaf5a14f8ba8627275b406c1f5ad26fffc6628048b68cdac7d732013491a2ddc"
+    },
+    {
+      "module": "parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/parser.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": null,
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "5da0349922c7be57b3914315dd29a805c63a054f",
+      "source_sha256": "4bc5c33576b56b27214d21dae686a7242f81ea01ac81516bd0be6583424b827f"
+    },
+    {
+      "module": "patch_effects",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_effects.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "3e9b0085d2513345424759ee0864844549ccbfc6",
+      "source_sha256": "3fa4152c1737970f67d4ab24594870c38f3f03a774ffa151a256da6cf3c026b8"
+    },
+    {
+      "module": "unified_diff",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/unified_diff.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "unified_diff_from_chunks_with_context_and_mode",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "ec798a500a6164c30783584b4dcd7693851563f4",
+      "source_sha256": "36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5"
+    },
+    {
+      "module": "patch_summary",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_summary.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "print_summary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e3b62b1fc21081bfd4f388be9ebdd3b8fc630564",
+      "source_sha256": "50dd79660f44dd6ed5bcaf835364478875528a2050fdaad2199077b74529b84e"
+    },
+    {
+      "module": "patch_application",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_application.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "bbbd784b703ab74a0aa7a9bcfdca9373c169865b",
+      "source_sha256": "bdb1c92db9470c2f6d4b5208ac72107538a3e29a4dbe14c0390bc25db6b907ae"
+    },
+    {
+      "module": "patch_standalone",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_standalone.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/standalone_executable.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b63dd7a6dcc6be64da5e52a32e2c48059bd46b94",
+      "source_sha256": "328598b4d03b2852329d780500a9135c2c990a260926b480bbf97e2a75afc263"
+    },
+    {
+      "module": "uuid_find",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/uuid_find.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "3065a3c76a4b10589b6b5475eab304f78ed2a0e8",
+      "source_sha256": "796df10f9f61aa1422fe7361f34ee171b137e1062cf3acf88a4fe15d91bcd778"
+    },
+    {
+      "module": "template_parse",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_parse.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/template/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e557da731fb611ae2a8af7cbcabc0e9b342acdc3",
+      "source_sha256": "7e9d067faf27c0fff4863b880e5f429a2e430bdedbe9c29268c1b0159f880f8b"
+    },
+    {
+      "module": "template_render",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_render.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/template/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "cab8c72fab3e99c3aedd6247252f89e69721cc3a",
+      "source_sha256": "55fb74a3573ae586d3c234725c58c038accb56c7424d59ed45edaceced48ef81"
+    },
+    {
+      "module": "template_index",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_index.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "Template placeholder ordering/deduplication through HIAIndexBuilder",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c3a8e70b7427831150bb03aa083e8d85d4dcda1b",
+      "source_sha256": "e839d8dcbd7ec81721b79b6cdba490a3e951b1eab55f29d04e11e61c8f12575a"
+    },
+    {
+      "module": "uuid_matches",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "uuid_find",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/uuid_matches.hepta",
+      "production_link_sites": [],
+      "production_entry": "find_uuids",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "2a8b83b8554bb10a0ea70f6a46e8188b24289533",
+      "source_sha256": "e116c61efea7c0fbc5ba7f9589e3e0ca6e7b4b653f3fb2ba9f788ad3709fcea0"
+    },
+    {
+      "module": "template_parser",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "template_parse",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_parser.hepta",
+      "production_link_sites": [],
+      "production_entry": "Template::parse",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c2c88f635ee5937f3ee258d906e612c89a9c556a",
+      "source_sha256": "7ac923fac32fef0cac8c8c671cf5b11f6e5b904e86e1511422f8c522738b3fe1"
+    },
+    {
+      "module": "prefix_match",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prefix_match.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "PrefixPattern::matches_prefix",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0842617d0ed4a9f55eba166765613a5e48eb5634",
+      "source_sha256": "5502f02c6b7e18cb88ca48323d3cebcd9bf95e43f8557556f52bfb39fad215ee"
+    },
+    {
+      "module": "prefix_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "u64-pair-to-u64-v1",
+      "hia_source": "hia/prefix_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "PrefixPattern::matches_prefix count admission",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "5ed3841a965c449ae533e60d09ddc0002de68317",
+      "source_sha256": "2ad0a3454b58901fa52c3dd48dd37e4b18e38560c97f279aab755f1a31383cdb"
+    },
+    {
+      "module": "policy_summary",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/policy_summary.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Evaluation::from_matches / Evaluation::is_match / CLI result reduction",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0a857aecab7c39282d0738d19a7b40835d79f3f6",
+      "source_sha256": "f6b6f44bffaf5984116d6c5b3b3e0b619c5a944b0becd9a3e4bd7c6dbc9cc5ef"
+    },
+    {
+      "module": "network_domains",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/network_domains.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::compiled_network_domains / upsert_domain",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fbe14a9d681b3dd8e481b8de9b281a76d96d2f2d",
+      "source_sha256": "7ef166afa54278b0ec0957a9e210141cc58ca31652518a5d127ffff4a0eb9859"
+    },
+    {
+      "module": "allowed_prefixes",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/allowed_prefixes.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::get_allowed_prefixes / render_pattern_token",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "f9462d04819f238fa758a8f898cae14490ba91c0",
+      "source_sha256": "257184be5851e53a4c95deb70dc7e980a7dbafa131a4562cb9b6274c00116fc0"
+    },
+    {
+      "module": "command_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/command_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::matches_for_command / check_matches / match_with_heuristics",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "56a5dea620cbe0589aa465e4066145ff94599d6d",
+      "source_sha256": "b45b7592b5df2df5fee21ccec693fc9c8e12f445c3883a96b1ab7581cdf4a9c7"
+    },
+    {
+      "module": "network_host",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/network_host.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "normalize_network_rule_host",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "a8ec3308fe5de16a6e83050a9b72a4d0df7d23ac",
+      "source_sha256": "752c579a495e8bbbd044a214ea9325692fe43f31efc073f70f1fb1c4969cdb1b"
+    },
+    {
+      "module": "output_lines",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_lines.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex_utils_string::count_lines, used by formatted_truncate_text",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "698cccefdbd04c83dc52c9680a71637d7e41aa77",
+      "source_sha256": "9abf072acb819d8a85c8d51ed078d8b0ebce963b80cf53d610de010203f995d0"
+    },
+    {
+      "module": "output_item_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_item_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/output-truncation/build.rs"
+      ],
+      "production_entry": "codex_utils_output_truncation::truncate_function_output_items_with_policy; Core history/code-mode callers through codex-core/hia-native and the CLI feature",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "ae957a5f1826bf4352662ddef54697b19b23cf5f",
+      "source_sha256": "4700c1fd61778ef0eaf479f7be8ada24d9a65daff5e65324a504fb51f867c814"
+    },
+    {
+      "module": "format_env_display",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/format_env_display.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/cli/build.rs"
+      ],
+      "production_entry": "codex_utils_cli::format_env_display; two CLI MCP views and the TUI MCP environment view",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0f24969be5dc22f29e5b7b58cc0e0ec19e3acfdc",
+      "source_sha256": "03e02924aa02c32e52027a321af777ad6ddc5bc4cb622c0b2fad949be4d5e922"
+    },
+    {
+      "module": "citation_stream_parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/citation_stream_parser.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "codex_utils_stream_parser::CitationStreamParser push_str/finish and strip_citations; AssistantTextStreamParser and Core streaming/finalization callers through codex-core/hia-native and the existing CLI feature",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e0c936e7c646c0f1aa903b47ba96acb27be74601",
+      "source_sha256": "a73619f953b10636e6201515fb324f5a9dcf0806df5ccd968dd3eda5b028b354"
+    },
+    {
+      "module": "proposed_plan_parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/proposed_plan_parser.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "codex_utils_stream_parser::ProposedPlanParser push_str/finish, strip_proposed_plan_blocks and extract_proposed_plan_text; existing AssistantTextStreamParser and Core streaming/finalization callers through the existing codex-core and CLI hia-native feature route",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "31e29d47a34f5db006319bf1b60c3285564e94c6",
+      "source_sha256": "b8abe8bee8dc945bacd313f201af792b56134ad2d867231da43e91fafd64b755"
+    },
+    {
+      "module": "fuzzy_match",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/fuzzy_match.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/fuzzy-match/build.rs"
+      ],
+      "production_entry": "codex_utils_fuzzy_match::fuzzy_match, selected by codex-utils-fuzzy-match/hia-native and forwarded by the existing TUI/CLI feature route; existing ranking and scalar-index highlight consumers retain their APIs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "27c9136b4dd3229a9c4536164b06af61acf90e3e",
+      "source_sha256": "db0747f09baab8bdb477118059895b7a49fade002b573256e0aab730d131b661"
+    },
+    {
+      "module": "utf8_stream",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_stream.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "Public Utf8StreamParser<P> byte validation through hia-native; original generic inner parser and container effects remain in Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "1ca698b92767507ff68de4b7fad120079a044c83",
+      "source_sha256": "00e8aa9e262d0cff4685c6755671495eaf60111401dd5e477c864a19a3388e63"
+    },
+    {
+      "module": "inline_hidden_tag",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inline_hidden_tag.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "Public InlineHiddenTagParser<T> generic delimiter decisions through hia-native; original generic fields, containers and effect order remain in Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b0a2502a5c95dbe1f888b8ef82412a8445d7a257",
+      "source_sha256": "4170045f784ac4c9ffd1f48e0d6ae78b82d49a092863afc28499598c7289d879"
+    },
+    {
+      "module": "assistant_text",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/assistant_text.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "AssistantTextParser::push_str/finish and AssistantTextChunk::is_empty use HIA commands; Rust retains child parsers and owned containers.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b2776c361809ac045b7805be9d069ecfb0040c01",
+      "source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df"
+    },
+    {
+      "module": "stream_text_helpers",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/stream_text_helpers.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "StreamTextChunk<T>::is_empty, strip_citations, strip_proposed_plan_blocks, extract_proposed_plan_text and ProposedPlanParser segment mapping use HIA decisions; Rust retains owned containers and commanded effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "8e7153941770317e4a05ba2cea46ba6cc67ac63b",
+      "source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9"
+    },
+    {
+      "module": "output_text_helpers",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_text_helpers.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/output-truncation/build.rs"
+      ],
+      "production_entry": "formatted_truncate_text, truncate_text, formatted_truncate_text_content_items_with_policy and approx_tokens_from_byte_count_i64 use HIA decisions; Rust retains original child calls, containers and commanded effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "08617fe4dde98dd7c0ee59b36e8e5430acaad417",
+      "source_sha256": "4ce1c6f9608a0c10fe55a4b06caebc960d8965e2d9590429b1e2f5f183a0007d"
+    },
+    {
+      "module": "responses_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "process_responses_event_with_diagnostics for ordinary SSE, and process_responses_event for WebSocket, select HIA event/failure decisions; HTTP/TLS, serde and async I/O remain Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "45379f76812467037347c4c899215d0f0e0b86fb",
+      "source_sha256": "a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203"
+    },
+    {
+      "module": "responses_stream_state",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_stream_state.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "spawn_response_stream / process_sse_with_treatment call responses_stream_state::run; HIA selects lifecycle/error-retention/termination commands and Rust performs checked payload effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "32a57e8a6e8da71925a1bc7313dd5c8016039b8c",
+      "source_sha256": "ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3"
+    },
+    {
+      "module": "responses_websocket_state",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_websocket_state.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "ResponsesWebsocketConnection::stream_request_with_optional_dispatch invokes the HIA-command effect driver; outer connection retention consumes the checked HIA terminal command.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "6827d8bbb53bc6bcdf3065cebd7bd37abe418d1e",
+      "source_sha256": "2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea"
+    },
+    {
+      "module": "request_retry",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/request_retry.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-client/build.rs"
+      ],
+      "production_entry": "RetryOn::next_retry_attempt is consumed by run_with_retry and Provider/Core retry callers before host effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0a36a209a65de3b2aa6a320854ec050c4a5f2cd0",
+      "source_sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413"
+    },
+    {
+      "module": "wire_negotiation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_negotiation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_hepta_wire::negotiate with current domain errors and validated native result",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        }
+      ],
+      "raw_abi_gate": "test_wire_negotiation_abi.py",
+      "source_revision": "483277f1d82cc668ad7e22fe973c598b79e386fd",
+      "source_git_blob": "830bf2e0ebcd70f3d125b86e84ae2fffb9cb1333",
+      "source_sha256": "15652f6fdc0226b7f59fb2792ac91e65c64319300007378b7171c54de532fe94"
+    },
+    {
+      "module": "wire_frame",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_frame.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EnvelopeV2::decode header and exact frame boundaries before existing identity and digest validation",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-codex-adapter",
+          "path": "codex-rs/hepta-codex-adapter",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_wire_frame_abi.py",
+      "source_revision": "6e4fe4423a6017ad430199e4562157d6c0f7e8d8",
+      "source_git_blob": "54d18c20b7748ae9d662fd611dbe5411b18a8d86",
+      "source_sha256": "b628290cda6ebef32e4d6bdba0132cf067b944a365e8bef3fc2c47635e6b99e9"
+    },
+    {
+      "module": "types_fixed",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/types_fixed.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-types",
+          "path": "codex-rs/hepta-types"
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        }
+      ],
+      "raw_abi_gate": "test_types_fixed_abi.py",
+      "source_revision": "10eb1c9a022552166bfe3742656bb13aa6ceba8b",
+      "source_git_blob": "5bf090bed27c7b4d8d634da2c412a11210fa5d68",
+      "source_sha256": "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8"
+    },
+    {
+      "module": "types_identity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/types_identity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-types",
+          "path": "codex-rs/hepta-types"
+        },
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-codex-adapter",
+          "path": "codex-rs/hepta-codex-adapter",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_types_identity_abi.py",
+      "source_revision": "0c0d8dfe8e2a9f4193bcce171cc702208c1d401a",
+      "source_git_blob": "d34ca9ecbd5169490d54448f902c8fefb5588903",
+      "source_sha256": "294c2773b1ae2eec06bec17c16418327a013f05d7245dcf8fbd4676b034da0ab"
+    },
+    {
+      "module": "wire_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        }
+      ],
+      "raw_abi_gate": "test_wire_digest_abi.py",
+      "source_revision": "e50b059339c56a8bf5aefc740f888f62e7829e8c",
+      "source_git_blob": "10727b7564ec94d7169e4db2d0391b3ee515e8ac",
+      "source_sha256": "d1a112362ba896786de743a8c33631c42f61fd2c16a36ad99c590a7b9ab4c335",
+      "performance_qualified": false
+    },
+    {
+      "module": "operations_lease_snapshot",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_lease_snapshot.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing validate_claim_snapshot at the transaction-local lease and final dispatch boundary; SQL, nonce, issuer owner, actual clock and effect ownership remain unchanged",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_operations_lease_snapshot_abi.py",
+      "source_revision": "de2ad41cc56f47b84742bda8cf98a43a471c87de",
+      "source_git_blob": "cb118605cc14859ea8fae0ce23d9d5994b593acc",
+      "source_sha256": "f264ae31a4a4642aa506058569dac7b261dcb7593e991fd970c5ca15d52c61d3"
+    },
+    {
+      "module": "objective_feasibility",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_feasibility.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "check_feasibility_v1 validation, ordering, feasibility and inclusion-minimal core; the consumer retains original host-clock and oracle-call budget boundaries",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_objective_feasibility_abi.py",
+      "source_revision": "4173893c3be8b187b04daff55e3d65be4b664b00",
+      "source_git_blob": "d442dd4b96ec481c9ba99861a313806fe6e3d192",
+      "source_sha256": "acb9486915c746077ba782952d6d09c73701e6a1b2e66dbfb96d36a8b8c037e6"
+    },
+    {
+      "module": "cognitive_revision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing complete validate_revision_draft and post-query/decode/authorization revision decision; SQLite, transactions, authority, source staging, CAS update, commit and recovery stay with their original owner",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revision_abi.py",
+      "source_revision": "f0d065324343fa6f2382e42f7f1e02100cf272a7",
+      "source_git_blob": "6c9a3b36b81c9f3bc50bed6574966938e8b36e31",
+      "source_sha256": "e7cb47f92538976d106591f639bf7602445630b4a282688124e7d0b38a1870ac"
+    },
+    {
+      "module": "operations_claim_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_claim_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Five pure decisions at original claim_operation and claim_next observation points: exact eligibility, owner generation, attempt limit and increment, full-width counter increment, signed deadline. Existing SQL transactions, decoding order, recovery, quarantine SQL, commits and signed binds stay with the owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_operations_claim_transition_abi.py",
+      "source_revision": "d60390c952e1e8eab64377f1a3bcc3e5e9d1df55",
+      "source_git_blob": "c209e415a0510269aa279a3910d1ec7f8942b42c",
+      "source_sha256": "65d913d85bf6dcf11b06427ee62c0d9e708b14e5c88df192f59100907fc59cfe"
+    },
+    {
+      "module": "cognitive_retrieval_rank",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_retrieval_rank.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing generate_retrieval_scoped_tx: per-channel deduplication before rank, seven integer reciprocal-rank contributions and stable MemoryKey ordering. SQLite queries, authorization, source revalidation, observations and transactions remain with their original owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_retrieval_rank_abi.py",
+      "source_revision": "d550d942b0f822fec71cb4b6c351abf1844a74c8",
+      "source_git_blob": "ca9d9270b59994687d444ee386e934bd7303ae42",
+      "source_sha256": "6798ad68b14a26a5bb368c3a8378c96d02de058434abfa83131d1a26975741b8"
+    },
+    {
+      "module": "context_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/context_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing compile_v2 after admission, generation, tokenizer and mandatory-group validation: mandatory token floor, value-per-token selection and role/StableId placement. Native boundary errors never select a Rust fallback; receipt digests and provider effects retain their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler"
+        }
+      ],
+      "raw_abi_gate": "test_context_selection_abi.py",
+      "source_revision": "72aeeb7e3b67c7246da07d2c1a0c5e85dfd15b6c",
+      "source_git_blob": "411b3d0a99b4533449b533dd6c59d291d7525e3f",
+      "source_sha256": "f4e5228682eaa416c9e02e31a174b8b83cb8b48fc46dd34acfc55819f5c2203b"
+    },
+    {
+      "module": "cognitive_context_delivery",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_context_delivery.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Agentd cognitive_context_core read-only materialization loop: after the original push and exact JSON serialization, choose drop-and-continue, keep, or keep-and-finish with byte budget before item limit. Admission, ordering, canonical owner cuts, plan receipts, learning and writes retain their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-agentd",
+              "path": "codex-rs/hepta-agentd"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_context_delivery_abi.py",
+      "source_revision": "772e92ddd239b454ef258103da67093b038d9489",
+      "source_git_blob": "e93164215207f60dd9386a15e0784e29adf4682e",
+      "source_sha256": "dc762a8de8086f9cf70e30e6ae05b8f08b6c5ff040a93cf149c2c19c00990a26"
+    },
+    {
+      "module": "context_v1_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/context_v1_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing compile_internal V1 after ordered item and mandatory-requirement validation: exact u128 mandatory floor over unrestricted nonzero u64 costs, then optional selection in existing role/StableId order. Existing validation errors, requirements digests, compilation and candidate-bound receipt bytes, authority and provider effects remain with their host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-context-compiler",
+              "path": "codex-rs/hepta-context-compiler"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_context_v1_selection_abi.py",
+      "source_revision": "81f93dcbdb2ea55395cfcc5233f7e106693ccf70",
+      "source_git_blob": "e20fa4fd1aea453828574056aa837d3121f0e463",
+      "source_sha256": "fabe245415307e9df414a75a414e1625bd0ed5303a1725d91aec8441e843cd9d"
+    },
+    {
+      "module": "ndu_pareto",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_pareto.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_candidates_with_policy after all profile, contribution, organ and feasibility checks: stable non-deteriorating tolerant Pareto frontier over complete full-width signed Q32 utility vectors. Aggregation, scalarization, receipt digests, state ownership and effect authority remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_pareto_abi.py",
+      "source_revision": "e86ff1f89b8aa6d704f1679dc34bf19b5aab0592",
+      "source_git_blob": "be18698aa7e4f5ea33b902c51df56d43c418acb5",
+      "source_sha256": "bc4bbc9e7b93ff35d1bf5ec692af60de80ee29db3904810f125d731ac13ff239"
+    },
+    {
+      "module": "numeric_rescale",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/numeric_rescale.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing platform.types rescale_signal and rescale_signal_registered after their unchanged schema, registry, shape, unit, normalization and full source-range checks. HIA performs the vector's exact signed conversion, target rounding, per-element Overflow/OutOfRange order and maximum error numerator. The host retains the unreduced u128 denominator, canonical signal/receipt digests and deny-all posture. No downstream product caller is claimed without an actual invocation.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-types",
+          "path": "codex-rs/hepta-types"
+        }
+      ],
+      "raw_abi_gate": "test_numeric_rescale_abi.py",
+      "source_revision": "285cf28620b6d42e02984469005284b0731d865d",
+      "source_git_blob": "8a1acf72a921072c37a25f00e965bc0d2f234896",
+      "source_sha256": "09a336fef3339caf817e291f19b8ff1502a33d06795561c2f29e7ef1f650aa53"
+    },
+    {
+      "module": "neuron_sparse",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_sparse.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing sparse_tick after unchanged configuration, input and checkpoint-frontier validation: complete pure Q24 successor with inhibition, temporal recurrence, stable top-k, activity, adaptive thresholds, eligibility and L1 projection. Agentd collect_neural_signal invokes this actual kernel and retains its original Objective/NDU binding, wall budget and deny-all checks. Original checkpoint/receipt encoding and journal/CAS publication remain with the host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_neuron_sparse_abi.py",
+      "source_revision": "4ee3466e9dcb08932f01bda511903a9e939ccd79",
+      "source_git_blob": "ba9607bbfd602a985e4afa94c40c58e1536664c9",
+      "source_sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae"
+    },
+    {
+      "module": "ndu_scalarization",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_scalarization.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_candidates_with_policy scalarization after the original identifier normalization and weight-count check. Native weight validation, full-width signed Q32 ties-to-even weighted accumulation, completed-candidate prefix and winner/tie decision. The typed owner preserves original errors, uncompleted score payloads, receipt digests, state ownership and every external effect.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_scalarization_abi.py",
+      "source_revision": "765912af0c3cc2586fc4221cb6a50fb01466e9df",
+      "source_git_blob": "bf069b05721d2a59720afa5a20825104beedaed9",
+      "source_sha256": "abca96e054c21faeabcfa5408093549f34e4ca50879df425fd6a50195809b67b"
+    },
+    {
+      "module": "memory_claim_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_claim_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Memory-private operation_claims claim, renew, enter and settle decisions after the original transaction-local active-owner fence and latest-row decoding. SQL writer, immutable journal hash framing, SQLite integer conversions, commit, final-use and external-effect boundaries remain in their original owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_claim_transition_abi.py",
+      "source_revision": "409539ce5bef44f72fa0cb8d64458389ba352934",
+      "source_git_blob": "55a44e235621f686c5307e5c0d1406161fee18a3",
+      "source_sha256": "e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746"
+    },
+    {
+      "module": "memory_outcome_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_outcome_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Memory local_lease_outbox advance_outcome_state, one event at a time after the original seen-kind insertion and each caller's ordered row/owner/hash checks. HIA returns the exact successor or original corruption decision; Rust retains full String identity, maps, reply rejection and error text. SQL transaction/CAS, authoritative writes, generation filtering, journal hashes and effects retain their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_outcome_transition_abi.py",
+      "source_revision": "0b2664409502a0edc38c6ff95fba7922d620a771",
+      "source_git_blob": "5392a564d5603e5c079f45986690cd6b7ffc5016",
+      "source_sha256": "ad2e2e0d03a0a00a331e8f8e1484555209198e05288be8f1ae1f5b5464689f75"
+    },
+    {
+      "module": "memory_recall_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_recall_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing read-only legacy Stage-1 shadow_recall after unchanged request validation, Unicode tokenization, authorization/lifecycle/binding filtering and unique MemoryId ordering. HIA decides bounded lexical score, signed recency, source quotas and token selection. Native failure produces explicit NativeBoundary and never a Rust selection fallback. Cognitive Plane ownership, legacy_attachment_enabled and every production activation default retain their existing gates; modern cognitive retrieval/RRF and authoritative writers are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-memory-extension",
+          "path": "codex-rs/ext/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_recall_decision_abi.py",
+      "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
+      "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
+      "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
+    },
+    {
+      "module": "memory_cell_q12",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing MemoryCellArtifactV1::predict_q12 under hia-native: complete two-layer int16/Q12 forward computation, original negative-half rounding, hard-tanh, signed logits and little-bit readout. Artifact/header/digest/manifest validation, Q24 input adaptation, resource accounting and the authoritative Neuron journal remain with the existing typed host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_cell_q12_abi.py",
+      "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
+      "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
+      "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504"
+    },
+    {
+      "module": "objective_timestamp",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_timestamp.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing admit_objective_v1 UTC-to-microsecond parsing at its two original observedAt/deadline call sites. HIA owns the complete Gregorian date, clock and 1..6 fraction parser. Source authentication, trusted time, future/stale/deadline error ordering, canonical digests, Objective compilation and every journal/write remain with their existing owners. Native boundary errors are OBJ-E010 and never select a Rust parser fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_objective_timestamp_abi.py",
+      "source_revision": "31d32695553618741ab7bd41a1f056197cfd057c",
+      "source_git_blob": "fca41eb88bc2f0be566b20e8f115d6225187b5da",
+      "source_sha256": "252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787"
+    },
+    {
+      "module": "cognitive_revalidation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revalidation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing revalidate_memory_candidate_tx after unchanged scope authorization, same-transaction head revision lookup and complete explanation decoding. HIA compares the full ordered original scope, content hash, verification, lifecycle reason, signed validity, citation IDs and source hashes, KG generation and digest; eligibility remains last. Bounded borrowed frames stream all original lengths without truncation or a new String/Vec bound. NativeBoundary is propagated without Rust decision fallback. SQL, one read snapshot, authoritative writers and recovery remain with their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revalidation_abi.py",
+      "source_git_blob": "9e6f1f6dd6ce155728a9734021dd67f8ef694516",
+      "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
+      "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8"
+    },
+    {
+      "module": "cognitive_learned_order",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_learned_order.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_learned_order_abi.py",
+      "source_revision": "d65199b84afc029d5ea0b7646e29734e929a82d7",
+      "source_git_blob": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619",
+      "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1"
+    },
+    {
+      "module": "tabular_statistics",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_statistics.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing fit_tabular_operator_inner under hia-native delegates only per-cell count, full signed i128 sum, signed FixedQ32 extrema and ties-to-even mean. The typed boundary checks exact unrounded state bounds and validates a complete reply before updating the caller-owned accumulator. Original sample limits, grid and evidence admission, operation checkpoints, evidence ordering, artifact digests and all authoritative writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_statistics_abi.py",
+      "source_revision": "0da3f75585093d10f07d6ecefb2d0ae927c30a9f",
+      "source_git_blob": "2b5ee5dc064fa4b72a19e5e994b6951526795c15",
+      "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484"
+    },
+    {
+      "module": "tabular_cell_bounds",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_cell_bounds.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing validate_tabular_artifact under hia-native delegates only per-cell count/extrema/attainable ties-to-even mean admission. Direct prediction, encoding and pinned loading retain their original authority, digest, grid, evidence, budget and writer owners. False or malformed native replies return the existing Grid error.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_cell_bounds_abi.py",
+      "source_revision": "ffa06901b836856162e6631c74bd83ff8db4bf6f",
+      "source_git_blob": "f3a9739186d54ae40602c5eb4291075974225ca0",
+      "source_sha256": "72be10896e1d32691e576ef91cb765c0787eec76533a38f916aa10996b07ba3b"
+    },
+    {
+      "module": "ndu_preference",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_preference.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing solve_preference_target after original normalization, uniqueness, binding and damping checks. HIA performs the complete bounded preference loop including Q32 nearest-even damping, projection, residuals, revision overflow ordering, convergence and exhaustion. Typed Rust preserves normalized axis identities, state/revision/digest/receipt construction and original error authority.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_preference_abi.py",
+      "source_revision": "dc5baeecd63e8c27ad42884dcb512b5836d6f381",
+      "source_git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
+      "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5"
+    },
+    {
+      "module": "ndu_aggregation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_aggregation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_aggregation_abi.py",
+      "source_revision": "5e6dadd80e7140594179f30ba11a3cedb34c734d",
+      "source_git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+      "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec"
+    },
+    {
+      "module": "artifact_lifecycle",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_lifecycle.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original lifecycle, bounded iteration and registry state-validation predicates; all metadata and single-writer persistence remain in existing typed owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_artifact_lifecycle_abi.py",
+      "source_revision": "c2de36a0ab2b2a8dee9e5c3ec30654cf59a8f60c",
+      "source_git_blob": "5bb74236cce8f9cfc306cacbad0042aad5fdd200",
+      "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b"
+    },
+    {
+      "module": "ledger_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ledger_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure outcome-state, retrieval-assignment and exact credit-conservation predicates; the existing Ledger remains the sole authoritative writer and durable recovery owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ledger_validation_abi.py",
+      "source_revision": "91bd22c250ff257b72eb1dbd87ccac79a9233d1d",
+      "source_git_blob": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350",
+      "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b"
+    },
+    {
+      "module": "memory_candidate_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_candidate_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original generation-bound and Engram retrieval score/OOD inclusion over the validated ordered Q32 candidate union. HIA preserves both admitted populations and the 512-candidate budget. Existing owners retain score creation, identity, ordering, graph settling, observations, assignment publication and the sole authoritative writer; native failures propagate before publication.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_candidate_admission_abi.py",
+      "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
+      "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
+      "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
+    }
+  ],
+  "platform_components": [
+    {
+      "module": "fd_transfer",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "inherited-fd-transfer-v1",
+      "hia_source": "hia/fd_transfer.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "consumer_packages": [
+        {
+          "package": "codex-exec-server",
+          "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        }
+      ],
+      "raw_abi_gate": "test_fd_transfer_abi.py",
+      "source_revision": "c7f3879531bce927a2c72393bf9cc7ab5ce849c7",
+      "source_git_blob": "df60a541abe91b91fd81894eb43657db9954df87",
+      "source_sha256": "5c02f93d3dbf91fc4a892df43181d7f899774e17089e9b62d6ded7590b29b1d6",
+      "additional_sources": {
+        "hia/fd_transfer_syscalls.S": "cb290cdedbdb11e68dd27c356dff6e7a8a0192133b50494fecc8516c84e607c8",
+        "hia/fd_transfer.contract.json": "52c0d1f33fee4c6dc0161b4685dbcb7b3221f120ffb960081ced55880b8f0e9f",
+        "hia/fd_transfer.provenance.json": "e9e80ba5366edbe416f3a2f2ced57f4f525e6892020f027b1cd7b7c76a29141c"
+      }
+    }
+  ]
+}

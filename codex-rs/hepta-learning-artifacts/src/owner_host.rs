@@ -900,6 +900,13 @@ impl LearningArtifactOwnerHost {
         Ok(read_registry_snapshot(File::open(path)?, receipt)?)
     }
 
+    pub(crate) fn require_independent_current_head(&self) -> Result<(), ArtifactOwnerHostError> {
+        if self.required_current_head.is_none() {
+            return Err(ArtifactOwnerHostError::CurrentHeadFloorRequired);
+        }
+        Ok(())
+    }
+
     /// Return the authenticated exact registry view backing the newest signed
     /// CURRENT head discovered by this owner. The opaque result cannot be
     /// fabricated from a bare file and receipt by a product consumer.
@@ -1583,6 +1590,7 @@ pub enum ArtifactOwnerHostError {
     CurrentHeadFork,
     CurrentHeadExpired,
     CurrentHeadRollback,
+    CurrentHeadFloorRequired,
     CheckpointMissing,
     CheckpointGap,
     CheckpointMismatch,

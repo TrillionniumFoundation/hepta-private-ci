@@ -3,6 +3,7 @@ use std::fmt;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum NduError {
+    NativeBoundary(String),
     EmptyContributions,
     ContributionLimitExceeded,
     CandidateLimitExceeded,
@@ -107,6 +108,7 @@ impl NduError {
             | Self::ConflictingStagedArtifact { .. }
             | Self::InvalidHierarchyRelation { .. } => "NDU-E009",
             Self::Arithmetic => "NDU-E010",
+            Self::NativeBoundary(_) => "NDU-E011",
         }
     }
 }
@@ -233,6 +235,9 @@ impl fmt::Display for NduError {
                 "invalid staged hierarchy relation in generation {generation}: child {child}, parent {parent}"
             ),
             Self::Arithmetic => formatter.write_str("deterministic Q32 arithmetic failed"),
+            Self::NativeBoundary(message) => {
+                write!(formatter, "HIA NDU boundary rejected the result: {message}")
+            }
         }
     }
 }

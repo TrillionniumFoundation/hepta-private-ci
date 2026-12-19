@@ -676,3 +676,7 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     ));
     store.close().await;
 }
+
+#[cfg(unix)]
+#[path = "durable_dispatch_tests.rs"]
+mod final_entry;

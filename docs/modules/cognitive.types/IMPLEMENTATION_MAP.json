@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "00efbbd66a51cfd73db2c984cf131c87c2ea9019",
+    "tree": "9b7e86906b92ac09d78cc65800dcc90a4591d1e5"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.types",
@@ -231,6 +231,37 @@
       "designOperation": "canonical_wire_v1",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "native_retrieval_selector_binding_digest_v1",
+      "designOperation": "native_retrieval_selector_binding_digest_v1",
+      "nativeSymbol": "pub fn native_retrieval_selector_binding_digest_v1<S: Serialize>(",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/native_retrieval_binding.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/native_retrieval_binding_tests.rs",
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_tests.rs"
+      ],
+      "sourceSemantics": "Shares the original inference-journal V1 domain and ordered encoding of request/revision, native request and dispatch digests, owner context and selector. Existing validation and the 4096-byte bound remain. The digest encodes coordinates only; it does not authenticate a Ledger, establish Started, or authorize learning or effects."
+    },
+    {
+      "operation": "retrieval_assignment_record_id_v2",
+      "designOperation": "retrieval_assignment_record_id_v2",
+      "nativeSymbol": "pub fn retrieval_assignment_record_id_v2(",
+      "sourcePath": "codex-rs/hepta-cognitive-types/src/native_retrieval_binding.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-cognitive-types/src/native_retrieval_binding_tests.rs"
+      ],
+      "sourceSemantics": "Preserves the original Agentd publication record identity from owner bytes, generation, original request counter and publication digest. The shared helper is stateless; caller shape validation and current owner/witness checks remain separate obligations."
     }
   ],
   "repositoryControlledGaps": [

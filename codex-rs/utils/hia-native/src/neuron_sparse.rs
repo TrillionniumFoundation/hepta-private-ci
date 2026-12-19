@@ -1,0 +1,22 @@
+use crate::NativeAbiError;
+use crate::borrowed;
+
+unsafe extern "C" {
+    fn codex_hia_neuron_sparse(
+        source: *const u8,
+        source_len: u64,
+        output: *mut u8,
+        output_len: u64,
+        workspace: *mut u8,
+        workspace_len: u64,
+    ) -> u64;
+}
+
+/// Computes the bounded, pure sparse Q24 successor and signal metrics.
+pub fn neuron_sparse(
+    source: &[u8],
+    output: &mut [u8],
+    workspace: &mut [u8],
+) -> Result<u32, NativeAbiError> {
+    borrowed::invoke(codex_hia_neuron_sparse, source, output, workspace)
+}

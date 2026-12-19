@@ -1,0 +1,79 @@
+{
+  "schema": "codex.hia.tabular-cell-bounds-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_tabular_cell_bounds",
+  "source_bytes": 15695,
+  "source_sha256": "72be10896e1d32691e576ef91cb765c0787eec76533a38f916aa10996b07ba3b",
+  "scope": "Original numerical cell count/extrema/mean admissibility; caller keeps original authority, digest, evidence, grid and total-sample checks.",
+  "input": {
+    "exact_bytes": 48,
+    "fields": {
+      "0": "u64 protocol=1",
+      "8": "u64 count (typed caller supplies u32)",
+      "16": "signed i64 minimum",
+      "24": "signed i64 maximum",
+      "32": "signed i64 mean",
+      "40": "u64 reserved=0"
+    },
+    "encoding": "Little endian; full signed two-complement bits."
+  },
+  "output": {
+    "written_bytes": 16,
+    "fields": {
+      "0": "u64 protocol=1",
+      "8": "u64 feasible, exactly 0 or 1"
+    },
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_bytes": 16,
+    "tail_unchanged": true,
+    "ownership": "Invocation-local only."
+  },
+  "semantics": {
+    "count": "0 or above 1000000 returns false, consistent with original eventual Grid rejection.",
+    "interval": "round_ties_even(((n-1)*minimum+maximum)/n) <= mean <= round_ties_even((minimum+(n-1)*maximum)/n)",
+    "order": "minimum <= mean <= maximum",
+    "singleton": "n=1 requires minimum=maximum=mean.",
+    "arithmetic": "32-bit limbs retain the exact signed i128 products and carries; the unchanged tabular_statistics helper performs quotient/remainder and ties-even rounding."
+  },
+  "return_values": {
+    "16": "Complete true/false result.",
+    "4294967294": "Correct frame, short output/workspace; no writes.",
+    "4294967295": "Invalid frame extent, version or reserved word; no writes."
+  },
+  "mutation": "Input unchanged; ABI refusal precedes all writes; successful writes stay within declared output/workspace regions.",
+  "typed_host": "48/16/16 stack buffers; exact result length, version and Boolean checks. False/refusal maps to original Grid error. Native production has no host numerical fallback; original ratio is retained for default and original test references.",
+  "source_authority": {
+    "revision": "3240ae3b1ed365970078f0468959c294617d3cce",
+    "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+    "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+    "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+    "fixture": "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+    "reference": "Full original artifact validator, structures and round_ratio copied verbatim; Rust runs a single-cell artifact with transparent identity/digest fixtures."
+  },
+  "validation": {
+    "semantic_assembly_passed": true,
+    "native_build_passed": true,
+    "original_Rust_differential_passed": true,
+    "typed_consumer_passed": false,
+    "locked_aggregate_passed": false,
+    "whole_product_qualified": false,
+    "standalone_safe_bridge_passed": true,
+    "evidence_scope": "Isolated pinned B0/B1/B2/B3 leaf, original Rust full-validator numerical differential, and independently selected safe bridge feature. Complete Bellman, aggregate native build and product qualification remain separate.",
+    "receipts": {
+      "isolated_native_build": {
+        "bytes": 125663,
+        "sha256": "9d152289860d940663b83446baaf938e357c68301261aa8a74d5acc829c980e5"
+      },
+      "original_Rust_native_differential": {
+        "bytes": 38344,
+        "sha256": "f29acea33cc30eecde570b4495185c024050749167865a9a5b06504aa12130e6"
+      },
+      "standalone_safe_bridge": {
+        "bytes": 7956,
+        "sha256": "ed91ca3c22f55a3be52b0123a83999aaf5218ae3efaafcd576dcc7f63be5696a"
+      }
+    }
+  }
+}

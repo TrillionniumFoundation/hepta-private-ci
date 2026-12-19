@@ -1,0 +1,730 @@
+#!/usr/bin/env python3
+"""Validate the current HIA migration on Linux x86-64 with Python 3.11+.
+
+Example:
+  python3 hia/validate.py --output /path/outside/checkout/new-run
+
+HIA_SOURCE or --hepta-root may select an existing, exact, clean Hepta checkout.
+Otherwise the locked revision is fetched into the new output directory. All
+native/Cargo output, temporary files, reports and command logs stay outside the
+source checkout. A failed stage does not suppress independent owner tests.
+This gate covers the admitted owners and the ABI cases named in summary.json;
+it does not transfer historical qualification or qualify the whole product.
+"""
+
+import argparse
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import time
+import tomllib
+import xml.etree.ElementTree as ET
+
+
+import agentd_fixture_policy
+from consumer_manifest import select_consumers
+from crash_fixture_policy import admit_result, has_fixture, prepare_selection
+import memory_fixture_policy
+import qualification_custody as custody
+import consumer_qualification as qualification
+from platform_manifest import native_links, platform_entries
+from runtime_test_support import (admit_codex_cli, owner_dependencies, owner_environment,
+                                  prepare_codex_cli, prepare_runtime_support)
+from validation_paths import create_validation_temporary_directory
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+
+def source_state(repo):
+    state = {"revision": git(repo, "rev-parse", "HEAD"),
+             "status": git(repo, "status", "--porcelain", "--untracked-files=normal")}
+    require(not state["status"], "source checkout must be clean; commit changes before validation")
+    return state
+
+
+def manifest(repo):
+    """Derive test selection from the manifest and cross-check actual link sites."""
+    lock = json.loads((repo / "hia/toolchain.json").read_text())
+    roles = json.loads((repo / "hia/joint_module_roles.json").read_text())
+    require(lock["schema"] == "codex.hia.toolchain.v1", "unknown toolchain schema")
+    require(roles["schema"] == "codex.hia.joint-module-roles.v1", "unknown roles schema")
+    require(re.fullmatch(r"[0-9a-f]{40}", lock["revision"]), "toolchain requires an exact commit")
+    require(lock["target"] == "x86_64-unknown-linux-gnu", "unsupported native target")
+    modules = lock["modules"]
+    rows = roles["modules"]
+    require(modules and len(modules) == len(set(modules)), "empty or duplicate module inventory")
+    require(len(rows) == len(modules) and {r["module"] for r in rows} == set(modules),
+            "joint roles and locked modules differ")
+    platform_rows, platform_sources = platform_entries(repo, lock, roles)
+    platform_names = [row["module"] for row in platform_rows]
+    rows = [*rows, *platform_rows]
+    owners, expected, sources, domain_abi = {}, {}, dict(platform_sources), []
+    for row in rows:
+        name = row["module"]
+        require(re.fullmatch(r"[a-z0-9_]+", name), "invalid module name")
+        require(row["hia_source"] == f"hia/{name}.hepta", f"source path differs: {name}")
+        path = repo / row["hia_source"]
+        sources[row["hia_source"]] = sha(path)
+        require(sources[row["hia_source"]] == row["source_sha256"], f"source hash differs: {name}")
+        profile = (lock["fd_transfer_profile"] if name in platform_names else
+                   lock.get("entry_profiles", {}).get(name, "borrowed-buffers-u32-v1"))
+        require(row["entry_profile"] == profile, f"entry profile differs: {name}")
+        if "raw_abi_gate" in row:
+            require(row["raw_abi_gate"] == f"test_{name}_abi.py" and
+                    (repo / "hia/tests" / row["raw_abi_gate"]).is_file(),
+                    f"missing domain ABI gate: {name}")
+            domain_abi.append(name)
+        sites = row["production_link_sites"]
+        require(len(sites) == len(set(sites)), f"duplicate link sites: {name}")
+        require((row["role"] == "current_opt_in_production" and bool(sites))
+                or (row["role"] == "retained_oracle_only" and not sites),
+                f"unknown or inconsistent role: {name}")
+        for site in sites:
+            build = (repo / site).resolve(strict=True)
+            require(build.is_relative_to(repo / "codex-rs") and build.name == "build.rs",
+                    f"invalid production link site: {site}")
+            expected.setdefault(site, set()).add(name)
+    actual = {}
+    for path in sorted((repo / "codex-rs").rglob("build.rs")):
+        linked = native_links(path.read_text(), platform_names)
+        if linked:
+            require(len(linked) == len(set(linked)), f"duplicate native link: {path}")
+            site = path.relative_to(repo).as_posix()
+            actual[site] = set(linked)
+            cargo = tomllib.loads(path.with_name("Cargo.toml").read_text())
+            require("hia-native" in cargo.get("features", {}), f"missing feature: {site}")
+            package = cargo["package"]["name"]
+            require(package not in owners, f"duplicate owner package: {package}")
+            owners[package] = {"package": package, "path": str(path.parent.relative_to(repo)),
+                               "modules": sorted(linked)}
+    require(actual == expected and owners, "manifest and actual native link sites differ")
+    return {"lock": lock, "owners": select_consumers(repo, rows, owners),
+            "link_owners": [owners[p] for p in sorted(owners)],
+            "domain_abi_modules": domain_abi,
+            "source_hashes": sources, "module_count": len(modules),
+            "platform_components": platform_names, "platform_count": len(platform_rows),
+            "roles_sha256": sha(repo / "hia/joint_module_roles.json")}
+
+
+def git_oracles(repo):
+    """Expose immutable historical inputs for explicit setup; never fetch."""
+    tree = ast.parse((repo / "hia/tests/test_responses_dispatch_abi.py").read_text())
+    values = {n.targets[0].id: n.value.value for n in tree.body
+              if isinstance(n, ast.Assign) and len(n.targets) == 1
+              and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
+    revision, path, digest = (values[key] for key in ("ORIGINAL", "OWNER", "OWNER_SHA"))
+    require(re.fullmatch(r"[0-9a-f]{40}", revision), "oracle revision must be an exact commit")
+    require(re.fullmatch(r"[0-9a-f]{64}", digest), "oracle requires an exact SHA256")
+    require(path.startswith("codex-rs/") and ".." not in Path(path).parts, "invalid oracle path")
+    rows = [{"revision": revision, "path": path, "sha256": digest}]
+    claim = repo / "hia/tests/operations_claim_transition_oracle.py"
+    if claim.is_file():
+        tree = ast.parse(claim.read_text())
+        values = {n.targets[0].id: n.value.value for n in tree.body
+                  if isinstance(n, ast.Assign) and len(n.targets) == 1
+                  and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
+        revision, tree, path, digest = (values[key] for key in ("REVISION", "TREE", "LOCK_PATH", "LOCK_SHA"))
+        require(re.fullmatch(r"[0-9a-f]{40}", revision) and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original claim workspace requires exact commit and tree identities")
+        require(path == "codex-rs/Cargo.lock" and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "original claim workspace requires an exact historical lock")
+        rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
+                     "workspace": "operations-claim"})
+    return rows
+
+
+def admit_git_oracles(repo):
+    rows = git_oracles(repo)
+    for row in rows:
+        object_id = row["revision"] + ":" + row["path"]
+        result = subprocess.run(["git", "cat-file", "blob", object_id], cwd=repo,
+                                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+                                capture_output=True)
+        require(result.returncode == 0,
+                f"missing historical oracle {object_id}; explicitly fetch --list-oracles inputs first")
+        require(hashlib.sha256(result.stdout).hexdigest() == row["sha256"],
+                f"historical oracle hash differs: {object_id}")
+        if "tree" in row:
+            require(git(repo, "rev-parse", row["revision"] + "^{tree}") == row["tree"],
+                    "historical oracle workspace tree differs")
+    return rows
+
+
+def positive_report(path, count):
+    value = json.loads(path.read_text())
+    passed = value.get("passed") is True or value.get("status") == "passed"
+    require(passed and value.get("passed", True) is True
+            and value.get("status", "passed") == "passed", f"report did not pass: {path}")
+    require(value.get("skipped", 0) == 0, f"report contains skipped checks: {path}")
+    observed = value.get(count)
+    if count == "checks" and isinstance(observed, list):
+        # Current build admission records both accepted inputs and successful
+        # rejection cases. accepted=False is an expected outcome, not a failure.
+        require(all(isinstance(row, dict) and row for row in observed),
+                f"invalid check records: {path}")
+        observed = len(observed)
+    require(type(observed) is int and observed > 0, f"zero or missing {count}: {path}")
+    return {"report": str(path), "sha256": sha(path), count: observed}
+
+
+def junit_result(path, log, selection=None):
+    root = ET.parse(path).getroot()
+    cases = list(root.iter("testcase"))
+    require(cases, "nextest produced no executed test cases")
+    bad = [case for case in cases if any(case.find(tag) is not None
+                                       for tag in ("failure", "error", "skipped"))]
+    require(not bad, "nextest JUnit contains failed, errored or skipped cases")
+    for suite in root.iter("testsuite"):
+        require(int(suite.get("tests", "-1")) == len(list(suite.iter("testcase"))),
+                "nextest JUnit test count differs from actual case records")
+        require(all(int(suite.get(k, "0")) == 0 for k in ("failures", "errors", "skipped")),
+                "nextest JUnit contains unsuccessful suite counts")
+    # Ordinary owners run every test. Reviewed fixture/profile selections must
+    # match their actual compiled identities, JUnit cases and precise skip counts.
+    # Nextest can style the count and label separately. Remove SGR presentation
+    # bytes before checking the same exact test and whole-binary skip counts.
+    log_text = re.sub(r"\x1b\[[0-9;:]*m", "", log.read_text(errors="replace"))
+    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log_text)
+    result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
+    if selection is None:
+        require(not any(int(n) for n in skipped), "nextest reported skipped tests")
+    elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
+        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped, log_text))
+    else:
+        result.update(admit_result(selection, cases, skipped))
+    return result
+
+
+class Run:
+    """Persist each attempt before starting it, and retain failures independently."""
+
+    def __init__(self, output):
+        self.output = output
+        for name in ("logs", "reports", "tmp"):
+            (output / name).mkdir()
+        self.summary = {"schema": "codex.hia.validation.v1", "status": "running", "stages": [],
+                        "whole_product_qualified": False,
+                        "cargo_targets": {mode: str(output / "cargo" / mode)
+                                          for mode in ("default", "native")},
+                        "external_configuration_hashes": {},
+                        "external_artifact_hashes": {},
+                        "driver": {"path": str(Path(__file__).resolve()),
+                                   "sha256": sha(Path(__file__))},
+                        "raw_abi_modules": ["seek_sequence", "token_budget", "responses_dispatch",
+                                            "responses_stream_state", "responses_websocket_state",
+                                            "request_retry"]}
+        self.save()
+
+    def save(self):
+        temporary = self.output / "summary.json.new"
+        temporary.write_text(json.dumps(self.summary, indent=2) + "\n")
+        temporary.replace(self.output / "summary.json")
+
+    def stage(self, name, command=None, *, cwd=None, env=None, check=None, depends=()):
+        item = {"name": name, "status": "running"}
+        self.summary["stages"].append(item)
+        missing = [d["name"] for d in depends if d["status"] != "passed"]
+        if missing:
+            item.update(status="blocked", dependencies=missing)
+            self.save()
+            print(f"BLOCKED {name}: {', '.join(missing)}", flush=True)
+            return item
+        started = time.monotonic()
+        if command:
+            item["command"] = [str(arg) for arg in command]
+            item["cwd"] = str(cwd)
+            item["stdout"] = str(self.output / "logs" / f"{name}.stdout")
+            item["stderr"] = str(self.output / "logs" / f"{name}.stderr")
+        self.save()
+        print(f"RUN {name}", flush=True)
+        try:
+            if command:
+                with Path(item["stdout"]).open("xb") as out, Path(item["stderr"]).open("xb") as err:
+                    process = subprocess.run(item["command"], cwd=cwd, env=env, stdout=out, stderr=err)
+                item["returncode"] = process.returncode
+            if check:
+                item["result"] = check(item)
+            if command:
+                require(item["returncode"] == 0, f"command exited with {item['returncode']}")
+            item["status"] = "passed"
+        except Exception as error:
+            item.update(status="failed", error=f"{type(error).__name__}: {error}")
+        finally:
+            item["seconds"] = round(time.monotonic() - started, 3)
+            self.save()
+        print(f"{item['status'].upper()} {name}", flush=True)
+        return item
+
+    def finish(self):
+        passed = bool(self.summary["stages"]) and all(
+            item["status"] == "passed" for item in self.summary["stages"])
+        self.summary["status"] = "passed" if passed else "failed"
+        self.save()
+        return 0 if passed else 1
+
+
+def owner_command(package, native, config, agentd_selection=None):
+    args = ["just", "test", "-p", package, "--locked", "--config-file", str(config),
+            "--profile", "local", "--ignore-default-filter", "--no-tests", "fail", "--retries", "0"]
+    if package == memory_fixture_policy.PACKAGE:
+        args.extend(memory_fixture_policy.command_arguments())
+    elif package == agentd_fixture_policy.PACKAGE:
+        require(agentd_selection is not None, "Agentd requires its compiled profile selection")
+        args.extend(agentd_fixture_policy.command_arguments(agentd_selection))
+    elif not has_fixture(package):
+        args.extend(["--run-ignored", "all"])
+    if native:
+        args.extend(["--features", f"{package}/hia-native"])
+    return args
+
+
+def agentd_owner_tests(run, repo, native, config, environment, dependencies, junit):
+    """Keep incompatible Agentd writer profiles separate and require their full union."""
+    policy = agentd_fixture_policy
+    prefix = ("native-" if native else "default-") + policy.PACKAGE
+    original = config
+    config = run.output / (("native" if native else "default") + "-agentd-nextest.toml")
+    configured = run.stage(prefix + "-configuration", depends=dependencies,
+        check=lambda _: policy.write_configuration(original, config))
+    dependencies = (*dependencies, configured)
+    config_sha = configured.get("result", {}).get("sha256")
+    if configured["status"] == "passed":
+        run.summary["external_configuration_hashes"][str(config)] = config_sha
+    environment, cli = prepare_codex_cli(run, repo, native, environment, dependencies)
+    dependencies = (*dependencies, cli)
+
+    def configuration_admission(_):
+        require(sha(config) == config_sha, "Agentd nextest configuration changed")
+        return admit_codex_cli(cli["result"], native)
+
+    inventories = {}
+    for profile in policy.PROFILES:
+        name = prefix + "-" + profile + "-selection"
+        def inventory_result(item, current=profile):
+            require(sha(config) == config_sha, "Agentd nextest configuration changed")
+            return policy.admit_inventory(repo, Path(item["stdout"]), current)
+        inventories[profile] = run.stage(name, policy.inventory_command(profile, native, config),
+            cwd=repo / "codex-rs", env=environment, depends=dependencies, check=inventory_result)
+    planned = run.stage(prefix + "-offline-plan", depends=tuple(inventories.values()),
+        check=lambda _: policy.plan_selections({profile: item["result"]
+                                                for profile, item in inventories.items()}))
+    complete = run.summary.get("complete_consumer_gate_enabled", False)
+    required = (run.stage(prefix + "-original-and-required-identities", depends=(planned,),
+        check=lambda _: qualification.admit_agentd_plan(repo, planned["result"], native))
+        if complete else planned)
+    results = {}
+    for profile in policy.PROFILES:
+        name = prefix + "-" + profile
+        if planned["status"] != "passed":
+            results[profile] = run.stage(name, depends=(planned,))
+            continue
+        selection = planned["result"]["profiles"][profile]
+        def current_selection(item, current=profile, expected=selection):
+            configuration_admission(item)
+            actual = policy.admit_inventory(repo, Path(item["stdout"]), current)
+            require(all(actual[key] == expected[key] for key in
+                        ("compiled_test_ids", "compiled_binary_ids", "source_hashes")),
+                    "Agentd profile changed after planning")
+            return actual
+        retained = (qualification.capture_stage(run, repo, policy.PACKAGE, native, config,
+            environment, (planned, required, cli), name,
+            command=policy.inventory_command(profile, native, config),
+            selection_check=current_selection) if complete else planned)
+        admitted = run.stage(name + "-configuration-admission", depends=(planned, required, retained),
+            check=configuration_admission)
+        if junit.exists():
+            shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
+            junit.unlink()
+        def result(item, current=selection, stage_name=name):
+            saved = run.output / "reports" / f"{stage_name}.xml"
+            shutil.copyfile(junit, saved)
+            configuration_admission(item)
+            exact = (qualification.verify_execution(retained, saved, current["selected_test_ids"])
+                     if complete else None)
+            actual = junit_result(saved, Path(item["stderr"]), current)
+            if complete:
+                actual["exact_execution"] = exact
+            return actual
+        command = owner_command(policy.PACKAGE, native, config, selection)
+        if complete:
+            command += ["--test-threads", "2"]
+        results[profile] = run.stage(name, command,
+            cwd=repo / "codex-rs", env=environment, check=result,
+            depends=(planned, required, retained, admitted))
+    run.stage(prefix + "-offline-coverage", depends=tuple(results.values()),
+        check=lambda _: policy.admit_coverage(repo, planned["result"],
+                            {profile: item["result"] for profile, item in results.items()}))
+
+
+def owner_tests(run, repo, owners, native, config, environment, dependencies, runtime_support=None):
+    mode = "native" if native else "default"
+    environment = {**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]}
+    if not native:
+        environment.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
+    store = Path(tomllib.loads(config.read_text())["store"]["dir"])
+    require(store.is_absolute(), "nextest store must use an explicit external path")
+    junit = store / "local/junit.xml"
+    for owner in owners:
+        env = owner_environment(environment, owner["package"], runtime_support)
+        deps = owner_dependencies(dependencies, owner["package"], runtime_support)
+        if owner["package"] == agentd_fixture_policy.PACKAGE:
+            agentd_owner_tests(run, repo, native, config, env, deps, junit)
+            continue
+        name = f"{mode}-{owner['package']}"
+        cli = None
+        if owner["package"] == "codex-hepta-infer-worker-host":
+            env, cli = prepare_codex_cli(run, repo, native, env, deps, consumer="worker")
+            deps += (cli,)
+            admitted = run.stage(name + "-cli-admission", depends=deps,
+                check=lambda _: admit_codex_cli(cli["result"], native))
+            deps += (admitted,)
+        owner_config = config
+        owner_config_sha256 = None
+        if owner["package"] == memory_fixture_policy.PACKAGE:
+            owner_config = run.output / f"{mode}-memory-nextest.toml"
+            configured = run.stage(name + "-configuration", depends=deps,
+                check=lambda _, path=owner_config: memory_fixture_policy.write_configuration(config, path))
+            deps += (configured,)
+            if configured["status"] == "passed":
+                owner_config_sha256 = configured["result"]["sha256"]
+                run.summary["external_configuration_hashes"][str(owner_config)] = owner_config_sha256
+            environment_holder = dict(env)
+            evidence_root = run.output / "reports" / "memory-crash" / mode
+            def prepare_memory_environment(_):
+                prepared = memory_fixture_policy.owner_environment(env, evidence_root)
+                environment_holder.clear()
+                environment_holder.update(prepared)
+                return {"evidence_root": str(evidence_root),
+                        "inherited_fixture_keys_cleared": sorted(set(env) - set(prepared))}
+            prepared = run.stage(name + "-fixture-environment", depends=deps,
+                                 check=prepare_memory_environment)
+            deps += (prepared,)
+            env = environment_holder
+        selection = prepare_selection(run, repo, owner["package"], native, owner_config, env, deps)
+        if selection is not None:
+            deps += (selection,)
+        if owner["package"] == memory_fixture_policy.PACKAGE:
+            admitted = run.stage(name + "-configuration-admission", depends=deps,
+                check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
+            deps += (admitted,)
+        complete = run.summary.get("complete_consumer_gate_enabled", False)
+        retained = None
+        if complete:
+            retained = qualification.capture_stage(run, repo, owner["package"], native, owner_config,
+                env, deps, name)
+            deps += (retained,)
+            if selection is not None:
+                checked_selection = run.stage(name + "-current-selection-custody", depends=deps,
+                    check=lambda _: qualification.check_selection(retained, selection["result"]))
+                deps += (checked_selection,)
+        # Preserve an earlier manual/cached run before requiring a fresh receipt.
+        if junit.exists():
+            shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
+            junit.unlink()
+        def result(item):
+            saved = run.output / "reports" / f"{name}.xml"
+            shutil.copyfile(junit, saved)
+            if owner_config_sha256 is not None:
+                memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256)
+            if cli is not None:
+                admit_codex_cli(cli["result"], native)
+            exact = (qualification.verify_execution(retained, saved,
+                selection["result"]["selected_test_ids"] if selection is not None else None)
+                if complete else None)
+            actual = junit_result(saved, Path(item["stderr"]),
+                                  selection["result"] if selection is not None else None)
+            if complete:
+                actual["exact_execution"] = exact
+            return actual
+        command = owner_command(owner["package"], native, owner_config)
+        if complete and owner["package"] == "codex-hepta-infer-worker-host":
+            command.extend(["--test-threads", "2"])
+        run.stage(name, command, cwd=repo / "codex-rs", env=env, check=result, depends=deps)
+
+
+
+def write_nextest_configuration(repo, config, store):
+    text = (repo / "codex-rs/.config/nextest.toml").read_text()
+    parsed = tomllib.loads(text)
+    require(not parsed.get("store") and
+            parsed["profile"]["local"]["junit"]["path"] == "junit.xml",
+            "expected the existing local JUnit profile without a custom store")
+    require(store.is_absolute() and not store.is_relative_to(repo),
+            "nextest store must be outside the source checkout")
+    config.write_text("[store]\ndir = " + json.dumps(str(store)) + "\n\n" + text)
+    return {"path": str(config), "sha256": sha(config), "profile": "local",
+            "store": str(store)}
+
+
+def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None, feature_mode="both", complete_consumers=False):
+    run = Run(output)
+    require(feature_mode in ("both", "default", "native"), "invalid consumer mode")
+    run.summary["feature_mode"] = feature_mode
+    run.summary["complete_consumer_gate_enabled"] = complete_consumers
+    source_retained = {"status": "blocked"}
+    native_before = None
+    if targets:
+        run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
+    temporary = run.stage("temporary-directory",
+                          check=lambda _: create_validation_temporary_directory(output))
+    if temporary["status"] != "passed":
+        return run.finish()
+    run.summary["temporary_directory"] = temporary["result"]
+    base = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "CARGO_TERM_COLOR": "never",
+            "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0", "NEXTEST_TEST_THREADS": "2",
+            **{name: temporary["result"]["path"] for name in ("TMPDIR", "TEMP", "TMP")}}
+    # Avoid inheriting an unrecorded compiler wrapper, native artifact selection
+    # or flags. Callers must make these choices in checked repository config.
+    for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER",
+                 "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CODEX_HIA_SIMILAR_POLICY_CONFIG",
+                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD"):
+        base.pop(name, None)
+    try:
+        source = run.stage("source", check=lambda _: source_state(repo))
+        source_retained, obligations = source, source
+        if complete_consumers:
+            source_retained = run.stage("current-source-retention", depends=(source,),
+                check=lambda _: custody.archive_source(run, repo))
+            obligations = run.stage("original-full-crate-obligations", depends=(source_retained,),
+                check=lambda _: qualification.admit_algorithm_inputs(repo))
+        inventory = run.stage("manifest", check=lambda _: manifest(repo))
+        if inventory["status"] != "passed":
+            return run.finish()
+        data = inventory["result"]
+        lock, owners = data["lock"], data["owners"]
+        if complete_consumers:
+            run.summary["same_domain_owner_admission"] = qualification.admit_same_domain_owner_manifest(repo, owners)
+        oracle = run.stage("dispatch-original", check=lambda _: admit_git_oracles(repo))
+        run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
+        run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
+                           platform_components=data["platform_components"], owner_count=len(owners),
+                           link_owner_count=len(data["link_owners"]), toolchain=lock)
+        run.save()
+        hepta = hepta_root or output / "hepta"
+        if hepta_root is None:
+            init = run.stage("hepta-init", ["git", "init", str(hepta)], cwd=output, env=base)
+            fetch = run.stage("hepta-fetch", ["git", "-C", str(hepta), "fetch", "--no-tags",
+                              "--depth=1", lock["repository"], lock["revision"]],
+                              cwd=output, env=base, depends=(init,))
+            run.stage("hepta-checkout", ["git", "-C", str(hepta), "checkout", "--detach",
+                      lock["revision"]], cwd=output, env=base, depends=(fetch,))
+        def compiler_source(_):
+            state = source_state(hepta)
+            require(state["revision"] == lock["revision"], "Hepta HEAD differs from toolchain.json")
+            require(not output.is_relative_to(hepta), "output must be outside an existing Hepta checkout")
+            return state
+        compiler = run.stage("hepta-source", check=compiler_source)
+        base.update(HIA_SOURCE=str(hepta), HEPTA_SOURCE=str(hepta))
+        def rust_tool(_):
+            actual = rustc
+            if actual is None:
+                actual = Path(subprocess.check_output(["rustup", "which", "rustc"],
+                              cwd=repo / "codex-rs", env=base, text=True).strip())
+            actual = actual.resolve(strict=True)
+            version = subprocess.check_output([str(actual), "-Vv"], env=base, text=True)
+            return {"path": str(actual), "sha256": sha(actual), "version": version}
+        rust = run.stage("rustc", check=rust_tool)
+        if rust["status"] == "passed":
+            base["RUSTC"] = rust["result"]["path"]
+            base["HIA_ORACLE_RUSTC"] = rust["result"]["path"]
+        native = output / "native"
+        build = run.stage("native-build", [sys.executable, repo / "hia/build.py", "--hepta-root",
+                          hepta, "--output", native], cwd=repo, env=base, depends=(source, compiler))
+        native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+        run.summary["environment"] = {key: native_env.get(key) for key in
+            ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
+        run.save()
+        config = output / "nextest.toml"
+        def nextest_configuration(_):
+            return write_nextest_configuration(repo, config, output / "nextest")
+        configured = run.stage("nextest-configuration", check=nextest_configuration)
+        if configured["status"] == "passed":
+            run.summary["external_configuration_hashes"][str(config)] = configured["result"]["sha256"]
+        runtime_support = prepare_runtime_support(run, repo, owners, base)
+        checks = [
+            ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),
+            ("current-admission", "test_current_build_admission.py", ["--artifacts", native], "checks"),
+            ("token-admission", "test_scalar_build_admission.py",
+             ["--artifacts", native, "--module", "token_budget"], "checks"),
+            ("prefix-admission", "test_scalar_build_admission.py",
+             ["--artifacts", native, "--module", "prefix_admission"], "checks"),
+            ("seek-abi", "test_seek_sequence.py", ["--library", native / "libcodex_hia_seek_sequence.so",
+             "--symbol", "codex_hia_seek_sequence"], "boundary_calls"),
+            ("token-abi", "test_token_budget_abi.py", ["--library-dir", native], "native_calls"),
+        ]
+        if "fd_transfer" in data["platform_components"]:
+            checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
+                           ["--artifacts", native], "checks"))
+        for module in run.summary["raw_abi_modules"][2:]:
+            arguments = ["--library-dir", native, "--build-profile", "current-locked"]
+            if module == "operations_claim_transition" and original_workspace is not None:
+                arguments.extend(["--original-workspace", original_workspace])
+            checks.append((f"{module}-abi", f"test_{module}_abi.py",
+                           arguments,
+                           "native_calls"))
+        if complete_consumers and "objective_timestamp" in lock["modules"]:
+            checks.append(("objective-timestamp-receipt", "test_build_receipt.py",
+                ["--artifacts", native, "--mutation-module", "objective_timestamp"], "checks"))
+        for name, script, arguments, count in checks:
+            report = output / "reports" / f"{name}.json"
+            command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
+            if script in ("test_build_receipt.py", "test_seek_sequence.py",
+                          "test_fd_transfer_build.py") and "RUSTC" in base:
+                command.extend(["--rustc", base["RUSTC"]])
+            deps = ((build, rust, oracle) if script in
+                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py")
+                    else (build, rust))
+            run.stage(name, command, cwd=repo, env=native_env, depends=deps,
+                      check=lambda _, p=report, key=count, n=name: qualification.formal_report(
+                          run, repo, p, n, key, Path(base["RUSTC"]), lock, positive_report)
+                          if complete_consumers else positive_report(p, key))
+        if complete_consumers:
+            native_snapshot = run.stage("native-artifacts-before-consumers", depends=(build,),
+                check=lambda _: custody.native_inventory(native))
+            if native_snapshot["status"] == "passed":
+                native_before = native_snapshot["result"]
+        if feature_mode in ("both", "default"):
+            if complete_consumers:
+                qualification.additional_default_packages(run, repo, config, base,
+                    (source, source_retained, obligations, rust, configured), owner_command, junit_result)
+            owner_tests(run, repo, owners, False, config, base,
+                (source, source_retained, obligations, rust, configured), runtime_support)
+        if feature_mode in ("both", "native"):
+            policy_report = output / "reports/policy-prepare.json"
+            def policy_configuration(_):
+                value = json.loads(policy_report.read_text())
+                require(value.get("passed") is True, "policy preparation did not pass")
+                require(set(value["environment"]) == {"RUSTC_WRAPPER", "CODEX_HIA_SIMILAR_POLICY_CONFIG"},
+                        "unexpected policy environment")
+                native_env.update(value["environment"])
+                return {"report": str(policy_report), "actual_compiler_artifacts_qualified": False}
+            prepare = run.stage("policy-prepare", [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
+                                "--repo", repo, "--rustc", base.get("RUSTC", "missing-rustc"),
+                                "--config", output / "policy/config.json",
+                                "--receipt-root", output / "policy/receipts", "--bind-input",
+                                config, "--report", policy_report], cwd=repo, env=base,
+                                depends=(source, rust, configured), check=policy_configuration)
+            # A real Cargo artifact event is necessary to admit both fresh and cached
+            # similar arithmetic policy receipts; configuration alone is not evidence.
+            policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
+            # A new qualification has a new receipt root. Cargo may otherwise reuse
+            # similar without invoking its wrapper, leaving no defining-crate receipt
+            # for this run. Refresh only this crate in the owned native cache.
+            refreshed = run.stage("policy-defining-crate-refresh",
+                                  ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
+                                   run.summary["cargo_targets"]["native"]],
+                                  cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
+            policy_build = run.stage("policy-consumer-build", ["cargo", "build", "--locked",
+                                     "-p", "codex-apply-patch", "--lib", "--features",
+                                     "codex-apply-patch/hia-native", "--message-format=json"],
+                                     cwd=repo / "codex-rs", env=policy_env, depends=(refreshed,))
+            def policy_admission(item):
+                value = json.loads(Path(item["stdout"]).read_text())
+                require(value.get("passed") is True and value.get("consumer_artifacts"),
+                        "no admitted compiler artifact")
+                return {"consumer_artifacts": len(value["consumer_artifacts"])}
+            admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
+                                 "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
+                                 cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
+            # Owners are separate invocations so a broken crate cannot hide the other
+            # results or turn a zero-test crate into a successful aggregate count.
+            for owner in owners:
+                deps = (source, source_retained, obligations, rust, build, configured)
+                env = native_env if prepare["status"] == "passed" else {**base,
+                      "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+                if "unified_diff" in owner["modules"]:
+                    deps += (admitted,)
+                owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
+        def unchanged(_):
+            require(sha(Path(__file__)) == run.summary["driver"]["sha256"],
+                    "validation driver changed during execution")
+            require(source_state(repo) == source.get("result"), "source identity changed during validation")
+            require(manifest(repo) == data, "HIA source/owner manifest changed during validation")
+            require(source_state(hepta) == compiler.get("result"), "compiler source changed during validation")
+            for path, expected in run.summary["external_configuration_hashes"].items():
+                require(sha(Path(path)) == expected, "external nextest configuration changed: " + path)
+            for path, expected in run.summary["external_artifact_hashes"].items():
+                require(sha(Path(path)) == expected, "external runtime fixture changed: " + path)
+            return {"unchanged": True}
+        run.stage("inputs-unchanged", check=unchanged)
+    except Exception as error:
+        run.summary["stages"].append({"name": "orchestration", "status": "failed",
+                                      "error": f"{type(error).__name__}: {error}"})
+    finally:
+        if complete_consumers:
+            run.stage("current-source-native-and-retained-ELFs-final",
+                check=lambda _: custody.finish(run, repo, source_retained, native_before))
+        run.save()
+    return run.finish()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path, help="new directory outside both checkouts")
+    action.add_argument("--list-oracles", action="store_true",
+                        help="print immutable Git oracle inputs for explicit setup; never fetch")
+    parser.add_argument("--hepta-root", type=Path, default=os.environ.get("HIA_SOURCE"))
+    parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
+    parser.add_argument("--feature-mode", choices=("both", "default", "native"), default="both",
+                        help="run the complete selected owner mode; CI retains each mode separately")
+    parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
+    parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
+    parser.add_argument("--operations-original-workspace", type=Path,
+                        help="prepared historical operations oracle checkout; no current lock substitution")
+    args = parser.parse_args()
+    repo = args.repo.resolve(strict=True)
+    if args.list_oracles:
+        print(json.dumps(git_oracles(repo), indent=2))
+        return 0
+    output = args.output.resolve()
+    if platform.system() != "Linux" or platform.machine().lower() not in ("x86_64", "amd64"):
+        parser.error("this native gate currently requires Linux x86-64")
+    if output.is_relative_to(repo):
+        parser.error("--output must be outside the source checkout")
+    hepta = args.hepta_root.resolve(strict=True) if args.hepta_root else None
+    original = args.operations_original_workspace.resolve(strict=True) if args.operations_original_workspace else None
+    if original and (original.is_relative_to(repo) or repo.is_relative_to(original)
+                     or output.is_relative_to(original)):
+        parser.error("the original oracle workspace must be separate from the current checkout and output")
+    if hepta and output.is_relative_to(hepta):
+        parser.error("--output must be outside the Hepta checkout")
+    targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
+               for mode in ("default", "native")}
+    for target in targets.values():
+        if target.is_relative_to(repo) or (hepta and target.is_relative_to(hepta)):
+            parser.error("Cargo target directories must be outside both source checkouts")
+        if original and target.is_relative_to(original):
+            parser.error("Cargo target directories must be outside the original oracle workspace")
+    if any(targets[a].is_relative_to(targets[b])
+           for a, b in (("default", "native"), ("native", "default"))):
+        parser.error("default and native Cargo target directories must be separate")
+    try:
+        output.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        parser.error("--output already exists; preserve prior attempts and choose a new directory")
+    return validate(repo, output, hepta, args.rustc, targets, original, args.feature_mode,
+                    complete_consumers=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

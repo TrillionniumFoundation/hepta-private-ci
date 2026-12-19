@@ -155,6 +155,83 @@ artifact revocation and support withdrawal after loading. This is an owner-path
 behavioral test, not a real-task transfer study, process-isolation proof or
 production Laya service. Selected model state and effect authority are unchanged.
 
+### Retrieval terminal capture and candidate composition
+
+The explicit V2 preparation and commit in
+`native_retrieval_terminal_capture.rs` use the configured retrieval and learning
+owners. Preparation binds the original Decision, Started/native terminal,
+physical record, both Ledger identities and the distinct published, owner and
+additional context digests. The original Observer signs the Outcome and its
+relation separately. Commit rechecks current source permission, the original
+assignment and both signatures before the learning owner appends. Each Ledger
+keeps its original writer and witness; this is not a cross-store transaction.
+A refusal after append retains the actual acknowledgement and cannot authorize
+another provider effect. Ordinary V1 capture and Observe bytes remain unchanged.
+
+`shared_terminal_retrieval_runtime.rs` and
+`shared_terminal_retrieval_dataset.rs` join that signed material to the unchanged
+V3 dataset. The runtime borrows retrieval then learning, without holding either
+synchronous guard across an await. It checks bounded requests before queue
+admission and binds every relation to the current exact Memory Replay source,
+consumer, workspace, policy revision and parameter scope. A new Generator
+attestation cannot replace the original capture's source revision.
+
+Historical dataset storage uses `SharedRetrievalDatasetV1::export_history` and
+the bounded `SharedRetrievalDatasetHistoryV1` decoder. The encoded 16 MiB limit,
+128-relation limit, individual 32 KiB capture limit and 1 MiB aggregate capture
+limit are checked before `RestoreRetrieval` enters the existing runtime queue.
+The request awaits current Memory Replay support before either Ledger mutex is
+held, then uses the original retrieval-to-learning lock order and samples time
+inside that pair. Every retained relation must still match its exact original
+source revision, consumer, workspace, policy and scope. Only the configured
+owners can admit the original full historical V3 membership and acknowledged
+witness prefixes again. Decode and export renew no permission. This restores
+dataset input for fresh admission; candidate/model process restart recovery and
+production activation remain separate obligations.
+
+The existing runtime Publish, Load and Predict requests pass current two-owner
+checks into `shared_terminal_cell.rs`. Publication/load also retain the artifact
+owner's actual snapshot, payload and registry checks. Source loss after a
+publication acknowledgement keeps its receipt while refusing a usable handle;
+a failed prediction source check closes loaded state. The candidate retains a
+process-local lineage object. A durable candidate codec and restart recovery
+remain separate work, as do HIA host replacement and production activation.
+
+Source verification obligations are
+`src/native_retrieval_terminal_capture_tests.rs`,
+`tests/native_retrieval_terminal_capture_durable.rs` and
+`src/shared_terminal_retrieval_candidate_tests.rs` and
+`src/shared_terminal_retrieval_restore_tests.rs`. Historical restore source tests
+cover reopened original owners, unchanged physical files, current Observer/Memory
+revocation, missing original owner and corrupt/trailing/oversized input. The
+durable native fixture
+uses `tests/support/native_capture_driver_host.rs` and
+`tests/support/native_capture_observer_endpoint.rs`; its cold Query must not
+replay a provider effect. These paths identify source obligations, not execution
+PASS results. Qualification receipts must bind the final integrated source.
+
+### Physical output to a retrieval-bound candidate
+
+The Worker retained-relation API connects the original acknowledged V2 capture
+to the existing FreezeRetrieval and TrainRetrievalBound requests. It reads the
+original journal and performs only HistoricalDecision and HistoricalOutcome
+queries; it does not replay provider/Observer effects or create another writer.
+Freeze still checks the full signed relation set against both original owners,
+and training retains current Memory Replay and Generator checks.
+
+`tests/support/native_retrieval_candidate_loop_tests.rs` is the source fixture
+for this composition. It uses the actual Agentd/App Server/Worker request path
+and a local deterministic provider fixture, separates the observed physical
+output from its evaluation target, rejects incomplete and duplicate relations,
+and checks same-episode Decision substitutions, cold journal reads, duplicate
+requests and later Memory permission loss. Historical receipt comparisons keep
+the original append identity and use the independently verified current witness
+frontier; both ledger files, both witness files and the journal remain unchanged
+by the read-only bridge. Its candidate table is read-only and
+does not acquire production activation authority. Complete default/native owner
+qualification and the final merged source still require their original gates;
+this navigation records source obligations only.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -225,6 +302,19 @@ Recovery after process loss is explicit and non-authoritative: a durable externa
 
 [Shared failure, recovery and rollback requirements](../README.md#shared-failure-and-recovery) remain mandatory.
 
+
+### Retrieval publication and model cold recovery
+
+The existing typed runtime request `RestoreRetrievalPublication` accepts a `SharedRetrievalPublicationHistoryV1` produced by the versioned `HRTART01` decoder. Its private fields are historical claims, not an admitted dataset or usable publication/model handle. Checked framing rejects corruption, trailing bytes and unsupported fields before admitting work to the queue. Limits are 16 MiB for the complete history, 512 KiB for metadata, 1 MiB for payload, 128 original Generator bindings, 128 unique actions and 1..4096 minimum samples per action. The nested dataset history keeps its existing 128-relation and 1 MiB aggregate capture limits. The package contains no trusted CURRENT floor, current runtime generation, readiness, selection, activation or serialized model capability.
+
+Recovery first queries the configured Artifacts owner for the original acknowledged request. It then awaits current Memory without a synchronous Ledger lock, acquires the configured retrieval owner before the learning owner, and samples the current time inside that owner scope. The original historical dataset codec and two-owner admission recheck complete membership, signatures, active rows and acknowledged witness frontiers. Original pure training rebuilds the candidate; the original prepare function must match its source-use digest, entire payload and manifest/admission to the retained signed request. No publication or other external effect is repeated.
+
+The recovered Publication remains distinct from a usable model. Its Artifacts CURRENT must be read with the service's independent configured floor and current trust. A later legitimate registry head may contain the original publication as an eligible prefix. The original Load path reads and verifies the actual payload file before constructing a new runtime model; deleted or corrupt payloads cannot be replaced by package bytes or a former `Arc`. Loading and each prediction recheck current Memory, both Ledger owners and current Artifacts, including after an await. If recovery loses current source availability after finding the original ACK, the error retains that actual receipt.
+
+The exercised cold path drops the old retrieval and learning owners, Artifacts service and runtime/model, reopens those original durable directories and uses a fresh Fleet-issued runtime identity. It reuses the configured Memory owner. This scope does not establish an independently cold Memory owner, arbitrary candidate/model formats, full Agentd product recovery, default HIA activation, production deployment or release. Existing ordinary training and publication contracts remain available and are not silently converted into retrieval recovery.
+
+The ten focused cases in `shared_terminal_retrieval_publication_restore_tests.rs` complement the existing dataset cold recovery and source revocation tests. They require unchanged artifact-directory and Ledger bytes during restore/load/use, rejection of old runtime handles, independent-floor enforcement, preserved historical ACK on current-source failure, current trust and witness checks, exact signed-material binding and a later legitimate CURRENT prefix. The versioned historical decoder is not a rollback strategy: any rollback must retain compatible readers and the complete durable history of effects already performed.
+
 ## 9. Security, privacy and threat controls
 
 Owned threat entries:
@@ -264,6 +354,8 @@ Current focused test sources (source references, not pass receipts):
 - [codex-rs/hepta-agentd/src/runtime_tests.rs](../../../codex-rs/hepta-agentd/src/runtime_tests.rs) verifies that bounded shutdown keeps reconciliation live until terminal observation.
 - [codex-rs/hepta-agentd/src/cognitive_context_tests.rs](../../../codex-rs/hepta-agentd/src/cognitive_context_tests.rs); named case: `context_reads_real_owner_content_and_removes_committed_tombstones`.
 - [codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs](../../../codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs); named case: `lost_queue_reply_recovers_from_sqlite_using_lookup_only_and_exact_receipt`.
+
+- `codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs`; named case: `candidate_loop::actual_retrieval_output_to_acknowledged_learning_and_next_candidate_without_replay`. This source obligation keeps the original physical fixture and complete owner scopes.
 
 In `codex-rs`, run `just test -p codex-hepta-agentd`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/runtime.agentd.md) separately labels target acceptance designs.
 
@@ -409,3 +501,43 @@ This receipt records repository source bindings for the current documentation ca
 - Exact module-local source/test provenance is recorded as `currentSourceEvidence` and is verified by the Agentd process qualification workflow; the legacy repository-wide `sourceBase` remains a separate common baseline until the repository-wide migration.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+## 18. Opt-in HIA learned prediction ordering
+
+The existing `PinnedCognitiveRanker::rank` supplies supported prediction values to
+`hia/cognitive_learned_order.hepta` when `hia-native` is enabled. Each signed
+FixedQ32 raw value keeps all 64 bits. The selector orders larger values first and
+retains the original candidate order for ties. The original 1024-candidate bound
+and whole-ranking abstention for unsupported model cells remain part of the
+ranker contract.
+
+`cognitive_learned_order_native.rs` encodes the borrowed frame and validates the
+complete returned permutation before updating any context item. It rejects an
+incorrect extent, version or count, duplicate indices and indices outside the
+admitted input. A native boundary failure returns through the existing ranker
+unavailability path. The ranker continues to own identity, authenticated CURRENT
+views, artifact revalidation and model prediction; the existing domain owners
+continue to handle learning records and external effects.
+
+The byte contract is `hia/cognitive_learned_order.buffer_contract.json`. The raw
+ABI gate extracts the original Rust comparator from its frozen fixture and
+checks full signed boundaries, stable ties, framing, memory regions and parallel
+calls. Typed boundary cases live in
+`codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs`; loaded-model
+consumer cases remain in `cognitive_ranker_tests.rs`. Current locked aggregate
+builds and the complete Agentd consumers under both feature configurations are
+the admission gates for each integrated source tree.
+
+### Publicly evaluated learned ranking in the physical path
+
+The additional `evaluated_candidate_loop::publicly_evaluated_ranker_reaches_context_output_learning_and_next_candidate` case loads its initial model through the public evaluated-ranker API. Both independent evaluation windows and the selected artifact bind the exact encoded payload digest. The existing Fleet transition owner allocates the matching host generation before any physical request. Two admitted Memory candidates then reach the real provider request in learned order; complete ranker counters distinguish application from abstention.
+
+The same case follows the two original physical requests through acknowledged learning, a cold read of the existing journal, FreezeRetrieval and TrainRetrievalBound. It compares complete owner records and the original selected-artifact files after the read-only steps, and checks one provider/Observer invocation per request. The pre-existing product-loop case remains intact. This source obligation requires the final integrated default and native consumer gates; it does not enable a model or transfer writer authority.
+
+### Context ACK time and control connection completion
+
+Each context-planning host supplies one monotonic clock to publication, lease admission and the final learning ACK check. Production reads `Instant::now`; the explicit test constructor permits a local manual clock so identity tests do not depend on scheduler latency. The ACK boundary regression accepts 999,999 microseconds and rejects 1,000,000 microseconds under the original one-second lease. Existing real-clock expiry coverage remains in place.
+
+The Unix control listener owns its admitted connection tasks. Cancellation stops new admission, then joins the existing two-second connection envelopes; listener completion therefore includes release of their connection permits and captured state references. The shutdown regression uses a real local socket with a partial frame and the existing three-second runtime grace. Blocking operations retain their separate owners and completion rules.
+
+Bounded RPC errors include frame classification and byte count without payload contents. Worker regressions attach operation context to failures while preserving their original assertions, effect order, deadlines and retry counts. These source changes require fresh default and native preparation and consumer execution. The retained failures remain failures of their original source commits.

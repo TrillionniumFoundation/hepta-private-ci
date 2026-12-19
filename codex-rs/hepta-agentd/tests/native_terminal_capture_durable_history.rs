@@ -25,6 +25,18 @@ mod effect;
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
 mod host;
+#[path = "support/native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "support/native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "support/native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "support/native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "support/native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "support/native_objective_product_source.rs"]
+mod objective_source;
 #[path = "support/native_capture_observer.rs"]
 mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
@@ -38,7 +50,9 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
 {
     let server = responses::start_mock_server().await;
     let physical = response::mount_response(&server, "durable-history-scope").await;
-    let host = host::DriverHost::start(&server.uri()).await?;
+    let host = host::DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("capture host startup failed: {error}"))?;
     let journal = host.root.path().join("history-scope.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     let observer =
@@ -69,7 +83,7 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
         ),
         tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified()),
     );
-    let result = result?;
+    let result = result.map_err(|error| format!("physical durable capture failed: {error}"))?;
     saved.map_err(|error| {
         format!(
             "Observer did not persist: {error}; {}",

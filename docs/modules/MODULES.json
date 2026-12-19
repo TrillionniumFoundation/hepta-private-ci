@@ -59,7 +59,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-types"
+        "codex-rs/hepta-types",
+        "hia/numeric_rescale.hepta",
+        "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "PLATFORM-0-TYPE-BOUNDARY",
@@ -205,7 +209,11 @@
         "codex-rs/hepta-operations",
         "codex-rs/hepta-memory",
         "codex-rs/hepta-agentd",
-        "codex-rs/hepta-automation"
+        "codex-rs/hepta-automation",
+        "hia/memory_claim_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+        "hia/memory_outcome_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.7D-FAULT-MATRIX",
@@ -399,7 +407,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-agentd"
+        "codex-rs/hepta-agentd",
+        "hia/cognitive_context_delivery.hepta",
+        "codex-rs/utils/hia-native/src/context_delivery.rs",
+        "hia/cognitive_learned_order.hepta",
+        "codex-rs/utils/hia-native/src/learned_order.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
@@ -708,7 +720,9 @@
       "source_root_present": true,
       "production_implementation": true,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-objective"
+        "codex-rs/hepta-objective",
+        "hia/objective_timestamp.hepta",
+        "codex-rs/utils/hia-native/src/objective_timestamp.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "OBJ-0-OBJECTIVE-CONTRACTS",
@@ -760,7 +774,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-ndu"
+        "codex-rs/hepta-ndu",
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
@@ -812,7 +830,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-neuron"
+        "codex-rs/hepta-neuron",
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs",
+        "hia/memory_cell_q12.hepta",
+        "codex-rs/utils/hia-native/src/memory_cell_q12.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "BIO-0-NEURON-INTUITION-CONTRACTS",
@@ -1012,7 +1034,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-context-compiler"
+        "codex-rs/hepta-context-compiler",
+        "hia/context_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_selection.rs",
+        "hia/context_v1_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_v1_selection.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "CTX-1-CONTEXT-COMPILER",
@@ -1160,7 +1186,15 @@
       "production_implementation": true,
       "sourceEvidenceRoots": [
         "codex-rs/hepta-cognitive-store",
-        "codex-rs/hepta-memory"
+        "codex-rs/hepta-memory",
+        "hia/cognitive_retrieval_rank.hepta",
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs",
+        "hia/memory_claim_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+        "hia/memory_outcome_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+        "hia/cognitive_revalidation.hepta",
+        "codex-rs/utils/hia-native/src/revalidation.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
@@ -1250,7 +1284,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-memory-retrieval"
+        "codex-rs/hepta-memory-retrieval",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+        "hia/memory_candidate_admission.hepta",
+        "codex-rs/utils/hia-native/src/memory_candidate_admission.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
@@ -1446,7 +1484,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-learning-ledger"
+        "codex-rs/hepta-learning-ledger",
+        "hia/ledger_validation.hepta",
+        "codex-rs/utils/hia-native/src/ledger_validation.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "LRN-0-CAUSAL-LEARNING-CONTRACTS",
@@ -1494,7 +1534,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-bellman-operator"
+        "codex-rs/hepta-bellman-operator",
+        "hia/tabular_statistics.hepta",
+        "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+        "hia/tabular_cell_bounds.hepta",
+        "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "HBO-0-BELLMAN-OPERATOR-CONTRACTS",
@@ -1591,7 +1635,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-learning-artifacts"
+        "codex-rs/hepta-learning-artifacts",
+        "hia/artifact_lifecycle.hepta",
+        "codex-rs/utils/hia-native/src/artifact_lifecycle.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "ART-1-LEARNING-ARTIFACT-REGISTRY",

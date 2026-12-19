@@ -1,0 +1,101 @@
+include!("../../../hia/cargo_build.rs");
+include!("../../../hia/cargo_fd_build.rs");
+
+fn main() {
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
+        link_native("memory_candidate_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_LEDGER_VALIDATION").is_some() {
+        link_native("ledger_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_WIRE_NEGOTIATION").is_some() {
+        link_native("wire_negotiation");
+    }
+    if std::env::var_os("CARGO_FEATURE_WIRE_FRAME").is_some() {
+        link_native("wire_frame");
+    }
+    if std::env::var_os("CARGO_FEATURE_TYPES_FIXED").is_some() {
+        link_native("types_fixed");
+    }
+    if std::env::var_os("CARGO_FEATURE_TYPES_IDENTITY").is_some() {
+        link_native("types_identity");
+    }
+    if std::env::var_os("CARGO_FEATURE_WIRE_DIGEST").is_some() {
+        link_native("wire_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_LEASE_SNAPSHOT").is_some() {
+        link_native("operations_lease_snapshot");
+    }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_CLAIM_TRANSITION").is_some() {
+        link_native("operations_claim_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CLAIM_TRANSITION").is_some() {
+        link_native("memory_claim_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_OUTCOME_TRANSITION").is_some() {
+        link_native("memory_outcome_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_RECALL_DECISION").is_some() {
+        link_native("memory_recall_decision");
+    }
+    if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
+        link_native("objective_feasibility");
+    }
+    if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
+        link_native("objective_timestamp");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVISION").is_some() {
+        link_native("cognitive_revision");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_RETRIEVAL_RANK").is_some() {
+        link_native("cognitive_retrieval_rank");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
+        link_native("cognitive_learned_order");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_STATISTICS").is_some() {
+        link_native("tabular_statistics");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
+        link_native("tabular_cell_bounds");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
+        link_native("cognitive_revalidation");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTEXT_SELECTION").is_some() {
+        link_native("context_selection");
+    }
+    if std::env::var_os("CARGO_FEATURE_CONTEXT_V1_SELECTION").is_some() {
+        link_native("context_v1_selection");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_CONTEXT_DELIVERY").is_some() {
+        link_native("cognitive_context_delivery");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_PARETO").is_some() {
+        link_native("ndu_pareto");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_SCALARIZATION").is_some() {
+        link_native("ndu_scalarization");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_PREFERENCE").is_some() {
+        link_native("ndu_preference");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_AGGREGATION").is_some() {
+        link_native("ndu_aggregation");
+    }
+    if std::env::var_os("CARGO_FEATURE_NUMERIC_RESCALE").is_some() {
+        link_native("numeric_rescale");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_SPARSE").is_some() {
+        link_native("neuron_sparse");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CELL_Q12").is_some() {
+        link_native("memory_cell_q12");
+    }
+    if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
+        link_native_fd("fd_transfer");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
+        link_native("artifact_lifecycle");
+    }
+}

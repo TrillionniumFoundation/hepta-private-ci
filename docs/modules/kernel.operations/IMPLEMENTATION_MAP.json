@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "c984411774db879dccd1ff224f008cd89adb1d3d",
+    "tree": "8e1c0658eb99bbd3c2b70d58ead8578a806405ea"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "laneId": "LANE-A-FOUNDATION",
@@ -66,7 +66,15 @@
       "state": "durable_claim_lease_implemented_execution_pending",
       "authority": "generation_fence_attempt_lease_bound",
       "tests": [
-        "codex-rs/hepta-memory/src/production_writer.rs"
+        "codex-rs/hepta-memory/src/production_writer.rs",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_matches_native_states_fences_and_replays",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_matches_attempts_and_unsigned_to_sqlite_boundaries",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_keeps_admission_and_authority_error_order",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_keeps_frontdoor_errors_before_closed_database",
+        "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
+        "hia/tests/test_memory_claim_transition_abi.py",
+        "hia/tests/fixtures/memory_claim_transition_original.manifest.json",
+        "hia/tests/fixtures/memory_claim_transition_original.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "claim_outbox",
@@ -76,8 +84,45 @@
           "path": "codex-rs/hepta-cognitive-store",
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "claim"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "renew"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "mark_entered"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "mark_settled"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "claim"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "renew"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "transition"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+          "symbol": "memory_claim_transition"
+        },
+        {
+          "path": "hia/memory_claim_transition.hepta",
+          "symbol": "f0"
         }
-      ]
+      ],
+      "sourceSemantics": "The opt-in HIA claim and outcome kernels perform pure decisions inside the existing CognitiveStore and ProductionDurableWriter paths. BEGIN IMMEDIATE, authority admission, current-owner and fencing checks, SQL decoding, latest-claim reads, journal hashing, SQLite i64 conversion, append/CAS, commit markers and external effects remain with the original single writer. The complete original claim module and outcome/replay functions remain frozen at 4333c769158e26eda1ceb34878e1c6b45758e59d; source rebinding grants no production activation, owner replacement or product qualification."
     },
     {
       "operation": "authorized_dispatch",
@@ -87,7 +132,16 @@
       "authority": "kernel.authority_final_use_consumed",
       "tests": [
         "codex-rs/hepta-memory/src/production_writer.rs",
-        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs"
+        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_order",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_reopen_keeps_native_boundary_without_repairing_the_store",
+        "hia/tests/test_memory_outcome_transition_abi.py",
+        "hia/tests/fixtures/memory_outcome_transition/original.json",
+        "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "authorized_dispatch",
@@ -102,8 +156,37 @@
           "path": "codex-rs/hepta-cognitive-store",
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "current_outcome"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "ensure_no_unresolved_outcomes_except"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "verify_event_chain"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "advance_outcome_state"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+          "symbol": "advance"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+          "symbol": "memory_outcome_transition"
+        },
+        {
+          "path": "hia/memory_outcome_transition.hepta",
+          "symbol": "f0"
         }
-      ]
+      ],
+      "sourceSemantics": "The opt-in HIA claim and outcome kernels perform pure decisions inside the existing CognitiveStore and ProductionDurableWriter paths. BEGIN IMMEDIATE, authority admission, current-owner and fencing checks, SQL decoding, latest-claim reads, journal hashing, SQLite i64 conversion, append/CAS, commit markers and external effects remain with the original single writer. The complete original claim module and outcome/replay functions remain frozen at 4333c769158e26eda1ceb34878e1c6b45758e59d; source rebinding grants no production activation, owner replacement or product qualification. Outcome inspection preserves sorted operation keys, fence filtering and exclusion after replay."
     },
     {
       "operation": "observe_cognitive_terminal",
@@ -112,7 +195,16 @@
       "state": "destination_cas_and_observer_source_implemented_execution_pending",
       "authority": "destination_owned_terminal_evidence",
       "tests": [
-        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs"
+        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_order",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_reopen_keeps_native_boundary_without_repairing_the_store",
+        "hia/tests/test_memory_outcome_transition_abi.py",
+        "hia/tests/fixtures/memory_outcome_transition/original.json",
+        "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "observe_terminal",
@@ -122,8 +214,37 @@
           "path": "codex-rs/hepta-cognitive-store",
           "module": "cognitive.store",
           "role": "declared_module_dependency_not_callsite_proof"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "current_outcome"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "ensure_no_unresolved_outcomes_except"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "verify_event_chain"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "advance_outcome_state"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+          "symbol": "advance"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+          "symbol": "memory_outcome_transition"
+        },
+        {
+          "path": "hia/memory_outcome_transition.hepta",
+          "symbol": "f0"
         }
-      ]
+      ],
+      "sourceSemantics": "The opt-in HIA claim and outcome kernels perform pure decisions inside the existing CognitiveStore and ProductionDurableWriter paths. BEGIN IMMEDIATE, authority admission, current-owner and fencing checks, SQL decoding, latest-claim reads, journal hashing, SQLite i64 conversion, append/CAS, commit markers and external effects remain with the original single writer. The complete original claim module and outcome/replay functions remain frozen at 4333c769158e26eda1ceb34878e1c6b45758e59d; source rebinding grants no production activation, owner replacement or product qualification. Outcome inspection preserves sorted operation keys, fence filtering and exclusion after replay."
     },
     {
       "operation": "agentd_final_use_host",
@@ -251,7 +372,7 @@
       },
       {
         "path": "codex-rs/hepta-operations/src/outbox.rs",
-        "blobSha": "1f172748e56e2fdffa403b485ec0145af66a99f8"
+        "blobSha": "be18ff6f7389da6b2dc3bf251e0e5c7bd5d34306"
       },
       {
         "path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
@@ -263,7 +384,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-        "blobSha": "df466b8c0e721b7f04bbd32aa57ca1b587ccdb38"
+        "blobSha": "6fb453805af5aec9d1d0d277546476015cd08e4a"
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -271,19 +392,19 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/operation_claims.rs",
-        "blobSha": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7"
+        "blobSha": "d60b26a7ae3dae182d4a568f7e4a3acb71fade3b"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_writer.rs",
-        "blobSha": "79739c53d2a9975a563dd8320bc6207653b5a0ed"
+        "blobSha": "74c4d10b8448b8ae94600fb45d401c7148a0b0a6"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
-        "blobSha": "d32961e6bddbd020658f3b60fb1d66d15c0f2e37"
+        "blobSha": "db05563304bc62c252959e7379620103e6576e98"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-        "blobSha": "d37bbdf0a293a9cb4b8c1f3929de0eca64d518e5"
+        "blobSha": "acb755e7ffd5d7d19f3438507a75a86d22fa6991"
       },
       {
         "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
@@ -291,7 +412,7 @@
       },
       {
         "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "blobSha": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+        "blobSha": "7a34e096893b859ebd20496af360c1c7ff87def4"
       },
       {
         "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
@@ -299,11 +420,11 @@
       },
       {
         "path": "codex-rs/hepta-agentd/src/config.rs",
-        "blobSha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+        "blobSha": "0da9ccff4a11521c072ca1bd4a8be3a44f99f098"
       },
       {
         "path": "codex-rs/hepta-agentd/src/runtime.rs",
-        "blobSha": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
+        "blobSha": "7eeadef3c7f8f13f7f42e4f5fb28ac4a5f4a9730"
       },
       {
         "path": "codex-rs/hepta-agentd/src/state.rs",
@@ -320,8 +441,8 @@
     ]
   },
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "c984411774db879dccd1ff224f008cd89adb1d3d",
+    "tree": "8e1c0658eb99bbd3c2b70d58ead8578a806405ea"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -338,7 +459,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "ac5a76cb1da0a17f1a5e09be19ce6b8a20a92e21"
+      "object": "7cda7aee6e54313e503ebbcfc7611d5eeddd00ba"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
@@ -350,7 +471,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
+      "object": "7eeadef3c7f8f13f7f42e4f5fb28ac4a5f4a9730"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
@@ -358,11 +479,11 @@
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "910e377e54d75b4e293b3ef4ea527dc6b650c131"
+      "object": "c2d11d0a54f4bc1641cc4d19b68a158ff60da01c"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-      "object": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+      "object": "7a34e096893b859ebd20496af360c1c7ff87def4"
     },
     {
       "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
@@ -370,35 +491,67 @@
     },
     {
       "path": "codex-rs/hepta-cognitive-store",
-      "object": "b321d1157ea310845ed7642e2692ef829ee3e0f8"
+      "object": "b034bafa399090dedc55874d610b59f9abbbcfc8"
     },
     {
       "path": "codex-rs/hepta-contracts",
-      "object": "90886c74c21e738f6e4173b1507c287922debf48"
+      "object": "7732c1ae4accc7e6cbbbea8e3a490c3ca847a7ea"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
       "object": "38195d147db10f80c5f8cda1914c58df3b6c52a1"
     },
     {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+      "object": "55f23402635abef03c1c25d4b5ec586c118bcd31"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+      "object": "371be409289748dd598e6f20517102b835888d1c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
+      "object": "038c536d5645774d48aa58e836b421052691c26a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+      "object": "4271e93fe9a7fc1a73c84c2ddd9430af77da9b37"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+      "object": "46967e5ac13fefef468aa6a1224a0a80ce19aa9c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
+      "object": "87436d3ba0017184edc8f6cd2893f5afd3e71b50"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
+      "object": "d64b3fea9c6a2ead65f1ad9138cb7e76672c4b41"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/operation_claims.rs",
-      "object": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7"
+      "object": "d60b26a7ae3dae182d4a568f7e4a3acb71fade3b"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
-      "object": "d32961e6bddbd020658f3b60fb1d66d15c0f2e37"
+      "object": "db05563304bc62c252959e7379620103e6576e98"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-      "object": "d37bbdf0a293a9cb4b8c1f3929de0eca64d518e5"
+      "object": "acb755e7ffd5d7d19f3438507a75a86d22fa6991"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "79739c53d2a9975a563dd8320bc6207653b5a0ed"
+      "object": "74c4d10b8448b8ae94600fb45d401c7148a0b0a6"
     },
     {
       "path": "codex-rs/hepta-operations",
-      "object": "2c5d6fca7e11642518b511369ad0a47b6578053f"
+      "object": "9d5df12050dce6b039165882162e2c131d663ec1"
     },
     {
       "path": "codex-rs/hepta-operations/src/ledger.rs",
@@ -414,15 +567,59 @@
     },
     {
       "path": "codex-rs/hepta-operations/src/outbox.rs",
-      "object": "1f172748e56e2fdffa403b485ec0145af66a99f8"
+      "object": "be18ff6f7389da6b2dc3bf251e0e5c7bd5d34306"
     },
     {
       "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
       "object": "183884fbb29bd7fa4881292c51fc5f0e83b1053d"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+      "object": "969a5cad5bb0840398ca3e16533000026889ad91"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+      "object": "a2874054253ca11baf52c093bd7d0b78654139fa"
+    },
+    {
       "path": "docs/modules/kernel.operations/TECHNICAL.md",
       "object": "744afc7479736a81e075a6bce83cb0323f1e8f45"
+    },
+    {
+      "path": "hia/memory_claim_transition.hepta",
+      "object": "55a44e235621f686c5307e5c0d1406161fee18a3"
+    },
+    {
+      "path": "hia/memory_outcome_transition.hepta",
+      "object": "5392a564d5603e5c079f45986690cd6b7ffc5016"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_claim_transition_original.manifest.json",
+      "object": "ff5652ea22bd87729c1ffecfd84d79aa3c1c7d08"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_claim_transition_original.rs",
+      "object": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+      "object": "d03eba4c798aca46e143877ec2888d616b86f0d7"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/original.json",
+      "object": "5823ab6b0c7b24108a0461cab38b1168bd817ded"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+      "object": "0778b975185804b66f5ecf26e14d884cf71491bc"
+    },
+    {
+      "path": "hia/tests/test_memory_claim_transition_abi.py",
+      "object": "174dbbf5d071c06f781e08ce1061b5a95164186b"
+    },
+    {
+      "path": "hia/tests/test_memory_outcome_transition_abi.py",
+      "object": "546868eeb5068264598e04fb284de639be0c41ef"
     }
   ]
 }

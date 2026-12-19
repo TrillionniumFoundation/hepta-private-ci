@@ -13,14 +13,23 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/operations-lease-snapshot",
+    "codex-utils-hia-native/operations-claim-transition",
+]
+
 [dependencies]
 codex-hepta-contracts = { workspace = true }
 codex-hepta-types = { workspace = true }
 codex-state = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 sqlx = { workspace = true }
 
 [dev-dependencies]
 ed25519-dalek = { workspace = true }
+pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }

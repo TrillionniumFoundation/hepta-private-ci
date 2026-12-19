@@ -206,6 +206,85 @@ impl AgentdClient {
         }
     }
 
+    /// Negotiated extension of final-use revalidation. The historical selector
+    /// never replaces a later freshness check or a current Ledger-owner query.
+    pub async fn acknowledge_cognitive_context_v1(
+        &self,
+        snapshot: &crate::CognitiveContextSnapshot,
+    ) -> Result<crate::CognitiveContextAcknowledgmentV1, AgentdError> {
+        let response = self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::CognitiveContextAcknowledgeV1 {
+                    snapshot_digest: snapshot.snapshot_digest.clone(),
+                    read_digest: snapshot.read_digest.clone(),
+                    omitted_records: snapshot.omitted_records,
+                    items: snapshot.items.clone(),
+                    plan: snapshot.plan.clone(),
+                },
+            })
+            .await?;
+        match response.payload {
+            AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment) => {
+                acknowledgment.validate().map_err(AgentdError::Protocol)?;
+                if acknowledgment
+                    .retrieval_assignment
+                    .as_ref()
+                    .is_some_and(|selector| {
+                        selector.owner_agent_id != self.expected_agent_id
+                            || selector.owner_generation != self.spawn_generation
+                    })
+                {
+                    return Err(AgentdError::Protocol(
+                        "retrieval ACK came from another Agent generation".to_string(),
+                    ));
+                }
+                Ok(acknowledgment)
+            }
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Observe the exact assignment through the original configured Agent's
+    /// writer. The selector can describe an older generation; it grants no new
+    /// serving permission and must keep the original Ledger binding intact.
+    pub async fn current_retrieval_assignment_v1(
+        &self,
+        selector: crate::CognitiveRetrievalAssignmentSelectorV1,
+    ) -> Result<crate::CognitiveRetrievalAssignmentCurrentV1, AgentdError> {
+        selector.validate().map_err(AgentdError::Protocol)?;
+        if selector.owner_agent_id != self.expected_agent_id {
+            return Err(AgentdError::Protocol(
+                "retrieval selector targets another Agent".to_string(),
+            ));
+        }
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 {
+                    selector: selector.clone(),
+                },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::CognitiveRetrievalAssignmentCurrentV1(observed) => {
+                observed.validate().map_err(AgentdError::Protocol)?;
+                if observed.selector != selector {
+                    return Err(AgentdError::Protocol(
+                        "Ledger owner returned a different retrieval selector".to_string(),
+                    ));
+                }
+                Ok(observed)
+            }
+            payload => unexpected(payload),
+        }
+    }
+
     /// Submit text signed by a separately trusted owner-configured issuer.
     pub async fn submit_authbus_text(
         &self,
@@ -738,9 +817,16 @@ impl AgentdClient {
             .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
         if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")
         {
-            return Err(AgentdError::Protocol(
-                "agentd returned an invalid bounded response frame".to_string(),
-            ));
+            let reason = if count == 0 {
+                "empty"
+            } else if count as u64 > MAX_CONTROL_FRAME_BYTES {
+                "oversized"
+            } else {
+                "missing_newline"
+            };
+            return Err(AgentdError::Protocol(format!(
+                "agentd returned an invalid bounded response frame: reason={reason}; bytes={count}"
+            )));
         }
         if response_bytes.as_slice() == AGENTD_CONTROL_OVERLOAD_FRAME {
             return Err(AgentdError::Overloaded {

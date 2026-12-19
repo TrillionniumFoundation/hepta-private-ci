@@ -605,3 +605,110 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
         file_before
     );
 }
+
+fn journal_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    // The test probe shares the owner's file object and preserves its cursor.
+    let offset = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(offset))?;
+    result.map(|_| bytes)
+}
+
+#[test]
+fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
+    let fixture = Fixture::new();
+    let domain = digest("principal-run-start-scope");
+    let file = fixture.file();
+    let file_probe = file.try_clone().expect("journal byte probe");
+    let mut journal =
+        DurableRunStartJournal::create(file, domain, /*max_records*/ 16).expect("journal");
+    let profile = profile();
+    let original = envelope();
+    let before = journal_bytes(&file_probe).expect("empty journal bytes");
+    for (index, (observed, deadline, expected_field)) in [
+        ("2100-02-29T10:00:00Z", "2026-09-08T10:05:00Z", "observedAt"),
+        ("2026-09-08T10:00:60Z", "2026-09-08T10:05:00Z", "observedAt"),
+        ("2026-09-08T10:00:00Z", "2100-02-29T10:05:00Z", "deadline"),
+        (
+            "2026-09-08T10:00:00Z",
+            "2026-09-08T10:05:00.1234567Z",
+            "deadline",
+        ),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut invalid = original.clone();
+        invalid.observed_at = observed.to_string();
+        invalid.deadline = Some(deadline.to_string());
+        let admission_context = context(&profile, &invalid);
+        let run = format!("invalid-timestamp-{index}");
+        let result = compile_and_publish_objective_run_v1(
+            &invalid,
+            &profile,
+            &admission_context,
+            bindings(&run, Digest32::ZERO),
+            &mut journal,
+        );
+        let Err(ObjectiveRunError::Admission(error)) = result else {
+            panic!("expected timestamp admission error, got {result:?}");
+        };
+        pretty_assertions::assert_eq!(
+            error,
+            ObjectiveAdmissionError::InvalidTimestamp(expected_field)
+        );
+        pretty_assertions::assert_eq!(error.code(), "OBJ-E001");
+        assert!(journal.records().expect("records").is_empty());
+        assert!(
+            journal
+                .get_conflict(&id(&run))
+                .expect("conflict query")
+                .is_none()
+        );
+        pretty_assertions::assert_eq!(
+            journal_bytes(&file_probe).expect("rejected journal bytes"),
+            before
+        );
+    }
+
+    // The same real owner can still append and recover a valid request.
+    let admission_context = context(&profile, &original);
+    let published = compile_and_publish_objective_run_v1(
+        &original,
+        &profile,
+        &admission_context,
+        bindings("valid-after-timestamp-rejection", Digest32::ZERO),
+        &mut journal,
+    )
+    .expect("valid publication after rejected timestamps");
+    pretty_assertions::assert_eq!(journal.records().expect("records").len(), 1);
+    let anchor = RunStartAnchor {
+        sequence: published.publication.sequence,
+        chain_digest: published.publication.chain_digest,
+    };
+    drop(journal);
+    let reopened = DurableRunStartJournal::recover(
+        fixture.file(),
+        domain,
+        /*max_records*/ 16,
+        RunStartRecovery::Acknowledged(anchor),
+    )
+    .expect("recover valid publication after rejected timestamps");
+    pretty_assertions::assert_eq!(reopened.records().expect("recovered records").len(), 1);
+    for index in 0..4 {
+        let run = id(&format!("invalid-timestamp-{index}"));
+        assert!(reopened.get(&run).expect("rejected run query").is_none());
+        assert!(
+            reopened
+                .get_conflict(&run)
+                .expect("rejected conflict query")
+                .is_none()
+        );
+    }
+}

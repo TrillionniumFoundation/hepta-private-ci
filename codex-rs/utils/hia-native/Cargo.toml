@@ -1,0 +1,49 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-utils-hia-native"
+version.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[lints]
+workspace = true
+
+[features]
+memory-candidate-admission = ["hia-native"]
+artifact-lifecycle = ["hia-native"]
+ledger-validation = ["hia-native"]
+default = []
+hia-native = []
+wire-negotiation = ["hia-native"]
+wire-frame = ["hia-native"]
+types-fixed = ["hia-native"]
+types-identity = ["hia-native"]
+wire-digest = ["hia-native"]
+operations-lease-snapshot = ["hia-native"]
+operations-claim-transition = ["hia-native"]
+memory-claim-transition = ["hia-native"]
+memory-outcome-transition = ["hia-native"]
+memory-recall-decision = ["hia-native"]
+objective-feasibility = ["hia-native"]
+objective-timestamp = ["hia-native"]
+cognitive-revision = ["hia-native"]
+cognitive-retrieval-rank = ["hia-native"]
+cognitive-learned-order = ["hia-native"]
+tabular-statistics = ["hia-native"]
+tabular-cell-bounds = ["hia-native"]
+cognitive-revalidation = ["hia-native"]
+context-selection = ["hia-native"]
+context-v1-selection = ["hia-native"]
+cognitive-context-delivery = ["hia-native"]
+ndu-pareto = ["hia-native"]
+ndu-scalarization = ["hia-native"]
+ndu-preference = ["hia-native"]
+ndu-aggregation = ["hia-native"]
+numeric-rescale = ["hia-native"]
+neuron-sparse = ["hia-native"]
+fd-transfer = ["hia-native"]
+memory-cell-q12 = ["hia-native"]

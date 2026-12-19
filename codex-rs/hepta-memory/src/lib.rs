@@ -19,6 +19,8 @@ mod cognitive_model;
 mod cognitive_path;
 mod cognitive_retrieval;
 mod cognitive_retrieval_adapter;
+#[cfg(feature = "hia-native")]
+mod cognitive_revision_native;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
@@ -531,3 +533,7 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(test)]
+#[path = "cognitive_revision_tests.rs"]
+mod cognitive_revision_tests;

@@ -1,0 +1,58 @@
+filegroup(
+    name = "build_inputs",
+    srcs = glob(["*.hepta"]) + [
+        "build.py",
+        "cargo_build.rs",
+        "cargo_fd_build.rs",
+        "cargo_fd_elf.rs",
+        "fd_archive.py",
+        "fd_build.py",
+        "fd_transfer.contract.json",
+        "fd_transfer.provenance.json",
+        "fd_transfer_syscalls.S",
+        "toolchain.json",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "cargo_build.rs",
+    "cargo_fd_build.rs",
+    "cargo_fd_elf.rs",
+])
+
+filegroup(
+    name = "ndu_fixed_original",
+    srcs = [
+        "tests/fixtures/ndu_pareto/fixed.rs.txt",
+        "tests/fixtures/ndu_pareto/fixed_tests.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# Exact historical implementation compiled only by the Memory differential tests.
+filegroup(
+    name = "memory_claim_transition_original_fixture",
+    srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "memory_outcome_transition_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "tests/fixtures/memory_outcome_transition/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "memory_recall_decision_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "tests/fixtures/memory_recall_decision/original.json",
+        "tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "tests/fixtures/memory_recall_decision/recall_original.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)

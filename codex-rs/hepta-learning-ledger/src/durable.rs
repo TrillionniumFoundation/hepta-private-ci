@@ -26,9 +26,9 @@ use crate::durable_codec::encode_frame;
 use crate::durable_lock::LockedFile;
 
 const MAGIC: &[u8; 8] = b"HEPTLR01";
-const HEADER: usize = 72;
-const MAX_RECORDS: usize = 8192;
-const MAX_BYTES: u64 = 8 * 1024 * 1024;
+pub(crate) const HEADER: usize = 72;
+pub(crate) const MAX_RECORDS: usize = 8192;
+pub(crate) const MAX_BYTES: u64 = 8 * 1024 * 1024;
 
 /// A separately retained, authenticated minimum acknowledged history witness.
 /// The host binds it to this store, scope and purpose; never derive it from the
@@ -67,6 +67,15 @@ pub enum DurableLedgerError {
     Poisoned,
     Io(io::ErrorKind),
     Semantic(LedgerError),
+}
+
+impl DurableLedgerError {
+    pub(crate) fn replayed_semantic(error: LedgerError) -> Self {
+        match error {
+            LedgerError::NativeBoundary => Self::Semantic(error),
+            _ => Self::Corrupt,
+        }
+    }
 }
 
 impl fmt::Display for DurableLedgerError {
@@ -368,14 +377,14 @@ fn replay_frames(
         let event = decode_event(&frame[48..48 + size as usize])?;
         let prepared = core
             .prepare(event)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         if prepared.disposition != AppendDisposition::Appended
             || encode_frame(&prepared.record)? != frame
         {
             return Err(DurableLedgerError::Corrupt);
         }
         core.apply(prepared)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         cursor += total as u64;
     }
     if let LedgerRecovery::Acknowledged(anchor) = recovery {

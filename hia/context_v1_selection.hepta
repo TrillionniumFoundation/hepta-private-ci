@@ -1,0 +1,191 @@
+hia-asm.v1 hepta.hia.program.v9 codex_context_v1_selection
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_valid:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_s,entry_o) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_p8:usize = const() {"value":8}
+  capacity_count:u64 = buffer.load.u64.le(capacity_s,capacity_p8)
+  capacity_n:usize = int.cast(capacity_count) {"mode":"checked"}
+  capacity_eight:usize = const() {"value":8}
+  capacity_header:usize = const() {"value":48}
+  capacity_payload:usize = int.mul.checked(capacity_n,capacity_eight)
+  capacity_reply:usize = int.add.checked(capacity_header,capacity_payload)
+  capacity_actual:usize = buffer.len(capacity_o)
+  capacity_enough:bool = compare.ge(capacity_actual,capacity_reply)
+  capacity_zero:usize = const() {"value":0}
+  capacity_sum:u64 = const() {"value":0}
+  branch capacity_enough sum(capacity_s,capacity_o,capacity_n,capacity_reply,capacity_zero,capacity_sum,capacity_sum) short()
+block sum(sum_s:readbuf,sum_o:mutbuf,sum_n:usize,sum_reply:usize,sum_i:usize,sum_low:u64,sum_high:u64)
+  sum_more:bool = compare.lt(sum_i,sum_n)
+  branch sum_more row(sum_s,sum_o,sum_n,sum_reply,sum_i,sum_low,sum_high) total(sum_s,sum_o,sum_n,sum_reply,sum_low,sum_high)
+block row(row_s:readbuf,row_o:mutbuf,row_n:usize,row_reply:usize,row_i:usize,row_low:u64,row_high:u64)
+  row_p0:usize = const() {"value":0}
+  row_p8:usize = const() {"value":8}
+  row_tokens:u64 = call(row_s,row_i,row_p0) {"function":"field"}
+  row_mandatory:u64 = call(row_s,row_i,row_p8) {"function":"field"}
+  row_cost:u64 = int.mul.checked(row_tokens,row_mandatory)
+  row_max:u64 = const() {"value":18446744073709551615}
+  row_remaining:u64 = int.sub.checked(row_max,row_low)
+  row_fits:bool = compare.le(row_cost,row_remaining)
+  row_one:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_one)
+  branch row_fits add(row_s,row_o,row_n,row_reply,row_next,row_low,row_high,row_cost) carry(row_s,row_o,row_n,row_reply,row_next,row_high,row_cost,row_remaining)
+block add(add_s:readbuf,add_o:mutbuf,add_n:usize,add_reply:usize,add_next:usize,add_low:u64,add_high:u64,add_cost:u64)
+  add_total:u64 = int.add.checked(add_low,add_cost)
+  jump sum(add_s,add_o,add_n,add_reply,add_next,add_total,add_high)
+block carry(carry_s:readbuf,carry_o:mutbuf,carry_n:usize,carry_reply:usize,carry_next:usize,carry_high:u64,carry_cost:u64,carry_remaining:u64)
+  carry_one:u64 = const() {"value":1}
+  carry_after:u64 = int.sub.checked(carry_cost,carry_remaining)
+  carry_low:u64 = int.sub.checked(carry_after,carry_one)
+  carry_upper:u64 = int.add.checked(carry_high,carry_one)
+  jump sum(carry_s,carry_o,carry_n,carry_reply,carry_next,carry_low,carry_upper)
+block total(total_s:readbuf,total_o:mutbuf,total_n:usize,total_reply:usize,total_low:u64,total_high:u64)
+  total_p16:usize = const() {"value":16}
+  total_budget:u64 = buffer.load.u64.le(total_s,total_p16)
+  total_zero:u64 = const() {"value":0}
+  total_upper_zero:bool = compare.eq(total_high,total_zero)
+  total_lower_fits:bool = compare.le(total_low,total_budget)
+  total_fits:bool = bool.and(total_upper_zero,total_lower_fits)
+  branch total_fits select_rows(total_s,total_o,total_n,total_reply,total_low,total_budget) insufficient(total_o,total_low,total_high)
+block select_rows(select_rows_s:readbuf,select_rows_o:mutbuf,select_rows_n:usize,select_rows_reply:usize,select_rows_low:u64,select_rows_budget:u64)
+  select_rows_used:u64 = call(select_rows_s,select_rows_o,select_rows_n,select_rows_low,select_rows_budget) {"function":"select_optional"}
+  select_rows_zero:u64 = const() {"value":0}
+  select_rows_count:u64 = int.cast(select_rows_n) {"mode":"checked"}
+  _ = call(select_rows_o,select_rows_zero,select_rows_low,select_rows_zero,select_rows_used,select_rows_count) {"function":"write_header"}
+  select_rows_size:u32 = int.cast(select_rows_reply) {"mode":"checked"}
+  ret(select_rows_size)
+block insufficient(insufficient_o:mutbuf,insufficient_low:u64,insufficient_high:u64)
+  insufficient_one:u64 = const() {"value":1}
+  insufficient_zero:u64 = const() {"value":0}
+  _ = call(insufficient_o,insufficient_one,insufficient_low,insufficient_high,insufficient_zero,insufficient_zero) {"function":"write_header"}
+  insufficient_size:u32 = const() {"value":48}
+  ret(insufficient_size)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_header:usize = const() {"value":24}
+  entry_enough:bool = compare.ge(entry_size,entry_header)
+  branch entry_enough header(entry_s,entry_size) no()
+block header(header_s:readbuf,header_size:usize)
+  header_p0:usize = const() {"value":0}
+  header_p8:usize = const() {"value":8}
+  header_p16:usize = const() {"value":16}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_count:u64 = buffer.load.u64.le(header_s,header_p8)
+  header_budget:u64 = buffer.load.u64.le(header_s,header_p16)
+  header_one:u64 = const() {"value":1}
+  header_maximum:u64 = const() {"value":4096}
+  header_token_max:u64 = const() {"value":1000000}
+  header_vok:bool = compare.eq(header_version,header_one)
+  header_nok:bool = compare.le(header_count,header_maximum)
+  header_bmin:bool = compare.ge(header_budget,header_one)
+  header_bmax:bool = compare.le(header_budget,header_token_max)
+  header_shape:bool = bool.and(header_vok,header_nok)
+  header_bok:bool = bool.and(header_bmin,header_bmax)
+  header_good:bool = bool.and(header_shape,header_bok)
+  branch header_good extent(header_s,header_size,header_count) no()
+block extent(extent_s:readbuf,extent_size:usize,extent_count:u64)
+  extent_n:usize = int.cast(extent_count) {"mode":"checked"}
+  extent_stride:usize = const() {"value":16}
+  extent_header:usize = const() {"value":24}
+  extent_payload:usize = int.mul.checked(extent_n,extent_stride)
+  extent_expected:usize = int.add.checked(extent_payload,extent_header)
+  extent_exact:bool = compare.eq(extent_size,extent_expected)
+  extent_zero:usize = const() {"value":0}
+  branch extent_exact rows(extent_s,extent_n,extent_zero) no()
+block rows(rows_s:readbuf,rows_n:usize,rows_i:usize)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_s,rows_n,rows_i) yes()
+block row(row_s:readbuf,row_n:usize,row_i:usize)
+  row_p0:usize = const() {"value":0}
+  row_p8:usize = const() {"value":8}
+  row_tokens:u64 = call(row_s,row_i,row_p0) {"function":"field"}
+  row_mandatory:u64 = call(row_s,row_i,row_p8) {"function":"field"}
+  row_one:u64 = const() {"value":1}
+  row_positive:bool = compare.ge(row_tokens,row_one)
+  row_flag:bool = compare.le(row_mandatory,row_one)
+  row_good:bool = bool.and(row_positive,row_flag)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_step)
+  branch row_good rows(row_s,row_n,row_next) no()
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn field(entry_s:readbuf,entry_i:usize,entry_p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_i:usize,entry_p:usize)
+  entry_stride:usize = const() {"value":16}
+  entry_header:usize = const() {"value":24}
+  entry_relative:usize = int.mul.checked(entry_i,entry_stride)
+  entry_base:usize = int.add.checked(entry_relative,entry_header)
+  entry_offset:usize = int.add.checked(entry_base,entry_p)
+  entry_value:u64 = buffer.load.u64.le(entry_s,entry_offset)
+  ret(entry_value)
+end
+fn select_optional(entry_s:readbuf,entry_o:mutbuf,entry_n:usize,entry_required:u64,entry_budget:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_n:usize,entry_required:u64,entry_budget:u64)
+  entry_zero:usize = const() {"value":0}
+  entry_remaining:u64 = int.sub.checked(entry_budget,entry_required)
+  jump rows(entry_s,entry_o,entry_n,entry_zero,entry_remaining,entry_budget)
+block rows(rows_s:readbuf,rows_o:mutbuf,rows_n:usize,rows_i:usize,rows_remaining:u64,rows_budget:u64)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_s,rows_o,rows_n,rows_i,rows_remaining,rows_budget) done(rows_remaining,rows_budget)
+block row(row_s:readbuf,row_o:mutbuf,row_n:usize,row_i:usize,row_remaining:u64,row_budget:u64)
+  row_p0:usize = const() {"value":0}
+  row_p8:usize = const() {"value":8}
+  row_tokens:u64 = call(row_s,row_i,row_p0) {"function":"field"}
+  row_mandatory:u64 = call(row_s,row_i,row_p8) {"function":"field"}
+  row_one:u64 = const() {"value":1}
+  row_required:bool = compare.eq(row_mandatory,row_one)
+  row_fits:bool = compare.le(row_tokens,row_remaining)
+  row_include:bool = bool.or(row_required,row_fits)
+  row_eight:usize = const() {"value":8}
+  row_header:usize = const() {"value":48}
+  row_relative:usize = int.mul.checked(row_i,row_eight)
+  row_offset:usize = int.add.checked(row_header,row_relative)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_step)
+  branch row_include include(row_s,row_o,row_n,row_next,row_remaining,row_budget,row_offset,row_tokens,row_required) omit(row_s,row_o,row_n,row_next,row_remaining,row_budget,row_offset)
+block include(include_s:readbuf,include_o:mutbuf,include_n:usize,include_next:usize,include_remaining:u64,include_budget:u64,include_offset:usize,include_tokens:u64,include_required:bool)
+  include_one:u64 = const() {"value":1}
+  include_zero:u64 = const() {"value":0}
+  include_cost:u64 = select(include_required,include_zero,include_tokens)
+  include_left:u64 = int.sub.checked(include_remaining,include_cost)
+  _ = buffer.store.u64.le(include_o,include_offset,include_one)
+  jump rows(include_s,include_o,include_n,include_next,include_left,include_budget)
+block omit(omit_s:readbuf,omit_o:mutbuf,omit_n:usize,omit_next:usize,omit_remaining:u64,omit_budget:u64,omit_offset:usize)
+  omit_zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(omit_o,omit_offset,omit_zero)
+  jump rows(omit_s,omit_o,omit_n,omit_next,omit_remaining,omit_budget)
+block done(done_remaining:u64,done_budget:u64)
+  done_used:u64 = int.sub.checked(done_budget,done_remaining)
+  ret(done_used)
+end
+fn write_header(entry_o:mutbuf,entry_status:u64,entry_low:u64,entry_high:u64,entry_used:u64,entry_count:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_status:u64,entry_low:u64,entry_high:u64,entry_used:u64,entry_count:u64)
+  entry_version:u64 = const() {"value":1}
+  entry_p0:usize = const() {"value":0}
+  entry_p8:usize = const() {"value":8}
+  entry_p16:usize = const() {"value":16}
+  entry_p24:usize = const() {"value":24}
+  entry_p32:usize = const() {"value":32}
+  entry_p40:usize = const() {"value":40}
+  _ = buffer.store.u64.le(entry_o,entry_p0,entry_version)
+  _ = buffer.store.u64.le(entry_o,entry_p8,entry_status)
+  _ = buffer.store.u64.le(entry_o,entry_p16,entry_low)
+  _ = buffer.store.u64.le(entry_o,entry_p24,entry_high)
+  _ = buffer.store.u64.le(entry_o,entry_p32,entry_used)
+  _ = buffer.store.u64.le(entry_o,entry_p40,entry_count)
+  ret()
+end

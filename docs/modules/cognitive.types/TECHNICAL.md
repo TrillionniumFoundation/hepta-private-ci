@@ -90,6 +90,23 @@ The target [HNMF contract](../../hnmf/TECHNICAL.md) and
 [migration sequence](../../hnmf/MIGRATION.md#7a-shared-experience-delivery-through-existing-owners)
 retain current source, wire and capability states.
 
+### Shared retrieval identity encodings
+
+`native_retrieval_binding.rs` supplies two pure helpers:
+`native_retrieval_selector_binding_digest_v1` and
+`retrieval_assignment_record_id_v2`. The first preserves the original inference
+journal's V1 domain and field order for request/revision, native request/dispatch,
+owner context and the typed selector, including its validation and 4096-byte
+bound. The second preserves Agentd's original publication record identity from
+owner, generation, request counter and publication digest.
+
+These functions share byte identity between producers and consumers. They do
+not authenticate a Ledger, prove a Started event, establish current source use,
+or authorize training or effects. The selector DTO and its shape validation stay
+in the existing Contracts owner; current records and witnesses stay with the
+configured Ledger owners. The original native-binding tests and Agentd's actual
+selector-type golden checks are source obligations, not an execution receipt.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:

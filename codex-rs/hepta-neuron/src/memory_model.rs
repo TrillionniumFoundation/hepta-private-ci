@@ -46,6 +46,7 @@ pub enum MemoryCellModelError {
     InvalidManifest,
     BindingMismatch,
     InvalidInput,
+    NativeBoundary,
 }
 
 impl fmt::Display for MemoryCellModelError {
@@ -63,13 +64,22 @@ pub struct MemoryCellReadoutV1 {
     pub logits_q24: Vec<i64>,
 }
 
-/// Owned immutable integer tensors, decoded only after complete-length checks.
+#[cfg(feature = "hia-native")]
+#[path = "memory_model_native.rs"]
+mod native;
+
+#[cfg(feature = "hia-native")]
+type MemoryCellWeight = u8;
+#[cfg(not(feature = "hia-native"))]
+type MemoryCellWeight = i16;
+
+/// Owned immutable integer tensors admitted after complete-length checks.
 #[derive(Clone, Debug)]
 pub struct MemoryCellArtifactV1 {
     input_dimension: usize,
     hidden_width: usize,
     output_bits: usize,
-    weights: Vec<i16>,
+    weights: Vec<MemoryCellWeight>,
     digest: Digest32,
 }
 
@@ -105,6 +115,9 @@ impl MemoryCellArtifactV1 {
         if integer(20) != parameters || bytes.len() != HEADER_BYTES + 2 * parameters {
             return Err(MemoryCellModelError::InvalidArtifact);
         }
+        #[cfg(feature = "hia-native")]
+        let weights = bytes[HEADER_BYTES..].to_vec();
+        #[cfg(not(feature = "hia-native"))]
         let weights = bytes[HEADER_BYTES..]
             .chunks_exact(2)
             .map(|pair| i16::from_le_bytes([pair[0], pair[1]]))
@@ -146,6 +159,7 @@ impl MemoryCellArtifactV1 {
         self.output_bits.max(5)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn predict_q12(
         &self,
         features: &[i16],
@@ -188,6 +202,14 @@ impl MemoryCellArtifactV1 {
             logits_q24.push(logit);
         }
         Ok(MemoryCellReadoutV1 { value, logits_q24 })
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn predict_q12(
+        &self,
+        features: &[i16],
+    ) -> Result<MemoryCellReadoutV1, MemoryCellModelError> {
+        native::predict(self, features)
     }
 }
 
@@ -329,7 +351,7 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
             device_identity_digest: self.selected.device_digest,
             latency_micros,
             resident_bytes: (size_of::<Self>()
-                + self.artifact.weights.capacity() * size_of::<i16>()
+                + self.artifact.weights.capacity() * size_of::<MemoryCellWeight>()
                 + self.manifest.capacity()
                 + self.selected.model_id.as_str().len()
                 + self.selected.config_id.as_str().len()) as u64,
@@ -337,12 +359,13 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
         let output_digest =
             canonical_model_output_digest_v1(&drive_q24, &prediction_q24, &runtime_receipt)
                 .map_err(|_| NeuronModelError::Rejected)?;
-        let transient_allocation_bytes = ((self.artifact.hidden_width
-            + 1
-            + readout.logits_q24.capacity()
-            + drive_q24.capacity()
-            + prediction_q24.capacity())
-            * size_of::<i64>()
+        #[cfg(feature = "hia-native")]
+        let model_buffer_bytes = native::transient_buffer_bytes(&self.artifact);
+        #[cfg(not(feature = "hia-native"))]
+        let model_buffer_bytes = (self.artifact.hidden_width + 1) * size_of::<i64>();
+        let transient_allocation_bytes = (model_buffer_bytes
+            + (readout.logits_q24.capacity() + drive_q24.capacity() + prediction_q24.capacity())
+                * size_of::<i64>()
             + features.capacity() * size_of::<i16>())
             as u64;
         Ok(NeuronModelOutputV1 {

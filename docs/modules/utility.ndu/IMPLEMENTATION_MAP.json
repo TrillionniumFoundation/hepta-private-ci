@@ -28,7 +28,7 @@
       "outputs": [
         "NduEvaluationReceipt"
       ],
-      "state": "source_implemented_compatibility_entry",
+      "state": "source_implemented_partial_hia_opt_in_existing_product_caller",
       "authority": "none",
       "semanticProfile": "legacy-sum-max-zero-tolerance-v1",
       "tests": [
@@ -39,13 +39,147 @@
         {
           "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
           "symbol": "non_dominated_candidates_without_scalarization_require_slow_path"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+          "symbol": "full_signed_range_and_tolerance_match_the_original_complete_rows"
+        },
+        {
+          "path": "hia/tests/test_ndu_pareto_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "full_signed_products_match_the_complete_retained_original"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "ties_and_signed_overflow_boundaries_preserve_both_rounding_profiles"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "invalid_native_replies_and_invocation_failures_never_fall_back"
+        },
+        {
+          "path": "hia/tests/test_ndu_fixed_abi.py",
+          "symbol": "exercise"
+        },
+        {
+          "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+          "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_full_signed_values_rounding_and_ties_match_original_complete_rows"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_preserves_error_precedence_and_only_commits_completed_candidates"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "normalization_and_weight_lookup_keep_original_typed_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_boundary_errors_leave_every_original_score_and_payload_unchanged"
+        },
+        {
+          "path": "hia/tests/test_ndu_scalarization_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+          "symbol": "compare_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_matches_all_operators_across_signed_extremes"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_categories_candidate_ids_and_support_order"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_request_error_order_across_candidate_sort"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_metadata_error_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_chunks_the_full_original_contribution_budget"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_errors_after_a_chunk_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_keeps_empty_and_sparse_contribution_behavior"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_malformed_replies_without_fallback"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_impossible_domain_errors_and_unchanged_mutations"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_public_candidate_limit_follows_numerical_errors"
+        },
+        {
+          "path": "hia/tests/test_ndu_aggregation_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+          "symbol": "frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+          "symbol": "ndu_pareto"
+        },
+        {
+          "path": "hia/ndu_pareto.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+          "symbol": "score_frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+          "symbol": "ndu_scalarization"
+        },
+        {
+          "path": "hia/ndu_scalarization.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+          "symbol": "group_contributions"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+          "symbol": "ndu_aggregation"
+        },
+        {
+          "path": "hia/ndu_aggregation.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback. HIA also executes the complete bounded Sum/Maximum/Minimum/RequireEqual contribution aggregation. Typed contribution normalization, axis validation, duplicate-organ errors and support digest order remain unchanged. Global update ordinals retain the original first arithmetic or conflict error across independent candidate batches; chunk resume uses only previously accepted native state under the existing 1 MiB bridge bound. There is no numerical fallback and no persistent writer change."
     },
     {
       "operation": "evaluate_candidates_with_policy",
@@ -60,7 +194,7 @@
       "outputs": [
         "NduEvaluationReceiptV2"
       ],
-      "state": "source_implemented_owner_local_v2",
+      "state": "source_implemented_partial_hia_opt_in_existing_product_caller",
       "authority": "none",
       "tests": [
         {
@@ -82,13 +216,159 @@
         {
           "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
           "symbol": "candidate_support_digest_binds_organ_and_contribution_semantics"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+          "symbol": "full_signed_range_and_tolerance_match_the_original_complete_rows"
+        },
+        {
+          "path": "hia/tests/test_ndu_pareto_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "full_signed_products_match_the_complete_retained_original"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "ties_and_signed_overflow_boundaries_preserve_both_rounding_profiles"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "invalid_native_replies_and_invocation_failures_never_fall_back"
+        },
+        {
+          "path": "hia/tests/test_ndu_fixed_abi.py",
+          "symbol": "exercise"
+        },
+        {
+          "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+          "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_full_signed_values_rounding_and_ties_match_original_complete_rows"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_preserves_error_precedence_and_only_commits_completed_candidates"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "normalization_and_weight_lookup_keep_original_typed_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_boundary_errors_leave_every_original_score_and_payload_unchanged"
+        },
+        {
+          "path": "hia/tests/test_ndu_scalarization_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+          "symbol": "compare_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+          "symbol": "scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_planner"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+          "symbol": "invalid_registered_scalarization_returns_the_original_error_without_a_plan"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+          "symbol": "pareto_incomparability_and_exact_scalarization_tie_stay_slow_path"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_matches_all_operators_across_signed_extremes"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_categories_candidate_ids_and_support_order"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_request_error_order_across_candidate_sort"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_metadata_error_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_chunks_the_full_original_contribution_budget"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_errors_after_a_chunk_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_keeps_empty_and_sparse_contribution_behavior"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_malformed_replies_without_fallback"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_impossible_domain_errors_and_unchanged_mutations"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_public_candidate_limit_follows_numerical_errors"
+        },
+        {
+          "path": "hia/tests/test_ndu_aggregation_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates_with_policy",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+          "symbol": "frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+          "symbol": "ndu_pareto"
+        },
+        {
+          "path": "hia/ndu_pareto.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+          "symbol": "score_frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+          "symbol": "ndu_scalarization"
+        },
+        {
+          "path": "hia/ndu_scalarization.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+          "symbol": "group_contributions"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+          "symbol": "ndu_aggregation"
+        },
+        {
+          "path": "hia/ndu_aggregation.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback. HIA also executes the complete bounded Sum/Maximum/Minimum/RequireEqual contribution aggregation. Typed contribution normalization, axis validation, duplicate-organ errors and support digest order remain unchanged. Global update ordinals retain the original first arithmetic or conflict error across independent candidate batches; chunk resume uses only previously accepted native state under the existing 1 MiB bridge bound. There is no numerical fallback and no persistent writer change."
     },
     {
       "operation": "canonical_evaluation_policy_digest",
@@ -113,7 +393,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a"
     },
     {
       "operation": "solve_preference_target",
@@ -129,7 +409,7 @@
         "NduSolverTerminationReceipt",
         "NduSolverIterationReceipt list"
       ],
-      "state": "source_implemented_local_solver",
+      "state": "source_implemented_full_hia_preference_loop_typed_qualification_pending",
       "authority": "none",
       "nonClaim": "local termination is not NduConvergenceCertificateV1; iteration exhaustion is unavailable",
       "tests": [
@@ -156,13 +436,79 @@
         {
           "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
           "symbol": "unrelated_hierarchy_updates_can_share_generation"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "full_signed_products_match_the_complete_retained_original"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "ties_and_signed_overflow_boundaries_preserve_both_rounding_profiles"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "invalid_native_replies_and_invocation_failures_never_fall_back"
+        },
+        {
+          "path": "hia/tests/test_ndu_fixed_abi.py",
+          "symbol": "exercise"
+        },
+        {
+          "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+          "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "full_native_preference_matches_original_rust_states_receipts_and_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "native_preference_deterministic_vectors_keep_every_original_digest"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "native_preference_preserves_no_op_and_revision_overflow_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_reply_preserves_the_original_revision_and_digest_chain"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_boundary_rejects_malformed_success_and_error_frames"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "arithmetic_error_is_distinct_from_success_past_the_revision_limit"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_transport_errors_have_no_rust_solver_fallback"
+        },
+        {
+          "path": "hia/tests/test_ndu_preference_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "solve_preference_target",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native.rs",
+          "symbol": "solve_normalized"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_preference.rs",
+          "symbol": "ndu_preference"
+        },
+        {
+          "path": "hia/ndu_preference.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2"
+      "sourceBlob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
+      "sourceSemantics": "The public solver retains subject validation, target-axis normalization, versioned state identity, typed iteration and termination receipts, and state/target digests. With hia-native enabled, ndu_preference executes the entire bounded loop: Q32 nearest-ties-even damping, projection to [-1,1], residuals, convergence, revision-overflow precedence and the 64-step exhaustion boundary for one through 64 axes. The typed adapter validates the complete native reply before constructing the original state, receipt and digest chain; malformed or failed invocations return NativeBoundary. The default solver and test-only reference retain the original i128 arithmetic and complete Rust iteration as an independent differential oracle. State ownership and durable publication remain with the existing owner."
     },
     {
       "operation": "bind_solver_iteration_receipt_v1",
@@ -195,7 +541,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "sourceBlob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "operation": "solve_backward_regression",
@@ -263,7 +609,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "91e51909b9231686e8218e1f5564c3025859418b"
+      "sourceBlob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "operation": "NduProjectionJournalV1",
@@ -313,7 +659,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "sourceBlob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "operation": "NduProjectionStoreV1",
@@ -362,7 +708,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e"
+      "sourceBlob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
     },
     {
       "operation": "admit_ndu_coefficient_profile",
@@ -481,6 +827,54 @@
       ],
       "sourcePathExists": true,
       "sourceBlob": "b178fa45920c465d038d57569c4f6556a2dabc84"
+    },
+    {
+      "operation": "mul_q32_ties_even",
+      "designOperation": "signed_q32_nearest_ties_even",
+      "nativeSymbol": "mul_q32_ties_even",
+      "sourcePath": "codex-rs/hepta-ndu/src/fixed.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_existing_value_api",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native.rs",
+          "symbol": "multiply"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fixed.rs",
+          "symbol": "types_fixed"
+        },
+        {
+          "path": "hia/types_fixed.hepta",
+          "symbol": "multiply"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "full_signed_products_match_the_complete_retained_original"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "ties_and_signed_overflow_boundaries_preserve_both_rounding_profiles"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+          "symbol": "invalid_native_replies_and_invocation_failures_never_fall_back"
+        },
+        {
+          "path": "hia/tests/test_ndu_fixed_abi.py",
+          "symbol": "exercise"
+        },
+        {
+          "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+          "symbol": "compare_preference_consumers"
+        }
+      ],
+      "sourceSemantics": "The public fixed-point primitive retains its existing value API and full signed 64-by-64 product, Q32 nearest-ties-even rounding, carry and signed overflow semantics. Its hia-native implementation still calls the types_fixed kernel, while the default implementation and preference differential oracle use the original i128 reference. The hia-native preference solver now executes the complete damping and convergence loop inside ndu_preference, including its internal nearest-ties-even arithmetic. The existing shared fixed operations retain their original toward-zero and validation behavior."
     }
   ],
   "canonicalReadinessProtocols": [
@@ -544,8 +938,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "17c74a6f818cc2ad72eceb46edabd68895dcaed6",
+    "tree": "68b9f677921c6d34314d97a7a364752e5b682cb5"
   },
   "repositoryControlledGaps": [
     "Run the exact-current-head and deterministic synthetic-merge NDU workflow after the final documentation/source commit; workflow definitions and earlier heads are not receipts.",
@@ -599,10 +993,14 @@
     {
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "nativeSymbol": "evaluate_utility",
-      "state": "compiled_owner_adapter_canonical_daemon_ingress_pending"
+      "state": "existing_evaluate_utility_partial_hia_opt_in_canonical_daemon_ingress_pending"
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "165322a2ec7014ae143b04cb8259a2057461a5eb"
+    },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
@@ -612,8 +1010,32 @@
       "object": "989c4058e88a7966772a638f96b78b66c1ad1670"
     },
     {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "object": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "object": "b0d142e3d95dff6c122810f9a84895151ccdef3d"
+    },
+    {
       "path": "codex-rs/hepta-ndu",
-      "object": "f56c38e97c31f0805b108b6077b387d11994b23f"
+      "object": "85ff84a149b0835394388c6ca26a9e0fc70705ec"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/BUILD.bazel",
+      "object": "a73f36513645e29d74c8d624a72f0ebead576156"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "object": "bbf3a6c616bee33f48c8c7c057d8eb4e3f23d217"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+      "object": "ca744963c7a9e01807b535f28966b9b642b1f61e"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+      "object": "4e9b0a2d33c6557b027056d5a689ae5027aba2bf"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -633,11 +1055,23 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator.rs",
-      "object": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "object": "fbc13b5fe1c3f3ae50895a6d07346a7b5208f5d8"
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
       "object": "305bd25fee5ec59e2fd1708e88562d40af40ddb8"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "object": "356fb3dde3a8d6d931d5d0e522b9564f4cb4a4fd"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed_native.rs",
+      "object": "f7b03761331ddc03fb5b02bce10f02f90998ac01"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed_native_tests.rs",
+      "object": "18e91afb8c69d964feb970251d3ee04dc004e67e"
     },
     {
       "path": "codex-rs/hepta-ndu/src/owner.rs",
@@ -648,8 +1082,28 @@
       "object": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d"
     },
     {
+      "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+      "object": "fc4368c110ada7f9fd2d83fb4185575a779fb3ac"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+      "object": "327864cac2cb3d70b1c8492c9291571c6d996894"
+    },
+    {
       "path": "codex-rs/hepta-ndu/src/preference.rs",
-      "object": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2"
+      "object": "fc5bc581a20017ac5749139773900a58c32351e0"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native.rs",
+      "object": "2d1f92b5b07a98c096dc0aad79308adfcb7fca88"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+      "object": "e651d18917a04aac918576b4bdbca2e70526b8f4"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+      "object": "6cfd33a6cbf26efdc5e81ed1bb1fc83ce83abec7"
     },
     {
       "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
@@ -680,6 +1134,18 @@
       "object": "86bdb3d959a1600b020943bd9d3350fc85492582"
     },
     {
+      "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+      "object": "5f243f2d75ddb9f5495d861e1bf79606edae766e"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+      "object": "6ca9059bc90de4afed45e322b3b66914037a01f4"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring.rs",
+      "object": "09084a2d80005a7e8004d0a5c4dfc5c4e943bbbb"
+    },
+    {
       "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
       "object": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
@@ -688,8 +1154,112 @@
       "object": "69664c267c19eb7c0204367a949e45e66b033f1b"
     },
     {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "14dc90503e1362b6f337ba76e3ab9f602a4c66d9"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "6cf9dd26072d44a488f980da588711ba13b90a19"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/fixed.rs",
+      "object": "171ffbd009f2a00d87a71203e50404e12e5e6e9d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "a7bf5239829d10befdcfec5a51a6f75077d58935"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+      "object": "a3ec7dc8c18619bd7246828866901752d0c4d0d4"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+      "object": "63a5eac3497aceeaeede39610207ab3957b3b5a7"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_preference.rs",
+      "object": "52c0571c68fde8c666d7bf4d3396b54b4e3fa5cb"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+      "object": "e97fad19e52c1bf9badbf58ce1db3903b2aafac3"
+    },
+    {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
-      "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+      "object": "303fdf01ba4f6480b0c9e1e06516266bd7fc2199"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "object": "2a07aea0da3ed55e63cad6b753c5be80a5409f44"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "f626aa531eb72d601421e83dcf2432471390bc13"
+    },
+    {
+      "path": "hia/ndu_aggregation.hepta",
+      "object": "515e89a47cd324e1af5b6f7561206764d13bf54f"
+    },
+    {
+      "path": "hia/ndu_pareto.hepta",
+      "object": "be18698aa7e4f5ea33b902c51df56d43c418acb5"
+    },
+    {
+      "path": "hia/ndu_preference.hepta",
+      "object": "834ddeb92d3e70066f4b9871b60ea16dc70c950a"
+    },
+    {
+      "path": "hia/ndu_scalarization.hepta",
+      "object": "bf069b05721d2a59720afa5a20825104beedaed9"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_pareto",
+      "object": "52cf886cc52f47388ac538a15c9f4c3cd6798b99"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+      "object": "6921f19c5fd6b6091d1b1e06122924e5e97d4f3c"
+    },
+    {
+      "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+      "object": "99b01a16d9bf9311f01ab75bb904c95340faa58d"
+    },
+    {
+      "path": "hia/tests/ndu_pareto_original.py",
+      "object": "7d885068a7572452c1c62323333348ec3054454c"
+    },
+    {
+      "path": "hia/tests/test_ndu_aggregation_abi.py",
+      "object": "474951c9f52e2b473eb7904853ebd7165cd75cca"
+    },
+    {
+      "path": "hia/tests/test_ndu_fixed_abi.py",
+      "object": "109a6ef9a6adeac9c338bf9b7df7e98046a692af"
+    },
+    {
+      "path": "hia/tests/test_ndu_pareto_abi.py",
+      "object": "af66e16d618bd68776db2f4357cdfd9c7d359bee"
+    },
+    {
+      "path": "hia/tests/test_ndu_preference_abi.py",
+      "object": "a92e087a47af02cf8ac1a5982fe8fbe656b5c968"
+    },
+    {
+      "path": "hia/tests/test_ndu_scalarization_abi.py",
+      "object": "e9f369e47f4c0be07d0f1b651fb87d00ae6ccf1f"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "0c456eac5793c55e20ba3cdc1399cedcd9058e11"
+    },
+    {
+      "path": "hia/types_fixed.buffer_contract.json",
+      "object": "ea9345cf0f0909a3a5c5998a457c5cfbeb533f59"
+    },
+    {
+      "path": "hia/types_fixed.hepta",
+      "object": "5bf090bed27c7b4d8d634da2c412a11210fa5d68"
     }
   ],
   "historicalExecutionAssertions": [

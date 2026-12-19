@@ -1,0 +1,97 @@
+{
+  "schema": "codex.hia.artifact-lifecycle-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_artifact_lifecycle",
+  "source_bytes": 10710,
+  "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b",
+  "input": {
+    "exact_bytes": 48,
+    "encoding": "six little-endian u64 words",
+    "words": [
+      "version=1",
+      "domain:0=lifecycle,1=iteration,2=registry validator",
+      "prior state tag",
+      "next state tag",
+      "actor equals producer:0 or1; must be0 for iteration",
+      "reserved=0"
+    ],
+    "state_tags": {
+      "lifecycle": [
+        "Proposed",
+        "Trained",
+        "Evaluated",
+        "Shadow",
+        "Canary",
+        "OperatorAccepted",
+        "Selected",
+        "Quarantined",
+        "Revoked",
+        "Retired"
+      ],
+      "iteration": [
+        "Drafted",
+        "StaticallyValidated",
+        "SandboxTested",
+        "IndependentlyEvaluated",
+        "ReviewRequested",
+        "AcceptedCandidate",
+        "Selected",
+        "Promoted",
+        "Released",
+        "Rejected",
+        "Quarantined",
+        "Superseded"
+      ],
+      "registry": [
+        "Candidate",
+        "Quarantined",
+        "Revoked"
+      ]
+    }
+  },
+  "output": {
+    "exact_written_bytes": 16,
+    "words": [
+      "version=1",
+      "domain status"
+    ],
+    "statuses": {
+      "0": "accepted predicate",
+      "1": "lifecycle producer self-decision",
+      "2": "invalid lifecycle edge",
+      "3": "terminal iteration candidate cannot transition",
+      "4": "invalid iteration edge",
+      "5": "registry producer self-evaluation",
+      "6": "revoked registry artifact cannot transition",
+      "7": "registry state already applied"
+    },
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "required_bytes": 0,
+    "complete_buffer_unchanged": true
+  },
+  "return_values": {
+    "16": "complete typed domain reply",
+    "4294967294": "valid request, insufficient output capacity; no writes",
+    "4294967295": "malformed full request; no writes"
+  },
+  "error_priority": [
+    "validate complete frame before capacity or writes",
+    "lifecycle:producer self-decision before invalid edge",
+    "iteration:terminal prior before invalid edge",
+    "registry:producer self-evaluation before revoked prior before repeated state"
+  ],
+  "owner_boundary": "Pure predicates only. Original metadata validation precedes invocation; original digest construction, exclusive writer, append, transaction, authenticated authority, persistence and restore remain with existing owner. Private registry validator preserves all original enum pairs; public event constructors still expose only quarantine and revoke.",
+  "original_source_commit": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+  "qualification": {
+    "raw_native_cases": 362,
+    "raw_native_calls": 1462,
+    "malformed_cases": 72,
+    "concurrent_calls": 96,
+    "original_Rust_O0_and_O3_outputs_matched_exactly": true,
+    "typed_owner_qualified": false,
+    "current_combined_source_bound": false,
+    "whole_product_qualified": false
+  }
+}

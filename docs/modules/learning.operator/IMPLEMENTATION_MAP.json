@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "0a59ea2bffdc6a75b7d1667e235187629197344b",
+    "tree": "d79d642130f2f45e7d048f97d6ee266a936edcc9"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.operator",
@@ -87,11 +87,38 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/learned.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs",
+        "hia/tests/test_tabular_statistics_abi.py",
+        "hia/tests/tabular_statistics_original.py",
+        "hia/tests/fixtures/tabular_statistics/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "fit_tabular_operator",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "fit_tabular_operator_inner"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
+          "symbol": "push"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
+          "symbol": "mean"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+          "symbol": "tabular_statistics"
+        },
+        {
+          "path": "hia/tabular_statistics.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With the opt-in hia-native feature, the original fit_tabular_operator_inner delegates only CellAccumulator count/signed i128 sum/minimum/maximum updates and the final ties-to-even FixedQ32 mean to the borrowed HIA tabular_statistics kernel. The compatibility entrypoint retains its 100,000-sample ceiling; fit_tabular_operator_controlled_v3 retains its live WorkControl and 1,000,000-sample ceiling. Exact unrounded sum bounds are checked before FFI. The typed host validates the entire reply before changing accumulator fields; mean preserves count, sum and extrema. Native errors return the existing Arithmetic error without selecting Rust arithmetic as fallback. Grid admission, sample identities, duplicate evidence rejection, original checkpoints, evidence sorting and artifact digests remain with the original Rust owner. Source mapping is not a full-crate, product, scientific or activation receipt."
     },
     {
       "operation": "fit_tabular_operator_strict_v2",
@@ -135,11 +162,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/learned.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "predict_tabular_operator",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "encode_tabular_payload_v1",
@@ -147,11 +197,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "encode_tabular_payload_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "load_pinned_tabular_operator_v1",
@@ -159,11 +232,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "load_pinned_tabular_operator_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "admit_operator_regularity",
@@ -294,13 +390,32 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "0a59ea2bffdc6a75b7d1667e235187629197344b",
+    "tree": "d79d642130f2f45e7d048f97d6ee266a936edcc9"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-bellman-operator"
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-bellman-operator",
+    "codex-rs/hepta-bellman-operator/Cargo.toml",
+    "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+    "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+    "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+    "hia/cargo_build.rs",
+    "hia/joint_module_roles.json",
+    "hia/tabular_cell_bounds.buffer_contract.json",
+    "hia/tabular_cell_bounds.hepta",
+    "hia/tabular_statistics.buffer_contract.json",
+    "hia/tabular_statistics.hepta",
+    "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+    "hia/tests/tabular_cell_bounds_original.py",
+    "hia/tests/test_tabular_cell_bounds_abi.py",
+    "hia/toolchain.json"
   ],
   "productCallers": [
     {
@@ -312,7 +427,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "cd0a1860b11c33c152b3d59ad331c3bb311924fc"
+      "object": "614765690fd2e70e7bad2601840fc7e733bfbbe4"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -320,7 +435,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator",
-      "object": "e8818b43bca8d5302fd8d26e76fd4a10d2973119"
+      "object": "d5f10bc092953448eb48a56f4bed1e91eb9b3c56"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
@@ -332,7 +447,23 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
-      "object": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+      "object": "1f64f4ebb73ed5016288164f759211da1e78683b"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+      "object": "140283030b53e3fa8aad0096d3a6f13414fabba3"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+      "object": "b7589dcaf1e44be168a17b4aa227aefbb1ae1b88"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
+      "object": "9fdc5b72aa925e631321e5697b80ae17faedfca1"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs",
+      "object": "aaa34b1f5ae28e6c44fcbf31a20d9da6a8e04586"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
@@ -340,7 +471,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
-      "object": "84a4e816121e2534a000906ba3a2c56993284bf1"
+      "object": "1555887af43ac51b11d7b75f297f8a1bf76b02f5"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
@@ -348,7 +479,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
-      "object": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4"
+      "object": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/reference.rs",
@@ -359,8 +490,48 @@
       "object": "556313af114ccfcc3e1215f4da8cd20529f9ae24"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+      "object": "28b7d59e7b725e439a0ec5effbc8f975f705e930"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+      "object": "f4394d5806998f7d3728a32fc746c3c279e41950"
+    },
+    {
       "path": "docs/modules/learning.operator/TECHNICAL.md",
-      "object": "9fa795685e26a6074e893d4d8ae6f514c554d2e3"
+      "object": "bb1f6c3ee9c050d0de078fa0141fdf87cfe42df8"
+    },
+    {
+      "path": "hia/tabular_cell_bounds.hepta",
+      "object": "f3a9739186d54ae40602c5eb4291075974225ca0"
+    },
+    {
+      "path": "hia/tabular_statistics.hepta",
+      "object": "2b5ee5dc064fa4b72a19e5e994b6951526795c15"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+      "object": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_statistics/learned.rs.txt",
+      "object": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+    },
+    {
+      "path": "hia/tests/tabular_cell_bounds_original.py",
+      "object": "f9c48b21fbe4222c7bbf11d714dc2672e34c49a4"
+    },
+    {
+      "path": "hia/tests/tabular_statistics_original.py",
+      "object": "2d61e79d234f930665903b292d332a3dfbd8a6fd"
+    },
+    {
+      "path": "hia/tests/test_tabular_cell_bounds_abi.py",
+      "object": "cacd2522902dee57355e3c1690a0c4d677ea9984"
+    },
+    {
+      "path": "hia/tests/test_tabular_statistics_abi.py",
+      "object": "f3960a420dbe5e2d0006833d4cbbc0211c85a62f"
     }
   ]
 }

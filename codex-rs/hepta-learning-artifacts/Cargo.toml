@@ -10,10 +10,15 @@ name = "codex_hepta_learning_artifacts"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = ["codex-hepta-types/hia-native", "dep:codex-utils-hia-native", "codex-utils-hia-native/artifact-lifecycle"]
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }
 

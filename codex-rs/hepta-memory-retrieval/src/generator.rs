@@ -521,7 +521,12 @@ pub fn recall_generated_with_engram(
     let candidates = input.flattened_candidates()?;
     let packet =
         crate::recall_with_engram(cue, policy, candidates, engram_snapshot, dynamics_policy)
-            .map_err(|error| GeneratorErrorV1::Engram(error.to_string()))?;
+            .map_err(|error| match error {
+                crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+                    GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary)
+                }
+                error => GeneratorErrorV1::Engram(error.to_string()),
+            })?;
     let mut value = GeneratedRecallV1 {
         packet,
         generator_receipts: input

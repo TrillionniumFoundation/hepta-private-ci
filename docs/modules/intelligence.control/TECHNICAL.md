@@ -183,6 +183,22 @@ For physical model execution, `AppServerModelDriver::run_intelligence` accepts a
 
 [Shared concurrency and transaction requirements](../README.md#shared-concurrency-and-transactions) apply at every authoritative owner boundary.
 
+### Objective timestamp rejection before publication
+
+`compile_and_publish_objective_run_v1` completes Objective admission before it
+queries or appends the destination run-start journal. Its existing admission
+error path therefore carries a UTC semantic rejection without creating a run-start
+record. The timestamp regression uses the real file-backed journal: each malformed
+observation or deadline preserves its records, conflict state and exact bytes; a
+subsequent valid request uses the same owner and its returned durable receipt anchors
+a cold reopen. The test runs with both the default and opt-in native parser.
+
+The test exercises malformed input and `OBJ-E001`. Native reply rejection maps to
+`OBJ-E010` in the bridge and propagates through the same admission boundary, but the
+current regression does not inject an ABI fault into the product journal. This
+source description does not claim that missing runtime evidence. The HIA parser
+owns no publication or writer capability.
+
 ## 8. Failure semantics, recovery and rollback
 
 Owner rejection, unauthenticated/unavailable currentness, key/generation/authority/revocation drift, stage timeout and total timeout all fail before dispatch publication. Abstain and slow-path are explicit terminal advisory outcomes and never fabricate context/evaluation/dispatch receipts. Durable ledger `Indeterminate` or ambiguous I/O returns the exact event plus its original predecessor as `PendingIntelligenceLedgerAppendV1`; reconciliation requires a freshly recovered journal and exact replay.

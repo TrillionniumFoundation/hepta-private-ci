@@ -169,8 +169,9 @@ pub struct NativeDispatch {
 /// The token is deliberately non-cloneable and non-serializable. Recovery can
 /// never recreate it, so a recovered Dispatching record remains reconcile-only.
 pub struct NativePreEffectAbortToken {
-    request_id: String,
-    dispatch_revision: u64,
+    pub(super) request_id: String,
+    pub(super) dispatch_revision: u64,
+    pub(super) owner: std::sync::Arc<()>,
 }
 
 impl std::fmt::Debug for NativePreEffectAbortToken {
@@ -219,6 +220,8 @@ pub struct NativeRunRecord {
 pub(super) struct NativeJournal {
     maximum_in_flight: Option<usize>,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
+    // Rebuilt only from persisted Started events, never from Observe turn IDs.
+    pub(super) started_revisions: BTreeMap<String, u64>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -333,6 +336,7 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                owner: std::sync::Arc::clone(&self.native_pre_effect_owner),
             },
         ))
     }
@@ -345,6 +349,9 @@ impl DurableInferenceControl {
         token: NativePreEffectAbortToken,
         reason: String,
     ) -> Result<NativeRunRecord, Error> {
+        if !std::sync::Arc::ptr_eq(&self.native_pre_effect_owner, &token.owner) {
+            return Err(Error::InvalidTransition);
+        }
         let record = self
             .native
             .records
@@ -576,6 +583,7 @@ impl NativeJournal {
             | Event::AbortBeforeEffect { request_id, .. }
             | Event::Observe { request_id, .. } => request_id,
         };
+        let started_event = matches!(&event, Event::Started { .. });
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         match event {
             Event::Reserve { .. } => return Err(Error::InvalidTransition),
@@ -757,6 +765,10 @@ impl NativeJournal {
             .revision
             .checked_add(1)
             .ok_or(Error::ArithmeticOverflow)?;
+        if started_event {
+            self.started_revisions
+                .insert(record.request.request_id.clone(), record.revision);
+        }
         Ok(())
     }
 }

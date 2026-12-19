@@ -23,6 +23,7 @@ use codex_hepta_memory::RetrievalExecutionContextV1;
 use codex_hepta_memory::RetrievalRequest;
 use codex_hepta_memory::RevalidationStatus;
 use codex_hepta_memory::execute_owner_observation;
+use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
@@ -35,6 +36,10 @@ use crate::CognitiveContextSnapshot;
 
 const MAX_CONTEXT_JSON_BYTES: usize = crate::MAX_COGNITIVE_CONTEXT_BYTES;
 const CONTEXT_READ_BINDING_DOMAIN: &[u8] = b"hepta.agentd.cognitive-context-read.v1";
+
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_context_delivery_native.rs"]
+mod delivery_native;
 
 /// Only storage failures may invalidate the canonical SQLite owner. A revoked
 /// or unavailable optional ranker closes the ranked read, not other store ports.
@@ -53,6 +58,23 @@ impl From<CognitiveStoreError> for CognitiveContextError {
     }
 }
 
+/// Pure preparation retained until the outer owner and generation fences admit
+/// publication. No learning-ledger append occurs while constructing a read.
+pub(super) struct PreparedContextRead {
+    pub(super) response: CognitiveContextSnapshot,
+    pub(super) cut: DurableCognitiveSnapshot,
+    pub(super) retrieval_context_digest: Option<Digest32>,
+    pub(super) learning: Option<PreparedRetrievalAssignment>,
+}
+
+pub(super) struct PreparedRetrievalAssignment {
+    pub(super) observation: RetrievalAssignmentObservationV1,
+    pub(super) delivered_candidates: Vec<RetrievalCandidateIdentityV1>,
+    pub(super) context_exposed: bool,
+    pub(super) downstream_policy_digest: Option<Digest32>,
+    pub(super) delivery_propensity: ProbabilityQ32,
+}
+
 /// `body_generation` is the process launch identity, not the separately fenced
 /// fleet lifecycle epoch (Starting -> Running advances that epoch).
 #[cfg(test)]
@@ -64,7 +86,7 @@ pub(crate) async fn read(
     limit: u16,
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    read_with_retrieval_context_and_learning(
+    prepare_read(
         store,
         owner,
         body_generation,
@@ -72,11 +94,10 @@ pub(crate) async fn read(
         limit,
         ranker,
         None,
-        None,
-        None,
+        false,
     )
     .await
-    .map(|(response, _cut)| response)
+    .map(|prepared| prepared.response)
 }
 
 #[cfg(test)]
@@ -89,7 +110,7 @@ pub(crate) async fn read_with_retrieval_context(
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    read_with_retrieval_context_and_learning(
+    prepare_read(
         store,
         owner,
         body_generation,
@@ -97,14 +118,13 @@ pub(crate) async fn read_with_retrieval_context(
         limit,
         ranker,
         current_retrieval,
-        None,
-        None,
+        false,
     )
     .await
-    .map(|(response, _cut)| response)
+    .map(|prepared| prepared.response)
 }
 
-pub(super) async fn read_with_retrieval_context_and_learning(
+pub(super) async fn prepare_read(
     store: &CognitiveStore,
     owner: &AgentId,
     body_generation: u64,
@@ -112,9 +132,8 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     limit: u16,
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-    learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
-    request_id: Option<u64>,
-) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
+    learning_requested: bool,
+) -> Result<PreparedContextRead, CognitiveContextError> {
     if query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
         return Err(CognitiveStoreError::Invalid(
             "context requires a 1..2048 byte query and a 1..4 result limit".to_string(),
@@ -131,7 +150,7 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     let expected_retrieval_context_digest = retrieval_context
         .as_ref()
         .map(RetrievalExecutionContextV1::binding_digest);
-    if learning_sink.is_some() && retrieval_context.is_none() {
+    if learning_requested && retrieval_context.is_none() {
         return Err(CognitiveContextError::RetrievalLearningUnavailable);
     }
     let mut pending_assignment = None;
@@ -344,12 +363,32 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let encoded_bytes = serde_json::to_vec(&response)
             .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?
             .len();
-        if encoded_bytes > MAX_CONTEXT_JSON_BYTES - 1024 {
-            response.items.pop();
-            continue;
+        #[cfg(feature = "hia-native")]
+        {
+            use delivery_native::DeliveryDecision;
+            match delivery_native::decide(
+                encoded_bytes,
+                response.items.len(),
+                limit,
+                MAX_CONTEXT_JSON_BYTES,
+            )? {
+                DeliveryDecision::DropOversized => {
+                    response.items.pop();
+                    continue;
+                }
+                DeliveryDecision::Keep => {}
+                DeliveryDecision::KeepAndFinish => break,
+            }
         }
-        if response.items.len() == usize::from(limit) {
-            break;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if encoded_bytes > MAX_CONTEXT_JSON_BYTES - 1024 {
+                response.items.pop();
+                continue;
+            }
+            if response.items.len() == usize::from(limit) {
+                break;
+            }
         }
     }
 
@@ -418,12 +457,12 @@ pub(super) async fn read_with_retrieval_context_and_learning(
             return Err(CognitiveContextError::RetrievalContextUnavailable);
         }
     }
-    // Recheck after the awaited providers, before recording a learning delivery.
+    // Recheck after the awaited providers before returning pure preparation.
+    // The outer wrapper still has currentness and publication checks to perform.
     revalidate_owner_cut(store, owner, &cut).await?;
-    if let Some(sink) = learning_sink {
+    let learning = if learning_requested {
         let assignment =
             pending_assignment.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
-        let request_id = request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
         let selected = assignment
             .selected_candidates
             .iter()
@@ -448,33 +487,22 @@ pub(super) async fn read_with_retrieval_context_and_learning(
             })
             .collect::<Result<Vec<RetrievalCandidateIdentityV1>, _>>()?;
         let context_exposed = !delivered_candidates.is_empty();
-        let published_context_digest = if context_exposed {
-            Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
-                |error| CognitiveStoreError::Invalid(error.to_string()),
-            )?))
-        } else {
-            None
-        };
-        let sink = std::sync::Arc::clone(sink);
-        let owner = owner.clone();
-        tokio::task::spawn_blocking(move || {
-            sink.append_with_delivery_policy(
-                &owner,
-                body_generation,
-                request_id,
-                &assignment,
-                &delivered_candidates,
-                context_exposed,
-                published_context_digest,
-                downstream_policy_digest,
-                delivery_propensity,
-            )
+        Some(PreparedRetrievalAssignment {
+            observation: assignment,
+            delivered_candidates,
+            context_exposed,
+            downstream_policy_digest,
+            delivery_propensity,
         })
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?;
-    }
-    Ok((response, cut))
+    } else {
+        None
+    };
+    Ok(PreparedContextRead {
+        response,
+        cut,
+        retrieval_context_digest: expected_retrieval_context_digest,
+        learning,
+    })
 }
 
 #[cfg(test)]

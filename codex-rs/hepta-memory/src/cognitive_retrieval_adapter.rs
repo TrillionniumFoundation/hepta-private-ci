@@ -16,6 +16,8 @@ use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
 use codex_hepta_memory_retrieval::EngramSnapshotV1;
 use codex_hepta_memory_retrieval::GeneratedCandidateInputV1;
 use codex_hepta_memory_retrieval::GeneratedRecallV1;
+use codex_hepta_memory_retrieval::GeneratorErrorV1;
+use codex_hepta_memory_retrieval::RecallErrorV1;
 use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_memory_retrieval::RetrievalChannelCandidateV1;
 use codex_hepta_memory_retrieval::RetrievalChannelV1;
@@ -30,6 +32,7 @@ use codex_hepta_memory_retrieval::observe_retrieval_assignment;
 use codex_hepta_memory_retrieval::recall_generated_with_engram;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
+use codex_hepta_types::FixedQ32Error;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
 
@@ -164,7 +167,14 @@ pub fn execute_owner_observation(
         &context.engram_snapshot,
         &context.dynamics_policy,
     )
-    .map_err(|error| CognitiveStoreError::Conflict(error.to_string()))?;
+    .map_err(|error| match error {
+        GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+            CognitiveStoreError::NativeBoundary(
+                "native candidate score/OOD admission failed".into(),
+            )
+        }
+        error => CognitiveStoreError::Conflict(error.to_string()),
+    })?;
     let assignment =
         observe_retrieval_assignment(&cue, &context.retrieval_policy, &generated, &recall)
             .map_err(|error| CognitiveStoreError::Conflict(error.to_string()))?;
@@ -348,19 +358,29 @@ fn exact_snapshot_record(
 }
 
 fn reciprocal_rank_score(rank: u32) -> Result<FixedQ32, CognitiveStoreError> {
+    reciprocal_rank_score_with(rank, FixedQ32::checked_div_toward_zero)
+}
+
+fn reciprocal_rank_score_with(
+    rank: u32,
+    divide: impl FnOnce(FixedQ32, FixedQ32) -> Result<FixedQ32, FixedQ32Error>,
+) -> Result<FixedQ32, CognitiveStoreError> {
     if rank == 0 || usize::try_from(rank).unwrap_or(usize::MAX) > MAX_RETRIEVAL_CHANNEL_CANDIDATES {
         return Err(CognitiveStoreError::Corrupt(
             "owner retrieval channel rank is outside bounds".to_string(),
         ));
     }
-    // Normalize the existing RRF component 1/(60+rank) so rank 1 == 1.0.
-    let numerator = 61_u128 << 32;
-    let denominator = 60_u128 + u128::from(rank);
-    let raw = numerator / denominator;
-    let raw = i64::try_from(raw).map_err(|_| {
-        CognitiveStoreError::Corrupt("normalized retrieval rank overflow".to_string())
-    })?;
-    Ok(FixedQ32::from_raw(raw))
+    // Positive Q32 division is exactly floor((61 << 32) / (60 + rank)).
+    // The bounded denominator and numerator both fit i64 before scaling.
+    let numerator = FixedQ32::from_raw(61_i64 << 32);
+    let denominator = FixedQ32::from_raw((60 + i64::from(rank)) << 32);
+    divide(numerator, denominator).map_err(|error| {
+        // Admitted ranks cannot overflow or divide by zero. A failure belongs
+        // to the arithmetic boundary, never the owner's data-repair path.
+        CognitiveStoreError::NativeBoundary(format!(
+            "normalized retrieval rank arithmetic failed: {error}"
+        ))
+    })
 }
 
 fn generator_for_channel(channel: RetrievalChannel) -> RetrievalGeneratorOwnerV1 {

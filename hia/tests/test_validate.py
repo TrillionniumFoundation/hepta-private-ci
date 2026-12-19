@@ -1,0 +1,411 @@
+"""Behavioral tests for validation selection, execution and honest failure reports."""
+
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import tomllib
+import unittest
+from unittest.mock import patch
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+SPEC = importlib.util.spec_from_file_location("hia_validate", Path(__file__).resolve().parents[1] / "validate.py")
+validate = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(validate)
+
+
+class ValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hia-validation-test-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.output = self.root / "output"
+        self.output.mkdir()
+        self.run = validate.Run(self.output)
+
+    def command(self, script):
+        return [sys.executable, "-c", script]
+
+    def test_failure_keeps_logs_and_does_not_stop_independent_work(self):
+        failed = self.run.stage("first", self.command(
+            "import sys; print('out'); print('err', file=sys.stderr); sys.exit(7)"),
+            cwd=self.root)
+        marker = self.root / "ran"
+        passed = self.run.stage("second", self.command(
+            "from pathlib import Path; Path('ran').write_text('executed')"), cwd=self.root)
+        blocked = self.run.stage("dependent", self.command("raise RuntimeError('must not run')"),
+                                 cwd=self.root, depends=(failed,))
+        self.assertEqual([failed["status"], passed["status"], blocked["status"]],
+                         ["failed", "passed", "blocked"])
+        self.assertEqual((failed["returncode"], marker.read_text()), (7, "executed"))
+        self.assertEqual(Path(failed["stdout"]).read_text(), "out\n")
+        self.assertEqual(Path(failed["stderr"]).read_text(), "err\n")
+        self.assertEqual(self.run.finish(), 1)
+        self.assertEqual(json.loads((self.output / "summary.json").read_text())["status"], "failed")
+
+    def test_command_zero_exit_cannot_hide_missing_zero_or_skipped_checks(self):
+        for index, payload in enumerate((None, {"passed": True, "checks": 0},
+                                        {"passed": True, "checks": 3, "skipped": 1},
+                                        {"passed": False, "checks": 3})):
+            with self.subTest(payload=payload):
+                report = self.root / f"report-{index}.json"
+                script = "pass" if payload is None else (
+                    "from pathlib import Path; Path(" + repr(str(report)) + ").write_text(" +
+                    repr(json.dumps(payload)) + ")")
+                stage = self.run.stage(f"probe-{index}", self.command(script), cwd=self.root,
+                    check=lambda _, p=report: validate.positive_report(p, "checks"))
+                self.assertEqual((stage["returncode"], stage["status"]), (0, "failed"))
+
+
+    def test_admission_record_list_counts_successful_rejections(self):
+        report = self.root / "current-admission.json"
+        value = {"schema": "codex.hia.current-build-admission.v1", "passed": True,
+                 "skipped": 0, "checks": [
+                     {"name": "current-complete-network-admission", "accepted": True},
+                     {"name": "changed-B2-image", "accepted": False,
+                      "reason": "native input identity mismatch"}]}
+        report.write_text(json.dumps(value))
+        self.assertEqual(validate.positive_report(report, "checks")["checks"], 2)
+        for changes in ({"checks": []}, {"passed": False}, {"skipped": 1},
+                        {"status": "failed"}, {"checks": ["unstructured"]}):
+            with self.subTest(changes=changes):
+                report.write_text(json.dumps({**value, **changes}))
+                with self.assertRaises(ValueError):
+                    validate.positive_report(report, "checks")
+
+    def test_nonzero_exit_cannot_be_overridden_by_a_passing_report(self):
+        report = self.root / "passing.json"
+        report.write_text('{"passed": true, "checks": 2}')
+        item = self.run.stage("reported-pass", self.command("raise SystemExit(8)"), cwd=self.root,
+                              check=lambda _: validate.positive_report(report, "checks"))
+        self.assertEqual((item["status"], item["returncode"], item["result"]["checks"]),
+                         ("failed", 8, 2))
+
+    def test_junit_rejects_zero_skip_failures_and_missing_case_records(self):
+        log = self.root / "stderr"
+        log.write_text("Summary: 1 test run, 1 passed, 0 skipped\n")
+        report = self.root / "junit.xml"
+        for xml in ('<testsuite tests="0"/>',
+                    '<testsuite tests="1"><testcase><skipped/></testcase></testsuite>',
+                    '<testsuite tests="1"><testcase><failure/></testcase></testsuite>',
+                    '<testsuite tests="2"><testcase/></testsuite>'):
+            with self.subTest(xml=xml):
+                report.write_text(xml)
+                with self.assertRaises(ValueError):
+                    validate.junit_result(report, log)
+        report.write_text('<testsuite tests="1"><testcase name="real"/></testsuite>')
+        self.assertEqual(validate.junit_result(report, log)["tests"], 1)
+        log.write_text("Summary: 1 test run, 1 passed, 2 skipped\n")
+        with self.assertRaises(ValueError):
+            validate.junit_result(report, log)
+        for count in (0, 2):
+            with self.subTest(colored_skip_count=count):
+                log.write_text("Summary: 1 test run, 1 passed, "
+                               f"\x1b[1m{count}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
+                if count:
+                    with self.assertRaisesRegex(ValueError, "reported skipped tests"):
+                        validate.junit_result(report, log)
+                else:
+                    self.assertEqual(validate.junit_result(report, log)["tests"], 1)
+
+    def make_manifest(self):
+        repo = self.root / "repo"
+        (repo / "hia").mkdir(parents=True)
+        crate = repo / "codex-rs/example"
+        crate.mkdir(parents=True)
+        (crate / "Cargo.toml").write_text(
+            '[package]\nname = "codex-example"\n[features]\nhia-native = []\n')
+        (crate / "build.rs").write_text('fn main() { hia::link_native("alpha"); }\n')
+        source = repo / "hia/alpha.hepta"
+        source.write_text("test fixture for inventory binding\n")
+        (repo / "hia/toolchain.json").write_text(json.dumps({
+            "schema": "codex.hia.toolchain.v1", "revision": "a" * 40,
+            "target": "x86_64-unknown-linux-gnu", "modules": ["alpha"]}))
+        (repo / "hia/joint_module_roles.json").write_text(json.dumps({
+            "schema": "codex.hia.joint-module-roles.v1", "modules": [{
+                "module": "alpha", "role": "current_opt_in_production",
+                "hia_source": "hia/alpha.hepta", "source_sha256": validate.sha(source),
+                "entry_profile": "borrowed-buffers-u32-v1",
+                "production_link_sites": ["codex-rs/example/build.rs"]}]}))
+        return repo
+
+    def test_selection_is_derived_from_real_links_and_rejects_unlisted_consumers(self):
+        repo = self.make_manifest()
+        selected = validate.manifest(repo)
+        self.assertEqual(selected["owners"], [{
+            "package": "codex-example", "path": "codex-rs/example", "modules": ["alpha"]}])
+        extra = repo / "codex-rs/unlisted"
+        extra.mkdir()
+        (extra / "Cargo.toml").write_text(
+            '[package]\nname = "codex-unlisted"\n[features]\nhia-native = []\n')
+        (extra / "build.rs").write_text('fn main() { hia::link_native("alpha"); }\n')
+        with self.assertRaisesRegex(ValueError, "actual native link sites"):
+            validate.manifest(repo)
+
+    def test_bridged_domain_selects_actual_consumer_and_requires_native_forwarding(self):
+        repo = self.make_manifest()
+        domain = repo / "codex-rs/domain"
+        domain.mkdir()
+        (repo / "codex-rs/Cargo.toml").write_text(
+            '[workspace.dependencies]\ncodex-example = { path = "example" }\n')
+        bridge = repo / "codex-rs/example"
+        (bridge / "Cargo.toml").write_text(
+            '[package]\nname = "codex-example"\n[features]\n'
+            'hia-native = []\nalpha = ["hia-native"]\n')
+        (bridge / "build.rs").write_text(
+            'fn main() { if std::env::var_os("CARGO_FEATURE_ALPHA").is_some() '
+            '{ hia::link_native("alpha"); } }\n')
+        declaration = ('[package]\nname = "codex-domain"\n[features]\n'
+            'hia-native = ["dep:codex-example", "codex-example/alpha"]\n'
+            '[dependencies]\ncodex-example = { workspace = true, optional = true }\n')
+        (domain / "Cargo.toml").write_text(declaration)
+        roles_path = repo / "hia/joint_module_roles.json"
+        roles = json.loads(roles_path.read_text())
+        roles["modules"][0]["consumer_packages"] = [
+            {"package": "codex-domain", "path": "codex-rs/domain"}]
+        roles_path.write_text(json.dumps(roles))
+        selected = validate.manifest(repo)
+        self.assertEqual(selected["owners"], [
+            {"package": "codex-domain", "path": "codex-rs/domain", "modules": ["alpha"]}])
+        self.assertEqual(selected["link_owners"][0]["package"], "codex-example")
+        for broken in (declaration.replace(', "codex-example/alpha"', ''),
+                       declaration.replace("optional = true", "optional = false")):
+            with self.subTest(declaration=broken):
+                (domain / "Cargo.toml").write_text(broken)
+                with self.assertRaises(ValueError):
+                    validate.manifest(repo)
+        (domain / "Cargo.toml").write_text(declaration)
+        (repo / "codex-rs/Cargo.toml").write_text(
+            '[workspace.dependencies]\ncodex-example = { path = "domain" }\n')
+        with self.assertRaisesRegex(ValueError, "dependency path"):
+            validate.manifest(repo)
+
+    def test_declared_production_module_cannot_omit_real_consumers(self):
+        repo = self.make_manifest()
+        path = repo / "hia/joint_module_roles.json"
+        roles = json.loads(path.read_text())
+        roles["modules"][0]["consumer_packages"] = []
+        path.write_text(json.dumps(roles))
+        with self.assertRaisesRegex(ValueError, "consumer packages"):
+            validate.manifest(repo)
+
+    def test_changed_source_is_not_admitted_by_an_unchanged_manifest(self):
+        repo = self.make_manifest()
+        (repo / "hia/alpha.hepta").write_text("changed input\n")
+        with self.assertRaisesRegex(ValueError, "source hash"):
+            validate.manifest(repo)
+
+    def test_owner_invocations_select_each_mode_and_keep_the_actual_junit(self):
+        repo = self.root / "repo"
+        (repo / "codex-rs").mkdir(parents=True)
+        bin_dir = self.root / "bin"
+        bin_dir.mkdir()
+        executable = bin_dir / "just"
+        executable.write_text("#!" + sys.executable + "\n" + r'''
+import json, os, sys, tomllib
+from pathlib import Path
+target = Path(os.environ["CARGO_TARGET_DIR"])
+config = Path(sys.argv[sys.argv.index("--config-file") + 1])
+report = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
+report.parent.mkdir(parents=True, exist_ok=True)
+report.write_text('<testsuite tests="1"><testcase name="executed"/></testsuite>')
+with Path(os.environ["CAPTURE"]).open("a") as output:
+    output.write(json.dumps({"args": sys.argv[1:], "cwd": os.getcwd(),
+        "target": str(target), "native": os.environ.get("CODEX_HIA_NATIVE_LIB_DIR")}) + "\n")
+print("Summary: 1 test run, 1 passed, 0 skipped", file=sys.stderr)
+raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
+''')
+        executable.chmod(0o755)
+        capture = self.root / "capture"
+        env = {**os.environ, "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"],
+               "CAPTURE": str(capture), "CODEX_HIA_NATIVE_LIB_DIR": str(self.root / "native")}
+        self.run.summary["cargo_targets"] = {mode: str(self.root / ("reused-" + mode))
+                                             for mode in ("default", "native")}
+        owners = [{"package": "codex-example", "modules": ["alpha"]}]
+        prior = self.output / "nextest/local/junit.xml"
+        prior.parent.mkdir(parents=True)
+        prior.write_text("<previous-attempt/>")
+        config = self.root / "nextest.toml"
+        config.write_text("[store]\ndir = " + json.dumps(str(self.output / "nextest")) + "\n")
+        for native in (False, True):
+            validate.owner_tests(self.run, repo, owners, native, config, env, ())
+        invocations = [json.loads(line) for line in capture.read_text().splitlines()]
+        self.assertEqual(len(invocations), 2)
+        self.assertEqual((self.output / "reports/default-codex-example-previous.xml").read_text(),
+                         "<previous-attempt/>")
+        self.assertIsNone(invocations[0]["native"])
+        self.assertEqual(invocations[1]["native"], str(self.root / "native"))
+        self.assertNotIn("--features", invocations[0]["args"])
+        self.assertEqual(invocations[1]["args"][-2:], ["--features", "codex-example/hia-native"])
+        self.assertEqual([x["target"] for x in invocations],
+                         [str(self.root / "reused-default"), str(self.root / "reused-native")])
+        self.assertEqual([row["result"]["tests"] for row in self.run.summary["stages"]], [1, 1])
+        self.assertTrue(all(Path(row["result"]["junit"]).is_file()
+                            for row in self.run.summary["stages"]))
+        self.assertEqual(self.run.finish(), 0)
+        validate.owner_tests(self.run, repo, [{"package": "codex-failing"}], True, config,
+                             {**env, "EXIT_CODE": "1"}, ())
+        self.assertEqual(self.run.finish(), 1)
+        self.assertTrue((self.output / "reports/native-codex-failing.xml").is_file())
+
+
+    def test_real_nextest_writes_to_configured_store_independent_of_cargo_cache(self):
+        repo = self.root / "real-repo"
+        crate = repo / "codex-rs"
+        (crate / "src").mkdir(parents=True)
+        (crate / ".config").mkdir()
+        (crate / "Cargo.toml").write_text(
+            '[package]\nname = "codex-report-fixture"\nversion = "0.0.0"\n'
+            'edition = "2021"\n[workspace]\n')
+        (crate / "src/lib.rs").write_text(
+            '#[test]\nfn real_process_runs() { '
+            'assert!(std::env::current_dir().unwrap().is_dir()); }\n')
+        (crate / "justfile").write_text(
+            'test *args:\n    cargo nextest run --no-fail-fast {{args}}\n')
+        (crate / ".config/nextest.toml").write_text(
+            '[profile.default.junit]\npath = "junit.xml"\n'
+            '[profile.local]\ninherits = "default"\n'
+            '[profile.local.junit]\npath = "junit.xml"\n')
+        subprocess.run(["cargo", "generate-lockfile"], cwd=crate, check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        config = self.output / "nextest.toml"
+        store = self.output / "nextest"
+        record = validate.write_nextest_configuration(repo, config, store)
+        self.assertEqual(tomllib.loads(config.read_text())["store"]["dir"], str(store))
+        self.assertEqual(record["sha256"], validate.sha(config))
+        self.run.summary["cargo_targets"]["default"] = str(self.root / "real-cargo-cache")
+        validate.owner_tests(self.run, repo, [{"package": "codex-report-fixture"}],
+                             False, config, dict(os.environ), ())
+        self.assertEqual(self.run.summary["stages"][-1]["status"], "passed",
+                         self.run.summary["stages"][-1])
+        self.assertEqual(self.run.summary["stages"][-1]["result"]["tests"], 1)
+        self.assertTrue((store / "local/junit.xml").is_file())
+        self.assertFalse((crate / "target/nextest").exists())
+
+    def test_oracle_uses_exact_history_and_never_falls_back_to_current_code(self):
+        repo = self.root / "history"
+        (repo / "codex-rs/example").mkdir(parents=True)
+        (repo / "hia/tests").mkdir(parents=True)
+        owner = repo / "codex-rs/example/original.rs"
+        owner.write_text("original independent oracle\n")
+        for args in (["init", "-q"], ["add", "codex-rs"], ["-c", "user.name=Fixture",
+                     "-c", "user.email=fixture@example.invalid", "commit", "-qm", "oracle"]):
+            subprocess.run(["git", *args], cwd=repo, check=True)
+        revision = validate.git(repo, "rev-parse", "HEAD")
+        declaration = repo / "hia/tests/test_responses_dispatch_abi.py"
+        declaration.write_text(f"ORIGINAL = {revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+                               f"OWNER_SHA = {validate.sha(owner)!r}\n")
+        owner.write_text("current implementation must not become its own oracle\n")
+        self.assertEqual(validate.admit_git_oracles(repo)[0]["revision"], revision)
+        declaration.write_text(declaration.read_text().replace(revision, "b" * 40))
+        with self.assertRaisesRegex(ValueError, "missing historical oracle " + "b" * 40):
+            validate.admit_git_oracles(repo)
+
+    def test_existing_output_is_preserved(self):
+        marker = self.output / "prior-evidence"
+        marker.write_text("keep this attempt")
+        repo = self.root / "repo"
+        repo.mkdir()
+        result = subprocess.run([sys.executable, str(Path(validate.__file__)),
+                                 "--repo", str(repo), "--output", str(self.output)],
+                                text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("already exists", result.stderr)
+        self.assertEqual(marker.read_text(), "keep this attempt")
+
+    def claim_history(self):
+        repo = self.root / "claim-history"
+        (repo / "codex-rs/example").mkdir(parents=True)
+        (repo / "hia/tests").mkdir(parents=True)
+        owner = repo / "codex-rs/example/original.rs"
+        owner.write_text("the original dispatch owner\n")
+        lock = repo / "codex-rs/Cargo.lock"
+        lock.write_text("the original dependency graph\n")
+        for arguments in (["init", "-q"], ["add", "codex-rs"],
+                          ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                           "commit", "-qm", "originals"]):
+            subprocess.run(["git", *arguments], cwd=repo, check=True)
+        revision = validate.git(repo, "rev-parse", "HEAD")
+        tree = validate.git(repo, "rev-parse", "HEAD^{tree}")
+        (repo / "hia/tests/test_responses_dispatch_abi.py").write_text(
+            f"ORIGINAL = {revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+            f"OWNER_SHA = {validate.sha(owner)!r}\n")
+        declaration = repo / "hia/tests/operations_claim_transition_oracle.py"
+        declaration.write_text(f"REVISION = {revision!r}\nTREE = {tree!r}\n"
+                               f"LOCK_PATH = 'codex-rs/Cargo.lock'\nLOCK_SHA = {validate.sha(lock)!r}\n")
+        expected = {"revision": revision, "tree": tree, "path": "codex-rs/Cargo.lock",
+                    "sha256": validate.sha(lock), "workspace": "operations-claim"}
+        lock.write_text("the current dependency graph differs\n")
+        return repo, declaration, expected
+
+    def test_claim_history_discovery_rejects_changed_tree_and_original_lock(self):
+        repo, declaration, expected = self.claim_history()
+        rows = validate.git_oracles(repo)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1], expected)
+        self.assertEqual(validate.admit_git_oracles(repo), rows)
+        original = declaration.read_text()
+        for field, reason in (("tree", "workspace tree differs"), ("sha256", "oracle hash differs")):
+            with self.subTest(field=field):
+                declaration.write_text(original.replace(expected[field], "b" * len(expected[field])))
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate.admit_git_oracles(repo)
+        declaration.write_text(original)
+
+    def test_claim_gate_receives_original_workspace_and_obeys_history_admission(self):
+        repo, declaration, expected = self.claim_history()
+        script = repo / "hia/tests/test_operations_claim_transition_abi.py"
+        script.write_text("import json, sys\nfrom pathlib import Path\n"
+                          "report = Path(sys.argv[sys.argv.index('--report') + 1])\n"
+                          "report.with_suffix('.argv.json').write_text(json.dumps(sys.argv[1:]))\n"
+                          "report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        original = self.root / "independent-original"
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "--detach",
+                        str(original), expected["revision"]], check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        history = declaration.read_text()
+        real_stage = validate.Run.stage
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["operations_claim_transition"],
+                "platform_count": 0, "platform_components": []}
+
+        def stage(run, name, command=None, **options):
+            if name in ("dispatch-original", "operations_claim_transition-abi"):
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": sys.executable},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                output = self.root / ("claim-pass" if admitted else "claim-blocked")
+                output.mkdir()
+                declaration.write_text(history if admitted else history.replace(expected["sha256"], "b" * 64))
+                with patch.object(validate.Run, "stage", stage), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    returned = validate.validate(repo, output, self.root / "compiler", None,
+                                                 original_workspace=original)
+                capture = output / "reports/operations_claim_transition-abi.argv.json"
+                self.assertEqual(returned, 0 if admitted else 1)
+                if admitted:
+                    arguments = json.loads(capture.read_text())
+                    self.assertEqual(arguments[arguments.index("--original-workspace") + 1], str(original))
+                else:
+                    self.assertFalse(capture.exists())
+                    summary = json.loads((output / "summary.json").read_text())
+                    claim = next(row for row in summary["stages"] if row["name"] == "operations_claim_transition-abi")
+                    self.assertEqual((claim["status"], claim["dependencies"]),
+                                     ("blocked", ["dispatch-original"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

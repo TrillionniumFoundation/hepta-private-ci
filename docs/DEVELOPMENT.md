@@ -584,6 +584,129 @@ Every package declares exact paths, predecessors, exit criteria, stop conditions
 
 ## 19. Delivery roadmap
 
+### HIA implementation migration
+
+The HIA migration follows the existing forty domain owners and execution
+boundaries. It preserves the product's public behavior while replacing complete
+called implementations. Component count is independent of domain completion.
+
+| Phase  | Work                                                                                                                                                            | Exit condition                                                                                                                      |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| HIA P0 | Freeze refs and PRs; select sources by domain; restore full backups; establish original behavior; repair ownership and CI failures; remove proven unused inputs | Each domain has one original behavior baseline, exact source identities, retained tests and independently restorable source objects |
+| HIA P1 | Continue the existing native HIA integration and qualify its components, actual consumers, both feature modes and merge candidate                               | Current sources pass their original gates and real product consumers execute the native implementations                             |
+| HIA P2 | Complete numerical and mathematical operations, module linking, ABI, memory, tasks and platform services                                                        | Declared compiler and runtime capabilities match native execution; compiler pin upgrades and clean builds are reproducible          |
+| HIA P3 | Port types, wire, codecs, validation, fixed-point arithmetic, parsing and pure Objective and Context logic                                                      | Protocol bytes, errors, boundaries, overflow, ordering and resource budgets preserve the original behavior                          |
+| HIA P4 | Move authority, operations, Memory/KG, ledger, artifacts and Prompt registry state ownership                                                                    | One active writer per domain; transactions, CAS, outbox, old data, cancellation, recovery and rollback pass                         |
+| HIA P5 | Port Neuron and NDU operators, Cells and Circuits, Bellman updates, weight editing, evaluation and plasticity                                                   | Independent numerical references, actual consumers, end-to-end tasks, retention and failed-update rollback pass                     |
+| HIA P6 | Port app-server, agentd, supervisor and fleet, sessions and tools, network and MCP, UI, SDK and browser interfaces                                              | Complete product flows, supported platforms, installation, upgrades, recovery and performance are qualified                         |
+| HIA P7 | Activate HIA defaults, migrate data, verify version rollback and retire replaced production implementations and branches                                        | All retained first-party production algorithms and state owners run in HIA; temporary Rust and Python owners are retired            |
+
+Source convergence, compiler/runtime work, domain implementation and product
+compatibility may proceed concurrently. Each durable domain keeps one active
+writer. Shared ABI, feature and registry edits are coordinated through one
+integration owner. Selected contributions are integrated with their actual
+consumers; unrelated branch trees are not mechanically overlaid.
+
+The first complete integration slice uses the existing read-only Memory retrieval
+and ranking path: Objective, authorized Memory/KG candidates, NDU/Neuron scoring,
+Context construction and output. Existing learning events feed the next artifact
+candidate through their authoritative owners. Comparative reads must not create
+duplicate writes or repeat external effects.
+
+The retrieval-to-candidate source composition is documented in the existing
+[Agentd guide](modules/runtime.agentd/TECHNICAL.md) and
+[Ledger guide](modules/learning.ledger/TECHNICAL.md): explicit native V2 terminal
+capture, the read-only relation between two configured Ledger owners, complete
+membership around the unchanged V3 dataset, bounded historical dataset export
+and fresh admission through current Memory and the original owners, and checks at candidate
+publication, loading and prediction. The
+[shared identity encodings](modules/cognitive.types/TECHNICAL.md) and
+[historical selector DTO](modules/kernel.authority/TECHNICAL.md) retain their
+original bytes and existing source owners.
+
+This remains temporary Rust host composition. Original Observer and Evaluator
+signatures, current Memory permission and both Ledger witnesses remain required.
+The historical dataset codec does not establish a durable candidate/model restart
+codec, HIA state ownership or production activation. Listed tests are source obligations;
+execution receipts must bind the final integrated source and its consumers.
+
+Numerical kernels and end-to-end probes may use the existing Rust product hosts
+while the HIA substrate is developed. P6 qualifies their replacements and P7
+retires the temporary hosts. Numerical equivalence and migration compatibility
+are evaluated separately from improvements in learned task quality.
+
+Preserve each numerical profile at its public API. FixedQ32 compatibility
+multiplication and division round toward zero; NDU scalarization and preference
+updates use signed Q32 nearest ties to even. Shared native code must retain
+separate operation tags and frozen original consumer oracles for these profiles.
+A primitive pass is combined with complete owner-crate and real consumer tests;
+state ownership and product activation require their own gates.
+
+Port pure durable decisions at their original transaction and replay callsites.
+The existing CognitiveStore and ProductionDurableWriter continue to own SQL,
+fencing, CAS, append/commit and external effects while claim and outcome kernels
+are qualified. Preserve per-event decoding and error order during recovery. A
+native invocation failure remains NativeBoundary and cannot be reclassified as
+stored corruption, trigger repair, or fall back to the previous computation.
+
+The current Ledger and Artifact migration increments delegate pure validation
+and transition predicates at their existing owner callsites. Ledger delegates
+bounded retrieval assignment validation, authenticated outcome presence/time
+ordering and exact signed credit conservation. Artifact delegates registry,
+lifecycle and iteration state relations. Default Rust implementations remain
+available through the original default feature; an opt-in native boundary error
+does not invoke a Rust fallback.
+
+Their existing Rust writers still own identities, authority and evidence checks,
+predecessor CAS, record encoding, journal append, witness advancement, recovery
+and rollback. These predicate increments do not complete HIA P4 state ownership
+or authorize HIA default activation. Navigation is maintained in the existing
+[Ledger guide](modules/learning.ledger/TECHNICAL.md),
+[Artifact guide](modules/learning.artifacts/TECHNICAL.md), operation maps and both
+source registries.
+
+The Memory retrieval increment delegates only score-floor and OOD-limit
+inclusion over the validated, ordered candidate union. Signed Q32 scores retain
+their inclusive floor and unsigned Q32 OOD values retain their inclusive limit.
+The native result preserves separate score-admitted and fully admitted
+populations, candidate order and the original 512-candidate bound. The existing
+Rust owner keeps candidate generation, completeness and identity validation,
+engram settling and selection, abstention priority, receipt digests and error
+propagation. CognitiveStore and its authorized adapters retain all storage and
+write authority.
+
+The `codex-hepta-memory/hia-native` route enables the retrieval crate's canonical
+`hia-native` feature, which selects its `hia-native-admission` implementation.
+The default feature retains the original Rust predicates. A native transport or
+malformed-result failure is `NativeBoundary` and does not invoke those predicates
+as a fallback. The public current-bundle raw gate builds both pinned original
+Rust references and checks complete native build inputs before and after use.
+Complete retrieval and Memory owner packages, including their existing child
+fixture protocols, and the real Agentd consumers still require qualification on
+the actual integrated source. This pure computation does not transfer state
+ownership or establish a complete product pass.
+
+Required evidence includes the complete current module/FD build and original
+admission checks, public current-bundle raw gates, complete default/native owner
+packages with zero retries and exact compiled-to-JUnit identity equality, and
+Ledger's two `qualification-ack-only-recovery` configurations. The original
+forty-map, Cargo/module registry and document qualification gates bind the real
+final source. Actual run counts and completion states remain in their immutable
+execution receipts; this document does not transfer prior results to a new tree.
+
+Keep main as the formal product line and rewrite/hia-native as the temporary
+integration line. Retire a branch only after its source pins and selected behavior
+are accounted for and the complete source objects have been restored from an
+independent backup. Partial clones, ref lists and test evidence archives do not
+provide that recovery guarantee. Keep active source oracles and failed experiment
+evidence until their consumers and durable external custody have been verified.
+
+Current measurements belong in immutable external evidence bound to the exact
+source and executable. A behavior pass does not imply a performance pass.
+Default activation waits for the affected end-to-end measurements and release
+conditions; opt-in native implementations must report boundary failures rather
+than silently execute an old business implementation.
+
 ### P0 — V8 document convergence
 
 - Materialize this complete V8 set as one commit on the observed default baseline.
