@@ -2351,6 +2351,68 @@
       "source_git_blob": "b8d24e88a4b7408631003efd0d175bdabefab467",
       "source_revision": null,
       "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597"
+    },
+    {
+      "module": "knowledge_query_rules",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/knowledge_query_rules.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charge, and external query shape. Existing generation validation and both indexed/full-scan queries use these five functions at their original call sites. The existing Agentd CognitiveContext request reaches indexed KG queries through Memory retrieval, subject to its existing runtime and graph-data conditions. Prompt Optimizer factor-graph consumption is an existing library/test caller of external queries; current Agentd and Intelligence requests do not invoke that graph entry. Digest/error order, signed interval boundaries, saturating work and failed-charge state are preserved. Graph traversal, indexing, optimization, persistence and transaction ownership remain with their existing Rust code.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-kg",
+          "path": "codex-rs/hepta-kg",
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        }
+      ],
+      "raw_abi_gate": "test_knowledge_query_rules_abi.py",
+      "source_revision": null,
+      "source_git_blob": "34001d42654fb8c5c6532accbb5efc07a92249df",
+      "source_sha256": "1aa69a49710d99135329531ab0c984500afdb50ab9fd3acba5f3f8227958defd",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "abi_contract": "hia/knowledge_query_rules.buffer_contract.json"
     }
   ],
   "platform_components": [

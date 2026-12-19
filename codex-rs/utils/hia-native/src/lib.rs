@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
     feature = "native-reserve-admission",
@@ -336,3 +337,8 @@ pub use native_dispatch_admission::native_dispatch_admission;
 mod native_event_admission;
 #[cfg(feature = "native-event-admission")]
 pub use native_event_admission::native_event_admission;
+
+#[cfg(feature = "knowledge-query-rules")]
+mod knowledge_query_rules;
+#[cfg(feature = "knowledge-query-rules")]
+pub use knowledge_query_rules::knowledge_query_rules;

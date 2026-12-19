@@ -224,3 +224,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )
+
+filegroup(
+    name = "knowledge_query_rules_original_fixture",
+    srcs = ["tests/fixtures/knowledge_query_rules/original_functions.rs.txt"],
+    visibility = ["//codex-rs/hepta-kg:__pkg__"],
+)

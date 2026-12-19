@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
+        link_native("knowledge_query_rules");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_OUTPUT_PLAN").is_some() {
         link_native("neuron_output_plan");
     }
