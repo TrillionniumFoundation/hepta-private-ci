@@ -2442,6 +2442,14 @@ pub use cell_q24_publication_driver::OriginalCellQ24SelectedArtifactForRootV1;
 #[cfg(target_os = "linux")]
 pub use cell_q24_publication_driver::OriginalCellQ24RetainedArtifactForRootV1;
 
+#[cfg(all(test, target_os = "linux"))]
+#[path = "ordinary_q24_cold_snapshot_tests.rs"]
+mod ordinary_q24_cold_snapshot_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "ordinary_q24_process_child_tests.rs"]
+pub(crate) mod ordinary_q24_process_child_tests;
+
 #[cfg(target_os = "linux")]
 pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortConfigV1;
 

@@ -81,6 +81,16 @@ impl OriginalArtifactRegistryDurableV1 {
 }
 
 impl LearningArtifactOwnerHost {
+    // Use the exact receipt-addressed filename used by the existing writer and
+    // read_durable_registry. This path is not a CURRENT discovery or authority
+    // check; callers still validate the receipt/context and use open_owner_file.
+    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> std::path::PathBuf {
+        self.root.join("registries").join(format!(
+            "{}-{}.snapshot",
+            receipt.head_digest, receipt.file_digest
+        ))
+    }
+
     // Both observation and recovery use the existing continuous five-phase
     // decoder. The observation route never resumes or writes a phase.
     pub(crate) fn read_original_publication_checkpoint(

@@ -56,6 +56,13 @@ mod control;
 #[cfg(target_os = "linux")]
 pub(crate) use control::ObjectiveStartReplyV1;
 
+#[cfg(target_os = "linux")]
+#[path = "client_q24_completed_history.rs"]
+mod q24_completed_history;
+#[cfg(target_os = "linux")]
+#[path = "client_q24_outcome.rs"]
+mod q24_outcome;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,

@@ -70,6 +70,8 @@ pub(crate) struct AgentdControlServer {
     connections: Arc<Semaphore>,
     #[cfg(target_os = "linux")]
     source_capture_completion: Option<source_capture::OriginalControlCompletionV1>,
+    #[cfg(all(test, target_os = "linux"))]
+    original_circuit_response_delay: Option<Duration>,
 }
 
 impl AgentdControlServer {
@@ -109,6 +111,8 @@ impl AgentdControlServer {
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
             #[cfg(target_os = "linux")]
             source_capture_completion: None,
+            #[cfg(all(test, target_os = "linux"))]
+            original_circuit_response_delay: None,
         };
         #[cfg(not(windows))]
         set_owner_only(&server.socket_path).await?;
@@ -150,6 +154,8 @@ impl AgentdControlServer {
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
             #[cfg(target_os = "linux")]
             source_capture_completion: None,
+            #[cfg(all(test, target_os = "linux"))]
+            original_circuit_response_delay: None,
         })
     }
 
@@ -221,6 +227,8 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
+            #[cfg(all(test, target_os = "linux"))]
+            let original_circuit_response_delay = self.original_circuit_response_delay;
             connections.spawn(async move {
                 let _permit = permit;
                 let observation = Arc::new(diagnostics::ConnectionObservation::default());
@@ -232,7 +240,13 @@ impl AgentdControlServer {
                     #[cfg(windows)]
                     let stream =
                         within_connection_deadline(request_end, stream.authenticate()).await??;
-                    serve_connection_until(stream, state, request_end).await
+                    let response = serve_connection_until(stream, state, request_end);
+                    #[cfg(all(test, target_os = "linux"))]
+                    let response = circuit_completion_test_support::with_original_circuit_delay(
+                        original_circuit_response_delay,
+                        response,
+                    );
+                    response.await
                 })
                 .await;
                 match result {
@@ -399,6 +413,8 @@ async fn serve_connection_until(
         // actual admission, AuthBus expiry, Circuit budget and lifecycle bounds.
         // A transport deadline must not cancel its durable computation midway.
         let outcome = if circuit_admission {
+            #[cfg(all(test, target_os = "linux"))]
+            circuit_completion_test_support::delay_original_circuit_response().await;
             response.await
         } else {
             within_connection_deadline(request_end, response).await?
@@ -589,6 +605,10 @@ mod peer_auth_tests;
 #[cfg(all(test, unix))]
 #[path = "control_join_tests.rs"]
 mod joined_connections;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "control_circuit_completion_test_support.rs"]
+mod circuit_completion_test_support;
 
 #[cfg(all(test, target_os = "linux"))]
 #[path = "control_source_capture_tests.rs"]

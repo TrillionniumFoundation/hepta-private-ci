@@ -1162,6 +1162,9 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
     Ok(())
 }
 
+#[path = "circuit_task_ingress_tests.rs"]
+mod circuit_task_ingress;
+
 #[path = "runtime_federation_profile_tests.rs"]
 mod federation_profile_tests;
 
