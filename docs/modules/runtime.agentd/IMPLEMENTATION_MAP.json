@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "07d673a04ed97cb71097a5644694c7537722ff4a",
-    "tree": "bb6dbcb8d5b87fe0348545242a546b04180853e9"
+    "commit": "ab7329cf5a8dcbb81201ab3344f1b1d93f59a197",
+    "tree": "4795ab303a7fd88822468e3756d5de0d19c454eb"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -895,7 +895,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "e7e55514dd712cf7b3db72de8041f7f170337f49"
+      "object": "0c799d990001871d376642fb9ab0eba50bea8971"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
@@ -934,12 +934,20 @@
       "object": "a30e9c4f8fd81008f6299c2ac4b2fd77d61f6838"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+      "object": "a0803a547c063cb609e707a23184255da1cb4dbc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+      "object": "da7ccb40af61c023fde100a23f5d01a139f733b0"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "614765690fd2e70e7bad2601840fc7e733bfbbe4"
+      "object": "7342b1c234d8b4780caa4c000de7fa6880ef918c"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
-      "object": "f95dcb66b276ac380b193457f4f27a4e2a514bd8"
+      "object": "75004c234e0df5e16278e44ae6b0ad543a47d849"
     },
     {
       "path": "codex-rs/hepta-agentd/src/control_connection_shutdown_tests.rs",
@@ -1062,6 +1070,18 @@
       "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
     },
     {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "object": "c2e1f1dd8bf25bba47761986385d2393960e0e54"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+      "object": "be1ad1ab5d3b4f82a315aa9263507c62d6bedb6b"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+      "object": "5dc576c12cd33c6905a23142b7fcd1b1e7c87f99"
+    },
+    {
       "path": "codex-rs/hepta-context-compiler/Cargo.toml",
       "object": "721f097e8ecc0cf06f02e7882f2d739f27869526"
     },
@@ -1131,11 +1151,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "12693f2794554ac4a2f7d74842609cb7da200b85"
+      "object": "756a45c21982d5008453b372672f6070d13137c1"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "20d0700e9270467c540591ecacfa23e6d017cc5c"
+      "object": "644df25efc03008a63b927f2ce6a57d0c3373d05"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
@@ -1151,11 +1171,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "b0070f53fbf1d8b05cf78c5061c2e74e49b85803"
+      "object": "fec0ca041c88a3c4cac9e10fbe82f0abcb573c48"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+      "object": "621f3efc93dae852c54d631dc8a539b497da2459"
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "object": "cc3f984683288a2005a05a4765a6cc2d87a06e28"
+      "object": "79867c3dcecba0e301fb93a004a75352a5c41aea"
     },
     {
       "path": "hia/agentd_fixture_policy.py",
@@ -1175,7 +1199,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "0a79236788f578f42267e99853d4f63a763f80fa"
+      "object": "04a7c61e091d542e5a5fa6aef62535895972de03"
     },
     {
       "path": "hia/ndu_pareto.hepta",
@@ -1184,6 +1208,10 @@
     {
       "path": "hia/neuron_sparse.hepta",
       "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
+    },
+    {
+      "path": "hia/tabular_grid_lookup.hepta",
+      "object": "28c2779b767c555d34a27d7de5451eff3ae7e41c"
     },
     {
       "path": "hia/tests/cognitive_context_delivery_original.py",
@@ -1234,8 +1262,12 @@
       "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
     },
     {
+      "path": "hia/tests/test_tabular_grid_lookup_abi.py",
+      "object": "07db032c5f3a3ce063b8d4fc0992ae5774b13e01"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "31842ac1269b0c8e58c0c8af072387d67335cb98"
+      "object": "95a736ece7872e5a11249dd5b728997237836e2b"
     },
     {
       "path": "hia/validate.py",
