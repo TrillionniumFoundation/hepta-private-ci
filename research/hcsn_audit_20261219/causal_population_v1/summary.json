@@ -1,0 +1,300 @@
+{
+  "schema": "hcsn.causal-population.results.v1",
+  "source_commit": "dbb7e37b9f9d88f5b59db426a6543c7a05cb170a",
+  "manifest_sha256": "82be79d80f836479b31928e26323fe01b5d2883c9f19f6ed4fe2afe7162f1764",
+  "passed": false,
+  "checks_total": 26,
+  "checks_failed": 6,
+  "failed_checks": [
+    {
+      "check": "panel_completed",
+      "passed": false,
+      "exception_type": "ValueError",
+      "reason": "Artifact name must be lowercase identifiers",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 367, in run\n    metrics = run_panel(rec, network, kernel, p)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 193, in run_panel\n    plus = forward_call(rec, network, prefix + \"_plus\", *plus_values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 112, in forward_call\n    return call(rec, name, \"network_forward\", network.forward,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 46, in call\n    rec.save(name + \"_input\", inputs)\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 76, in save\n    path=self.path(name,'.npz')\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 44, in path\n    raise ValueError('Artifact name must be lowercase identifiers')\nValueError: Artifact name must be lowercase identifiers\n"
+    },
+    {
+      "check": "call_count_network_forward",
+      "passed": false,
+      "observed": 5,
+      "expected": 41
+    },
+    {
+      "check": "call_count_network_reverse",
+      "passed": false,
+      "observed": 2,
+      "expected": 6
+    },
+    {
+      "check": "call_count_network_jvp",
+      "passed": false,
+      "observed": 0,
+      "expected": 1
+    },
+    {
+      "check": "call_count_core_forward",
+      "passed": false,
+      "observed": 0,
+      "expected": 2
+    },
+    {
+      "check": "call_count_core_reverse",
+      "passed": false,
+      "observed": 0,
+      "expected": 2
+    }
+  ],
+  "exceptions": [
+    {
+      "exception_type": "ValueError",
+      "reason": "Artifact name must be lowercase identifiers",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 367, in run\n    metrics = run_panel(rec, network, kernel, p)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 193, in run_panel\n    plus = forward_call(rec, network, prefix + \"_plus\", *plus_values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 112, in forward_call\n    return call(rec, name, \"network_forward\", network.forward,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 46, in call\n    rec.save(name + \"_input\", inputs)\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 76, in save\n    path=self.path(name,'.npz')\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 44, in path\n    raise ValueError('Artifact name must be lowercase identifiers')\nValueError: Artifact name must be lowercase identifiers\n"
+    }
+  ],
+  "counts": {
+    "network_forward": 5,
+    "network_reverse": 2
+  },
+  "metrics": null,
+  "checks": [
+    {
+      "check": "initial_direction_cell_0_zero_mass",
+      "passed": true
+    },
+    {
+      "check": "initial_direction_cell_1_zero_mass",
+      "passed": true
+    },
+    {
+      "check": "initial_direction_preserves_zero_support",
+      "passed": true
+    },
+    {
+      "check": "base_outcome",
+      "passed": true
+    },
+    {
+      "check": "full_adjoint_outcome",
+      "passed": true
+    },
+    {
+      "check": "omitted_feedback_adjoint_outcome",
+      "passed": true
+    },
+    {
+      "check": "cell_mass_conservation",
+      "passed": true,
+      "max_absolute_error": 3.3306690738754696e-16,
+      "max_error_fraction": 0.0016653345369377348
+    },
+    {
+      "check": "state_nonnegative",
+      "passed": true
+    },
+    {
+      "check": "finite_state_boundary_events",
+      "passed": true
+    },
+    {
+      "check": "nonzero_events_both_cells",
+      "passed": true
+    },
+    {
+      "check": "nonzero_releases_both_cells",
+      "passed": true
+    },
+    {
+      "check": "boundary_invariant_box",
+      "passed": true
+    },
+    {
+      "check": "filter_inside_declared_range",
+      "passed": true
+    },
+    {
+      "check": "fd_channels_0_plus_outcome",
+      "passed": true
+    },
+    {
+      "check": "fd_channels_0_minus_outcome",
+      "passed": true
+    },
+    {
+      "check": "fd_channels_0_full_gradient",
+      "passed": true,
+      "max_absolute_error": 1.6251949330574333e-13,
+      "max_error_fraction": 7.199884140461869e-05
+    },
+    {
+      "check": "fd_channels_1_plus_outcome",
+      "passed": true
+    },
+    {
+      "check": "fd_channels_1_minus_outcome",
+      "passed": true
+    },
+    {
+      "check": "fd_channels_1_full_gradient",
+      "passed": true,
+      "max_absolute_error": 1.2252592874757023e-12,
+      "max_error_fraction": 0.0005428102649877951
+    },
+    {
+      "check": "panel_completed",
+      "passed": false,
+      "exception_type": "ValueError",
+      "reason": "Artifact name must be lowercase identifiers",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 367, in run\n    metrics = run_panel(rec, network, kernel, p)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 193, in run_panel\n    plus = forward_call(rec, network, prefix + \"_plus\", *plus_values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 112, in forward_call\n    return call(rec, name, \"network_forward\", network.forward,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualify_causal_population.py\", line 46, in call\n    rec.save(name + \"_input\", inputs)\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 76, in save\n    path=self.path(name,'.npz')\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/hcsn-b963-causal-population-v1/qualification_io_frozen.py\", line 44, in path\n    raise ValueError('Artifact name must be lowercase identifiers')\nValueError: Artifact name must be lowercase identifiers\n"
+    },
+    {
+      "check": "frozen_sources_unchanged",
+      "passed": true
+    },
+    {
+      "check": "call_count_network_forward",
+      "passed": false,
+      "observed": 5,
+      "expected": 41
+    },
+    {
+      "check": "call_count_network_reverse",
+      "passed": false,
+      "observed": 2,
+      "expected": 6
+    },
+    {
+      "check": "call_count_network_jvp",
+      "passed": false,
+      "observed": 0,
+      "expected": 1
+    },
+    {
+      "check": "call_count_core_forward",
+      "passed": false,
+      "observed": 0,
+      "expected": 2
+    },
+    {
+      "check": "call_count_core_reverse",
+      "passed": false,
+      "observed": 0,
+      "expected": 2
+    }
+  ],
+  "artifact_manifest_sha256": "b57e5ca7b1157d20d91be4cf4fd8122c28b049d09239be80d0bc3091792852cd",
+  "scientific_call_seconds_by_kind": {
+    "network_forward": 0.04393038700072793,
+    "network_reverse": 0.006013755992171355
+  },
+  "source_before": [
+    {
+      "file": "coupled_flow.py",
+      "bytes": 20306,
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64"
+    },
+    {
+      "file": "population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+    },
+    {
+      "file": "qualification_io_frozen.py",
+      "bytes": 25708,
+      "sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4"
+    },
+    {
+      "file": "qualify_causal_population.py",
+      "bytes": 23287,
+      "sha256": "27ed42f470e9098a2bb7d9c59b2829dab629b24345ce72bdbde5f8846e6c4002"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 5337,
+      "sha256": "eb952416600aaeba3cd4c490e7903ee91238ef15b952e3d0d25cb1a3834badad"
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 4959,
+      "sha256": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175"
+    },
+    {
+      "file": "README_ZH.md",
+      "bytes": 4891,
+      "sha256": "2d0d9ef39adb52215e80d02ed5592c312a100c00f1e5e4978f46176a36273ad2"
+    },
+    {
+      "file": "STATIC_CORE_PROTOCOL_REVIEW_ZH.md",
+      "bytes": 8043,
+      "sha256": "fcbedb5f7e43a656b3d75207b59ba657a09ff5522a1a25d9d1ef6ccbd45635e4"
+    },
+    {
+      "file": "INDEPENDENT_STATIC_REVIEW.json",
+      "bytes": 1891,
+      "sha256": "94e5b2c4a3edf05069c0873114e97e3cf5cd36d2c7ebff651df793b525e6f885"
+    },
+    {
+      "file": "STATIC_PREPARATION.json",
+      "bytes": 1797,
+      "sha256": "19c912aa21699a1941f309db0283609f9b50523186363e2a757d723c571452d3"
+    }
+  ],
+  "source_after": [
+    {
+      "file": "coupled_flow.py",
+      "bytes": 20306,
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64"
+    },
+    {
+      "file": "population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+    },
+    {
+      "file": "qualification_io_frozen.py",
+      "bytes": 25708,
+      "sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4"
+    },
+    {
+      "file": "qualify_causal_population.py",
+      "bytes": 23287,
+      "sha256": "27ed42f470e9098a2bb7d9c59b2829dab629b24345ce72bdbde5f8846e6c4002"
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 5337,
+      "sha256": "eb952416600aaeba3cd4c490e7903ee91238ef15b952e3d0d25cb1a3834badad"
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 4959,
+      "sha256": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175"
+    },
+    {
+      "file": "README_ZH.md",
+      "bytes": 4891,
+      "sha256": "2d0d9ef39adb52215e80d02ed5592c312a100c00f1e5e4978f46176a36273ad2"
+    },
+    {
+      "file": "STATIC_CORE_PROTOCOL_REVIEW_ZH.md",
+      "bytes": 8043,
+      "sha256": "fcbedb5f7e43a656b3d75207b59ba657a09ff5522a1a25d9d1ef6ccbd45635e4"
+    },
+    {
+      "file": "INDEPENDENT_STATIC_REVIEW.json",
+      "bytes": 1891,
+      "sha256": "94e5b2c4a3edf05069c0873114e97e3cf5cd36d2c7ebff651df793b525e6f885"
+    },
+    {
+      "file": "STATIC_PREPARATION.json",
+      "bytes": 1797,
+      "sha256": "19c912aa21699a1941f309db0283609f9b50523186363e2a757d723c571452d3"
+    }
+  ],
+  "wall_before_summary_seconds": 0.2907981300013489,
+  "phase_seconds_before_summary": {
+    "artifact_io": 0.216264364986273,
+    "scientific_calls": 0.04994414299289929
+  },
+  "unclassified_before_summary_seconds": 0.024589622022176627,
+  "scope": "Two cells, fixed finite grid/queue and moderate filter. Complete causal feedback gradients; no training, continuum or foundation-model claim."
+}
