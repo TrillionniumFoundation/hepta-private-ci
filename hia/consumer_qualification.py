@@ -435,5 +435,3 @@ def admit_learned_order_result(path, native, record, repo, rustc, lock):
     return {'report': report, 'original_cases': 1564, 'native_calls': 3372,
             'malformed_cases': 79, 'concurrent_calls': 64, 'current_modules': len(lock['modules']),
             'fresh_original_rust_oracle_retained': True, 'historical_qualification_transferred': False}
-
-
