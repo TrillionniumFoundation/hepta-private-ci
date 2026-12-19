@@ -2279,6 +2279,140 @@
       "source_sha256": "00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682",
       "authored_from_revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
       "abi_contract": "hia/native_reserve_admission.buffer_contract.json"
+    },
+    {
+      "abi_contract": "hia/native_dispatch_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_dispatch_admission.hepta",
+      "module": "native_dispatch_admission",
+      "production_entry": "Original pure Dispatch input validation prefix in NativeJournal::apply(Event::Dispatch), reached by DurableInferenceControl::dispatch_native, its pre-effect-abort wrapper and existing native journal replay. HIA evaluates actual identity/digest/version bytes, optional-group completeness and unsigned numeric predicates in original error order. Earlier record/state checks and all later record mutation, revision checks, append and existing sole Rust writer remain unchanged. This adds no new writer, grant mechanism, external effect or daemon activation.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_dispatch_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "1f3915b7b96023ee05c52ab8038e98d6bf8b5962",
+      "source_revision": null,
+      "source_sha256": "07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24"
+    },
+    {
+      "abi_contract": "hia/native_event_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_event_admission.hepta",
+      "module": "native_event_admission",
+      "production_entry": "Original read-only admission predicates for NativeJournal::apply Started, RejectBeforeStart, Cancel, Stop and AbortBeforeEffect. HIA receives state and option-presence tags, full UTF-8 byte lengths and the exact bounded identity/digest bytes needed by the original predicates. It preserves state and error priority, reason byte bounds and retry-safe rejection status semantics. Existing record lookup, revision checks, mutation, append, lock ownership and replay remain with the current Rust writer.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_event_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "b8d24e88a4b7408631003efd0d175bdabefab467",
+      "source_revision": null,
+      "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597"
+    },
+    {
+      "module": "knowledge_query_rules",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/knowledge_query_rules.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charge, and external query shape. Existing generation validation and both indexed/full-scan queries use these five functions at their original call sites. The existing Agentd CognitiveContext request reaches indexed KG queries through Memory retrieval, subject to its existing runtime and graph-data conditions. Prompt Optimizer factor-graph consumption is an existing library/test caller of external queries; current Agentd and Intelligence requests do not invoke that graph entry. Digest/error order, signed interval boundaries, saturating work and failed-charge state are preserved. Graph traversal, indexing, optimization, persistence and transaction ownership remain with their existing Rust code.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-kg",
+          "path": "codex-rs/hepta-kg",
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        }
+      ],
+      "raw_abi_gate": "test_knowledge_query_rules_abi.py",
+      "source_revision": null,
+      "source_git_blob": "34001d42654fb8c5c6532accbb5efc07a92249df",
+      "source_sha256": "1aa69a49710d99135329531ab0c984500afdb50ab9fd3acba5f3f8227958defd",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "abi_contract": "hia/knowledge_query_rules.buffer_contract.json"
     }
   ],
   "platform_components": [

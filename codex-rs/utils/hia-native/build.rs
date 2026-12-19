@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
+        link_native("knowledge_query_rules");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_OUTPUT_PLAN").is_some() {
         link_native("neuron_output_plan");
     }
@@ -16,6 +19,12 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
         link_native("native_reserve_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_DISPATCH_ADMISSION").is_some() {
+        link_native("native_dispatch_admission");
+    }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_EVENT_ADMISSION").is_some() {
+        link_native("native_event_admission");
     }
     if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
         link_native("neuron_runtime_config");
