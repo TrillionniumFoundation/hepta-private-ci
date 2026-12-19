@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.ndu.signed32-monotone.review-package.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_product_base": "38a12d6bd2631c18ff9316236b129301fe766b10",
+  "status": "complete static proposal; independent peer and ROOT whole-crate gate pending",
+  "payloads": [
+    {
+      "name": "signed32_monotone_step_shadow.rs",
+      "sha": "c6952e1d8db14c1bd08cdc42cd643c7dae2b7edd",
+      "bytes": 8232,
+      "sha256": "9215567d4ecdce2af1352d99a1dccb33bae5d64715991916add60f989f7ce5a2",
+      "lines": 206,
+      "complete_git_readback": true
+    },
+    {
+      "name": "signed32_monotone_step_shadow_tests.rs",
+      "sha": "7376d095dfaff821dc308c2a40681ec45d27c557",
+      "bytes": 12694,
+      "sha256": "e63d683f0c12b4a9746473b06eddbea728734676c17d0041ea7a868679e258db",
+      "lines": 293,
+      "complete_git_readback": true
+    },
+    {
+      "name": "lib.rs",
+      "sha": "d6da3ee19166cb794c66d77e8871badb8f54ed11",
+      "bytes": 10274,
+      "sha256": "1edb22d8789d9a1b21dc5919507b1b08025a5b3a07e58e6c751f2fe2954191c2",
+      "lines": 229,
+      "complete_git_readback": true
+    },
+    {
+      "name": "EXACT_DELTA.json",
+      "sha": "898df3c365a2f4eaa6ebb632cda724b521f6b82b",
+      "bytes": 23864,
+      "sha256": "f3aec69afa7be50dbef2b8f89bbdf0a252d91cc5e6cc56cb63baf0e5084ff7df",
+      "lines": 65,
+      "complete_git_readback": true
+    },
+    {
+      "name": "SOURCE.patch",
+      "sha": "69fe77d4195aac7a64f11d32bb399981a2d0fcdc",
+      "bytes": 23085,
+      "sha256": "5e45b39ae8a304aff348d69cb235aa9b51ee8c63145fdf5f4072a65ee66515ef",
+      "lines": 534,
+      "complete_git_readback": true
+    },
+    {
+      "name": "CONTRACT.md",
+      "sha": "47c3147c42becd02735a2761eff963187a5a8685",
+      "bytes": 7822,
+      "sha256": "e0f67e8b8ef56f58a821c11342357238bfd9b928fca1e73ac42d18c1fa1e6691",
+      "lines": 43,
+      "complete_git_readback": true
+    },
+    {
+      "name": "AUTHOR_CHECKS.json",
+      "sha": "bb19d5685acbc25fbf32d7d7644ad88adea54a8a",
+      "bytes": 12333,
+      "sha256": "c69387cfa54a312d0273b0c0ecfdfb1527799eb57b13307df1c6419ccfbf3a1f",
+      "lines": 440,
+      "complete_git_readback": true
+    },
+    {
+      "name": "READING_LEDGER.json",
+      "sha": "7aacdf098b8236904dd466ff820f362a48e22fe1",
+      "bytes": 3464,
+      "sha256": "1a4201d3a5880c6cbde81c44c67c1c387706694b0e7d8ddf279684224ccad79e",
+      "lines": 108,
+      "complete_git_readback": true
+    }
+  ],
+  "source_scope": {
+    "new_files": 2,
+    "modified_files": 1,
+    "added": 505,
+    "removed": 0,
+    "core_lines": 206,
+    "test_lines": 293,
+    "lib_new_lines": 6
+  },
+  "base_lib": "6057be18fc410e4b68caa5a53d697c16590ad968",
+  "unchanged_native": {
+    "monotone": "f9d10d723ffdb29c597144fb7dd410d9edad1923",
+    "affine": "1504ec8113fdb711c79f2dd6a654448e18d07fd4"
+  },
+  "required_new_tests": [
+    "signed32_preserves_native_receipt_and_input",
+    "signed32_zero_tilt_keeps_positive_physical_obligation",
+    "signed32_public_aliases_compare_original_continuation",
+    "signed32_checks_all_rows_and_extreme_exact_margins",
+    "signed32_keeps_sub_ulp_expectations_exact",
+    "signed32_rejects_shape_domain_and_atom_mismatch",
+    "signed32_retains_native_error_priority_and_zero_mass_fee_checks",
+    "signed32_strict_identity_binds_declared_semantics_and_public_data"
+  ],
+  "checks": {
+    "passed": 609,
+    "failed": 0,
+    "literal_line_equalities": 533,
+    "resolved_reader_false_positive": 1
+  },
+  "application_commit": null,
+  "compilation": null,
+  "test_execution": null,
+  "ci": null,
+  "owner_or_route_change": false,
+  "ref_write": false,
+  "prior_proof": "d625ae81e3aab75f5832357b98b4b749754456ab",
+  "external_obligations": [
+    "true public observability",
+    "truthful feasible child promises and continuation enclosures",
+    "ordered row semantics and rational-threshold correspondence",
+    "cross-call public alias consistency",
+    "actual joint-law provenance"
+  ],
+  "no_claims": [
+    "global Bellman solution",
+    "shared-network pasting",
+    "observed terminal quality",
+    "known continuous/critic/model error",
+    "rational experimental floor equivalence",
+    "deployment/adoption"
+  ]
+}

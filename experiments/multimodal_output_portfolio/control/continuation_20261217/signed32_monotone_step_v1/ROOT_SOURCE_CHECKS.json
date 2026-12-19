@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.signed32.root-source-review.v1",
+  "actual_compilation": false,
+  "actual_tests": false,
+  "current_parent": "6c7b8adfd8470c8162ac7da665708b3c2ba331b0",
+  "base_lib_equal_current": true,
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow.rs",
+      "bytes": 8232,
+      "sha256": "9215567d4ecdce2af1352d99a1dccb33bae5d64715991916add60f989f7ce5a2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs",
+      "bytes": 12694,
+      "sha256": "e63d683f0c12b4a9746473b06eddbea728734676c17d0041ea7a868679e258db"
+    }
+  ],
+  "lib_forward": [
+    {
+      "offset": 1015,
+      "bytes": 9892,
+      "sha256": "feaa6d9e11836a9e45cb2062b5adf6cb6c4c9142af0cd27d5dae70ed8c5011ac"
+    },
+    {
+      "offset": 8703,
+      "bytes": 10274,
+      "sha256": "1edb22d8789d9a1b21dc5919507b1b08025a5b3a07e58e6c751f2fe2954191c2"
+    }
+  ],
+  "lib_reverse": [
+    {
+      "bytes": 9892,
+      "sha256": "feaa6d9e11836a9e45cb2062b5adf6cb6c4c9142af0cd27d5dae70ed8c5011ac"
+    },
+    {
+      "bytes": 9857,
+      "sha256": "142e5bcee3adba8446fdf32ae5a44b58619e97408d1d771a98f063d788c06175"
+    }
+  ],
+  "resolved_reader_failure": {
+    "message": "reader incorrectly required create preimage to be empty string before inspecting explicit null create marker",
+    "scientific_execution": false,
+    "source_changed": false
+  },
+  "exact_new_files_and_lib_forward_reverse": true,
+  "independent_arithmetic": {
+    "scaleS": "65536",
+    "scaleQ": "4294967296",
+    "expectation_denominator": "281474976710656",
+    "maximum_absolute_weighted_sum": "281474976710656",
+    "maximum_absolute_margin": "562949953421312",
+    "zero_tilt_fixture_expected_numerator": "-17592186044416",
+    "sub_ulp_fixture_numerator": "16384"
+  },
+  "required_test_definitions": [
+    {
+      "name": "signed32_preserves_native_receipt_and_input",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_zero_tilt_keeps_positive_physical_obligation",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_public_aliases_compare_original_continuation",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_checks_all_rows_and_extreme_exact_margins",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_keeps_sub_ulp_expectations_exact",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_rejects_shape_domain_and_atom_mismatch",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_retains_native_error_priority_and_zero_mass_fee_checks",
+      "occurrences": 1
+    },
+    {
+      "name": "signed32_strict_identity_binds_declared_semantics_and_public_data",
+      "occurrences": 1
+    }
+  ]
+}
