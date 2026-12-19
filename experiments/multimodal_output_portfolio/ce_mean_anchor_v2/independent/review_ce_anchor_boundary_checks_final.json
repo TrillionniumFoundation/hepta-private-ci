@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.ce-anchor-reviewer-boundary-checks.v1",
+  "reviewer_sha256": "81414cc2e0dfcfb6d2efebef10d2cddbe7297f5bfc876513e33f2a60bfe7e431",
+  "cases": [
+    {
+      "name": "three_distinct",
+      "passed": true,
+      "distinct_roots": 3,
+      "bands": [
+        [
+          "56294995342131/281474976710656",
+          "14073748835533/70368744177664",
+          1
+        ],
+        [
+          "1/2",
+          "1/2",
+          1
+        ],
+        [
+          "56294995342131/70368744177664",
+          "225179981368525/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "double_root",
+      "passed": true,
+      "distinct_roots": 2,
+      "bands": [
+        [
+          "93824992236885/281474976710656",
+          "46912496118443/140737488355328",
+          1
+        ],
+        [
+          "93824992236885/140737488355328",
+          "187649984473771/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "triple_root",
+      "passed": true,
+      "distinct_roots": 1,
+      "bands": [
+        [
+          "56294995342131/140737488355328",
+          "112589990684263/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "endpoint_roots",
+      "passed": true,
+      "distinct_roots": 3,
+      "bands": [
+        [
+          "0",
+          "0",
+          1
+        ],
+        [
+          "93824992236885/281474976710656",
+          "46912496118443/140737488355328",
+          1
+        ],
+        [
+          "1",
+          "1",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "subresolution_cluster",
+      "passed": true,
+      "distinct_roots": 3,
+      "bands": [
+        [
+          "1/2",
+          "140737488355329/281474976710656",
+          2
+        ],
+        [
+          "3/4",
+          "3/4",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "near_zero",
+      "passed": true,
+      "distinct_roots": 1,
+      "bands": [
+        [
+          "0",
+          "1/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "interior_tangent",
+      "passed": true,
+      "distinct_roots": 2,
+      "bands": [
+        [
+          "5629499534213/140737488355328",
+          "11258999068427/281474976710656",
+          1
+        ],
+        [
+          "23080948090273/281474976710656",
+          "11540474045137/140737488355328",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "constant_positive",
+      "passed": true,
+      "distinct_roots": 0,
+      "bands": []
+    },
+    {
+      "name": "constant_negative",
+      "passed": true,
+      "distinct_roots": 0,
+      "bands": []
+    },
+    {
+      "name": "complex_pair",
+      "passed": true,
+      "distinct_roots": 0,
+      "bands": []
+    },
+    {
+      "name": "complex_pair_and_real_outside",
+      "passed": true,
+      "distinct_roots": 0,
+      "bands": []
+    },
+    {
+      "name": "identically_zero_tie_safe",
+      "passed": true,
+      "distinct_roots": "everywhere",
+      "ideal_sup_regret": "1/4"
+    }
+  ],
+  "all_passed": true,
+  "ce_zero_and_true_root_sign_checks_passed": true,
+  "represented_endpoint_witness_check_passed": true,
+  "future_fit_files_read": false,
+  "training_or_sampling": false
+}

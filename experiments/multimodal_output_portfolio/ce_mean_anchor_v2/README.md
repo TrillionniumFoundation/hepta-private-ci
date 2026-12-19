@@ -39,3 +39,11 @@ q_a(\eta)=\mu_a+\sum_{j=1}^3\beta_{aj}(\eta/2)^j,\qquad
 - GRID.npz 保存全部 4097 点输出，未丢弃正 regret。
 - 原交付 ZIP SHA-256：0335a87764b8bb7805b764220e4f08a1c1c3d4d195e2a3c6aa8157778e419546。
 - 结果 JSON SHA-256：41cbce3f9c98267b560d66c562caffdae919e8da8f531951ad636f21a1d7afd1。
+
+## 连续区间审查
+
+独立 Fraction/Sturm reviewer 已处理全风险区间 [0,2]，包括全部根、重复根、根簇和浮点评分不确定带。两个均值锚定模型的实数策略 sup regret 分别严格位于 [0.22445829317765261745, 0.22445829317766195067] 和 [0.11172334708512667977, 0.11172334708513664797]。基线两组仍精确为 1/4。原 4097 点值略低于连续上确界。
+
+完整方法、可达 binary64 输入和条件浮点边界见 [连续区间独立审查](independent/ce_anchor_continuous_review.md)。同目录保留 reviewer、读取未来系数前的解析边界案例和逐点 GRID 读回。
+
+![均值锚定的剩余策略误差](figures/CE_MEAN_ANCHOR_REGRET.svg)

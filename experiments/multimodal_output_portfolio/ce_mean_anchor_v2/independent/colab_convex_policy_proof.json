@@ -1,0 +1,299 @@
+{
+  "cause_scope": [
+    "Objective is ridge-regularized complete-law proper-loss fitting in a cubic feature family, not a zero-policy-regret objective.",
+    "No entropic training point at eta=0 and no CE_0=mean boundary constraint; ridge penalizes both intercepts.",
+    "Strong convexity from positive ridge and archived independent residuals support convergence to the fitted objective; ranking margins dwarf floating allowances.",
+    "Ridge bias and finite-feature approximation are both present; the four old fits do not identify their separate quantitative contributions.",
+    "There are no random training samples or model/content calls in this fixed complete-law experiment."
+  ],
+  "float_proof_assumptions": [
+    "IEEE binary64 round-to-nearest",
+    "gradual underflow; no FTZ",
+    "math.fsum final error at most one ulp",
+    "represented eta in [0,2]",
+    "|coefficient|<=1e6"
+  ],
+  "inputs": {
+    "PROTOCOL.json": {
+      "bytes": 10022,
+      "sha256": "73a547868ab00cb90ae4309c3fedfe05248fc506e9369dc6c90c7dedac6c4881"
+    },
+    "curve_bounds.py": {
+      "bytes": 3883,
+      "sha256": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d"
+    },
+    "fit_model.py": {
+      "bytes": 7346,
+      "sha256": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04"
+    },
+    "problem.py": {
+      "bytes": 3232,
+      "sha256": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c"
+    },
+    "proper_loss.py": {
+      "bytes": 1260,
+      "sha256": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef"
+    },
+    "results_v1/RESULT.json": {
+      "bytes": 20036,
+      "sha256": "d494b899945399560e9d2ce85a7377f6c2a2b06f68d13265c82f802b123a66fd"
+    },
+    "results_v1/entropic_r256_PRODUCTION.json": {
+      "bytes": 664,
+      "sha256": "2d9116a2c0f0387f6409251e3656899552a82d00091fe4c8c57f6a241f708863"
+    },
+    "results_v1/entropic_r64_PRODUCTION.json": {
+      "bytes": 672,
+      "sha256": "d216d83ef9eb25116ad92eab639b678c4358d22904e29795395d3dac0ae9b7ad"
+    },
+    "results_v1/neutral_r256_PRODUCTION.json": {
+      "bytes": 338,
+      "sha256": "21d2fb8c01d8f85965820f846f8e6077b745183809134f58d33c23e970953516"
+    },
+    "results_v1/neutral_r64_PRODUCTION.json": {
+      "bytes": 337,
+      "sha256": "223cb192400722bbb44ff0b7e34b5f6d13f7f9ce2f1762d9a11e529ecfb5deab"
+    }
+  },
+  "method": "read archived IEEE coefficients and protocol; exact Fraction polynomial and exponential interval calculations",
+  "original_source_imported": false,
+  "profiles": [
+    {
+      "archived_empirical_parameter_error_bound": "0.00000000000000539572958767514283811427632449701673842904275970518516250692838253664554363",
+      "archived_maximum_grid_regret": 0.0,
+      "chosen_action_budget_2": "risky",
+      "coefficient_roundoff": [
+        "-29/297237575406452736",
+        "13/99079191802150912"
+      ],
+      "degree": 0,
+      "exact_regularized_neutral_solution": [
+        "16/33",
+        "8/11"
+      ],
+      "fit": "neutral_r64",
+      "independent_reference_gradient_norm": "0.0000000000000000843082748074241068453793175702658865379537931203935181620436199224564470354",
+      "max_production_reference_coefficient_difference": 1.312081756375185e-16,
+      "observed_gradient_norm": 1.330432256641951e-16,
+      "reference_values_are_archived_numerical_estimates": true,
+      "ridge": "1/64",
+      "scope": "eta=0 only",
+      "solver_updates": 0
+    },
+    {
+      "archived_empirical_parameter_error_bound": "0.00000000000000815862858364896340493954229630638640692588976170963055577812248560816175991",
+      "archived_maximum_grid_regret": 0.0,
+      "chosen_action_budget_2": "risky",
+      "coefficient_roundoff": [
+        "-145/2323857407723175936",
+        "-1/96827391988465664"
+      ],
+      "degree": 0,
+      "exact_regularized_neutral_solution": [
+        "64/129",
+        "32/43"
+      ],
+      "fit": "neutral_r256",
+      "independent_reference_gradient_norm": "0.0000000000000000318696429048787633005060245949468219020542568816782443574879561077551248229",
+      "max_production_reference_coefficient_difference": 6.239625525994097e-17,
+      "observed_gradient_norm": 3.1869642904878765e-17,
+      "reference_values_are_archived_numerical_estimates": true,
+      "ridge": "1/256",
+      "scope": "eta=0 only",
+      "solver_updates": 0
+    },
+    {
+      "archived_empirical_parameter_error_bound": "0.00000000000000158639635327362451957814628940915689781904071509094050726240497496257638322",
+      "archived_maximum_grid_regret": 0.25,
+      "bernstein_degree_3_coefficients": [
+        {
+          "decimal_diagnostic": 0.2263546808627192,
+          "exact": "4077643425547639/18014398509481984"
+        },
+        {
+          "decimal_diagnostic": 0.46275598450481026,
+          "exact": "100035248610207869/216172782113783808"
+        },
+        {
+          "decimal_diagnostic": 0.804974820726943,
+          "exact": "3712291125932536375/4611686018427387904"
+        },
+        {
+          "decimal_diagnostic": 1.3260072025441065,
+          "exact": "6115128876306669621/4611686018427387904"
+        }
+      ],
+      "bernstein_proof": "All basis weights are nonnegative on [0,1] and sum to one.",
+      "chosen_action_budget_2": "safe throughout [0,2]",
+      "conditional_float_gap_lower_bound": {
+        "decimal_diagnostic": 0.22635468085924806,
+        "exact": "1147754588222780494572414340587/5070602400912917605986812821504"
+      },
+      "degree": 3,
+      "difference": "safe minus risky; x=eta/2",
+      "eta_zero_prediction": {
+        "risky": {
+          "decimal_diagnostic": 0.22703329172942244,
+          "exact": "255616762008331/1125899906842624"
+        },
+        "risky_prediction_error": {
+          "decimal_diagnostic": 0.5229667082705776,
+          "exact": "588808168123637/1125899906842624"
+        },
+        "safe": {
+          "decimal_diagnostic": 0.45338797259214164,
+          "exact": "8167511617680935/18014398509481984"
+        }
+      },
+      "exact_polynomial_gap_lower_bound": {
+        "decimal_diagnostic": 0.2263546808627192,
+        "exact": "4077643425547639/18014398509481984"
+      },
+      "exact_whole_interval_maximum_regret": "1/4",
+      "fit": "entropic_r64",
+      "independent_reference_gradient_norm": "0.0000000000000000247874430199003831182522857720167844815222478177670321343132483809113649406",
+      "max_production_reference_coefficient_difference": 1.277840765840847e-16,
+      "maximum_regret_location": "eta=0, budget=2",
+      "observed_gradient_norm": 1.4728853841463157e-17,
+      "original_rounding_gap_allowance": {
+        "decimal_diagnostic": 3.471135112479681e-12,
+        "exact": "17600746035232600597/5070602400912917605986812821504"
+      },
+      "power_coefficients": [
+        {
+          "decimal_diagnostic": 0.2263546808627192,
+          "exact": "4077643425547639/18014398509481984"
+        },
+        {
+          "decimal_diagnostic": 0.7092039109262732,
+          "exact": "51103527503636201/72057594037927936"
+        },
+        {
+          "decimal_diagnostic": 0.3174525977401251,
+          "exact": "1463991706511588645/4611686018427387904"
+        },
+        {
+          "decimal_diagnostic": 0.07299601301498902,
+          "exact": "21039668288885533/288230376151711744"
+        }
+      ],
+      "reference_values_are_archived_numerical_estimates": true,
+      "ridge": "1/64",
+      "scope": "entire real eta in [0,2]; represented eta for conditional float result",
+      "solver_updates": 6
+    },
+    {
+      "archived_empirical_parameter_error_bound": "0.0000000000000143501334548686565846749655694899513218325576695891298397627458456520165869",
+      "archived_maximum_grid_regret": 0.25,
+      "bernstein_degree_3_coefficients": [
+        {
+          "decimal_diagnostic": 0.08737212634551478,
+          "exact": "1573956302608913/18014398509481984"
+        },
+        {
+          "decimal_diagnostic": 0.4962344142187713,
+          "exact": "71514915934850393/144115188075855872"
+        },
+        {
+          "decimal_diagnostic": 0.9870733797402054,
+          "exact": "284504531531860797/288230376151711744"
+        },
+        {
+          "decimal_diagnostic": 1.260755300082791,
+          "exact": "363387974378127051/288230376151711744"
+        }
+      ],
+      "bernstein_proof": "All basis weights are nonnegative on [0,1] and sum to one.",
+      "chosen_action_budget_2": "safe throughout [0,2]",
+      "conditional_float_gap_lower_bound": {
+        "decimal_diagnostic": 0.08737212634126865,
+        "exact": "27689332099931474375756321215/316912650057057350374175801344"
+      },
+      "degree": 3,
+      "difference": "safe minus risky; x=eta/2",
+      "eta_zero_prediction": {
+        "risky": {
+          "decimal_diagnostic": 0.3944482657804053,
+          "exact": "7105748251142287/18014398509481984"
+        },
+        "risky_prediction_error": {
+          "decimal_diagnostic": 0.3555517342195947,
+          "exact": "6405050630969201/18014398509481984"
+        },
+        "safe": {
+          "decimal_diagnostic": 0.4818203921259201,
+          "exact": "271240767304725/562949953421312"
+        }
+      },
+      "exact_polynomial_gap_lower_bound": {
+        "decimal_diagnostic": 0.08737212634551478,
+        "exact": "1573956302608913/18014398509481984"
+      },
+      "exact_whole_interval_maximum_regret": "1/4",
+      "fit": "entropic_r256",
+      "independent_reference_gradient_norm": "0.0000000000000000560552088080806897838475217558201223509084283968325384365732241742589133105",
+      "max_production_reference_coefficient_difference": 1.0086932746734235e-16,
+      "maximum_regret_location": "eta=0, budget=2",
+      "observed_gradient_norm": 6.201098566988192e-17,
+      "original_rounding_gap_allowance": {
+        "decimal_diagnostic": 4.246127488116633e-12,
+        "exact": "1345651514739158593/316912650057057350374175801344"
+      },
+      "power_coefficients": [
+        {
+          "decimal_diagnostic": 0.08737212634551478,
+          "exact": "1573956302608913/18014398509481984"
+        },
+        {
+          "decimal_diagnostic": 1.2265868636197697,
+          "exact": "176769796541937267/144115188075855872"
+        },
+        {
+          "decimal_diagnostic": 0.2459300329445326,
+          "exact": "70884505902605499/288230376151711744"
+        },
+        {
+          "decimal_diagnostic": -0.299133722827026,
+          "exact": "-43109712725047795/144115188075855872"
+        }
+      ],
+      "reference_values_are_archived_numerical_estimates": true,
+      "ridge": "1/256",
+      "scope": "entire real eta in [0,2]; represented eta for conditional float result",
+      "solver_updates": 6
+    }
+  ],
+  "registered_numerical_checks_passed": true,
+  "rng_or_sample_generation": false,
+  "schema": "hepta.colab-convex-critic-derived-audit.v1",
+  "solver_or_training_rerun": false,
+  "true_decision": {
+    "budget_1": "safe only; regret zero",
+    "budget_2": "risky below the positive root; tie at it; safe above it; risky at eta=0",
+    "gap_risky_minus_safe": "1/4 - log(cosh(7*eta/4))/eta",
+    "old_entropic_policy_regret": "max(0, true_risky_CE - 1/2); maximum exactly 1/4 at eta=0",
+    "positive_root": {
+      "eta_zero_is_not_a_CE_tie": true,
+      "interval_width": "1/500000000000000000000000000000",
+      "lower_endpoint_function_interval": [
+        "-708944289097620753/1461501637330902918203684832716283019655932542976",
+        "-44309018068601297/91343852333181432387730302044767688728495783936"
+      ],
+      "method": "Fraction-only Taylor exponential degree 40; tail <= first omitted term/(1-x/42), x in [0,1/2]; reciprocals for negative exponents; 100 bisections; outward decimal endpoints and 160-bit outward function bounds",
+      "positive_root_decimal_interval": [
+        "0.165529801283347264917599326525",
+        "0.165529801283347264917599326527"
+      ],
+      "uniqueness": "F(0)=0, Fprime(0)=-1/2, Fsecond(eta)=(9/4)exp(3eta/2)+4exp(-2eta)>0; F tends to infinity.",
+      "upper_endpoint_function_interval": [
+        "712897244580197991/1461501637330902918203684832716283019655932542976",
+        "89112155572524749/182687704666362864775460604089535377456991567872"
+      ]
+    },
+    "risky_CE_eta_positive": "3/4 - log(cosh(7*eta/4))/eta",
+    "risky_CE_eta_zero": "3/4",
+    "safe_CE": "1/2",
+    "switch_equation_eta_positive": "exp(3*eta/2)+exp(-2*eta)=2"
+  },
+  "zero_regret_was_a_registered_gate": false
+}

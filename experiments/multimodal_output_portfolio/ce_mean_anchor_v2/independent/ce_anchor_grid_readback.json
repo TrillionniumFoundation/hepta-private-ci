@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.ce-anchor-grid-readback.v1",
+  "declared_source_commit": "295198863a476b79378098d87fc356d25941c3bd",
+  "source_binding": "Both original runtime receipts name this commit; collected bytes equal frozen local staging and all protocol hashes. This reader does not perform a fresh Git tree lookup.",
+  "source_hashes": {
+    "run_v2.py": "4c2216678ea9a29aa31142ada9af4a1e035d67f5d09df3889109e8b329dd22de",
+    "proper_loss.py": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef",
+    "problem.py": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c",
+    "fit_model.py": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04",
+    "curve_bounds.py": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d",
+    "BASELINE_PROTOCOL_V1.json": "73a547868ab00cb90ae4309c3fedfe05248fc506e9369dc6c90c7dedac6c4881",
+    "BASELINE_RESULT_V1.json": "d494b899945399560e9d2ce85a7377f6c2a2b06f68d13265c82f802b123a66fd",
+    "DERIVATION_ZH.md": "6c5cef9776b36cf1dc3140bcea4ec758b24e6f3665cfc931c9ff9c1d1b2d7b1c",
+    "PROTOCOL.json": "3b13b03a1664963bab220eb29be2efaba8b38537f948e939124a8c1b3cbec6d2"
+  },
+  "receipt_hashes": {
+    "CLAIM.json": "663ed94a24af08a6a59022a126586214b2307d9e2c0afb9c34c637d5aa7845f0",
+    "DELIVERY.json": "74d08a268b6023f77217036ddbead8e685b46f41854b257a4f7e9abef9e31181"
+  },
+  "result_sha256": "41cbce3f9c98267b560d66c562caffdae919e8da8f531951ad636f21a1d7afd1",
+  "grid_sha256": "99d849f1658061d94b3649c135a4fb064e3ff337b7016e7be5b9b2bef6cccd43",
+  "review_sha256": "08c031ae992e760e257d735be8e6b0e9f66ee40ef08e35e21b99b1169cdbb1e8",
+  "reviewer_source_sha256": "81414cc2e0dfcfb6d2efebef10d2cddbe7297f5bfc876513e33f2a60bfe7e431",
+  "readback_source_sha256": "750fd306847c7d4f60a921943d3ac989a2136a0ab7de9b0fc9b99e0ae89a6301",
+  "profiles": [
+    {
+      "key": "baseline_r64",
+      "fit_sha256": "b41e35101fac25b4e6688e4e32145f8477e1ffc5e3825187a8dc36f72fe12d11",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.25,
+          "maximizing_eta_hex": [
+            "0x0.0p+0"
+          ],
+          "maximizing_eta": [
+            0.0
+          ],
+          "wrong_choice_count": 3
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.25,
+          "maximizing_eta_hex": [
+            "0x0.0p+0"
+          ],
+          "maximizing_eta": [
+            0.0
+          ],
+          "wrong_choice_count": 340
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "roots_eta_outward_decimal": [],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.25000000000000000000",
+          "0.25000000000000000000"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.25000000000000000000",
+          "0.25000000000000000000"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "0",
+        "eta_hex": "0x0.0p+0",
+        "action": "safe",
+        "regret_lower": "1/4"
+      },
+      "best_witness_regret_lower_outward_decimal": "0.25000000000000000000",
+      "gradient_norm_recorded_by_original_fit": 1.4728853841463157e-17,
+      "solver_updates_recorded_by_original_fit": 6
+    },
+    {
+      "key": "anchored_r64",
+      "fit_sha256": "04aa52fc7a48a4270b10944b9aa8349dc315ae51f157bddb2c546bfb6d1fdab8",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.2064085832896094,
+          "maximizing_eta_hex": [
+            "0x1.4000000000000p-2"
+          ],
+          "maximizing_eta": [
+            0.3125
+          ],
+          "wrong_choice_count": 3
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.22383339395918594,
+          "maximizing_eta_hex": [
+            "0x1.4d80000000000p-2"
+          ],
+          "maximizing_eta": [
+            0.32568359375
+          ],
+          "wrong_choice_count": 328
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "roots_eta_outward_decimal": [
+        [
+          "0.32615923291899662217",
+          "0.32615923291900372761",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.22445829317765261745",
+          "0.22445829317766195067"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.22445829316981264786",
+          "0.22445829318550184736"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "5875562399242239/18014398509481984",
+        "eta_hex": "0x1.4dfcaf9a997ffp-2",
+        "action": "risky",
+        "regret_lower": "13374410609709750427798431516806695673953474523/59585281616622719228231917903673281158328614912"
+      },
+      "best_witness_regret_lower_outward_decimal": "0.22445829316981264786",
+      "gradient_norm_recorded_by_original_fit": 2.4548022812551268e-17,
+      "solver_updates_recorded_by_original_fit": 7
+    },
+    {
+      "key": "baseline_r256",
+      "fit_sha256": "d3611f23dcc6b1b7704f1bd02855de4efb8880599344361cce8a0925ae762ebd",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.25,
+          "maximizing_eta_hex": [
+            "0x0.0p+0"
+          ],
+          "maximizing_eta": [
+            0.0
+          ],
+          "wrong_choice_count": 3
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.25,
+          "maximizing_eta_hex": [
+            "0x0.0p+0"
+          ],
+          "maximizing_eta": [
+            0.0
+          ],
+          "wrong_choice_count": 340
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "roots_eta_outward_decimal": [],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.25000000000000000000",
+          "0.25000000000000000000"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.25000000000000000000",
+          "0.25000000000000000000"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "0",
+        "eta_hex": "0x0.0p+0",
+        "action": "safe",
+        "regret_lower": "1/4"
+      },
+      "best_witness_regret_lower_outward_decimal": "0.25000000000000000000",
+      "gradient_norm_recorded_by_original_fit": 6.201098566988192e-17,
+      "solver_updates_recorded_by_original_fit": 6
+    },
+    {
+      "key": "anchored_r256",
+      "fit_sha256": "cc8485c84a561738eb4f65d9b71a0007163edc41c5489a2ec24391078fd39bd1",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.03210063452056034,
+          "maximizing_eta_hex": [
+            "0x1.8000000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.1875
+          ],
+          "wrong_choice_count": 1
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.11162194766419609,
+          "maximizing_eta_hex": [
+            "0x1.f200000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.2431640625
+          ],
+          "wrong_choice_count": 159
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "roots_eta_outward_decimal": [
+        [
+          "0.24323633921415677150",
+          "0.24323633921416387694",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.11172334708512667977",
+          "0.11172334708513664797"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.11172334707766046565",
+          "0.11172334709261279134"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "8763512692990975/36028797018963968",
+        "eta_hex": "0x1.f225e4d0ce3ffp-3",
+        "action": "risky",
+        "regret_lower": "39716567064778810944478841777434464310669230811/355490308012086928328482942963771330916463411200"
+      },
+      "best_witness_regret_lower_outward_decimal": "0.11172334707766046565",
+      "gradient_norm_recorded_by_original_fit": 2.963863908329618e-16,
+      "solver_updates_recorded_by_original_fit": 7
+    }
+  ],
+  "all_checks_passed": true,
+  "training_or_sampling_performed": false,
+  "original_zero_regret_gate": false
+}
