@@ -249,6 +249,35 @@ impl SparseCheckpoint {
             .collect()
     }
 
+    /// Append actual owned state for the Route A encoder; no checkpoint factory.
+    pub(crate) fn append_route_a_state(
+        &self, features: &mut Vec<i64>, width: usize,
+    ) -> Result<(), SparseError> {
+        let vectors = [&self.temporal, &self.activation, &self.activity,
+            &self.threshold, &self.eligibility];
+        if self.calculate_digest() != self.digest
+            || vectors.iter().any(|v| v.len() != width
+                || v.iter().any(|x| !(-H..=H).contains(x)))
+            || self.activity.iter().any(|x| !(0..=Q).contains(x))
+            || self.eligibility.iter().map(|x| i128::from(*x).abs()).sum::<i128>()
+                > i128::from(ELIGIBILITY_L1)
+        {
+            return Err(SparseError::InvalidCheckpoint);
+        }
+        features.push(Q);
+        for values in vectors {
+            features.extend_from_slice(values);
+        }
+        for value in [self.sequence, self.monotonic_micros] {
+            for shift in [48, 24, 0] {
+                features.push(((value >> shift) & 0xff_ffff) as i64);
+            }
+        }
+        features.push(i64::from(self.projection_count >> 24));
+        features.push(i64::from(self.projection_count & 0xff_ffff));
+        Ok(())
+    }
+
     pub(crate) fn activation_q24(&self) -> &[i64] {
         &self.activation
     }

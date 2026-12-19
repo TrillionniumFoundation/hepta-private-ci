@@ -135,24 +135,8 @@ impl CellHeadV1 {
         self.abstain_threshold_q24
     }
 
-    /// Evaluate this Cell against the one immutable feature artifact.
-    ///
-    /// Binding and generation mismatches fail closed before any arithmetic is
-    /// performed. All Cells therefore consume the same shared feature slice
-    /// while keeping their parameters private and independently addressable.
-    pub fn evaluate(
-        &self,
-        batch: &SharedFeatureBatchV1,
-    ) -> Result<CellHeadOutputV1, CellHeadError> {
-        if batch.encoder_digest() != self.encoder_digest {
-            return Err(CellHeadError::EncoderBindingMismatch);
-        }
-        if batch.generation() != self.generation {
-            return Err(CellHeadError::GenerationMismatch);
-        }
-        let features = batch
-            .features_for_cell(&self.cell_id)
-            .ok_or(CellHeadError::CellNotInBatch)?;
+    /// Shared checked arithmetic; callers establish their own distinct input binding.
+    pub(crate) fn scores_q24(&self, features: &[i64]) -> Result<Vec<i64>, CellHeadError> {
         if features.len() != self.input_width {
             return Err(CellHeadError::FeatureWidthMismatch);
         }
@@ -183,6 +167,29 @@ impl CellHeadV1 {
             }
             scores.push(score);
         }
+
+        Ok(scores)
+    }
+
+    /// Evaluate this Cell against the one immutable feature artifact.
+    ///
+    /// Binding and generation mismatches fail closed before any arithmetic is
+    /// performed. All Cells therefore consume the same shared feature slice
+    /// while keeping their parameters private and independently addressable.
+    pub fn evaluate(
+        &self,
+        batch: &SharedFeatureBatchV1,
+    ) -> Result<CellHeadOutputV1, CellHeadError> {
+        if batch.encoder_digest() != self.encoder_digest {
+            return Err(CellHeadError::EncoderBindingMismatch);
+        }
+        if batch.generation() != self.generation {
+            return Err(CellHeadError::GenerationMismatch);
+        }
+        let features = batch
+            .features_for_cell(&self.cell_id)
+            .ok_or(CellHeadError::CellNotInBatch)?;
+        let scores = self.scores_q24(features)?;
 
         let value_q24 = scores[self.action_width];
         let uncertainty_q24 = scores[self.action_width + 1];

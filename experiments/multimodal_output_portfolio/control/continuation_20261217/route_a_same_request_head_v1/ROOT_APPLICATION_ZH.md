@@ -1,0 +1,13 @@
+# ROOT 应用：Route A 同请求状态与 scalar 调用
+
+实际前像 d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a。三个既有文件身份与 c1c 冻结前像相同；两个新路径正常404。五份候选原字均核完整bytes/SHA；三个旧源精确替换正反重建相等。root AGENTS faa57已全文读，三个祖先目录无额外AGENTS。
+
+ROOT全文审阅322行caller、289行两条回归、369行head；Sparse新增方法及全部相关私有状态/范围/摘要块、lib模块/导出变化完整阅读。其余未变化源码的全文语义阅读由独立peer逐源账界定。
+
+同一Prepared完整request用于实际scalar与native控制调用；五个checkpoint数值向量进入head。原owner/journal负责enter、durable admission、decide、commit；额外结果与原native错误分别保留。默认Agentd入口尚未激活，scalar尚未持久化，Group尚未消费该value。
+
+scalar后native的lease/deadline检查仍属所供真实port义务；wrapper不新增采时保证。scalar elapsed仅局部墙钟，非完整CPU/内存/发布成本。head失败后的durable pending不授予恢复或重派许可。
+
+独审7e9f3140e89ca7365cd6ad67027d21325fdd3829、105项检查593bd671c7b374a3494d17a24fb2eb571da1e40d、作者DELIVERY91eaa99b150b2807b0c575251f214a5a7e7b8379保留。此次仅应用原五源，没有执行候选或改变冻结科学源码。
+
+五源+671/−18；核心322行，测试289行；Sparse原551行追加29行私有状态方法，保持私有字段与原wire。合同63行。下一步固定实际source的whole codex-hepta-neuron正常just test→just fix -p→just fmt；旧工程成功不覆盖新caller。

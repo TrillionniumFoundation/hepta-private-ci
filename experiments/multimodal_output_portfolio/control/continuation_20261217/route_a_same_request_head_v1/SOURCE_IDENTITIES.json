@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.route-a.same-request-head.source-manifest.v1",
+  "base": "c1c36c8752b350a8a3be16cf2aa52e0cc440279a",
+  "source_status": "candidate_not_executed",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+      "before": null,
+      "after": {
+        "key": "route_a_cell",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "bytes": 14380,
+        "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c",
+        "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+        "lines": 322
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+      "before": null,
+      "after": {
+        "key": "tests",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "bytes": 13681,
+        "sha256": "1d9d9b7ba112fdf1565183c51920ddb91dc4b7dca0d8f9522213806dda5d4598",
+        "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+        "lines": 289
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "before": {
+        "bytes": 18921,
+        "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d",
+        "git_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a"
+      },
+      "after": {
+        "key": "sparse",
+        "path": "codex-rs/hepta-neuron/src/sparse.rs",
+        "bytes": 20154,
+        "sha256": "265ea590a1c4b319a79d36fa224ed1710a93ef9cdcfec786f8407a5e91ee6cb5",
+        "git_blob": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+        "lines": 580
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "before": {
+        "bytes": 11391,
+        "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+        "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3"
+      },
+      "after": {
+        "key": "cell_head",
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+        "bytes": 11645,
+        "sha256": "76240d6fa9f2a08aa62cfbdffb9debae6514473014478b01934ae80e2dafa3a8",
+        "git_blob": "eeb622b5f6292981d8306f62586ed673c0b30cc7",
+        "lines": 369
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before": {
+        "bytes": 17386,
+        "sha256": "48d79d58464ff3775e7a4969c640e39527ef108ac101cb5a88bc2a075c7cf993",
+        "git_blob": "9acbe47c3ecc5cfb84fca996335505c2a46dacca"
+      },
+      "after": {
+        "key": "lib",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "bytes": 17621,
+        "sha256": "c22f0ee1f9a4b66a0a7fab45c4528ce273259470ce61b025d229e5eb0431b878",
+        "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+        "lines": 469
+      }
+    }
+  ],
+  "source_diff": {
+    "added": 671,
+    "removed": 18,
+    "total_changed_lines": 689,
+    "production_main_lines": 322,
+    "new_test_lines": 289,
+    "contract_lines": 63,
+    "source_plus_contract_changed_lines": 752
+  },
+  "required_new_tests": [
+    "route_a_cell::tests::route_a_head_consumes_owned_state_and_replays_without_redispatch",
+    "route_a_cell::tests::route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero"
+  ],
+  "retained_originals": {
+    "root_agents": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "cargo": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+    "f32_word_cell": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+    "cell": "2ed26e46ec0628a227982d1a57d6879074138361",
+    "cell_binding": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+    "cell_types": "0debddfe0de6c80a7112ef95c605fca9be869d5d",
+    "cell_inference": "a4dc3d0947cd6ea1101ce6cf2d37df3d28d64f8a",
+    "cell_test_support": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+    "cell_journal": "2807a61ca0345820f3ff1f3a43f1812129d2d4e7",
+    "witness": "e9e4e7301a7a244c54afc681befd8796b23e496b"
+  },
+  "actual_call_path": [
+    "RouteACellInputV1::execute",
+    "enter_cell_step / real Prepared",
+    "infer_cell_with_clock / durable original admission",
+    "BoundHeadControl::execute_feature / exact request equality",
+    "CellHeadV1::scores_q24 / reused checked arithmetic",
+    "supplied actual NeuronInferenceControlPort::execute_feature",
+    "original decide_cell and owner commit"
+  ],
+  "actual_readback_path": [
+    "retained private scalar observation and exact original pending request",
+    "original recover_cell_inference with pending.snapshot and original input",
+    "read_feature only",
+    "original decide_cell and commit"
+  ],
+  "completion_claims": {
+    "new_actual_execute_and_readback_source": true,
+    "default_agentd_activated": false,
+    "authenticated_raw_producer": false,
+    "durable_scalar_store": false,
+    "group_value_consumer": false,
+    "trained_common_head": false,
+    "full_cost_observed": false,
+    "global_ndu_optimality": false
+  },
+  "actions": {
+    "ast": false,
+    "import": false,
+    "compile": false,
+    "test": false,
+    "science": false,
+    "model": false,
+    "h": false,
+    "tree_commit_ref": false
+  }
+}

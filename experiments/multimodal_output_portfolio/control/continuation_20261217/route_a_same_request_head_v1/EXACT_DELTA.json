@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.route-a.same-request-head.exact-delta.v1",
+  "base": "c1c36c8752b350a8a3be16cf2aa52e0cc440279a",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+      "before": null,
+      "after": {
+        "key": "route_a_cell",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "bytes": 14380,
+        "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c",
+        "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+        "lines": 322
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+      "before": null,
+      "after": {
+        "key": "tests",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "bytes": 13681,
+        "sha256": "1d9d9b7ba112fdf1565183c51920ddb91dc4b7dca0d8f9522213806dda5d4598",
+        "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+        "lines": 289
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "before": {
+        "bytes": 18921,
+        "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d",
+        "git_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a"
+      },
+      "after": {
+        "key": "sparse",
+        "path": "codex-rs/hepta-neuron/src/sparse.rs",
+        "bytes": 20154,
+        "sha256": "265ea590a1c4b319a79d36fa224ed1710a93ef9cdcfec786f8407a5e91ee6cb5",
+        "git_blob": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+        "lines": 580
+      },
+      "replacements": [
+        {
+          "before": "    pub(crate) fn activation_q24(&self) -> &[i64] {",
+          "after": "    /// Append actual owned state for the Route A encoder; no checkpoint factory.\n    pub(crate) fn append_route_a_state(\n        &self, features: &mut Vec<i64>, width: usize,\n    ) -> Result<(), SparseError> {\n        let vectors = [&self.temporal, &self.activation, &self.activity,\n            &self.threshold, &self.eligibility];\n        if self.calculate_digest() != self.digest\n            || vectors.iter().any(|v| v.len() != width\n                || v.iter().any(|x| !(-H..=H).contains(x)))\n            || self.activity.iter().any(|x| !(0..=Q).contains(x))\n            || self.eligibility.iter().map(|x| i128::from(*x).abs()).sum::<i128>()\n                > i128::from(ELIGIBILITY_L1)\n        {\n            return Err(SparseError::InvalidCheckpoint);\n        }\n        features.push(Q);\n        for values in vectors {\n            features.extend_from_slice(values);\n        }\n        for value in [self.sequence, self.monotonic_micros] {\n            for shift in [48, 24, 0] {\n                features.push(((value >> shift) & 0xff_ffff) as i64);\n            }\n        }\n        features.push(i64::from(self.projection_count >> 24));\n        features.push(i64::from(self.projection_count & 0xff_ffff));\n        Ok(())\n    }\n\n    pub(crate) fn activation_q24(&self) -> &[i64] {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "before": {
+        "bytes": 11391,
+        "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+        "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3"
+      },
+      "after": {
+        "key": "cell_head",
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+        "bytes": 11645,
+        "sha256": "76240d6fa9f2a08aa62cfbdffb9debae6514473014478b01934ae80e2dafa3a8",
+        "git_blob": "eeb622b5f6292981d8306f62586ed673c0b30cc7",
+        "lines": 369
+      },
+      "replacements": [
+        {
+          "before": "        if features.len() != self.input_width {\n            return Err(CellHeadError::FeatureWidthMismatch);\n        }\n\n        let row_count = self.action_width + 2;\n        let mut scores = Vec::with_capacity(row_count);\n        for row in 0..row_count {\n            let bias = i128::from(self.bias_q24[row])\n                .checked_mul(CELL_HEAD_Q24_SCALE)\n                .ok_or(CellHeadError::ArithmeticOverflow)?;\n            let mut accumulator = bias;\n            let row_start = row * self.input_width;\n            for (offset, feature) in features.iter().copied().enumerate() {\n                let weight = self.weights_q24[row_start + offset];\n                let product = i128::from(feature)\n                    .checked_mul(i128::from(weight))\n                    .ok_or(CellHeadError::ArithmeticOverflow)?;\n                accumulator = accumulator\n                    .checked_add(product)\n                    .ok_or(CellHeadError::ArithmeticOverflow)?;\n            }\n            let raw = accumulator\n                .checked_div(CELL_HEAD_Q24_SCALE)\n                .ok_or(CellHeadError::ArithmeticOverflow)?;\n            let score = i64::try_from(raw).map_err(|_| CellHeadError::ArithmeticOverflow)?;\n            if !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(&score) {\n                return Err(CellHeadError::OutputRangeViolation);\n            }\n            scores.push(score);\n        }\n\n",
+          "after": "        let scores = self.scores_q24(features)?;\n\n"
+        },
+        {
+          "before": "    /// Evaluate this Cell against the one immutable feature artifact.",
+          "after": "    /// Shared checked arithmetic; callers establish their own distinct input binding.\n    pub(crate) fn scores_q24(&self, features: &[i64]) -> Result<Vec<i64>, CellHeadError> {\n        if features.len() != self.input_width {\n            return Err(CellHeadError::FeatureWidthMismatch);\n        }\n\n        let row_count = self.action_width + 2;\n        let mut scores = Vec::with_capacity(row_count);\n        for row in 0..row_count {\n            let bias = i128::from(self.bias_q24[row])\n                .checked_mul(CELL_HEAD_Q24_SCALE)\n                .ok_or(CellHeadError::ArithmeticOverflow)?;\n            let mut accumulator = bias;\n            let row_start = row * self.input_width;\n            for (offset, feature) in features.iter().copied().enumerate() {\n                let weight = self.weights_q24[row_start + offset];\n                let product = i128::from(feature)\n                    .checked_mul(i128::from(weight))\n                    .ok_or(CellHeadError::ArithmeticOverflow)?;\n                accumulator = accumulator\n                    .checked_add(product)\n                    .ok_or(CellHeadError::ArithmeticOverflow)?;\n            }\n            let raw = accumulator\n                .checked_div(CELL_HEAD_Q24_SCALE)\n                .ok_or(CellHeadError::ArithmeticOverflow)?;\n            let score = i64::try_from(raw).map_err(|_| CellHeadError::ArithmeticOverflow)?;\n            if !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(&score) {\n                return Err(CellHeadError::OutputRangeViolation);\n            }\n            scores.push(score);\n        }\n\n        Ok(scores)\n    }\n\n    /// Evaluate this Cell against the one immutable feature artifact."
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before": {
+        "bytes": 17386,
+        "sha256": "48d79d58464ff3775e7a4969c640e39527ef108ac101cb5a88bc2a075c7cf993",
+        "git_blob": "9acbe47c3ecc5cfb84fca996335505c2a46dacca"
+      },
+      "after": {
+        "key": "lib",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "bytes": 17621,
+        "sha256": "c22f0ee1f9a4b66a0a7fab45c4528ce273259470ce61b025d229e5eb0431b878",
+        "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+        "lines": 469
+      },
+      "replacements": [
+        {
+          "before": "mod qualification;\n",
+          "after": "mod qualification;\nmod route_a_cell;\n"
+        },
+        {
+          "before": "pub use qualification::ablate_sparse_config;\n",
+          "after": "pub use qualification::ablate_sparse_config;\npub use route_a_cell::RouteACellAttemptV1;\npub use route_a_cell::RouteACellBundleV1;\npub use route_a_cell::RouteACellInputV1;\npub use route_a_cell::RouteAFrameProfileV1;\npub use route_a_cell::RouteAHeadObservationV1;\n"
+        }
+      ]
+    }
+  ],
+  "source_diff": [
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+      "added": 322,
+      "removed": 0,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+      "added": 289,
+      "removed": 0,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "added": 29,
+      "removed": 0,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "added": 25,
+      "removed": 18,
+      "hunks": 2
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "added": 6,
+      "removed": 0,
+      "hunks": 2
+    }
+  ],
+  "method": "Five exact text replacements for three old files plus two complete new files; no AST or Rust execution."
+}
