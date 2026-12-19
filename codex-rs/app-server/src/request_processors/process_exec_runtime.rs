@@ -25,6 +25,7 @@ use tokio::sync::watch;
 use super::manager::ProcessControl;
 use super::manager::ProcessControlRequest;
 use super::registry::ProcessRegistrationGuard;
+use super::registry::observation_lost_error;
 use crate::error_code::invalid_request;
 use crate::outgoing_message::ConnectionId;
 use crate::outgoing_message::ConnectionRequestId;
@@ -112,19 +113,57 @@ pub(super) async fn run_process(params: RunProcessParams) {
     });
 
     let exit_observation = AssertUnwindSafe(async {
-      loop {
+      'observe_process: loop {
         tokio::select! {
             control = control_rx.recv(), if control_open => {
                 match control {
                     Some(ProcessControlRequest { control, response_tx }) => {
                         let result = match control {
                             ProcessControl::Write { delta, close_stdin } => {
-                                handle_process_write(
-                                    &session,
-                                    stream_stdin,
-                                    delta,
-                                    close_stdin,
-                                ).await
+                                if expiration_outcome.is_some() {
+                                    Err(invalid_request(
+                                        "process expired before stdin write completed",
+                                    ))
+                                } else {
+                                    // Keep polling the original expiration and exit observation
+                                    // while stdin backpressure holds this control request.
+                                    tokio::select! {
+                                        biased;
+                                        outcome = &mut expiration => {
+                                            expiration_outcome = Some(outcome);
+                                            session.request_terminate();
+                                            Err(invalid_request(
+                                                "process expired before stdin write completed",
+                                            ))
+                                        }
+                                        exit = &mut exit_rx => {
+                                            let observation = finish_process_exit(
+                                                exit,
+                                                &mut guard,
+                                                expiration_outcome,
+                                            );
+                                            let error = if observation.is_ok() {
+                                                invalid_request(
+                                                    "process exited before stdin write completed",
+                                                )
+                                            } else {
+                                                observation_lost_error(&process_handle)
+                                            };
+                                            send_control_response(
+                                                response_tx,
+                                                Err(error),
+                                                &process_handle,
+                                            );
+                                            break 'observe_process observation;
+                                        }
+                                        result = handle_process_write(
+                                            &session,
+                                            stream_stdin,
+                                            delta,
+                                            close_stdin,
+                                        ) => result,
+                                    }
+                                }
                             }
                             ProcessControl::Resize { size } => {
                                 handle_process_resize(&session, size)
@@ -134,14 +173,7 @@ pub(super) async fn run_process(params: RunProcessParams) {
                                 Ok(())
                             }
                         };
-                        if let Some(response_tx) = response_tx
-                            && response_tx.send(result).is_err()
-                        {
-                            tracing::debug!(
-                                process_handle = %process_handle,
-                                "process control response receiver dropped"
-                            );
-                        }
+                        send_control_response(response_tx, result, &process_handle);
                     },
                     None => {
                         control_open = false;
@@ -154,21 +186,7 @@ pub(super) async fn run_process(params: RunProcessParams) {
                 session.request_terminate();
             }
             exit = &mut exit_rx => {
-                match exit {
-                    Ok(code) => {
-                        guard.observed_exit();
-                        break Ok(if matches!(expiration_outcome, Some(ExecExpirationOutcome::TimedOut)) {
-                            EXEC_TIMEOUT_EXIT_CODE
-                        } else {
-                            code
-                        });
-                    }
-                    Err(_) => {
-                        // Fence before output draining or any notification await.
-                        guard.observation_lost();
-                        break Err(ProcessIndeterminateReason::ExitObservationLost);
-                    }
-                }
+                break finish_process_exit(exit, &mut guard, expiration_outcome);
             }
         }
       }
@@ -212,6 +230,45 @@ pub(super) async fn run_process(params: RunProcessParams) {
     outgoing
         .send_server_notification_to_connection_and_wait(request_id.connection_id, notification)
         .await;
+}
+
+fn finish_process_exit(
+    exit: Result<i32, oneshot::error::RecvError>,
+    guard: &mut ProcessRegistrationGuard,
+    expiration_outcome: Option<ExecExpirationOutcome>,
+) -> Result<i32, ProcessIndeterminateReason> {
+    match exit {
+        Ok(code) => {
+            guard.observed_exit();
+            Ok(
+                if matches!(expiration_outcome, Some(ExecExpirationOutcome::TimedOut)) {
+                    EXEC_TIMEOUT_EXIT_CODE
+                } else {
+                    code
+                },
+            )
+        }
+        Err(_) => {
+            // Fence before a control response, output drain, or notification await.
+            guard.observation_lost();
+            Err(ProcessIndeterminateReason::ExitObservationLost)
+        }
+    }
+}
+
+fn send_control_response(
+    response_tx: Option<oneshot::Sender<Result<(), JSONRPCErrorError>>>,
+    result: Result<(), JSONRPCErrorError>,
+    process_handle: &str,
+) {
+    if let Some(response_tx) = response_tx
+        && response_tx.send(result).is_err()
+    {
+        tracing::debug!(
+            process_handle = %process_handle,
+            "process control response receiver dropped"
+        );
+    }
 }
 
 fn collect_spawn_process_output(
@@ -328,3 +385,7 @@ mod drain_tests;
 #[cfg(test)]
 #[path = "process_exec_indeterminate_drain_tests.rs"]
 mod indeterminate_drain_tests;
+
+#[cfg(test)]
+#[path = "process_exec_write_expiration_tests.rs"]
+mod write_expiration_tests;
