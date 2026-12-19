@@ -33,6 +33,7 @@ def main():
         "common_clock_adapted_control_zh.md": "COMMON_CLOCK_ADAPTED_CONTROL_ZH.md",
         "joint_law_error_budget_zh.md": "JOINT_LAW_ERROR_BUDGET_ZH.md",
         "hia_ndu_arithmetic_zh.md": "HIA_NDU_ARITHMETIC_ZH.md",
+        "ce_population_policy_gap_zh.md": "CE_POPULATION_POLICY_GAP_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)
     runtime = root / "runtime_evidence"
