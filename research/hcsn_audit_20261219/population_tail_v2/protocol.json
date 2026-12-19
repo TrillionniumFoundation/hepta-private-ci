@@ -1,0 +1,97 @@
+{
+  "schema": "hcsn.population-tail.protocol.v2",
+  "parent_core_sha256": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841",
+  "io_driver_sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+  "base": {
+    "nodes": 8,
+    "spacing": 0.125,
+    "step": 0.00390625,
+    "diffusion": 0.5,
+    "minimum_speed": 0.2,
+    "maximum_speed": 0.8,
+    "feature_decay": 2,
+    "feature_gain": 1,
+    "weight_call": 0,
+    "weight_risk": 0,
+    "queue_length": 16,
+    "reset_distribution": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "cases": [
+    {
+      "id": "ordinary_center",
+      "input": 0,
+      "feature_gain": 1
+    },
+    {
+      "id": "positive_tail_40",
+      "input": 40,
+      "feature_gain": 1000000000000,
+      "expect_parent_zero_call": true
+    },
+    {
+      "id": "negative_tail_40",
+      "input": -40,
+      "feature_gain": 1000000000000
+    },
+    {
+      "id": "positive_tail_1000",
+      "input": 1000,
+      "feature_gain": 1e+300,
+      "expect_parent_zero_call": true
+    },
+    {
+      "id": "negative_tail_1000",
+      "input": -1000,
+      "feature_gain": 1e+300,
+      "expect_parent_zero_call": true
+    },
+    {
+      "id": "positive_tail_745",
+      "input": 745,
+      "feature_gain": 1e+300,
+      "expect_parent_zero_call": true,
+      "expect_parent_zero_input": true
+    },
+    {
+      "id": "zero_width",
+      "input": 40,
+      "feature_gain": 1e+300,
+      "maximum_speed": 0.2,
+      "expect_all_zero": true
+    }
+  ],
+  "diffusion_underflow": {
+    "sigma_hex": "0x1.0000000000000p-537",
+    "old_behavior": "Nonzero variance but zero D is accepted.",
+    "new_behavior": "DomainError before coefficient construction."
+  },
+  "reference": {
+    "precision": 120,
+    "serialized_digits": 120,
+    "rtol": 5e-12,
+    "atol_hex": "0x0.0000000000001p-1022",
+    "formula": "exp(argument)/(1+exp(argument))^2; complete scaling at MP120, then convert. Saved binary64 C/P arrays are fixed features.",
+    "binary64_output_rule": "A final reference below half the smallest subnormal may round to zero; retain MP strings."
+  },
+  "expected_counts": {
+    "new_checked": 8,
+    "parent_checked": 8,
+    "new_features": 7,
+    "new_coefficients": 7,
+    "parent_coefficients": 7,
+    "mp_reference": 7
+  },
+  "scientific_calls_before_freeze": 0,
+  "historical_185_panel_replays": 0,
+  "scope": "Seven new coefficient points and zero-D rejection; no all-domain floating guarantee or new trajectory/training benchmark.",
+  "draft_recovery": "Core matched SHA78d46ef1 after executor replacement. Protocol and driver reconstructed before any scientific run."
+}
