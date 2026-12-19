@@ -39,6 +39,15 @@ use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
 use crate::verify_decision_replay_bindings_v1;
 
+#[path = "cell_terminal_head_publication.rs"]
+mod publication;
+pub use publication::CellTerminalHeadLoadSpecV1;
+pub use publication::CellTerminalHeadPublicationBindingV1;
+pub use publication::CellTerminalHeadPublicationErrorV1;
+pub use publication::CellTerminalPublicationDescriptorV1;
+pub use publication::LoadedCellTerminalHeadV1;
+pub use publication::PublishedCellTerminalHeadV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellTerminalHeadProfileV1 {
     /// Action ID order is the independent critic's row order, including abstain.
