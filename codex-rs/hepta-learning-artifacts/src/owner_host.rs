@@ -6,6 +6,7 @@
 //! remain outside this component.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;
@@ -958,29 +959,34 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut latest: BTreeMap<StableId, ArtifactOwnerPublicationCheckpointV1> = BTreeMap::new();
+        let mut operation_ids = BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
             let entry = entry?;
-            let metadata = fs::symlink_metadata(entry.path())?;
+            let path = entry.path();
+            let metadata = fs::symlink_metadata(&path)?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
             }
-            if entry.path().extension().and_then(|value| value.to_str()) != Some("checkpoint") {
+            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
                 continue;
             }
-            let checkpoint =
-                decode_checkpoint(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
-            match latest.get(&checkpoint.operation_id) {
-                Some(existing) if phase_code(existing.phase) >= phase_code(checkpoint.phase) => {}
-                Some(_) | None => {
-                    latest.insert(checkpoint.operation_id.clone(), checkpoint);
-                }
+            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
+            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
+                return Err(ArtifactOwnerHostError::CheckpointMismatch);
+            }
+            operation_ids.insert(checkpoint.operation_id);
+        }
+        // Startup and explicit recovery must agree on the latest valid phase.
+        let mut pending = Vec::new();
+        for operation_id in operation_ids {
+            let recovery = self
+                .recover_publication(&operation_id)?
+                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+                pending.push(recovery.checkpoint);
             }
         }
-        Ok(latest
-            .into_values()
-            .filter(|checkpoint| checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged)
-            .collect())
+        Ok(pending)
     }
 
     pub fn recover_publication(
@@ -1851,6 +1857,19 @@ mod tests {
             .resume_publication(snapshot, 21)
             .fixture("exact snapshot resumes");
         assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::PayloadDurable);
+        assert_eq!(
+            reopened
+                .recovery_required_operations()
+                .fixture("startup recovery"),
+            vec![recovery.checkpoint],
+        );
+        let operation = id("operation");
+        let prepared = reopened.checkpoint_path(&operation, ArtifactPublicationPhaseV1::Prepared);
+        fs::remove_file(prepared).fixture("model a missing earlier phase");
+        assert!(matches!(
+            reopened.recovery_required_operations(),
+            Err(ArtifactOwnerHostError::CheckpointGap)
+        ));
     }
 
     #[test]
