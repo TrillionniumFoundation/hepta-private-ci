@@ -19,6 +19,8 @@ pub mod neuron_microbatch;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+/// Verified settlement evidence for reconciliation through the durable owner.
+pub mod verified_reconciliation;
 
 use std::error::Error as StdError;
 use std::fmt;
