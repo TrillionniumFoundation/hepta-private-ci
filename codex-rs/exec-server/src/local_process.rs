@@ -3,6 +3,7 @@ use std::collections::HashSet;
 use std::collections::VecDeque;
 use std::collections::hash_map::Entry;
 use std::sync::Arc;
+use std::sync::Mutex as StdMutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -101,7 +102,7 @@ struct RunningProcess {
     session: ExecCommandSession,
     tty: bool,
     pipe_stdin: bool,
-    accepted_stdin_write_ids: Arc<Mutex<AcceptedStdinWriteIds>>,
+    accepted_stdin_write_ids: Arc<StdMutex<AcceptedStdinWriteIds>>,
     output: VecDeque<RetainedOutputChunk>,
     retained_bytes: usize,
     next_seq: u64,
@@ -435,9 +436,9 @@ impl LocalProcess {
                     session: spawned.session,
                     tty: params.tty,
                     pipe_stdin: params.pipe_stdin,
-                    accepted_stdin_write_ids: Arc::new(
-                        Mutex::new(AcceptedStdinWriteIds::default()),
-                    ),
+                    accepted_stdin_write_ids: Arc::new(StdMutex::new(
+                        AcceptedStdinWriteIds::default(),
+                    )),
                     output: VecDeque::new(),
                     retained_bytes: 0,
                     next_seq: 1,
@@ -617,11 +618,13 @@ impl LocalProcess {
             )
         };
 
-        if accepted_stdin_write_ids
-            .lock()
-            .await
-            .contains(&params.write_id)
-        {
+        let already_accepted = {
+            let accepted_stdin_write_ids = accepted_stdin_write_ids
+                .lock()
+                .map_err(|_| internal_error("stdin write ID state is poisoned".to_string()))?;
+            accepted_stdin_write_ids.contains(&params.write_id)
+        };
+        if already_accepted {
             return Ok(WriteResponse {
                 status: WriteStatus::Accepted,
             });
@@ -640,26 +643,29 @@ impl LocalProcess {
             .reserve()
             .await
             .map_err(|_| internal_error("failed to write to process stdin".to_string()))?;
-        let mut accepted_stdin_write_ids = accepted_stdin_write_ids.lock().await;
-        if accepted_stdin_write_ids.contains(&params.write_id) {
-            return Ok(WriteResponse {
-                status: WriteStatus::Accepted,
-            });
-        }
-
-        let processes = self.inner.processes.lock().await;
-        if matches!(processes.get(&params.process_id),
-            Some(ProcessEntry::Running(process)) if process.indeterminate.is_some())
         {
-            return Err(invalid_request("process exit is indeterminate".to_string()));
+            let processes = self.inner.processes.lock().await;
+            let mut accepted_stdin_write_ids = accepted_stdin_write_ids
+                .lock()
+                .map_err(|_| internal_error("stdin write ID state is poisoned".to_string()))?;
+            if accepted_stdin_write_ids.contains(&params.write_id) {
+                return Ok(WriteResponse {
+                    status: WriteStatus::Accepted,
+                });
+            }
+
+            if matches!(processes.get(&params.process_id),
+                Some(ProcessEntry::Running(process)) if process.indeterminate.is_some())
+            {
+                return Err(invalid_request("process exit is indeterminate".to_string()));
+            }
+            // Holding the original process lock orders this send against the
+            // observer's transition to Indeterminate. Cleanup still uses this owner.
+            // After this synchronous send, record the write id before any further await.
+            // Otherwise a cancelled RPC handler could retry and write the same bytes again.
+            permit.send(params.chunk.into_inner());
+            accepted_stdin_write_ids.remember(params.write_id);
         }
-        // Holding the original process lock orders this send against the
-        // observer's transition to Indeterminate. Cleanup still uses this owner.
-        // After this synchronous send, record the write id before any further await.
-        // Otherwise a cancelled RPC handler could retry and write the same bytes again.
-        permit.send(params.chunk.into_inner());
-        accepted_stdin_write_ids.remember(params.write_id);
-        drop(processes);
 
         Ok(WriteResponse {
             status: WriteStatus::Accepted,
@@ -2001,15 +2007,17 @@ mod tests {
         drop(process.stderr_tx);
         timeout(Duration::from_secs(/*secs*/ 1), async {
             loop {
-                let processes = backend.inner.processes.lock().await;
-                let Some(ProcessEntry::Running(running)) = processes.get(&process.process_id)
-                else {
-                    panic!("unknown owner was removed");
+                let output_closed = {
+                    let processes = backend.inner.processes.lock().await;
+                    let Some(ProcessEntry::Running(running)) = processes.get(&process.process_id)
+                    else {
+                        panic!("unknown owner was removed");
+                    };
+                    running.open_streams == 0
                 };
-                if running.open_streams == 0 {
+                if output_closed {
                     break;
                 }
-                drop(processes);
                 tokio::task::yield_now().await;
             }
         })
@@ -2101,7 +2109,7 @@ mod tests {
                 session: dummy_session(),
                 tty: false,
                 pipe_stdin: false,
-                accepted_stdin_write_ids: Arc::new(Mutex::new(AcceptedStdinWriteIds::default())),
+                accepted_stdin_write_ids: Arc::new(StdMutex::new(AcceptedStdinWriteIds::default())),
                 output: VecDeque::new(),
                 retained_bytes: 0,
                 next_seq: 1,
