@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.ndu-cohort-ce.root-review.v1",
+  "observation_window_started_at_utc": "2026-12-19 04:14:08 UTC",
+  "fixed_source_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "document": {
+    "filename": "nonzero_ce_cohort_contract_zh.md",
+    "bytes": 11928,
+    "sha256": "2dc36ecc253d7309e90ca6dd237e119a0d7456ad6f59a203bbd72f97a66acdd8",
+    "root_read_complete": true
+  },
+  "source_checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_replay.rs",
+      "bytes": 9189,
+      "sha256": "6cadc3504d8cba665ca36dcaadd59f28bd92227a09282b8d6667ea39c9e4a3fc",
+      "git_blob": "9df5a64b047de77db108d464560c5ae5afbde42c",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "bytes": 11636,
+      "sha256": "75b2f6ee92f16c703f6cc61316fcd888670275157b39c429b4eec8d829782eaf",
+      "git_blob": "3ba1e4ceaf696293b124931baeb001e7accae34e",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "bytes": 48848,
+      "sha256": "9c6692690362039077b2dc3ba558b2cb6acdc46add1d39e8cd0d634ff7092b1b",
+      "git_blob": "9aad63abbdc01eb2b7ab534c7e0b696742709dcc",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "bytes": 63708,
+      "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f",
+      "git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "bytes": 12595,
+      "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+      "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "bytes": 17272,
+      "sha256": "45c96e1054386e6dca3620166b82e297021f1baa407d97cdeaeeae8b9e91c66a",
+      "git_blob": "1ed7603738395d92750c25450ce248230056c341",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs",
+      "bytes": 11778,
+      "sha256": "e9cc59cb21fed9afed64a69b91ef9617a345e1f5a6ba8cceb785a17ab295a908",
+      "git_blob": "d24bb089716940d35e24c1943d473b5f7dfe6443",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_learning.rs",
+      "bytes": 7675,
+      "sha256": "fe516054808769c11715c46288da0d53239a7fa737d81b15a90a1d66c97ac328",
+      "git_blob": "310cd843ec8675f111e9ed6bc748b946059e1bef",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "git_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "bytes": 17727,
+      "sha256": "db750cbe0479acd4451d65c574bd3de780dfbe009d653e65c69c77c8be962e1d",
+      "git_blob": "e5da3aabf4af9466c48ff42598fd75e0c6a9d2a9",
+      "exact_fixed_source_match": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "bytes": 14365,
+      "sha256": "7aa998bdacb2bc54f57934c18745cffdf91c3b8963beb6f46cb3c212baef69b6",
+      "git_blob": "9cf0458b0140c658d4b003a7ebb441c61506aaf3",
+      "exact_fixed_source_match": true
+    }
+  ],
+  "mathematical_review": [
+    {
+      "claim": "Numerical mean/ridge moments do not determine nonzero-risk CE",
+      "result": "verified algebraically: the two eight-sample laws have identical N/G/h/target_square, while M_B-M_A=(cosh(eta)-1)^2/2>0 for eta>0; complete source commitments remain different."
+    },
+    {
+      "claim": "Regularized population sample objectives have different unique real minimizers",
+      "result": "verified: J_B′(q)>J_A′(q), each J′ is strictly increasing with limits of opposite sign because lambda>0, hence q_B*<q_A*. Each minimizer lies between its CE and prior; for the declared prior domain it remains in [-8,8]. This does not assert distinct Q24 rounded heads for every eta."
+    },
+    {
+      "claim": "Candidate-bound shard evaluation",
+      "result": "verified objective, gradient and Hessian expansions; W per action, ridge added once, identical candidate/eta/target required; real additivity is not bitwise floating point additivity."
+    },
+    {
+      "claim": "Stable small-risk limits",
+      "result": "verified expm1 gradient and phi2 loss limits yield squared error/2 at eta=0; error analysis, exponent bounds and current legal sample reads remain implementation requirements."
+    },
+    {
+      "claim": "Gradient residual bound",
+      "result": "verified for the same unconstrained real fixed-target lambda-strongly-convex empirical objective; does not reuse mean-ridge residual, establish population performance, or cover general nonlinear backbone training."
+    },
+    {
+      "claim": "Recursive risk clock target",
+      "result": "verified y=r+D Ubar(S′,eta D) only under declared information/sufficiency and frozen continuation; terminal observations do not manufacture missing transitions, policy law or general BSDE driver."
+    }
+  ],
+  "source_interface_review": [
+    "The old singleton observer cannot cover a new objective-wide dataset after a second active Decision.",
+    "The current inclusion digest does not execute an arbitrary subset selection rule.",
+    "Old valid singleton snapshots remain separately readable while original sources and credentials remain valid.",
+    "A future keyed cohort must cover the original complete dataset, preserve original binding signatures/digests, and keep common bounded source/history accounting.",
+    "Cohort observation does not itself authorize common fitting, independent policy evaluation, production selection or FinalUse."
+  ],
+  "required_corrections_in_reviewed_scope": 0,
+  "new_fit_sampling_or_rust_execution": false,
+  "cohort_implementation_state_at_review": "independent implementation in progress; no completed-source or native-gate claim"
+}

@@ -1,0 +1,51 @@
+{
+  "review_scope": "Supplemental consistency review of new report sections 5.8 and 6.14 only; original full-report review remains unchanged.",
+  "report": {
+    "filename": "Hepta_NDU_Multimodal_Portfolio_Audit_20261218_ZH.md",
+    "sha256": "70f8341fe42dc70a5de63d554aee6f025118f96dc4497463fa003e49a95e08a6",
+    "sections": [
+      {
+        "section": "5.8",
+        "heading": "### 5.8 多样本风险训练需要保留哪些信息",
+        "sha256": "ee5b2da5b28a82aaaddef7dcdbcd2f10bb7bbbeb742ea163fd1f65961575c9fb",
+        "lines": 22
+      },
+      {
+        "section": "6.14",
+        "heading": "### 6.14 从单条 Decision 到完整训练批次",
+        "sha256": "b6a8ee932e6e527a7be033d23169c95d4a06088092e8b20f650469db3d575747",
+        "lines": 10
+      }
+    ]
+  },
+  "source_document": {
+    "filename": "nonzero_ce_cohort_contract_zh.md",
+    "sha256": "2dc36ecc253d7309e90ca6dd237e119a0d7456ad6f59a203bbd72f97a66acdd8"
+  },
+  "supporting_control_interface_review": {
+    "filename": "cell_critic_control_and_heldout_integration_review_20261218.md",
+    "sha256": "4c88695ef97890291f4c8858c5f3ed55f9e3eed01e5e7190a374939162d5ae63"
+  },
+  "findings": {
+    "required_corrections_remaining": [],
+    "applied_precision_corrections": [
+      "The exponential-evaluation paragraph now explicitly fixes eta > 0 and nonnegative weights, with W > 0.",
+      "The gradient-residual claim is scoped to the same fixed-target unconstrained real empirical objective and includes gradient-computation error."
+    ],
+    "confirmed": [
+      "N=8 A/B have identical numerical moments but distinct complete row commitments, different CE, and strictly different positive-ridge real optima.",
+      "The constant-head optimum lies between its prior and unregularized CE; this review makes no assertion that every eta produces different deployed Q24 words.",
+      "Candidate-bound exponential sums, full objective constants, one ridge term after merge, and per-action semantics agree with the source derivation.",
+      "The current singleton versus objective-wide dataset limitation and proposed complete-source resolver are accurately stated as under implementation.",
+      "The control/adoption paragraph matches the independently authored source-interface review; Parameters publication is not OperatorAccepted or activation.",
+      "Joint transition and frozen continuation/risk-state identities remain necessary; no new fit or population/policy guarantee is inferred."
+    ]
+  },
+  "activities": {
+    "new_fits": false,
+    "new_sampling": false,
+    "rust_changes": false,
+    "scientific_artifact_changes": false
+  },
+  "conclusion": "No remaining required mathematical or scope correction in the two reviewed sections at this exact report snapshot."
+}

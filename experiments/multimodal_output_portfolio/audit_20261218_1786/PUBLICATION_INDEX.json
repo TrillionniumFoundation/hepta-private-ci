@@ -51,7 +51,7 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "2b1a5216448dd5e0388d10fb8dff9c5716b55cbf"
+      "previous_audit_checkpoint_commit": "43b565deabb161cc85c3e47d7bd216ea2661fbff"
     },
     {
       "number": 8632,
@@ -152,6 +152,26 @@
       "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8642",
       "native_gate": "pending",
       "draft_at_publication": true
+    },
+    {
+      "number": 8643,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8643",
+      "published_source_commit": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+      "branch": "fix/ndu-cell-final-clock-20261218-1786",
+      "base": "research/ndu-single-row-exact-ridge-20261218-1786",
+      "purpose": "Recheck standalone Cell source and terminal freeze clocks after final original Ledger I/O",
+      "native_gate": "pending",
+      "draft_at_publication": true
+    },
+    {
+      "number": 8644,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8644",
+      "published_source_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+      "branch": "research/ndu-cell-cohort-source-20261218-1786",
+      "base": "fix/ndu-cell-final-clock-20261218-1786",
+      "purpose": "Current complete-dataset Cell Decision cohort with keyed original Memory relations and bounded shared history",
+      "native_gate": "pending",
+      "draft_at_publication": true
     }
   ],
   "completed_new_native_gate": {
@@ -250,15 +270,17 @@
     "stderr_sha256": "af6a083cb2be4acf71a54ee3770d345d1c4bd57bb8cde67d3b9e7d941a67f823"
   },
   "integrated_candidate_next": {
-    "source_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
-    "tree": "c9fdf04a57f782e4e0c176fcffd20f6ad2d719d4",
+    "source_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+    "tree": "f374de9c1354b3aba6443896b6b07446985ac995",
     "supersedes_unexecuted_candidates": [
       "f9f91976e15bb6af025e7192cab313d1747ae842",
       "c5980584ac67f2196539859da9d4329ad6492d0b",
       "3994a5ddf1d99d011b9bb7cd0481eae6f4110a41",
       "d8a26c1aac33956999375a1846f766b493e242ca",
       "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
-      "d1e19908696c216ed5ef5582af746630ab9e1690"
+      "d1e19908696c216ed5ef5582af746630ab9e1690",
+      "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+      "ab53b0f22becd70f1f8098d5fbaab6b093384f9d"
     ],
     "packages": [
       "codex-hepta-infer-core",
@@ -266,7 +288,7 @@
       "codex-hepta-neuron",
       "codex-hepta-agentd"
     ],
-    "status": "G published after F and H; no intermediate B/C/D/E/F/H gate executed; A then fixed G four-package gate"
+    "status": "J published after I; same A job continues, final four-package gate has not started; no intermediate B/C/D/E/F/H/G/I gate executed."
   },
   "hia_resource_kernel": {
     "source_sha256": "ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059",
@@ -313,5 +335,49 @@
     "analytic_examples_sha256": "5370c68a0a06f507f0b73a73f16cd1f1798dded8febb00fdbac7d0a12bd0d209",
     "remaining_required_corrections_in_reviewed_scope": 0,
     "new_scientific_execution": false
+  },
+  "cohort_ce_contract": {
+    "fixed_source_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+    "document_sha256": "2dc36ecc253d7309e90ca6dd237e119a0d7456ad6f59a203bbd72f97a66acdd8",
+    "source_review_sha256": "fb91bbd6fc32a529483dd86c563c7b8e1e75b6094b4e447e59621ce18d703eec",
+    "root_review_sha256": "9788a7a6928051685eef9f6c92225f642b07fa4619d3a6d3f4c4724a4be971f2",
+    "fixed_source_files_verified": 11,
+    "source_implementation": "J complete-dataset observer published at 397c25864d2a8ec44657b0e8f7e09fb77a0c18a0; multi-row terminal numeric freezer not yet implemented",
+    "new_fit_sampling_or_rust_execution": false
+  },
+  "critic_control_integration_review": {
+    "source_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+    "sha256": "4c88695ef97890291f4c8858c5f3ed55f9e3eed01e5e7190a374939162d5ae63",
+    "production_adoption_implemented": false
+  },
+  "latest_workflow_observation": {
+    "observed_by_utc": "2026-12-19 04:15:35 UTC",
+    "source_record": "workflow_status_20261218T2315.json",
+    "jobs_record": "ndu_blocking_ci_jobs_20261218T2315.json",
+    "ndu_blocking_ci_complete": false,
+    "G_gate_complete": false
+  },
+  "cell_final_clock_fix": {
+    "commit": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+    "peer_sha256": "7ea4356a4b46ce613f13161e7c0f41c4851ed42d5d45d724a916b0fc2928160b",
+    "files": 2,
+    "added": 9,
+    "removed": 2,
+    "native_executed": false
+  },
+  "cohort_source_implementation": {
+    "commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+    "root_review_sha256": "0d1d2ad17008bbbdbbd0211e182b3f9beb5d1eac1ca3f319f9977c0edb44da5b",
+    "peer_review_sha256": "d7453e600932c9a9582484928a1bd32fc68152389f0f7dff439be7e73e2d4d48",
+    "source_review_sha256": "419a8f78f1ea33079eb5da187f9d5fdd6e25249833d5267f3c935fed2d6a9603",
+    "native_executed": false,
+    "new_test_sources": 7
+  },
+  "fixed_feature_ce_dual": {
+    "proof_sha256": "edd5a7ceb98760d9777f7c23beb9ad98e2d241dcc6f030b7d3706f34af44fea8",
+    "root_review_sha256": "6a2c234d6fc2e11d14bf7879afab6dc6431f49dbab5f84a27d4b396bff218571",
+    "independent_source_author_and_two_peers": true,
+    "solver_fit_sampling_or_speedup_measured": false,
+    "scope": "Frozen-feature per-action empirical proper CE with unit weights, positive ridge, and unconstrained real parameters"
   }
 }

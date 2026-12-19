@@ -39,6 +39,9 @@ def main():
         "single_row_ridge_closed_form_zh.md": "SINGLE_ROW_RIDGE_CLOSED_FORM_ZH.md",
         "single_row_ridge_implementation_g_zh.md": "SINGLE_ROW_RIDGE_IMPLEMENTATION_G_ZH.md",
         "ndu_scope_counterexamples_zh.md": "NDU_SCOPE_COUNTEREXAMPLES_ZH.md",
+        "nonzero_ce_cohort_contract_zh.md": "NONZERO_CE_COHORT_CONTRACT_ZH.md",
+        "ce_fixed_feature_dual_edit_zh.md": "CE_FIXED_FEATURE_DUAL_EDIT_ZH.md",
+        "cell_critic_control_and_heldout_integration_review_20261218.md": "CELL_CRITIC_CONTROL_AND_HELDOUT_REVIEW_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)
     runtime = root / "runtime_evidence"
@@ -49,8 +52,9 @@ def main():
             "NEURON_00DA7B_receipt.json",
         }
         native = path.suffix in {".stderr", ".stdout", ".patch"} and path.name.startswith(("NATIVE_", "NEURON_", "rust_741459"))
+        network_progress = path.name.startswith("RECOVERY_CARGO_NETWORK_PROGRESS_") and path.suffix in {".csv", ".stderr"}
         verifier = path.name.startswith("verify_") and path.suffix == ".py"
-        if path.is_file() and (public or original or native or verifier):
+        if path.is_file() and (public or original or native or verifier or network_progress):
             add(path)
     for path in sorted(runtime.rglob("NATIVE_*DELIVERY.json")):
         if path.parent != runtime:

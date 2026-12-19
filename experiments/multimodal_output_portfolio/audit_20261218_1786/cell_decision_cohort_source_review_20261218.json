@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.cell-decision-cohort-source-review.v1",
+  "status": "source_frozen_both_static_reviews_passed_native_pending",
+  "base_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "base_tree": "c9fdf04a57f782e4e0c176fcffd20f6ad2d719d4",
+  "intended_publication_parent": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-cohort-source",
+  "branch": "research/ndu-cell-cohort-source-20261218-1786",
+  "files": {
+    "codex-rs/hepta-agentd/src/cell_decision_cohort.rs": {
+      "sha256": "5551e7cf19c483b1e216dd14f12474652970225030d16a136f262b02d3c26a85",
+      "lines": 227
+    },
+    "codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs": {
+      "sha256": "2307c1171c2dd48bc81cc76b3c23f394b5e103809b72f614990625defea1024e",
+      "lines": 203
+    },
+    "codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs": {
+      "sha256": "d81516a98503f5b4b010bed46e7697cb8f98adf6745fcac766726e8920914820",
+      "lines": 183
+    },
+    "codex-rs/hepta-agentd/src/cell_decision_source.rs": {
+      "sha256": "54bed7d428ba89816536625a71c14b28947a444140e2828ac146574d811c52c0",
+      "lines": 257
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs": {
+      "sha256": "53fd632148450c2acab079b700064916116068ccee21b2b702977c05b878edf0",
+      "lines": 352
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "sha256": "9604a0142682cc414623b451c168db9361ae48e7b2d8116d5e41f9218c4eb594",
+      "lines": 358
+    }
+  },
+  "authorized_scope": "Current full-Dataset observation through the existing Replay host and a single Cell owner/definition; no dataset slicing, numerical fit, target construction, policy selection, grant issuance or activation.",
+  "implementation": [
+    "Preflight the complete original Ledger owner records and exact authenticated Decision/binding keyset before Memory I/O; return only owned records from the first writer lock.",
+    "Resolve signed policy IDs through the original Memory host; preserve original consumer, purpose, source revision and all six Generator identity checks.",
+    "Deduplicate exact source policy IDs and exact historical queries, retaining one source/history object with per-Decision indices.",
+    "Call witnessed_admission_history once, preserving its complete-journal/witness verification and shared 1 MiB source-material limit.",
+    "Count complete MemoryRevisionRecord and every grant/consumer/purpose field through a bounded serializer, total 1 MiB for retained unique sources.",
+    "Re-read all actual Memory sources, then re-read the original complete Dataset under its sole writer; take a new actual clock after final Ledger I/O and check every source window plus original Dataset/Generator validity.",
+    "Cohort is privately constructed, stores the whole original dataset, signed bindings and records, and exposes only borrowed observations. It is successive owner observation, not a cross-owner atomic snapshot or continuing authority."
+  ],
+  "legacy_compatibility": {
+    "public_structs_and_error_variants_unchanged": true,
+    "single_source_memory_time_semantics_unchanged": true,
+    "aggregate_domain": "hepta.agentd.decision-replay-bindings.v1\\0",
+    "aggregate_order": "original trust digest, count, BTreeMap by Decision record_id of original payload/evidence-signing-bytes/signature digests",
+    "successful_input_digest_bytes_preserved_by_source_review": true,
+    "failure_order_note": "Complete-keyset preflight may reject duplicate or unexpected Decision keys before cryptographic checks; successful acceptance and digest algorithms are unchanged.",
+    "regression": "Real shared-source two-Decision dataset compares old and keyed APIs to an independent original aggregate construction. Native execution pending."
+  },
+  "limits": {
+    "decisions": 64,
+    "whole_dataset_records": 4096,
+    "cell_history_material_bytes": 1048576,
+    "unique_memory_grant_material_bytes": 1048576,
+    "limits_are_heap_measurements": false
+  },
+  "static_capacity_fixture_review": {
+    "ledger_record_limit": 64,
+    "history_fixture": {
+      "decisions": 32,
+      "outcomes": 32,
+      "native_state_width": 256,
+      "feature_width": 512,
+      "candidates": 128,
+      "candidate_id_lengths": {
+        "32": 127,
+        "7": 1
+      },
+      "literal_abstain_preserved": true,
+      "checkpoint_material_bytes": 10488,
+      "raw_material_lower_bound_formula": "32 * (2 * 10488 + 4096 + 4096 + 127 * 48 + 23) - 10488",
+      "raw_material_lower_bound_bytes": 1118696,
+      "native_test_executed": false
+    },
+    "memory_fixture": {
+      "decisions": 24,
+      "outcomes": 24,
+      "input_bytes_each": 12288,
+      "input_byte_value": 255,
+      "json_array_bytes_lower_bound_each": 49153,
+      "all_arrays_material_lower_bound_bytes": 1179672,
+      "native_test_executed": false
+    },
+    "rejected_initial_fixture_designs": "32 narrow-policy history rows did not guarantee 1 MiB; 40 Decisions plus 40 Outcomes exceeded the original 64-record Ledger. Both were corrected before any native execution."
+  },
+  "tests": [
+    "complete_two_decision_dataset_cold_reads_distinct_sources_in_ledger_order",
+    "shared_source_and_query_preserve_the_original_single_source_digest",
+    "complete_keyset_and_original_cell_support_reject_replacements_and_signature_reuse",
+    "real_correction_requires_a_new_whole_dataset_and_current_memory_revocation_rejects_it",
+    "final_clock_rechecks_original_source_generator_and_dataset_windows_without_sleep_or_resigning",
+    "cohort_caps_decisions_records_and_complete_memory_material",
+    "one_batch_history_limit_cannot_be_bypassed_with_individually_valid_sources"
+  ],
+  "validation": {
+    "git_diff_check": {
+      "exit_code": 0
+    },
+    "rust_toolchain_available": false,
+    "rustfmt_executed": false,
+    "native_tests_executed": false,
+    "scientific_training_or_sampling_executed": false,
+    "test_inputs": "Synthetic bounded numerical receipts and test credentials, actual Cell files/witness, Memory owner, sole Ledger writer and original signature verification."
+  },
+  "remaining_boundaries": [
+    "Same existing Memory Replay host, Cell journal and CellDefinition only; arbitrary multi-owner routing is outside this block.",
+    "Complete source coverage is not a common training-profile grant or an all-action target. E/F singleton numerical consumers have not been silently generalized.",
+    "No learned encoder/decoder training, final policy adoption, lifecycle advancement, FinalUse authority or daemon production composition is claimed.",
+    "Native validation and formatting require the separately managed same-source execution gate."
+  ],
+  "independent_peer": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/cell_cohort_J_source_peer_review.json",
+    "sha256": "d7453e600932c9a9582484928a1bd32fc68152389f0f7dff439be7e73e2d4d48",
+    "result": "passed; no remaining required source changes",
+    "native_tests_executed": false
+  },
+  "root_review": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/cell_decision_cohort_root_review_20261218.json",
+    "sha256": "0d1d2ad17008bbbdbbd0211e182b3f9beb5d1eac1ca3f319f9977c0edb44da5b",
+    "result": "passed; no remaining required source changes",
+    "native_tests_executed": false
+  }
+}

@@ -1,9 +1,640 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_decision_cohort.rs b/codex-rs/hepta-agentd/src/cell_decision_cohort.rs
+new file mode 100644
+index 0000000000..ac8d52cf94
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_decision_cohort.rs
+@@ -0,0 +1,227 @@
++//! Bounded, current owner observations for a complete original Dataset.
++//! No dataset slicing, grants, target construction, fitting or activation occurs.
++
++use std::borrow::Borrow;
++use std::collections::BTreeMap;
++use std::io::Write;
++
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
++use codex_hepta_learning_ledger::LedgerEvent;
++use codex_hepta_learning_ledger::LedgerRecord;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::CellDefinitionV1;
++use codex_hepta_neuron::CellHistoricalAdmissionV1;
++use codex_hepta_neuron::CellOwnerJournalV1;
++use codex_hepta_neuron::CellWitnessedAdmissionHistoryV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::AgentdIntuitionPolicyError;
++use crate::AgentdSharedReplayHostV1;
++use crate::IntuitionPolicyLearningSink;
++use crate::SharedTerminalCellError;
++use crate::SignedDecisionReplayBindingV1;
++use crate::cell_decision_source::CellDecisionSourceErrorV1 as Error;
++use crate::cell_decision_source::Manifest;
++use crate::cell_decision_source::decision_support;
++use crate::shared_terminal_source_binding::complete_decision_records;
++use crate::verify_keyed_decision_replay_bindings_v1;
++
++const MAX_DECISIONS: usize = 64;
++const MAX_MEMORY_MATERIAL_BYTES: usize = 1024 * 1024;
++
++struct Row {
++    record: usize,
++    source: usize,
++    admission: usize,
++}
++
++/// Owner-created successive observations, not a cross-owner atomic snapshot or
++/// continuing authority. Re-observe the original complete dataset and bindings
++/// at every fit/publication/use boundary. Common training scope, feature/target
++/// contracts, policy qualification and deployment remain separate requirements.
++/// Sources and witnessed admissions are retained once, even when shared by
++/// several Decisions. The one Cell history call enforces its original 1 MiB
++/// material limit; complete serialized Memory/grant material has a separate
++/// 1 MiB limit. These are source-material bounds, not heap measurements.
++pub struct CellDecisionReplayCohortV1 {
++    dataset: DatasetSnapshotReceiptV3,
++    bindings: Vec<SignedDecisionReplayBindingV1>,
++    records: Vec<LedgerRecord>,
++    sources: Vec<SharedExperienceUseV1>,
++    history: CellWitnessedAdmissionHistoryV1,
++    rows: Vec<Row>,
++    signed_replay_relations_digest: Digest32,
++}
++
++/// Borrowed data only; copying a view never creates source-use authority.
++pub struct CellDecisionReplayCohortEntryV1<'a> {
++    pub decision: &'a LedgerRecord,
++    pub cell: &'a CellHistoricalAdmissionV1,
++    pub source: &'a SharedExperienceUseV1,
++}
++
++impl CellDecisionReplayCohortV1 {
++    pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 { &self.dataset }
++    pub fn bindings(&self) -> &[SignedDecisionReplayBindingV1] { &self.bindings }
++    pub fn records(&self) -> &[LedgerRecord] { &self.records }
++    pub fn signed_replay_relations_digest(&self) -> Digest32 { self.signed_replay_relations_digest }
++
++    /// Original Ledger sequence order, independent of the supplied binding order.
++    pub fn entries(&self) -> impl ExactSizeIterator<Item = CellDecisionReplayCohortEntryV1<'_>> {
++        self.rows.iter().map(|row| CellDecisionReplayCohortEntryV1 {
++            decision: &self.records[row.record],
++            cell: &self.history.admissions[row.admission],
++            source: &self.sources[row.source],
++        })
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Resolve every authenticated Decision through this existing Replay host
++    /// and one actual Cell owner/definition. Policy IDs come from original signed
++    /// bindings; the source and all Cell data come from their owners. The original
++    /// Generator's episode, conditioning and propensity claims remain unchanged.
++    pub async fn observe_cell_decision_cohort_v1<W: AnchorWitnessStore>(
++        &self,
++        owner: &mut CellOwnerJournalV1<W>,
++        definition: &CellDefinitionV1,
++        learning: &IntuitionPolicyLearningSink,
++        dataset: &DatasetSnapshotReceiptV3,
++        bindings: &[SignedDecisionReplayBindingV1],
++    ) -> Result<CellDecisionReplayCohortV1, Error> {
++        if bindings.is_empty() || bindings.len() > MAX_DECISIONS
++            || dataset.snapshot.source_record_digests.len() > 4096
++        {
++            return Err(Error::Binding("Cell cohort bounds"));
++        }
++        // No owner borrow escapes this lock or crosses a Memory await.
++        let records = learning.with_writer(|writer| -> Result<Vec<LedgerRecord>, Error> {
++            let now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            let records = writer.read_dataset_records(dataset, now)?;
++            complete_decision_records(dataset, &records, writer.verifier(), bindings, now)
++                .map_err(SharedTerminalCellError::from)?;
++            Ok(records.into_iter().cloned().collect())
++        })??;
++        let bindings_by_id: BTreeMap<_, _> = bindings.iter()
++            .map(|signed| (&signed.binding.decision_record_id, signed)).collect();
++        let mut source_indices = BTreeMap::new();
++        let mut sources = Vec::new();
++        let mut manifests = Vec::new();
++        let mut queries = Vec::new();
++        let mut source_admissions = Vec::new();
++        let mut rows = Vec::new();
++        let mut memory_material = MaterialBudget(0);
++        for (index, record) in records.iter().enumerate() {
++            let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event else { continue };
++            let signed = bindings_by_id.get(&decision.record_id)
++                .ok_or(Error::Binding("complete Decision relation set"))?;
++            let policy_digest = signed.binding.source_policy_id;
++            let source_index = if let Some(index) = source_indices.get(&policy_digest) {
++                *index
++            } else {
++                let policy_id = Sha256Digest::parse(policy_digest.to_string())
++                    .map_err(|_| Error::Binding("source policy digest"))?;
++                let source = self.read_source(&policy_id).await?;
++                let SharedExperiencePurposeV1::Replay { parameter_scope, artifact_consumer } = source.purpose()
++                    else { return Err(Error::Binding("Replay purpose")) };
++                // Count all retained Memory fields plus all grant/consumer fields,
++                // using a bounded writer rather than allocating serialized copies.
++                serde_json::to_writer(&mut memory_material, &(
++                    source.memory(), source.policy_id().as_str(), source.policy_revision(),
++                    source.owner_id().as_str(), source.consumer().agent_id().as_str(),
++                    source.consumer().workspace_sha256().as_str(), "Replay", parameter_scope,
++                    artifact_consumer.as_str(), source.expires_at_unix_seconds(),
++                )).map_err(|_| Error::Binding("cohort Memory material bound"))?;
++                let (manifest, query) = Manifest::parse(&source, definition)?;
++                let admission = if let Some(index) = queries.iter().position(|value| value == &query) {
++                    index
++                } else {
++                    queries.push(query);
++                    queries.len() - 1
++                };
++                let index = sources.len();
++                source_indices.insert(policy_digest, index);
++                source_admissions.push(admission);
++                sources.push(source);
++                manifests.push(manifest);
++                index
++            };
++            rows.push(Row { record: index, source: source_index,
++                admission: source_admissions[source_index] });
++        }
++        // One call, one shared material bound; never a loop of singleton reads.
++        let history = owner.witnessed_admission_history(&queries)?;
++        for row in &rows {
++            let manifest = &manifests[row.source];
++            let admission = &history.admissions[row.admission];
++            manifest.require_history(history.journal_header_digest, admission)?;
++            let LedgerEvent::AuthenticatedDecisionV2(decision) = &records[row.record].event
++                else { return Err(Error::Binding("authenticated Decision")) };
++            manifest.require_decision(decision.objective_digest, &decision.candidate_ids,
++                &decision.selected_candidate_id, admission)?;
++            if decision.support_digest != decision_support(&sources[row.source])? {
++                return Err(Error::Binding("original signed Cell support"));
++            }
++        }
++        for source in &sources {
++            if &self.read_source(source.policy_id()).await? != source {
++                return Err(Error::Binding("current Memory source changed"));
++            }
++        }
++        let keyed_sources = rows.iter().map(|row| (
++            records[row.record].event.record_id().clone(), &sources[row.source],
++        )).collect();
++        let relations_digest = learning.with_writer(|writer| -> Result<Digest32, Error> {
++            let read_now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            let current = writer.read_dataset_records(dataset, read_now)?;
++            if current.len() != records.len() || current.iter().zip(&records).any(|(a, b)| *a != b) {
++                return Err(Error::Binding("current dataset records changed"));
++            }
++            // Last Ledger I/O and every Memory await precede this actual clock.
++            let now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            validate_final_sources(&keyed_sources, dataset, &current, writer.verifier(), bindings, now)
++        })??;
++        Ok(CellDecisionReplayCohortV1 { dataset: dataset.clone(), bindings: bindings.to_vec(),
++            records, sources, history, rows, signed_replay_relations_digest: relations_digest })
++    }
++}
++
++fn validate_final_sources(
++    sources: &BTreeMap<StableId, &SharedExperienceUseV1>,
++    dataset: &DatasetSnapshotReceiptV3,
++    records: &[impl Borrow<LedgerRecord>],
++    verifier: &LearningEvidenceVerifierV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    now: u64,
++) -> Result<Digest32, Error> {
++    let seconds = i64::try_from(now / 1000).map_err(|_| Error::Binding("source clock range"))?;
++    let first = sources.values().next().ok_or(Error::Binding("Cell cohort bounds"))?;
++    for source in sources.values() {
++        source.revalidate_time_window(seconds).map_err(SharedTerminalCellError::from)?;
++    }
++    Ok(verify_keyed_decision_replay_bindings_v1(sources, first.consumer(), dataset, records,
++        verifier, bindings, now).map_err(SharedTerminalCellError::from)?)
++}
++
++struct MaterialBudget(usize);
++
++impl Write for MaterialBudget {
++    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
++        let next = self.0.checked_add(bytes.len())
++            .filter(|value| *value <= MAX_MEMORY_MATERIAL_BYTES)
++            .ok_or_else(|| std::io::Error::other("cohort Memory material bound"))?;
++        self.0 = next;
++        Ok(bytes.len())
++    }
++
++    fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
++}
++
++#[cfg(test)]
++#[path = "cell_decision_cohort_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs b/codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs
+new file mode 100644
+index 0000000000..c945f47bc6
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs
+@@ -0,0 +1,183 @@
++//! Synthetic numbers and credentials; original Cell, Memory and Ledger owners.
++use std::fs::OpenOptions;
++use std::path::Path;
++use codex_hepta_infer_core::*;
++use codex_hepta_learning_ledger::*;
++use codex_hepta_memory::*;
++use codex_hepta_neuron::*;
++use codex_hepta_types::{FixedQ32, Generation, ProbabilityQ32};
++use crate::{DecisionReplayBindingV1, cell_decision_source_manifest_v1, decision_replay_binding_payload_v1};
++use super::*;
++use super::runtime::{Fixture, WitnessMode};
++use super::source_support::{d, id, input, publish_source};
++
++const Q: i64 = 1 << 24;
++pub(super) enum Sources { Distinct, Shared }
++pub(super) enum Layout { Small, WideHistory, LargeMemory }
++pub(super) struct Case {
++    pub fixture: Fixture,
++    pub cell: CellOwnerJournalV1<FileAnchorWitnessStore>,
++    pub definition: CellDefinitionV1,
++    pub host: AgentdSharedReplayHostV1,
++    pub sources: Vec<SharedExperienceUseV1>,
++    pub source_indices: BTreeMap<StableId, usize>,
++    pub queries: Vec<CellHistoricalCheckpointQueryV1>,
++    pub outcomes: Vec<AuthenticatedOutcomeV1>,
++    pub calls: usize,
++}
++
++pub(super) fn open_cell(path: &Path, definition: &CellDefinitionV1) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
++    let file = |name| OpenOptions::new().read(true).write(true).create(true).truncate(false)
++        .open(path.join(name)).expect("original Cell file");
++    let witness = FileAnchorWitnessStore::open(file("cell-witness"), JournalScope {
++        scope_digest: d("cohort-cell-witness"), objective_digest: d("native-objective"),
++    }, Generation::new(1).expect("generation"), 512).expect("independent witness");
++    CellOwnerJournalV1::open(file("cell-journal"), witness, vec![CellJournalPartitionV1 {
++        definition: definition.clone(), scope: input().scope, source_frontier: d("frontier"), writer_epoch: 1,
++    }], 512).expect("actual journal")
++}
++
++struct Encoder(usize);
++impl CellInputEncoderV1 for Encoder {
++    fn encode(&self, request: &CellEncodingRequestV1<'_>) -> Result<CellEncodedInputV1, CellExecutionError> {
++        Ok(CellEncodedInputV1 { encoder_digest: request.encoder_digest,
++            feature_vector_q24: vec![Q; self.0], consumed_bytes: request.observation.len(), truncated_bytes: 0 })
++    }
++}
++struct Control(usize);
++impl NeuronInferenceControlPort for Control {
++    fn execute_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++        self.0 += 1;
++        Ok(build_neuron_feature_receipt_v1(request, NeuronModelRuntimeTupleV1 {
++            model_id: request.model_id.clone(), model_manifest_digest: d("manifest"),
++            weights_digest: request.weights_digest, tokenizer_digest: d("tokenizer"),
++            preprocessor_digest: d("preprocessor"), quantization_digest: d("quantization"),
++            runtime_digest: d("runtime"), device_digest: d("device"),
++        }, NeuronFeatureObservationV1 { encoder_digest: request.encoder_digest, head_digest: request.head_digest,
++            drive_q24: vec![Q; request.expected_output_width], prediction_q24: vec![0; request.expected_output_width],
++            queue_age_micros: 3, latency_micros: 20, observed_memory_bytes: 4096,
++            transient_allocation_bytes: 4096, status: NeuronFeatureTerminalStatusV1::Succeeded,
++        }).expect("qualification numerical receipt"))
++    }
++}
++
++impl Case {
++    pub async fn new(count: usize, mode: Sources, layout: Layout) -> Self {
++        let fixture = Fixture::new(WitnessMode::Writable).await;
++        let mut definition = source_support::definition();
++        definition.runtime.calibration.expires_after_sequence = 256;
++        if matches!(layout, Layout::WideHistory) {
++            definition.native.width = 256;
++            definition.native.top_k = 16;
++            definition.runtime.state_width = 256;
++            definition.runtime.input_feature_dimension = 512;
++            definition.runtime.native_config_digest = definition.native.digest().expect("native config");
++            definition.runtime.resource_envelope.checkpoint_bytes = 131072;
++            definition.runtime.resource_envelope.transient_allocation_bytes = 65536;
++            definition.max_resident_bytes = 262144;
++            definition.candidates = (0..128).map(|index| CellCandidateV1 {
++                candidate_id: if index == 127 { id("abstain") } else { id(&format!("c{index:03}{}", "x".repeat(28))) },
++                activation_index: index,
++                kind: if index == 127 { CellCandidateKindV1::Abstain } else { CellCandidateKindV1::Action },
++            }).collect();
++        }
++        if matches!(layout, Layout::LargeMemory) { definition.max_input_bytes = 16 * 1024; }
++        let mut cell = open_cell(fixture.root.path(), &definition);
++        let mut control = Control(0);
++        let mut sources = Vec::new();
++        let mut source_indices = BTreeMap::new();
++        let mut queries = Vec::new();
++        let mut outcomes = Vec::new();
++        let mut host = None;
++        for index in 0..count {
++            if index == 0 || matches!(mode, Sources::Distinct) {
++                let mut request = input();
++                request.operation_id = id(&format!("cohort-cell-{index}"));
++                request.monotonic_micros = 10 + index as u64 * 10;
++                request.deadline_micros = request.monotonic_micros + 1000;
++                request.candidates = definition.candidates.iter().map(|candidate| CellCandidateMaskV1 {
++                    candidate_id: candidate.candidate_id.clone(), allowed: true,
++                }).collect();
++                if matches!(layout, Layout::LargeMemory) { request.observation = vec![255; 12 * 1024]; }
++                let now = request.monotonic_micros;
++                let prepared = prepare_cell_step(&definition, &cell, &Encoder(definition.runtime.input_feature_dimension),
++                    request.clone(), now).expect("actual preparation");
++                let inferred = infer_cell(prepared, &mut cell, &mut control, now + 1).expect("actual admission");
++                let proposed = decide_cell(inferred, now + 2).expect("actual transition");
++                let receipt = commit_cell_step(&mut cell, proposed, now + 3).expect("actual commit");
++                let checkpoint = cell.witnessed_checkpoint(&receipt.scope, &receipt.operation_id,
++                    receipt.semantic_request_digest).expect("independent witness");
++                let query = CellHistoricalCheckpointQueryV1 { commit_frame_anchor: checkpoint.shared_frame_anchor,
++                    scope: receipt.scope, operation_id: receipt.operation_id, semantic_request_digest: receipt.semantic_request_digest };
++                let content = cell_decision_source_manifest_v1(&mut cell, query.clone(), &definition, &request).expect("actual manifest");
++                let (replay, source, _) = publish_source(&fixture, content).await;
++                host = Some(replay); sources.push(source); queries.push(query);
++            }
++            let source_index = sources.len() - 1;
++            let source = &sources[source_index];
++            let replay = host.as_ref().expect("existing Replay host");
++            let mut decision = runtime::decision(&format!("cohort-{index}"));
++            decision.candidate_ids = definition.candidates.iter().map(|candidate| candidate.candidate_id.clone()).collect();
++            decision.completeness.candidates_digest = candidate_ids_digest_v2(&decision.candidate_ids);
++            decision.completeness.canonical_order_digest = candidate_order_digest_v2(&decision.candidate_ids);
++            decision.completeness.candidate_count = decision.candidate_ids.len() as u32;
++            let history = cell.witnessed_admission_history(std::slice::from_ref(&queries[source_index])).expect("historical choice");
++            decision.selected_candidate_id = history.admissions[0].checkpoint.receipt.selected_candidate.clone();
++            decision.selected_propensity = ProbabilityQ32::from_raw(1 << 31).expect("Generator declaration");
++            decision.support_digest = source.source_support_digest().as_str().parse().expect("original Memory support");
++            let prepared = replay.prepare_cell_decision_v1(source.policy_id(), &mut cell, &definition, decision)
++                .await.expect("actual source prepare");
++            let decision = prepared.decision().clone();
++            source_indices.insert(decision.record_id.clone(), source_index);
++            let evidence = fixture.signing.sign(LearningEvidenceRoleV1::Generator, &prepared.signing_payload().expect("sign bytes"));
++            let head = fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot").head_digest;
++            let receipt = replay.append_cell_decision_v1(prepared, &mut cell, &definition, &fixture.learning, head, &evidence)
++                .await.expect("original signed Decision");
++            let now = crate::authbus_ingress::now_ms().expect("clock");
++            let outcome = AuthenticatedOutcomeV1 {
++                record_id: id(&format!("cohort-{index}.outcome-record")), outcome_id: id(&format!("cohort-{index}.outcome")),
++                episode_id: decision.episode_id, observer: fixture.signing.principals[1].clone(),
++                observed_at: Some(now - 20), value: Some(FixedQ32::ONE), unit_profile_digest: d("native-units"),
++                support_digest: d("observer-support"), watermark: OutcomeWatermarkV1 {
++                    latest_observable_at: now - 10, expected_delay_profile_digest: d("native-delay"),
++                    terminality: OutcomeTerminalityV1::Terminal, censoring_reason: None,
++                    correction_predecessor: None, finalized_at: Some(now - 5),
++                },
++            };
++            let evidence = fixture.signing.sign(LearningEvidenceRoleV1::Observer, &outcome_signing_payload_v2(&outcome));
++            fixture.learning.with_writer(|w| w.append_outcome(receipt.chain_digest, outcome.clone(), &evidence, now))
++                .expect("lock").expect("actual Outcome");
++            outcomes.push(outcome);
++        }
++        Self { fixture, cell, definition, host: host.expect("nonempty fixture"), sources,
++            source_indices, queries, outcomes, calls: control.0 }
++    }
++
++    pub fn freeze(&self, name: &str) -> (DatasetSnapshotReceiptV3, Vec<SignedDecisionReplayBindingV1>) {
++        self.fixture.learning.with_writer(|writer| {
++            let now = crate::authbus_ingress::now_ms().expect("clock");
++            let plan = DatasetFreezePlanV2 { snapshot_id: id(name), objective_digest: d("native-objective"),
++                inclusion_policy_digest: d("complete-cohort-plan") };
++            let snapshot = writer.snapshot().expect("owner snapshot");
++            let evidence = self.fixture.signing.sign(LearningEvidenceRoleV1::Evaluator,
++                &dataset_freeze_signing_payload_v2(&snapshot, &plan).expect("owner freeze bytes"));
++            let dataset = writer.freeze_dataset(plan, &evidence, now).expect("complete owner dataset");
++            let bindings = writer.read_dataset_records(&dataset, now).expect("all owner records").into_iter()
++                .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_))).map(|record| {
++                    let source = &self.sources[self.source_indices[record.event.record_id()]];
++                    let binding = DecisionReplayBindingV1::for_decision(source, dataset.snapshot.dataset_digest, record).expect("relation");
++                    let evidence = self.fixture.signing.sign(LearningEvidenceRoleV1::Generator,
++                        &decision_replay_binding_payload_v1(&binding).expect("original Generator payload"));
++                    SignedDecisionReplayBindingV1 { binding, evidence }
++                }).collect();
++            (dataset, bindings)
++        }).expect("sole writer")
++    }
++
++    pub async fn observe(&mut self, dataset: &DatasetSnapshotReceiptV3, bindings: &[SignedDecisionReplayBindingV1])
++        -> Result<CellDecisionReplayCohortV1, Error>
++    {
++        self.host.observe_cell_decision_cohort_v1(&mut self.cell, &self.definition,
++            &self.fixture.learning, dataset, bindings).await
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs b/codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs
+new file mode 100644
+index 0000000000..260d414a29
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs
+@@ -0,0 +1,203 @@
++use codex_hepta_learning_ledger::*;
++use codex_hepta_memory::{CognitiveAccess, FederationConsumerAccess, SharedExperienceGrantV1};
++use codex_hepta_neuron::CellExecutionError;
++use codex_hepta_types::FixedQ32;
++use crate::{DecisionReplayBindingErrorV1, DecisionReplayBindingV1,
++    decision_replay_binding_payload_v1, verify_decision_replay_bindings_v1};
++use super::*;
++
++#[path = "shared_terminal_runtime_test_support.rs"]
++mod runtime;
++#[path = "cell_decision_source_test_support.rs"]
++mod source_support;
++#[path = "cell_decision_cohort_test_support.rs"]
++mod support;
++use source_support::{d, id};
++use support::{Case, Layout, Sources, open_cell};
++
++#[tokio::test]
++async fn complete_two_decision_dataset_cold_reads_distinct_sources_in_ledger_order() {
++    let mut case = Case::new(/*count*/ 2, Sources::Distinct, Layout::Small).await;
++    let (dataset, mut bindings) = case.freeze("cohort.dataset");
++    assert_eq!(dataset.snapshot.source_record_digests.len(), 4);
++    bindings.reverse();
++    let expected = case.cell.witnessed_admission_history(&case.queries).expect("actual batch history");
++    let ledger = case.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot");
++    drop(case.cell);
++    let paths = [case.fixture.root.path().join("cell-journal"), case.fixture.root.path().join("cell-witness")];
++    let before = paths.iter().map(std::fs::read).collect::<Result<Vec<_>, _>>().expect("cold bytes");
++    case.cell = open_cell(case.fixture.root.path(), &case.definition);
++    let cohort = case.observe(&dataset, &bindings).await.expect("complete original owner dataset");
++    assert_eq!(cohort.dataset(), &dataset);
++    assert_eq!(cohort.bindings(), bindings);
++    assert_eq!(cohort.records(), ledger.records());
++    assert_eq!(cohort.entries().map(|row| (*row.cell).clone()).collect::<Vec<_>>(), expected.admissions);
++    assert_eq!(cohort.entries().map(|row| (*row.source).clone()).collect::<Vec<_>>(), case.sources);
++    assert_eq!(cohort.entries().map(|row| row.decision.event.record_id().clone()).collect::<Vec<_>>(),
++        vec![id("cohort-0.decision"), id("cohort-1.decision")]);
++    assert_eq!(cohort.sources.len(), 2);
++    assert_eq!(cohort.history.admissions.len(), 2);
++    let other = tempfile::tempdir().expect("different owner");
++    let mut other_cell = open_cell(other.path(), &case.definition);
++    assert!(case.host.observe_cell_decision_cohort_v1(&mut other_cell, &case.definition,
++        &case.fixture.learning, &dataset, &bindings).await.is_err());
++    let mut wrong = case.definition.clone(); wrong.bundle_digest = d("another definition");
++    assert!(case.host.observe_cell_decision_cohort_v1(&mut case.cell, &wrong,
++        &case.fixture.learning, &dataset, &bindings).await.is_err());
++    drop(case.cell);
++    assert_eq!(paths.iter().map(std::fs::read).collect::<Result<Vec<_>, _>>().expect("unchanged files"), before);
++    assert_eq!(case.calls, 2);
++    assert_eq!(case.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot"), ledger);
++}
++
++#[tokio::test]
++async fn shared_source_and_query_preserve_the_original_single_source_digest() {
++    let mut case = Case::new(/*count*/ 2, Sources::Shared, Layout::Small).await;
++    let (dataset, bindings) = case.freeze("shared.dataset");
++    let cohort = case.observe(&dataset, &bindings).await.expect("legitimate shared source");
++    assert_eq!((cohort.sources.len(), cohort.history.admissions.len(), cohort.entries().len()), (1, 1, 2));
++    case.fixture.learning.with_writer(|writer| {
++        let now = crate::authbus_ingress::now_ms().expect("clock");
++        let records = writer.read_dataset_records(&dataset, now).expect("whole dataset");
++        let source = &case.sources[0];
++        let mut keyed: BTreeMap<_, _> = bindings.iter().map(|b| (b.binding.decision_record_id.clone(), source)).collect();
++        // Independent original aggregate construction: do not call the refactored verifier kernel.
++        let mut ordered = BTreeMap::new();
++        for signed in &bindings {
++            let mut bytes = decision_replay_binding_payload_v1(&signed.binding).expect("original payload");
++            bytes.extend_from_slice(Digest32::of_bytes(&signed.evidence.signing_bytes()).as_array());
++            bytes.extend_from_slice(&signed.evidence.signature);
++            ordered.insert(&signed.binding.decision_record_id, Digest32::of_bytes(&bytes));
++        }
++        let mut bytes = b"hepta.agentd.decision-replay-bindings.v1\0".to_vec();
++        bytes.extend_from_slice(writer.verifier().trust_digest().as_array());
++        bytes.extend_from_slice(&(ordered.len() as u64).to_be_bytes());
++        for digest in ordered.values() { bytes.extend_from_slice(digest.as_array()); }
++        let expected = Digest32::of_bytes(&bytes);
++        assert_eq!(verify_decision_replay_bindings_v1(source, source.consumer(), &dataset, &records,
++            writer.verifier(), &bindings, now).expect("legacy API"), expected);
++        assert_eq!(verify_keyed_decision_replay_bindings_v1(&keyed, source.consumer(), &dataset, &records,
++            writer.verifier(), &bindings, now).expect("keyed API"), expected);
++        assert_eq!(cohort.signed_replay_relations_digest(), expected);
++        keyed.remove(&id("cohort-1.decision"));
++        assert!(verify_keyed_decision_replay_bindings_v1(&keyed, source.consumer(), &dataset, &records,
++            writer.verifier(), &bindings, now).is_err());
++        keyed.insert(id("extra.decision"), source);
++        assert!(verify_keyed_decision_replay_bindings_v1(&keyed, source.consumer(), &dataset, &records,
++            writer.verifier(), &bindings, now).is_err());
++        keyed.remove(&id("extra.decision"));
++        keyed.insert(id("cohort-1.decision"), source);
++        let consumer = FederationConsumerAccess::new(source.consumer().agent_id().clone(),
++            Sha256Digest::parse(d("other-workspace").to_string()).expect("digest"));
++        assert!(verify_keyed_decision_replay_bindings_v1(&keyed, &consumer, &dataset, &records,
++            writer.verifier(), &bindings, now).is_err());
++    }).expect("sole writer");
++    assert_eq!(case.calls, 1);
++}
++
++#[tokio::test]
++async fn complete_keyset_and_original_cell_support_reject_replacements_and_signature_reuse() {
++    let mut case = Case::new(/*count*/ 2, Sources::Distinct, Layout::Small).await;
++    let (dataset, bindings) = case.freeze("coverage.dataset");
++    for changed in [vec![bindings[0].clone()], vec![bindings[0].clone(), bindings[0].clone()],
++        vec![bindings[0].clone(), bindings[1].clone(), bindings[1].clone()]] {
++        assert!(matches!(case.observe(&dataset, &changed).await,
++            Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Binding(_))))));
++    }
++    let mut changed = bindings.clone(); changed[1].binding.decision_record_id = id("unrelated");
++    assert!(case.observe(&dataset, &changed).await.is_err());
++    let record = case.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot").records()[0].clone();
++    let mut changed = bindings.clone();
++    changed[0].binding = DecisionReplayBindingV1::for_decision(&case.sources[1], dataset.snapshot.dataset_digest, &record).expect("new claim");
++    changed[0].evidence = case.fixture.signing.sign(LearningEvidenceRoleV1::Generator,
++        &decision_replay_binding_payload_v1(&changed[0].binding).expect("legitimate new signature"));
++    assert!(matches!(case.observe(&dataset, &changed).await, Err(Error::Binding("original signed Cell support"))));
++    let mut changed = bindings.clone(); changed[0].evidence = bindings[1].evidence.clone();
++    assert!(matches!(case.observe(&dataset, &changed).await,
++        Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Evidence(_))))));
++}
++
++#[tokio::test]
++async fn real_correction_requires_a_new_whole_dataset_and_current_memory_revocation_rejects_it() {
++    let mut case = Case::new(/*count*/ 2, Sources::Distinct, Layout::Small).await;
++    let (dataset, bindings) = case.freeze("before-correction");
++    case.observe(&dataset, &bindings).await.expect("initial current cohort");
++    let mut correction = case.outcomes[0].clone();
++    correction.record_id = id("correction.record"); correction.outcome_id = id("correction.outcome");
++    correction.value = Some(FixedQ32::from_raw(2 << 32));
++    correction.watermark.correction_predecessor = Some(case.outcomes[0].outcome_id.clone());
++    let evidence = case.fixture.signing.sign(LearningEvidenceRoleV1::Observer, &outcome_signing_payload_v2(&correction));
++    case.fixture.learning.with_writer(|w| {
++        let head = w.snapshot().expect("snapshot").head_digest;
++        w.append_outcome(head, correction, &evidence, crate::authbus_ingress::now_ms().expect("clock"))
++    }).expect("lock").expect("real correction");
++    assert!(matches!(case.observe(&dataset, &bindings).await, Err(Error::Ledger(_))));
++    let (current, current_bindings) = case.freeze("after-correction");
++    let cohort = case.observe(&current, &current_bindings).await.expect("original corrected complete snapshot");
++    assert_eq!(cohort.entries().len(), 2);
++    assert_eq!(cohort.records().len(), 4);
++    assert!(case.observe(&current, &bindings).await.is_err());
++    let access = CognitiveAccess::agent_private(case.fixture.source.owner_agent_id().clone());
++    let source = &case.sources[0];
++    case.sources[0] = case.fixture.source.grant_shared_experience(&access, &SharedExperienceGrantV1 {
++        memory_id: source.memory().id.memory_id.clone(), memory_revision: source.memory().id.revision,
++        consumer: source.consumer().clone(), purpose: source.purpose().clone(),
++        expires_at_unix_seconds: source.expires_at_unix_seconds() - 1,
++    }, source.policy_revision()).await.expect("actual owner policy revision");
++    assert!(matches!(case.observe(&current, &current_bindings).await,
++        Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Binding("Decision/source relation"))))));
++    let (current, current_bindings) = case.freeze("after-policy-revision");
++    case.observe(&current, &current_bindings).await.expect("new original Generator bindings to current grant");
++    case.fixture.source.revoke_shared_experience(&access, &case.sources[1]).await.expect("owner revocation");
++    assert!(matches!(case.observe(&current, &current_bindings).await, Err(Error::Source(_))));
++    // Missing coverage fails before even attempting this now-revoked Memory source.
++    assert!(matches!(case.observe(&current, &current_bindings[..1]).await,
++        Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Binding(_))))));
++}
++
++#[tokio::test]
++async fn final_clock_rechecks_original_source_generator_and_dataset_windows_without_sleep_or_resigning() {
++    let mut case = Case::new(/*count*/ 2, Sources::Distinct, Layout::Small).await;
++    let (dataset, bindings) = case.freeze("original-windows");
++    let expiry = bindings[0].evidence.expires_at;
++    case.observe(&dataset, &bindings).await.expect("actual current original windows");
++    case.fixture.learning.with_writer(|writer| {
++        let records = writer.read_dataset_records(&dataset, crate::authbus_ingress::now_ms().expect("clock")).expect("actual records");
++        let sources = bindings.iter().map(|signed| (signed.binding.decision_record_id.clone(),
++            &case.sources[case.source_indices[&signed.binding.decision_record_id]])).collect();
++        assert!(validate_final_sources(&sources, &dataset, &records, writer.verifier(), &bindings, expiry).is_ok());
++        assert!(matches!(validate_final_sources(&sources, &dataset, &records, writer.verifier(), &bindings, expiry + 1),
++            Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Evidence(SignedEvidenceError::ValidityWindow))))));
++        assert!(matches!(validate_final_sources(&sources, &dataset, &records, writer.verifier(), &bindings, dataset.producer.expires_at + 1),
++            Err(Error::Source(SharedTerminalCellError::SourceRelation(DecisionReplayBindingErrorV1::Dataset(_))))));
++        for source in &case.sources {
++            let end = source.expires_at_unix_seconds() as u64 * 1000;
++            assert!(matches!(validate_final_sources(&sources, &dataset, &records, writer.verifier(), &bindings, end),
++                Err(Error::Source(SharedTerminalCellError::Source(_)))));
++        }
++    }).expect("same original writer and credentials");
++}
++
++#[tokio::test]
++async fn cohort_caps_decisions_records_and_complete_memory_material() {
++    let mut case = Case::new(/*count*/ 24, Sources::Distinct, Layout::LargeMemory).await;
++    let (dataset, bindings) = case.freeze("memory-capacity");
++    assert!(matches!(case.observe(&dataset, &bindings).await, Err(Error::Binding("cohort Memory material bound"))));
++    let too_many = vec![bindings[0].clone(); 65];
++    assert!(matches!(case.observe(&dataset, &too_many).await, Err(Error::Binding("Cell cohort bounds"))));
++    let mut too_large = dataset.clone(); too_large.snapshot.source_record_digests = vec![d("bound-only"); 4097];
++    assert!(matches!(case.observe(&too_large, &bindings).await, Err(Error::Binding("Cell cohort bounds"))));
++}
++
++#[tokio::test]
++async fn one_batch_history_limit_cannot_be_bypassed_with_individually_valid_sources() {
++    // Raw state/features plus 128 original policy IDs/probabilities already exceed
++    // 1 MiB: 32 * (2 * 10488 + 4096 + 4096 + 127 * 48 + 23) - 10488 = 1118696.
++    // Keep 32 Decisions + 32 Outcomes within the original Ledger's 64 records.
++    let mut case = Case::new(/*count*/ 32, Sources::Distinct, Layout::WideHistory).await;
++    let (dataset, bindings) = case.freeze("history-capacity");
++    assert!(case.cell.witnessed_admission_history(&case.queries[..2]).is_ok());
++    assert!(matches!(case.observe(&dataset, &bindings).await, Err(Error::Cell(CellExecutionError::CapacityExceeded))));
++    assert!(case.cell.witnessed_admission_history(&case.queries[..2]).is_ok());
++    assert_eq!(case.calls, 32);
++}
 diff --git a/codex-rs/hepta-agentd/src/cell_decision_replay.rs b/codex-rs/hepta-agentd/src/cell_decision_replay.rs
 new file mode 100644
-index 0000000000..9df5a64b04
+index 0000000000..d0deb9436e
 --- /dev/null
 +++ b/codex-rs/hepta-agentd/src/cell_decision_replay.rs
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,180 @@
 +//! Concrete owner adapters for one prospective Cell/Decision/Replay relation.
 +//!
 +//! No daemon owns a Cell journal through this module yet. These APIs use the
@@ -155,8 +786,11 @@ index 0000000000..9df5a64b04
 +        })??;
 +        require_same_source(&source, self.read_source(policy_id).await?)?;
 +        learning.with_writer(|writer| -> Result<(), Error> {
++            let read_at = current_time(&source)?;
++            let records = writer.read_dataset_records(dataset, read_at)?;
++            // Use one fresh time after the final owner read for both the
++            // retained Memory window and every original signed relation.
 +            let now = current_time(&source)?;
-+            let records = writer.read_dataset_records(dataset, now)?;
 +            let current = verify_decision_replay_bindings_v1(&source, source.consumer(),
 +                dataset, &records, writer.verifier(), bindings, now)
 +                .map_err(SharedTerminalCellError::from)?;
@@ -183,10 +817,10 @@ index 0000000000..9df5a64b04
 +}
 diff --git a/codex-rs/hepta-agentd/src/cell_decision_source.rs b/codex-rs/hepta-agentd/src/cell_decision_source.rs
 new file mode 100644
-index 0000000000..53f012a3e9
+index 0000000000..33f71456f1
 --- /dev/null
 +++ b/codex-rs/hepta-agentd/src/cell_decision_source.rs
-@@ -0,0 +1,240 @@
+@@ -0,0 +1,257 @@
 +//! Prospective Cell provenance stored by the existing Memory owner.
 +//!
 +//! This bounded manifest contains original request bytes and must be published
@@ -330,6 +964,17 @@ index 0000000000..53f012a3e9
 +        owner: &mut CellOwnerJournalV1<W>,
 +        definition: &CellDefinitionV1,
 +    ) -> Result<(Self, CellHistoricalAdmissionV1), CellDecisionSourceErrorV1> {
++        let (manifest, query) = Self::parse(source, definition)?;
++        let mut history = owner.witnessed_admission_history(&[query])?;
++        let row = history.admissions.remove(0);
++        manifest.require_history(history.journal_header_digest, &row)?;
++        Ok((manifest, row))
++    }
++
++    pub(crate) fn parse(
++        source: &SharedExperienceUseV1,
++        definition: &CellDefinitionV1,
++    ) -> Result<(Self, CellHistoricalCheckpointQueryV1), CellDecisionSourceErrorV1> {
 +        let content = &source.memory().content;
 +        if content.len() > MAX_MANIFEST_BYTES {
 +            return Err(CellDecisionSourceErrorV1::Binding("manifest byte bound"));
@@ -362,15 +1007,21 @@ index 0000000000..53f012a3e9
 +        {
 +            return Err(CellDecisionSourceErrorV1::Binding("manifest semantic input"));
 +        }
-+        let mut history = owner.witnessed_admission_history(&[query])?;
-+        let row = history.admissions.remove(0);
-+        if history.journal_header_digest != digest(&manifest.header)?
-+            || row.checkpoint.partition_snapshot.definition_digest != digest(&manifest.definition)?
-+            || request_digest(&row.admission_at_commit.model_request) != digest(&manifest.request)?
++        Ok((manifest, query))
++    }
++
++    pub(crate) fn require_history(
++        &self,
++        journal_header_digest: Digest32,
++        row: &CellHistoricalAdmissionV1,
++    ) -> Result<(), CellDecisionSourceErrorV1> {
++        if journal_header_digest != digest(&self.header)?
++            || row.checkpoint.partition_snapshot.definition_digest != digest(&self.definition)?
++            || request_digest(&row.admission_at_commit.model_request) != digest(&self.request)?
 +        {
 +            return Err(CellDecisionSourceErrorV1::Binding("manifest Cell history"));
 +        }
-+        Ok((manifest, row))
++        Ok(())
 +    }
 +
 +    pub(crate) fn require_decision(
@@ -802,10 +1453,10 @@ index 0000000000..4cf8b5b951
 +}
 diff --git a/codex-rs/hepta-agentd/src/cell_terminal_head.rs b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
 new file mode 100644
-index 0000000000..1ed7603738
+index 0000000000..51c0cf308b
 --- /dev/null
 +++ b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
-@@ -0,0 +1,309 @@
+@@ -0,0 +1,313 @@
 +//! Owner-derived selected-action terminal mean rows, for an independent critic.
 +//!
 +//! This is eta=0, unit-weight regression of the declared terminal scalar under
@@ -1004,11 +1655,15 @@ index 0000000000..1ed7603738
 +            || request.feature_vector_q24.len() != contract.feature_width
 +        { return Err(CellTerminalHeadErrorV1::Binding("fixed feature/action/behavior profile")); }
 +        let (outcome, target_q24, frozen_at) = learning.with_writer(|writer| -> Result<_, CellTerminalHeadErrorV1> {
++            let read_at = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            let records = writer.read_dataset_records(dataset, read_at)?;
++            // The owner read can block. Check all retained credentials against
++            // one actual clock after that I/O, including the original producer
++            // and Generator evidence in the complete relation verifier below.
 +            let now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
 +            observed.source.revalidate_time_window(i64::try_from(now / 1000)
 +                .map_err(|_| CellTerminalHeadErrorV1::Binding("source clock range"))?)
 +                .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
-+            let records = writer.read_dataset_records(dataset, now)?;
 +            let relation = verify_decision_replay_bindings_v1(&observed.source, observed.source.consumer(),
 +                dataset, &records, writer.verifier(), bindings, now)
 +                .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
@@ -2246,23 +2901,26 @@ index 0000000000..9283c31c43
 +    }
 +}
 diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
-index 935384a659..d2cb1afa25 100644
+index 935384a659..705e1dc8dc 100644
 --- a/codex-rs/hepta-agentd/src/lib.rs
 +++ b/codex-rs/hepta-agentd/src/lib.rs
-@@ -13,6 +13,9 @@ mod automation;
+@@ -13,6 +13,10 @@ mod automation;
  mod automation_effect_host;
  mod automation_recovery;
  mod browser_servo;
++mod cell_decision_cohort;
 +mod cell_decision_replay;
 +mod cell_decision_source;
 +mod cell_terminal_head;
  pub mod cell_split_owner;
  mod client;
  mod cognitive_context;
-@@ -58,6 +61,22 @@ mod shared_terminal_publication;
+@@ -58,6 +62,24 @@ mod shared_terminal_publication;
  mod shared_terminal_runtime;
  mod shared_terminal_source_binding;
  mod state;
++pub use cell_decision_cohort::CellDecisionReplayCohortEntryV1;
++pub use cell_decision_cohort::CellDecisionReplayCohortV1;
 +pub use cell_decision_replay::CellDecisionReplayObservationV1;
 +pub use cell_decision_source::CellDecisionSourceErrorV1;
 +pub use cell_decision_source::PreparedCellDecisionV1;
@@ -2282,6 +2940,119 @@ index 935384a659..d2cb1afa25 100644
  pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
  pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
  pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
+@@ -333,3 +355,4 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
+ pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
+ pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
+ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
++pub use shared_terminal_source_binding::verify_keyed_decision_replay_bindings_v1;
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs b/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs
+index 3ba1e4ceaf..2ace089b0d 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs
+@@ -167,8 +167,49 @@ pub fn verify_decision_replay_bindings_v1(
+     bindings: &[SignedDecisionReplayBindingV1],
+     now: u64,
+ ) -> Result<Digest32, DecisionReplayBindingErrorV1> {
+-    if source.consumer() != consumer
+-        || dataset.snapshot.objective_digest != verifier.objective_digest()
++    if source.consumer() != consumer {
++        return Err(DecisionReplayBindingErrorV1::Binding("owner/dataset bounds"));
++    }
++    let decisions = complete_decision_records(dataset, records, verifier, bindings, now)?;
++    verify_relations(dataset.snapshot.dataset_digest, &decisions, verifier, bindings, now,
++        |_| Some(source))
++}
++
++/// Verify the same complete signed relation set with a source for each Decision.
++/// The map must cover exactly the original authenticated Decision IDs. Shared
++/// sources are permitted; every source must name the same consumer. This pure
++/// check neither reads Memory nor refreshes its validity windows or permissions.
++pub fn verify_keyed_decision_replay_bindings_v1(
++    sources: &BTreeMap<StableId, &SharedExperienceUseV1>,
++    consumer: &FederationConsumerAccess,
++    dataset: &DatasetSnapshotReceiptV3,
++    records: &[impl Borrow<LedgerRecord>],
++    verifier: &LearningEvidenceVerifierV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    now: u64,
++) -> Result<Digest32, DecisionReplayBindingErrorV1> {
++    if sources.is_empty() || sources.len() > MAX_SOURCE_RECORDS
++        || sources.values().any(|source| source.consumer() != consumer)
++    {
++        return Err(DecisionReplayBindingErrorV1::Binding("owner/dataset bounds"));
++    }
++    let decisions = complete_decision_records(dataset, records, verifier, bindings, now)?;
++    if decisions.len() != sources.len() || decisions.keys().any(|id| !sources.contains_key(*id)) {
++        return Err(DecisionReplayBindingErrorV1::Binding("complete Decision source set"));
++    }
++    verify_relations(dataset.snapshot.dataset_digest, &decisions, verifier, bindings, now,
++        |id| sources.get(id).copied())
++}
++
++// Shared complete-dataset preflight also bounds owner work before any Memory I/O.
++pub(crate) fn complete_decision_records<'a>(
++    dataset: &DatasetSnapshotReceiptV3,
++    records: &'a [impl Borrow<LedgerRecord>],
++    verifier: &LearningEvidenceVerifierV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    now: u64,
++) -> Result<BTreeMap<&'a StableId, &'a LedgerRecord>, DecisionReplayBindingErrorV1> {
++    if dataset.snapshot.objective_digest != verifier.objective_digest()
+         || records.is_empty()
+         || records.len() > MAX_SOURCE_RECORDS
+         || dataset.snapshot.source_record_digests.len() != records.len()
+@@ -205,7 +246,7 @@ pub fn verify_decision_replay_bindings_v1(
+             LedgerEvent::AuthenticatedDecisionV2(decision) => {
+                 if decision.objective_digest != verifier.objective_digest()
+                     || decisions
+-                        .insert(&decision.record_id, (record, decision))
++                        .insert(&decision.record_id, record)
+                         .is_some()
+                 {
+                     return Err(DecisionReplayBindingErrorV1::Binding("Decision identity"));
+@@ -229,15 +270,39 @@ pub fn verify_decision_replay_bindings_v1(
+             "complete Decision relation set",
+         ));
+     }
++    let mut seen = BTreeSet::new();
++    for signed in bindings {
++        if !decisions.contains_key(&signed.binding.decision_record_id) {
++            return Err(DecisionReplayBindingErrorV1::Binding("unexpected Decision relation"));
++        }
++        if !seen.insert(&signed.binding.decision_record_id) {
++            return Err(DecisionReplayBindingErrorV1::Binding("duplicate Decision relation"));
++        }
++    }
++    Ok(decisions)
++}
++
++fn verify_relations<'a>(
++    dataset_digest: Digest32,
++    decisions: &BTreeMap<&StableId, &LedgerRecord>,
++    verifier: &LearningEvidenceVerifierV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    now: u64,
++    source_for: impl Fn(&StableId) -> Option<&'a SharedExperienceUseV1>,
++) -> Result<Digest32, DecisionReplayBindingErrorV1> {
+     let mut authenticated = BTreeMap::new();
+     for signed in bindings {
+-        let Some((record, decision)) = decisions.get(&signed.binding.decision_record_id) else {
++        let Some(record) = decisions.get(&signed.binding.decision_record_id) else {
+             return Err(DecisionReplayBindingErrorV1::Binding(
+                 "unexpected Decision relation",
+             ));
+         };
+-        let expected =
+-            DecisionReplayBindingV1::for_decision(source, dataset.snapshot.dataset_digest, record)?;
++        let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event else {
++            return Err(DecisionReplayBindingErrorV1::Binding("authenticated Decision"));
++        };
++        let source = source_for(&signed.binding.decision_record_id)
++            .ok_or(DecisionReplayBindingErrorV1::Binding("complete Decision source set"))?;
++        let expected = DecisionReplayBindingV1::for_decision(source, dataset_digest, record)?;
+         if signed.binding != expected {
+             return Err(DecisionReplayBindingErrorV1::Binding(
+                 "Decision/source relation",
 diff --git a/codex-rs/hepta-infer-core/src/durable_control.rs b/codex-rs/hepta-infer-core/src/durable_control.rs
 index ded28965e4..fa4efe81fc 100644
 --- a/codex-rs/hepta-infer-core/src/durable_control.rs

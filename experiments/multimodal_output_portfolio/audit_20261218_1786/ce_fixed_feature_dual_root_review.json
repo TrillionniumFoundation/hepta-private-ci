@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.fixed-feature-ce-dual.root-review.v1",
+  "document": "ce_fixed_feature_dual_edit_zh.md",
+  "document_sha256": "edd5a7ceb98760d9777f7c23beb9ad98e2d241dcc6f030b7d3706f34af44fea8",
+  "root_read_complete": true,
+  "analytic_checks": [
+    "Conjugate value and extended-real domain, including unattained finite-r supremum at v=-1/eta, derived directly.",
+    "Complete-square identity for J(theta)-D(v) checked algebraically; primal stationary equations construct an interior dual optimum with zero gap.",
+    "Strict concavity and uniqueness checked without requiring X full rank or claiming a uniform global strong-concavity constant.",
+    "Sample-span parameter edit and bias regularization match the declared fixed-feature unit-weight objective.",
+    "Single-row root, strict bracket, Lambert W rearrangement and positive-risk-to-zero compact-interval limit checked.",
+    "Weak duality and strong convexity for the declared unconstrained empirical objective yield the displayed parameter-error bound; strict numerical gap treatment retained.",
+    "Shard contributions aggregate before the global squared norm; cross-shard terms are retained and N is per action."
+  ],
+  "required_corrections_remaining": [],
+  "implementation_and_scope": [
+    "No numerical solver, new fitted result, sampling, runtime performance measurement, Q24 nonzero-risk deployment or HIA execution.",
+    "Fixed-feature empirical CE only; encoder/decoder/forward-law or moving-bootstrap target changes require separate analysis.",
+    "A single terminal sample does not identify its conditional risk law; an unregularized sample has only its prediction y fixed, not generally a unique parameter vector."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.terminal-freeze-final-clock.source.v1",
+  "base_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "base_tree": "c9fdf04a57f782e4e0c176fcffd20f6ad2d719d4",
+  "source_path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+  "bytes": 17624,
+  "lines": 313,
+  "sha256": "0d1412caded921b93e045ebad4c321a9da6d1623e8baac568d4fa0ca88491628",
+  "git_blob": "51c0cf308b1302c8dcc577512346c183b951b730",
+  "patch_sha256": "a2ed9e86307cba929eaa886b4976c079895dfebe20aa34e0d4569609025c4c03",
+  "change": "Read original dataset at read_at, then take actual now and check retained Memory, full dataset/producer/Generator signatures, Outcome times and frozen_at against that clock. No further owner I/O in the synchronous row assembly.",
+  "scope": "Standalone terminal freeze/revalidate/fit final-clock correction; no API, signature domain, scope, numeric formula or F publication format change.",
+  "native_execution": "pending original four-package integrated gate; no Rust test or formatter result claimed for this new change",
+  "compatibility": "Existing E and F original-owner tests are retained; source review covers ordering. No artificial clock API or test-only production hook added."
+}

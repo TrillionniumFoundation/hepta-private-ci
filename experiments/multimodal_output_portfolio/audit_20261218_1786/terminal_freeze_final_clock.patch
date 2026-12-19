@@ -1,0 +1,21 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_head.rs b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+index 1ed7603738..51c0cf308b 100644
+--- a/codex-rs/hepta-agentd/src/cell_terminal_head.rs
++++ b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+@@ -196,11 +196,15 @@ impl AgentdSharedReplayHostV1 {
+             || request.feature_vector_q24.len() != contract.feature_width
+         { return Err(CellTerminalHeadErrorV1::Binding("fixed feature/action/behavior profile")); }
+         let (outcome, target_q24, frozen_at) = learning.with_writer(|writer| -> Result<_, CellTerminalHeadErrorV1> {
++            let read_at = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            let records = writer.read_dataset_records(dataset, read_at)?;
++            // The owner read can block. Check all retained credentials against
++            // one actual clock after that I/O, including the original producer
++            // and Generator evidence in the complete relation verifier below.
+             let now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
+             observed.source.revalidate_time_window(i64::try_from(now / 1000)
+                 .map_err(|_| CellTerminalHeadErrorV1::Binding("source clock range"))?)
+                 .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
+-            let records = writer.read_dataset_records(dataset, now)?;
+             let relation = verify_decision_replay_bindings_v1(&observed.source, observed.source.consumer(),
+                 dataset, &records, writer.verifier(), bindings, now)
+                 .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
