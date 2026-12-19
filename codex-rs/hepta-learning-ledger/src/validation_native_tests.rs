@@ -18,7 +18,10 @@ fn native_typed_outcome_matches_original_presence_and_full_u64_time_order() {
     let times = [0, 1, 1_u64 << 63, u64::MAX - 1, u64::MAX];
     let mut count = 0;
     let base = fixture::authenticated_outcome(
-        "outcome-record", "outcome", /*predecessor*/ None, /*value*/ 1,
+        "outcome-record",
+        "outcome",
+        /*predecessor*/ None,
+        /*value*/ 1,
     );
     for terminality in [
         AuthenticatedOutcomeTerminality::Pending,
@@ -57,11 +60,10 @@ fn native_typed_retrieval_preserves_original_limit_and_error_order() {
     let LedgerEvent::RetrievalAssignment(base) = fixture::retrieval_assignment() else {
         panic!("retrieval fixture");
     };
-    let sets = [
-        vec![], vec![0], vec![1], vec![0, 1], vec![2], vec![0; 17],
-    ];
+    let sets = [vec![], vec![0], vec![1], vec![0, 1], vec![2], vec![0; 17]];
     let propensities = [
-        fixture::must(ProbabilityQ32::from_raw(/*raw*/ 0)), ProbabilityQ32::ONE,
+        fixture::must(ProbabilityQ32::from_raw(/*raw*/ 0)),
+        ProbabilityQ32::ONE,
     ];
     let mut count = 0;
     for candidates in [0, 1, 2, 512, 513] {
@@ -81,8 +83,8 @@ fn native_typed_retrieval_preserves_original_limit_and_error_order() {
                                     value.assignment_propensity = assignment_propensity;
                                     value.delivery_propensity = delivery_propensity;
                                     value.context_exposed = exposed;
-                                    value.published_context_digest = published
-                                        .then(|| Digest32::of_bytes(b"published-context"));
+                                    value.published_context_digest =
+                                        published.then(|| Digest32::of_bytes(b"published-context"));
                                     assert_eq!(
                                         retrieval_assignment(&value),
                                         reference::retrieval_assignment(&value),
@@ -102,21 +104,32 @@ fn native_typed_retrieval_preserves_original_limit_and_error_order() {
 #[test]
 fn native_typed_credit_uses_full_i128_conservation_without_wrapped_matches() {
     let mut batches = vec![
-        vec![], vec![i64::MIN], vec![i64::MAX], vec![i64::MIN, i64::MAX],
-        vec![i64::MAX, i64::MAX], vec![i64::MIN, i64::MIN],
-        vec![i64::MAX; 256], vec![i64::MIN; 256],
+        vec![],
+        vec![i64::MIN],
+        vec![i64::MAX],
+        vec![i64::MIN, i64::MAX],
+        vec![i64::MAX, i64::MAX],
+        vec![i64::MIN, i64::MIN],
+        vec![i64::MAX; 256],
+        vec![i64::MIN; 256],
     ];
-    batches.push((0..256).map(|i| if i % 2 == 0 { i64::MIN } else { i64::MAX }).collect());
+    batches.push(
+        (0..256)
+            .map(|i| if i % 2 == 0 { i64::MIN } else { i64::MAX })
+            .collect(),
+    );
     for credits in batches {
         for residual in [i64::MIN, -1, 0, 1, 2, i64::MAX] {
             for terminal in [i64::MIN, -1, 0, 1, i64::MAX] {
                 let mut value = fixture::atomic_credit_batch("outcome", /*terminal*/ 120);
-                value.allocations = credits.iter().enumerate().map(|(index, &raw)| {
-                    CreditAllocationRecordV2 {
+                value.allocations = credits
+                    .iter()
+                    .enumerate()
+                    .map(|(index, &raw)| CreditAllocationRecordV2 {
                         target_artifact_id: fixture::id(&format!("artifact-{index}")),
                         credit: FixedQ32::from_raw(raw),
-                    }
-                }).collect();
+                    })
+                    .collect();
                 value.conservation_residual = FixedQ32::from_raw(residual);
                 value.terminal_outcome = FixedQ32::from_raw(terminal);
                 assert_eq!(
@@ -190,23 +203,28 @@ fn native_reply_rejects_status_from_another_domain() {
                 (Domain::Credit, 10) => Err(LedgerError::CreditConservation),
                 _ => Err(LedgerError::NativeBoundary),
             };
-            assert_eq!(execute_with(domain, &[], |_, output, _| {
-                output[..8].copy_from_slice(&1_u64.to_le_bytes());
-                output[8..].copy_from_slice(&status.to_le_bytes());
-                Ok(16)
-            }), expected);
+            assert_eq!(
+                execute_with(domain, &[], |_, output, _| {
+                    output[..8].copy_from_slice(&1_u64.to_le_bytes());
+                    output[8..].copy_from_slice(&status.to_le_bytes());
+                    Ok(16)
+                }),
+                expected
+            );
         }
     }
 }
 
 #[test]
 fn native_transport_fault_scope_restores_on_unwind_and_does_not_cross_threads() {
-    let panic = std::panic::catch_unwind(|| fixture::with_unavailable(|| {
-        assert_eq!(fixture::check_transport(), Err(LedgerError::NativeBoundary));
-        let other = std::thread::spawn(fixture::check_transport);
-        assert_eq!(fixture::must(other.join()), Ok(()));
-        panic!("restore the caller-local transport fault");
-    }));
+    let panic = std::panic::catch_unwind(|| {
+        fixture::with_unavailable(|| {
+            assert_eq!(fixture::check_transport(), Err(LedgerError::NativeBoundary));
+            let other = std::thread::spawn(fixture::check_transport);
+            assert_eq!(fixture::must(other.join()), Ok(()));
+            panic!("restore the caller-local transport fault");
+        })
+    });
     assert!(panic.is_err());
     assert_eq!(fixture::check_transport(), Ok(()));
     assert_eq!(LedgerError::NativeBoundary.code(), "LRN-E013");

@@ -12,9 +12,7 @@ use crate::RetrievalAssignmentFact;
 const MAX_RETRIEVAL_CANDIDATES: usize = 512;
 const MAX_RETRIEVAL_SELECTED: usize = 16;
 
-pub(super) fn outcome_state(
-    outcome: &AuthenticatedOutcomeRecordV2,
-) -> Result<(), LedgerError> {
+pub(super) fn outcome_state(outcome: &AuthenticatedOutcomeRecordV2) -> Result<(), LedgerError> {
     if outcome.observer_authority_epoch == 0 {
         return Err(LedgerError::InvalidAuthorityEpoch);
     }
@@ -116,7 +114,9 @@ pub(super) fn retrieval_assignment(
     Ok(())
 }
 
-pub(super) fn credit_conservation(batch: &CreditAllocationBatchRecordV2) -> Result<(), LedgerError> {
+pub(super) fn credit_conservation(
+    batch: &CreditAllocationBatchRecordV2,
+) -> Result<(), LedgerError> {
     let allocated = batch
         .allocations
         .iter()

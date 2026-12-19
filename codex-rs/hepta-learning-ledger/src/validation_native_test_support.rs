@@ -104,7 +104,10 @@ pub(crate) fn authenticated_outcome(
     }
 }
 
-pub(crate) fn atomic_credit_batch(outcome_id: &str, terminal: i64) -> CreditAllocationBatchRecordV2 {
+pub(crate) fn atomic_credit_batch(
+    outcome_id: &str,
+    terminal: i64,
+) -> CreditAllocationBatchRecordV2 {
     CreditAllocationBatchRecordV2 {
         record_id: id("record-credit-batch-1"),
         batch_id: id("credit-batch-1"),

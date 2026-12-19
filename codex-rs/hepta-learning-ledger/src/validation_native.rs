@@ -73,7 +73,9 @@ pub(crate) fn retrieval_assignment(value: &RetrievalAssignmentFact) -> Result<()
     execute(Domain::Retrieval, &source)
 }
 
-pub(crate) fn credit_conservation(value: &CreditAllocationBatchRecordV2) -> Result<(), LedgerError> {
+pub(crate) fn credit_conservation(
+    value: &CreditAllocationBatchRecordV2,
+) -> Result<(), LedgerError> {
     // The owner has already checked non-empty, the 256-row limit, uniqueness
     // and independent authority. The kernel sums signed i64 values as i128.
     if value.allocations.len() > 256 {
@@ -105,13 +107,15 @@ fn execute_with(
 ) -> Result<(), LedgerError> {
     let mut output = [0xA5_u8; 16];
     let mut workspace = [];
-    let written = invoke(source, &mut output, &mut workspace)
-        .map_err(|_| LedgerError::NativeBoundary)?;
+    let written =
+        invoke(source, &mut output, &mut workspace).map_err(|_| LedgerError::NativeBoundary)?;
     if written != 16 || output[..8] != 1_u64.to_le_bytes() {
         return Err(LedgerError::NativeBoundary);
     }
     let status = u64::from_le_bytes(
-        output[8..].try_into().map_err(|_| LedgerError::NativeBoundary)?,
+        output[8..]
+            .try_into()
+            .map_err(|_| LedgerError::NativeBoundary)?,
     );
     // A valid error in another operation is still an invalid reply here.
     match (domain, status) {
