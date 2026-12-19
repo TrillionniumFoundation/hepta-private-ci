@@ -1,0 +1,711 @@
+{
+  "schema": "hepta.c911-postprocess-exact-delta.v1",
+  "method": "Plain text replacement and JSON field replay only.",
+  "helper": {
+    "before": {
+      "bytes": 30208,
+      "sha256": "addb0ac5bf5bc7fb331e0dc1ee466a6ee33006475e996d0d7a8c17b53dac6f0d",
+      "git_blob": "ce0116972c905e5f5dafeee7211509b30abd253d",
+      "lf_lines": 408
+    },
+    "after": {
+      "bytes": 34177,
+      "sha256": "df558b868aab886614cd5516625279cab29cdb91a7ab8b5e42962c398670368e",
+      "git_blob": "39b86c49197b3bae31daa436221b0332cd406b21",
+      "lf_lines": 422
+    },
+    "replacements": [
+      {
+        "label": "doc",
+        "old": "\"\"\"Fixed-source CLI build -> whole worker-host tests -> scoped fix -> format.\"\"\"",
+        "new": "\"\"\"Fixed-source postprocessing only; bind original passed tests without rerunning them.\"\"\""
+      },
+      {
+        "label": "gate path",
+        "old": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_observation_worker_actions_v1\"",
+        "new": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1\""
+      },
+      {
+        "label": "workflow",
+        "old": "WORKFLOW = \".github/workflows/ndu-microbatch-observation-worker-v1.yml\"",
+        "new": "WORKFLOW = \".github/workflows/ndu-microbatch-worker-postprocess-c911-v1.yml\""
+      },
+      {
+        "label": "explicit fix bound",
+        "old": "LIMITS = {\"command_deadline\": 4500, \"build_codex\": 1800, \"test\": 1800, \"fix\": 600, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}",
+        "new": "LIMITS = {\"command_deadline\": 4500, \"fix\": 1800, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}"
+      },
+      {
+        "label": "immutable prior pins",
+        "old": "SNAPSHOT_PATH_LIMIT = 384\n",
+        "new": "SNAPSHOT_PATH_LIMIT = 384\nPRIOR_EVENT = \"ecec61a30f74bc34d64e4662b3aaa673f6f5ce48\"\nPRIOR_RUN, PRIOR_JOB = 50479132867, 155757190587\nPRIOR_FILES = {\n    \"execution_receipt.json\": {\"bytes\":846888,\"sha256\":\"6a9989d15b90e41d7e231db10b84e3dcc7e855264421b4aa19583a178e2957fe\",\"git_blob\":\"26c379436af5f544f56842ebf0101d2ee81489a7\"},\n    \"junit.xml\": {\"bytes\":32491,\"sha256\":\"0748fbce6ba226ed9154ab7edc47a7c94794c1f9b7f419c3a4946919889e3e56\",\"git_blob\":\"43bb12c03fd149d782f7bfd6bef3370042022abe\"},\n    \"workflow_context.json\": {\"bytes\":208,\"sha256\":\"eaba846fce80ccf570a3bb61eb299530fbba8b391550cf11c1485041b457b24e\",\"git_blob\":\"a62135ef8710c0cbe08995b8247135af5625656e\"},\n    \"workflow_steps.json\": {\"bytes\":831,\"sha256\":\"d639c2da60f274db7944a7e6e4f2b66307f43a1f3b740ce7e9ca6b350cf8632a\",\"git_blob\":\"e3b53cd461dc051554844e177dbde8ea26a6f1de\"},\n    \"RUN_ACTIONS.original.json\": {\"bytes\":98392,\"sha256\":\"c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715\",\"git_blob\":\"08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd\"},\n    \"normal_run.json\": {\"bytes\":14975,\"sha256\":\"97d02f3de6fc81f5ca69f18e4825320ad1034b29771cd8a1f6791302a140d18b\",\"git_blob\":\"341d0a6e3c00ac407c0dd547ca9f77816357195d\"},\n    \"normal_jobs.json\": {\"bytes\":2430,\"sha256\":\"393ca538bb823693933da211518e54408fbe6b77b84a2e7c907e0c9d9ae5da4b\",\"git_blob\":\"e47154c78b09f0ca4a80a50d07d1828a90bada82\"},\n}\n"
+      },
+      {
+        "label": "remove unused new binary observation",
+        "old": "def binary_identity(path, cutoff):\n    need(path.is_file() and not path.is_symlink() and os.access(path, os.X_OK), \"actual regular executable codex binary\")\n    before = path.stat()\n    sha256 = hashlib.sha256()\n    blob = hashlib.sha1(b\"blob \" + str(before.st_size).encode() + b\"\\0\")\n    size = 0\n    with path.open(\"rb\") as stream:\n        while block := stream.read(256 * 1024):\n            need(time.monotonic() < cutoff, \"binary identity observation deadline\")\n            size += len(block); sha256.update(block); blob.update(block)\n    after = path.stat()\n    need(size == before.st_size and (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)\n         == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), \"binary unchanged during full-byte identity read\")\n    return {\"bytes\": size, \"sha256\": sha256.hexdigest(), \"git_blob\": blob.hexdigest()}\n\n\ndef owned(",
+        "new": "def owned("
+      },
+      {
+        "label": "report truthful postprocess scope",
+        "old": "    report = {\"schema\": \"hepta.microbatch-observation-worker.actions.v1\", \"source_commit\": SOURCE, \"source_tree\": TREE, \"format_base\": BASE,\n              \"codex_build_passed\": False, \"codex_binary_unchanged\": False, \"tests_passed\": False, \"test_source_unchanged\": False, \"fix_exit_zero\": False, \"fmt_exit_zero\": False,\n              \"gate_passed\": False, \"production_authority\": False, \"postprocessed_content_tested\": False,\n              \"phases\": {n: {\"state\": \"not_started\", \"exit_code\": None} for n in (\"build_codex\", \"just_test\", \"just_fix\", \"just_fmt\")},\n              \"snapshots\": {}, \"commands\": [], \"limits\": LIMITS, \"gate_command_replays\": 0, \"scientific_trial\": False,\n              \"physical_memory_or_aggregate_cpu_limit_claimed\": False, \"nextest_policy\": \"unchanged repository local profile\"}\n",
+        "new": "    report = {\"schema\": \"hepta.microbatch-worker-postprocess.actions.v1\", \"source_commit\": SOURCE, \"source_tree\": TREE, \"format_base\": BASE,\n              \"original_evidence_verified\": False, \"original_tests_passed\": False, \"new_tests_executed\": False,\n              \"fix_exit_zero\": False, \"fmt_exit_zero\": False, \"same_source_test_evidence_applicable\": False,\n              \"gate_passed\": False, \"gate_scope\": \"postprocessing-only\", \"combined_fixed_source_validation_complete\": False,\n              \"production_authority\": False, \"postprocessed_content_tested\": False,\n              \"phases\": {n: {\"state\": \"not_started\", \"exit_code\": None} for n in (\"just_fix\", \"just_fmt\")},\n              \"snapshots\": {}, \"commands\": [], \"limits\": LIMITS, \"gate_command_replays\": 0, \"scientific_trial\": False,\n              \"physical_memory_or_aggregate_cpu_limit_claimed\": False, \"nextest_policy\": \"original evidence only; no new tests\"}\n"
+      },
+      {
+        "label": "historical evidence validation",
+        "old": "    def retain_junit():\n        path = source / \"codex-rs/target/nextest/local/junit.xml\"\n        need(path.is_file() and path.stat().st_size <= 8 * 1024**2, \"complete bounded original JUnit\")\n        raw = path.read_bytes()\n        save(\"junit.xml\", raw)\n        cases = list(ET.fromstring(raw).iter(\"testcase\"))\n        need(cases and all(not any(c.find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")) for c in cases),\n             \"all reported tests passed and were not skipped\")\n        selected = {}\n        for binary, names in REQUIRED.items():\n            need(any(c.get(\"classname\") == binary for c in cases), \"actual whole selected crate unit results: \" + binary)\n            for name in names:\n                matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name.split(\"::\")[-1]]\n                need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n                selected[binary + \"::\" + name] = dict(matches[0].attrib)\n        by_binary = {}\n        for case in cases:\n            binary = case.get(\"classname\", \"\")\n            by_binary[binary] = by_binary.get(binary, 0) + 1\n        report[\"junit\"] = {**identity(raw), \"origin\": str(path), \"observed_testcases\": len(cases),\n                           \"observed_by_binary\": by_binary, \"required_tests\": selected,\n                           \"repository_retry_policy_unchanged\": True,\n                           \"all_attempts_success_claimed\": False}\n        return True\n\n",
+        "new": "    def verify_prior_evidence():\n        originals = {}\n        for name, expected in PRIOR_FILES.items():\n            path = engineering / GATE / \"prior\" / name\n            need(path.is_file() and not path.is_symlink() and path.stat().st_size == expected[\"bytes\"], \"exact prior evidence \" + name)\n            data = path.read_bytes()\n            need(identity(data) == expected, \"immutable prior bytes \" + name)\n            originals[name] = data\n        old, old_cfg = json.loads(originals[\"execution_receipt.json\"]), json.loads(originals[\"RUN_ACTIONS.original.json\"])\n        context, steps = json.loads(originals[\"workflow_context.json\"]), json.loads(originals[\"workflow_steps.json\"])\n        old_run, old_jobs = json.loads(originals[\"normal_run.json\"]), json.loads(originals[\"normal_jobs.json\"])\n        need(context == {\"sha\": PRIOR_EVENT, \"run_id\": str(PRIOR_RUN), \"run_attempt\": \"1\", \"source_commit\": SOURCE, \"format_base\": BASE}, \"original artifact workflow context\")\n        need((old_run[\"id\"], old_run[\"head_sha\"], old_run[\"run_attempt\"], old_run[\"status\"], old_run[\"conclusion\"], old_run[\"event\"])\n             == (PRIOR_RUN, PRIOR_EVENT, 1, \"completed\", \"failure\", \"push\"), \"normal original Actions terminal\")\n        jobs = old_jobs[\"jobs\"]\n        need(len(jobs) == 1 and (jobs[0][\"id\"], jobs[0][\"run_id\"], jobs[0][\"status\"], jobs[0][\"conclusion\"])\n             == (PRIOR_JOB, PRIOR_RUN, \"completed\", \"failure\"), \"normal original job terminal\")\n        need(steps[\"gate\"][\"outcome\"] == \"failure\" and all(steps[n][\"outcome\"] == \"success\" for n in (\"engineering\", \"source\", \"python\", \"tools\", \"rust\")), \"preserve original platform failure\")\n        need(old[\"schema\"] == \"hepta.microbatch-observation-worker.actions.v1\" and old_cfg[\"schema\"] == \"hepta.microbatch-observation-worker.actions.run.v1\"\n             and (old[\"source_commit\"], old[\"source_tree\"], old[\"format_base\"], old[\"engineering_event_sha\"]) == (SOURCE, TREE, BASE, PRIOR_EVENT)\n             and (old_cfg[\"source_commit\"], old_cfg[\"source_tree\"], old_cfg[\"base_commit\"]) == (SOURCE, TREE, BASE), \"original fixed source identity\")\n        need(old_cfg[\"pins\"] == cfg[\"pins\"] and old_cfg[\"required_tests\"] == {k: list(v) for k, v in REQUIRED.items()}, \"same complete historical pin and required sets\")\n        expected = {p[\"path\"]: {k: p[k] for k in (\"bytes\", \"sha256\", \"git_blob\")} for p in cfg[\"pins\"]}\n        seen = [p for p in old[\"verified_pins\"] if p[\"scope\"] == \"source\"]\n        need(len(seen) == PIN_COUNT and {p[\"path\"]: {k: p[k] for k in (\"bytes\", \"sha256\", \"git_blob\")} for p in seen} == expected, \"all original verified source pins\")\n        need(set(old[\"snapshots\"]) == {\"before_build\", \"before_test\", \"after_test\", \"final\"}, \"complete original snapshot stages\")\n        for name, snap in old[\"snapshots\"].items():\n            need(snap[\"worktree_clean\"] is True and snap[\"pinned_bytes_unchanged\"] is True and snap[\"allowed_fix_scope\"] is True\n                 and snap[\"tracked_changed\"] == [] and snap[\"untracked\"] == [] and snap[\"patch\"] == identity(b\"\")\n                 and snap[\"files\"] == {p: {\"before\": v, \"after\": v} for p, v in expected.items()}, \"original complete unchanged source snapshot \" + name)\n        need(all(old[k] is True for k in (\"codex_build_passed\", \"codex_binary_unchanged\", \"tests_passed\", \"test_source_unchanged\", \"final_capture_complete\", \"final_worktree_clean\"))\n             and old[\"gate_passed\"] is False and old[\"patch_requires_review\"] is False and old[\"error\"] == \"ValueError('command timeout')\", \"original passed tests and failed postprocessing retained\")\n        need(old[\"codex_binary\"][\"before_test\"] == old[\"codex_binary\"][\"final\"] and old[\"codex_binary\"][\"source_commit\"] == SOURCE\n             and old[\"codex_binary\"][\"source_tree\"] == TREE, \"original source-built binary identity unchanged\")\n        for phase, command in ((\"build_codex\", [\"build\", \"--locked\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"]),\n                               (\"just_test\", [\"test\", \"--locked\", \"-p\", \"codex-hepta-infer-worker-host\", \"--success-output\", \"immediate\"])):\n            row = old[\"phases\"][phase]\n            need(row[\"state\"] == \"completed\" and row[\"exit_code\"] == 0 and row[\"group_absent\"] is True and row[\"argv\"][1:] == command, \"original completed phase \" + phase)\n        failed, fmt = old[\"phases\"][\"just_fix\"], old[\"phases\"][\"just_fmt\"]\n        need(failed[\"state\"] == \"timed_out\" and failed[\"timed_out\"] is True and failed[\"exit_code\"] == 143 and failed[\"group_absent\"] is True\n             and failed[\"timeout_seconds\"] == 600 and old[\"limits\"][\"fix\"] == 600\n             and failed[\"argv\"][1:] == [\"fix\", \"-p\", \"codex-hepta-infer-worker-host\"]\n             and fmt == {\"state\": \"not_started\", \"exit_code\": None}, \"original 600-second failure and unstarted fmt\")\n        raw = originals[\"junit.xml\"]\n        need(identity(raw) == {k: old[\"junit\"][k] for k in (\"bytes\", \"sha256\", \"git_blob\")}, \"original full JUnit identity\")\n        root = ET.fromstring(raw)\n        cases = list(root.iter(\"testcase\"))\n        need(len(cases) == 150 and all(root.get(k) == v for k, v in ((\"tests\", \"150\"), (\"failures\", \"0\"), (\"errors\", \"0\"), (\"skipped\", \"0\")))\n             and all(not any(c.find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")) for c in cases), \"150 original passed XML cases\")\n        selected, counts = {}, {}\n        for case in cases:\n            binary = case.get(\"classname\", \"\")\n            counts[binary] = counts.get(binary, 0) + 1\n        for binary, names in REQUIRED.items():\n            for name in names:\n                matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\") == name]\n                need(len(matches) == 1, \"unique exact original required test \" + name)\n                selected[binary + \"::\" + name] = dict(matches[0].attrib)\n        need(counts == {\"codex-hepta-infer-worker-host\": 141, \"codex-hepta-infer-worker-host::bin/hepta-infer-worker\": 4,\n                        \"codex-hepta-infer-worker-host::final_use_process\": 1, \"codex-hepta-infer-worker-host::runtime_codex_crash_matrix\": 4}\n             and counts == old[\"junit\"][\"observed_by_binary\"] and selected == old[\"junit\"][\"required_tests\"]\n             and old[\"junit\"][\"observed_testcases\"] == 150, \"original binary counts and complete required attributes\")\n        report[\"original_evidence_verified\"] = report[\"original_tests_passed\"] = True\n        report[\"original_evidence\"] = {\"run_id\": PRIOR_RUN, \"job_id\": PRIOR_JOB, \"event\": PRIOR_EVENT, \"files\": PRIOR_FILES,\n             \"observed_testcases\": 150, \"observed_by_binary\": counts, \"required_tests\": selected, \"original_gate_passed\": False,\n             \"original_fix\": failed, \"original_fmt\": fmt, \"test_source_unchanged\": True, \"new_tests_executed\": False,\n             \"repository_retry_policy_unchanged\": True, \"all_historical_attempts_success_claimed\": False}\n\n"
+      },
+      {
+        "label": "run schema",
+        "old": "        need(cfg[\"schema\"] == \"hepta.microbatch-observation-worker.actions.run.v1\"",
+        "new": "        need(cfg[\"schema\"] == \"hepta.microbatch-worker-postprocess.actions.run.v1\""
+      },
+      {
+        "label": "historical requirements",
+        "old": "\"fixed complete required test bindings\"",
+        "new": "\"fixed complete historical required test bindings\""
+      },
+      {
+        "label": "engineering evidence closure",
+        "old": "        need({p[\"path\"] for p in cfg[\"engineering_sources\"]} == {GATE + \"/run_microbatch_worker_ci.py\", WORKFLOW}, \"helper and workflow pins\")",
+        "new": "        expected_engineering = {GATE + \"/run_worker_postprocess_ci.py\", WORKFLOW} | {GATE + \"/prior/\" + n for n in PRIOR_FILES}\n        need(len(cfg[\"engineering_sources\"]) == len(expected_engineering) and {p[\"path\"] for p in cfg[\"engineering_sources\"]} == expected_engineering, \"helper/workflow and exact original evidence pins\")"
+      },
+      {
+        "label": "helper name",
+        "old": "        need(Path(__file__).resolve() == engineering / GATE / \"run_microbatch_worker_ci.py\", \"actual helper identity\")",
+        "new": "        need(Path(__file__).resolve() == engineering / GATE / \"run_worker_postprocess_ci.py\", \"actual helper identity\")"
+      },
+      {
+        "label": "tmp role",
+        "old": "\"short exclusive private test temporary root\"",
+        "new": "\"short exclusive private postprocessing temporary root\""
+      },
+      {
+        "label": "tmp report",
+        "old": "\"scope\": \"create-only private test TMPDIR; contents not archived; retained for CI job lifetime\"",
+        "new": "\"scope\": \"create-only private postprocessing TMPDIR; contents not archived; retained for CI job lifetime\""
+      },
+      {
+        "label": "no CLI build or new tests",
+        "old": "        source_checked = True\n        need(snapshot(\"before_build\")[\"worktree_clean\"], \"clean fixed source before binary build\")\n        run(\"build_codex\", [tools[\"cargo\"], \"build\", \"--locked\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"], source / \"codex-rs\", LIMITS[\"build_codex\"])\n        codex = out / \"work/target/debug/codex\"\n        report[\"codex_binary\"] = {\"path\": str(codex), \"before_test\": binary_identity(codex, deadline),\n                                  \"source_commit\": SOURCE, \"source_tree\": TREE, \"build_label\": \"build_codex\",\n                                  \"embedded_release_identity\": \"ordinary unbound build; source linkage is the actual pinned checkout and command\"}\n        report[\"codex_binary\"][\"reported_version\"] = text(run(\"codex_version\", [str(codex), \"--version\"], source, LIMITS[\"short\"]))\n        need(0 < len(report[\"codex_binary\"][\"reported_version\"]) <= 4096, \"observed CLI version output\")\n        report[\"codex_build_passed\"] = True\n        env[\"CARGO_BIN_EXE_codex\"] = str(codex)\n        env[\"HEPTA_COGNITIVE_TEST_CODEX_EXE\"] = str(codex)\n        report[\"environment\"][\"CARGO_BIN_EXE_codex\"] = str(codex)\n        report[\"environment\"][\"HEPTA_COGNITIVE_TEST_CODEX_EXE\"] = str(codex)\n        need(snapshot(\"before_test\")[\"worktree_clean\"], \"binary build preserved clean fixed source before tests\")\n        need(not (source / \"codex-rs/target/nextest/local/junit.xml\").exists(), \"no preexisting JUnit report\")\n        run(\"just_test\", [tools[\"just\"], \"test\", \"--locked\", \"-p\", \"codex-hepta-infer-worker-host\", \"--success-output\", \"immediate\"], source / \"codex-rs\", LIMITS[\"test\"])\n        report[\"tests_passed\"] = True\n        after_test = snapshot(\"after_test\")\n        report[\"test_source_unchanged\"] = after_test[\"worktree_clean\"] and after_test[\"pinned_bytes_unchanged\"]\n        need(report[\"test_source_unchanged\"], \"tests preserved the fixed whole worker-host source\")\n        retain_junit()\n",
+        "new": "        verify_prior_evidence()\n        source_checked = True\n        need(snapshot(\"before_fix\")[\"worktree_clean\"], \"clean fixed source before postprocessing\")\n"
+      },
+      {
+        "label": "no new binary or JUnit capture",
+        "old": "        if \"codex_binary\" in report and not unsafe_group:\n            try:\n                report[\"codex_binary\"][\"final\"] = binary_identity(Path(report[\"codex_binary\"][\"path\"]), capture_deadline)\n                report[\"codex_binary_unchanged\"] = report[\"codex_binary\"][\"final\"] == report[\"codex_binary\"][\"before_test\"]\n            except BaseException as exc:\n                report[\"codex_binary_final_observation_error\"] = repr(exc)\n        junit = source / \"codex-rs/target/nextest/local/junit.xml\"\n        report[\"junit_original_origin\"] = str(junit)\n        if junit.is_file() and not (out / \"junit.xml\").exists():\n            save(\"junit.xml\", junit.read_bytes())\n        report[\"pre_publication_elapsed_seconds\"]",
+        "new": "        report[\"pre_publication_elapsed_seconds\"]"
+      },
+      {
+        "label": "same bytes evidence rule",
+        "old": "                report[\"allowed_fix_scope\"] = final[\"allowed_fix_scope\"]",
+        "new": "                report[\"allowed_fix_scope\"] = final[\"allowed_fix_scope\"]\n                report[\"same_source_test_evidence_applicable\"] = report[\"original_evidence_verified\"] and final[\"worktree_clean\"] and final[\"pinned_bytes_unchanged\"]"
+      },
+      {
+        "label": "separate gate and combined validation",
+        "old": "        report[\"gate_passed\"] = all(report.get(k) for k in (\"codex_build_passed\", \"codex_binary_unchanged\", \"tests_passed\", \"test_source_unchanged\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\")) and \"junit\" in report and not any(k in report for k in (\"error\", \"final_observation_error\")) and not unsafe_group",
+        "new": "        report[\"gate_passed\"] = all(report.get(k) for k in (\"original_evidence_verified\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\")) and not any(k in report for k in (\"error\", \"final_observation_error\")) and not unsafe_group\n        report[\"combined_fixed_source_validation_complete\"] = report[\"gate_passed\"] and report[\"same_source_test_evidence_applicable\"]"
+      },
+      {
+        "label": "current receipt only",
+        "old": "        files += [out / name for name in (\"execution_receipt.json\", \"junit.xml\") if (out / name).is_file()]",
+        "new": "        files += [out / \"execution_receipt.json\"]"
+      },
+      {
+        "label": "artifact meaning",
+        "old": "\"scope\": \"original source, stages, logs and JUnit; excludes this manifest, work directory and outer workflow metadata\"",
+        "new": "\"scope\": \"original source, stages, logs, immutable previous-run evidence and current receipt; excludes this manifest, work directory and outer workflow metadata\""
+      },
+      {
+        "label": "summary",
+        "old": "(\"gate_passed\", \"tests_passed\", \"fix_exit_zero\", \"fmt_exit_zero\", \"postprocessed_content_tested\")",
+        "new": "(\"gate_passed\", \"original_tests_passed\", \"new_tests_executed\", \"fix_exit_zero\", \"fmt_exit_zero\", \"same_source_test_evidence_applicable\", \"postprocessed_content_tested\")"
+      }
+    ]
+  },
+  "workflow": {
+    "before": {
+      "bytes": 4772,
+      "sha256": "4247ae5f5ed2b93a2e557e89317df55672c5c6103653cbfd30fb4afc8b958c6f",
+      "git_blob": "6d60314357babbdc6102c17bc0433b272a0b6ab8",
+      "lf_lines": 114
+    },
+    "after": {
+      "bytes": 4742,
+      "sha256": "8cac1d023853c1ae5a8d508adee7908f4ed6bdf4e66d723515ddd2282cded46d",
+      "git_blob": "7daba2b73961209bb8706b02633a763aaa0b212f",
+      "lf_lines": 114
+    },
+    "replacements": [
+      {
+        "label": "name",
+        "old": "name: NDU microbatch observations whole worker CLI test fix and format",
+        "new": "name: NDU c911 worker lint and format after original 150 tests",
+        "count": 1
+      },
+      {
+        "label": "independent engineering gate paths",
+        "old": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_observation_worker_actions_v1",
+        "new": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1",
+        "count": 3
+      },
+      {
+        "label": "independent concurrency",
+        "old": "group: ndu-worker-microbatch-observation-20261219-v1",
+        "new": "group: ndu-worker-postprocess-c911-v1",
+        "count": 1
+      },
+      {
+        "label": "job",
+        "old": "  whole-microbatch-worker:",
+        "new": "  worker-postprocess:",
+        "count": 1
+      },
+      {
+        "label": "independent output and artifact",
+        "old": "ndu-microbatch-observation-worker-v1",
+        "new": "ndu-microbatch-worker-postprocess-c911-v1",
+        "count": 4
+      },
+      {
+        "label": "gate description",
+        "old": "Build the fixed CLI and test the whole worker host crate then scoped fix and format",
+        "new": "Validate immutable original results then scoped worker fix and format",
+        "count": 1
+      },
+      {
+        "label": "helper path",
+        "old": "run_microbatch_worker_ci.py",
+        "new": "run_worker_postprocess_ci.py",
+        "count": 1
+      }
+    ]
+  },
+  "run": {
+    "before": {
+      "bytes": 98392,
+      "sha256": "c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715",
+      "git_blob": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd",
+      "lf_lines": 2326
+    },
+    "after": {
+      "bytes": 100330,
+      "sha256": "194a49c2e0cb0fc8e7aaaf7adc21309350d8b91f829998c9f4c4a799cdee3948",
+      "git_blob": "b51ea24ea22e68d1121a76b73a9a73ca9b28b075",
+      "lf_lines": 2355
+    },
+    "json_indent": 2,
+    "trailing_newline": true,
+    "fields": [
+      {
+        "key": "schema",
+        "before_present": true,
+        "before": "hepta.microbatch-observation-worker.actions.run.v1",
+        "after_present": true,
+        "after": "hepta.microbatch-worker-postprocess.actions.run.v1"
+      },
+      {
+        "key": "selected_test_crates",
+        "before_present": true,
+        "before": [
+          "codex-hepta-infer-worker-host"
+        ],
+        "after_present": true,
+        "after": []
+      },
+      {
+        "key": "whole_testcase_count_scope",
+        "before_present": true,
+        "before": "Observe complete original JUnit and nextest summaries. Required leaves are not the whole count; ignored cases outside XML are not claimed executed.",
+        "after_present": true,
+        "after": "No new test command. Independently read immutable original JUnit:150 cases,141+4+1+4 exact binary classes,13 exact required leaves. Original nextest retry policy preserved; no claim all historical attempts passed."
+      },
+      {
+        "key": "format_base_reason",
+        "before_present": true,
+        "before": "Use the actual microbatch application parent9d0250c8. This gate tests the whole worker-host crate but formats only the actual3-source patch and any scoped clippy fixes. It does not claim formatting or testing other product crates or supersede the frozen four-crate8bb7 event.",
+        "after_present": true,
+        "after": "Same actual parent9d025 and three-source diff as the original c911 run. This independent event only runs scoped worker-host fix then fmt; it does not extend formatting to other products or replace their events."
+      },
+      {
+        "key": "engineering_sources",
+        "before_present": true,
+        "before": [
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_observation_worker_actions_v1/run_microbatch_worker_ci.py",
+            "bytes": 30208,
+            "sha256": "addb0ac5bf5bc7fb331e0dc1ee466a6ee33006475e996d0d7a8c17b53dac6f0d",
+            "git_blob": "ce0116972c905e5f5dafeee7211509b30abd253d"
+          },
+          {
+            "path": ".github/workflows/ndu-microbatch-observation-worker-v1.yml",
+            "bytes": 4772,
+            "sha256": "4247ae5f5ed2b93a2e557e89317df55672c5c6103653cbfd30fb4afc8b958c6f",
+            "git_blob": "6d60314357babbdc6102c17bc0433b272a0b6ab8"
+          }
+        ],
+        "after_present": true,
+        "after": [
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/run_worker_postprocess_ci.py",
+            "bytes": 34177,
+            "sha256": "df558b868aab886614cd5516625279cab29cdb91a7ab8b5e42962c398670368e",
+            "git_blob": "39b86c49197b3bae31daa436221b0332cd406b21"
+          },
+          {
+            "path": ".github/workflows/ndu-microbatch-worker-postprocess-c911-v1.yml",
+            "bytes": 4742,
+            "sha256": "8cac1d023853c1ae5a8d508adee7908f4ed6bdf4e66d723515ddd2282cded46d",
+            "git_blob": "7daba2b73961209bb8706b02633a763aaa0b212f"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/execution_receipt.json",
+            "bytes": 846888,
+            "sha256": "6a9989d15b90e41d7e231db10b84e3dcc7e855264421b4aa19583a178e2957fe",
+            "git_blob": "26c379436af5f544f56842ebf0101d2ee81489a7"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/junit.xml",
+            "bytes": 32491,
+            "sha256": "0748fbce6ba226ed9154ab7edc47a7c94794c1f9b7f419c3a4946919889e3e56",
+            "git_blob": "43bb12c03fd149d782f7bfd6bef3370042022abe"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_context.json",
+            "bytes": 208,
+            "sha256": "eaba846fce80ccf570a3bb61eb299530fbba8b391550cf11c1485041b457b24e",
+            "git_blob": "a62135ef8710c0cbe08995b8247135af5625656e"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_steps.json",
+            "bytes": 831,
+            "sha256": "d639c2da60f274db7944a7e6e4f2b66307f43a1f3b740ce7e9ca6b350cf8632a",
+            "git_blob": "e3b53cd461dc051554844e177dbde8ea26a6f1de"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/RUN_ACTIONS.original.json",
+            "bytes": 98392,
+            "sha256": "c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715",
+            "git_blob": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_run.json",
+            "bytes": 14975,
+            "sha256": "97d02f3de6fc81f5ca69f18e4825320ad1034b29771cd8a1f6791302a140d18b",
+            "git_blob": "341d0a6e3c00ac407c0dd547ca9f77816357195d"
+          },
+          {
+            "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_jobs.json",
+            "bytes": 2430,
+            "sha256": "393ca538bb823693933da211518e54408fbe6b77b84a2e7c907e0c9d9ae5da4b",
+            "git_blob": "e47154c78b09f0ca4a80a50d07d1828a90bada82"
+          }
+        ]
+      },
+      {
+        "key": "limits",
+        "before_present": true,
+        "before": {
+          "job_minutes": 90,
+          "gate_step_minutes": 79,
+          "command_window_seconds": 4500,
+          "build_codex_seconds": 1800,
+          "test_seconds": 1800,
+          "fix_seconds": 600,
+          "fmt_seconds": 120,
+          "short_seconds": 30,
+          "cleanup_seconds": 2,
+          "final_capture_seconds": 90,
+          "CARGO_BUILD_JOBS": 1,
+          "NEXTEST_TEST_THREADS": 1,
+          "RUST_TEST_THREADS": 1,
+          "physical_memory_or_aggregate_CPU_limit_claimed": false
+        },
+        "after_present": true,
+        "after": {
+          "job_minutes": 90,
+          "gate_step_minutes": 79,
+          "command_window_seconds": 4500,
+          "fix_seconds": 1800,
+          "fmt_seconds": 120,
+          "short_seconds": 30,
+          "cleanup_seconds": 2,
+          "final_capture_seconds": 90,
+          "CARGO_BUILD_JOBS": 1,
+          "NEXTEST_TEST_THREADS": 1,
+          "RUST_TEST_THREADS": 1,
+          "physical_memory_or_aggregate_CPU_limit_claimed": false,
+          "original_fix_seconds": 600,
+          "fix_bound_change_explicitly_authorized_by_root": true,
+          "CLI_build_executed": false,
+          "test_executed": false
+        }
+      },
+      {
+        "key": "capture_limits",
+        "before_present": true,
+        "before": {
+          "snapshot_paths": 384,
+          "previous_gate_snapshot_paths": 384,
+          "path_increase_authorized_by_root": false,
+          "path_increase_reason": "No increase: preserve384 from the reviewed predecessor;328 fixed pins leave56 observation slots. Additional dirty/untracked names still count and violations reject.",
+          "source_file_bytes": 8388608,
+          "snapshot_source_bytes": 67108864,
+          "junit_bytes": 8388608,
+          "junit_limit_is_acceptance_not_failure_retention": true,
+          "aggregate_artifact_bytes_limit": null,
+          "source_initial_plus_six_unchanged_snapshots_bytes": 35742084,
+          "old_16MiB_receiver_reusable": false,
+          "receiver_must_bind_actual_archive_size_members_and_total_uncompressed": true
+        },
+        "after_present": true,
+        "after": {
+          "snapshot_paths": 384,
+          "previous_gate_snapshot_paths": 384,
+          "path_increase_authorized_by_root": false,
+          "path_increase_reason": "No increase;328 original source pins plus dirty/untracked observations still bounded by384.",
+          "source_file_bytes": 8388608,
+          "snapshot_source_bytes": 67108864,
+          "historical_junit_bytes": 32491,
+          "historical_evidence_files": 7,
+          "historical_evidence_total_bytes": 996215,
+          "aggregate_artifact_bytes_limit": null,
+          "source_initial_plus_four_unchanged_snapshots_bytes": 25530060,
+          "old_16MiB_receiver_reusable": false,
+          "receiver_must_bind_actual_archive_size_members_and_total_uncompressed": true
+        }
+      },
+      {
+        "key": "new_dependency_build",
+        "before_present": true,
+        "before": {
+          "package": "codex-cli",
+          "binary": "codex",
+          "command": [
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "same_checkout_and_CARGO_TARGET_DIR": true,
+          "fresh_target": true,
+          "actual_binary_full_byte_identity_required": true,
+          "actual_cli_version_required": true,
+          "embedded_release_identity": "ordinary unbound; no caller-supplied release env accepted",
+          "explicit_fixture_environment": "HEPTA_COGNITIVE_TEST_CODEX_EXE is rejected if inherited, then set to the exact source-built binary alongside CARGO_BIN_EXE_codex",
+          "actual_callers": [
+            "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs"
+          ],
+          "actual_caller_evidence": {
+            "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+            "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715",
+            "read_scope": "514-616: actual physical app-server fixture, explicit executable override then cargo_bin(codex), same host",
+            "separate_integration_binary": {
+              "path": "codex-rs/hepta-infer-worker-host/tests/final_use_process.rs",
+              "git_blob": "8170b9ef6ad04c8107c483ea45a686a7f6447287",
+              "binary": "test_final_use_issuer",
+              "built_by_whole_crate_cargo_graph": true
+            }
+          }
+        },
+        "after_present": true,
+        "after": {
+          "enabled": false,
+          "reason": "No separate CLI build is invoked. The exact original c911 run already built its CLI and completed whole worker-host tests; this event validates immutable original evidence then invokes unchanged just fix/fmt commands. Normal just fix still compiles/checks its dependencies and that work is charged to this new attempt.",
+          "original_build": {
+            "run": 50479132867,
+            "phase": "build_codex",
+            "exit_code": 0,
+            "binary_identity_unchanged": true,
+            "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+            "receipt_git": "26c379436af5f544f56842ebf0101d2ee81489a7"
+          },
+          "new_binary_or_test_claim": false
+        }
+      },
+      {
+        "key": "temporary_root",
+        "before_present": true,
+        "before": {
+          "allocator": "stdlib tempfile.mkdtemp",
+          "directory": "/tmp",
+          "prefix": "ht-",
+          "exclusive": true,
+          "maximum_path_bytes": 24,
+          "shared_fixed_directory": false
+        },
+        "after_present": true,
+        "after": {
+          "allocator": "stdlib tempfile.mkdtemp",
+          "directory": "/tmp",
+          "prefix": "ht-",
+          "exclusive": true,
+          "maximum_path_bytes": 24,
+          "shared_fixed_directory": false,
+          "scope": "short exclusive postprocessing TMPDIR; no tests invoked"
+        }
+      },
+      {
+        "key": "source_admission_scope",
+        "before_present": true,
+        "before": "Conservatively retain all327 old pins, replace the2 changed microbatch files and add1 observation module:328 total. This contains all310 current files of Agentd/infer-core/worker-host/intelligence plus18 infrastructure/CLI files, while only the whole worker-host crate is selected for tests. Its43 files are fully pinned. Entire original workspace/docs/scripts are checked out; selected pins are not a complete transitive build or toolchain closure.",
+        "after_present": true,
+        "after": "Keep all328 original fixed source pins (5,106,012B), including every worker-host source and conservative related workspace inputs, unchanged from the original run. The whole real workspace remains checked out; these selected pins are not a complete transitive compiler/toolchain closure."
+      },
+      {
+        "key": "postprocessing_rules",
+        "before_present": true,
+        "before": {
+          "only_tracked_rust": true,
+          "untracked_rejected": true,
+          "cargo_changes_rejected": true,
+          "dependency_lock_refresh_not_run": true,
+          "postprocessed_content_tested": false
+        },
+        "after_present": true,
+        "after": {
+          "only_tracked_rust": true,
+          "untracked_rejected": true,
+          "cargo_changes_rejected": true,
+          "dependency_lock_refresh_not_run": true,
+          "postprocessed_content_tested": false,
+          "old_test_evidence_applies_only_if_final_complete_worktree_clean_and_all_pins_unchanged": true,
+          "changed_content_requires_separate_review_and_new_tests": true
+        }
+      },
+      {
+        "key": "execution_campaign",
+        "before_present": true,
+        "before": {
+          "new_push_event": true,
+          "run_attempt_required": "1",
+          "rerun_existing_event": false,
+          "root_is_only_trigger_owner": true,
+          "reason": "New actual microbatch failed-backend-observation source, with unchanged failure authority and replay semantics. Whole worker-host test; no claim that another source-bound CI covers this patch.",
+          "microbatch_application": "c911cf56783ae461e2ec4093f47adedd97829958",
+          "microbatch_review_package": "e73cba7de0a2ec851c7c2839369f131ca8904763",
+          "microbatch_peer": "01efee4b37a1baa946f14d3e8cdd1e1a20123d99",
+          "previous_four_crate_run": {
+            "run_id": 50474887641,
+            "event": "b16de36239db44f9feddb5aa0fe320b65ec431d8",
+            "source": "8bb7cbbd3a7f6febd787b23226546614663a245c",
+            "last_root_reported_status": "queued; current result not queried for this preparation",
+            "covers_new_source": false
+          },
+          "earlier_failed_four_crate_run": {
+            "run_id": 50466428852,
+            "job_id": 155717516002,
+            "event": "67e13bb020d20175f796afa5e7bdf8af41a12e16",
+            "source": "e096905059ce961ff6c96b56d84f7b17aefd5a56",
+            "delivery": "8d11f413a76b93ef431406ecb0eb3c289b251f25",
+            "junit_total": 687,
+            "junit_passed": 685,
+            "junit_failed": 2,
+            "junit_skipped": 0,
+            "nextest_additional_skipped": 7,
+            "nextest_skipped_names": null,
+            "fix": "not_started",
+            "fmt": "not_started",
+            "declared_history_classname": "native_terminal_capture_durable_history",
+            "actual_history_classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+            "classname_mismatch_is_not_old_exit100_cause": true
+          },
+          "existing_workflows_or_runs_mutated": false
+        },
+        "after_present": true,
+        "after": {
+          "new_push_event": true,
+          "run_attempt_required": "1",
+          "rerun_existing_event": false,
+          "root_is_only_trigger_owner": true,
+          "reason": "Complete original lint/fmt after the fixed c911 source passed150 tests but cold just fix timed out at600 seconds. New fix cap1800; preserve failed original and never retag it success.",
+          "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+          "source_tree": "586e42cf07337bc51c2e6673ab13a70e61a28ea2",
+          "original_event": "ecec61a30f74bc34d64e4662b3aaa673f6f5ce48",
+          "original_run": 50479132867,
+          "original_job": 155757190587,
+          "original_artifact": 17309402852,
+          "original_gate_passed": false,
+          "original_testcases": 150,
+          "original_fix": {
+            "state": "timed_out",
+            "exit_code": 143,
+            "seconds_limit": 600,
+            "elapsed_seconds": 600.0568926334381,
+            "group_absent": true
+          },
+          "original_fmt": {
+            "state": "not_started",
+            "exit_code": null
+          },
+          "original_zip": {
+            "bytes": 7088019,
+            "sha256": "e13a3b8cc3765498d8ab66b6661714eaa67fbe65ab438807b1f1190271396fce",
+            "git_blob": "094ae54abb385da1949b8e35f40484e015d3abc6"
+          },
+          "root_reception": "1aaadc720d947e1a4cd7b2f739a7b4cb2d6452e8",
+          "root_actual_report": "b13d33cd101c78434e588f6ebfd5e45e2b856e47",
+          "different_source_8bb7_CI_not_used_as_c911_validation": true,
+          "existing_workflows_or_runs_mutated": false
+        }
+      },
+      {
+        "key": "required_tests_scope",
+        "before_present": false,
+        "after_present": true,
+        "after": "Historical original run 50479132867 only; no tests reexecuted by this gate."
+      },
+      {
+        "key": "original_whole_testcase_count",
+        "before_present": false,
+        "after_present": true,
+        "after": 150
+      },
+      {
+        "key": "new_tests_executed",
+        "before_present": false,
+        "after_present": true,
+        "after": false
+      },
+      {
+        "key": "combined_validation_rule",
+        "before_present": false,
+        "after_present": true,
+        "after": "postprocess gate pass AND original evidence validated AND final full worktree clean AND all328 pinned bytes unchanged. A changed allowed patch may pass postprocessing but combined_fixed_source_validation_complete remains false."
+      }
+    ]
+  },
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "bytes": 71,
+      "sha256": "4b3a697e0d6c229d054eb933137631f3eec63797433cf8a40cb5f41231911d04",
+      "equal": true
+    },
+    {
+      "name": "identity",
+      "bytes": 191,
+      "sha256": "50767022e0d786d3317a3b0f84de8850cce6b3ad562d78a28526157805a2f8f5",
+      "equal": true
+    },
+    {
+      "name": "owned",
+      "bytes": 515,
+      "sha256": "54f6b1309aff5048fe7e1d1f06596721f0f022971a918d4c4f9c70bc96a325d9",
+      "equal": true
+    },
+    {
+      "name": "save",
+      "bytes": 320,
+      "sha256": "89e8af542808fdfc5aa5f594d453e14a837b3a2acbfc2a4c4bd0b542954c68d7",
+      "equal": true
+    },
+    {
+      "name": "save_json",
+      "bytes": 130,
+      "sha256": "3d8ceb3dd72bc7e0f2cd38f6338a4160ff8786df5cc18a3c2c782c4b71dd93c2",
+      "equal": true
+    },
+    {
+      "name": "absent",
+      "bytes": 149,
+      "sha256": "c226819c1ba727fb6a38ad08a37fa02819e121e8032c5966a95d2533e8f2200c",
+      "equal": true
+    },
+    {
+      "name": "cleanup",
+      "bytes": 874,
+      "sha256": "b59de55fea927cd020715d654dab37f1692696352710e5e6ee49cc8aed7e6823",
+      "equal": true
+    },
+    {
+      "name": "run",
+      "bytes": 2366,
+      "sha256": "bd5fb8b5a81721ba09b7577edea9e5f96f2ddaeb6cb36473bea59108df28916b",
+      "equal": true
+    },
+    {
+      "name": "git",
+      "bytes": 206,
+      "sha256": "544e16cfb68b209c61a82828fff75753988002868b843ec5e8bd8d04e8f57d15",
+      "equal": true
+    },
+    {
+      "name": "text",
+      "bytes": 59,
+      "sha256": "ba61a2f1c7d0abb4e1bab04174ff69449d1f19959b38e10dad26d81fc1155d4e",
+      "equal": true
+    },
+    {
+      "name": "archives_absent",
+      "bytes": 507,
+      "sha256": "fb8d3d3d27e7a2c7166270c40c56da2d6553033de2c8d9c171281ad5da8f2f2a",
+      "equal": true
+    },
+    {
+      "name": "snapshot",
+      "bytes": 2752,
+      "sha256": "a34e5009237b82b81809db22380b4e693954fa1215fc4459b1ab395eb72307ad",
+      "equal": true
+    },
+    {
+      "name": "interrupted",
+      "bytes": 93,
+      "sha256": "d5c127c73f7cbc7c4c27d3d543bf5a17f77f09b5be26016e9ebf5affa001f8bb",
+      "equal": true
+    }
+  ],
+  "prior_originals": [
+    {
+      "name": "execution_receipt.json",
+      "bytes": 846888,
+      "sha256": "6a9989d15b90e41d7e231db10b84e3dcc7e855264421b4aa19583a178e2957fe",
+      "git_blob": "26c379436af5f544f56842ebf0101d2ee81489a7"
+    },
+    {
+      "name": "junit.xml",
+      "bytes": 32491,
+      "sha256": "0748fbce6ba226ed9154ab7edc47a7c94794c1f9b7f419c3a4946919889e3e56",
+      "git_blob": "43bb12c03fd149d782f7bfd6bef3370042022abe"
+    },
+    {
+      "name": "workflow_context.json",
+      "bytes": 208,
+      "sha256": "eaba846fce80ccf570a3bb61eb299530fbba8b391550cf11c1485041b457b24e",
+      "git_blob": "a62135ef8710c0cbe08995b8247135af5625656e"
+    },
+    {
+      "name": "workflow_steps.json",
+      "bytes": 831,
+      "sha256": "d639c2da60f274db7944a7e6e4f2b66307f43a1f3b740ce7e9ca6b350cf8632a",
+      "git_blob": "e3b53cd461dc051554844e177dbde8ea26a6f1de"
+    },
+    {
+      "name": "RUN_ACTIONS.original.json",
+      "bytes": 98392,
+      "sha256": "c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715",
+      "git_blob": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd"
+    },
+    {
+      "name": "normal_run.json",
+      "bytes": 14975,
+      "sha256": "97d02f3de6fc81f5ca69f18e4825320ad1034b29771cd8a1f6791302a140d18b",
+      "git_blob": "341d0a6e3c00ac407c0dd547ca9f77816357195d"
+    },
+    {
+      "name": "normal_jobs.json",
+      "bytes": 2430,
+      "sha256": "393ca538bb823693933da211518e54408fbe6b77b84a2e7c907e0c9d9ae5da4b",
+      "git_blob": "e47154c78b09f0ca4a80a50d07d1828a90bada82"
+    }
+  ],
+  "draft_history": [
+    {
+      "kind": "pure_text_preparation",
+      "candidate_execution": false,
+      "message": "Initial textual replacement for cfg schema also matched the old_cfg substring inside the new historical verifier. Tightened replacement to the exact need(cfg... line; no source was created or executed."
+    }
+  ]
+}

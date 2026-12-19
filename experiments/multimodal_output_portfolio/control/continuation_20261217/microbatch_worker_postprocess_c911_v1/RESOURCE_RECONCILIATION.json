@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.worker-postprocess.resource-reconciliation.v1",
+  "source": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "reference_run": 50479132867,
+  "original_failure": {
+    "phase": "just_fix",
+    "limit_seconds": 600,
+    "elapsed_seconds": 600.0568926334381,
+    "exit_code": 143,
+    "group_absent": true
+  },
+  "new_limits": {
+    "job_minutes": 90,
+    "gate_minutes": 79,
+    "absolute_command_seconds": 4500,
+    "fix_seconds": 1800,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90
+  },
+  "explicit_change": {
+    "fix_seconds_before": 600,
+    "fix_seconds_after": 1800,
+    "authorized_by": "ROOT",
+    "reason": "actual cold clippy timeout, independent new event"
+  },
+  "omitted_work": {
+    "new_CLI_build": false,
+    "new_tests": false,
+    "old150tests_replayed": false
+  },
+  "capture": {
+    "source_pins": 328,
+    "source_bytes": 5106012,
+    "snapshot_names": 384,
+    "source_single_file_bytes": 8388608,
+    "source_snapshot_bytes": 67108864,
+    "snapshots": [
+      "before_fix",
+      "after_fix",
+      "after_fmt",
+      "final"
+    ],
+    "source_plus_four_unchanged_snapshots": 25530060,
+    "prior_files": 7,
+    "prior_file_bytes": 996215,
+    "engineering_sources": 9,
+    "aggregate_artifact_limit": null,
+    "needs_new_actual_archive_admission": true
+  },
+  "process": {
+    "inherited_cleanup_same": true,
+    "new_aggregate_CPU_or_RSS_hard_limit": false,
+    "original_toolchain_unchanged": true,
+    "new_result": null
+  }
+}

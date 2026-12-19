@@ -1,0 +1,291 @@
+{
+  "schema": "hepta.c911-worker-postprocess.review-package.v1",
+  "status": "prepared_not_executed",
+  "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "source_tree": "586e42cf07337bc51c2e6673ab13a70e61a28ea2",
+  "format_base": "9d0250c8af9915117496c477f81f51f38988fd38",
+  "root_is_only_trigger_owner": true,
+  "independent_new_workflow": true,
+  "review_scope": "Complete 422-line helper, 114-line workflow, protocol/RUN/resources;21/7/16 exact reversible replacements/fields;13 unchanged function bodies;7 immutable previous-run originals. Source pins identical to original fixed c911 and independently reconciled against all original receipt snapshots. No repeat Rust semantic review.",
+  "prior_gate": {
+    "package": "dfd282f71c8e928879a05027a9ff90f1935a5e6b",
+    "final_delivery": "d1668bc637c0741956684d6a331b5a066343ddd2",
+    "helper": "ce0116972c905e5f5dafeee7211509b30abd253d",
+    "workflow": "6d60314357babbdc6102c17bc0433b272a0b6ab8",
+    "run": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd",
+    "original_scope_binding": "3b5c4d772578213cd8a67098da06799a06921312"
+  },
+  "actual_original": {
+    "run_id": 50479132867,
+    "job_id": 155757190587,
+    "event": "ecec61a30f74bc34d64e4662b3aaa673f6f5ce48",
+    "whole_testcases": 150,
+    "required": 13,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "build_passed": true,
+    "tests_passed": true,
+    "gate_passed": false,
+    "fix_limit": 600,
+    "fix_elapsed": 600.0568926334381,
+    "fix_exit": 143,
+    "fmt": "not_started",
+    "zip": {
+      "bytes": 7088019,
+      "sha256": "e13a3b8cc3765498d8ab66b6661714eaa67fbe65ab438807b1f1190271396fce",
+      "git_blob": "094ae54abb385da1949b8e35f40484e015d3abc6"
+    },
+    "root_reception": "1aaadc720d947e1a4cd7b2f739a7b4cb2d6452e8"
+  },
+  "proposed": {
+    "commands": [
+      "just fix -p codex-hepta-infer-worker-host",
+      "just fmt --base 9d0250c8af9915117496c477f81f51f38988fd38"
+    ],
+    "fix_seconds": 1800,
+    "fmt_seconds": 120,
+    "command_window_seconds": 4500,
+    "gate_minutes": 79,
+    "job_minutes": 90,
+    "no_new_cli_build_or_test_command": true,
+    "ordinary_clippy_compilation_is_new_cost": true,
+    "source_pins": 328,
+    "source_bytes": 5106012,
+    "snapshot_names": 384,
+    "single_source_bytes": 8388608,
+    "snapshot_bytes": 67108864,
+    "source_plus_four_snapshots_bytes": 25530060,
+    "historical_files": 7,
+    "historical_bytes": 996215,
+    "engineering_sources": 9,
+    "combined_test_evidence_only_if_final_full_worktree_and_all_pins_unchanged": true,
+    "changed_content_needs_new_review_and_test": true,
+    "postprocessed_content_tested": false,
+    "actual_result": null
+  },
+  "validation": {
+    "text_data_checks": 109,
+    "candidate_AST": false,
+    "candidate_import": false,
+    "candidate_execution": false,
+    "scientific_execution": false,
+    "H_mutation": false,
+    "ref_write": false,
+    "all_payloads_created_and_full_byte_read_back": true
+  },
+  "files": [
+    {
+      "role": "helper",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/run_worker_postprocess_ci.py",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 34177,
+      "sha256": "df558b868aab886614cd5516625279cab29cdb91a7ab8b5e42962c398670368e",
+      "git_blob": "39b86c49197b3bae31daa436221b0332cd406b21"
+    },
+    {
+      "role": "workflow",
+      "path": ".github/workflows/ndu-microbatch-worker-postprocess-c911-v1.yml",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4742,
+      "sha256": "8cac1d023853c1ae5a8d508adee7908f4ed6bdf4e66d723515ddd2282cded46d",
+      "git_blob": "7daba2b73961209bb8706b02633a763aaa0b212f"
+    },
+    {
+      "role": "run",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/RUN_ACTIONS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 100330,
+      "sha256": "194a49c2e0cb0fc8e7aaaf7adc21309350d8b91f829998c9f4c4a799cdee3948",
+      "git_blob": "b51ea24ea22e68d1121a76b73a9a73ca9b28b075"
+    },
+    {
+      "role": "protocol",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/PROTOCOL_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5512,
+      "sha256": "158e034a3921dbdd84abea5037639b8ca0bdbfe88cf390dae26d98163662de3e",
+      "git_blob": "c61ffb930080a3e95bd90ac23b48f6c15c513132"
+    },
+    {
+      "role": "resources",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/RESOURCE_RECONCILIATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1535,
+      "sha256": "325b246e0c261a6345c0b68cb4ac193b8509faa8fc36975e9fca86411ddecf53",
+      "git_blob": "493b6023227ddf12dc1027dda74615ee6fb159b2"
+    },
+    {
+      "role": "delta",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/EXACT_DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 47477,
+      "sha256": "1bae3a143c2ff9c6232d7fdeb586fe86b3b48af4dd73d4f02c6397e309867f0c",
+      "git_blob": "634f4bb44d587dc030c88c5f2cd3ce463fb34941"
+    },
+    {
+      "role": "checks",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/TEXT_DATA_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 12752,
+      "sha256": "496f8f9d9d0d53cf049aa2c12b1deb0860c06f8331ddb7c5e910c1dd993b3560",
+      "git_blob": "e9f987a1b3cc9791bc087cbf51e34d2ecdf9bed2"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/execution_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 846888,
+      "sha256": "6a9989d15b90e41d7e231db10b84e3dcc7e855264421b4aa19583a178e2957fe",
+      "git_blob": "26c379436af5f544f56842ebf0101d2ee81489a7"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/junit.xml",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 32491,
+      "sha256": "0748fbce6ba226ed9154ab7edc47a7c94794c1f9b7f419c3a4946919889e3e56",
+      "git_blob": "43bb12c03fd149d782f7bfd6bef3370042022abe"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_context.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 208,
+      "sha256": "eaba846fce80ccf570a3bb61eb299530fbba8b391550cf11c1485041b457b24e",
+      "git_blob": "a62135ef8710c0cbe08995b8247135af5625656e"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_steps.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 831,
+      "sha256": "d639c2da60f274db7944a7e6e4f2b66307f43a1f3b740ce7e9ca6b350cf8632a",
+      "git_blob": "e3b53cd461dc051554844e177dbde8ea26a6f1de"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/RUN_ACTIONS.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 98392,
+      "sha256": "c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715",
+      "git_blob": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_run.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 14975,
+      "sha256": "97d02f3de6fc81f5ca69f18e4825320ad1034b29771cd8a1f6791302a140d18b",
+      "git_blob": "341d0a6e3c00ac407c0dd547ca9f77816357195d"
+    },
+    {
+      "role": "unchanged_original_evidence",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_jobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2430,
+      "sha256": "393ca538bb823693933da211518e54408fbe6b77b84a2e7c907e0c9d9ae5da4b",
+      "git_blob": "e47154c78b09f0ca4a80a50d07d1828a90bada82"
+    }
+  ],
+  "tree_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/run_worker_postprocess_ci.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39b86c49197b3bae31daa436221b0332cd406b21"
+    },
+    {
+      "path": ".github/workflows/ndu-microbatch-worker-postprocess-c911-v1.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7daba2b73961209bb8706b02633a763aaa0b212f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/RUN_ACTIONS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b51ea24ea22e68d1121a76b73a9a73ca9b28b075"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/PROTOCOL_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c61ffb930080a3e95bd90ac23b48f6c15c513132"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/RESOURCE_RECONCILIATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "493b6023227ddf12dc1027dda74615ee6fb159b2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/EXACT_DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "634f4bb44d587dc030c88c5f2cd3ce463fb34941"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/TEXT_DATA_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9f987a1b3cc9791bc087cbf51e34d2ecdf9bed2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/execution_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26c379436af5f544f56842ebf0101d2ee81489a7"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/junit.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43bb12c03fd149d782f7bfd6bef3370042022abe"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a62135ef8710c0cbe08995b8247135af5625656e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/workflow_steps.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3b53cd461dc051554844e177dbde8ea26a6f1de"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/RUN_ACTIONS.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_run.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "341d0a6e3c00ac407c0dd547ca9f77816357195d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_worker_postprocess_c911_v1/prior/normal_jobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e47154c78b09f0ca4a80a50d07d1828a90bada82"
+    }
+  ]
+}
