@@ -1,0 +1,322 @@
+{
+  "schema": "hepta.static-text-delta.v1",
+  "scope": "source text only; no Python AST/import/execution",
+  "before": {
+    "git_blob": "3b635188abb806bb553a347c40689cf29eec8c6a",
+    "bytes": 38638,
+    "sha256": "a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743"
+  },
+  "after": {
+    "bytes": 39378,
+    "sha256": "26cde058c5af94335cbccee6bb549511c48a6a65ea4bdbbb6038950553f0d5f0",
+    "git_blob": "f219101c32f6a76d1265359de80a530282e1d652"
+  },
+  "replacements": [
+    {
+      "label": "description",
+      "before": "\"\"\"Five fixed one-MiB recovery choices; preserve failed and unknown histories.\"\"\"",
+      "after": "\"\"\"One explicit phase18 recovery successor; preserve failure and unknown histories.\"\"\"",
+      "count": 1,
+      "applied_offsets": [
+        0
+      ]
+    },
+    {
+      "label": "flat_source",
+      "before": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery-20261218-v2.py\"",
+      "after": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery18-successor-20261218-v1.py\"",
+      "count": 1,
+      "applied_offsets": [
+        343
+      ]
+    },
+    {
+      "label": "one_fixed_case_new_output",
+      "before": "REPAIRS = {\"epic14_01\":{\"phase_index\":14,\"ids\":[\"e200\",\"e201\"],\"parents\":[\"phase14\"],\"output\":\"recovery_epic14_mib_01\",\"body_bytes\":14558986,\"requests\":14},\"epic15_02\":{\"phase_index\":15,\"ids\":[\"e224\"],\"parents\":[\"phase15\",\"recovery15\"],\"output\":\"recovery_epic15_mib_02\",\"body_bytes\":8388608,\"requests\":8},\"epic11_03\":{\"phase_index\":11,\"ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"parents\":[\"phase11\"],\"output\":\"recovery_epic11_mib_03\",\"body_bytes\":41943040,\"requests\":40},\"epic17_01\":{\"phase_index\":17,\"ids\":[\"e248\",\"e252\",\"e260\"],\"parents\":[\"phase17\"],\"output\":\"recovery_epic17_mib_01\",\"body_bytes\":25165824,\"requests\":24},\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "after": "REPAIRS = {\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_02\",\"body_bytes\":8388608,\"requests\":8}}",
+      "count": 1,
+      "applied_offsets": [
+        5203
+      ]
+    },
+    {
+      "label": "old_job",
+      "before": "OLD_JOB = \"1a28b3267c8-774e-66af\"",
+      "after": "OLD_JOB = \"1a28bd288f9-774e-6b14\"",
+      "count": 1,
+      "applied_offsets": [
+        5351
+      ]
+    },
+    {
+      "label": "old_digest",
+      "before": "OLD_DIGEST = \"476203052c2016f8bef5b5037cf0d11a20f188ee7b262b57383893396d5b6b97\"",
+      "after": "OLD_DIGEST = \"ccb51784461bdd076b29b925b276608a61629ad627f3310a2fbed9959f08c869\"",
+      "count": 1,
+      "applied_offsets": [
+        5385
+      ]
+    },
+    {
+      "label": "nine_exact_history_identities",
+      "before": "HISTORY_PINS = {\"original_start\":{\"bytes\":1520,\"sha256\":\"cf71dab39a5921fa2dea1f5887bb634813a8162476474c9d39f2450722634c79\",\"git_blob\":\"b507eea141299fbfc7553786fc1d485ff49a5495\"},\"original_reconciliation\":{\"bytes\":1496,\"sha256\":\"e602a09f1bda5c26b8780852c4b2a1e9c19c4a4ec1fc685ce3158af45e1ad9db\",\"git_blob\":\"ee12808c7799e5948cd94e5a3b7cf55a51864b0b\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"e2bcd68f475c79949a07db3f3e82fb3ea681e3b6d1ff041404a26e358ea10fc6\",\"git_blob\":\"c08871380ae67bbd08bf8591e4895ef81d7d7294\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"3fdf8bba218abd6f553476cf71f074679065869d316395a602f31f4bffef2971\",\"git_blob\":\"ea59b5eec47509b4aa0d1379322cffdca55cce8d\"},\"old_output_observation\":{\"bytes\":135,\"sha256\":\"19bb0a6eae09701c1731db8b46e2dad2fa080330adcc1b2b9c3ba315c4659742\",\"git_blob\":\"5c5a14f67f4366c177695a9b7c6a86ff273a2a68\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"ac2a8d450c303be9e0daeff17effba64ca2ce4e23ad8d70cd41c8bd4e0b4ba01\",\"git_blob\":\"0598902e82f8f883e2691a9dd35d059f70a0bc2c\"},\"original_process\":{\"bytes\":13637,\"sha256\":\"99fba0f918180f71344d011738bc7f1b52d948e2a01cf40897370f344e56e5ee\",\"git_blob\":\"28b1ee8f205bdb53327c6e40e6af1fe42533fc10\"},\"original_binding\":{\"bytes\":11550,\"sha256\":\"b5d5d30ed743315865c034dc1df52481784735eb2e6dc36e05c4171ac52c090a\",\"git_blob\":\"308f1a3d1465ce36a821512029aa2a1c47920335\"}}",
+      "after": "HISTORY_PINS = {\"original_start\":{\"bytes\":1505,\"sha256\":\"491832104a1f1ccd5445f509cc6375f2fff80636796a3a97c7892d43110655ce\",\"git_blob\":\"b064ed6c6355a505b8c094ae9041d495f37e0af0\"},\"original_reconciliation\":{\"bytes\":1481,\"sha256\":\"7901400426e71fd941a6e648dc6ac9dd44d9366fea7b7c1aba04e0b7d223c819\",\"git_blob\":\"987f221ef575ef3ca70336e020072adbce54aeb3\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"674d906c2b473739050b9015797817977ab89df0ce99703db30a0dd2508fa518\",\"git_blob\":\"8d3dacc713348d0bd63ac2c188af8bb9119111b4\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"e734c97ab74532ad8810b2f86c06fd36970f491d2720b78e24278368b6ebffc3\",\"git_blob\":\"e4c6c4e7b7d6d09495013573b72f549f94733eb0\"},\"old_output_observation\":{\"bytes\":139,\"sha256\":\"fa9b959e0cbeb50aba3455e012d4b04edf65c9613279b88aa44d4bf2216a2dd1\",\"git_blob\":\"645b3803ff5d4c0e993bce960387382faaacd536\"},\"old_status_transport_error\":{\"bytes\":56,\"sha256\":\"530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e\",\"git_blob\":\"4e82569ce66203a3929e21953af65f56befb9994\"},\"initial_retirement_unknown\":{\"bytes\":398,\"sha256\":\"c6062b169bb0b9c357d4e4d378e2eb1a79dee73f472adc283d40ee3bc72f542a\",\"git_blob\":\"e839c603239984728a265692611a870db4ca21f3\"},\"original_process\":{\"bytes\":7013,\"sha256\":\"4550fcded72cb2c589df69789a9812a72b900ca5bad1ea821849482f586dcb97\",\"git_blob\":\"b2bf62a04af03c8c50de61397000e9c2b35827e8\"},\"original_binding\":{\"bytes\":5602,\"sha256\":\"3f0cccfc18e45d37246a908f6e209ac1f33c091f7f5e2dee22849da48bdc8ca4\",\"git_blob\":\"7cb0c73a88cc533139a56c3c0d3a9f9c55d94497\"}}",
+      "count": 1,
+      "applied_offsets": [
+        5465
+      ]
+    },
+    {
+      "label": "distinct_receipt_schema",
+      "before": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery.v1\"",
+      "after": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery-successor.v1\"",
+      "count": 1,
+      "applied_offsets": [
+        7007
+      ]
+    },
+    {
+      "label": "preserve_transport_error_type",
+      "before": "suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"",
+      "after": "suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_status_transport_error\") else \".original.json\"",
+      "count": 1,
+      "applied_offsets": [
+        26395
+      ]
+    },
+    {
+      "label": "retain_initial_retirement_unknown",
+      "before": "    fence = json.loads(b[\"observations\"][\"retirement\"])\n    service =",
+      "after": "    fence = json.loads(b[\"observations\"][\"retirement\"])\n    uncertain_fence = json.loads(b[\"observations\"][\"initial_retirement_unknown\"])\n    service =",
+      "count": 1,
+      "applied_offsets": [
+        26826
+      ]
+    },
+    {
+      "label": "same_frozen_eight_ranges",
+      "before": "    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]\n         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040",
+      "after": "    need(set(original_binding) == {\"schema\", \"repair_id\", \"parent_status_originals\", \"subrange_plan\", \"observations\"}\n         and original_binding[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"\n         and original_binding[\"repair_id\"] == b[\"repair_id\"] == \"epic18_01\"\n         and original_binding[\"parent_status_originals\"] == b[\"parent_status_originals\"]\n         and original_binding[\"observations\"] == {}\n         and original_binding[\"subrange_plan\"] == b[\"subrange_plan\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 1048576\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 8\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 8388608",
+      "count": 1,
+      "applied_offsets": [
+        27038
+      ]
+    },
+    {
+      "label": "exact_original_source",
+      "before": "             str(TASK.parent/\"ndu-fixed-input-epic11-subranges-20261218-v1.py\"),\n             \"640948d8c36217df9c15c4b08d654490b4037374f8c1320aeaae77b6384e479c\",",
+      "after": "             str(TASK.parent/\"ndu-fixed-input-mib-recovery-20261218-v2.py\"),\n             \"a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743\",",
+      "count": 1,
+      "applied_offsets": [
+        28295
+      ]
+    },
+    {
+      "label": "bounded_unknown_history_not_nonexecution",
+      "before": "         and fence[\"current_process_quiescence_verified\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(len(service)",
+      "after": "         and fence[\"current_process_quiescence_verified\"] is False\n         and fence[\"business_effects_reverted\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(uncertain_fence[\"job_id\"] == OLD_JOB and uncertain_fence[\"state\"] == \"retirement_unknown\"\n         and uncertain_fence[\"future_original_launch_fenced\"] is None\n         and uncertain_fence[\"historical_execution_outcome\"] == \"unknown\"\n         and uncertain_fence[\"outcome\"] == \"unknown\" and uncertain_fence[\"status_authoritative\"] is False\n         and uncertain_fence[\"automatic_retry\"] is False\n         and uncertain_fence[\"original_request_must_not_be_replayed\"] is True,\n         \"EARLIER_UNCONFIRMED_RETIREMENT_PRESERVED\")\n    need(b[\"observations\"][\"old_status_transport_error\"] ==\n         \"direct SSH original deadline expired; no automatic retry\", \"TRANSPORT_ERROR_NOT_JOB_ABSENCE\")\n    need(len(service)",
+      "count": 1,
+      "applied_offsets": [
+        29621
+      ]
+    },
+    {
+      "label": "old_output_guard",
+      "before": "TASK/\"recovery_epic11_01\"",
+      "after": "TASK/\"recovery_epic18_mib_01\"",
+      "count": 2,
+      "applied_offsets": [
+        31129,
+        37672
+      ]
+    },
+    {
+      "label": "receipt_scope",
+      "before": "        observations_are_bounded_not_global_quiescence=True)",
+      "after": "        observations_are_bounded_not_global_quiescence=True,\n        original_status_was_transport_error=True, business_effects_reverted=False)",
+      "count": 1,
+      "applied_offsets": [
+        31389
+      ]
+    },
+    {
+      "label": "distinct_binding_schema",
+      "before": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"",
+      "after": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-successor-binding.v1\"",
+      "count": 1,
+      "applied_offsets": [
+        32569
+      ]
+    },
+    {
+      "label": "single_history_case",
+      "before": "b[\"repair_id\"] == \"epic11_03\"",
+      "after": "b[\"repair_id\"] == \"epic18_01\"",
+      "count": 3,
+      "applied_offsets": [
+        32885,
+        34490,
+        37697
+      ]
+    }
+  ],
+  "ordered_single_operations": [
+    {
+      "label": "description",
+      "before": "\"\"\"Five fixed one-MiB recovery choices; preserve failed and unknown histories.\"\"\"",
+      "after": "\"\"\"One explicit phase18 recovery successor; preserve failure and unknown histories.\"\"\"",
+      "applied_offset": 0
+    },
+    {
+      "label": "flat_source",
+      "before": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery-20261218-v2.py\"",
+      "after": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery18-successor-20261218-v1.py\"",
+      "applied_offset": 343
+    },
+    {
+      "label": "one_fixed_case_new_output",
+      "before": "REPAIRS = {\"epic14_01\":{\"phase_index\":14,\"ids\":[\"e200\",\"e201\"],\"parents\":[\"phase14\"],\"output\":\"recovery_epic14_mib_01\",\"body_bytes\":14558986,\"requests\":14},\"epic15_02\":{\"phase_index\":15,\"ids\":[\"e224\"],\"parents\":[\"phase15\",\"recovery15\"],\"output\":\"recovery_epic15_mib_02\",\"body_bytes\":8388608,\"requests\":8},\"epic11_03\":{\"phase_index\":11,\"ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"parents\":[\"phase11\"],\"output\":\"recovery_epic11_mib_03\",\"body_bytes\":41943040,\"requests\":40},\"epic17_01\":{\"phase_index\":17,\"ids\":[\"e248\",\"e252\",\"e260\"],\"parents\":[\"phase17\"],\"output\":\"recovery_epic17_mib_01\",\"body_bytes\":25165824,\"requests\":24},\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "after": "REPAIRS = {\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_02\",\"body_bytes\":8388608,\"requests\":8}}",
+      "applied_offset": 5203
+    },
+    {
+      "label": "old_job",
+      "before": "OLD_JOB = \"1a28b3267c8-774e-66af\"",
+      "after": "OLD_JOB = \"1a28bd288f9-774e-6b14\"",
+      "applied_offset": 5351
+    },
+    {
+      "label": "old_digest",
+      "before": "OLD_DIGEST = \"476203052c2016f8bef5b5037cf0d11a20f188ee7b262b57383893396d5b6b97\"",
+      "after": "OLD_DIGEST = \"ccb51784461bdd076b29b925b276608a61629ad627f3310a2fbed9959f08c869\"",
+      "applied_offset": 5385
+    },
+    {
+      "label": "nine_exact_history_identities",
+      "before": "HISTORY_PINS = {\"original_start\":{\"bytes\":1520,\"sha256\":\"cf71dab39a5921fa2dea1f5887bb634813a8162476474c9d39f2450722634c79\",\"git_blob\":\"b507eea141299fbfc7553786fc1d485ff49a5495\"},\"original_reconciliation\":{\"bytes\":1496,\"sha256\":\"e602a09f1bda5c26b8780852c4b2a1e9c19c4a4ec1fc685ce3158af45e1ad9db\",\"git_blob\":\"ee12808c7799e5948cd94e5a3b7cf55a51864b0b\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"e2bcd68f475c79949a07db3f3e82fb3ea681e3b6d1ff041404a26e358ea10fc6\",\"git_blob\":\"c08871380ae67bbd08bf8591e4895ef81d7d7294\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"3fdf8bba218abd6f553476cf71f074679065869d316395a602f31f4bffef2971\",\"git_blob\":\"ea59b5eec47509b4aa0d1379322cffdca55cce8d\"},\"old_output_observation\":{\"bytes\":135,\"sha256\":\"19bb0a6eae09701c1731db8b46e2dad2fa080330adcc1b2b9c3ba315c4659742\",\"git_blob\":\"5c5a14f67f4366c177695a9b7c6a86ff273a2a68\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"ac2a8d450c303be9e0daeff17effba64ca2ce4e23ad8d70cd41c8bd4e0b4ba01\",\"git_blob\":\"0598902e82f8f883e2691a9dd35d059f70a0bc2c\"},\"original_process\":{\"bytes\":13637,\"sha256\":\"99fba0f918180f71344d011738bc7f1b52d948e2a01cf40897370f344e56e5ee\",\"git_blob\":\"28b1ee8f205bdb53327c6e40e6af1fe42533fc10\"},\"original_binding\":{\"bytes\":11550,\"sha256\":\"b5d5d30ed743315865c034dc1df52481784735eb2e6dc36e05c4171ac52c090a\",\"git_blob\":\"308f1a3d1465ce36a821512029aa2a1c47920335\"}}",
+      "after": "HISTORY_PINS = {\"original_start\":{\"bytes\":1505,\"sha256\":\"491832104a1f1ccd5445f509cc6375f2fff80636796a3a97c7892d43110655ce\",\"git_blob\":\"b064ed6c6355a505b8c094ae9041d495f37e0af0\"},\"original_reconciliation\":{\"bytes\":1481,\"sha256\":\"7901400426e71fd941a6e648dc6ac9dd44d9366fea7b7c1aba04e0b7d223c819\",\"git_blob\":\"987f221ef575ef3ca70336e020072adbce54aeb3\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"674d906c2b473739050b9015797817977ab89df0ce99703db30a0dd2508fa518\",\"git_blob\":\"8d3dacc713348d0bd63ac2c188af8bb9119111b4\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"e734c97ab74532ad8810b2f86c06fd36970f491d2720b78e24278368b6ebffc3\",\"git_blob\":\"e4c6c4e7b7d6d09495013573b72f549f94733eb0\"},\"old_output_observation\":{\"bytes\":139,\"sha256\":\"fa9b959e0cbeb50aba3455e012d4b04edf65c9613279b88aa44d4bf2216a2dd1\",\"git_blob\":\"645b3803ff5d4c0e993bce960387382faaacd536\"},\"old_status_transport_error\":{\"bytes\":56,\"sha256\":\"530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e\",\"git_blob\":\"4e82569ce66203a3929e21953af65f56befb9994\"},\"initial_retirement_unknown\":{\"bytes\":398,\"sha256\":\"c6062b169bb0b9c357d4e4d378e2eb1a79dee73f472adc283d40ee3bc72f542a\",\"git_blob\":\"e839c603239984728a265692611a870db4ca21f3\"},\"original_process\":{\"bytes\":7013,\"sha256\":\"4550fcded72cb2c589df69789a9812a72b900ca5bad1ea821849482f586dcb97\",\"git_blob\":\"b2bf62a04af03c8c50de61397000e9c2b35827e8\"},\"original_binding\":{\"bytes\":5602,\"sha256\":\"3f0cccfc18e45d37246a908f6e209ac1f33c091f7f5e2dee22849da48bdc8ca4\",\"git_blob\":\"7cb0c73a88cc533139a56c3c0d3a9f9c55d94497\"}}",
+      "applied_offset": 5465
+    },
+    {
+      "label": "distinct_receipt_schema",
+      "before": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery.v1\"",
+      "after": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery-successor.v1\"",
+      "applied_offset": 7007
+    },
+    {
+      "label": "preserve_transport_error_type",
+      "before": "suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"",
+      "after": "suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_status_transport_error\") else \".original.json\"",
+      "applied_offset": 26395
+    },
+    {
+      "label": "retain_initial_retirement_unknown",
+      "before": "    fence = json.loads(b[\"observations\"][\"retirement\"])\n    service =",
+      "after": "    fence = json.loads(b[\"observations\"][\"retirement\"])\n    uncertain_fence = json.loads(b[\"observations\"][\"initial_retirement_unknown\"])\n    service =",
+      "applied_offset": 26826
+    },
+    {
+      "label": "same_frozen_eight_ranges",
+      "before": "    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]\n         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040",
+      "after": "    need(set(original_binding) == {\"schema\", \"repair_id\", \"parent_status_originals\", \"subrange_plan\", \"observations\"}\n         and original_binding[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"\n         and original_binding[\"repair_id\"] == b[\"repair_id\"] == \"epic18_01\"\n         and original_binding[\"parent_status_originals\"] == b[\"parent_status_originals\"]\n         and original_binding[\"observations\"] == {}\n         and original_binding[\"subrange_plan\"] == b[\"subrange_plan\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 1048576\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 8\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 8388608",
+      "applied_offset": 27038
+    },
+    {
+      "label": "exact_original_source",
+      "before": "             str(TASK.parent/\"ndu-fixed-input-epic11-subranges-20261218-v1.py\"),\n             \"640948d8c36217df9c15c4b08d654490b4037374f8c1320aeaae77b6384e479c\",",
+      "after": "             str(TASK.parent/\"ndu-fixed-input-mib-recovery-20261218-v2.py\"),\n             \"a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743\",",
+      "applied_offset": 28295
+    },
+    {
+      "label": "bounded_unknown_history_not_nonexecution",
+      "before": "         and fence[\"current_process_quiescence_verified\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(len(service)",
+      "after": "         and fence[\"current_process_quiescence_verified\"] is False\n         and fence[\"business_effects_reverted\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(uncertain_fence[\"job_id\"] == OLD_JOB and uncertain_fence[\"state\"] == \"retirement_unknown\"\n         and uncertain_fence[\"future_original_launch_fenced\"] is None\n         and uncertain_fence[\"historical_execution_outcome\"] == \"unknown\"\n         and uncertain_fence[\"outcome\"] == \"unknown\" and uncertain_fence[\"status_authoritative\"] is False\n         and uncertain_fence[\"automatic_retry\"] is False\n         and uncertain_fence[\"original_request_must_not_be_replayed\"] is True,\n         \"EARLIER_UNCONFIRMED_RETIREMENT_PRESERVED\")\n    need(b[\"observations\"][\"old_status_transport_error\"] ==\n         \"direct SSH original deadline expired; no automatic retry\", \"TRANSPORT_ERROR_NOT_JOB_ABSENCE\")\n    need(len(service)",
+      "applied_offset": 29621
+    },
+    {
+      "label": "old_output_guard",
+      "before": "TASK/\"recovery_epic11_01\"",
+      "after": "TASK/\"recovery_epic18_mib_01\"",
+      "applied_offset": 31129
+    },
+    {
+      "label": "old_output_guard",
+      "before": "TASK/\"recovery_epic11_01\"",
+      "after": "TASK/\"recovery_epic18_mib_01\"",
+      "applied_offset": 37672
+    },
+    {
+      "label": "receipt_scope",
+      "before": "        observations_are_bounded_not_global_quiescence=True)",
+      "after": "        observations_are_bounded_not_global_quiescence=True,\n        original_status_was_transport_error=True, business_effects_reverted=False)",
+      "applied_offset": 31389
+    },
+    {
+      "label": "distinct_binding_schema",
+      "before": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"",
+      "after": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-successor-binding.v1\"",
+      "applied_offset": 32569
+    },
+    {
+      "label": "single_history_case",
+      "before": "b[\"repair_id\"] == \"epic11_03\"",
+      "after": "b[\"repair_id\"] == \"epic18_01\"",
+      "applied_offset": 32885
+    },
+    {
+      "label": "single_history_case",
+      "before": "b[\"repair_id\"] == \"epic11_03\"",
+      "after": "b[\"repair_id\"] == \"epic18_01\"",
+      "applied_offset": 34490
+    },
+    {
+      "label": "single_history_case",
+      "before": "b[\"repair_id\"] == \"epic11_03\"",
+      "after": "b[\"repair_id\"] == \"epic18_01\"",
+      "applied_offset": 37697
+    }
+  ],
+  "forward_and_reverse_exact": true,
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "same": true,
+      "bytes": 68
+    },
+    {
+      "name": "failure",
+      "same": true,
+      "bytes": 259
+    },
+    {
+      "name": "encode",
+      "same": true,
+      "bytes": 112
+    },
+    {
+      "name": "frozen_producer",
+      "same": true,
+      "bytes": 1046
+    },
+    {
+      "name": "expected_plan",
+      "same": true,
+      "bytes": 1532
+    },
+    {
+      "name": "parent_originals",
+      "same": true,
+      "bytes": 7187
+    },
+    {
+      "name": "transfer_part",
+      "same": true,
+      "bytes": 3794
+    },
+    {
+      "name": "assemble_extent",
+      "same": true,
+      "bytes": 4575
+    }
+  ]
+}

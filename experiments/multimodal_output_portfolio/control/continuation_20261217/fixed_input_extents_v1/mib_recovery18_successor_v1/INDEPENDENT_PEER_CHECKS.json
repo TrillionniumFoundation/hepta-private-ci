@@ -1,0 +1,384 @@
+{
+  "schema": "hepta.epic18-mib-successor.independent-static-observations.v1",
+  "source": "f219101c32f6a76d1265359de80a530282e1d652",
+  "baseline": "3b635188abb806bb553a347c40689cf29eec8c6a",
+  "identities": [
+    {
+      "name": "source",
+      "blob": "f219101c32f6a76d1265359de80a530282e1d652",
+      "lines": 533,
+      "bytes": 39378,
+      "sha256": "26cde058c5af94335cbccee6bb549511c48a6a65ea4bdbbb6038950553f0d5f0"
+    },
+    {
+      "name": "baseline",
+      "blob": "3b635188abb806bb553a347c40689cf29eec8c6a",
+      "lines": 518,
+      "bytes": 38638,
+      "sha256": "a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743"
+    },
+    {
+      "name": "delta",
+      "blob": "70911c00e91b386052648ca6805af19e41a582a0",
+      "lines": 322,
+      "bytes": 23181,
+      "sha256": "9ca4797c988811a825b8e236e8acac2c6a195799e95a8b764011e679d7aec53b"
+    },
+    {
+      "name": "binding",
+      "blob": "1bb1089d6a4670ed897d939564dd2ffc0a8175a1",
+      "lines": 153,
+      "bytes": 27397,
+      "sha256": "6a3495dd9e97aa8975243f3ec3ffda6cd6f7133d350913e1995be12487a3aeca"
+    },
+    {
+      "name": "process",
+      "blob": "d01d6e9d2782933aa89a8ba5c359b5ee5f4499fd",
+      "lines": 24,
+      "bytes": 33792,
+      "sha256": "74092c0c9997fff8c2ad8ba8f0c066b54d548a36b037cf0b01f44e9ac2f72e8b"
+    },
+    {
+      "name": "create",
+      "blob": "76edf284f98aea3401e13d4da9f883bcb8f633fa",
+      "lines": 6,
+      "bytes": 52682,
+      "sha256": "3018f893e6f8ab32cc1545f6a5944e01ccb8e1212afbbd1e9844b705b3363572"
+    },
+    {
+      "name": "protocol",
+      "blob": "c600e6133f1c6a51c0d3f2ea19ab5295cff6d41b",
+      "lines": 56,
+      "bytes": 5152,
+      "sha256": "cd9279439247a7cc4483b5b6d9c93508511d51a60157c8212672131e6df7e39a"
+    },
+    {
+      "name": "plan",
+      "blob": "06b6460c0933212f9d98f33fca654b1875d49db3",
+      "lines": 135,
+      "bytes": 4317,
+      "sha256": "68a8bfa63730b9bd99a1257e37ffb7626cd8fbcc5d42564cb7066fb6674e0723"
+    },
+    {
+      "name": "checks",
+      "blob": "a07b18f774ed127adadd66ebf545171866a0d6e8",
+      "lines": 119,
+      "bytes": 1912,
+      "sha256": "c6d0178fd7c0b545d61815adda2383f9c0b725e9a23895fd16ba85fe3a45da94"
+    }
+  ],
+  "text_and_plan": {
+    "forward_exact": true,
+    "reverse_exact": true,
+    "declarations": 16,
+    "single_operations": 19,
+    "functions": [
+      {
+        "name": "need",
+        "exact": true
+      },
+      {
+        "name": "failure",
+        "exact": true
+      },
+      {
+        "name": "encode",
+        "exact": true
+      },
+      {
+        "name": "frozen_producer",
+        "exact": true
+      },
+      {
+        "name": "expected_plan",
+        "exact": true
+      },
+      {
+        "name": "parent_originals",
+        "exact": true
+      },
+      {
+        "name": "transfer_part",
+        "exact": true
+      },
+      {
+        "name": "assemble_extent",
+        "exact": true
+      }
+    ],
+    "plan_equal_binding": true,
+    "parts_equal_independent_from_original_plan": true,
+    "canonical_first": 218103808,
+    "canonical_last": 226492415,
+    "canonical_bytes": 8388608,
+    "body": 8388608,
+    "storage": 16777216,
+    "process_stdin_exact": true,
+    "process_source_sha": true,
+    "process_binding_sha": true,
+    "create_fields": [
+      "data_base64",
+      "expected_version",
+      "host",
+      "path"
+    ],
+    "create_absent": true,
+    "create_source_bytes_equal": true,
+    "create_host_matches": true,
+    "create_path_matches": true,
+    "resource_values": {
+      "outer": 900,
+      "memory": 1073741824,
+      "cpu": 100,
+      "nice": 5
+    },
+    "stdin_bytes": 27397
+  },
+  "history_originals": [
+    {
+      "name": "original_start",
+      "blob": "b064ed6c6355a505b8c094ae9041d495f37e0af0",
+      "bytes": 1505,
+      "sha256": "491832104a1f1ccd5445f509cc6375f2fff80636796a3a97c7892d43110655ce",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "original_reconciliation",
+      "blob": "987f221ef575ef3ca70336e020072adbce54aeb3",
+      "bytes": 1481,
+      "sha256": "7901400426e71fd941a6e648dc6ac9dd44d9366fea7b7c1aba04e0b7d223c819",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "retirement",
+      "blob": "8d3dacc713348d0bd63ac2c188af8bb9119111b4",
+      "bytes": 1157,
+      "sha256": "674d906c2b473739050b9015797817977ab89df0ce99703db30a0dd2508fa518",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "service_status",
+      "blob": "e4c6c4e7b7d6d09495013573b72f549f94733eb0",
+      "bytes": 1524,
+      "sha256": "e734c97ab74532ad8810b2f86c06fd36970f491d2720b78e24278368b6ebffc3",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "old_output_observation",
+      "blob": "645b3803ff5d4c0e993bce960387382faaacd536",
+      "bytes": 139,
+      "sha256": "fa9b959e0cbeb50aba3455e012d4b04edf65c9613279b88aa44d4bf2216a2dd1",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "old_status_transport_error",
+      "blob": "4e82569ce66203a3929e21953af65f56befb9994",
+      "bytes": 56,
+      "sha256": "530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "initial_retirement_unknown",
+      "blob": "e839c603239984728a265692611a870db4ca21f3",
+      "bytes": 398,
+      "sha256": "c6062b169bb0b9c357d4e4d378e2eb1a79dee73f472adc283d40ee3bc72f542a",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "original_process",
+      "blob": "b2bf62a04af03c8c50de61397000e9c2b35827e8",
+      "bytes": 7013,
+      "sha256": "4550fcded72cb2c589df69789a9812a72b900ca5bad1ea821849482f586dcb97",
+      "raw_equal_binding": true
+    },
+    {
+      "name": "original_binding",
+      "blob": "7cb0c73a88cc533139a56c3c0d3a9f9c55d94497",
+      "bytes": 5602,
+      "sha256": "3f0cccfc18e45d37246a908f6e209ac1f33c091f7f5e2dee22849da48bdc8ca4",
+      "raw_equal_binding": true
+    }
+  ],
+  "parent_original": {
+    "job_id": "1a28b906e1f-774e-68bf",
+    "state": "failed",
+    "exit_code": 2,
+    "status_raw_matches_binding": true,
+    "complete": false,
+    "failed_ids": [
+      "e266"
+    ],
+    "failed_parts": [
+      {
+        "id": "e266_p0",
+        "written_bytes": 0
+      },
+      {
+        "id": "e266_p1",
+        "written_bytes": 0
+      },
+      {
+        "id": "e266_p2",
+        "written_bytes": 0
+      },
+      {
+        "id": "e266_p3",
+        "written_bytes": 0
+      }
+    ],
+    "written": 125829120,
+    "original_metadata_unchanged": true,
+    "canonical": {
+      "canonical_spec": {
+        "bytes": 8388608,
+        "collection": "epic16",
+        "etag": "\"592da83c-145c8192\"",
+        "expected_segment_sha256": null,
+        "first": 218103808,
+        "id": "e266",
+        "index": 266,
+        "last": 226492415,
+        "last_modified": "Tue, 30 May 2017 17:13:32 GMT",
+        "method": "range_get",
+        "object_id": "epic16/P12_05",
+        "object_index": 29,
+        "total_bytes": 341606802,
+        "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P12/P12_05.MP4"
+      },
+      "complete": false,
+      "error": {
+        "code": "SUBRANGES_INCOMPLETE",
+        "errno": null,
+        "type": "RuntimeError"
+      },
+      "id": "e266",
+      "method": "disk_assembly_of_bounded_new_subranges",
+      "network_requests_here": 0,
+      "ordered_parts": [],
+      "partial_identity_verified": false,
+      "record_original_identity": {
+        "bytes": 861,
+        "git_blob": "a0f468ff4e6bef64f15796c70272e004124324b2",
+        "sha256": "3d24098a0d0093f614be60623ae7e3db303528d73184d410ab5ff16953a4d3b7"
+      },
+      "schema": "hepta.fixed-inputs.fragmented-extent.v2",
+      "written_bytes": 0,
+      "written_prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "old_selected_parts": [
+      {
+        "id": "e266_p0",
+        "first": 218103808,
+        "last": 220200959,
+        "bytes": 2097152,
+        "written_bytes": 0,
+        "complete": false,
+        "error": {
+          "code": "OPERATION_FAILED",
+          "errno": null,
+          "type": "RemoteDisconnected"
+        },
+        "record_original_identity": {
+          "bytes": 1003,
+          "git_blob": "67db563a7e96132f384b809ebb3856f4ceb55e70",
+          "sha256": "afa4ccea8767aadee0b6fd7ac0f48f73584145e04a33922d6b57047a127a4ad3"
+        }
+      },
+      {
+        "id": "e266_p1",
+        "first": 220200960,
+        "last": 222298111,
+        "bytes": 2097152,
+        "written_bytes": 0,
+        "complete": false,
+        "error": {
+          "code": "OPERATION_FAILED",
+          "errno": null,
+          "type": "RemoteDisconnected"
+        },
+        "record_original_identity": {
+          "bytes": 1004,
+          "git_blob": "f38c2b43c253db826f6776edbb9b4750520d5151",
+          "sha256": "3bca0c558455c47a126dcce9c78fec928f5a63e03635c5bc9795fd98a9be9852"
+        }
+      },
+      {
+        "id": "e266_p2",
+        "first": 222298112,
+        "last": 224395263,
+        "bytes": 2097152,
+        "written_bytes": 0,
+        "complete": false,
+        "error": {
+          "code": "OPERATION_FAILED",
+          "errno": null,
+          "type": "RemoteDisconnected"
+        },
+        "record_original_identity": {
+          "bytes": 1004,
+          "git_blob": "9d22075364b99fa9faa231726abd6f216799c72d",
+          "sha256": "afbde524bef48188bbeef3928831990e84d1713629e1f9fb33f191edc3894555"
+        }
+      },
+      {
+        "id": "e266_p3",
+        "first": 224395264,
+        "last": 226492415,
+        "bytes": 2097152,
+        "written_bytes": 0,
+        "complete": false,
+        "error": {
+          "code": "OPERATION_FAILED",
+          "errno": null,
+          "type": "RemoteDisconnected"
+        },
+        "record_original_identity": {
+          "bytes": 1003,
+          "git_blob": "74f429420a8cf8c0b754e84fac64e4c60ed63379",
+          "sha256": "88d9b9c3336b4661baf58126d709f187ecb19f123f36dc6e8e61e7a30f053008"
+        }
+      }
+    ]
+  },
+  "parent_record_originals": [
+    {
+      "id": "e266",
+      "blob": "a0f468ff4e6bef64f15796c70272e004124324b2",
+      "bytes": 861,
+      "sha256": "3d24098a0d0093f614be60623ae7e3db303528d73184d410ab5ff16953a4d3b7",
+      "body_same_original_receipt_row": true
+    },
+    {
+      "id": "e266_p0",
+      "blob": "67db563a7e96132f384b809ebb3856f4ceb55e70",
+      "bytes": 1003,
+      "sha256": "afa4ccea8767aadee0b6fd7ac0f48f73584145e04a33922d6b57047a127a4ad3",
+      "body_same_original_receipt_row": true
+    },
+    {
+      "id": "e266_p1",
+      "blob": "f38c2b43c253db826f6776edbb9b4750520d5151",
+      "bytes": 1004,
+      "sha256": "3bca0c558455c47a126dcce9c78fec928f5a63e03635c5bc9795fd98a9be9852",
+      "body_same_original_receipt_row": true
+    },
+    {
+      "id": "e266_p2",
+      "blob": "9d22075364b99fa9faa231726abd6f216799c72d",
+      "bytes": 1004,
+      "sha256": "afbde524bef48188bbeef3928831990e84d1713629e1f9fb33f191edc3894555",
+      "body_same_original_receipt_row": true
+    },
+    {
+      "id": "e266_p3",
+      "blob": "74f429420a8cf8c0b754e84fac64e4c60ed63379",
+      "bytes": 1003,
+      "sha256": "88d9b9c3336b4661baf58126d709f187ecb19f123f36dc6e8e61e7a30f053008",
+      "body_same_original_receipt_row": true
+    }
+  ],
+  "executed": false,
+  "ast_or_import": false,
+  "H_calls": false,
+  "ref_write": false
+}
