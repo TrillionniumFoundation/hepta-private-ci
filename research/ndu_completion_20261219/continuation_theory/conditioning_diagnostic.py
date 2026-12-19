@@ -26,6 +26,8 @@ def sha(raw):
 
 
 def tokens(value):
+    if isinstance(value, tuple):
+        value = bytes(value)
     if isinstance(value, bytes):
         value = value.decode("utf-8")
     return tuple(re.findall("[a-z]+", value.casefold()))
@@ -117,7 +119,7 @@ def controls(targets):
                        for y in range(32) for x in reversed(range(32)) for c in range(3))
         reverse_frames = tuple(v for frame in reversed(range(4))
                                for v in video[frame*len(image):(frame+1)*len(image)])
-        reordered.append([b" ".join(text.split()[::-1]), mirror,
+        reordered.append([b" ".join(bytes(text).split()[::-1]), mirror,
                           tuple(reversed(audio)), reverse_frames])
         shifted.append([text, image, tuple(audio[2000:])+tuple(audio[:2000]),
                         tuple(video[len(image):])+tuple(video[:len(image)])])
@@ -150,7 +152,7 @@ def run(directory):
                 row.append(audit.decode(mode, raw))
                 input_identities.append({"archive": TARGETS, "member": name,
                                          "bytes": len(raw), "sha256": sha(raw)})
-            assert row[0].decode() == plan["task_facts"][i]["caption"]
+            assert bytes(row[0]).decode() == plan["task_facts"][i]["caption"]
             targets.append(row)
     arms, original_count = {}, 0
     for group, name in ARCHIVES.items():
@@ -194,7 +196,7 @@ def run(directory):
         matrices["caption_phrases"] = fact_matrix([row[0] for row in outputs], plan["task_facts"])
         control_records[name] = {key: matrix_metrics(matrix, audit, False)
                                  for key, matrix in matrices.items()}
-    negated = [b"not " + row[0] for row in targets]
+    negated = [b"not " + bytes(row[0]) for row in targets]
     control_records["negated_caption"] = {
         "caption_phrases": matrix_metrics(fact_matrix(negated, plan["task_facts"]), audit, False),
         "full_caption_match_count": sum(tokens(row) == tokens(fact["caption"])
