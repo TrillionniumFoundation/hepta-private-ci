@@ -21,7 +21,13 @@
     }
   ],
   "semantic_review": {
-    "previous_fully_reviewed_workflow": "b88960bf89ee23f67cb5174a10048dce5a64a70e:.github/workflows/hepta-pinned-musl-helper-exec2.yml",
+    "previous_fully_reviewed_workflow": {
+      "retained_manifest": "qualification/rust-consolidation/historical-diagnostics/b88960bf89ee23f67cb5174a10048dce5a64a70e/MANIFEST.json",
+      "manifest_sha256": "dd74082e85f5c58e727a6a2c150bdad726e2bf68568ceb4391cc0e04a43c2e4b",
+      "source_commit": "b88960bf89ee23f67cb5174a10048dce5a64a70e",
+      "original_git_blob": "2a36e23f37cba6e684b2720e33b47e38afe6af3f",
+      "original_sha256": "75e8b1e97765a2b6b9b46c7cd7d3b48dc3fe2f70a32b0bd25a39ebb683b7cd70"
+    },
     "complete_delta_bytes": 3666,
     "complete_delta_sha256": "602ce64f233bc98d0e1c11a9c60bdc6a49baf71091b48f2027e3fdd01a9da541",
     "changed_behavior": "Only the branch-specific concurrency name, expected source/merge/tree pins, checked workflow/ref names and artifact labels change. The configured helper ABI/runfile checks, original two Exec cases, GNU/musl matrix, deadlines, native accounting and evidence readers are byte-identical outside those reviewed hunks.",

@@ -263,3 +263,172 @@ async fn blocked_issuer_preserves_unknown_observation_and_cancelled_waiter_capac
     assert_eq!(fixture.device.installs.load(Ordering::SeqCst), 0);
     Ok(())
 }
+
+#[tokio::test]
+async fn busy_issuer_precedes_withdrawn_authority_without_authorizing_new_effects()
+-> Result<(), Box<dyn Error>> {
+    let (release, receiver) = mpsc::channel();
+    let issuer = Arc::new(GatedIssuer {
+        inner: ExternalTestIssuer {
+            key: SigningKey::from_bytes(&[57; 32]),
+            enabled: AtomicBool::new(/*v*/ true),
+            invalid_first_signature: AtomicBool::new(/*v*/ true),
+            requests: AtomicUsize::new(/*v*/ 0),
+            binding: Mutex::new(/*t*/ None),
+        },
+        calls: AtomicUsize::new(/*v*/ 0),
+        entered: tokio::sync::Notify::new(),
+        release: Mutex::new(receiver),
+    });
+    let authority_current = Arc::new(AtomicBool::new(/*v*/ true));
+    let current = Arc::clone(&authority_current);
+    let original_verifier = super::host_fixture_verifier();
+    let verifier: Arc<dyn codex_hepta_memory::ProductionAuthorityVerifier> = Arc::new(
+        move |lease: &codex_hepta_memory::ProductionAuthorityLease,
+              expected: &codex_hepta_contracts::AgentId|
+              -> Result<(), String> {
+            if !current.load(Ordering::SeqCst) {
+                return Err("authority withdrawn by external fixture".to_string());
+            }
+            original_verifier.verify(lease, expected)
+        },
+    );
+    let fixture = super::host_fixture_with_verifier(
+        issuer.clone(),
+        issuer.inner.key.verifying_key().to_bytes(),
+        verifier,
+    )
+    .await?;
+    assert!(
+        fixture
+            .host
+            .dispatch_with_grant_provider(fixture.queued.clone())
+            .await
+            .is_err()
+    );
+    assert_eq!(issuer.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(fixture.device.installs.load(Ordering::SeqCst), 0);
+    let retained_provider_refs = Arc::strong_count(&issuer);
+    let host = Arc::clone(&fixture.host);
+    let queued = fixture.queued.clone();
+    let mut waiter = tokio::spawn(async move { host.dispatch_with_grant_provider(queued).await });
+    let mut joined = false;
+
+    let admission: Result<(), Box<dyn Error>> = async {
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 5), issuer.entered.notified()).await?;
+        waiter.abort();
+        let cancelled = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), &mut waiter).await?;
+        joined = true;
+        assert!(cancelled.unwrap_err().is_cancelled());
+
+        // Withdraw the authority through the original live verifier. Merely
+        // changing a Fleet lifecycle fixture would not revoke this verifier.
+        authority_current.store(/*val*/ false, Ordering::SeqCst);
+        assert!(matches!(
+            fixture.host.writer().verify_current_authority().await,
+            Err(codex_hepta_memory::ProductionWriterError::AuthorityRejected(_))
+        ));
+        let second = tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 5),
+            fixture
+                .host
+                .dispatch_with_grant_provider(fixture.queued.clone()),
+        )
+        .await?;
+        eprintln!("HOS2 occupied issuer with withdrawn authority: {second:?}");
+        if !matches!(second, Err(AgentdError::Overloaded { .. })) {
+            return Err(
+                "occupied issuer capacity must be checked before asynchronous owner preflight"
+                    .into(),
+            );
+        }
+        assert_eq!(issuer.calls.load(Ordering::SeqCst), 2);
+        assert_eq!(fixture.device.installs.load(Ordering::SeqCst), 0);
+        Ok(())
+    }
+    .await;
+
+    // Always release the actual blocking provider before surfacing a failure.
+    // Awaiting cancellation has not released its permit or started a new issuer.
+    let released = release.send(());
+    if !joined {
+        waiter.abort();
+        let cancelled = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), &mut waiter).await?;
+        assert!(cancelled.unwrap_err().is_cancelled());
+    }
+    released?;
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
+        while Arc::strong_count(&issuer) != retained_provider_refs {
+            tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
+        }
+    })
+    .await?;
+
+    // Once capacity is free, the unchanged live verifier must still reject.
+    // Repeating this owner rejection also proves a failed preflight returns
+    // its unused reservation; it must not turn the next request into busy.
+    for _ in 0..2 {
+        let refused = tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 5),
+            fixture
+                .host
+                .dispatch_with_grant_provider(fixture.queued.clone()),
+        )
+        .await?
+        .expect_err("withdrawn authority must never obtain a final-use grant");
+        assert!(
+            refused
+                .to_string()
+                .contains("authority withdrawn by external fixture")
+        );
+    }
+    assert_eq!(issuer.calls.load(Ordering::SeqCst), 2);
+    assert_eq!(fixture.device.installs.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        *issuer
+            .inner
+            .binding
+            .lock()
+            .map_err(|error| error.to_string())?,
+        Some(fixture.expected.clone())
+    );
+    admission
+}
+
+#[tokio::test]
+async fn invalid_binding_returns_unused_reservation_without_calling_the_issuer()
+-> Result<(), Box<dyn Error>> {
+    let issuer = Arc::new(ExternalTestIssuer {
+        key: SigningKey::from_bytes(&[57; 32]),
+        enabled: AtomicBool::new(/*v*/ true),
+        invalid_first_signature: AtomicBool::new(/*v*/ true),
+        requests: AtomicUsize::new(/*v*/ 0),
+        binding: Mutex::new(/*t*/ None),
+    });
+    let fixture = host_fixture(issuer.clone(), issuer.key.verifying_key().to_bytes()).await?;
+    let mut mismatched = fixture.queued.clone();
+    mismatched.payload_json.push(' ');
+    for _ in 0..2 {
+        assert!(
+            fixture
+                .host
+                .dispatch_with_grant_provider(mismatched.clone())
+                .await
+                .is_err()
+        );
+        assert_eq!(issuer.requests.load(Ordering::SeqCst), 0);
+    }
+    // The failed binding checks returned their unused reservations. The
+    // original valid request can reach its real issuer, whose deliberately
+    // invalid first signature still cannot authorize a destination effect.
+    assert!(
+        fixture
+            .host
+            .dispatch_with_grant_provider(fixture.queued.clone())
+            .await
+            .is_err()
+    );
+    assert_eq!(issuer.requests.load(Ordering::SeqCst), 1);
+    assert_eq!(fixture.device.installs.load(Ordering::SeqCst), 0);
+    Ok(())
+}

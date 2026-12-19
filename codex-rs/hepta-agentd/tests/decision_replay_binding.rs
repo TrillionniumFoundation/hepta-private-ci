@@ -239,13 +239,13 @@ async fn real_owner_relation_preserves_distinct_commitments_and_canonical_order(
     assert!(!digest.is_zero());
     experiment.signed.reverse();
     experiment.records.reverse();
-    assert_eq!(
+    pretty_assertions::assert_eq!(
         experiment
             .verify(&source.current, &experiment.signed)
             .unwrap(),
         digest
     );
-    assert_eq!(experiment.owner.records().unwrap(), original);
+    pretty_assertions::assert_eq!(experiment.owner.records().unwrap(), original);
 }
 
 #[tokio::test]
@@ -363,7 +363,7 @@ async fn actual_replay_revision_scope_consumer_and_owner_are_exact() {
         .unwrap();
     assert!(experiment.verify(&recall, &experiment.signed).is_err());
     let other_owner = self::source("00000000-0000-4000-8000-000000000023").await;
-    assert_eq!(
+    pretty_assertions::assert_eq!(
         source.current.memory().content_sha256,
         other_owner.current.memory().content_sha256
     );
@@ -513,3 +513,74 @@ async fn valid_signatures_cannot_borrow_a_changed_generator_identity() {
 
 #[path = "support/decision_replay_training.rs"]
 mod training;
+
+#[tokio::test]
+async fn current_memory_replay_does_not_turn_a_reservation_into_a_decision() {
+    let source = source("00000000-0000-4000-8000-000000000021").await;
+    source
+        .store
+        .revalidate_shared_experience(&source.current)
+        .await
+        .unwrap();
+    // The pure ledger accepts structural facts, not authenticated production
+    // admission. Even this valid original-chain fact cannot obtain a Decision
+    // relation from a real, currently authorized Memory Replay read.
+    let row = AuthenticatedInputReservationRecordV1 {
+        record_id: id("reserved.input"),
+        episode_id: id("reserved.run"),
+        context: InputReservationContextV1 {
+            ledger_binding: digest("original-ledger"),
+            predecessor_chain_digest: Digest32::ZERO,
+            run_start_owner: id("original-host"),
+            run_start_sequence: 1,
+            run_start_record_digest: digest("run-record"),
+            run_start_chain_digest: digest("run-chain"),
+            run_start_authentication_digest: digest("run-auth"),
+            capture_scope_digest: digest("capture-scope"),
+            capture_sequence: 1,
+            capture_record_digest: digest("capture-record"),
+            capture_chain_digest: digest("capture-chain"),
+            request_bytes: 32,
+            request_digest: digest("actual-request"),
+            run_context_bytes: 64,
+            run_context_digest: digest("actual-context"),
+            run_snapshot_digest: digest("snapshot"),
+            objective_digest: digest("objective"),
+            policy_digest: digest("policy"),
+            input_profile_digest: digest("hepta.agentd.durable-invocation-input.v1"),
+            budget_digest: digest("complete-budget"),
+            lifecycle_fence_digest: digest("fence"),
+            authority_epoch: 1,
+            lifecycle_generation: 1,
+        },
+        generator_id: id("generator"),
+        generator_controller_id: id("controller"),
+        generator_credential_chain_digest: digest("credential"),
+        generator_signing_key_digest: digest("key"),
+        generator_scope_digest: digest("scope"),
+        generator_authority_epoch: 1,
+        trust_distribution_digest: digest("distribution"),
+        trust_generation: 1,
+        authentication_digest: digest("asserted-evidence"),
+    };
+    let mut core = LearningLedger::new();
+    core.append(LedgerEvent::AuthenticatedInputReservationV1(row))
+        .unwrap();
+    let original = core.snapshot();
+    assert!(matches!(
+        DecisionReplayBindingV1::for_decision(
+            &source.current,
+            digest("dataset"),
+            &original.records()[0]
+        ),
+        Err(DecisionReplayBindingErrorV1::Binding(
+            "authenticated Decision"
+        ))
+    ));
+    pretty_assertions::assert_eq!(core.snapshot(), original);
+    source
+        .store
+        .revalidate_shared_experience(&source.current)
+        .await
+        .unwrap();
+}

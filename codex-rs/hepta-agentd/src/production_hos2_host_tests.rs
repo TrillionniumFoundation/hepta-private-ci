@@ -192,9 +192,30 @@ struct HostFixture {
     _directory: tempfile::TempDir,
 }
 
+fn host_fixture_verifier() -> Arc<dyn ProductionAuthorityVerifier> {
+    Arc::new(
+        |lease: &ProductionAuthorityLease, expected: &AgentId| -> Result<(), String> {
+            if &lease.agent_id != expected
+                || lease.grant_digest != Sha256Digest::for_bytes(b"hos2-host-source-fixture")
+            {
+                return Err("source authority fixture mismatch".to_string());
+            }
+            Ok(())
+        },
+    )
+}
+
 async fn host_fixture(
     issuer: Arc<dyn AgentdFinalUseGrantProvider>,
     verifying_key: [u8; 32],
+) -> Result<HostFixture, Box<dyn Error>> {
+    host_fixture_with_verifier(issuer, verifying_key, host_fixture_verifier()).await
+}
+
+async fn host_fixture_with_verifier(
+    issuer: Arc<dyn AgentdFinalUseGrantProvider>,
+    verifying_key: [u8; 32],
+    verifier: Arc<dyn ProductionAuthorityVerifier>,
 ) -> Result<HostFixture, Box<dyn Error>> {
     let directory = tempfile::tempdir()?;
     let root = directory.path().canonicalize()?;
@@ -233,16 +254,6 @@ async fn host_fixture(
         /*lease_expires_at_unix_seconds*/ 4_000_000_000,
         ProductionAuthorityToken::from_verified_bytes(b"hos2-host-fixture-token".to_vec())?,
     )?;
-    let verifier: Arc<dyn ProductionAuthorityVerifier> = Arc::new(
-        |lease: &ProductionAuthorityLease, expected: &AgentId| -> Result<(), String> {
-            if &lease.agent_id != expected
-                || lease.grant_digest != Sha256Digest::for_bytes(b"hos2-host-source-fixture")
-            {
-                return Err("source authority fixture mismatch".to_string());
-            }
-            Ok(())
-        },
-    );
     // Retain an active production lease so this fixture recovers the same
     // writer generation instead of only creating its first lease.
     let predecessor = ProductionDurableWriter::open_with_live_verifier(

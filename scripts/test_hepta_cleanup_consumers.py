@@ -201,6 +201,9 @@ class HistoricalWorkflowReferenceTests(unittest.TestCase):
                 "sources": [
                     {
                         "source_commit": group["source"],
+                        "current_reference_documents": group.get(
+                            "current_reference_documents", []
+                        ),
                         "files": [
                             {
                                 "source_path": entry["source_path"],
@@ -327,6 +330,91 @@ class HistoricalWorkflowReferenceTests(unittest.TestCase):
             b"blob " + str(len(raw)).encode() + b"\0" + raw
         ).hexdigest()
         self.write_manifest(fixture)
+
+    def add_reference_document(self, fixture, group, name="README.md", workflow=None):
+        relative = fixture["archive_base"] / group["source"] / name
+        path = fixture["root"] / relative
+        workflow = workflow or group["workflow"]
+        if path.suffix == ".json":
+            raw = (json.dumps({"workflow": workflow}) + "\n").encode()
+        else:
+            raw = (
+                "Retained original workflow: " + chr(96) + workflow + chr(96) + "\n"
+            ).encode()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        group.setdefault("current_reference_documents", []).append(
+            {
+                "path": relative.as_posix(),
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+        )
+        self.write_manifest(fixture)
+        return path
+
+    def test_current_descriptive_documents_bind_only_retained_workflows(self):
+        for name in ("README.md", "MANIFEST.json", "manifest.json"):
+            with self.subTest(name=name):
+                fixture = self.make_archive()
+                group = fixture["groups"][0]
+                self.add_reference_document(fixture, group, name=name)
+                self.verify_archive(fixture)
+
+    def test_changed_current_descriptive_document_is_rejected(self):
+        fixture = self.make_archive()
+        path = self.add_reference_document(fixture, fixture["groups"][0])
+        path.write_bytes(path.read_bytes() + b"changed\n")
+        with self.assertRaisesRegex(SystemExit, "archive reference document content"):
+            self.verify_archive(fixture)
+
+    def test_current_descriptive_document_cannot_use_other_source_workflow(self):
+        fixture = self.make_archive()
+        other = self.add_group(fixture, "2" * 40, ".github/workflows/other-source.yml")
+        self.add_reference_document(
+            fixture, fixture["groups"][0], workflow=other["workflow"]
+        )
+        with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
+            self.verify_archive(fixture)
+
+    def test_current_descriptive_document_cannot_rebind_source_or_live_docs(self):
+        for relative in (
+            "docs/README.md",
+            "qualification/retained-fixture/" + "2" * 40 + "/README.md",
+        ):
+            with self.subTest(relative=relative):
+                fixture = self.make_archive()
+                group = fixture["groups"][0]
+                path = self.add_reference_document(fixture, group)
+                target = fixture["root"] / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(path.read_bytes())
+                group["current_reference_documents"][0]["path"] = relative
+                self.write_manifest(fixture)
+                with self.assertRaisesRegex(
+                    SystemExit, "archive reference document source"
+                ):
+                    self.verify_archive(fixture)
+
+    def test_missing_current_descriptive_document_is_rejected(self):
+        fixture = self.make_archive()
+        path = self.add_reference_document(fixture, fixture["groups"][0])
+        path.unlink()
+        with self.assertRaisesRegex(SystemExit, "archive reference document file"):
+            self.verify_archive(fixture)
+
+    def test_duplicate_current_descriptive_document_is_rejected(self):
+        fixture = self.make_archive()
+        group = fixture["groups"][0]
+        self.add_reference_document(fixture, group)
+        group["current_reference_documents"].append(
+            dict(group["current_reference_documents"][0])
+        )
+        self.write_manifest(fixture)
+        with self.assertRaisesRegex(
+            SystemExit, "duplicate archived reference document"
+        ):
+            self.verify_archive(fixture)
 
     def test_retained_workflow_resolves_in_each_archive_format(self):
         for kind in ("diagnostics", "eval", "authorized-read", "phase2"):

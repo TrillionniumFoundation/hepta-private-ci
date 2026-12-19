@@ -166,6 +166,11 @@ def need(ok, msg):
 
 WORKFLOW_ARCHIVES = (
     (
+        "qualification/rust-consolidation/historical-diagnostics/"
+        "workflow-reference-registry.json",
+        "diagnostics",
+    ),
+    (
         "qualification/rust-consolidation/historical-diagnostics/manifest.json",
         "diagnostics",
     ),
@@ -209,11 +214,15 @@ def archived_workflow_references() -> dict[str, set[str]]:
             "archive manifest path " + relative,
         )
         data = load(relative)
+        reference_documents = {}
         try:
             if kind == "diagnostics":
                 need(data["schema"] == 1, "historical diagnostic archive schema")
                 groups = []
                 for source in data["sources"]:
+                    documents = source.get("current_reference_documents", [])
+                    need(isinstance(documents, list), "archive reference document list")
+                    reference_documents[source["source_commit"]] = documents
                     entries = []
                     for entry in source["files"]:
                         state = entry["source_state"]
@@ -375,6 +384,47 @@ def archived_workflow_references() -> dict[str, set[str]]:
                         workflows.add(original)
                 for document in document_paths:
                     register(document, workflows)
+                # Descriptive manifests and READMEs were written during
+                # consolidation. Bind their current bytes separately from the
+                # original source objects and only to this source's workflows.
+                for document in reference_documents.get(source, []):
+                    need(
+                        isinstance(document, dict)
+                        and set(document) == {"path", "bytes", "sha256"},
+                        "archive reference document metadata",
+                    )
+                    document_path = canonical_git_path(
+                        document["path"], "archive reference document path"
+                    )
+                    expected_parent = archive_root.relative_to(ROOT)
+                    need(
+                        Path(document_path).parent == expected_parent
+                        and Path(document_path).name
+                        in {"README.md", "MANIFEST.json", "manifest.json"},
+                        "archive reference document source",
+                    )
+                    size = document["bytes"]
+                    digest = document["sha256"]
+                    need(
+                        type(size) is int
+                        and 0 <= size <= 1024 * 1024
+                        and isinstance(digest, str)
+                        and re.fullmatch(r"[0-9a-f]{64}", digest),
+                        "archive reference document identity",
+                    )
+                    target = ROOT / document_path
+                    need(
+                        target.is_file()
+                        and target.resolve() == ROOT.resolve() / document_path,
+                        "archive reference document file",
+                    )
+                    with target.open("rb") as stream:
+                        raw = stream.read(size + 1)
+                    need(
+                        len(raw) == size and hashlib.sha256(raw).hexdigest() == digest,
+                        "archive reference document content " + document_path,
+                    )
+                    register(document_path, workflows)
                 manifest_workflows.update(workflows)
 
                 if kind == "eval":

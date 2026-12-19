@@ -632,11 +632,15 @@ impl AgentdProductionWriterHost {
                 "production final-use grant provider is not explicitly attached".to_string(),
             )
         })?;
+        // An occupied original issuer rejects admission before asynchronous
+        // preflight. The reservation supplies no authority: every binding and
+        // owner check still succeeds before the provider can run.
+        let reservation = grants.reserve()?;
         let binding = self
             .writer
             .final_use_binding(&receipt, dispatcher.destination_id())
             .await?;
-        let signed = grants.signed_grant(&binding).await?;
+        let signed = reservation.signed_grant(&binding).await?;
         Ok(dispatcher
             .dispatch(self.writer.as_ref(), &signed, &binding, receipt)
             .await?)

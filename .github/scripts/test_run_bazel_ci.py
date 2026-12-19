@@ -10,6 +10,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Optional
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -159,10 +160,26 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 )
 
     def run_wrapper(
-        self, *args: str
+        self, *args: str, tool_directory: Optional[Path] = None
     ) -> tuple[subprocess.CompletedProcess[str], list[list[str]]]:
+        command = [self.bash, str(SCRIPTS / "run-bazel-ci.sh"), *args]
+        if tool_directory is not None:
+            # Git/bin/bash.exe prepends Git's own tools to PATH at startup.
+            # Install injected tools after that initialization, then execute
+            # the real Bash so another launcher cannot reorder them again.
+            command = [
+                self.bash,
+                "-c",
+                'set -e; tools="$1"; shift; '
+                "if command -v cygpath >/dev/null 2>&1; then "
+                'tools="$(cygpath -u "$tools")"; fi; '
+                'export PATH="$tools:$PATH"; exec "$BASH" "$@"',
+                "bazel-failure-fixture",
+                str(tool_directory),
+                *command[1:],
+            ]
         result = subprocess.run(
-            [self.bash, str(SCRIPTS / "run-bazel-ci.sh"), *args],
+            command,
             env=self.env,
             check=False,
             capture_output=True,

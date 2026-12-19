@@ -134,3 +134,10 @@ enum CircuitTaskModeV1 {
     Drive,
     Readback,
 }
+
+#[cfg(test)]
+pub(crate) use source::tests as source_test_support;
+
+#[cfg(test)]
+#[path = "cell_q24_dataset_source_test_support.rs"]
+pub(crate) mod cell_q24_dataset_source_test_support;
