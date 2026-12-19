@@ -67,3 +67,10 @@ Results are in `evidence/RESULTS.md`, alongside raw per-study metrics, actual
 final models, source/data fingerprints, every proposal and compressed per-user
 final metrics. Synthetic groups are not physical users. Local Python timings
 make no native, GPU or WAN performance claim.
+
+The two full event tables are now stored as `round_states.csv.gz` and
+`proposal_events.csv.gz` in both evidence directories. The lossless conversion
+record in `storage_conversion.json` pins the original and compressed hashes,
+byte lengths and row counts. Decompression reproduces every original CSV byte.
+Historical source hashes and `serialization_record.json` remain unchanged;
+this storage change does not rerun, select or alter the recorded experiments.

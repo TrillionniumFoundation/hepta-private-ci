@@ -1,0 +1,50 @@
+{
+  "schema": "trace-growth-storage-conversion-v1",
+  "reason": "Preserve complete raw CSV evidence within the repository 512000-byte blob budget.",
+  "source_commit": "6b9cc10af516a6ff53b79438fc94d472ad1247b2",
+  "files": [
+    {
+      "original": "development/round_states.csv",
+      "stored": "development/round_states.csv.gz",
+      "uncompressed_bytes": 52148,
+      "compressed_bytes": 10094,
+      "uncompressed_sha256": "b8486088406a5366116e10a5c5167f5549309a76040cddbf4c6c97190d9f88d8",
+      "compressed_sha256": "e575ffba28168206cc932ab522704a498146cbd9e576e3c98e2801bebdeefc8f",
+      "data_rows": 288,
+      "decompression_exact": true
+    },
+    {
+      "original": "development/proposal_events.csv",
+      "stored": "development/proposal_events.csv.gz",
+      "uncompressed_bytes": 72139,
+      "compressed_bytes": 15583,
+      "uncompressed_sha256": "ef65a0552e415e7e632fef3e31e108796bc8fd096a590fc6297984ad8ec2f3e0",
+      "compressed_sha256": "eb266cbcbbcba5677b7c2df0043df48eccd3452316c42c7fbce78f1a89e1c28e",
+      "data_rows": 144,
+      "decompression_exact": true
+    },
+    {
+      "original": "evidence/round_states.csv",
+      "stored": "evidence/round_states.csv.gz",
+      "uncompressed_bytes": 519510,
+      "compressed_bytes": 96477,
+      "uncompressed_sha256": "f453f822a844ab248b7c0b2146fc5535741414c219d4c300369e8c9cec1be1d7",
+      "compressed_sha256": "1a16cf2c1f16fee2f641073d69520b3054a327a46e7d3e812527b553a2a44ff2",
+      "data_rows": 2880,
+      "decompression_exact": true
+    },
+    {
+      "original": "evidence/proposal_events.csv",
+      "stored": "evidence/proposal_events.csv.gz",
+      "uncompressed_bytes": 718093,
+      "compressed_bytes": 149797,
+      "uncompressed_sha256": "ea9d32a54bba3f640e69fa38277e4804d4551935345bc5444351e489fa49f3d4",
+      "compressed_sha256": "962900c12fedf0d7b68e6322b909b34d7705f4a07b17593c4e1f2b129361955d",
+      "data_rows": 1440,
+      "decompression_exact": true
+    }
+  ],
+  "historical_environment_source_hashes_preserved": true,
+  "einsum_index_alpha_renaming_exact": true,
+  "experiment_rerun": false
+}

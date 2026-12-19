@@ -91,6 +91,6 @@ The actual tree evaluator routes rows and evaluates one reached leaf per row; it
 
 ## Artifacts and remaining scope
 
-`metrics_seed.csv`, `costs_seed.csv`, `round_states.csv` and `proposal_events.csv` retain all per-study observations. Each `study_*.json` includes every training candidate, every frozen proposal/gate result, dataset fingerprints and the actual round-4/final models. Per-user final metrics are retained as compressed CSV files. `protocol.json` and `environment.json` pin source, generator, hyperparameters and software versions.
+`metrics_seed.csv`, `costs_seed.csv`, `round_states.csv.gz` and `proposal_events.csv.gz` retain all per-study observations. Each `study_*.json` includes every training candidate, every frozen proposal/gate result, dataset fingerprints and the actual round-4/final models. Per-user final metrics are retained as compressed CSV files. `protocol.json` and `environment.json` pin source, generator, hyperparameters and software versions.
 
 This experiment tests a bounded, engineered tree-growth mechanism. It leaves representation learning, heterogeneous teacher alignment, arbitrary graph/loop discovery, long-term retention, real source permission, independent physical users, native graph adoption and cross-host execution unqualified. The amount of new validation data and search computation is part of the cost, not evidence of free self-organization.

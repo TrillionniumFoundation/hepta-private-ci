@@ -2,6 +2,7 @@
 """Plot recorded growth and old-task loss; no model fitting or selection."""
 import argparse
 import csv
+import gzip
 from pathlib import Path
 
 import matplotlib
@@ -21,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
-    with (args.evidence / "round_states.csv").open() as handle:
+    with gzip.open(args.evidence / "round_states.csv.gz", "rt") as handle:
         states = list(csv.DictReader(handle))
     with (args.evidence / "metrics_seed.csv").open() as handle:
         metrics = list(csv.DictReader(handle))

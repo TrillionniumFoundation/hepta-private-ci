@@ -515,7 +515,7 @@ def report(output, seeds, metrics, costs, events, raw_summaries):
               f"Mean common synthetic-data generation wall time per study: {np.mean([r['common_data_generation_wall_seconds'] for r in raw_summaries]):.6g} seconds. Each study allocates 192 training user groups, 16,384 validation groups and 768 final test groups. These are generated groups, not physical users or authentic evaluation receipts.", "",
               "The actual tree evaluator routes rows and evaluates one reached leaf per row; it does not compute every expert first. Routing comparisons, prediction rows, nodes/edges/depth and serialized model sizes are recorded. Array bytes exclude Python-object overhead. Moment scalar-product counts are explicit algorithmic estimates, not measured hardware instructions. Actual network bytes are zero: no messages left this local process.", "",
               "## Artifacts and remaining scope", "",
-              "`metrics_seed.csv`, `costs_seed.csv`, `round_states.csv` and `proposal_events.csv` retain all per-study observations. Each `study_*.json` includes every training candidate, every frozen proposal/gate result, dataset fingerprints and the actual round-4/final models. Per-user final metrics are retained as compressed CSV files. `protocol.json` and `environment.json` pin source, generator, hyperparameters and software versions.", "",
+              "`metrics_seed.csv`, `costs_seed.csv`, `round_states.csv.gz` and `proposal_events.csv.gz` retain all per-study observations. Each `study_*.json` includes every training candidate, every frozen proposal/gate result, dataset fingerprints and the actual round-4/final models. Per-user final metrics are retained as compressed CSV files. `protocol.json` and `environment.json` pin source, generator, hyperparameters and software versions.", "",
               "This experiment tests a bounded, engineered tree-growth mechanism. It leaves representation learning, heterogeneous teacher alignment, arbitrary graph/loop discovery, long-term retention, real source permission, independent physical users, native graph adoption and cross-host execution unqualified. The amount of new validation data and search computation is part of the cost, not evidence of free self-organization.", ""]
     (output / "RESULTS.md").write_text("\n".join(lines))
 
@@ -550,7 +550,8 @@ def main():
                     write_csv(args.output / "users" / f"{seed}_{scenario}.csv.gz", users)
                     for name, rows in (("metrics_seed", metrics), ("costs_seed", costs), ("round_states", states),
                                        ("proposal_events", [event_row(event) for event in events])):
-                        write_csv(args.output / f"{name}.csv", rows)
+                        suffix = ".csv.gz" if name in ("round_states", "proposal_events") else ".csv"
+                        write_csv(args.output / f"{name}{suffix}", rows)
                     (args.output / "progress.json").write_text(json.dumps(summaries, indent=2, allow_nan=False) + "\n")
                     print(json.dumps({"seed": seed, "scenario": scenario, "elapsed_seconds": time.perf_counter()-started,
                                       "accepted": sum(v["accepted"] for v in e),
