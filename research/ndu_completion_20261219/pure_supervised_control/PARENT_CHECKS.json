@@ -1,0 +1,17 @@
+{
+  "schema": "ndu-pure-s32-parent-data-only-contract-check.v1",
+  "passed": true,
+  "scientific_experiment": false,
+  "fixture_only": true,
+  "model_executed": false,
+  "parent_sha256": "6b133beb78963b900c0ff526b909285518e5e1fa49dec08ccad0ed64eda65d6a",
+  "checks": [
+    "all gated selections can hold while their candidate chains advance",
+    "candidate rollback to selected after hold is rejected",
+    "selected reference cannot advance after hold",
+    "supervised work counter mismatch is rejected",
+    "31-step trace is rejected",
+    "nonfinite trace is rejected",
+    "policy byte change is rejected even when checkpoint hashes are consistently changed"
+  ]
+}
