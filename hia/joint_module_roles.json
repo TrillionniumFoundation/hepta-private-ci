@@ -1867,6 +1867,28 @@
       "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
       "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
       "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
+    },
+    {
+      "module": "supervisor_restart",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/supervisor_restart.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure restart claim plan after original journal read and exact Duration backoff with nanosecond carry and overflow. Journal, clock, serialization, publication and recovery remain with the existing owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor"
+        }
+      ],
+      "raw_abi_gate": "test_supervisor_restart_abi.py",
+      "source_revision": "39187b1710e5ebfac638e8c0f0a15f62e3b6f367",
+      "source_git_blob": "ef426c41afdd322b580f28515c31499421ae3b78",
+      "source_sha256": "c21eeef5ee49befc21188b9753a5efccc20b818d74ea9c53e36910a0acbabfa0"
     }
   ],
   "platform_components": [
