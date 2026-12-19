@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
-use super::SharedTerminalRuntimeOwnerV1;
 use super::SharedTerminalRuntimeErrorV1 as Error;
+use super::SharedTerminalRuntimeOwnerV1;
 use super::SharedTerminalRuntimeRecoveryV1 as Recovery;
 use super::SharedTerminalRuntimeReplyV1 as Reply;
 use super::SharedTerminalRuntimeRequestV1 as Request;
@@ -23,8 +23,13 @@ impl SharedTerminalRuntimeOwnerV1 {
         cancellation: &CancellationToken,
     ) -> Result<Reply, Error> {
         let Request::TrainBoundObserved {
-            policy_id, dataset, profile, source_bindings, control,
-        } = request else {
+            policy_id,
+            dataset,
+            profile,
+            source_bindings,
+            control,
+        } = request
+        else {
             return Err(Error::Binding("observed training request"));
         };
         let clock = SharedTerminalClockV1::NativeMilliseconds;
@@ -42,21 +47,32 @@ impl SharedTerminalRuntimeOwnerV1 {
                 match admitted_now {
                     Err(error) => Attempt::before_fit(error),
                     Ok(now) => AgentdSharedReplayHostV1::fit_bound_observed_from_source(
-                        source, writer, &dataset, profile, source_bindings, now, &control,
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        source_bindings,
+                        now,
+                        &control,
                     ),
                 }
             })?,
         };
         if let Ok(candidate) = attempt.outcome() {
             let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
-                learning.with_writer(|writer| {
-                    Self::require_admission(state, cancellation)
-                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
-                    candidate.revalidate_ledger(writer, clock.now()?)
-                }).map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+                learning
+                    .with_writer(|writer| {
+                        Self::require_admission(state, cancellation).map_err(|_| {
+                            SharedTerminalCellError::Binding("native owner admission")
+                        })?;
+                        candidate.revalidate_ledger(writer, clock.now()?)
+                    })
+                    .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
             };
-            let current = self.replay
-                .revalidate_with_ledger_check(candidate, clock, &mut check_ledger).await;
+            let current = self
+                .replay
+                .revalidate_with_ledger_check(candidate, clock, &mut check_ledger)
+                .await;
             if let Err(error) = current {
                 attempt.reject_candidate(error);
             }
@@ -69,11 +85,18 @@ impl SharedTerminalRuntimeOwnerV1 {
         let recovery = match reply {
             Reply::LegacyTrainingSettledV2 { outcome, receipt } => {
                 let original = match outcome.into_result() {
-                    Ok(reply) => Self::admission_changed_reply(reply), Err(error) => error,
+                    Ok(reply) => Self::admission_changed_reply(reply),
+                    Err(error) => error,
                 };
-                return Error::LegacyTrainingSettledAdmissionChangedV2 { original:Box::new(original), receipt };
+                return Error::LegacyTrainingSettledAdmissionChangedV2 {
+                    original: Box::new(original),
+                    receipt,
+                };
             }
-            Reply::TerminalTableSettledV1 { mut attempt, receipt } => {
+            Reply::TerminalTableSettledV1 {
+                mut attempt,
+                receipt,
+            } => {
                 attempt.reject_after_admission_change();
                 return Error::TerminalTableSettledAdmissionChangedV1 { attempt, receipt };
             }
@@ -98,13 +121,14 @@ impl SharedTerminalRuntimeOwnerV1 {
                 return Error::ObservedTrainingAdmissionChanged(attempt);
             }
             Reply::Append(receipt) => Some(Recovery::LedgerAcknowledged(*receipt)),
-            Reply::Publication(publication) => {
-                Some(Recovery::PublicationAcknowledged(publication.receipt().clone()))
-            }
+            Reply::Publication(publication) => Some(Recovery::PublicationAcknowledged(
+                publication.receipt().clone(),
+            )),
             Reply::HistoricalAppend(receipt) => {
                 receipt.map(|receipt| Recovery::HistoricalAppend(*receipt))
             }
-            Reply::NativeTerminalPrepared(_)
+            Reply::CurrentNativeTerminal(_)
+            | Reply::NativeTerminalPrepared(_)
             | Reply::Snapshot(_)
             | Reply::Dataset(_)
             | Reply::Candidate(_)
@@ -112,6 +136,8 @@ impl SharedTerminalRuntimeOwnerV1 {
             | Reply::Prediction(_)
             | Reply::PenPhasePrediction(_) => None,
         };
-        Error::AdmissionChanged { recovery: recovery.map(Box::new) }
+        Error::AdmissionChanged {
+            recovery: recovery.map(Box::new),
+        }
     }
 }

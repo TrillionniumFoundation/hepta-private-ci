@@ -27,6 +27,11 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod protocol;
 pub use protocol::*;
 
+#[path = "native_terminal_current.rs"]
+mod current;
+pub use current::NativeCurrentTerminalObservationV1;
+pub use current::NativeCurrentTerminalRequestV1;
+
 #[path = "native_terminal_capture_wire.rs"]
 mod wire;
 pub use wire::NativeTerminalSignedOutcomeWireV1;
