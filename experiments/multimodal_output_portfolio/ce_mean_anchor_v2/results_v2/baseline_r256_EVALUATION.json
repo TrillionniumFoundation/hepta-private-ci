@@ -1,0 +1,150 @@
+{
+  "key": "baseline_r256",
+  "status": "fit_completed",
+  "numerical_validation_passed": true,
+  "reference": {
+    "method": "mpmath_70_digit_diff_of_original_outcome_objective",
+    "original_objective": "0.562457669911853000285490469482082959480839292651674127816180554684047169604",
+    "all_eight_gradient_coordinates": [
+      "0.0000000000000000118723145164047707053431697078560989701927251475968735499508009071798841835",
+      "0.00000000000000000621401226634023957018434672816300123516499734001088303215926649076581575213",
+      "0.00000000000000000429837226352906306010848794460773461617509921077995542161693702133736292415",
+      "0.00000000000000000326433263081448133866687780798665235160569418112147351493063864461425283748",
+      "-0.000000000000000041075556539542487547264368978934113501716113205874058842433232308833461225",
+      "-0.0000000000000000252379217225840145629415024634481317560591199076478414331321994185124200289",
+      "-0.0000000000000000192803706313955024813097143103619791138241480188657500196904668891901142362",
+      "-0.0000000000000000154143450351281709231071981671696160161479268536739232662163991794038973364"
+    ],
+    "stationarity_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "free_gradient_norm": "0.0000000000000000560552088080806897838475217558201223509084283968325384365732241287392143649",
+    "reference_gradient_absolute_error_bound": null,
+    "conditional_parameter_distance_diagnostic": "0.0000000000000143501334548686565846649655694899513218325576695891298397627453769572388774",
+    "conditional_objective_gap_diagnostic": "4.02199863618243449117247609107565677455284186494563095131648597848691692743e-31",
+    "diagnostic_assumption": "A rigorous bound requires r+e_g in place of r; mp70 does not certify e_g.",
+    "gradient_gate_passed": true,
+    "objective_agreement_passed": true,
+    "is_formal_interval_reference": false
+  },
+  "policy": {
+    "eta_zero": {
+      "scores": [
+        0.4818203921259201,
+        0.3944482657804053
+      ],
+      "chosen_action_budget2": 0,
+      "regret_budget2": 0.25
+    },
+    "original_grid": {
+      "point_count": 33,
+      "maximum_actual_regret_budget2": 0.25,
+      "wrong_choice_count_budget2": 3,
+      "maximum_prediction_error": [
+        0.018179607874079906,
+        0.3555517342195947
+      ],
+      "actual_regret_budget1": 0.0
+    },
+    "fixed_dense_grid": {
+      "point_count": 4097,
+      "maximum_actual_regret_budget2": 0.25,
+      "wrong_choice_count_budget2": 340,
+      "maximum_prediction_error": [
+        0.018179607874079906,
+        0.3555517342195947
+      ],
+      "actual_regret_budget1": 0.0
+    },
+    "whole_risk_bounds_from_unchanged_v1": [
+      {
+        "real_polynomial_error": {
+          "numerator": "184510833855749569",
+          "denominator": "9223372036854775808",
+          "decimal_approximation": 0.020004704691351564
+        },
+        "grid_interval_error": {
+          "numerator": "10234209405931",
+          "denominator": "562949953421312",
+          "decimal_approximation": 0.018179607874079906
+        },
+        "polynomial_lipschitz": {
+          "numerator": "16833546948976065",
+          "denominator": "288230376151711744",
+          "decimal_approximation": 0.05840309815269307
+        },
+        "truth_lipschitz": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_approximation": 0.0
+        },
+        "floating_prediction_error": {
+          "numerator": "447846020707550225",
+          "denominator": "316912650057057350374175801344",
+          "decimal_approximation": 1.4131528691799442e-12
+        },
+        "actual_prediction_error": {
+          "numerator": "6339743977792917864076313617",
+          "denominator": "316912650057057350374175801344",
+          "decimal_approximation": 0.02000470469276472
+        },
+        "coefficient_l1": {
+          "numerator": "159615644555838481",
+          "denominator": "288230376151711744",
+          "decimal_approximation": 0.5537780114883654
+        }
+      },
+      {
+        "real_polynomial_error": {
+          "numerator": "255429285833132081",
+          "denominator": "576460752303423488",
+          "decimal_approximation": 0.4430991785867243
+        },
+        "grid_interval_error": {
+          "numerator": "6405050630969201",
+          "denominator": "18014398509481984",
+          "decimal_approximation": 0.3555517342195947
+        },
+        "polynomial_lipschitz": {
+          "numerator": "22883117924473361",
+          "denominator": "18014398509481984",
+          "decimal_approximation": 1.2702682197481474
+        },
+        "truth_lipschitz": {
+          "numerator": "49",
+          "denominator": "32",
+          "decimal_approximation": 1.53125
+        },
+        "floating_prediction_error": {
+          "numerator": "56112843376975523",
+          "denominator": "19807040628566084398385987584",
+          "decimal_approximation": 2.832974618936689e-12
+        },
+        "actual_prediction_error": {
+          "numerator": "8776483432807620052524359331",
+          "denominator": "19807040628566084398385987584",
+          "decimal_approximation": 0.4430991785895573
+        },
+        "coefficient_l1": {
+          "numerator": "38098444867493539",
+          "denominator": "18014398509481984",
+          "decimal_approximation": 2.1148885347151722
+        }
+      }
+    ],
+    "represented_prediction_domain_ok": true,
+    "mean_anchor_exact_at_zero": true,
+    "dense_grid_is_independent_content_generalization": false
+  },
+  "v1_same_objective_parameter_distance": "0.0",
+  "v1_conditional_residual_distance_diagnostic": "0.0000000000000287002669097373131693299311389799026436651153391782596795254907655675206849",
+  "v1_reproduction_is_numerical_consistency_check": true,
+  "v1_reproduction_passed": true
+}

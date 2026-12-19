@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.ce-mean-anchor-colab-public-receipt.v1",
+  "request_id": "ndu-ce-mean-anchor-1786-v2-attempt1",
+  "provider": "colab",
+  "source_commit": "295198863a476b79378098d87fc356d25941c3bd",
+  "source_sha256": "4c2216678ea9a29aa31142ada9af4a1e035d67f5d09df3889109e8b329dd22de",
+  "protocol_sha256": "3b13b03a1664963bab220eb29be2efaba8b38537f948e939124a8c1b3cbec6d2",
+  "bundle_sha256": "2e1f9dddc66ae79e672381d6ca7c1bf447c2013a170a4e55253b88b09972cd64",
+  "archive_sha256": "0335a87764b8bb7805b764220e4f08a1c1c3d4d195e2a3c6aa8157778e419546",
+  "archive_bytes": 492439,
+  "archive_members": 35,
+  "result_sha256": "41cbce3f9c98267b560d66c562caffdae919e8da8f531951ad636f21a1d7afd1",
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "provider_submit_attempts": 1,
+  "scientific_dispatches": 1,
+  "scientific_retries": 0,
+  "normal_resource_release_confirmed": true,
+  "all_predeclared_profiles_attempted": true,
+  "all_numerical_validation_passed": true,
+  "independent_verification": {
+    "schema": "hepta.ce-mean-anchor-artifact-verification.v1",
+    "method": "retained_array_trace_and_decimal_record_consistency_no_science_import_no_refit_no_sampling",
+    "archive_sha256": "0335a87764b8bb7805b764220e4f08a1c1c3d4d195e2a3c6aa8157778e419546",
+    "archive_bytes": 492439,
+    "archive_members": 35,
+    "source_files_including_protocol": 9,
+    "crc_manifest_and_frozen_source_verified": true,
+    "scalar_grid_values_checked": 98328,
+    "trace_records_checked": 82,
+    "all_profiles_preserved": true,
+    "baseline_coefficients_equal_v1_exactly": true,
+    "complete_positive_regret_curves_preserved": true,
+    "same_python_numpy_mpmath_versions_as_v1": true,
+    "same_versions_are_not_complete_binary_identity": true,
+    "profiles": [
+      {
+        "key": "baseline_r64",
+        "dense_max_regret": 0.25,
+        "dense_argmax_eta": 0.0,
+        "dense_wrong_choices": 340,
+        "wrong_choice_eta_range": [
+          0.0,
+          0.16552734375
+        ],
+        "original_grid_max_regret": 0.25,
+        "zero_risk_regret": 0.25,
+        "linear_solves": 6,
+        "updates": 6,
+        "full_objective": 0.5690146189018657,
+        "free_gradient_norm_reference": "0.000000000000000024787443019900383118252285772016784481522247817767032134313248424930745139",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "anchored_r64",
+        "dense_max_regret": 0.22383339395918594,
+        "dense_argmax_eta": 0.32568359375,
+        "dense_wrong_choices": 328,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.32568359375
+        ],
+        "original_grid_max_regret": 0.2064085832896094,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 7,
+        "updates": 7,
+        "full_objective": 0.5924143142172834,
+        "free_gradient_norm_reference": "0.0000000000000000336171588608993597125576416852469740151661330109502555496748458808891673252",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "baseline_r256",
+        "dense_max_regret": 0.25,
+        "dense_argmax_eta": 0.0,
+        "dense_wrong_choices": 340,
+        "wrong_choice_eta_range": [
+          0.0,
+          0.16552734375
+        ],
+        "original_grid_max_regret": 0.25,
+        "zero_risk_regret": 0.25,
+        "linear_solves": 6,
+        "updates": 6,
+        "full_objective": 0.562457669911853,
+        "free_gradient_norm_reference": "0.0000000000000000560552088080806897838475217558201223509084283968325384365732241287392143649",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "anchored_r256",
+        "dense_max_regret": 0.11162194766419609,
+        "dense_argmax_eta": 0.2431640625,
+        "dense_wrong_choices": 159,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.2431640625
+        ],
+        "original_grid_max_regret": 0.03210063452056034,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 7,
+        "updates": 7,
+        "full_objective": 0.5692753857773404,
+        "free_gradient_norm_reference": "0.00000000000000029357929882814885961159767362256529860511355989934000958063893922768089245",
+        "formal_gradient_error_bound_available": false
+      }
+    ],
+    "objective_comparisons": [
+      {
+        "ridge": 0.015625,
+        "anchored_minus_baseline_original_objective": 0.023399695315417746
+      },
+      {
+        "ridge": 0.00390625,
+        "anchored_minus_baseline_original_objective": 0.006817715865487406
+      }
+    ],
+    "scientific_scope": "four_frozen_convex_critic_fits_on_known_complete_terminal_laws",
+    "natural_media_calibration": false,
+    "sample_training": false,
+    "rigorous_reference_gradient_error_bound": null,
+    "all_risk_optimal_policy_certified": false
+  },
+  "runtime": {
+    "started_utc": "2026-12-19T01:15:50.213709+00:00",
+    "ended_utc": "2026-12-19T01:15:52.766705+00:00",
+    "result_environment": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "python": "3.13.18"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "requested_cpu_seconds": 60,
+    "requested_wall_seconds": 90,
+    "address_space_limit_bytes": 536870912,
+    "memory_limit_kind": "address_space_not_RSS",
+    "blas_threads": 1,
+    "package_installations": 0,
+    "scientific_wall_seconds_including_imports": 2.530022642000006,
+    "child_user_cpu_seconds": 2.10576,
+    "child_system_cpu_seconds": 0.038856,
+    "child_peak_rss_kib_linux": 43424,
+    "child_exit_code": 0,
+    "timed_out": false
+  },
+  "provider_timeout_seconds_including_archival": 120,
+  "scientific_wall_timeout_seconds": 90,
+  "fixed_critic_fits": 4,
+  "total_newton_updates": 26,
+  "sampling": false,
+  "natural_media_calibration": false,
+  "pretrained_model_generation": false,
+  "zero_regret_claim": false,
+  "all_risk_optimal_policy_certified": false,
+  "negative_results_retained": [
+    "positive_regret_for_both_anchored_profiles",
+    "original_full_ridge_objective_worse_under_anchor_constraint",
+    "33_point_grid_underestimates_dense_grid_maximum_regret",
+    "no_proved_reference_gradient_absolute_error_bound"
+  ]
+}
