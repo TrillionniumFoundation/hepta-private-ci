@@ -1,0 +1,265 @@
+{
+  "schema": "hepta.native-provider-selection-public-receipt.v1",
+  "request_id": "ndu-native-environment-inventory-1786-v1",
+  "provider": "colab",
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "provider_submit_attempts": 1,
+  "resource_release_phase": "released",
+  "release_submit_attempts": 1,
+  "source_sha256": "36931f3d2e045691bc4a2e1a62ad9eeb2839fb5c0a696a11fae28a48b536b01b",
+  "archive_sha256": "98fe058aa0c4f0f1a5236c2b44e239a88a8e53b56ce9ab5ed0c7fe5ca8f8842d",
+  "archive_bytes": 6903,
+  "all_crc_manifest_source_lifecycle_checks_passed": true,
+  "artifact_count": 7,
+  "native_builds_started": 0,
+  "native_tests_started": 0,
+  "science_started": false,
+  "tool_installations": 0,
+  "inventory": {
+    "schema": "hepta.native-environment-inventory.v1",
+    "observed_utc": "2026-12-19T04:52:14.863166+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 2,
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_limit": [
+      10,
+      10
+    ],
+    "address_space_limit": [
+      536870912,
+      536870912
+    ],
+    "native_builds_started": 0,
+    "native_tests_started": 0,
+    "science_started": false,
+    "tool_installations": 0,
+    "mac_a_job_modified": false,
+    "credential_values_read_or_printed": false,
+    "tools": {
+      "rustc": {
+        "available_on_path": false
+      },
+      "cargo": {
+        "available_on_path": false
+      },
+      "just": {
+        "available_on_path": false
+      },
+      "nextest": {
+        "available_on_path": false,
+        "cargo_nextest_plugin_on_path": false
+      },
+      "rustfmt": {
+        "available_on_path": false
+      },
+      "clippy": {
+        "available_on_path": false
+      },
+      "git": {
+        "available_on_path": true,
+        "exit_code": 0,
+        "stdout": "git version 2.43.0\n",
+        "stderr": "",
+        "elapsed_seconds": 0.026183694999872387
+      },
+      "rg": {
+        "available_on_path": true,
+        "exit_code": 0,
+        "stdout": "ripgrep 14.1.0\n\nfeatures:-simd-accel,+pcre2\nsimd(compile):+SSE2,-SSSE3,-AVX2\nsimd(runtime):+SSE2,+SSSE3,+AVX2\n\nPCRE2 10.42 is available (JIT is available)\n",
+        "stderr": "",
+        "elapsed_seconds": 0.022377068999958283
+      }
+    },
+    "installed_rust_toolchain_names": [],
+    "has_fixed_rust_1_96_directory": false,
+    "existing_cargo_registry_archives": {
+      "count": 0,
+      "bytes": 0
+    },
+    "working_disk_bytes": {
+      "total": 115658190848,
+      "used": 91357184,
+      "free": 115550056448
+    },
+    "memory_kib": {
+      "MemTotal": 13286932,
+      "MemAvailable": 12325664
+    },
+    "exact_native_gate_prerequisites_observed": false,
+    "limitations": [
+      "Availability is an observation of this runtime at this time; no build/test was attempted.",
+      "No missing toolchain or dependency was installed.",
+      "A command failure under the recorded probe limits does not alone prove a binary is absent."
+    ]
+  },
+  "probe_status": {
+    "schema": "hepta.native-environment-inventory-run.v1",
+    "started_utc": "2026-12-19T04:52:14.818725+00:00",
+    "source_sha256": "36931f3d2e045691bc4a2e1a62ad9eeb2839fb5c0a696a11fae28a48b536b01b",
+    "probe_sha256": "e11a85dfa5804470b54c27977b7b9bd9d80bae2ba4c901cccad8a9df1160badf",
+    "read_only_environment_probe": true,
+    "native_builds_started": 0,
+    "native_tests_started": 0,
+    "science_started": false,
+    "tool_installations": 0,
+    "requested_cpu_seconds": 10,
+    "requested_wall_seconds": 45,
+    "requested_address_space_bytes": 536870912,
+    "child_exit_code": 0,
+    "timed_out": false,
+    "error": null,
+    "elapsed_seconds": 0.11610828299990317,
+    "ended_utc": "2026-12-19T04:52:14.935028+00:00"
+  },
+  "provider_evaluation": {
+    "schema": "hepta.native-provider-readonly-evaluation.v1",
+    "started_unix": 1797655353.7449136,
+    "read_only_evaluation": true,
+    "compute_requests_created": 0,
+    "native_builds_started": 0,
+    "science_started": false,
+    "providers": [
+      {
+        "provider": "colab",
+        "exit_code": 0,
+        "elapsed_seconds": 16.194526433944702,
+        "private_stdout_sha256": "e2acee3b1476874e872c56390fd29fc77d9bc6dc36ab5a53111e7eb13cda5284",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "response_ok": true,
+        "result_field_names": [
+          "automatic_account_rotation",
+          "candidates",
+          "elapsed_seconds",
+          "observed_at",
+          "quota_is_allocation_guarantee",
+          "schema"
+        ],
+        "candidate_count": 3,
+        "candidates": [
+          {
+            "provider": "colab",
+            "ready": false,
+            "authenticated": false,
+            "blockers": [
+              "ACCOUNT_OR_REQUEST_BUSY"
+            ],
+            "observed_at": "2026-12-19T04:42:33.819472+00:00",
+            "completed_at": "2026-12-19T04:42:33.819645+00:00",
+            "resource_field_names": [
+              "accelerator"
+            ]
+          },
+          {
+            "provider": "colab",
+            "ready": true,
+            "authenticated": true,
+            "active_runtime_count": 0,
+            "profile_binding_ready": true,
+            "blockers": [],
+            "allocation_blockers": [],
+            "observed_at": "2026-12-19T04:42:33.819659+00:00",
+            "completed_at": "2026-12-19T04:42:49.880229+00:00",
+            "resource_field_names": [
+              "accelerator",
+              "eligibility_evidence",
+              "eligible"
+            ]
+          },
+          {
+            "provider": "colab",
+            "ready": true,
+            "authenticated": true,
+            "active_runtime_count": 0,
+            "profile_binding_ready": true,
+            "blockers": [],
+            "allocation_blockers": [],
+            "observed_at": "2026-12-19T04:42:33.819856+00:00",
+            "completed_at": "2026-12-19T04:42:48.471550+00:00",
+            "resource_field_names": [
+              "accelerator",
+              "eligibility_evidence",
+              "eligible"
+            ]
+          }
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "exit_code": 0,
+        "elapsed_seconds": 1.9679350852966309,
+        "private_stdout_sha256": "1c889df426c87656bd57b68c1e4be037351996c8e84bc3eec99533e28bdaab69",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "response_ok": true,
+        "result_field_names": [
+          "automatic_account_rotation",
+          "candidates",
+          "elapsed_seconds",
+          "observed_at",
+          "quota_is_allocation_guarantee",
+          "schema"
+        ],
+        "candidate_count": 3,
+        "candidates": [
+          {
+            "provider": "kaggle",
+            "ready": false,
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "observed_at": "2026-12-19T04:42:50.020500+00:00",
+            "completed_at": "2026-12-19T04:42:51.885767+00:00",
+            "resource_field_names": [
+              "accelerator"
+            ]
+          },
+          {
+            "provider": "kaggle",
+            "ready": false,
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "observed_at": "2026-12-19T04:42:50.020814+00:00",
+            "completed_at": "2026-12-19T04:42:51.569252+00:00",
+            "resource_field_names": [
+              "accelerator"
+            ]
+          },
+          {
+            "provider": "kaggle",
+            "ready": false,
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "observed_at": "2026-12-19T04:42:50.021053+00:00",
+            "completed_at": "2026-12-19T04:42:51.602204+00:00",
+            "resource_field_names": [
+              "accelerator"
+            ]
+          }
+        ]
+      }
+    ],
+    "ended_unix": 1797655371.907872
+  },
+  "old_management_job_id": "1a28c9f37e4-774e-75db",
+  "old_management_future_launch_fenced": true,
+  "old_management_historical_execution_outcome": "unknown",
+  "old_management_job_replayed": false,
+  "old_management_fence_sha256": "44d8fa365357844d2c5f786dd6ad94216e670c53d03fb28f0619cff9f6ea24c7",
+  "private_collect_sha256": "395c8ff8bc3eae1865c48766d588c5137024c449eecce62cb4e1f6b53eeffc55",
+  "selection": {
+    "scientific_work": "Normal Colab CPU preferred; current Kaggle evaluation returns HTTP_ERROR.",
+    "current_native_gate": "Continue original fixed A Mac job and its private cache, then the next fully reviewed fixed candidate.",
+    "colab_scope": "The probed normal runtime lacks these tools on PATH and standard user bin paths, has no listed Rustup toolchains and no Cargo registry archives. This is not a universal claim about all possible Colab runtimes.",
+    "no_unverified_installation_or_duplicate_a": true
+  },
+  "verification_method": "Retained bytes/JSON only, no probe/fit/build/test re-execution"
+}

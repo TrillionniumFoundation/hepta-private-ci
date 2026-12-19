@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.audit.source-merge-review.v1",
+  "scope": "L1 exact upstream fixture registration fix only",
+  "observed_utc": "2026-12-19T05:16:20.717627+00:00",
+  "base_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+  "base_tree": "30e180d46146f160b526eea964e0af4b196a6d73",
+  "upstream_commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+  "upstream_parent": "d7d3c3209161026805e3854eb15b9c7e78ea3b47",
+  "upstream_tree": "0af932e739cd61cafaea22cda4b12e3adf6170a2",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-shared-source-workspace",
+  "branch": "fix/ndu-shared-source-workspace-20261218-1786",
+  "sparse_scope": [
+    "codex-rs/hepta-agentd"
+  ],
+  "method": "git merge-file -p ours upstream-parent upstream, both exit 0; all source writes atomic; no conflict edits",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe",
+      "lines": 318,
+      "three_way_exit": 0,
+      "ours_equal_patch_parent": true,
+      "result_equal_exact_upstream": true,
+      "base_blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe",
+      "result_blob": "4ca48c359de539063afced4416202e8e91eb834e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1",
+      "lines": 482,
+      "three_way_exit": 0,
+      "ours_equal_patch_parent": true,
+      "result_equal_exact_upstream": true,
+      "base_blob": "0c60411a40bd0ea8019be298038011502bc5af76",
+      "result_blob": "951733238cbbe569379f747c7411dd726099bfd9"
+    }
+  ],
+  "diff_numstat": [
+    "16\t1\tcodex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+    "45\t0\tcodex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs"
+  ],
+  "registry_compatibility": {
+    "search_scope": "all checked-out hepta-agentd/src Rust including direct and indirect fixture consumers",
+    "direct_shared_fixture_modules": [
+      "cell_decision_cohort_tests.rs",
+      "cell_decision_source_tests.rs",
+      "cell_terminal_cohort_publication_tests.rs",
+      "cell_terminal_cohort_tests.rs",
+      "cell_terminal_head_publication_tests.rs",
+      "cell_terminal_head_tests.rs",
+      "shared_terminal_runtime_tests.rs"
+    ],
+    "no_existing_one_agent_assertion_found": true,
+    "new_exact_count_assertion": "shared_terminal_runtime_tests.rs:50 snapshot.agents.len() == 2",
+    "existing_lifecycle_reads": "shared_terminal_runtime_tests.rs:225-270 addresses consumer agent ID, not global registry cardinality",
+    "other_count_assertions": "F/L owner.registry().records().len() concern distinct LearningArtifactRegistry, not FleetRegistry; Ledger snapshot.records counts likewise unaffected",
+    "source_identity": "original source AgentId unchanged; new independent canonical sibling source-workspace normally registered before CognitiveStore opens source_record.layout",
+    "reused_helpers": "new_with_parameter_scope/new_with_settlement and all F/K/L helper files unchanged; only the two declared files differ from L"
+  },
+  "new_test": "native_source_memory_preserves_a_complete_reloadable_fleet",
+  "test_semantics": [
+    "real FleetRegistry::open_existing and load",
+    "whole snapshot equality to original registry",
+    "source owner registered, actual CognitiveStore path under source cognitive root",
+    "consumer Running, source Stopped",
+    "distinct agent identities and nonnested workspaces"
+  ],
+  "validation": {
+    "git_diff_check_exit": 0,
+    "static_source_review": "passed",
+    "rust_compilation": "not executed; local Rust toolchain unavailable; real native gate owned by runtime agent",
+    "native_tests": "not executed",
+    "scientific_fit_or_sampling": "not executed",
+    "push": "not performed by this agent"
+  },
+  "preserved_scope": [
+    "original frozen L/K/G worktrees untouched",
+    "no research artifact or workflow copy from upstream commit",
+    "no production grant, lifecycle adoption, numeric algorithm or signature changes",
+    "no dependency/manifest/Bazel changes"
+  ],
+  "limitations": [
+    "Fixture correctness and regression source are statically reviewed; no claim of native PASS",
+    "This fixes source Fleet registration, not the separate missing target directory or macOS socket path environment issues"
+  ],
+  "agent_instructions_read": "root AGENTS.md; no nested agentd AGENTS in fixed tree"
+}

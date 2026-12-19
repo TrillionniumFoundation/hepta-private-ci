@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.audit.root-source-review.v1",
+  "candidate": "L1",
+  "observed_utc": "2026-12-19T05:21:06.310014+00:00",
+  "base_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+  "upstream_commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+  "upstream_parent": "d7d3c3209161026805e3854eb15b9c7e78ea3b47",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "bytes": 12651,
+      "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe",
+      "exact_upstream_bytes": true,
+      "base_equals_upstream_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "bytes": 18135,
+      "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1",
+      "exact_upstream_bytes": true,
+      "base_equals_upstream_parent": true
+    }
+  ],
+  "review_records": {
+    "shared_source_workspace_L1_merge_review_20261218.json": "a4872dc3a4116a89be985d36012448774d4c2f05085a06804dad1ee02d0ff212",
+    "shared_source_workspace_L1_peer_review.json": "f448182a7efd95f6e0f4db1c1da8db474ab6130d307b8c3b2de5ac7c059ddce2"
+  },
+  "source_findings": [
+    "Original source AgentId registered in an independent sibling workspace before CognitiveStore creates its cognitive subtree.",
+    "Existing consumer Running and source Stopped lifecycle preserved.",
+    "New test reopens actual Fleet and verifies complete two-owner snapshot, source Memory path and distinct nonnested workspaces.",
+    "The only changed files equal upstream exactly; no workflow or research payload copied."
+  ],
+  "git_diff_check_exit": 0,
+  "native_tests_executed": false,
+  "scientific_execution": false,
+  "approval": "source review passed; native gate remains pending"
+}

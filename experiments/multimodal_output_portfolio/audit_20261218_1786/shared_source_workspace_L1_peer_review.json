@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.ndu.source-peer-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "candidate": "L1: complete registered source owner in shared terminal test fixture",
+  "base_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+  "upstream_commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+  "upstream_parent": "d7d3c3209161026805e3854eb15b9c7e78ea3b47",
+  "files": [
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-shared-source-workspace/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe",
+      "lines": 318,
+      "exact_upstream_bytes": true,
+      "base_equals_upstream_parent": true
+    },
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-shared-source-workspace/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1",
+      "lines": 482,
+      "exact_upstream_bytes": true,
+      "base_equals_upstream_parent": true
+    }
+  ],
+  "checks": [
+    "The source AgentId is distinct from the consumer. Its own sibling workspace is created and normally registered with Fleet before CognitiveStore opens its layout, preventing a partial unregistered agent directory.",
+    "The existing consumer identity, workspace, source/consumer Memory relationship, Replay scope, Generator/Observer/Ledger/artifact authority fixtures and real Cell inference count remain unchanged.",
+    "Source registration precedes AgentdState construction and live registry use. Its default Stopped lifecycle does not start a second daemon or transfer grants; consumer still follows its original Starting-to-Running path.",
+    "The new regression actually reopens and reloads the complete Fleet, compares durable snapshots and the source record, and checks cognitive database parent, consumer layout, source/consumer lifecycle and disjoint workspaces.",
+    "Read-only search of the inherited F/K/L fixtures found no assertion that the whole registry has only one agent; their independently pinned consumer and source IDs/layouts remain the same.",
+    "Both modified files exactly equal the declared upstream commit, and each base file exactly equals the upstream parent; no additional local variation or dependency edit is included."
+  ],
+  "verification": {
+    "rust_executed": false,
+    "scientific_execution": false,
+    "source_mutated_by_peer": false
+  },
+  "conclusion": {
+    "passed": true,
+    "required_changes": [],
+    "note": "Static fixture compatibility review only; native execution remains separate."
+  }
+}

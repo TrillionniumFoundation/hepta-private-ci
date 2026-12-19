@@ -1,0 +1,165 @@
+{
+  "kind": "cell_terminal_cohort_publication_source_review_v1",
+  "status": "seven_source_files_frozen_both_static_reviews_passed_published_native_pending",
+  "base_commit": "ed46971f1e801163c826a292248b16f5324362d1",
+  "base_tree": "8c2a152985b7b71aaec2440d4e840cb2e3c54fe3",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-cohort-publication",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "sha256": "66d9d88039a27c3ae7e097a52a480f4993d00df824fb8d8dae2f9e1fea8eaf9a",
+      "lines": 209
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "sha256": "674c051316d7538f8a28ff87b2c58f619c91a6392405ae129421a24ee6eac60d",
+      "lines": 162
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_tests.rs",
+      "sha256": "ab4ad8cd9490a16db7d39c10e46d360efef2c46e70c0090667d5bbb06af20be3",
+      "lines": 237
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "sha256": "88331426da170f39aba7f82f1349750e182d5ae619d99a939715063ae7151c19",
+      "lines": 140
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "sha256": "5b0f3a3c544d6ea13390ac332888b5e5dc86da90244fef1840fb9680a24d41db",
+      "lines": 232
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "bee074933e0611b97d22bbcc1ea1e7f36d1303ab116ea6d3672aedc6c60b952f",
+      "lines": 323
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "7bbfdf22b7f2b6b58dd5d7f1839c929c4e70daef69d246760df6ad3dd755418f",
+      "lines": 365
+    }
+  ],
+  "change_size": {
+    "production_new_lines": 371,
+    "test_new_lines": 237,
+    "test_support_new_lines": 140,
+    "existing_module_exports_additions": 18,
+    "total_additions": 766,
+    "deletions": 0
+  },
+  "unchanged_single_row_F_and_K_fixtures": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs",
+      "sha256": "e9cc59cb21fed9afed64a69b91ef9617a345e1f5a6ba8cceb785a17ab295a908",
+      "matches_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication_runtime.rs",
+      "sha256": "c48d00c26394bb5f66f8a50d1f835866dc320e319cac546c68015186fc8b8123",
+      "matches_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication_tests.rs",
+      "sha256": "d2565627459e10aa7123414294f0942d8d403a041c7ad4c26789e3ca9032e771",
+      "matches_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication_test_support.rs",
+      "sha256": "2966658db344b62843e19fb54369a6eabe75228ca6b36db697f962e0e09e6415",
+      "matches_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs",
+      "sha256": "0732770f28bd2c15d9df11813a296e0fbcd8c29b1d85f20a96add071601b614f",
+      "matches_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs",
+      "sha256": "5c8122113a49eb05857e1047bb3375465584fdc921d5ed244dc5f30e6292a428",
+      "matches_base": true
+    }
+  ],
+  "binding": {
+    "source_domain": "hepta.agentd.cell-terminal-cohort.publication-source.v1\\0",
+    "schema_domain": "hepta.agentd.cell-terminal-cohort.canonical-head-payload.v1",
+    "includes": [
+      "typed mean profile",
+      "statistics digest",
+      "complete original Dataset digest",
+      "original J signed relations digest",
+      "every complete original record event/chain in sequence",
+      "each original Decision and stable sample",
+      "each current original Outcome event/chain",
+      "each original Cell operation/semantic/checkpoint/model-output",
+      "each Memory policy ID/revision/support",
+      "original Generator payload/evidence/signature matched by Decision ID"
+    ],
+    "excludes": [
+      "frozen_at",
+      "observed_current_head"
+    ],
+    "caller_relation_order": "canonicalized by original Decision identity; original whole record order retained"
+  },
+  "currentness": {
+    "publish": "Original request retained; actual clock on cloned now field; actual owner publish; known ACK retained across later source/registry failure, no automatic redispatch.",
+    "cold_load": "Actual snapshot/payload File inputs through original pinned loader and head codec; independent full expectations; whole K source revalidation before/after I/O.",
+    "final_clock": "After last full owner Ledger read, actual authbus now revalidates all original Memory and Generator/Dataset windows; synchronous owner/withdrawal/current-view/cache/use follows.",
+    "cache": "Taken before first await; any source/currentness error permanently closes handle. Invalid numerical batch can retain a current cache only after all checks pass.",
+    "atomicity": "Successive owner observations; no cross-owner atomic snapshot or continuing authority."
+  },
+  "tests_authored_not_executed": [
+    "two_source_publish_reopens_real_files_after_cell_progress_and_ignores_binding_order",
+    "wrong_payload_source_or_invented_prior_artifact_is_rejected_before_publication",
+    "second_memory_source_or_second_outcome_invalidates_the_whole_handle_but_preserves_ack",
+    "source_io_failure_after_actual_ack_returns_that_original_receipt",
+    "real_payload_reconciliation_failure_keeps_the_existing_operation_fence",
+    "current_registry_io_failure_cannot_reuse_cache_and_corrupt_payload_cannot_reload",
+    "current_dataset_withdrawal_is_checked_without_rejecting_an_unrelated_extension",
+    "final_clock_checks_each_original_source_and_generator_and_dataset_endpoint"
+  ],
+  "final_time_fixtures": "Two original owner-approved second-source grant revisions (45/120 seconds from fixture principal origin), each before its whole Dataset/relation signing. One isolates second-source exclusive expiry; the other isolates original Dataset expiry. No sleep, public clock or credential replacement during checks.",
+  "checks": {
+    "tracked_diff_check": {
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    "new_file_whitespace_check": {
+      "diagnostics": [],
+      "exit_code_each": 1,
+      "note": "git diff --no-index --check from /dev/null reports file additions. No whitespace diagnostics; no native test result is claimed."
+    },
+    "native_tests": "Not run; no local Rust/cargo/rustfmt/just. Root/runtime owns actual native gate.",
+    "science": "No scientific training, sampling or benchmark run. Authored bounded test fixtures have not been executed."
+  },
+  "independent_review_state": {
+    "root": {
+      "status": "final source review passed; exact frozen source published as PR8646",
+      "publication_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d"
+    },
+    "theory": {
+      "status": "all seven source files and eight tests passed static review",
+      "file": "cell_terminal_cohort_publication_L_source_peer_review.json",
+      "sha256": "6a3b5158086e32d6e6734aee8593b170dd8d78bc64a7968c7c0137e46b23da31"
+    }
+  },
+  "limits": [
+    "Independent eta=0 selected-action conditional-mean Parameters artifact only.",
+    "No F lineage reinterpretation, scalar-to-gated behavior ABI conversion, optimizer change, new grant, selection/adoption/activation or daemon installation.",
+    "Cold load does not rerun or independently prove historical fit execution.",
+    "No natural-model/media training, heldout/shadow/canary or global NDU completion claim."
+  ],
+  "static_fixes_before_freeze": [
+    "Root identified original K final helper takes &CellDecisionReplayCohortV1: L now passes frozen.observed(); no K API change. Tests use full PublicationError::Terminal nesting.",
+    "Explicit test-parent imports SignedDecisionReplayBindingV1 and FrozenCellTerminalRowV1 supply the unchanged K/E sibling fixture files. No fixture or production ABI changed.",
+    "Removed only an inherited new-file final blank line; whitespace checks then had no diagnostics."
+  ],
+  "published": {
+    "pull_request": 8646,
+    "commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+    "tree": "30e180d46146f160b526eea964e0af4b196a6d73",
+    "parent": "ed46971f1e801163c826a292248b16f5324362d1",
+    "publisher": "root agent"
+  }
+}

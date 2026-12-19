@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.math.root-review.v1",
+  "document": "adaptive_ce_critic_martingale_zh.md",
+  "sha256": "eb928ecc40b0516246f498c1c6e4b9a747e5e83d73b4ded3376057e1eb1c3e1a",
+  "reviewer": "root",
+  "observed_utc": "2026-12-19T05:23:28.528283+00:00",
+  "result": "passed",
+  "checked": [
+    "F0-frozen support, prior, encoder, risk and confidence allocation; predictable masks and features.",
+    "Deterministic prior-centered ball contains both random empirical and averaged original conditional-risk minima.",
+    "Coordinate conditional range 2bc, exponential supermartingale, bounded stopping and Fatou with tau_k infinity retained.",
+    "Fixed covering net, union over coordinates/actions/counts, 2R^2 exp(eta B) Lipschitz extension.",
+    "Uniform event permits substitution of random conditional-risk optimum; lambda strong monotonicity yields gamma/lambda.",
+    "Numerical error and conditional-risk representation/regularization terms kept separate; Q24 bound restricted to eta0.",
+    "Post-hoc positive-only outcome selection counterexample and delayed-reveal filtration limitation are valid."
+  ],
+  "required_changes": [],
+  "iid_assumed": false,
+  "new_fit_or_sampling": false,
+  "primary_background": {
+    "Hoeffding1963": "https://doi.org/10.1080/01621459.1963.10500830",
+    "Azuma1967": "https://doi.org/10.2748/tmj/1178243286"
+  },
+  "bibliography_verification": "Azuma author/title/year/volume/pages/DOI checked against publisher J-STAGE record; proof here is independently expanded.",
+  "independent_peer_record": "adaptive_ce_critic_martingale_peer_review_20261218.json",
+  "independent_peer_record_sha256": "5387eca0e49050c26c49c83b1def721b313b0b71f1e5ce9992213207b4dfc9f3"
+}

@@ -8,7 +8,7 @@
     "recursive_research": "9a87046655d881b34b52817bd753d9cffdc3b17a",
     "controlled_generation_experiment_pin": "f430cbd333d46f53f505372a935e78e062937b0c",
     "controlled_generation_supplemental_source_review": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
-    "controlled_generation_latest_research_review": "e65be614366869213b4d49268a9af89b0e90114b",
+    "controlled_generation_latest_research_review": "a355b451d226d24c01d508362ee91f64a92d9437",
     "main_latest_supplemental_tree_review": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573"
   },
   "pull_requests": [
@@ -51,7 +51,8 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "17af1384679fa1db4857a5804d09f16e3350c987"
+      "previous_audit_checkpoint_commit": "57b7edecf0dbc1faa8b17dc89046bbff4f810b46",
+      "latest_frozen_benchmark_source_commit": "cbbf94e6bba3c47519a57044092e7d4fee0e388a"
     },
     {
       "number": 8632,
@@ -182,6 +183,26 @@
       "purpose": "Complete owner-derived multi-row terminal labels and masked selected-action mean fit with pre/postfit checks",
       "native_gate": "pending",
       "draft_at_publication": true
+    },
+    {
+      "number": 8646,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8646",
+      "published_source_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "branch": "research/ndu-cell-cohort-publication-20261218-1786",
+      "base": "research/ndu-cell-terminal-cohort-20261218-1786",
+      "purpose": "Complete cohort source binding, actual owner publication, file-backed cold loading and current evaluation",
+      "native_gate": "pending",
+      "draft_at_publication": true
+    },
+    {
+      "number": 8647,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8647",
+      "published_source_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+      "branch": "fix/ndu-shared-source-workspace-20261218-1786",
+      "base": "research/ndu-cell-cohort-publication-20261218-1786",
+      "purpose": "Register original source Fleet owner before Memory open and verify the complete two-owner Fleet can be reopened",
+      "native_gate": "pending",
+      "draft_at_publication": true
     }
   ],
   "completed_new_native_gate": {
@@ -241,7 +262,7 @@
       "codex-hepta-infer-worker-host",
       "codex-hepta-neuron"
     ],
-    "state": "First test execution: 563 passed, 1 failed, 1 skipped. Same-source CLI build then exited 101 because its private dependency crate cwd was absent while rustc itself existed. A new normal locked-Cargo restore/build is running on the same source/lock/toolchain; no test or fix success is claimed. The original recovery job has since entered compilation of repository packages; completion and subsequent test/fix remain unobserved.",
+    "state": "A recovery completed: same-source CLI build exit 0, then 563 passed/1 failed/1 skipped due macOS SUN_LEN socket path; test exit100 and fix not started. Short-TMPDIR followup started zero tests because the task-private target vanished. No A native process currently running; disappearance cause unknown.",
     "original_missing_cli_evidence": {
       "archive": "NATIVE_AD3F_MISSING_CLI_GATE_DELIVERY.zip",
       "sha256": "96fc8b103fada8cf28b0555c0dbbe8f534794fdaef401e6ea6800a6795f7c692",
@@ -265,7 +286,21 @@
       "tests_or_fix_run_in_this_attempt": false,
       "next_attempt": "same fixed source/toolchain/lock; normal Cargo restoration of missing dependency source"
     },
-    "same_source_recovery_job": "1a28c586e63-774e-728d"
+    "same_source_recovery_job": "1a28c586e63-774e-728d",
+    "same_source_cli_completed": {
+      "bytes": 610677800,
+      "sha256": "7746cd718d1d18100dce59d0440516fece04bb5e8be0aa9671be76ac4070754d",
+      "exit_code": 0,
+      "elapsed_seconds_including_dependency_recovery": 5400.760473012924,
+      "observation_source": "Root verified complete collected original receipt and 139-file archive"
+    },
+    "socket_and_target_failures_root_review": {
+      "path": "runtime_evidence/NATIVE_AD3F_SOCKET_AND_TARGET_ROOT_READBACK.json",
+      "sha256": "88b4c2aec1cff7d602acf8b8bdd7ae008817de76338781761bc3b53d2b1ef5af"
+    },
+    "tests_running": false,
+    "full_gate_passed": false,
+    "fix_started": false
   },
   "completed_neuron_baseline_gate": {
     "source_commit": "00da7b1316e0db5ba2db218314d1d927231971ec",
@@ -280,8 +315,8 @@
     "stderr_sha256": "af6a083cb2be4acf71a54ee3770d345d1c4bd57bb8cde67d3b9e7d941a67f823"
   },
   "integrated_candidate_next": {
-    "source_commit": "ed46971f1e801163c826a292248b16f5324362d1",
-    "tree": "8c2a152985b7b71aaec2440d4e840cb2e3c54fe3",
+    "source_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
     "supersedes_unexecuted_candidates": [
       "f9f91976e15bb6af025e7192cab313d1747ae842",
       "c5980584ac67f2196539859da9d4329ad6492d0b",
@@ -291,7 +326,9 @@
       "d1e19908696c216ed5ef5582af746630ab9e1690",
       "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
       "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
-      "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0"
+      "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+      "ed46971f1e801163c826a292248b16f5324362d1",
+      "f736b280ced10b7ccdbf2df616cae32ebc12649d"
     ],
     "packages": [
       "codex-hepta-infer-core",
@@ -299,7 +336,7 @@
       "codex-hepta-neuron",
       "codex-hepta-agentd"
     ],
-    "status": "K published after J; same A job continues compiling, final four-package gate has not started; no intermediate B/C/D/E/F/H/G/I/J gate executed."
+    "status": "L1 exact upstream fixture fix published and remote blobs verified. Final four-package gate not started while persistent native execution route is resolved. M source work proceeds separately; it does not move this fixed gate."
   },
   "hia_resource_kernel": {
     "source_sha256": "ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059",
@@ -353,7 +390,7 @@
     "source_review_sha256": "fb91bbd6fc32a529483dd86c563c7b8e1e75b6094b4e447e59621ce18d703eec",
     "root_review_sha256": "9788a7a6928051685eef9f6c92225f642b07fa4619d3a6d3f4c4724a4be971f2",
     "fixed_source_files_verified": 11,
-    "source_implementation": "J complete source observer and K multi-row selected-mean terminal fit published; nonzero-risk CE and multi-row publication remain separate work.",
+    "source_implementation": "J complete source observer, K multi-row selected-mean fit and L actual cohort publication/cold loading published; nonzero-risk production CE remains separate work.",
     "new_fit_sampling_or_rust_execution": false
   },
   "critic_control_integration_review": {
@@ -362,12 +399,12 @@
     "production_adoption_implemented": false
   },
   "latest_workflow_observation": {
-    "observed_by_utc": "2026-12-19 04:37:54 UTC",
-    "source_record": "workflow_status_20261218T2337.json",
-    "jobs_record": "ndu_blocking_ci_jobs_20261218T2337.json",
+    "observed_by_utc": "2026-12-19 05:05:56 UTC",
+    "source_record": "workflow_status_20261219T0005.json",
+    "jobs_record": "ndu_blocking_ci_jobs_20261219T0005.json",
     "four_ndu_native_shards_succeeded": true,
     "ndu_blocking_ci_complete": false,
-    "J_gate_complete": false
+    "L_gate_complete": false
   },
   "cell_final_clock_fix": {
     "commit": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
@@ -415,5 +452,98 @@
     "root_review_sha256": "67e78c4c0d3fd24156e6551b20c9c46882032b1743bbafecbf4e891a12dd84fb",
     "new_fitting_or_sampling": false,
     "actual_K_iid_or_coverage_established": false
+  },
+  "terminal_cohort_publication_implementation": {
+    "commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+    "tree": "30e180d46146f160b526eea964e0af4b196a6d73",
+    "pull_request": 8646,
+    "source_files": 7,
+    "additions": 766,
+    "test_source_functions": 8,
+    "native_gate_completed": false,
+    "source_reviews": {
+      "cell_terminal_cohort_publication_source_review_20261218.json": {
+        "sha256": "d20a91ce0d595998f812913404427d6b536e9622eefc8b691ed2e5ecefc176ce"
+      },
+      "cell_terminal_cohort_publication_root_review_20261218.json": {
+        "sha256": "d9380497c43c5814baaf7d53e0bdd8982131e3704c143a7fbeca0d454b016823"
+      },
+      "cell_terminal_cohort_publication_L_source_peer_review.json": {
+        "sha256": "6a3b5158086e32d6e6734aee8593b170dd8d78bc64a7968c7c0137e46b23da31"
+      }
+    },
+    "patch": {
+      "name": "CELL_TERMINAL_COHORT_PUBLICATION_L.patch",
+      "bytes": 51468,
+      "sha256": "7cc6c44b202637b9b5fef4a8ab4c5165bb6090ad6d75ff9e61699eadaa77eb82"
+    },
+    "remote_blobs_all_verified": true,
+    "behavior_adoption_implemented": false,
+    "full_daemon_provenance_recovery_implemented": false
+  },
+  "ce_dual_edit_benchmark": {
+    "source_commit": "cbbf94e6bba3c47519a57044092e7d4fee0e388a",
+    "source_manifest_sha256": "63188fa52fbb76f7dd0d55cf9a8836316686250476eaa9272dc98ccc4650cd16",
+    "planned_fits": 264,
+    "status": "Unique ordinary Colab scientific execution has completed and provider released; original archive collection and independent root verification pending. Do not infer numerical success from process exit0.",
+    "scientific_results_verified": false,
+    "root_review_sha256": "8751d3e9dd3a46a91e0bf4dd095448014018bc6829786b2083716ec653ca8aa2",
+    "runtime_peer_sha256": "aa9d4077b81509e7d12c770411d92d1ad87b9246ace0052b33d951508d35b442",
+    "execute_management_job": "1a28cb6b1d3-774e-76d8",
+    "collect_management_job": "1a28cbb08e5-774e-7711"
+  },
+  "provider_selection": {
+    "receipt": "runtime_evidence/NATIVE_PROVIDER_SELECTION_PUBLIC_RECEIPT.json",
+    "receipt_sha256": "b6f6d1ea1429dbf6555d71cafb2a61a143c1e08ffe7c547c136aa1cc7828b489",
+    "inventory_colab_collected_and_released": true,
+    "science_preference": "ordinary Colab CPU",
+    "kaggle_status": "HTTP_ERROR in three provider checks",
+    "native_selection": "No native task currently running. Mac target persistence cause unresolved; checking ordinary Colab fixed-toolchain, private-source-transfer and task duration prerequisites before new native dispatch.",
+    "tools_installed_by_probe": 0
+  },
+  "natural16_source_review": {
+    "commit": "a355b451d226d24c01d508362ee91f64a92d9437",
+    "files_read": 9,
+    "bytes_read": 100065,
+    "sha256": "8c76750e6a689a7aa3af102bd568b9d0c024d0c98f05a632fcb5a0b343e0aa6f",
+    "trainable_parameters": 827123,
+    "new_execution_by_this_thread": false,
+    "actual_training_verified": false,
+    "old_installation_binding_requires_updated_original_provenance": true
+  },
+  "shared_source_workspace_fixture_fix": {
+    "commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+    "pull_request": 8647,
+    "source_files": 2,
+    "additions": 61,
+    "deletions": 1,
+    "upstream_commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+    "exact_upstream_bytes": true,
+    "readback_receipt": "SHARED_SOURCE_WORKSPACE_L1_PUBLICATION_RECEIPT.json",
+    "receipt_sha256": "e7786c518ea231142374833d88927bb7b3eeb79a0cd06e6617fe9d4a27b80026",
+    "native_gate_completed": false
+  },
+  "adaptive_ce_martingale": {
+    "document": "adaptive_ce_critic_martingale_zh.md",
+    "sha256": "eb928ecc40b0516246f498c1c6e4b9a747e5e83d73b4ded3376057e1eb1c3e1a",
+    "new_fit_or_sampling": false,
+    "peer_review": {
+      "path": "adaptive_ce_critic_martingale_peer_review_20261218.json",
+      "sha256": "5387eca0e49050c26c49c83b1def721b313b0b71f1e5ce9992213207b4dfc9f3"
+    },
+    "root_review": {
+      "path": "adaptive_ce_critic_martingale_root_review_20261219.json",
+      "sha256": "3fee11c1478aa098da834f5bdbdf0d0fd1324a47cfb81ea9729cd0023adf224e"
+    }
+  },
+  "fixed_prior_mean_incremental_algebra": {
+    "document": "mean_ridge_streaming_edit_zh.md",
+    "sha256": "b8b8eeeb500ed26274430f8f826b18804c679ce0d03d85dade6ff69ca9462dcf",
+    "new_fit_or_sampling": false,
+    "peer_review": {
+      "path": "mean_ridge_streaming_edit_peer_review.json",
+      "sha256": "7a8019ce6aab3b3fa069abcd21841c69ef3ba321efd7e063de815ede15c3bb5a"
+    }
   }
 }

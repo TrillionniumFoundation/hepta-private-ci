@@ -21,7 +21,7 @@ def main():
 
     add(root / "Hepta_NDU_Multimodal_Portfolio_Audit_20261218_ZH.md")
     add(root / "ndu-audit-evidence" / "development_verify.log")
-    for directory in ["ndu-audit-evidence", "ce_anchor_v2", "ce_moment_anchor_v3", "deliverables"]:
+    for directory in ["ndu-audit-evidence", "ce_anchor_v2", "ce_moment_anchor_v3", "ce_dual_edit_v1", "deliverables"]:
         for path in sorted((root / directory).rglob("*")):
             if (path.is_file() and path.suffix in {".py", ".json", ".md", ".patch", ".png", ".svg"}
                     and "__pycache__" not in path.parts and ".private." not in path.name
@@ -42,6 +42,8 @@ def main():
         "nonzero_ce_cohort_contract_zh.md": "NONZERO_CE_COHORT_CONTRACT_ZH.md",
         "ce_fixed_feature_dual_edit_zh.md": "CE_FIXED_FEATURE_DUAL_EDIT_ZH.md",
         "ce_finite_sample_regularized_critic_zh.md": "CE_FINITE_SAMPLE_REGULARIZED_CRITIC_ZH.md",
+        "adaptive_ce_critic_martingale_zh.md": "ADAPTIVE_CE_CRITIC_MARTINGALE_ZH.md",
+        "mean_ridge_streaming_edit_zh.md": "MEAN_RIDGE_STREAMING_EDIT_ZH.md",
         "cell_critic_control_and_heldout_integration_review_20261218.md": "CELL_CRITIC_CONTROL_AND_HELDOUT_REVIEW_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)
@@ -49,6 +51,7 @@ def main():
     for path in sorted(runtime.iterdir()):
         public = path.stem.isupper() and path.suffix == ".json" and path.name != "RUNTIME_AGENT_CHECKPOINT.json"
         original = path.name.endswith("_DELIVERY.zip") or path.name in {
+            "NATIVE_AD3F_SHORT_TMP_PRETEST_FAILURE.zip",
             "colab_convex_DELIVERY.json", "rust_741459_receipt_v2.json",
             "NEURON_00DA7B_receipt.json",
         }
@@ -92,7 +95,7 @@ The main Chinese report and mathematical appendices are at the archive root.
 native gates and remaining work. Source review is not a native test result.
 Separate baseline counts must not be added as a single final integrated gate.
 
-Five original scientific delivery ZIPs are preserved under `runtime_evidence/`, including the
+Original scientific delivery ZIPs are preserved under `runtime_evidence/`, including the
 first common-clock serialization failure. Their delivery sidecars are separate
 because an archive cannot contain its own final byte digest. Restore the v3
 original and read it without fitting or sampling, from this extracted bundle:

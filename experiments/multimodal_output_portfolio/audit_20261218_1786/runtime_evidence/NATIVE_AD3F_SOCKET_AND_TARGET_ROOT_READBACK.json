@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.native-a-socket-and-missing-target.root-review.v1",
+  "observed_utc": "2026-12-19T05:22:08.222960+00:00",
+  "archives": [
+    {
+      "file": "NATIVE_AD3F_RECOVERED_CLI_DELIVERY.zip",
+      "bytes": 654904,
+      "sha256": "b51955a4a7fa01205f1dacf52c68153980f1636d169f97069e68bc082bfa26ac",
+      "manifest_files_verified": 139,
+      "crc_and_all_members_verified": true
+    },
+    {
+      "file": "NATIVE_AD3F_SHORT_TMP_PRETEST_FAILURE.zip",
+      "bytes": 24673,
+      "sha256": "add714d789851d25ade9145a2e0b0543d4945bdb6b4fdb3c045fc8fb01df81dc",
+      "manifest_files_verified": 8,
+      "crc_and_all_members_verified": true
+    }
+  ],
+  "source_commit": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+  "same_source_cli_build_exit": 0,
+  "same_source_cli_sha256": "7746cd718d1d18100dce59d0440516fece04bb5e8be0aa9671be76ac4070754d",
+  "tests_run": 564,
+  "tests_passed": 563,
+  "tests_failed": 1,
+  "tests_skipped": 1,
+  "test_exit": 100,
+  "failure": "existing app-server fixture cannot bind the macOS Unix socket because path must be shorter than SUN_LEN",
+  "short_tmp_followup_tests_started": false,
+  "short_tmp_followup_failure": "same private target directory missing before codex resolution; checkout and dependency cache are not asserted missing",
+  "target_disappearance_cause": "unknown",
+  "fix_started": false,
+  "full_gate_passed": false,
+  "root_executed_native_or_scientific_work": false
+}
