@@ -226,7 +226,25 @@ filegroup(
 )
 
 filegroup(
+    name = "native_observation_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
+        "tests/fixtures/native_observation_admission/original_helpers.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
     name = "knowledge_query_rules_original_fixture",
     srcs = ["tests/fixtures/knowledge_query_rules/original_functions.rs.txt"],
     visibility = ["//codex-rs/hepta-kg:__pkg__"],
+)
+
+filegroup(
+    name = "ndu_recursive_original_fixture",
+    srcs = [
+        "tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "tests/fixtures/ndu_recursive/original_mul.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-ndu:__pkg__"],
 )

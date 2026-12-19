@@ -57,7 +57,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
              "inputs-unchanged", "plan-coverage"]
     if not compiler_prepared:
         names += ["hepta-init", "hepta-fetch", "hepta-checkout"]
-    reports = {"build-receipt": "checks", "current-admission": "checks",
+    reports = {"bridge-feature-routes": "checks",
+               "build-receipt": "checks", "current-admission": "checks",
                "token-admission": "checks", "prefix-admission": "checks",
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
     if native_source_preparation:
