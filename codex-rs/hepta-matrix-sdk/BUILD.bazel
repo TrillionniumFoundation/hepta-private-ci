@@ -5,6 +5,9 @@ codex_rust_crate(
     name = "hepta-matrix-sdk",
     compile_data = ["src/sdk_implementation.rs"],
     crate_name = "codex_hepta_matrix_sdk",
+    # The migration fixture uses the production encrypted-store deadline.
+    # Don't run unrelated test targets alongside its passphrase derivation.
+    test_tags = ["exclusive-if-local"],
 )
 
 # Exercise the existing marker helper directly without enabling the SDK's
