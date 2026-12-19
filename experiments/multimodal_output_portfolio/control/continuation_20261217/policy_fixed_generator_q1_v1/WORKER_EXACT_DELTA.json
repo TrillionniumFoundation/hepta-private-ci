@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.exact-ordered-text-delta.v1",
+  "name": "sources/neural_media_worker.py",
+  "before": {
+    "bytes": 33502,
+    "sha256": "f7b09c7d8d9fc3b078b45048fd472e40355fe273c549e0d1f34553c565c267d7",
+    "git_blob": "a7e901fa7fa4546aee798c36ef16d050a97bdc60"
+  },
+  "after": {
+    "bytes": 46477,
+    "sha256": "0e51fe3ca2f5c35c7a4eab1481b79dbe615b1c742d3ef67ae0eb3cc64fab9388",
+    "git_blob": "f0d5d3ff0284572b518254b349def4453a40a8ef"
+  },
+  "replacements": [
+    {
+      "label": "version",
+      "before": "\"\"\"Three-root slot-batched Hildreth V2: same paired duals, soft step and gates.",
+      "after": "\"\"\"One generator proposal from accepted policy855; 115 policy words stay fixed."
+    },
+    {
+      "label": "scope_and_inputs",
+      "before": "ARMS = (\"joint_gated\", \"joint_ungated\", \"static_gated\", \"factorized_gated\")",
+      "after": "ARMS = (\"generator_joint_gated\",)\nROUNDS = 1\nPOLICY_INPUTS = {\n    \"manifest\": {\n        \"bytes\": 8831,\n        \"sha256\": \"b4e1b3cd0f485cf50fa85259691f9535ee62ecb48bb889f0775e0cba58c35117\"\n    },\n    \"result\": {\n        \"bytes\": 10785,\n        \"sha256\": \"bcb37d6f4c028c3f292bdad704e19670253a0c840dcdbb43ec204f7d64d121c3\"\n    },\n    \"selection\": {\n        \"bytes\": 22933,\n        \"sha256\": \"9a11814583fd32104bdec5cdb1fbbae3f4491455eb62542fbe3eb06ae028eece\"\n    },\n    \"word_diff\": {\n        \"bytes\": 15606,\n        \"sha256\": \"3a158a53e1afe0d90a0c730da61564c91a30dc9aaa472043c02e961e2f10c7a5\"\n    },\n    \"layout\": {\n        \"bytes\": 1234,\n        \"sha256\": \"1c6a70dfd8cc897f2f231437ff1942665a9fe0fd1cf69388f627dbcdea033714\"\n    },\n    \"selected_checkpoint\": {\n        \"bytes\": 3308492,\n        \"sha256\": \"ef11b38c9b2db74c51930b042ece9f682d333faf52c8dfce958d58ab7334fee2\"\n    },\n    \"selected_policy\": {\n        \"bytes\": 460,\n        \"sha256\": \"dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d\"\n    },\n    \"baseline_policy\": {\n        \"bytes\": 460,\n        \"sha256\": \"faf1524721baf4c90176c2d73e33eb7e989152b1410dc7b7bef8c55845e49b07\"\n    },\n    \"baseline_checkpoint\": {\n        \"bytes\": 3308492,\n        \"sha256\": \"dfa478a6641996d7025a09b2ca87d97b695b013670e8e43ecbc9d66a1d6d604e\"\n    }\n}"
+    },
+    {
+      "label": "verification_schema",
+      "before": "natural-neural-media-finite-ndu-three-root-hildreth-slot-batch-v2",
+      "after": "natural-neural-media-policy-fixed-generator-v1"
+    },
+    {
+      "label": "manifest_schema",
+      "before": "neural-media-artifact-manifest-three-root-hildreth-slot-batch-v2",
+      "after": "neural-media-artifact-manifest-policy-fixed-generator-v1"
+    },
+    {
+      "label": "continuation_admission",
+      "before": "\ndef run(args, out):",
+      "after": "\n\ndef read_continuation_file(path, wanted, cap):\n    need(type(path) is str and 0 < len(path) <= 1024, \"bounded continuation path\")\n    p = Path(path)\n    need(p.is_absolute() and p.resolve() == p, \"canonical continuation original\")\n    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as stream:\n        before = os.fstat(stream.fileno())\n        need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,\n             \"bounded regular continuation original\")\n        raw = stream.read(cap+1)\n        after = os.fstat(stream.fileno())\n    stamp = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)\n    need(stamp(before) == stamp(after) and len(raw) == before.st_size <= cap\n         and type(wanted) is dict and set(wanted) == {\"bytes\", \"sha256\"}\n         and type(wanted[\"bytes\"]) is int and wanted == {\"bytes\": len(raw), \"sha256\": sha(raw)},\n         \"complete stable externally pinned continuation original\")\n    return raw\n\n\ndef continuation_inputs(args, base):\n    plan_raw = read_relative(base.parent, \"RUN_BOUND.json\", 65536)\n    need(sha(plan_raw) == args.plan_sha256, \"same frozen parent plan\")\n    spec = parse(plan_raw)[\"policy_continuation\"]\n    need(set(spec) == {\"schema\", \"originals\"} and spec[\"schema\"] == \"accepted-policy855-continuation.v1\"\n         and type(spec[\"originals\"]) is dict\n         and set(spec[\"originals\"]) == set(POLICY_INPUTS) | {\"root_acceptance\"},\n         \"exact continuation originals; no implicit latest checkpoint\")\n    originals, raw, total = spec[\"originals\"], {}, len(plan_raw)\n    need(len({r[\"path\"] for r in originals.values()}) == len(originals), \"distinct original paths\")\n    for role, record in originals.items():\n        need(type(record) is dict and set(record) == {\"path\", \"identity\"}\n             and not Path(record[\"path\"]).is_relative_to(base.parent),\n             \"external read-only continuation inputs\")\n        if role in POLICY_INPUTS:\n            need(record[\"identity\"] == POLICY_INPUTS[role], \"fixed actual continuation identity\")\n        cap = POLICY_INPUTS[role][\"bytes\"] if role in POLICY_INPUTS else 1 << 20\n        raw[role] = read_continuation_file(record[\"path\"], record[\"identity\"], cap)\n        total += len(raw[role])\n        need(total <= 8 << 20, \"continuation inputs including opaque ROOT receipt\")\n    manifest, result, selection, diff, layout = [parse(raw[k]) for k in\n                                                (\"manifest\", \"result\", \"selection\", \"word_diff\", \"layout\")]\n    names = {\"result\":\"result.json\",\"selection\":\"selection.json\",\"word_diff\":\"policy_word_diff.json\",\"layout\":\"baseline_layout.original.json\",\"selected_checkpoint\":\"selected_checkpoint.f32le\",\"selected_policy\":\"selected_policy.f32le\",\"baseline_policy\":\"baseline_policy.f32le\"}\n    need(manifest[\"schema\"] == \"hepta.policy-coordinate.artifacts.v1\" and manifest[\"complete\"] is True\n         and manifest[\"manifest_excludes_itself\"] is True and len(manifest[\"files\"]) == 59,\n         \"actual policy-only completed manifest\")\n    for role, name in names.items():\n        need(manifest[\"files\"][name] == {\"name\": name, **POLICY_INPUTS[role]}, \"original subset / manifest\")\n    need(result[\"schema\"] == \"hepta.policy-coordinate-inner.result.v1\"\n         and result[\"complete\"] is True and result[\"exit_code\"] == 0\n         and result[\"candidates_completed\"] == 920 and result[\"bias_update_candidates_completed\"] == 40\n         and result[\"best_all_index\"] == 855 and result[\"selection_frozen\"] is True\n         and result[\"generator_bytes_unchanged\"] is True and result[\"input_postcheck_passed\"] is True\n         and result[\"selection\"] == manifest[\"files\"][\"selection.json\"]\n         and result[\"strict_positive_B_passed\"] is False and result[\"deployment_accepted\"] is False,\n         \"completed accepted inner-policy observation; no inherited B or deployment claim\")\n    selected = selection[\"best_all_policy\"]\n    need(selection[\"schema\"] == \"hepta.fixed-generator.policy-coordinate-selection.v1\"\n         and selection[\"evaluation_used\"] is False and selection[\"candidates_complete\"] == 920\n         and selected[\"candidate_index\"] == 855 and selected[\"coordinate\"] == 106\n         and selected[\"step\"] == [\"1\", \"1\"] and selected[\"sign\"] == 1\n         and selected[\"versus_baseline\"][\"strictly_accepted\"] is True\n         and selected[\"policy_f32le_sha256\"] == POLICY_INPUTS[\"selected_policy\"][\"sha256\"],\n         \"actual train-selected policy855; no new selection\")\n    before, after = raw[\"baseline_checkpoint\"], raw[\"selected_checkpoint\"]\n    offset, size = 57088, 460\n    need(before[:offset] == after[:offset] and before[offset+size:] == after[offset+size:]\n         and before[offset:offset+size] == raw[\"baseline_policy\"]\n         and after[offset:offset+size] == raw[\"selected_policy\"], \"all generator bytes unchanged in inner update\")\n    need(diff[\"baseline_checkpoint_sha256\"] == sha(before) and diff[\"selected_checkpoint_sha256\"] == sha(after)\n         and diff[\"generator_bytes_unchanged\"] is True and diff[\"selected_changed_coordinates\"] == [106]\n         and len(diff[\"rows\"]) == 115, \"complete original policy word diff\")\n    changes = []\n    for i, row in enumerate(diff[\"rows\"]):\n        position = offset+4*i\n        old_word, new_word = before[position:position+4], after[position:position+4]\n        need(row[\"coordinate\"] == i and row[\"checkpoint_byte_offset\"] == position\n             and row[\"baseline_word\"] == old_word.hex() and row[\"selected_word\"] == new_word.hex(),\n             \"each policy word and its real full-checkpoint offset\")\n        if old_word != new_word:\n            changes.append(i)\n    need(changes == [106] and layout[\"sha256\"] == sha(before), \"old layout belongs to old baseline\")\n    derived_layout = dict(layout, sha256=sha(after))\n    observed = {\"schema\": \"policy-fixed-generator-load.v1\", \"originals\": originals,\n                \"selected_index\": 855, \"full_checkpoint_bytes\": len(after), \"policy_bytes\": size,\n                \"policy_offset\": offset, \"original_layout_sha256_field\": layout[\"sha256\"],\n                \"selected_checkpoint_sha256\": sha(after), \"selected_policy_sha256\": sha(raw[\"selected_policy\"]),\n                \"derived_selected_layout_not_original\": True, \"all_policy_artifacts_revalidated_here\": False,\n                \"source_job_authenticated_here\": False, \"root_acceptance_is_opaque_external_original\": True,\n                \"continuation_unique_input_bytes_including_plan\": total, \"initializer_called\": False,\n                \"new_policy_search\": False, \"inherited_strict_positive_B_passed\": False}\n    return raw, originals, selected, derived_layout, observed\n\ndef run(args, out):"
+    },
+    {
+      "label": "parameter_scope",
+      "before": "\"initial_fusion\": model_api.FUSION, \"trainable_parameters\": model_api.PARAMETERS,",
+      "after": "\"initial_fusion\": model_api.FUSION, \"model_parameters\": model_api.PARAMETERS,\n                   \"trainable_parameters\": model_api.GENERATOR_PARAMETERS, \"frozen_policy_parameters\": 115,"
+    },
+    {
+      "label": "proposal_limit",
+      "before": "\"proposal_count_required\": 16",
+      "after": "\"proposal_count_required\": ROUNDS"
+    },
+    {
+      "label": "rng_scope",
+      "before": "\"initialization_rng_only\": True, \"trajectory_sampling_rng_calls\": 0,",
+      "after": "\"initialization_rng_only\": False, \"parameter_initialization_rng_calls\": 0,\n                   \"trajectory_sampling_rng_calls\": 0,"
+    },
+    {
+      "label": "load_not_initialize",
+      "before": "    initial = model_api.NeuralMedia()\n    initialization = initial.initialized()\n    out.json(\"initialization.json\", initialization, 65536)\n    raw, layout = initial.checkpoint()\n",
+      "after": "    incoming, continuation_originals, selected, derived_layout, initialization = continuation_inputs(args, base)\n    rng_before = bytes(torch.get_rng_state().tolist())\n    initial = model_api.from_checkpoint(incoming[\"selected_checkpoint\"], derived_layout)\n    frozen_policy = model_api.policy_words(initial)\n    need(frozen_policy == incoming[\"selected_policy\"], \"loaded exact selected policy bytes\")\n    rng_loaded = bytes(torch.get_rng_state().tolist())\n    need(rng_loaded == rng_before, \"loader does not advance post-import CPU RNG state\")\n    initialization.update({\"torch_cpu_rng_before_sha256\": sha(rng_before),\n                           \"torch_cpu_rng_after_load_sha256\": sha(rng_loaded),\n                           \"rng_observation_scope\": \"CPU global state after imports; not runtime entropy proof\"})\n    out.json(\"initialization.json\", initialization, 65536)\n    REPORT[\"continuation\"] = initialization\n    raw, layout = initial.checkpoint()\n    need(raw == incoming[\"selected_checkpoint\"], \"full loaded checkpoint original roundtrip\")\n"
+    },
+    {
+      "label": "each_checkpoint_policy",
+      "before": "        data, meta = model.checkpoint()\n        item = out.write(name+\".f32le\", data, 4*model_api.PARAMETERS)",
+      "after": "        data, meta = model.checkpoint()\n        need(model_api.policy_words(model) == frozen_policy == data[57088:57548],\n             \"every saved full checkpoint retains all original policy bytes\")\n        item = out.write(name+\".f32le\", data, 4*model_api.PARAMETERS)"
+    },
+    {
+      "label": "no_static_arm",
+      "before": "        current.static = arm == \"static_gated\"",
+      "after": "        current.static = False"
+    },
+    {
+      "label": "fresh_baseline",
+      "before": "        del initial_trees\n        initial_actual_inputs.append(input_digest)",
+      "after": "        need([node[\"integer_counts\"] for tree in initial_trees for node in tree[\"nodes\"]] == selected[\"node_counts\"]\n             and \"\".join(node[\"policy_f32_hex\"] for tree in initial_trees for node in tree[\"nodes\"])\n                 == selected[\"node_policy_f32le_hex\"]\n             and [leaf[\"count\"] for tree in initial_trees for leaf in tree[\"leaves\"]]\n                 == selected[\"all_canonical_leaf_counts\"]\n             and all(old_report[k] == value for k, value in selected[\"interval\"].items())\n             and old_content[\"quality_means\"] == selected[\"qualities_and_cost\"][\"fixed_mu_quality\"],\n             \"fresh 72-node / 584-leaf selected baseline law and full fixed-mu quality\")\n        REPORT[\"fresh_selected_baseline_verified\"] = True\n        del initial_trees\n        initial_actual_inputs.append(input_digest)"
+    },
+    {
+      "label": "one_round",
+      "before": "        for number in range(4):",
+      "after": "        for number in range(ROUNDS):"
+    },
+    {
+      "label": "generator_call",
+      "before": "candidate, proposal = model_api.propose(current, training, arm == \"factorized_gated\",\n                                                     check=out.check)",
+      "after": "candidate, proposal = model_api.propose(current, training, factorized=False,\n                                                     check=out.check, generator_only=True)\n            need(model_api.policy_words(candidate) == frozen_policy\n                 and proposal[\"gradient_block_count\"] == 14 and proposal[\"generator_parameters\"] == 827008\n                 and proposal[\"policy_bytes_unchanged\"] is True, \"frozen-policy generator proposal\")"
+    },
+    {
+      "label": "gated_only",
+      "before": "commit = arm == \"joint_ungated\" or both",
+      "after": "commit = both"
+    },
+    {
+      "label": "decision_policy",
+      "before": "\"ungated_control\": arm == \"joint_ungated\",",
+      "after": "\"ungated_control\": False, \"frozen_policy_sha256\": sha(frozen_policy),"
+    },
+    {
+      "label": "one_chain_wording",
+      "before": "\"all arms must start from the same actual finite training law\"",
+      "after": "\"one chain uses its freshly reconstructed accepted baseline\""
+    },
+    {
+      "label": "eval_nonstatic",
+      "before": "        baseline.static = arm == \"static_gated\"",
+      "after": "        baseline.static = False"
+    },
+    {
+      "label": "counts_one",
+      "before": "\"final_checkpoints\": final_checkpoint, \"fixed_generator_oracles\": 4,\n                   \"full_checkpoint_count\": 17,\n                   \"full_checkpoint_bytes\": 17*4*model_api.PARAMETERS,\n                   \"actual_head_emissions\": 224*76+REPORT[\"proposal_text_head_calls\"],\n                   \"actual_byte_decodes\": 224*76+REPORT[\"proposal_text_byte_decodes\"],\n                   \"canonical_tree_head_emissions\": 224*76, \"canonical_tree_byte_decodes\": 224*76,",
+      "after": "\"final_checkpoints\": final_checkpoint, \"fixed_generator_oracles\": 1,\n                   \"full_checkpoint_count\": 2,\n                   \"full_checkpoint_bytes\": 2*4*model_api.PARAMETERS,\n                   \"actual_head_emissions\": 32*76+REPORT[\"proposal_text_head_calls\"],\n                   \"actual_byte_decodes\": 32*76+REPORT[\"proposal_text_byte_decodes\"],\n                   \"canonical_tree_head_emissions\": 32*76, \"canonical_tree_byte_decodes\": 32*76,"
+    },
+    {
+      "label": "counts_two",
+      "before": "\"actual_policy_calls\": 224*9, \"exact_leaf_scores\": 224*73,\n                   \"proposal_surrogate_graphs\": 16",
+      "after": "\"actual_policy_calls\": 32*9, \"exact_leaf_scores\": 32*73,\n                   \"proposal_surrogate_graphs\": 1"
+    },
+    {
+      "label": "scope_version",
+      "before": "\"proposal_contract\": \"one original soft step then one bounded slot-batched persistent paired-dual text candidate\",",
+      "after": "\"proposal_contract\": \"one 14-block generator soft step with fixed policy then original bounded text repair\","
+    },
+    {
+      "label": "gate_scope",
+      "before": "\"content_gate_scope\": \"three_gated_arms_only\",",
+      "after": "\"content_gate_scope\": \"single_joint_gated_generator_proposal\","
+    },
+    {
+      "label": "media_count",
+      "before": "\"representative_payloads_saved\": 4*8*4,",
+      "after": "\"representative_payloads_saved\": 8*4,"
+    },
+    {
+      "label": "success_work_postchecks",
+      "before": "    need(REPORT[\"proposal_count_completed\"] == 16 and REPORT[\"actual_tree_count\"] == 224\n         and REPORT[\"strict_batch_count\"] == 28 and REPORT[\"oracle_count\"] == 4\n          and REPORT[\"content_summary_count\"] == 28 and REPORT[\"content_gate_count\"] == 16\n          and 28 <= REPORT[\"strict_positive_atoms\"] <= 16352\n          and REPORT[\"proposal_lstsq_calls\"] == 0 and REPORT[\"proposal_private_feature_views\"] == 384\n          and 128 <= REPORT[\"proposal_root_initial_calls\"] <= 256\n          and 384 <= REPORT[\"proposal_text_head_calls\"] <= 768\n          and 0 <= REPORT[\"proposal_solver_sweeps\"] <= 1024\n          and 0 <= REPORT[\"proposal_solver_groups\"] <= 377856\n          and 0 <= REPORT[\"proposal_solver_constraint_scans\"] <= 67611648\n          and 0 <= REPORT[\"proposal_solver_blocks\"] <= 377856\n          and 0 <= REPORT[\"proposal_solver_reconstruction_groups\"] <= 5904\n          and 0 <= REPORT[\"proposal_solver_reconstruction_support\"] <= 755712\n          and 0 <= REPORT[\"proposal_solver_slot_batches_scored\"] <= REPORT[\"proposal_solver_slot_batch_calls\"] <= 24576\n          and 0 <= REPORT[\"proposal_solver_full_score_words\"] <= 97108992\n          and 384 <= REPORT[\"proposal_solver_geometry_dots\"] <= 4800\n          and sum(REPORT[\"proposal_solver_stops\"].values()) == 16\n          and REPORT[\"proposal_text_head_calls\"] == REPORT[\"proposal_text_byte_decodes\"]\n          and REPORT[\"proposal_repairs_applied\"]+REPORT[\"proposal_repairs_rejected\"] == 16,\n         \"complete fixed work schedule\")",
+      "after": "    need(REPORT[\"proposal_count_completed\"] == 1 and REPORT[\"actual_tree_count\"] == 32\n          and REPORT[\"strict_batch_count\"] == 4 and REPORT[\"oracle_count\"] == 1\n          and REPORT[\"content_summary_count\"] == 4 and REPORT[\"content_gate_count\"] == 1\n          and 4 <= REPORT[\"strict_positive_atoms\"] <= 2336\n          and REPORT[\"proposal_lstsq_calls\"] == 0 and REPORT[\"proposal_private_feature_views\"] == 24\n          and 8 <= REPORT[\"proposal_root_initial_calls\"] <= 16\n          and 24 <= REPORT[\"proposal_text_head_calls\"] <= 48\n          and 0 <= REPORT[\"proposal_solver_sweeps\"] <= 64\n          and 0 <= REPORT[\"proposal_solver_groups\"] <= 23616\n          and 0 <= REPORT[\"proposal_solver_constraint_scans\"] <= 4225728\n          and 0 <= REPORT[\"proposal_solver_blocks\"] <= 23616\n          and 0 <= REPORT[\"proposal_solver_reconstruction_groups\"] <= 369\n          and 0 <= REPORT[\"proposal_solver_reconstruction_support\"] <= 47232\n          and 0 <= REPORT[\"proposal_solver_slot_batches_scored\"] <= REPORT[\"proposal_solver_slot_batch_calls\"] <= 1536\n          and 0 <= REPORT[\"proposal_solver_full_score_words\"] <= 6069312\n          and 24 <= REPORT[\"proposal_solver_geometry_dots\"] <= 300\n          and sum(REPORT[\"proposal_solver_stops\"].values()) == 1\n          and REPORT[\"proposal_text_head_calls\"] == REPORT[\"proposal_text_byte_decodes\"]\n          and REPORT[\"proposal_repairs_applied\"]+REPORT[\"proposal_repairs_rejected\"] == 1,\n          \"one complete generator proposal and four actual full-cohort batches\")\n    need(bytes(torch.get_rng_state().tolist()) == rng_before\n         and model_api.policy_words(initial) == frozen_policy\n         and all(model_api.policy_words(m) == frozen_policy for m in final_models.values()),\n         \"post-import CPU RNG state and policy bytes unchanged throughout\")\n    REPORT[\"torch_cpu_rng_state_unchanged\"] = True\n    REPORT[\"frozen_policy_sha256\"] = sha(frozen_policy)\n    REPORT[\"policy_parameters_unchanged\"] = True\n    REPORT[\"policy_probabilities_and_count_law_frozen\"] = False\n    for role, record in continuation_originals.items():\n        need(read_continuation_file(record[\"path\"], record[\"identity\"], len(incoming[role])) == incoming[role],\n             \"continuation original unchanged\")\n    need(sha(read_relative(base.parent, \"RUN_BOUND.json\", 65536)) == args.plan_sha256,\n         \"frozen continuation plan unchanged\")"
+    },
+    {
+      "label": "plan_argument",
+      "before": "    parser.add_argument(\"--output\", required=True)",
+      "after": "    parser.add_argument(\"--plan-sha256\", required=True)\n    parser.add_argument(\"--output\", required=True)"
+    },
+    {
+      "label": "argument_pin",
+      "before": "for pin in (args.bank_manifest_sha256, args.source_manifest_sha256):",
+      "after": "for pin in (args.bank_manifest_sha256, args.source_manifest_sha256, args.plan_sha256):"
+    },
+    {
+      "label": "only_nine_existing_originals",
+      "before": "and set(spec[\"originals\"]) == set(POLICY_INPUTS) | {\"root_acceptance\"},",
+      "after": "and set(spec[\"originals\"]) == set(POLICY_INPUTS),"
+    },
+    {
+      "label": "all_pins_actual",
+      "before": "        if role in POLICY_INPUTS:\n            need(record[\"identity\"] == POLICY_INPUTS[role], \"fixed actual continuation identity\")\n        cap = POLICY_INPUTS[role][\"bytes\"] if role in POLICY_INPUTS else 1 << 20",
+      "after": "        need(record[\"identity\"] == POLICY_INPUTS[role], \"fixed actual continuation identity\")\n        cap = POLICY_INPUTS[role][\"bytes\"]"
+    },
+    {
+      "label": "input_cap_scope",
+      "before": "\"continuation inputs including opaque ROOT receipt\"",
+      "after": "\"nine complete continuation inputs plus exact plan\""
+    },
+    {
+      "label": "authority_boundary",
+      "before": "\"source_job_authenticated_here\": False, \"root_acceptance_is_opaque_external_original\": True,",
+      "after": "\"source_job_authenticated_here\": False, \"execution_authorization_is_external\": True,"
+    },
+    {
+      "label": "all_canonical_payloads",
+      "before": "            record[\"targets_sha256\"] = packet[\"target_sha256\"]\n            out.json(f\"{name}/tree_{index:02d}.json\", record, 131072)",
+      "after": "            record[\"targets_sha256\"] = packet[\"target_sha256\"]\n            offsets, bodies, cursor = [], [], 0\n            for payload in tree[\"payloads\"]:\n                raw = payload[\"raw\"]\n                need(type(raw) is bytes and len(raw) <= codec.PAYLOAD_CAP\n                     and sha(raw) == payload[\"sha256\"], \"actual canonical codec payload\")\n                offsets.append(cursor)\n                bodies.append(raw)\n                cursor += len(raw)\n            need(len(bodies) == 76 and cursor <= 76*codec.PAYLOAD_CAP, \"bounded complete tree bytes\")\n            bundle_name = f\"{name}/tree_{index:02d}.payloads.bin\"\n            bundled = b\"\".join(bodies)\n            bundle = out.write(bundle_name, bundled, 76*codec.PAYLOAD_CAP)\n            need(read_relative(out.root, bundle_name, 76*codec.PAYLOAD_CAP) == bundled,\n                 \"full canonical payload bundle byte readback\")\n            record[\"source_record_schema\"] = record[\"schema\"]\n            record[\"schema\"] = \"neural-media-complete-tree-payload-v1\"\n            record[\"payloads_fully_saved\"] = True\n            record[\"payload_storage\"] = {\"schema\": \"concatenated-codec-bytes.v1\",\n                                         \"bundle\": bundle, \"offsets\": offsets,\n                                         \"count\": 76, \"deduplicated\": False}\n            out.json(f\"{name}/tree_{index:02d}.json\", record, 131072)\n            REPORT[\"canonical_tree_payload_bytes\"] += cursor\n            REPORT[\"canonical_tree_payloads_saved\"] += len(bodies)\n            REPORT[\"canonical_tree_payload_bundle_files\"] += 1"
+    },
+    {
+      "label": "payload_observations_initial",
+      "before": "                   \"actual_tree_count\": 0, \"strict_batch_count\": 0, \"oracle_count\": 0,",
+      "after": "                   \"actual_tree_count\": 0, \"strict_batch_count\": 0, \"oracle_count\": 0,\n                   \"canonical_tree_payload_bytes\": 0, \"canonical_tree_payloads_saved\": 0,\n                   \"canonical_tree_payload_bundle_files\": 0,"
+    },
+    {
+      "label": "complete_tree_media_scope",
+      "before": "                   \"all_gradient_arrays_saved\": False, \"all_prefix_payloads_saved\": False,\n                   \"representative_payloads_saved\": 8*4,",
+      "after": "                   \"all_gradient_arrays_saved\": False, \"all_prefix_payloads_saved\": False,\n                   \"all_canonical_tree_payloads_saved\": True,\n                   \"proposal_repair_payloads_fully_saved\": False,\n                   \"payload_scope\": \"all 76 emissions of each baseline/proposal/eval tree; repair probes excluded\",\n                   \"representative_payloads_saved\": 8*4,"
+    },
+    {
+      "label": "payload_observations_complete",
+      "before": "    need(REPORT[\"proposal_count_completed\"] == 1 and REPORT[\"actual_tree_count\"] == 32\n",
+      "after": "    need(REPORT[\"proposal_count_completed\"] == 1 and REPORT[\"actual_tree_count\"] == 32\n          and REPORT[\"canonical_tree_payload_bundle_files\"] == 32\n          and REPORT[\"canonical_tree_payloads_saved\"] == 2432\n          and 0 <= REPORT[\"canonical_tree_payload_bytes\"] <= 2432*32768\n"
+    },
+    {
+      "label": "prior_media_claim_scope",
+      "before": "                   \"missing_original_payloads_independently_rescorable\": False})",
+      "after": "                   \"prior_policy_artifacts_retroactively_upgraded_to_full_media\": False})"
+    }
+  ],
+  "forward_and_inverse_equal": true,
+  "execution_performed": false
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.policy-fixed-generator.q1-budget.v1",
+  "scope": {
+    "chain": "generator_joint_gated",
+    "generator_proposals": 1,
+    "policy_search_candidates": 0,
+    "new_encoder_calls": 0,
+    "prior_920_protocol_modified": false
+  },
+  "limits": {
+    "whole_wall_seconds": 600,
+    "child_absolute_offset_seconds": 576,
+    "cleanup_seconds": 2,
+    "cpu_soft_seconds": 480,
+    "cpu_hard_seconds": 481,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "artifact_total_bytes": 100663296,
+    "parent_reserve_bytes": 524288,
+    "single_file_bytes": 4194304,
+    "log_bytes_per_stream": 32768,
+    "source_file_bytes": 65536,
+    "plan_bytes": 65536
+  },
+  "loaded_originals": {
+    "count": 9,
+    "unique_bytes": 6677293,
+    "with_maximum_plan_bytes": 6742829,
+    "continuation_input_cap_bytes": 8388608,
+    "bank_admission_bytes_are_separate": true,
+    "full_selected_checkpoint_bytes": 3308492,
+    "policy_bytes": 460,
+    "old_full_baseline_bytes": 3308492
+  },
+  "graph": {
+    "theta_words": 827008,
+    "phi_words": 115,
+    "theta_blocks": 14,
+    "phi_blocks": 2,
+    "complete_checkpoint_words": 827123,
+    "complete_checkpoint_bytes": 3308492,
+    "gradient_through_fixed_policy_to_h": true,
+    "policy_requires_grad": false,
+    "old_16_block_norm_reused": false
+  },
+  "complete_success_schedule": {
+    "batches": 4,
+    "contexts_per_batch": 8,
+    "trees": 32,
+    "policy_nodes_per_tree": 9,
+    "leaves_per_tree": 73,
+    "head_payloads_per_tree": 76,
+    "counts_total_per_context": 1024,
+    "strict_atoms_total_per_batch": 8192,
+    "strict_reports": 4,
+    "content_summaries": 4,
+    "content_gates": 1,
+    "actual_decisions": 1,
+    "fixed_generator_oracles": 1,
+    "full_checkpoints": 2,
+    "full_checkpoint_bytes": 6616984,
+    "representative_media": 32
+  },
+  "call_accounting": {
+    "canonical_trees": {
+      "initial": 32,
+      "head_and_actual_decode": 2432,
+      "policy": 288,
+      "advance": 256,
+      "scored_leaves": 2336
+    },
+    "one_soft_gradient_graph": {
+      "initial": 8,
+      "head": 608,
+      "policy": 72,
+      "advance": 64,
+      "actual_codec_decode": 0
+    },
+    "original_bounded_repair": {
+      "initial_min": 8,
+      "initial_max": 16,
+      "text_head_and_decode_min": 24,
+      "text_head_and_decode_max": 48,
+      "private_views": 24,
+      "lstsq": 0,
+      "sweep_cap": 64,
+      "cpu_seconds": 4,
+      "wall_seconds": 8,
+      "slot_batch_cap": 1536,
+      "full_score_word_cap": 6069312,
+      "geometry_dot_cap": 300,
+      "cooperative_with_shared_outer_deadline": true
+    },
+    "completed_schedule_total_model_calls": {
+      "initial_min": 48,
+      "initial_max": 56,
+      "head_min": 3064,
+      "head_max": 3088,
+      "policy": 360,
+      "advance": 320
+    },
+    "formula_not_measured_complete_call_trace": true,
+    "verification_actual_head_count_scope": "canonical codec emissions plus completed repair diagnostics, excluding differentiable surrogate head evaluations",
+    "input_validation_decodes": {
+      "input_and_target_for_16_packets_4_modes": 128,
+      "included_in_output_decode_counter": false
+    }
+  },
+  "outputs": {
+    "child_files": 115,
+    "parent_and_logs_files": 5,
+    "total_success_files": 120,
+    "child_max_bytes": 93599640,
+    "plus_parent_reserve": 94123928,
+    "total_slack_bytes": 6539368,
+    "media": {
+      "canonical_trees": 32,
+      "payloads": 2432,
+      "per_payload_bytes": 32768,
+      "bundles": 32,
+      "per_bundle_max_bytes": 2490368,
+      "total_bundle_max_bytes": 79691776,
+      "deduplicated": false,
+      "raw_payloads_and_exact_offsets_saved": true,
+      "all_media_parent_hash_readback": true,
+      "repair_probe_media_fully_saved": false,
+      "raw_gradient_arrays_saved": false,
+      "raw_private_logits_saved": false,
+      "old_payload_absence_retroactively_changed": false
+    },
+    "pre_bundle_child_caps_bytes": 13907864,
+    "per_tree_json_bytes": 131072,
+    "manifest_bytes": 262144,
+    "verification_bytes": 262144,
+    "proposal_json_bytes": 32768,
+    "proposal_json_union_including_lf_bytes": 29304,
+    "proposal_json_slack_bytes": 3464,
+    "cap_includes_new_full_media_io": true,
+    "archive_input_or_receiver_16MiB_reused": false,
+    "archive_or_http_request_created_here": false
+  },
+  "receipt": {
+    "actual_wall_seconds": null,
+    "actual_cpu_seconds": null,
+    "actual_peak_rss_bytes": null,
+    "actual_output_bytes": null,
+    "scientific_positive_gain": null,
+    "actual_committed": null,
+    "actual_complete": null
+  },
+  "feasibility": "Source/cap arithmetic only. The unchanged 600s/1GiB/1CPU envelope must include added bundle I/O; success and memory feasibility are not measured."
+}

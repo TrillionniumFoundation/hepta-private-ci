@@ -1,0 +1,509 @@
+{
+  "schema": "hepta.policy-fixed-generator-q1.independent-model-checks.v1",
+  "identities": {
+    "package": {
+      "git_blob": "234e3b081e783b33088e31290e1ac64ed53abd72",
+      "bytes": 6996,
+      "sha256": "e632a0f829ebaf026ea17429699eb4f3990c3ad9824823e3ac522810398c120b",
+      "lf_lines": 204
+    },
+    "model": {
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "lf_lines": 799
+    },
+    "before_model": {
+      "git_blob": "9c47234440eebd7d399b041f74fb47a5571bd6a1",
+      "bytes": 39375,
+      "sha256": "518debc6cb7ae2c087b563b62e8630a07687d305c31d821968711053c7d57292",
+      "lf_lines": 741
+    },
+    "model_delta": {
+      "git_blob": "ae38612552eefd6553d65fcfb0182eafcb0eb209",
+      "bytes": 6918,
+      "sha256": "ab8098700b5acf6e5793ce20c3ef9957c6ebc357f29a46c1151ab9d7e41d18cd",
+      "lf_lines": 78
+    },
+    "contract": {
+      "git_blob": "59ad99cb1ad6cb1bc08941f390a4c784c8b30d67",
+      "bytes": 6777,
+      "sha256": "ba4a4fba14c3cded459a58419388b20200917212199f13d0766ecaf1d716af81",
+      "lf_lines": 45
+    },
+    "run": {
+      "git_blob": "f3108a43d679e39e9b7ee3e7f6f0b68f19f35621",
+      "bytes": 8745,
+      "sha256": "2459e69983d5fe761047cc300cb69ea48ae5e1372b4bfa8a2ce17d6c990b0c80",
+      "lf_lines": 226
+    },
+    "worker": {
+      "git_blob": "f0d5d3ff0284572b518254b349def4453a40a8ef",
+      "bytes": 46477,
+      "sha256": "0e51fe3ca2f5c35c7a4eab1481b79dbe615b1c742d3ef67ae0eb3cc64fab9388",
+      "lf_lines": 782
+    },
+    "input_roles": {
+      "git_blob": "d59392005b48daa35c829b048d0e87795dc36006",
+      "bytes": 10078,
+      "sha256": "d617643449938ac3eeda2d767490d0f900ca070e85c265ce9aff6dc99c77ef41",
+      "lf_lines": 258
+    },
+    "tree": {
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+      "bytes": 18204,
+      "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+      "lf_lines": 359
+    },
+    "budget": {
+      "git_blob": "1cb5aaa17a2d3b7b618eb6a1a714e2d28e189615",
+      "bytes": 4744,
+      "sha256": "a9cac252480924d0ed44864c6a0831da04974445fa3c4a5597cc9b4c887a9e6c",
+      "lf_lines": 153
+    }
+  },
+  "reading_scope": {
+    "model": "all 799 LF lines",
+    "before_model": "whole original identity/text delta plus inherited prior full review",
+    "contract": "all 45 LF lines",
+    "run": "all 226 LF lines",
+    "budget": "all 153 LF lines",
+    "worker": "actual numeric caller slices only: constants,299-369,395-449,450-632,670-718; whole lifecycle and parent reviewed separately by runtime",
+    "tree": "four actual strict/content functions read; prior full review inherited",
+    "input_roles": "complete source-role data, no binary-body re-reception"
+  },
+  "exact_delta": {
+    "replacement_records": [
+      {
+        "label": "version",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "blocks",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "exact_loader",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "generator_entry",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "gradient_list",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "gradient_wording",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "update_list",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "frozen_after",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "return_record",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "generator_metadata",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "explicit_shape_tuple",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      },
+      {
+        "label": "explicit_scalar_sequence",
+        "forward_occurrences": 1,
+        "reverse_occurrences": 1
+      }
+    ],
+    "forward_full_original_equal": true,
+    "reverse_full_original_equal": true
+  },
+  "inherited_top_level_functions": [
+    {
+      "name": "tensor_words",
+      "equal": true
+    },
+    {
+      "name": "soft_feedback",
+      "equal": true
+    },
+    {
+      "name": "soft_quality",
+      "equal": true
+    },
+    {
+      "name": "soft_partition",
+      "equal": true
+    },
+    {
+      "name": "f32_units",
+      "equal": true
+    },
+    {
+      "name": "text_probe",
+      "equal": true
+    },
+    {
+      "name": "nonnegative_two_block",
+      "equal": true
+    },
+    {
+      "name": "sparse_text_candidate",
+      "equal": true
+    },
+    {
+      "name": "repair_text_roots",
+      "equal": true
+    }
+  ],
+  "data": {
+    "unchanged_class": true,
+    "shapes": [
+      {
+        "name": "adapter_w",
+        "shape": [
+          4,
+          4,
+          768
+        ],
+        "words": 12288,
+        "bytes": 49152,
+        "offset": 0
+      },
+      {
+        "name": "adapter_b",
+        "shape": [
+          4,
+          4
+        ],
+        "words": 16,
+        "bytes": 64,
+        "offset": 49152
+      },
+      {
+        "name": "flow1_w",
+        "shape": [
+          32,
+          44
+        ],
+        "words": 1408,
+        "bytes": 5632,
+        "offset": 49216
+      },
+      {
+        "name": "flow1_b",
+        "shape": [
+          32
+        ],
+        "words": 32,
+        "bytes": 128,
+        "offset": 54848
+      },
+      {
+        "name": "flow2_w",
+        "shape": [
+          16,
+          32
+        ],
+        "words": 512,
+        "bytes": 2048,
+        "offset": 54976
+      },
+      {
+        "name": "flow2_b",
+        "shape": [
+          16
+        ],
+        "words": 16,
+        "bytes": 64,
+        "offset": 57024
+      },
+      {
+        "name": "policy_w",
+        "shape": [
+          5,
+          22
+        ],
+        "words": 110,
+        "bytes": 440,
+        "offset": 57088
+      },
+      {
+        "name": "policy_b",
+        "shape": [
+          5
+        ],
+        "words": 5,
+        "bytes": 20,
+        "offset": 57528
+      },
+      {
+        "name": "head0_w",
+        "shape": [
+          16448,
+          16
+        ],
+        "words": 263168,
+        "bytes": 1052672,
+        "offset": 57548
+      },
+      {
+        "name": "head0_b",
+        "shape": [
+          16448
+        ],
+        "words": 16448,
+        "bytes": 65792,
+        "offset": 1110220
+      },
+      {
+        "name": "head1_w",
+        "shape": [
+          3072,
+          16
+        ],
+        "words": 49152,
+        "bytes": 196608,
+        "offset": 1176012
+      },
+      {
+        "name": "head1_b",
+        "shape": [
+          3072
+        ],
+        "words": 3072,
+        "bytes": 12288,
+        "offset": 1372620
+      },
+      {
+        "name": "head2_w",
+        "shape": [
+          16000,
+          16
+        ],
+        "words": 256000,
+        "bytes": 1024000,
+        "offset": 1384908
+      },
+      {
+        "name": "head2_b",
+        "shape": [
+          16000
+        ],
+        "words": 16000,
+        "bytes": 64000,
+        "offset": 2408908
+      },
+      {
+        "name": "head3_w",
+        "shape": [
+          12288,
+          16
+        ],
+        "words": 196608,
+        "bytes": 786432,
+        "offset": 2472908
+      },
+      {
+        "name": "head3_b",
+        "shape": [
+          12288
+        ],
+        "words": 12288,
+        "bytes": 49152,
+        "offset": 3259340
+      }
+    ],
+    "parameter_totals": {
+      "total_words": 827123,
+      "total_bytes": 3308492,
+      "generator_words": 827008,
+      "generator_blocks": 14,
+      "policy_words": 115,
+      "policy_blocks": 2,
+      "policy_start": 57088,
+      "policy_end": 57548,
+      "generator_bytes": 3308032
+    },
+    "actual_bindings": [
+      {
+        "role": "result",
+        "git_blob": "41cc00eeb4114dbbd632c24fd472c9888f13fb81",
+        "identity_matches": true
+      },
+      {
+        "role": "manifest",
+        "git_blob": "835e84ccf34e3716e31287fe39b1e36964955c2b",
+        "identity_matches": true
+      },
+      {
+        "role": "selection",
+        "git_blob": "766ac9fd7e4d8ebb0f2f99ce34293cececfabb31",
+        "identity_matches": true
+      },
+      {
+        "role": "word_diff",
+        "git_blob": "feb6b55e44e4ac65f0ae774f512a699ff2969585",
+        "identity_matches": true
+      },
+      {
+        "role": "layout",
+        "identity_matches_independent_data_map": true,
+        "binary_body_re_read_here": false
+      },
+      {
+        "role": "selected_checkpoint",
+        "identity_matches_independent_data_map": true,
+        "binary_body_re_read_here": false
+      },
+      {
+        "role": "selected_policy",
+        "identity_matches_independent_data_map": true,
+        "binary_body_re_read_here": false
+      },
+      {
+        "role": "baseline_policy",
+        "identity_matches_independent_data_map": true,
+        "binary_body_re_read_here": false
+      }
+    ],
+    "output_arithmetic": {
+      "bundle_max": 2490368,
+      "bundle_total": 79691776,
+      "child_total": 93599640,
+      "parent_total": 94123928,
+      "slack": 6539368
+    },
+    "whole_output_inventory_reviewed_by_this_agent": false
+  },
+  "manual_conditions": [
+    {
+      "name": "full_loader",
+      "reason": "Exact shape/offset/finite-domain gate and complete raw checkpoint/layout roundtrip; no initializer or pickle.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "layout_roles",
+      "reason": "Original dfa478 layout and checkpoint are checked separately; derived layout binds ef11.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "partition",
+      "reason": "14 generator blocks 827008 words; two policy blocks 115 words at [57088,57548).",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "autograd_chain",
+      "reason": "No detach in soft initial/policy/flow path; requires_grad(False) affects policy parameter gradients, not D_phi(h)/D_h.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "gradient_scope",
+      "reason": "All gradient/norm/update/summary lists use active_shapes; no old 16-block norm reused.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "old_kernel",
+      "reason": "NeuralMedia class and nine inherited functions exact; old sparse repair/F32 final gates remain.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "policy_originals",
+      "reason": "Byte checks at entry, after proposal/repair, every checkpoint, and final state cover all 460 bytes.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "caller",
+      "reason": "Actual call uses generator_only=True and factorized=False for Q=1 single joint chain.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "fresh_baseline",
+      "reason": "Rebuilt selected855 F32 policies/counts/law/interval/M match originals before proposal.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "latest_incumbent",
+      "reason": "Candidate compares with selected-policy current state, not policy-before baseline.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "acceptance",
+      "reason": "Original strict Q32 CE margin and four strict canonical-mu gains/all paths complete jointly required.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "hold",
+      "reason": "HOLD preserves complete current model; does not erase actual compute cost or errors.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "evaluation",
+      "reason": "Selection/decision precedes fresh eval baseline/final; no eval-based candidate or threshold choice.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "no_floor",
+      "reason": "No newly declared policy-weighted kappa floor is implemented or inferred.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "resources",
+      "reason": "Original cooperative repair window and outer limits retained; cap arithmetic only, no actual feasibility claim.",
+      "passed": true,
+      "kind": "manual source/math review"
+    },
+    {
+      "name": "proxy_scope",
+      "reason": "Autograd of soft surrogate is not actual serialized-byte objective gradient; no numerical optimizer guarantee.",
+      "passed": true,
+      "kind": "manual source/math review"
+    }
+  ],
+  "model_static_blockers": [],
+  "execution": {
+    "candidate": false,
+    "AST": false,
+    "import": false,
+    "model": false,
+    "solver": false,
+    "torch": false,
+    "H": false,
+    "ref": false
+  },
+  "scientific_result": null
+}

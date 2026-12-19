@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.exact-json-fields.v1",
+  "before": {
+    "bytes": 5983,
+    "sha256": "5d56dfc3e34ec77c753e2f56f22bdd0a0214f9a791b724a34d7e3f24382f8c39",
+    "git_blob": "0e882b44af3fca1f9f9fc6158cdfa712cff80558"
+  },
+  "after": {
+    "bytes": 8745,
+    "sha256": "2459e69983d5fe761047cc300cb69ea48ae5e1372b4bfa8a2ce17d6c990b0c80",
+    "git_blob": "f3108a43d679e39e9b7ee3e7f6f0b68f19f35621"
+  },
+  "fields": [
+    {
+      "path": "schema",
+      "before": "hepta.neural-media.three-root-hildreth-slot-batch.training-plan.v2",
+      "after": "hepta.neural-media.policy-fixed-generator.training-plan.v1"
+    },
+    {
+      "path": "task_root",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-slot-batch-20261218-v2",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-policy-fixed-generator-20261218-v1"
+    },
+    {
+      "path": "policy_continuation",
+      "operation": "add",
+      "after": {
+        "schema": "accepted-policy855-continuation.v1",
+        "originals": {
+          "manifest": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/ARTIFACT_MANIFEST.json",
+            "identity": {
+              "bytes": 8831,
+              "sha256": "b4e1b3cd0f485cf50fa85259691f9535ee62ecb48bb889f0775e0cba58c35117"
+            }
+          },
+          "result": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/result.json",
+            "identity": {
+              "bytes": 10785,
+              "sha256": "bcb37d6f4c028c3f292bdad704e19670253a0c840dcdbb43ec204f7d64d121c3"
+            }
+          },
+          "selection": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/selection.json",
+            "identity": {
+              "bytes": 22933,
+              "sha256": "9a11814583fd32104bdec5cdb1fbbae3f4491455eb62542fbe3eb06ae028eece"
+            }
+          },
+          "word_diff": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/policy_word_diff.json",
+            "identity": {
+              "bytes": 15606,
+              "sha256": "3a158a53e1afe0d90a0c730da61564c91a30dc9aaa472043c02e961e2f10c7a5"
+            }
+          },
+          "layout": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/baseline_layout.original.json",
+            "identity": {
+              "bytes": 1234,
+              "sha256": "1c6a70dfd8cc897f2f231437ff1942665a9fe0fd1cf69388f627dbcdea033714"
+            }
+          },
+          "selected_checkpoint": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/selected_checkpoint.f32le",
+            "identity": {
+              "bytes": 3308492,
+              "sha256": "ef11b38c9b2db74c51930b042ece9f682d333faf52c8dfce958d58ab7334fee2"
+            }
+          },
+          "selected_policy": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/selected_policy.f32le",
+            "identity": {
+              "bytes": 460,
+              "sha256": "dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d"
+            }
+          },
+          "baseline_policy": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy-coordinate-inner-20261218-v1/baseline_policy.f32le",
+            "identity": {
+              "bytes": 460,
+              "sha256": "faf1524721baf4c90176c2d73e33eb7e989152b1410dc7b7bef8c55845e49b07"
+            }
+          },
+          "baseline_checkpoint": {
+            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-slot-batch-20261218-v2/run_01/calculation/checkpoints/joint_gated_proposal_01.f32le",
+            "identity": {
+              "bytes": 3308492,
+              "sha256": "dfa478a6641996d7025a09b2ca87d97b695b013670e8e43ecbc9d66a1d6d604e"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Original admission fields unchanged. Added nine actual continuation input bindings; no new actual success/source-job authority."
+}

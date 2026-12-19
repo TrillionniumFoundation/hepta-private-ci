@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.exact-ordered-text-delta.v1",
+  "name": "sources/neural_media_model.py",
+  "before": {
+    "bytes": 39375,
+    "sha256": "518debc6cb7ae2c087b563b62e8630a07687d305c31d821968711053c7d57292",
+    "git_blob": "9c47234440eebd7d399b041f74fb47a5571bd6a1"
+  },
+  "after": {
+    "bytes": 42699,
+    "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+    "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+  },
+  "replacements": [
+    {
+      "label": "version",
+      "before": "\"\"\"Three-root slot-batched Hildreth V2: same soft step, duals and box residual.\nActual serialized finite-law and four-modality acceptance remain separate.\n\"\"\"",
+      "after": "\"\"\"Policy-fixed generator continuation V1 over the reviewed Hildreth V2 kernel.\nThe legacy initializer/propose default remain defined; this successor loads full bytes.\n\"\"\""
+    },
+    {
+      "label": "blocks",
+      "before": "SHAPES += [(f\"head{m}_{kind}\", (d, 16) if kind == \"w\" else (d,))\n           for m, d in enumerate(DIMENSIONS) for kind in (\"w\", \"b\")]\n",
+      "after": "SHAPES += [(f\"head{m}_{kind}\", (d, 16) if kind == \"w\" else (d,))\n           for m, d in enumerate(DIMENSIONS) for kind in (\"w\", \"b\")]\nPOLICY_NAMES = (\"policy_w\", \"policy_b\")\nGENERATOR_SHAPES = tuple((name, shape) for name, shape in SHAPES if name not in POLICY_NAMES)\nGENERATOR_PARAMETERS = 827008\n"
+    },
+    {
+      "label": "exact_loader",
+      "before": "\n\ndef soft_feedback(mode, raw):",
+      "after": "\n\ndef policy_words(model):\n    return b\"\".join(tensor_words(model.weights[name]) for name in POLICY_NAMES)\n\n\ndef from_checkpoint(raw, layout):\n    \"\"\"Exact finite F32 words; no pickle, initializer, sampling, or optimizer state.\"\"\"\n    codec.need(type(raw) is bytes and len(raw) == 4*PARAMETERS and type(layout) is dict,\n               \"complete F32 checkpoint and explicit layout\")\n    rows, offset = [], 0\n    for name, shape in SHAPES:\n        size = 4*math.prod(shape)\n        rows.append({\"name\": name, \"shape\": list(shape), \"offset\": offset, \"bytes\": size})\n        offset += size\n    codec.need(layout == {\"layout\": rows, \"parameters\": PARAMETERS, \"initial_fusion\": FUSION,\n                         \"static_output_feedback\": False, \"sha256\": codec.digest(raw)},\n               \"exact nonstatic selected checkpoint layout\")\n    model = NeuralMedia(static=False)\n    with torch.no_grad():\n        for row in rows:\n            values = array.array(\"f\")\n            values.frombytes(raw[row[\"offset\"]:row[\"offset\"]+row[\"bytes\"]])\n            codec.need(values.itemsize == 4, \"F32 host array\")\n            if sys.byteorder != \"little\":\n                values.byteswap()\n            codec.need(all(math.isfinite(x) and abs(x) <= 4 for x in values),\n                       \"finite bounded loaded parameter words\")\n            model.weights[row[\"name\"]].copy_(torch.tensor(\n                values, dtype=torch.float32, device=\"cpu\").reshape(row[\"shape\"]))\n    for name in POLICY_NAMES:\n        model.weights[name].requires_grad_(False)\n    rebuilt, rebuilt_layout = model.checkpoint()\n    codec.need(rebuilt == raw and rebuilt_layout == layout and len(policy_words(model)) == 460\n               and sum(model.weights[name].numel() for name, _ in GENERATOR_SHAPES)\n                   == GENERATOR_PARAMETERS, \"full byte roundtrip and frozen policy partition\")\n    return model\n\n\ndef soft_feedback(mode, raw):"
+    },
+    {
+      "label": "generator_entry",
+      "before": "def propose(model, training_packets, factorized=False, *, check):\n    codec.need(len(training_packets) == 8, \"eight fixed training packets\")",
+      "after": "def propose(model, training_packets, factorized=False, *, check, generator_only=False):\n    codec.need(len(training_packets) == 8, \"eight fixed training packets\")\n    frozen_policy = policy_words(model) if generator_only else None\n    active_shapes = GENERATOR_SHAPES if generator_only else SHAPES\n    if generator_only:\n        codec.need(not factorized and not model.static\n                   and all(not model.weights[n].requires_grad for n in POLICY_NAMES)\n                   and all(model.weights[n].requires_grad for n, _ in GENERATOR_SHAPES),\n                   \"joint generator-only gradient with fixed policy; h is not detached\")"
+    },
+    {
+      "label": "gradient_list",
+      "before": "parameters = [model.weights[name] for name, _ in SHAPES]",
+      "after": "parameters = [model.weights[name] for name, _ in active_shapes]"
+    },
+    {
+      "label": "gradient_wording",
+      "before": "\"finite full gradient\"",
+      "after": "\"finite active gradient\""
+    },
+    {
+      "label": "update_list",
+      "before": "for (name, _), gradient in zip(SHAPES, gradients):",
+      "after": "for (name, _), gradient in zip(active_shapes, gradients):"
+    },
+    {
+      "label": "frozen_after",
+      "before": "    word = lambda v: struct.pack(\">d\", float(v)).hex()\n",
+      "after": "    if generator_only:\n        codec.need(policy_words(model) == frozen_policy == policy_words(candidate),\n                   \"all 460 frozen policy bytes survive soft step and head repair\")\n    word = lambda v: struct.pack(\">d\", float(v)).hex()\n"
+    },
+    {
+      "label": "return_record",
+      "before": "    return candidate, {\n        \"objective\": \"continuous-soft-policy-factorized\" if factorized",
+      "after": "    information = {\n        \"objective\": \"continuous-soft-policy-factorized\" if factorized"
+    },
+    {
+      "label": "generator_metadata",
+      "before": "        \"root_text_repair\": repair,\n    }\n",
+      "after": "        \"root_text_repair\": repair,\n    }\n    if generator_only:\n        information.update({\"generator_step_schema\": \"fixed-policy-generator-soft-step.v1\",\n            \"gradient_scope\": \"14 generator blocks; fixed policy derivatives through h retained\",\n            \"generator_parameters\": GENERATOR_PARAMETERS, \"frozen_policy_parameters\": 115,\n            \"gradient_block_count\": len(active_shapes), \"policy_bytes_unchanged\": True,\n            \"frozen_policy_sha256\": codec.digest(frozen_policy),\n            \"policy_probabilities_and_count_law_frozen\": False})\n    return candidate, information\n"
+    },
+    {
+      "label": "explicit_shape_tuple",
+      "before": "device=\"cpu\").reshape(row[\"shape\"]))",
+      "after": "device=\"cpu\").reshape(tuple(row[\"shape\"])))"
+    },
+    {
+      "label": "explicit_scalar_sequence",
+      "before": "                values, dtype=torch.float32, device=\"cpu\").reshape(tuple(row[\"shape\"])))",
+      "after": "                values.tolist(), dtype=torch.float32, device=\"cpu\").reshape(tuple(row[\"shape\"])))"
+    }
+  ],
+  "forward_and_inverse_equal": true,
+  "execution_performed": false
+}

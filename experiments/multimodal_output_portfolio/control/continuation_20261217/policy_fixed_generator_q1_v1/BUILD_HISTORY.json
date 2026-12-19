@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "worker schedule text replacement",
+    "result": "first marker did not match nine-space closing indentation; source edits before marker retained",
+    "candidate_executed": false,
+    "corrected_by": "locate exact bounded beginning/end literal and preserve complete old block for inverse replay"
+  },
+  {
+    "stage": "parent text-only repair block insertion",
+    "result": "marker had one extra indentation space; no-op guard failed before modifying that block",
+    "candidate_executed": false,
+    "corrected_by": "use exact existing source line and independent full inverse replay"
+  },
+  {
+    "stage": "parent inspect_child bounded text replacement",
+    "result": "first closing-label marker used one extra leading space; local temporary transform discarded before persistent replacement",
+    "candidate_executed": false,
+    "corrected_by": "replace exact unique quote literal and inspect entire replacement body"
+  },
+  {
+    "stage": "source manifest line metadata refresh",
+    "result": "unpublished intermediate worker line count retained old751 after media addition; corrected to782 before frozen source package",
+    "candidate_executed": false,
+    "correction": "both final source manifest and parent pinnedSHA updated; complete inverse delta retains intermediate replacements"
+  },
+  {
+    "stage": "projection packaging reader",
+    "result": "existing projection JSON string was initially JSON-stringified a second time into historical blob1db2da4758f7f3827e41766e9cb29ea775b797cc",
+    "candidate_executed": false,
+    "correction": "final original JSON a82d28e0c82d7cfd8b49ba3d094f067a8c91de98 whole readback; union29304 remains unchanged; first source-review package already points only to corrected JSON"
+  }
+]
