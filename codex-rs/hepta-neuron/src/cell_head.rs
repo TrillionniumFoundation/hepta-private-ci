@@ -8,6 +8,11 @@ use codex_hepta_types::StableId;
 
 use crate::SharedFeatureBatchV1;
 
+#[path = "cell_head_historical.rs"]
+mod historical;
+pub use historical::CellHeadHistoricalErrorV1;
+pub use historical::CellHeadHistoricalPredictionV1;
+
 const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
 
 /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
@@ -38,6 +43,12 @@ pub struct CellHeadV1 {
     weights_q24: Arc<[i64]>,
     bias_q24: Arc<[i64]>,
     abstain_threshold_q24: i64,
+}
+
+struct HeadValues {
+    action_logits_q24: Arc<[i64]>,
+    value_q24: i64,
+    uncertainty_q24: i64,
 }
 
 impl CellHeadV1 {
@@ -157,6 +168,33 @@ impl CellHeadV1 {
             return Err(CellHeadError::FeatureWidthMismatch);
         }
 
+        let HeadValues {
+            action_logits_q24,
+            value_q24,
+            uncertainty_q24,
+        } = self.affine_values(features)?;
+        let abstain = uncertainty_q24 > self.abstain_threshold_q24;
+        let action_digest = canonical_cell_head_action_digest_v1(
+            self,
+            batch,
+            action_logits_q24.as_ref(),
+            value_q24,
+            uncertainty_q24,
+            abstain,
+        );
+        Ok(CellHeadOutputV1 {
+            cell_id: self.cell_id.clone(),
+            head_digest: self.head_digest,
+            action_digest,
+            action_logits_q24,
+            value_q24,
+            uncertainty_q24,
+            abstain,
+        })
+    }
+
+    // Both entry points validate width before this same checked arithmetic.
+    fn affine_values(&self, features: &[i64]) -> Result<HeadValues, CellHeadError> {
         let row_count = self.action_width + 2;
         let mut scores = Vec::with_capacity(row_count);
         for row in 0..row_count {
@@ -191,23 +229,10 @@ impl CellHeadV1 {
         }
         let action_logits_q24: Arc<[i64]> =
             Arc::from(scores[..self.action_width].to_vec().into_boxed_slice());
-        let abstain = uncertainty_q24 > self.abstain_threshold_q24;
-        let action_digest = canonical_cell_head_action_digest_v1(
-            self,
-            batch,
-            action_logits_q24.as_ref(),
-            value_q24,
-            uncertainty_q24,
-            abstain,
-        );
-        Ok(CellHeadOutputV1 {
-            cell_id: self.cell_id.clone(),
-            head_digest: self.head_digest,
-            action_digest,
+        Ok(HeadValues {
             action_logits_q24,
             value_q24,
             uncertainty_q24,
-            abstain,
         })
     }
 }
