@@ -1,0 +1,466 @@
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+@@ -24,6 +24,10 @@
+ 
+ use crate::final_use_authorizer::with_authorized_neuron_batch;
+ 
++#[path = "neuron_microbatch_observation.rs"]
++mod observation;
++pub use observation::NeuronMicrobatchFailureObservationV1;
++
+ const MAX_BATCH: usize = 256;
+ const MAX_DIM: usize = 4096;
+ const MAX_WIDTH: usize = 512;
+@@ -324,6 +328,7 @@
+     authority: Option<FinalUseAuthority>,
+     attempted: BTreeSet<Digest32>,
+     poisoned: bool,
++    failed_backend_observation: Option<Arc<NeuronMicrobatchFailureObservationV1>>,
+ }
+ 
+ impl NeuronMicrobatchWorkerV1 {
+@@ -344,6 +349,7 @@
+             authority: None,
+             attempted: BTreeSet::new(),
+             poisoned: false,
++            failed_backend_observation: None,
+         })
+     }
+ 
+@@ -471,26 +477,47 @@
+         resources: NeuronHostResourceSampleV1,
+     ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
+         let began = Instant::now();
++        let returned = backend.execute_batch(&plan.snapshot, &plan.heads);
++        let backend_call_elapsed_micros = u64::try_from(began.elapsed().as_micros()).ok();
++        let observed = match returned {
++            Ok(observed) => observed,
++            Err(error) => {
++                return Err(self.retain_failed_backend_call(
++                    plan,
++                    Err(error),
++                    backend_call_elapsed_micros,
++                    resources,
++                    error,
++                    /*proposed_metric*/ None,
++                ));
++            }
++        };
++        if observed.len() != plan.heads.len()
++            || plan.heads.iter().zip(&observed).any(|(head, output)| {
++                output.request_id != head.request_id
++                    || output.head_digest != head.head_digest
++                    || output.drive_q24.len() != head.expected_width
++                    || output.prediction_q24.len() != head.expected_width
++                    || output
++                        .drive_q24
++                        .iter()
++                        .chain(&output.prediction_q24)
++                        .any(|value| !(-Q24_STATE_LIMIT..=Q24_STATE_LIMIT).contains(value))
++            })
++        {
++            return Err(self.retain_failed_backend_call(
++                plan,
++                Ok(observed),
++                backend_call_elapsed_micros,
++                resources,
++                NeuronMicrobatchErrorV1::BackendOutputMismatch,
++                /*proposed_metric*/ None,
++            ));
+-        let observed = backend.execute_batch(&plan.snapshot, &plan.heads)?;
+-        if observed.len() != plan.heads.len() {
+-            return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+         }
+         let mut digest_bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
+         digest_bytes.extend_from_slice(plan.digest.as_array());
+         let mut latencies = Vec::with_capacity(observed.len());
++        for output in &observed {
+-        for (head, output) in plan.heads.iter().zip(&observed) {
+-            if output.request_id != head.request_id
+-                || output.head_digest != head.head_digest
+-                || output.drive_q24.len() != head.expected_width
+-                || output.prediction_q24.len() != head.expected_width
+-                || output
+-                    .drive_q24
+-                    .iter()
+-                    .chain(&output.prediction_q24)
+-                    .any(|value| !(-Q24_STATE_LIMIT..=Q24_STATE_LIMIT).contains(value))
+-            {
+-                return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+-            }
+             add_name(&mut digest_bytes, output.request_id.as_str());
+             digest_bytes.extend_from_slice(output.head_digest.as_array());
+             for array in [&output.drive_q24, &output.prediction_q24] {
+@@ -521,11 +548,18 @@
+                 | (u8::from(resources.resident_bytes.is_some()) << 1)
+                 | (u8::from(resources.lock_wait_micros.is_some()) << 2),
+         };
++        let commit = match self.metrics.append_group(std::slice::from_ref(&metric)) {
+-        let commit = match self.metrics.append_group(&[metric]) {
+             Ok(commit) => commit,
+             Err(error) => {
+                 self.poisoned = true;
++                return Err(self.retain_failed_backend_call(
++                    plan,
++                    Ok(observed),
++                    backend_call_elapsed_micros,
++                    resources,
++                    error.into(),
++                    Some(metric),
++                ));
+-                return Err(error.into());
+             }
+         };
+         Ok(NeuronMicrobatchExecutionV1 {
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs
+@@ -0,0 +1,95 @@
++//! Read-only evidence retained when a returned backend call cannot be acknowledged.
++//!
++//! This is process-local diagnostic data, not a validated numerical result or
++//! a durable cost settlement. The existing metrics intent and replay rules stay
++//! authoritative after restart. A backend error proves only that the trait call
++//! returned; it does not prove whether a physical device executed.
++
++use super::*;
++
++#[derive(Clone, Debug)]
++pub struct NeuronMicrobatchFailureObservationV1 {
++    pub(super) plan: NeuronMicrobatchPlanV1,
++    pub(super) returned: Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1>,
++    pub(super) backend_call_elapsed_micros: Option<u64>,
++    pub(super) host_sample: NeuronHostResourceSampleV1,
++    pub(super) worker_error: NeuronMicrobatchErrorV1,
++    pub(super) proposed_metric: Option<NeuronBatchMetricV1>,
++}
++
++impl NeuronMicrobatchFailureObservationV1 {
++    /// The original immutable plan; its digest binds the snapshot and all heads.
++    pub fn plan(&self) -> &NeuronMicrobatchPlanV1 {
++        &self.plan
++    }
++
++    /// Unvalidated original return. Even Ok here is not an accepted execution.
++    pub fn returned(&self) -> &Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1> {
++        &self.returned
++    }
++
++    /// Local synchronous trait-call duration, excluding later validation and I/O.
++    /// None means that the sampled duration could not be represented as u64.
++    pub fn backend_call_elapsed_micros(&self) -> Option<u64> {
++        self.backend_call_elapsed_micros
++    }
++
++    /// The caller's original OS sample, with unavailable fields still None.
++    /// This does not authenticate the sample or turn cumulative CPU into a cost.
++    pub fn host_sample(&self) -> NeuronHostResourceSampleV1 {
++        self.host_sample
++    }
++
++    pub fn worker_error(&self) -> NeuronMicrobatchErrorV1 {
++        self.worker_error
++    }
++
++    /// An attempted completion metric, never evidence that its append committed.
++    /// A failed write/sync still requires the original WAL recovery procedure.
++    pub fn proposed_metric(&self) -> Option<&NeuronBatchMetricV1> {
++        self.proposed_metric.as_ref()
++    }
++
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++impl NeuronMicrobatchWorkerV1 {
++    /// Returns only the most recently retained failed call for this exact plan.
++    /// Preflight denials do not erase an earlier observation or fabricate a call.
++    /// The Arc can outlive this worker, but reopening a worker does not recover it.
++    pub fn failed_backend_observation(
++        &self,
++        plan_digest: Digest32,
++    ) -> Option<Arc<NeuronMicrobatchFailureObservationV1>> {
++        self.failed_backend_observation
++            .as_ref()
++            .filter(|observation| observation.plan.digest() == plan_digest)
++            .map(Arc::clone)
++    }
++
++    pub(super) fn retain_failed_backend_call(
++        &mut self,
++        plan: &NeuronMicrobatchPlanV1,
++        returned: Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1>,
++        backend_call_elapsed_micros: Option<u64>,
++        host_sample: NeuronHostResourceSampleV1,
++        worker_error: NeuronMicrobatchErrorV1,
++        proposed_metric: Option<NeuronBatchMetricV1>,
++    ) -> NeuronMicrobatchErrorV1 {
++        // Move the original returned buffers, including rejected values. No
++        // successful-result copy or additional backend invocation is needed.
++        self.failed_backend_observation = Some(Arc::new(
++            NeuronMicrobatchFailureObservationV1 {
++                plan: plan.clone(),
++                returned,
++                backend_call_elapsed_micros,
++                host_sample,
++                worker_error,
++                proposed_metric,
++            },
++        ));
++        worker_error
++    }
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
+@@ -699,3 +699,247 @@
+         digest_before,
+     );
+ }
++
++
++struct FailedCallFixture {
++    _authority_dir: tempfile::TempDir,
++    metrics: Fixture,
++    authority: FinalUseAuthority,
++    now: u64,
++    plan: NeuronMicrobatchPlanV1,
++    signed: SignedFinalUseGrant,
++}
++
++impl FailedCallFixture {
++    fn new() -> Self {
++        let directory = tempfile::tempdir().expect("authority directory");
++        let signing = SigningKey::from_bytes(&[19; 32]);
++        let authority = FinalUseAuthority::open_state_dir(
++            &directory.path().join("authority"),
++            "neuron.batch.observation".to_owned(),
++            signing.verifying_key().to_bytes(),
++            FinalUseRevocations {
++                authority_epoch: 1,
++                revision: 1,
++                revoked_grant_ids: BTreeSet::new(),
++            },
++        )
++        .expect("real verifier");
++        let now = system_unix_ms().expect("clock");
++        let plan = NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 60_000, heads())
++            .expect("plan");
++        let grant = FinalUseGrant {
++            schema_version: 1,
++            signer_id: "neuron.batch.observation".into(),
++            authority_epoch: 1,
++            grant_id: "neuron.batch.observation.1".into(),
++            nonce: [39; 32],
++            binding: plan.final_use_binding(),
++            not_before_unix_ms: now.saturating_sub(1_000),
++            expires_at_unix_ms: now + 30_000,
++        };
++        let signed = SignedFinalUseGrant {
++            signature: signing
++                .sign(&grant.signing_bytes().expect("signing bytes"))
++                .to_bytes()
++                .to_vec(),
++            grant,
++        };
++        Self {
++            _authority_dir: directory,
++            metrics: Fixture::new(),
++            authority,
++            now,
++            plan,
++            signed,
++        }
++    }
++}
++
++struct RejectingObservedBackend {
++    calls: usize,
++}
++
++impl NeuronMicrobatchBackendV1 for RejectingObservedBackend {
++    fn execute_batch(
++        &mut self,
++        _snapshot: &NeuronFrozenFeatureV1,
++        _heads: &[NeuronBatchHeadV1],
++    ) -> Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1> {
++        self.calls += 1;
++        Err(NeuronMicrobatchErrorV1::BackendRejected)
++    }
++}
++
++#[test]
++fn backend_error_observation_survives_owner_error_without_authorizing_replay() {
++    let setup = FailedCallFixture::new();
++    let mut backend = RejectingObservedBackend { calls: 0 };
++    let resources = NeuronHostResourceSampleV1::default();
++    let mut unsigned = make_worker(&setup.metrics);
++    assert_eq!(
++        unsigned.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::MissingAuthority),
++    );
++    assert!(unsigned.failed_backend_observation(setup.plan.digest()).is_none());
++    assert_eq!(backend.calls, 0);
++    drop(unsigned);
++    let mut worker = make_authorized_worker(&setup.metrics, &setup.authority);
++    assert_eq!(
++        worker.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::BackendRejected),
++    );
++    let observation = worker
++        .failed_backend_observation(setup.plan.digest())
++        .expect("returned call retained");
++    assert_eq!(observation.returned(), &Err(NeuronMicrobatchErrorV1::BackendRejected));
++    assert_eq!(observation.worker_error(), NeuronMicrobatchErrorV1::BackendRejected);
++    assert_eq!(observation.host_sample(), resources);
++    assert_eq!(observation.proposed_metric(), None);
++    assert!(observation.backend_call_elapsed_micros().is_some());
++    assert_eq!(observation.plan().final_use_binding(), setup.plan.final_use_binding());
++    assert!(!observation.authority().grants_any());
++    assert_eq!(worker.metrics.recorded_sequence(), 1);
++    assert_eq!(worker.metrics.completed_execution_count(), 0);
++    assert_eq!(
++        worker.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::Poisoned),
++    );
++    assert!(Arc::ptr_eq(
++        &observation,
++        &worker.failed_backend_observation(setup.plan.digest()).unwrap(),
++    ));
++    drop(worker);
++    let mut reopened = make_authorized_worker(&setup.metrics, &setup.authority);
++    assert!(reopened.failed_backend_observation(setup.plan.digest()).is_none());
++    assert_eq!(
++        reopened.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::PlanReplayed),
++    );
++    assert_eq!(backend.calls, 1);
++    assert_eq!(observation.returned(), &Err(NeuronMicrobatchErrorV1::BackendRejected));
++}
++
++#[test]
++fn rejected_backend_values_remain_unvalidated_and_bound_to_the_original_plan() {
++    let setup = FailedCallFixture::new();
++    let mut worker = make_authorized_worker(&setup.metrics, &setup.authority);
++    let mut backend = ExtremeOutputBackend {
++        value: i64::MAX,
++        corrupt_prediction: false,
++        invocations: 0,
++    };
++    let resources = NeuronHostResourceSampleV1 {
++        process_cpu_micros: None,
++        resident_bytes: Some(8192),
++        lock_wait_micros: None,
++    };
++    assert_eq!(
++        worker.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::BackendOutputMismatch),
++    );
++    let observation = worker
++        .failed_backend_observation(setup.plan.digest())
++        .expect("raw values retained");
++    let mut expected = heads()
++        .into_iter()
++        .map(|head| NeuronBatchHeadResultV1 {
++            request_id: head.request_id,
++            head_digest: head.head_digest,
++            drive_q24: vec![0; 3],
++            prediction_q24: vec![0; 3],
++            elapsed_micros: 1,
++        })
++        .collect::<Vec<_>>();
++    expected[0].drive_q24[0] = i64::MAX;
++    assert_eq!(observation.returned(), &Ok(expected));
++    assert_eq!(observation.host_sample(), resources);
++    assert_eq!(observation.proposed_metric(), None);
++    assert_eq!(observation.worker_error(), NeuronMicrobatchErrorV1::BackendOutputMismatch);
++    assert!(!observation.authority().grants_any());
++    let other = NeuronMicrobatchPlanV1::freeze(
++        id("worker.1"), snapshot(), setup.now + 70_000, heads(),
++    ).expect("different plan");
++    assert!(worker.failed_backend_observation(other.digest()).is_none());
++    assert_eq!(backend.invocations, 1);
++    assert_eq!(worker.metrics.completed_execution_count(), 0);
++}
++
++#[cfg(unix)]
++struct MetricsDriftObservedBackend {
++    path: std::path::PathBuf,
++    calls: usize,
++}
++
++#[cfg(unix)]
++impl NeuronMicrobatchBackendV1 for MetricsDriftObservedBackend {
++    fn execute_batch(
++        &mut self,
++        _snapshot: &NeuronFrozenFeatureV1,
++        heads: &[NeuronBatchHeadV1],
++    ) -> Result<Vec<NeuronBatchHeadResultV1>, NeuronMicrobatchErrorV1> {
++        use std::io::Write as _;
++        self.calls += 1;
++        let observed = heads.iter().map(|head| NeuronBatchHeadResultV1 {
++            request_id: head.request_id.clone(),
++            head_digest: head.head_digest,
++            drive_q24: vec![11; head.expected_width],
++            prediction_q24: vec![22; head.expected_width],
++            elapsed_micros: 7,
++        }).collect();
++        // Controlled fixture fault after the real signed intent was synced:
++        // a physically incomplete tail makes the completion length check fail.
++        let mut file = OpenOptions::new().append(true).open(&self.path).expect("fault handle");
++        file.write_all(&[0]).expect("incomplete fixture tail");
++        file.sync_data().expect("fixture tail sync");
++        Ok(observed)
++    }
++}
++
++#[cfg(unix)]
++#[test]
++fn metrics_failure_preserves_return_and_unacknowledged_proposal_across_read_only_inspection() {
++    let setup = FailedCallFixture::new();
++    let mut worker = make_authorized_worker(&setup.metrics, &setup.authority);
++    let mut backend = MetricsDriftObservedBackend { path: setup.metrics.0.clone(), calls: 0 };
++    let resources = NeuronHostResourceSampleV1 {
++        process_cpu_micros: Some(123),
++        resident_bytes: None,
++        lock_wait_micros: None,
++    };
++    assert_eq!(
++        worker.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::Metrics(NeuronMetricsErrorV1::Poisoned)),
++    );
++    let observation = worker.failed_backend_observation(setup.plan.digest()).expect("retained");
++    let before_read = std::fs::read(&setup.metrics.0).expect("raw fixture");
++    let expected = heads().into_iter().map(|head| NeuronBatchHeadResultV1 {
++        request_id: head.request_id,
++        head_digest: head.head_digest,
++        drive_q24: vec![11; 3],
++        prediction_q24: vec![22; 3],
++        elapsed_micros: 7,
++    }).collect::<Vec<_>>();
++    assert_eq!(observation.returned(), &Ok(expected));
++    assert_eq!(observation.host_sample(), resources);
++    let metric = observation.proposed_metric().expect("not acknowledged");
++    assert_eq!((metric.plan_digest, metric.request_count, metric.p95_micros, metric.p99_micros),
++        (setup.plan.digest(), 4, 7, 7));
++    assert_eq!((metric.observed_cpu_micros, metric.observed_rss_bytes, metric.measurements_mask),
++        (123, 0, 1));
++    assert_eq!(worker.metrics.recorded_sequence(), 1);
++    assert_eq!(worker.metrics.completed_execution_count(), 0);
++    assert_eq!(std::fs::read(&setup.metrics.0).expect("read unchanged"), before_read);
++    drop(worker);
++    let mut reopened = make_authorized_worker(&setup.metrics, &setup.authority);
++    assert!(reopened.metrics.recovered_partial_tail());
++    assert!(reopened.failed_backend_observation(setup.plan.digest()).is_none());
++    assert!(!reopened.metrics.contains_committed_plan(setup.plan.digest()));
++    assert_eq!(
++        reopened.run_authorized(setup.now, &setup.plan, &setup.signed, &mut backend, resources),
++        Err(NeuronMicrobatchErrorV1::PlanReplayed),
++    );
++    assert_eq!(backend.calls, 1);
++    assert_eq!(observation.worker_error(),
++        NeuronMicrobatchErrorV1::Metrics(NeuronMetricsErrorV1::Poisoned));
++}

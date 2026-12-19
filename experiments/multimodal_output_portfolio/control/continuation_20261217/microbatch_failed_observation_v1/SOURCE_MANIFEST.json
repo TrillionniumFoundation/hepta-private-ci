@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.neuron-microbatch.failed-backend-observation.source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "baseline": {
+    "commit": "8bb7cbbd3a7f6febd787b23226546614663a245c",
+    "tree": "ababcc866f75f6a965f6c2412b4d185b2755acd3"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "preimage": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+      "bytes": 22048,
+      "sha256": "97b78eee8d2986cd2addad2367865bc499c9fadd82ec2ffe76cace08962a9426",
+      "git_blob": "8732ee3eb951ed760876c1227c5eb9f0fcaf7925",
+      "lines": 585,
+      "created_and_readback": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+      "preimage": null,
+      "bytes": 3787,
+      "sha256": "548bbdd9711f550e220582b7454d45587a9ec5229c1c739f76de39ef712c0e82",
+      "git_blob": "a029928cc1c50f86adbce6c5928bb2c0364a670b",
+      "lines": 95,
+      "created_and_readback": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+      "preimage": "7c3a733f064ee837d9a7400148c1eb8fb449156a",
+      "bytes": 32359,
+      "sha256": "2f5b05d418703f65a777eca36ffd809deae31f4813f06701af38ad2390ccfe9a",
+      "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49",
+      "lines": 945,
+      "created_and_readback": true
+    }
+  ],
+  "stat": {
+    "added": 391,
+    "deleted": 18,
+    "total": 409,
+    "files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+        "added": 52,
+        "deleted": 18
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+        "added": 95,
+        "deleted": 0
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+        "added": 244,
+        "deleted": 0
+      }
+    ]
+  },
+  "new_required_tests": [
+    "neuron_microbatch::tests::backend_error_observation_survives_owner_error_without_authorizing_replay",
+    "neuron_microbatch::tests::rejected_backend_values_remain_unvalidated_and_bound_to_the_original_plan",
+    "neuron_microbatch::tests::metrics_failure_preserves_return_and_unacknowledged_proposal_across_read_only_inspection"
+  ],
+  "new_test_platforms": [
+    "all platforms supported by the pre-existing signed fixture",
+    "all platforms supported by the pre-existing signed fixture",
+    "Unix only: advisory-lock fault fixture"
+  ],
+  "unchanged_dependencies": [
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "git_blob": "b8a7cb59d4cb0f1e773f55b9e176ceef3f06f847",
+      "review": "full"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "git_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "review": "full"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "git_blob": "989c4058e88a7966772a638f96b78b66c1ad1670",
+      "review": "selected exact type and with_verified_effect ranges only"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "review": "full; no new dependency"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "review": "full; no nested ancestors in complete fixed tree"
+    }
+  ],
+  "source_executed": false,
+  "compiled": false,
+  "tested": false,
+  "formatted": false,
+  "main_refs_changed": false
+}

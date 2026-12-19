@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.neuron-microbatch.failed-backend-observation.review-package.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "baseline": {
+    "commit": "8bb7cbbd3a7f6febd787b23226546614663a245c",
+    "tree": "ababcc866f75f6a965f6c2412b4d185b2755acd3"
+  },
+  "source": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "preimage": "ff31386c185bd3d7001d00680dbc79ad796f527b",
+      "bytes": 22048,
+      "sha256": "97b78eee8d2986cd2addad2367865bc499c9fadd82ec2ffe76cace08962a9426",
+      "git_blob": "8732ee3eb951ed760876c1227c5eb9f0fcaf7925",
+      "lines": 585,
+      "created_and_readback": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+      "preimage": null,
+      "bytes": 3787,
+      "sha256": "548bbdd9711f550e220582b7454d45587a9ec5229c1c739f76de39ef712c0e82",
+      "git_blob": "a029928cc1c50f86adbce6c5928bb2c0364a670b",
+      "lines": 95,
+      "created_and_readback": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+      "preimage": "7c3a733f064ee837d9a7400148c1eb8fb449156a",
+      "bytes": 32359,
+      "sha256": "2f5b05d418703f65a777eca36ffd809deae31f4813f06701af38ad2390ccfe9a",
+      "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49",
+      "lines": 945,
+      "created_and_readback": true
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "CONTRACT_ZH.md",
+      "bytes": 5013,
+      "sha256": "d5ca02e2e6417f94d9dd17f3ee1c2574257cf211e084a5d081d1267c7f9b930f",
+      "git_blob": "ac6879bf7a6603eb584b496085b0b30077cb366e"
+    },
+    {
+      "name": "EXACT_DELTA.json",
+      "bytes": 20329,
+      "sha256": "3250387123d3b692f9aa8aab288dec265615296811bc25f2493259c514f5fa0e",
+      "git_blob": "fe5e43f882e921a7e1f8c1fd919a9618aa10475b"
+    },
+    {
+      "name": "PATCH.diff",
+      "bytes": 19646,
+      "sha256": "b47489eb22b627fcc781706cdb97775ae275b680a956f69eced991d771dc9e81",
+      "git_blob": "7bc771e2fbba4b6ecf70ede74ff5d6b620d467aa"
+    },
+    {
+      "name": "TEXT_CHECKS.json",
+      "bytes": 2174,
+      "sha256": "60bf60bc6ac51382f205646aac96f2e5fc8ace61fed315bb57bbb35b09c03bc9",
+      "git_blob": "5cdc5c5df423d348aa365b57f97c262c4626f6f6"
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 3527,
+      "sha256": "958957919ee62fda8d5d816869cf368e9cf57c1df55031127285fecdc856efb7",
+      "git_blob": "89028400b12e5f09883828991c7b8b22ad616d9a"
+    }
+  ],
+  "stat": {
+    "added": 391,
+    "deleted": 18,
+    "total": 409,
+    "files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+        "added": 52,
+        "deleted": 18
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+        "added": 95,
+        "deleted": 0
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+        "added": 244,
+        "deleted": 0
+      }
+    ]
+  },
+  "contract_lines": 62,
+  "nonmechanical_total_changed_lines": 471,
+  "independent_peer": null,
+  "actual_execution": false,
+  "scope": "Real existing execute_admitted exits, with original WAL/trait/error/success API retained; no producer/model/decoder/Group wiring implied",
+  "new_path_observation": "normal fetch_file at fixed source returned NOT_FOUND; complete tree also absent",
+  "rules": {
+    "root": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "nested_ancestor_paths_present": [],
+    "test_fix_fmt": "deferred to ROOT's separate normal engineering source gate, per explicit no-execution session instruction"
+  }
+}

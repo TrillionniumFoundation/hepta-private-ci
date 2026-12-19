@@ -24,6 +24,10 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_microbatch_observation.rs"]
+mod observation;
+pub use observation::NeuronMicrobatchFailureObservationV1;
+
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
 const MAX_WIDTH: usize = 512;
@@ -324,6 +328,7 @@ pub struct NeuronMicrobatchWorkerV1 {
     authority: Option<FinalUseAuthority>,
     attempted: BTreeSet<Digest32>,
     poisoned: bool,
+    failed_backend_observation: Option<Arc<NeuronMicrobatchFailureObservationV1>>,
 }
 
 impl NeuronMicrobatchWorkerV1 {
@@ -344,6 +349,7 @@ impl NeuronMicrobatchWorkerV1 {
             authority: None,
             attempted: BTreeSet::new(),
             poisoned: false,
+            failed_backend_observation: None,
         })
     }
 
@@ -471,26 +477,47 @@ impl NeuronMicrobatchWorkerV1 {
         resources: NeuronHostResourceSampleV1,
     ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
         let began = Instant::now();
-        let observed = backend.execute_batch(&plan.snapshot, &plan.heads)?;
-        if observed.len() != plan.heads.len() {
-            return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
+        let returned = backend.execute_batch(&plan.snapshot, &plan.heads);
+        let backend_call_elapsed_micros = u64::try_from(began.elapsed().as_micros()).ok();
+        let observed = match returned {
+            Ok(observed) => observed,
+            Err(error) => {
+                return Err(self.retain_failed_backend_call(
+                    plan,
+                    Err(error),
+                    backend_call_elapsed_micros,
+                    resources,
+                    error,
+                    /*proposed_metric*/ None,
+                ));
+            }
+        };
+        if observed.len() != plan.heads.len()
+            || plan.heads.iter().zip(&observed).any(|(head, output)| {
+                output.request_id != head.request_id
+                    || output.head_digest != head.head_digest
+                    || output.drive_q24.len() != head.expected_width
+                    || output.prediction_q24.len() != head.expected_width
+                    || output
+                        .drive_q24
+                        .iter()
+                        .chain(&output.prediction_q24)
+                        .any(|value| !(-Q24_STATE_LIMIT..=Q24_STATE_LIMIT).contains(value))
+            })
+        {
+            return Err(self.retain_failed_backend_call(
+                plan,
+                Ok(observed),
+                backend_call_elapsed_micros,
+                resources,
+                NeuronMicrobatchErrorV1::BackendOutputMismatch,
+                /*proposed_metric*/ None,
+            ));
         }
         let mut digest_bytes = b"hepta.neuron.microbatch-execution.v1\0".to_vec();
         digest_bytes.extend_from_slice(plan.digest.as_array());
         let mut latencies = Vec::with_capacity(observed.len());
-        for (head, output) in plan.heads.iter().zip(&observed) {
-            if output.request_id != head.request_id
-                || output.head_digest != head.head_digest
-                || output.drive_q24.len() != head.expected_width
-                || output.prediction_q24.len() != head.expected_width
-                || output
-                    .drive_q24
-                    .iter()
-                    .chain(&output.prediction_q24)
-                    .any(|value| !(-Q24_STATE_LIMIT..=Q24_STATE_LIMIT).contains(value))
-            {
-                return Err(NeuronMicrobatchErrorV1::BackendOutputMismatch);
-            }
+        for output in &observed {
             add_name(&mut digest_bytes, output.request_id.as_str());
             digest_bytes.extend_from_slice(output.head_digest.as_array());
             for array in [&output.drive_q24, &output.prediction_q24] {
@@ -521,11 +548,18 @@ impl NeuronMicrobatchWorkerV1 {
                 | (u8::from(resources.resident_bytes.is_some()) << 1)
                 | (u8::from(resources.lock_wait_micros.is_some()) << 2),
         };
-        let commit = match self.metrics.append_group(&[metric]) {
+        let commit = match self.metrics.append_group(std::slice::from_ref(&metric)) {
             Ok(commit) => commit,
             Err(error) => {
                 self.poisoned = true;
-                return Err(error.into());
+                return Err(self.retain_failed_backend_call(
+                    plan,
+                    Ok(observed),
+                    backend_call_elapsed_micros,
+                    resources,
+                    error.into(),
+                    Some(metric),
+                ));
             }
         };
         Ok(NeuronMicrobatchExecutionV1 {
