@@ -823,3 +823,6 @@ mod clock_recovery_tests;
 
 #[path = "owner_service_withdrawal_tests.rs"]
 mod complete_withdrawal_tests;
+
+#[path = "owner_revocation_tests.rs"]
+mod revocation_tests;

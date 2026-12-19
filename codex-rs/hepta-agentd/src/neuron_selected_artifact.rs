@@ -602,7 +602,7 @@ mod tests {
         use ed25519_dalek::Signer;
         use ed25519_dalek::SigningKey;
 
-        use crate::cognitive_ranker::verified_fixture_current_view;
+        use crate::cognitive_ranker::verified_fixture_current_view_with_window;
 
         fn id(text: &str) -> StableId {
             StableId::new(text).unwrap()
@@ -656,7 +656,9 @@ mod tests {
             minimum_authority_epoch: 1,
             maximum_authority_epoch: 10,
             valid_from: 1,
-            expires_at: 1000,
+            // Match the original CURRENT helper's installed owner trust; the
+            // independent selector still expires at 80 below.
+            expires_at: 4_102_444_800,
             revoked_at: None,
         };
         let owner_trust = ArtifactOwnerTrustV1 {
@@ -688,10 +690,13 @@ mod tests {
             &owner_trust,
         )
         .unwrap();
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         let mut signed = SignedArtifactSelectionV1 {
@@ -739,10 +744,13 @@ mod tests {
 
         // A diagnostic has no ambient lifetime. Revalidate with an entirely
         // fresh signed CURRENT owner read and the exact persisted files.
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         revalidate_pinned_neuron_model_descriptor_v1(
@@ -763,10 +771,13 @@ mod tests {
         rehashed_old.current_registry_head_digest = digest(/*name*/ "fabricated-old-head");
         rehashed_old.candidate_digest = rehashed_old.computed_digest();
         assert!(rehashed_old.validate_integrity());
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         assert!(
@@ -785,10 +796,13 @@ mod tests {
 
         // A previously valid selection cannot survive the independent
         // selector's expiry, even if every old report hash is unchanged.
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         assert!(
@@ -810,10 +824,13 @@ mod tests {
         let mut wrong_local = local.clone();
         wrong_local.config.weights_digest = digest(/*name*/ "different-loaded-model");
         wrong_local.binding_digest = wrong_local.computed_digest();
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         assert!(
@@ -834,10 +851,13 @@ mod tests {
         let mut drifted = signed.clone();
         drifted.registry_head_digest = digest(/*name*/ "not-the-current-registry");
         drifted.signature = selector_key.sign(&drifted.signing_bytes()).to_bytes();
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         assert!(
@@ -856,10 +876,13 @@ mod tests {
         // The actual pinned file bytes are checked, not only the digest in
         // the signed selection envelope.
         std::fs::write(&payload, /*contents*/ b"tampered").unwrap();
-        let current = verified_fixture_current_view(
+        let current = verified_fixture_current_view_with_window(
             File::open(&snapshot).unwrap(),
             registry_receipt,
             Digest32::ZERO,
+            owner_key.clone(),
+            /*now*/ 20,
+            /*expires_at*/ 1000,
         )
         .unwrap();
         assert!(

@@ -32,7 +32,7 @@ fn current_owner_typed_port_retains_exact_receipt_usage_and_witness_on_reopen() 
         Arc::new(FixedClock),
     )
     .expect("qualification-only local authority");
-    let ndu_root = tempfile::tempdir().expect("private NDU fixture directory");
+    let ndu_root = private_ndu_directory().expect("private NDU fixture directory");
     let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
     let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let mut worker = InferenceWorker::new(

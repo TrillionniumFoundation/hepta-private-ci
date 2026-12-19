@@ -34,6 +34,7 @@ trait ControlProfile {
     fn response(
         state: &AgentdState,
         request: crate::AgentdRequest,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> impl std::future::Future<Output = Result<AgentdResponse, AgentdError>> + Send;
 }
 
@@ -45,9 +46,15 @@ impl ControlProfile for FullControlProfile {
     async fn response(
         state: &AgentdState,
         request: crate::AgentdRequest,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         state
-            .response(request.request_id, request.spawn_generation, request.method)
+            .response_with_execution(
+                request.request_id,
+                request.spawn_generation,
+                request.method,
+                execution,
+            )
             .await
     }
 }
@@ -57,6 +64,7 @@ impl ControlProfile for NotesControlProfile {
     async fn response(
         state: &AgentdState,
         request: crate::AgentdRequest,
+        _execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         state
             .notes_response(request.request_id, request.spawn_generation, request.method)
@@ -178,13 +186,20 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
+            let cancellation = self.cancellation.child_token();
+            let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
+                std::time::Instant::now() + IO_TIMEOUT,
+                cancellation.clone(),
+            );
             connections.spawn(async move {
                 let _permit = permit;
-                timeout(IO_TIMEOUT, serve_connection(stream, state))
-                    .await
-                    .map_err(|_| {
-                        AgentdError::Protocol("agentd control connection timed out".into())
-                    })?
+                let _cancel_on_exit = cancellation.drop_guard();
+                tokio::time::timeout_at(
+                    tokio::time::Instant::from_std(execution.deadline()),
+                    serve_connection(stream, state, &execution),
+                )
+                .await
+                .map_err(|_| AgentdError::Protocol("agentd control connection timed out".into()))?
             });
         }
         // Stop admission, then join every accepted request. Dropping this
@@ -241,11 +256,17 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
+            let cancellation = self.cancellation.child_token();
+            let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
+                std::time::Instant::now() + IO_TIMEOUT,
+                cancellation.clone(),
+            );
             connections.spawn(async move {
                 let _permit = permit;
-                timeout(
-                    IO_TIMEOUT,
-                    serve_connection_for::<NotesControlProfile>(stream, state),
+                let _cancel_on_exit = cancellation.drop_guard();
+                tokio::time::timeout_at(
+                    tokio::time::Instant::from_std(execution.deadline()),
+                    serve_connection_for::<NotesControlProfile>(stream, state, &execution),
                 )
                 .await
                 .map_err(|_| AgentdError::Protocol("agentd control connection timed out".into()))?
@@ -329,13 +350,18 @@ fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
         .then_some((metadata.dev(), metadata.ino())))
 }
 
-async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
-    serve_connection_for::<FullControlProfile>(stream, state).await
+async fn serve_connection(
+    stream: UnixStream,
+    state: Arc<AgentdState>,
+    execution: &crate::NeuralCognitiveExecutionV1,
+) -> Result<(), AgentdError> {
+    serve_connection_for::<FullControlProfile>(stream, state, execution).await
 }
 
 async fn serve_connection_for<P: ControlProfile>(
     stream: UnixStream,
     state: Arc<AgentdState>,
+    execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
     let frame = frames::read_frame(reader).await?;
@@ -351,7 +377,7 @@ async fn serve_connection_for<P: ControlProfile>(
     } else {
         let request_id = request.request_id;
         let spawn_generation = request.spawn_generation;
-        match P::response(&state, request).await {
+        match P::response(&state, request, execution).await {
             Ok(response) => response,
             Err(error) => error_response(
                 &state,

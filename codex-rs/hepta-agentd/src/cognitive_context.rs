@@ -125,6 +125,7 @@ pub(crate) async fn read_with_retrieval_context(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 pub(crate) async fn read_with_retrieval_context_and_learning(
     context_plans: &ContextPlanningHostV1,
     store: &CognitiveStore,
@@ -137,6 +138,36 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+    read_with_retrieval_context_and_learning_and_execution(
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        current_retrieval,
+        learning_sink,
+        request_id,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn read_with_retrieval_context_and_learning_and_execution(
+    context_plans: &ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+    execution: &crate::NeuralCognitiveExecutionV1,
+) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
@@ -147,12 +178,14 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         current_retrieval,
         learning_sink,
         request_id,
+        execution,
     )
     .await?;
 
     let retrieval_context_digest =
         current_retrieval_digest(current_retrieval, owner, body_generation).await?;
-    let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    let ranker_policy_digest =
+        current_ranker_policy_digest(ranker, owner, body_generation, execution).await?;
     let request_binding_digest = request_binding_digest(
         owner,
         body_generation,
@@ -256,6 +289,7 @@ pub(crate) async fn revalidate(
 }
 
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 pub(crate) async fn revalidate_with_retrieval_context(
     context_plans: &ContextPlanningHostV1,
     store: &CognitiveStore,
@@ -269,10 +303,43 @@ pub(crate) async fn revalidate_with_retrieval_context(
     body_generation: u64,
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    revalidate_with_retrieval_context_and_execution(
+        context_plans,
+        store,
+        owner,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        ranker,
+        body_generation,
+        current_retrieval,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn revalidate_with_retrieval_context_and_execution(
+    context_plans: &ContextPlanningHostV1,
+    store: &CognitiveStore,
+    owner: &AgentId,
+    snapshot_digest: &str,
+    read_digest: &str,
+    omitted_records: u64,
+    items: &[CognitiveContextItem],
+    plan: Option<&CognitiveContextPlan>,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    body_generation: u64,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    execution: &crate::NeuralCognitiveExecutionV1,
+) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
     let plan = plan.ok_or_else(|| conflict("cognitive context final use requires a plan"))?;
     let retrieval_context_digest =
         current_retrieval_digest(current_retrieval, owner, body_generation).await?;
-    let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    let ranker_policy_digest =
+        current_ranker_policy_digest(ranker, owner, body_generation, execution).await?;
     validate_plan_lease(
         context_plans,
         owner,
@@ -495,19 +562,22 @@ async fn current_ranker_policy_digest(
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
     owner: &AgentId,
     body_generation: u64,
+    execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<Option<Digest32>, CognitiveContextError> {
     let Some(ranker) = ranker else {
         return Ok(None);
     };
     let ranker = Arc::clone(ranker);
     let owner = owner.clone();
+    let execution = execution.clone();
     let observation = tokio::task::spawn_blocking(move || {
         let mut no_items = Vec::new();
-        ranker.rank(
+        ranker.rank_with_execution(
             &owner,
             body_generation,
             "control-runtime-policy-revalidation",
             &mut no_items,
+            &execution,
         )
     })
     .await

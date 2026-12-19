@@ -141,6 +141,22 @@ fn policy() -> FixtureResult<NduProductionPolicyV1> {
     })
 }
 
+// NDU deliberately rejects group-writable owner directories. Set the mode
+// when this new fixture root is created, regardless of the ambient umask.
+fn private_ndu_directory() -> std::io::Result<tempfile::TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()
+    }
+    #[cfg(not(unix))]
+    {
+        tempfile::tempdir()
+    }
+}
+
 fn current_ndu(
     root: &std::path::Path,
     authority: &FinalUseAuthority,
@@ -284,7 +300,7 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
         Arc::new(FixedClock),
     )
     .expect("qualification-only local authority");
-    let ndu_root = tempfile::tempdir().expect("private NDU fixture directory");
+    let ndu_root = private_ndu_directory().expect("private NDU fixture directory");
     let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
     let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let mut worker = InferenceWorker::new(
@@ -544,7 +560,7 @@ impl RetainedPortFixture {
             },
             Arc::new(RetainedPortClock(Arc::clone(&clock))),
         )?;
-        let ndu_root = tempfile::tempdir()?;
+        let ndu_root = private_ndu_directory()?;
         let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
         let calls = Arc::new(AtomicUsize::new(0));
         let mut worker = InferenceWorker::new(

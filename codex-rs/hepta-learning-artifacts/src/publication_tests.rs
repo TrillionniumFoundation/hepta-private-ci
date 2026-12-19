@@ -372,3 +372,47 @@ fn art_07_registry_projection_cannot_swap_payload_or_identity() {
 
 #[path = "publication_registry_suffix_tests.rs"]
 mod suffix_tests;
+
+#[test]
+fn published_v2_source_cannot_be_substituted_behind_equal_v1_bytes() {
+    let registry = registry_with_candidate(Digest32::ZERO);
+    let indexed = registry
+        .manifest(&id("artifact-v2"))
+        .fixture("original published V2 source");
+    let full =
+        crate::validate_published_artifact_manifest_v2(indexed, v2_manifest(), /*now*/ 20)
+            .fixture("original published V2 source");
+    assert_eq!(indexed.support_digest, full.manifest_digest);
+    for field in ["dataset", "training", "runtime", "lineage"] {
+        let mut altered = full.manifest.clone();
+        match field {
+            "dataset" => altered.source_dataset_digests = vec![digest("wrong-dataset")],
+            "training" => altered.training_code_digest = digest("wrong-training"),
+            "runtime" => altered.runtime_tuple_digest = digest("wrong-runtime"),
+            "lineage" => altered.lineage_digests = vec![digest("wrong-lineage")],
+            other => panic!("unexpected fixture: {other}"),
+        }
+        assert_eq!(
+            crate::validate_published_artifact_manifest_v2(indexed, altered, /*now*/ 20),
+            Err(ArtifactPublicationError::RegistryProjectionMismatch),
+            "same V1 bytes and identity must not bind altered {field}",
+        );
+    }
+    for field in ["support", "objective", "predecessor"] {
+        let mut altered = indexed.clone();
+        match field {
+            "support" => altered.support_digest = digest("wrong-support"),
+            "objective" => altered.objective_digest = digest("wrong-objective"),
+            "predecessor" => altered.predecessor_id = Some(id("wrong-predecessor")),
+            other => panic!("unexpected fixture: {other}"),
+        }
+        assert_eq!(
+            crate::validate_published_artifact_manifest_v2(
+                &altered,
+                full.manifest.clone(),
+                /*now*/ 20
+            ),
+            Err(ArtifactPublicationError::RegistryProjectionMismatch),
+        );
+    }
+}

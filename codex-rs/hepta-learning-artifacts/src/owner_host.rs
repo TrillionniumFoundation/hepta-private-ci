@@ -139,6 +139,10 @@ const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;
 const MAX_SMALL_RECORD_BYTES: usize = 16 * 1024;
 const CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-CHECKPOINT-V1";
+const REVOCATION_CHECKPOINT_MAGIC: &str = "HEPTA-ARTIFACT-REVOCATION-CHECKPOINT-V2";
+#[path = "owner_revocation_host.rs"]
+mod revocation;
+pub use revocation::ArtifactRevocationBindingV2;
 const CURRENT_HEAD_MAGIC: &str = "HEPTA-ARTIFACT-CURRENT-HEAD-V1";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -237,6 +241,9 @@ pub struct VerifiedCurrentArtifactHeadV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ArtifactOwnerPublicationCheckpointV1 {
+    /// None preserves publication V1 bytes; irreversible denial uses its
+    /// original explicit V2 domain in the same owner journal.
+    pub revocation: Option<ArtifactRevocationBindingV2>,
     pub operation_id: StableId,
     pub phase: ArtifactPublicationPhaseV1,
     pub intent_digest: Digest32,
@@ -450,6 +457,9 @@ pub struct LearningArtifactOwnerHost {
     observation_fence: owner_observation::CurrentObservationFenceV1,
     #[cfg(test)]
     pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
+    #[cfg(test)]
+    pub(crate) revocation_checkpoint_sync_fault:
+        std::sync::Mutex<Option<ArtifactPublicationPhaseV1>>,
     verifier: ArtifactOwnerVerifierV1,
     lease: SignedArtifactWriterLeaseV1,
     verified_lease: VerifiedArtifactWriterLeaseV1,
@@ -561,6 +571,8 @@ impl LearningArtifactOwnerHost {
             observation_fence,
             #[cfg(test)]
             acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
+            #[cfg(test)]
+            revocation_checkpoint_sync_fault: std::sync::Mutex::new(/*t*/ None),
             verifier,
             lease,
             verified_lease,
@@ -1169,11 +1181,29 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let checkpoint =
             checkpoint_from_snapshot(&transaction.snapshot(), self.verified_lease.lease_digest);
-        let bytes = encode_checkpoint(&checkpoint);
+        self.persist_publication_checkpoint(&checkpoint)
+    }
+
+    fn persist_publication_checkpoint(
+        &self,
+        checkpoint: &ArtifactOwnerPublicationCheckpointV1,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let bytes = encode_checkpoint(checkpoint);
         write_create_only_or_exact_before_sync(
             &self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase),
             &bytes,
             || {
+                #[cfg(test)]
+                if checkpoint.revocation.is_some() {
+                    let mut fault = self
+                        .revocation_checkpoint_sync_fault
+                        .lock()
+                        .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
+                    if fault.as_ref() == Some(&checkpoint.phase) {
+                        *fault = None;
+                        return Err(ArtifactOwnerHostError::Indeterminate);
+                    }
+                }
                 #[cfg(test)]
                 if checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged
                     && self
@@ -1215,6 +1245,7 @@ fn checkpoint_from_snapshot(
     original_writer_lease_digest: Digest32,
 ) -> ArtifactOwnerPublicationCheckpointV1 {
     ArtifactOwnerPublicationCheckpointV1 {
+        revocation: None,
         operation_id: snapshot.intent.operation_id.clone(),
         phase: snapshot.phase,
         intent_digest: snapshot.intent.intent_digest,
@@ -1263,6 +1294,11 @@ fn phase_from_code(value: &str) -> Result<ArtifactPublicationPhaseV1, ArtifactOw
 }
 
 fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
+    let magic = if value.revocation.is_some() {
+        REVOCATION_CHECKPOINT_MAGIC
+    } else {
+        CHECKPOINT_MAGIC
+    };
     let registry = value.registry_receipt.map_or_else(
         || "-".to_owned(),
         |receipt| {
@@ -1285,8 +1321,8 @@ fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
             )
         },
     );
-    format!(
-        "{CHECKPOINT_MAGIC}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{registry}\n{witness}\n{}\n",
+    let mut bytes = format!(
+        "{magic}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n{registry}\n{witness}\n{}\n",
         value.operation_id,
         phase_code(value.phase),
         value.intent_digest,
@@ -1300,7 +1336,11 @@ fn encode_checkpoint(value: &ArtifactOwnerPublicationCheckpointV1) -> Vec<u8> {
             .acknowledged_at
             .map_or_else(|| "-".to_owned(), |at| at.to_string()),
     )
-    .into_bytes()
+    .into_bytes();
+    if let Some(revocation) = &value.revocation {
+        bytes.extend_from_slice(revocation.encode_suffix().as_bytes());
+    }
+    bytes
 }
 
 fn decode_checkpoint(
@@ -1309,10 +1349,15 @@ fn decode_checkpoint(
     let text =
         std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
     let fields = text.lines().collect::<Vec<_>>();
-    if fields.len() != 13 || fields[0] != CHECKPOINT_MAGIC {
-        return Err(ArtifactOwnerHostError::CheckpointMismatch);
-    }
-    Ok(ArtifactOwnerPublicationCheckpointV1 {
+    let revocation = match fields.first().copied() {
+        Some(CHECKPOINT_MAGIC) if fields.len() == 13 => None,
+        Some(REVOCATION_CHECKPOINT_MAGIC) if fields.len() == 18 => {
+            Some(revocation::decode_binding(&fields[13..])?)
+        }
+        _ => return Err(ArtifactOwnerHostError::CheckpointMismatch),
+    };
+    let checkpoint = ArtifactOwnerPublicationCheckpointV1 {
+        revocation,
         operation_id: StableId::new(fields[1].to_owned())
             .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?,
         phase: phase_from_code(fields[2])?,
@@ -1327,7 +1372,11 @@ fn decode_checkpoint(
         witness_receipt: parse_witness_receipt(fields[11])?,
         acknowledged_at: parse_optional_u64(fields[12])?,
         authority: AuthorityPosture::DENY_ALL,
-    })
+    };
+    if checkpoint.revocation.is_some() {
+        revocation::validate_checkpoint(&checkpoint)?;
+    }
+    Ok(checkpoint)
 }
 
 fn parse_registry_receipt(

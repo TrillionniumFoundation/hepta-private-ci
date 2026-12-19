@@ -100,7 +100,7 @@ impl ArtifactOwnerStoreReader<'_> {
         &self,
         operation_id: &StableId,
     ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
-        let mut latest = None;
+        let mut latest: Option<ArtifactOwnerPublicationCheckpointV1> = None;
         let mut missing_seen = false;
         let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32, Digest32)> = None;
         for phase in ordered_phases() {
@@ -108,6 +108,14 @@ impl ArtifactOwnerStoreReader<'_> {
             let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
                 Ok(bytes) => bytes,
                 Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                    // Only the explicit denial domain omits a payload phase.
+                    if phase == ArtifactPublicationPhaseV1::PayloadDurable
+                        && latest
+                            .as_ref()
+                            .is_some_and(|prior| prior.revocation.is_some())
+                    {
+                        continue;
+                    }
                     missing_seen = true;
                     continue;
                 }
@@ -131,7 +139,13 @@ impl ArtifactOwnerStoreReader<'_> {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
             }
             invariant = Some(key);
+            revocation::validate_transition(&checkpoint, latest.as_ref())?;
             latest = Some(checkpoint);
+        }
+        if let Some(checkpoint) = latest.as_ref()
+            && checkpoint.revocation.is_some()
+        {
+            revocation::validate_durable_binding(self, checkpoint)?;
         }
         Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
             requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,

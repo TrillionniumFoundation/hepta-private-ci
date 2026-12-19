@@ -69,6 +69,11 @@ use clock::PublicationClock;
 mod status;
 pub use status::LearningArtifactPublicationStatusV1;
 
+#[path = "owner_revocation_service.rs"]
+mod revocation;
+pub use revocation::ArtifactRevocationReceiptV1;
+pub use revocation::LearningArtifactRevokeRequestV1;
+
 #[path = "owner_service_suffix.rs"]
 mod suffix;
 #[path = "owner_service_withdrawal.rs"]

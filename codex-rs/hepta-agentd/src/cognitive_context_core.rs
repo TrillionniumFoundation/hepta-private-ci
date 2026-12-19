@@ -74,6 +74,7 @@ pub(crate) async fn read(
         /*current_retrieval*/ None,
         /*learning_sink*/ None,
         /*request_id*/ None,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
     .map(|(response, _cut)| response)
@@ -99,6 +100,7 @@ pub(crate) async fn read_with_retrieval_context(
         current_retrieval,
         /*learning_sink*/ None,
         /*request_id*/ None,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
     .map(|(response, _cut)| response)
@@ -114,6 +116,7 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
+    execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
     if query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
         return Err(CognitiveStoreError::Invalid(
@@ -280,12 +283,15 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let ranker = std::sync::Arc::clone(ranker);
         let rank_owner = owner.clone();
         let rank_query = query.to_string();
+        let rank_execution = execution.clone();
         let (ranked_items, rank_observation) = tokio::task::spawn_blocking(move || {
-            let observation = ranker.rank(
+            rank_execution.check()?;
+            let observation = ranker.rank_with_execution(
                 &rank_owner,
                 body_generation,
                 &rank_query,
                 &mut admitted_items,
+                &rank_execution,
             )?;
             Ok::<_, String>((admitted_items, observation))
         })

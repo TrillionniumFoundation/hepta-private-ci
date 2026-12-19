@@ -28,7 +28,10 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
-    let directory = tempfile::tempdir().unwrap();
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()
+        .unwrap();
     let root = directory.path().canonicalize().unwrap();
     let config = UnixNativeObserverConfigV1 {
         socket: root.join("observer.sock"),

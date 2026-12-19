@@ -77,7 +77,7 @@ pub(super) fn recover_checkpoint_chain(
     owner: &LearningArtifactOwnerHost,
     operation_id: &StableId,
 ) -> Result<Option<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-    let mut latest = None;
+    let mut latest: Option<ArtifactOwnerPublicationCheckpointV1> = None;
     let mut missing_seen = false;
     let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
     for phase in ordered_phases() {
@@ -85,6 +85,13 @@ pub(super) fn recover_checkpoint_chain(
         let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
             Ok(bytes) => bytes,
             Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                if phase == ArtifactPublicationPhaseV1::PayloadDurable
+                    && latest
+                        .as_ref()
+                        .is_some_and(|prior| prior.revocation.is_some())
+                {
+                    continue;
+                }
                 missing_seen = true;
                 continue;
             }
@@ -110,11 +117,19 @@ pub(super) fn recover_checkpoint_chain(
             return Err(ArtifactOwnerHostError::CheckpointMismatch);
         }
         invariant = Some(key);
-        let admission = owner
-            .store_reader()
-            .validate_checkpoint_admission(&checkpoint)?;
-        validate_checkpoint(&checkpoint, admission, latest.as_ref())?;
+        revocation::validate_transition(&checkpoint, latest.as_ref())?;
+        if checkpoint.revocation.is_none() {
+            let admission = owner
+                .store_reader()
+                .validate_checkpoint_admission(&checkpoint)?;
+            validate_checkpoint(&checkpoint, admission, latest.as_ref())?;
+        }
         latest = Some(checkpoint);
+    }
+    if let Some(checkpoint) = latest.as_ref()
+        && checkpoint.revocation.is_some()
+    {
+        revocation::validate_durable_binding(&owner.store_reader(), checkpoint)?;
     }
     Ok(latest)
 }
@@ -187,6 +202,9 @@ pub(super) fn validate_recovered_registry(
     reader: &ArtifactOwnerStoreReader<'_>,
     checkpoint: &ArtifactOwnerPublicationCheckpointV1,
 ) -> Result<(), ArtifactOwnerHostError> {
+    if checkpoint.revocation.is_some() {
+        return revocation::validate_durable_binding(reader, checkpoint);
+    }
     let Some(receipt) = checkpoint.registry_receipt else {
         return Ok(());
     };

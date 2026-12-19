@@ -47,11 +47,28 @@ mod native_memory_control;
 use native_memory_control::NativeMemoryOperation;
 
 impl AgentdState {
+    #[cfg(test)]
     pub(crate) async fn response(
         &self,
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+    ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_execution(
+            request_id,
+            spawn_generation,
+            method,
+            &crate::NeuralCognitiveExecutionV1::bounded_read(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_execution(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
@@ -387,7 +404,7 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                let result = crate::cognitive_context::read_with_retrieval_context_and_learning_and_execution(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -398,6 +415,7 @@ impl AgentdState {
                     self.cognitive_retrieval_context.get(),
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
+                    execution,
                 )
                 .await;
                 self.refresh_generation()?;
@@ -468,20 +486,22 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
-                let result = crate::cognitive_context::revalidate_with_retrieval_context(
-                    &self.context_plans,
-                    store.as_ref(),
-                    &self.identity.agent_id,
-                    &snapshot_digest,
-                    &read_digest,
-                    omitted_records,
-                    &items,
-                    plan.as_ref(),
-                    self.cognitive_ranker.get(),
-                    self.identity.spawn_generation,
-                    self.cognitive_retrieval_context.get(),
-                )
-                .await;
+                let result =
+                    crate::cognitive_context::revalidate_with_retrieval_context_and_execution(
+                        &self.context_plans,
+                        store.as_ref(),
+                        &self.identity.agent_id,
+                        &snapshot_digest,
+                        &read_digest,
+                        omitted_records,
+                        &items,
+                        plan.as_ref(),
+                        self.cognitive_ranker.get(),
+                        self.identity.spawn_generation,
+                        self.cognitive_retrieval_context.get(),
+                        execution,
+                    )
+                    .await;
                 self.refresh_generation()?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;

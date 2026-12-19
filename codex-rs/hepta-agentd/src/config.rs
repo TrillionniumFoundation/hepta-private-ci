@@ -396,6 +396,34 @@ impl AgentdConfig {
         self.authbus_checkpoint_file.as_deref()
     }
 
+    /// Install the exact independently evaluated tabular candidate for this launch.
+    pub fn with_evaluated_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
+    /// Install the exact independently evaluated neural candidate and original inference port.
+    pub fn with_evaluated_neural_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedNeuralCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_neural_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
     /// Attach an explicitly selected, read-only learned consumer. The host must
     /// authenticate the selection and current revocation witness independently.
     /// No CLI/environment default manufactures an evaluator or selection.

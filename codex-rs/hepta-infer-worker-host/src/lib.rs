@@ -16,6 +16,14 @@ pub mod model_worker;
 /// Scope-fenced admission queue over the existing Worker and FinalUse owner.
 pub mod batched_neuron;
 
+// These owners retain the original Linux process supervisor and physical receipts.
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_host;
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_process;
+#[cfg(target_os = "linux")]
+pub mod smollm_neural_read;
+
 pub mod final_use_authorizer;
 pub mod native_app_server;
 pub mod neuron_feature_intent;

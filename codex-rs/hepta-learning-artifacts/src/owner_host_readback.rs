@@ -248,10 +248,14 @@ impl LearningArtifactOwnerHost {
                 return Err(ArtifactOwnerHostError::CurrentHeadConflict);
             }
             if self.complete_provenance_required {
-                let admission = self
-                    .store_reader()
-                    .validate_checkpoint_admission(&checkpoint)?;
-                super::admission_recovery::validate_checkpoint(&checkpoint, admission, None)?;
+                if checkpoint.revocation.is_some() {
+                    super::revocation::validate_checkpoint(&checkpoint)?;
+                } else {
+                    let admission = self
+                        .store_reader()
+                        .validate_checkpoint_admission(&checkpoint)?;
+                    super::admission_recovery::validate_checkpoint(&checkpoint, admission, None)?;
+                }
                 super::admission_recovery::validate_recovered_registry(
                     &self.store_reader(),
                     &checkpoint,

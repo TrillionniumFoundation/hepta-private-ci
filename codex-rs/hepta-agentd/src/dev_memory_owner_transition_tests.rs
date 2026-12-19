@@ -28,10 +28,14 @@ impl Fixture {
             Some(parent) => tempfile::Builder::new()
                 .permissions(std::fs::Permissions::from_mode(0o700))
                 .tempdir_in(parent)?,
-            None => tempfile::tempdir()?,
+            None => tempfile::Builder::new()
+                .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+                .tempdir()?,
         };
         #[cfg(not(target_os = "linux"))]
-        let directory = tempfile::tempdir()?;
+        let directory = tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()?;
         let parent = directory.path().canonicalize()?;
         let root = parent.join("owner");
         let endpoint = parent.join("port");

@@ -132,10 +132,10 @@ caller_markers = ["LearningArtifactOwnerHost::open_with_required_current_head", 
 [[boundary]]
 id = "learning_artifact_verified_current_view"
 symbol = "RevalidatingCandidate::with_current"
-call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
+call_pattern = '\bcandidate\s*\.\s*with_current(?:_at)?\s*\('
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
-definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
-product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-agentd/src/hcsn_native24_model.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/selected.rs", "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"]
+definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "pub fn with_current_at", "with_verified_registry"]
+product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs", "codex-rs/hepta-agentd/src/hcsn_native24_model.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/selected.rs", "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs", "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"]
 caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
 
 [[boundary]]
@@ -500,7 +500,7 @@ forbidden = ["permit_all", "AllowVerifier"]
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
-required = ["VerifiedCurrentRegistryViewV1", "CurrentCognitiveRegistry", ".with_current(current"]
+required = ["VerifiedCurrentRegistryViewV1", "CurrentCognitiveRegistry", ".with_current_at(current", ".with_current_at(current_after", ".revalidate_at(completed_at / 1_000_000)", "self.admission.validate_at(completed_at)?", "self.validate_source_window(completed_at / 1_000_000)?"]
 forbidden = ["Result<(File, RegistrySnapshotReceipt)", "candidate.with_current(file, receipt"]
 
 [[protected_file]]
@@ -831,3 +831,38 @@ forbidden = [
   ".settle(",
   "unwrap_or(0)",
 ]
+
+# Restored neural consumer retains actual qualified selection and live CURRENT.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs"
+required = [
+  "pub fn load_neural_evaluated_published(",
+  "require_product_qualification()",
+  "validate_at(current_unix_micros()?)",
+  "predecessor.content_digest != evaluated.predecessor_artifact_digest",
+  "predecessor.generation != evaluated.predecessor_generation",
+  "!registry.is_eligible(&evaluated.predecessor_id)",
+  "validate_published_artifact_manifest_v2(",
+  "contains(&pin.dataset_digest)",
+  "let current_view: VerifiedCurrentRegistryViewV1 = current.current()?",
+  ".with_current_at(",
+  "source_window: Some((source.manifest.created_at, source.manifest.expires_at))",
+]
+
+forbidden = []
+
+# Selected initial bytes remain opaque material, with permanent failure fencing.
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs"
+required = [
+  "self.initial_window.validate_at(now)?",
+  "current.trust_digest() != self.initial_window.owner_trust_digest",
+  "self.unavailable = true;",
+  "self.window.validate_at(now)?",
+  "now < self.last_observed_at",
+  "current.trust_digest() != self.window.owner_trust_digest",
+  ".with_current_at(current, now, consume)",
+  "self.last_observed_at = now;",
+  "self.unavailable = false;",
+]
+forbidden = []
