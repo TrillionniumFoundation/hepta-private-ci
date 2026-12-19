@@ -1,0 +1,943 @@
+{
+  "schema": "hepta.four-crate.actual-data-reception.v1",
+  "zip": {
+    "zip": {
+      "bytes": 5783903,
+      "sha256": "0afa38d9ddaf3801f3e26c5190de63cfdebfc7fec994a71fb11af2331707aa66",
+      "git_blob": "5f92165c05f040051eb12cb994c305c489129821"
+    },
+    "zip_path": "/tmp/hepta_ndu_722d298732ac/ndu_four_crate_50466428852.zip",
+    "members": 1436,
+    "expanded_bytes": 24031522,
+    "manifest_members": 1430,
+    "outside_manifest": [
+      "gate/artifact_manifest.json",
+      "setup/rustup.stderr",
+      "setup/rustup.stdout",
+      "workflow_context.json",
+      "workflow_metadata.sha256",
+      "workflow_steps.json"
+    ],
+    "all_crc_and_hashes_match": true,
+    "candidate_executed": false
+  },
+  "source_commit": "e096905059ce961ff6c96b56d84f7b17aefd5a56",
+  "source_tree": "cb899b00fa2cd0150ac91fb9597b598b93a0f8de",
+  "engineering_event_sha": "67e13bb020d20175f796afa5e7bdf8af41a12e16",
+  "format_base": "e47f45d15d08381d606d7f10c87109f3b0358979",
+  "verified_pins": 329,
+  "source_pin_count": 327,
+  "source_pin_bytes": 5083474,
+  "command_count": 36,
+  "commands": [
+    {
+      "label": "python",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004704952239990234,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "just",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002344369888305664,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "rustc",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.01643991470336914,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "cargo",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.016562938690185547,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "nextest",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03262662887573242,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "clippy",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032608985900878906,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "rustfmt",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.016440391540527344,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "git",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0023317337036132812,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "event_head",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002151966094970703,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "source_head",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0021581649780273438,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "source_tree",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002279520034790039,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "base_ancestor",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0021169185638427734,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "base_distance",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002104520797729492,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "sparse_scope",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0021593570709228516,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "complete_source_tree",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0324404239654541,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "source_pinned_tree",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004596233367919922,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "engineering_pinned_tree",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0022721290588378906,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "full_tree_diff",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004214763641357422,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_build_head",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0021753311157226562,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_build_patch",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.46553993225097656,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_build_status",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.4659092426300049,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_build_names",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03277587890625,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_build_untracked",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032679080963134766,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "build_codex",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 1304.8412346839905,
+      "timeout_seconds": 1800,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "codex_version",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03303885459899902,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_test_head",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0045735836029052734,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_test_patch",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06476593017578125,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_test_status",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06473541259765625,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_test_names",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03268885612487793,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "before_test_untracked",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032570838928222656,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "just_test",
+      "state": "completed",
+      "exit_code": 100,
+      "elapsed_seconds": 1350.7713186740875,
+      "timeout_seconds": 1800,
+      "group_absent": true,
+      "error": "ValueError('command exit 100')"
+    },
+    {
+      "label": "final_head",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.019004344940185547,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "final_patch",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3197298049926758,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "final_status",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06579923629760742,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "final_names",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03391408920288086,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    },
+    {
+      "label": "final_untracked",
+      "state": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03335905075073242,
+      "timeout_seconds": 30,
+      "group_absent": true,
+      "error": null
+    }
+  ],
+  "phases": {
+    "build_codex": {
+      "argv": [
+        "/home/runner/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 1304.8412346839905,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "build_codex",
+      "pgid": 2757,
+      "pid": 2757,
+      "start_unix": 1797670457.657095,
+      "state": "completed",
+      "stderr": {
+        "bytes": 110009,
+        "git_blob": "d045415b9bfeaddec74f961271ec938a8e101682",
+        "path": "logs/23_build_codex.stderr",
+        "sha256": "fd77efe1712a571e853bae73b883acc724d6e7d170b357f57be9cbeacd951df8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/23_build_codex.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 1800
+    },
+    "just_fix": {
+      "exit_code": null,
+      "state": "not_started"
+    },
+    "just_fmt": {
+      "exit_code": null,
+      "state": "not_started"
+    },
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-core",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 1350.7713186740875,
+      "error": "ValueError('command exit 100')",
+      "exit_code": 100,
+      "group_absent": true,
+      "label": "just_test",
+      "pgid": 47726,
+      "pid": 47726,
+      "start_unix": 1797671765.0912986,
+      "state": "completed",
+      "stderr": {
+        "bytes": 402439,
+        "git_blob": "0ac1e2b83b4c8570d1044d70e6b16336966a0abd",
+        "path": "logs/30_just_test.stderr",
+        "sha256": "00bc1da000b9ffbad9ecbb6b402b9d6852014e2d6ee29a2948fd743eb2247b7d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/30_just_test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 1800
+    }
+  },
+  "snapshots": {
+    "before_build": {
+      "files": 327,
+      "changed": [],
+      "patch": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tracked_changed": [],
+      "untracked": [],
+      "worktree_clean": true,
+      "pinned_bytes_unchanged": true
+    },
+    "before_test": {
+      "files": 327,
+      "changed": [],
+      "patch": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tracked_changed": [],
+      "untracked": [],
+      "worktree_clean": true,
+      "pinned_bytes_unchanged": true
+    },
+    "final": {
+      "files": 327,
+      "changed": [],
+      "patch": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tracked_changed": [],
+      "untracked": [],
+      "worktree_clean": true,
+      "pinned_bytes_unchanged": true
+    }
+  },
+  "gate_passed": false,
+  "helper_reported_test_source_unchanged": false,
+  "all_observed_source_snapshots_unchanged": true,
+  "fix_and_fmt_not_started": true,
+  "postprocessed_content_tested": false,
+  "junit": {
+    "tests": 687,
+    "passed": 685,
+    "failures": 2,
+    "xml_skipped": 0,
+    "nextest_additional_skipped": 7,
+    "by_binary": {
+      "codex-hepta-agentd": 292,
+      "codex-hepta-agentd::authbus_text_product": 2,
+      "codex-hepta-agentd::cognitive_product_e2e": 9,
+      "codex-hepta-agentd::cognitive_store_product_writer": 1,
+      "codex-hepta-agentd::decision_replay_binding": 7,
+      "codex-hepta-agentd::five_agent_rolling_upgrade": 2,
+      "codex-hepta-agentd::fleet_harness_diagnostics": 1,
+      "codex-hepta-agentd::intuition_policy_commit_boundary": 3,
+      "codex-hepta-agentd::intuition_policy_product": 1,
+      "codex-hepta-agentd::intuition_policy_product_v3": 2,
+      "codex-hepta-agentd::kernel_evidence_product": 3,
+      "codex-hepta-agentd::native_terminal_capture_driver": 1,
+      "codex-hepta-agentd::native_terminal_capture_durable_driver": 1,
+      "codex-hepta-agentd::native_terminal_capture_durable_history": 1,
+      "codex-hepta-agentd::optional_module_restart": 1,
+      "codex-hepta-agentd::plasticity_process_e2e": 1,
+      "codex-hepta-agentd::queue_capacity_product": 2,
+      "codex-hepta-agentd::runtime_codex_product_e2e": 1,
+      "codex-hepta-agentd::runtime_shutdown_outcomes": 9,
+      "codex-hepta-agentd::supervised_two_agents": 1,
+      "codex-hepta-agentd::supervisord_product_e2e": 2,
+      "codex-hepta-agentd::terminal_cell_owner": 2,
+      "codex-hepta-agentd::two_agent_turn_recovery": 2,
+      "codex-hepta-infer-core": 90,
+      "codex-hepta-infer-worker-host": 138,
+      "codex-hepta-infer-worker-host::bin/hepta-infer-worker": 4,
+      "codex-hepta-infer-worker-host::final_use_process": 1,
+      "codex-hepta-infer-worker-host::runtime_codex_crash_matrix": 4,
+      "codex-hepta-intelligence": 95,
+      "codex-hepta-intelligence::cell_circuit_route": 6,
+      "codex-hepta-intelligence::intuition_frozen_qualification": 1,
+      "codex-hepta-intelligence::lane_f_shadow_vertical": 1
+    },
+    "failures_original": [
+      {
+        "attributes": {
+          "name": "vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority",
+          "classname": "codex-hepta-intelligence",
+          "timestamp": "2026-12-19T09:38:35.248+00:00",
+          "time": "0.009"
+        },
+        "elements": [
+          "<failure message=\"thread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97926) panicked at hepta-intelligence/src/vertical_tests.rs:68:23\" type=\"test failure with exit code 101\">thread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97926) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>\n            ",
+          "<rerunFailure timestamp=\"2026-12-19T09:38:35.262+00:00\" time=\"0.006\" message=\"thread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97928) panicked at hepta-intelligence/src/vertical_tests.rs:68:23\" type=\"test failure with exit code 101\">thread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97928) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n                <system-out>\nrunning 1 test\ntest vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority ... FAILED\n\nfailures:\n\nfailures:\n    vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s\n\n</system-out>\n                <system-err>\nthread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97928) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n</system-err>\n            </rerunFailure>\n            ",
+          "<system-out>\nrunning 1 test\ntest vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority ... FAILED\n\nfailures:\n\nfailures:\n    vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s\n\n</system-out>\n            ",
+          "<system-err>\nthread 'vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority' (97926) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n</system-err>\n        "
+        ]
+      },
+      {
+        "attributes": {
+          "name": "vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering",
+          "classname": "codex-hepta-intelligence",
+          "timestamp": "2026-12-19T09:38:35.269+00:00",
+          "time": "0.006"
+        },
+        "elements": [
+          "<failure message=\"thread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97930) panicked at hepta-intelligence/src/vertical_tests.rs:68:23\" type=\"test failure with exit code 101\">thread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97930) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</failure>\n            ",
+          "<rerunFailure timestamp=\"2026-12-19T09:38:35.277+00:00\" time=\"0.006\" message=\"thread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97932) panicked at hepta-intelligence/src/vertical_tests.rs:68:23\" type=\"test failure with exit code 101\">thread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97932) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n                <system-out>\nrunning 1 test\ntest vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering ... FAILED\n\nfailures:\n\nfailures:\n    vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s\n\n</system-out>\n                <system-err>\nthread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97932) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n</system-err>\n            </rerunFailure>\n            ",
+          "<system-out>\nrunning 1 test\ntest vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering ... FAILED\n\nfailures:\n\nfailures:\n    vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s\n\n</system-out>\n            ",
+          "<system-err>\nthread 'vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering' (97930) panicked at hepta-intelligence/src/vertical_tests.rs:68:23:\nunexpected error: Ndu(IncompleteScalarization)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n</system-err>\n        "
+        ]
+      }
+    ],
+    "nextest_summary_lines": [
+      "    Starting 687 tests across 35 binaries (7 tests skipped)",
+      "     Summary [ 217.539s] 687 tests run: 685 passed, 2 failed, 7 skipped"
+    ],
+    "required_observations": [
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_original_sink_to_bound_training_publication_load_and_current_use",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:51.712+00:00",
+          "time": "1.825"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::process_memory::tests::reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:16.257+00:00",
+          "time": "0.011"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::process_memory::tests::status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:16.268+00:00",
+          "time": "0.012"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "final_is_read_back_without_a_new_fit_or_write",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::final_is_read_back_without_a_new_fit_or_write",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.874+00:00",
+          "time": "0.012"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "started_without_final_remains_unknown_and_consumes_no_automatic_retry",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::started_without_final_remains_unknown_and_consumes_no_automatic_retry",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.908+00:00",
+          "time": "0.011"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.897+00:00",
+          "time": "0.011"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.886+00:00",
+          "time": "0.011"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "completed_unwitnessed_final_is_read_only_and_never_claims_ack",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::completed_unwitnessed_final_is_read_only_and_never_claims_ack",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.840+00:00",
+          "time": "0.013"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.854+00:00",
+          "time": "0.020"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_terminal_attempt_success_cancel_partial_and_read_only_recovery",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::training::native_terminal_attempt_success_cancel_partial_and_read_only_recovery",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:53.538+00:00",
+          "time": "1.179"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_config_attaches_durable_training_storage_without_an_extra_opt_in",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::training::native_config_attaches_durable_training_storage_without_an_extra_opt_in",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:50.538+00:00",
+          "time": "1.174"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_config_recovers_attempt_history_and_rejects_missing_history_after_running",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::native_config_recovers_attempt_history_and_rejects_missing_history_after_running",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:47.080+00:00",
+          "time": "0.249"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.942+00:00",
+          "time": "0.029"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v2_header_cannot_be_downgraded_to_a_v1_witness_scope",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::tests::v2_header_cannot_be_downgraded_to_a_v1_witness_scope",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.920+00:00",
+          "time": "0.023"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "prompt_runtime::tests::clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:55.773+00:00",
+          "time": "0.023"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_roll_is_explicit_retains_old_ids_and_recovers_held",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_roll_is_explicit_retains_old_ids_and_recovers_held",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.448+00:00",
+          "time": "0.030"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_does_not_upgrade_explicit_read_only_or_old_versions",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_does_not_upgrade_explicit_read_only_or_old_versions",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.402+00:00",
+          "time": "0.017"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.419+00:00",
+          "time": "0.017"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.436+00:00",
+          "time": "0.012"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.811+00:00",
+          "time": "0.029"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_sixteen_segments_keep_global_id_and_witness_caps",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_sixteen_segments_keep_global_id_and_witness_caps",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:06.478+00:00",
+          "time": "0.333"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "v3_byte_reservation_can_reject_before_the_segment_count_cap",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "shared_terminal_runtime::attempt_settlement::store::lifecycle_tests::v3_byte_reservation_can_reject_before_the_segment_count_cap",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:36:05.451+00:00",
+          "time": "0.952"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::training::native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:48.992+00:00",
+          "time": "1.546"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "native_source_memory_preserves_a_complete_reloadable_fleet",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intuition_policy::shared_terminal_runtime_tests::native_source_memory_preserves_a_complete_reloadable_fleet",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:48.776+00:00",
+          "time": "0.216"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "prepared_numeric_facts_do_not_admit_a_run",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intelligence_product::tests::numeric_facts::prepared_numeric_facts_do_not_admit_a_run",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:39.249+00:00",
+          "time": "0.391"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "admitted_result_retains_original_utility_checkpoint_and_calibration_requirement",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intelligence_product::tests::numeric_facts::admitted_result_retains_original_utility_checkpoint_and_calibration_requirement",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:38.761+00:00",
+          "time": "0.390"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-agentd",
+        "declared_name": "mismatched_numeric_predecessor_still_fails_before_admission",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "intelligence_product::tests::numeric_facts::mismatched_numeric_predecessor_still_fails_before_admission",
+          "classname": "codex-hepta-agentd",
+          "timestamp": "2026-12-19T09:35:39.151+00:00",
+          "time": "0.098"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-infer-core",
+        "declared_name": "durable_control::capture::tests::completed_history_survives_usage_refinement_but_pending_remains_current",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "durable_control::capture::tests::completed_history_survives_usage_refinement_but_pending_remains_current",
+          "classname": "codex-hepta-infer-core",
+          "timestamp": "2026-12-19T09:37:59.376+00:00",
+          "time": "0.027"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-infer-core",
+        "declared_name": "durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture",
+          "classname": "codex-hepta-infer-core",
+          "timestamp": "2026-12-19T09:37:59.471+00:00",
+          "time": "0.008"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-infer-worker-host",
+        "declared_name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+          "classname": "codex-hepta-infer-worker-host",
+          "timestamp": "2026-12-19T09:38:05.679+00:00",
+          "time": "1.047"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-intelligence",
+        "declared_name": "route_a_group::tests::route_a_group_uses_actual_scalar_values_in_next_continuation_ranking",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "route_a_group::tests::route_a_group_uses_actual_scalar_values_in_next_continuation_ranking",
+          "classname": "codex-hepta-intelligence",
+          "timestamp": "2026-12-19T09:38:35.084+00:00",
+          "time": "0.051"
+        }
+      },
+      {
+        "declared_binary": "codex-hepta-intelligence",
+        "declared_name": "route_a_group::tests::route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch",
+        "exact_binary_matches": 1,
+        "actual": {
+          "name": "route_a_group::tests::route_a_group_uncertainty_unknowns_and_pending_work_hold_without_redispatch",
+          "classname": "codex-hepta-intelligence",
+          "timestamp": "2026-12-19T09:38:35.026+00:00",
+          "time": "0.057"
+        }
+      },
+      {
+        "declared_binary": "native_terminal_capture_durable_history",
+        "declared_name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+        "exact_binary_matches": 0,
+        "observed_binary_correction": "codex-hepta-agentd::native_terminal_capture_durable_history",
+        "actual": {
+          "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+          "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+          "timestamp": "2026-12-19T09:37:18.705+00:00",
+          "time": "2.205"
+        }
+      }
+    ],
+    "declared_required_binary_mapping_gaps": [
+      {
+        "declared_binary": "native_terminal_capture_durable_history",
+        "declared_name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+        "exact_binary_matches": 0
+      }
+    ],
+    "published_required_mapping_all_match": false
+  },
+  "own_data_checker_history": [
+    "First strict required-classname check failed on native_terminal_capture_durable_history. Final receiver records the declared-versus-actual mismatch explicitly; it does not modify or pass the engineering gate."
+  ],
+  "checks_count": 2447,
+  "all_data_checks_passed": true,
+  "candidate_executed": false,
+  "scope": "Pure archive CRC/identity/JSON/XML/text only; source snapshots are inert bytes. No candidate import/AST/compiler/test or source/ref changes."
+}

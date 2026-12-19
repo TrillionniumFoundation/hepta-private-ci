@@ -1,0 +1,9 @@
+# 完整原件保全：root-margin 490 与旧四 crate 失败
+
+root-margin ZIP为12,110,766B，SHA256 adffd3ed75b4535d6e28ec2fd2cdd2fa0f1508fd25d2d04295b571d73007280e；ROOT185个原H块及整体身份共1,484项通过，正常Git上传后Git对象0e57f1977e51e75a978d7e6193076e76dbda32ad与本地计算相同。包内268成员/265对象/8个XOR、490原路径/76,191,937B的科学内容数据核由后续分层收件另报；本时点不把块身份核代称科学复算。
+
+正常无上传pack job 1a28db3d070-774e-817f 实际成功、exit0、完整1184B stdout/0B stderr，原文本均保留。原目录准备job 1a28db121e6-774e-8150仍unknown：原status缺job目录，exact retry未重启，正常文件观察未见目录。随后正常create-only文本工具创建同一预审源和父目录，完整readback核同再启动pack；没有伪写mkdir成功，也没有重启原科学实验。PACK_STDOUT为原日志中的文本字符串，未解析重串其64位时间整数。
+
+旧四crate原ZIP为5,783,903B，SHA256 0afa38d9ddaf3801f3e26c5190de63cfdebfc7fec994a71fb11af2331707aa66；Git5f92165c05f040051eb12cb994c305c489129821。其1,436成员/24,031,522展开B、1,430 manifest条目及2,447数据检查已有独立收件。旧source e096905、run50466428852真实失败：CLI成功、JUnit687项中685成功与2失败、XML无skip，nextest另7skip且确切名未知；fix/fmt未启，空patch和原false字段保留。原DELIVERY的git_upload_claimed=false是上传前历史值，本提交才以正常Git connector保存ZIP。ROOT上传后首个检查误读git_blob字段而失败；改按既有calculated_git_blob比对即相同，上传操作没有重复。
+
+本提交仅保全既有科学和工程原件，不产生新的训练、求解或测试结论。完整归档亦已保存Library。
