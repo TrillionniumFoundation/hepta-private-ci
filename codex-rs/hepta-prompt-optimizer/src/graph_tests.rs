@@ -1,13 +1,24 @@
 use super::*;
+use std::collections::BTreeSet;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
+
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseGrant;
+use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_kg::build_prompt_factor_projection_v1;
+use codex_hepta_prompt_registry::DurablePromptRegistry;
 use codex_hepta_prompt_registry::FactorSource;
 use codex_hepta_prompt_registry::Lifecycle;
 use codex_hepta_prompt_registry::PromptFactor;
 use codex_hepta_prompt_registry::PromptFactorRelation;
 use codex_hepta_prompt_registry::PromptFactorRelationKind;
-use codex_hepta_prompt_registry::PromptRegistry;
+use codex_hepta_prompt_registry::final_use_admission_binding;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
 
 use crate::CandidateDisposition;
 use crate::OptimizationRequest;
@@ -21,33 +32,88 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn register_admitted_factor(registry: &mut PromptRegistry, factor_id: &str) {
+fn register_admitted_factor(
+    registry: &mut DurablePromptRegistry,
+    authority: &FinalUseAuthority,
+    signing_key: &SigningKey,
+    factor_id: &str,
+) {
     let factor_id = id(factor_id);
+    let factor = PromptFactor {
+        factor_id: factor_id.clone(),
+        proposer_id: id("proposer:graph-tests"),
+        semantic_version: id("semantic:v1"),
+        semantic_purpose: "verify graph selection constraints".to_owned(),
+        authority_class: "registered_prompt_factor".to_owned(),
+        eligible_objective_dimensions: vec![id("dimension:truth")],
+        content_digest: digest(&format!("factor-content:{factor_id}")),
+        source: FactorSource::GovernedInternal,
+        lifecycle: Lifecycle::Draft,
+    };
     registry
-        .register_factor(PromptFactor {
-            factor_id: factor_id.clone(),
-            proposer_id: id("proposer:graph-tests"),
-            semantic_version: id("semantic:v1"),
-            content_digest: digest(&format!("factor-content:{factor_id}")),
-            source: FactorSource::GovernedInternal,
-            lifecycle: Lifecycle::Draft,
-        })
+        .register_factor(factor.clone())
         .unwrap_or_else(|error| panic!("register factor: {error:?}"));
+    let reviewer = id("reviewer:graph-tests");
+    let scope = digest(&format!("factor-scope:{factor_id}"));
+    let evidence = digest(&format!("factor-admission:{factor_id}"));
+    let binding = final_use_admission_binding(&factor, &reviewer, scope, evidence)
+        .unwrap_or_else(|error| panic!("admission binding: {error:?}"));
+    let now = u64::try_from(
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_else(|error| panic!("clock: {error:?}"))
+            .as_millis(),
+    )
+    .unwrap_or_else(|error| panic!("clock range: {error:?}"));
+    let grant = FinalUseGrant {
+        schema_version: 1,
+        signer_id: "graph-test-owner".to_owned(),
+        authority_epoch: 1,
+        grant_id: format!("admission:{factor_id}"),
+        nonce: digest(&format!("factor-nonce:{factor_id}")).into_array(),
+        binding,
+        not_before_unix_ms: now.saturating_sub(1000),
+        expires_at_unix_ms: now + 30_000,
+    };
+    let signed = SignedFinalUseGrant {
+        signature: signing_key
+            .sign(
+                &grant
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("signing bytes: {error:?}")),
+            )
+            .to_bytes()
+            .to_vec(),
+        grant,
+    };
     registry
-        .admit_factor(
-            &factor_id,
-            &id("reviewer:graph-tests"),
-            digest(&format!("factor-admission:{factor_id}")),
-        )
+        .admit_factor_final_use(authority, &signed, &factor_id, scope, evidence)
         .unwrap_or_else(|error| panic!("admit factor: {error:?}"));
 }
 
 fn graph() -> PromptFactorProjectionV1 {
-    let mut registry =
-        PromptRegistry::new(32).unwrap_or_else(|error| panic!("registry: {error:?}"));
+    let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error:?}"));
+    let signing_key = SigningKey::from_bytes(&[43; 32]);
+    let authority = FinalUseAuthority::open_state_dir(
+        &temporary.path().join("authority"),
+        "graph-test-owner".to_owned(),
+        signing_key.verifying_key().to_bytes(),
+        FinalUseRevocations {
+            authority_epoch: 1,
+            revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+        },
+    )
+    .unwrap_or_else(|error| panic!("final-use authority: {error:?}"));
+    let mut durable = DurablePromptRegistry::open_state_dir(&temporary.path().join("registry"), 32)
+        .unwrap_or_else(|error| panic!("registry: {error:?}"));
     for factor_id in ["factor:a", "factor:b", "factor:c"] {
-        register_admitted_factor(&mut registry, factor_id);
+        register_admitted_factor(&mut durable, &authority, &signing_key, factor_id);
     }
+    let mut registry = durable
+        .registry()
+        .unwrap_or_else(|error| panic!("registry snapshot: {error:?}"))
+        .clone();
     registry
         .register_factor_relation(PromptFactorRelation {
             relation_id: id("relation:a-b-conflict"),
