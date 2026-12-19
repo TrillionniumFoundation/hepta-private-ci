@@ -156,6 +156,85 @@ fn zero_cross_moment_returns_zero_sensitivity() {
 }
 
 #[test]
+fn small_fluctuations_keep_their_sensitivity_under_large_location_shifts() {
+    let step = 2.0_f64.powi(-16);
+    for convention in [
+        CovarianceConventionV1::Increment,
+        CovarianceConventionV1::RatePerSecond,
+    ] {
+        let mut specification = profile(/*dimension*/ 1, convention).specification;
+        specification.maximum_absolute_sample = 1e12;
+        let p = checked(admit_covariance_profile(specification));
+        for duration_micros in [250_000, 1_000_000] {
+            let baseline: Vec<_> = [0.0, step, 2.0 * step]
+                .into_iter()
+                .map(|x| {
+                    let mut row = sample(vec![x], 3.0 * x);
+                    row.duration_micros = duration_micros;
+                    row
+                })
+                .collect();
+            let original = estimate(&baseline, &p);
+            for (driver_location, utility_location) in [(1e11, -5e10), (-1e11, 5e10)] {
+                let mut shifted = baseline.clone();
+                for row in &mut shifted {
+                    row.increment[0] += driver_location;
+                    row.utility[0] += utility_location;
+                }
+                let moments = estimate(&shifted, &p);
+                assert_eq!(
+                    (&moments.covariance, &moments.cross_moment),
+                    (&original.covariance, &original.cross_moment)
+                );
+                assert_eq!(
+                    (&moments.mean_increment, &moments.mean_utility),
+                    (
+                        &vec![driver_location + step],
+                        &vec![utility_location + 3.0 * step]
+                    )
+                );
+                close(
+                    &checked(solve_backward_regression(&moments, &p)).z,
+                    &[vec![3.0]],
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn anchor_offsets_keep_extreme_admitted_samples_bounded() {
+    let mut specification =
+        profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
+    specification.maximum_absolute_sample = 1e12;
+    let p = checked(admit_covariance_profile(specification));
+    let samples = [sample(vec![-1e12], -2.5e11), sample(vec![1e12], 2.5e11)];
+    let original = samples.clone();
+    let moments = estimate(&samples, &p);
+    assert_eq!(
+        (&moments.mean_increment, &moments.mean_utility),
+        (&vec![0.0], &vec![0.0])
+    );
+    close(
+        &checked(solve_backward_regression(&moments, &p)).z,
+        &[vec![0.25]],
+    );
+    assert_eq!(samples, original);
+    for invalid in [1e12 + 1.0, f64::INFINITY, f64::NAN] {
+        let mut outside = samples.clone();
+        outside[0].increment[0] = invalid;
+        assert_eq!(
+            estimate_conditional_moments(&outside, Digest32::of_bytes(b"source"), &p),
+            Err(if invalid.is_finite() {
+                CovarianceError::SampleBound
+            } else {
+                CovarianceError::NonFinite
+            })
+        );
+    }
+}
+
+#[test]
 fn rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance() {
     let p = profile(/*dimension*/ 2, CovarianceConventionV1::Increment);
     let original = estimate(&correlated_samples(), &p);

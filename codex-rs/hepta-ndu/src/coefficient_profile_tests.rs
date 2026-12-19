@@ -1,10 +1,13 @@
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
 
+use super::AdmittedNduCoefficientProfileV1;
 use super::NduCoefficientProfileError;
 use super::NduCoefficientProfileV1;
 use super::admit_ndu_coefficient_profile;
 use super::project_z_estimate_to_coefficient_q24;
+use crate::ConditionalMomentSampleV1;
 use crate::CovarianceConventionV1;
 use crate::NduCovarianceProfileV1;
 use crate::NduZConversionProfileV1;
@@ -12,6 +15,9 @@ use crate::ZCoordinateConventionV1;
 use crate::ZEstimateV1;
 use crate::admit_covariance_profile;
 use crate::admit_z_conversion_profile;
+use crate::convert_z_to_original_q24;
+use crate::estimate_conditional_moments;
+use crate::solve_backward_regression;
 
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -42,6 +48,18 @@ fn conversion() -> crate::AdmittedZConversionProfileV1 {
         maximum_absolute_z: 100.0,
     })
     .expect("conversion")
+}
+
+fn whitened_conversion() -> crate::AdmittedZConversionProfileV1 {
+    admit_z_conversion_profile(NduZConversionProfileV1 {
+        units_digest: digest("driver-units"),
+        driver_dimension: 2,
+        utility_dimension: 1,
+        source_coordinates: ZCoordinateConventionV1::WhitenedIncrement,
+        whitening_lower: vec![vec![2.0, 0.0], vec![0.0, 4.0]],
+        maximum_absolute_z: 100.0,
+    })
+    .expect("whitened conversion")
 }
 
 fn specification(
@@ -143,4 +161,107 @@ fn expired_coefficient_profile_rejects_projection() {
             .expect_err("expiry"),
         NduCoefficientProfileError::Expiry
     );
+}
+
+#[test]
+fn original_regression_cannot_bind_a_whitened_conversion_profile() {
+    let covariance = covariance();
+    let conversion = whitened_conversion();
+    assert_eq!(
+        admit_ndu_coefficient_profile(
+            specification(&covariance, &conversion),
+            &covariance,
+            &conversion,
+        )
+        .expect_err("regression coefficients are already in original coordinates"),
+        NduCoefficientProfileError::ProfileMismatch
+    );
+}
+
+#[test]
+fn projection_rejects_a_previously_bound_whitened_profile() {
+    let covariance = covariance();
+    let conversion = whitened_conversion();
+    // Model a profile produced before coordinate compatibility was checked.
+    let admitted = AdmittedNduCoefficientProfileV1 {
+        specification: specification(&covariance, &conversion),
+        digest: digest("previously-admitted-whitened-profile"),
+    };
+    let estimate = ZEstimateV1 {
+        z: vec![vec![3.0, -1.0]],
+        covariance_profile_digest: covariance.digest(),
+        condition_estimate: 1.0,
+        increment_eigenvalue_lower_estimate: 1.0,
+        maximum_relative_residual: 0.0,
+        evidence_digest: digest("original-coordinate-regression"),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    assert_eq!(
+        project_z_estimate_to_coefficient_q24(
+            &estimate,
+            &admitted,
+            &conversion,
+            /*now_unix_ms*/ 5_000,
+        )
+        .expect_err("do not apply a second inverse coordinate transform"),
+        NduCoefficientProfileError::ProfileMismatch
+    );
+}
+
+#[test]
+fn independently_whitened_heads_still_convert_to_original_coordinates() {
+    let conversion = whitened_conversion();
+    // Z_xi = Z_m L for Z_m = [3, -1] and L = diag(2, 4).
+    let converted = convert_z_to_original_q24(
+        &[vec![6.0, -4.0]],
+        digest("independently-whitened-head"),
+        &conversion,
+    )
+    .expect("standalone whitened head conversion");
+    assert_eq!(converted.original_z(), &[vec![3.0, -1.0]]);
+    assert_eq!(converted.q24_raw(), &[vec![3 * (1 << 24), -(1 << 24)]]);
+    converted.validate(&conversion).expect("valid conversion");
+}
+
+#[test]
+fn native_regression_projects_original_sensitivities_without_rescaling() {
+    for convention in [
+        CovarianceConventionV1::Increment,
+        CovarianceConventionV1::RatePerSecond,
+    ] {
+        let mut covariance_specification = covariance().specification;
+        covariance_specification.convention = convention;
+        let covariance = admit_covariance_profile(covariance_specification).expect("covariance");
+        let samples: Vec<_> = [(-1.0, -2.0), (-1.0, 2.0), (1.0, -2.0), (1.0, 2.0)]
+            .into_iter()
+            .map(|(x, y)| ConditionalMomentSampleV1 {
+                conditioning_digest: digest("known-conditioning-state"),
+                duration_micros: 250_000,
+                increment: vec![x, y],
+                utility: vec![3.0 * x - y],
+            })
+            .collect();
+        let moments = estimate_conditional_moments(
+            &samples,
+            digest("immutable-linear-sensitivity-samples"),
+            &covariance,
+        )
+        .expect("conditional moments");
+        let estimate = solve_backward_regression(&moments, &covariance).expect("regression");
+        let conversion = conversion();
+        let admitted = admit_ndu_coefficient_profile(
+            specification(&covariance, &conversion),
+            &covariance,
+            &conversion,
+        )
+        .expect("original-coordinate profile");
+        let projected = project_z_estimate_to_coefficient_q24(
+            &estimate,
+            &admitted,
+            &conversion,
+            /*now_unix_ms*/ 5_000,
+        )
+        .expect("original-coordinate projection");
+        assert_eq!(projected.q24_raw, vec![vec![3 * (1 << 24), -(1 << 24)]]);
+    }
 }
