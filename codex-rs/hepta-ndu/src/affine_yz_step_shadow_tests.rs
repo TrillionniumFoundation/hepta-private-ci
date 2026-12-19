@@ -10,7 +10,12 @@ fn rational(numerator: i64, denominator: i64) -> AffineYzIntervalQ32ShadowV1 {
     let scaled = i128::from(numerator) * Q;
     let divisor = i128::from(denominator);
     let floor = scaled.div_euclid(divisor);
-    let ceil = floor + if scaled.rem_euclid(divisor) == 0 { 0 } else { 1 };
+    let ceil = floor
+        + if scaled.rem_euclid(divisor) == 0 {
+            0
+        } else {
+            1
+        };
     AffineYzIntervalQ32ShadowV1 {
         lower: FixedQ32::from_raw(i64::try_from(floor).unwrap()),
         upper: FixedQ32::from_raw(i64::try_from(ceil).unwrap()),
@@ -21,10 +26,12 @@ fn request() -> AffineYzStepRequestShadowV1 {
     let history_bytes = b"same public state; no new fee yet".to_vec();
     AffineYzStepRequestShadowV1 {
         context: InformationContextV1 {
-            owner_epoch_digest: digest("owner"), intent_digest: digest("intent"),
+            owner_epoch_digest: digest("owner"),
+            intent_digest: digest("intent"),
             model_snapshot_digest: digest("model"),
             information_state_digest: Digest32::of_bytes(&history_bytes),
-            objective_digest: digest("maximize utility"), theta_digest: digest("theta"),
+            objective_digest: digest("maximize utility"),
+            theta_digest: digest("theta"),
             numeric_profile_digest: digest("affine-yz-q16-q32-outward-v1"),
         },
         history_bytes,
@@ -38,13 +45,17 @@ fn request() -> AffineYzStepRequestShadowV1 {
         kappa_q16: vec![16_384],
         running_utility_rate: FixedQ32::ZERO,
         new_left_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-        atoms: [1_i64, -1].into_iter().enumerate().map(|(index, sign)| AffineYzAtomShadowV1 {
-            atom_id: digest(&format!("atom-{index}")),
-            probability_q16: 32_768,
-            innovation_q16: vec![i32::try_from(sign * 32_768).unwrap()],
-            continuation: rational(sign, /*denominator*/ 1),
-            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-        }).collect(),
+        atoms: [1_i64, -1]
+            .into_iter()
+            .enumerate()
+            .map(|(index, sign)| AffineYzAtomShadowV1 {
+                atom_id: digest(&format!("atom-{index}")),
+                probability_q16: 32_768,
+                innovation_q16: vec![i32::try_from(sign * 32_768).unwrap()],
+                continuation: rational(sign, /*denominator*/ 1),
+                right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
+            })
+            .collect(),
     }
 }
 
@@ -57,12 +68,22 @@ fn affine_yz_equal_marginals_keep_the_joint_innovation_pairing() {
     reversed.atoms[1].continuation = input.atoms[0].continuation;
     let reversed = evaluate_affine_yz_step_shadow_v1(&reversed).unwrap();
     let zero = rational(/*numerator*/ 0, /*denominator*/ 1);
-    assert_eq!((matched.value, matched.z, matched.orthogonal_remainder),
-        (rational(/*numerator*/ 1, /*denominator*/ 10),
-         vec![rational(/*numerator*/ 2, /*denominator*/ 1)], vec![zero; 2]));
-    assert_eq!((reversed.value, reversed.z, reversed.orthogonal_remainder),
-        (rational(/*numerator*/ -1, /*denominator*/ 10),
-         vec![rational(/*numerator*/ -2, /*denominator*/ 1)], vec![zero; 2]));
+    assert_eq!(
+        (matched.value, matched.z, matched.orthogonal_remainder),
+        (
+            rational(/*numerator*/ 1, /*denominator*/ 10),
+            vec![rational(/*numerator*/ 2, /*denominator*/ 1)],
+            vec![zero; 2]
+        )
+    );
+    assert_eq!(
+        (reversed.value, reversed.z, reversed.orthogonal_remainder),
+        (
+            rational(/*numerator*/ -1, /*denominator*/ 10),
+            vec![rational(/*numerator*/ -2, /*denominator*/ 1)],
+            vec![zero; 2]
+        )
+    );
 }
 
 #[test]
@@ -74,10 +95,14 @@ fn affine_yz_left_right_and_already_paid_costs_have_distinct_dates() {
     }
     let mut left = original.clone();
     left.new_left_fee = InformationCostObservationV1::Measured(FixedQ32::ONE);
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&right).unwrap().value,
-        rational(/*numerator*/ -7, /*denominator*/ 10));
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&left).unwrap().value,
-        rational(/*numerator*/ -9, /*denominator*/ 10));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&right).unwrap().value,
+        rational(/*numerator*/ -7, /*denominator*/ 10)
+    );
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&left).unwrap().value,
+        rational(/*numerator*/ -9, /*denominator*/ 10)
+    );
     let mut history = original.clone();
     history.history_bytes = b"already_paid=1; same declared current utility state".to_vec();
     history.context.information_state_digest = Digest32::of_bytes(&history.history_bytes);
@@ -92,31 +117,49 @@ fn affine_yz_exact_mean_and_covariance_are_not_renormalized() {
     let mut nonzero_mean = request();
     nonzero_mean.atoms[0].probability_q16 += 1;
     nonzero_mean.atoms[1].probability_q16 -= 1;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&nonzero_mean), Err(E::MeanMoment));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&nonzero_mean),
+        Err(E::MeanMoment)
+    );
     let mut wrong_covariance = request();
     wrong_covariance.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&wrong_covariance), Err(E::CovarianceMoment));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&wrong_covariance),
+        Err(E::CovarianceMoment)
+    );
     let mut correlated = request();
     correlated.kappa_q16 = vec![0, 0];
     for atom in &mut correlated.atoms {
         atom.innovation_q16.push(atom.innovation_q16[0]);
     }
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&correlated), Err(E::CovarianceMoment));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&correlated),
+        Err(E::CovarianceMoment)
+    );
     let mut wrong_mass = request();
     wrong_mass.atoms[0].probability_q16 -= 1;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&wrong_mass), Err(E::ProbabilityMass));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&wrong_mass),
+        Err(E::ProbabilityMass)
+    );
 }
 
 #[test]
 fn affine_yz_unsettled_fees_reject_even_zero_probability_rows() {
-    for fee in [InformationCostObservationV1::Pending, InformationCostObservationV1::Unknown] {
+    for fee in [
+        InformationCostObservationV1::Pending,
+        InformationCostObservationV1::Unknown,
+    ] {
         let mut input = request();
         let mut zero = input.atoms[0].clone();
         zero.atom_id = digest("zero probability unsettled");
         zero.probability_q16 = 0;
         zero.right_fee = fee;
         input.atoms.push(zero);
-        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::UnknownFee));
+        assert_eq!(
+            evaluate_affine_yz_step_shadow_v1(&input),
+            Err(E::UnknownFee)
+        );
         let mut left = request();
         left.new_left_fee = fee;
         assert_eq!(evaluate_affine_yz_step_shadow_v1(&left), Err(E::UnknownFee));
@@ -127,7 +170,10 @@ fn affine_yz_unsettled_fees_reject_even_zero_probability_rows() {
 fn affine_yz_duration_is_predictable_and_numeric_domains_are_checked() {
     let mut input = request();
     input.duration = AffineYzDurationShadowV1::RandomMacro;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::RandomDurationUnsupported));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&input),
+        Err(E::RandomDurationUnsupported)
+    );
     for micros in [0, 1_000_001] {
         input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(micros);
         assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::Duration));
@@ -141,7 +187,10 @@ fn affine_yz_duration_is_predictable_and_numeric_domains_are_checked() {
     invalid[5].atoms[0].right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(-1));
     invalid[6].atoms[0].continuation.lower = FixedQ32::from_raw(2_i64 << 32);
     for input in invalid {
-        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::NumericDomain));
+        assert_eq!(
+            evaluate_affine_yz_step_shadow_v1(&input),
+            Err(E::NumericDomain)
+        );
     }
 }
 
@@ -150,14 +199,23 @@ fn affine_yz_rotation_transforms_innovation_driver_and_z_together() {
     let mut input = request();
     input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);
     input.kappa_q16 = vec![16_384, 8_192];
-    let specification = [([32_768, 0], 2), ([-32_768, 0], -2),
-        ([0, 32_768], 1), ([0, -32_768], -1)];
-    input.atoms = specification.into_iter().enumerate().map(|(index, (w, v))| AffineYzAtomShadowV1 {
-        atom_id: digest(&format!("rotation-atom-{index}")),
-        probability_q16: 16_384, innovation_q16: w.to_vec(),
-        continuation: rational(v, /*denominator*/ 1),
-        right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-    }).collect();
+    let specification = [
+        ([32_768, 0], 2),
+        ([-32_768, 0], -2),
+        ([0, 32_768], 1),
+        ([0, -32_768], -1),
+    ];
+    input.atoms = specification
+        .into_iter()
+        .enumerate()
+        .map(|(index, (w, v))| AffineYzAtomShadowV1 {
+            atom_id: digest(&format!("rotation-atom-{index}")),
+            probability_q16: 16_384,
+            innovation_q16: w.to_vec(),
+            continuation: rational(v, /*denominator*/ 1),
+            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
+        })
+        .collect();
     let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();
     let mut rotated = input.clone();
     rotated.innovation_coordinates_digest = digest("Q=[[0,-1],[1,0]] original basis");
@@ -168,13 +226,26 @@ fn affine_yz_rotation_transforms_innovation_driver_and_z_together() {
     let after = evaluate_affine_yz_step_shadow_v1(&rotated).unwrap();
     assert_eq!(before.value, rational(/*numerator*/ 5, /*denominator*/ 36));
     assert_eq!(after.value, before.value);
-    assert_eq!(before.z, vec![rational(/*numerator*/ 4, /*denominator*/ 1),
-        rational(/*numerator*/ 2, /*denominator*/ 1)]);
-    assert_eq!(after.z, vec![rational(/*numerator*/ -2, /*denominator*/ 1),
-        rational(/*numerator*/ 4, /*denominator*/ 1)]);
+    assert_eq!(
+        before.z,
+        vec![
+            rational(/*numerator*/ 4, /*denominator*/ 1),
+            rational(/*numerator*/ 2, /*denominator*/ 1)
+        ]
+    );
+    assert_eq!(
+        after.z,
+        vec![
+            rational(/*numerator*/ -2, /*denominator*/ 1),
+            rational(/*numerator*/ 4, /*denominator*/ 1)
+        ]
+    );
     assert_ne!(after.input_digest, before.input_digest);
     rotated.kappa_q16 = input.kappa_q16;
-    assert_ne!(evaluate_affine_yz_step_shadow_v1(&rotated).unwrap().value, before.value);
+    assert_ne!(
+        evaluate_affine_yz_step_shadow_v1(&rotated).unwrap().value,
+        before.value
+    );
 }
 
 #[test]
@@ -194,9 +265,20 @@ fn affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder() {
     input.atoms.push(center);
     let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();
     let half = rational(/*numerator*/ 1, /*denominator*/ 2);
-    assert_eq!((result.value, result.mean_net, result.z, result.orthogonal_remainder),
-        (half, half, vec![rational(/*numerator*/ 0, /*denominator*/ 1)],
-         vec![half, half, rational(/*numerator*/ -1, /*denominator*/ 2)]));
+    assert_eq!(
+        (
+            result.value,
+            result.mean_net,
+            result.z,
+            result.orthogonal_remainder
+        ),
+        (
+            half,
+            half,
+            vec![rational(/*numerator*/ 0, /*denominator*/ 1)],
+            vec![half, half, rational(/*numerator*/ -1, /*denominator*/ 2)]
+        )
+    );
 }
 
 #[test]
@@ -207,9 +289,13 @@ fn affine_yz_two_levels_enclose_the_exact_recursive_rational() {
     let left = evaluate_affine_yz_step_shadow_v1(&left_request).unwrap();
     let mut right_request = request();
     right_request.history_bytes = b"root; observed right".to_vec();
-    right_request.context.information_state_digest = Digest32::of_bytes(&right_request.history_bytes);
+    right_request.context.information_state_digest =
+        Digest32::of_bytes(&right_request.history_bytes);
     for atom in &mut right_request.atoms {
-        atom.continuation = rational(-atom.continuation.lower.raw() / (1_i64 << 32), /*denominator*/ 1);
+        atom.continuation = rational(
+            -atom.continuation.lower.raw() / (1_i64 << 32),
+            /*denominator*/ 1,
+        );
     }
     let right = evaluate_affine_yz_step_shadow_v1(&right_request).unwrap();
     let mut root = request();
@@ -217,10 +303,13 @@ fn affine_yz_two_levels_enclose_the_exact_recursive_rational() {
     root.atoms[1].continuation = right.value;
     let result = evaluate_affine_yz_step_shadow_v1(&root).unwrap();
     // Exact point recursion is 1/100; child rounding yields the wider 2-ulp box.
-    assert_eq!(result.value, AffineYzIntervalQ32ShadowV1 {
-        lower: FixedQ32::from_raw(42_949_672),
-        upper: FixedQ32::from_raw(42_949_674),
-    });
+    assert_eq!(
+        result.value,
+        AffineYzIntervalQ32ShadowV1 {
+            lower: FixedQ32::from_raw(42_949_672),
+            upper: FixedQ32::from_raw(42_949_674),
+        }
+    );
     let exact = rational(/*numerator*/ 1, /*denominator*/ 100);
     assert!(result.value.lower <= exact.lower && result.value.upper >= exact.upper);
 }
@@ -237,11 +326,15 @@ fn affine_yz_extreme_net_minus_128_fits_without_clamping() {
         atom.continuation = rational(/*numerator*/ -64, /*denominator*/ 1);
         atom.right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(64_i64 << 32));
     }
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
-        rational(/*numerator*/ -1280, /*denominator*/ 17));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
+        rational(/*numerator*/ -1280, /*denominator*/ 17)
+    );
     input.beta_q16 = 0;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
-        rational(/*numerator*/ -256, /*denominator*/ 1));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
+        rational(/*numerator*/ -256, /*denominator*/ 1)
+    );
 }
 
 #[test]
@@ -249,16 +342,32 @@ fn affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations() {
     let mut input = request();
     input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(1_000_000);
     input.kappa_q16 = vec![16_384; 4];
-    input.atoms = (0..16).map(|bits| AffineYzAtomShadowV1 {
-        atom_id: digest(&format!("corner-{bits}")), probability_q16: 4_096,
-        innovation_q16: (0..4).map(|j| if bits & (1 << j) == 0 { -65_536 } else { 65_536 }).collect(),
-        continuation: rational(if bits == 0 { -64 } else { 0 }, /*denominator*/ 1),
-        right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-    }).collect();
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
-        rational(/*numerator*/ 0, /*denominator*/ 1));
+    input.atoms = (0..16)
+        .map(|bits| AffineYzAtomShadowV1 {
+            atom_id: digest(&format!("corner-{bits}")),
+            probability_q16: 4_096,
+            innovation_q16: (0..4)
+                .map(|j| {
+                    if bits & (1 << j) == 0 {
+                        -65_536
+                    } else {
+                        65_536
+                    }
+                })
+                .collect(),
+            continuation: rational(if bits == 0 { -64 } else { 0 }, /*denominator*/ 1),
+            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
+        })
+        .collect();
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,
+        rational(/*numerator*/ 0, /*denominator*/ 1)
+    );
     input.atoms[0].right_fee = InformationCostObservationV1::Unknown;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::UnknownFee));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&input),
+        Err(E::UnknownFee)
+    );
 }
 
 #[test]
@@ -266,29 +375,50 @@ fn affine_yz_bounded_history_identity_and_deny_all_are_preserved() {
     let input = request();
     let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();
     assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap(), before);
-    assert_eq!((before.continuous_model_error_upper, before.continuous_discretization_error_upper,
-        before.critic_error_upper, before.owner_evidence_error_upper, before.authority),
-        (None, None, None, None, AuthorityPosture::DENY_ALL));
+    assert_eq!(
+        (
+            before.continuous_model_error_upper,
+            before.continuous_discretization_error_upper,
+            before.critic_error_upper,
+            before.owner_evidence_error_upper,
+            before.authority
+        ),
+        (None, None, None, None, AuthorityPosture::DENY_ALL)
+    );
     let mut mismatch = input.clone();
     mismatch.history_bytes.push(0);
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&mismatch), Err(E::HistoryMismatch));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&mismatch),
+        Err(E::HistoryMismatch)
+    );
     let mut too_large = input.clone();
     too_large.history_bytes = vec![0; 4_097];
     assert_eq!(evaluate_affine_yz_step_shadow_v1(&too_large), Err(E::Shape));
     let mut duplicate = input.clone();
     duplicate.atoms[1].atom_id = duplicate.atoms[0].atom_id;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&duplicate), Err(E::DuplicateAtom));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&duplicate),
+        Err(E::DuplicateAtom)
+    );
     let mut largest = input.clone();
-    largest.atoms = (0..128).map(|i| {
-        let mut atom = input.atoms[i % 2].clone();
-        atom.atom_id = digest(&format!("bounded-atom-{i}"));
-        atom.probability_q16 = 512;
-        atom
-    }).collect();
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&largest).unwrap().value, before.value);
+    largest.atoms = (0..128)
+        .map(|i| {
+            let mut atom = input.atoms[i % 2].clone();
+            atom.atom_id = digest(&format!("bounded-atom-{i}"));
+            atom.probability_q16 = 512;
+            atom
+        })
+        .collect();
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&largest).unwrap().value,
+        before.value
+    );
     largest.atoms.push(largest.atoms[0].clone());
     assert_eq!(evaluate_affine_yz_step_shadow_v1(&largest), Err(E::Shape));
     let mut missing = input;
     missing.complete_fee_evidence_digest = Digest32::ZERO;
-    assert_eq!(evaluate_affine_yz_step_shadow_v1(&missing), Err(E::MissingIdentity));
+    assert_eq!(
+        evaluate_affine_yz_step_shadow_v1(&missing),
+        Err(E::MissingIdentity)
+    );
 }

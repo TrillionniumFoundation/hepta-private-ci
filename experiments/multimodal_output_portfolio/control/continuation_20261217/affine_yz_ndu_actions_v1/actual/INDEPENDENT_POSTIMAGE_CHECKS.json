@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.affine-yz-fmt-static-review.v1",
+  "scope": "two complete postimages and 25 actual hunks, data-only",
+  "patch": {
+    "git_blob": "e2309eadd622ef26528ded172af3c9f7fd78fed4",
+    "bytes": 26225,
+    "sha256": "ed4569a66a1d02a33dc65948554185e356146568944ee5b43c83b04e386647d7",
+    "lf_lines": 581
+  },
+  "files": [
+    {
+      "file": "core",
+      "hunks": 9,
+      "forward": true,
+      "reverse": true,
+      "before": {
+        "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+        "bytes": 14148,
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "lf_lines": 359
+      },
+      "after": {
+        "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+        "bytes": 14603,
+        "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+        "lf_lines": 400
+      },
+      "string_literal_sequence_identical": true,
+      "numeric_token_sequence_identical": true,
+      "test_names_identical": true,
+      "test_count": 0
+    },
+    {
+      "file": "tests",
+      "hunks": 16,
+      "forward": true,
+      "reverse": true,
+      "before": {
+        "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+        "bytes": 14631,
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "lf_lines": 294
+      },
+      "after": {
+        "git_blob": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288",
+        "bytes": 16003,
+        "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+        "lf_lines": 424
+      },
+      "string_literal_sequence_identical": true,
+      "numeric_token_sequence_identical": true,
+      "test_names_identical": true,
+      "test_count": 11
+    }
+  ],
+  "extra": {
+    "total_hunks": 25,
+    "deny_all_tuple_before": true,
+    "deny_all_tuple_after": true,
+    "core_deny_all_exact": true,
+    "proof_scope": "pure text patch replay and human numeric/assertion review; no AST/compile/test/ZIP/H/ref",
+    "reported_ci_only": {
+      "source_tests": 176,
+      "postprocessed_content_tested": false,
+      "fix_patch_empty": true,
+      "whole_gate_passed": false
+    }
+  }
+}

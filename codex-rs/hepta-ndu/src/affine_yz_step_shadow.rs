@@ -160,7 +160,9 @@ fn enclose(lower: i128, upper: i128, denominator: i128) -> Result<AffineYzInterv
     }
     let (lo, _) = floor_q32(lower, denominator)?;
     let (hi, fractional) = floor_q32(upper, denominator)?;
-    let hi = hi.checked_add(if fractional { 1 } else { 0 }).ok_or(E::Arithmetic)?;
+    let hi = hi
+        .checked_add(if fractional { 1 } else { 0 })
+        .ok_or(E::Arithmetic)?;
     Ok(AffineYzIntervalQ32ShadowV1 {
         lower: FixedQ32::from_raw(i64::try_from(lo).map_err(|_| E::Arithmetic)?),
         upper: FixedQ32::from_raw(i64::try_from(hi).map_err(|_| E::Arithmetic)?),
@@ -189,7 +191,9 @@ pub fn evaluate_affine_yz_step_shadow_v1(
         return Err(E::Shape);
     }
     let n = match request.duration {
-        AffineYzDurationShadowV1::KnownAtLeftMicros(n) if (1..=1_000_000).contains(&n) => i128::from(n),
+        AffineYzDurationShadowV1::KnownAtLeftMicros(n) if (1..=1_000_000).contains(&n) => {
+            i128::from(n)
+        }
         AffineYzDurationShadowV1::KnownAtLeftMicros(_) => return Err(E::Duration),
         AffineYzDurationShadowV1::RandomMacro => return Err(E::RandomDurationUnsupported),
     };
@@ -197,14 +201,19 @@ pub fn evaluate_affine_yz_step_shadow_v1(
     let rate = i128::from(request.running_utility_rate.raw());
     if beta > 16 * S
         || rate.abs() > 64 * Q
-        || request.kappa_q16.iter().any(|k| i128::from(*k).abs() > S / 4)
+        || request
+            .kappa_q16
+            .iter()
+            .any(|k| i128::from(*k).abs() > S / 4)
     {
         return Err(E::NumericDomain);
     }
     let context = request.context.digest().map_err(E::Context)?;
     let identities = [
-        request.scalar_units_digest, request.conditional_law_digest,
-        request.innovation_coordinates_digest, request.accounting_manifest_digest,
+        request.scalar_units_digest,
+        request.conditional_law_digest,
+        request.innovation_coordinates_digest,
+        request.accounting_manifest_digest,
         request.complete_fee_evidence_digest,
     ];
     if identities.iter().copied().any(Digest32::is_zero) {
@@ -249,12 +258,20 @@ pub fn evaluate_affine_yz_step_shadow_v1(
         let p = i128::from(atom.probability_q16);
         let lo = i128::from(atom.continuation.lower.raw());
         let hi = i128::from(atom.continuation.upper.raw());
-        if p > S || lo < -64 * Q || hi > 64 * Q || lo > hi
+        if p > S
+            || lo < -64 * Q
+            || hi > 64 * Q
+            || lo > hi
             || atom.innovation_q16.iter().any(|w| i128::from(*w).abs() > S)
         {
             return Err(E::NumericDomain);
         }
-        let w: Vec<i128> = atom.innovation_q16.iter().copied().map(i128::from).collect();
+        let w: Vec<i128> = atom
+            .innovation_q16
+            .iter()
+            .copied()
+            .map(i128::from)
+            .collect();
         let mut ell = Q;
         for j in 0..dimension {
             ell += i128::from(request.kappa_q16[j]) * w[j];
@@ -267,7 +284,12 @@ pub fn evaluate_affine_yz_step_shadow_v1(
             return Err(E::NegativeTilt);
         }
         mass += p;
-        rows.push(Row { p, w, x: [lo - fee, hi - fee], ell });
+        rows.push(Row {
+            p,
+            w,
+            x: [lo - fee, hi - fee],
+            ell,
+        });
         bytes.extend_from_slice(atom.atom_id.as_array());
         bytes.extend_from_slice(&atom.probability_q16.to_be_bytes());
         for w in &atom.innovation_q16 {
@@ -302,7 +324,11 @@ pub fn evaluate_affine_yz_step_shadow_v1(
             t[endpoint] += row.p * row.x[endpoint];
         }
         for (j, bounds) in b.iter_mut().enumerate().take(dimension) {
-            let x = if row.w[j] >= 0 { row.x } else { [row.x[1], row.x[0]] };
+            let x = if row.w[j] >= 0 {
+                row.x
+            } else {
+                [row.x[1], row.x[0]]
+            };
             for endpoint in 0..2 {
                 bounds[endpoint] += row.p * row.w[j] * x[endpoint];
             }
@@ -312,7 +338,9 @@ pub fn evaluate_affine_yz_step_shadow_v1(
     // N=M*A+n*r*S^3-left*S^2*(M*S+beta*n), D=S^4*(M*S+beta*n).
     // |N|<=1280*M*S^5<2^111; D<=17*M*S^5<2^105.
     let time_denominator = MICROS * S + beta * n;
-    let shift = (n * rate * S3).checked_sub(left * Q * time_denominator).ok_or(E::Arithmetic)?;
+    let shift = (n * rate * S3)
+        .checked_sub(left * Q * time_denominator)
+        .ok_or(E::Arithmetic)?;
     let lo = (MICROS * a[0]).checked_add(shift).ok_or(E::Arithmetic)?;
     let hi = (MICROS * a[1]).checked_add(shift).ok_or(E::Arithmetic)?;
     let value = enclose(lo, hi, S4 * time_denominator)?;
@@ -325,7 +353,11 @@ pub fn evaluate_affine_yz_step_shadow_v1(
     for row in &rows {
         let mut projection = [0_i128; 2];
         for (j, bounds) in b.iter().enumerate().take(dimension) {
-            let chosen = if row.w[j] >= 0 { *bounds } else { [bounds[1], bounds[0]] };
+            let chosen = if row.w[j] >= 0 {
+                *bounds
+            } else {
+                [bounds[1], bounds[0]]
+            };
             for endpoint in 0..2 {
                 projection[endpoint] += row.w[j] * chosen[endpoint];
             }
@@ -339,12 +371,21 @@ pub fn evaluate_affine_yz_step_shadow_v1(
     let input_digest = Digest32::of_bytes(&bytes);
     let mut evidence = b"hepta.ndu.affine-yz.result.shadow.v1\0".to_vec();
     evidence.extend_from_slice(input_digest.as_array());
-    for interval in [&value, &mean_net].into_iter().chain(z.iter()).chain(orthogonal_remainder.iter()) {
+    for interval in [&value, &mean_net]
+        .into_iter()
+        .chain(z.iter())
+        .chain(orthogonal_remainder.iter())
+    {
         evidence.extend_from_slice(&interval.lower.raw().to_be_bytes());
         evidence.extend_from_slice(&interval.upper.raw().to_be_bytes());
     }
     Ok(AffineYzStepReceiptShadowV1 {
-        value, mean_net, z, orthogonal_remainder, profile_digest, input_digest,
+        value,
+        mean_net,
+        z,
+        orthogonal_remainder,
+        profile_digest,
+        input_digest,
         evidence_digest: Digest32::of_bytes(&evidence),
         continuous_model_error_upper: None,
         continuous_discretization_error_upper: None,

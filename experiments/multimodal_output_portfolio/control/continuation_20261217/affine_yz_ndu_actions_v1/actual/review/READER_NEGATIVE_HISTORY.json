@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "independent pure-data verifier first invocation",
+    "result": {
+      "chunk_id": "1bf73d",
+      "wall_time_seconds": 0.078392235,
+      "exit_code": 1,
+      "original_token_count": 59,
+      "output": "  File \"/tmp/hepta_ndu_20261217/verify_affine_yz_50501371957.py\", line 121\n    check(\"RUST allowance only actual three paths\", sorted(cfg[\"format_rust_pins\"]) == sorted(cfg[\"changed_rust\"])\n         ^\nSyntaxError: '(' was never closed\n"
+    },
+    "cause": "reviewer script missed one closing parenthesis in a check call",
+    "candidate_executed": false,
+    "scientific_or_ci_source_changed": false
+  },
+  {
+    "stage": "independent data verifier workflow metadata path",
+    "result": {
+      "chunk_id": "c52d95",
+      "wall_time_seconds": 0.771996235,
+      "exit_code": 1,
+      "original_token_count": 91,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/hepta_ndu_20261217/verify_affine_yz_50501371957.py\", line 96, in <module>\n    check(\"workflow metadata \" + name, hashlib.sha256(data[name]).hexdigest() == digest)\n                                                      ~~~~^^^^^^\nKeyError: '/home/runner/work/_temp/ndu-affine-yz-engineering-v1/workflow_steps.json'\n"
+    },
+    "cause": "original sha256sum names are absolute runner paths; reader initially indexed them as archive-relative names",
+    "candidate_executed": false
+  },
+  {
+    "stage": "binary ZIP Git readback",
+    "result": {
+      "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "scope": "fetch_blob is UTF-8-only; ZIP was created through normal base64 Git create_blob and response matched local complete Git SHA; no binary round-trip claim before ROOT attaches it to a path",
+    "candidate_executed": false
+  },
+  {
+    "stage": "local full base64 output",
+    "result": "one stdout response hit approximately 1 MiB capture limit; not used for upload",
+    "correction": "12 bounded local byte reads, concatenated complete base64, decoded SHA256 and size checked before a single Git create_blob",
+    "candidate_executed": false
+  }
+]

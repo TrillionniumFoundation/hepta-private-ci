@@ -1,0 +1,244 @@
+{
+  "schema": "hepta.affine-ci-actual-format-delta.v1",
+  "source": "4e336548538f5fce0751622efe953872c9a4bad2",
+  "event": "76385558c524bd9fdaf1db88920c2c35104934e2",
+  "patch": {
+    "bytes": 26225,
+    "sha256": "ed4569a66a1d02a33dc65948554185e356146568944ee5b43c83b04e386647d7",
+    "git_blob": "e2309eadd622ef26528ded172af3c9f7fd78fed4"
+  },
+  "postprocessed_content_tested": false,
+  "helper_unchanged": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "before": {
+        "bytes": 14148,
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e"
+      },
+      "after": {
+        "bytes": 14603,
+        "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+        "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4"
+      },
+      "hunks": [
+        {
+          "old_start": 160,
+          "old_count": 7,
+          "new_start": 160,
+          "new_count": 9,
+          "before": "    }\n    let (lo, _) = floor_q32(lower, denominator)?;\n    let (hi, fractional) = floor_q32(upper, denominator)?;\n    let hi = hi.checked_add(if fractional { 1 } else { 0 }).ok_or(E::Arithmetic)?;\n    Ok(AffineYzIntervalQ32ShadowV1 {\n        lower: FixedQ32::from_raw(i64::try_from(lo).map_err(|_| E::Arithmetic)?),\n        upper: FixedQ32::from_raw(i64::try_from(hi).map_err(|_| E::Arithmetic)?),\n",
+          "after": "    }\n    let (lo, _) = floor_q32(lower, denominator)?;\n    let (hi, fractional) = floor_q32(upper, denominator)?;\n    let hi = hi\n        .checked_add(if fractional { 1 } else { 0 })\n        .ok_or(E::Arithmetic)?;\n    Ok(AffineYzIntervalQ32ShadowV1 {\n        lower: FixedQ32::from_raw(i64::try_from(lo).map_err(|_| E::Arithmetic)?),\n        upper: FixedQ32::from_raw(i64::try_from(hi).map_err(|_| E::Arithmetic)?),\n"
+        },
+        {
+          "old_start": 189,
+          "old_count": 7,
+          "new_start": 191,
+          "new_count": 9,
+          "before": "        return Err(E::Shape);\n    }\n    let n = match request.duration {\n        AffineYzDurationShadowV1::KnownAtLeftMicros(n) if (1..=1_000_000).contains(&n) => i128::from(n),\n        AffineYzDurationShadowV1::KnownAtLeftMicros(_) => return Err(E::Duration),\n        AffineYzDurationShadowV1::RandomMacro => return Err(E::RandomDurationUnsupported),\n    };\n",
+          "after": "        return Err(E::Shape);\n    }\n    let n = match request.duration {\n        AffineYzDurationShadowV1::KnownAtLeftMicros(n) if (1..=1_000_000).contains(&n) => {\n            i128::from(n)\n        }\n        AffineYzDurationShadowV1::KnownAtLeftMicros(_) => return Err(E::Duration),\n        AffineYzDurationShadowV1::RandomMacro => return Err(E::RandomDurationUnsupported),\n    };\n"
+        },
+        {
+          "old_start": 197,
+          "old_count": 14,
+          "new_start": 201,
+          "new_count": 19,
+          "before": "    let rate = i128::from(request.running_utility_rate.raw());\n    if beta > 16 * S\n        || rate.abs() > 64 * Q\n        || request.kappa_q16.iter().any(|k| i128::from(*k).abs() > S / 4)\n    {\n        return Err(E::NumericDomain);\n    }\n    let context = request.context.digest().map_err(E::Context)?;\n    let identities = [\n        request.scalar_units_digest, request.conditional_law_digest,\n        request.innovation_coordinates_digest, request.accounting_manifest_digest,\n        request.complete_fee_evidence_digest,\n    ];\n    if identities.iter().copied().any(Digest32::is_zero) {\n",
+          "after": "    let rate = i128::from(request.running_utility_rate.raw());\n    if beta > 16 * S\n        || rate.abs() > 64 * Q\n        || request\n            .kappa_q16\n            .iter()\n            .any(|k| i128::from(*k).abs() > S / 4)\n    {\n        return Err(E::NumericDomain);\n    }\n    let context = request.context.digest().map_err(E::Context)?;\n    let identities = [\n        request.scalar_units_digest,\n        request.conditional_law_digest,\n        request.innovation_coordinates_digest,\n        request.accounting_manifest_digest,\n        request.complete_fee_evidence_digest,\n    ];\n    if identities.iter().copied().any(Digest32::is_zero) {\n"
+        },
+        {
+          "old_start": 249,
+          "old_count": 12,
+          "new_start": 258,
+          "new_count": 20,
+          "before": "        let p = i128::from(atom.probability_q16);\n        let lo = i128::from(atom.continuation.lower.raw());\n        let hi = i128::from(atom.continuation.upper.raw());\n        if p > S || lo < -64 * Q || hi > 64 * Q || lo > hi\n            || atom.innovation_q16.iter().any(|w| i128::from(*w).abs() > S)\n        {\n            return Err(E::NumericDomain);\n        }\n        let w: Vec<i128> = atom.innovation_q16.iter().copied().map(i128::from).collect();\n        let mut ell = Q;\n        for j in 0..dimension {\n            ell += i128::from(request.kappa_q16[j]) * w[j];\n",
+          "after": "        let p = i128::from(atom.probability_q16);\n        let lo = i128::from(atom.continuation.lower.raw());\n        let hi = i128::from(atom.continuation.upper.raw());\n        if p > S\n            || lo < -64 * Q\n            || hi > 64 * Q\n            || lo > hi\n            || atom.innovation_q16.iter().any(|w| i128::from(*w).abs() > S)\n        {\n            return Err(E::NumericDomain);\n        }\n        let w: Vec<i128> = atom\n            .innovation_q16\n            .iter()\n            .copied()\n            .map(i128::from)\n            .collect();\n        let mut ell = Q;\n        for j in 0..dimension {\n            ell += i128::from(request.kappa_q16[j]) * w[j];\n"
+        },
+        {
+          "old_start": 267,
+          "old_count": 7,
+          "new_start": 284,
+          "new_count": 12,
+          "before": "            return Err(E::NegativeTilt);\n        }\n        mass += p;\n        rows.push(Row { p, w, x: [lo - fee, hi - fee], ell });\n        bytes.extend_from_slice(atom.atom_id.as_array());\n        bytes.extend_from_slice(&atom.probability_q16.to_be_bytes());\n        for w in &atom.innovation_q16 {\n",
+          "after": "            return Err(E::NegativeTilt);\n        }\n        mass += p;\n        rows.push(Row {\n            p,\n            w,\n            x: [lo - fee, hi - fee],\n            ell,\n        });\n        bytes.extend_from_slice(atom.atom_id.as_array());\n        bytes.extend_from_slice(&atom.probability_q16.to_be_bytes());\n        for w in &atom.innovation_q16 {\n"
+        },
+        {
+          "old_start": 302,
+          "old_count": 7,
+          "new_start": 324,
+          "new_count": 11,
+          "before": "            t[endpoint] += row.p * row.x[endpoint];\n        }\n        for (j, bounds) in b.iter_mut().enumerate().take(dimension) {\n            let x = if row.w[j] >= 0 { row.x } else { [row.x[1], row.x[0]] };\n            for endpoint in 0..2 {\n                bounds[endpoint] += row.p * row.w[j] * x[endpoint];\n            }\n",
+          "after": "            t[endpoint] += row.p * row.x[endpoint];\n        }\n        for (j, bounds) in b.iter_mut().enumerate().take(dimension) {\n            let x = if row.w[j] >= 0 {\n                row.x\n            } else {\n                [row.x[1], row.x[0]]\n            };\n            for endpoint in 0..2 {\n                bounds[endpoint] += row.p * row.w[j] * x[endpoint];\n            }\n"
+        },
+        {
+          "old_start": 312,
+          "old_count": 7,
+          "new_start": 338,
+          "new_count": 9,
+          "before": "    // N=M*A+n*r*S^3-left*S^2*(M*S+beta*n), D=S^4*(M*S+beta*n).\n    // |N|<=1280*M*S^5<2^111; D<=17*M*S^5<2^105.\n    let time_denominator = MICROS * S + beta * n;\n    let shift = (n * rate * S3).checked_sub(left * Q * time_denominator).ok_or(E::Arithmetic)?;\n    let lo = (MICROS * a[0]).checked_add(shift).ok_or(E::Arithmetic)?;\n    let hi = (MICROS * a[1]).checked_add(shift).ok_or(E::Arithmetic)?;\n    let value = enclose(lo, hi, S4 * time_denominator)?;\n",
+          "after": "    // N=M*A+n*r*S^3-left*S^2*(M*S+beta*n), D=S^4*(M*S+beta*n).\n    // |N|<=1280*M*S^5<2^111; D<=17*M*S^5<2^105.\n    let time_denominator = MICROS * S + beta * n;\n    let shift = (n * rate * S3)\n        .checked_sub(left * Q * time_denominator)\n        .ok_or(E::Arithmetic)?;\n    let lo = (MICROS * a[0]).checked_add(shift).ok_or(E::Arithmetic)?;\n    let hi = (MICROS * a[1]).checked_add(shift).ok_or(E::Arithmetic)?;\n    let value = enclose(lo, hi, S4 * time_denominator)?;\n"
+        },
+        {
+          "old_start": 325,
+          "old_count": 7,
+          "new_start": 353,
+          "new_count": 11,
+          "before": "    for row in &rows {\n        let mut projection = [0_i128; 2];\n        for (j, bounds) in b.iter().enumerate().take(dimension) {\n            let chosen = if row.w[j] >= 0 { *bounds } else { [bounds[1], bounds[0]] };\n            for endpoint in 0..2 {\n                projection[endpoint] += row.w[j] * chosen[endpoint];\n            }\n",
+          "after": "    for row in &rows {\n        let mut projection = [0_i128; 2];\n        for (j, bounds) in b.iter().enumerate().take(dimension) {\n            let chosen = if row.w[j] >= 0 {\n                *bounds\n            } else {\n                [bounds[1], bounds[0]]\n            };\n            for endpoint in 0..2 {\n                projection[endpoint] += row.w[j] * chosen[endpoint];\n            }\n"
+        },
+        {
+          "old_start": 339,
+          "old_count": 12,
+          "new_start": 371,
+          "new_count": 21,
+          "before": "    let input_digest = Digest32::of_bytes(&bytes);\n    let mut evidence = b\"hepta.ndu.affine-yz.result.shadow.v1\\0\".to_vec();\n    evidence.extend_from_slice(input_digest.as_array());\n    for interval in [&value, &mean_net].into_iter().chain(z.iter()).chain(orthogonal_remainder.iter()) {\n        evidence.extend_from_slice(&interval.lower.raw().to_be_bytes());\n        evidence.extend_from_slice(&interval.upper.raw().to_be_bytes());\n    }\n    Ok(AffineYzStepReceiptShadowV1 {\n        value, mean_net, z, orthogonal_remainder, profile_digest, input_digest,\n        evidence_digest: Digest32::of_bytes(&evidence),\n        continuous_model_error_upper: None,\n        continuous_discretization_error_upper: None,\n",
+          "after": "    let input_digest = Digest32::of_bytes(&bytes);\n    let mut evidence = b\"hepta.ndu.affine-yz.result.shadow.v1\\0\".to_vec();\n    evidence.extend_from_slice(input_digest.as_array());\n    for interval in [&value, &mean_net]\n        .into_iter()\n        .chain(z.iter())\n        .chain(orthogonal_remainder.iter())\n    {\n        evidence.extend_from_slice(&interval.lower.raw().to_be_bytes());\n        evidence.extend_from_slice(&interval.upper.raw().to_be_bytes());\n    }\n    Ok(AffineYzStepReceiptShadowV1 {\n        value,\n        mean_net,\n        z,\n        orthogonal_remainder,\n        profile_digest,\n        input_digest,\n        evidence_digest: Digest32::of_bytes(&evidence),\n        continuous_model_error_upper: None,\n        continuous_discretization_error_upper: None,\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "before": {
+        "bytes": 14631,
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7"
+      },
+      "after": {
+        "bytes": 16003,
+        "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+        "git_blob": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288"
+      },
+      "hunks": [
+        {
+          "old_start": 10,
+          "old_count": 7,
+          "new_start": 10,
+          "new_count": 12,
+          "before": "    let scaled = i128::from(numerator) * Q;\n    let divisor = i128::from(denominator);\n    let floor = scaled.div_euclid(divisor);\n    let ceil = floor + if scaled.rem_euclid(divisor) == 0 { 0 } else { 1 };\n    AffineYzIntervalQ32ShadowV1 {\n        lower: FixedQ32::from_raw(i64::try_from(floor).unwrap()),\n        upper: FixedQ32::from_raw(i64::try_from(ceil).unwrap()),\n",
+          "after": "    let scaled = i128::from(numerator) * Q;\n    let divisor = i128::from(denominator);\n    let floor = scaled.div_euclid(divisor);\n    let ceil = floor\n        + if scaled.rem_euclid(divisor) == 0 {\n            0\n        } else {\n            1\n        };\n    AffineYzIntervalQ32ShadowV1 {\n        lower: FixedQ32::from_raw(i64::try_from(floor).unwrap()),\n        upper: FixedQ32::from_raw(i64::try_from(ceil).unwrap()),\n"
+        },
+        {
+          "old_start": 21,
+          "old_count": 10,
+          "new_start": 26,
+          "new_count": 12,
+          "before": "    let history_bytes = b\"same public state; no new fee yet\".to_vec();\n    AffineYzStepRequestShadowV1 {\n        context: InformationContextV1 {\n            owner_epoch_digest: digest(\"owner\"), intent_digest: digest(\"intent\"),\n            model_snapshot_digest: digest(\"model\"),\n            information_state_digest: Digest32::of_bytes(&history_bytes),\n            objective_digest: digest(\"maximize utility\"), theta_digest: digest(\"theta\"),\n            numeric_profile_digest: digest(\"affine-yz-q16-q32-outward-v1\"),\n        },\n        history_bytes,\n",
+          "after": "    let history_bytes = b\"same public state; no new fee yet\".to_vec();\n    AffineYzStepRequestShadowV1 {\n        context: InformationContextV1 {\n            owner_epoch_digest: digest(\"owner\"),\n            intent_digest: digest(\"intent\"),\n            model_snapshot_digest: digest(\"model\"),\n            information_state_digest: Digest32::of_bytes(&history_bytes),\n            objective_digest: digest(\"maximize utility\"),\n            theta_digest: digest(\"theta\"),\n            numeric_profile_digest: digest(\"affine-yz-q16-q32-outward-v1\"),\n        },\n        history_bytes,\n"
+        },
+        {
+          "old_start": 38,
+          "old_count": 13,
+          "new_start": 45,
+          "new_count": 17,
+          "before": "        kappa_q16: vec![16_384],\n        running_utility_rate: FixedQ32::ZERO,\n        new_left_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n        atoms: [1_i64, -1].into_iter().enumerate().map(|(index, sign)| AffineYzAtomShadowV1 {\n            atom_id: digest(&format!(\"atom-{index}\")),\n            probability_q16: 32_768,\n            innovation_q16: vec![i32::try_from(sign * 32_768).unwrap()],\n            continuation: rational(sign, /*denominator*/ 1),\n            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n        }).collect(),\n    }\n}\n\n",
+          "after": "        kappa_q16: vec![16_384],\n        running_utility_rate: FixedQ32::ZERO,\n        new_left_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n        atoms: [1_i64, -1]\n            .into_iter()\n            .enumerate()\n            .map(|(index, sign)| AffineYzAtomShadowV1 {\n                atom_id: digest(&format!(\"atom-{index}\")),\n                probability_q16: 32_768,\n                innovation_q16: vec![i32::try_from(sign * 32_768).unwrap()],\n                continuation: rational(sign, /*denominator*/ 1),\n                right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n            })\n            .collect(),\n    }\n}\n\n"
+        },
+        {
+          "old_start": 57,
+          "old_count": 12,
+          "new_start": 68,
+          "new_count": 22,
+          "before": "    reversed.atoms[1].continuation = input.atoms[0].continuation;\n    let reversed = evaluate_affine_yz_step_shadow_v1(&reversed).unwrap();\n    let zero = rational(/*numerator*/ 0, /*denominator*/ 1);\n    assert_eq!((matched.value, matched.z, matched.orthogonal_remainder),\n        (rational(/*numerator*/ 1, /*denominator*/ 10),\n         vec![rational(/*numerator*/ 2, /*denominator*/ 1)], vec![zero; 2]));\n    assert_eq!((reversed.value, reversed.z, reversed.orthogonal_remainder),\n        (rational(/*numerator*/ -1, /*denominator*/ 10),\n         vec![rational(/*numerator*/ -2, /*denominator*/ 1)], vec![zero; 2]));\n}\n\n#[test]\n",
+          "after": "    reversed.atoms[1].continuation = input.atoms[0].continuation;\n    let reversed = evaluate_affine_yz_step_shadow_v1(&reversed).unwrap();\n    let zero = rational(/*numerator*/ 0, /*denominator*/ 1);\n    assert_eq!(\n        (matched.value, matched.z, matched.orthogonal_remainder),\n        (\n            rational(/*numerator*/ 1, /*denominator*/ 10),\n            vec![rational(/*numerator*/ 2, /*denominator*/ 1)],\n            vec![zero; 2]\n        )\n    );\n    assert_eq!(\n        (reversed.value, reversed.z, reversed.orthogonal_remainder),\n        (\n            rational(/*numerator*/ -1, /*denominator*/ 10),\n            vec![rational(/*numerator*/ -2, /*denominator*/ 1)],\n            vec![zero; 2]\n        )\n    );\n}\n\n#[test]\n"
+        },
+        {
+          "old_start": 74,
+          "old_count": 10,
+          "new_start": 95,
+          "new_count": 14,
+          "before": "    }\n    let mut left = original.clone();\n    left.new_left_fee = InformationCostObservationV1::Measured(FixedQ32::ONE);\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&right).unwrap().value,\n        rational(/*numerator*/ -7, /*denominator*/ 10));\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&left).unwrap().value,\n        rational(/*numerator*/ -9, /*denominator*/ 10));\n    let mut history = original.clone();\n    history.history_bytes = b\"already_paid=1; same declared current utility state\".to_vec();\n    history.context.information_state_digest = Digest32::of_bytes(&history.history_bytes);\n",
+          "after": "    }\n    let mut left = original.clone();\n    left.new_left_fee = InformationCostObservationV1::Measured(FixedQ32::ONE);\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&right).unwrap().value,\n        rational(/*numerator*/ -7, /*denominator*/ 10)\n    );\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&left).unwrap().value,\n        rational(/*numerator*/ -9, /*denominator*/ 10)\n    );\n    let mut history = original.clone();\n    history.history_bytes = b\"already_paid=1; same declared current utility state\".to_vec();\n    history.context.information_state_digest = Digest32::of_bytes(&history.history_bytes);\n"
+        },
+        {
+          "old_start": 92,
+          "old_count": 31,
+          "new_start": 117,
+          "new_count": 49,
+          "before": "    let mut nonzero_mean = request();\n    nonzero_mean.atoms[0].probability_q16 += 1;\n    nonzero_mean.atoms[1].probability_q16 -= 1;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&nonzero_mean), Err(E::MeanMoment));\n    let mut wrong_covariance = request();\n    wrong_covariance.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&wrong_covariance), Err(E::CovarianceMoment));\n    let mut correlated = request();\n    correlated.kappa_q16 = vec![0, 0];\n    for atom in &mut correlated.atoms {\n        atom.innovation_q16.push(atom.innovation_q16[0]);\n    }\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&correlated), Err(E::CovarianceMoment));\n    let mut wrong_mass = request();\n    wrong_mass.atoms[0].probability_q16 -= 1;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&wrong_mass), Err(E::ProbabilityMass));\n}\n\n#[test]\nfn affine_yz_unsettled_fees_reject_even_zero_probability_rows() {\n    for fee in [InformationCostObservationV1::Pending, InformationCostObservationV1::Unknown] {\n        let mut input = request();\n        let mut zero = input.atoms[0].clone();\n        zero.atom_id = digest(\"zero probability unsettled\");\n        zero.probability_q16 = 0;\n        zero.right_fee = fee;\n        input.atoms.push(zero);\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::UnknownFee));\n        let mut left = request();\n        left.new_left_fee = fee;\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&left), Err(E::UnknownFee));\n",
+          "after": "    let mut nonzero_mean = request();\n    nonzero_mean.atoms[0].probability_q16 += 1;\n    nonzero_mean.atoms[1].probability_q16 -= 1;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&nonzero_mean),\n        Err(E::MeanMoment)\n    );\n    let mut wrong_covariance = request();\n    wrong_covariance.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&wrong_covariance),\n        Err(E::CovarianceMoment)\n    );\n    let mut correlated = request();\n    correlated.kappa_q16 = vec![0, 0];\n    for atom in &mut correlated.atoms {\n        atom.innovation_q16.push(atom.innovation_q16[0]);\n    }\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&correlated),\n        Err(E::CovarianceMoment)\n    );\n    let mut wrong_mass = request();\n    wrong_mass.atoms[0].probability_q16 -= 1;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&wrong_mass),\n        Err(E::ProbabilityMass)\n    );\n}\n\n#[test]\nfn affine_yz_unsettled_fees_reject_even_zero_probability_rows() {\n    for fee in [\n        InformationCostObservationV1::Pending,\n        InformationCostObservationV1::Unknown,\n    ] {\n        let mut input = request();\n        let mut zero = input.atoms[0].clone();\n        zero.atom_id = digest(\"zero probability unsettled\");\n        zero.probability_q16 = 0;\n        zero.right_fee = fee;\n        input.atoms.push(zero);\n        assert_eq!(\n            evaluate_affine_yz_step_shadow_v1(&input),\n            Err(E::UnknownFee)\n        );\n        let mut left = request();\n        left.new_left_fee = fee;\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&left), Err(E::UnknownFee));\n"
+        },
+        {
+          "old_start": 127,
+          "old_count": 7,
+          "new_start": 170,
+          "new_count": 10,
+          "before": "fn affine_yz_duration_is_predictable_and_numeric_domains_are_checked() {\n    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::RandomMacro;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::RandomDurationUnsupported));\n    for micros in [0, 1_000_001] {\n        input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(micros);\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::Duration));\n",
+          "after": "fn affine_yz_duration_is_predictable_and_numeric_domains_are_checked() {\n    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::RandomMacro;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&input),\n        Err(E::RandomDurationUnsupported)\n    );\n    for micros in [0, 1_000_001] {\n        input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(micros);\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::Duration));\n"
+        },
+        {
+          "old_start": 141,
+          "old_count": 7,
+          "new_start": 187,
+          "new_count": 10,
+          "before": "    invalid[5].atoms[0].right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(-1));\n    invalid[6].atoms[0].continuation.lower = FixedQ32::from_raw(2_i64 << 32);\n    for input in invalid {\n        assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::NumericDomain));\n    }\n}\n\n",
+          "after": "    invalid[5].atoms[0].right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(-1));\n    invalid[6].atoms[0].continuation.lower = FixedQ32::from_raw(2_i64 << 32);\n    for input in invalid {\n        assert_eq!(\n            evaluate_affine_yz_step_shadow_v1(&input),\n            Err(E::NumericDomain)\n        );\n    }\n}\n\n"
+        },
+        {
+          "old_start": 150,
+          "old_count": 14,
+          "new_start": 199,
+          "new_count": 23,
+          "before": "    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);\n    input.kappa_q16 = vec![16_384, 8_192];\n    let specification = [([32_768, 0], 2), ([-32_768, 0], -2),\n        ([0, 32_768], 1), ([0, -32_768], -1)];\n    input.atoms = specification.into_iter().enumerate().map(|(index, (w, v))| AffineYzAtomShadowV1 {\n        atom_id: digest(&format!(\"rotation-atom-{index}\")),\n        probability_q16: 16_384, innovation_q16: w.to_vec(),\n        continuation: rational(v, /*denominator*/ 1),\n        right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n    }).collect();\n    let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    let mut rotated = input.clone();\n    rotated.innovation_coordinates_digest = digest(\"Q=[[0,-1],[1,0]] original basis\");\n",
+          "after": "    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(125_000);\n    input.kappa_q16 = vec![16_384, 8_192];\n    let specification = [\n        ([32_768, 0], 2),\n        ([-32_768, 0], -2),\n        ([0, 32_768], 1),\n        ([0, -32_768], -1),\n    ];\n    input.atoms = specification\n        .into_iter()\n        .enumerate()\n        .map(|(index, (w, v))| AffineYzAtomShadowV1 {\n            atom_id: digest(&format!(\"rotation-atom-{index}\")),\n            probability_q16: 16_384,\n            innovation_q16: w.to_vec(),\n            continuation: rational(v, /*denominator*/ 1),\n            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n        })\n        .collect();\n    let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    let mut rotated = input.clone();\n    rotated.innovation_coordinates_digest = digest(\"Q=[[0,-1],[1,0]] original basis\");\n"
+        },
+        {
+          "old_start": 168,
+          "old_count": 13,
+          "new_start": 226,
+          "new_count": 26,
+          "before": "    let after = evaluate_affine_yz_step_shadow_v1(&rotated).unwrap();\n    assert_eq!(before.value, rational(/*numerator*/ 5, /*denominator*/ 36));\n    assert_eq!(after.value, before.value);\n    assert_eq!(before.z, vec![rational(/*numerator*/ 4, /*denominator*/ 1),\n        rational(/*numerator*/ 2, /*denominator*/ 1)]);\n    assert_eq!(after.z, vec![rational(/*numerator*/ -2, /*denominator*/ 1),\n        rational(/*numerator*/ 4, /*denominator*/ 1)]);\n    assert_ne!(after.input_digest, before.input_digest);\n    rotated.kappa_q16 = input.kappa_q16;\n    assert_ne!(evaluate_affine_yz_step_shadow_v1(&rotated).unwrap().value, before.value);\n}\n\n#[test]\n",
+          "after": "    let after = evaluate_affine_yz_step_shadow_v1(&rotated).unwrap();\n    assert_eq!(before.value, rational(/*numerator*/ 5, /*denominator*/ 36));\n    assert_eq!(after.value, before.value);\n    assert_eq!(\n        before.z,\n        vec![\n            rational(/*numerator*/ 4, /*denominator*/ 1),\n            rational(/*numerator*/ 2, /*denominator*/ 1)\n        ]\n    );\n    assert_eq!(\n        after.z,\n        vec![\n            rational(/*numerator*/ -2, /*denominator*/ 1),\n            rational(/*numerator*/ 4, /*denominator*/ 1)\n        ]\n    );\n    assert_ne!(after.input_digest, before.input_digest);\n    rotated.kappa_q16 = input.kappa_q16;\n    assert_ne!(\n        evaluate_affine_yz_step_shadow_v1(&rotated).unwrap().value,\n        before.value\n    );\n}\n\n#[test]\n"
+        },
+        {
+          "old_start": 194,
+          "old_count": 9,
+          "new_start": 265,
+          "new_count": 20,
+          "before": "    input.atoms.push(center);\n    let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    let half = rational(/*numerator*/ 1, /*denominator*/ 2);\n    assert_eq!((result.value, result.mean_net, result.z, result.orthogonal_remainder),\n        (half, half, vec![rational(/*numerator*/ 0, /*denominator*/ 1)],\n         vec![half, half, rational(/*numerator*/ -1, /*denominator*/ 2)]));\n}\n\n#[test]\n",
+          "after": "    input.atoms.push(center);\n    let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    let half = rational(/*numerator*/ 1, /*denominator*/ 2);\n    assert_eq!(\n        (\n            result.value,\n            result.mean_net,\n            result.z,\n            result.orthogonal_remainder\n        ),\n        (\n            half,\n            half,\n            vec![rational(/*numerator*/ 0, /*denominator*/ 1)],\n            vec![half, half, rational(/*numerator*/ -1, /*denominator*/ 2)]\n        )\n    );\n}\n\n#[test]\n"
+        },
+        {
+          "old_start": 207,
+          "old_count": 9,
+          "new_start": 289,
+          "new_count": 13,
+          "before": "    let left = evaluate_affine_yz_step_shadow_v1(&left_request).unwrap();\n    let mut right_request = request();\n    right_request.history_bytes = b\"root; observed right\".to_vec();\n    right_request.context.information_state_digest = Digest32::of_bytes(&right_request.history_bytes);\n    for atom in &mut right_request.atoms {\n        atom.continuation = rational(-atom.continuation.lower.raw() / (1_i64 << 32), /*denominator*/ 1);\n    }\n    let right = evaluate_affine_yz_step_shadow_v1(&right_request).unwrap();\n    let mut root = request();\n",
+          "after": "    let left = evaluate_affine_yz_step_shadow_v1(&left_request).unwrap();\n    let mut right_request = request();\n    right_request.history_bytes = b\"root; observed right\".to_vec();\n    right_request.context.information_state_digest =\n        Digest32::of_bytes(&right_request.history_bytes);\n    for atom in &mut right_request.atoms {\n        atom.continuation = rational(\n            -atom.continuation.lower.raw() / (1_i64 << 32),\n            /*denominator*/ 1,\n        );\n    }\n    let right = evaluate_affine_yz_step_shadow_v1(&right_request).unwrap();\n    let mut root = request();\n"
+        },
+        {
+          "old_start": 217,
+          "old_count": 10,
+          "new_start": 303,
+          "new_count": 13,
+          "before": "    root.atoms[1].continuation = right.value;\n    let result = evaluate_affine_yz_step_shadow_v1(&root).unwrap();\n    // Exact point recursion is 1/100; child rounding yields the wider 2-ulp box.\n    assert_eq!(result.value, AffineYzIntervalQ32ShadowV1 {\n        lower: FixedQ32::from_raw(42_949_672),\n        upper: FixedQ32::from_raw(42_949_674),\n    });\n    let exact = rational(/*numerator*/ 1, /*denominator*/ 100);\n    assert!(result.value.lower <= exact.lower && result.value.upper >= exact.upper);\n}\n",
+          "after": "    root.atoms[1].continuation = right.value;\n    let result = evaluate_affine_yz_step_shadow_v1(&root).unwrap();\n    // Exact point recursion is 1/100; child rounding yields the wider 2-ulp box.\n    assert_eq!(\n        result.value,\n        AffineYzIntervalQ32ShadowV1 {\n            lower: FixedQ32::from_raw(42_949_672),\n            upper: FixedQ32::from_raw(42_949_674),\n        }\n    );\n    let exact = rational(/*numerator*/ 1, /*denominator*/ 100);\n    assert!(result.value.lower <= exact.lower && result.value.upper >= exact.upper);\n}\n"
+        },
+        {
+          "old_start": 237,
+          "old_count": 11,
+          "new_start": 326,
+          "new_count": 15,
+          "before": "        atom.continuation = rational(/*numerator*/ -64, /*denominator*/ 1);\n        atom.right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(64_i64 << 32));\n    }\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ -1280, /*denominator*/ 17));\n    input.beta_q16 = 0;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ -256, /*denominator*/ 1));\n}\n\n#[test]\n",
+          "after": "        atom.continuation = rational(/*numerator*/ -64, /*denominator*/ 1);\n        atom.right_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(64_i64 << 32));\n    }\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ -1280, /*denominator*/ 17)\n    );\n    input.beta_q16 = 0;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ -256, /*denominator*/ 1)\n    );\n}\n\n#[test]\n"
+        },
+        {
+          "old_start": 249,
+          "old_count": 16,
+          "new_start": 342,
+          "new_count": 32,
+          "before": "    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(1_000_000);\n    input.kappa_q16 = vec![16_384; 4];\n    input.atoms = (0..16).map(|bits| AffineYzAtomShadowV1 {\n        atom_id: digest(&format!(\"corner-{bits}\")), probability_q16: 4_096,\n        innovation_q16: (0..4).map(|j| if bits & (1 << j) == 0 { -65_536 } else { 65_536 }).collect(),\n        continuation: rational(if bits == 0 { -64 } else { 0 }, /*denominator*/ 1),\n        right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n    }).collect();\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ 0, /*denominator*/ 1));\n    input.atoms[0].right_fee = InformationCostObservationV1::Unknown;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input), Err(E::UnknownFee));\n}\n\n#[test]\n",
+          "after": "    let mut input = request();\n    input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(1_000_000);\n    input.kappa_q16 = vec![16_384; 4];\n    input.atoms = (0..16)\n        .map(|bits| AffineYzAtomShadowV1 {\n            atom_id: digest(&format!(\"corner-{bits}\")),\n            probability_q16: 4_096,\n            innovation_q16: (0..4)\n                .map(|j| {\n                    if bits & (1 << j) == 0 {\n                        -65_536\n                    } else {\n                        65_536\n                    }\n                })\n                .collect(),\n            continuation: rational(if bits == 0 { -64 } else { 0 }, /*denominator*/ 1),\n            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),\n        })\n        .collect();\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&input).unwrap().value,\n        rational(/*numerator*/ 0, /*denominator*/ 1)\n    );\n    input.atoms[0].right_fee = InformationCostObservationV1::Unknown;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&input),\n        Err(E::UnknownFee)\n    );\n}\n\n#[test]\n"
+        },
+        {
+          "old_start": 266,
+          "old_count": 29,
+          "new_start": 375,
+          "new_count": 50,
+          "before": "    let input = request();\n    let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap(), before);\n    assert_eq!((before.continuous_model_error_upper, before.continuous_discretization_error_upper,\n        before.critic_error_upper, before.owner_evidence_error_upper, before.authority),\n        (None, None, None, None, AuthorityPosture::DENY_ALL));\n    let mut mismatch = input.clone();\n    mismatch.history_bytes.push(0);\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&mismatch), Err(E::HistoryMismatch));\n    let mut too_large = input.clone();\n    too_large.history_bytes = vec![0; 4_097];\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&too_large), Err(E::Shape));\n    let mut duplicate = input.clone();\n    duplicate.atoms[1].atom_id = duplicate.atoms[0].atom_id;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&duplicate), Err(E::DuplicateAtom));\n    let mut largest = input.clone();\n    largest.atoms = (0..128).map(|i| {\n        let mut atom = input.atoms[i % 2].clone();\n        atom.atom_id = digest(&format!(\"bounded-atom-{i}\"));\n        atom.probability_q16 = 512;\n        atom\n    }).collect();\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&largest).unwrap().value, before.value);\n    largest.atoms.push(largest.atoms[0].clone());\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&largest), Err(E::Shape));\n    let mut missing = input;\n    missing.complete_fee_evidence_digest = Digest32::ZERO;\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&missing), Err(E::MissingIdentity));\n}\n",
+          "after": "    let input = request();\n    let before = evaluate_affine_yz_step_shadow_v1(&input).unwrap();\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&input).unwrap(), before);\n    assert_eq!(\n        (\n            before.continuous_model_error_upper,\n            before.continuous_discretization_error_upper,\n            before.critic_error_upper,\n            before.owner_evidence_error_upper,\n            before.authority\n        ),\n        (None, None, None, None, AuthorityPosture::DENY_ALL)\n    );\n    let mut mismatch = input.clone();\n    mismatch.history_bytes.push(0);\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&mismatch),\n        Err(E::HistoryMismatch)\n    );\n    let mut too_large = input.clone();\n    too_large.history_bytes = vec![0; 4_097];\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&too_large), Err(E::Shape));\n    let mut duplicate = input.clone();\n    duplicate.atoms[1].atom_id = duplicate.atoms[0].atom_id;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&duplicate),\n        Err(E::DuplicateAtom)\n    );\n    let mut largest = input.clone();\n    largest.atoms = (0..128)\n        .map(|i| {\n            let mut atom = input.atoms[i % 2].clone();\n            atom.atom_id = digest(&format!(\"bounded-atom-{i}\"));\n            atom.probability_q16 = 512;\n            atom\n        })\n        .collect();\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&largest).unwrap().value,\n        before.value\n    );\n    largest.atoms.push(largest.atoms[0].clone());\n    assert_eq!(evaluate_affine_yz_step_shadow_v1(&largest), Err(E::Shape));\n    let mut missing = input;\n    missing.complete_fee_evidence_digest = Digest32::ZERO;\n    assert_eq!(\n        evaluate_affine_yz_step_shadow_v1(&missing),\n        Err(E::MissingIdentity)\n    );\n}\n"
+        }
+      ]
+    }
+  ]
+}
