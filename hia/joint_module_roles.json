@@ -1889,6 +1889,38 @@
       "source_revision": "39187b1710e5ebfac638e8c0f0a15f62e3b6f367",
       "source_git_blob": "ef426c41afdd322b580f28515c31499421ae3b78",
       "source_sha256": "c21eeef5ee49befc21188b9753a5efccc20b818d74ea9c53e36910a0acbabfa0"
+    },
+    {
+      "module": "automation_interval_math",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/automation_interval_math.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Four fixed-interval calculations at existing advance_schedule positions: checked baseline, first-after, latest-not-after and initial capped catch-up remaining. The original Rust owner retains database, state, policy, calendar/DST, ordering and signed SQL binds.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-automation",
+          "path": "codex-rs/hepta-automation"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-automation",
+              "path": "codex-rs/hepta-automation"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_automation_interval_math_abi.py",
+      "source_revision": "293f90f68019c8631d8ec7165bc5dfe0eabd1e68",
+      "source_git_blob": "dfdcfb37e1097a5fa10d0b6c0fa2e6e8291f744b",
+      "source_sha256": "06fc67643cee35b07d188cf0b2b8b711b14f5ba42bec81909d8f38b550944ddc"
     }
   ],
   "platform_components": [
