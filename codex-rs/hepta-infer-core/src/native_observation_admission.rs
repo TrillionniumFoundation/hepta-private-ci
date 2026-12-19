@@ -240,7 +240,9 @@ fn lost_reason(value: &NativeOwnerAuthority) -> &str {
 
 #[cfg(any(feature = "hia-native", test))]
 fn word(source: &[u8], offset: usize) -> u64 {
-    u64::from_le_bytes(source[offset..offset + 8].try_into().expect("complete u64"))
+    let mut bytes = [0; 8];
+    bytes.copy_from_slice(&source[offset..offset + 8]);
+    u64::from_le_bytes(bytes)
 }
 
 #[cfg(any(feature = "hia-native", test))]
@@ -410,10 +412,9 @@ fn decode(source: &[u8], written: u32, reply: &[u8]) -> Result<Step, Error> {
         source.len() >= FIXED_BYTES && source.len() + REPLY_EXTRA <= MAX_OUTPUT_BYTES,
         "HIA observation request extent differs"
     );
-    let offset: usize = word(source, 9928)
-        .try_into()
-        .expect("bounded window offset");
-    assert!(matches!(offset, 0 | WINDOW_BYTES) || offset == 2 * WINDOW_BYTES);
+    let offset = word(source, 9928);
+    assert!(offset == 0 || offset == WINDOW_BYTES as u64 || offset == (2 * WINDOW_BYTES) as u64);
+    let offset = offset as usize;
     assert_eq!(word(source, 9920), u64::from(offset != 0));
     let current_length = word(source, 208).min(MAX_OUTPUT_BYTES as u64) as usize;
     let previous_length = word(source, 216).min(MAX_OUTPUT_BYTES as u64) as usize;

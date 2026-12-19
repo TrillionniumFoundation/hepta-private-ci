@@ -53,11 +53,9 @@ fn encode(path: &RecursiveUtilityPath) -> Result<Vec<u8>, RecursiveUtilityError>
 }
 
 fn word(bytes: &[u8], index: usize) -> u64 {
-    u64::from_le_bytes(
-        bytes[index * 8..index * 8 + 8]
-            .try_into()
-            .expect("fixed reply word"),
-    )
+    let mut value = [0; 8];
+    value.copy_from_slice(&bytes[index * 8..index * 8 + 8]);
+    u64::from_le_bytes(value)
 }
 
 fn decode(
@@ -88,7 +86,9 @@ fn decode(
             let values = output[values_start..values_end]
                 .chunks_exact(8)
                 .map(|raw| {
-                    FixedQ32::from_raw(i64::from_le_bytes(raw.try_into().expect("value word")))
+                    let mut value = [0; 8];
+                    value.copy_from_slice(raw);
+                    FixedQ32::from_raw(i64::from_le_bytes(value))
                 })
                 .collect::<Vec<_>>();
             if values.last() != Some(&path.terminal)

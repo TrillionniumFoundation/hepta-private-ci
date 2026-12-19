@@ -76,10 +76,15 @@ pub(super) fn charge(
             budget.used = reply.value;
             Ok(())
         }
-        5 => Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
-            maximum_support_work: budget.maximum.expect("HIA rejected an unbounded budget"),
-            attempted_support_work: reply.aux,
-        }),
+        5 => {
+            let Some(maximum_support_work) = budget.maximum else {
+                panic!("HIA rejected an unbounded budget");
+            };
+            Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+                maximum_support_work,
+                attempted_support_work: reply.aux,
+            })
+        }
         status => panic!("unexpected HIA support-charge status: {status}"),
     }
 }
@@ -166,11 +171,9 @@ fn put(source: &mut [u8; SOURCE_BYTES], word: usize, value: u64) {
 }
 
 fn word(bytes: &[u8], index: usize) -> u64 {
-    u64::from_le_bytes(
-        bytes[index * 8..index * 8 + 8]
-            .try_into()
-            .expect("fixed HIA word"),
-    )
+    let mut value = [0; 8];
+    value.copy_from_slice(&bytes[index * 8..index * 8 + 8]);
+    u64::from_le_bytes(value)
 }
 
 #[derive(Debug, Eq, PartialEq)]
