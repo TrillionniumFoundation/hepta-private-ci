@@ -1,0 +1,101 @@
+{
+  "schema": "audio-feedback-preservation-independent-math-checks.v1",
+  "source": {
+    "bytes": 19809,
+    "sha256": "cf4a09e651d5c6757789d1f6e618c0f254286ee3caced4a52ebc5f727285469e",
+    "git_blob": "22b640ea271654689eff02129b1089678bc1ed28"
+  },
+  "checks": [
+    {
+      "name": "K",
+      "pass": true
+    },
+    {
+      "name": "8K",
+      "pass": true
+    },
+    {
+      "name": "bin pattern",
+      "pass": true
+    },
+    {
+      "name": "exact binary64 bin sum",
+      "pass": true
+    },
+    {
+      "name": "distinct means separated by >2^-26",
+      "pass": true
+    },
+    {
+      "name": "82110 menu",
+      "pass": true
+    },
+    {
+      "name": "support128",
+      "pass": true
+    },
+    {
+      "name": "L1 cap",
+      "pass": true
+    },
+    {
+      "name": "squaredL2 cap",
+      "pass": true
+    },
+    {
+      "name": "normalized squaredL2<=1/8",
+      "pass": true
+    },
+    {
+      "name": "threshold exact ratio",
+      "pass": true
+    },
+    {
+      "name": "threshold smaller even fails",
+      "pass": true
+    },
+    {
+      "name": "first even exceeds threshold",
+      "pass": true
+    },
+    {
+      "name": "analytic example524288",
+      "pass": true
+    },
+    {
+      "name": "analytic example positive gate slack",
+      "pass": true
+    },
+    {
+      "name": "all finite bias keys",
+      "pass": true
+    },
+    {
+      "name": "key domain fewer than2^32",
+      "pass": true
+    },
+    {
+      "name": "query bound",
+      "pass": true
+    },
+    {
+      "name": "all head bound",
+      "pass": true
+    },
+    {
+      "name": "box distance notR8",
+      "pass": true
+    },
+    {
+      "name": "PCM roundtrip bound",
+      "pass": true
+    },
+    {
+      "name": "RNE product precision",
+      "pass": true
+    }
+  ],
+  "proof_scope": "Full242-line conditional mathematics; not new model/codec/selector execution or current outcome validation",
+  "source_reexecution": false,
+  "actual_selector_outcome_independently_read": false
+}

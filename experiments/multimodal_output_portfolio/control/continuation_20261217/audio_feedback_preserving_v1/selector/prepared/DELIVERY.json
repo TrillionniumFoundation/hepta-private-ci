@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.train-audio-zero-bin-residual-selector.delivery.v1",
+  "scientific_search": true,
+  "files": [
+    {
+      "name": "select_audio_zero_bin_residual.py",
+      "bytes": 32984,
+      "sha256": "99eff4fc1e541320d34f0202a074f71fcee40486bd49226ded9c20867d6ced73",
+      "git_blob": "4f94a3eb476828744772a9ba43a5e2e3949d0fc1",
+      "lines": 601
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 9818,
+      "sha256": "0be021dfea2aa74fed1c7110ad50e3fd4e109dfc13bf4e05487076c2bb288d88",
+      "git_blob": "45f33854bb6a260c015bce06e25bebf355befb08",
+      "lines": 218
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 11104,
+      "sha256": "51985548ef8609a7b206ba4fae7e5fc9a32454afebde34d98f41499b294813a7",
+      "git_blob": "a91a1792084c3bb0c0be9386a4fd6d014b042798",
+      "lines": 20
+    },
+    {
+      "name": "CREATE_SOURCE.json",
+      "bytes": 44154,
+      "sha256": "ef72bb59fe088dbda89d8ffbb514c02849b9488cc4eb17cab8b11ee44e37ac44",
+      "git_blob": "0778dc17e028e073a89a18265cd30d929c19bfee",
+      "lines": 6
+    },
+    {
+      "name": "CONTRACT.md",
+      "bytes": 6983,
+      "sha256": "376c7ccd64fbf9ef53f1f7660a8a3ff0efaa11d2cf68311bf281aee30315dc68",
+      "git_blob": "c19ac95369d4c3993473cd96d3155ecc8d57d6b6",
+      "lines": 33
+    },
+    {
+      "name": "BUDGET.json",
+      "bytes": 1833,
+      "sha256": "1b3810005a69f94fbf6657e8c48df3ed0daa828bc78ee1f07814e6f874e65b63",
+      "git_blob": "0020c23f1d4c9bf486cedf4e70441cfe5b959795",
+      "lines": 73
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 4602,
+      "sha256": "046b9d8087de04a99c7315a1b7ee6f784a4be641cdb9078b59a3a4933ea033b4",
+      "git_blob": "40d24dae65d4a4b085b9df37c747c725e0df93a8",
+      "lines": 239
+    }
+  ],
+  "source_map": {
+    "bytes": 8433,
+    "sha256": "56f2dd3ece32b1cb8b4f0b58bfb8631307722e87e62dba0a47a9015008cef352",
+    "git_blob": "a1c4a1bde9f8b3c33b5d5bf5c2f04da6bbeb51ae",
+    "lines": 177
+  },
+  "input_original_files": 28,
+  "input_original_bytes": 8434328,
+  "menu_pairs": 82110,
+  "occurrences": 152,
+  "max_selected_coordinate_disjoint_pairs": 64,
+  "old_accepted_checkpoint_sha256": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+  "old_accepted_functional_id": "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664",
+  "scope": "Only fixed saved train audio is searched. A common integer residual is proposed; no model/codec/actor/BP/encoder, no development payload, no weight realization or automatic adoption.",
+  "resources": {
+    "outer_wall": 120,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "nice": 15,
+    "shared_work_wall": 105,
+    "shared_work_cpu": 100,
+    "alarm_wall": 110,
+    "rlimit_cpu": [
+      100,
+      101
+    ],
+    "success_files": 8,
+    "output_cap_sum": 752896,
+    "hard_output_total": 2097152
+  },
+  "exactness": {
+    "generated_pcm_range": [
+      -32767,
+      32767
+    ],
+    "targets_may_include_minus32768": true,
+    "all_bin_residual_sums": 0,
+    "score_sum_is_lower_bound_not_equal_claim": true,
+    "zero_width_even_D_min_threshold": 255994,
+    "actual_interval_widths": null,
+    "actual_acceptance": null
+  },
+  "author_review": {
+    "pure_text_identity_resource_checks": 55,
+    "all_passed": true,
+    "full_created_Git_originals_readback": true,
+    "candidate_or_science_or_AST_executed": false,
+    "H_used": false,
+    "ref_changed": false
+  },
+  "root_reported_execution": {
+    "job": "1a2900ec013-774e-9b43",
+    "request_digest": "68eb5af1d0a8bdc61d1a67c792d1d7cafd0087d54bd5208e42918ea0064e0f72",
+    "state": "ROOT reports launched with frozen source; terminal/result not yet received here",
+    "root_review_git": "0146daec70fdfcbf0e7f847bc2e283df8409aa90",
+    "source_changed_after_launch": false
+  },
+  "actual_result": null
+}

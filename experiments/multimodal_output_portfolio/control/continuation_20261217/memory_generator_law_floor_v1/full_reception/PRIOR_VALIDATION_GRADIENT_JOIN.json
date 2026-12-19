@@ -1,0 +1,256 @@
+{
+  "schema": "memory101-actual-proposal-gradient-join.v1",
+  "actual_proposal": {
+    "bytes": 22196,
+    "sha256": "d163bc8bf7e8750c7a71675db114c0cc3818eac09303de3f64d2fb56b9a7129b",
+    "git_blob": "ad47078b9eb65cc5910cc006449e38cae8c00bc2"
+  },
+  "prior_validation": {
+    "source_git": "b58b0112139cde092523c9e1d522662874efaf6d",
+    "source_sha256": "f45a0302317d8275422df08446a4c04f5cd2b5b82ff363d5f6d4274e5498a30a",
+    "source_bytes": 3308544,
+    "generator_bytes": 3308032,
+    "gradient_blocks": [
+      {
+        "name": "adapter_w",
+        "offset": 0,
+        "bytes": 49152,
+        "sha256": "f1cca491ebd96b66127af0dea54a5a2c4a324693712be4bdd6f4c02a25099d78",
+        "shape": [
+          4,
+          4,
+          768
+        ]
+      },
+      {
+        "name": "adapter_b",
+        "offset": 49152,
+        "bytes": 64,
+        "sha256": "ad9e722d400c8e27ac7966f0d4f0c8fa4a6ce4f1694c0d1a31d38a20a9c18537",
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "name": "flow1_w",
+        "offset": 49216,
+        "bytes": 5632,
+        "sha256": "d643e6223e6538f3cfa9b11784fb487b9bec164fe441a05d36e786a0c9b43a59",
+        "shape": [
+          32,
+          44
+        ]
+      },
+      {
+        "name": "flow1_b",
+        "offset": 54848,
+        "bytes": 128,
+        "sha256": "8b299078b2d1424f0519a420b2994538ee138089d3843e13b952b679b92e3a99",
+        "shape": [
+          32
+        ]
+      },
+      {
+        "name": "flow2_w",
+        "offset": 54976,
+        "bytes": 2048,
+        "sha256": "89528b32e59e0964d56c349349f6414f87abe26ef72c14236545356e091e0396",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      {
+        "name": "flow2_b",
+        "offset": 57024,
+        "bytes": 64,
+        "sha256": "e1698f523e5e5644d4840011947c5b9c2e34bb6652dbfc1bac69d47d50521db9",
+        "shape": [
+          16
+        ]
+      },
+      {
+        "name": "head0_w",
+        "offset": 57088,
+        "bytes": 1052672,
+        "sha256": "ddb4fb6432c7cab61115084a2f1a603313f3ce2f2b3bbd0c9b3040abec006ee2",
+        "shape": [
+          16448,
+          16
+        ]
+      },
+      {
+        "name": "head0_b",
+        "offset": 1109760,
+        "bytes": 65792,
+        "sha256": "2253db01532b9069d75cee3e46d17ac3b626de9c7a9ae1e562eeff25593fb227",
+        "shape": [
+          16448
+        ]
+      },
+      {
+        "name": "head1_w",
+        "offset": 1175552,
+        "bytes": 196608,
+        "sha256": "e5c8620a12ef814e6e4908f97c712930b4339ca13fe1b7ddcbdf033475573966",
+        "shape": [
+          3072,
+          16
+        ]
+      },
+      {
+        "name": "head1_b",
+        "offset": 1372160,
+        "bytes": 12288,
+        "sha256": "68bdf1bce451385c797424f119b7c1342f0c959e099352110e8d030802f7ac38",
+        "shape": [
+          3072
+        ]
+      },
+      {
+        "name": "head2_w",
+        "offset": 1384448,
+        "bytes": 1024000,
+        "sha256": "876e6b83c90777a2a5b6aa025d9cfef444193728c79e4280a45a6ee1f651e58f",
+        "shape": [
+          16000,
+          16
+        ]
+      },
+      {
+        "name": "head2_b",
+        "offset": 2408448,
+        "bytes": 64000,
+        "sha256": "55371035d3c5fbf70173e14a31f850e8b428bbb22462cb4a8bfc945284437040",
+        "shape": [
+          16000
+        ]
+      },
+      {
+        "name": "head3_w",
+        "offset": 2472448,
+        "bytes": 786432,
+        "sha256": "218ba40d090415767af138a58e793f59588331eae017543ee241aa22d4c5e2cc",
+        "shape": [
+          12288,
+          16
+        ]
+      },
+      {
+        "name": "head3_b",
+        "offset": 3258880,
+        "bytes": 49152,
+        "sha256": "26961364b8985a53dd3b3f77298e6ce1441720442b9efe1159ea2ad9fdd2bc36",
+        "shape": [
+          12288
+        ]
+      }
+    ],
+    "reconstructed_commitment_sha256": "fd62a9f971b9b6e7e1989dae20e552915d1e93ffc1689e1797587f905591ffa5",
+    "claim": "Prior validation saved bytes only; whether they match this new proposal is pending actual proposal.json"
+  },
+  "checks": [
+    {
+      "name": "adapter_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "adapter_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "flow1_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "flow1_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "flow2_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "flow2_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head0_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head0_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head1_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head1_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head2_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head2_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head3_w",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    },
+    {
+      "name": "head3_b",
+      "name_matches": true,
+      "bytes_match": true,
+      "sha_matches": true
+    }
+  ],
+  "all14_exact_name_size_sha": true,
+  "whole_name_NUL_raw_commitment_matches": true,
+  "actual_gradient_arrays_saved_in_new101": false,
+  "prior_validation_bytes_available": true,
+  "model_or_optimizer_execution": false,
+  "reader_negative": {
+    "prior_exploratory_comparison_fields": [
+      "sha256",
+      "bytes"
+    ],
+    "actual_proposal_fields": [
+      "gradient_sha256",
+      "gradient_bytes"
+    ],
+    "reason": "undefined properties produced false comparisons; no actual hash mismatch; corrected before conclusion",
+    "scientific_source_unchanged": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "memory101.normal-read-errors.v1",
+  "errors": [
+    {
+      "kind": "read_error",
+      "index": 2,
+      "request": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-memory-generator-law-floor-xz-20261218-v1/originals_101.zip.xz",
+        "expected_version": "2050:57716530:5060864:1797712271441321710:1797712271441321710",
+        "offset": 131070,
+        "limit": 65535
+      },
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "error": "Error: native read error"
+    }
+  ],
+  "read_only_same_version_retry": true,
+  "new_scientific_or_archive_job": false
+}

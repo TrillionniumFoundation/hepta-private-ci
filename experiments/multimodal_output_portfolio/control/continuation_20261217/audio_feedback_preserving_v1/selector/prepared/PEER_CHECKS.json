@@ -1,0 +1,144 @@
+{
+  "schema": "audio-selector-independent-static-checks.v1",
+  "scope": "Full source/contract/request read; pure literal/hash/JSON/integer arithmetic only, no selector execution or actual media reread.",
+  "checks": [
+    {
+      "name": "source_git",
+      "passed": true
+    },
+    {
+      "name": "source_601_32984",
+      "passed": true
+    },
+    {
+      "name": "source_sha",
+      "passed": true
+    },
+    {
+      "name": "stdin_raw",
+      "passed": true
+    },
+    {
+      "name": "stdin_sha",
+      "passed": true
+    },
+    {
+      "name": "CREATE_decodes_exact",
+      "passed": true
+    },
+    {
+      "name": "CREATE_current_key",
+      "passed": true
+    },
+    {
+      "name": "CREATE_path",
+      "passed": true
+    },
+    {
+      "name": "normal_resources",
+      "passed": true
+    },
+    {
+      "name": "28_inputs",
+      "passed": true
+    },
+    {
+      "name": "8434328_input_bytes",
+      "passed": true
+    },
+    {
+      "name": "largest_input",
+      "passed": true
+    },
+    {
+      "name": "original_input_below_cap",
+      "passed": true
+    },
+    {
+      "name": "original_array_budget",
+      "passed": true
+    },
+    {
+      "name": "maximum_pair_visits",
+      "passed": true
+    },
+    {
+      "name": "output_caps",
+      "passed": true
+    },
+    {
+      "name": "source_input_copies",
+      "passed": true
+    },
+    {
+      "name": "full_reread_bytes",
+      "passed": true
+    },
+    {
+      "name": "d-positive",
+      "passed": true
+    },
+    {
+      "name": "whole-eligible",
+      "passed": true
+    },
+    {
+      "name": "greedy-cap",
+      "passed": true
+    },
+    {
+      "name": "non-overlap",
+      "passed": true
+    },
+    {
+      "name": "non-overlap-recheck",
+      "passed": true
+    },
+    {
+      "name": "exact-SSE-additivity",
+      "passed": true
+    },
+    {
+      "name": "feedback-recheck",
+      "passed": true
+    },
+    {
+      "name": "actual-Dmin",
+      "passed": true
+    },
+    {
+      "name": "width-unknown",
+      "passed": true
+    },
+    {
+      "name": "bounds-narrow",
+      "passed": true
+    },
+    {
+      "name": "HOLD-binding",
+      "passed": true
+    },
+    {
+      "name": "path-template",
+      "passed": true
+    },
+    {
+      "name": "all-input-reread",
+      "passed": true
+    },
+    {
+      "name": "accepted-state-flag-keyword",
+      "passed": true
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "reader_history": [
+    {
+      "name": "no-ref-rewrite",
+      "passed": false,
+      "resolved": true,
+      "reason": "Reader searched quoted JSON key, while source records this flag using REPORT.update keyword syntax; source unchanged."
+    }
+  ]
+}

@@ -1,0 +1,991 @@
+{
+  "schema": "memory101-small-original-summary-checks.v1",
+  "source_pins": {
+    "terminal": "81e26a2b7158c2de2612f57f34adee41ff5435a7",
+    "parent": "34c599edddf8a76e51cdf6a3676707ce2c95b4c4",
+    "manifest": "5ffb259a26c8b1c2c6bebd96bd83935d626c3a44",
+    "decision": "bb2c8f21dadc37af6114e2b6adc66ad734f8e294",
+    "development": "029fcb0c27beb73d335828801ddb055b97ec4f18",
+    "normal_read": "9186bfcec040acd796c00113ad879f336f071590",
+    "normal_logs": "4757b56d79019a2c3badddfea5a87a791ea3e883"
+  },
+  "checks": [
+    {
+      "name": "actual outer source identity",
+      "passed": true
+    },
+    {
+      "name": "actual run identity",
+      "passed": true
+    },
+    {
+      "name": "successful terminal",
+      "passed": true
+    },
+    {
+      "name": "exact100 outer files",
+      "passed": true
+    },
+    {
+      "name": "manifest exact96+4 pre-self namespace",
+      "passed": true
+    },
+    {
+      "name": "cap initialization.json",
+      "passed": true
+    },
+    {
+      "name": "cap input_originals.json",
+      "passed": true
+    },
+    {
+      "name": "cap source_execution_mapping.json",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/incumbent.f32le",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/incumbent.layout.json",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/proposed.f32le",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/proposed.layout.json",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/retained.f32le",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoints/retained.layout.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/interval.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_train/content.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/interval.json",
+      "passed": true
+    },
+    {
+      "name": "cap reference/memory_dev/content.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_00.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_01.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_02.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_03.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_04.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_05.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_06.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/tree_07.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/interval.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_baseline/content.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_00.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_01.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_02.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_03.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_04.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_05.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_06.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/tree_07.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/interval.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_candidate/content.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_00.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_01.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_02.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_03.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_04.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_05.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_06.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/tree_07.payloads.bin",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/interval.json",
+      "passed": true
+    },
+    {
+      "name": "cap retained_dev/content.json",
+      "passed": true
+    },
+    {
+      "name": "cap proposal.json",
+      "passed": true
+    },
+    {
+      "name": "cap train_quality.json",
+      "passed": true
+    },
+    {
+      "name": "cap decision.json",
+      "passed": true
+    },
+    {
+      "name": "cap functional_models.json",
+      "passed": true
+    },
+    {
+      "name": "cap checkpoint_distances.json",
+      "passed": true
+    },
+    {
+      "name": "cap development_observation.json",
+      "passed": true
+    },
+    {
+      "name": "cap verification.json",
+      "passed": true
+    },
+    {
+      "name": "cap ARTIFACT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "101 complete reported byte sum",
+      "passed": true
+    },
+    {
+      "name": "own-law32 shape",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/0",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/0",
+      "passed": true
+    },
+    {
+      "name": "floorsign/0",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/1",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/1",
+      "passed": true
+    },
+    {
+      "name": "floorsign/1",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/2",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/2",
+      "passed": true
+    },
+    {
+      "name": "floorsign/2",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/3",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/3",
+      "passed": true
+    },
+    {
+      "name": "floorsign/3",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/4",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/4",
+      "passed": true
+    },
+    {
+      "name": "floorsign/4",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/5",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/5",
+      "passed": true
+    },
+    {
+      "name": "floorsign/5",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/6",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/6",
+      "passed": true
+    },
+    {
+      "name": "floorsign/6",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/7",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/7",
+      "passed": true
+    },
+    {
+      "name": "floorsign/7",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/8",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/8",
+      "passed": true
+    },
+    {
+      "name": "floorsign/8",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/9",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/9",
+      "passed": true
+    },
+    {
+      "name": "floorsign/9",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/10",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/10",
+      "passed": true
+    },
+    {
+      "name": "floorsign/10",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/11",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/11",
+      "passed": true
+    },
+    {
+      "name": "floorsign/11",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/12",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/12",
+      "passed": true
+    },
+    {
+      "name": "floorsign/12",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/13",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/13",
+      "passed": true
+    },
+    {
+      "name": "floorsign/13",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/14",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/14",
+      "passed": true
+    },
+    {
+      "name": "floorsign/14",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/15",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/15",
+      "passed": true
+    },
+    {
+      "name": "floorsign/15",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/16",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/16",
+      "passed": true
+    },
+    {
+      "name": "floorsign/16",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/17",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/17",
+      "passed": true
+    },
+    {
+      "name": "floorsign/17",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/18",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/18",
+      "passed": true
+    },
+    {
+      "name": "floorsign/18",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/19",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/19",
+      "passed": true
+    },
+    {
+      "name": "floorsign/19",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/20",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/20",
+      "passed": true
+    },
+    {
+      "name": "floorsign/20",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/21",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/21",
+      "passed": true
+    },
+    {
+      "name": "floorsign/21",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/22",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/22",
+      "passed": true
+    },
+    {
+      "name": "floorsign/22",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/23",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/23",
+      "passed": true
+    },
+    {
+      "name": "floorsign/23",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/24",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/24",
+      "passed": true
+    },
+    {
+      "name": "floorsign/24",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/25",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/25",
+      "passed": true
+    },
+    {
+      "name": "floorsign/25",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/26",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/26",
+      "passed": true
+    },
+    {
+      "name": "floorsign/26",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/27",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/27",
+      "passed": true
+    },
+    {
+      "name": "floorsign/27",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/28",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/28",
+      "passed": true
+    },
+    {
+      "name": "floorsign/28",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/29",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/29",
+      "passed": true
+    },
+    {
+      "name": "floorsign/29",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/30",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/30",
+      "passed": true
+    },
+    {
+      "name": "floorsign/30",
+      "passed": true
+    },
+    {
+      "name": "frozenfloor/31",
+      "passed": true
+    },
+    {
+      "name": "exactdifference/31",
+      "passed": true
+    },
+    {
+      "name": "floorsign/31",
+      "passed": true
+    },
+    {
+      "name": "eight negative exact floors",
+      "passed": true
+    },
+    {
+      "name": "false floor gate",
+      "passed": true
+    },
+    {
+      "name": "original quantization allowance",
+      "passed": true
+    },
+    {
+      "name": "unquantized lower exact subtraction",
+      "passed": true
+    },
+    {
+      "name": "strict CE passed",
+      "passed": true
+    },
+    {
+      "name": "AND gate HOLD",
+      "passed": true
+    },
+    {
+      "name": "functional canonical LF/old_functional_model",
+      "passed": true
+    },
+    {
+      "name": "functional canonical LF/proposed_functional_model",
+      "passed": true
+    },
+    {
+      "name": "functional canonical LF/retained_functional_model",
+      "passed": true
+    },
+    {
+      "name": "HOLD complete functional old equals retained",
+      "passed": true
+    },
+    {
+      "name": "development full summary baseline retained equal",
+      "passed": true
+    },
+    {
+      "name": "development no selection",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/baseline/0",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/baseline/1",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/baseline/2",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/baseline/3",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/retained/0",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/retained/1",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/retained/2",
+      "passed": true
+    },
+    {
+      "name": "dev eight-context mean/retained/3",
+      "passed": true
+    },
+    {
+      "name": "historicalB remains false",
+      "passed": true
+    }
+  ],
+  "checks_passed": 220,
+  "all_passed": true,
+  "reported_originals": 101,
+  "reported_original_bytes": 36307634,
+  "not_yet_full_archive_reception": true,
+  "own_law_means_not_yet_recomputed_from_full_leaves": true,
+  "exact_failed_floors": [
+    {
+      "context": "P06_02",
+      "modality": 1,
+      "difference": [
+        "-13",
+        "2130739200"
+      ],
+      "approx": -6.101169021530181e-9
+    },
+    {
+      "context": "P14_03",
+      "modality": 1,
+      "difference": [
+        "-143",
+        "355123200"
+      ],
+      "approx": -4.0267715542099195e-7
+    },
+    {
+      "context": "P14_03",
+      "modality": 3,
+      "difference": [
+        "-18793",
+        "204550963200"
+      ],
+      "approx": -9.18744146006544e-8
+    },
+    {
+      "context": "P08_25",
+      "modality": 1,
+      "difference": [
+        "-79",
+        "752025600"
+      ],
+      "approx": -1.0504961533224401e-7
+    },
+    {
+      "context": "P08_25",
+      "modality": 3,
+      "difference": [
+        "-217963",
+        "409101926400"
+      ],
+      "approx": -5.327840959294001e-7
+    },
+    {
+      "context": "P15_11",
+      "modality": 2,
+      "difference": [
+        "-4802309",
+        "17591649177600000"
+      ],
+      "approx": -2.7298799285486726e-10
+    },
+    {
+      "context": "P12_05",
+      "modality": 1,
+      "difference": [
+        "-509",
+        "17045913600"
+      ],
+      "approx": -2.98605291534506e-8
+    },
+    {
+      "context": "P12_05",
+      "modality": 2,
+      "difference": [
+        "-2816589",
+        "1954627686400000"
+      ],
+      "approx": -1.4409849096057499e-9
+    }
+  ],
+  "failure_counts_by_modality_index": {
+    "1": 4,
+    "2": 2,
+    "3": 2
+  },
+  "quantized_ce_gain_lower": [
+    "4843595661937210777185428433758636078584682786895",
+    "784637716923335095479473677900958302012794430558004314112"
+  ],
+  "unquantized_ce_gain_lower": [
+    "4660907957270847912409967829669100701127691219023",
+    "784637716923335095479473677900958302012794430558004314112"
+  ],
+  "quantized_ce_gain_lower_approx": 6.173034455862725e-9,
+  "unquantized_ce_gain_lower_approx": 5.940203812208855e-9,
+  "gate": "HOLD",
+  "scientific_execution": false
+}

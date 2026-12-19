@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.audio-zero-bin-residual-selection.budget.v1",
+  "science_search": true,
+  "normal": {
+    "wall_seconds": 120,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "nice": 15
+  },
+  "inside": {
+    "work_wall_seconds": 105,
+    "work_cpu_seconds": 100,
+    "alarm_wall_seconds": 110,
+    "publication_wall_seconds": 109.5,
+    "publication_cpu_seconds": 100.8,
+    "rlimit_cpu_seconds": [
+      100,
+      101
+    ],
+    "rlimit_as_bytes": 268435456,
+    "rlimit_fsize_bytes": 1048576,
+    "rlimit_nofile": 64
+  },
+  "inputs": {
+    "original_files": 28,
+    "original_bytes": 8434328,
+    "source_bytes": 32984,
+    "stdin_bytes": 9818,
+    "total_initial_bytes": 8477130,
+    "original_and_source_twice_plus_stdin": 16944442,
+    "max_original": 909264,
+    "hard_original_total_cap": 16777216,
+    "stdin_cap": 65536
+  },
+  "work": {
+    "pairs": 82110,
+    "maximum_occurrence_tests": 12480720,
+    "before_samples": 2432000,
+    "after_samples": 2432000,
+    "selected_pair_gain_checks": 9728,
+    "maximum_candidate_tuples": 82110,
+    "model_calls": 0,
+    "actor_calls": 0,
+    "autograd_calls": 0,
+    "encoder_calls": 0,
+    "codec_module_calls": 0
+  },
+  "named_arrays_bytes": {
+    "pcm": 4864000,
+    "residuals": 9728000,
+    "targets": 256000,
+    "coordinate_extrema": 128000,
+    "output_z": 32000,
+    "one_edited_PCM": 32000
+  },
+  "named_arrays_are_not_RSS_bound": true,
+  "outputs": {
+    "caps": {
+      "source.original.py": 65536,
+      "input.original.json": 65536,
+      "ADMISSION.json": 65536,
+      "SEARCH.json": 131072,
+      "SSE_DELTAS.json": 262144,
+      "RESIDUAL.i16le": 32000,
+      "RESULT.json": 65536,
+      "ARTIFACT_MANIFEST.json": 65536
+    },
+    "successful_files": 8,
+    "per_file_caps_sum": 752896,
+    "aggregate_hard_cap": 2097152
+  },
+  "actual": null
+}
