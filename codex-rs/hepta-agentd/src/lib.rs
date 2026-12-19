@@ -72,6 +72,8 @@ pub use cell_terminal_head::CellTerminalHeadErrorV1;
 pub use cell_terminal_head::CellTerminalHeadLoadSpecV1;
 pub use cell_terminal_head::CellTerminalHeadPublicationBindingV1;
 pub use cell_terminal_head::CellTerminalHeadPublicationErrorV1;
+pub use cell_terminal_head::CellTerminalCohortFitAttemptV1;
+pub use cell_terminal_head::FrozenCellTerminalCohortV1;
 pub use cell_terminal_head::CellTerminalHeadFitAttemptV1;
 pub use cell_terminal_head::CellTerminalHeadProfileV1;
 pub use cell_terminal_head::FrozenCellTerminalRowV1;
