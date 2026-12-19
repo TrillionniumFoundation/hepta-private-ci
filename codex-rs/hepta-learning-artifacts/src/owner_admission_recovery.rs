@@ -52,7 +52,7 @@ pub(super) fn validate_checkpoint(
         )
         .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
     }
-    ArtifactPublicationTransactionV1::from_snapshot(ArtifactPublicationTransactionSnapshotV1 {
+    let snapshot = ArtifactPublicationTransactionSnapshotV1 {
         intent: crate::ArtifactPublicationIntentV1 {
             operation_id: checkpoint.operation_id.clone(),
             admission,
@@ -64,8 +64,12 @@ pub(super) fn validate_checkpoint(
         witness_receipt: checkpoint.witness_receipt,
         acknowledged_at: checkpoint.acknowledged_at,
         state_digest: checkpoint.state_digest,
-    })
-    .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
+    };
+    // Historical validation may recognize either exact intent domain. This
+    // discards the reconstruction; public legacy resume remains legacy-only.
+    ArtifactPublicationTransactionV1::from_snapshot(snapshot.clone())
+        .or_else(|_| ArtifactPublicationTransactionV1::from_original_registry_snapshot(snapshot))
+        .map_err(|_| ArtifactOwnerHostError::CheckpointMismatch)?;
     Ok(())
 }
 

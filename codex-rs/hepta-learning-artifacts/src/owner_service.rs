@@ -7,6 +7,9 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -39,6 +42,21 @@ use crate::verify_artifact_admission_v3;
 #[cfg(target_os = "linux")]
 #[path = "owner_service_read_channel.rs"]
 mod read_channel;
+
+#[path = "owner_service_preparation.rs"]
+mod original_preparation;
+#[path = "owner_service_readback.rs"]
+mod original_readback;
+pub use original_preparation::OriginalArtifactPreparationErrorV1;
+pub use original_preparation::OriginalArtifactPreparedPublicationV1;
+pub use original_preparation::OriginalArtifactPublicationContextV1;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "owner_service_original_protocol_test_support.rs"]
+mod original_protocol_test_support;
+#[cfg(all(test, target_os = "linux"))]
+#[path = "owner_service_readback_tests.rs"]
+mod original_publication_readback_tests;
 
 #[path = "owner_service_clock.rs"]
 mod clock;
@@ -114,6 +132,9 @@ pub struct LearningArtifactOwnerService {
     successful_requests: u64,
     rejected_requests: u64,
     terminal_replays: u64,
+    original_preparation_instance: Arc<()>,
+    original_preparation_fenced: AtomicBool,
+    original_preparation_active: Option<StableId>,
 }
 
 impl fmt::Debug for LearningArtifactOwnerService {
@@ -235,6 +256,9 @@ impl LearningArtifactOwnerService {
             successful_requests: 0,
             rejected_requests: 0,
             terminal_replays: 0,
+            original_preparation_instance: Arc::new(()),
+            original_preparation_fenced: AtomicBool::new(false),
+            original_preparation_active: None,
         })
     }
 
@@ -336,6 +360,7 @@ impl LearningArtifactOwnerService {
         LearningArtifactOwnerServiceStatusV1 {
             ready: !self.draining
                 && !self.withdrawal_persistence_uncertain
+                && !self.original_preparation_fenced.load(Ordering::Acquire)
                 && self.recovery_required.is_none()
                 && now >= self.last_now
                 && now >= self.lease.issued_at
@@ -521,6 +546,15 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
         }
         self.last_now = request.now;
+        // A fresh split-protocol continuation is the only writer for its intent.
+        // Keep all existing time, drain, withdrawal and retirement checks.
+        if let Some(operation) = &self.original_preparation_active
+            && self.recovery_required.as_ref() == Some(operation)
+        {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                operation.clone(),
+            ));
+        }
         if let Some(blocked) = &self.recovery_required
             && blocked != &request.operation_id
         {

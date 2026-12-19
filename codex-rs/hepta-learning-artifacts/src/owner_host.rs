@@ -75,6 +75,16 @@ pub use read_channel::RootArtifactCurrentReadV1;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_host_preparation.rs"]
+mod original_preparation;
+#[path = "owner_host_readback.rs"]
+mod original_readback;
+#[path = "owner_host_registry_durable.rs"]
+mod original_registry_durable;
+pub use original_readback::OriginalArtifactPublicationReadbackErrorV1;
+pub use original_readback::OriginalArtifactPublicationReadbackV1;
+pub use original_registry_durable::OriginalArtifactRegistryDurableV1;
+
 #[path = "owner_admission_recovery.rs"]
 mod admission_recovery;
 #[path = "owner_admissions.rs"]
@@ -676,6 +686,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(transaction)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
@@ -731,6 +742,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(transaction)?;
         if registry.records().last().is_some_and(|record| {
             matches!(
                 &record.event,
@@ -797,6 +809,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(transaction)?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -913,6 +926,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
+        self.require_original_publication_checkpoint(transaction)?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;

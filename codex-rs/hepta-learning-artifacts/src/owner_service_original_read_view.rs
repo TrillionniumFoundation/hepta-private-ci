@@ -12,7 +12,20 @@ impl LearningArtifactOwnerService {
     pub fn open_with_original_read_view(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
-        let mut service = Self::open(config)?;
+        Self::enable_original_read_view(Self::open(config)?)
+    }
+
+    /// Keep complete V2 provenance while enabling the explicit physical profile.
+    /// The same existing writer and independently authenticated startup cut remain.
+    pub fn open_with_complete_provenance_and_original_read_view(
+        config: LearningArtifactOwnerServiceConfigV1,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::enable_original_read_view(Self::open_with_complete_provenance(config)?)
+    }
+
+    fn enable_original_read_view(
+        mut service: Self,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
         let recovered = service.host.recover_original_withdrawal_frontier(
             &service.withdrawal_registry,
             service.storage_binding,
