@@ -1,0 +1,618 @@
+{
+  "schema": "hcsn.exact-latent-socp.bookkeeping-recovery.v2",
+  "case_count": 12,
+  "cases": [
+    {
+      "case_id": "scalar_budget_optimum",
+      "future_artifact_stem": "scalar_budget_optimum",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "40297f473d8e57f51c4219b36632dc3f9d8e23edeaf43ad44a292fcc00f40684",
+      "record": {
+        "analytic_R_error": 1.2967127371865672e-12,
+        "analytic_gamma_error": 3.906430734446076e-12,
+        "case_id": "scalar_budget_optimum",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 16716,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.004852036014199257,
+          "phase_seconds": {
+            "artifact_io": 0.002230898942798376,
+            "candidate_evaluation": 0.00020656711421906948,
+            "direction_validation": 9.529897943139076e-05,
+            "initial_chart": 4.588579759001732e-05,
+            "initial_outputs": 0.0002294389996677637,
+            "projected_svd": 0.0003211009316146374,
+            "socp_assembly": 0.0009494880214333534,
+            "solver_setup": 0.00010016816668212414,
+            "solver_solve": 3.510504029691219e-05,
+            "solver_validation": 0.00016326503828167915
+          },
+          "unclassified_seconds": 0.00047481898218393326
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_common_margin_optimum": true,
+          "analytic_primal_optimum": true,
+          "expected_status": true
+        },
+        "expected": {
+          "solver_R": [
+            [
+              0.2
+            ]
+          ],
+          "solver_gamma": 0.4,
+          "status": "accepted"
+        },
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "scalar_half_slack_optimum",
+      "future_artifact_stem": "scalar_half_slack_optimum",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "406b714b555d534685faf572e8791c743e399cbfa7b2c9a48983b23d75a29c19",
+      "record": {
+        "analytic_R_error": 1.624256285026604e-12,
+        "analytic_endpoint_slack_ratio": 0.49999999999939093,
+        "analytic_gamma_error": 5.426770144367765e-13,
+        "case_id": "scalar_half_slack_optimum",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 16811,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0033671760465949774,
+          "phase_seconds": {
+            "artifact_io": 0.001928101060912013,
+            "candidate_evaluation": 0.00017631985247135162,
+            "direction_validation": 7.863808423280716e-05,
+            "initial_chart": 1.7151935026049614e-05,
+            "initial_outputs": 8.464790880680084e-05,
+            "projected_svd": 4.125689156353474e-05,
+            "socp_assembly": 0.0005418739747256041,
+            "solver_setup": 4.925299435853958e-05,
+            "solver_solve": 4.9091875553131104e-05,
+            "solver_validation": 0.0001370469108223915
+          },
+          "unclassified_seconds": 0.0002637945581227541
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_common_margin_optimum": true,
+          "analytic_half_slack_endpoint": true,
+          "analytic_primal_optimum": true,
+          "expected_status": true
+        },
+        "expected": {
+          "minimum_endpoint_slack_ratio": 0.5,
+          "solver_R": [
+            [
+              1.0986122886681098
+            ]
+          ],
+          "solver_gamma": 2.1972245773362196,
+          "status": "accepted"
+        },
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "protected_positive",
+      "future_artifact_stem": "protected_positive",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "2919b1301e0e3dccd5d542df71a1652d315ef26b034f0d9abce1c4bc8b48168e",
+      "record": {
+        "analytic_R_error": 1.9107493365311257e-12,
+        "analytic_gamma_error": 5.44597700269378e-12,
+        "case_id": "protected_positive",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 16738,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0031621919479221106,
+          "phase_seconds": {
+            "artifact_io": 0.0018408289179205894,
+            "candidate_evaluation": 0.00016178307123482227,
+            "direction_validation": 7.16641079634428e-05,
+            "initial_chart": 1.329486258327961e-05,
+            "initial_outputs": 8.298596367239952e-05,
+            "projected_svd": 4.085712134838104e-05,
+            "socp_assembly": 0.0005358331836760044,
+            "solver_setup": 4.964298568665981e-05,
+            "solver_solve": 2.2731954231858253e-05,
+            "solver_validation": 0.00010183104313910007
+          },
+          "unclassified_seconds": 0.0002407387364655733
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_common_margin_optimum": true,
+          "analytic_primal_optimum": true,
+          "expected_status": true
+        },
+        "expected": {
+          "solver_R": [
+            [
+              0.2
+            ]
+          ],
+          "solver_gamma": 0.4,
+          "status": "accepted"
+        },
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "budget_boundary_inward",
+      "future_artifact_stem": "budget_boundary_inward",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "bfb189cff75f6746e75debb649ac9e81d006971ce95e2d862903a0418b50c301",
+      "record": {
+        "analytic_R_error": 2.0521917498683706e-12,
+        "analytic_gamma_error": 4.8265835772554055e-12,
+        "case_id": "budget_boundary_inward",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 16770,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0030665930826216936,
+          "phase_seconds": {
+            "artifact_io": 0.0017974672373384237,
+            "candidate_evaluation": 0.0001618030946701765,
+            "direction_validation": 6.933999247848988e-05,
+            "initial_chart": 1.5138881281018257e-05,
+            "initial_outputs": 8.138292469084263e-05,
+            "projected_svd": 3.6698998883366585e-05,
+            "socp_assembly": 0.000511969206854701,
+            "solver_setup": 4.70881350338459e-05,
+            "solver_solve": 2.0698178559541702e-05,
+            "solver_validation": 0.0001015199813991785
+          },
+          "unclassified_seconds": 0.00022348645143210888
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_common_margin_optimum": true,
+          "analytic_primal_optimum": true,
+          "expected_status": true
+        },
+        "expected": {
+          "solver_R": [
+            [
+              -0.4
+            ]
+          ],
+          "solver_gamma": 0.8,
+          "status": "accepted"
+        },
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "weighted_budget",
+      "future_artifact_stem": "weighted_budget",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "880336e6e7e6e92b89888057c9fe61fd4a48b66ec6155e14936842623d23299d",
+      "record": {
+        "analytic_R_error": 9.39803790345195e-14,
+        "analytic_gamma_error": 1.8219037389854975e-12,
+        "case_id": "weighted_budget",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 16652,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0030548509676009417,
+          "phase_seconds": {
+            "artifact_io": 0.0017831888981163502,
+            "candidate_evaluation": 0.00015930901281535625,
+            "direction_validation": 7.097306661307812e-05,
+            "initial_chart": 1.5049008652567863e-05,
+            "initial_outputs": 8.060107938945293e-05,
+            "projected_svd": 3.562704659998417e-05,
+            "socp_assembly": 0.0005235399585217237,
+            "solver_setup": 4.644598811864853e-05,
+            "solver_solve": 2.0809005945920944e-05,
+            "solver_validation": 0.00010123010724782944
+          },
+          "unclassified_seconds": 0.0002180777955800295
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_common_margin_optimum": true,
+          "analytic_primal_optimum": true,
+          "expected_status": true
+        },
+        "expected": {
+          "solver_R": [
+            [
+              0.1
+            ]
+          ],
+          "solver_gamma": 0.2,
+          "status": "accepted"
+        },
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "one_population_hcsn",
+      "future_artifact_stem": "one_population_hcsn",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "84ee58e57f9bd9d327b91fa74b52fb04108a0bcebfec6fdf16fd0f0384ad9209",
+      "record": {
+        "case_id": "one_population_hcsn",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 4,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 3,
+            "finite_candidates_accepted": 1,
+            "finite_candidates_attempted": 1,
+            "immutable_shard_attempts": 6,
+            "immutable_shard_bytes": 21747,
+            "immutable_shards_completed": 6,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 2,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0041998750530183315,
+          "phase_seconds": {
+            "artifact_io": 0.0022857014555484056,
+            "candidate_evaluation": 0.0002612587995827198,
+            "direction_validation": 0.00010474608279764652,
+            "initial_chart": 0.00016726297326385975,
+            "initial_outputs": 9.481795132160187e-05,
+            "projected_svd": 5.623488686978817e-05,
+            "socp_assembly": 0.0005983409937471151,
+            "solver_setup": 8.277478627860546e-05,
+            "solver_solve": 0.00014918996021151543,
+            "solver_validation": 0.00011238991282880306
+          },
+          "unclassified_seconds": 0.0002871572505682707
+        },
+        "case_result_status": "accepted",
+        "checks": {
+          "analytic_chart_jacobian": true,
+          "expected_status": true
+        },
+        "expected": {
+          "jacobian_check": true,
+          "status": "accepted"
+        },
+        "jacobian_maximum_absolute_error": 2.669590035142555e-10,
+        "observed_status": "accepted",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "duplicate_conflict",
+      "future_artifact_stem": "duplicate_conflict",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "990f43bea37ee6edb42c835073499f44b7d943d962ce0c9bd1a55a6b4dffca97",
+      "record": {
+        "case_id": "duplicate_conflict",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 2,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 1,
+            "immutable_shard_attempts": 4,
+            "immutable_shard_bytes": 9924,
+            "immutable_shards_completed": 4,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 1,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.002520429901778698,
+          "phase_seconds": {
+            "artifact_io": 0.0012778430245816708,
+            "initial_chart": 1.4767982065677643e-05,
+            "initial_outputs": 0.00013787788338959217,
+            "projected_svd": 4.666694439947605e-05,
+            "socp_assembly": 0.0006940001621842384,
+            "solver_setup": 6.008194759488106e-05,
+            "solver_solve": 3.466499038040638e-05,
+            "solver_validation": 6.026308983564377e-05
+          },
+          "unclassified_seconds": 0.0001942638773471117
+        },
+        "case_result_status": "primal_infeasible",
+        "checks": {
+          "dual_separation_validated": true,
+          "expected_status": true,
+          "no_finite_candidate": true
+        },
+        "expected": {
+          "status": "primal_infeasible"
+        },
+        "observed_status": "primal_infeasible",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "protected_collision",
+      "future_artifact_stem": "protected_collision",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "b032dab3e75d70ca3ff0b1935cd5fec5a3a5131bd39f05eab1f9d140a791f2c5",
+      "record": {
+        "case_id": "protected_collision",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 1,
+            "immutable_shard_attempts": 4,
+            "immutable_shard_bytes": 9756,
+            "immutable_shards_completed": 4,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 1,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.002289937809109688,
+          "phase_seconds": {
+            "artifact_io": 0.0011918218806385994,
+            "initial_chart": 1.49579718708992e-05,
+            "initial_outputs": 8.869706653058529e-05,
+            "projected_svd": 3.7040095776319504e-05,
+            "socp_assembly": 0.0006335461512207985,
+            "solver_setup": 4.867091774940491e-05,
+            "solver_solve": 3.1207920983433723e-05,
+            "solver_validation": 5.739694461226463e-05
+          },
+          "unclassified_seconds": 0.00018659885972738266
+        },
+        "case_result_status": "primal_infeasible",
+        "checks": {
+          "dual_separation_validated": true,
+          "expected_status": true,
+          "no_finite_candidate": true
+        },
+        "expected": {
+          "status": "primal_infeasible"
+        },
+        "observed_status": "primal_infeasible",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "budget_boundary_outward",
+      "future_artifact_stem": "budget_boundary_outward",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "6cc3a1a403831efe9fa903d3985c8b1d46d3f4a112ba54662c38f747ed9a6b97",
+      "record": {
+        "case_id": "budget_boundary_outward",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 1,
+            "immutable_shard_attempts": 4,
+            "immutable_shard_bytes": 9834,
+            "immutable_shards_completed": 4,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 1,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.0021013461519032717,
+          "phase_seconds": {
+            "artifact_io": 0.0011600330471992493,
+            "initial_chart": 1.5508849173784256e-05,
+            "initial_outputs": 8.422788232564926e-05,
+            "projected_svd": 3.56859527528286e-05,
+            "socp_assembly": 0.0005071589257568121,
+            "solver_setup": 4.539499059319496e-05,
+            "solver_solve": 2.8033042326569557e-05,
+            "solver_validation": 5.2448129281401634e-05
+          },
+          "unclassified_seconds": 0.00017285533249378204
+        },
+        "case_result_status": "primal_infeasible",
+        "checks": {
+          "dual_separation_validated": true,
+          "expected_status": true,
+          "no_finite_candidate": true
+        },
+        "expected": {
+          "status": "primal_infeasible"
+        },
+        "observed_status": "primal_infeasible",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "non_exposed_readout",
+      "future_artifact_stem": "non_exposed_readout",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "e293554028219834e7576dc22ec66580520d373c6b6e967d74c5d717a8a2d5f2",
+      "record": {
+        "case_id": "non_exposed_readout",
+        "case_ledger": {
+          "counts": {
+            "analytic_jacobian_evaluations": 1,
+            "case_manifest_saves": 1,
+            "chart_forward_evaluations": 1,
+            "immutable_shard_attempts": 4,
+            "immutable_shard_bytes": 9763,
+            "immutable_shards_completed": 4,
+            "projected_svd_calls": 1,
+            "readout_evaluations": 1,
+            "socp_assemblies": 1,
+            "solver_calls": 1,
+            "solver_setups": 1
+          },
+          "elapsed_seconds": 0.002100433921441436,
+          "phase_seconds": {
+            "artifact_io": 0.001154150813817978,
+            "initial_chart": 1.547904685139656e-05,
+            "initial_outputs": 8.38269479572773e-05,
+            "projected_svd": 3.477511927485466e-05,
+            "socp_assembly": 0.0005105359014123678,
+            "solver_setup": 4.728906787931919e-05,
+            "solver_solve": 2.9204878956079483e-05,
+            "solver_validation": 5.368003621697426e-05
+          },
+          "unclassified_seconds": 0.00017149210907518864
+        },
+        "case_result_status": "primal_infeasible",
+        "checks": {
+          "dual_separation_validated": true,
+          "expected_status": true,
+          "no_finite_candidate": true
+        },
+        "expected": {
+          "status": "primal_infeasible"
+        },
+        "observed_status": "primal_infeasible",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "current_outside_budget",
+      "future_artifact_stem": "current_outside_budget",
+      "origin": "original_immutable_check_shard",
+      "original_sha256": "bc0920037466daa567498cacb5a23c59c04dbfb9ca4120ec17bf4d292d3463ea",
+      "record": {
+        "case_id": "current_outside_budget",
+        "case_ledger": {
+          "counts": {
+            "case_manifest_saves": 1,
+            "immutable_shard_attempts": 1,
+            "immutable_shard_bytes": 1830,
+            "immutable_shards_completed": 1
+          },
+          "elapsed_seconds": 0.00031974795274436474,
+          "phase_seconds": {
+            "artifact_io": 0.00024251523427665234
+          },
+          "unclassified_seconds": 7.72327184677124e-05
+        },
+        "case_result_status": "input_rejected",
+        "checks": {
+          "expected_rejection_reason": true,
+          "expected_status": true,
+          "no_solver_call": true
+        },
+        "expected": {
+          "reason": "current_outside_budget",
+          "status": "input_rejected"
+        },
+        "observed_status": "input_rejected",
+        "passed": true,
+        "status": "passed"
+      }
+    },
+    {
+      "case_id": "nonorthogonal_Q",
+      "future_artifact_stem": "nonorthogonal_q",
+      "origin": "independent_recovered_check_not_an_original_shard",
+      "input_sha256": "82d0f42bd384ec51eebbc3e748ccc554c833d33ee411207bd7a7bcc05d7f40e1",
+      "case_summary_sha256": "e9a50569a38e1459d067a084769ff71915040c4d1f85c7a353fe299350c92adf",
+      "record": {
+        "case_id": "nonorthogonal_Q",
+        "status": "passed",
+        "passed": true,
+        "checks": {
+          "expected_status": true,
+          "expected_reason": true,
+          "no_solver": true,
+          "independent_Q_not_orthonormal": true
+        },
+        "origin": "independent_recovery_from_saved_input_and_case_summary",
+        "original_check_shard_existed": false,
+        "original_driver_exit_code": 1,
+        "original_case_ledger_after_manifest": null,
+        "missing_ledger_note": "Not saved; not fabricated from the before-manifest snapshot."
+      },
+      "serialization_fixture_sha256": "d0e85e71d1b1f85bc319c5936cf27ac6b2fd793d05195a055de8ee81d4829e8c"
+    }
+  ],
+  "original_driver_exit_code": 1,
+  "original_operational_completion_gate_passed": false,
+  "original_global_driver_ledger_reconstructed": false,
+  "original_cases_rerun": false,
+  "solver_calls": 0
+}
