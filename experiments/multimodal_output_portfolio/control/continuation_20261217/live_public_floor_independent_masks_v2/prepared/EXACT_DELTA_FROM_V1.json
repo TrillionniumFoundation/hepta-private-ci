@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.live-public-floor-v1-to-independent-masks-v2.exact-text.v1",
+  "historical_unexecuted_v1_package": "2e71269cd80fe7942fd23b33c648920210ee114c",
+  "files": [
+    {
+      "name": "export_live_public_forest.py",
+      "preimage": {
+        "bytes": 13959,
+        "sha256": "4b42bda1ce5b0b7c3879f0e2b4e33268464d8c2504c35011331d844e4697baee",
+        "git_blob": "d17bc820a77bf1ea81cd83092a7b9134b8135359"
+      },
+      "postimage": {
+        "bytes": 14531,
+        "sha256": "bad5b18d4afe3c6a63a33dd19f1ab6cfd3830d5d324e2b373c5b555f287367e9",
+        "git_blob": "59cc55aba378042c3fce01d96bf3c405faee2f49"
+      },
+      "replacements": [
+        {
+          "before": "\"\"\"Lossless export of one live a7a224 canonical tree, without model execution.\n",
+          "after": "\"\"\"Lossless export of one explicit independent-mask tree, without model execution.\n"
+        },
+        {
+          "before": "        \"payloads\", \"nodes\", \"leaves\", \"branches\"}, \"full live-tree fields required\")",
+          "after": "        \"payloads\", \"nodes\", \"leaves\", \"branches\", \"input_available_modalities\",\n        \"public_root_layout\"}, \"full independent-mask live-tree fields required\")"
+        },
+        {
+          "before": "    need(type(root) is tuple and len(root) == 2, \"initial key components\")\n    words(root[0], 16)\n    mask = words(root[1], 4)\n    need(all(v in (0.0, 1.0) for v in mask) and\n         tuple(bool(v) for v in mask) == requested, \"initial mask words\")\n    initial = b\"hepta.live-public.initial.v1\\0\" + b\"\".join(",
+          "after": "    need(type(root) is tuple and len(root) == 3, \"initial key components\")\n    words(root[0], 16)\n    available = tree[\"input_available_modalities\"]\n    need(type(available) is tuple and len(available) == 4 and any(available)\n         and all(type(v) is bool for v in available)\n         and tree[\"public_root_layout\"] == \"h0-input-available-requested-v2\",\n         \"independent input-availability layout\")\n    for raw_mask, expected in ((root[1], available), (root[2], requested)):\n        mask = words(raw_mask, 4)\n        need(all(v in (0.0, 1.0) for v in mask) and\n             tuple(bool(v) for v in mask) == expected, \"initial mask words\")\n    initial = b\"hepta.live-public.initial.v2\\0\" + b\"\".join("
+        },
+        {
+          "before": "        \"schema\": \"hepta.live-public-floor-witness.v1\", \"forest_sha256\": sha(raw),",
+          "after": "        \"schema\": \"hepta.live-public-floor-witness.v2\", \"forest_sha256\": sha(raw),"
+        },
+        {
+          "before": "        \"binding\": dict(binding), \"requested\": list(requested), \"payloads\": payload_rows,",
+          "after": "        \"binding\": dict(binding), \"requested\": list(requested), \"payloads\": payload_rows,\n        \"input_available\": list(available), \"public_root_layout\": tree[\"public_root_layout\"],"
+        }
+      ]
+    },
+    {
+      "name": "run_live_public_floor.py",
+      "preimage": {
+        "bytes": 17682,
+        "sha256": "9fe550c3abbf58c304c85ff974cbb9ac0ebf772ce13640f1bfc0c299720b4c2d",
+        "git_blob": "a3780c32402d489ab505a8d38f8395469967c7e8"
+      },
+      "postimage": {
+        "bytes": 18713,
+        "sha256": "d7e35d632e7aa4c5c29cd09d42203229ca7f76f1663988efe0fd6bf0063aadd9",
+        "git_blob": "e2d61bf994ad3bc1c7f8fe76e1c35b3d3335d675"
+      },
+      "replacements": [
+        {
+          "before": "FLOOR_SHA = \"dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2\"\n",
+          "after": "FLOOR_SHA = \"dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2\"\nMASK_TREE_SHA = \"cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4\"\n"
+        },
+        {
+          "before": "        need(previous[1] == resource.RLIM_INFINITY or previous[1] >= wanted[1], \"hard limit sufficient\")\n        resource.setrlimit(which, wanted)",
+          "after": "        bounded = tuple(w if p == resource.RLIM_INFINITY else min(p, w)\n                        for p, w in zip(previous, wanted))\n        resource.setrlimit(which, bounded)"
+        },
+        {
+          "before": "torch.tensor(values, dtype=torch.float32).reshape(shape)",
+          "after": "torch.tensor(values, dtype=torch.float32, device=\"cpu\").reshape(shape)"
+        },
+        {
+          "before": "{\"schema\": \"hepta.live-public-floor-experiment.v1\", \"passed\": False,",
+          "after": "{\"schema\": \"hepta.live-public-floor-experiment.v2\", \"passed\": False,"
+        },
+        {
+          "before": "        need(plan[\"schema\"] == \"hepta.live-public-floor-plan.v1\"\n             and plan[\"query\"] == {\"video_id\": \"P06_02\", \"split\": \"train\", \"requested\": [True, False, False, False],",
+          "after": "        need(plan[\"schema\"] == \"hepta.live-public-floor-plan.v2\"\n             and plan[\"query\"] == {\"video_id\": \"P06_02\", \"split\": \"train\",\n                                  \"input_available\": [True, True, True, True],\n                                  \"requested\": [True, False, False, False],"
+        },
+        {
+          "before": "        codec, model_api, tree_api = (loaded[\"neural_media_\"+n] for n in (\"codecs\", \"model\", \"tree\"))",
+          "after": "        codec, model_api = (loaded[\"neural_media_\"+n] for n in (\"codecs\", \"model\"))"
+        },
+        {
+          "before": "        for name in (\"export_live_public_forest\", \"export_live_public_forest_tests\", \"public_history_floor\"):",
+          "after": "        for name in (\"export_live_public_forest\", \"export_live_public_forest_tests\",\n                     \"public_history_floor\", \"independent_mask_tree\"):"
+        },
+        {
+          "before": "            if name == \"public_history_floor\":\n                need(sha(raw) == FLOOR_SHA, \"unchanged strict floor core\")",
+          "after": "            if name == \"public_history_floor\":\n                need(sha(raw) == FLOOR_SHA, \"unchanged strict floor core\")\n            if name == \"independent_mask_tree\":\n                need(sha(raw) == MASK_TREE_SHA, \"fixed independent-mask tree\")"
+        },
+        {
+          "before": "        floor, exporter = new[\"public_history_floor\"], new[\"export_live_public_forest\"]",
+          "after": "        floor, exporter = new[\"public_history_floor\"], new[\"export_live_public_forest\"]\n        tree_api = new[\"independent_mask_tree\"]"
+        },
+        {
+          "before": "        mask = torch.tensor([1, 0, 0, 0], dtype=torch.float32, device=\"cpu\")",
+          "after": "        available = packet[\"mask\"].clone()\n        need([bool(v) for v in available.tolist()] == plan[\"query\"][\"input_available\"],\n             \"actual bank input availability matches frozen query\")\n        requested = torch.tensor([1, 0, 0, 0], dtype=torch.float32, device=\"cpu\")"
+        },
+        {
+          "before": "            \"generator\": {\"checkpoint\": plan[\"initial_files\"], \"science_manifest_sha256\": manifest_sha,\n",
+          "after": "            \"generator\": {\"checkpoint\": plan[\"initial_files\"], \"science_manifest_sha256\": manifest_sha,\n                          \"independent_mask_tree_sha256\": MASK_TREE_SHA,\n"
+        },
+        {
+          "before": "            \"history\": {\"initial\": \"length-framed complete h0 and mask F32LE words\",",
+          "after": "            \"history\": {\"initial\": \"length-framed complete h0, input-availability and requested-output F32LE words\","
+        },
+        {
+          "before": "                 \"binding\": binding, \"input_bank\": bank_fact, \"requested_mask_changed_for_new_experiment\": True,\n",
+          "after": "                 \"binding\": binding, \"input_bank\": bank_fact,\n                 \"input_available\": plan[\"query\"][\"input_available\"],\n                 \"requested_output\": plan[\"query\"][\"requested\"],\n                 \"availability_and_request_separated_for_new_experiment\": True,\n"
+        },
+        {
+          "before": "        tree = tree_api.build_tree(model, packet[\"embedding\"], mask, {})\n",
+          "after": "        tree = tree_api.build_tree_with_masks(model, packet[\"embedding\"], available, requested, {})\n"
+        },
+        {
+          "before": "{\"schema\": \"hepta.live-public-floor-originals.v1\",",
+          "after": "{\"schema\": \"hepta.live-public-floor-originals.v2\","
+        },
+        {
+          "before": "                         \"files\": out.retained(), \"manifest_excludes_itself\": True}, 65536, final=True)\n            except BaseException as exc:",
+          "after": "                         \"files\": out.retained(), \"manifest_excludes_itself\": True}, 65536, final=True)\n                out.retained()  # Include the newly written manifest in complete readback.\n            except BaseException as exc:"
+        }
+      ]
+    },
+    {
+      "name": "export_live_public_forest_tests.py",
+      "preimage": {
+        "bytes": 5745,
+        "sha256": "6c9ec11d002755766fde93fe306288c9d1633d27fdb20ed29c770111e12f562b",
+        "git_blob": "57de53b63b527203f6d344c0cf7510056e8eb4b7"
+      },
+      "postimage": {
+        "bytes": 6311,
+        "sha256": "39c130a6b739927109a90543f555bde39673882e47818228556ee2b91d1d9ea0",
+        "git_blob": "bee26440de8e700c2bacb6e3923f3974cea115f5"
+      },
+      "replacements": [
+        {
+          "before": "    root = (b\"\\0\"*64, raw_mask)\n",
+          "after": "    root = (b\"\\0\"*64, struct.pack(\"<4f\", 1, 1, 1, 1), raw_mask)\n"
+        },
+        {
+          "before": "            \"leaves\": leaves, \"branches\": branches}\n",
+          "after": "            \"leaves\": leaves, \"branches\": branches,\n            \"input_available_modalities\": (True, True, True, True),\n            \"public_root_layout\": \"h0-input-available-requested-v2\"}\n"
+        },
+        {
+          "before": "    return {\"schema\": \"hepta.live-public-floor-fixtures.v1\", \"fixture_kind\": \"structural_only\",",
+          "after": "    bad = copy.deepcopy(base)\n    bad[\"root_key\"] = (bad[\"root_key\"][0], bad[\"root_key\"][2])\n    rejected(\"legacy coupled root cannot omit input-availability words\", bad, \"initial key components\")\n    bad = copy.deepcopy(base)\n    bad[\"input_available_modalities\"] = (True, False, False, False)\n    rejected(\"availability bools cannot replace different raw mask words\", bad, \"initial mask words\")\n    return {\"schema\": \"hepta.live-public-floor-fixtures.v2\", \"fixture_kind\": \"structural_only\","
+        }
+      ]
+    }
+  ],
+  "new_dependency": {
+    "name": "independent_mask_tree.py",
+    "bytes": 19951,
+    "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+    "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2",
+    "package": "e93c168f4557ec01f1fc0f6058ac2282da5150fe"
+  },
+  "old_scientific_files_unchanged": true,
+  "floor_algorithm_unchanged": true,
+  "candidate_executed": false
+}

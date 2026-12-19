@@ -1,0 +1,752 @@
+diff --git a/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest.py b/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest.py
+new file mode 100644
+--- /dev/null
++++ b/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest.py
+@@ -0,0 +1,269 @@
++"""Lossless export of one explicit independent-mask tree, without model execution.
++The complete-byte oracle relaxes the NN's compressed-feedback information.
++"""
++import hashlib
++import json
++import math
++import struct
++from fractions import Fraction as F
++
++MAX_FOREST = 4 * 1024**2
++MAX_WITNESS = 2 * 1024**2
++PAYLOAD_BYTES = (63, 3172, 32044, 12616)
++
++
++def need(ok, reason):
++    if not ok:
++        raise ValueError(reason)
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def canonical(value):
++    return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
++            + "\n").encode("utf-8")
++
++
++def pair(value):
++    need(type(value) is F and 0 <= value <= 1, "quality is an exact unit rational")
++    return [str(value.numerator), str(value.denominator)]
++
++
++def digest_key(key):
++    h = hashlib.sha256()
++    for part in key:
++        word = bytes([part]) if type(part) is int else part
++        need(type(word) is bytes, "original public key bytes")
++        h.update(len(word).to_bytes(8, "big"))
++        h.update(word)
++    return h.hexdigest()
++
++
++def words(raw, count):
++    need(type(raw) is bytes and len(raw) == 4*count, "complete F32 words")
++    values = struct.unpack("<" + str(count) + "f", raw)
++    need(all(math.isfinite(v) for v in values), "finite F32 words")
++    return values
++
++
++def hex_word(value, count):
++    need(type(value) is str and len(value) == 8*count, "complete F32 hex type")
++    raw = bytes.fromhex(value)
++    need(raw.hex() == value, "canonical F32 hex")
++    words(raw, count)
++    return raw
++
++
++def menu(requested, complete):
++    return tuple(m for m in range(4) if requested[m]) + (
++        (4,) if all(not requested[m] or complete[m] for m in range(4)) else ())
++
++
++def export_live(tree, binding, floors):
++    """No hash-to-bytes recovery: requires the evaluated in-memory build_tree result."""
++    need(type(tree) is dict and set(tree) == {
++        "root_key", "root_legal_actions", "requested_modalities",
++        "payloads", "nodes", "leaves", "branches", "input_available_modalities",
++        "public_root_layout"}, "full independent-mask live-tree fields required")
++    need(type(binding) is dict and set(binding) == {
++        "kind", "query_sha256", "generator_sha256", "objective_sha256",
++        "history_contract_sha256"}, "exact external binding fields")
++    need(binding["kind"] == "fixed_generator_trace", "fixed generator declaration")
++    for name, value in binding.items():
++        if name != "kind":
++            need(type(value) is str and len(value) == 64 and
++                 all(c in "0123456789abcdef" for c in value), "binding digest shape")
++    need(type(floors) is tuple and len(floors) == 4, "four fixed quality floors")
++    floor_pairs = [pair(q) for q in floors]
++    requested = tree["requested_modalities"]
++    need(type(requested) is tuple and len(requested) == 4 and any(requested)
++         and all(type(v) is bool for v in requested), "requested mask")
++    root = tree["root_key"]
++    need(type(root) is tuple and len(root) == 3, "initial key components")
++    words(root[0], 16)
++    available = tree["input_available_modalities"]
++    need(type(available) is tuple and len(available) == 4 and any(available)
++         and all(type(v) is bool for v in available)
++         and tree["public_root_layout"] == "h0-input-available-requested-v2",
++         "independent input-availability layout")
++    for raw_mask, expected in ((root[1], available), (root[2], requested)):
++        mask = words(raw_mask, 4)
++        need(all(v in (0.0, 1.0) for v in mask) and
++             tuple(bool(v) for v in mask) == expected, "initial mask words")
++    initial = b"hepta.live-public.initial.v2\0" + b"".join(
++        len(v).to_bytes(8, "big") + v for v in root)
++    need(len(initial) <= 4096, "initial public byte cap")
++    payloads, actor, leaves, branches = (tree[k] for k in
++                                        ("payloads", "nodes", "leaves", "branches"))
++    need(all(type(v) is list for v in (payloads, actor, leaves, branches))
++         and tuple(map(len, (payloads, actor, leaves, branches))) == (76, 9, 73, 8),
++         "complete canonical sizes")
++    payload_rows = []
++    for p in payloads:
++        need(type(p) is dict and {"mode", "raw", "decoded", "complete", "feedback",
++             "sha256", "head_sha256", "quality"} <= set(p), "full live payload fields")
++        need(type(p["mode"]) is int and 0 <= p["mode"] < 4, "payload modality")
++        m, raw = p["mode"], p["raw"]
++        need(type(raw) is bytes and len(raw) <= PAYLOAD_BYTES[m] and
++             (m == 0 or len(raw) == PAYLOAD_BYTES[m]), "complete bounded payload bytes")
++        need(p["sha256"] == sha(raw), "payload full-byte identity")
++        need(type(p["complete"]) is bool and type(p["decoded"]) is tuple
++             and len(p["decoded"]) == 3 and type(p["decoded"][0]) is bool
++             and type(p["decoded"][2]) is str and len(p["decoded"][2]) <= 256,
++             "observed completion and decode status")
++        need(not p["complete"] or p["decoded"][0], "complete output has valid decode")
++        need(type(p["feedback"]) is list and len(p["feedback"]) == 16 and
++             all(type(v) in (float, int) and math.isfinite(v) for v in p["feedback"]),
++             "actual compressed feedback")
++        head_sha = p["head_sha256"]
++        need(type(head_sha) is str and len(head_sha) == 64 and
++             all(c in "0123456789abcdef" for c in head_sha), "head digest shape")
++        payload_rows.append({
++            "mode": m, "raw_hex": raw.hex(), "bytes": len(raw), "sha256": p["sha256"],
++            "quality": pair(p["quality"]), "complete": p["complete"],
++            "decoded_valid": p["decoded"][0], "decode_status": p["decoded"][2],
++            "feedback_f64_hex": struct.pack("<16d", *p["feedback"]).hex(),
++            "head_sha256": head_sha})
++    need([p["mode"] for p in payloads[:4]] == list(range(4)), "four initial outputs")
++    expected = [([0, 1, 2, 3], 0, ["STOP"], 64*actor[0]["integer_counts"][4])]
++    keys, currents = [root], [list(range(4))]
++    for i in range(8):
++        a, s, first, stop = i//2, (-1, 1)[i % 2], 4+9*i, 1+9*i
++        current = list(range(4))
++        current[a] = first
++        key = root + (a, payloads[first]["raw"])
++        keys.append(key)
++        currents.append(current)
++        need(payloads[first]["mode"] == a, "first emission modality")
++        b = branches[i]
++        need(b["first_action"] == a and b["public_key"] == key and b["stop_leaf"] == stop
++             and b["refine_leaves"] == [[stop+1+2*j, stop+2+2*j] for j in range(4)],
++             "complete canonical first branch")
++        k, ell = actor[0]["integer_counts"], actor[i+1]["integer_counts"]
++        expected.append((current, 1, [a, s, "STOP"], 2*k[a]*ell[4]))
++        for j in range(4):
++            for ti, t in enumerate((-1, 1)):
++                pid = first+1+2*j+ti
++                need(payloads[pid]["mode"] == j, "second emission modality")
++                terminal = list(current)
++                terminal[j] = pid
++                expected.append((terminal, 2, [a, s, j, t], k[a]*ell[j]))
++    same_history, actor_rows = {}, []
++    for i, (node, key, current) in enumerate(zip(actor, keys, currents)):
++        complete = tuple(payloads[j]["complete"] for j in current)
++        legal, count = menu(requested, complete), node["integer_counts"]
++        need(type(count) is list and len(count) == 5 and
++             all(type(v) is int and 0 <= v <= 16 for v in count) and sum(count) == 16
++             and all((count[j] > 0) == (j in legal) for j in range(5)),
++             "actual complete legal count menu")
++        need(node["remaining_refines"] == (2 if i == 0 else 1) and
++             node["completed_modalities"] == list(complete) and
++             node["legal_actions"] == list(legal) and
++             node["public_history_sha256"] == digest_key(key), "actor public-state linkage")
++        state, policy = hex_word(node["state_f32_hex"], 16), hex_word(node["policy_f32_hex"], 5)
++        need(all(p > 0 for p in words(policy, 5)), "positive actual policy words")
++        if i == 0:
++            need(state == root[0] and tree["root_legal_actions"] == legal, "root state/menu")
++        else:
++            need(branches[i-1]["legal_actions"] == list(legal), "continuation menu")
++        fact = (state, policy, tuple(count), legal, complete)
++        need(same_history.setdefault(key, fact) == fact, "same full history / same actual actor")
++        # These indices are lossless audit references, never policy information.
++        actor_rows.append({
++            "canonical_node": i, "history_steps": [] if i == 0 else [
++                {"action": (i-1)//2, "payload_id": 4+9*(i-1)}],
++            "public_history_sha256": digest_key(key),
++            "state_f32_hex": state.hex(), "policy_f32_hex": policy.hex(),
++            "counts": list(count), "legal_actions": list(legal),
++            "complete": list(complete), "remaining_refines": 2 if i == 0 else 1})
++    canonical_leaves = []
++    for leaf, (ids, depth, path, count) in zip(leaves, expected):
++        complete = all(not requested[m] or payloads[pid]["complete"] for m, pid in enumerate(ids))
++        qs = [payloads[pid]["quality"] for pid in ids]
++        joint, fee = sum(qs, F(0))/8 + min(qs)/2, F(8+5*depth+1+(depth < 2), 64)
++        reward = joint-fee if complete else F(-1)
++        status = "complete" if complete else ("horizon_failure" if depth == 2 else "illegal_stop")
++        need(leaf["payload_ids"] == ids and leaf["depth"] == depth and leaf["path"] == path
++             and type(leaf["count"]) is int and leaf["count"] == count
++             and leaf["structural_complete"] is complete and leaf["terminal_status"] == status
++             and leaf["quality"] == joint and leaf["fee"] == fee and leaf["reward"] == reward
++             and type(leaf["reward_q32_raw"]) is int
++             and leaf["reward_q32_raw"] == round(reward*(1 << 32)), "canonical leaf/reward binding")
++        need(depth == 2 or count == 0 or complete, "positive STOP cannot be incomplete")
++        canonical_leaves.append({
++            "payload_ids": ids, "depth": depth, "path": path, "original_count": count,
++            "qualities": [pair(q) for q in qs], "status": status,
++            "reward_q32_raw": leaf["reward_q32_raw"],
++            "joint_quality": pair(joint), "fee": pair(fee),
++            "reward": [str(reward.numerator), str(reward.denominator)]})
++    need(sum(l["original_count"] for l in canonical_leaves) == 1024, "original total count")
++    nodes, terminal_links, decision_links, visited = [], [], [], set()
++
++    def terminal(index, probability):
++        need(index not in visited, "unique latent terminal")
++        visited.add(index)
++        row = canonical_leaves[index]
++        need(row["status"] != "illegal_stop" and
++             probability == F(row["original_count"], 1024), "actor leaf probability / legality")
++        node_id = len(nodes)
++        nodes.append({"kind": "terminal", "status": row["status"],
++                      "reward_q32_raw": row["reward_q32_raw"], "qualities": row["qualities"]})
++        terminal_links.append({"forest_node": node_id, "canonical_leaf": index,
++                               "actor_probability": pair(probability)})
++        return node_id
++
++    def decision(index, probability):
++        node_id = len(nodes)
++        row = actor_rows[index]
++        nodes.append({"kind": "decision", "requested": list(requested),
++                      "complete": row["complete"], "branches": []})
++        decision_links.append({"forest_node": node_id, "canonical_actor_node": index})
++        for action in row["legal_actions"]:
++            mass = probability * F(row["counts"][action], 16)
++            outcomes = []
++            if action == 4:
++                leaf = 0 if index == 0 else branches[index-1]["stop_leaf"]
++                outcomes.append({"probability": ["1", "1"], "observation_hex": "",
++                                 "next": terminal(leaf, mass)})
++            else:
++                for si in range(2):
++                    if index == 0:
++                        i = 2*action+si
++                        pid, child = 4+9*i, decision(i+1, mass/2)
++                    else:
++                        pid = 4+9*(index-1)+1+2*action+si
++                        child = terminal(branches[index-1]["refine_leaves"][action][si], mass/2)
++                    outcomes.append({"probability": ["1", "2"],
++                                     "observation_hex": payloads[pid]["raw"].hex(), "next": child})
++            nodes[node_id]["branches"].append({"action": action, "outcomes": outcomes})
++        return node_id
++
++    root_id = decision(0, F(1))
++    need(root_id == 0 and len(nodes) <= 1024 and
++         all(i in visited or row["original_count"] == 0 for i, row in enumerate(canonical_leaves))
++         and sum((F(*map(int, r["actor_probability"])) for r in terminal_links), F(0)) == 1,
++         "complete legal forest / retained failure mass")
++    forest = {"schema": "hepta.public-history-floor-input.v1", "binding": dict(binding),
++              "eta": ["1", "1"], "horizon": 2, "floor_scope": "fixed_initial",
++              "floor": floor_pairs, "roots": [{"node": 0, "public_initial_hex": initial.hex(),
++                                               "weight": ["1", "1"]}], "nodes": nodes}
++    raw = canonical(forest)
++    need(len(raw) <= MAX_FOREST, "strict forest exceeds unchanged 4 MiB input cap")
++    witness = {
++        "schema": "hepta.live-public-floor-witness.v2", "forest_sha256": sha(raw),
++        "initial_components_hex": [v.hex() for v in root], "public_initial_hex": initial.hex(),
++        "binding": dict(binding), "requested": list(requested), "payloads": payload_rows,
++        "input_available": list(available), "public_root_layout": tree["public_root_layout"],
++        "actor_nodes": actor_rows, "canonical_leaves": canonical_leaves,
++        "decision_links": decision_links, "terminal_links": terminal_links,
++        "original_total_count": 1024, "canonical_path_count": 73,
++        "chance_contract": "each chosen refinement has independent equiprobable -1,+1",
++        "innovation_signs_in_public_history": False, "same_history_checked_by_full_bytes": True,
++        "payload_references_are_lossless_audit_indices_not_policy_inputs": True,
++        "raw_byte_oracle_is_information_relaxation": True,
++        "nn_policy_representability_established": False,
++        "provenance_authenticated_here": False, "deployment_authority": False}
++    need(len(canonical(witness)) <= MAX_WITNESS, "lossless witness exceeds 2 MiB")
++    return raw, witness
+diff --git a/control/continuation_20261217/live_public_floor_export_v2/run_live_public_floor.py b/control/continuation_20261217/live_public_floor_export_v2/run_live_public_floor.py
+new file mode 100644
+--- /dev/null
++++ b/control/continuation_20261217/live_public_floor_export_v2/run_live_public_floor.py
+@@ -0,0 +1,345 @@
++"""One fresh live-tree/floor experiment; no training, resampling or encoder calls."""
++import argparse
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import resource
++import signal
++import stat
++import struct
++import sys
++import time
++import traceback
++import types
++from fractions import Fraction as F
++
++START = time.monotonic()
++DEADLINE = START + 50
++TOTAL_OUTPUT = 4 * 1024**2
++INPUT_CAP = 16 * 1024**2
++INPUTS = {}
++SOURCE_MANIFEST_SHA = "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8"
++WORKER_SHA = "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446"
++FLOOR_SHA = "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2"
++MASK_TREE_SHA = "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4"
++INITIAL_SHA = "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348"
++
++
++def need(ok, message):
++    if not ok:
++        raise ValueError(message)
++
++
++def clock():
++    need(time.monotonic() < DEADLINE, "whole cooperative computation deadline")
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def canonical(value):
++    return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)+"\n").encode()
++
++
++def parse(raw):
++    def unique(pairs):
++        result = {}
++        for k, v in pairs:
++            need(k not in result, "duplicate JSON key")
++            result[k] = v
++        return result
++    def reject(_):
++        raise ValueError("nonfinite JSON")
++    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)
++
++
++def seven(s):
++    return [s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns]
++
++
++def read(path, cap, expected=None):
++    clock()
++    path = Path(path)
++    need(path.is_absolute() and ".." not in path.parts and path.resolve(strict=True) == path,
++         "canonical absolute input without symbolic links")
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++    with os.fdopen(fd, "rb") as f:
++        before = os.fstat(f.fileno())
++        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++             and 0 <= before.st_size <= cap, "bounded single-link regular input")
++        raw = f.read(cap+1)
++        after = os.fstat(f.fileno())
++    need(seven(before) == seven(after) == seven(os.stat(path, follow_symlinks=False))
++         and len(raw) == before.st_size, "input stat and complete length stable")
++    row = {"bytes": len(raw), "sha256": sha(raw), "stat": seven(before)}
++    if expected is not None:
++        need(type(expected["bytes"]) is int and row["bytes"] == expected["bytes"]
++             and row["sha256"] == expected["sha256"], "externally fixed full input identity")
++    need(INPUTS.setdefault(str(path), row) == row, "same input path / same observed bytes and stat")
++    need(sum(r["bytes"] for r in INPUTS.values()) <= INPUT_CAP, "explicit input unique byte cap")
++    return raw
++
++
++def module(name, raw, path):
++    value = types.ModuleType(name)
++    value.__file__ = str(path)
++    sys.modules[name] = value
++    exec(compile(raw, str(path), "exec"), value.__dict__)
++    return value
++
++
++class Output:
++    def __init__(self, root):
++        self.root = Path(root)
++        need(self.root.is_absolute() and self.root.parent.resolve(strict=True) == self.root.parent
++             and self.root.name == "run_01", "fresh canonical output root")
++        self.root.mkdir(mode=0o700, exist_ok=False)
++        self.created, self.reserved = {}, 0
++
++    def write(self, name, raw, cap, final=False):
++        if not final:
++            clock()
++        need(type(raw) is bytes and len(raw) <= cap and "/" not in name and
++             name not in self.created and len(self.created) < 8, "bounded unique output")
++        ceiling = TOTAL_OUTPUT if final else TOTAL_OUTPUT-192*1024
++        need(self.reserved+len(raw) <= ceiling, "total output with final reserve")
++        self.reserved += len(raw)
++        self.created[name] = {"planned_bytes": len(raw), "write_complete": False}
++        fd = os.open(self.root/name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++        with os.fdopen(fd, "wb") as f:
++            need(f.write(raw) == len(raw), "full output write")
++            f.flush()
++            os.fsync(f.fileno())
++        self.created[name]["write_complete"] = True
++        self.created[name].update(bytes=len(raw), sha256=sha(raw))
++
++    def json(self, name, value, cap, final=False):
++        self.write(name, canonical(value), cap, final)
++
++    def retained(self):
++        rows = {}
++        for name, item in self.created.items():
++            path = self.root/name
++            if not path.exists():
++                rows[name] = {**item, "file_present": False}
++                continue
++            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
++            with os.fdopen(fd, "rb") as f:
++                st = os.fstat(f.fileno())
++                need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and st.st_size <= item["planned_bytes"],
++                     "retained bounded output")
++                raw = f.read(item["planned_bytes"]+1)
++                need(seven(st) == seven(os.fstat(f.fileno())) ==
++                     seven(os.stat(path, follow_symlinks=False)), "retained file stable")
++            need(not item["write_complete"] or (len(raw) == item["bytes"] and sha(raw) == item["sha256"]),
++                 "complete saved output byte identity")
++            rows[name] = {**item, "file_present": True, "bytes": len(raw), "sha256": sha(raw),
++                          "stat": seven(st)}
++        return rows
++
++
++def limits():
++    need(sys.platform == "linux" and sys.flags.optimize == 0, "dedicated Linux nonoptimized child")
++    for which, wanted in ((resource.RLIMIT_CPU, (50, 51)), (resource.RLIMIT_FSIZE, (TOTAL_OUTPUT,)*2)):
++        previous = resource.getrlimit(which)
++        bounded = tuple(w if p == resource.RLIM_INFINITY else min(p, w)
++                        for p, w in zip(previous, wanted))
++        resource.setrlimit(which, bounded)
++    allowed = os.sched_getaffinity(0)
++    need(bool(allowed), "nonempty affinity")
++    os.sched_setaffinity(0, {min(allowed)})
++    def timeout(_signum, _frame):
++        raise TimeoutError("fixed child wall or CPU limit")
++    signal.signal(signal.SIGALRM, timeout)
++    signal.signal(signal.SIGXCPU, timeout)
++    signal.alarm(55)
++    for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
++        os.environ[name] = "1"
++    return sorted(allowed)
++
++
++def restore(model_api, torch, raw, layout):
++    need(sha(raw) == INITIAL_SHA and len(raw) == 4*model_api.PARAMETERS
++         and layout["parameters"] == model_api.PARAMETERS
++         and layout["initial_fusion"] == model_api.FUSION
++         and layout["static_output_feedback"] is False, "fixed initial checkpoint and behavior")
++    result, offset = model_api.NeuralMedia(static=False), 0
++    need(len(layout["layout"]) == len(model_api.SHAPES), "complete parameter layout")
++    with torch.no_grad():
++        for row, (name, shape) in zip(layout["layout"], model_api.SHAPES):
++            count = math.prod(shape)
++            need(row == {"name": name, "shape": list(shape), "offset": offset, "bytes": 4*count},
++                 "actual shape/order/offset")
++            values = struct.unpack_from("<"+str(count)+"f", raw, offset)
++            need(all(math.isfinite(v) and abs(v) <= 4 for v in values), "finite bounded restored words")
++            result.weights[name].copy_(torch.tensor(values, dtype=torch.float32, device="cpu").reshape(shape))
++            offset += 4*count
++    rebuilt, rebuilt_layout = result.checkpoint()
++    need(offset == len(raw) and rebuilt == raw and rebuilt_layout == layout, "bit-exact full checkpoint restore")
++    result.eval()
++    return result
++
++
++def run(args):
++    out, result = None, {"schema": "hepta.live-public-floor-experiment.v2", "passed": False,
++                         "pipeline_completed": False, "deployment_authority": False,
++                         "full_multimodal_floor_solved": False, "nn_attainability_claimed": False}
++    try:
++        initial_affinity = limits()
++        plan_raw = read(args.plan, 65536)
++        need(sha(plan_raw) == args.plan_sha256, "fixed plan bytes")
++        plan = parse(plan_raw)
++        need(plan["schema"] == "hepta.live-public-floor-plan.v2"
++             and plan["query"] == {"video_id": "P06_02", "split": "train",
++                                  "input_available": [True, True, True, True],
++                                  "requested": [True, False, False, False],
++                                  "horizon": 2, "floor": [["1", "4"], ["0", "1"], ["0", "1"], ["0", "1"]]},
++             "one predeclared small-domain query")
++        own = read(Path(__file__), 65536)
++        need(sha(own) == args.source_sha256, "fixed runner bytes")
++        out = Output(Path(plan["task_root"])/"run_01")
++        need(sys.executable == plan["python"]["path"], "declared original interpreter path")
++        read(Path(sys.executable).resolve(strict=True), 9*1024**2, plan["python"]["resolved_file"])
++        read(plan["runtime_lock"]["path"], 65536, plan["runtime_lock"]["identity"])
++        base = Path(plan["science_root"])
++        worker_raw = read(base/"neural_media_worker.py", 65536)
++        need(sha(worker_raw) == WORKER_SHA, "frozen worker definitions")
++        worker = module("frozen_live_worker", worker_raw, base/"neural_media_worker.py")
++        def relative(root, name, cap):
++            need(type(name) is str and name and not name.startswith("/") and
++                 all(p not in ("", ".", "..") for p in name.split("/")), "relative original input")
++            return read(Path(root)/name, cap)
++        worker.read_relative = relative
++        loaded, scientific_sources, manifest_sha = worker.load_sources(base, SOURCE_MANIFEST_SHA)
++        codec, model_api = (loaded["neural_media_"+n] for n in ("codecs", "model"))
++        torch = model_api.torch
++        need(torch.__version__ == "2.14.1+cpu", "fixed Torch CPU version")
++        torch.set_num_threads(1)
++        torch.set_num_interop_threads(1)
++        torch.use_deterministic_algorithms(True)
++        new = {}
++        for name in ("export_live_public_forest", "export_live_public_forest_tests",
++                     "public_history_floor", "independent_mask_tree"):
++            path = Path(plan["task_root"])/(name+".py")
++            raw = read(path, 65536, plan["sources"][name+".py"])
++            if name == "public_history_floor":
++                need(sha(raw) == FLOOR_SHA, "unchanged strict floor core")
++            if name == "independent_mask_tree":
++                need(sha(raw) == MASK_TREE_SHA, "fixed independent-mask tree")
++            new[name] = module(name, raw, path)
++        floor, exporter = new["public_history_floor"], new["export_live_public_forest"]
++        tree_api = new["independent_mask_tree"]
++        budget = floor.Budget(seconds=45)
++        budget.deadline = min(budget.deadline, DEADLINE)
++        fixture_report = new["export_live_public_forest_tests"].run(exporter, floor, budget)
++        out.json("structural_fixtures.json", fixture_report, 16384)
++        old_root = Path(plan["prior_run_root"])
++        old_manifest = parse(read(old_root/"ARTIFACT_MANIFEST.json", 131072, plan["prior_manifest"]))
++        originals = []
++        for name in ("calculation/checkpoints/initial.f32le", "calculation/checkpoints/initial.layout.json"):
++            expected = plan["initial_files"][name]
++            need(old_manifest["files"][name] == expected, "checkpoint named in actual prior manifest")
++            originals.append(read(old_root/name, 4*1024**2, expected))
++        model = restore(model_api, torch, originals[0], parse(originals[1]))
++        packets, bank_ids, bank_fact = worker.load_bank(
++            Path(plan["bank_root"]), plan["bank_manifest"]["sha256"], codec, torch)
++        packet = next(p for p in packets if p["video_id"] == "P06_02")
++        need(packet["split"] == "train", "fixed training context")
++        available = packet["mask"].clone()
++        need([bool(v) for v in available.tolist()] == plan["query"]["input_available"],
++             "actual bank input availability matches frozen query")
++        requested = torch.tensor([1, 0, 0, 0], dtype=torch.float32, device="cpu")
++        binding_facts = {
++            "generator": {"checkpoint": plan["initial_files"], "science_manifest_sha256": manifest_sha,
++                          "independent_mask_tree_sha256": MASK_TREE_SHA,
++                          "policy_class": "vary legal count policies; frozen emission/transition checkpoint"},
++            "objective": {"target_sha256": packet["target_sha256"], "quality": "sum(q)/8+min(q)/2",
++                          "depth_fees": [["5", "32"], ["15", "64"], ["19", "64"]],
++                          "failure_reward": ["-1", "1"], "reward": "terminal Q32 ties-even", "eta": ["1", "1"]},
++            "history": {"initial": "length-framed complete h0, input-availability and requested-output F32LE words",
++                        "step": "chosen action and full emitted bytes, no innovation sign",
++                        "oracle_information": "complete bytes; NN uses 15 feedback means plus validity"}},
++        binding = {"kind": "fixed_generator_trace", "query_sha256": sha(canonical(plan["query"]))}
++        for name in ("generator", "objective", "history"):
++            key = "history_contract_sha256" if name == "history" else name+"_sha256"
++            binding[key] = sha(canonical(binding_facts[name]))
++        out.json("provenance.json", {"plan_sha256": sha(plan_raw), "binding_facts": binding_facts,
++                 "binding": binding, "input_bank": bank_fact,
++                 "input_available": plan["query"]["input_available"],
++                 "requested_output": plan["query"]["requested"],
++                 "availability_and_request_separated_for_new_experiment": True,
++                 "original_bank_unchanged": True, "initial_affinity": initial_affinity,
++                 "outer_memory_limit_required": 1073741824, "new_encoder_forwards": 0,
++                 "initialization_or_training_invoked": False}, 65536)
++        clock()
++        tree = tree_api.build_tree_with_masks(model, packet["embedding"], available, requested, {})
++        # No target, floor, context ID or evaluation object was supplied to build_tree.
++        tree_api.evaluate_tree(tree, packet["targets"])
++        forest_raw, witness = exporter.export_live(tree, binding, (F(1, 4), F(0), F(0), F(0)))
++        need(len(forest_raw) <= 65536, "this text-only forest storage bound")
++        out.write("forest.json", forest_raw, 65536)
++        out.json("live_witness.json", witness, 2*1024**2)
++        data, _, roots, compiled, groups, _ = floor.compile_input(forest_raw, budget)
++        n = len(compiled)
++        e = sum(len(outcomes) for node in compiled.values() if node["kind"] == "decision"
++                for _, outcomes in node["branches"])
++        a = sum(len(node["branches"]) for node in compiled.values() if node["kind"] == "decision")
++        policies = math.prod(math.comb(15, len(g["descriptor"][3])-1) for g in groups)
++        need(n <= 10 and e <= 9 and a <= 6 and len(roots) == 1 and len(groups) <= 3
++             and policies <= 3375, "actual one-root small-domain enumeration shape")
++        clock()
++        oracle = floor.solve(forest_raw, budget, policy_cap=4096)
++        out.json("floor_result.json", oracle, 1024**2)
++        rebuilt, _ = model.checkpoint()
++        need(rebuilt == originals[0], "frozen generator words unchanged")
++        for path, observed in list(INPUTS.items()):
++            read(path, observed["bytes"], observed)
++        result.update(pipeline_completed=True, input_and_source_postcheck_passed=True,
++                      strict_forest_sha256=sha(forest_raw), source_manifest_sha256=manifest_sha,
++                      canonical_paths=73, payloads_saved=76, live_tree_policy_calls=9,
++                      live_tree_head_emissions=76, live_tree_byte_decodes=76, input_validation_decodes=128,
++                      solver_status=oracle["status"], solver_enumeration_complete=oracle["enumeration_complete"],
++                      actual_shape={"nodes": n, "chance_edges": e, "action_branches": a, "roots": 1,
++                                    "groups": len(groups), "count_policies": policies,
++                                    "evaluate_work_per_policy": n+14*(e+a+1)},
++                      all_canonical_text_qualities_zero=all(
++                          p["quality"] == F(0) for p in tree["payloads"] if p["mode"] == 0),
++                      information_scope="fixed initial/context; full bytes relax compressed NN feedback",
++                      input_files=INPUTS, shared_oracle_work=budget.work,
++                      model_rng_calls=0, frozen_generator_checkpoint_sha256=INITIAL_SHA)
++        result["passed"] = (oracle["input_validated"] and oracle["enumeration_complete"]
++                            and oracle["status"] in ("complete", "infeasible_exact"))
++    except BaseException as exc:
++        result.update(error={"type": type(exc).__name__, "message": str(exc)[:1024],
++                             "traceback": traceback.format_exc()[-4096:]})
++    finally:
++        usage = resource.getrusage(resource.RUSAGE_SELF)
++        result["cost_observed_before_final_publication"] = {
++            "wall_seconds": time.monotonic()-START, "cpu_user_seconds": usage.ru_utime,
++            "cpu_system_seconds": usage.ru_stime, "peak_rss_bytes": usage.ru_maxrss*1024}
++        if out is not None:
++            try:
++                result["retained_before_report"] = out.retained()
++                out.json("verification.json", result, 131072, final=True)
++                out.json("ARTIFACT_MANIFEST.json", {"schema": "hepta.live-public-floor-originals.v2",
++                         "files": out.retained(), "manifest_excludes_itself": True}, 65536, final=True)
++                out.retained()  # Include the newly written manifest in complete readback.
++            except BaseException as exc:
++                result["publication_error"] = {"type": type(exc).__name__, "message": str(exc)[:512]}
++                result["passed"] = False
++        signal.alarm(0)
++    print(json.dumps({"passed": result["passed"], "error": result.get("error"),
++                      "publication_error": result.get("publication_error"),
++                      "output": str(out.root) if out is not None else None}, separators=(",", ":")))
++    return 0 if result["passed"] else 2
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--plan", required=True)
++    parser.add_argument("--plan-sha256", required=True)
++    parser.add_argument("--source-sha256", required=True)
++    raise SystemExit(run(parser.parse_args()))
+diff --git a/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest_tests.py b/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest_tests.py
+new file mode 100644
+--- /dev/null
++++ b/control/continuation_20261217/live_public_floor_export_v2/export_live_public_forest_tests.py
+@@ -0,0 +1,123 @@
++"""Bounded structural fixtures, separate from the one real frozen-generator tree."""
++import copy
++import struct
++from fractions import Fraction as F
++
++
++def fixture(api, equal=False, incomplete=False):
++    requested, raw_mask = (True, False, False, False), struct.pack("<4f", 1, 0, 0, 0)
++    root = (b"\0"*64, struct.pack("<4f", 1, 1, 1, 1), raw_mask)
++    payloads, nodes, leaves, branches = [], [], [], []
++    count = [16, 0, 0, 0, 0] if incomplete else [8, 0, 0, 0, 8]
++
++    def emit(mode, sign=0):
++        raw = ((b"x" if equal or sign != 1 else b"y") if mode == 0
++               else bytes(api.PAYLOAD_BYTES[mode]))
++        payloads.append({"mode": mode, "raw": raw, "decoded": (not incomplete if mode == 0 else True, (), "fixture"),
++                         "complete": not incomplete if mode == 0 else True,
++                         "feedback": [0.0]*15+[1.0], "sha256": api.sha(raw),
++                         "head_sha256": "0"*64, "quality": F(0)})
++        return len(payloads)-1
++
++    def node(key, remaining, current):
++        complete = [payloads[i]["complete"] for i in current]
++        legal = list(api.menu(requested, complete))
++        nodes.append({"public_history_sha256": api.digest_key(key),
++                      "state_f32_hex": root[0].hex(), "policy_f32_hex": struct.pack("<5f", *([0.2]*5)).hex(),
++                      "integer_counts": list(count), "remaining_refines": remaining,
++                      "legal_actions": legal, "completed_modalities": complete})
++        return legal
++
++    def leaf(ids, depth, path, mass):
++        complete = payloads[ids[0]]["complete"]
++        fee = F(8+5*depth+1+(depth < 2), 64)
++        reward = -fee if complete else F(-1)
++        leaves.append({"payload_ids": list(ids), "count": mass, "depth": depth, "path": path,
++                       "structural_complete": complete,
++                       "terminal_status": "complete" if complete else
++                                          ("horizon_failure" if depth == 2 else "illegal_stop"),
++                       "quality": F(0), "fee": fee, "reward": reward,
++                       "reward_q32_raw": round(reward*(1 << 32))})
++        return len(leaves)-1
++
++    initial = [emit(m) for m in range(4)]
++    root_legal = tuple(node(root, 2, initial))
++    leaf(initial, 0, ["STOP"], 64*count[4])
++    for a in range(4):
++        for s in (-1, 1):
++            first = emit(a, s)
++            current = list(initial)
++            current[a] = first
++            key = root + (a, payloads[first]["raw"])
++            legal = node(key, 1, current)
++            stop = leaf(current, 1, [a, s, "STOP"], 2*count[a]*count[4])
++            refinement = []
++            for b in range(4):
++                indices = []
++                for t in (-1, 1):
++                    last = emit(b, t)
++                    ids = list(current)
++                    ids[b] = last
++                    indices.append(leaf(ids, 2, [a, s, b, t], count[a]*count[b]))
++                refinement.append(indices)
++            branches.append({"first_action": a, "public_key": key, "legal_actions": legal,
++                             "stop_leaf": stop, "refine_leaves": refinement})
++    return {"root_key": root, "root_legal_actions": root_legal,
++            "requested_modalities": requested, "payloads": payloads, "nodes": nodes,
++            "leaves": leaves, "branches": branches,
++            "input_available_modalities": (True, True, True, True),
++            "public_root_layout": "h0-input-available-requested-v2"}
++
++
++def run(api, floor, budget):
++    binding = {name: "0"*64 for name in (
++        "query_sha256", "generator_sha256", "objective_sha256", "history_contract_sha256")}
++    binding["kind"] = "fixed_generator_trace"
++    results = []
++
++    def accepted(name, tree, groups, nodes, failures):
++        raw, witness = api.export_live(tree, binding, (F(0),)*4)
++        data, _, _, compiled, public, _ = floor.compile_input(raw, budget)
++        assert len(public) == groups and len(data["nodes"]) == nodes
++        assert sum(x.get("failure", False) for x in compiled.values()) == failures
++        assert len(witness["canonical_leaves"]) == 73 and len(witness["payloads"]) == 76
++        results.append({"name": name, "passed": True})
++
++    def rejected(name, tree, message):
++        try:
++            api.export_live(tree, binding, (F(0),)*4)
++        except ValueError as exc:
++            assert message in str(exc)
++            results.append({"name": name, "passed": True})
++        else:
++            raise AssertionError("expected rejection: "+name)
++
++    base = fixture(api)
++    accepted("different complete bytes remain distinct despite equal compressed feedback", base, 3, 10, 0)
++    accepted("identical observed bytes share actor policy but keep both chance outcomes",
++             fixture(api, equal=True), 2, 10, 0)
++    accepted("incomplete STOP is excluded, all four positive horizon failures retained",
++             fixture(api, incomplete=True), 3, 7, 4)
++    bad = copy.deepcopy(base)
++    del bad["payloads"][0]["raw"]
++    rejected("hash-only payload cannot replace original bytes", bad, "full live payload")
++    bad = copy.deepcopy(base)
++    bad["payloads"][4]["raw"] = b"z"
++    rejected("changed byte under old identity", bad, "payload full-byte identity")
++    bad = fixture(api, equal=True)
++    bad["nodes"][2]["integer_counts"] = [7, 0, 0, 0, 9]
++    rejected("equal full history cannot carry different actor counts", bad, "same full history")
++    bad = copy.deepcopy(base)
++    bad["leaves"].pop()
++    rejected("omitted canonical branch is not normalized away", bad, "complete canonical sizes")
++    bad = copy.deepcopy(base)
++    bad["leaves"][0]["reward_q32_raw"] += 1
++    rejected("terminal numerical reward cannot drift", bad, "canonical leaf/reward")
++    bad = copy.deepcopy(base)
++    bad["root_key"] = (bad["root_key"][0], bad["root_key"][2])
++    rejected("legacy coupled root cannot omit input-availability words", bad, "initial key components")
++    bad = copy.deepcopy(base)
++    bad["input_available_modalities"] = (True, False, False, False)
++    rejected("availability bools cannot replace different raw mask words", bad, "initial mask words")
++    return {"schema": "hepta.live-public-floor-fixtures.v2", "fixture_kind": "structural_only",
++            "passed": True, "cases": results, "real_generator_or_quality_evidence": False}
