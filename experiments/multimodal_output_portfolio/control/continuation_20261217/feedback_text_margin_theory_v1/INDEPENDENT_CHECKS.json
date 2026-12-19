@@ -1,0 +1,304 @@
+{
+  "schema": "hepta.feedback-state-margin.independent-manual-review.v1",
+  "status": "PASS_CONDITIONAL_THEORY_AND_FROZEN_INTERFACE_SCOPE",
+  "document": {
+    "git_blob": "934228285a0f725745fec56303204dd4656bbd08",
+    "bytes": 14143,
+    "sha256": "da32595371ffa4a3141fb118c5be080eaa4212239f705a3c906c02193ccb4434",
+    "lines": 174
+  },
+  "sources": [
+    {
+      "name": "theory",
+      "git_blob": "934228285a0f725745fec56303204dd4656bbd08",
+      "bytes": 14143,
+      "lines": 174,
+      "stored_equal": true
+    },
+    {
+      "name": "model",
+      "git_blob": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+      "bytes": 20923,
+      "lines": 411,
+      "stored_equal": true
+    },
+    {
+      "name": "tree",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+      "bytes": 18204,
+      "lines": 359,
+      "stored_equal": true
+    },
+    {
+      "name": "codec",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "bytes": 11489,
+      "lines": 292,
+      "stored_equal": true
+    }
+  ],
+  "candidates": {
+    "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+    "bytes": 37741,
+    "read_scope": "complete raw fetched; eight selected train identity/ASCII bytes/lengths examined; original candidate-status fields not treated as later actual media state"
+  },
+  "actuals": [
+    {
+      "git_blob": "4f4b994e092cda150e04506b45777e75d07d5be9",
+      "bytes": 139501,
+      "sha256": "8876f449035d623ee17cbbd35b25f7d2e311761f2939c4dfbeb1eca6a063d4a9",
+      "scope": "previous complete read and pure-JSON verification; no new scientific recomputation"
+    },
+    {
+      "git_blob": "39c99fe7a3e001407ab9388717aea15242bff2f6",
+      "bytes": 10479,
+      "sha256": "e094ad16407aef7de1d99832ddc3f1439cd4ff68941da02813056a4d7a6d5656",
+      "scope": "previous complete read and identity check"
+    }
+  ],
+  "manual_checks": [
+    {
+      "number": 1,
+      "id": "path_total",
+      "statement": "1 + 8*(1+8) = 73",
+      "scope": "fixed full H=2 tree; no policy-mass exclusion",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 2,
+      "id": "root0_retained",
+      "statement": "1 + 6 + 36 = 43",
+      "scope": "STOP or no text refinement",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 3,
+      "id": "first_text_retained",
+      "statement": "2 + 12 = 14",
+      "scope": "first text then STOP or non-text",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 4,
+      "id": "root3_retained",
+      "statement": "43 + 14 = 57; 73 - 57 = 16",
+      "scope": "last text paths remain unproved",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 5,
+      "id": "exact_mu_gain",
+      "statement": "6263400 = 73*85800; 57*85800 - 4356731 = 533869",
+      "scope": "comparison only to actual reported old train text mean",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 6,
+      "id": "view_upper",
+      "statement": "3 + 8*2 = 19; 8*19 = 152",
+      "scope": "pre-dedup upper bound",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 7,
+      "id": "conditional_text_feedback",
+      "statement": "same actual target bytes => same codec feedback => same advance words",
+      "scope": "requires same F32 arithmetic contract",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 8,
+      "id": "numeric_branch_invariance",
+      "statement": "frozen non-text parameters => unchanged first numeric bytes and feedback",
+      "scope": "head0-only edit",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 9,
+      "id": "last_text_induction",
+      "statement": "all indexed final text probes yield target; other final actions preserve certified text",
+      "scope": "current H=2",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 10,
+      "id": "feature_interface",
+      "statement": "base h, innovation, private tanh(h+sigma*d) are distinct",
+      "scope": "no double transformation",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 11,
+      "id": "row_rank",
+      "statement": "rank(Z) <= 17 < 24 <= 152",
+      "scope": "old full-row-rank guard rejection; no inequality infeasibility claim",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 12,
+      "id": "equality_consistency",
+      "statement": "(I-ZZ_dagger) RHS = 0",
+      "scope": "box/radius/F32 certification still separate",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 13,
+      "id": "inequality_examples",
+      "statement": "same feature/same label may be feasible; mutually legal opposite labels imply 0 >= 2*gamma",
+      "scope": "existential example only",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 14,
+      "id": "train_lengths",
+      "statement": "10+14+13+9+24+21+13+11=115; +8 EOS=123",
+      "scope": "fixed eight train annotations only",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 15,
+      "id": "legal_competitor_count",
+      "statement": "8*178 + 115*179 = 22009",
+      "scope": "ASCII prefixes, all target slots <=24",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 16,
+      "id": "root_work_upper",
+      "statement": "3*123=369; 3*22009=66027",
+      "scope": "not measured execution",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 17,
+      "id": "feedback_work_upper",
+      "statement": "19*123=2337; 19*22009=418171",
+      "scope": "not measured execution",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 18,
+      "id": "edited_coefficients",
+      "statement": "25*257*17=109225",
+      "scope": "combined radius, not radius per slot",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 19,
+      "id": "four_E",
+      "statement": "2E anchor + dual_norm*rho + 2E destination",
+      "scope": "uniform actual-kernel E assumed, not supplied",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 20,
+      "id": "dual_box",
+      "statement": "16*8=128",
+      "scope": "l_infinity feature norm, l1 dual weight norm",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 21,
+      "id": "positive_gap_radius",
+      "statement": "2^-8 / 128 = 2^-15",
+      "scope": "E=0, strict radius gives winning gap, not original gamma",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 22,
+      "id": "prefix_induction",
+      "statement": "all legal competitors along every target prefix",
+      "scope": "not first-byte-only",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 23,
+      "id": "saturation",
+      "statement": "text mean =1 and all quality <=1 => later strict increase impossible",
+      "scope": "unchanged B",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 24,
+      "id": "numeric_sensitivity",
+      "statement": "2 first-text signs * 2 final-m signs =4 of73",
+      "scope": "relative to soft; no guarantee of preserving small gains",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 25,
+      "id": "static_monotonicity",
+      "statement": "unchanged complete menu/h/counts/fees plus pointwise quality monotonicity => CE nondecrease",
+      "scope": "only frozen finite codec domain",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 26,
+      "id": "strict_acceptance",
+      "statement": "relative-soft CE nondecrease does not establish relative-old strict interval improvement",
+      "scope": "original full CE and four quality gates retained",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    },
+    {
+      "number": 27,
+      "id": "provenance_limits",
+      "statement": "reported root/public states and hashes do not reconstruct private features or unseen canonical payloads",
+      "scope": "no new measurements or scientific recomputation",
+      "review": "manual_algebra_and_fixed_source",
+      "passed_in_declared_scope": true
+    }
+  ],
+  "blocking_findings": [],
+  "qualifications": [
+    "152 rows are an un-deduplicated upper bound, not 152 observed distinct features.",
+    "The 2^-15 sufficient radius only preserves a positive winner when E=0; preserving gamma needs the stated stronger inequality.",
+    "Static CE monotonicity relies on unchanged completion/legal menu of the frozen finite codecs, and is relative to soft.",
+    "Current strict B necessarily saturates at text mean 1."
+  ],
+  "new_inequality_solver_implemented": false,
+  "new_inequality_feasibility": null,
+  "new_feedback_features": null,
+  "kernel_error_E": null,
+  "neighborhood_radius": null,
+  "actual_path_localization": null,
+  "actions": {
+    "manual_math": true,
+    "git_read": true,
+    "git_create_blob": true,
+    "local_pure_text_hash": true,
+    "model": false,
+    "forward": false,
+    "AST": false,
+    "candidate_execution": false,
+    "H": false,
+    "refs": false
+  },
+  "checks_are_not_computed_scientific_results": true
+}
+
