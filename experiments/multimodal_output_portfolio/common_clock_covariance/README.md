@@ -243,3 +243,11 @@ J_{\rm switch}=-0.365+0.135w-0.15(w-0.5)^2.\tag{11}
 HIA 可以承载带类型的状态、合法控制、时钟/成本元数据及现有求值器调用，使训练与推理采用同一条已声明过程。语言或编译本身不会证明真实模型采用 (1)，也不会使未知 encoder 自动充分。是否增加专用原语，应由 runtime 能否提供相应条件增量与资源计量决定。
 
 这条补充不另建 DP 控制器。它为现有控制链提供一个具体可验证的模型选择问题：先区分同时增益、时间切换或其他实测 law，再使用匹配的 generator、条件 covariance 和 portfolio 求解。当前小试验闭合的是这些声明模型之间的代数及采样诊断协议；自然媒体条件校准、learnable decoder 的真实训练效应与完整动态控制，需要各自的运行证据。
+
+## 9. 本轮执行结果
+
+普通 hepta-runtime Colab 的 v2 执行已完成，完整数值与首次序列化失败记录见 [RESULTS_ZH.md](RESULTS_ZH.md)。原样结果见 [results.json](results.json)，58 项独立标准库复核见 [INDEPENDENT_VERIFICATION.json](INDEPENDENT_VERIFICATION.json)，源码为 [verify_common_clock_result.py](verify_common_clock_result.py)。
+
+同时共同因子中点 contrast 为 −0.999950020990，联合区间排除 0；时间平均切换 contrast 为 0.000876145294，联合区间包含 0。六个方差区间均覆盖声明模型的解析真值。科学执行 wall 为 0.275023 秒；本次没有训练自然媒体模型。
+
+![固定 Gaussian law 的控制与条件方差诊断](figures/Hepta_NDU_Common_Clock_20261218.svg)
