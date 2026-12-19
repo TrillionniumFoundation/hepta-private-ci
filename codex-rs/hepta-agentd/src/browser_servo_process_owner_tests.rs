@@ -1,5 +1,6 @@
 use std::process::Stdio;
 
+use anyhow::Context;
 use serde_json::Value;
 
 use super::*;
@@ -18,20 +19,26 @@ fn child_command(script: &str) -> Command {
     command
 }
 
-fn retained_state(registry: &Registry) -> State {
-    let slots = registry.slots.lock().expect("registry");
+fn retained_state(registry: &Registry) -> anyhow::Result<State> {
+    let slots = registry
+        .slots
+        .lock()
+        .map_err(|_| anyhow::anyhow!("registry is poisoned"))?;
     let states = slots.iter().flatten().collect::<Vec<_>>();
     assert_eq!(states.len(), 1);
-    Arc::clone(states[0])
+    Ok(Arc::clone(states[0]))
 }
 
-fn poll_until_empty(registry: &Registry) {
+fn poll_until_empty(registry: &Registry) -> anyhow::Result<()> {
     let started = Instant::now();
     loop {
-        let mut slots = registry.slots.lock().expect("registry");
+        let mut slots = registry
+            .slots
+            .lock()
+            .map_err(|_| anyhow::anyhow!("registry is poisoned"))?;
         Registry::poll(&mut slots, Instant::now());
         if slots.iter().all(Option::is_none) {
-            return;
+            return Ok(());
         }
         drop(slots);
         assert!(started.elapsed() < TEST_WAIT, "same child did not settle");
@@ -112,7 +119,7 @@ fn dropping_a_transport_releases_a_full_frame_queue_before_reader_settlement() {
         },
     )
     .expect("transport");
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     probes.recv_timeout(TEST_WAIT).expect("first send");
     probes.recv_timeout(TEST_WAIT).expect("second send");
     assert!(
@@ -133,7 +140,7 @@ fn dropping_a_transport_releases_a_full_frame_queue_before_reader_settlement() {
         .recv_timeout(TEST_WAIT)
         .expect("Drop must not join a blocked sender");
     dropper.join().expect("dropper");
-    poll_until_empty(&registry.0);
+    poll_until_empty(&registry.0).expect("same child settles");
     let state = state.lock().expect("state");
     assert!(state.exit_observed);
     assert!(state.reader.is_none());
@@ -156,7 +163,7 @@ fn reader_setup_failure_retains_the_created_child_until_real_exit() {
     )
     .expect_err("injected setup failure");
     assert!(error.to_string().contains("reader spawn failure"));
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     {
         let state = state.lock().expect("state");
         assert!(state.child.is_some());
@@ -166,7 +173,7 @@ fn reader_setup_failure_retains_the_created_child_until_real_exit() {
         assert!(!state.exit_observed);
         assert_eq!(state.wait_calls, 0);
     }
-    poll_until_empty(&registry.0);
+    poll_until_empty(&registry.0).expect("same child settles");
     assert!(state.lock().expect("state").exit_observed);
 }
 
@@ -181,7 +188,7 @@ fn a_failed_wait_retains_the_same_child_without_polling_or_signalling_again() {
         ReaderSetup::default(),
     )
     .expect("transport");
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     let pid = state
         .lock()
         .expect("state")
@@ -223,7 +230,7 @@ fn cleanup_deadline_keeps_the_same_custodian_until_its_real_exit() {
         ReaderSetup::default(),
     )
     .expect("transport");
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     drop(transport);
     {
         let mut slots = registry.0.slots.lock().expect("registry");
@@ -243,7 +250,7 @@ fn cleanup_deadline_keeps_the_same_custodian_until_its_real_exit() {
         );
     }
     std::fs::write(release_path, b"release").expect("release original child");
-    poll_until_empty(&registry.0);
+    poll_until_empty(&registry.0).expect("same child settles");
     let state = state.lock().expect("state");
     assert!(state.exit_observed);
     assert!(state.cleanup_deadline_elapsed);
@@ -260,7 +267,7 @@ fn a_poisoned_owner_stays_reserved_without_signalling_or_releasing_its_child() {
         ReaderSetup::default(),
     )
     .expect("transport");
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     let poison = Arc::clone(&state);
     assert!(
         thread::spawn(move || {
@@ -297,7 +304,7 @@ fn full_or_poisoned_registry_refuses_creation_without_releasing_its_child() {
         ReaderSetup::default(),
     )
     .expect("transport");
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     let pid = state
         .lock()
         .expect("state")
@@ -367,9 +374,9 @@ fn failure_before_child_creation_returns_the_reserved_slot() {
             .to_string()
             .contains("failed to spawn Browser service")
     );
-    let state = retained_state(&registry.0);
+    let state = retained_state(&registry.0).expect("retained state");
     assert!(state.lock().expect("state").child.is_none());
-    poll_until_empty(&registry.0);
+    poll_until_empty(&registry.0).expect("same child settles");
     assert!(!state.lock().expect("state").exit_observed);
 }
 
@@ -381,15 +388,15 @@ enum OwnedBodyFixture {
 
 fn observe_exit_boundary(
     fixture: OwnedBodyFixture,
-) -> (thread::Result<Result<Value, BrowserServoError>>, State) {
+) -> anyhow::Result<(thread::Result<Result<Value, BrowserServoError>>, State)> {
     let registry = TestRegistry::new();
-    let release = tempfile::tempdir().expect("private child release");
+    let release = tempfile::tempdir().context("private child release")?;
     let release_path = release.path().join("release");
     let child_release_path = release_path.clone();
     let owner_registry = Arc::clone(&registry.0);
     let (reported, observation) = mpsc::channel();
     let (returned, exit_observation) = mpsc::channel();
-    let caller = thread::spawn(move || {
+    let caller = thread::spawn(move || -> anyhow::Result<()> {
         let mut command = child_command("while [ ! -f \"$RELEASE_FILE\" ]; do :; done");
         command.env("RELEASE_FILE", child_release_path);
         let transport = spawn_in_registry(
@@ -398,7 +405,7 @@ fn observe_exit_boundary(
             Arc::clone(&owner_registry),
             ReaderSetup::default(),
         )
-        .expect("real retained child");
+        .context("real retained child")?;
         let state = Arc::clone(&transport.owner.state);
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
             let _transport = transport;
@@ -415,32 +422,35 @@ fn observe_exit_boundary(
         // treated as a process-exit witness by the production registry.
         reported
             .send((result, state))
-            .expect("original call observation");
+            .map_err(|_| anyhow::anyhow!("original call observation channel is closed"))?;
         owner_registry.finish_process_shutdown();
         returned
             .send(())
-            .expect("process-exit boundary observation");
+            .context("process-exit boundary observation")?;
+        Ok(())
     });
     let (result, state) = observation
         .recv_timeout(TEST_WAIT)
-        .expect("business result must not wait for child cleanup");
+        .context("business result must not wait for child cleanup")?;
     assert!(matches!(
         exit_observation.try_recv(),
         Err(mpsc::TryRecvError::Empty)
     ));
     {
-        let retained = retained_state(&registry.0);
+        let retained = retained_state(&registry.0)?;
         assert!(Arc::ptr_eq(&retained, &state));
-        let mut state = state.lock().expect("same child");
+        let mut state = state
+            .lock()
+            .map_err(|_| anyhow::anyhow!("same child owner is poisoned"))?;
         assert!(!state.exit_observed);
         assert!(state.shutdown_started.is_some());
         assert!(
             state
                 .child
                 .as_mut()
-                .expect("same child")
+                .context("same child")?
                 .try_wait()
-                .expect("actual wait")
+                .context("actual wait")?
                 .is_none()
         );
     }
@@ -459,26 +469,32 @@ fn observe_exit_boundary(
         Arc::clone(&registry.0),
         ReaderSetup::default(),
     )
-    .expect_err("exit fence must reject before trying to create another child");
+    .err()
+    .context("exit fence must reject before trying to create another child")?;
     assert!(error.to_string().contains("closed for process shutdown"));
-    assert!(Arc::ptr_eq(&retained_state(&registry.0), &state));
-    std::fs::write(release_path, b"release").expect("natural original child exit");
-    poll_until_empty(&registry.0);
+    assert!(Arc::ptr_eq(&retained_state(&registry.0)?, &state));
+    std::fs::write(release_path, b"release").context("natural original child exit")?;
+    poll_until_empty(&registry.0)?;
     exit_observation
         .recv_timeout(TEST_WAIT)
-        .expect("real exit must release the process boundary");
-    caller.join().expect("process boundary caller");
-    let settled = state.lock().expect("settled state");
+        .context("real exit must release the process boundary")?;
+    caller
+        .join()
+        .map_err(|_| anyhow::anyhow!("process boundary caller panicked"))??;
+    let settled = state
+        .lock()
+        .map_err(|_| anyhow::anyhow!("settled state is poisoned"))?;
     assert!(settled.exit_observed);
     assert!(settled.reader.is_none());
     assert!(settled.wait_failure.is_none());
     drop(settled);
-    (result, state)
+    Ok((result, state))
 }
 
 #[test]
 fn one_shot_value_is_observed_before_the_original_child_settles() {
-    let (result, _state) = observe_exit_boundary(OwnedBodyFixture::Value);
+    let (result, _state) =
+        observe_exit_boundary(OwnedBodyFixture::Value).expect("exit boundary observation");
     assert_eq!(
         result.expect("no unwind").expect("original value"),
         serde_json::json!({"fixture": "owned"})
@@ -487,14 +503,16 @@ fn one_shot_value_is_observed_before_the_original_child_settles() {
 
 #[test]
 fn one_shot_call_error_is_preserved_before_independent_exit_wait() {
-    let (result, _state) = observe_exit_boundary(OwnedBodyFixture::Error);
+    let (result, _state) =
+        observe_exit_boundary(OwnedBodyFixture::Error).expect("exit boundary observation");
     let error = result.expect("no unwind").expect_err("original error");
     assert!(error.to_string().contains("controlled original call error"));
 }
 
 #[test]
 fn one_shot_call_unwind_preserves_custody_until_actual_settlement() {
-    let (result, _state) = observe_exit_boundary(OwnedBodyFixture::Panic);
+    let (result, _state) =
+        observe_exit_boundary(OwnedBodyFixture::Panic).expect("exit boundary observation");
     assert!(result.is_err());
 }
 
@@ -550,7 +568,7 @@ fn all_64_service_reservations_are_preserved_when_new_admission_is_refused() {
         }
     }
     drop(owners);
-    poll_until_empty(&registry);
+    poll_until_empty(&registry).expect("same child settles");
     assert!(
         states
             .iter()
@@ -580,7 +598,7 @@ fn missing_pipe_setup_keeps_the_created_child_and_closes_remaining_pipe_ends() {
         } else {
             "child stdout was not piped"
         }));
-        let state = retained_state(&registry.0);
+        let state = retained_state(&registry.0).expect("retained state");
         {
             let state = state.lock().expect("same child");
             let child = state.child.as_ref().expect("actual child remains owned");
@@ -590,7 +608,7 @@ fn missing_pipe_setup_keeps_the_created_child_and_closes_remaining_pipe_ends() {
             assert!(!state.preparing);
             assert!(!state.exit_observed);
         }
-        poll_until_empty(&registry.0);
+        poll_until_empty(&registry.0).expect("same child settles");
         assert!(state.lock().expect("same child").exit_observed);
     }
 }

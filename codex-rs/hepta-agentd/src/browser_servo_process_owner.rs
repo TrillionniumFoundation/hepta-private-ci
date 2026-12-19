@@ -249,10 +249,9 @@ impl ProcessState {
             .reader
             .as_ref()
             .is_some_and(thread::JoinHandle::is_finished)
+            && let Some(reader) = self.reader.take()
         {
-            if let Some(reader) = self.reader.take() {
-                self.reader_panicked = reader.join().is_err();
-            }
+            self.reader_panicked = reader.join().is_err();
         }
         let process_settled = self.child.is_none() || self.exit_observed;
         let complete = process_settled && self.reader.is_none();
