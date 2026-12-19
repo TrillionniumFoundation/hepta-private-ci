@@ -7,9 +7,9 @@
 
 现有证据也给出两个必须解决的问题：解析神经算子尚未在任务质量或同质量训练成本上普遍胜过匹配单元/Transformer；直接权重编辑 V3 虽完成全部训练可行门，但所有九个正例的留出 CE 都恶化。可行性、表示能力、优化成功、泛化和系统采用是不同结论，需要逐项建立连接。
 
-本轮持续提交推导、源码、冻结协议、结果和失败证据。新增结构化风险保持编码器完成135门与867条独立复核；极端log反解完成1755门与6485条独立复核。有限多层传播、直接终端平方损失、CE凸块、稳定内部坐标、相变和状态闭合均有明确推导与独立数学审阅。HAR 三个原始 Colab T4 作业已完整回收并复核；新增平稳 QVI 的5,672项原数组检查全部通过。固定网格隐式伴随的科学门8/8通过；额外8个跨浮点算术FD一致性失败已通过235项分阶段只读诊断定位主要来源，原失败保留。负反馈精化补齐N512后达到约二阶，并通过896节点原数组残差复核。真实任务尚未建立普遍优势，直接编辑也未证明比BP更快且保持泛化。
+本轮持续提交推导、源码、冻结协议、结果和失败证据。新增结构化风险保持编码器完成135门与867条独立复核；极端log反解完成1755门与6485条独立复核。有限多层传播、直接终端平方损失、CE凸块、稳定内部坐标、相变和状态闭合均有明确推导与独立数学审阅；三层有限编辑四类案例完成1706项原门及13113项独立复核。活动预算、负漂移长期率和联合风险/活动再校准也已有解析条件。HAR 三个原始 Colab T4 作业已完整回收并复核；新增平稳 QVI 的5,672项原数组检查全部通过。固定网格隐式伴随的科学门8/8通过；额外8个跨浮点算术FD一致性失败已通过235项分阶段只读诊断定位主要来源，原失败保留。负反馈精化补齐N512后达到约二阶，并通过896节点原数组残差复核。真实任务尚未建立普遍优势，直接编辑也未证明比BP更快且保持泛化。
 
-本地环境已恢复，但原/tmp研究工作树及其V3/原耦合NPZ不存在，不能把新复现称为原数组恢复。原始归档、当时的执行观察和后来新执行分开记录，见[恢复观察](LOCAL_RECOVERY_OBSERVATION_ZH.md)。计算预算、未知远程生命周期和等待时间均不写成实际持续研究时长。
+本地环境曾恢复，随后又发生executor替换。最新三层实验中断前已推送完整归档，后续逐282份原文件哈希恢复一致，228份NPZ未重跑，见[原件恢复记录](stationary_reset_qvi/multilayer_edit_v1/ORIGINAL_RECOVERY_20261219.json)。更早的/tmp研究工作树及V3/原耦合NPZ仍不存在，不能把新复现称为那些原数组的恢复。原始归档、当时的执行观察和后来新执行分开记录，见[恢复观察](LOCAL_RECOVERY_OBSERVATION_ZH.md)。计算预算、未知远程生命周期和等待时间均不写成实际持续研究时长。
 
 ## 2. 从 He–Xiong 模型到神经元，应保留什么结构
 
@@ -116,6 +116,8 @@ J(t)=\sum_{k\ge0:kr<t}f(t-kr;x+kx_r,a,\sigma).
 
 [Schwalger、Deger与Gerstner（2017）](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005507)从广义integrate-and-fire单元推导有限规模群体方程，处理不应期、适应与群体波动。[Montbrió、Pazó与Roxin（2015）](https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.021028)在指定分布条件下给出放电率和平均膜电位的精确宏观闭合。这些连续模型应进入机制对照。
 
+Kryukov（1976）已用移动边界首次通过描述神经元发放，并给出Volterra关系和部分显式变换。出版年份是1976，页面2016年日期为出版社上线时间。[期刊原始记录](https://www.cambridge.org/core/journals/advances-in-applied-probability/article/abs/walds-identity-and-random-walk-models-for-neuron-firing/AF177FA8DAF5A4D03065F085586AA2F1)。首次通过和移动阈值本身已有明确先例。
+
 HCSN的研究贡献应落实到可检验的组合：目标函数决定的内生边界、再生概率流、可训练Call/Risk接口及受保护的权重更新，并与既有群体动力学和现代SNN训练比较。连续输出或双变量状态本身尚不构成新颖性证明。
 
 ## 3. 本轮新增的数学与实验
@@ -156,7 +158,9 @@ U(b)=-K+qU(H),\qquad U'(b)=0.
 \[
 b_{\rm cycle}=c-\mu/\rho-1/\lambda-\rho K/[a(1-q)]\ge H,\quad U(H)=-K/(1-q).
 \]
-当前数值接口只实现正gap，主动拒绝另一regime；理论没有把它说成无解。两支边界在接口处为 \(C^1\)，一般不是 \(C^2\)。
+当前已资格接口只实现正gap。两支边界在接口处为 \(C^1\)，一般不是 \(C^2\)。进一步[拼接推导与接口规格](TWO_REGIME_SEAM_INTERFACE_ZH.md)给出稳定根括区，并证明原始U/Call/Risk可一阶连续拼接；精确事件计数的参数梯度仍有折点。新两分支接口尚未完成数值资格，log通道仍限主动域。 同时已有跨两支、全状态及交界处的成本导数恒等式 b_K=−ρ/(aD)、U_K=−N_ρ、C_K=(1−R_ρ)/D；它们只使用连续事件值，不要求event Jacobian在折点存在。[独立推导](TWO_REGIME_COST_SENSITIVITY_ZH.md)。
+
+光滑贴合也有训练代价：近阈值F(z)=z²/2+O(z³)、1−P(z)=z²/2+O(z³)，因此原始Call/Risk的状态梯度趋于零；在立即干预区，C=0、P=1，二者局部梯度为零。边界b和完整价值U仍含可训练参数敏感度，但不能仅凭通道C¹就宣称避免了梯度消失。主动域log坐标改善数值范围，同时需要明确其无法直接延拓至C=0、P=1的边界。
 
 价值剩余与平滑风险双通道为
 \[
@@ -245,6 +249,23 @@ D_{(\xi,\eta)}(u,v)=
 log-Call激活φ(q)=logF(expq)连续、非多项式，导数两端极限分别为2与1。允许可学习偏置、宽度及线性读出时，已有Leshno等1993通用逼近定理可应用于这一HCSN子类。这个定理应用证明表示可能性，没有提供优于Transformer的宽度、样本或训练复杂度结论。
 
 完整群体动力学也不能由两个通道均值自动闭合。已构造严格反例：在同一吸收Brownian过程下，相同边界和平均margin可产生不同累计触发概率；还可构造两条光滑初始密度，其Call与SmoothRisk均值完全相同，未来首次通过概率却不同。层间可用边界通信，群体内部仍需实际密度、age queue或有依据的降维状态。[表示与闭合证明](REPRESENTATION_AND_STATE_CLOSURE_ZH.md)
+
+### 3.0.5 活动预算、长期率与联合再校准
+
+固定其余物理参数、仅改变K时，正gap模型的N_ρ=e^(−λ(x−b))/(1−q_r e^(−y))严格递减，U_K=−N_ρ。初值x≥H，记A=e^(−λ(x−H))，给定预算n可直接反解
+
+\[
+y_*=\log(q_r+A/n),\qquad
+K_*=\frac a\rho\left[
+\frac{y_*+q_re^{-y_*}-1}{\lambda}
+-(1-q_r)(H-c+\mu/\rho)\right].
+\]
+
+需要0<n<A/(1−q_r)及K_*>0。固定策略集的价值关于K凸，匹配预算的最优策略达到预算问题及对偶的共同最优值。群体替换E[A]要求共同动力学及固定初始分布；已有不可移除成本K₀时，总成本须K≥K₀。[完整直接校准与可积性条件](DIRECT_ACTIVITY_CALIBRATION_ZH.md)
+
+正gap模型仅在μ<0时有正长期率ν=1/[r+(H−b)/(−μ)]。指定ν可先设y_*=λ(−μ)(ν^(−1)−r)，再用同一K公式与正成本门。μ=0时无限次触发但长期率零，μ>0时最终逃逸、总事件有限。立即循环从H则有1/r。时间齐次折现价值与持续spiking不能混用。完全解析例ρ=a=σ=λ=1、μ=−1/2、r=ln2、H=1/2、c=0、K=1/(2e)，给出b=−1/2、N_ρ(H)=2/(2e−1)、ν=1/(2+ln2)，两种反解都恢复原K。[独立数学复核](DIRECT_ACTIVITY_CALIBRATION_REVIEW_ZH.md)
+
+另已构造同步重设μ(λ)与K(λ)的定参模型家族：在严格可行区间内，可保持SmoothRisk、指定ρ的首次通过变换和折现事件计数，同时改变Call。若还固定同一个严格正长期率，λ及Call被锁定。指定风险、活动和Call目标的必要可行条件已推出；此为不同定参实例的离线再校准，不是任意输入相关参数组成同一时变最优过程的证明。[联合再校准及独立审阅](JOINT_RISK_ACTIVITY_RECALIBRATION_ZH.md)
 
 ### 3.1 连续 reset 源：从半阶端点误差到二阶重建
 
@@ -407,6 +428,8 @@ HCSN小例原摘要报告 \(\gamma=0.0988991\)、真实最小margin增量0.09824
 
 多层扩展需要额外条件。编辑第k层，令G_k=I、G_j=−D_j,C G_(j−1)。若所有下游B_j,C G_(j−1)R=0，则完整有限编辑满足Δη_j=0、Δξ_j=G_jRX。保护旧log-linear head可再加H_old,C G_LR=0。guard满列秩时只允许零编辑；非零零空间并非普遍存在。[有限多层定理](stationary_reset_qvi/dual_chart_v1/MULTILAYER_RISK_PRESERVING_EDIT_ZH.md)
 
+已按冻结提交9f6b39f实现三层固定网络，唯一原运行1706/1706门通过：4次正ridge、12次基线与60次路径前向。共同保护例的非零Call变化传至末层，保存面板风险及旧logits不变；省去head约束后旧logits最大变化0.375；满秩guard仅有零编辑；违反guard的下游风险logit漂移达0.295756。独立原数组复核13113/13113通过，全部1706原门重建，283份原输入身份不变。[独立审核](stationary_reset_qvi/multilayer_edit_v1/independent_raw_review_v1/MULTILAYER_RAW_AUDIT_ZH.md)保存80位全链参考和完整检查。[原结果与范围](stationary_reset_qvi/multilayer_edit_v1/MULTILAYER_RESULTS_ZH.md)。原runner含总结0.428925秒、controller0.616857秒，属于小型算术资格，不是训练速度比较。
+
 风险保持的物理含义也已细化：固定z=sλ会固定SmoothRisk及指定ρ下的折现首次命中变换e^(−z)，但一般不固定重复事件计数。给出一族正gap QVI嵌入后可严格证明，在同一z下改变λ会改变renewal count。[物理嵌入与反例](stationary_reset_qvi/dual_chart_v1/PHYSICAL_CHART_EMBEDDING_LIMITS_ZH.md)
 
 ### 4.6 直接终端目标：可闭式求解的训练块
@@ -497,6 +520,8 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 
 共享核 T4/CPU 检查支持真实前/反向和显存节省的工程结果；batch=1 时 GPU 较慢，batch=32 时更快。HIA 与融合核能减少执行成本，但不会自动提供更好的标签目标、可识别性或泛化。[实时能力读取](HIA_LIVE_CAPABILITIES_ZH.md)的profile为hepta.hia.program.direct-linux-x86_64.v1：外部ABI为整数/布尔标量、最多单返回值；所读catalog无float、exp、CDF或GPU运算，self_hosted与universal_backend_refinement_proved均为false。这是该profile观察，不是全部HIA仓库结论。
 
+[最新HIA接口与环境补核](HIA_CAPABILITY_REFRESH_ZH.md)完整读回同一直接backend，上述ABI与指令限制仍成立。另一次language读取返回unknown，观察原job后得到目录缺失，原始返回已保留且未重放。host清单未直接列出Colab/Kaggle别名，不能据此推断外部notebook资源不存在。仓库要求的just fmt已尝试，因just不存在退出127，cargo亦不可用；本轮未改Rust，未完成全仓格式化与Rust CI。
+
 应固化模型family、状态/内存ABI和概率/误差语义，实现批处理特殊函数、输运、renewal和VJP，并测量整个训练步。整数ABI演示不能代表完整浮点HCSN已原生部署。
 
 ## 7. 状态与可判定的完成条件
@@ -505,9 +530,10 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 |---|---|---|
 | 全仓定位与调用链 | 全量tracked清单及HCSN定向语义审阅；再次读取main仍45f4d808 | 新主线增量另审，不外推全部历史分支 |
 | 平稳内生QVI | 推导、八参数导数、冻结运行、5,672项独立审核通过 | 立即循环数值API；输入驱动时变控制另证 |
+| 活动预算与联合再校准 | K直接反解、预算对偶、长期率分类及严格可行域已证 | 数值接口与时变耦合状态一致性 |
 | 双通道反解 | raw 270/782通过；稳定log 1755门与6485条独立复核通过；实数逆3-Lipschitz | 新内部q消息接口数值资格 |
 | 结构化风险保持编码器 | 135门及867条独立复核通过；VJP、保护ridge与截断反例完整 | 真实任务与留出质量 |
-| 有限多层直接编辑 | 条件传播、旧head保护与满秩阻断已证 | 固定网络实现资格及真实任务 |
+| 有限多层直接编辑 | 三层4例1706原门与13113项独立复核通过；228 NPZ完整归档恢复 | 真实任务、一般guard数值几何与完整成本 |
 | 终端目标直接解 | 双侧SVD平方损失、CE凸块及固定特征限制已证 | 实现、任务目标与完整成本 |
 | 表示与状态闭合 | 标准通用逼近定理可应用；两个通道均值不能闭合任意密度已证 | 明确可控状态降维与因果网络 |
 | 连续边界相变 | 标量controller的压缩/临界/多稳态分支已证 | 与QVI参数状态一致性及多cell动态 |
@@ -531,6 +557,8 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 - [主线审计及清单](REPOSITORY_AUDIT_ZH.md)：45f4d808全部tracked内容身份及定向调用链。
 - [完整金融核与192条原数值记录补核](FINANCIAL_KERNEL_SUPPLEMENT_ZH.md)。
 - [内生平稳重置理论](STATIONARY_RESET_QVI_THEORY_ZH.md)、[源码和冻结结果](stationary_reset_qvi/)、[独立审核](stationary_reset_qvi/independent_review_v1/QVI_INDEPENDENT_REVIEW_ZH.md)。
+- [活动预算与长期率](DIRECT_ACTIVITY_CALIBRATION_ZH.md)、[联合风险/活动再校准](JOINT_RISK_ACTIVITY_RECALIBRATION_ZH.md)、[两分支拼接及接口规格](TWO_REGIME_SEAM_INTERFACE_ZH.md)。
+- [三层编辑原结果](stationary_reset_qvi/multilayer_edit_v1/MULTILAYER_RESULTS_ZH.md)、[冻结源码与完整归档](stationary_reset_qvi/multilayer_edit_v1/)。
 - [连续源理论](THEORY_ZH.md)、[概率修正](PROBABILITY_RECONSTRUCTION_ZH.md)、[耦合稳定性](COUPLED_RENEWAL_STABILITY_ZH.md)、[统一逆界](COUPLED_UNIFORM_INVERSE_REVIEW_ZH.md)。
 - [隐式伴随理论](COUPLED_IMPLICIT_ADJOINT_ZH.md)、[结果及8项保留失败](ADJOINT_RESULTS_ZH.md)、[235项算术定位](adjoint_arithmetic_diagnostic_v1/ADJOINT_FD_DIAGNOSIS_ZH.md)。
 - [N512精化及896节点复核](coupled_local_results/N512_COMPLETION_REVIEW_ZH.md)。
@@ -539,7 +567,7 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 - [稳定log实现资格](stationary_reset_qvi/log_chart_v1/)、[内部坐标条件界](CONDITIONED_INTERNAL_COORDINATES_ZH.md)、[相变与梯度](SCALAR_BOUNDARY_FEEDBACK_BIFURCATION_ZH.md)、[表示与状态闭合](REPRESENTATION_AND_STATE_CLOSURE_ZH.md)。
 - [HAR原审核](har_original_results/HAR_ORIGINAL_RESULTS_AUDIT_ZH.md)、[配对分析](har_original_results/HAR_PAIRED_ANALYSIS.json)、[成本](har_original_results/HAR_COST_SUMMARY.json)。
 - [V2编辑结果](INVERSE_TARGET_V2_RESULTS_ZH.md)、[V3执行观察](EXECUTION_OBSERVATIONS_OFFLINE_ZH.md)、[稳定预算](WEIGHT_STABILITY_BUDGET_ZH.md)、[精确latent实现](../hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/)。
-- [本地恢复状态](LOCAL_RECOVERY_OBSERVATION_ZH.md)、[HIA具体profile观察](HIA_LIVE_CAPABILITIES_ZH.md)。
+- [本地恢复状态](LOCAL_RECOVERY_OBSERVATION_ZH.md)、[HIA具体profile观察](HIA_LIVE_CAPABILITIES_ZH.md)、[最新backend与环境补核](HIA_CAPABILITY_REFRESH_ZH.md)。
 
 全部更新自动推送research/hcsn-renewal-audit-20261219-b963；未合并受保护主线或将研究结果写成生产部署。失败和证据身份保留在Git历史与归档中，本报告持续更新实际完成内容。
 
