@@ -107,7 +107,7 @@ fn hia_admit_producer(
         (
             "schema",
             if native_launcher {
-                "\"codex.hia.native-source-producer.v3\""
+                "\"codex.hia.native-source-producer.v4\""
             } else {
                 "\"codex.hia.native-source-producer.v2\""
             },
@@ -145,12 +145,19 @@ fn hia_admit_producer(
             "\"native-hia-elf-remainders-v1\"",
         );
         let _ = hia_json_hash(receipt, "launcher_text_recipe_sha256");
+        hia_archive_expect(
+            receipt,
+            "entry_packing_backend",
+            "\"native-hia-producer-entry-window-v1\"",
+        );
+        let _ = hia_json_hash(receipt, "entry_packing_recipe_sha256");
     } else {
         assert!(
             !receipt
                 .lines()
                 .any(|line| line.starts_with("  \"startup_text_backend\":")
-                    || line.starts_with("  \"launcher_text_recipe_sha256\":")),
+                    || line.starts_with("  \"launcher_text_recipe_sha256\":")
+                    || line.starts_with("  \"entry_packing_")),
             "legacy producer claims native launcher evidence"
         );
     }
