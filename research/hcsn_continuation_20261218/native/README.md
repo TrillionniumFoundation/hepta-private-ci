@@ -227,3 +227,11 @@ local hash comparison found no changed or newly added Python file.
 The repository's selector includes no `research/` Python
 formatter group, so a successful command is not a Python-style or full-tree
 CI claim. Later source additions require their own final snapshot receipt.
+
+The formatter driver now emits a structured failure receipt for malformed
+payloads, missing tools, failed subprocesses, timeouts, and preparation
+errors, while recording cleanup separately. `formatter_failure_checks.json`
+verifies malformed JSON and a recipe hash mismatch after temporary-directory
+creation; both return failure and leave no owned temporary tree. Those two
+failure checks deliberately execute no formatter and do not replace the
+pending final `just fmt` snapshot after subsequent source additions.
