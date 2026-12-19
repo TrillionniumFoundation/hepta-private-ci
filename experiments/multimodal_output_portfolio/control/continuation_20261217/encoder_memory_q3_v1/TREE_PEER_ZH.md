@@ -1,0 +1,23 @@
+# Q3 T 路由：独立静态源码复核
+
+结论：已读 T 增量无静态阻断；W/P、正常请求及新实际结果尚不在本轮结论内。
+来源：T ae8ae423f7811f6b896e9da2039fe07a426b9b0f（474行24665B），delta4d0aaa7b9c3e11f08daa987a4497734c383d1fc2。
+完整原359行前缀独算仍为a7a224d1490d709f61f760cd1213bbcb05403793；append正逆及复制builder的6处唯一替换全等。
+
+逐行读新增115行，复读原legal_actions/integer_policy/evaluate_tree/tree_record/strict_batch与M281650的initial/head/policy/advance/from_checkpoint接口。
+每context真实initial一次，c=h0.detach().clone，64原字/finite检查；每个emission前和完整树后核c未变。
+仅mode0把原head参数h换c；sigma照旧在model.head内施加private变换。其他head、policy、advance仍用当前h。
+76次head/UTF8或其它codec/emit/decode/feedback都是真实调用；无target、packetID、过去payload/过去logits替代。
+first全部仍从h0发出，c=h0使原反馈及8个advance输入相同；H2不再消费末步text改变后的反馈。
+原76/9/73构造、总count1024、合法STOP/失败保留及所有原函数字节不改。
+新增record明确c原字、public h、pre-innovation head argument；tree_record沿原逐payload构造，无缩减树。
+原builder仍可用于HOLD ef11旧路由，新route不可只靠checkpointSHA混称同模型。
+
+有限H2充分命题及条件数值继承见5e4734af4b192acbf52673cb88a08b5e5ae7a2dd；须fresh原字与原CE∧B门验证。
+M的已读forward不原地修改输入；相同F32操作输入的原字一致性仍须实际核，不凭deterministic选项认证backend。
+本轮未执行任何initial/head/codec/tree/solver，无AST/import/H/ref。
+预览合同24ae74b069a0eb1c5b1a4d78f69370f76b6d7285不是最终完整任务包。
+后续W须绑定功能model+route，shared_public按model域；HOLD eval必须old ef11+old route。
+W须实际写完整raw bundle与新schema；T的tree_record如实标payloads_fully_saved=false，不单凭hash称已保存媒体。
+预览124文件/60195684B尚未经本轮完整W/P工件上界审阅，实际资源与门均待定。
+独立24条静态身份/差分/调用检查88d21a239057e346a4b1cbaabcd77efabfbe0fcb，不是运行测试。
