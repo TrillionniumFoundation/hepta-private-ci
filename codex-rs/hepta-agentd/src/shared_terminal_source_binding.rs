@@ -167,8 +167,49 @@ pub fn verify_decision_replay_bindings_v1(
     bindings: &[SignedDecisionReplayBindingV1],
     now: u64,
 ) -> Result<Digest32, DecisionReplayBindingErrorV1> {
-    if source.consumer() != consumer
-        || dataset.snapshot.objective_digest != verifier.objective_digest()
+    if source.consumer() != consumer {
+        return Err(DecisionReplayBindingErrorV1::Binding("owner/dataset bounds"));
+    }
+    let decisions = complete_decision_records(dataset, records, verifier, bindings, now)?;
+    verify_relations(dataset.snapshot.dataset_digest, &decisions, verifier, bindings, now,
+        |_| Some(source))
+}
+
+/// Verify the same complete signed relation set with a source for each Decision.
+/// The map must cover exactly the original authenticated Decision IDs. Shared
+/// sources are permitted; every source must name the same consumer. This pure
+/// check neither reads Memory nor refreshes its validity windows or permissions.
+pub fn verify_keyed_decision_replay_bindings_v1(
+    sources: &BTreeMap<StableId, &SharedExperienceUseV1>,
+    consumer: &FederationConsumerAccess,
+    dataset: &DatasetSnapshotReceiptV3,
+    records: &[impl Borrow<LedgerRecord>],
+    verifier: &LearningEvidenceVerifierV1,
+    bindings: &[SignedDecisionReplayBindingV1],
+    now: u64,
+) -> Result<Digest32, DecisionReplayBindingErrorV1> {
+    if sources.is_empty() || sources.len() > MAX_SOURCE_RECORDS
+        || sources.values().any(|source| source.consumer() != consumer)
+    {
+        return Err(DecisionReplayBindingErrorV1::Binding("owner/dataset bounds"));
+    }
+    let decisions = complete_decision_records(dataset, records, verifier, bindings, now)?;
+    if decisions.len() != sources.len() || decisions.keys().any(|id| !sources.contains_key(*id)) {
+        return Err(DecisionReplayBindingErrorV1::Binding("complete Decision source set"));
+    }
+    verify_relations(dataset.snapshot.dataset_digest, &decisions, verifier, bindings, now,
+        |id| sources.get(id).copied())
+}
+
+// Shared complete-dataset preflight also bounds owner work before any Memory I/O.
+pub(crate) fn complete_decision_records<'a>(
+    dataset: &DatasetSnapshotReceiptV3,
+    records: &'a [impl Borrow<LedgerRecord>],
+    verifier: &LearningEvidenceVerifierV1,
+    bindings: &[SignedDecisionReplayBindingV1],
+    now: u64,
+) -> Result<BTreeMap<&'a StableId, &'a LedgerRecord>, DecisionReplayBindingErrorV1> {
+    if dataset.snapshot.objective_digest != verifier.objective_digest()
         || records.is_empty()
         || records.len() > MAX_SOURCE_RECORDS
         || dataset.snapshot.source_record_digests.len() != records.len()
@@ -205,7 +246,7 @@ pub fn verify_decision_replay_bindings_v1(
             LedgerEvent::AuthenticatedDecisionV2(decision) => {
                 if decision.objective_digest != verifier.objective_digest()
                     || decisions
-                        .insert(&decision.record_id, (record, decision))
+                        .insert(&decision.record_id, record)
                         .is_some()
                 {
                     return Err(DecisionReplayBindingErrorV1::Binding("Decision identity"));
@@ -229,15 +270,39 @@ pub fn verify_decision_replay_bindings_v1(
             "complete Decision relation set",
         ));
     }
+    let mut seen = BTreeSet::new();
+    for signed in bindings {
+        if !decisions.contains_key(&signed.binding.decision_record_id) {
+            return Err(DecisionReplayBindingErrorV1::Binding("unexpected Decision relation"));
+        }
+        if !seen.insert(&signed.binding.decision_record_id) {
+            return Err(DecisionReplayBindingErrorV1::Binding("duplicate Decision relation"));
+        }
+    }
+    Ok(decisions)
+}
+
+fn verify_relations<'a>(
+    dataset_digest: Digest32,
+    decisions: &BTreeMap<&StableId, &LedgerRecord>,
+    verifier: &LearningEvidenceVerifierV1,
+    bindings: &[SignedDecisionReplayBindingV1],
+    now: u64,
+    source_for: impl Fn(&StableId) -> Option<&'a SharedExperienceUseV1>,
+) -> Result<Digest32, DecisionReplayBindingErrorV1> {
     let mut authenticated = BTreeMap::new();
     for signed in bindings {
-        let Some((record, decision)) = decisions.get(&signed.binding.decision_record_id) else {
+        let Some(record) = decisions.get(&signed.binding.decision_record_id) else {
             return Err(DecisionReplayBindingErrorV1::Binding(
                 "unexpected Decision relation",
             ));
         };
-        let expected =
-            DecisionReplayBindingV1::for_decision(source, dataset.snapshot.dataset_digest, record)?;
+        let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event else {
+            return Err(DecisionReplayBindingErrorV1::Binding("authenticated Decision"));
+        };
+        let source = source_for(&signed.binding.decision_record_id)
+            .ok_or(DecisionReplayBindingErrorV1::Binding("complete Decision source set"))?;
+        let expected = DecisionReplayBindingV1::for_decision(source, dataset_digest, record)?;
         if signed.binding != expected {
             return Err(DecisionReplayBindingErrorV1::Binding(
                 "Decision/source relation",
