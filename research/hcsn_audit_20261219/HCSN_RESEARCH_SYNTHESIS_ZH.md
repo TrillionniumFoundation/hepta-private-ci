@@ -7,7 +7,7 @@
 
 现有证据也给出两个必须解决的问题：解析神经算子尚未在任务质量或同质量训练成本上普遍胜过匹配单元/Transformer；直接权重编辑 V3 虽完成全部训练可行门，但所有九个正例的留出 CE 都恶化。可行性、表示能力、优化成功、泛化和系统采用是不同结论，需要逐项建立连接。
 
-本轮持续提交推导、源码、冻结协议、结果和失败证据。HAR 三个原始 Colab T4 作业已完整回收并复核；新增平稳 QVI 的5,672项原数组检查全部通过。固定网格隐式伴随的科学门8/8通过；额外8个跨浮点算术FD一致性失败已通过235项分阶段只读诊断定位主要来源，原失败保留。负反馈精化补齐N512后达到约二阶，并通过896节点原数组残差复核。真实任务尚未建立普遍优势，直接编辑也未证明比BP更快且保持泛化。
+本轮持续提交推导、源码、冻结协议、结果和失败证据。新增结构化风险保持编码器完成135门与867条独立复核；极端log反解完成1755门与6485条独立复核。有限多层传播、直接终端平方损失、CE凸块、稳定内部坐标、相变和状态闭合均有明确推导与独立数学审阅。HAR 三个原始 Colab T4 作业已完整回收并复核；新增平稳 QVI 的5,672项原数组检查全部通过。固定网格隐式伴随的科学门8/8通过；额外8个跨浮点算术FD一致性失败已通过235项分阶段只读诊断定位主要来源，原失败保留。负反馈精化补齐N512后达到约二阶，并通过896节点原数组残差复核。真实任务尚未建立普遍优势，直接编辑也未证明比BP更快且保持泛化。
 
 本地环境已恢复，但原/tmp研究工作树及其V3/原耦合NPZ不存在，不能把新复现称为原数组恢复。原始归档、当时的执行观察和后来新执行分开记录，见[恢复观察](LOCAL_RECOVERY_OBSERVATION_ZH.md)。计算预算、未知远程生命周期和等待时间均不写成实际持续研究时长。
 
@@ -214,11 +214,37 @@ D_{(\xi,\eta)}(u,v)=
 \]
 它给出带保护子空间与输入二阶矩因子的充分扰动预算，不能自动证明未知任务损失改善。[完整证明](stationary_reset_qvi/dual_chart_v1/LOG_OUTPUT_INVERSE_STABILITY_ZH.md)
 
-这改变的是内部目标坐标。已舍入为0/1的原始概率信息不会恢复，阈值本身对应无限log坐标。新的稳定log-domain数值实现正按独立协议资格；前述270/782项来自raw双通道版本，不能转作新版本通过结果。
+这改变的是内部目标坐标。已舍入为0/1的原始概率信息不会恢复，阈值本身对应无限log坐标。稳定log-domain版本已按自己的冻结协议完成资格；前述270/782项仍只属于raw双通道版本，新结果见下一节。
 
 ![内生边界、价值匹配与两类风险读出](figures/HCSN_Stationary_QVI_Operators.png)
 
 图从已资格的正漂移参数直接计算解析曲线，不新增边界求解、训练或任务比较。平滑风险与精确事件transform在阈值附近的区别在图中明确可见。
+
+### 3.0.2 极端区间数值资格与内部坐标
+
+稳定log实现先推送冻结提交718dd5ad，再执行一次固定协议：ξ与η各取−1000、−40、−4、0、4、40、1000，共49点；1755条原门全部通过。包括正逆各196组向量中心差分、1176个无序点对的三范数比较、3个级数切换点和7件拒绝控制。7个唯一风险值使用600位工作精度W−1参考；52个直接前向参考绑定实际binary64输入。600位是工作精度，不等于每个输出都具有600位正确数字。
+
+η=−1000与1000时，原P在binary64已经分别成为0与1，而内部log目标仍能返回有限坐标。实际返回(u,v)需要通过forward回放和u+v一致性门；(ξ,η)=(10¹⁶,0)的坐标相消被明确拒绝。随后只读独立审核6485条记录全部通过，原1755条门均从保存证据重建，159件原文件前后hash不变；未重新调用W或求根。网格反解坐标最大绝对误差1.137×10⁻¹³，实际返回坐标回放误差最大5.366×10⁻¹¹，两种指标分别保留。[独立原数组审核](stationary_reset_qvi/log_chart_v1/independent_raw_review_v1/LOG_CHART_RAW_AUDIT_ZH.md)。所有输入、输出和异常均保存。原程序含摘要0.530605秒，控制器0.770290秒，不能据此宣称训练加速。[冻结协议及原结果](stationary_reset_qvi/log_chart_v1/)
+
+另一项纯数学改进是内部直接使用q=log(sλ)，在需要概率含义时再解码P。映射(u,v)→(ξ,q)与其逆都显式，不需要反复Lambert求解；两个方向的欧氏Lipschitz常数均不超过(3+√5)/2。外部概率目标转换成q仍需反解；新消息接口尚未单独实施数值资格。另由|dP/dq|=z²e^(−z)≤4/e²，可全域控制q误差导致的概率绝对误差，不能据此控制相对尾概率或逆误差。该结论也明确了logit逆稳定不等于logit前向梯度全局有界。[内部坐标推导](CONDITIONED_INTERNAL_COORDINATES_ZH.md)
+
+### 3.0.3 相变与BP：可精确分析的边界反馈例子
+
+对一个独立设计的标量外层controller，取b=β+gP(V−b)、a=gλ。a<e时固定点映射是全局压缩；a=e时仍唯一，但在无量纲输入v=3、margin z=1处具有立方根逆响应，静态均衡梯度不再有限。a>e时两个折叠点为−W₀(−1/a)与−W₋₁(−1/a)，存在三主动固定点的输入区间。
+
+对应连续ODE τ_b bdot=β+gP(V−b)−b有唯一初值解，两个外侧均衡稳定，中间均衡不稳定。多个长期均衡与初值问题不唯一是不同问题；有限时间流的参数敏感度也不能与折叠处的静态反解混同。固定输入的一维自治ODE没有非恒定周期轨道，多稳态本身未产生重复放电；持续spiking仍需要reset/renewal或其他明确定义的动态机制。
+
+因此连续通道确实可以产生阈值、临界与多稳态行为，但不能同时无条件要求静态反解单值、光滑且梯度统一有界。选择a/e≤1−ε提供明确梯度余量；需要多稳态时必须保存动态分支状态。这个controller并未冒称前述QVI的最优边界，二者组合还需状态一致性。[完整相变推导](SCALAR_BOUNDARY_FEEDBACK_BIFURCATION_ZH.md)
+
+![连续风险反馈的临界点与多稳态边界](figures/HCSN_Boundary_Feedback.png)
+
+图为所列标量controller的解析均衡曲线，没有模拟时间轨迹或新增训练。
+
+### 3.0.4 表示能力与状态闭合
+
+log-Call激活φ(q)=logF(expq)连续、非多项式，导数两端极限分别为2与1。允许可学习偏置、宽度及线性读出时，已有Leshno等1993通用逼近定理可应用于这一HCSN子类。这个定理应用证明表示可能性，没有提供优于Transformer的宽度、样本或训练复杂度结论。
+
+完整群体动力学也不能由两个通道均值自动闭合。已构造严格反例：在同一吸收Brownian过程下，相同边界和平均margin可产生不同累计触发概率；还可构造两条光滑初始密度，其Call与SmoothRisk均值完全相同，未来首次通过概率却不同。层间可用边界通信，群体内部仍需实际密度、age queue或有依据的降维状态。[表示与闭合证明](REPRESENTATION_AND_STATE_CLOSURE_ZH.md)
 
 ### 3.1 连续 reset 源：从半阶端点误差到二阶重建
 
@@ -365,10 +391,37 @@ HCSN小例原摘要报告 \(\gamma=0.0988991\)、真实最小margin增量0.09824
 
 - [ICLR 2026, Fine-tuning Done Right in Model Editing](https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b8ccb5ad21871fd436867df19c35ac-Abstract-Conference.html) 重新审视强微调基线；编辑比较仍应保留合理调优的 FT。
 - [IJCAI 2026, BetaEdit](https://ijcai.org/proceedings/2026/508) 分析近似零空间的知识泄漏与历史感知约束，关联有限子空间保护不能外推全分布保持的问题。
+- [ICML 2026, The Labyrinth and the Thread](https://proceedings.mlr.press/v306/wang26ki.html) 在所分析编辑目标中建立一次与连续编辑的等价性，强调累计约束和冲突处理；并非任意多层非线性训练的等价定理。
 - [Program-as-Weights 作者研究页](https://programasweights.com/research/) 描述训练编译器生成 LoRA/prefix 等程序；生成时不反传不等于编译器和解释器不用训练。
 - [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) 是 2026-11-02 的作者博客早期结果，可作研究线索，不能当成全模态预训练优于 BP 的同行评议证据。
 
+截至2026-12-19的进一步原始来源检索还核实两项未正式发表线索：[11月6日WSP范围研究](https://arxiv.org/abs/2611.09382)报告16条编辑轨迹中6条保留原权重，说明局部收益与可靠选择并存；[12月14日标准库研究](https://arxiv.org/abs/2612.22773)提出静态代数工具原语并在WeightBench检验。两者均按预印本身份记录，不用作全模态预训练普遍替代BP的已发表结论。对Hepta的直接启发是提供有输入域、残差、保护与成本记录的算子接口，而不是仅给agent任意改权重权限。
+
 优先落地方向是已训练模块的低秩修复、固定表示的读出精确解、可观测物理参数辨识及累计扰动受控的局部 encoder 编辑。多层 credit assignment、分布泛化和包含所有成本的 BP 比较仍需新独立实验。
+
+### 4.5 固定风险的编码器直接解与有限多层传播
+
+本轮新增canonical编码器q=BX、v=DX、ξ=h(q)−v、η=k(q)。固定B并令D←D−R，在全部定义域输入上严格有Δη=0、Δξ=RX。对输入保护RQ=0、S=(I−QQᵀ)X，受保护ridge子问题有直接矩阵解；γ=0实际实现使用有明确截断阈值的SVD。
+
+冻结后唯一执行135条门全部通过；使用80位独立直接公式的原数组审核867条记录全部通过。7个固定案例包含2个精确拟合成功、2个ridge及3个冲突，42条方向FD最大原误差约1.453×10⁻¹⁰。另一个截断负控保留了“算法未拟合但原问题可达”的见证。不是把fit=false统一解释成数学不可行。[源码、结果与独立审核](stationary_reset_qvi/dual_chart_v1/ENCODER_RESULTS_ZH.md)
+
+多层扩展需要额外条件。编辑第k层，令G_k=I、G_j=−D_j,C G_(j−1)。若所有下游B_j,C G_(j−1)R=0，则完整有限编辑满足Δη_j=0、Δξ_j=G_jRX。保护旧log-linear head可再加H_old,C G_LR=0。guard满列秩时只允许零编辑；非零零空间并非普遍存在。[有限多层定理](stationary_reset_qvi/dual_chart_v1/MULTILAYER_RISK_PRESERVING_EDIT_ZH.md)
+
+风险保持的物理含义也已细化：固定z=sλ会固定SmoothRisk及指定ρ下的折现首次命中变换e^(−z)，但一般不固定重复事件计数。给出一族正gap QVI嵌入后可严格证明，在同一z下改变λ会改变renewal count。[物理嵌入与反例](stationary_reset_qvi/dual_chart_v1/PHYSICAL_CHART_EMBEDDING_LIMITS_ZH.md)
+
+### 4.6 直接终端目标：可闭式求解的训练块
+
+在多层guard条件下，固定新任务log-linear head的有限logits变化精确为MRX。用左右保护子空间基写R=UZVᵀ，令A=MU、S=VᵀX、Y为终端目标与原logits差，则终端平方损失成为
+
+\[
+\min_Z\|AZS-Y\|_F^2+\gamma\|Z\|_F^2.
+\]
+
+双侧SVD给出其唯一正则解，不再要求先知道中间神经元的目标；零正则时可达性由AA†YS†S=Y精确刻画。交叉熵对同一Z是凸的，γ>0时有唯一有限解和显式Hessian上界，可采用Newton等方法；它仍需要数值凸优化，并非无导数或任意任务一步求解。[终端目标定理与独立审阅](END_TO_END_GUARDED_READOUT_ZH.md)
+
+同时已证明：若整个固定架构中每个神经元的风险始终在全部输入上精确保留，则全部非线性特征h(q)固定，最终输出只能留在初始有限特征空间内。保护约束还会进一步缩小可达集合。因此方法论应明确区分学习新风险/状态特征与快速受保护读出更新；严格风险冻结本身不能解释任意新表征的形成。
+
+这些终端目标与内部坐标结果是解析推导。已有小矩阵资格和有限网络资格各有独立范围，真实多模态训练质量、泛化及同质量成本仍须使用任务数据评估。
 
 ## 5. 与 SNN、Transformer 和全模态 encoder 的比较
 
@@ -452,7 +505,12 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 |---|---|---|
 | 全仓定位与调用链 | 全量tracked清单及HCSN定向语义审阅；再次读取main仍45f4d808 | 新主线增量另审，不外推全部历史分支 |
 | 平稳内生QVI | 推导、八参数导数、冻结运行、5,672项独立审核通过 | 立即循环数值API；输入驱动时变控制另证 |
-| 双通道反解 | 270项原门与782项独立审核通过；对数逆全局3-Lipschitz已证 | 稳定log数值资格、真实权重路径与结构化编辑 | 
+| 双通道反解 | raw 270/782通过；稳定log 1755门与6485条独立复核通过；实数逆3-Lipschitz | 新内部q消息接口数值资格 |
+| 结构化风险保持编码器 | 135门及867条独立复核通过；VJP、保护ridge与截断反例完整 | 真实任务与留出质量 |
+| 有限多层直接编辑 | 条件传播、旧head保护与满秩阻断已证 | 固定网络实现资格及真实任务 |
+| 终端目标直接解 | 双侧SVD平方损失、CE凸块及固定特征限制已证 | 实现、任务目标与完整成本 |
+| 表示与状态闭合 | 标准通用逼近定理可应用；两个通道均值不能闭合任意密度已证 | 明确可控状态降维与因果网络 |
+| 连续边界相变 | 标量controller的压缩/临界/多稳态分支已证 | 与QVI参数状态一致性及多cell动态 |
 | 连续reset源 | 稳定界、二阶重建和原数组资格通过 | 自洽状态整体误差及尾部/质量预算 |
 | 概率投影/JVP | 推导和离散资格通过；保留一项误差略增 | 连续尾部与全状态实现 |
 | 耦合配置 | 新N512精化三通道约二阶；896节点复核通过，原失败/timeout保留 | 一般反馈/非制造解和共同不变域 |
@@ -477,8 +535,11 @@ HIA 的价值是把明确的算子下沉为可验证、可复用、可调精度�
 - [隐式伴随理论](COUPLED_IMPLICIT_ADJOINT_ZH.md)、[结果及8项保留失败](ADJOINT_RESULTS_ZH.md)、[235项算术定位](adjoint_arithmetic_diagnostic_v1/ADJOINT_FD_DIAGNOSIS_ZH.md)。
 - [N512精化及896节点复核](coupled_local_results/N512_COMPLETION_REVIEW_ZH.md)。
 - [双通道反解与原结果](stationary_reset_qvi/dual_chart_v1/)、[对数逆稳定性](stationary_reset_qvi/dual_chart_v1/LOG_OUTPUT_INVERSE_STABILITY_ZH.md)。
+- [结构化编码器结果](stationary_reset_qvi/dual_chart_v1/ENCODER_RESULTS_ZH.md)、[有限多层传播](stationary_reset_qvi/dual_chart_v1/MULTILAYER_RISK_PRESERVING_EDIT_ZH.md)、[终端目标推导](END_TO_END_GUARDED_READOUT_ZH.md)。
+- [稳定log实现资格](stationary_reset_qvi/log_chart_v1/)、[内部坐标条件界](CONDITIONED_INTERNAL_COORDINATES_ZH.md)、[相变与梯度](SCALAR_BOUNDARY_FEEDBACK_BIFURCATION_ZH.md)、[表示与状态闭合](REPRESENTATION_AND_STATE_CLOSURE_ZH.md)。
 - [HAR原审核](har_original_results/HAR_ORIGINAL_RESULTS_AUDIT_ZH.md)、[配对分析](har_original_results/HAR_PAIRED_ANALYSIS.json)、[成本](har_original_results/HAR_COST_SUMMARY.json)。
 - [V2编辑结果](INVERSE_TARGET_V2_RESULTS_ZH.md)、[V3执行观察](EXECUTION_OBSERVATIONS_OFFLINE_ZH.md)、[稳定预算](WEIGHT_STABILITY_BUDGET_ZH.md)、[精确latent实现](../hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/)。
 - [本地恢复状态](LOCAL_RECOVERY_OBSERVATION_ZH.md)、[HIA具体profile观察](HIA_LIVE_CAPABILITIES_ZH.md)。
 
 全部更新自动推送research/hcsn-renewal-audit-20261219-b963；未合并受保护主线或将研究结果写成生产部署。失败和证据身份保留在Git历史与归档中，本报告持续更新实际完成内容。
+
