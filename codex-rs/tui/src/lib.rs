@@ -2138,6 +2138,19 @@ mod tests {
         .await
     }
 
+    fn create_private_sqlite_fixture_dir(path: &Path) -> std::io::Result<()> {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+
+            std::fs::DirBuilder::new().mode(0o700).create(path)
+        }
+        #[cfg(not(unix))]
+        {
+            std::fs::create_dir(path)
+        }
+    }
+
     #[tokio::test]
     async fn startup_resume_and_fork_use_configured_or_explicit_cwd() -> color_eyre::Result<()> {
         for (action, configured_mode, has_explicit_cwd, expected_directory) in [
@@ -2153,7 +2166,7 @@ mod tests {
             let launch_cwd = temp_dir.path().join("launch");
             let session_cwd = temp_dir.path().join("session");
             let explicit_cwd = temp_dir.path().join("explicit");
-            std::fs::create_dir_all(&codex_home)?;
+            create_private_sqlite_fixture_dir(&codex_home)?;
             std::fs::create_dir_all(&launch_cwd)?;
             std::fs::create_dir_all(&session_cwd)?;
             std::fs::create_dir_all(&explicit_cwd)?;
@@ -3212,7 +3225,6 @@ mod tests {
     #[tokio::test]
     async fn embedded_state_db_pins_the_resolved_home_for_future_consumers()
     -> color_eyre::Result<()> {
-        use std::os::unix::fs::DirBuilderExt;
         use std::os::unix::fs::symlink;
 
         let temp_dir = TempDir::new()?;
@@ -3220,10 +3232,8 @@ mod tests {
         let original_home = temp_dir.path().join("original-sqlite");
         let other_home = temp_dir.path().join("other-sqlite");
         let configured_home = temp_dir.path().join("configured-sqlite");
-        let mut sqlite_home_builder = std::fs::DirBuilder::new();
-        sqlite_home_builder.mode(0o700);
-        sqlite_home_builder.create(&original_home)?;
-        sqlite_home_builder.create(&other_home)?;
+        create_private_sqlite_fixture_dir(&original_home)?;
+        create_private_sqlite_fixture_dir(&other_home)?;
         symlink(&original_home, &configured_home)?;
         config.sqlite = codex_state::SqliteConfig::new_for_testing(configured_home.as_path().abs());
         let runtime = init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
@@ -3279,13 +3289,7 @@ mod tests {
         let temp_dir = TempDir::new()?;
         let mut config = build_config(&temp_dir).await?;
         let sqlite_home = temp_dir.path().join("sqlite-home");
-        let mut sqlite_home_builder = std::fs::DirBuilder::new();
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::DirBuilderExt;
-            sqlite_home_builder.mode(0o700);
-        }
-        sqlite_home_builder.create(&sqlite_home)?;
+        create_private_sqlite_fixture_dir(&sqlite_home)?;
         let sqlite = codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs());
         let logs_db_path = sqlite.logs_db_path();
         let corrupt_database = b"not a sqlite database";
