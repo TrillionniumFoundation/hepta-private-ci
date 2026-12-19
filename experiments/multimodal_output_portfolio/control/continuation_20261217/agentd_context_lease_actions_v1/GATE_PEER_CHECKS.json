@@ -1,0 +1,1246 @@
+{
+  "schema": "hepta.agentd-context-lease.independent-static-checks.v1",
+  "reviewer": "control_theory",
+  "review_package": "50d45f4a5120c6902a4b33ec61b7addc9521e700",
+  "source": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+  "tree": "e0aa9073aac4ec02148263eb6816891c100863c5",
+  "base": "529bfacebcf1f6e5f4027675cf5a700294184c20",
+  "scope": "Static text/JSON/Git byte review. No AST, import, candidate, H/CI process or ref operation.",
+  "counts": {
+    "records": 208,
+    "passed": 205,
+    "historical_reader_negatives": 3,
+    "unresolved": 0
+  },
+  "fresh_normal_source_scope": {
+    "tree_objects": 8,
+    "agentd_paths_reconstructed": 192,
+    "pinned_paths_total": 210,
+    "pinned_bytes": 3425691,
+    "fresh_full_byte_files": [
+      {
+        "path": ".cargo/config.toml",
+        "sha": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f",
+        "chars": 347
+      },
+      {
+        "path": "AGENTS.md",
+        "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "chars": 22485
+      },
+      {
+        "path": "codex-rs/.cargo/config.toml",
+        "sha": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+        "chars": 634
+      },
+      {
+        "path": "codex-rs/.config/nextest.toml",
+        "sha": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+        "chars": 5681
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "sha": "f6e76802cbc4c30923a7324a28086d9860588155",
+        "chars": 419825
+      },
+      {
+        "path": "codex-rs/Cargo.toml",
+        "sha": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "chars": 23519
+      },
+      {
+        "path": "codex-rs/cli/Cargo.toml",
+        "sha": "d45ac40321acadbd50dd402641ad94e34fa5fc3f",
+        "chars": 4249
+      },
+      {
+        "path": "codex-rs/cli/build.rs",
+        "sha": "49dafa1c915ba8d2876424f2293791943d5501ea",
+        "chars": 933
+      },
+      {
+        "path": "codex-rs/rust-toolchain.toml",
+        "sha": "917d2492264a35bc9c0feaef41878d8825870866",
+        "chars": 78
+      },
+      {
+        "path": "codex-rs/rustfmt.toml",
+        "sha": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+        "chars": 164
+      },
+      {
+        "path": "codex-rs/utils/build-identity/src/lib.rs",
+        "sha": "9d0dcc585102de339b583802ec35e0074549eb1f",
+        "chars": 6429
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "sha": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1",
+        "chars": 8366
+      },
+      {
+        "path": "docs/modules/MODULES.json",
+        "sha": "e4a5965a06b0af917130bd929158e714684a91bc",
+        "chars": 60117
+      },
+      {
+        "path": "justfile",
+        "sha": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+        "chars": 7838
+      },
+      {
+        "path": "scripts/format.py",
+        "sha": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+        "chars": 18117
+      },
+      {
+        "path": "scripts/just-shell.py",
+        "sha": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+        "chars": 2030
+      },
+      {
+        "path": "scripts/pyproject.toml",
+        "sha": "4340b6b78e83971e0032a7c90852f02791d3acbf",
+        "chars": 177
+      },
+      {
+        "path": "scripts/run-nextest.py",
+        "sha": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+        "chars": 10206
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+        "sha": "de74ee9f0a138a6ece3e5c96e67d59b3df4dd0ca",
+        "chars": 22654
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+        "sha": "f46c12794e5caa81a0875828138bad55c332e22c",
+        "chars": 2336
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store_tests.rs",
+        "sha": "e7044abe1fb94e311f137b1df6d59b67791c2bf2",
+        "chars": 7466
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+        "sha": "951733238cbbe569379f747c7411dd726099bfd9",
+        "chars": 18135
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+        "sha": "82611aacf804db6a82cb8cf215550054a75f689f",
+        "chars": 34974
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle_tests.rs",
+        "sha": "7e818ee49a6d544b2c7ac75873e650c70d2d186d",
+        "chars": 8228
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs",
+        "sha": "3d3e76d6501f24db73c6995778f41a320ac5f6b9",
+        "chars": 5542
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+        "sha": "a4be9ba63351396590a31532ad67edad029da762",
+        "chars": 19746
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+        "sha": "5b832c329881e88ae5e998fbd29e20a26c502682",
+        "chars": 9215
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "sha": "1b5ca292b7725d4f08edda8ac59fdd3f3ac078ed",
+        "chars": 21132
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+        "sha": "957e15afc15c776c8ff8b18b2380218f7e70a44f",
+        "chars": 16655
+      },
+      {
+        "path": "codex-rs/hepta-agentd/Cargo.toml",
+        "sha": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+        "chars": 4856
+      }
+    ],
+    "required_definition_count": 30,
+    "full_210_byte_identity_claimed_by_reviewer": false,
+    "author_full_210_identity_evidence_blob": "435227838d56f681e16e3c95da87520cbc24013b"
+  },
+  "checks": [
+    {
+      "name": "artifact_helper",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_workflow",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_run",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_delta",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_observations",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_author_checks",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "artifact_contract",
+      "passed": true,
+      "evidence": "fullrawidentity"
+    },
+    {
+      "name": "helper_forward_0",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_1",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_2",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_3",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_4",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_5",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_6",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_7",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_8",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_9",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_10",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_11",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_12",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_13",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_14",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_15",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_16",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_17",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_18",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_19",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_20",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_forward_21",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_whole_forward",
+      "passed": true,
+      "evidence": "completebytes"
+    },
+    {
+      "name": "helper_reverse_21",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_20",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_19",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_18",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_17",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_16",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_15",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_14",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_13",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_12",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_11",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_10",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_9",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_8",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_7",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_6",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_5",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_4",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_3",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_2",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_1",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_reverse_0",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "helper_whole_reverse",
+      "passed": true,
+      "evidence": "completebytes"
+    },
+    {
+      "name": "workflow_forward_0",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_1",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_2",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_3",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_4",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_5",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_6",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_7",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_forward_8",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_whole_forward",
+      "passed": true,
+      "evidence": "completebytes"
+    },
+    {
+      "name": "workflow_reverse_8",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_7",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_6",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_5",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_4",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_3",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_2",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_1",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_reverse_0",
+      "passed": true,
+      "evidence": "exact text"
+    },
+    {
+      "name": "workflow_whole_reverse",
+      "passed": true,
+      "evidence": "completebytes"
+    },
+    {
+      "name": "RUN_before_schema",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_source_commit",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_source_tree",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_base_commit",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_source_base_distance",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_pins",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_selected_source_pin_count",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_selected_source_pin_bytes",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_selected_test_crates",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_required_tests",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_required_test_count",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_required_test_source_bindings",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_changed_rust",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_materialized_changed_rust",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_controlled_nonrust_inputs",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_all_changed_paths",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_complete_changed_paths_basis",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_format_base_reason",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_engineering_sources",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_capture_limits",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_new_dependency_build",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_source_admission_scope",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_allowed_postprocessing_prefixes",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_execution_campaign",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_before_inherited_engineering_framework",
+      "passed": true,
+      "evidence": "declaredfield"
+    },
+    {
+      "name": "RUN_whole_forward",
+      "passed": true,
+      "evidence": "all25 fields and original key order"
+    },
+    {
+      "name": "RUN_whole_reverse",
+      "passed": true,
+      "evidence": "original declared key order restored"
+    },
+    {
+      "name": "fresh_git_commit_binding",
+      "passed": true,
+      "evidence": "normal read-only git commit"
+    },
+    {
+      "name": "fresh_compare_75",
+      "passed": true,
+      "evidence": "normal fullcompare"
+    },
+    {
+      "name": "exact_changed_rust",
+      "passed": true,
+      "evidence": "two actual Rust modifications"
+    },
+    {
+      "name": "tree_repository root",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd/examples",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd/src",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd/src/bin",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd/tests",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "tree_codex-rs/hepta-agentd/tests/support",
+      "passed": true,
+      "evidence": "fresh complete canonical tree bytes"
+    },
+    {
+      "name": "all_agentd192_git_sizes",
+      "passed": true,
+      "evidence": "eight actual trees close all192 paths"
+    },
+    {
+      "name": "pin210_bytes",
+      "passed": true,
+      "evidence": "declared210, actual192tree +18infra"
+    },
+    {
+      "name": "fresh_file_.cargo/config.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_AGENTS.md",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/.cargo/config.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/.config/nextest.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/Cargo.lock",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/Cargo.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/cli/Cargo.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/cli/build.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/rust-toolchain.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/rustfmt.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/utils/build-identity/src/lib.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/utils/cargo-bin/src/lib.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_docs/modules/MODULES.json",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_justfile",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_scripts/format.py",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_scripts/just-shell.py",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_scripts/pyproject.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_scripts/run-nextest.py",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/shared_terminal_attempt_store_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "fresh_file_codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true,
+      "evidence": "full raw30 critical/infra fetch at fixedsource"
+    },
+    {
+      "name": "definition_native_original_sink_to_bound_training_publication_load_and_current_use",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_final_is_read_back_without_a_new_fit_or_write",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_started_without_final_remains_unknown_and_consumes_no_automatic_retry",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_completed_unwitnessed_final_is_read_only_and_never_claims_ack",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_native_terminal_attempt_success_cancel_partial_and_read_only_recovery",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_native_config_attaches_durable_training_storage_without_an_extra_opt_in",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_native_config_recovers_attempt_history_and_rejects_missing_history_after_running",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v2_header_cannot_be_downgraded_to_a_v1_witness_scope",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_roll_is_explicit_retains_old_ids_and_recovers_held",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_does_not_upgrade_explicit_read_only_or_old_versions",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_sixteen_segments_keep_global_id_and_witness_caps",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_v3_byte_reservation_can_reject_before_the_segment_count_cap",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_native_source_memory_preserves_a_complete_reloadable_fleet",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_prepared_numeric_facts_do_not_admit_a_run",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_admitted_result_retains_original_utility_checkpoint_and_calibration_requirement",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_mismatched_numeric_predecessor_still_fails_before_admission",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_final_use_rejects_lease_expired_during_awaited_core_read",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_final_use_preserves_success_while_original_lease_is_current",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "definition_cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "passed": true,
+      "evidence": "actual fixedsource function line/unique suffix"
+    },
+    {
+      "name": "old28_required_preserved",
+      "passed": true,
+      "evidence": "same exact binary keys"
+    },
+    {
+      "name": "unchanged_helper_need",
+      "passed": false,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_identity",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_binary_identity",
+      "passed": false,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_owned",
+      "passed": false,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_save",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_save_json",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_absent",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_cleanup",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_run",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_git",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_text",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_archives_absent",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_snapshot",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_retain_junit",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "unchanged_helper_interrupted",
+      "passed": true,
+      "evidence": "literal indentation-delimited block, not AST"
+    },
+    {
+      "name": "corrected_unchanged_helper_need",
+      "passed": true,
+      "evidence": "exact identical literal body plus actual author separator LF; prior reader trimEnd boundary mismatch retained separately"
+    },
+    {
+      "name": "corrected_unchanged_helper_binary_identity",
+      "passed": true,
+      "evidence": "exact identical literal body plus actual author separator LF; prior reader trimEnd boundary mismatch retained separately"
+    },
+    {
+      "name": "corrected_unchanged_helper_owned",
+      "passed": true,
+      "evidence": "exact identical literal body plus actual author separator LF; prior reader trimEnd boundary mismatch retained separately"
+    },
+    {
+      "name": "normal_command_order",
+      "passed": true,
+      "evidence": "same-source build → whole test → scoped fix → actual --base fmt"
+    },
+    {
+      "name": "whole_crate_command_no_filter",
+      "passed": true,
+      "evidence": "exact whole-crate command"
+    },
+    {
+      "name": "same_source_cli_environment",
+      "passed": true,
+      "evidence": "fresh executable full identity before and after"
+    },
+    {
+      "name": "actual_cli_caller_precedence",
+      "passed": true,
+      "evidence": "fresh fixed-source real CLI caller"
+    },
+    {
+      "name": "actual_formatter_command",
+      "passed": true,
+      "evidence": "actual formatter API and scope"
+    },
+    {
+      "name": "actual_just_commands",
+      "passed": true,
+      "evidence": "actual normal just commands"
+    },
+    {
+      "name": "resource_limits_unchanged",
+      "passed": true,
+      "evidence": "whole RUN limits object identical"
+    },
+    {
+      "name": "normal_workflow_budget",
+      "passed": true,
+      "evidence": "90/79 normal push, original attempt only"
+    },
+    {
+      "name": "fixed_source_scope",
+      "passed": true,
+      "evidence": "one whole crate, 2 live Rust, no changed Cargo/archive Rust"
+    },
+    {
+      "name": "snapshot_caps_unchanged",
+      "passed": true,
+      "evidence": "384 paths / 8 MiB individual / 64 MiB snapshot"
+    },
+    {
+      "name": "seven_source_copies_lower_bound",
+      "passed": true,
+      "evidence": "initial source and six snapshots exceed 16 MiB before logs"
+    },
+    {
+      "name": "aggregate_size_not_invented",
+      "passed": true,
+      "evidence": "actual archive/CPU/RSS still observed, not reserved"
+    },
+    {
+      "name": "postprocessed_bytes_not_misclaimed",
+      "passed": true,
+      "evidence": "fix/fmt postimages remain untested"
+    },
+    {
+      "name": "old_tests_do_not_cover_new_source",
+      "passed": true,
+      "evidence": "old original CI immutable; new whole count unknown"
+    },
+    {
+      "name": "private_short_tmp",
+      "passed": true,
+      "evidence": "original private short tmp actual checks"
+    },
+    {
+      "name": "postawait_product_boundary_preserved",
+      "passed": true,
+      "evidence": "same-key current registry semantics, not original expiry atomicity"
+    }
+  ],
+  "reader_negatives": [
+    {
+      "name": "unchanged_helper_need",
+      "original_passed": false,
+      "resolution": "old and new function literal bodies equal; author's top-level extraction retains one additional separator LF, while reviewer's trimEnd canonicalization omitted it. Corrected comparison retains that separator only for identity comparison; no candidate change.",
+      "old_equal_new": true,
+      "reader_bytes": 72,
+      "author_bytes": 73
+    },
+    {
+      "name": "unchanged_helper_binary_identity",
+      "original_passed": false,
+      "resolution": "old and new function literal bodies equal; author's top-level extraction retains one additional separator LF, while reviewer's trimEnd canonicalization omitted it. Corrected comparison retains that separator only for identity comparison; no candidate change.",
+      "old_equal_new": true,
+      "reader_bytes": 880,
+      "author_bytes": 881
+    },
+    {
+      "name": "unchanged_helper_owned",
+      "original_passed": false,
+      "resolution": "old and new function literal bodies equal; author's top-level extraction retains one additional separator LF, while reviewer's trimEnd canonicalization omitted it. Corrected comparison retains that separator only for identity comparison; no candidate change.",
+      "old_equal_new": true,
+      "reader_bytes": 516,
+      "author_bytes": 517
+    }
+  ],
+  "actual_execution": null,
+  "publication_timing": "ROOT reports independently publishing this frozen gate after their complete static review. This is concurrent static supplementary review, not a claimed prior execution authorization."
+}

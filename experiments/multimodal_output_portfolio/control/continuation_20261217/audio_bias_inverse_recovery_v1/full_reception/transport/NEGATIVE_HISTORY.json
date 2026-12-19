@@ -1,0 +1,133 @@
+{
+  "schema": "ndu.audio-bias-recovery44.transport-negative-history.v1",
+  "normal_read_errors": [
+    {
+      "offset": 2856960,
+      "attempt": 1,
+      "error": "Error: native error",
+      "native_key": "2856960:1",
+      "returned_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "offset": 3041280,
+      "attempt": 1,
+      "error": "Error: native error",
+      "native_key": "3041280:1",
+      "returned_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "offset": 3041280,
+      "attempt": 2,
+      "error": "Error: native error",
+      "native_key": "3041280:2",
+      "returned_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.2\", \"check_ssh_banner\": true, \"elapsed_ms\": 855.133, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 2230, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"ethernet\"}, {\"address\": \"192.168.0.4\", \"check_ssh_banner\": true, \"elapsed_ms\": 1202.637, \"errno\": null, \"error\": \"timed out\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.6\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.124.190.80\", \"check_ssh_banner\": true, \"elapsed_ms\": 121.527, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 2179.339, \"error\": \"no eligible reachable endpoint\", \"peer\": \"main\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "offset": 3502080,
+      "attempt": 1,
+      "error": "Error: native error",
+      "native_key": "3502080:1",
+      "returned_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "offset": 3916800,
+      "attempt": 1,
+      "error": "Error: native error",
+      "native_key": "3916800:1",
+      "returned_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "reader_corrections": [
+    {
+      "stage": "first whole-file assembly",
+      "error": "RangeError: Maximum call stack size exceeded at RegExp.test in base64 decoder",
+      "effect": "No remote operation or bytes changed; bounded chunks remained verified.",
+      "correction": "Decode each already checked 46080-byte chunk separately and assemble by exact offsets; do not apply the decoder's recursive regex to a 5.2 MB base64 string."
+    }
+  ],
+  "binary_text_only_readback_errors": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "no_process_retry_or_model_execution": true,
+  "no_remote_file_change": true
+}
