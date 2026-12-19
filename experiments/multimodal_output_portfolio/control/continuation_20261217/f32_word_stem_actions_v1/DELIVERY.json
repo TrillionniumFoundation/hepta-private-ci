@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.f32-word-stem-joint.engineering-delivery.v1",
+  "state": "STATIC_REVIEW_COMPLETE_FOR_ROOT_REVIEW_AND_SINGLE_NORMAL_PUSH",
+  "source_commit": "925d28ba8460d035da489a6ea8a583b942d1a0a7",
+  "source_tree": "20071745c4491097e07aee5d128bb2b8b0e45c20",
+  "base_commit": "7b34b68349dbfc167581f166f1772cc92c842468",
+  "publication_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/run_f32_word_stem_ci.py",
+      "git_blob": "5792fa138c59759cceb861abbf070e83ccdf9546",
+      "bytes": 25739,
+      "sha256": "8c4dc4be455bf167287cdde8eefe92a8d7266aba0bda70c851fed69d4773005d",
+      "lines": 362
+    },
+    {
+      "path": ".github/workflows/ndu-f32-word-stem-engineering-v1.yml",
+      "git_blob": "7a55d38f876a035ad3ef363f47e01a3ddb2c2035",
+      "bytes": 4676,
+      "sha256": "03981246408803420fdee29b3c148102716d0089119507ae2c0880ac0e943ddb",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/RUN_ACTIONS.json",
+      "git_blob": "e09c77eb0ad15f2ea51148af98843179488ec2d9",
+      "bytes": 49623,
+      "sha256": "bc46f3407c1b8b063d150021d304bd14ce6eb4f3dc337ca0792bca5d5b6bd06e",
+      "lines": 1224
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/PROTOCOL_ZH.md",
+      "git_blob": "c9c5a37c140d7a13465ae5d99f885508591c0aab",
+      "bytes": 6803,
+      "sha256": "388b72bf5104a37facf0ad0c5977677a2b2433654c872e77d5ec117d520a0654",
+      "lines": 72
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/SOURCE_BINDING.json",
+      "git_blob": "2d1876e646a6282114b01d11c73bfdd3bfff1e4f",
+      "bytes": 55421,
+      "sha256": "45db6e8ddc278fe729e6e41e0a068abaf14de07ea7b0fa275cbaadf1f4827404",
+      "lines": 1421
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/EXACT_DELTA.json",
+      "git_blob": "66f77bf6eddce4da2cacace5d6a0187f1d7303e9",
+      "bytes": 9365,
+      "sha256": "88735708369d7cb6832c5838662e1e54a02cdb119c34e16ebae934ca56223a0a",
+      "lines": 238
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/STATIC_TEXT_CHECKS.json",
+      "git_blob": "0349cc75fcd38dc320de2c250f54f9d6347f4870",
+      "bytes": 9641,
+      "sha256": "cd7d2801415378d437938a31373fd18bdaff32d0c5ed0a4415b3fa79106caba3",
+      "lines": 447
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/NORMAL_GIT_OBSERVATIONS.json",
+      "git_blob": "0e119c7d38b7091caacc7e92630990c84f20bd83",
+      "bytes": 283704,
+      "sha256": "00d9a8b6fc826de7845579e4c66a9d10ba251dcc76864ae69645aeec79164c53",
+      "lines": 385
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "72d611d120f1780a3935d0326cdb94456bba93fc",
+      "bytes": 5557,
+      "sha256": "2285b76c788c47f43ff732c1dc4334d0f84584f44140b3f4e0ab3f5808224a40",
+      "lines": 45
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/INDEPENDENT_TEXT_CHECKS.json",
+      "git_blob": "973469f3a59d3df57d6fc96fc82954a4a9f871c4",
+      "bytes": 4555,
+      "sha256": "3c38f54772fedafb6556c94db3eebdd261433f31e24f0b7d6d07a7360b968f3a",
+      "lines": 172
+    }
+  ],
+  "invocation": {
+    "expected_engineering_event": "one future ROOT-reviewed normal push changing this new RUN_ACTIONS.json; actual event SHA must differ from source",
+    "attempt": "1",
+    "tests": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-ndu"
+    ],
+    "fix": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "format": [
+      "just",
+      "fmt",
+      "--base",
+      "7b34b68349dbfc167581f166f1772cc92c842468"
+    ],
+    "workdir": "source/codex-rs",
+    "candidate_invoked_here": false
+  },
+  "scope": {
+    "whole_packages": [
+      "codex-hepta-neuron",
+      "codex-hepta-ndu"
+    ],
+    "required_tests": [
+      "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries",
+      "f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping",
+      "f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias",
+      "f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization",
+      "f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing",
+      "f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output",
+      "f32_word_stem::tests::existing_stem_output_range_failure_is_preserved"
+    ],
+    "expected_whole_test_count": null,
+    "pinned_source_files": 197,
+    "pinned_source_bytes": 5124545,
+    "allowed_postprocess_paths": [
+      "codex-rs/hepta-neuron/src/f32_word_stem.rs",
+      "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "code_and_protocol_lines": 548,
+    "old_153_run_covers_this_source": false,
+    "postprocessed_content_tested": false,
+    "old_six_required_correction": "Old helper has two NDU required tests. ROOT selected one test command covering both complete crates and adding seven Neuron tests. Original stem has five tests.",
+    "code_protocol_and_peer_lines": 593
+  },
+  "budgets": {
+    "job_minutes": 45,
+    "step_minutes": 36,
+    "command_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "format_seconds": 120,
+    "short_seconds": 30,
+    "group_cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "single_file_bytes": 8388608,
+    "snapshot_bytes": 67108864,
+    "snapshot_path_count": {
+      "old": 160,
+      "new": 224,
+      "reason": "197 fixed evidence inputs; runtime and byte limits unchanged"
+    },
+    "physical_memory_or_aggregate_cpu_limit_claimed": false
+  },
+  "derivation": {
+    "old_helper": "e75848173a82f1e192028e927f0c948e00ac5d1c",
+    "old_workflow": "fe6b89843da5accab201db73a9360adbb91c31d9",
+    "exact_helper_replacements": 21,
+    "exact_workflow_replacements": 9,
+    "unchanged_function_blocks": 15,
+    "source_bytes_readback_equal": true,
+    "static_text_checks": 101
+  },
+  "independent_peer": {
+    "git_blob": "72d611d120f1780a3935d0326cdb94456bba93fc",
+    "result": "PASS_STATIC_WITH_ACTUAL_ENGINEERING_REQUIRED",
+    "readback_sha_git_checked": true,
+    "source_and_full_gate_read_by_peer": true,
+    "not_execution_approval_for_non_root": true
+  },
+  "activation": {
+    "ROOT_sole_ref_and_trigger": true,
+    "workflow_triggered": false,
+    "compiled": false,
+    "AST": false,
+    "candidate_executed": false,
+    "tests_run": false,
+    "fix_run": false,
+    "format_run": false,
+    "H_used": false,
+    "refs_mutated": false
+  },
+  "storage": {
+    "Git_blobs_canonical": true,
+    "local_materialization_claimed": false
+  },
+  "prepared_delivery_preserved": {
+    "git_blob": "e33cbed9fa2ea59539b765fa8305381ab43439df",
+    "bytes": 6527,
+    "sha256": "6e85529838ad8b1c789d5eafc450ec913e806871007be45dc213490d2509f813",
+    "lines": 167,
+    "files": 8
+  }
+}
