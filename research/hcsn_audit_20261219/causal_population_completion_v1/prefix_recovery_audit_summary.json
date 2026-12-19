@@ -1,0 +1,63 @@
+{
+  "schema": "hcsn.causal-population.prefix-validation.v1",
+  "passed": true,
+  "checks_total": 4454,
+  "checks_failed": 0,
+  "original_run_remains_failed": true,
+  "original_summary_identity": {
+    "file": "/dev/shm/hcsn-b963-causal-population-v1/results_original_v1/summary.json",
+    "bytes": 11583,
+    "sha256": "6153f85eb67d8e9a3c86d57ac58bb07bcfc7e21cb06f7cd509ff52a6b6868817"
+  },
+  "recovery_used": [
+    "base",
+    "full_adjoint",
+    "omitted_feedback_adjoint",
+    "fd_channels_0_plus",
+    "fd_channels_0_minus",
+    "fd_channels_1_plus",
+    "fd_channels_1_minus"
+  ],
+  "negative_controls": [
+    {
+      "control": "duplicate",
+      "rejected": true,
+      "reason": "Repeated recovery is forbidden: base"
+    },
+    {
+      "control": "unknown_call",
+      "rejected": true,
+      "reason": "Call is not in the immutable completed prefix"
+    },
+    {
+      "control": "array_bytes",
+      "rejected": true,
+      "reason": "input/u: array shape, dtype, or bytes differ"
+    },
+    {
+      "control": "array_dtype",
+      "rejected": true,
+      "reason": "input/config/W: array shape, dtype, or bytes differ"
+    },
+    {
+      "control": "scalar_type",
+      "rejected": true,
+      "reason": "input/config/cells/0/nodes: scalar type or value differs"
+    },
+    {
+      "control": "dictionary_keys",
+      "rejected": true,
+      "reason": "input/config: dictionary keys differ"
+    },
+    {
+      "control": "sequence_length",
+      "rejected": true,
+      "reason": "input/config/cells: sequence differs"
+    }
+  ],
+  "producer_calls": 0,
+  "scientific_model_imports": 0,
+  "elapsed_before_report": 0.8228173870011233,
+  "scope": "Original saved arrays and cache contract only; no producer or derivative replay. Original static review missed lowercase filename restriction and remains retained.",
+  "full_validation_sha256": "d61785cf1c7c9131d8b24c044e5cd1117f6f19c09b107c8640811f9361bfaa5b"
+}
