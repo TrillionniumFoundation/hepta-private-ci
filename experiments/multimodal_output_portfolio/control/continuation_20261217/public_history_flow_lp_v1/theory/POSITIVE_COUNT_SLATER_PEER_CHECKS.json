@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.slater-flow-narrow-review.v1",
+  "before": {
+    "git_blob": "907222c1862f77b576a4309531c5e470b6cc0bfb",
+    "bytes": 5076,
+    "sha256": "23cc3a8bb9247c8b9e34cdde6bd8f0f3f2b74b9d8b6f3a543cd1fe18e34f0135"
+  },
+  "after": {
+    "git_blob": "21dd2bff2028461596d8e07e6f2374bf6b1f4d74",
+    "bytes": 5392,
+    "sha256": "2e064ca040dc9ded6497ec970982bf9980a2d2c508d10d282141bad6c0cf65ee"
+  },
+  "exact_changes": [
+    {
+      "line": 65,
+      "before": "若活动轴w_m≤1、s_m≥s>0，可取a=τ_D/s。希望(1)≤ε，一个充分条件是",
+      "after": "若活动轴w_m≤1、s_m≥s>0，可取a=τ_D/s。当W>0时，希望(1)≤ε的一个充分条件是"
+    },
+    {
+      "line": 69,
+      "before": "每步K≤K_max时，τ_D≤H C_K/D，其中C_K=floor(K_max²/4)/K_max，故可据此选择充分大的整数D。",
+      "after": "若W=0，所有可行策略的NDU相同，无需上述含e^{ηW}−1分母的条件；只需满足质量可行性条件，例如保留τ_D≤s。每步K≤K_max时，τ_D≤H C_K/D，其中C_K=floor(K_max²/4)/K_max，故可据此选择充分大的整数D。"
+    },
+    {
+      "line": 80,
+      "before": "用min(1,δ^(0))构造路径τ，再做相同安全流混合与(1)。零流history可补任意合法行为核；实际正流history的原条件law不变。此扩展要求对应的零下限连续流问题，不能把当前count/16最优值当成该问题最优值。",
+      "after": "用min(1,δ^(0))构造路径τ，先在允许零概率的同一流域按该τ混合x*与x^s，再对混合流反构的p做正概率平滑和Hamilton舍入，得到(1)。零流history可补任意合法行为核；实际正流history的latent posterior和固定chance核K不变，行为核本身则被平滑改变。此扩展要求对应的零下限连续流问题，不能把当前count/16最优值当成该问题最优值。"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "peer": {
+    "git_blob": "2bf9d955caf9983e4b02f62fb85d5fc26a426989",
+    "bytes": 2900,
+    "sha256": "7aa5c249efcab64a48013123f9a1b074b5b1d6bbfefccc3b2b827ba664781bb0"
+  },
+  "method": "Full mathematical reading, manual algebra and pure text/identity checks only",
+  "candidate_execution": false,
+  "AST": false,
+  "H": false,
+  "ref": false,
+  "peer_metadata_correction": {
+    "before_blob": "2c954e03445268b5dc05436bcf07239d3ee355ec",
+    "reason": "Removed incorrect local line-terminator description; the actual source has 89 LF and ends in LF. Mathematics and source unchanged."
+  }
+}
