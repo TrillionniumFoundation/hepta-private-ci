@@ -1,4 +1,6 @@
 use super::*;
+use crate::token::legacy_characterization::create_readonly_token_with_cap_from;
+use crate::token::legacy_characterization::create_workspace_write_token_with_caps_from;
 use windows_sys::Win32::Security::EqualSid;
 use windows_sys::Win32::Security::TokenRestrictedSids;
 struct OwnedToken(HANDLE);
@@ -117,3 +119,6 @@ fn workspace_capability_token_has_no_broad_restricting_identity() -> Result<()> 
     }
     Ok(())
 }
+
+#[path = "token_acl_repair_tests.rs"]
+mod token_acl_repair_tests;

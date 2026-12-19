@@ -152,8 +152,9 @@ pub(crate) fn start_streaming_output(process: &UnifiedExecProcess, context: &Uni
     });
 }
 
-/// Spawn a background watcher that waits for the PTY to exit and then emits a
-/// single ExecCommandEnd event with the aggregated transcript.
+/// Observe command completion or failure and emit one canonical completed item.
+/// Only a known exit can also produce the legacy ExecCommandEnd event; an
+/// unconfirmed operation failure does not release the retained process owner.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn spawn_exit_watcher(
     process: Arc<UnifiedExecProcess>,
@@ -188,7 +189,13 @@ pub(crate) fn spawn_exit_watcher(
         let plugin_metrics_sidecar = plugin_metrics_sidecar
             .as_ref()
             .and_then(take_plugin_metrics_sidecar);
-        if let Some(message) = process.failure_message() {
+        let observed_exit_code = process.exit_code();
+        let failure = process.failure_message().or_else(|| {
+            observed_exit_code
+                .is_none()
+                .then(|| "process operation ended without an observed exit".to_string())
+        });
+        if let Some(message) = failure {
             drop(plugin_metrics_sidecar);
             emit_failed_exec_end_for_unified_exec(
                 session_ref,
@@ -202,10 +209,10 @@ pub(crate) fn spawn_exit_watcher(
                 String::new(),
                 message,
                 duration,
+                /*exit_unconfirmed*/ observed_exit_code.is_none(),
             )
             .await;
-        } else {
-            let exit_code = process.exit_code().unwrap_or(-1);
+        } else if let Some(exit_code) = observed_exit_code {
             finish_and_track_measurements(
                 plugin_metrics_sidecar,
                 exit_code,
@@ -377,6 +384,7 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
     fallback_output: String,
     message: String,
     duration: Duration,
+    exit_unconfirmed: bool,
 ) {
     let stdout = if fallback_output.is_empty() {
         resolve_aggregated_output(&transcript, fallback_output).await
@@ -412,7 +420,11 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
     emitter
         .emit(
             event_ctx,
-            ToolEventStage::Failure(ToolEventFailure::Output(output)),
+            ToolEventStage::Failure(if exit_unconfirmed {
+                ToolEventFailure::UnconfirmedProcess(output)
+            } else {
+                ToolEventFailure::Output(output)
+            }),
         )
         .await;
 }

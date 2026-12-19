@@ -523,6 +523,7 @@ async fn initialize(server: &mut common::exec_server::ExecServerHarness) -> anyh
         .send_request(
             "initialize",
             serde_json::to_value(InitializeParams {
+                process_exit_observation_v1: true,
                 client_name: "capability-discovery-test".to_string(),
                 resume_session_id: None,
             })?,

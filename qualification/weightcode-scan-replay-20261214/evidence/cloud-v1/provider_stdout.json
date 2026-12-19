@@ -1,0 +1,89 @@
+[{"stream_name":"stdout","time":65.786903454,"data":"{\"failed_phase\": \"public_input_downloads\", \"type\": \"URLError\"}\n"}
+,{"stream_name":"stderr","time":65.806085139,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":65.807902854,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 1331, in do_open\n"}
+,{"stream_name":"stderr","time":65.807933936,"data":"    h.request(req.get_method(), req.selector, req.data, headers,\n"}
+,{"stream_name":"stderr","time":65.807946101,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.807950046,"data":"              encode_chunked=req.has_header('Transfer-encoding'))\n"}
+,{"stream_name":"stderr","time":65.807953666,"data":"              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.807978967,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1386, in request\n"}
+,{"stream_name":"stderr","time":65.807985783,"data":"    self._send_request(method, url, body, headers, encode_chunked)\n"}
+,{"stream_name":"stderr","time":65.807989744,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.807993899,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1432, in _send_request\n"}
+,{"stream_name":"stderr","time":65.807997874,"data":"    self.endheaders(body, encode_chunked=encode_chunked)\n"}
+,{"stream_name":"stderr","time":65.808001885,"data":"    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.808005615,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1381, in endheaders\n"}
+,{"stream_name":"stderr","time":65.808022191,"data":"    self._send_output(message_body, encode_chunked=encode_chunked)\n"}
+,{"stream_name":"stderr","time":65.808025834,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.80802951,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1141, in _send_output\n"}
+,{"stream_name":"stderr","time":65.808033231,"data":"    self.send(msg)\n"}
+,{"stream_name":"stderr","time":65.808036853,"data":"    ~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":65.808040373,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1085, in send\n"}
+,{"stream_name":"stderr","time":65.80804815,"data":"    self.connect()\n"}
+,{"stream_name":"stderr","time":65.808055802,"data":"    ~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":65.808059807,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1520, in connect\n"}
+,{"stream_name":"stderr","time":65.808063609,"data":"    super().connect()\n"}
+,{"stream_name":"stderr","time":65.808067163,"data":"    ~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":65.808142748,"data":"  File \"/usr/lib/python3.13/http/client.py\", line 1051, in connect\n"}
+,{"stream_name":"stderr","time":65.808157107,"data":"    self.sock = self._create_connection(\n"}
+,{"stream_name":"stderr","time":65.808165373,"data":"                ~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":65.808176191,"data":"        (self.host,self.port), self.timeout, self.source_address)\n"}
+,{"stream_name":"stderr","time":65.808179999,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.808183618,"data":"  File \"/usr/lib/python3.13/socket.py\", line 844, in create_connection\n"}
+,{"stream_name":"stderr","time":65.808191172,"data":"    for res in getaddrinfo(host, port, 0, SOCK_STREAM):\n"}
+,{"stream_name":"stderr","time":65.808195295,"data":"               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.808217234,"data":"  File \"/usr/lib/python3.13/socket.py\", line 983, in getaddrinfo\n"}
+,{"stream_name":"stderr","time":65.808221692,"data":"    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n"}
+,{"stream_name":"stderr","time":65.808225779,"data":"               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.808229652,"data":"socket.gaierror: [Errno -3] Temporary failure in name resolution\n"}
+,{"stream_name":"stderr","time":65.808233439,"data":"\n"}
+,{"stream_name":"stderr","time":65.808240972,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":65.808254242,"data":"\n"}
+,{"stream_name":"stderr","time":65.808257715,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":65.809835883,"data":"  File \"/kaggle/src/script.py\", line 13, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":65.809864113,"data":"    runpy.run_path(str(_hepta_source), run_name='__main__')\n"}
+,{"stream_name":"stderr","time":65.809868647,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.809872232,"data":"  File \"\u003cfrozen runpy\u003e\", line 294, in run_path\n"}
+,{"stream_name":"stderr","time":65.809876026,"data":"  File \"\u003cfrozen runpy\u003e\", line 98, in _run_module_code\n"}
+,{"stream_name":"stderr","time":65.809879661,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":65.809883446,"data":"  File \"/tmp/hepta-source-exvy27pe/train.py\", line 301, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":65.809887759,"data":"  File \"/tmp/hepta-source-exvy27pe/train.py\", line 211, in main\n"}
+,{"stream_name":"stderr","time":65.809891872,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 625, in result_iterator\n"}
+,{"stream_name":"stderr","time":65.809896183,"data":"    yield _result_or_cancel(fs.pop())\n"}
+,{"stream_name":"stderr","time":65.80990075,"data":"          ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.809904672,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 318, in _result_or_cancel\n"}
+,{"stream_name":"stderr","time":65.809908949,"data":"    return fut.result(timeout)\n"}
+,{"stream_name":"stderr","time":65.809912972,"data":"           ~~~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.809916986,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 460, in result\n"}
+,{"stream_name":"stderr","time":65.809921426,"data":"    return self.__get_result()\n"}
+,{"stream_name":"stderr","time":65.809925688,"data":"           ~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":65.809929563,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n"}
+,{"stream_name":"stderr","time":65.809933901,"data":"    raise self._exception\n"}
+,{"stream_name":"stderr","time":65.809937734,"data":"  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n"}
+,{"stream_name":"stderr","time":65.809942126,"data":"    result = self.fn(*self.args, **self.kwargs)\n"}
+,{"stream_name":"stderr","time":65.809946474,"data":"  File \"/tmp/hepta-source-exvy27pe/train.py\", line 209, in one\n"}
+,{"stream_name":"stderr","time":65.809950567,"data":"  File \"/tmp/hepta-source-exvy27pe/train.py\", line 77, in obtain\n"}
+,{"stream_name":"stderr","time":65.809954902,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 189, in urlopen\n"}
+,{"stream_name":"stderr","time":65.809983043,"data":"    return opener.open(url, data, timeout)\n"}
+,{"stream_name":"stderr","time":65.809998743,"data":"           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.810003059,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 489, in open\n"}
+,{"stream_name":"stderr","time":65.810007526,"data":"    response = self._open(req, data)\n"}
+,{"stream_name":"stderr","time":65.810011428,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 506, in _open\n"}
+,{"stream_name":"stderr","time":65.81001555,"data":"    result = self._call_chain(self.handle_open, protocol, protocol +\n"}
+,{"stream_name":"stderr","time":65.810020194,"data":"                              '_open', req)\n"}
+,{"stream_name":"stderr","time":65.810024652,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n"}
+,{"stream_name":"stderr","time":65.810028723,"data":"    result = func(*args)\n"}
+,{"stream_name":"stderr","time":65.810033173,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 1379, in https_open\n"}
+,{"stream_name":"stderr","time":65.8100376,"data":"    return self.do_open(http.client.HTTPSConnection, req,\n"}
+,{"stream_name":"stderr","time":65.810042146,"data":"           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.810046338,"data":"                        context=self._context)\n"}
+,{"stream_name":"stderr","time":65.810052974,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":65.810057064,"data":"  File \"/usr/lib/python3.13/urllib/request.py\", line 1334, in do_open\n"}
+,{"stream_name":"stderr","time":65.810061388,"data":"    raise URLError(err)\n"}
+,{"stream_name":"stderr","time":65.810065525,"data":"urllib.error.URLError: \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":69.042997507,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":69.043040662,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":69.538506381,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":69.538540592,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":72.036788351,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":73.523087071,"data":"[NbConvertApp] Writing 369828 bytes to __results__.html\n"}
+]

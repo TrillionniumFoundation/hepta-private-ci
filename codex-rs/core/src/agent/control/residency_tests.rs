@@ -21,7 +21,10 @@ use std::sync::Arc;
 
 #[tokio::test]
 async fn residency_slot_reservation_unloads_oldest_idle_v2_agent() {
+    let diagnostic_start = std::time::Instant::now();
+    trace_residency_phase(diagnostic_start, "test-config-start");
     let mut config = test_config().await;
+    trace_residency_phase(diagnostic_start, "test-config-ready");
     let _ = config.features.enable(Feature::MultiAgentV2);
     config.multi_agent_v2.max_concurrent_threads_per_session = 2;
     let temp_home = tempfile::tempdir().expect("create temp home");
@@ -33,26 +36,34 @@ async fn residency_slot_reservation_unloads_oldest_idle_v2_agent() {
         config.codex_home.to_path_buf(),
         Arc::new(codex_exec_server::EnvironmentManager::default_for_tests()),
     );
+    trace_residency_phase(diagnostic_start, "root-start");
     let root = manager
         .start_thread(StartThreadOptions::new(config.clone()))
         .await
         .expect("start root thread");
+    trace_residency_phase(diagnostic_start, "root-ready");
     let control = manager.agent_control();
     let state = control.upgrade().expect("thread manager should be live");
 
+    trace_residency_phase(diagnostic_start, "reserve-first-start");
     let first_slot = control
         .reserve_v2_residency_slot(&state, &config, /*protected_thread_id*/ None)
         .await
         .expect("first resident slot");
+    trace_residency_phase(diagnostic_start, "first-slot-ready");
     let first =
         spawn_v2_subagent(&control, &state, config.clone(), root.thread_id, "worker-1").await;
     first_slot.commit(first.thread_id);
+    trace_residency_phase(diagnostic_start, "first-spawn-ready");
     mark_thread_completed(first.thread.as_ref()).await;
 
+    trace_residency_phase(diagnostic_start, "first-terminal-ready");
+    trace_residency_phase(diagnostic_start, "reserve-second-start");
     let second_slot = control
         .reserve_v2_residency_slot(&state, &config, /*protected_thread_id*/ None)
         .await
         .expect("second resident slot should evict the first idle agent");
+    trace_residency_phase(diagnostic_start, "second-slot-ready");
     match manager.get_thread(first.thread_id).await {
         Err(err) => match err.details() {
             CodexErrorDetails::ThreadNotFound(thread_id) => assert_eq!(*thread_id, first.thread_id),
@@ -62,6 +73,7 @@ async fn residency_slot_reservation_unloads_oldest_idle_v2_agent() {
     }
     let second = spawn_v2_subagent(&control, &state, config, root.thread_id, "worker-2").await;
     second_slot.commit(second.thread_id);
+    trace_residency_phase(diagnostic_start, "second-spawn-ready");
 
     assert!(manager.get_thread(root.thread_id).await.is_ok());
     assert!(manager.get_thread(second.thread_id).await.is_ok());
@@ -69,7 +81,10 @@ async fn residency_slot_reservation_unloads_oldest_idle_v2_agent() {
 
 #[tokio::test]
 async fn interrupted_v2_agent_is_lost_after_residency_eviction() {
+    let diagnostic_start = std::time::Instant::now();
+    trace_residency_phase(diagnostic_start, "test-config-start");
     let mut config = test_config().await;
+    trace_residency_phase(diagnostic_start, "test-config-ready");
     let _ = config.features.enable(Feature::MultiAgentV2);
     config.multi_agent_v2.max_concurrent_threads_per_session = 2;
     let temp_home = tempfile::tempdir().expect("create temp home");
@@ -81,26 +96,34 @@ async fn interrupted_v2_agent_is_lost_after_residency_eviction() {
         config.codex_home.to_path_buf(),
         Arc::new(codex_exec_server::EnvironmentManager::default_for_tests()),
     );
+    trace_residency_phase(diagnostic_start, "root-start");
     let root = manager
         .start_thread(StartThreadOptions::new(config.clone()))
         .await
         .expect("start root thread");
+    trace_residency_phase(diagnostic_start, "root-ready");
     let control = manager.agent_control();
     let state = control.upgrade().expect("thread manager should be live");
 
+    trace_residency_phase(diagnostic_start, "reserve-first-start");
     let first_slot = control
         .reserve_v2_residency_slot(&state, &config, /*protected_thread_id*/ None)
         .await
         .expect("first resident slot");
+    trace_residency_phase(diagnostic_start, "first-slot-ready");
     let first =
         spawn_v2_subagent(&control, &state, config.clone(), root.thread_id, "worker-1").await;
     first_slot.commit(first.thread_id);
+    trace_residency_phase(diagnostic_start, "first-spawn-ready");
     mark_thread_interrupted(first.thread.as_ref()).await;
 
+    trace_residency_phase(diagnostic_start, "first-terminal-ready");
+    trace_residency_phase(diagnostic_start, "reserve-second-start");
     let second_slot = control
         .reserve_v2_residency_slot(&state, &config, /*protected_thread_id*/ None)
         .await
         .expect("second resident slot should evict the first interrupted idle agent");
+    trace_residency_phase(diagnostic_start, "second-slot-ready");
     match manager.get_thread(first.thread_id).await {
         Err(err) => match err.details() {
             CodexErrorDetails::ThreadNotFound(thread_id) => assert_eq!(*thread_id, first.thread_id),
@@ -111,8 +134,10 @@ async fn interrupted_v2_agent_is_lost_after_residency_eviction() {
     let second =
         spawn_v2_subagent(&control, &state, config.clone(), root.thread_id, "worker-2").await;
     second_slot.commit(second.thread_id);
+    trace_residency_phase(diagnostic_start, "second-spawn-ready");
     mark_thread_completed(second.thread.as_ref()).await;
 
+    trace_residency_phase(diagnostic_start, "reload-interrupted-start");
     let err = control
         .ensure_v2_agent_loaded(config, first.thread_id, /*parent*/ None)
         .await
@@ -131,6 +156,17 @@ async fn interrupted_v2_agent_is_lost_after_residency_eviction() {
         },
         Ok(_) => panic!("expected evicted thread to be missing"),
     }
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "test-only phase diagnostics must reach the native runner on timeout"
+)]
+fn trace_residency_phase(start: std::time::Instant, phase: &'static str) {
+    eprintln!(
+        "residency diagnostic phase={phase} elapsed_ms={}",
+        start.elapsed().as_millis()
+    );
 }
 
 async fn spawn_v2_subagent(

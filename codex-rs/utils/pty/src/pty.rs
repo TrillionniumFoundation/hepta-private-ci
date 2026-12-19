@@ -29,6 +29,7 @@ use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 
+use crate::exit_observation::publish_native_exit;
 use crate::process::ChildTerminator;
 use crate::process::ProcessHandle;
 use crate::process::ProcessSignal;
@@ -177,6 +178,9 @@ async fn spawn_process_portable(
         command_builder.env(key, value);
     }
 
+    // Retain both I/O handles before a fallible spawn creates the child.
+    #[cfg(not(unix))]
+    let (mut reader, writer) = (pair.master.try_clone_reader()?, pair.master.take_writer()?);
     let mut child = pair.slave.spawn_command(command_builder)?;
     #[cfg(unix)]
     // portable-pty establishes the spawned PTY child as a new session leader on
@@ -188,6 +192,11 @@ async fn spawn_process_portable(
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
     let (stdout_tx, stdout_rx) = mpsc::channel::<Vec<u8>>(128);
     let (_stderr_tx, stderr_rx) = mpsc::channel::<Vec<u8>>(1);
+    #[cfg(all(test, windows))]
+    let windows_writer_diagnostics =
+        Arc::new(crate::process::WindowsPtyWriterDiagnostics::default());
+    #[cfg(all(test, unix))]
+    let pty_io_diagnostics = io.diagnostics();
     #[cfg(unix)]
     let (reader_handle, writer_handle) = io.spawn(
         stdout_tx,
@@ -196,7 +205,6 @@ async fn spawn_process_portable(
     );
     #[cfg(not(unix))]
     let (reader_handle, writer_handle) = {
-        let mut reader = pair.master.try_clone_reader()?;
         let reader_handle: JoinHandle<()> = tokio::task::spawn_blocking(move || {
             let mut buf = [0u8; 8_192];
             loop {
@@ -216,10 +224,11 @@ async fn spawn_process_portable(
         });
 
         let mut writer_rx = writer_rx;
-        let writer = pair.master.take_writer()?;
         let writer = Arc::new(tokio::sync::Mutex::new(writer));
         let writer_handle: JoinHandle<()> = tokio::spawn({
             let writer = Arc::clone(&writer);
+            #[cfg(all(test, windows))]
+            let diagnostics = Arc::clone(&windows_writer_diagnostics);
             async move {
                 #[cfg(windows)]
                 let mut windows_input = crate::WindowsTtyInputNormalizer::default();
@@ -227,10 +236,17 @@ async fn spawn_process_portable(
                     #[cfg(windows)]
                     let bytes = windows_input.normalize(&bytes);
                     let mut guard = writer.lock().await;
-                    use std::io::Write;
-                    let _ = guard.write_all(&bytes);
-                    let _ = guard.flush();
+                    #[cfg(all(test, windows))]
+                    diagnostics.write_all_and_flush(guard.as_mut(), &bytes);
+                    #[cfg(not(all(test, windows)))]
+                    {
+                        use std::io::Write;
+                        let _ = guard.write_all(&bytes);
+                        let _ = guard.flush();
+                    }
                 }
+                #[cfg(all(test, windows))]
+                diagnostics.queue_closed();
             }
         });
         (reader_handle, writer_handle)
@@ -242,15 +258,8 @@ async fn spawn_process_portable(
     let exit_code = Arc::new(StdMutex::new(None));
     let wait_exit_code = Arc::clone(&exit_code);
     let wait_handle: JoinHandle<()> = tokio::task::spawn_blocking(move || {
-        let code = match child.wait() {
-            Ok(status) => status.exit_code() as i32,
-            Err(_) => -1,
-        };
-        wait_exit_status.store(true, std::sync::atomic::Ordering::SeqCst);
-        if let Ok(mut guard) = wait_exit_code.lock() {
-            *guard = Some(code);
-        }
-        let _ = exit_tx.send(code);
+        let observed_exit = child.wait().map(|status| status.exit_code() as i32);
+        publish_native_exit(observed_exit, &wait_exit_status, &wait_exit_code, exit_tx);
     });
 
     let handles = PtyHandles {
@@ -278,6 +287,10 @@ async fn spawn_process_portable(
         Some(handles),
         /*resizer*/ None,
     );
+    #[cfg(all(test, unix))]
+    let handle = handle.with_pty_io_diagnostics(pty_io_diagnostics);
+    #[cfg(all(test, windows))]
+    let handle = handle.with_windows_writer_diagnostics(windows_writer_diagnostics);
 
     Ok(SpawnedProcess {
         session: handle,
@@ -364,6 +377,8 @@ async fn spawn_process_preserving_fds(
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
     let (stdout_tx, stdout_rx) = mpsc::channel::<Vec<u8>>(128);
     let (_stderr_tx, stderr_rx) = mpsc::channel::<Vec<u8>>(1);
+    #[cfg(test)]
+    let pty_io_diagnostics = io.diagnostics();
     let (reader_handle, writer_handle) = io.spawn(
         stdout_tx,
         writer_rx,
@@ -376,15 +391,8 @@ async fn spawn_process_preserving_fds(
     let exit_code = Arc::new(StdMutex::new(None));
     let wait_exit_code = Arc::clone(&exit_code);
     let wait_handle: JoinHandle<()> = tokio::task::spawn_blocking(move || {
-        let code = match child.wait() {
-            Ok(status) => exit_code_from_status(status),
-            Err(_) => -1,
-        };
-        wait_exit_status.store(true, std::sync::atomic::Ordering::SeqCst);
-        if let Ok(mut guard) = wait_exit_code.lock() {
-            *guard = Some(code);
-        }
-        let _ = exit_tx.send(code);
+        let observed_exit = child.wait().map(exit_code_from_status);
+        publish_native_exit(observed_exit, &wait_exit_status, &wait_exit_code, exit_tx);
     });
 
     let handles = PtyHandles {
@@ -407,6 +415,8 @@ async fn spawn_process_preserving_fds(
         Some(handles),
         /*resizer*/ None,
     );
+    #[cfg(all(test, unix))]
+    let handle = handle.with_pty_io_diagnostics(pty_io_diagnostics);
 
     Ok(SpawnedProcess {
         session: handle,

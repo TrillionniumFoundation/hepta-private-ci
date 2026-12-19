@@ -35,6 +35,38 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_request_journal.rs"]
+mod request_journal;
+#[path = "owner_request_journal_codec.rs"]
+mod request_journal_codec;
+pub use request_journal::OwnerRequestDispositionV1;
+pub use request_journal::OwnerRequestIdentityV1;
+pub use request_journal::OwnerRequestJournalV1;
+pub use request_journal::OwnerRequestOutcomeV1;
+
+#[path = "owner_request_capability.rs"]
+mod request_capability;
+pub use request_capability::ArtifactOwnerActionV1;
+pub use request_capability::ArtifactOwnerCapabilityError;
+pub use request_capability::ArtifactOwnerClientGrantV1;
+pub use request_capability::ArtifactOwnerKeyringV1;
+pub use request_capability::SignedArtifactOwnerRequestV1;
+pub use request_capability::VerifiedArtifactOwnerRequestV1;
+
+#[path = "owner_request_store.rs"]
+mod request_store;
+pub use request_store::FsOwnerDurableStoreV1;
+pub use request_store::OwnerDurableStoreV1;
+pub use request_store::OwnerJournalBindingV1;
+pub use request_store::OwnerJournalError;
+
+#[path = "owner_service_controls.rs"]
+mod controls;
+#[path = "owner_service_durable_control.rs"]
+mod durable_control;
+#[path = "owner_service_durable_withdrawals.rs"]
+mod durable_withdrawals;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -70,6 +102,7 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 
 pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
+    controls: controls::OwnerDurableControls,
     withdrawal_registry: DatasetWithdrawalRegistry,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
@@ -100,6 +133,14 @@ impl LearningArtifactOwnerService {
     pub fn open(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_inner(config, /*require_durable_withdrawals*/ false)
+    }
+
+    fn open_inner(
+        config: LearningArtifactOwnerServiceConfigV1,
+        require_durable_withdrawals: bool,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        controls::require_platform_durability(require_durable_withdrawals)?;
         if config.storage_binding.is_zero()
             || config.withdrawal_registry.scope_digest()
                 != Some(config.trust.withdrawal_scope_digest)
@@ -123,7 +164,6 @@ impl LearningArtifactOwnerService {
                 config.now,
             )?,
         };
-        let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
         let recovery = host.recovery_required_operations()?;
         if recovery.len() > 1 {
@@ -132,8 +172,17 @@ impl LearningArtifactOwnerService {
         let recovery_required = recovery
             .first()
             .map(|checkpoint| checkpoint.operation_id.clone());
+        let controls = controls::OwnerDurableControls::open(
+            &config.root,
+            &trust,
+            config.storage_binding,
+            &config.withdrawal_registry,
+            require_durable_withdrawals,
+        )?;
+        let draining = controls.initial_draining;
         Ok(Self {
             host,
+            controls,
             withdrawal_registry: config.withdrawal_registry,
             registry,
             storage_binding: config.storage_binding,
@@ -163,6 +212,7 @@ impl LearningArtifactOwnerService {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, LearningArtifactOwnerServiceError> {
+        self.require_settled_withdrawals()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -183,6 +233,7 @@ impl LearningArtifactOwnerService {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
+        self.require_settled_withdrawals()?;
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -227,6 +278,7 @@ impl LearningArtifactOwnerService {
         });
         LearningArtifactOwnerServiceStatusV1 {
             ready: !self.draining
+                && self.withdrawals_settled()
                 && self.recovery_required.is_none()
                 && now >= self.last_now
                 && now >= self.lease.issued_at
@@ -241,26 +293,17 @@ impl LearningArtifactOwnerService {
         }
     }
 
-    /// Close admission for this process while retaining the writer fence. Publication takes
+    /// Close admission while retaining the writer fence. Publication takes
     /// `&mut self`, so the host serializes drain after an in-flight call. Drop
     /// the drained service only after the transport has stopped admitting work.
     pub fn begin_shutdown(&mut self) {
         self.draining = true;
     }
 
-    /// Close admission and record the stop across restarts of this store.
-    ///
-    /// Call only after the embedding host has authorized the stop. An I/O
-    /// failure keeps admission closed in this process without acknowledging the
-    /// stop as durable. The writer fence remains held.
-    pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
-        self.begin_shutdown();
-        self.host.persist_durable_drain(self.storage_binding)?;
-        Ok(())
-    }
-
     /// Install a same-scope monotonic prefix extension. Authentication and
-    /// durable distribution of this frontier are host duties.
+    /// external freshness remain host duties. An enabled local floor is synced
+    /// before success; a failed write retains the newer frontier and fences use.
+    /// Compatibility mode without a local floor still needs host durability.
     pub fn install_withdrawal_frontier(
         &mut self,
         next: DatasetWithdrawalRegistry,
@@ -279,6 +322,7 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
         self.withdrawal_registry = next;
+        self.persist_withdrawal_frontier()?;
         Ok(())
     }
 
@@ -308,6 +352,7 @@ impl LearningArtifactOwnerService {
         request: LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.require_settled_withdrawals()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
@@ -775,8 +820,10 @@ const fn phase_rank(phase: ArtifactPublicationPhaseV1) -> u8 {
 pub enum LearningArtifactOwnerServiceError {
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
+    ControlIo(std::io::Error),
     InvalidConfiguration,
     WithdrawalFrontierConflict,
+    WithdrawalDurabilityUnknown,
     RecoveryConflict,
     RecoveryRequired(StableId),
     RequestMismatch,
@@ -810,3 +857,19 @@ impl From<ArtifactPublicationError> for LearningArtifactOwnerServiceError {
 #[cfg(test)]
 #[path = "owner_service_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_service_withdrawal_tests.rs"]
+mod withdrawal_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_store_tests.rs"]
+mod request_store_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_prepared_tests.rs"]
+mod request_prepared_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_terminal_tests.rs"]
+mod request_terminal_tests;

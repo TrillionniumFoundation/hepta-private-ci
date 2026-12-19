@@ -5,7 +5,7 @@ import { stdin as input, stdout as output } from "node:process";
 
 import { Codex } from "@openai/codex-sdk";
 import type { ThreadEvent, ThreadItem } from "@openai/codex-sdk";
-import { codexPathOverride } from "./helpers.ts";
+import { codexPathOverride, commandExecutionSummary } from "./helpers.ts";
 
 const codex = new Codex({ codexPathOverride: codexPathOverride() });
 const thread = codex.startThread();
@@ -20,8 +20,7 @@ const handleItemCompleted = (item: ThreadItem): void => {
       console.log(`Reasoning: ${item.text}`);
       break;
     case "command_execution": {
-      const exitText = item.exit_code !== undefined ? ` Exit code ${item.exit_code}.` : "";
-      console.log(`Command ${item.command} ${item.status}.${exitText}`);
+      console.log(commandExecutionSummary(item));
       break;
     }
     case "file_change": {

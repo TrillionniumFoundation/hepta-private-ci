@@ -25,22 +25,27 @@ use crate::state::AgentdState;
 
 #[path = "intuition_policy_admission.rs"]
 mod admission;
-pub(crate) use admission::CanonicalIntuitionAdmissionV2;
+pub use admission::CanonicalIntuitionAdmissionV2;
 pub(crate) use admission::finish_canonical_admission;
 
 #[derive(Debug)]
 pub enum AgentdIntuitionServiceErrorV1 {
     NotConfigured,
     NotReady,
+    /// Observe the original admitted operation without repeating its append.
+    OwnerWork(
+        Box<crate::AgentdIntelligenceIoErrorV1<Result<CanonicalIntuitionAdmissionV2, AgentdError>>>,
+    ),
+    Physical(Box<crate::AgentdIntelligencePhysicalErrorV1>),
     Agentd(AgentdError),
     Policy(AgentdIntuitionPolicyError),
     GenerationChangedAfterCommit {
-        receipt: AgentdIntuitionDecisionReceiptV2,
+        receipt: Box<AgentdIntuitionDecisionReceiptV2>,
     },
     /// The policy phase succeeded, but a later canonical admission boundary
     /// failed. Preserve both facts; an error must not imply that no append ran.
     AdmissionFailedAfterPolicy {
-        receipt: AgentdIntuitionDecisionReceiptV2,
+        receipt: Box<AgentdIntuitionDecisionReceiptV2>,
         source: Box<AgentdError>,
     },
 }
@@ -51,6 +56,8 @@ impl AgentdIntuitionServiceErrorV1 {
         match self {
             Self::NotConfigured => "agentd.intuition.service.not_configured",
             Self::NotReady => "agentd.intuition.service.not_ready",
+            Self::OwnerWork(error) => error.code(),
+            Self::Physical(_) => "agentd.intuition.service.physical_result",
             Self::Agentd(_) => "agentd.intuition.service.agentd_fenced",
             Self::Policy(source) => source.code(),
             Self::GenerationChangedAfterCommit { .. } => {
@@ -68,8 +75,13 @@ impl AgentdIntuitionServiceErrorV1 {
     pub fn acknowledged_policy_receipt(&self) -> Option<&AgentdIntuitionDecisionReceiptV2> {
         match self {
             Self::GenerationChangedAfterCommit { receipt }
-            | Self::AdmissionFailedAfterPolicy { receipt, .. } => Some(receipt),
-            Self::NotConfigured | Self::NotReady | Self::Agentd(_) | Self::Policy(_) => None,
+            | Self::AdmissionFailedAfterPolicy { receipt, .. } => Some(receipt.as_ref()),
+            Self::Physical(error) => error.admission().policy_receipt(),
+            Self::NotConfigured
+            | Self::NotReady
+            | Self::Agentd(_)
+            | Self::Policy(_)
+            | Self::OwnerWork(_) => None,
         }
     }
 }
@@ -83,6 +95,8 @@ impl fmt::Display for AgentdIntuitionServiceErrorV1 {
 impl StdError for AgentdIntuitionServiceErrorV1 {
     fn source(&self) -> Option<&(dyn StdError + 'static)> {
         match self {
+            Self::OwnerWork(source) => Some(source.as_ref()),
+            Self::Physical(source) => Some(source.as_ref()),
             Self::Agentd(source) => Some(source),
             Self::Policy(source) => Some(source),
             Self::AdmissionFailedAfterPolicy { source, .. } => Some(source.as_ref()),
@@ -155,6 +169,7 @@ impl AgentdState {
         prepared: PreparedAgentdIntuitionDecisionV3,
         expected_ledger_head: Digest32,
         decision_evidence: Option<SignedLearningEvidenceV1>,
+        current_run_start: impl FnOnce() -> Result<u64, AgentdError>,
     ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionServiceErrorV1> {
         if !self.automation_admission_ready()? {
             return Err(AgentdIntuitionServiceErrorV1::NotReady);
@@ -170,10 +185,22 @@ impl AgentdState {
             prepared,
             expected_ledger_head,
             decision_evidence,
-            || crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock),
+            || {
+                if !self
+                    .automation_admission_ready()
+                    .map_err(AgentdIntuitionPolicyError::RunStartAdmission)?
+                {
+                    return Err(AgentdIntuitionPolicyError::RunStartAdmission(
+                        AgentdError::Invalid("current Agentd admission is not ready".to_string()),
+                    ));
+                }
+                current_run_start().map_err(AgentdIntuitionPolicyError::RunStartAdmission)
+            },
         )?;
         retain_committed_receipt(self.automation_admission_ready(), receipt).map_err(|receipt| {
-            AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit { receipt }
+            AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit {
+                receipt: Box::new(receipt),
+            }
         })
     }
 }

@@ -5,6 +5,148 @@
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
 mod app_runtime;
+#[cfg(target_os = "linux")]
+mod calculator_bootstrap;
+#[cfg(target_os = "linux")]
+mod calculator_recovery_process;
+#[cfg(target_os = "linux")]
+mod desktop_root_composition;
+#[cfg(target_os = "linux")]
+mod desktop_startup;
+#[cfg(target_os = "linux")]
+mod notes_document_observer;
+#[cfg(target_os = "linux")]
+mod notes_recovery_process;
+#[cfg(target_os = "linux")]
+mod production_root_composition;
+#[cfg(target_os = "linux")]
+mod recovery_process_custody;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_process::AgentdCalculatorPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use desktop_root_composition::AgentdDesktopProductionAttachment;
+#[cfg(target_os = "linux")]
+pub use desktop_root_composition::attach_root_desktop_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+pub use desktop_startup::AgentdDesktopStartupRelease;
+#[cfg(target_os = "linux")]
+pub use notes_bootstrap::AgentdNotesStartupRelease;
+#[cfg(target_os = "linux")]
+pub use notes_document_observer::AgentdNotesDocumentObserver;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::AgentdRootProductionAttachment;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_notes_operation_host;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_notes_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_production_operation_host;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_production_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+mod authority_host_bootstrap;
+#[cfg(target_os = "linux")]
+mod authority_host_bootstrap_seal;
+#[cfg(target_os = "linux")]
+mod authority_host_config;
+#[cfg(target_os = "linux")]
+mod authority_host_wire;
+#[cfg(target_os = "linux")]
+mod cognitive_checkpoint_unix;
+#[cfg(target_os = "linux")]
+mod root_authority_session;
+#[cfg(target_os = "linux")]
+mod root_bootstrap_validation;
+#[cfg(target_os = "linux")]
+mod root_observation_cache;
+#[cfg(target_os = "linux")]
+mod root_observation_stream;
+#[cfg(target_os = "linux")]
+mod root_production_handoff;
+#[cfg(target_os = "linux")]
+mod root_production_inputs;
+#[cfg(target_os = "linux")]
+mod root_writer_proof;
+#[cfg(target_os = "linux")]
+mod root_writer_registration;
+#[cfg(target_os = "linux")]
+mod root_writer_startup;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_BOUND;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_V1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityFiveLanePathsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicBootstrapV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicConsumerV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicConsumersV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap::HostAuthorityPublicIssuerKeyV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_bootstrap_seal::seal_host_authority_bootstrap;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityRegisteredIdentity;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HOST_AUTHORITY_OBSERVATION_V2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HOST_WRITER_AUTHORIZATION_V1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityObservationRequestV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityObservationResponseV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostAuthorityWriterObservationV2;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierRequestV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierResponseV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostConsumerFrontierStatusV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostSignedWriterAuthorizationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationClaimsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationReadRequestV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_wire::HostWriterAuthorizationReadResponseV1;
+#[cfg(target_os = "linux")]
+pub use cognitive_checkpoint_unix::AgentdCognitiveCheckpointPeer;
+#[cfg(target_os = "linux")]
+pub use cognitive_checkpoint_unix::AgentdUnixCognitiveCheckpointTransport;
+#[cfg(target_os = "linux")]
+pub use root_authority_session::AgentdRootAuthoritySession;
+#[cfg(target_os = "linux")]
+pub use root_observation_stream::AgentdRootAuthorityPeer;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootProductionWriterDescriptor;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_production_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_production_writer_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_production_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_production_writer_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::AgentdRootProductionInputs;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::receive_root_production_inputs;
+#[cfg(target_os = "linux")]
+pub use root_writer_proof::AgentdRootAuthorityError;
+#[cfg(target_os = "linux")]
+pub use root_writer_proof::AgentdRootWriterTrust;
+#[cfg(target_os = "linux")]
+pub use root_writer_registration::HostAuthorityWriterRegistration;
+#[cfg(target_os = "linux")]
+pub use root_writer_startup::AgentdRootWriterStartup;
 mod authbus_checkpoint;
 mod authbus_dispatch;
 mod authbus_ingress;
@@ -19,9 +161,13 @@ mod cognitive_context;
 mod cognitive_ranker;
 mod cognitive_retrieval_context;
 mod cognitive_retrieval_learning;
+mod cognitive_retrieval_provider;
 pub mod compaction_checkpoint_host;
+mod compaction_recovery_runtime;
 mod config;
 mod control;
+mod control_engineering_terminal_journal;
+mod control_engineering_terminal_records;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
 mod error;
@@ -29,13 +175,56 @@ mod event_buffer;
 mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
+mod hcsn_native24_model;
 mod hcsn_pen_model;
+mod intelligence_authority;
+mod intelligence_authority_files;
+mod intelligence_authority_rollback;
+#[cfg(test)]
+mod intelligence_authority_test_support;
 mod intelligence_ingress;
+mod intelligence_learning_host;
+mod intelligence_learning_outbox;
+mod intelligence_observability;
+mod intelligence_physical;
 mod intelligence_product;
+mod intelligence_prompt_binding;
+mod intelligence_run_start;
 mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod native_memory;
+mod native_memory_context_binding;
+#[cfg(test)]
+#[path = "native_memory_control_tests.rs"]
+mod native_memory_control_tests;
+mod native_memory_current;
+#[cfg(all(test, unix))]
+#[path = "native_memory_current_test_support.rs"]
+mod native_memory_current_test_support;
+#[cfg(all(test, unix))]
+#[path = "native_memory_current_tests.rs"]
+mod native_memory_current_tests;
+#[cfg(target_os = "linux")]
+mod native_memory_host_bootstrap;
+#[cfg(target_os = "linux")]
+mod native_memory_host_control;
+#[cfg(target_os = "linux")]
+mod native_memory_host_session;
+mod native_memory_model;
+mod native_memory_process;
+#[cfg(target_os = "linux")]
+mod native_memory_process_schema;
+#[cfg(target_os = "linux")]
+mod native_memory_process_trust;
+mod native_memory_registration;
+mod native_memory_shadow_namespace;
+#[cfg(test)]
+mod native_memory_test_support;
+mod native_memory_tick_binding;
+mod native_memory_tick_owner;
+mod native_memory_types;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -47,11 +236,15 @@ mod plasticity_learning_producer;
 mod plasticity_owner_evidence;
 mod plasticity_process_bootstrap;
 mod plasticity_runtime;
+#[cfg(unix)]
+mod private_directory_fd;
 mod production_writer_host;
 mod prompt_runtime;
+pub mod provider_bound_prompt_runtime;
 mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
+mod self_iteration;
 mod shared_terminal_cell;
 mod shared_terminal_clock;
 mod shared_terminal_publication;
@@ -66,6 +259,10 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+pub use hcsn_native24_model::HcsnNative24LoadV1;
+pub use hcsn_native24_model::HcsnNative24ModelErrorV1;
+pub use hcsn_native24_model::HcsnNative24ModelPredictionV1;
+pub use hcsn_native24_model::HcsnNative24ModelProfileV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
@@ -142,6 +339,7 @@ pub use codex_hepta_agent_protocol::AuthBusTextBody;
 pub use codex_hepta_agent_protocol::AuthBusTextIngress;
 pub use codex_hepta_agent_protocol::AuthBusTextState;
 pub use codex_hepta_agent_protocol::AuthBusTextStatus;
+pub use codex_hepta_agent_protocol::AutomationEffectChainObservation;
 pub use codex_hepta_agent_protocol::AutomationEffectObservation;
 pub use codex_hepta_agent_protocol::AutomationEffectReconcileSnapshot;
 pub use codex_hepta_agent_protocol::AutomationEffectReconcileState;
@@ -168,6 +366,12 @@ pub use codex_hepta_agent_protocol::MemoryFederationCapabilityId;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilitySnapshot;
 pub use codex_hepta_agent_protocol::MemoryFederationCapabilityState;
 pub use codex_hepta_agent_protocol::MemoryFederationScopeKind;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionOutcome;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionPublication;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionQuery;
+pub use codex_hepta_agent_protocol::ObjectiveAdmissionUnknownReason;
+pub use codex_hepta_agent_protocol::ObjectiveJournalAnchor;
+pub use codex_hepta_agent_protocol::ObjectivePublicationOutcome;
 pub use codex_hepta_agent_protocol::ObjectiveRunAdmission;
 pub use codex_hepta_agent_protocol::ObjectiveStartOutcome;
 pub use codex_hepta_agent_protocol::ReadinessSnapshot;
@@ -191,36 +395,89 @@ pub use cognitive_ranker::cognitive_action_id;
 pub use cognitive_ranker::cognitive_sensor_id;
 pub use cognitive_retrieval_context::CurrentMemoryRetrievalContext;
 pub use cognitive_retrieval_learning::CognitiveRetrievalLearningSink;
+pub use cognitive_retrieval_provider::MemoryRetrievalContextSnapshotV1;
+pub use cognitive_retrieval_provider::ProductMemoryRetrievalContextV1;
+pub use compaction_recovery_runtime::AgentdCompactionRecoveryRuntimeConfigV1;
 pub use config::AgentdConfig;
 pub use config::AgentdIdentity;
+pub use config::COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR;
 pub use config::CognitiveRetrievalMode;
 pub use config::HEPTA_AGENT_GENERATION_ENV;
 pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+pub use control_engineering_terminal_journal::DurableIterationTerminalJournalV1;
+pub use control_engineering_terminal_records::DurableIterationJournalErrorV1;
+pub use control_engineering_terminal_records::IterationPlasticityKindV1;
+pub use control_engineering_terminal_records::IterationPlasticityTerminalDispositionV1;
+pub use control_engineering_terminal_records::IterationPlasticityTerminalReceiptV1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
 pub use evidence_host::kernel_evidence_claims;
+pub use intelligence_authority::intelligence_authority_manifest_digest_v1;
+pub use intelligence_authority::intelligence_authority_signing_payload_v2;
+pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackErrorV1;
+pub use intelligence_authority_rollback::IntelligenceAuthorityRollbackGuardV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
+pub use intelligence_ingress::AgentdPhysicalProductQualifiedInvocationV1;
+pub use intelligence_ingress::AgentdProductQualifiedInvocationV1;
+pub use intelligence_learning_host::AgentdIntelligenceAppendKnowledgeV1;
+pub use intelligence_learning_host::AgentdIntelligenceDecisionAppendV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningDispositionV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningErrorV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningHostV1;
+pub use intelligence_learning_host::AgentdIntelligenceLearningReceiptV1;
+pub use intelligence_learning_host::AgentdIntelligenceOutcomeAppendV1;
+pub use intelligence_learning_host::AgentdIntelligenceReconciliationSummaryV1;
+pub use intelligence_learning_outbox::IntelligenceLearningIntentKindV1;
+pub use intelligence_learning_outbox::IntelligenceLearningIntentV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxError;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxRecordV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxStateV1;
+pub use intelligence_learning_outbox::IntelligenceLearningOutboxV1;
+pub use intelligence_observability::AgentdIntelligenceRunDwellSnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceRunPhaseDurationV1;
+pub use intelligence_observability::AgentdIntelligenceStageTelemetrySnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceTelemetrySnapshotV1;
+pub use intelligence_observability::AgentdIntelligenceTelemetryV1;
+pub use intelligence_observability::AgentdIntelligenceWorkerSnapshotV1;
+pub use intelligence_physical::AgentdIntelligenceOutcomeEvidenceV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalErrorV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalFutureV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalHostV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalReceiptV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalRunV1;
+pub use intelligence_physical::AgentdIntelligencePhysicalTerminalV1;
 pub use intelligence_product::AgentdEvaluationBindingV1;
 pub use intelligence_product::AgentdIntelligenceAdmittedOutcomeV1;
 pub use intelligence_product::AgentdIntelligenceEvaluationError;
+pub use intelligence_product::AgentdIntelligenceIoErrorV1;
+pub use intelligence_product::AgentdIntelligenceIoObservationV1;
 pub use intelligence_product::AgentdIntelligenceLedgerError;
 pub use intelligence_product::AgentdIntelligenceOwnerInputsV1;
 pub use intelligence_product::AgentdIntelligenceProductError;
 pub use intelligence_product::AgentdIntelligenceProductOutcomeV1;
 pub use intelligence_product::AgentdIntelligenceProductRunnerV1;
+pub use intelligence_product::AgentdProductEvaluationError;
+pub use intelligence_product::AgentdProductEvaluationV1;
+pub use intelligence_product::AgentdSignedEvaluationInputV2;
 pub use intelligence_product::AgentdSignedEvaluationV1;
+pub use intelligence_product::AgentdSignedProductEvaluationV2;
 pub use intelligence_product::IntelligenceAuthorityFileV1;
 pub use intelligence_product::IntelligenceAuthorityOwnerFileV1;
 pub use intelligence_product::IntelligenceAuthorityVerifierV1;
 pub use intelligence_product::PendingIntelligenceLedgerAppendV1;
 pub use intelligence_product::PreparedAgentdIntelligenceRunV1;
 pub use intelligence_product::intelligence_evaluation_binding_payload_v1;
+pub use intelligence_product::intelligence_product_evaluation_binding_payload_v1;
+pub use intelligence_product::intelligence_product_evaluation_binding_payload_v2;
+pub use intelligence_prompt_binding::AgentdIntelligencePromptDeliveryV1;
+pub use intelligence_prompt_binding::prompt_conditioned_state_digest_v1;
+pub use intelligence_run_start::agentd_intelligence_decision_snapshot_digest_v1;
 pub use intuition_policy::AgentdIntuitionDecisionReceiptV1;
 pub use intuition_policy::AgentdIntuitionDecisionReceiptV2;
 pub use intuition_policy::AgentdIntuitionPolicyError;
@@ -232,6 +489,7 @@ pub use intuition_policy::PreparedAgentdIntuitionDecisionV3;
 pub use intuition_policy::intuition_policy_record_id_v1;
 pub use intuition_policy::intuition_risk_rule_digest_v1;
 pub use intuition_policy_service::AgentdIntuitionServiceErrorV1;
+pub use intuition_policy_service::CanonicalIntuitionAdmissionV2;
 pub use lane_b_runtime::AgentRunCoordinator;
 pub use lane_b_runtime::AgentRunError;
 pub use lane_b_runtime::CancellationDisposition;
@@ -241,6 +499,30 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use native_memory::AgentdNativeMemoryCell;
+pub use native_memory_context_binding::NativeMemoryContextBindingV1;
+pub use native_memory_current::AgentdNativeMemoryContextHostV1;
+pub use native_memory_current::AgentdNativeMemoryCurrentContextV1;
+pub use native_memory_current::AgentdNativeMemoryPreparedReadV1;
+pub use native_memory_current::NativeMemoryClockObservationV1;
+pub use native_memory_current::NativeMemoryTickClockV1;
+pub use native_memory_current::native_memory_subject_digest_v1;
+#[cfg(target_os = "linux")]
+pub use native_memory_host_bootstrap::configure_native_memory_process_v1;
+pub use native_memory_registration::AgentdNativeMemoryHostV1;
+pub use native_memory_registration::AgentdNativeMemoryRegistrationV1;
+pub use native_memory_registration::NativeMemorySourceConfigV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowFilesV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowProfileV1;
+pub use native_memory_shadow_namespace::NativeMemoryShadowStartV1;
+pub use native_memory_tick_owner::AgentdNativeMemoryShadowOwner;
+pub use native_memory_tick_owner::NativeMemoryContextAuthorityV1;
+pub use native_memory_tick_owner::NativeMemoryShadowReadV1;
+pub use native_memory_tick_owner::NativeMemoryTickContextV1;
+pub use native_memory_types::NativeMemoryError;
+pub use native_memory_types::NativeMemoryExecutionV1;
+pub use native_memory_types::NativeMemoryModelConfigV1;
+pub use native_memory_types::NativeMemoryPinsV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
@@ -251,6 +533,7 @@ pub use objective_runtime::ObjectiveInputCapacityV1;
 pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
 pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
 pub use plasticity_host::AgentdPlasticityHostErrorV1;
+pub use plasticity_host::AgentdPlasticityOwnersV1;
 pub use plasticity_host::PlasticityOwnerEvidenceErrorV1;
 pub use plasticity_host::PlasticityOwnerEvidenceKindV1;
 pub use plasticity_host::PlasticityOwnerEvidencePolicyErrorV1;
@@ -261,6 +544,7 @@ pub use plasticity_host::VerifiedPlasticityOwnerEvidenceV1;
 pub use plasticity_host::bootstrap_agentd_plasticity_writer_v1;
 pub use plasticity_host::propose_agentd_plasticity_v1;
 pub use plasticity_host::reopen_agentd_plasticity_writer_v1;
+pub use plasticity_host::replay_agentd_plasticity_v1;
 pub use plasticity_host::resolve_agentd_plasticity_admission_v1;
 pub use plasticity_host::resolve_agentd_plasticity_owner_evidence_set_v1;
 pub use plasticity_host::resume_agentd_plasticity_writer_v1;
@@ -278,19 +562,46 @@ pub use plasticity_process_bootstrap::load_plasticity_process_bootstrap_v1;
 pub use plasticity_runtime::PlasticityRuntimeBootstrapV1;
 pub use plasticity_runtime::PlasticityRuntimeCallErrorV1;
 pub use plasticity_runtime::PlasticityRuntimeHandleV1;
+pub use plasticity_runtime::PlasticityRuntimeLimitsV1;
+pub use plasticity_runtime::PlasticityRuntimeMetricsV1;
 pub use plasticity_runtime::PlasticityRuntimeOwnerV1;
+pub use plasticity_runtime::SelfIterationRuntimeErrorV1;
 pub use plasticity_runtime::plasticity_runtime_channel_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
+pub use production_writer_host::AgentdProtectedCheckpointInputs;
 pub use prompt_runtime::AgentdPromptPipelineError;
 pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+pub use provider_bound_prompt_runtime::AgentdProviderBoundPromptRuntimeErrorV2;
+pub use provider_bound_prompt_runtime::AgentdProviderBoundPromptRuntimeV2;
+pub use provider_bound_prompt_runtime::ProviderBoundDispatchDispositionV2;
+pub use provider_bound_prompt_runtime::ProviderBoundDispatchLeaseV2;
+pub use provider_bound_prompt_runtime::ProviderBoundPromptStageV2;
+pub use provider_bound_prompt_runtime::ProviderBoundRuntimeSnapshotV2;
+pub use provider_bound_prompt_runtime::ProviderBoundStageDispositionV2;
+pub use provider_bound_prompt_runtime::ProviderBoundTerminalDispositionV2;
 pub use runtime::run;
+pub use runtime::run_with_shutdown;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
+pub use self_iteration::SelfIterationParameterReceiptV1;
+pub use self_iteration::SelfIterationParameterSubmissionV1;
+pub use self_iteration::SelfIterationPlasticityErrorV1;
+pub use self_iteration::SelfIterationPlasticityTerminalV1;
+pub use self_iteration::SelfIterationTopologyReceiptV1;
+pub use self_iteration::SelfIterationTopologySubmissionV1;
+pub use self_iteration::authenticate_self_iteration_parameter_v1;
+pub use self_iteration::finalize_self_iteration_parameter_receipt_v1;
+pub use self_iteration::finalize_self_iteration_topology_receipt_v1;
+pub use self_iteration::iteration_envelope_digest_v1;
+pub use self_iteration::parameter_iteration_proposal_id_v1;
+pub use self_iteration::topology_iteration_proposal_id_v1;
+pub use self_iteration::validate_self_iteration_parameter_bindings_v1;
+pub use self_iteration::validate_self_iteration_topology_bindings_v1;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;
 pub use topology_plasticity_host::AgentdTopologyAnchorStoreV1;
 pub use topology_plasticity_host::AgentdTopologyHostErrorV1;
@@ -312,3 +623,76 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(target_os = "linux")]
+mod calculator_channel;
+#[cfg(target_os = "linux")]
+mod calculator_deadline;
+#[cfg(target_os = "linux")]
+mod calculator_host;
+#[cfg(target_os = "linux")]
+mod calculator_observer;
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_observer::AgentdCalculatorStateObserver;
+
+#[cfg(target_os = "linux")]
+mod final_use_issuer;
+mod grant_provider_worker;
+#[cfg(target_os = "linux")]
+mod hos2_device;
+#[cfg(target_os = "linux")]
+mod notes_bootstrap;
+#[cfg(unix)]
+mod notes_channel;
+#[cfg(target_os = "linux")]
+mod production_authority;
+#[cfg(target_os = "linux")]
+mod production_composition;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveClient;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveClientError;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveHistory;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectivePeer;
+#[cfg(target_os = "linux")]
+pub use client::AgentdObjectiveWindow;
+#[cfg(target_os = "linux")]
+pub use client::ObjectiveClientMode;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerError;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdFinalUseIssuerPeer;
+#[cfg(target_os = "linux")]
+pub use final_use_issuer::AgentdUnixFinalUseGrantProvider;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Usage;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesChannel;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use production_authority::AgentdFinalUseHostInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionHostAttachment;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionHostInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionNotesInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::attach_production_operation_host;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+mod desktop_objective_ui;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::AgentdObjectiveUiError;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::AgentdObjectiveUiInputs;
+#[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
+pub use desktop_objective_ui::install_original_objective_ui;

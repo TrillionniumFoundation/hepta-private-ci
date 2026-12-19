@@ -1,0 +1,961 @@
+{
+  "drive": 0.45,
+  "lambda_value": 0.2938351275428162,
+  "contact": -0.21705876260206497,
+  "checks": {
+    "contract": {
+      "weights": 126,
+      "max_gradient_error": 4.369826514527553e-10,
+      "table_errors": [
+        3.926373115525905e-13,
+        7.417562120082266e-10
+      ]
+    },
+    "shape": {
+      "weights": 126,
+      "max_gradient_error": 3.7082200331217674e-10,
+      "table_errors": [
+        3.083575061957333e-13,
+        5.726394913807553e-10
+      ]
+    },
+    "tangent": {
+      "weights": 126,
+      "max_gradient_error": 5.218773486276307e-10,
+      "table_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "leak": {
+      "weights": 126,
+      "max_gradient_error": 3.8050098228464835e-10,
+      "table_errors": [
+        1.4099832412739488e-13,
+        3.303984863478604e-10
+      ]
+    }
+  },
+  "runs": [
+    {
+      "task": "audio",
+      "mode": "contract",
+      "seed": 13,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8194444444444444,
+        "ce": 0.613298744482117,
+        "correct": "fbfffffffffffeffffffffffffffbf446ffffffffffffffffffffdfffb78ffffffffffffffffffdffbfffff0917de400fff7f2fff355ffffffffffffc7adf7fffffffffbc9ffffffffffff3befbffff77ffff10bfffffffffffffffffe0c3fefdffffffff7cbffefffffff7fceff6fffffffffffff000bbf5ff000fff511f4b000d2afffffffff000ddfffe000775000fffffffffffffffffffffafffffffffffffffff000944d0cbfffff73dfff97dca0ffe002",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.775,
+          "31": 0.775,
+          "34": 0.9166666666666666,
+          "37": 0.9333333333333333,
+          "40": 0.8833333333333333,
+          "43": 0.7416666666666667,
+          "46": 0.7166666666666667,
+          "49": 0.9333333333333333,
+          "52": 0.65,
+          "55": 0.8916666666666667,
+          "58": 0.6833333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 3.5211833449011465e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "shape",
+      "seed": 13,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8215277777777777,
+        "ce": 0.6118326742969631,
+        "correct": "fbfffffffffffeffffffffffffffbf446ffffffffffffffffffffdfffb78ffffffffffffffffffdffbfffff0917de400fff7f2fff355ffffffffffffc7adf7fffffffffbc9ffffffffffff3befbfffff7ffff10bfffffffffffffffffe0c3fefdffffffff7cbffefffffff7fceff6fffffffffffff000bbf5ff000fff591f4b000d2afffffffff000ddfffe000775000fffffffffffffffffffffafffffffffffffffff0009c4d0cbfffff73dfff97dca0ffe002",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.775,
+          "31": 0.7833333333333333,
+          "34": 0.9166666666666666,
+          "37": 0.9333333333333333,
+          "40": 0.8916666666666667,
+          "43": 0.7416666666666667,
+          "46": 0.7166666666666667,
+          "49": 0.9333333333333333,
+          "52": 0.65,
+          "55": 0.8916666666666667,
+          "58": 0.6916666666666667
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 2.873257187729905e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "tangent",
+      "seed": 13,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8291666666666667,
+        "ce": 0.6043431298539046,
+        "correct": "fbfffffffffffeffffffffffffffbf446ffffffffffffffffffffdfffb78ffffffffffffffffffdffbfffff0917de400fff7f6fff355ffffffffffffe7adf7fffffffffbc9ffffffffffff3befbfffff7ffff10bfffffffffffffffffe0c3fefdfbffffff7cbffefffffff7fceff6fffffffffffff000bbf5ff000fff591f4f000d2afffffffff400ddfdfe0007f7000fffffffffffffffffffffafffffffffffffffff0009ccdccbfffff7bdfffb7dcf0ffe002",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9416666666666667,
+          "28": 0.775,
+          "31": 0.7916666666666666,
+          "34": 0.9333333333333333,
+          "37": 0.9333333333333333,
+          "40": 0.8916666666666667,
+          "43": 0.7583333333333333,
+          "46": 0.7166666666666667,
+          "49": 0.9333333333333333,
+          "52": 0.675,
+          "55": 0.9083333333333333,
+          "58": 0.6916666666666667
+        }
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "leak",
+      "seed": 13,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8166666666666667,
+        "ce": 0.6373800893353073,
+        "correct": "fbfffffffffffeffffffffffffffbf446ffffffffffffffffffffdfffb78ffffffffffffffffbbfffbfffff0917de400fff7f2fff355ffffffffffffc7adf7fffffffffbc8ffffffffffff3bef9ffff76ffff102fffffffffffffffffe0c3fefdffffffff7cbfdefffffff7fceff2effffffffffff000fbf5ff000fff500f4b000d2afffffffff000ddfffe000777000fffffffffffffffffffffafffffffffffffffff000944d4cbfffff7bdfffb7dde0ffe002",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.7416666666666667,
+          "31": 0.7833333333333333,
+          "34": 0.9166666666666666,
+          "37": 0.9333333333333333,
+          "40": 0.875,
+          "43": 0.75,
+          "46": 0.7083333333333334,
+          "49": 0.9333333333333333,
+          "52": 0.6583333333333333,
+          "55": 0.9,
+          "58": 0.6666666666666666
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.629630012686903e-14,
+      "max_logit_error": 8.970602038971265e-13,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "contract",
+      "seed": 41,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7625,
+        "ce": 0.807159055553414,
+        "correct": "fff000ffffff7e7ffff5efeffffbbbe5f7bcfff000fffbffffffffffffffbffffffffe2ffffffffffffffff000fff5c7ffffffffffdffff83afffffffffdffcfffffffffddffffff77ffffbbefffffff7effffbefffffffffffffff640000fe7dfbfbffff79bfdeffffffe37dff100dfffff811fff001bb7dff000edb010f6a00093efffffffff000d43fff000429000fdffffffffffedfffffffafffbfffffffffffff0003580c0bdf9db404ddb93c000fee000",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.375,
+          "31": 0.7666666666666667,
+          "34": 0.8916666666666667,
+          "37": 0.85,
+          "40": 0.8333333333333334,
+          "43": 0.6833333333333333,
+          "46": 0.7833333333333333,
+          "49": 0.9083333333333333,
+          "52": 0.6583333333333333,
+          "55": 0.8666666666666667,
+          "58": 0.6
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.7406523151494184e-14,
+      "max_logit_error": 2.885691685605707e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "shape",
+      "seed": 41,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7638888888888888,
+        "ce": 0.8067150601768691,
+        "correct": "fff000ffffff7e7ffff5efeffffbbbe5f7bcfff000fffbffffffffffffffbffffffffe2ffffffffffffffff000fff5c7ffffffffffdffff83afffffffffdffcfffffffffddffffff77ffffbbefffffff7effffbefffffffffffffff640000fe7dfbfbffff79bfdeffffffe37dff100dfffff811fff001bb7dff000edb010f6a00093efffffffff400d43fff000429000fdffffffffffedfffffffafffbfffffffffffff0003580c0bdf9db404fdb93c000fee000",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.375,
+          "31": 0.7666666666666667,
+          "34": 0.8916666666666667,
+          "37": 0.85,
+          "40": 0.8333333333333334,
+          "43": 0.6916666666666667,
+          "46": 0.7916666666666666,
+          "49": 0.9083333333333333,
+          "52": 0.6583333333333333,
+          "55": 0.8666666666666667,
+          "58": 0.6
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 2.5193180874794052e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "tangent",
+      "seed": 41,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7736111111111111,
+        "ce": 0.7751101669641604,
+        "correct": "fff000ffffff7e7ffff5efeffffbbbe4f7fcfff000ffffffffffffffffffbffffffffe2ffffffffffffffff000fff5c7ffffffffffdffff82afffffffffdffcfffffffffddffffff77ffffbbeffffff77effffbefffffffffffffff6c0000fe7dfbfbffff79bfdeffffffe37dff1c4ffffff811fff001bb7dff000edf213f6b0009befffffffff400d53fff000469000fdffffffffffedfffffffafffbfffffffffffff0003580c0bdfdfb404fdb93c000fee000",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9416666666666667,
+          "28": 0.4,
+          "31": 0.7833333333333333,
+          "34": 0.9,
+          "37": 0.85,
+          "40": 0.8416666666666667,
+          "43": 0.6916666666666667,
+          "46": 0.8,
+          "49": 0.9083333333333333,
+          "52": 0.6583333333333333,
+          "55": 0.875,
+          "58": 0.6333333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "leak",
+      "seed": 41,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7611111111111111,
+        "ce": 0.8109388836015651,
+        "correct": "fff000ffffff7e7ffff5e7efffdbbbedf33cfff000ffffffffffffffffffbffffffffe2ffffffffffffffff000fff5c7ffffffffff5dfff83bfffffffffdffcfffffffffddffffff77ffffbbeffffff76effffaefffffffffffffff6c0000fe7dfbfbffff79bfdeffffffa37dff100dfffff811fff201bb7dff000edf010f4a00093efffffffff000d43fff000429000ffffffffffffedfffffffafffbfffffffffffff000358040bff9fb404fdb93c000fee000",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9333333333333333,
+          "28": 0.39166666666666666,
+          "31": 0.7666666666666667,
+          "34": 0.8916666666666667,
+          "37": 0.8583333333333333,
+          "40": 0.825,
+          "43": 0.6916666666666667,
+          "46": 0.775,
+          "49": 0.9,
+          "52": 0.6583333333333333,
+          "55": 0.8833333333333333,
+          "58": 0.5583333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.6407322429331543e-14,
+      "max_logit_error": 8.286704655802168e-13,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "contract",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.84375,
+        "ce": 0.5407224301959063,
+        "correct": "fff840fffffffffffffff7efffffbfc467fdfffdfffffffffff6e5fffb78ffffffffffffffffffffffffbff000fff5d6fffffffff315fffffffffffffff9ffffffffffffddffffffdfffffbb6ffffff76bffffeffffffffffffffff7ffae3fefdfffbffff7fbfcef7fffffbffff122ffffffbfbfff241fbf5ff000fff011f2a000ffffffffffff400d47fff0008378c6ffffbffffffffffffffffa3ffffffffffffffff000bfad5cbffffffffffff7dff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.95,
+          "28": 0.6166666666666667,
+          "31": 0.9,
+          "34": 0.95,
+          "37": 0.9583333333333334,
+          "40": 0.8,
+          "43": 0.8333333333333334,
+          "46": 0.7916666666666666,
+          "49": 0.9416666666666667,
+          "52": 0.7583333333333333,
+          "55": 0.8916666666666667,
+          "58": 0.7333333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.7406523151494184e-14,
+      "max_logit_error": 2.525979425627156e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "shape",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.84375,
+        "ce": 0.541678757425881,
+        "correct": "fff800fffffffffffffff7efffffbfc467fdfffdfffffffffff6e5fffb78ffffffffffffffffffffffffbff000fff5d6fffffffff315fffffffffffffff9ffffffffffffddffffffdfff7fbb6ffffff76bffffeffffffffffffffff7ffae3fefdfffbffff7fbfdef7fffffbffff122ffffffbfbfff241fbf5ff000fff011f2a000ffffffffffff400d47fff0008378c6ffffbffffffffffffffffa3ffffffffffffffff000bfaddcbffffffffffff7dff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.95,
+          "28": 0.6,
+          "31": 0.9,
+          "34": 0.9583333333333334,
+          "37": 0.9583333333333334,
+          "40": 0.8,
+          "43": 0.8333333333333334,
+          "46": 0.7916666666666666,
+          "49": 0.95,
+          "52": 0.7583333333333333,
+          "55": 0.8916666666666667,
+          "58": 0.7333333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 1.816324868286756e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "tangent",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.84375,
+        "ce": 0.5183287985875192,
+        "correct": "fff800fffffffffdfffdf7effffbbfc463fdfff5fffffffffff6e5fffb7cffffffffffffffffffffffffbff000fff5defffffffff315fffffffffffffff9ffffffffffffddffffffffff7fbb6ffffff76bffffeffffffffffffffff7fbae3defdfffbffff7fbfcef7fffffbffff12effffffffbfff241fbf5ff000fff41df2a000ffffffffffff400d47fff0020379c6fffebffffffffffffffffa3ffffffffffffffff000bfad5cbffffffffffff7dff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9583333333333334,
+          "28": 0.5916666666666667,
+          "31": 0.9,
+          "34": 0.9416666666666667,
+          "37": 0.9666666666666667,
+          "40": 0.7916666666666666,
+          "43": 0.825,
+          "46": 0.8083333333333333,
+          "49": 0.9416666666666667,
+          "52": 0.7583333333333333,
+          "55": 0.8833333333333333,
+          "58": 0.7583333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "leak",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8319444444444445,
+        "ce": 0.551555839948749,
+        "correct": "fff800fffffffffdfffdf7afffdfbfc4e33cfffdfffffffffff6e4fffb70ffffffffffffffffffffffffbef000fff5c6fffffffff315fffffffffffffff1ffffffffffffddffffffffffff1a6ffffff76bffffeffffffffffffffff7ffae3fefdfffbffff7fbfdef7dffffbffff122ffffffffffff241fbf5ff000fff015f2a000ffffffffffff400d43fff000c77862fffebffefeffffeffffffa3ffffffffffffffff000bfad5cbffffffffffff7dff7fffb23",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9583333333333334,
+          "28": 0.6,
+          "31": 0.8666666666666667,
+          "34": 0.9416666666666667,
+          "37": 0.9583333333333334,
+          "40": 0.775,
+          "43": 0.825,
+          "46": 0.7583333333333333,
+          "49": 0.9416666666666667,
+          "52": 0.75,
+          "55": 0.9166666666666666,
+          "58": 0.6916666666666667
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.618527782440651e-14,
+      "max_logit_error": 7.984723993104126e-13,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "contract",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8333333333333334,
+        "ce": 0.531912613983294,
+        "correct": "fff000fffffffef1c6f1fffffffbbf80433efff016fffffff3fde5f7fbffaffffff7fffffaffffffffffbff000fff586fffffffff755ffffffffffffffafffefffffffffdfffffffffffff3beffffff77fffff8ffffefffffffffff7fbbebdefdffffffff7fbfdefffffff3fdeffffffffffffffff040fb75ff040fffdfffff000f7ffffffffff040dffdfe002fff000fdf400040fffedeffffffaffffffffffff3ffffdbebffddebffffffffffff7fff7fffb23",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9583333333333334,
+          "28": 0.5916666666666667,
+          "31": 0.8333333333333334,
+          "34": 0.9583333333333334,
+          "37": 0.9083333333333333,
+          "40": 0.7916666666666666,
+          "43": 0.775,
+          "46": 0.85,
+          "49": 0.925,
+          "52": 0.775,
+          "55": 0.9083333333333333,
+          "58": 0.725
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 2.963851386539318e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "shape",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8305555555555556,
+        "ce": 0.5317115663672538,
+        "correct": "fff000fffffffef1c6f1fffffffbbf80433cfff012fffffff3fde5f7faffaffffff7fffffafffffffffffff000fff586fffffffff755ffffffffffffffafffefffffffffdfffffffffffff3beffffff77fffff8ffffefffffffffff7fbbebdefdffffffff7ebfdefffff7f3fdeffffffffffbfffff040fb75ff040fffddffff000f7ffffffffff040dffdfe002fff000fdd400240fffedeffffffaffffffffffffbffffdbebffddebffffffffffff7fff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.95,
+          "28": 0.5833333333333334,
+          "31": 0.8416666666666667,
+          "34": 0.9583333333333334,
+          "37": 0.9083333333333333,
+          "40": 0.7916666666666666,
+          "43": 0.775,
+          "46": 0.8333333333333334,
+          "49": 0.925,
+          "52": 0.775,
+          "55": 0.9,
+          "58": 0.725
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 2.140954080687152e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "tangent",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8381944444444445,
+        "ce": 0.5205905163753605,
+        "correct": "fff000fffffffef1c6f1fffffffbbb80437efff000fffffff3fde5b7fbffaffffff7fffffaffffffffffbff000fff586fffffffff75dffffffffffffefafffefffffffffdfffffffffffff3beffffff77fffff8ffffefffffffffff7fbbebdefdffffffff7fbfdefffffff3fdeffffffffffffffff000fb75ff040fffffffff000f7ffffffffff040dffffe002fff000fdf406641fffedeffffffaffffffffffff3fffffffbffddebffffffffffff7fff7fffb67",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9583333333333334,
+          "28": 0.6083333333333333,
+          "31": 0.8583333333333333,
+          "34": 0.9583333333333334,
+          "37": 0.9,
+          "40": 0.7916666666666666,
+          "43": 0.7583333333333333,
+          "46": 0.85,
+          "49": 0.9333333333333333,
+          "52": 0.7666666666666667,
+          "55": 0.9083333333333333,
+          "58": 0.7666666666666667
+        }
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "leak",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8138888888888889,
+        "ce": 0.5410181796027539,
+        "correct": "fff000ffffff7ef1eef1fffffffbbf80431cfff000fffffff3fde5f7fa7daffffff7fe2ffafffffffffffff000fff586fffffffff755ffffffffffffefadffefffffffffdfffffffffffbd3beffffff77fffff8ffffefffffffffff7f3bebdefdffffffff7fbfdefffff7f3fdeff6effffffb7bfff040fb75ff040fff19bfff000f7ffffffffff460dffffe0827ff800edd4030406ffa46ffffbfad7fffffffffffffffdbebffddfbfffffbffffff7fff7fffb67",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9416666666666667,
+          "28": 0.5333333333333333,
+          "31": 0.8333333333333334,
+          "34": 0.95,
+          "37": 0.8416666666666667,
+          "40": 0.8,
+          "43": 0.775,
+          "46": 0.8083333333333333,
+          "49": 0.9333333333333333,
+          "52": 0.7833333333333333,
+          "55": 0.8916666666666667,
+          "58": 0.675
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.651834473179406e-14,
+      "max_logit_error": 9.530154443382344e-13,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "contract",
+      "seed": 373,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8444444444444444,
+        "ce": 0.58774517840689,
+        "correct": "faf840fffffffef3fffffffffffbbb806ffffff07f79fffef7fcf5bffb75bfffffffff6ffffffffffffffff000fff586ffffffffffffffffffffffffffffffffffffffffcdffffffffffffffffffffff7ffff38effffffffffffffffffaebdefdffffffff7cbddefffefbf3fffffffffffffb77fff000ea7dff000ffffddfed000ffffffffffff000dc7dfe0006fd000fffebfffbfffeffffffffb3ffffffbfffffffff000bfbddebffffffbdfffffdff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9666666666666667,
+          "28": 0.6583333333333333,
+          "31": 0.9166666666666666,
+          "34": 0.95,
+          "37": 0.9333333333333333,
+          "40": 0.8416666666666667,
+          "43": 0.775,
+          "46": 0.7333333333333333,
+          "49": 0.9333333333333333,
+          "52": 0.7333333333333333,
+          "55": 0.8833333333333333,
+          "58": 0.8083333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 2.2817303602096217e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "shape",
+      "seed": 373,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8451388888888889,
+        "ce": 0.5879213230528227,
+        "correct": "faf040fffffffef3ffffffffffffbb806ffffff07f79fffef7fcf5fffb75bfffffffff6ffffffffffffffff000fff586ffffffffffffffffffffffffffffffffffffffffcdffffffffffffffffffffff7ffff38effffffffffffffffffbebdefdffffffff7cbddefffefbf3fffffffffffffb77fff000ea3dff000ffffddfed000dfffffffffff000dcfdfe0006fd000fffebfffbfffeffffffffb3ffffffbfffffffff000bfbddebffffffbdfffffdff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9666666666666667,
+          "28": 0.65,
+          "31": 0.9166666666666666,
+          "34": 0.95,
+          "37": 0.9333333333333333,
+          "40": 0.8416666666666667,
+          "43": 0.7833333333333333,
+          "46": 0.7333333333333333,
+          "49": 0.9333333333333333,
+          "52": 0.7416666666666667,
+          "55": 0.8833333333333333,
+          "58": 0.8083333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.718447854656915e-14,
+      "max_logit_error": 1.815436689867056e-12,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "tangent",
+      "seed": 373,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8444444444444444,
+        "ce": 0.5757761138148111,
+        "correct": "faf040fffffffff3fffffffffffbbb806ffffff07f79fffef7fcf5bffb74bfffffffff6ffffffffffffffff000fff586fffffffffffffffffffffffffffffffffffffffbcdffffffffffffffffffffff7ffff38effffffffffffffffffbefdffdffffffff7cbddefffefbf3fffffffffffffb57fff000ea7fff000ffffddfed000ffffffffffff000dc7dfe0006fd000fffebffdbfffeffffffffb3ffffffbfffffffff000bfbddebffffffbdfffffdff7fffb27",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9666666666666667,
+          "28": 0.65,
+          "31": 0.925,
+          "34": 0.9583333333333334,
+          "37": 0.9333333333333333,
+          "40": 0.8416666666666667,
+          "43": 0.775,
+          "46": 0.725,
+          "49": 0.9416666666666667,
+          "52": 0.725,
+          "55": 0.8833333333333333,
+          "58": 0.8083333333333333
+        }
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "audio",
+      "mode": "leak",
+      "seed": 373,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8395833333333333,
+        "ce": 0.60309899591798,
+        "correct": "fff040fffffffef1efffffffffffff8467fffff07f79fffef7f0e5fffb74bfffffffff6ffffffffffffffff000fff586fffffeffffffffffffffffffdfffffffffffffffddffffffffffffffefffffff6ffff38effffffffffffffffffbebfefdffffffff7cbddefffefbf7fffffffffffffbf7fff000ea3cff000fffdddfef0009fefffffffff000dcfdfe0006fd000fffebfffffffeffffffffa3ffffffbfffffffff000bffddebffffffbdffff7dff7fff823",
+        "n": 1440,
+        "speaker": {
+          "25": 0.9916666666666667,
+          "28": 0.65,
+          "31": 0.9083333333333333,
+          "34": 0.9583333333333334,
+          "37": 0.9333333333333333,
+          "40": 0.7916666666666666,
+          "43": 0.7833333333333333,
+          "46": 0.7166666666666667,
+          "49": 0.9166666666666666,
+          "52": 0.7583333333333333,
+          "55": 0.8916666666666667,
+          "58": 0.775
+        }
+      },
+      "down": 0.0,
+      "closure_defect": 4.6407322429331543e-14,
+      "max_logit_error": 8.548717289613705e-13,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "contract",
+      "seed": 13,
+      "epoch": 29,
+      "test": {
+        "acc": 0.8083333333333333,
+        "ce": 0.7474811641581767,
+        "correct": "fffff7bedfff7ddffefbfaf7ffffe77afc5ebcd5593dd3fcfdff9fb0a7ffeffafffdefef9bff7cffff2fffedbf",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.773959005888173e-14,
+      "max_logit_error": 3.47455397786689e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "shape",
+      "seed": 13,
+      "epoch": 29,
+      "test": {
+        "acc": 0.8055555555555556,
+        "ce": 0.7449550328700162,
+        "correct": "fffff7bedfff7ddffefbfaf7ffffe77afc5ebcd5593dd3fcfdff9eb0a7ffeffafffdefef9bff7cffff2fffedbf",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 2.660982545421575e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "tangent",
+      "seed": 13,
+      "epoch": 29,
+      "test": {
+        "acc": 0.8138888888888889,
+        "ce": 0.759216199698982,
+        "correct": "fffff7bedfff7ddffedbfaf7ffffe77afc7ebed5593dd3fcfdffbfb0a7ffeffafffdefef9bff7cffff2fffedbf",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "leak",
+      "seed": 13,
+      "epoch": 29,
+      "test": {
+        "acc": 0.8027777777777778,
+        "ce": 0.7577427614926016,
+        "correct": "fffff7bedfff7ddffefbfaf7ffffe77af45ebcd5593dd3fcfdff9bb0b7ffef7afffdefefdbff5cffff2fffedbf",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 1.056932319443149e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "contract",
+      "seed": 41,
+      "epoch": 26,
+      "test": {
+        "acc": 0.8083333333333333,
+        "ce": 0.6602053890910651,
+        "correct": "fffff7bed7ff7fdffffbebf7ffffe77afc7ebed5793dd3f8f5ffffb2a7ffeb7afffdefedd3fb7dffff2fffed3b",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 3.3474334415473095e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "shape",
+      "seed": 41,
+      "epoch": 26,
+      "test": {
+        "acc": 0.8083333333333333,
+        "ce": 0.6602598314197903,
+        "correct": "fffff7bed7ff7fdffffbebf7ffffe77afc7ebed5793dd3f8f5ffffb2a7ffeb7afffdefedd3fb7dffff2fffed3b",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.796163466380676e-14,
+      "max_logit_error": 2.490452288839151e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "tangent",
+      "seed": 41,
+      "epoch": 26,
+      "test": {
+        "acc": 0.8111111111111111,
+        "ce": 0.6768487556382121,
+        "correct": "fffff7bedfff7fdffffbebf7ffffe77afc5ebed5793dd3f8f5ffffb0a7ffebfafffdefefd3fb7dffff2fffed3b",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "leak",
+      "seed": 41,
+      "epoch": 26,
+      "test": {
+        "acc": 0.7888888888888889,
+        "ce": 0.7086429632191336,
+        "correct": "fdfff7bed7ff7fdfffdbebf7ffbfe77afc7ebed5393dd3f8f5ffffb0a7ffeb7afefdefefd3fb7dffff2fbfed3a",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 1.1528555887707626e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "contract",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8222222222222222,
+        "ce": 0.5713950308813094,
+        "correct": "fdfff7bedfff7ddfffdbf9f7ffffe77bfc7fbcd5183dd5fcf5ffff92bbffef7bffffefffd3ff7dffff6fffef3e",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.7406523151494184e-14,
+      "max_logit_error": 4.838907052828745e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "shape",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8194444444444444,
+        "ce": 0.5728163886027948,
+        "correct": "fdfff7bedfff7ddfffdbf9f7ffffe77afc7fbcd5183dd5fcf5ffff92bbffef7bffffefffd3ff7dffff6fffef3e",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.718447854656915e-14,
+      "max_logit_error": 3.1938895972416503e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "tangent",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.8333333333333334,
+        "ce": 0.5697275218082891,
+        "correct": "fdfff7fedfff7ddfffdbf9f7ffffef7bfc7fbcd5193dd5fcf5ffffb2bbffef7bffffefffd3ff7dffff6fffef3e",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "leak",
+      "seed": 97,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7972222222222223,
+        "ce": 0.6501541196610748,
+        "correct": "fdfff7bedfff7ddffffbf8f7ffffe77af47fbcd5183dd1fcf5ffff12bfffef7afefdefffdbf77cffff6fffed3a",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.696243394164412e-14,
+      "max_logit_error": 9.032774528350274e-13,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "contract",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7944444444444444,
+        "ce": 0.6492809351815683,
+        "correct": "fdff57bedfff6fdffedbfaf7ffffe77bfc5ebcd4783dd3f8fdffbfb2a3ffebfafeffefef8bff7dffff3fffedbe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.75175454539567e-14,
+      "max_logit_error": 4.39825953435502e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "shape",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7888888888888889,
+        "ce": 0.6522467726315461,
+        "correct": "fdff17bedfff6fdffefbfaf7ffffe77bfc5ebcd4783dd3f8fdffb7b2a3ffebfafeffefef8bff7dffff2fffedbe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.7628567756419216e-14,
+      "max_logit_error": 3.390621117205228e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "tangent",
+      "seed": 211,
+      "epoch": 30,
+      "test": {
+        "acc": 0.7972222222222223,
+        "ce": 0.6387295480463862,
+        "correct": "fdffd7bedfff7fdefefbfaf7ffffe77bfc5ebc94393dd3f8fdffffb0a7ffebfafeffefef8bff7dffff2fffedbe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "leak",
+      "seed": 211,
+      "epoch": 28,
+      "test": {
+        "acc": 0.775,
+        "ce": 0.7177637328600402,
+        "correct": "ffffb7bedfff6fdffffbeaf7fffec77bfc7ebc94783dd378f5ffbb92a7ffeb7afef5e7eddbf37dffff2fbfeffe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.729550084903167e-14,
+      "max_logit_error": 1.3100631690576847e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "contract",
+      "seed": 373,
+      "epoch": 29,
+      "test": {
+        "acc": 0.7972222222222223,
+        "ce": 0.6571479191349485,
+        "correct": "fffff7bedfff7ddffefbfaf7fffff77afc7ebcd4183dd3fcf5ff9f12a7ffef6affffeffd93fb7dffff6fffedfe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.785061236134425e-14,
+      "max_logit_error": 3.700151296470722e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "shape",
+      "seed": 373,
+      "epoch": 29,
+      "test": {
+        "acc": 0.7944444444444444,
+        "ce": 0.6611521053723747,
+        "correct": "fffff7bedfff7ddffefbfaf7ffffe77afc7ebcd4183dd3fcf5ff9f52a7ffef6affffeffd93fb7dffff6fbfedfe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.773959005888173e-14,
+      "max_logit_error": 2.55306886742801e-12,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "tangent",
+      "seed": 373,
+      "epoch": 29,
+      "test": {
+        "acc": 0.7944444444444444,
+        "ce": 0.6663260825883206,
+        "correct": "fffff7bedfff7ddffefbfaf7fffff77afc7ebcd4183dd3fcf5ff9f12a7ffef7affffeffd93fb7dffff2fbfedfe",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": null,
+      "max_logit_error": 0.0,
+      "changed": 0
+    },
+    {
+      "task": "digits",
+      "mode": "leak",
+      "seed": 373,
+      "epoch": 29,
+      "test": {
+        "acc": 0.7888888888888889,
+        "ce": 0.6860869857723376,
+        "correct": "fffff7bedfff6ddffefbfaf7fffff77af45ebed4183dd3fcf5ff9b12b7ffef7afefdeffd93ff7dffff6fbfedbf",
+        "n": 360
+      },
+      "down": 0.0,
+      "closure_defect": 4.707345624410664e-14,
+      "max_logit_error": 1.1022294188478554e-12,
+      "changed": 0
+    }
+  ]
+}

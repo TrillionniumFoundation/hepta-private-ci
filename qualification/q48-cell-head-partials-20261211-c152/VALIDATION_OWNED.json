@@ -1,0 +1,89 @@
+{
+  "schema": "hepta-cell-head-owned-shards-native-qualification-v1",
+  "date": "2026-12-11",
+  "original_main_commit": "ec70fb3a26f3639112c0467bbd89fc0006bdef36",
+  "parent_qualified_commit": "4e3bc6402b6a498b348df5c79dcad1da1b8dc34d",
+  "scope": "trusted owned column export and weight-free merge plan in isolated complete three-crate workspace",
+  "toolchain": "rustc 1.96.0",
+  "platform": "Linux",
+  "commands": [
+    "just fmt",
+    "just fix -p codex-hepta-neuron --offline",
+    "just test -p codex-hepta-neuron --locked --offline --config-file ../harness-nextest.toml",
+    "cargo run --locked --offline -p q48-native-driver"
+  ],
+  "crate_tests": {
+    "passed": 304,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "shard_tests_total": 8,
+    "new_tests_in_this_increment": 1,
+    "existing_shard_tests_enhanced": 6,
+    "owned_partition_instances_in_one_test": 210,
+    "whole_head_allocation_released_before_owned_evaluation": true,
+    "real_scoped_thread_owned_movement": true
+  },
+  "differential": {
+    "native_full_output_equal": 219,
+    "owned_after_drop_full_output_equal": 219,
+    "successful_outputs": 217,
+    "action_digest_transcript": "bcd7ccd2ea70ecf8e403bae4e6b99ddc40080eb563573a39da3e679121df3ecf",
+    "new_model_calls": 0
+  },
+  "integer_oracle": {
+    "input_sha256": "f116d1de14a02c9fa746b46f0ffd4349779457142f252170d02677dbc7fcf0e6",
+    "stdout_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "expected_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "synthetic_cases": 70,
+    "archived_cases": 147,
+    "negative_output_cases": 2,
+    "archived_hidden_positions": 49,
+    "archived_vocab_rows": 36,
+    "new_independent_cases_since_first_increment": 0
+  },
+  "source_sha256": {
+    "cell_head.rs": "4dc0f4a6d8c5b0dd4b9695f39e45ca0e787ad598802799d34fab763848d7cbdd",
+    "lib.rs": "7005b1fa46139bcf1dbb2ccca0a0f26d5cabc021885154e9eaac34686dfbb4a5",
+    "cell_head_shards.rs": "c355259d74ac126fed693c330faba98784f59547f828d8efc2b532b69f3570b0",
+    "cell_head_shards_tests.rs": "1995c99172a1c701c87390938aed372d8899ff32eeab047bf32501c579962e4a"
+  },
+  "head_digest_function_unchanged": true,
+  "monolithic_numeric_loop_unchanged": true,
+  "action_digest_function_signature_changed_to_private_metadata_view": true,
+  "action_digest_encoded_fields_and_order_unchanged": true,
+  "source_hashes_equal_after_fmt_fix_and_tests": true,
+  "source_patch_sha256": "d020f311f03cc64295ebcd351edde05adb7a8f3ba545a2ffdad27bde3b18a70c",
+  "retained_evidence_sha256": {
+    "junit.xml": "88a2d32b262f6d3f28a112fc5e18ca0703debfb98a318b9bc5e3ccfb7ac3d798",
+    "test.stderr": "f8e4e2ff70ba4baf02fe5ebc606e9b9f98f44af46880ae9d050f15230b67237d",
+    "fix.stderr": "eb0242168b9c6a96361356d757c89f4d3600ffd548781f785c6e0a5e7123308a",
+    "final.lock": "13d4106640c2ff3ad359203dc1b10ef33cd0dedc9c0fbca6f8ee64b1a6e51778",
+    "driver.stdout": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "driver.stderr": "ac84e17245e632643cbaa5a2e69dc030c7424aa7370aef7197e29f70b5d2d12a",
+    "result.json": "890f504f65e43fbb977e553609b8477163210fda6575a839a99edf18186d7457",
+    "native_evidence_zip": "4789f9573eea7a44d5831b8f72db2bdddb957f43be64d8a65f7eef9a3ba3e3b6"
+  },
+  "harness_lock": {
+    "unchanged_from_first_native_final_lock": true,
+    "unchanged_during_second_increment": true,
+    "sha256": "13d4106640c2ff3ad359203dc1b10ef33cd0dedc9c0fbca6f8ee64b1a6e51778"
+  },
+  "direct_versions": {
+    "serde": "1.0.229",
+    "serde_json": "1.0.157",
+    "sha2": "0.10.9",
+    "pretty_assertions": "1.4.1"
+  },
+  "clippy_fix_scope": "exit 0; existing unwrap/expect warnings in seven unchanged test files; no diagnostics in four changed files",
+  "limitations": [
+    "trusted export requires a validated full head at export time",
+    "owned shards still consume complete SharedFeatureBatch",
+    "no network decoder, remote authentication, or malicious-computation verification",
+    "not a new physical multi-host deployment receipt",
+    "matching generation is not proof of current authorization",
+    "no new model training or universal FP32 equivalence claim",
+    "no full-workspace, Bazel, or multi-platform qualification",
+    "no production activation, final-resource atomicity, or cross-host revocation qualification"
+  ]
+}

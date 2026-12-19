@@ -1,3 +1,5 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
@@ -5,4 +7,17 @@ codex_rust_crate(
     crate_name = "codex_hepta_learning_artifacts",
     deps_extra = ["@crates//:pretty_assertions"],
     unit_test_deps_extra = ["@crates//:tempfile"],
+)
+
+rust_binary(
+    name = "hcsn_hybrid_check",
+    testonly = True,
+    srcs = ["examples/hcsn_hybrid_check.rs"],
+    crate_name = "hcsn_hybrid_check",
+    crate_root = "examples/hcsn_hybrid_check.rs",
+    edition = "2024",
+    deps = [":hepta-learning-artifacts"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )

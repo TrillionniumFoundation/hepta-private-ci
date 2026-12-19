@@ -1,0 +1,21 @@
+{
+  "schema": "hepta-hcsn-inward-bounds-initial-review-v1",
+  "status": "superseded",
+  "record_kind": "retrospective_review_record_not_byte_for_byte_original_receipt",
+  "archive_note": "The initial receipt was overwritten while incorporating the review. This record preserves the identified mathematical issue and known values; it does not claim to reproduce the earlier receipt bytes or its source SHA.",
+  "affected_claim_only": "constant-input scalar equilibrium monotonicity",
+  "initial_displayed_lower_bound": 0.9732993102064581,
+  "issue": "At equilibrium z=2x, ell=ell0+amplitude*tanh(2x). The initial derivative bound used fixed-z A_x and omitted 2*amplitude*sech(2x)^2*A_ell.",
+  "corrected_chain": "d A(x,ell(2x))/dx = A_x + 2*amplitude*sech(2x)^2*A_ell",
+  "corrected_displayed_lower_bound": 0.9732732265802916,
+  "replacement": "inward_bounds_v2.json",
+  "unchanged_results": [
+    "strict inward margin-face inequalities",
+    "compact forward invariance",
+    "uniform margin distance comparison",
+    "forward Euler and SSPRK3 step bound in margin coordinates",
+    "same-field force-free-core orbit preservation",
+    "unique isolated zero-input equilibrium"
+  ],
+  "network_equilibrium_uniqueness_claimed": false
+}

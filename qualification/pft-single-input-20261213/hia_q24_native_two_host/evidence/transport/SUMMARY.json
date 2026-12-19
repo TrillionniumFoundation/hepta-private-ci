@@ -1,0 +1,366 @@
+{
+  "actual_ai395_receipt_bytes_transferred_to_rog": 288539,
+  "actual_ai395_receipt_sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+  "by_operation": {
+    "binary_read": {
+      "calls": 11,
+      "elapsed_ms_sum": 101093
+    },
+    "binary_write": {
+      "calls": 6,
+      "elapsed_ms_sum": 43239
+    },
+    "file_info": {
+      "calls": 5,
+      "elapsed_ms_sum": 25360
+    },
+    "process_read": {
+      "calls": 8,
+      "elapsed_ms_sum": 24024
+    },
+    "process_status": {
+      "calls": 9,
+      "elapsed_ms_sum": 39657
+    },
+    "shell_start": {
+      "calls": 8,
+      "elapsed_ms_sum": 48994
+    }
+  },
+  "clock": "controller Date.now wall milliseconds; no synchronized host-clock subtraction",
+  "confirmed_binary_file_payload_bytes_read": 424677,
+  "confirmed_binary_file_payload_bytes_total": 977966,
+  "confirmed_binary_file_payload_bytes_written": 553289,
+  "confirmed_scientific_calls": 900,
+  "expected_scientific_calls": 900,
+  "failed_read_only_observations": [
+    {
+      "elapsed_ms": 3016,
+      "host": "ai395",
+      "index": 23,
+      "operation": "binary_read",
+      "phase": "right",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      }
+    },
+    {
+      "elapsed_ms": 2115,
+      "host": "ai395",
+      "index": 28,
+      "operation": "binary_read",
+      "phase": "right",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      }
+    },
+    {
+      "elapsed_ms": 1671,
+      "host": "ai395",
+      "index": 41,
+      "operation": "process_status",
+      "phase": "evidence",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      }
+    }
+  ],
+  "failed_read_remote_wire_bytes": null,
+  "first_deployment_upload_started_unix_ms": 1797243825371,
+  "independent_operators": false,
+  "last_original_evidence_observation_ended_unix_ms": 1797244619374,
+  "orchestration_span_ms": 794003,
+  "other_completed_jobs": 5,
+  "outside_rpc_scope": "agent orchestration, local work and sampling/dispatch gaps; not network time or native compute",
+  "outside_rpc_span_ms": 511636,
+  "post_publication_h_rpc_calls": 47,
+  "post_publication_h_rpc_elapsed_ms_sum": 282367,
+  "preflight_absolute_observation_timestamps_complete": false,
+  "preflight_error_scope": "four initial default-directory writes failed EDQUOT; two runtime-directory probes succeeded, across four original jobs",
+  "prepublication_preflight_h_rpc_calls": 12,
+  "prepublication_preflight_rpc_elapsed_ms_sum": 26685,
+  "private_connection_routes_not_published": true,
+  "private_connector_trace_bytes": 709230,
+  "private_connector_trace_sha256": "53e5b53c7a9e1ed101dbb5e0d2ffb35253df9b227b6c45f0bc879a1d45fd12b7",
+  "process_log_bytes_returned": 9850,
+  "public_byzantine_execution_proof": false,
+  "schema": "pft-native-twohost-operator-transport-v1",
+  "science": {
+    "science_aggregate": {
+      "driver_summary": {
+        "all_passed": true,
+        "automatic_retry": false,
+        "cannot_exclude_unlogged_native_call": false,
+        "collector_case_count": 1,
+        "expected_native_calls": 300,
+        "finished_unix_ns": "1797244260107283703",
+        "freeze_sha256": "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "native_execution_claim_complete": true,
+        "observed_native_call_records": 300,
+        "parse_errors": [],
+        "phase": "aggregate",
+        "post_driver_import_wall_ns": 118795889,
+        "schema": "pft-native-twohost-phase-driver-v1",
+        "started_unix_ns": "1797244259988490489",
+        "stderr": {
+          "bytes": 0,
+          "path": "stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 58778,
+          "path": "stdout.bin",
+          "sha256": "da5e04d77676c622024a1ca84c70c877de35ad3eec8cf3746f0560d134f4d96f"
+        },
+        "storage_error_can_prevent_this_summary": true,
+        "subprocess_collector_elapsed_seconds": 0.11719530401751399,
+        "timing_scope": "driver after Python imports; excludes upload and operator tool RPC",
+        "total_native_calls": 300
+      },
+      "job_id": "1a2741b00ae-10ced-18320",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797244256430,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2741b00ae-10ced-18320",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-aggregate-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "ad50ddd49bc4a2914a90511d6b5abaa91bf4b27796d16dbe51f821f633a73c66"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797244260161,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2741b00ae-10ced-18320",
+        "launch_nonce": "80c987ebfd9d248e872486228a3cac10",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 954,
+            "stored": 954
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "science_left": {
+      "driver_summary": {
+        "all_passed": true,
+        "automatic_retry": false,
+        "cannot_exclude_unlogged_native_call": false,
+        "collector_case_count": 1,
+        "expected_native_calls": 300,
+        "finished_unix_ns": "1797243927015300636",
+        "freeze_sha256": "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "native_execution_claim_complete": true,
+        "observed_native_call_records": 300,
+        "parse_errors": [],
+        "phase": "left",
+        "post_driver_import_wall_ns": 72445596,
+        "schema": "pft-native-twohost-phase-driver-v1",
+        "started_unix_ns": "1797243926942857335",
+        "stderr": {
+          "bytes": 0,
+          "path": "stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 256268,
+          "path": "stdout.bin",
+          "sha256": "2dd42c48833bfb3078760ba0ab6e427a72206fcb5f9f4655f44f41f7e9bb427d"
+        },
+        "storage_error_can_prevent_this_summary": true,
+        "subprocess_collector_elapsed_seconds": 0.0703103489940986,
+        "timing_scope": "driver after Python imports; excludes upload and operator tool RPC",
+        "total_native_calls": 300
+      },
+      "job_id": "1a27415f3e8-10ced-18289",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243925480,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a27415f3e8-10ced-18289",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-left-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "e26f620d9aa79c933e89de324445cef668cee8c076aef10b80c07f2a5193537c"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797243927069,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a27415f3e8-10ced-18289",
+        "launch_nonce": "69c72a20fe0c4e2507c0ec1a254762ec",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 948,
+            "stored": 948
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "science_right": {
+      "driver_summary": {
+        "all_passed": true,
+        "automatic_retry": false,
+        "cannot_exclude_unlogged_native_call": false,
+        "collector_case_count": 1,
+        "expected_native_calls": 300,
+        "finished_unix_ns": "1797243932416599994",
+        "freeze_sha256": "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "native_execution_claim_complete": true,
+        "observed_native_call_records": 300,
+        "parse_errors": [],
+        "phase": "right",
+        "post_driver_import_wall_ns": 120849079,
+        "schema": "pft-native-twohost-phase-driver-v1",
+        "started_unix_ns": "1797243932295753425",
+        "stderr": {
+          "bytes": 0,
+          "path": "stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 256277,
+          "path": "stdout.bin",
+          "sha256": "1fdc13da87a6cba3d03582c1e7d4ed54ed5d86dc442d022ed7cf5b9443fe1d04"
+        },
+        "storage_error_can_prevent_this_summary": true,
+        "subprocess_collector_elapsed_seconds": 0.11871975753456354,
+        "timing_scope": "driver after Python imports; excludes upload and operator tool RPC",
+        "total_native_calls": 300
+      },
+      "job_id": "1a274160bc0-10ced-1828c",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243931584,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a274160bc0-10ced-1828c",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-right-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "0d0f6a4700530ff4ee14eb60a96ece5e1677e9b49452514584c440eb0d0195d4"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797243932482,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a274160bc0-10ced-1828c",
+        "launch_nonce": "48be172e9e8f1c5356fee4bb3d1c0c5b",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 951,
+            "stored": 951
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  },
+  "science_launch_to_aggregate_terminal_observed_ms": 362939,
+  "scientific_freeze_sha256": "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+  "scientific_job_count": 3,
+  "scientific_relaunches": 0,
+  "source_release_commit": "cf5a581817104b1ed2c8d86b0f8f9816d7a196a4",
+  "training_or_speedup_claim": false,
+  "unknown_scientific_jobs": [],
+  "wire_bandwidth_or_rtt_claim": false,
+  "wire_bytes_including_base64_json_ssh_tls": null
+}

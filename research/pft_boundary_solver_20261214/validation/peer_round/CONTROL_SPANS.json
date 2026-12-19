@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.peer-round.control-spans.v1",
+  "start": {
+    "kind": "first durable process controller identity created",
+    "unix_ms": 1797258841865,
+    "utc": "2026-12-14T14:34:01.865000+00:00",
+    "America_New_York": "2026-12-14T09:34:01.865000-05:00"
+  },
+  "end": {
+    "kind": "all final ROG artifact bytes and candidate equality verified locally",
+    "unix_ns": 1797260658116246326,
+    "utc": "2026-12-14T15:04:18.116246+00:00",
+    "America_New_York": "2026-12-14T10:04:18.116246-05:00"
+  },
+  "observed_end_to_end_wall_seconds": 1816.251246326,
+  "end_to_end_caveat": "Different controller/workspace wall clocks were not calibrated; this is an observed orchestration span, not a controlled performance benchmark. It includes source freezing, agent review and SSH/readback interruptions and excludes preparation before first job creation and documentation after final verification.",
+  "same_ROG_clock_first_worker_start_to_last_worker_end_seconds": 1624.871621511,
+  "same_ROG_clock_span_is_wall_not_monotonic": true,
+  "scientific_phases": {
+    "rog-generate": {
+      "scientific_core_wall_seconds": 0.05357281805481762,
+      "scientific_core_cpu_seconds": 0.05356204700000001,
+      "worker_including_child_wall_seconds": 0.094461104,
+      "solve_wall_seconds": null
+    },
+    "colab-generate-merge": {
+      "scientific_core_wall_seconds": 0.27190452299998924,
+      "scientific_core_cpu_seconds": 0.26382722399999997,
+      "worker_including_child_wall_seconds": 0.341727522,
+      "solve_wall_seconds": 0.01714574699997229
+    },
+    "rog-merge": {
+      "scientific_core_wall_seconds": 0.03385844698641449,
+      "scientific_core_cpu_seconds": 0.033838401000000004,
+      "worker_including_child_wall_seconds": 0.070665161,
+      "solve_wall_seconds": 0.007506990106776357
+    }
+  },
+  "ROG_outer_command_wall_seconds": {
+    "generate": 0.13658565504010767,
+    "merge": 0.10046657198108733
+  },
+  "colab_cli_wall_seconds": {
+    "plan": 26.398851339006796,
+    "execute": 100.30725050892215,
+    "inspect": 8.821139684994705,
+    "collect": 23.444497121032327
+  },
+  "colab_cli_wall_seconds_sum": 158.97173865395598,
+  "statistics_packet_bytes": {
+    "rog": 27804,
+    "colab": 27830,
+    "sum": 55634
+  },
+  "artifact_package_manifest_summary_bytes": {
+    "rog-generate": 31150,
+    "colab-generate-merge": 58342,
+    "rog-merge": 56927
+  },
+  "artifact_total_bytes": 146419,
+  "frozen_source_upload_uncompressed_bytes": [
+    {
+      "phase": "rog-generate",
+      "bytes": 41560,
+      "sha256": "196b142457171778221c0e8a8e6ce6ce0d16b071bd6cd8c2defee57ca843c111"
+    },
+    {
+      "phase": "colab-generate-merge",
+      "bytes": 78801,
+      "sha256": "96669cdf7267f04b9aac0ba2562f431fb296966f72b17eef8820e3d300eacf9a"
+    },
+    {
+      "phase": "rog-merge",
+      "bytes": 115793,
+      "sha256": "251f5f0a26fd34bbe1aaa84e4c22cc9831203d3d7e595cfba353554aa2fcff20"
+    }
+  ],
+  "WAN_bytes_measured": false,
+  "not_instrumented": [
+    "total SSH/HTTP/TLS/MCP/base64/retry bytes",
+    "per-hop network latency and throughput",
+    "source upload and artifact download network time separated from RPC/control overhead",
+    "cross-clock synchronization error",
+    "energy and cost",
+    "model training throughput or accuracy"
+  ]
+}

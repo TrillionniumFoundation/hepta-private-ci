@@ -294,6 +294,7 @@ async fn accepted_websocket_reconnect_recovers_running_process_and_output() -> R
                 exit_code: None,
                 closed: false,
                 failure: None,
+                indeterminate: None,
                 sandbox_denied: false,
             })?,
         }),
@@ -327,6 +328,7 @@ async fn accepted_websocket_reconnect_recovers_running_process_and_output() -> R
         exit_code: None,
         closed: false,
         failure: None,
+        indeterminate: None,
         sandbox_denied: false,
     };
     send_jsonrpc(
@@ -440,6 +442,7 @@ where
             params.context("initialize request should contain params")?
         )?,
         InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "host-test".to_string(),
             resume_session_id: resume_session_id.map(str::to_string),
         }
@@ -449,6 +452,7 @@ where
         JSONRPCMessage::Response(JSONRPCResponse {
             id,
             result: serde_json::to_value(InitializeResponse {
+                process_exit_observation_v1: true,
                 session_id: session_id.to_string(),
                 environment_info: Some(local_environment_info()),
             })?,

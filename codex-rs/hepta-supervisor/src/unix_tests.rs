@@ -78,7 +78,7 @@ fn unix_wrapper_captures_bounded_stdout_and_stderr() {
         logs_root: temp.path().join("logs"),
         command,
     };
-    let mut process = UnixProcessDriver::new(8)
+    let mut process = UnixProcessDriver::new(/*log_channel_capacity*/ 8)
         .expect("valid driver")
         .spawn(&spec)
         .expect("spawn child")
@@ -86,7 +86,7 @@ fn unix_wrapper_captures_bounded_stdout_and_stderr() {
     let deadline = Instant::now() + Duration::from_secs(2);
     let mut logs = Vec::new();
     loop {
-        let observation = process.poll(8).expect("poll child");
+        let observation = process.poll(/*max_logs*/ 8).expect("poll child");
         logs.extend(observation.logs);
         if matches!(observation.state, ProcessState::Exited(_)) && logs.len() >= 2 {
             break;
@@ -166,14 +166,16 @@ fn spawn_sqlite_home_probe(root: &Path, name: &str, agent_id: &str) -> std::path
         logs_root,
         command,
     };
-    let mut process = UnixProcessDriver::new(8)
+    let mut process = UnixProcessDriver::new(/*log_channel_capacity*/ 8)
         .expect("valid driver")
         .spawn(&spec)
         .expect("spawn SQLite home probe")
         .process;
     let deadline = Instant::now() + Duration::from_secs(2);
     loop {
-        let observation = process.poll(8).expect("poll SQLite home probe");
+        let observation = process
+            .poll(/*max_logs*/ 8)
+            .expect("poll SQLite home probe");
         if matches!(observation.state, ProcessState::Exited(_)) {
             break;
         }
@@ -199,7 +201,7 @@ fn failed_exact_adoption_never_signals_an_unrelated_live_pid() {
     .expect("process identity");
     let agent_id = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("valid agent id");
     let socket = temp.path().join("does-not-exist.sock");
-    let mut driver = UnixProcessDriver::new(1).expect("valid driver");
+    let mut driver = UnixProcessDriver::new(/*log_channel_capacity*/ 1).expect("valid driver");
 
     let agent_adoption = driver
         .adopt(&AdoptSpec {
@@ -264,21 +266,62 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         control_socket: temp.path().join("probe.sock"),
     };
 
-    let exact = health_response(&identity, expected_agent.clone(), 7, 7, 41);
-    assert!(serve_and_probe(&identity, 1, exact));
+    let exact = health_response(
+        &identity,
+        expected_agent.clone(),
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 41,
+    );
+    assert!(serve_and_probe(&identity, /*request_id*/ 1, exact));
 
-    let wrong_agent = health_response(&identity, other_agent, 7, 7, 41);
-    assert!(!serve_and_probe(&identity, 2, wrong_agent));
+    let wrong_agent = health_response(
+        &identity,
+        other_agent,
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 41,
+    );
+    assert!(!serve_and_probe(
+        &identity,
+        /*request_id*/ 2,
+        wrong_agent
+    ));
 
-    let wrong_generation = health_response(&identity, expected_agent.clone(), 7, 8, 41);
-    assert!(!serve_and_probe(&identity, 3, wrong_generation));
+    let wrong_generation = health_response(
+        &identity,
+        expected_agent.clone(),
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 8,
+        /*process_id*/ 41,
+    );
+    assert!(!serve_and_probe(
+        &identity,
+        /*request_id*/ 3,
+        wrong_generation
+    ));
 
-    let wrong_pid = health_response(&identity, expected_agent, 7, 7, 42);
-    assert!(!serve_and_probe(&identity, 4, wrong_pid));
+    let wrong_pid = health_response(
+        &identity,
+        expected_agent,
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 42,
+    );
+    assert!(!serve_and_probe(
+        &identity, /*request_id*/ 4, wrong_pid
+    ));
 
-    let running = running_health_response(&identity, 7, 8, 41);
-    assert!(serve_and_probe(&identity, 5, running.clone()));
-    assert!(serve_and_probe(&identity, 6, running));
+    let running = running_health_response(
+        &identity, /*spawn_generation*/ 7, /*current_generation*/ 8,
+        /*process_id*/ 41,
+    );
+    assert!(serve_and_probe(
+        &identity,
+        /*request_id*/ 5,
+        running.clone()
+    ));
+    assert!(serve_and_probe(&identity, /*request_id*/ 6, running));
 }
 
 #[test]
@@ -313,7 +356,8 @@ fn matrix_health_transport_rejects_response_larger_than_one_mib() {
         let _ = reader.into_inner().write_all(&oversized);
     });
 
-    let observation = query_matrix_health_once(&identity, 1).expect("Matrix health probe");
+    let observation =
+        query_matrix_health_once(&identity, /*request_id*/ 1).expect("Matrix health probe");
     assert!(!observation.exact_identity);
     assert!(!observation.ready);
     worker.join().expect("Matrix probe server joins");

@@ -1,0 +1,12 @@
+# Native qualification protocol for the conservative HIA gate
+
+This adds native qualification to the already frozen conservative predicate protocol (03cfde20ffd796ed38c32761ea70553839bc68f4974f7595df998ad42ae487df). Preserve the original exact gate and all its failures. Build one comparison-only primitive-v1 function with six u64 inputs, one bool result, one block, 21 operations and no effects. Its returned bool must equal conservative_gate for all typed arguments; mathematical soundness of acceptance remains the separately reviewed implication.
+
+Before admission, freeze the builder, generated Core, 128-case workload and objective. Native cases include the exact thresholds and +/-1 for every scalar limit, nonzero norm high limbs, u64MAX, plus deterministic full-domain and admitted-domain cases from seed 17020 until 128 distinct tuples are obtained. Expected outputs are computed in Python integers before any native attempt. Accepted local cases additionally satisfy the original arbitrary-precision inequality. This native panel is finite; the full old 6656-pair coverage belongs to the separate coverage report.
+
+Use the discovered installed profiles without changing their opcodes, quotas, permissions or configuration. One semantic candidate; six argument words, at most 64 operations and 16 blocks. Retain actual Core admission, direct shared emission, encoding check and independent supplied-ELF refinement receipts with every assumption and unresolved obligation. The objective requires core_admission, encoding_check and lowering_refinement before evaluation; an unsupported/unknown proof is not waived. No adoption.
+
+Context budget is 64 MiB, 120 seconds maximum native wall, 600 seconds calendar lifetime, one candidate, 128 cases, warmup 0 and repetitions 1. A calendar-expired context is preserved and may be refreshed for the same candidate with an explicit receipt; no unknown operation may be replaced. The exact gate's earlier reference VM startup fault is a known harness observation. Do not rerun it. A finite conservative evaluation is attempted only when the required proofs hold and the root has resolved or explicitly scoped that harness risk. If evaluation remains blocked, preserve that fact separately from the machine-model proof.
+
+Baseline and candidate can name the same exact emitted artifact because this is a correctness qualification. It cannot establish a speedup or net optimization benefit. The matrix/norm binding and caller-policy gaps remain outside this native scalar task.
+

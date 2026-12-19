@@ -1,0 +1,71 @@
+{
+  "argv": [
+    "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "-B",
+    "/tmp/pft-hia-q24-dot-native-222ed831-91d79/verify_native_v2.py",
+    "--root",
+    "/tmp/pft-hia-q24-dot-native-222ed831-91d79",
+    "--run",
+    "/tmp/pft-hia-q24-dot-native-222ed831-91d79/execution"
+  ],
+  "automatic_retry": false,
+  "case_id": "native",
+  "control_error": null,
+  "elapsed_seconds": 0.29454454593360424,
+  "expected_returncodes": [
+    0
+  ],
+  "partial_output": false,
+  "passed": true,
+  "returncode": 0,
+  "started_unix_ns": 1797240859481062653,
+  "stderr": {
+    "bytes": 0,
+    "path": "stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 715903,
+    "path": "stdout.bin",
+    "sha256": "4f54cff24494d7f7190d082205b728a7e8910a5d99b9864bb7f265583722c221"
+  },
+  "terminal_observed": true,
+  "termination": null,
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "validation": {
+    "passed": true,
+    "raw_stderr_bytes": 0,
+    "summary": {
+      "all_passed": true,
+      "case_count": 1039,
+      "complete_training_or_speedup_claim": false,
+      "core_sha256": "24e6770e170c8d8bf6e436316fd53ede6e2e925b99b772e593cb6ba36f404617",
+      "counts": {
+        "abi_refusals": 11,
+        "core_refusals": 14,
+        "dot": 733,
+        "finalize": 306
+      },
+      "ctypes_call_ns_total": 24488556,
+      "expected_counts": {
+        "abi_refusals": 11,
+        "core_refusals": 14,
+        "dot": 733,
+        "finalize": 306
+      },
+      "freeze_sha256": "222ed8310b7c122be6ff79391c143750c6d6179e59a2d27e649a01f2ea3a54f8",
+      "implementation_sha256": "1fd7feedfd68a0cc4f1aec1ba053d7066505817bfe2366a0ca8db1dfb7617873",
+      "kind": "summary",
+      "native_sha256": "7757261f0ddaaf2b78c11ec26b3a44c9250436d8878c216e2bc9342f65ae9f2d",
+      "new_model_forward": false,
+      "new_two_host_execution": false,
+      "passed_count": 1039,
+      "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+      "production_owner_changed": false,
+      "schema": "pft-hia-q24-dot-native-v1",
+      "timing_scope": "ctypes calls include FFI overhead; wall also includes serialization, Python oracles and streamed evidence",
+      "verification_wall_ns": 132615612
+    }
+  }
+}

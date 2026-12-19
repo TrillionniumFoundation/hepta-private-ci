@@ -1,0 +1,75 @@
+{
+  "schema": "hcsn-independent-native-causal-review-v2",
+  "pass": true,
+  "hia": {
+    "source_sha256": {
+      "restoring_q24.core.json": "d7cc7266a5cabd8e564fa2a2d060c10607cdb3df5f3258cbc1345ee133cadc06",
+      "workload.json": "7d0884d897cc23fe7a6b474f9a7af5597a1da622cad5cf02317aa1e06aa3af67",
+      "native_measurements.json": "76d5958d5fe8dcd819164cfc9d343738978db1c14db246049a2a39e5bcbfb63b"
+    },
+    "cases": 300,
+    "actual_native_runs": 2,
+    "mismatches": [],
+    "core_integer_semantics_and_independent_oracle_agree": true,
+    "oracle_uses_no_candidate_native_returns": true,
+    "native_execution_rerun_by_this_script": false,
+    "source_to_machine_tool_identity_review": "Separate runtime receipts must bind the source and emitted native artifact; this arithmetic check alone does not prove that link.",
+    "same_artifact_timing_is_not_an_optimization_comparison": true
+  },
+  "hia_identity": {
+    "source_bytes_sha256": "d7cc7266a5cabd8e564fa2a2d060c10607cdb3df5f3258cbc1345ee133cadc06",
+    "canonical_core_sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+    "canonical_difference_is_only_trailing_newline": true,
+    "native_image_sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+    "object_sha256": "dc3d45d517831ab731dc63719a0a203fcbecddbefbef804c9fa48ed0835426d1",
+    "machine_text_sha256": "081c30ddb30275a416a5e08843d75f7dc9153a98ecaf79a7441b1f92ad05d3fa",
+    "operation_input_output_identities_consistent": true,
+    "measurement_artifact_sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+    "full_measurement_bytes_rehashed_here": false,
+    "raw_machine_bytes_rehashed_here": false,
+    "encoding_scope": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+    "not_an_independent_core_to_ISA_refinement": true,
+    "source_sha256": {
+      "hia_operations.json": "1c626c06b30ea255615ecd8c8a7083ec8d4ca5fd7a98016267ddc7d5e7cc2160",
+      "build_receipt.sanitized.json": "7a454dcea2eebdd27dd17c409b6eea073484f71bbdade067adc5d456ae72d283",
+      "evaluation_receipt.json": "ad85a39f8936b9b66a2af34176726989ea5e8e25c9aea1965886c35888a711f4"
+    }
+  },
+  "causal": {
+    "clean_cases": [
+      {
+        "alpha": 0.7,
+        "clean_rms_independent_order512": 0.018625885779878216,
+        "reported_clean_rms": 0.01862588577987609,
+        "absolute_difference": 2.1267709815475655e-15
+      },
+      {
+        "alpha": 2.0,
+        "clean_rms_independent_order512": 0.01061714227894455,
+        "reported_clean_rms": 0.010617142278940438,
+        "absolute_difference": 4.111294638065033e-15
+      },
+      {
+        "alpha": 8.0,
+        "clean_rms_independent_order512": 0.005197167394465434,
+        "reported_clean_rms": 0.005197167394459312,
+        "absolute_difference": 6.121839146722152e-15
+      }
+    ],
+    "reported_noise_inequalities_rechecked": 24,
+    "exact_rational_wire_corners_agree": true,
+    "network_ratio_upper": 3,
+    "alpha8_is_outside_network_connection_contract": true,
+    "same_receiver_initial_state_required": true,
+    "probe_uses_analytic_ideal_inverse_feedback": true,
+    "saturation_not_globally_C1": true,
+    "source_sha256": {
+      "causal_decode_protocol.json": "6382f28971fb8bee334e9c8872c92c8b522766f486750628ee22659bed718f06",
+      "causal_decode_probe.py": "41f7b29c099ca800c0687730a32c4a315878df82419383ea2888a8c7ae7e5538",
+      "causal_decode_v1.json": "829fb294b369a1356d6fb6152d2d5bcdc02a4238a9087caf14db044976314f56",
+      "causal_wire_bounds.py": "4be64208d20e15676c94246f4241eb0a336cada77a00491dbcdec25e34e56ac2",
+      "causal_wire_bounds_v1.json": "f2c188e8e81e89f2acd68bd374dcc01d0f8ebb8fbc77788dfe1139c2977cae67"
+    }
+  },
+  "reviewer_sha256": "3cccf5adcbe60eb853a65578fe61fefc0d1bed5397a04f7892c4248fa506985c"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta-global-substep-protocol-v1",
+  "date": "2026-12-14",
+  "objective": "Exact-arithmetic prior bounds for repeated raw reward augmentation and its JVP; same-generator formulas plus one time-ordered noncommuting extension.",
+  "source_sha256": "f8b804f5dda404561e6d1d31aaac31997e08328e53bca8e910e5384f690fa00b",
+  "cases": {
+    "identical_generator": 96,
+    "sharp_scalar_subset": 24,
+    "noncommuting_piecewise_addition": 1
+  },
+  "precision_decimal_digits": 90,
+  "comparison_margin": "1e-75 * max(1, errors, bounds); numerical comparison only, not a proved rounding enclosure.",
+  "criteria": {
+    "all_96_bounds": true,
+    "all_24_scalar_equalities": true,
+    "one_noncommuting_piecewise_case": true
+  },
+  "noncommuting_protocol": "One fixed 2-by-2 Q1/Q2 pair, two steps, rate=2, h=2/5, N=3; four bounds must hold and ordered-vs-averaged and ordered-vs-reversed values must differ by >1e-3.",
+  "boundary_analysis": "N=0, N=1, m=1, t=0, R=0 with and without dR, and dQ=0 are explicitly treated in GLOBAL_SUBSTEP_THEORY.zh-CN.md.",
+  "runtime": {
+    "device": "CPU",
+    "python_min": "3.10",
+    "dependencies": [
+      "mpmath"
+    ],
+    "network_required": false,
+    "timeout_seconds": 120
+  },
+  "development_record": "An initial 96-case run preceded the one extra noncommuting example. Both local versions passed and the initial result is retained. This protocol freezes the 97-case cloud re-execution; it does not label development runs as preregistered.",
+  "limits": [
+    "Bounds are for exact-arithmetic truncation.",
+    "Floating CDF evaluation and all arithmetic roundoff remain outside bounds.",
+    "Piecewise extension uses uniform c/R/E/dR bounds, common rate, equal fixed step length and equal fixed order, and a time-ordered exponential target.",
+    "No model training, native HCSN replay, HIA execution, weight inverse, privacy or speedup claim."
+  ]
+}

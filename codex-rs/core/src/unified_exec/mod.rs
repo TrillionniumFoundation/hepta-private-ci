@@ -149,6 +149,15 @@ pub(crate) struct ProcessStore {
 
 impl ProcessStore {
     fn remove(&mut self, process_id: i32) -> Option<ProcessEntry> {
+        // Error handling, stdin closure and kill acknowledgements are not exit
+        // evidence. Keep the exact owner and its reserved ID until exit is known.
+        if self
+            .processes
+            .get(&process_id)
+            .is_some_and(|entry| !entry.process.has_exited())
+        {
+            return None;
+        }
         self.reserved_process_ids.remove(&process_id);
         self.processes.remove(&process_id)
     }

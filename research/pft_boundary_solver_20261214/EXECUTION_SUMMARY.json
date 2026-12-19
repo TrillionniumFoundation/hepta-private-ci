@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.pft-boundary.execution-summary.v1",
+  "snapshot_time_utc": "2026-12-14T17:58:09.472820+00:00",
+  "user_timezone": "America/New_York",
+  "snapshot_kind": "Actual congruence native validation after bounded source freeze",
+  "repository_audit": {
+    "default_heads_inventoried": 37,
+    "all_historical_branches_line_by_line": false,
+    "baseline": "c88fb902634ee664a1598649d815648bb00eccfe",
+    "last_main_observed": "fcc0dc0884ac35ffb1685f84a2d038536606ffb8"
+  },
+  "native": {
+    "row_witness_source_commit": "936a122c9ee85e34fbc6c1125b38578f52d4b198",
+    "full_crate_passed": 327,
+    "full_crate_skipped": 0,
+    "conformance_fixtures": 3,
+    "conformance_checks": 25,
+    "rounding_error_bound_q24_words": [
+      32,
+      32,
+      36
+    ],
+    "consumer_evaluated": 6,
+    "consumer_range_rejected": 1,
+    "format_only_patch": "validation/native_peer/936a-fix-fmt.patch",
+    "tests_rerun_after_fix_or_fmt": false,
+    "retained_startup_failure": "validation/native_peer/attempt1",
+    "independent_readback_checks": 34,
+    "sdd_source_commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+    "latest_full_crate_passed": 338,
+    "latest_full_crate_skipped": 0,
+    "sdd_fixed_fixtures": 3,
+    "sdd_runner_checks": 27,
+    "sdd_independent_readback_checks": 36,
+    "sdd_candidate_identical_to_row_witness": true,
+    "sdd_request_raw_rows_or_seed": false,
+    "congruence_source_commit": "a06881fde377c0fd875db6b84f28ab9e2830dd12",
+    "congruence_new_tests": 4,
+    "congruence_archive_members": 23,
+    "congruence_independent_evidence_comparisons": 105,
+    "congruence_production_source_unchanged_after_fix_fmt": true,
+    "congruence_fix_fmt_reviewed_and_applied": true,
+    "congruence_tests_rerun_after_fix_fmt": false,
+    "congruence_native_validation_seconds": 13.829074323060922,
+    "congruence_time_scope": "Outer just test command; not model training or communication cost"
+  },
+  "cloud": [
+    {
+      "name": "affine_and_reward",
+      "original_request_collected": true,
+      "affine_objectives": 24,
+      "reward_binary64_cases": 86,
+      "high_precision_cases": 18,
+      "scope": "Frozen finite exact statistics and matrix-action checks"
+    },
+    {
+      "name": "global_reward_tail",
+      "original_request_collected": false,
+      "original_declared_artifacts": 7,
+      "original_verified_artifacts": 6,
+      "scientific_problems": 97,
+      "science_independently_reviewed": true,
+      "missing_artifact": "global_tail_check.py"
+    },
+    {
+      "name": "reachability",
+      "original_request_collected": true,
+      "fixed_problems": 6,
+      "exact_local_vs_cloud_only_execution_differs": true
+    },
+    {
+      "name": "interval_oracle",
+      "original_request_state": "EXPIRED, no provider effects",
+      "separate_fallback_collected": true,
+      "fixed_problems": 7,
+      "original_criteria_passed": 9,
+      "independent_readback_checks_passed": 25,
+      "arithmetic_assumptions": "Bounded binary64 inputs; documented adjacent-rounding operations and gradual underflow guard"
+    },
+    {
+      "name": "finite_parameter_control",
+      "original_request_collected": true,
+      "fixed_problems": 6,
+      "archive_members": 18,
+      "frozen_source_files": 6,
+      "independent_readback_checks": 20,
+      "scientific_equality_excludes": [
+        "top-level execution",
+        "per-case elapsed_seconds"
+      ]
+    }
+  ],
+  "physical_peers": {
+    "hosts": [
+      "ROG Linux",
+      "Colab"
+    ],
+    "phases": 3,
+    "each_host_own_rows": 384,
+    "total_rows": 768,
+    "candidate_canonical_bytes": 3794,
+    "candidate_sha256": "a60a6fb871c65f27b35a694d6a1b901801f3e5e5ae472594d4ee6964ae6a3ff5",
+    "replicas_and_independent_raw_row_oracle_identical": true,
+    "statistics_only_worker_exchange": true,
+    "native_conformance_separate_full_synthetic_row_witness": true,
+    "observed_control_span_seconds": 1816.251246326,
+    "cross_host_clocks_calibrated": false,
+    "wan_bytes_measured": false
+  },
+  "allocated_id_codec": {
+    "actual_packet_bytes_before": [
+      27804,
+      27830
+    ],
+    "actual_packet_bytes_after": [
+      2072,
+      2098
+    ],
+    "rejections": 9,
+    "deployed_in_baseline_physical_round": false,
+    "receiver_id_work_order": "O(n)"
+  },
+  "unresolved_original_goals": [
+    "full nonlinear LLM parameter recovery from endpoint-only data",
+    "fresh held-out model quality improvement",
+    "same-quality total decentralized training cost advantage",
+    "independent organization provenance and semantic computation verification",
+    "production owner adoption, rollback and active-version consistency",
+    "open Chain readiness and economic settlement"
+  ],
+  "all_original_goal_blockers_closed": false,
+  "twenty_hours_completed": false,
+  "hourly_automation_created": false,
+  "mac_execution_used": false,
+  "notes": [
+    "Raw failures and negative model/cost results are retained.",
+    "Finite test counts do not represent independent large models or production deployments.",
+    "Stats-only native ingress is verified for separate SDD and bounded congruence numerical profiles. Neither is a complete PSD criterion or proof of source truth, joint row realizability, quality or production adoption."
+  ],
+  "finite_parameter_control": {
+    "source_manifest": "finite_boundary_control/SOURCE_MANIFEST.json",
+    "local_first_passed": true,
+    "fixed_models": 6,
+    "enumerated_grid_paths": 27810,
+    "message_packets": 1677,
+    "instantaneous_edges": 2236,
+    "zero_factor_packets": 175,
+    "rejections": 10,
+    "independent_global_checks": 13,
+    "independent_checks_per_model": 14,
+    "local_core_wall_seconds": 0.6353294489999826,
+    "cloud_receipt_obtained": true,
+    "llm_checkpoint_used": false,
+    "physical_asynchronous_message_experiment": false,
+    "other_input_response_decreased_all_six": true,
+    "cloud_collected": true,
+    "cloud_runtime_released": true,
+    "cloud_archive_members": 18,
+    "cloud_independent_readback_checks": 20,
+    "cloud_scientific_fields_equal": true,
+    "cloud_core_wall_seconds": 2.281073509
+  },
+  "approximate_parameter_control": {
+    "fixed_analytic_cases": 5,
+    "case_checks": 33,
+    "probability_lemma_checks": 3,
+    "independent_closed_form_readback_checks": 21,
+    "full_time_residual_to_both_path_kl_and_tv_proved": true,
+    "refresh_and_random_initial_corrections_included": true,
+    "actual_full_model_residual_available": false
+  },
+  "owner_row_identity_audit": {
+    "first_result_passed": true,
+    "fixed_cases": 6,
+    "independent_challenge_rounds": 3,
+    "coordinate_alphabet_bits": 48,
+    "conditional_fixed_wrong_claim_acceptance_bound": "2^-144",
+    "malformed_input_rejections": 10,
+    "tiny_alphabet_assignments": 54,
+    "tiny_alphabet_acceptances": [
+      9,
+      7
+    ],
+    "independent_actual_readback_checks": 20,
+    "public_challenge_adaptive_claim_counterexample_retained": true,
+    "external_provenance_or_network_commitment_workflow_executed": false,
+    "native_api_modified": false,
+    "core_wall_seconds": 0.17597844500050996,
+    "preparation_action_major_rhs_bug_found_before_first_scientific_execution": true
+  },
+  "factor_graph_control": {
+    "fixed_models": 3,
+    "snapshots": 13,
+    "cavity_entries": 96,
+    "instantaneous_edges": 47,
+    "endpoint_probabilities": 323,
+    "grid_paths": 64,
+    "logical_messages": 60,
+    "logical_rational_entries": 206,
+    "canonical_packet_json_bytes": 30411,
+    "persisted_original_message_packets": 16,
+    "first_assertions": 554,
+    "independent_readback_checks": 236,
+    "core_and_qualifier_rerun_by_readback": false,
+    "physical_network_execution": false,
+    "internal_qualification_wall_seconds": 0.114814042,
+    "outer_subprocess_wall_seconds": 0.214703988
+  },
+  "native_compact_transport": {
+    "new_elf_sha256": "20f59dfcb902c08fb38bf7e319f4a14cc62103225dc932cd547f0fa223329cb1",
+    "new_elf_bytes": 2081896,
+    "rog_first_qualification_passed": true,
+    "fixtures": 3,
+    "runner_checks": 27,
+    "independent_readback_checks": 120,
+    "archive_members": 40,
+    "strict_allocated_section_metadata_equal": false,
+    "new_identity_used": true,
+    "cloud_submission_state": "MAY_HAVE_BEEN_SENT",
+    "cloud_remote_effect_unknown": true,
+    "cloud_identity_verified": false,
+    "cloud_result_obtained": false,
+    "original_resume_denied_permission": "kernels.get",
+    "old_private_input_route_denied_permission": "datasets.get",
+    "resubmitted_unknown_request": false
+  }
+}

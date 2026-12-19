@@ -1,0 +1,30 @@
+{
+  "schema": "pft-root-saved-verifier-history-v1",
+  "attempts": [
+    {
+      "source_sha256": "e9bcb71038876a430ca35d3ebd487cf858224936a55bd46a5d65cd2c05054695",
+      "exit_code": 1,
+      "stage": "fixture bias layout lookup",
+      "error": "KeyError: biases",
+      "cause": "Independent helper initially assumed a separate bias field; frozen fixture stores bias words after all weight rows.",
+      "new_native_calls": 0,
+      "new_model_calls": 0
+    },
+    {
+      "source_sha256": "683e327037c20f3c1f822b0176155c8045c16a30d0b277c72f72b23ce85d0d61",
+      "exit_code": 0,
+      "stage": "complete saved arithmetic and original manifest reconstruction before adding explicit cross-file freeze assertions",
+      "observations": 1039,
+      "new_native_calls": 0,
+      "new_model_calls": 0
+    },
+    {
+      "source_sha256": "fe1985e1f00164a1bea79fe417c6bf95e5a6da28fb5033de64d1eeff2d4eb5e0",
+      "exit_code": 0,
+      "stage": "complete saved evidence reconstruction plus freeze/build/observation identity binding",
+      "observations": 1039,
+      "new_native_calls": 0,
+      "new_model_calls": 0
+    }
+  ]
+}

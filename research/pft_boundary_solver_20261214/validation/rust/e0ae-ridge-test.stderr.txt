@@ -1,0 +1,42 @@
+From https://github.com/TrillionniumFoundation/hepta-private-ci
+ * branch              e0ae2258d2485bb28199fad9496c095a86987cf2 -> FETCH_HEAD
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  e5497a98 Check mean normalization and native output-domain behavior for ridge candidates
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> e5497a98
+
+HEAD is now at e0ae2258 Document native moment solve and cover correlated features
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+warning: patch `imbl v6.1.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-neuron v0.0.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.85s
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+────────────
+ Nextest run ID 6e1c5d00-a2a8-46df-9bbb-f89d2a0b58f9 with nextest profile: local
+    Starting 8 tests across 6 binaries (310 tests skipped)
+        PASS [   0.002s] (1/8) codex-hepta-neuron head_ridge::tests::correlated_features_and_bias_match_an_independent_constructed_solution
+        PASS [   0.002s] (2/8) codex-hepta-neuron head_ridge::tests::exact_budget_boundary_and_actual_prior_objective_are_enforced
+        PASS [   0.002s] (3/8) codex-hepta-neuron head_ridge::tests::distributed_fit_matches_closed_form_and_preserves_non_action_rows
+        PASS [   0.002s] (4/8) codex-hepta-neuron head_ridge::tests::a_valid_candidate_still_uses_the_existing_runtime_output_domain_check
+        PASS [   0.002s] (5/8) codex-hepta-neuron head_ridge::tests::one_endpoint_retains_unobserved_prior_directions
+        PASS [   0.002s] (6/8) codex-hepta-neuron head_ridge::tests::repeating_the_data_with_new_ids_preserves_the_mean_loss_solution
+        PASS [   0.002s] (7/8) codex-hepta-neuron head_ridge::tests::quantization_has_an_outward_integer_error_bound
+        PASS [   0.002s] (8/8) codex-hepta-neuron head_ridge::tests::statistics_identity_retains_sample_provenance_and_merge_order
+────────────
+     Summary [   0.006s] 8 tests run: 8 passed, 310 skipped

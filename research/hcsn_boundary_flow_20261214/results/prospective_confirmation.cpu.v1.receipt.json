@@ -1,0 +1,213 @@
+{
+  "schema": "hcsn.prospective-confirmation.cpu.execution.v1",
+  "request_id": "hcsn-prospective-confirmation-cpu-execute-20261214-v1",
+  "source_sha256": "204cf820a4f888d628cd59868379ba71a45a56f80d8ec1b51dca837bf504d31d",
+  "source_bytes": 250389,
+  "manifest_sha256": "6279403009874409a68c28e71252cfe35be12e68269d3b1fdaa91b9fe08bfeb5",
+  "protocol_sha256": "f1edfdd7eb6b5c07e59eb5f62feb277cd5bc9fe5f182c726aa0922e3ace9815f",
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "external_timeout_seconds": 600,
+  "internal_budget_seconds": 480,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,ast,base64,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-prospective-confirmation-20261214-v1.py\"\ndata=source.read_bytes()\nif source.is_symlink() or hashlib.sha256(data).hexdigest()!=\"204cf820a4f888d628cd59868379ba71a45a56f80d8ec1b51dca837bf504d31d\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(data.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"PACKED\" for t in n.targets))\narchive=json.loads(zlib.decompress(base64.b64decode(packed)))\nexpected={\"learning/prospective_confirmation_manifest_v1.json\":\"6279403009874409a68c28e71252cfe35be12e68269d3b1fdaa91b9fe08bfeb5\",\"learning/prospective_confirmation_protocol_v1.json\":\"f1edfdd7eb6b5c07e59eb5f62feb277cd5bc9fe5f182c726aa0922e3ace9815f\"}\nfor name,digest in expected.items():\n if hashlib.sha256(base64.b64decode(archive[name][\"data\"])).hexdigest()!=digest:raise RuntimeError(\"EMBEDDED_CONTRACT_CHANGED\")\noutput=root/\"hcsn_prospective_confirmation_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_CONFIRMATION_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"204cf820a4f888d628cd59868379ba71a45a56f80d8ec1b51dca837bf504d31d\",\"source_bytes\":250389,\"embedded_contracts_verified\":expected,\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600,\"internal_budget_seconds\":480}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797252013873,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274915f31-10ced-18fd3",
+      "idempotency_key": "hcsn-prospective-confirmation-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274915f31-10ced-18fd3",
+      "request_digest": "6689ce515361dadf19479f791cab27575e0cb337de2766144ed3fb4110e6e244",
+      "request_fingerprint": 7388663512364604000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274915f31-10ced-18fd3"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274915f31-10ced-18fd3"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "source_stage_result": {
+    "mode": 384,
+    "sha256": "204cf820a4f888d628cd59868379ba71a45a56f80d8ec1b51dca837bf504d31d",
+    "size": 250389,
+    "version": "66306:45417750:250389:1797251956110057591:1797251956123207542",
+    "written": 250389
+  },
+  "collection_status": "complete_version_pinned_binary_read",
+  "scientific_status": "pass",
+  "other_own_timing_work_parallel": false,
+  "terminal_status": {
+    "at_unix_ms": 1797252055044,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274915f31-10ced-18fd3",
+    "launch_nonce": "94c51ab9e1216710645ebeb59a8b92b3",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 23211,
+        "stored": 23211
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "artifacts": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_prospective_confirmation_v1/prospective_confirmation_result_v1.json",
+      "sha256": "7d4ec2e53c15898773e7302bad055bbab5354511c2b655a93cb138582432bba7",
+      "size": 179116,
+      "version": "66306:45937888:179116:1797252054994093051:1797252054994093051"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_prospective_confirmation_v1/prospective_confirmation_progress_v1.jsonl",
+      "sha256": "886606b0a68c9a05b100c2fa413be06b7f9a8bd7d46fb33c0f808258ea94a16b",
+      "size": 133052,
+      "version": "66306:45937887:133052:1797252054983093060:1797252054983093060"
+    }
+  ],
+  "chunk_integrity": [
+    {
+      "file": "result",
+      "chunks": [
+        {
+          "offset": 0,
+          "next_offset": 65536,
+          "chunk_sha256": "f4f54cd72c7507236447fbae900c48fbda29083fc99b6a0de2e218f683637403",
+          "version": "66306:45937888:179116:1797252054994093051:1797252054994093051",
+          "eof": false
+        },
+        {
+          "offset": 65536,
+          "next_offset": 131072,
+          "chunk_sha256": "f026aed4c430ca659e86aa81ac3a105f19f8d89f64a01fbf69ecedcef6a90a3e",
+          "version": "66306:45937888:179116:1797252054994093051:1797252054994093051",
+          "eof": false
+        },
+        {
+          "offset": 131072,
+          "next_offset": 179116,
+          "chunk_sha256": "51115d62d5102e0125cc20d725c9f3eef739c6f2fbe7f45d7646ea7ac7624d00",
+          "version": "66306:45937888:179116:1797252054994093051:1797252054994093051",
+          "eof": true
+        }
+      ]
+    },
+    {
+      "file": "progress",
+      "chunks": [
+        {
+          "offset": 0,
+          "next_offset": 65536,
+          "chunk_sha256": "6792eb15df59c07ed08526b7e46ca740741675e2c2c054f97920de6978379111",
+          "version": "66306:45937887:133052:1797252054983093060:1797252054983093060",
+          "eof": false
+        },
+        {
+          "offset": 65536,
+          "next_offset": 131072,
+          "chunk_sha256": "23facf916d4687f1f84cccc17f6740ad42afa63aa464e5b1c40b1fa7dcfbaeeb",
+          "version": "66306:45937887:133052:1797252054983093060:1797252054983093060",
+          "eof": false
+        },
+        {
+          "offset": 131072,
+          "next_offset": 133052,
+          "chunk_sha256": "da78a4766de053017ee0cd0ac2f632b11ad4019a728547159805f226039dc4b5",
+          "version": "66306:45937887:133052:1797252054983093060:1797252054983093060",
+          "eof": true
+        }
+      ]
+    }
+  ],
+  "read_only_collection_errors": [
+    {
+      "file": "result",
+      "offset": 65536,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "action": "Read-only retry of the same immutable file version and offset; no computation repeated"
+    }
+  ],
+  "scientific_completed_runs": 12,
+  "new_learning_cases": 2,
+  "timing_repetitions_per_case": 3,
+  "full_artifact_sha256_verified_locally": true
+}

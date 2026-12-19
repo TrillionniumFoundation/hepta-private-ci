@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       qualify_scale:
-        description: Run the shipped 32/256/1024 record filesystem history measurement
+        description: Run shipped history and multi-generation compaction measurements
         type: boolean
         default: false
 
@@ -31,7 +31,7 @@ jobs:
   owner-regression:
     name: Inference maintenance owner regression (${{ matrix.lane }})
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 45
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -118,24 +118,37 @@ jobs:
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.51.0,nextest@0.9.103
-      - name: Run actual owner tests without unrelated product prerequisites
+      - name: Verify control and worker source bindings
         if: steps.execution.outputs.run_native == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-types
-      - name: Measure shipped single-writer filesystem history
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-maps.json" -- python3 scripts/hepta-implementation-maps.py verify --module inference.control --module inference.worker --expected-sha "$TESTED_SHA" --expected-tree "$(git rev-parse HEAD^{tree})"
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/implementation-map-tests.json" --minimum-tests 96 -- python3 scripts/test_hepta_implementation_maps.py
+      - name: Run complete control and worker package tests
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --test-threads 1
+      - name: Check control and worker strict lints
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/clippy.json" -- just clippy --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --all-targets -- -D warnings
+      - name: Measure shipped history and compaction
         if: steps.execution.outputs.run_native == 'true' && github.event_name == 'workflow_dispatch' && inputs.qualify_scale
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/maintenance-scale.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only --no-capture --test-threads 1 -- bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/maintenance-scale.json" --minimum-tests 2 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only --no-capture --test-threads 1 -E 'test(bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve) | test(post_compaction_multi_generation_curve)'
       - name: Check owner formatting without modifying tested source
         if: steps.execution.outputs.run_native == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/format.json" -- cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-infer-core --package codex-hepta-types -- --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/format.json" -- cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-infer-core --package codex-hepta-infer-worker-host --package codex-hepta-types -- --check
       - name: Retain formatting suggestion separately from the tested checkout
         if: failure()
         shell: bash

@@ -1,0 +1,48 @@
+{
+  "schema": "hcsn-integral-identification-accounting-v1",
+  "checks": {
+    "all_nine_fits_reported": true,
+    "nominal_full_rank": true,
+    "nominal_weight_error": true,
+    "both_holdouts_completed": true,
+    "holdout_error": true,
+    "duplicate_messages_not_identifiable": true
+  },
+  "all_acceptance_checks_pass": true,
+  "unscaled_design_condition": 13.256266914265113,
+  "holdout": [
+    {
+      "target_cell_x_z_rmse": 1.5647438497727251e-07,
+      "target_cell_x_z_zero_edge_rmse": 0.00895708736631777,
+      "six_state_rmse": [
+        5.515604855175263e-14,
+        3.558720576088016e-16,
+        1.7788257714886946e-15,
+        1.5160799927733546e-07,
+        2.3354967016743174e-08,
+        1.6119392315827173e-07
+      ]
+    },
+    {
+      "target_cell_x_z_rmse": 1.276044094440454e-07,
+      "target_cell_x_z_zero_edge_rmse": 0.020132735156933864,
+      "six_state_rmse": [
+        3.080767457166184e-11,
+        4.1406426473832084e-12,
+        3.173434587679477e-11,
+        1.6857340681401293e-07,
+        1.19296912264919e-08,
+        6.441100165534235e-08
+      ]
+    }
+  ],
+  "training_rhs_calls": 20271,
+  "all_rhs_calls": 59676,
+  "inputs_sha256": {
+    "analyze.py": "cb081f4e922aa5aad4ea0a50d191bdbe8b2a67144de0a1f5e36eea2145512acb",
+    "protocol.json": "3d7c3010ffadfaebc733fcc169d734889c12cdf78a97322cdc4d6a06acad6697",
+    "identify.py": "c3740a896fea92181b5f07c02b3b5c2893f8564b2ed25ad067e093412fc7608e",
+    "RESULTS.json": "74ce6770fcd56486eacd1499ac467fca59714496a42029e6a998e6aaf281f192",
+    "raw_trajectories.json.gz": "80d66fad716b4525bf1bec165153dfec42d96192e37f9da92caddfe6add20913"
+  }
+}

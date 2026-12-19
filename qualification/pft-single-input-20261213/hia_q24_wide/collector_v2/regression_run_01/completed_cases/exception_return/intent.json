@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import sys; print('exception-out',flush=True); print('exception-before',file=sys.stderr,flush=True); raise RuntimeError('synthetic-exception-marker')"
+  ],
+  "automatic_retry": false,
+  "case_id": "exception_return",
+  "expected_returncodes": [
+    0
+  ],
+  "started_unix_ns": 1797238582484000681,
+  "timeout_seconds": 10.0
+}

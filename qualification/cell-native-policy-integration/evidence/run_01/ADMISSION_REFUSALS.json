@@ -1,0 +1,26 @@
+{
+  "budget": {
+    "max_input_bytes": 1048576,
+    "max_items": 4096,
+    "max_total_items": 1000000,
+    "max_train_steps": 1024,
+    "max_working_bytes": 16777216
+  },
+  "isolated_negative_database": "/workspace/scratch/dbbcea0714cb/native-policy-formal-001/negative_missing_observation",
+  "missing_observation": {
+    "cause": "incomplete or extra training observations",
+    "error": "invocation is pending; reconcile without repeating step",
+    "intent_status": "pending",
+    "native_constructor_calls": 0
+  },
+  "negative_constructor_instrumentation_only": true,
+  "negative_native_calls": 0,
+  "parent_unchanged": true,
+  "refusals": {
+    "native_2048_update_proposal": "native proposal exceeds the original semantic update budget",
+    "original_1025_step_admission": "cell input/working-memory/training budget exceeded",
+    "original_batch_limit": "cell item budget exceeded or empty batch",
+    "original_cumulative_item_limit": "cell item budget exceeded or empty batch",
+    "original_input_byte_limit": "cell input/working-memory/training budget exceeded"
+  }
+}

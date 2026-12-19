@@ -276,3 +276,22 @@ The bootstrap source-location obligation for `cognitive.types` is implemented by
 - `codex-rs/hepta-cognitive-types`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+### Memory Cell shadow contracts
+
+The public `memory_cell` namespace also exposes the original shadow manifest,
+tick input, tick receipt and split proposal contracts from
+[`memory_cell_shadow.rs`](../../../codex-rs/hepta-cognitive-types/src/memory_cell_shadow.rs).
+These contracts coexist with the current readout contracts; their wire identifiers
+and payload limits remain distinct. Existing readout fields, validation and bound
+wire digests are retained. The
+[shadow contract tests](../../../codex-rs/hepta-cognitive-types/src/memory_cell_shadow_tests.rs)
+are source references, not product execution or platform qualification receipts.
+
+`MemoryCellTickInputV1::resource_budget_units` is a declared budget bound into the
+candidate checkpoint digest. The shadow adapter does not debit or enforce that
+budget. Its receipt's `resident_bytes` and `transient_bytes` values of zero mean
+unmeasured, not zero physical usage. Those fields do not establish host resource
+admission. A split proposal carries no topology, writer, training, selection,
+promotion or release authority. This source restoration does not change any
+existing product-composition or execution claim.

@@ -14,8 +14,8 @@
   "resolvedRoots": [
     "apps/hepta-control-ui"
   ],
-  "stateOwnerDisposition": "Owns presentation/session state and pending request identities only; backend modules retain authority and durable facts.",
-  "terminalObserverDisposition": "The authenticated backend observation establishes terminal state; local acknowledgement or disconnect never does.",
+  "stateOwnerDisposition": "Maps the historical JavaScript compatibility reference and its sequential presentation/session examples only. It is not the active Rust Robrix client or a composed production owner.",
+  "terminalObserverDisposition": "Within the injected reference, backend observations supply terminal state. This map does not prove epoch fencing, pre-await reservation, or durable retention of ambiguous asynchronous failures.",
   "operations": [
     {
       "designOperation": "read_view",
@@ -34,11 +34,12 @@
           "command": "node --test apps/hepta-control-ui/test/runtime-client.test.js"
         }
       ],
-      "sourceSemantics": "Projects a coherent generation/revision snapshot and explicitly marks absent snapshots stale.",
+      "sourceSemantics": "JavaScript compatibility reference only: its sequential read fixture projects generation/revision fields and marks an absent snapshot stale; it does not establish active Rust-client currentness.",
       "operation": "read_view",
       "nativeSymbol": "readView()",
       "sourcePath": "apps/hepta-control-ui/src/runtime-client.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "cc32da1c570a96677ce13f99530801e005fcc1ec"
     },
     {
       "designOperation": "submit_request",
@@ -57,11 +58,12 @@
           "command": "node --test apps/hepta-control-ui/test/runtime-client.test.js"
         }
       ],
-      "sourceSemantics": "Submits an authenticated request bound to displayed revision, operation identity, and semantic digest.",
+      "sourceSemantics": "JavaScript compatibility reference only: the injected sequential path carries displayed revision, operation identity and digest. Reservation occurs after an await; this is not a concurrent or epoch-fenced production submission proof.",
       "operation": "submit_request",
       "nativeSymbol": "async submitRequest(",
       "sourcePath": "apps/hepta-control-ui/src/runtime-client.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "cc32da1c570a96677ce13f99530801e005fcc1ec"
     },
     {
       "designOperation": "request_stop",
@@ -80,11 +82,12 @@
           "command": "node --test apps/hepta-control-ui/test/runtime-client.test.js"
         }
       ],
-      "sourceSemantics": "Uses the same authenticated identity/revision path for stop while preserving backend terminality.",
+      "sourceSemantics": "JavaScript compatibility reference only: stop uses the injected sequential request path. It does not establish Rust-client epoch fencing or durable unknown-operation handling after an ambiguous failure.",
       "operation": "request_stop",
       "nativeSymbol": "async requestStop(",
       "sourcePath": "apps/hepta-control-ui/src/runtime-client.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "cc32da1c570a96677ce13f99530801e005fcc1ec"
     }
   ],
   "repositoryControlledGaps": [],
@@ -118,5 +121,17 @@
   "technicalGuide": "docs/modules/ui.control/TECHNICAL.md",
   "sourceRoot": [
     "apps/hepta-control-ui"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "apps/hepta-control-ui",
+    "apps/hepta-control-ui/src/runtime-client.js",
+    "apps/hepta-control-ui/test/runtime-client.test.js",
+    "docs/modules/ui.control/TECHNICAL.md"
   ]
 }

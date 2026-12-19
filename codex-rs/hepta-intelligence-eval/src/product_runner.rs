@@ -51,6 +51,12 @@ use crate::freeze_cross_fold_plan_v2;
 use crate::product_cohort::cohort_digest;
 use crate::temporal_fold::MAX_ROWS as MAX_TEMPORAL_ROWS;
 
+#[path = "product_consumption.rs"]
+mod consumption;
+pub use consumption::ConsumedProductQualificationV1;
+pub use consumption::consume_product_qualification_v1;
+use consumption::product_qualification_bundle;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProductMetricSourceV1 {
     Ips,
@@ -406,6 +412,43 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         self.holdout.anchor()
     }
 
+    /// Distinct paired full-information profile, sharing this owner's exact
+    /// fenced CAS/journal. Existing temporal/OPE entry points stay unchanged.
+    #[allow(clippy::too_many_arguments)]
+    pub fn evaluate_paired_profile<P, E, F>(
+        &mut self,
+        plan: &crate::FrozenPairedPlanV1,
+        manifest: &crate::PairedManifestV1,
+        provider: &mut P,
+        generator_plan: &codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+        verifier: &LearningEvidenceVerifierV1,
+        evaluator_attest: F,
+        sink: &mut E,
+        now: u64,
+    ) -> Result<crate::PublishedPairedEvaluationV1, crate::PairedEvaluationError>
+    where
+        P: crate::PairedFinalHoldoutProviderV1,
+        E: crate::PairedEvaluationEvidenceSinkV1,
+        F: FnOnce(
+            &crate::PairedEvaluationReceiptV1,
+        ) -> Result<
+            codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+            codex_hepta_learning_ledger::SignedEvidenceError,
+        >,
+    {
+        crate::evaluate_paired_full_information_v1(
+            &mut self.holdout,
+            plan,
+            manifest,
+            provider,
+            generator_plan,
+            verifier,
+            evaluator_attest,
+            sink,
+            now,
+        )
+    }
+
     pub fn evaluate_temporal_comparison<P: FinalHoldoutProviderV1>(
         &mut self,
         product_plan: &ProductFrozenEvaluationPlanV1,
@@ -492,31 +535,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         temporal: &ProductTemporalEvaluationReceiptV1,
         context: &ProductQualificationContextV1,
     ) -> Result<IndependentEvaluationBundleV1, ProductEvaluationError> {
-        temporal.validate_integrity()?;
-        let frozen = &temporal.product_plan.frozen_plan;
-        Ok(IndependentEvaluationBundleV1 {
-            evaluation_id: frozen.plan_id.clone(),
-            candidate_id: frozen.candidate_id.clone(),
-            baseline_id: frozen.baseline_id.clone(),
-            claim_scope: frozen.claim_scope,
-            generator: context.generator.clone(),
-            evaluator: context.evaluator.clone(),
-            frozen_plan: frozen.clone(),
-            holdout_use: temporal.holdout.use_receipt.clone(),
-            objective_digest: frozen.objective_digest,
-            dataset_digest: frozen.dataset_digest,
-            estimand_digest: frozen.estimand_digest,
-            estimate_receipt_digest: temporal.estimate_receipt_digest,
-            support_audit_digest: temporal.support_audit_digest,
-            confidence_receipt_digest: temporal.confidence_receipt_digest,
-            retention_receipt_digests: context.retention_receipt_digests.clone(),
-            unlearning_receipt_digest: context.unlearning_receipt_digest,
-            snapshot_ids: temporal.snapshot_ids.clone(),
-            future_window_ids: temporal.future_window_ids.clone(),
-            family_alpha_ppm: frozen.family_alpha_ppm,
-            simultaneous_comparisons: frozen.simultaneous_comparisons,
-            metrics: temporal.metrics.clone(),
-        })
+        product_qualification_bundle(temporal, context)
     }
 
     #[allow(clippy::too_many_arguments)]

@@ -1,5 +1,10 @@
 //! Local durable admission around the actual App Server driver.
 
+use super::control_backend::NativeExecutionAuthority;
+use super::control_backend::NativeRunControl;
+use crate::control_port::NativeControlPort;
+use crate::output_protection::NativeOutputProtector;
+use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
@@ -10,6 +15,7 @@ use tokio_util::sync::CancellationToken;
 use super::AppServerModelDriver;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
+use super::NativeRunRequest;
 use super::NativeRunStatus;
 use super::Result;
 
@@ -20,6 +26,14 @@ pub struct NativeAdmission {
     pub maximum_in_flight: usize,
 }
 
+/// Admission identity and input payload for one signed model execution.
+/// The verified plan and output protector remain separate authority inputs.
+pub struct NativeAuthorizedRunInput {
+    pub admission: NativeAdmission,
+    pub prompt: String,
+    pub context_query: Option<String>,
+}
+
 /// Exact Agentd intelligence handoff that must already be attached before a
 /// physical App Server turn can start.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -28,6 +42,22 @@ pub struct NativeIntelligenceRunBinding {
     pub expected_revision: u64,
     pub context_digest: String,
     pub envelope_digest: String,
+}
+
+/// A retained canonical cutoff. The monotonic limit is process-local; the
+/// original wall cutoff is also bound into this request's durable source digest.
+pub struct NativeBoundedIntelligenceRunV1 {
+    pub admission: NativeAdmission,
+    pub prompt: String,
+    pub context_query: Option<String>,
+    pub intelligence: NativeIntelligenceRunBinding,
+    pub deadline: std::time::Instant,
+    pub deadline_ms: u64,
+}
+
+struct NativeRunBoundaries<'a> {
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    original_deadline: Option<super::NativeOriginalDeadline>,
 }
 
 impl AppServerModelDriver {
@@ -42,12 +72,16 @@ impl AppServerModelDriver {
         context_query: Option<String>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let mut backend = NativeRunControl::Direct(control);
         self.run_bound(
-            control,
+            &mut backend,
             admission,
             prompt,
             context_query,
-            /*intelligence*/ None,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -64,12 +98,156 @@ impl AppServerModelDriver {
         intelligence: NativeIntelligenceRunBinding,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let mut backend = NativeRunControl::Direct(control);
         self.run_bound(
-            control,
+            &mut backend,
             admission,
             prompt,
             context_query,
-            Some(&intelligence),
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Preserve one original canonical cutoff through native preparation,
+    /// FinalUse claim, turn entry and terminal observation. Cleanup remains the
+    /// existing bounded interrupt/settlement path, never another dispatch.
+    pub async fn run_intelligence_until(
+        &self,
+        control: &mut DurableInferenceControl,
+        input: NativeBoundedIntelligenceRunV1,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let NativeBoundedIntelligenceRunV1 {
+            admission,
+            prompt,
+            context_query,
+            intelligence,
+            deadline,
+            deadline_ms,
+        } = input;
+        let original_deadline = super::NativeOriginalDeadline {
+            monotonic: tokio::time::Instant::from_std(deadline),
+            wall_ms: deadline_ms,
+        };
+        super::remaining_before(original_deadline.wall_ms, original_deadline.monotonic)?;
+        let mut backend = NativeRunControl::Direct(control);
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: Some(original_deadline),
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Execute an independently signed model/quota/resource/data plan through
+    /// the single-writer actor. Existing direct callers retain their own API.
+    pub async fn run_authorized(
+        &self,
+        control: &mut dyn NativeControlPort,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        plan: &VerifiedExecutionPlan,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let mut backend = NativeRunControl::Authorized {
+            control,
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector: None,
+            },
+        };
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Execute an exact signed plan with the host's independently operated vault.
+    pub async fn run_authorized_with_output_protector(
+        &self,
+        control: &mut dyn NativeControlPort,
+        input: NativeAuthorizedRunInput,
+        plan: &VerifiedExecutionPlan,
+        output_protector: &dyn NativeOutputProtector,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let NativeAuthorizedRunInput {
+            admission,
+            prompt,
+            context_query,
+        } = input;
+        let mut backend = NativeRunControl::Authorized {
+            control,
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector: Some(output_protector),
+            },
+        };
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Bind both the current Agentd intelligence handoff and the signed plan.
+    pub async fn run_intelligence_authorized(
+        &self,
+        control: &mut dyn NativeControlPort,
+        input: NativeAuthorizedRunInput,
+        intelligence: NativeIntelligenceRunBinding,
+        plan: &VerifiedExecutionPlan,
+        output_protector: Option<&dyn NativeOutputProtector>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let NativeAuthorizedRunInput {
+            admission,
+            prompt,
+            context_query,
+        } = input;
+        let mut backend = NativeRunControl::Authorized {
+            control,
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector,
+            },
+        };
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -77,13 +255,20 @@ impl AppServerModelDriver {
 
     async fn run_bound(
         &self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         admission: NativeAdmission,
         prompt: String,
         context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
+        boundaries: NativeRunBoundaries<'_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let NativeRunBoundaries {
+            intelligence,
+            original_deadline,
+        } = boundaries;
+        if let Some(original) = original_deadline {
+            super::remaining_before(original.wall_ms, original.monotonic)?;
+        }
         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
@@ -93,20 +278,37 @@ impl AppServerModelDriver {
         {
             return Err("context query must contain 1..2048 bytes".into());
         }
+        if control.is_authorized() && self.observation_owner.is_some() {
+            return Err(
+                "signed execution cannot publish through a plaintext turn-capture owner".into(),
+            );
+        }
+        let source_payload = native_source_payload_digest(
+            &prompt,
+            &context_query,
+            &self.config.agentd_socket,
+            self.config.timeout.as_millis(),
+            intelligence,
+        )?;
+        let payload_digest = match original_deadline {
+            None => source_payload,
+            Some(original) => digest(&serde_json::to_vec(&(
+                "hepta.native-intelligence-original-deadline.v1",
+                source_payload,
+                original.wall_ms,
+            ))?),
+        };
         let request = NativeRequest {
             request_id: admission.request_id,
             principal_id: self.config.agent_id.to_string(),
             worker_generation: self.config.generation,
             model: self.config.model.clone(),
-            payload_digest: native_source_payload_digest(
-                &prompt,
-                &context_query,
-                &self.config.agentd_socket,
-                self.config.timeout.as_millis(),
-                intelligence,
-            )?,
+            payload_digest,
         };
-        let record = control.reserve_native(request, admission.maximum_in_flight)?;
+        let record = control
+            .reserve_native(request, admission.maximum_in_flight)
+            .await?;
+        let record = control.bind_execution(record).await?;
         if let Some(reason) = &record.pre_dispatch_stop {
             return Err(format!("request stopped before dispatch: {reason}").into());
         }
@@ -125,8 +327,14 @@ impl AppServerModelDriver {
             {
                 return Ok(output.clone());
             }
-            if let Some(reconciled) = self.reconcile_existing(&record, &prompt).await? {
-                let settled = control.settle_native(&record.request.request_id, reconciled)?;
+            // Direct recovery retains the current exact-owner reconciliation.
+            // Signed execution requires its independently verified recovery receipt.
+            if !control.is_authorized()
+                && let Some(reconciled) = self.reconcile_existing(&record, &prompt).await?
+            {
+                let settled = control
+                    .settle_native(&record.request.request_id, reconciled)
+                    .await?;
                 return settled.observation.ok_or_else(|| {
                     "durable reconciliation omitted its normalized observation".into()
                 });
@@ -155,18 +363,23 @@ impl AppServerModelDriver {
                 ),
                 codex_terminal_correlation_digest: None,
             };
-            control.settle_native(&record.request.request_id, output.clone())?;
-            return Ok(output);
+            let settled = control
+                .settle_native(&record.request.request_id, output)
+                .await?;
+            return normalized_live_output(settled, /*transient_plaintext*/ None);
         }
         let request_id = record.request.request_id;
         let mut pending_capture = None;
         match self
             .run_once(
                 control,
-                &request_id,
-                prompt,
-                context_query,
-                intelligence,
+                NativeRunRequest {
+                    request_id: &request_id,
+                    prompt,
+                    context_query,
+                    intelligence,
+                    original_deadline,
+                },
                 cancellation,
                 &mut pending_capture,
             )
@@ -174,12 +387,11 @@ impl AppServerModelDriver {
         {
             Ok(output) => {
                 if !output.terminal_observed && cancellation.is_cancelled() {
-                    control.cancel_native(&request_id)?;
+                    control.cancel_native(&request_id).await?;
                 }
-                let settled = control.settle_native(&request_id, output)?;
-                let output = settled
-                    .observation
-                    .ok_or("durable execution settlement omitted its normalized observation")?;
+                let transient_plaintext = control.transient_output(&output.output);
+                let settled = control.settle_native(&request_id, output).await?;
+                let output = normalized_live_output(settled, transient_plaintext)?;
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
                     owner.publish(&self.config, &request_id, pending, &output)?;
                 }
@@ -188,16 +400,40 @@ impl AppServerModelDriver {
             Err(error) => {
                 if control
                     .native_record(&request_id)
+                    .await?
                     .is_some_and(|record| record.state == NativeReservationState::Reserved)
                 {
                     // Only Reserved proves turn/start could not have happened.
                     let reason: String = error.to_string().chars().take(1024).collect();
-                    control.stop_native_before_dispatch(&request_id, reason)?;
+                    control
+                        .stop_native_before_dispatch(&request_id, reason)
+                        .await?;
                 }
                 Err(error)
             }
         }
     }
+}
+
+/// Preserve durable cancellation/owner-loss normalization. Only a fresh
+/// successful signed result can attach its transient plaintext for this caller.
+pub(super) fn normalized_live_output(
+    record: codex_hepta_infer_core::durable_control::native::NativeRunRecord,
+    transient_plaintext: Option<(String, u64)>,
+) -> Result<NativeRunOutput> {
+    let mut output = record
+        .observation
+        .ok_or("durable execution settlement omitted its normalized observation")?;
+    if let Some((plaintext, delete_after_unix_ms)) = transient_plaintext {
+        // The owner may have committed before expiry while its reply was
+        // delayed. Recheck disclosure authority after that await.
+        output.output = if output.succeeded() && super::unix_time_ms()? < delete_after_unix_ms {
+            plaintext
+        } else {
+            String::new()
+        };
+    }
+    Ok(output)
 }
 
 fn native_source_payload_digest(

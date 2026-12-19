@@ -53,6 +53,7 @@ use crate::protocol::ENVIRONMENT_INFO_METHOD;
 use crate::protocol::ENVIRONMENT_STATUS_METHOD;
 use crate::protocol::EXEC_CLOSED_METHOD;
 use crate::protocol::EXEC_EXITED_METHOD;
+use crate::protocol::EXEC_INDETERMINATE_METHOD;
 use crate::protocol::EXEC_METHOD;
 use crate::protocol::EXEC_OUTPUT_DELTA_METHOD;
 use crate::protocol::EXEC_READ_METHOD;
@@ -65,6 +66,8 @@ use crate::protocol::EnvironmentInfo;
 use crate::protocol::EnvironmentStatus;
 use crate::protocol::ExecClosedNotification;
 use crate::protocol::ExecExitedNotification;
+use crate::protocol::ExecIndeterminateNotification;
+use crate::protocol::ExecIndeterminateStatus;
 use crate::protocol::ExecOutputDeltaNotification;
 use crate::protocol::ExecParams;
 use crate::protocol::ExecResponse;
@@ -135,6 +138,9 @@ pub(crate) mod http_client;
 mod network_policy_audit;
 #[path = "client_recovery.rs"]
 mod recovery;
+#[cfg(all(test, not(windows)))]
+#[path = "client_stdio_initialization_phase_tests.rs"]
+pub(crate) mod stdio_initialization_phases;
 #[cfg(test)]
 pub(crate) use recovery::is_environment_offline_error;
 pub(crate) use recovery::is_retryable_recovery_error;
@@ -227,6 +233,9 @@ struct NetworkPolicyAuditContext {
 struct OrderedSessionEvents {
     last_published_seq: u64,
     exit_published: bool,
+    exit_code: Option<i32>,
+    sandbox_denied: bool,
+    indeterminate: Option<ExecIndeterminateStatus>,
     closed_published: bool,
     // Server-side output, exit, and closed notifications are emitted by
     // different tasks and can reach the client out of order. Keep future events
@@ -234,6 +243,19 @@ struct OrderedSessionEvents {
     pending: BTreeMap<u64, ExecProcessEvent>,
     pending_bytes: usize,
     failure: Option<String>,
+    // Output replay can fail independently of observing the original process.
+    // These facts never advance the ordered output cursor or invent missing events.
+    terminal_evidence: ProcessTerminalEvidence,
+}
+
+#[derive(Clone, Copy, Default)]
+struct ProcessTerminalEvidence {
+    exit_code: Option<i32>,
+    exit_seq: Option<u64>,
+    close_seq: Option<u64>,
+    closed: bool,
+    sandbox_denied: bool,
+    indeterminate: Option<ExecIndeterminateStatus>,
 }
 
 #[derive(Clone)]
@@ -729,6 +751,7 @@ impl ExecServerClient {
         &self,
         rpc_client: &RpcClient,
         options: ExecServerClientConnectOptions,
+        process_exit_observation_confirmed: &AtomicBool,
     ) -> Result<InitializeResponse, ExecServerError> {
         let ExecServerClientConnectOptions {
             client_name,
@@ -742,10 +765,24 @@ impl ExecServerClient {
                     INITIALIZE_METHOD,
                     &InitializeParams {
                         client_name,
-                        resume_session_id,
+                        resume_session_id: resume_session_id.clone(),
+                        process_exit_observation_v1: true,
                     },
                 )
                 .await?;
+            if !response.process_exit_observation_v1 {
+                return Err(ExecServerError::Protocol(
+                    "exec-server did not confirm processExitObservationV1".to_string(),
+                ));
+            }
+            if let Some(expected) = resume_session_id.as_ref()
+                && expected != &response.session_id
+            {
+                return Err(ExecServerError::Protocol(format!(
+                    "exec-server resumed an unexpected session {}; expected {expected}",
+                    response.session_id
+                )));
+            }
             let session_id = self
                 .inner
                 .session_id
@@ -759,11 +796,16 @@ impl ExecServerClient {
             rpc_client
                 .notify(INITIALIZED_METHOD, &serde_json::json!({}))
                 .await?;
+            process_exit_observation_confirmed.store(true, Ordering::Release);
             Ok(response)
         })
         .await
-        .map_err(|_| ExecServerError::InitializeTimedOut {
-            timeout: initialize_timeout,
+        .map_err(|_| {
+            #[cfg(all(test, not(windows)))]
+            rpc_client.observe_stdio_initialize_timeout();
+            ExecServerError::InitializeTimedOut {
+                timeout: initialize_timeout,
+            }
         })?
     }
 
@@ -816,7 +858,11 @@ impl ExecServerClient {
     }
 
     pub async fn read(&self, params: ReadParams) -> Result<ReadResponse, ExecServerError> {
-        self.call(EXEC_READ_METHOD, &params).await
+        let response: ReadResponse = self.call(EXEC_READ_METHOD, &params).await?;
+        response
+            .validate_exit_observation()
+            .map_err(|message| ExecServerError::Protocol(message.to_string()))?;
+        Ok(response)
     }
 
     pub async fn write(
@@ -1049,13 +1095,16 @@ impl ExecServerClient {
                         // Wait for caller receipt so cancellation after send still triggers cleanup.
                         if result_tx.send(Ok(session)).is_err() || result_received_rx.await.is_err()
                         {
-                            state.recoverable.store(false, Ordering::Release);
                             tokio::spawn(async move {
                                 cleanup_process_start(&client, &process_id, &state).await;
                             });
                         }
                     }
                     Err(error) => {
+                        // A start error can follow a real spawn or a lost reply.
+                        // Keep this exact route until terminal evidence is observed.
+                        state.recoverable.store(true, Ordering::Release);
+                        state.set_failure(error.to_string());
                         if is_transport_closed_error(&error) {
                             tokio::spawn(async move {
                                 cleanup_process_start(&client, &process_id, &state).await;
@@ -1168,8 +1217,10 @@ impl ExecServerClient {
         // An explicit resume can redirect notifications from running processes
         // before initialize returns. Drain them immediately so a burst cannot
         // fill the bounded event channel and block the initialize response.
-        client.spawn_rpc_reader(&rpc_client, events_rx);
-        let initialize_response = client.initialize_rpc(&rpc_client, options).await?;
+        let process_exit_observation_confirmed = client.spawn_rpc_reader(&rpc_client, events_rx);
+        let initialize_response = client
+            .initialize_rpc(&rpc_client, options, &process_exit_observation_confirmed)
+            .await?;
         if let Some(info) = initialize_response.environment_info {
             assert!(
                 client.inner.environment_info.set(info).is_ok(),
@@ -1237,6 +1288,9 @@ async fn cleanup_process_start(
     process_id: &ProcessId,
     state: &Arc<SessionState>,
 ) {
+    state.recoverable.store(true, Ordering::Release);
+    state.network_policy.cancelled.cancel();
+    state.network_policy.controller.store(None);
     loop {
         match client.terminate(process_id).await {
             Ok(_) => break,
@@ -1318,20 +1372,41 @@ impl SessionState {
             .ordered_events
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let ExecProcessEvent::Indeterminate { seq, reason } = &event {
+            let status = ExecIndeterminateStatus {
+                seq: *seq,
+                reason: *reason,
+            };
+            if *seq == 0
+                || ordered_events.exit_published
+                || (ordered_events.indeterminate.is_some()
+                    && ordered_events.indeterminate != Some(status))
+                || (*seq <= ordered_events.last_published_seq
+                    && ordered_events.indeterminate != Some(status))
+            {
+                return Err(
+                    "indeterminate notification conflicts with published process observation"
+                        .to_string(),
+                );
+            }
+        }
+        if matches!(&event, ExecProcessEvent::Exited { .. })
+            && ordered_events.indeterminate.is_some()
+        {
+            return Err("observed exit conflicts with indeterminate process".to_string());
+        }
         // We have already delivered this sequence number or moved past it,
         // so accepting it again would duplicate output or lifecycle events.
-        if ordered_events.failure.is_some()
-            || ordered_events.closed_published
-            || seq <= ordered_events.last_published_seq
-        {
+        ordered_events.terminal_evidence_after_event(&event)?;
+        if ordered_events.closed_published || seq <= ordered_events.last_published_seq {
             return Ok(false);
         }
 
         ordered_events.insert_pending(event)?;
-        Ok(self.publish_ready(&mut ordered_events))
+        self.publish_ready(&mut ordered_events)
     }
 
-    fn publish_ready(&self, ordered_events: &mut OrderedSessionEvents) -> bool {
+    fn publish_ready(&self, ordered_events: &mut OrderedSessionEvents) -> Result<bool, String> {
         let mut published_closed = false;
         loop {
             let next_seq = ordered_events.last_published_seq.saturating_add(1);
@@ -1341,14 +1416,54 @@ impl SessionState {
             ordered_events.pending_bytes = ordered_events
                 .pending_bytes
                 .saturating_sub(pending_process_event_bytes(&event));
+            match &event {
+                ExecProcessEvent::Exited {
+                    exit_code,
+                    sandbox_denied,
+                    ..
+                } => {
+                    if ordered_events.indeterminate.is_some() {
+                        return Err(
+                            "observed exit conflicts with indeterminate process".to_string()
+                        );
+                    }
+                    ordered_events.exit_published = true;
+                    ordered_events.exit_code = Some(*exit_code);
+                    ordered_events.sandbox_denied |=
+                        sandbox_denied.unwrap_or(/*default*/ false);
+                    ordered_events.terminal_evidence.exit_code = Some(*exit_code);
+                    ordered_events.terminal_evidence.exit_seq = Some(next_seq);
+                    ordered_events.terminal_evidence.sandbox_denied |=
+                        sandbox_denied.unwrap_or(/*default*/ false);
+                }
+                ExecProcessEvent::Indeterminate { seq, reason } => {
+                    if ordered_events.exit_published || ordered_events.indeterminate.is_some() {
+                        return Err(
+                            "indeterminate event conflicts with prior process observation"
+                                .to_string(),
+                        );
+                    }
+                    ordered_events.indeterminate = Some(ExecIndeterminateStatus {
+                        seq: *seq,
+                        reason: *reason,
+                    });
+                }
+                ExecProcessEvent::Closed { .. } => {
+                    if !ordered_events.exit_published || ordered_events.indeterminate.is_some() {
+                        return Err("process close has no observed exit".to_string());
+                    }
+                    ordered_events.terminal_evidence.close_seq = Some(next_seq);
+                    ordered_events.terminal_evidence.closed = true;
+                }
+                ExecProcessEvent::Output(_) | ExecProcessEvent::Failed(_) => {}
+            }
             ordered_events.last_published_seq = next_seq;
-            ordered_events.exit_published |= matches!(&event, ExecProcessEvent::Exited { .. });
             let is_closed = matches!(&event, ExecProcessEvent::Closed { .. });
             ordered_events.closed_published |= is_closed;
             published_closed |= is_closed;
             self.events.publish(event);
         }
-        published_closed
+        Ok(published_closed)
     }
 
     fn set_failure(&self, message: String) {
@@ -1356,38 +1471,69 @@ impl SessionState {
             .ordered_events
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if ordered_events.failure.is_some() || ordered_events.closed_published {
+        if ordered_events.closed_published {
             return;
         }
-        ordered_events.failure = Some(message.clone());
+        let first_failure = ordered_events.failure.is_none();
+        ordered_events
+            .failure
+            .get_or_insert_with(|| message.clone());
         ordered_events.pending.clear();
         ordered_events.pending_bytes = 0;
-        self.events.publish(ExecProcessEvent::Failed(message));
+        if first_failure {
+            self.events.publish(ExecProcessEvent::Failed(message));
+        }
         drop(ordered_events);
+        self.network_policy.cancelled.cancel();
+        self.network_policy.controller.store(None);
         self.wake_tx
             .send_modify(|current| *current = current.saturating_add(1));
     }
 
     fn failed_response(&self) -> Option<ReadResponse> {
-        self.ordered_events
+        let failure = self
+            .ordered_events
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .failure
-            .clone()
-            .map(|message| self.synthesized_failure(message))
+            .clone();
+        // Drop the state lock before synthesizing a snapshot of the same state.
+        failure.map(|message| self.synthesized_failure(message))
     }
 
     fn synthesized_failure(&self, message: String) -> ReadResponse {
-        let next_seq = (*self.wake_tx.borrow()).saturating_add(1);
+        let observed = self
+            .ordered_events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         ReadResponse {
             chunks: Vec::new(),
-            next_seq,
-            exited: true,
-            exit_code: None,
-            closed: true,
+            next_seq: observed.last_published_seq.saturating_add(/*rhs*/ 1),
+            exited: observed.terminal_evidence.exit_code.is_some(),
+            exit_code: observed.terminal_evidence.exit_code,
+            closed: observed.closed_published || observed.terminal_evidence.closed,
             failure: Some(message),
-            sandbox_denied: false,
+            indeterminate: observed
+                .indeterminate
+                .or(observed.terminal_evidence.indeterminate),
+            sandbox_denied: observed.sandbox_denied || observed.terminal_evidence.sandbox_denied,
         }
+    }
+
+    fn retain_read_observation(&self, response: &ReadResponse) -> Result<(), String> {
+        self.ordered_events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .retain_read_observation(response)
+    }
+
+    fn route_can_close(&self) -> bool {
+        let observed = self
+            .ordered_events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        observed.closed_published
+            || (observed.failure.is_some() && observed.terminal_evidence.closed)
     }
 
     fn next_write_id(&self) -> String {
@@ -1398,11 +1544,177 @@ impl SessionState {
 }
 
 impl OrderedSessionEvents {
+    fn terminal_evidence_after_event(
+        &self,
+        event: &ExecProcessEvent,
+    ) -> Result<ProcessTerminalEvidence, String> {
+        let mut evidence = self.terminal_evidence;
+        match event {
+            ExecProcessEvent::Exited {
+                seq,
+                exit_code,
+                sandbox_denied,
+            } => {
+                if *seq == 0
+                    || self.indeterminate.is_some()
+                    || evidence.indeterminate.is_some()
+                    || self
+                        .pending
+                        .values()
+                        .any(|pending| matches!(pending, ExecProcessEvent::Indeterminate { .. }))
+                    || evidence.exit_code.is_some_and(|known| known != *exit_code)
+                    || evidence.exit_seq.is_some_and(|known| known != *seq)
+                    || evidence.close_seq.is_some_and(|close| close <= *seq)
+                    || (*seq <= self.last_published_seq && evidence.exit_seq != Some(*seq))
+                {
+                    return Err(
+                        "observed exit conflicts with retained process evidence".to_string()
+                    );
+                }
+                evidence.exit_code = Some(*exit_code);
+                evidence.exit_seq = Some(*seq);
+                evidence.sandbox_denied |= sandbox_denied.unwrap_or(/*default*/ false);
+                evidence.closed |= evidence.close_seq.is_some();
+            }
+            ExecProcessEvent::Closed { seq } => {
+                if *seq == 0
+                    || self.indeterminate.is_some()
+                    || evidence.indeterminate.is_some()
+                    || evidence.close_seq.is_some_and(|known| known != *seq)
+                    || evidence.exit_seq.is_some_and(|exit| exit >= *seq)
+                    || (*seq <= self.last_published_seq && evidence.close_seq != Some(*seq))
+                {
+                    return Err(
+                        "process close conflicts with retained process evidence".to_string()
+                    );
+                }
+                evidence.close_seq = Some(*seq);
+                evidence.closed |= evidence.exit_seq.is_some();
+            }
+            ExecProcessEvent::Indeterminate { seq, reason } => {
+                let status = ExecIndeterminateStatus {
+                    seq: *seq,
+                    reason: *reason,
+                };
+                if *seq == 0
+                    || evidence.exit_code.is_some()
+                    || evidence.indeterminate.is_some_and(|known| known != status)
+                    || (*seq <= self.last_published_seq && evidence.indeterminate != Some(status))
+                {
+                    return Err(
+                        "indeterminate event conflicts with retained process evidence".to_string(),
+                    );
+                }
+                evidence.indeterminate = Some(status);
+            }
+            ExecProcessEvent::Output(chunk)
+                if evidence.exit_seq == Some(chunk.seq)
+                    || evidence
+                        .indeterminate
+                        .is_some_and(|status| status.seq == chunk.seq)
+                    || evidence.close_seq.is_some_and(|close| chunk.seq >= close) =>
+            {
+                return Err("process output conflicts with retained terminal evidence".to_string());
+            }
+            ExecProcessEvent::Output(_) | ExecProcessEvent::Failed(_) => {}
+        }
+        Ok(evidence)
+    }
+
+    fn checked_read_observation(
+        &self,
+        response: &ReadResponse,
+    ) -> Result<ProcessTerminalEvidence, String> {
+        response
+            .validate_exit_observation()
+            .map_err(str::to_string)?;
+        if response.next_seq == 0 {
+            return Err("retained process cursor has sequence zero".to_string());
+        }
+        let mut previous = None;
+        for chunk in &response.chunks {
+            if chunk.seq == 0
+                || chunk.seq >= response.next_seq
+                || previous.is_some_and(|seq| chunk.seq <= seq)
+            {
+                return Err("retained process output has an invalid sequence".to_string());
+            }
+            previous = Some(chunk.seq);
+        }
+        let mut evidence = self.terminal_evidence;
+        if let Some(exit_code) = response.exit_code {
+            if self.indeterminate.is_some()
+                || evidence.indeterminate.is_some()
+                || self
+                    .pending
+                    .values()
+                    .any(|pending| matches!(pending, ExecProcessEvent::Indeterminate { .. }))
+                || evidence.exit_code.is_some_and(|known| known != exit_code)
+                || self.exit_code.is_some_and(|known| known != exit_code)
+            {
+                return Err(
+                    "recovered exit conflicts with published process observation".to_string(),
+                );
+            }
+            evidence.exit_code = Some(exit_code);
+            evidence.sandbox_denied |= response.sandbox_denied;
+            // A retained read certifies these lifecycle facts independently
+            // of a page's output cursor. Do not invent an exit sequence or
+            // advance past output that was not retained or replayed.
+            evidence.closed |= response.closed;
+        }
+        if let Some(status) = response.indeterminate {
+            if evidence.exit_code.is_some()
+                || evidence.indeterminate.is_some_and(|known| known != status)
+                || (status.seq <= self.last_published_seq && evidence.indeterminate != Some(status))
+            {
+                return Err(
+                    "indeterminate replay conflicts with retained process evidence".to_string(),
+                );
+            }
+            evidence.indeterminate = Some(status);
+        }
+        Ok(evidence)
+    }
+
+    fn retain_read_observation(&mut self, response: &ReadResponse) -> Result<(), String> {
+        let evidence = self.checked_read_observation(response)?;
+        self.terminal_evidence = evidence;
+        Ok(())
+    }
+
     fn insert_pending(&mut self, event: ExecProcessEvent) -> Result<(), String> {
         let Some(seq) = event.seq() else {
             return Err("cannot reorder an unsequenced process event".to_string());
         };
-        if self.pending.contains_key(&seq) {
+        let terminal_evidence = self.terminal_evidence_after_event(&event)?;
+        if let Some(previous) = self.pending.get_mut(&seq) {
+            if let (
+                ExecProcessEvent::Exited {
+                    exit_code: previous_code,
+                    sandbox_denied: previous_denial,
+                    ..
+                },
+                ExecProcessEvent::Exited {
+                    exit_code,
+                    sandbox_denied,
+                    ..
+                },
+            ) = (&mut *previous, &event)
+                && *previous_code == *exit_code
+            {
+                // A retained read can enrich a pending legacy notification
+                // with the same exit code and a later sandbox denial finding.
+                if let Some(denied) = sandbox_denied {
+                    *previous_denial =
+                        Some(previous_denial.unwrap_or(/*default*/ false) || *denied);
+                }
+                self.terminal_evidence = terminal_evidence;
+                return Ok(());
+            }
+            if &*previous != &event {
+                return Err(format!("conflicting process events at sequence {seq}"));
+            }
             return Ok(());
         }
 
@@ -1431,6 +1743,7 @@ impl OrderedSessionEvents {
 
         self.pending.insert(seq, event);
         self.pending_bytes = pending_bytes;
+        self.terminal_evidence = terminal_evidence;
         Ok(())
     }
 }
@@ -1439,7 +1752,9 @@ fn pending_process_event_bytes(event: &ExecProcessEvent) -> usize {
     match event {
         ExecProcessEvent::Output(chunk) => chunk.chunk.0.len(),
         ExecProcessEvent::Failed(message) => message.len(),
-        ExecProcessEvent::Exited { .. } | ExecProcessEvent::Closed { .. } => 0,
+        ExecProcessEvent::Exited { .. }
+        | ExecProcessEvent::Indeterminate { .. }
+        | ExecProcessEvent::Closed { .. } => 0,
     }
 }
 
@@ -1449,14 +1764,10 @@ fn finish_process_event(
     session: &Arc<SessionState>,
     result: Result<bool, String>,
 ) {
-    match result {
-        Ok(true) => inner.remove_session_if(process_id, session),
-        Ok(false) => {}
-        Err(message) => {
-            session.set_failure(message);
-            inner.remove_session_if(process_id, session);
-        }
+    if let Err(message) = result {
+        session.set_failure(message);
     }
+    inner.remove_session_if(process_id, session);
 }
 
 impl Session {
@@ -1483,21 +1794,46 @@ impl Session {
         wait_ms: Option<u64>,
     ) -> Result<ReadResponse, ExecServerError> {
         loop {
-            if let Some(response) = self.state.failed_response() {
-                return Ok(response);
-            }
-
-            match self
-                .client
-                .read(ReadParams {
-                    process_id: self.process_id.clone(),
-                    after_seq,
-                    max_bytes,
-                    wait_ms,
-                })
-                .await
+            let failed_response = self.state.failed_response();
+            if let Some(response) = failed_response.as_ref()
+                && response.closed
             {
-                Ok(response) => return Ok(response),
+                return Ok(response.clone());
+            }
+            let params = ReadParams {
+                process_id: self.process_id.clone(),
+                after_seq,
+                max_bytes,
+                wait_ms,
+            };
+            let result = if let Some(response) = failed_response {
+                // A diagnostic is not a terminal snapshot. While the same
+                // connection is usable, reads still ask about the same process.
+                // If it is unavailable, preserve the last actual observations.
+                let rpc_client = match self.client.rpc_client_without_recovery() {
+                    Ok(rpc_client) => rpc_client,
+                    Err(_) => return Ok(response),
+                };
+                map_rpc_call_result(rpc_client.call(EXEC_READ_METHOD, &params).await)
+            } else {
+                self.client.read(params).await
+            };
+            match result {
+                Ok(mut response) => {
+                    self.state
+                        .retain_read_observation(&response)
+                        .map_err(ExecServerError::Protocol)?;
+                    if let Some(message) = response.failure.as_ref() {
+                        self.state.set_failure(message.clone());
+                    }
+                    if let Some(failure) = self.state.failed_response() {
+                        response.failure = failure.failure;
+                    }
+                    self.client
+                        .inner
+                        .remove_session_if(&self.process_id, &self.state);
+                    return Ok(response);
+                }
                 Err(error)
                     if is_transport_closed_error(&error) && !self.client.inner.is_failed() =>
                 {
@@ -1547,6 +1883,7 @@ impl Session {
 
     pub(crate) fn cancel_network_policy_decisions(&self) {
         self.state.network_policy.cancelled.cancel();
+        self.state.network_policy.controller.store(None);
     }
 
     pub(crate) async fn unregister(&self) {
@@ -1589,6 +1926,11 @@ impl Inner {
     }
 
     fn remove_session_if(&self, process_id: &ProcessId, expected: &Arc<SessionState>) {
+        // ACKs, cancellation, transport errors, and replay failures cannot
+        // certify process exit. Every removal uses the same terminal witness.
+        if !expected.route_can_close() {
+            return;
+        }
         let _sessions_write_guard = self
             .sessions_write_lock
             .lock()
@@ -1605,17 +1947,6 @@ impl Inner {
         self.sessions.store(Arc::new(next_sessions));
         expected.network_policy.cancelled.cancel();
         expected.network_policy.controller.store(None);
-    }
-
-    fn take_all_sessions(&self) -> HashMap<ProcessId, Arc<SessionState>> {
-        let _sessions_write_guard = self
-            .sessions_write_lock
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let sessions = self.sessions.load();
-        let drained_sessions = sessions.as_ref().clone();
-        self.sessions.store(Arc::new(HashMap::new()));
-        drained_sessions
     }
 }
 
@@ -1640,15 +1971,16 @@ fn is_transport_closed_error(error: &ExecServerError) -> bool {
 }
 
 fn fail_all_sessions(inner: &Arc<Inner>, message: String) {
-    let sessions = inner.take_all_sessions();
+    let sessions = inner.sessions.load_full();
 
-    for (_, session) in sessions {
+    for (process_id, session) in sessions.iter() {
         session.network_policy.cancelled.cancel();
         session.network_policy.controller.store(None);
-        // Sessions synthesize a closed read response and emit a pushed Failed
+        // Sessions retain only previously observed exit/close evidence and emit a pushed Failed
         // event. That covers both polling consumers and streaming consumers
         // such as environment-backed MCP stdio.
         session.set_failure(message.clone());
+        inner.remove_session_if(process_id, session);
     }
 }
 
@@ -1691,6 +2023,22 @@ async fn handle_server_notification(
                 if result.is_ok() {
                     session.note_change(params.seq);
                 }
+                finish_process_event(inner, &params.process_id, &session, result);
+            }
+        }
+        EXEC_INDETERMINATE_METHOD => {
+            let params: ExecIndeterminateNotification =
+                serde_json::from_value(notification.params.unwrap_or(Value::Null))?;
+            if let Some(session) = inner.get_session(&params.process_id) {
+                let result = session.publish_ordered_event(ExecProcessEvent::Indeterminate {
+                    seq: params.seq,
+                    reason: params.reason,
+                });
+                if result.is_ok() {
+                    session.note_change(params.seq);
+                }
+                // An unknown exit is not Closed. Keep the original route and
+                // handle available for retained reads and cleanup requests.
                 finish_process_event(inner, &params.process_id, &session, result);
             }
         }
@@ -1835,7 +2183,6 @@ mod tests {
     use super::LazyRemoteExecServerClient;
     use crate::EnvironmentObservedStatus;
     use crate::ProcessId;
-    #[cfg(not(windows))]
     use crate::client_api::DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT;
     use crate::client_api::ExecServerTransportParams;
     use crate::client_api::RemoteExecServerConnectArgs;
@@ -1905,6 +2252,7 @@ mod tests {
                 JSONRPCMessage::Response(JSONRPCResponse {
                     id: initialize.id,
                     result: serde_json::to_value(InitializeResponse {
+                        process_exit_observation_v1: true,
                         session_id: "trace-test".to_string(),
                         environment_info: None,
                     })
@@ -2009,6 +2357,37 @@ mod tests {
         assert_eq!(trace.tracestate, expected_trace.tracestate);
     }
 
+    fn record_deadline_phase(started: std::time::Instant, case: &'static str, phase: &'static str) {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case={case} phase={phase} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    }
+
+    async fn accept_deadline_observed_websocket(
+        listener: &TcpListener,
+        started: std::time::Instant,
+        case: &'static str,
+    ) -> WebSocketStream<TcpStream> {
+        record_deadline_phase(started, case, "accept-begin");
+        let (stream, _) = listener.accept().await.expect("listener should accept");
+        record_deadline_phase(started, case, "tcp-accepted");
+        let result = accept_async(stream).await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "websocket-ok"
+            } else {
+                "websocket-error"
+            },
+        );
+        result.expect("websocket handshake should succeed")
+    }
+
     async fn accept_websocket(listener: &TcpListener) -> WebSocketStream<TcpStream> {
         let (stream, _) = listener.accept().await.expect("listener should accept");
         accept_async(stream)
@@ -2086,6 +2465,7 @@ mod tests {
             JSONRPCMessage::Response(JSONRPCResponse {
                 id: request.id,
                 result: serde_json::to_value(InitializeResponse {
+                    process_exit_observation_v1: true,
                     session_id: session_id.to_string(),
                     environment_info,
                 })
@@ -2105,40 +2485,36 @@ mod tests {
     #[cfg(not(windows))]
     #[tokio::test]
     async fn connect_stdio_command_initializes_json_rpc_client() {
-        let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "sh".to_string(),
-                args: vec![
-                    "-c".to_string(),
-                    "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: None,
+        let started = std::time::Instant::now();
+        record_deadline_phase(started, "stdio", "connect-begin");
+        let result = super::stdio_initialization_phases::observe(
+            ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
+                command: crate::client_stdio_tests::stdio_command(),
+                client_name: "stdio-test-client".to_string(),
+                initialize_timeout: Duration::from_secs(1),
+                resume_session_id: None,
+            }),
+        )
+        .await;
+        record_deadline_phase(
+            started,
+            "stdio",
+            if result.is_ok() {
+                "connect-ok"
+            } else {
+                "connect-error"
             },
-            client_name: "stdio-test-client".to_string(),
-            initialize_timeout: Duration::from_secs(1),
-            resume_session_id: None,
-        })
-        .await
-        .expect("stdio client should connect");
+        );
+        let client = result.expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
     }
 
-    #[cfg(not(windows))]
     #[tokio::test]
     async fn connect_for_transport_initializes_stdio_command() {
         let client = ExecServerClient::connect_for_transport(
             ExecServerTransportParams::StdioCommand {
-                command: StdioExecServerCommand {
-                    program: "sh".to_string(),
-                    args: vec![
-                        "-c".to_string(),
-                        "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                    ],
-                    env: HashMap::new(),
-                    cwd: None,
-                },
+                command: crate::client_stdio_tests::stdio_command(),
                 initialize_timeout: DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT,
             },
             codex_http_client::HttpClientFactory::new(
@@ -2154,33 +2530,10 @@ mod tests {
     #[cfg(windows)]
     #[tokio::test]
     async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
-            },
+            command: crate::client_stdio_tests::stdio_command(),
             client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
+            // Preserve the existing Windows initialization budget for the native peer.
             initialize_timeout: super::INITIALIZE_TIMEOUT,
             resume_session_id: None,
         })
@@ -2201,7 +2554,7 @@ mod tests {
             "read _line; \
              echo \"$$\" > {}; \
              sleep 60 >/dev/null 2>&1 & echo \"$!\" > {}; \
-             printf '%s\\n' '{{\"id\":1,\"result\":{{\"sessionId\":\"stdio-test\"}}}}'; \
+             printf '%s\\n' '{{\"id\":1,\"result\":{{\"sessionId\":\"stdio-test\",\"processExitObservationV1\":true}}}}'; \
              read _line; \
              wait",
             shell_quote(pid_file.as_path()),
@@ -2326,6 +2679,7 @@ mod tests {
                 JSONRPCMessage::Response(JSONRPCResponse {
                     id: request.id,
                     result: serde_json::to_value(InitializeResponse {
+                        process_exit_observation_v1: true,
                         session_id: "session-1".to_string(),
                         environment_info: None,
                     })
@@ -2472,6 +2826,7 @@ mod tests {
                 JSONRPCMessage::Response(JSONRPCResponse {
                     id: request.id,
                     result: serde_json::to_value(InitializeResponse {
+                        process_exit_observation_v1: true,
                         session_id: "session-1".to_string(),
                         environment_info: None,
                     })
@@ -2530,7 +2885,9 @@ mod tests {
             response.failure.as_deref(),
             Some("exec-server transport disconnected")
         );
-        assert!(response.closed);
+        assert!(!response.closed);
+        assert!(!response.exited);
+        assert_eq!(response.exit_code, None);
 
         let new_session = client.register_session(&ProcessId::from("new")).await;
         assert!(matches!(
@@ -2548,14 +2905,24 @@ mod tests {
     async fn environment_info_is_cached(
         initial_environment_info: Option<EnvironmentInfo>,
     ) -> anyhow::Result<()> {
+        let started = std::time::Instant::now();
+        let case = if initial_environment_info.is_some() {
+            "environment-from-initialize"
+        } else {
+            "environment-legacy"
+        };
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0").await?;
+        record_deadline_phase(started, case, "bound");
         let websocket_url = format!("ws://{}", listener.local_addr()?);
         let expected_info = initial_environment_info
             .clone()
             .unwrap_or_else(EnvironmentInfo::local);
         let server_info = expected_info.clone();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
+            record_deadline_phase(started, case, "initialize-begin");
             complete_websocket_initialize_with_environment_info(
                 &mut websocket,
                 "session-1",
@@ -2563,6 +2930,7 @@ mod tests {
                 initial_environment_info.clone(),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-done");
             if initial_environment_info.is_none() {
                 let JSONRPCMessage::Request(request) = read_jsonrpc_websocket(&mut websocket).await
                 else {
@@ -2580,7 +2948,8 @@ mod tests {
                 .await;
             }
         });
-        let client = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
             websocket_url,
             client_name: "metadata-test".to_string(),
             connect_timeout: Duration::from_secs(1),
@@ -2588,7 +2957,17 @@ mod tests {
             resume_session_id: None,
             http_client_factory: HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         })
-        .await?;
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "client-connect-ok"
+            } else {
+                "client-connect-error"
+            },
+        );
+        let client = result?;
 
         assert_eq!(client.environment_info().await?, expected_info);
         server.await?;
@@ -2706,6 +3085,7 @@ mod tests {
                         exit_code: None,
                         closed: false,
                         failure: None,
+                        indeterminate: None,
                         sandbox_denied: false,
                     })
                     .expect("read response should serialize"),
@@ -2770,6 +3150,9 @@ mod tests {
 
     #[tokio::test]
     async fn explicit_resume_drains_notifications_before_initialize_response() {
+        let started = std::time::Instant::now();
+        let case = "explicit-resume";
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
             .expect("listener should bind");
@@ -2780,8 +3163,10 @@ mod tests {
         let (initialized_tx, initialized_rx) = oneshot::channel();
         let (finish_tx, finish_rx) = oneshot::channel();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
             let initialize = read_jsonrpc_websocket(&mut websocket).await;
+            record_deadline_phase(started, case, "initialize-received");
             let request = match initialize {
                 JSONRPCMessage::Request(request) if request.method == INITIALIZE_METHOD => request,
                 other => panic!("expected initialize request, got {other:?}"),
@@ -2809,11 +3194,13 @@ mod tests {
                 )
                 .await;
             }
+            record_deadline_phase(started, case, "all-256-notifications-sent");
             write_jsonrpc_websocket(
                 &mut websocket,
                 JSONRPCMessage::Response(JSONRPCResponse {
                     id: request.id,
                     result: serde_json::to_value(InitializeResponse {
+                        process_exit_observation_v1: true,
                         session_id: "session-1".to_string(),
                         environment_info: None,
                     })
@@ -2821,6 +3208,7 @@ mod tests {
                 }),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-response-sent");
 
             let initialized = read_jsonrpc_websocket(&mut websocket).await;
             match initialized {
@@ -2834,7 +3222,8 @@ mod tests {
             finish_rx.await.expect("test should finish");
         });
 
-        let client = timeout(
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = timeout(
             Duration::from_secs(1),
             ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
                 websocket_url,
@@ -2847,9 +3236,19 @@ mod tests {
                 ),
             }),
         )
-        .await
-        .expect("explicit resume should not time out")
-        .expect("explicit resume should connect");
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "outer-returned"
+            } else {
+                "outer-timeout"
+            },
+        );
+        let client = result
+            .expect("explicit resume should not time out")
+            .expect("explicit resume should connect");
         assert_eq!(client.session_id().as_deref(), Some("session-1"));
 
         timeout(Duration::from_secs(1), initialized_rx)
@@ -3132,6 +3531,7 @@ mod tests {
                 JSONRPCMessage::Response(JSONRPCResponse {
                     id: request.id,
                     result: serde_json::to_value(InitializeResponse {
+                        process_exit_observation_v1: true,
                         session_id: "session-1".to_string(),
                         environment_info: None,
                     })

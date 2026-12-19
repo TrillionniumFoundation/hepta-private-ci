@@ -1,0 +1,66 @@
+{
+  "schema": "hcsn-fixed-event-sensitivity-protocol-v1",
+  "scope": "Two dynamic parameters of one frozen-boundary two-state autonomous oscillator; fixed second upward margin crossing. Not a network-training or speed claim.",
+  "model_source": "oscillator/model.py",
+  "source_sha256": {
+    "oscillator/model.py": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb",
+    "oscillator/protocol.json": "ca4a99dcb30590fe3146712176791389f3aa37ca4c836df9fde2f67d4f70f22f",
+    "oscillator/centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903"
+  },
+  "runner_sha256": "13ddba20cd8fa05795420bc03bb68b232dd755b9a23211c2c720ee34b1b0df98",
+  "parameters": {
+    "names": [
+      "gain",
+      "epsilon"
+    ],
+    "values": [
+      1.8,
+      0.03
+    ]
+  },
+  "initial_state": [
+    0.018,
+    0.0
+  ],
+  "initial_policy": "Same fixed initial margin and recovery state in every run; no parameter-dependent equilibrium or warm-start initialization. S(0)=0.",
+  "event": {
+    "function": "x-d",
+    "margin_section": 0.05,
+    "direction": 1,
+    "index": 2,
+    "minimum_positive_velocity": 1e-06,
+    "index_policy": "Second strictly positive-time upward crossing from the fixed initial state. Initial x=.018 differs from section=.05. No alternate event or index selection."
+  },
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.05,
+    "maximum_time": 400.0,
+    "rhs_budget_per_integration": 150000,
+    "termination": "Stop immediately at the predeclared second upward event; horizon400 is only a cap."
+  },
+  "finite_difference_steps": {
+    "gain": [
+      0.001,
+      0.0005,
+      0.00025
+    ],
+    "epsilon": [
+      0.0001,
+      5e-05,
+      2.5e-05
+    ]
+  },
+  "qualification": {
+    "derivative_absolute": 1e-05,
+    "derivative_relative": 2e-05,
+    "baseline_time_absolute": 1e-06,
+    "rule": "All fixed events must exist with positive velocity at least1e-6; finest FD error within abs+rel*abs(tangent); error decreases from coarsest to finest. Retain each coarse failure and observed order; no exact convergence order is required."
+  },
+  "failure_policy": "If the baseline tangent or primal event is absent/nontransverse, stop before FD and report missing event. Otherwise retain every failed perturbation, budget exception and coarse-step error without substituting event indices or parameters.",
+  "frozen_before_execution": true,
+  "expected_integrations_when_baseline_qualifies": 14
+}

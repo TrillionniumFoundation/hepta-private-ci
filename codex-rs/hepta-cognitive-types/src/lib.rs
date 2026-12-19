@@ -10,10 +10,14 @@ pub mod contract;
 pub mod hnmf;
 pub mod hnmf_learning;
 pub mod lane_c;
-mod memory_cell;
+// Keep the historical typed shadow API path while preserving root readout exports.
+pub mod memory_cell;
+mod memory_cell_shadow;
 mod memory_cell_values;
 mod memory_inventory;
 mod memory_inventory_values;
+pub mod meta_network;
+pub mod meta_network_evidence;
 pub mod wire;
 
 pub use memory_cell::MemoryOperationV1;

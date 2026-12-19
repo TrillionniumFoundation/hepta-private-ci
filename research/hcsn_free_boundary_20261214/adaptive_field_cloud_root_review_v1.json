@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn-adaptive-field-pre-execution-root-review-v1",
+  "reviewed_at_utc": "2026-12-14T08:26:05.165360+00:00",
+  "status": "accepted_for_one_owned_cuda_execution",
+  "science_executed_by_review": false,
+  "sources": {
+    "adaptive_field_cloud.py": "62391b7c01cb1db2759078372086ce16327adaae9324ad2cb1f673eb22cafb0c",
+    "build_adaptive_field_cloud.py": "010420648fceafbae03478512dbfb88ec0c58b40f4c386b9ee48c4c8983dd93b",
+    "adaptive_field_cloud_standalone.py": "88371a0030a40b10fcb349d2b9b28e6b00bc0ca7906507a57019e6759d8168fe",
+    "adaptive_field_cloud_source_manifest_v1.json": "40612068656f93372671cde7b7a2213f1a4c8481cc4bb82d08a074bcf29d8263",
+    "adaptive_field_cloud_protocol_v1.json": "78334932a666418c150ecb2da6f6b0f6ba488cc181c6cc3b5a67e8a7067b658e",
+    "liquidity_field_cpu_recovered_v1.json": "e48ef7fea011392e2c421108d58ef7075cf459d4c0c40d54e70689501c09b240"
+  },
+  "cpu_prerequisite": {
+    "status": "pass",
+    "checks": 23,
+    "sha256": "e48ef7fea011392e2c421108d58ef7075cf459d4c0c40d54e70689501c09b240"
+  },
+  "findings": [
+    "Read full 341-line scientific harness and 87-line packager, original kernels, restricted field, protocol and CPU result.",
+    "Actual liquidity is recomputed at all 48 RK4 stages; preparation is included in all variants and all measurements.",
+    "Absolute initial states are fixed from original baseline; gradients retain all three theta and 768 independent initial entries.",
+    "Explicit constant B0 coordinate conversion is applied before the field margin and passed through its returned boundary.",
+    "Six permutations balance all three timing positions; output/CPU transfers occur outside measured calls.",
+    "All point/Jacobian/trajectory/stage/gradient arrays are retained, plus original errors if qualification or timing fails.",
+    "The cloud split condition/channels API does not exercise the old convenience helper dtype-promotion defect; that defect and separate strict wrapper remain recorded."
+  ],
+  "additional_acceptance_declared_before_execution": {
+    "predicate": "For every variant, minimum_over_batch_cells of abs(b_terminal-b_initial) >= 1e-6.",
+    "reason": "Harness records both min and max but gates max; final root admission requires every sampled cell to change by the frozen required minimum. No source, budget or samples are changed.",
+    "must_recompute_from_retained_arrays": true
+  },
+  "limits": [
+    "No optimizer, actual training quality, power measurement or general all-parameter API.",
+    "Single GPU/session and a finite short graph; no long-period or global trajectory qualification.",
+    "No external publication/adoption is authorized by a scientific PASS; repository evidence push is already user-authorized."
+  ],
+  "blocking_findings": []
+}

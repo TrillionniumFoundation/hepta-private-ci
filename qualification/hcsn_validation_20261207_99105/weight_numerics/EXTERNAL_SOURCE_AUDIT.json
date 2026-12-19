@@ -1,0 +1,53 @@
+{
+  "checked_date": "2026-12-07 America/New_York",
+  "paper_url": "https://www.alphaxiv.org/abs/2612.llm-weight-editing-scientific-surrogates",
+  "repository": "https://github.com/smurali12/llm-weight-editing-surrogates",
+  "method": "Read authors' full LaTeX methods/results/discussion and official GitHub source; no experimental reproduction performed.",
+  "sources": {
+    "src/metrics.py": {
+      "url": "https://github.com/smurali12/llm-weight-editing-surrogates/blob/main/anc/src/metrics.py",
+      "utf8_sha256": "0e078ad59a2e9b8a4a4d12ed814826f41eb2bc36e6cb90f73bfd958a1fe9fd8e",
+      "characters": 10951
+    },
+    "src/nets.py": {
+      "url": "https://github.com/smurali12/llm-weight-editing-surrogates/blob/main/anc/src/nets.py",
+      "utf8_sha256": "db89c87a8140510019e22181d2414ffd6487f5b1a36ae1136e999ee4958b3d3d",
+      "characters": 8692
+    },
+    "src/baselines_ext.py": {
+      "url": "https://github.com/smurali12/llm-weight-editing-surrogates/blob/main/anc/src/baselines_ext.py",
+      "utf8_sha256": "c1cecfad6d97bdbc3e5d3741662ecedd95fbb5e6a95a2177def070bb366c2607",
+      "characters": 42759
+    },
+    "prompts/common_rules.md": {
+      "url": "https://github.com/smurali12/llm-weight-editing-surrogates/blob/main/anc/prompts/common_rules.md",
+      "utf8_sha256": "45e70b48186ce25dae337d8edee9f5717b20e61baf85053d3ae3b81eb1d4fd95",
+      "characters": 1163
+    }
+  },
+  "findings": [
+    {
+      "claim": "A standalone edited surrogate avoids per-query numerical ODE solving.",
+      "status": "Not supported for the published rollout evaluation.",
+      "code_path": [
+        "nets.predict maps raw state to derivative",
+        "nets.rollout evaluates four neural derivatives per RK4 step",
+        "metrics.Evaluator.score_theta forms neural rhs and delegates to score/_traj_metrics/roll",
+        "metrics.Evaluator.score_mechanism forms mechanistic rhs and delegates to the same score path",
+        "metrics.Evaluator.roll calls systems.rk4_rollout for either rhs"
+      ],
+      "scope": "Both evaluated trajectory predictors use numerical integration. No inference timing experiment was performed in this audit."
+    },
+    {
+      "claim": "Weight-editing is entirely optimizer-free.",
+      "status": "Scope-qualified by authors' rules.",
+      "details": "The editor is barred from autodiff, automated weight-search, and optimizers over weights, but small closed-form/least-squares solves of identified coefficients are permitted. This is distinct from forbidding every numerical fit."
+    }
+  ],
+  "not_claimed": [
+    "Independent reproduction of reported accuracy",
+    "Full audit of every public experiment artifact",
+    "Universal failure of weight editing",
+    "Measured latency comparison"
+  ]
+}

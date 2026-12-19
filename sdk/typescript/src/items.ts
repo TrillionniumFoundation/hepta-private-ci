@@ -13,8 +13,8 @@ export type CommandExecutionItem = {
   command: string;
   /** Aggregated stdout and stderr captured while the command was running. */
   aggregated_output: string;
-  /** Set when the command exits; omitted while still running. */
-  exit_code?: number;
+  /** Observed native exit code; absent or null while running or when exit is unconfirmed. */
+  exit_code?: number | null;
   /** Current status of the command execution. */
   status: CommandExecutionStatus;
 };

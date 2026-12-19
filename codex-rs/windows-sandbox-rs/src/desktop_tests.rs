@@ -1,9 +1,9 @@
 use super::LaunchDesktop;
 use super::current_window_station_name;
 use crate::token::LocalSid;
-use crate::token::create_readonly_token_with_caps_from;
-use crate::token::create_workspace_write_token_with_caps_from;
 use crate::token::get_current_token_for_restriction;
+use crate::token::legacy_characterization::create_readonly_token_with_caps_from;
+use crate::token::legacy_characterization::create_workspace_write_token_with_caps_from;
 use crate::winutil::to_wide;
 use anyhow::Result;
 use anyhow::bail;

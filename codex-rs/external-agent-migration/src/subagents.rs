@@ -303,3 +303,7 @@ impl FrontmatterValue {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "subagents_safe_yaml_tests.rs"]
+mod safe_yaml_parser_migration_tests;

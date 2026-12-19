@@ -423,3 +423,7 @@ fn contains_numbered_argument_placeholder(template: &str) -> bool {
 #[cfg(test)]
 #[path = "command_migration_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "command_migration_safe_yaml_tests.rs"]
+mod safe_yaml_parser_migration_tests;

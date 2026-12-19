@@ -1,0 +1,90 @@
+{
+  "candidate_files_unchanged": true,
+  "claims": {
+    "RSI": false,
+    "candidate_only": true,
+    "full_hia_training_loop": false,
+    "global_credit": false,
+    "native_parameter_updates": true,
+    "native_sigmoid": false,
+    "population_policy_changed": false
+  },
+  "fresh_compilation": false,
+  "model_freeze_before_confirmation": {
+    "files": {
+      "CANDIDATES.json": "590d2540be3af6997b1e459ac7ed74d1949b4ffd1c8b64de95e68ca82e3cad47",
+      "NATIVE_CANDIDATE.npz": "ac06c9a5e12ac4ce6f65d63cbc2f6fcbc452efa89979e14145bac5b1c073c264",
+      "TRAINING_REPORT.json": "12d7674d0b6e95d0655c81b2972c5b768e2f1a7700e4c1321051bfe791f2db34"
+    },
+    "freeze_sha256": "4210b9a86f62cbc6bce5cce79c7ed1c98fadd8da89a67040cde0771df72cdb1a",
+    "learner_update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000",
+    "phase_151_generated": false,
+    "source_commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce"
+  },
+  "native_calls_formal": {
+    "parameter_add": 11960,
+    "plasticity": 2392,
+    "score": 2392
+  },
+  "native_calls_in_confirmation": 0,
+  "native_training_updates": 2048,
+  "observed_execution_commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce",
+  "parent_files_unchanged": true,
+  "population_policy_changed": false,
+  "preserved_development_runs": 2,
+  "prior_machine_artifacts_reused": true,
+  "remote_five_files_byte_verified": true,
+  "schema": "hepta.native-head-learning-execution.v1",
+  "separate_processes": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "qualification/cell-hia-head-learning/run.py",
+        "train",
+        "--input-root",
+        "/workspace/scratch/dbbcea0714cb/complementarity-confirmation-001/constant_mode-27011",
+        "--score-root",
+        "/workspace/scratch/dbbcea0714cb/hia-local-credit-run-01",
+        "--output",
+        "/tmp/hepta-cell-dbbcea/head-learning-formal-001/run"
+      ],
+      "frozen_source_commit": "3eb47fcb3a2a331f6229492875f63a5de43f3eb0",
+      "remote_five_files_byte_verified": true,
+      "returncode": 0,
+      "wall_seconds": 3.372936416999437
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "qualification/cell-hia-head-learning/run.py",
+        "confirm",
+        "--input-root",
+        "/workspace/scratch/dbbcea0714cb/complementarity-confirmation-001/constant_mode-27011",
+        "--score-root",
+        "/workspace/scratch/dbbcea0714cb/hia-local-credit-run-01",
+        "--output",
+        "/tmp/hepta-cell-dbbcea/head-learning-formal-001/run"
+      ],
+      "returncode": 0,
+      "separate_process_after_model_freeze": true,
+      "wall_seconds": 1.0900504359997285
+    }
+  ],
+  "source": {
+    "commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce",
+    "committed_inputs_required": true,
+    "files": {
+      "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+      "qualification/cell-hia-head-learning/PROTOCOL.json": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+      "qualification/cell-hia-head-learning/README.md": "ada2f10a5d27c9328d6418edb4614afb0afcd5c7b7e1716480c5a6c6db725e0c",
+      "qualification/cell-hia-head-learning/experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+      "qualification/cell-hia-head-learning/native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+      "qualification/cell-hia-head-learning/run.py": "deb1db0cae245888a64f32d8e2cf4fe016dce808ff16ed3a91249d1a8dd47089"
+    }
+  },
+  "source_frozen_commit": "3eb47fcb3a2a331f6229492875f63a5de43f3eb0",
+  "source_or_artifact_attestation_is_not_live_memory_attestation": true,
+  "status": "PASS_NATIVE_HEAD_LEARNING"
+}

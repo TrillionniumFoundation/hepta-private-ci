@@ -22,11 +22,14 @@ use crate::FinalHoldoutCasAnchorV1;
 use crate::FinalHoldoutCasRecordV1;
 use crate::FinalHoldoutCasStoreError;
 use crate::FinalHoldoutCasStoreV1;
-use crate::FinalHoldoutJournalV1;
 use crate::HoldoutWriterFenceV1;
 use crate::closure::decode_holdout_plan;
 use crate::closure::encode_holdout_plan;
+use crate::holdout_envelope::HoldoutJournalV2;
+use crate::holdout_envelope::HoldoutPlanEnvelopeV2;
 use crate::holdout_file_lock::HoldoutFileLock;
+use crate::paired_plan::decode_paired_plan;
+use crate::paired_plan::encode_paired_plan;
 
 const MAGIC: &[u8; 8] = b"HEPTFC01";
 const HEADER: usize = 72;
@@ -35,6 +38,7 @@ const MAX_FRAME: usize = 4096;
 const MAX_RECORDS: usize = 1_000_000;
 const EVENT_FENCE: u8 = 0;
 const EVENT_PLAN: u8 = 1;
+const EVENT_PAIRED_PLAN: u8 = 2;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum LockedFileCasErrorV1 {
@@ -160,22 +164,29 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         })
     }
 
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes_for_test(&self) -> io::Result<Vec<u8>> {
+        let mut file = &*self.file;
+        let position = file.stream_position()?;
+        let result = (|| {
+            file.seek(SeekFrom::Start(0))?;
+            let mut bytes = Vec::new();
+            (&mut file).take(MAX_BYTES + 1).read_to_end(&mut bytes)?;
+            if bytes.len() as u64 > MAX_BYTES {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "holdout test snapshot exceeds store limit",
+                ));
+            }
+            Ok(bytes)
+        })();
+        file.seek(SeekFrom::Start(position))?;
+        result
+    }
+
     #[must_use]
     pub fn anchor(&self) -> Option<FinalHoldoutCasAnchorV1> {
         self.state.as_ref().map(record_anchor)
-    }
-
-    #[cfg(test)]
-    pub(crate) fn locked_file_bytes(&mut self) -> io::Result<Vec<u8>> {
-        // Windows byte-range locks reject reads via a separately opened file.
-        // Inspect this fixture through the handle that owns the exclusive lock.
-        let position = self.file.stream_position()?;
-        self.file.rewind()?;
-        let mut bytes = Vec::new();
-        let read = self.file.read_to_end(&mut bytes);
-        self.file.seek(SeekFrom::Start(position))?;
-        read?;
-        Ok(bytes)
     }
 }
 
@@ -303,9 +314,17 @@ fn transition_payload(
                 .records
                 .last()
                 .ok_or(LockedFileCasErrorV1::Corrupt)?;
-            let encoded =
-                encode_holdout_plan(&record.plan).map_err(|_| LockedFileCasErrorV1::Corrupt)?;
-            let mut payload = vec![EVENT_PLAN];
+            let (tag, encoded) = match &record.plan {
+                HoldoutPlanEnvelopeV2::CrossFold(plan) => (
+                    EVENT_PLAN,
+                    encode_holdout_plan(plan).map_err(|_| LockedFileCasErrorV1::Corrupt)?,
+                ),
+                HoldoutPlanEnvelopeV2::Paired(plan) => (
+                    EVENT_PAIRED_PLAN,
+                    encode_paired_plan(plan).map_err(|_| LockedFileCasErrorV1::Corrupt)?,
+                ),
+            };
+            let mut payload = vec![tag];
             payload.extend_from_slice(&encoded);
             Ok(payload)
         }
@@ -326,31 +345,41 @@ fn replay_event(
                     if fence.generation <= current.fence.generation {
                         return Err(LockedFileCasErrorV1::Rollback);
                     }
-                    FinalHoldoutJournalV1::from_snapshot_with_record_limit(
+                    HoldoutJournalV2::from_snapshot_with_record_limit(
                         current.journal.clone(),
                         MAX_RECORDS,
                     )
                     .map_err(|_| LockedFileCasErrorV1::Corrupt)?
                 }
-                None => FinalHoldoutJournalV1::with_record_limit(MAX_RECORDS)
+                None => HoldoutJournalV2::with_record_limit(MAX_RECORDS)
                     .map_err(|_| LockedFileCasErrorV1::Corrupt)?,
             };
             FinalHoldoutCasRecordV1::new(binding, fence, journal.snapshot())
                 .map_err(|_| LockedFileCasErrorV1::Corrupt)
         }
-        EVENT_PLAN => {
+        EVENT_PLAN | EVENT_PAIRED_PLAN => {
             let current = current.ok_or(LockedFileCasErrorV1::Corrupt)?;
-            let plan =
-                decode_holdout_plan(&payload[1..]).map_err(|_| LockedFileCasErrorV1::Corrupt)?;
-            let mut journal = FinalHoldoutJournalV1::from_snapshot_with_record_limit(
+            let mut journal = HoldoutJournalV2::from_snapshot_with_record_limit(
                 current.journal.clone(),
                 MAX_RECORDS,
             )
             .map_err(|_| LockedFileCasErrorV1::Corrupt)?;
-            let receipt = journal
-                .consume(journal.head_digest(), &plan)
-                .map_err(|_| LockedFileCasErrorV1::Corrupt)?;
-            if receipt.disposition != crate::HoldoutUseDispositionV1::Recorded {
+            let disposition = if tag == EVENT_PLAN {
+                let plan = decode_holdout_plan(&payload[1..])
+                    .map_err(|_| LockedFileCasErrorV1::Corrupt)?;
+                journal
+                    .consume(journal.head_digest(), &plan)
+                    .map_err(|_| LockedFileCasErrorV1::Corrupt)?
+                    .disposition
+            } else {
+                let plan =
+                    decode_paired_plan(&payload[1..]).map_err(|_| LockedFileCasErrorV1::Corrupt)?;
+                journal
+                    .consume_paired(journal.head_digest(), &plan)
+                    .map_err(|_| LockedFileCasErrorV1::Corrupt)?
+                    .disposition
+            };
+            if disposition != crate::HoldoutUseDispositionV1::Recorded {
                 return Err(LockedFileCasErrorV1::Corrupt);
             }
             FinalHoldoutCasRecordV1::new(binding, current.fence, journal.snapshot())
