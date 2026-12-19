@@ -223,7 +223,7 @@ async fn final_clock_checks_each_original_source_and_generator_and_dataset_endpo
                 assert!(source_end < dataset.producer.expires_at);
                 for ended in [source_end, source_end + 1000] {
                     assert!(matches!(validate_final_source_at(&frozen, &records, writer.verifier(), ended),
-                        Err(PublicationError::Terminal(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::Source(_))))))));
+                        Err(PublicationError::Terminal(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::Source(_)))))));
                 }
             } else {
                 assert!(dataset.producer.expires_at + 1 < source_end);
