@@ -1,0 +1,856 @@
+{
+  "schema": "epic16-assembly-v10-graph-exact-delta.v1",
+  "baseline": {
+    "git_blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+    "bytes": 65535,
+    "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451",
+    "lines": 890
+  },
+  "final": {
+    "git_blob": "b52f6bf55ac10d7b5944a970f6bfd664b8da8a53",
+    "bytes": 64673,
+    "sha256": "bc5384c5336db9467340eab0fbf42958a7f8a99046228a70f11c93e1c939ddcf",
+    "lines": 767
+  },
+  "ordered_edits": [
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(callable(read_small) and callable(identity) and callable(check) and callable(save_body)\n         and 0 < deadline-started <= 840 and time.monotonic() < deadline, \"CONSUMER_CALLBACKS_AND_CLOCK\")",
+      "to": "    need(callable(read_small) and callable(identity) and callable(check) and callable(save_body) and 0 < deadline-started <= 840 and time.monotonic() < deadline, \"CONSUMER_CALLBACKS_AND_CLOCK\")",
+      "old_line_start": 59
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(set(s) == {\"audit_recorded\",\"job\",\"launch\",\"retried_launch\",\"reused\",\"status\"}\n             and s[\"audit_recorded\"] is True and s[\"launch\"] is None and s[\"retried_launch\"] is False\n             and s[\"reused\"] is True and s[\"job\"][\"id\"] == expected_job\n             and re.fullmatch(\"[0-9a-f]{64}\", s[\"job\"][\"request_digest\"]), \"NORMAL_RECONCILIATION_ENVELOPE\")",
+      "to": "        need(set(s) == {\"audit_recorded\",\"job\",\"launch\",\"retried_launch\",\"reused\",\"status\"} and s[\"audit_recorded\"] is True and s[\"launch\"] is None and s[\"retried_launch\"] is False and s[\"reused\"] is True and s[\"job\"][\"id\"] == expected_job\n             and re.fullmatch(\"[0-9a-f]{64}\", s[\"job\"][\"request_digest\"]), \"NORMAL_RECONCILIATION_ENVELOPE\")",
+      "old_line_start": 85
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(s[\"state\"] == \"succeeded\" and s[\"exit_code\"] == 0 and s.get(\"timed_out\") is False\n             and s.get(\"cancelled\") is False, \"REQUIRED_SUCCESS_TERMINAL\")",
+      "to": "        need(s[\"state\"] == \"succeeded\" and s[\"exit_code\"] == 0 and s.get(\"timed_out\") is False and s.get(\"cancelled\") is False, \"REQUIRED_SUCCESS_TERMINAL\")",
+      "old_line_start": 94
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(v[\"schema\"] == \"hepta.fixed-inputs.prefix-verification.v1\" and v[\"exit_code\"] == 0\n         and v[\"prefixes_verified\"] is True and v[\"source_unchanged\"] is True\n         and v[\"source\"][\"sha256\"] == HELPER_SHA and v[\"source\"][\"git_blob\"] == HELPER_GIT\n         and v[\"plan\"][\"sha256\"] == PLAN_SHA and v[\"plan\"][\"git_blob\"] == PLAN_GIT,\n         \"PREFIX_BINDING\")",
+      "to": "    need(v[\"schema\"] == \"hepta.fixed-inputs.prefix-verification.v1\" and v[\"exit_code\"] == 0 and v[\"prefixes_verified\"] is True and v[\"source_unchanged\"] is True\n         and v[\"source\"][\"sha256\"] == HELPER_SHA and v[\"source\"][\"git_blob\"] == HELPER_GIT and v[\"plan\"][\"sha256\"] == PLAN_SHA and v[\"plan\"][\"git_blob\"] == PLAN_GIT, \"PREFIX_BINDING\")",
+      "old_line_start": 104
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(r[\"verified\"] is True and r[\"source_path\"] == p[\"source_path\"] and\n             r[\"object_index\"] == p[\"object_index\"] and r[\"first\"] == p[\"first\"] and r[\"last\"] == p[\"last\"]\n             and r[\"read_bytes\"] == r[\"expected_bytes\"] == p[\"bytes\"]\n             and r[\"observed_read_sha256\"] == p[\"expected_sha256\"]\n             and (p[\"expected_md5\"] is None or r[\"observed_read_md5\"] == p[\"expected_md5\"])\n             and r[\"stat_before\"] == r[\"stat_after\"], \"EXACT_PREFIX_OBSERVATION\")",
+      "to": "        need(r[\"verified\"] is True and r[\"source_path\"] == p[\"source_path\"] and r[\"object_index\"] == p[\"object_index\"] and r[\"first\"] == p[\"first\"] and r[\"last\"] == p[\"last\"] and r[\"read_bytes\"] == r[\"expected_bytes\"] == p[\"bytes\"]\n             and r[\"observed_read_sha256\"] == p[\"expected_sha256\"] and (p[\"expected_md5\"] is None or r[\"observed_read_md5\"] == p[\"expected_md5\"]) and r[\"stat_before\"] == r[\"stat_after\"], \"EXACT_PREFIX_OBSERVATION\")",
+      "old_line_start": 113
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(row[\"complete\"] is True and row.get(\"attempted\") is True and row.get(\"response_admitted\") is True\n         and row.get(\"partial_identity_verified\") is True\n         and row[\"written_bytes\"] == row[\"response_read_bytes\"] == spec[\"bytes\"]\n         and all(row[k] == spec[k] for k in spec), \"EXACT_COMPLETE_EXTENT\")",
+      "to": "    need(row[\"complete\"] is True and row.get(\"attempted\") is True and row.get(\"response_admitted\") is True and row.get(\"partial_identity_verified\") is True and row[\"written_bytes\"] == row[\"response_read_bytes\"] == spec[\"bytes\"]\n         and all(row[k] == spec[k] for k in spec), \"EXACT_COMPLETE_EXTENT\")",
+      "old_line_start": 131
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(row[\"retained_path\"] == \"extents/\" + spec[\"id\"] + \".extent\"\n         and row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"]\n         and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"EXTENT_IDENTITY\")",
+      "to": "    need(row[\"retained_path\"] == \"extents/\" + spec[\"id\"] + \".extent\" and row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"] and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"EXTENT_IDENTITY\")",
+      "old_line_start": 135
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(header(row, \"Content-Length\") == [str(spec[\"bytes\"])] and\n         header(row, \"Content-Encoding\") in ([], [\"identity\"]) and not header(row, \"Transfer-Encoding\"),\n         \"IDENTITY_HTTP_HEADERS\")",
+      "to": "    need(header(row, \"Content-Length\") == [str(spec[\"bytes\"])] and header(row, \"Content-Encoding\") in ([], [\"identity\"]) and not header(row, \"Transfer-Encoding\"), \"IDENTITY_HTTP_HEADERS\")",
+      "old_line_start": 138
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(last[\"status\"] == 206 and header(row, \"Content-Range\") ==\n             [\"bytes %d-%d/%d\" % (spec[\"first\"], spec[\"last\"], obj[\"bytes\"])]\n             and len(tag) == 1 and re.fullmatch(r'\"[!#-~]*\"', tag[0]) is not None\n             and row[\"request_headers\"][\"If-Match\"] == tag[0]\n             and row[\"request_headers\"][\"Range\"] == \"bytes=%d-%d\" % (spec[\"first\"], spec[\"last\"]),\n             \"EXACT_206_AND_STRONG_ETAG\")",
+      "to": "        need(last[\"status\"] == 206 and header(row, \"Content-Range\") == [\"bytes %d-%d/%d\" % (spec[\"first\"], spec[\"last\"], obj[\"bytes\"])] and len(tag) == 1 and re.fullmatch(r'\"[!#-~]*\"', tag[0]) is not None\n             and row[\"request_headers\"][\"If-Match\"] == tag[0] and row[\"request_headers\"][\"Range\"] == \"bytes=%d-%d\" % (spec[\"first\"], spec[\"last\"]), \"EXACT_206_AND_STRONG_ETAG\")",
+      "old_line_start": 144
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "            need(h[\"complete\"] is True and h[\"etag\"] == tag[0] and h[\"total_bytes\"] == obj[\"bytes\"]\n                 and (obj[\"etag\"] is None or tag[0] == obj[\"etag\"]), \"MODEL_HEAD_BINDING\")",
+      "to": "            need(h[\"complete\"] is True and h[\"etag\"] == tag[0] and h[\"total_bytes\"] == obj[\"bytes\"] and (obj[\"etag\"] is None or tag[0] == obj[\"etag\"]), \"MODEL_HEAD_BINDING\")",
+      "old_line_start": 154
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "            need(tag[0] == obj[\"etag\"] and header(row, \"Last-Modified\") == [obj[\"last_modified\"]]\n                 and row[\"request_headers\"][\"If-Unmodified-Since\"] == obj[\"last_modified\"]\n                 and len(row[\"responses\"]) == row[\"request_attempts\"] == 1\n                 and last[\"location\"] == {\"scheme\": \"https\", \"host\": \"data.bris.ac.uk\",\n                     \"path\": obj[\"url\"].split(\"data.bris.ac.uk\", 1)[1], \"signed_query_present\": False},\n                 \"EXACT_EPIC_ORIGIN_AND_VALIDATORS\")",
+      "to": "            need(tag[0] == obj[\"etag\"] and header(row, \"Last-Modified\") == [obj[\"last_modified\"]] and row[\"request_headers\"][\"If-Unmodified-Since\"] == obj[\"last_modified\"] and len(row[\"responses\"]) == row[\"request_attempts\"] == 1\n                 and last[\"location\"] == {\"scheme\": \"https\", \"host\": \"data.bris.ac.uk\", \"path\": obj[\"url\"].split(\"data.bris.ac.uk\", 1)[1], \"signed_query_present\": False}, \"EXACT_EPIC_ORIGIN_AND_VALIDATORS\")",
+      "old_line_start": 157
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(spec[\"method\"] == \"full_get\" and spec[\"collection\"] == \"model\"\n             and spec[\"first\"] == 0 and spec[\"bytes\"] == obj[\"bytes\"]\n             and last[\"status\"] == 200 and not header(row, \"Content-Range\"), \"FULL_SMALL_MODEL\")",
+      "to": "        need(spec[\"method\"] == \"full_get\" and spec[\"collection\"] == \"model\" and spec[\"first\"] == 0 and spec[\"bytes\"] == obj[\"bytes\"] and last[\"status\"] == 200 and not header(row, \"Content-Range\"), \"FULL_SMALL_MODEL\")",
+      "old_line_start": 164
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(set(declared) == {\"phase_index\", \"subphase_index\", \"job_id\", \"receipt\", \"terminal_status_original\", \"source_kind\"}\n             and declared[\"job_id\"] == rule[\"job_id\"] and type(index) is int\n             and declared[\"source_kind\"] == (\"phase11_successor_01\" if successor else \"original_phase\"),\n             \"ORIGINAL_PHASE_BINDING\")",
+      "to": "        need(set(declared) == {\"phase_index\", \"subphase_index\", \"job_id\", \"receipt\", \"terminal_status_original\", \"source_kind\"} and declared[\"job_id\"] == rule[\"job_id\"] and type(index) is int\n             and declared[\"source_kind\"] == (\"phase11_successor_01\" if successor else \"original_phase\"), \"ORIGINAL_PHASE_BINDING\")",
+      "old_line_start": 191
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(status[\"raw_status_identity\"][\"git_blob\"] == rule[\"status_git\"] and status[\"state\"] == \"failed\"\n             and status[\"exit_code\"] == 2 and status[\"timed_out\"] is False and status[\"cancelled\"] is False,\n             \"EXACT_FAILED_H_TERMINAL\")",
+      "to": "        need(status[\"raw_status_identity\"][\"git_blob\"] == rule[\"status_git\"] and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2 and status[\"timed_out\"] is False and status[\"cancelled\"] is False, \"EXACT_FAILED_H_TERMINAL\")",
+      "old_line_start": 197
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(phase[\"schema\"] == (\"hepta.fixed-inputs.extent-phase-successor.v1\" if successor else\n             \"hepta.fixed-inputs.extent-phase.v1\") and phase[\"phase_index\"] == index\n             and phase[\"collection\"] == \"epic16\" and phase[\"complete\"] is False and phase[\"exit_code\"] == 2\n             and (phase[\"source\"] == SUCCESSOR_SOURCE if successor else\n                  phase[\"source\"][\"sha256\"] == PHASE_SHA and phase[\"source\"][\"git_blob\"] == PHASE_GIT)\n             and phase[\"helper\"][\"sha256\"] == HELPER_SHA and phase[\"plan\"][\"sha256\"] == PLAN_SHA\n             and phase[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA\n             and phase[\"requested_extent_ids\"] == phase_plan[\"extent_ids\"]\n             and phase[\"requested_body_bytes\"] == phase_plan[\"body_bytes\"]\n             and phase[\"automatic_next_stage\"] is False and phase[\"network_retries\"] == 0,\n             \"FROZEN_FAILED_PHASE_CHAIN\")",
+      "to": "        need(phase[\"schema\"] == (\"hepta.fixed-inputs.extent-phase-successor.v1\" if successor else \"hepta.fixed-inputs.extent-phase.v1\") and phase[\"phase_index\"] == index\n             and phase[\"collection\"] == \"epic16\" and phase[\"complete\"] is False and phase[\"exit_code\"] == 2 and (phase[\"source\"] == SUCCESSOR_SOURCE if successor else\n                  phase[\"source\"][\"sha256\"] == PHASE_SHA and phase[\"source\"][\"git_blob\"] == PHASE_GIT) and phase[\"helper\"][\"sha256\"] == HELPER_SHA and phase[\"plan\"][\"sha256\"] == PLAN_SHA and phase[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA\n             and phase[\"requested_extent_ids\"] == phase_plan[\"extent_ids\"] and phase[\"requested_body_bytes\"] == phase_plan[\"body_bytes\"] and phase[\"automatic_next_stage\"] is False and phase[\"network_retries\"] == 0,\n             \"FROZEN_FAILED_PHASE_CHAIN\")",
+      "old_line_start": 204
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need([x[\"id\"] for x in phase[\"transfers\"]] == phase_plan[\"extent_ids\"]\n             and [x[\"id\"] for x in phase[\"transfers\"] if not x[\"complete\"]] == rule[\"ids\"], \"ONLY_FROZEN_FAILURES\")",
+      "to": "        need([x[\"id\"] for x in phase[\"transfers\"]] == phase_plan[\"extent_ids\"] and [x[\"id\"] for x in phase[\"transfers\"] if not x[\"complete\"]] == rule[\"ids\"], \"ONLY_FROZEN_FAILURES\")",
+      "old_line_start": 227
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "                need(spec[\"id\"] not in missing and row[\"complete\"] is False\n                     and row[\"written_bytes\"] == old_sizes[spec[\"id\"]] and row[\"partial_identity_verified\"] is False\n                     and all(row[k] == spec[k] for k in spec), \"ACTUAL_FAILED_EXTENT\")",
+      "to": "                need(spec[\"id\"] not in missing and row[\"complete\"] is False and row[\"written_bytes\"] == old_sizes[spec[\"id\"]] and row[\"partial_identity_verified\"] is False and all(row[k] == spec[k] for k in spec), \"ACTUAL_FAILED_EXTENT\")",
+      "old_line_start": 238
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(set(missing) == {key for rule in FAILURES.values() for key in rule[\"ids\"]}\n         and len(chosen) == 34 and len(missing) == 14, \"ALL_ORIGINAL_SUCCESS_AND_FAILURE_IDS\")",
+      "to": "    need(set(missing) == {key for rule in FAILURES.values() for key in rule[\"ids\"]} and len(chosen) == 34 and len(missing) == 14, \"ALL_ORIGINAL_SUCCESS_AND_FAILURE_IDS\")",
+      "old_line_start": 255
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(phase[\"schema\"] == \"hepta.fixed-inputs.extent-phase-successor.v1\"\n         and phase[\"superseding_attempt_id\"] == \"phase11_successor_01\"\n         and phase[\"source\"] == SUCCESSOR_SOURCE\n         and phase[\"producer\"][\"sha256\"] == PHASE_SHA and phase[\"producer\"][\"git_blob\"] == PHASE_GIT\n         and phase[\"original_job_id\"] == \"1a28ae04622-774e-650c\"\n         and phase[\"original_request_digest\"] == \"98d4bdf041a2cd7a74e08640ed9aa59df13addc903c0ab36e2a7462877441f31\"\n         and phase[\"original_historical_execution_outcome\"] == \"unknown\" and phase[\"original_cost\"] is None\n         and phase[\"unknown_original_cost_not_counted_as_zero\"] is True\n         and phase[\"current_process_quiescence_verified\"] is False\n         and phase[\"future_original_launch_fenced\"] is True and phase[\"original_request_replayed\"] is False\n         and phase[\"old_payload_read\"] is False and phase[\"old_payload_reused\"] is False\n         and phase[\"old_files_modified\"] is False and phase[\"old_output_absent_before_network\"] is True\n         and phase[\"old_output_absent_after_network\"] is True\n         and phase[\"source_helper_prefix_receipt_unchanged\"] is True and phase[\"complete\"] is False\n         and phase[\"exit_code\"] == 2 and phase[\"additional_planned_body_bytes\"] == 122711454\n         and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2\n         and status[\"raw_status_identity\"][\"git_blob\"] == FAILURES[\"11\"][\"status_git\"]\n         and status[\"timed_out\"] is False and status[\"cancelled\"] is False, \"EXPLICIT_SUCCESSOR_HISTORY\")",
+      "to": "    need(phase[\"schema\"] == \"hepta.fixed-inputs.extent-phase-successor.v1\" and phase[\"superseding_attempt_id\"] == \"phase11_successor_01\" and phase[\"source\"] == SUCCESSOR_SOURCE\n         and phase[\"producer\"][\"sha256\"] == PHASE_SHA and phase[\"producer\"][\"git_blob\"] == PHASE_GIT and phase[\"original_job_id\"] == \"1a28ae04622-774e-650c\"\n         and phase[\"original_request_digest\"] == \"98d4bdf041a2cd7a74e08640ed9aa59df13addc903c0ab36e2a7462877441f31\" and phase[\"original_historical_execution_outcome\"] == \"unknown\" and phase[\"original_cost\"] is None\n         and phase[\"unknown_original_cost_not_counted_as_zero\"] is True and phase[\"current_process_quiescence_verified\"] is False and phase[\"future_original_launch_fenced\"] is True and phase[\"original_request_replayed\"] is False\n         and phase[\"old_payload_read\"] is False and phase[\"old_payload_reused\"] is False and phase[\"old_files_modified\"] is False and phase[\"old_output_absent_before_network\"] is True and phase[\"old_output_absent_after_network\"] is True\n         and phase[\"source_helper_prefix_receipt_unchanged\"] is True and phase[\"complete\"] is False and phase[\"exit_code\"] == 2 and phase[\"additional_planned_body_bytes\"] == 122711454\n         and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2 and status[\"raw_status_identity\"][\"git_blob\"] == FAILURES[\"11\"][\"status_git\"]\n         and status[\"timed_out\"] is False and status[\"cancelled\"] is False, \"EXPLICIT_SUCCESSOR_HISTORY\")",
+      "old_line_start": 264
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(phase[\"original_observations\"] == observations\n         and phase[\"original_request_reference\"] == SUCCESSOR_OBSERVATIONS[\"original_request\"]\n         and phase[\"original_request_reference_body_embedded\"] is False, \"FROZEN_SUCCESSOR_OBSERVATIONS\")",
+      "to": "    need(phase[\"original_observations\"] == observations and phase[\"original_request_reference\"] == SUCCESSOR_OBSERVATIONS[\"original_request\"] and phase[\"original_request_reference_body_embedded\"] is False, \"FROZEN_SUCCESSOR_OBSERVATIONS\")",
+      "old_line_start": 283
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(body == encode(SUCCESSOR_OBSERVATIONS[\"original_request\"])\n         and all(seen[k] == evidence[\"original_request.reference.json\"][k] for k in (\"bytes\", \"sha256\")),\n         \"REQUEST_REFERENCE_NOT_FULL_BODY\")",
+      "to": "    need(body == encode(SUCCESSOR_OBSERVATIONS[\"original_request\"]) and all(seen[k] == evidence[\"original_request.reference.json\"][k] for k in (\"bytes\", \"sha256\")), \"REQUEST_REFERENCE_NOT_FULL_BODY\")",
+      "old_line_start": 291
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(b[\"schema\"] == \"hepta.fixed-inputs.phase-successor-binding.v1\"\n         and b[\"original_request_reference\"] == SUCCESSOR_OBSERVATIONS[\"original_request\"]\n         and set(b[\"observations\"]) == set(observations)\n         and all(C[\"identity\"](b[\"observations\"][k].encode()) == pin for k, pin in observations.items())\n         and all(seen[k] == evidence[\"binding.original.json\"][k] for k in (\"bytes\", \"sha256\")),\n         \"EXACT_SUCCESSOR_BINDING_ORIGINAL\")",
+      "to": "    need(b[\"schema\"] == \"hepta.fixed-inputs.phase-successor-binding.v1\" and b[\"original_request_reference\"] == SUCCESSOR_OBSERVATIONS[\"original_request\"] and set(b[\"observations\"]) == set(observations)\n         and all(C[\"identity\"](b[\"observations\"][k].encode()) == pin for k, pin in observations.items()) and all(seen[k] == evidence[\"binding.original.json\"][k] for k in (\"bytes\", \"sha256\")), \"EXACT_SUCCESSOR_BINDING_ORIGINAL\")",
+      "old_line_start": 296
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(spec[\"collection\"] == \"epic16\" and spec[\"method\"] == \"range_get\"\n             and 0 < spec[\"bytes\"] <= 8388608 and spec[\"last\"]+1-spec[\"first\"] == spec[\"bytes\"],\n             \"CANONICAL_FRAGMENT_SPEC\")",
+      "to": "        need(spec[\"collection\"] == \"epic16\" and spec[\"method\"] == \"range_get\" and 0 < spec[\"bytes\"] <= 8388608 and spec[\"last\"]+1-spec[\"first\"] == spec[\"bytes\"], \"CANONICAL_FRAGMENT_SPEC\")",
+      "old_line_start": 313
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need([p[\"id\"] for p in rec[\"parts\"]] == [p[\"id\"] for p in expected_parts]\n         and rec[\"successful_subrange_ids\"] == [p[\"id\"] for p in expected_parts], \"EXACT_FRAGMENT_PART_ARRAY\")",
+      "to": "    need([p[\"id\"] for p in rec[\"parts\"]] == [p[\"id\"] for p in expected_parts] and rec[\"successful_subrange_ids\"] == [p[\"id\"] for p in expected_parts], \"EXACT_FRAGMENT_PART_ARRAY\")",
+      "old_line_start": 336
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(all(row[k] == v for k, v in spec.items()) and row[\"complete\"] is True\n             and row[\"attempted\"] is True and row[\"response_admitted\"] is True\n             and row[\"partial_identity_verified\"] is True\n             and row[\"written_bytes\"] == row[\"response_read_bytes\"] == spec[\"bytes\"]\n             and row[\"request_attempts\"] == len(row[\"responses\"]) == 1\n             and row[\"retained_path\"] == \"parts/\"+spec[\"id\"]+\".part\", \"COMPLETE_NEW_SUBRANGE\")",
+      "to": "        need(all(row[k] == v for k, v in spec.items()) and row[\"complete\"] is True and row[\"attempted\"] is True and row[\"response_admitted\"] is True and row[\"partial_identity_verified\"] is True\n             and row[\"written_bytes\"] == row[\"response_read_bytes\"] == spec[\"bytes\"] and row[\"request_attempts\"] == len(row[\"responses\"]) == 1 and row[\"retained_path\"] == \"parts/\"+spec[\"id\"]+\".part\", \"COMPLETE_NEW_SUBRANGE\")",
+      "old_line_start": 341
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(last[\"status\"] == 206 and header(row, \"Content-Length\") == [str(spec[\"bytes\"])]\n             and header(row, \"Content-Range\") == [\"bytes %d-%d/%d\" % (spec[\"first\"], spec[\"last\"], obj[\"bytes\"])]\n             and header(row, \"Content-Encoding\") in ([], [\"identity\"]) and not header(row, \"Transfer-Encoding\")",
+      "to": "        need(last[\"status\"] == 206 and header(row, \"Content-Length\") == [str(spec[\"bytes\"])] and header(row, \"Content-Range\") == [\"bytes %d-%d/%d\" % (spec[\"first\"], spec[\"last\"], obj[\"bytes\"])]\n             and header(row, \"Content-Encoding\") in ([], [\"identity\"]) and not header(row, \"Transfer-Encoding\")",
+      "old_line_start": 349
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"]\n             and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"SUBRANGE_REPORTED_IDENTITY\")",
+      "to": "        need(row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"] and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"SUBRANGE_REPORTED_IDENTITY\")",
+      "old_line_start": 364
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "            need(all(disk[k] == row[\"disk_identity\"][k] for k in (\"bytes\",\"sha256\",\"md5\",\"git_blob\"))\n                 and disk[\"sha256\"] == row[\"written_prefix_sha256\"]\n                 and disk[\"stat_before\"] == disk[\"stat_after\"] == row[\"disk_identity\"][\"stat\"],\n                 \"FULL_SUBRANGE_DISK_IDENTITY\")",
+      "to": "            need(all(disk[k] == row[\"disk_identity\"][k] for k in (\"bytes\",\"sha256\",\"md5\",\"git_blob\")) and disk[\"sha256\"] == row[\"written_prefix_sha256\"] and disk[\"stat_before\"] == disk[\"stat_after\"] == row[\"disk_identity\"][\"stat\"],\n                 \"FULL_SUBRANGE_DISK_IDENTITY\")",
+      "old_line_start": 372
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(row[\"schema\"] == schema and row[\"canonical_spec\"] == spec and row[\"method\"] == method\n         and row[\"network_requests_here\"] == 0\n         and row[\"complete\"] is True and row[\"partial_identity_verified\"] is True\n         and row[\"written_bytes\"] == spec[\"bytes\"] and (style != \"legacy_recovery\" or spec[\"bytes\"] == 8388608)\n         and row[\"retained_path\"] == \"extents/\"+spec[\"id\"]+\".extent\"\n         and row[\"no_publisher_extent_digest_claimed\"] is True and row[\"full_video_publisher_md5_pending\"] is True\n         and len(row[\"ordered_parts\"]) == count, \"EXPLICIT_CANONICAL_FRAGMENT_ASSEMBLY\")",
+      "to": "    need(row[\"schema\"] == schema and row[\"canonical_spec\"] == spec and row[\"method\"] == method and row[\"network_requests_here\"] == 0 and row[\"complete\"] is True and row[\"partial_identity_verified\"] is True\n         and row[\"written_bytes\"] == spec[\"bytes\"] and (style != \"legacy_recovery\" or spec[\"bytes\"] == 8388608) and row[\"retained_path\"] == \"extents/\"+spec[\"id\"]+\".extent\"\n         and row[\"no_publisher_extent_digest_claimed\"] is True and row[\"full_video_publisher_md5_pending\"] is True and len(row[\"ordered_parts\"]) == count, \"EXPLICIT_CANONICAL_FRAGMENT_ASSEMBLY\")",
+      "old_line_start": 388
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(part == {\"part_id\": sub[\"id\"], \"first\": sub[\"first\"], \"last\": sub[\"last\"],\n             \"source_path\": str(root/sub[\"retained_path\"]),\n             \"source_record_path\": str(root/\"part_records\"/(sub[\"id\"]+\".json\")),\n             \"source_record_identity\": sub_id, \"independent_input_disk_identity\": sub[\"disk_identity\"]},\n             \"EXACT_ORDERED_SUBRANGE_IDENTITIES\")",
+      "to": "        need(part == {\"part_id\": sub[\"id\"], \"first\": sub[\"first\"], \"last\": sub[\"last\"], \"source_path\": str(root/sub[\"retained_path\"]), \"source_record_path\": str(root/\"part_records\"/(sub[\"id\"]+\".json\")),\n             \"source_record_identity\": sub_id, \"independent_input_disk_identity\": sub[\"disk_identity\"]}, \"EXACT_ORDERED_SUBRANGE_IDENTITIES\")",
+      "old_line_start": 397
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(json.loads(body) == expected and row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"]\n         and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"CANONICAL_RECORD_ORIGINAL\")",
+      "to": "    need(json.loads(body) == expected and row[\"disk_identity\"][\"bytes\"] == spec[\"bytes\"] and row[\"disk_identity\"][\"sha256\"] == row[\"written_prefix_sha256\"], \"CANONICAL_RECORD_ORIGINAL\")",
+      "old_line_start": 406
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"schema\"] == schema+\".v1\" and rec[\"source\"] == source and rec[\"superseding_attempt_id\"] == root.name\n         and rec[\"original_job_id\"] == ns[\"OLD_JOB\"] and rec[\"original_request_digest\"] == ns[\"OLD_DIGEST\"]\n         and rec[\"original_historical_execution_outcome\"] == \"unknown\" and rec[\"original_cost\"] is None\n         and rec[\"unknown_original_cost_not_counted_as_zero\"] is True\n         and rec[\"current_process_quiescence_verified\"] is False and rec[\"original_request_replayed\"] is False\n         and rec[\"future_original_launch_fenced\"] is True and rec[\"original_observations\"] == ns[\"HISTORY_PINS\"]\n         and rec[\"original_observations_are_bounded_not_global_quiescence\"] is True\n         and status[\"job_id\"] != rec[\"original_job_id\"], \"EXPLICIT_UNKNOWN_PREDECESSOR\")",
+      "to": "    need(rec[\"schema\"] == schema+\".v1\" and rec[\"source\"] == source and rec[\"superseding_attempt_id\"] == root.name and rec[\"original_job_id\"] == ns[\"OLD_JOB\"] and rec[\"original_request_digest\"] == ns[\"OLD_DIGEST\"]\n         and rec[\"original_historical_execution_outcome\"] == \"unknown\" and rec[\"original_cost\"] is None and rec[\"unknown_original_cost_not_counted_as_zero\"] is True\n         and rec[\"current_process_quiescence_verified\"] is False and rec[\"original_request_replayed\"] is False and rec[\"future_original_launch_fenced\"] is True and rec[\"original_observations\"] == ns[\"HISTORY_PINS\"]\n         and rec[\"original_observations_are_bounded_not_global_quiescence\"] is True and status[\"job_id\"] != rec[\"original_job_id\"], \"EXPLICIT_UNKNOWN_PREDECESSOR\")",
+      "old_line_start": 430
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[prefix+\"_output_absent_before_network\"] is True and rec[prefix+\"_output_absent_after_network\"] is True,\n         \"ORIGINAL_OUTPUT_ABSENCE_OBSERVATIONS\")",
+      "to": "    need(rec[prefix+\"_output_absent_before_network\"] is True and rec[prefix+\"_output_absent_after_network\"] is True, \"ORIGINAL_OUTPUT_ABSENCE_OBSERVATIONS\")",
+      "old_line_start": 439
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(inner[\"subphase_index\"] == 2 and rec[\"original_business_effects_reverted\"] is False\n             and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2, \"SUBPHASE_SUCCESSOR_TERMINAL\")",
+      "to": "        need(inner[\"subphase_index\"] == 2 and rec[\"original_business_effects_reverted\"] is False and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2, \"SUBPHASE_SUCCESSOR_TERMINAL\")",
+      "old_line_start": 444
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2\n             and status[\"raw_status_identity\"] == M[\"PARENTS\"][\"phase14\"][\"status\"], \"EXACT_FAILED_PHASE14\")",
+      "to": "        need(status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2 and status[\"raw_status_identity\"] == M[\"PARENTS\"][\"phase14\"][\"status\"], \"EXACT_FAILED_PHASE14\")",
+      "old_line_start": 447
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(set(inner) == fields and inner[\"schema\"] == schema+\"-binding.v1\"\n         and inner[\"phase_index\"] == index and inner[\"plan_sha256\"] == PLAN_SHA\n         and inner[\"prefix_receipt_sha256\"] == PREFIX_SHA, \"UNKNOWN_SUCCESSOR_BINDING\")",
+      "to": "    need(set(inner) == fields and inner[\"schema\"] == schema+\"-binding.v1\" and inner[\"phase_index\"] == index and inner[\"plan_sha256\"] == PLAN_SHA and inner[\"prefix_receipt_sha256\"] == PREFIX_SHA, \"UNKNOWN_SUCCESSOR_BINDING\")",
+      "old_line_start": 449
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(type(declared) is dict and set(declared) == fields and type(declared[\"phase_index\"]) is int\n         and re.fullmatch(\"[0-9a-f-]+\", declared[\"job_id\"]), \"EXACT_TYPED_BINDING\")",
+      "to": "    need(type(declared) is dict and set(declared) == fields and type(declared[\"phase_index\"]) is int and re.fullmatch(\"[0-9a-f-]+\", declared[\"job_id\"]), \"EXACT_TYPED_BINDING\")",
+      "old_line_start": 490
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(observed[\"log_bytes\"][\"stdout\"][\"seen\"] == observed[\"log_bytes\"][\"stdout\"][\"stored\"] == len(raw)\n         and observed[\"log_bytes\"][\"stderr\"][\"seen\"] == observed[\"log_bytes\"][\"stderr\"][\"stored\"] == 0,\n         \"COMPLETE_PRODUCER_LOG_BYTES\")",
+      "to": "    need(observed[\"log_bytes\"][\"stdout\"][\"seen\"] == observed[\"log_bytes\"][\"stdout\"][\"stored\"] == len(raw) and observed[\"log_bytes\"][\"stderr\"][\"seen\"] == observed[\"log_bytes\"][\"stderr\"][\"stored\"] == 0, \"COMPLETE_PRODUCER_LOG_BYTES\")",
+      "old_line_start": 497
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"source\"] == source and rec[\"complete\"] is complete and rec[\"exit_code\"] == (0 if complete else 2)\n         and rec[\"producer\"][\"sha256\"] == PHASE_SHA and rec[\"producer\"][\"git_blob\"] == PHASE_GIT\n         and rec[\"helper\"][\"sha256\"] == HELPER_SHA and rec[\"helper\"][\"git_blob\"] == HELPER_GIT\n         and rec[\"plan\"][\"sha256\"] == PLAN_SHA and rec[\"plan\"][\"git_blob\"] == PLAN_GIT\n         and rec[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA and rec[\"prefix_receipt\"][\"git_blob\"] == PREFIX_GIT\n         and rec[\"old_files_modified\"] is False and rec[\"original_plan_unchanged\"] is True\n         and rec[\"automatic_next_stage\"] is False and rec[\"network_retries\"] == 0 and rec[\"heads\"] == {}\n         and rec[\"max_network_threads\"] == 2 and rec[\"per_socket_timeout_max_seconds\"] == 20\n         and rec[\"total_planned_get_requests\"] == count and rec[\"new_payload_storage_bytes\"] == 2*body\n         and rec[\"source_and_original_metadata_unchanged\"] is True, \"FROZEN_TYPED_PRODUCER_CHAIN\")",
+      "to": "    need(rec[\"source\"] == source and rec[\"complete\"] is complete and rec[\"exit_code\"] == (0 if complete else 2) and rec[\"producer\"][\"sha256\"] == PHASE_SHA and rec[\"producer\"][\"git_blob\"] == PHASE_GIT\n         and rec[\"helper\"][\"sha256\"] == HELPER_SHA and rec[\"helper\"][\"git_blob\"] == HELPER_GIT and rec[\"plan\"][\"sha256\"] == PLAN_SHA and rec[\"plan\"][\"git_blob\"] == PLAN_GIT\n         and rec[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA and rec[\"prefix_receipt\"][\"git_blob\"] == PREFIX_GIT and rec[\"old_files_modified\"] is False and rec[\"original_plan_unchanged\"] is True\n         and rec[\"automatic_next_stage\"] is False and rec[\"network_retries\"] == 0 and rec[\"heads\"] == {} and rec[\"max_network_threads\"] == 2 and rec[\"per_socket_timeout_max_seconds\"] == 20\n         and rec[\"total_planned_get_requests\"] == count and rec[\"new_payload_storage_bytes\"] == 2*body and rec[\"source_and_original_metadata_unchanged\"] is True, \"FROZEN_TYPED_PRODUCER_CHAIN\")",
+      "old_line_start": 505
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(declared[\"phase_index\"] == index and (recovery or declared[\"subphase_index\"] == 0 and\n         declared[\"source_kind\"] == (\"fragmented_successor_v1\" if successor else \"fragmented_failed_v1\" if failed else \"fragmented_phase_v1\")),\n         \"LEGACY_FRAGMENTED_SOURCE_KIND\")",
+      "to": "    need(declared[\"phase_index\"] == index and (recovery or declared[\"subphase_index\"] == 0 and declared[\"source_kind\"] == (\"fragmented_successor_v1\" if successor else \"fragmented_failed_v1\" if failed else \"fragmented_phase_v1\")),\n         \"LEGACY_FRAGMENTED_SOURCE_KIND\")",
+      "old_line_start": 599
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"schema\"] == (\"hepta.fixed-inputs.epic-subrange-recovery.v1\" if recovery else\n         \"hepta.fixed-inputs.fragmented-phase-successor.v1\" if successor else \"hepta.fixed-inputs.fragmented-phase.v1\")",
+      "to": "    need(rec[\"schema\"] == (\"hepta.fixed-inputs.epic-subrange-recovery.v1\" if recovery else \"hepta.fixed-inputs.fragmented-phase-successor.v1\" if successor else \"hepta.fixed-inputs.fragmented-phase.v1\")",
+      "old_line_start": 610
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"successful_extent_ids\"] == used and rec[\"successful_subrange_ids\"] ==\n         [p[\"id\"] for p in rec[\"parts\"] if p[\"complete\"]], \"HONEST_COMPLETION_SETS\")",
+      "to": "    need(rec[\"successful_extent_ids\"] == used and rec[\"successful_subrange_ids\"] == [p[\"id\"] for p in rec[\"parts\"] if p[\"complete\"]], \"HONEST_COMPLETION_SETS\")",
+      "old_line_start": 616
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(index in (10,12) and rec[\"recovery_id\"] == \"epic%d_01\" % index\n             and rec[\"original_phase_index\"] == index and rec[\"recovery_extent_ids\"] == ids\n             and rec[\"original_failed_receipt\"] == rule[\"receipt\"] and rec[\"original_failed_job_id\"] == rule[\"job_id\"]\n             and rec[\"original_failed_status\"] == missing[ids[0]][\"terminal\"][\"raw_status_identity\"]\n             and rec[\"additional_planned_body_bytes\"] == body\n             and rec[\"original_failed_partial_bytes_not_reused\"] == sum(rule[\"old_bytes\"]), \"LEGACY_RECOVERY_HISTORY\")",
+      "to": "        need(index in (10,12) and rec[\"recovery_id\"] == \"epic%d_01\" % index and rec[\"original_phase_index\"] == index and rec[\"recovery_extent_ids\"] == ids\n             and rec[\"original_failed_receipt\"] == rule[\"receipt\"] and rec[\"original_failed_job_id\"] == rule[\"job_id\"] and rec[\"original_failed_status\"] == missing[ids[0]][\"terminal\"][\"raw_status_identity\"]\n             and rec[\"additional_planned_body_bytes\"] == body and rec[\"original_failed_partial_bytes_not_reused\"] == sum(rule[\"old_bytes\"]), \"LEGACY_RECOVERY_HISTORY\")",
+      "old_line_start": 626
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(inner == {\"schema\":\"hepta.fixed-inputs.epic%d-subrange-binding.v1\" % index,\n             \"failed_status_original\":declared_parent_status(phases,index),\"failed_receipt\":rule[\"receipt\"],\n             \"subrange_plan\":subplan}, \"EXACT_LEGACY_RECOVERY_BINDING\")",
+      "to": "        need(inner == {\"schema\":\"hepta.fixed-inputs.epic%d-subrange-binding.v1\" % index, \"failed_status_original\":declared_parent_status(phases,index),\"failed_receipt\":rule[\"receipt\"],\n             \"subrange_plan\":subplan}, \"EXACT_LEGACY_RECOVERY_BINDING\")",
+      "old_line_start": 634
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "            need(old[key] == {\"id\":key,\"record\":oid,\"unread_partial_path\":failed_row[\"unread_partial_path\"],\n                 \"partial_bytes_not_reused\":failed_row[\"partial_bytes_not_reused\"]}, \"OLD_PARTIAL_REFERENCE_ONLY\")",
+      "to": "            need(old[key] == {\"id\":key,\"record\":oid,\"unread_partial_path\":failed_row[\"unread_partial_path\"], \"partial_bytes_not_reused\":failed_row[\"partial_bytes_not_reused\"]}, \"OLD_PARTIAL_REFERENCE_ONLY\")",
+      "old_line_start": 642
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(13 <= index <= 18 and rec[\"phase_index\"] == index and rec[\"collection\"] == \"epic16\"\n             and rec[\"requested_extent_ids\"] == ids and rec[\"requested_body_bytes\"] == body\n             and rec[\"original_phase_output_absent_before_network\"] is True\n             and rec[\"original_phase_output_absent_after_network\"] is True\n             and rec[\"old_output_absence_is_not_historical_nonexecution\"] is True\n             and rec[\"only_this_bound_phase_executed\"] is True, \"FROZEN_ORIGINAL_PHASE\")",
+      "to": "        need(13 <= index <= 18 and rec[\"phase_index\"] == index and rec[\"collection\"] == \"epic16\" and rec[\"requested_extent_ids\"] == ids and rec[\"requested_body_bytes\"] == body and rec[\"original_phase_output_absent_before_network\"] is True\n             and rec[\"original_phase_output_absent_after_network\"] is True and rec[\"old_output_absence_is_not_historical_nonexecution\"] is True and rec[\"only_this_bound_phase_executed\"] is True, \"FROZEN_ORIGINAL_PHASE\")",
+      "old_line_start": 645
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(successor or inner == {\"schema\":\"hepta.fixed-inputs.fragmented-phase-binding.v1\",\"phase_index\":index,\n             \"plan_sha256\":PLAN_SHA,\"prefix_receipt_sha256\":PREFIX_SHA}, \"EXACT_FRAGMENTED_BINDING\")",
+      "to": "        need(successor or inner == {\"schema\":\"hepta.fixed-inputs.fragmented-phase-binding.v1\",\"phase_index\":index, \"plan_sha256\":PLAN_SHA,\"prefix_receipt_sha256\":PREFIX_SHA}, \"EXACT_FRAGMENTED_BINDING\")",
+      "old_line_start": 651
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(type(declared) is dict and set(declared) == fields\n         and declared[\"repair_id\"] in set(M[\"REPAIRS\"]) | set(MIB_EXTENSIONS), \"FIXED_MIB_BINDING\")",
+      "to": "    need(type(declared) is dict and set(declared) == fields and declared[\"repair_id\"] in set(M[\"REPAIRS\"]) | set(MIB_EXTENSIONS), \"FIXED_MIB_BINDING\")",
+      "old_line_start": 677
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"schema\"] == schema and rec[\"repair_id\"] == repair\n         and rec[\"original_phase_index\"] == cfg[\"phase_index\"] and rec[\"recovery_extent_ids\"] == cfg[\"ids\"]\n         and rec[\"max_subrange_bytes\"] == 1048576 and rec[\"old_payload_read\"] is False\n         and rec[\"old_payload_reused\"] is False and rec[\"additional_planned_body_bytes\"] == cfg[\"body_bytes\"]\n         and rec[\"successful_extent_ids\"] == cfg[\"ids\"] and [x[\"id\"] for x in rec[\"extents\"]] == cfg[\"ids\"],\n         \"FIXED_MIB_RECOVERY_SUCCESS\")",
+      "to": "    need(rec[\"schema\"] == schema and rec[\"repair_id\"] == repair and rec[\"original_phase_index\"] == cfg[\"phase_index\"] and rec[\"recovery_extent_ids\"] == cfg[\"ids\"] and rec[\"max_subrange_bytes\"] == 1048576 and rec[\"old_payload_read\"] is False\n         and rec[\"old_payload_reused\"] is False and rec[\"additional_planned_body_bytes\"] == cfg[\"body_bytes\"] and rec[\"successful_extent_ids\"] == cfg[\"ids\"] and [x[\"id\"] for x in rec[\"extents\"]] == cfg[\"ids\"], \"FIXED_MIB_RECOVERY_SUCCESS\")",
+      "old_line_start": 695
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(set(inner) == {\"schema\",\"repair_id\",\"parent_status_originals\",\"subrange_plan\",\"observations\"}\n         and inner[\"schema\"] == schema.replace(\".v1\",\"-binding.v1\") and inner[\"repair_id\"] == repair\n         and set(inner[\"parent_status_originals\"]) == set(cfg[\"parents\"])\n         and set(inner[\"observations\"]) == (set(ns[\"HISTORY_PINS\"]) if repair in (\"epic11_03\",\"epic18_01\") else set())\n         and subraw == encode(subplan) and encode(inner[\"subrange_plan\"]) == subraw, \"EXACT_MIB_INNER_BINDING\")",
+      "to": "    need(set(inner) == {\"schema\",\"repair_id\",\"parent_status_originals\",\"subrange_plan\",\"observations\"} and inner[\"schema\"] == schema.replace(\".v1\",\"-binding.v1\") and inner[\"repair_id\"] == repair\n         and set(inner[\"parent_status_originals\"]) == set(cfg[\"parents\"]) and set(inner[\"observations\"]) == (set(ns[\"HISTORY_PINS\"]) if repair in (\"epic11_03\",\"epic18_01\") else set())\n         and subraw == encode(subplan) and encode(inner[\"subrange_plan\"]) == subraw, \"EXACT_MIB_INNER_BINDING\")",
+      "old_line_start": 704
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "        need(e[\"collection\"] == \"epic16\" and e[\"method\"] == \"range_get\"\n             and 0 < e[\"bytes\"] <= 8388608 and e[\"last\"]+1-e[\"first\"] == e[\"bytes\"], \"CANONICAL_EXTENT\")",
+      "to": "        need(e[\"collection\"] == \"epic16\" and e[\"method\"] == \"range_get\" and 0 < e[\"bytes\"] <= 8388608 and e[\"last\"]+1-e[\"first\"] == e[\"bytes\"], \"CANONICAL_EXTENT\")",
+      "old_line_start": 753
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need((len(specs), sum(p[\"bytes\"] for p in parts), len(parts)) == frozen\n         and len(specs) <= 8 and len(parts) <= 64 and phase[\"body_bytes\"] == frozen[1], \"FIXED_SUBPHASE_WORK\")",
+      "to": "    need((len(specs), sum(p[\"bytes\"] for p in parts), len(parts)) == frozen and len(specs) <= 8 and len(parts) <= 64 and phase[\"body_bytes\"] == frozen[1], \"FIXED_SUBPHASE_WORK\")",
+      "old_line_start": 763
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(type(index) is int and type(subindex) is int and (index,subindex) in SUBPHASES\n         and declared[\"source_kind\"] == (\"mib_subphase_successor_failed_v1\" if (index,subindex) == (20,2) else \"mib_subphase_v1\"), \"FIXED_SUBPHASE_TYPE\")",
+      "to": "    need(type(index) is int and type(subindex) is int and (index,subindex) in SUBPHASES and declared[\"source_kind\"] == (\"mib_subphase_successor_failed_v1\" if (index,subindex) == (20,2) else \"mib_subphase_v1\"), \"FIXED_SUBPHASE_TYPE\")",
+      "old_line_start": 775
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(rec[\"schema\"] == (\"hepta.fixed-inputs.mib-subphase-successor.v1\" if successor else \"hepta.fixed-inputs.mib-subphase.v1\") and rec[\"phase_index\"] == index\n         and rec[\"subphase_index\"] == subindex and rec[\"subphase_count_for_original_phase\"] == 2\n         and rec[\"original_phase_extent_ids\"] == whole[\"extent_ids\"] and rec[\"complete_original_phase_here\"] is False\n         and rec[\"collection\"] == \"epic16\" and rec[\"requested_extent_ids\"] == ids\n         and rec[\"requested_body_bytes\"] == phase[\"body_bytes\"] and rec[\"successful_extent_ids\"] == used\n         and [r[\"id\"] for r in rec[\"extents\"]] == ids and rec[\"old_partial_read\"] is False\n         and rec[\"old_partial_reused\"] is False and rec[\"original_phase_output_absent_before_network\"] is True\n         and rec[\"original_phase_output_absent_after_network\"] is True\n         and rec[\"previous_fragmented_output_absent_before_network\"] is True\n         and rec[\"previous_fragmented_output_absent_after_network\"] is True\n         and rec[\"old_output_absence_is_not_historical_nonexecution\"] is True\n         and rec[\"only_this_bound_subphase_executed\"] is True, \"ONE_BOUND_SUBPHASE_ONLY\")",
+      "to": "    need(rec[\"schema\"] == (\"hepta.fixed-inputs.mib-subphase-successor.v1\" if successor else \"hepta.fixed-inputs.mib-subphase.v1\") and rec[\"phase_index\"] == index\n         and rec[\"subphase_index\"] == subindex and rec[\"subphase_count_for_original_phase\"] == 2 and rec[\"original_phase_extent_ids\"] == whole[\"extent_ids\"] and rec[\"complete_original_phase_here\"] is False\n         and rec[\"collection\"] == \"epic16\" and rec[\"requested_extent_ids\"] == ids and rec[\"requested_body_bytes\"] == phase[\"body_bytes\"] and rec[\"successful_extent_ids\"] == used\n         and [r[\"id\"] for r in rec[\"extents\"]] == ids and rec[\"old_partial_read\"] is False and rec[\"old_partial_reused\"] is False and rec[\"original_phase_output_absent_before_network\"] is True\n         and rec[\"original_phase_output_absent_after_network\"] is True and rec[\"previous_fragmented_output_absent_before_network\"] is True and rec[\"previous_fragmented_output_absent_after_network\"] is True\n         and rec[\"old_output_absence_is_not_historical_nonexecution\"] is True and rec[\"only_this_bound_subphase_executed\"] is True, \"ONE_BOUND_SUBPHASE_ONLY\")",
+      "old_line_start": 794
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(set(binding) == {\"schema\",\"collection\",\"prefix_status_original\",\"phases\",\"recoveries\",\"mib_recoveries\",\n                         \"metadata_definition_source\"}\n         and binding[\"schema\"] == \"hepta.fixed-inputs.assembly-binding.v9\" and binding[\"collection\"] == \"epic16\"\n         and binding[\"metadata_definition_source\"] == MIB_V2, \"EXACT_COMPLETE_SOURCE_BINDING\")",
+      "to": "    need(set(binding) == {\"schema\",\"collection\",\"prefix_status_original\",\"phases\",\"recoveries\",\"mib_recoveries\", \"metadata_definition_source\"}\n         and binding[\"schema\"] == \"hepta.fixed-inputs.assembly-binding.v9\" and binding[\"collection\"] == \"epic16\" and binding[\"metadata_definition_source\"] == MIB_V2, \"EXACT_COMPLETE_SOURCE_BINDING\")",
+      "old_line_start": 834
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(all(type(x[\"phase_index\"]) is int and type(x[\"subphase_index\"]) is int for x in binding[\"phases\"]),\n         \"STRICT_PHASE_INDICES\")",
+      "to": "    need(all(type(x[\"phase_index\"]) is int and type(x[\"subphase_index\"]) is int for x in binding[\"phases\"]), \"STRICT_PHASE_INDICES\")",
+      "old_line_start": 838
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need([x[\"repair_id\"] for x in binding[\"mib_recoveries\"]] ==\n         [\"epic11_03\",\"epic14_01\",\"epic15_02\",\"epic17_01\",\"epic18_01\",\"epic20_subphase2_01\"], \"SIX_FIXED_MIB_RECOVERIES\")",
+      "to": "    need([x[\"repair_id\"] for x in binding[\"mib_recoveries\"]] == [\"epic11_03\",\"epic14_01\",\"epic15_02\",\"epic17_01\",\"epic18_01\",\"epic20_subphase2_01\"], \"SIX_FIXED_MIB_RECOVERIES\")",
+      "old_line_start": 847
+    },
+    {
+      "kind": "parenthesized_guard_whitespace_only",
+      "from": "    need(set(chosen) == {e[\"id\"] for e in plan[\"extents\"] if e[\"collection\"] == \"epic16\"}\n         and len(chosen) == 173 and len(missing) == len(R[\"extent_replacements\"]) == 22\n         and len(R[\"fragmented_sources\"]) == 18\n         and sum(x[\"selected_part_count\"] for x in R[\"fragmented_sources\"]) == 708,\n         \"COMPLETE_UNIQUE_TYPED_COVERAGE\")",
+      "to": "    need(set(chosen) == {e[\"id\"] for e in plan[\"extents\"] if e[\"collection\"] == \"epic16\"} and len(chosen) == 173 and len(missing) == len(R[\"extent_replacements\"]) == 22 and len(R[\"fragmented_sources\"]) == 18\n         and sum(x[\"selected_part_count\"] for x in R[\"fragmented_sources\"]) == 708, \"COMPLETE_UNIQUE_TYPED_COVERAGE\")",
+      "old_line_start": 859
+    },
+    {
+      "kind": "local_defined_historical_prefix_projection",
+      "from": "def copy_original(root, evidence, name, pin, cap=262144):\n    pin_required(pin, cap)\n",
+      "to": "def copy_original(root, evidence, name, pin, cap=262144):\n    if type(pin) is dict and \"stat\" in pin:\n        need(name == \"prefix_receipt.original.json\" and root in\n             (TASK/\"phase_10\", TASK/\"phase_11_successor_01\", TASK/\"phase_12\")\n             and set(pin) == {\"bytes\",\"sha256\",\"git_blob\",\"stat\"}, \"DEFINED_HISTORICAL_PREFIX_OBSERVATION\")\n        s = pin[\"stat\"]\n        need(type(s) is list and len(s) == 7 and all(type(x) is int for x in s)\n             and min(s[:5]) >= 0 and s[1] > 0 and s[2] == pin[\"bytes\"]\n             and s[5] & 0o170000 == 0o100000 and s[6] == 1, \"HISTORICAL_REGULAR_STAT7\")\n        pin = {k:pin[k] for k in (\"bytes\",\"sha256\",\"git_blob\")}\n    pin_required(pin, cap)\n"
+    },
+    {
+      "kind": "fresh_binding_schema",
+      "from": "\"hepta.fixed-inputs.assembly-binding.v9\"",
+      "to": "\"hepta.fixed-inputs.assembly-binding.v10\""
+    }
+  ],
+  "checks": {
+    "old_bytes": 65535,
+    "new_bytes": 64051,
+    "old_lines": 890,
+    "new_lines": 758,
+    "edits": [
+      {
+        "index": 1,
+        "original_line": 59,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 2,
+        "original_line": 85,
+        "old_lines": 4,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 3,
+        "original_line": 94,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 4,
+        "original_line": 104,
+        "old_lines": 5,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 5,
+        "original_line": 113,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 6,
+        "original_line": 131,
+        "old_lines": 4,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 7,
+        "original_line": 135,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 8,
+        "original_line": 138,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 9,
+        "original_line": 144,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 10,
+        "original_line": 154,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 11,
+        "original_line": 157,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 12,
+        "original_line": 164,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 13,
+        "original_line": 191,
+        "old_lines": 4,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 14,
+        "original_line": 197,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 15,
+        "original_line": 204,
+        "old_lines": 11,
+        "new_lines": 5,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 16,
+        "original_line": 227,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 17,
+        "original_line": 238,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 18,
+        "original_line": 255,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 19,
+        "original_line": 264,
+        "old_lines": 18,
+        "new_lines": 8,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 20,
+        "original_line": 283,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 21,
+        "original_line": 291,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 22,
+        "original_line": 296,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 23,
+        "original_line": 313,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 24,
+        "original_line": 336,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 25,
+        "original_line": 341,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 26,
+        "original_line": 349,
+        "old_lines": 3,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 27,
+        "original_line": 364,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 28,
+        "original_line": 372,
+        "old_lines": 4,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 29,
+        "original_line": 388,
+        "old_lines": 7,
+        "new_lines": 3,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 30,
+        "original_line": 397,
+        "old_lines": 5,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 31,
+        "original_line": 406,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 32,
+        "original_line": 430,
+        "old_lines": 8,
+        "new_lines": 4,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 33,
+        "original_line": 439,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 34,
+        "original_line": 444,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 35,
+        "original_line": 447,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 36,
+        "original_line": 449,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 37,
+        "original_line": 490,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 38,
+        "original_line": 497,
+        "old_lines": 3,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 39,
+        "original_line": 505,
+        "old_lines": 10,
+        "new_lines": 5,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 40,
+        "original_line": 599,
+        "old_lines": 3,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 41,
+        "original_line": 610,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 42,
+        "original_line": 616,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 43,
+        "original_line": 626,
+        "old_lines": 6,
+        "new_lines": 3,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 44,
+        "original_line": 634,
+        "old_lines": 3,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 45,
+        "original_line": 642,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 46,
+        "original_line": 645,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 47,
+        "original_line": 651,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 48,
+        "original_line": 677,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 49,
+        "original_line": 695,
+        "old_lines": 6,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 50,
+        "original_line": 704,
+        "old_lines": 5,
+        "new_lines": 3,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 51,
+        "original_line": 753,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 52,
+        "original_line": 763,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 53,
+        "original_line": 775,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 54,
+        "original_line": 794,
+        "old_lines": 12,
+        "new_lines": 6,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 55,
+        "original_line": 834,
+        "old_lines": 4,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 56,
+        "original_line": 838,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 57,
+        "original_line": 847,
+        "old_lines": 2,
+        "new_lines": 1,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      },
+      {
+        "index": 58,
+        "original_line": 859,
+        "old_lines": 5,
+        "new_lines": 2,
+        "quoted_literals_unchanged": true,
+        "nonwhitespace_unchanged": true
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true,
+    "candidate_execution": false,
+    "ast": false
+  },
+  "logic_scope": "Local projection only for exact historical prefix-copy paths and stat7 layout; global pin_required remains byte-for-byte strict. Fresh v10 binding schema.",
+  "candidate_execution": false,
+  "AST": false,
+  "H_calls": false,
+  "Git_ref_mutation": false
+}

@@ -1,0 +1,24 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-bank-affinity-exec-20261218-v7.py",
+    "f17f11cc4b5f579defacab23720d5f01ea8143c01b348dde572fa672305bcdbe",
+    "REQUIRES_EXACT_BINDING_SHA256"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stdin": "{\n  \"schema\": \"epic16-normal-affinity-exec-binding-v2\",\n  \"stage\": \"E\",\n  \"memory_max_bytes\": null,\n  \"metadata_input_budget\": null,\n  \"arguments\": {\n    \"media-root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/media_01\",\n    \"media-manifest-sha256\": \"REQUIRES_ACTUAL_COMPLETE_MEDIA_MANIFEST_SHA256\",\n    \"media-result-sha256\": \"REQUIRES_ACTUAL_COMPLETE_P_RESULT_SHA256\",\n    \"model-dir\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/assembly_model_02/model\",\n    \"model-api\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/source/model_api.original.json\",\n    \"runtime-lock\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/source/runtime_lock.original.json\",\n    \"output-dir\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/bank_01\",\n    \"source-manifest-sha256\": \"6e6583cb625dc0e47dc6057a1ba44e8c569adc502d7b3003e0b80613f56b0cbc\"\n  }\n}\n",
+  "idempotency_key": "ndu-epic16-bank-v10-e-root-20261218-v1",
+  "timeout_seconds": 600,
+  "memory_max_bytes": null,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

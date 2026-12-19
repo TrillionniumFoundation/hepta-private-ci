@@ -1,0 +1,739 @@
+{
+  "schema": "hepta.control-theory.epic16-v10-graph-driver-static-review.v1",
+  "inputs": [
+    {
+      "role": "v10_graph",
+      "git_blob": "b52f6bf55ac10d7b5944a970f6bfd664b8da8a53",
+      "bytes": 64673,
+      "sha256": "bc5384c5336db9467340eab0fbf42958a7f8a99046228a70f11c93e1c939ddcf"
+    },
+    {
+      "role": "v10_driver",
+      "git_blob": "2768978936ee14e425d77380a8da92866c7c62ef",
+      "bytes": 19233,
+      "sha256": "2331b47dcf6bcfe579f6e2f19fa7c3af55b68503a85dd986e004c5241a91921e"
+    },
+    {
+      "role": "v10_delta",
+      "git_blob": "2f7bb85e8d14ee695219b56ab5c8c932a86b2e75",
+      "bytes": 63652,
+      "sha256": "46e1438dc180d9965eb7ce3fb3d946e6b111bec5a0ead758b8b033188eb9276c"
+    },
+    {
+      "role": "v10_cascade_delta",
+      "git_blob": "70dfb66434985ca94d63093a613fee053b100e34",
+      "bytes": 10539,
+      "sha256": "40f130bb3652d13ec9e675aade34105990e335b792c2b15a89c09f328b5b3213"
+    },
+    {
+      "role": "v10_binding",
+      "git_blob": "7441ec29a3a91d7650d2ee5a3e5d2d5eaaf6ffd0",
+      "bytes": 26498,
+      "sha256": "e07f5e8de18c88eb369b1e19f6d2aa29d5ea4f4a82c644089d5f97098e93701d"
+    },
+    {
+      "role": "v10_process",
+      "git_blob": "a7d690d057de48c1f56236c481535166ccf63dfe",
+      "bytes": 31685,
+      "sha256": "149af03bc2bc80bec50c31ba2b485f4ff7f30bb31a460c037fa8922b3bf6df2d"
+    },
+    {
+      "role": "v10_create_graph",
+      "git_blob": "f7f3cbd0e36109e2d3bcf910df43dcba5611034a",
+      "bytes": 86398,
+      "sha256": "3535a8066ea05164a7c07ff30f6c5b8acc642a564bd0fd29249ccc8fb04f9d6c"
+    },
+    {
+      "role": "v10_create_driver",
+      "git_blob": "765dbeb1f702678f2cbd1b52f4c8a2c8f7f44740",
+      "bytes": 25812,
+      "sha256": "9064665a61cde54c10ef82b3f93858ee2c4cd92f14ad8179f8336ff43033c16c"
+    },
+    {
+      "role": "v10_contract",
+      "git_blob": "cd6893882de31a7103d1977a76dbbab18b381ffd",
+      "bytes": 6148,
+      "sha256": "5b98f1c0045cb858f1b9c4f1f3a80154e29f526dcf8699847ef7280bac6529dd"
+    },
+    {
+      "role": "v10_budget",
+      "git_blob": "e4ec78a162145d58e3dd974699715c9c4082c84f",
+      "bytes": 12899,
+      "sha256": "3240b613ebb224ca0ce142c7dac4de204da9f808996234c7e43e2abc0e3ae8bc"
+    },
+    {
+      "role": "v10_delivery",
+      "git_blob": "c3b68320ffb2e4d93aeff6149ca8581430d956ab",
+      "bytes": 7130,
+      "sha256": "14a03dcdcad291b5dec12ad92698a91c215e39b7811473e1ba8213de3f0c75df"
+    }
+  ],
+  "prior_full_review": "13da78a9e33043bd990d8a807f4e5612ba85848d",
+  "actual_predecessor": {
+    "receipt": "80691ea0f8664bad57d2e5bc1beb7574cb0cf1a5",
+    "status": "638fa44df0715585e996a3e273ad1731a776c2c4",
+    "normal_read": "665f510aecb37b72f5cf4cc65e1ea78368e40640",
+    "complete_stdout_bytes": 4271,
+    "stderr_bytes": 0,
+    "exact_stdout": true,
+    "exit_code": 1,
+    "objects": 0,
+    "new_H_calls": false
+  },
+  "historical_identity_shape_audit": "b9a59f006e18354f47a4b5fe5aace40f5a5e1c8b",
+  "historical_identity_domains": {
+    "total": 1085,
+    "summary": {
+      "helper": {
+        "count": 21,
+        "max_bytes": "14150"
+      },
+      "plan": {
+        "count": 21,
+        "max_bytes": "210097"
+      },
+      "prefix_receipt": {
+        "count": 21,
+        "max_bytes": "10194"
+      },
+      "source": {
+        "count": 28,
+        "max_bytes": "44002"
+      },
+      "record_original_identity:transfer": {
+        "count": 48,
+        "max_bytes": "1811"
+      },
+      "binding": {
+        "count": 19,
+        "max_bytes": "57094"
+      },
+      "producer": {
+        "count": 19,
+        "max_bytes": "19194"
+      },
+      "subrange_plan": {
+        "count": 18,
+        "max_bytes": "24870"
+      },
+      "record_original_identity:extent": {
+        "count": 147,
+        "max_bytes": "8295"
+      },
+      "record_original_identity:part": {
+        "count": 743,
+        "max_bytes": "1769"
+      }
+    },
+    "failures": [],
+    "candidate_execution": false,
+    "scope": "Pure recorded JSON integer/hash/domain inspection; not running candidate functions"
+  },
+  "actual_stat7_checks": [
+    {
+      "receipt": "p10s0",
+      "stat_predicates_pass": true,
+      "mode_oct": "100600",
+      "identity_sha256": "985d09aa489dcc983d0dffb9381b0a10300efd736878f00bd3e78fe91d0d6fe9",
+      "identity_git": "8ead1febf31be081c6c8c70e9135db23124bb455"
+    },
+    {
+      "receipt": "p11s0",
+      "stat_predicates_pass": true,
+      "mode_oct": "100600",
+      "identity_sha256": "985d09aa489dcc983d0dffb9381b0a10300efd736878f00bd3e78fe91d0d6fe9",
+      "identity_git": "8ead1febf31be081c6c8c70e9135db23124bb455"
+    },
+    {
+      "receipt": "p12s0",
+      "stat_predicates_pass": true,
+      "mode_oct": "100600",
+      "identity_sha256": "985d09aa489dcc983d0dffb9381b0a10300efd736878f00bd3e78fe91d0d6fe9",
+      "identity_git": "8ead1febf31be081c6c8c70e9135db23124bb455"
+    }
+  ],
+  "graph_exact_delta": {
+    "baseline": {
+      "blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "bytes": 65535,
+      "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451"
+    },
+    "final": {
+      "blob": "b52f6bf55ac10d7b5944a970f6bfd664b8da8a53",
+      "bytes": 64673,
+      "sha256": "bc5384c5336db9467340eab0fbf42958a7f8a99046228a70f11c93e1c939ddcf",
+      "lines": 767
+    },
+    "edits": [
+      {
+        "index": 1,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 2,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 3,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 4,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 5,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 6,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 7,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 8,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 9,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 10,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 11,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 12,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 13,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 14,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 15,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 16,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 17,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 18,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 19,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 20,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 21,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 22,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 23,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 24,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 25,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 26,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 27,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 28,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 29,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 30,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 31,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 32,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 33,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 34,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 35,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 36,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 37,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 38,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 39,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 40,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 41,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 42,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 43,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 44,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 45,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 46,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 47,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 48,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 49,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 50,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 51,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 52,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 53,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 54,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 55,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 56,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 57,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 58,
+        "kind": "parenthesized_guard_whitespace_only",
+        "quoted_literals_equal": true,
+        "nonwhitespace_equal": true
+      },
+      {
+        "index": 59,
+        "kind": "local_defined_historical_prefix_projection",
+        "from": "def copy_original(root, evidence, name, pin, cap=262144):\n    pin_required(pin, cap)\n",
+        "to": "def copy_original(root, evidence, name, pin, cap=262144):\n    if type(pin) is dict and \"stat\" in pin:\n        need(name == \"prefix_receipt.original.json\" and root in\n             (TASK/\"phase_10\", TASK/\"phase_11_successor_01\", TASK/\"phase_12\")\n             and set(pin) == {\"bytes\",\"sha256\",\"git_blob\",\"stat\"}, \"DEFINED_HISTORICAL_PREFIX_OBSERVATION\")\n        s = pin[\"stat\"]\n        need(type(s) is list and len(s) == 7 and all(type(x) is int for x in s)\n             and min(s[:5]) >= 0 and s[1] > 0 and s[2] == pin[\"bytes\"]\n             and s[5] & 0o170000 == 0o100000 and s[6] == 1, \"HISTORICAL_REGULAR_STAT7\")\n        pin = {k:pin[k] for k in (\"bytes\",\"sha256\",\"git_blob\")}\n    pin_required(pin, cap)\n"
+      },
+      {
+        "index": 60,
+        "kind": "fresh_binding_schema",
+        "from": "\"hepta.fixed-inputs.assembly-binding.v9\"",
+        "to": "\"hepta.fixed-inputs.assembly-binding.v10\""
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true,
+    "global_pin_unchanged": true,
+    "candidate_execution": false,
+    "AST": false
+  },
+  "driver_and_binding_delta": {
+    "driver_edits": [
+      {
+        "from": "\"hepta.fixed-inputs.assembly.v9\"",
+        "to": "\"hepta.fixed-inputs.assembly.v10\"",
+        "occurrences": 1
+      },
+      {
+        "from": "\"ndu-fixed-input-source-graph-20261218-v4.py\"",
+        "to": "\"ndu-fixed-input-source-graph-20261218-v5.py\"",
+        "occurrences": 1
+      },
+      {
+        "from": "{\"bytes\":65535,\"sha256\":\"d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451\",\"git_blob\":\"324e5c84e8c625bcb626479840427fe7e8b55c26\"}",
+        "to": "{\"bytes\":64673,\"sha256\":\"bc5384c5336db9467340eab0fbf42958a7f8a99046228a70f11c93e1c939ddcf\",\"git_blob\":\"b52f6bf55ac10d7b5944a970f6bfd664b8da8a53\"}",
+        "occurrences": 1
+      },
+      {
+        "from": "\"ndu-fixed-input-assembly-epic-v9-20261218.py\"",
+        "to": "\"ndu-fixed-input-assembly-epic-v10-20261218.py\"",
+        "occurrences": 1
+      },
+      {
+        "from": "\"assembly_epic16_09\"",
+        "to": "\"assembly_epic16_10\"",
+        "occurrences": 1
+      }
+    ],
+    "driver_forward_exact": true,
+    "driver_reverse_exact": true,
+    "binding_only_schema": true,
+    "all_21_original_receipt_tuples_and_H_strings_unchanged": true,
+    "artifact_identities_checked": [
+      "graph",
+      "assembler",
+      "GRAPH_EXACT_DELTA",
+      "EXACT_DELTA",
+      "PROTOCOL",
+      "BUDGET_REPORT",
+      "BINDING",
+      "PROCESS",
+      "IDENTITY_AUDIT"
+    ],
+    "candidate_execution": false,
+    "AST": false
+  },
+  "request_and_create": {
+    "checks": [
+      {
+        "label": "PROCESS_UNCHANGED_host",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_executable",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_cwd",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_env",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_timeout_seconds",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_memory_max_bytes",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_cpu_quota_percent",
+        "passed": true
+      },
+      {
+        "label": "PROCESS_UNCHANGED_nice",
+        "passed": true
+      },
+      {
+        "label": "EXACT_BINDING_STDIN",
+        "passed": true
+      },
+      {
+        "label": "FLAGS",
+        "passed": true
+      },
+      {
+        "label": "DRIVER_PATH",
+        "passed": true
+      },
+      {
+        "label": "SOURCE_BINDING_SHA",
+        "passed": true
+      },
+      {
+        "label": "FRESH_KEY",
+        "passed": true
+      },
+      {
+        "label": "STDIN_CAP",
+        "passed": true
+      },
+      {
+        "label": "CREATE_4FIELDS_v10_create_graph",
+        "passed": true
+      },
+      {
+        "label": "CREATE_HOST_ABSENT_v10_create_graph",
+        "passed": true
+      },
+      {
+        "label": "CREATE_PATH_v10_create_graph",
+        "passed": true
+      },
+      {
+        "label": "CREATE_EXACT_B64_v10_create_graph",
+        "passed": true
+      },
+      {
+        "label": "SOURCE_CAP_v10_create_graph",
+        "passed": true
+      },
+      {
+        "label": "CREATE_4FIELDS_v10_create_driver",
+        "passed": true
+      },
+      {
+        "label": "CREATE_HOST_ABSENT_v10_create_driver",
+        "passed": true
+      },
+      {
+        "label": "CREATE_PATH_v10_create_driver",
+        "passed": true
+      },
+      {
+        "label": "CREATE_EXACT_B64_v10_create_driver",
+        "passed": true
+      },
+      {
+        "label": "SOURCE_CAP_v10_create_driver",
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "candidate_execution": false,
+    "H_calls": false
+  },
+  "independent_budget": {
+    "predecessor": "039a944c8e0c6b1a706b7b7074379d6deb6f3cd9",
+    "files": 68,
+    "file_changes": {
+      "source_graph.original.py": -862,
+      "source.original.py": 2,
+      "binding.original.json": 1
+    },
+    "known_file_bytes": 858694,
+    "known_final_receipt_bytes": 115586,
+    "known_total": 974280,
+    "reserve": 40668,
+    "upper": 1014948,
+    "margin": 33628,
+    "final_upper": 156254,
+    "source_bytes_saved": 859,
+    "guards_unchanged": {
+      "metadata_total": 1048576,
+      "one_file_and_final": 262144,
+      "resource_json_each": 8192,
+      "stat_each": 160
+    },
+    "shape_unchanged": {
+      "objects": 16,
+      "canonical": 173,
+      "parts": 708,
+      "contexts": 18,
+      "history_entries": 5,
+      "cost_records": 22
+    },
+    "calculation_scope": "Pure known JSON sizes from independently completed V9 shape, exact original-body deltas, no candidate execution"
+  },
+  "all_68_file_sizes_equal_to_author": true,
+  "output_boundary": {
+    "success_metadata_upper_bytes": 1014948,
+    "remaining_bytes": 33628,
+    "final_receipt_upper_bytes": 156254,
+    "actual_assembly": false,
+    "all_failures_durably_published": false,
+    "raw_receipts_and_historical_stat_not_reserialized": true,
+    "root_actual_source_readback_and_runtime_authority_required": true
+  },
+  "separate_scope": {
+    "P_closure_shim": "repo_audit_v2 separate peer; not claimed by this report",
+    "real_payloads_rehashed_here": false,
+    "source_caps_and_JSON_sizes_only": true
+  },
+  "operations": {
+    "candidate_AST": false,
+    "candidate_import_or_execution": false,
+    "oracle_or_rng": false,
+    "H_calls": false,
+    "Git_ref_mutation": false
+  },
+  "all_static_predicates_passed": true
+}
