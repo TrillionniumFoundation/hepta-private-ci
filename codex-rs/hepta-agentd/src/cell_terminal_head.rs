@@ -39,6 +39,11 @@ use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
 use crate::verify_decision_replay_bindings_v1;
 
+#[path = "cell_terminal_cohort.rs"]
+mod cohort;
+pub use cohort::CellTerminalCohortFitAttemptV1;
+pub use cohort::FrozenCellTerminalCohortV1;
+
 #[path = "cell_terminal_head_publication.rs"]
 mod publication;
 pub use publication::CellTerminalHeadLoadSpecV1;
