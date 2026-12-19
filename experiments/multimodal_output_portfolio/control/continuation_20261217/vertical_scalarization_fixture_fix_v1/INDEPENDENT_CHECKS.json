@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.vertical-fixture.independent-static-checks.v1",
+  "package": "bb6379429d9fdfd0f1d4ef2f283023da549c4696",
+  "source": {
+    "bytes": 21270,
+    "sha256": "5462a9788a69cb17f6dcd290a560ea4d1466fe22034a32f6dabec5b605edfa91",
+    "git_blob": "d5dd7470e3689bf252775fcb36abf93d73ae3e9e"
+  },
+  "preimage": {
+    "bytes": 20041,
+    "sha256": "26ce5434cc671c6cdea80f2f73f164e1ad52376eed94d9f3190b1472b7eda40f",
+    "git_blob": "1bc3d8b8bb9dedde1ab1fbc3af5d29cd70c9c1b9"
+  },
+  "fresh_ref": "04fd2c68972da9cec219cc1550e74120877c0f91",
+  "checks": [
+    {
+      "name": "fresh_preimage_git",
+      "passed": true
+    },
+    {
+      "name": "preimage_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "after_git_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "single_literal_replacement",
+      "passed": true
+    },
+    {
+      "name": "exact_forward_plus_append",
+      "passed": true
+    },
+    {
+      "name": "exact_reverse",
+      "passed": true
+    },
+    {
+      "name": "all_seven_old_test_bodies_unchanged",
+      "passed": true
+    },
+    {
+      "name": "one_new_test",
+      "passed": true
+    },
+    {
+      "name": "531_lines",
+      "passed": true
+    },
+    {
+      "name": "no_import_dependency_changes",
+      "passed": true
+    },
+    {
+      "name": "same_actual_e096_preimage",
+      "passed": true
+    },
+    {
+      "name": "new_negative_cases_rebind_real_profile_and_objective",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "read_scope": {
+    "new_tests": "Full 531-line file, full delta and 47-line patch, full contract.",
+    "vertical": "Actual consumer 205–267, 342–383; no full-file rereview claim.",
+    "scoring": "Full 170-line source 0d7be0b8a5731013cbe8bc0265889e652e35f2fd.",
+    "evaluator": "Entry 84–95 in 12cb16fb406350fc9a91024855d170af7dcd690e.",
+    "objective": "427e6c01: soft mapping 687–711, profile validation 1165–1169, profile hash 1285–1290; compiler24c56904504effc64cc7964149a3a845ec83217c soft validation 241–249 and semantic bytes 400–424."
+  },
+  "candidate_executed": false,
+  "ast": false,
+  "h": false,
+  "ref": false,
+  "actual_ci_archive_reverified_here": false
+}

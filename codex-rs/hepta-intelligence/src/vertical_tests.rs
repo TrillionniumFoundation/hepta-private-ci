@@ -145,7 +145,7 @@ fn objective_profile() -> ObjectiveAdmissionProfileV1 {
             expected_unit: "ratio".to_string(),
             expected_direction: ObjectiveSoftDirectionV1::Maximize,
             dimension: id("quality.ratio"),
-            baseline_weight: FixedQ32::from_raw(1_i64 << 31),
+            baseline_weight: FixedQ32::ONE,
         }],
         evidence_requirements: vec![ObjectiveEvidenceProfileV1 {
             source_requirement_id: "evidence.quality".to_string(),
@@ -498,4 +498,34 @@ fn omitted_cognitive_read_evidence_fails_closed() {
         ReadOnlyVerticalError::ReadEvidenceOmitted(item)
             if item == "context.memory.read"
     ));
+}
+
+#[test]
+fn vertical_rejects_incomplete_scalarization_before_unique_pareto_recommendation() {
+    let valid = must(run_read_only_vertical(vertical_request()));
+    assert_eq!(
+        valid.ndu.base.disposition,
+        codex_hepta_ndu::EvaluationDisposition::UniqueParetoRecommendation
+    );
+
+    for weight in [FixedQ32::ZERO, FixedQ32::from_raw(1_i64 << 31)] {
+        let mut request = vertical_request();
+        request.objective_profile.soft_dimensions[0].baseline_weight = weight;
+        request.objective_context =
+            objective_context(&request.objective_profile, &request.objective_envelope);
+        let outcome = must(admit_and_compile_objective_v1(
+            &request.objective_envelope,
+            &request.objective_profile,
+            &request.objective_context,
+        ));
+        let objective = must(outcome.compile_result);
+        request.context.objective_digest = objective.objective.semantic_digest;
+
+        let error = run_read_only_vertical(request)
+            .expect_err("an incomplete weight sum must reject even with a unique Pareto winner");
+        assert!(matches!(
+            error,
+            ReadOnlyVerticalError::Ndu(codex_hepta_ndu::NduError::IncompleteScalarization)
+        ));
+    }
 }

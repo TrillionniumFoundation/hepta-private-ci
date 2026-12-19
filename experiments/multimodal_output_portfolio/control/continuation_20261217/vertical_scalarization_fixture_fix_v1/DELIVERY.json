@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.intelligence.vertical-fixture.final-delivery.v1",
+  "fixed_preimage_ref": "04fd2c68972da9cec219cc1550e74120877c0f91",
+  "apply": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/vertical_tests.rs",
+      "before": "1bc3d8b8bb9dedde1ab1fbc3af5d29cd70c9c1b9",
+      "after": "d5dd7470e3689bf252775fcb36abf93d73ae3e9e",
+      "mode": "100644"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "vertical_tests.rs",
+      "bytes": 21270,
+      "sha256": "5462a9788a69cb17f6dcd290a560ea4d1466fe22034a32f6dabec5b605edfa91",
+      "git_blob": "d5dd7470e3689bf252775fcb36abf93d73ae3e9e"
+    },
+    {
+      "name": "EXACT_DELTA.json",
+      "bytes": 2120,
+      "sha256": "0d6db7bffeb4d581d2897cb5d9769e0e57cbfeb33cb2ccf04494da93740f7607",
+      "git_blob": "4605eb60d26d131669538501173378d88631a0b3"
+    },
+    {
+      "name": "SOURCE.patch",
+      "bytes": 2117,
+      "sha256": "7b7244ae7e041c1de04aa31e1eb74d70228b2e13350f9519a893391f43742aa8",
+      "git_blob": "f74247a38f04751cb33d4f5511dd085203c4b69a"
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "bytes": 3403,
+      "sha256": "b2fa7b11648b4f5aec19d11956b8062f825df0951e6a6cbc193d9ab035d8f6ef",
+      "git_blob": "5d8efa8aa804d16dedf0bfb0f243ea9b94bc6425"
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 2031,
+      "sha256": "2aa3d5f110422e231faba0b5a9ade3c8fb30ec21d90ebc0d971ca49e069a0de6",
+      "git_blob": "adea4613c3282c6585c9baf92f5622de57265419"
+    },
+    {
+      "name": "REVIEW_PACKAGE.json",
+      "bytes": 2574,
+      "sha256": "a96fe129df743675997e67a5855c790c428807408cceacbfbb4fda076f18a456",
+      "git_blob": "bb6379429d9fdfd0f1d4ef2f283023da549c4696"
+    },
+    {
+      "name": "INDEPENDENT_PEER_ZH.md",
+      "bytes": 3019,
+      "sha256": "d18c41661dcb92bfae891cdb0580ac9ba34f27b64913ce2c674db5864e33f302",
+      "git_blob": "055dbc5699d574737eae3eb3007b4e7be8d521e9"
+    },
+    {
+      "name": "INDEPENDENT_CHECKS.json",
+      "bytes": 2185,
+      "sha256": "6bf27371bf6244a4417baf94030e04b759a5e1eee1c92063c162d93429623e4b",
+      "git_blob": "113a43fc38aff4521687203ed6fd8a44e8009e64"
+    },
+    {
+      "name": "INDEPENDENT_DELIVERY.json",
+      "bytes": 793,
+      "sha256": "18e84d67e0e5595040ac55cf965a5da198883289ca7ccb929b82818752fb7dc1",
+      "git_blob": "14727ad760fcd85773ac68a055051eeb31535341"
+    }
+  ],
+  "actual_old_failure_delivery": {
+    "bytes": 6117,
+    "sha256": "797dca160b537cd798b2230570f417b5b4c1ec9fc932230723b9f5b9e33608f0",
+    "git_blob": "8d11f413a76b93ef431406ecb0eb3c289b251f25"
+  },
+  "root_must_fresh_check_preimage_before_application": true,
+  "changes": {
+    "rust_files": 1,
+    "added_lines": 31,
+    "deleted_lines": 1,
+    "original_test_leaves": 7,
+    "new_test_leaves": [
+      "vertical_tests::vertical_rejects_incomplete_scalarization_before_unique_pareto_recommendation"
+    ],
+    "original_failed_leaves": [
+      "vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority",
+      "vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering"
+    ],
+    "production_logic_changed": false
+  },
+  "independent_static_peer_no_blocker": true,
+  "compiled_or_executed": false,
+  "refs_or_H_changed": false,
+  "new_gate_source": null,
+  "gate_preparation_constraints": {
+    "whole_crates_unchanged": true,
+    "old_33_required_semantics_retained": true,
+    "correct_exact_history_classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+    "include_main_shared_feature_three_new_tests": true,
+    "add_two_old_failed_vertical_tests_and_one_new_rejection_test": true,
+    "total_testcase_count": null,
+    "budgets_unchanged": true,
+    "old_failed_event_not_replayed": true
+  }
+}
