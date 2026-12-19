@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.neural-media.root-margin-budget.v1",
+  "status": "prepared_not_executed",
+  "same_old_scientific_budget": true,
+  "limits": {
+    "whole_seconds": 600,
+    "child_absolute_offset_seconds": 576,
+    "cleanup_seconds": 2,
+    "cpu_soft_seconds": 480,
+    "cpu_hard_seconds": 481,
+    "memory_bytes": 1073741824,
+    "cpus": 1,
+    "output_bytes": 100663296,
+    "parent_reserve_bytes": 524288,
+    "log_bytes_per_stream": 32768,
+    "online_included": false
+  },
+  "outer_request": {
+    "timeout_seconds": 600,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "outputs": {
+    "child_files": 485,
+    "parent_phase_log_files": 3,
+    "parent_receipt_files": 1,
+    "parent_manifest_files": 1,
+    "success_files": 490,
+    "failure_inventory_bound": 514,
+    "full_checkpoint_bytes": 56244364,
+    "child_per_file_cap_sum": 100104332,
+    "parent_reserved_bytes": 524288,
+    "cap_sum_plus_parent_reserve": 100628620,
+    "total_cap_bytes": 100663296,
+    "remaining_cap_headroom": 34676,
+    "max_file_bytes": 4194304,
+    "content_gate_compact_bytes": 4096,
+    "decision_file_cap": 16384,
+    "tree_file_cap": 131072,
+    "verification_file_cap": 262144,
+    "extra_output_files": 0
+  },
+  "changed_sources": [
+    "neural_media_model.py",
+    "neural_media_worker.py",
+    "run_training_parent.py"
+  ],
+  "unchanged_sources": [
+    "neural_media_codecs.py",
+    "neural_media_tree.py",
+    "empirical_entropic_interval.py",
+    "admit_training_inputs.py",
+    "frozen_phase.py"
+  ],
+  "actual": {
+    "complete": null,
+    "wall_seconds": null,
+    "cpu_seconds": null,
+    "peak_rss_bytes": null,
+    "accepted_proposals": null,
+    "per_file_sizes": null
+  },
+  "interpretation": [
+    "Counts are static source schedule, not observed results.",
+    "Finite additional loops do not prove 480 CPU seconds or 1GiB suffices. Existing parent/phase/hard limits remain required.",
+    "Same independent output caps reject excess metadata; no silent budget increase or truncation.",
+    "Four quality strict gains and CE may have no jointly feasible proposal; hold is a valid recorded scientific outcome.",
+    "Zero-count canonical paths remain in tree files and fixed mu; strict interval input excludes only zero mass, never failed positive mass.",
+    "Repair and per-solve CPU/wall observations are subsets of worker cost, never added again.",
+    "17024 remains the tree count; proposal output heads and decodes are separately counted.",
+    "Small matrices do not prove native LAPACK peak memory or completion within original limits.",
+    "Fixed equality/radius rejection is not a margin-inequality infeasibility proof.",
+    "No new output files or larger output caps; proposal projection includes mutually exclusive diagnostic fields."
+  ],
+  "fixed_tree_work": {
+    "arms": 4,
+    "rounds_per_arm": 4,
+    "proposal_count": 16,
+    "proposal_surrogate_graphs": 16,
+    "new_encoder_forwards": 0,
+    "contexts_per_batch": 8,
+    "train_contexts": 8,
+    "eval_contexts": 8,
+    "tree_batches": 28,
+    "actual_trees": 224,
+    "canonical_paths_per_tree": 73,
+    "actual_payloads_per_tree": 76,
+    "policy_nodes_per_tree": 9,
+    "actual_head_emissions": 17024,
+    "actual_byte_decodes": 17024,
+    "actual_policy_calls": 2016,
+    "canonical_leaf_scores": 16352,
+    "strict_interval_calls": 28,
+    "strict_positive_atoms_lower": 28,
+    "strict_positive_atoms_upper": 16352,
+    "oracle_calls": 4,
+    "full_checkpoints": 17,
+    "checkpoint_bytes": 56244364,
+    "representative_media_files": 128,
+    "rng_calls_in_trajectories": 0,
+    "automatic_retries": 0
+  },
+  "retained_completion_work": {
+    "content_summaries": 28,
+    "content_gate_decisions": 16,
+    "modality_fraction_additions": 65408,
+    "text_emissions": 4256,
+    "max_visited_text_rows_per_emission": 63,
+    "max_text_row_visits": 268128,
+    "max_finite_score_visits": 68908896,
+    "largest_frozen_target_text_bytes": 24,
+    "max_edit_distance_cell_updates": 6435072,
+    "extra_candidate_evaluations": 0,
+    "max_argmax_key_calls": 68908896
+  },
+  "added_proposal_work": {
+    "soft_candidates": 16,
+    "repair_attempts": 16,
+    "extra_actual_tree_evaluations": 0,
+    "slots_per_attempt": 25,
+    "train_roots": 8,
+    "anchors_per_attempt": 123,
+    "legal_competitors_per_probe": 22009,
+    "lstsq_calls_per_completed_stage": 400,
+    "dtype": "float64",
+    "driver": "gelsd",
+    "rcond": "1/1099511627776",
+    "max_A": [
+      8,
+      17
+    ],
+    "max_B": [
+      8,
+      257
+    ],
+    "max_solution": [
+      17,
+      257
+    ],
+    "root_initial_calls": [
+      128,
+      256
+    ],
+    "root_text_head_calls": [
+      128,
+      256
+    ],
+    "root_text_byte_decodes": [
+      128,
+      256
+    ],
+    "total_model_output_heads_and_decodes": [
+      17152,
+      17280
+    ],
+    "legal_integer_comparators_upper": 704288,
+    "full_root_F32_logit_words_upper": 4210688,
+    "edit_word_pairs_upper": 1747600,
+    "new_encoder_forwards": 0,
+    "automatic_retries": 0,
+    "all_loops_consume_original_clock": true
+  },
+  "algorithm_parameters": {
+    "old_nominal_soft_step": "1/8",
+    "gamma": "1/256",
+    "equality_target": "1/128",
+    "new_combined_head_radius": "8",
+    "exact_F32_units": "2^-149",
+    "margin_threshold_units": "2^141",
+    "radius_squared_threshold_units": "64*2^298",
+    "post_F32_radius_all_25_slots": true,
+    "posthoc_clamp": false,
+    "backoff": false,
+    "total_soft_plus_repair_norm_certified": false
+  },
+  "proposal_json": {
+    "cap": 32768,
+    "synthetic_union_compact_bytes": 25815,
+    "headroom": 6953,
+    "actual_output_measured": false
+  }
+}

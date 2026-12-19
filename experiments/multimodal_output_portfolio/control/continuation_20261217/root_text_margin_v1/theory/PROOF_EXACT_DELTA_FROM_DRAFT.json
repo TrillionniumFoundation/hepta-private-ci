@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.exact-text-replacement-delta.v1",
+  "old_git": "701978c222745ccabfda927453727aeccae6357f",
+  "new_git": "fc08a66c496f659fcf0184ab3a353b7904ac6e40",
+  "replacements": [
+    {
+      "old": "本文只改变后继 proposal 的设计，不改已冻结模型、codec、四臂树、接受门或既有原件。",
+      "new": "本文推导后继 proposal 的设计并核新版本接入；不覆盖旧冻结源、四臂树、接受门或既有原件。"
+    },
+    {
+      "old": "完整树为 a7a224d1490d709f61f760cd1213bbcb05403793，worker 为 0060823f7dfd25f9e9af89a942f0e983f0ba6d45。",
+      "new": "完整树为 a7a224d1490d709f61f760cd1213bbcb05403793，原 worker 为 0060823f7dfd25f9e9af89a942f0e983f0ba6d45。\n最终待运行候选 model 为 d04a0e3519fa555361b0de2bdd6708120834cbaa，worker 为 f68d986eab4690f0190275914694321b2f8c6361；本次已全文静读及逐字正反差分核。"
+    },
+    {
+      "old": "锚必须从本轮 θ_s 的实际 initial 输出取得，记 x_a∈R^16、z_a=(x_a,1)，保留全部 F32 words、mask 和来源身份。",
+      "new": "锚必须从本轮 θ_s 的实际 initial 输出取得，记 x_a∈R^16、z_a=(x_a,1)，在内存冻结同一 F32 张量、mask 和来源；是否持久保存原 words 须与仅保存摘要分开。"
+    },
+    {
+      "old": "设理想系数 B'=B+D，实际系数 \\widehat B=B'+E，每系数 |E|≤ε_w；实际锚与理想锚的坐标差≤ε_x，两个特征都在 [−1,1]^16。",
+      "new": "设理想系数 B'=B+D，实际系数 \\widehat B=B'+E 仍在 [−4,4]，每系数 |E|≤ε_w；实际锚与理想锚的坐标差≤ε_x，两个特征都在 [−1,1]^16。"
+    },
+    {
+      "old": "runtime 当前准备的最小算法是逐槽一次等式最小范数候选：T 目标列为 2γ、其它 256 列为 0，解 ZDᵀ=T−ZBᵀ。",
+      "new": "当前新源采用逐槽一次等式最小范数候选：T 目标列为 2γ、其它 256 列为 0，解 ZDᵀ=T−ZBᵀ。"
+    },
+    {
+      "old": "可固定 CPU F64 solver 的具体 driver/rcond、每槽只解一次、至多 25 次小系统；不引入新大型 QP 框架、回溯或多轮模型尝试。",
+      "new": "新源固定 CPU F64 gelsd、rcond=2^−40、每槽只解一次、25 次小系统；未加入新大型 QP 框架、回溯或多轮模型尝试。"
+    },
+    {
+      "old": "所有槽先在独立临时区形成；全部 F32/盒/半径/实际合法 margin 通过后才一次装入 soft_candidate 的 head0。",
+      "new": "所有槽先在独立临时区形成；F32 盒/合并半径通过后写入独立 trial，再实际核全部合法 margin/目标 bytes；全部通过才返回 trial，原 soft candidate 不被部分修改。"
+    },
+    {
+      "old": "任一失败、异常、到期或不满足 margin，按事前冻结规则返回原未修 soft candidate 并保存状态；不得保留部分已改槽。",
+      "new": "当前源对完整返回的 rank/finite/box/radius/margin 拒绝返回原 soft candidate 并记摘要；lstsq 抛错、非有限 residual 或共享截止异常向外层传播，保已有输出并终止，不声称这些异常均产生完整 fallback 记录。"
+    },
+    {
+      "old": "若另取每 context 一次 pre/post actual root head，则新增最多 256 次 text head 调用及 128 次 initial；实际实现必须分别记账。",
+      "new": "新源每 proposal 先取 8 次 initial/actual root head，进入 trial 后再取 8 次 initial 核特征相等并取 8 次 root head；16 proposal 各项新增上限为 256 次 initial、256 次 text head/byte decode。"
+    },
+    {
+      "old": "可保存 123 个“目标/最强合法竞争者的实际 F32 words、索引、最小 margin”、8 个锚 words 和完整 logits 摘要；合法集合由原 grammar/目标前缀重建。",
+      "new": "当前新源逐锚保 root/head 摘要、实际 payload hex/SHA、跨槽最小精确整数 margin、目标相等及有限值标志；未保存全部锚 words、logits words 或每槽最强竞争者。"
+    },
+    {
+      "old": "每个 proposal 的 repair 字段至少绑定 schema、旧/soft/最终 checkpoint 身份、source/codec/bank/config、arm/static、train context 顺序及 anchor words。",
+      "new": "实际 proposal 外层绑定旧/最终 checkpoint；verification/source/layout 绑定 source/codec/bank 与 arm/static，repair 绑定固定 train 顺序、配置及 root/head 摘要，另保 soft text 参数摘要；未保存完整 soft checkpoint 或 anchor words。"
+    },
+    {
+      "old": "状态区分未开始、局部未收敛/拒绝并回原 soft、完整有限锚通过、全局资源中断；原错误与原 soft proposal 元数据不得被覆盖。",
+      "new": "状态区分未开始、完整返回的局部拒绝并回原 soft、完整有限锚通过、外层异常/资源中断；工作计数只覆盖已完成 proposal，in-flight 异常不由零计数推断无工作，原外层错误与已出版前缀继续保留。"
+    },
+    {
+      "old": "后续源审必须核调用顺序和失败回滚，尤其不能以新 margin 状态偷代原 gated/ungated 决策分支。",
+      "new": "本次模型/worker 静读确认仍只评价每轮一个最终 candidate，原 CE∧四 μ 交集及 ungated 分支不变；没有执行新候选、预填 margin 成功或声明全域最优。"
+    }
+  ],
+  "forward_equal": true,
+  "inverse_equal": true,
+  "mathematical_formulae_changed": false,
+  "candidate_executed": false
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.discrete-text-margin.final-condition-checks.v1",
+  "prior_math_peer": "41bcf5bfc10e5d22d3601448135d87f99dd3c362",
+  "prior_checks": "fa0b5055b93083644b9b6155daf59d97f6611914",
+  "final": {
+    "bytes": 24363,
+    "sha256": "07309f8b3d1804cb9740a20216a43ca781b27f2a2a9c39449b284ad544a72923",
+    "git_blob": "837ef47db7810e74571ea3d55f6ab50ea3945012"
+  },
+  "old": {
+    "bytes": 24299,
+    "sha256": "cd4d65a5358c68250160d308f92815150c2eccfd0208e4c499e0d4b5bdd8712e",
+    "git_blob": "fc08a66c496f659fcf0184ab3a353b7904ac6e40"
+  },
+  "delta": {
+    "bytes": 872,
+    "sha256": "b4236cae073f2300a89fe782f705a060633b7ad39d9107d97e1d738e2d21cd82",
+    "git_blob": "290ff86a1ce2b42ed8486e624b44bb52126eb2cf"
+  },
+  "unique_replacements": 1,
+  "forward_equal": true,
+  "reverse_equal": true,
+  "formula_blocks_unchanged": 11,
+  "correction": {
+    "discovered_by": "ROOT independent review",
+    "missed_by_prior_peer": true,
+    "missing_condition": "old checkpoint text μ < 43/73",
+    "why_needed": "The lower bound new μ >= 43/73 and soft μ=0 alone do not compare new μ to old μ. The added strict bound supplies that comparison.",
+    "scope": "Conditional text improvement only; actual source and all gates unchanged."
+  },
+  "candidate_execution": false,
+  "h": false,
+  "ref": false
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "hepta.root-text-margin-static-review-checks.v1",
+  "checks": [
+    {
+      "check": "source identities",
+      "result": [
+        {
+          "key": "margin:model",
+          "git_blob": "91620b4daa31f7d36a7846b03a01f93424516f66",
+          "bytes": 9560,
+          "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c",
+          "lf_lines": 209
+        },
+        {
+          "key": "margin:new_model",
+          "git_blob": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+          "bytes": 20923,
+          "sha256": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+          "lf_lines": 411
+        },
+        {
+          "key": "margin:model_delta",
+          "git_blob": "b81ee660244b7be2471c572fc82c2f7443dfbff0",
+          "bytes": 13260,
+          "sha256": "2dba163ad9385da8e77e53a5e2a82a8fbede287a96b1e3fbdee9ad8067541664",
+          "lf_lines": 30
+        },
+        {
+          "key": "margin:codec",
+          "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+          "bytes": 11489,
+          "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+          "lf_lines": 292
+        },
+        {
+          "key": "margin:tree",
+          "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+          "bytes": 18204,
+          "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+          "lf_lines": 359
+        },
+        {
+          "key": "margin:worker",
+          "git_blob": "0060823f7dfd25f9e9af89a942f0e983f0ba6d45",
+          "bytes": 24859,
+          "sha256": "9ab541a4c00f7eede9b4d19b133c55823e71a73571b5c0a4078d97c15b8de9d2",
+          "lf_lines": 478
+        },
+        {
+          "key": "margin:new_worker",
+          "git_blob": "f68d986eab4690f0190275914694321b2f8c6361",
+          "bytes": 27500,
+          "sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+          "lf_lines": 510
+        },
+        {
+          "key": "margin:worker_delta",
+          "git_blob": "54435f378ea585431a77218b031dec54afe81128",
+          "bytes": 4680,
+          "sha256": "7f0a41b07eaffa3b8670cbef4ed74775567a54bf7709e297ff486232f60b279e",
+          "lf_lines": 41
+        },
+        {
+          "key": "margin:proof_final",
+          "git_blob": "837ef47db7810e74571ea3d55f6ab50ea3945012",
+          "bytes": 24363,
+          "sha256": "07309f8b3d1804cb9740a20216a43ca781b27f2a2a9c39449b284ad544a72923",
+          "lf_lines": 235
+        }
+      ]
+    },
+    {
+      "check": "exact replacements replay",
+      "result": [
+        {
+          "kind": "model",
+          "old_git": "91620b4daa31f7d36a7846b03a01f93424516f66",
+          "new_git": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+          "old_bytes": 9560,
+          "new_bytes": 20923,
+          "new_sha256": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+          "replacements": 5,
+          "forward": true,
+          "inverse": true
+        },
+        {
+          "kind": "worker",
+          "old_git": "0060823f7dfd25f9e9af89a942f0e983f0ba6d45",
+          "new_git": "f68d986eab4690f0190275914694321b2f8c6361",
+          "old_bytes": 24859,
+          "new_bytes": 27500,
+          "new_sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+          "replacements": 8,
+          "forward": true,
+          "inverse": true
+        }
+      ]
+    },
+    {
+      "check": "fixed candidate train root IDs",
+      "passed": true
+    },
+    {
+      "check": "train lengths and anchors from existing bank declarations",
+      "passed": true,
+      "max_slots": 25,
+      "legal_competitor_count": 22009
+    },
+    {
+      "check": "changed word count / checkpoint unchanged",
+      "changed_words": 109225,
+      "checkpoint_parameters": 827123,
+      "checkpoint_bytes": 3308492
+    },
+    {
+      "check": "all scalar constants exact dyadic",
+      "gamma": "2^-8",
+      "target_logit": "2^-7",
+      "rcond": "2^-40",
+      "additional_text_radius": 8,
+      "old_soft_step": "1/8"
+    },
+    {
+      "check": "exact finite F32 conversion proof",
+      "subnormal": "signed mantissa",
+      "normal": "signed((2^23+mantissa)<< (exponent-1))",
+      "unit": "2^-149",
+      "exponent255": "reject",
+      "runtime_numeric_evaluation": false
+    },
+    {
+      "check": "actual margin and radius integer tests",
+      "margin_threshold": "2^141",
+      "squared_radius_threshold": "2^304",
+      "largest_aggregate_sized_by_box": "strictly less than 2^321",
+      "runtime_numeric_evaluation": false
+    },
+    {
+      "check": "full original class unchanged",
+      "passed": true
+    },
+    {
+      "check": "targets passed only to proposal repair",
+      "actual_tree_build_signature": "build_tree(model, embedding, mask, shared_public)",
+      "model_head_initial_advance_unchanged": true
+    },
+    {
+      "check": "normal returns vs exceptions",
+      "normal_rejection": [
+        "rank or finite solution",
+        "F32 box",
+        "exact combined radius",
+        "actual F32 legal margin or actual bytes"
+      ],
+      "exceptions": "propagate to original outer failure recorder; no invented fallback record"
+    },
+    {
+      "check": "root feature and candidate transaction",
+      "original_soft_mutated_by_repair": false,
+      "trial_copied_after_box_radius": true,
+      "nontext_equal_checked": true,
+      "fresh_roots_checked": true,
+      "all_actual_probes_pass_before_trial_return": true
+    },
+    {
+      "check": "bounded work per complete proposal",
+      "solves": 25,
+      "initial_calls": [
+        8,
+        16
+      ],
+      "head_calls": [
+        8,
+        16
+      ],
+      "byte_decodes": [
+        8,
+        16
+      ],
+      "new_tree_evaluations": 0,
+      "complete_schedule_solves": 400,
+      "complete_schedule_max_initial": 256,
+      "complete_schedule_max_head": 256
+    },
+    {
+      "check": "original acceptance body equality",
+      "passed": true,
+      "eval_selection": false
+    },
+    {
+      "check": "diagnostic reconstruction boundary",
+      "full_soft_checkpoint_saved": false,
+      "full_logits_saved": false,
+      "full_anchor_words_saved": false,
+      "full_gradients_saved": false,
+      "hash_is_not_original_payload": true
+    },
+    {
+      "check": "tree root-retention counting",
+      "root_stop": 1,
+      "nontext_then_stop": 6,
+      "two_nontext": 36,
+      "total": 43,
+      "canonical_paths": 73,
+      "contexts": 8,
+      "affected_numeric_paths_per_context": 4
+    },
+    {
+      "check": "source file capacity",
+      "model_lt_65536": true,
+      "worker_lt_65536": true,
+      "proposal_cap_unchanged": true
+    },
+    {
+      "check": "scope",
+      "candidate_AST": false,
+      "candidate_import": false,
+      "science_execution": false,
+      "numerical_solver": false,
+      "H_mutation": false,
+      "ref_mutation": false,
+      "parent_resource_package_reviewed_here": false
+    },
+    {
+      "check": "static four-content gain baseline prerequisite",
+      "old_text_mu": "strictly less than 43/73",
+      "soft_text_mu": "zero",
+      "scope": "conditional theorem, not measured for future proposals",
+      "exact_delta": "290ff86a1ce2b42ed8486e624b44bb52126eb2cf"
+    }
+  ],
+  "scope": "manual source mathematics plus pure text/hash/data calculations, not candidate execution"
+}

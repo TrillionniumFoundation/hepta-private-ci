@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.root-margin.worker-parent-static-peer-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "repo_audit_v2",
+  "conclusion": "PASS_STATIC_NO_BLOCKER_WITH_RUNTIME_GATE_PENDING",
+  "author_delivery": "1cfb8001c00852c9637c99056f1a3f6b2b000ef2",
+  "artifacts": [
+    {
+      "name": "checks",
+      "bytes": 86074,
+      "sha256": "f06c839f386817fd35bd8b4eb413305aa67331c6dbb664048c369244256cecd8",
+      "git_blob": "1c5770dcbf32e38926a7e1dd3c314e2e7ca343ab",
+      "whole_git_readback_equal": true
+    },
+    {
+      "name": "peer",
+      "bytes": 7031,
+      "sha256": "3c13123527e903da19726b6a19c4b9b00223811d979d74e5fe24867c441e6ec4",
+      "git_blob": "40bd3ccc506cdbaad2259c6c7ae3d7cf298f065f",
+      "lines": 45,
+      "whole_git_readback_equal": true
+    }
+  ],
+  "frozen_sources": {
+    "worker": "f68d986eab4690f0190275914694321b2f8c6361",
+    "parent": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e",
+    "model": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+    "source_manifest": "f5f62997dc7544326e8011b6174f27b7d7581bf5",
+    "source_closure": "4cca8f975120e6b2f27715e98047bd66cc0a6a17",
+    "run": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91",
+    "process": "b991495e7865c43adbc2796e86071a2bc0501e02",
+    "contract": "e05e6353835b316198f391b47f064b63165ad54a",
+    "budget": "653cfd2a1375da65f6ee055498dc03638a4b56f5"
+  },
+  "complementary_reviews": {
+    "model_peer": "fe72dbe52d91596e5804802c003ba9cbef0b0012",
+    "model_delivery": "22a724618b6c180e1491ca6a381e22ddc4165292",
+    "final_math": "837ef47db7810e74571ea3d55f6ab50ea3945012",
+    "final_math_peer": "589488bf65edbf0e9609c757b888a2dbd10e2793",
+    "final_math_checks": "dfc2a4712a77a4905211e210c79a0ed1fa069f48"
+  },
+  "verification": {
+    "data_checks": 705,
+    "all_checks_passed": true,
+    "complete_source_read_lines": {
+      "worker": 510,
+      "parent": 424,
+      "model_interface": 411,
+      "phase": 111,
+      "materializer": 108
+    },
+    "exact_replacements": {
+      "worker": 8,
+      "parent": 11,
+      "model": 5,
+      "run": 2,
+      "materializer_fixed_paths": 10
+    },
+    "stage_sources": 9,
+    "stage_source_bytes": 145406,
+    "task_files": 10,
+    "task_raw_bytes": 151351,
+    "materialized_input_files": 18,
+    "materialized_input_raw_bytes": 299114,
+    "input_stdin_bytes": 403661,
+    "child_files": 485,
+    "success_files": 490,
+    "static_caps_and_reserve_bytes": 100628620,
+    "output_cap_bytes": 100663296,
+    "remaining_cap_headroom_bytes": 34676,
+    "proposal_static_upper_including_lf_bytes": 27467,
+    "proposal_cap_bytes": 32768,
+    "review_predicate_corrections_preserved": 3
+  },
+  "actual_scope": {
+    "materializer_status": "ROOT reported launch 1a28d8f8b51-774e-7fad; latest read status unknown due to transport. Not independently observed here.",
+    "training_job": null,
+    "training_terminal": null,
+    "resource_measurements": null,
+    "actual_scientific_acceptance": null
+  },
+  "actions": {
+    "candidate_execution": 0,
+    "AST": 0,
+    "imports": 0,
+    "H_calls": 0,
+    "ref_changes": 0,
+    "source_changes": 0
+  },
+  "remaining_requirements": [
+    "actual materializer terminal/input admission",
+    "unchanged fixed PROCESS resource enforcement",
+    "complete success or failure originals",
+    "no semantic quality or population inference from static review"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.exact-text-replacement-delta.v1",
+  "old_git": "0060823f7dfd25f9e9af89a942f0e983f0ba6d45",
+  "replacements": [
+    {
+      "old": "\"\"\"Completion-constrained V1 candidate: frozen natural bank -> neural proposals -> finite-law gates.",
+      "new": "\"\"\"Root-margin V1 candidate: fixed soft step plus bounded text-root correction and unchanged gates."
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-completion-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-root-margin-v1\""
+    },
+    {
+      "old": "                   \"content_summary_count\": 0, \"content_gate_count\": 0, \"strict_positive_atoms\": 0,\n",
+      "new": "                   \"content_summary_count\": 0, \"content_gate_count\": 0, \"strict_positive_atoms\": 0,\n                   \"proposal_root_initial_calls\": 0, \"proposal_text_head_calls\": 0,\n                   \"proposal_text_byte_decodes\": 0, \"proposal_lstsq_calls\": 0,\n                   \"proposal_repairs_applied\": 0, \"proposal_repairs_rejected\": 0,\n                   \"proposal_counter_scope\": \"completed proposal diagnostics; in-flight failure not reconstructed\",\n"
+    },
+    {
+      "old": "            candidate, proposal = model_api.propose(current, training, arm == \"factorized_gated\")\n",
+      "new": "            candidate, proposal = model_api.propose(current, training, arm == \"factorized_gated\",\n                                                     check=out.check)\n            repair = proposal[\"root_text_repair\"]\n            need(repair[\"schema\"] == \"post-soft-frozen-root-text-margin-v1\"\n                 and repair[\"anchors\"] == 123 and repair[\"legal_competitors_per_probe\"] == 22009\n                 and repair[\"root_initial_calls\"] in (8, 16)\n                 and repair[\"root_head_calls\"] == repair[\"root_byte_decodes\"]\n                 and repair[\"root_head_calls\"] in (8, 16) and repair[\"lstsq_calls\"] == 25\n                 and repair[\"actual_tree_evaluations_added\"] == 0\n                 and repair[\"evaluation_targets_used\"] is False, \"fixed root-repair work\")\n            for source, destination in ((\"root_initial_calls\", \"proposal_root_initial_calls\"),\n                                        (\"root_head_calls\", \"proposal_text_head_calls\"),\n                                        (\"root_byte_decodes\", \"proposal_text_byte_decodes\"),\n                                        (\"lstsq_calls\", \"proposal_lstsq_calls\")):\n                REPORT[destination] += repair[source]\n            REPORT[\"proposal_repairs_applied\" if repair[\"applied\"] else \"proposal_repairs_rejected\"] += 1\n"
+    },
+    {
+      "old": "                   \"actual_head_emissions\": 224*76, \"actual_byte_decodes\": 224*76,\n",
+      "new": "                   \"actual_head_emissions\": 224*76+REPORT[\"proposal_text_head_calls\"],\n                   \"actual_byte_decodes\": 224*76+REPORT[\"proposal_text_byte_decodes\"],\n                   \"canonical_tree_head_emissions\": 224*76, \"canonical_tree_byte_decodes\": 224*76,\n                   \"output_count_scope\": \"tree plus proposal outputs; input-validation decodes excluded\",\n"
+    },
+    {
+      "old": "                   \"proposal_surrogate_graphs\": 16, \"all_proposals_saved\": True,\n",
+      "new": "                   \"proposal_surrogate_graphs\": 16, \"all_proposals_saved\": True,\n                   \"proposal_contract\": \"one original soft step then one bounded frozen-root text repair\",\n                   \"repair_minimum_over_margin_inequalities_claimed\": False,\n                   \"repair_gamma\": \"1/256\", \"repair_combined_text_radius\": \"8\",\n                   \"repair_solver\": {\"driver\": \"gelsd\", \"dtype\": \"float64\", \"rcond\": \"1/1099511627776\"},\n                   \"extra_actual_tree_evaluations\": 0,\n"
+    },
+    {
+      "old": "          and 28 <= REPORT[\"strict_positive_atoms\"] <= 16352,\n",
+      "new": "          and 28 <= REPORT[\"strict_positive_atoms\"] <= 16352\n          and REPORT[\"proposal_lstsq_calls\"] == 400\n          and 128 <= REPORT[\"proposal_root_initial_calls\"] <= 256\n          and 128 <= REPORT[\"proposal_text_head_calls\"] <= 256\n          and REPORT[\"proposal_text_head_calls\"] == REPORT[\"proposal_text_byte_decodes\"]\n          and REPORT[\"proposal_repairs_applied\"]+REPORT[\"proposal_repairs_rejected\"] == 16,\n"
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-completion-v1\"",
+      "new": "\"neural-media-artifact-manifest-root-margin-v1\""
+    }
+  ],
+  "forward_equal": true,
+  "inverse_equal": true,
+  "AST_or_candidate_executed": false
+}

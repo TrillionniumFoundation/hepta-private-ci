@@ -1,0 +1,3263 @@
+{
+  "schema": "hepta.root-margin.worker-parent-independent-static-checks.v1",
+  "reviewer": "repo_audit_v2",
+  "source_delivery": "1cfb8001c00852c9637c99056f1a3f6b2b000ef2",
+  "conclusion": "PASS_STATIC_NO_BLOCKER_WITH_RUNTIME_GATE_PENDING",
+  "methods": [
+    "complete human static source reading",
+    "pure UTF-8 byte SHA256 and Git blob SHA1",
+    "JSON data parsing and bounded base64 decoding",
+    "exact forward/reverse string replacement",
+    "independent output-path schedule and integer cap arithmetic"
+  ],
+  "exclusions": {
+    "candidate_execution": 0,
+    "AST": 0,
+    "imports": 0,
+    "model_or_solver_execution": 0,
+    "H_calls": 0,
+    "tree_commit_ref": 0,
+    "actual_resource_feasibility_claimed": false
+  },
+  "bindings": {
+    "worker": "f68d986eab4690f0190275914694321b2f8c6361",
+    "parent": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e",
+    "model": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+    "run": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91",
+    "process": "b991495e7865c43adbc2796e86071a2bc0501e02",
+    "contract": "e05e6353835b316198f391b47f064b63165ad54a",
+    "budget": "653cfd2a1375da65f6ee055498dc03638a4b56f5",
+    "source_closure": "4cca8f975120e6b2f27715e98047bd66cc0a6a17",
+    "caps": "9f2d4eb44c05905f97a94a03fb2070bc02840815",
+    "model_peer": "fe72dbe52d91596e5804802c003ba9cbef0b0012",
+    "final_math": "837ef47db7810e74571ea3d55f6ab50ea3945012",
+    "final_math_peer": "589488bf65edbf0e9609c757b888a2dbd10e2793"
+  },
+  "replay_counts": {
+    "worker": 8,
+    "parent": 11,
+    "model": 5,
+    "run": 2
+  },
+  "independent_proposal_shape_bound": {
+    "schema": "hepta.root-margin.static-json-upper-envelope.v1",
+    "scope": "Pure JSON shape envelope, not model/candidate execution or a scientific result.",
+    "source": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+    "worker": "f68d986eab4690f0190275914694321b2f8c6361",
+    "row_bytes": 720,
+    "slot_bytes": 439,
+    "repair_bytes": 24535,
+    "proposal_bytes": 27466,
+    "cap": 32768,
+    "spare": 5302,
+    "assumptions": {
+      "entire_logit_f32_finite": true,
+      "maximum_signed_margin_decimal_characters": 85,
+      "actual_utf8_payload_max_bytes": 63,
+      "root_probe_rows_max": 16,
+      "solver_slots": 25,
+      "maximum_singular_values_per_slot": 8,
+      "gradient_blocks": 16,
+      "integer_radius_and_squared_strings_bound": 98
+    },
+    "caveat": "Includes mutually exclusive rejection/applied keys together and maximal placeholders; no assertion of an observed proposal size or RSS.",
+    "proposal_json_without_lf_bytes": 27466,
+    "proposal_with_lf_upper_bytes": 27467,
+    "spare_with_lf": 5301
+  },
+  "materialized_input_identities": {
+    "note": "Git SHA1 values here are independently computed identities; this table does not claim each external input was uploaded as a separate blob. Exact bytes are embedded in the pinned INPUT.",
+    "input": "2d2cd213b35eca919f40a8c395737af2bf26d441",
+    "files": [
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/run_training_parent.py",
+        "bytes": 26209,
+        "sha256": "9aac1495e2e6dd934e3d8d357bf9477a766cdc54a879fe5a09e3e0b952e2a18c",
+        "git_blob": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/admit_training_inputs.py",
+        "bytes": 25392,
+        "sha256": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+        "git_blob": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/frozen_phase.py",
+        "bytes": 5614,
+        "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+        "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_codecs.py",
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_model.py",
+        "bytes": 20923,
+        "sha256": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+        "git_blob": "d04a0e3519fa555361b0de2bdd6708120834cbaa"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_tree.py",
+        "bytes": 18204,
+        "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_worker.py",
+        "bytes": 27500,
+        "sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+        "git_blob": "f68d986eab4690f0190275914694321b2f8c6361"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/empirical_entropic_interval.py",
+        "bytes": 8862,
+        "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/SOURCE_MANIFEST.json",
+        "bytes": 1213,
+        "sha256": "554167243d59ba1f72f0a765027c78863e44c328734e0509e5b4c2ff7bd57765",
+        "git_blob": "f5f62997dc7544326e8011b6174f27b7d7581bf5"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+        "bytes": 731,
+        "sha256": "31d3a678766e747d80d6e86cc5a7944a1cdd321d2c755352462d06336c980cb1",
+        "git_blob": "f60944aa8d75a08f1de273195e17d58738f03d12"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+        "bytes": 735,
+        "sha256": "1cf0ea30cbcea28e52864f999bd769261f106adae1dd7f874c51dde4d94042e3",
+        "git_blob": "997545705003724106ac2e5ab490a66115ec0121"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+        "bytes": 1383,
+        "sha256": "8296e54b5e4c95ab15f56b4e3b6d63b1056358ffff3a5507e66a3ca6fcd6c73e",
+        "git_blob": "ade81954c6448dd685699f63448d5e10606f5990"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+        "bytes": 1383,
+        "sha256": "9eeb4ba55376e94c5a1d3c9790df17555a0b11851b1edafd9b8ba6a5839d4a4e",
+        "git_blob": "46aef70609049841ebf9bc7f4b7d2bbd99185641"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+        "bytes": 18866,
+        "sha256": "1d3881510a5f3113eaed3280119a72d89d095781d4c1aee8e45d3c9d0e87dc26",
+        "git_blob": "ece6ed3fd16fa2c7aaf8b631677576e4640b4d84"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+        "bytes": 1365,
+        "sha256": "75361f18705f45aab81784456a03a99b757561488b5e0d042508786b9b401f02",
+        "git_blob": "b67ad7d586a78a28877645c55c41030b231b1cbb"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+        "bytes": 733,
+        "sha256": "a7c3fb0d46997a8714aebf7725ae66b35eec918ebeb600b3e4b8023651ae748d",
+        "git_blob": "ac69f0d6a2663d01be6fbb2192a3686da6b83d4b"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+        "bytes": 122567,
+        "sha256": "ce198bd820a1ba684f4e0f625fa66eaaa14f3e243c0c459403490e6bab32209a",
+        "git_blob": "cc4c7386439c66fe6a9d4a58f4ed9336e9907e18"
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/RUN_BOUND.json",
+        "bytes": 5945,
+        "sha256": "c53205acf9fdc512ae218cd31fba01b0adb734ff52556569a489515ace71fbc6",
+        "git_blob": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91"
+      }
+    ]
+  },
+  "review_predicate_corrections": [
+    {
+      "id": "materializer:CREATE_source",
+      "reason": "Initial reviewer predicate assumed the tool literal was 'missing'; inspecting actual create-only expected_version spelling before correcting the pure-data predicate.",
+      "candidate_executed": false,
+      "source_mutated": false
+    },
+    {
+      "id": "work:logit_words",
+      "initial_passed": false,
+      "reason": "Reviewer used 63 payload bytes instead of all 64 logit rows including EOS; frozen code and budget are correct.",
+      "candidate_executed": false
+    },
+    {
+      "id": "proposal:author_compact",
+      "initial_passed": false,
+      "reason": "Reviewer omitted the canonical final LF: 25814 B plus LF is 25815 B.",
+      "candidate_executed": false
+    }
+  ],
+  "check_count": 705,
+  "passed": true,
+  "checks": [
+    {
+      "id": "artifact:BUDGET.json",
+      "passed": true,
+      "details": {
+        "name": "BUDGET.json",
+        "bytes": 5664,
+        "sha256": "1a80765a58e708a5ae8881d1cabf4233f8ac0e341743188d7a9e0c26108a8724",
+        "git_blob": "653cfd2a1375da65f6ee055498dc03638a4b56f5",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MATERIALIZER_CONTRACT_ZH.md",
+      "passed": true,
+      "details": {
+        "name": "MATERIALIZER_CONTRACT_ZH.md",
+        "bytes": 1516,
+        "sha256": "ba40a8d42f73975207a376f3a1b539778813a316dea11e7998dbb6cbff10412f",
+        "git_blob": "cc43d710886dbcaf0babe52cefdcf4cad1928d37",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MATERIALIZER_CREATE.json",
+      "passed": true,
+      "details": {
+        "name": "MATERIALIZER_CREATE.json",
+        "bytes": 9008,
+        "sha256": "5fa5ce7aa3fa564b2f9a98509f811f92c4ca898af41100633b578634cd4b23bb",
+        "git_blob": "224252acaa4c9e31a4afcbc17174a0c8a66a0b59",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MATERIALIZER_EXACT_DELTA.json",
+      "passed": true,
+      "details": {
+        "name": "MATERIALIZER_EXACT_DELTA.json",
+        "bytes": 383,
+        "sha256": "0b99062de5360933315b2635d531c9dd6cf72890be40dbc72e038e387e428dbd",
+        "git_blob": "d9bc1f90cb25d590f2ec732de2a2bd29ed60751e",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MATERIALIZER_INPUT.json",
+      "passed": true,
+      "details": {
+        "name": "MATERIALIZER_INPUT.json",
+        "bytes": 403661,
+        "sha256": "699bf5d707d761c0b30c2eefb146a9573affbd7368952a30c4e039c313e3df76",
+        "git_blob": "2d2cd213b35eca919f40a8c395737af2bf26d441",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MATERIALIZER_PROCESS.json",
+      "passed": true,
+      "details": {
+        "name": "MATERIALIZER_PROCESS.json",
+        "bytes": 411468,
+        "sha256": "781d881fc29835beb4a2a2f8cf10fd636052c0ae4d6197af0fd5b757e4824361",
+        "git_blob": "65ad2a3af1cbe426819458adebfc1f2ebb3e8976",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MKDIR_PROCESS.json",
+      "passed": true,
+      "details": {
+        "name": "MKDIR_PROCESS.json",
+        "bytes": 480,
+        "sha256": "5f50b983c94495cbefb4c316c83064adb73b22ff6d9d79be5d443504a5a89725",
+        "git_blob": "6d12ddcd628efdbdef8350ad253edc845000bd94",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:MODEL_EXACT_DELTA.json",
+      "passed": true,
+      "details": {
+        "name": "MODEL_EXACT_DELTA.json",
+        "bytes": 13260,
+        "sha256": "2dba163ad9385da8e77e53a5e2a82a8fbede287a96b1e3fbdee9ad8067541664",
+        "git_blob": "b81ee660244b7be2471c572fc82c2f7443dfbff0",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:PARENT_EXACT_DELTA.json",
+      "passed": true,
+      "details": {
+        "name": "PARENT_EXACT_DELTA.json",
+        "bytes": 9178,
+        "sha256": "cb0c0c964eb1b323765f1d52ecfdbeb1a34bf7fe441a25bbcdb4800185ba5b93",
+        "git_blob": "39cc2d9e9d4ed12d5c7661f4d6ca57ab2f234423",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:PROCESS.json",
+      "passed": true,
+      "details": {
+        "name": "PROCESS.json",
+        "bytes": 847,
+        "sha256": "2dfe6aea7e9a4aab42a1730ff7401525389a8984427c42b19ba6442b6b43374f",
+        "git_blob": "b991495e7865c43adbc2796e86071a2bc0501e02",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:PROPOSAL_JSON_CAP_PROJECTION.json",
+      "passed": true,
+      "details": {
+        "name": "PROPOSAL_JSON_CAP_PROJECTION.json",
+        "bytes": 36977,
+        "sha256": "a0a911a76d41a441ffd7ab00b73f3a15f615b69af200e09c2a098b2a3a7a1e3f",
+        "git_blob": "08744ed8eac19ad8cf9b1bdcd929855ce5b6839b",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:ROOT_MARGIN_CONTRACT_ZH.md",
+      "passed": true,
+      "details": {
+        "name": "ROOT_MARGIN_CONTRACT_ZH.md",
+        "bytes": 7060,
+        "sha256": "11ec82db17bb43492483cf89b2ba76642b6e79299d45f422a8b5c42db80e7fcb",
+        "git_blob": "e05e6353835b316198f391b47f064b63165ad54a",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:RUN_BOUND.json",
+      "passed": true,
+      "details": {
+        "name": "RUN_BOUND.json",
+        "bytes": 5945,
+        "sha256": "c53205acf9fdc512ae218cd31fba01b0adb734ff52556569a489515ace71fbc6",
+        "git_blob": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:RUN_EXACT_DELTA.json",
+      "passed": true,
+      "details": {
+        "name": "RUN_EXACT_DELTA.json",
+        "bytes": 501,
+        "sha256": "3c0d6a71f6bc23a5a2c371de8320c7740335961d4375e64d40e22e9d823a9bdc",
+        "git_blob": "9f8a6ee54adc57ad568eca9fb77874184b30a645",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:SOURCE_CLOSURE.json",
+      "passed": true,
+      "details": {
+        "name": "SOURCE_CLOSURE.json",
+        "bytes": 3121,
+        "sha256": "ea70214f545ca40a582d5435a0a08bd0f6493b2ef27fd9b2cbeef6c34f8958a2",
+        "git_blob": "4cca8f975120e6b2f27715e98047bd66cc0a6a17",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/SOURCE_MANIFEST.json",
+      "passed": true,
+      "details": {
+        "name": "sources/SOURCE_MANIFEST.json",
+        "bytes": 1213,
+        "sha256": "554167243d59ba1f72f0a765027c78863e44c328734e0509e5b4c2ff7bd57765",
+        "git_blob": "f5f62997dc7544326e8011b6174f27b7d7581bf5",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:STAGING_FILES.json",
+      "passed": true,
+      "details": {
+        "name": "STAGING_FILES.json",
+        "bytes": 208466,
+        "sha256": "f5428f3c0700171fab1beacd0f3d8b1ab28a676b4c8c5201fbdbaf472f81b27a",
+        "git_blob": "3723885434381dde576ee4e17ca9e9c460fd0174",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:WORKER_EXACT_DELTA.json",
+      "passed": true,
+      "details": {
+        "name": "WORKER_EXACT_DELTA.json",
+        "bytes": 4680,
+        "sha256": "7f0a41b07eaffa3b8670cbef4ed74775567a54bf7709e297ff486232f60b279e",
+        "git_blob": "54435f378ea585431a77218b031dec54afe81128",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:materialize_inputs.py",
+      "passed": true,
+      "details": {
+        "name": "materialize_inputs.py",
+        "bytes": 6626,
+        "sha256": "24ed6bd01085cd19e39e751fca5344dfe3ddfa703622314d24dd19d2c626f1c9",
+        "git_blob": "299a4c4cafb47b59b37749e4fe308d88e32e00cf",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/neural_media_model.py",
+      "passed": true,
+      "details": {
+        "name": "sources/neural_media_model.py",
+        "bytes": 20923,
+        "sha256": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+        "git_blob": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/neural_media_worker.py",
+      "passed": true,
+      "details": {
+        "name": "sources/neural_media_worker.py",
+        "bytes": 27500,
+        "sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+        "git_blob": "f68d986eab4690f0190275914694321b2f8c6361",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:control/run_training_parent.py",
+      "passed": true,
+      "details": {
+        "name": "control/run_training_parent.py",
+        "bytes": 26209,
+        "sha256": "9aac1495e2e6dd934e3d8d357bf9477a766cdc54a879fe5a09e3e0b952e2a18c",
+        "git_blob": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:control/admit_training_inputs.py",
+      "passed": true,
+      "details": {
+        "name": "control/admit_training_inputs.py",
+        "bytes": 25392,
+        "sha256": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+        "git_blob": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:control/frozen_phase.py",
+      "passed": true,
+      "details": {
+        "name": "control/frozen_phase.py",
+        "bytes": 5614,
+        "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+        "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/neural_media_codecs.py",
+      "passed": true,
+      "details": {
+        "name": "sources/neural_media_codecs.py",
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/neural_media_tree.py",
+      "passed": true,
+      "details": {
+        "name": "sources/neural_media_tree.py",
+        "bytes": 18204,
+        "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:sources/empirical_entropic_interval.py",
+      "passed": true,
+      "details": {
+        "name": "sources/empirical_entropic_interval.py",
+        "bytes": 8862,
+        "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+        "passed": true
+      }
+    },
+    {
+      "id": "artifact:OUTPUT_CAPS.json",
+      "passed": true,
+      "details": {
+        "name": "OUTPUT_CAPS.json",
+        "bytes": 28644,
+        "sha256": "267732fc65eec628719cfc280db889627314b26687211ff7eb6b68067a9d9a7b",
+        "git_blob": "9f2d4eb44c05905f97a94a03fb2070bc02840815",
+        "passed": true
+      }
+    },
+    {
+      "id": "worker:base_present",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:0",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:1",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:2",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:3",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:4",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:5",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:6",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_old:7",
+      "passed": true
+    },
+    {
+      "id": "worker:forward",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:0",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:1",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:2",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:3",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:4",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:5",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:6",
+      "passed": true
+    },
+    {
+      "id": "worker:unique_new:7",
+      "passed": true
+    },
+    {
+      "id": "worker:reverse",
+      "passed": true
+    },
+    {
+      "id": "parent:base_present",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:0",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:1",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:2",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:3",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:4",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:5",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:6",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:7",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:8",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:9",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_old:10",
+      "passed": true
+    },
+    {
+      "id": "parent:forward",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:0",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:1",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:2",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:3",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:4",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:5",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:6",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:7",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:8",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:9",
+      "passed": true
+    },
+    {
+      "id": "parent:unique_new:10",
+      "passed": true
+    },
+    {
+      "id": "parent:reverse",
+      "passed": true
+    },
+    {
+      "id": "model:base_present",
+      "passed": true
+    },
+    {
+      "id": "model:unique_old:0",
+      "passed": true
+    },
+    {
+      "id": "model:unique_old:1",
+      "passed": true
+    },
+    {
+      "id": "model:unique_old:2",
+      "passed": true
+    },
+    {
+      "id": "model:unique_old:3",
+      "passed": true
+    },
+    {
+      "id": "model:unique_old:4",
+      "passed": true
+    },
+    {
+      "id": "model:forward",
+      "passed": true
+    },
+    {
+      "id": "model:unique_new:0",
+      "passed": true
+    },
+    {
+      "id": "model:unique_new:1",
+      "passed": true
+    },
+    {
+      "id": "model:unique_new:2",
+      "passed": true
+    },
+    {
+      "id": "model:unique_new:3",
+      "passed": true
+    },
+    {
+      "id": "model:unique_new:4",
+      "passed": true
+    },
+    {
+      "id": "model:reverse",
+      "passed": true
+    },
+    {
+      "id": "run:base_present",
+      "passed": true
+    },
+    {
+      "id": "run:unique_old:0",
+      "passed": true
+    },
+    {
+      "id": "run:unique_old:1",
+      "passed": true
+    },
+    {
+      "id": "run:forward",
+      "passed": true
+    },
+    {
+      "id": "run:unique_new:0",
+      "passed": true
+    },
+    {
+      "id": "run:unique_new:1",
+      "passed": true
+    },
+    {
+      "id": "run:reverse",
+      "passed": true
+    },
+    {
+      "id": "materializer:ten_literals",
+      "passed": true
+    },
+    {
+      "id": "materializer:forward",
+      "passed": true
+    },
+    {
+      "id": "materializer:reverse",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:need",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:ident",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:read",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:encoded",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:put",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:alarm",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:resource_state",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:load_module",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:output_schedule",
+      "passed": true
+    },
+    {
+      "id": "parent_unchanged_function:inventory_output",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:need",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:sha",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:canonical",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:no_duplicates",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:parse",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:read_relative",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:load_sources",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:load_bank",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:unchanged",
+      "passed": true
+    },
+    {
+      "id": "worker_unchanged_function:record_cost",
+      "passed": true
+    },
+    {
+      "id": "caps:paths",
+      "passed": true
+    },
+    {
+      "id": "cap:initialization.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/initial.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/initial.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:verification.json",
+      "passed": true
+    },
+    {
+      "id": "cap:ARTIFACT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/joint_ungated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives.json",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:joint_ungated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/static_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:static_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "id": "cap:checkpoints/factorized_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "id": "cap:factorized_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "id": "caps:sum",
+      "passed": true
+    },
+    {
+      "id": "caps:96MiB_headroom",
+      "passed": true
+    },
+    {
+      "id": "budget:limits_unchanged",
+      "passed": true
+    },
+    {
+      "id": "budget:output_caps_unchanged",
+      "passed": true
+    },
+    {
+      "id": "budget:fixed_tree_work",
+      "passed": true
+    },
+    {
+      "id": "budget:completion_work",
+      "passed": true
+    },
+    {
+      "id": "budget:requests_unchanged",
+      "passed": true
+    },
+    {
+      "id": "process:source",
+      "passed": true
+    },
+    {
+      "id": "process:plan",
+      "passed": true
+    },
+    {
+      "id": "closure:nine_sources",
+      "passed": true
+    },
+    {
+      "id": "closure:145406",
+      "passed": true
+    },
+    {
+      "id": "manifest:five_science",
+      "passed": true
+    },
+    {
+      "id": "manifest:tuple:neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "manifest:tuple:neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "manifest:tuple:neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "manifest:tuple:neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "manifest:tuple:empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "staging:ten_namespace",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "staging:canonical:RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "id": "staging:identity:RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "id": "staging:closure:RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "id": "staging:151351",
+      "passed": true
+    },
+    {
+      "id": "staging:root",
+      "passed": true
+    },
+    {
+      "id": "staging:origins_match_RUN",
+      "passed": true
+    },
+    {
+      "id": "staging:no_auto_start",
+      "passed": true
+    },
+    {
+      "id": "materializer:schema",
+      "passed": true
+    },
+    {
+      "id": "materializer:18_paths",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:external:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:canonical:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:task_raw:/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-root-margin-20261218-v1/RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "id": "materializer:10_plus_8_bytes",
+      "passed": true,
+      "details": {
+        "new": 10,
+        "external": 8,
+        "total": 299114,
+        "external_bytes": 147763
+      }
+    },
+    {
+      "id": "materializer:installation_not_staged",
+      "passed": true
+    },
+    {
+      "id": "materializer:stdin_limit",
+      "passed": true
+    },
+    {
+      "id": "materializer:process_raw",
+      "passed": true
+    },
+    {
+      "id": "materializer:process_fixed",
+      "passed": true
+    },
+    {
+      "id": "materializer:CREATE_source",
+      "passed": true
+    },
+    {
+      "id": "materializer:MKDIR",
+      "passed": true
+    },
+    {
+      "id": "work:comparators",
+      "passed": true
+    },
+    {
+      "id": "work:logit_words",
+      "passed": true,
+      "details": {
+        "formula": "16 * 16 * 64 * 257",
+        "value": 4210688
+      }
+    },
+    {
+      "id": "work:edit_pairs",
+      "passed": true
+    },
+    {
+      "id": "work:policy_and_leaf",
+      "passed": true
+    },
+    {
+      "id": "work:tree_and_repair",
+      "passed": true
+    },
+    {
+      "id": "proposal:author_compact",
+      "passed": true,
+      "details": {
+        "compact_bytes": 25814,
+        "final_lf_bytes": 1,
+        "total_bytes": 25815
+      }
+    },
+    {
+      "id": "proposal:independent_envelope",
+      "passed": true,
+      "details": {
+        "schema": "hepta.root-margin.static-json-upper-envelope.v1",
+        "scope": "Pure JSON shape envelope, not model/candidate execution or a scientific result.",
+        "source": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+        "worker": "f68d986eab4690f0190275914694321b2f8c6361",
+        "row_bytes": 720,
+        "slot_bytes": 439,
+        "repair_bytes": 24535,
+        "proposal_bytes": 27466,
+        "cap": 32768,
+        "spare": 5302,
+        "assumptions": {
+          "entire_logit_f32_finite": true,
+          "maximum_signed_margin_decimal_characters": 85,
+          "actual_utf8_payload_max_bytes": 63,
+          "root_probe_rows_max": 16,
+          "solver_slots": 25,
+          "maximum_singular_values_per_slot": 8,
+          "gradient_blocks": 16,
+          "integer_radius_and_squared_strings_bound": 98
+        },
+        "caveat": "Includes mutually exclusive rejection/applied keys together and maximal placeholders; no assertion of an observed proposal size or RSS.",
+        "proposal_json_without_lf_bytes": 27466,
+        "proposal_with_lf_upper_bytes": 27467,
+        "spare_with_lf": 5301
+      }
+    }
+  ]
+}
