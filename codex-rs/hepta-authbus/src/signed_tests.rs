@@ -7,7 +7,7 @@ fn fixture() -> (IssuerRegistration, SignedMessage) {
     let key = SigningKey::from_bytes(&[7; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:one").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
         verifying_key: key.verifying_key(),
         revoked: false,
     };
@@ -59,7 +59,7 @@ fn trusted_registration_and_current_expiry_are_required() {
     let (mut issuer, message) = fixture();
     let scope = message.claims.scope_digest;
     let payload = message.claims.payload_digest;
-    issuer.key_epoch = Generation::new(2).unwrap();
+    issuer.key_epoch = Generation::new(/*value*/ 2).unwrap();
     assert!(matches!(
         message.authenticate(&issuer, scope, payload, /*now_ms*/ 1_000),
         Err(Error::IssuerMismatch)

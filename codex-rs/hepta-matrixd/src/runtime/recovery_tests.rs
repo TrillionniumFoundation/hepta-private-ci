@@ -184,14 +184,10 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         max_batch: 2,
         pass_budget: Duration::from_millis(50),
     })?;
-    let passes = [(2, 100, slow, true), (1, 500, next, false)];
     tokio::time::timeout(Duration::from_secs(20), async {
-        // Ensure a pass that cannot acquire the operation permit yields before admission.
-        let held = runtime
-            .operation
-            .acquire()
-            .await
-            .expect("test operation semaphore is open");
+        // A busy operation gate can consume a whole pass without entering an
+        // admission. Such a cooperative yield must retain both event identities.
+        let held = runtime.operation.acquire().await?;
         let blocked = runtime.recover_pending(/*limit*/ 2, /*now_ms*/ 100).await?;
         assert!(blocked.budget_exhausted);
         assert!(blocked.outcomes.is_empty());
@@ -200,27 +196,34 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
         assert_eq!(fake.admissions(), 0);
         drop(held);
 
-        for (completed, (limit, now_ms, expected, should_yield)) in passes.into_iter().enumerate() {
+        let recover = async |limit, now_ms, prior_admissions| {
             loop {
                 let report = runtime.recover_pending(limit, now_ms).await?;
                 assert_eq!(report.deferred, 0);
                 assert_eq!(report.quarantined, 0);
-                if report.outcomes.is_empty() {
-                    // A loaded runner can spend the entire budget opening the
-                    // first batch. Only retry if it yielded before admitting anything.
-                    assert!(report.budget_exhausted);
-                    assert_eq!(fake.admissions(), completed);
-                    continue;
+                if !report.budget_exhausted || !report.outcomes.is_empty() {
+                    return Ok::<_, MatrixRuntimeError>(report);
                 }
-                assert!(
-                    matches!(report.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == expected)
-                );
-                assert_eq!(report.budget_exhausted, should_yield);
-                assert_eq!(fake.admissions(), completed + 1);
-                break;
+                // Storage or permit waiting may consume the 50 ms pass budget
+                // before admission. Only this no-progress yield is continued.
+                assert_eq!(fake.admissions(), prior_admissions);
+                tokio::task::yield_now().await;
             }
-        }
-        Ok::<_, MatrixRuntimeError>(())
+        };
+        let first = recover(/*limit*/ 2, /*now_ms*/ 100, /*prior_admissions*/ 0).await?;
+        assert!(first.budget_exhausted);
+        assert_eq!(first.outcomes.len(), 1);
+        assert!(
+            matches!(first.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == slow)
+        );
+        assert_eq!(fake.admissions(), 1);
+        let second = recover(/*limit*/ 1, /*now_ms*/ 500, /*prior_admissions*/ 1).await?;
+        assert!(!second.budget_exhausted);
+        assert!(
+            matches!(second.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == next)
+        );
+        assert_eq!(fake.admissions(), 2);
+        Ok::<(), anyhow::Error>(())
     })
     .await??;
     runtime.store().close().await;

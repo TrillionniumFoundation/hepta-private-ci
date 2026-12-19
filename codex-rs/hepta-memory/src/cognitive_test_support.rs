@@ -18,9 +18,20 @@ pub(crate) fn workspace(value: &str) -> Sha256Digest {
     Sha256Digest::for_bytes(value.as_bytes())
 }
 
+// Establish only the host-owned fleet parent. CognitiveStore still creates
+// its own per-agent directory and database through the public open path.
+#[cfg(windows)]
+pub(crate) fn prepare_private_fleet_root(path: &std::path::Path) -> std::io::Result<()> {
+    let _directory = codex_utils_path::open_private_state_directory(path)?;
+    Ok(())
+}
+
 pub(crate) fn layout(temp: &TempDir, agent_id: &AgentId) -> codex_hepta_paths::HeptaAgentLayout {
     let fleet = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet).expect("create fleet root");
+    #[cfg(windows)]
+    prepare_private_fleet_root(&fleet).expect("create fleet root");
     let fleet = fleet.canonicalize().expect("canonical fleet root");
     HeptaFleetRoot::parse(fleet)
         .expect("fleet root")

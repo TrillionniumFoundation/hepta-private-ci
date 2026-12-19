@@ -107,8 +107,8 @@ jobs:
     runs-on: ${{ matrix.runs_on || matrix.runner }}
     # Windows can compile the complete lint graph locally when remote cache is unavailable.
     # This bounds the build job; target coverage and strict lint behavior are unchanged.
-    # Linux also exhausted its job budget during the cold LLVM build; macOS is unchanged.
-    timeout-minutes: ${{ matrix.name == 'Linux' && 120 || matrix.name == 'Windows' && 60 || 30 }}
+    # Linux and macOS can require the full cold LLVM build; bound both build jobs equally.
+    timeout-minutes: ${{ (matrix.name == 'Linux' || matrix.name == 'macOS') && 120 || matrix.name == 'Windows' && 60 || 30 }}
     environment:
       name: bazel
       deployment: false
@@ -123,6 +123,15 @@ jobs:
           - name: Windows
             runner: windows-latest
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -135,10 +144,23 @@ jobs:
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pkg-config libcap-dev
+      - name: Restore native argument lint build cache
+        id: argument_lint_cache
+        if: ${{ runner.os != 'Windows' }}
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
+          key: argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            argument-lint-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'codex-rs/rust-toolchain.toml') }}-
       - name: Run argument comment lint on codex-rs via Bazel
         if: ${{ runner.os != 'Windows' }}
+        # Leave time in the 120-minute job to save completed build actions.
+        # A build timeout still fails this diagnostic run.
+        timeout-minutes: 90
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          BAZEL_DISK_CACHE: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
         shell: bash
         run: |
           bazel_targets="$(./tools/argument-comment-lint/list-bazel-targets.sh)"
@@ -150,6 +172,13 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
             -- \
             ${bazel_targets}
+      # A new attempt key lets a failed cold build extend the restored cache.
+      - name: Save native argument lint build cache
+        if: ${{ always() && !cancelled() && runner.os != 'Windows' && steps.argument_lint_cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ runner.temp }}/hepta-argument-comment-bazel-cache
+          key: ${{ steps.argument_lint_cache.outputs.cache-primary-key }}
       - name: Run argument comment lint on codex-rs via Bazel
         if: ${{ runner.os == 'Windows' }}
         env:
@@ -226,6 +255,15 @@ jobs:
             profile: release
 
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false

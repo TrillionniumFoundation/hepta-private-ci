@@ -436,12 +436,13 @@ async fn startup_draft_does_not_turn_a_standalone_enter_into_a_newline_at_handof
     ));
     let mut tui = crate::tui::test_support::make_test_tui().expect("create test terminal");
 
+    // Establish a paste burst independently of per-character terminal drawing time.
+    let now = std::time::Instant::now();
     for character in "first line".chars() {
-        pump.handle_event(
-            &mut tui,
-            TuiEvent::Key(KeyEvent::new(KeyCode::Char(character), KeyModifiers::NONE)),
-        )
-        .expect("buffer startup typing");
+        pump.bottom_pane.handle_composer_input_with_time_for_test(
+            KeyEvent::new(KeyCode::Char(character), KeyModifiers::NONE),
+            now,
+        );
     }
     pump.handle_event(
         &mut tui,

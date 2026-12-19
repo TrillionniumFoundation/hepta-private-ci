@@ -18,6 +18,8 @@ default = ["production-cognitive-write"]
 production-cognitive-write = []
 # Adds an opt-in read-only response to the existing signed ObjectiveStart route.
 frozen-credit-preview = []
+# Explicit Linux desktop binding to an independently supplied original owner.
+desktop-objective-ui = ["dep:hepta-control-core"]
 # Adds the qualification-only turn-lifecycle witness seam on top of the real
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
@@ -42,6 +44,7 @@ workspace = true
 
 [dependencies]
 anyhow = { workspace = true }
+base64 = { workspace = true }
 codex-app-server = { workspace = true }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
@@ -110,8 +113,13 @@ rustix = { workspace = true, features = ["fs"] }
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
+
 [dev-dependencies]
-codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
+insta = { workspace = true }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write", "qualification-state-observation"] }
 codex-hepta-operations = { workspace = true }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
@@ -121,6 +129,7 @@ codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-supervisor = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
+pretty_assertions = { workspace = true }
 sqlx = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }

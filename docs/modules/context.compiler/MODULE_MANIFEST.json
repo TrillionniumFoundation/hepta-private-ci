@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "module": "context.compiler",
+  "reviewedBaseSha": "78ad401a54d2da53a27ac9190553244e3d76caf4",
+  "branch": "integration/context-compiler-six-heads-20261210",
+  "generatedBy": "scripts/generate_context_compiler_module_docs.py",
+  "status": {
+    "coreImplementation": "complete",
+    "productComposition": "partial",
+    "v2ProviderClosure": "incomplete",
+    "currentHeadQualification": "absent"
+  },
+  "statusRationale": {
+    "coreImplementation": "V2 compilation, verified admission, canonical byte coverage, typed snapshot successor, attachment, delivery preparation and provider evidence observation are implemented.",
+    "productComposition": "The registry/intelligence/Agentd path, durable stage owner, exact encoded-body observer, signed-source compiler and explicitly selected runtime callbacks are connected in source. These separate contracts are not yet one default serving and terminal path.",
+    "v2ProviderClosure": "Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open.",
+    "currentHeadQualification": "No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes."
+  },
+  "artifacts": {
+    "technical": "docs/modules/context.compiler/TECHNICAL.md",
+    "implementationMap": "docs/modules/context.compiler/IMPLEMENTATION_MAP.json",
+    "executionDossier": "qualification/module-execution-dossiers/detail/context.compiler.md",
+    "currentProductPath": "docs/modules/context.compiler/CURRENT_PRODUCT_PATH.md",
+    "contractMap": "docs/modules/context.compiler/CONTRACT_MAP.json"
+  },
+  "sourceRoots": [
+    "codex-rs/hepta-context-compiler",
+    "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+    "codex-rs/core/src/model_provider_policy",
+    "codex-rs/hepta-context-compiler/src/provider_bound.rs",
+    "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
+    "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
+    "codex-rs/codex-api/src/dispatch_metadata.rs",
+    "codex-rs/codex-api/src/endpoint/responses.rs",
+    "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
+    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/ext/hepta-prompt",
+    "codex-rs/hepta-codex-adapter",
+    "codex-rs/hepta-intelligence/src/qualified_prompt_context.rs",
+    "codex-rs/hepta-intelligence/src/qualified_prompt_context_tests.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs",
+    "codex-rs/Cargo.lock",
+    "MODULE.bazel.lock",
+    "codex-rs/core/src/context/context_compiler_developer_policy.rs",
+    "codex-rs/core/src/context/mod.rs",
+    "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+    "codex-rs/core/src/client.rs",
+    "codex-rs/core/tests/suite/mod.rs",
+    "codex-rs/core/tests/suite/model_provider_policy_http_developer.rs"
+  ],
+  "publicSurface": [
+    "compile_v2",
+    "record_canonical_serialization_v2",
+    "build_attachment",
+    "verify_typed_admission_snapshot_successor_v2",
+    "prepare_delivery_from_successor_v2",
+    "verify_provider_request_coverage_v2",
+    "tokenize_verified_provider_request_v2",
+    "observe_delivery"
+  ],
+  "byteIdentities": [
+    {
+      "name": "canonical context bundle",
+      "owner": "context.compiler",
+      "material": "Selected realized context items plus canonical envelope and item headers.",
+      "digest": "CanonicalContextCoverageV2.payload_digest",
+      "securityMeaning": "Every byte is covered; selected item bytes are exact and framing is compiler-owned."
+    },
+    {
+      "name": "prompt fragments",
+      "owner": "hepta-intelligence / ext.hepta-prompt",
+      "material": "Developer-policy fragments projected from the canonical context for host composition.",
+      "digest": "PromptRuntimeAttachmentV1.source_binding_digest",
+      "securityMeaning": "Binds the product projection, but is not itself the complete provider request."
+    },
+    {
+      "name": "provider final request",
+      "owner": "provider host",
+      "material": "Exact bytes submitted after all provider/model framing and request construction.",
+      "digest": "VerifiedProviderRequestV2.request_digest",
+      "securityMeaning": "Exact-tokenizer input; must contain one canonical context segment and only approved typed framing."
+    },
+    {
+      "name": "provider wire semantic digest",
+      "owner": "core model-provider policy",
+      "material": "Secret-free canonical semantics of the physical provider send, excluding credentials and timing.",
+      "digest": "ModelProviderInvocationInput.wire_semantic_sha256",
+      "securityMeaning": "Binds transport semantics; it is not interchangeable with the final-request byte digest."
+    }
+  ],
+  "sequence": [
+    "authoritative registry/admission snapshot",
+    "verify_admission_snapshot_v2 + verify_admission_v2",
+    "compile_v2",
+    "compiler-owned canonical serialization over realized bytes",
+    "exact tokenizer over canonical context",
+    "build_attachment",
+    "typed current snapshot successor",
+    "prepare_delivery_from_successor_v2",
+    "host materializes and byte-covers the provider request",
+    "exact tokenizer over final provider request bytes",
+    "Core observes the exact encoded body",
+    "durable dispatch claim before transport",
+    "physical provider effect",
+    "canonical provider terminal receipt",
+    "independent delivery verifier + observe_provider_bound_delivery_v2",
+    "durable ContextDeliveryReceiptV2"
+  ],
+  "qualification": {
+    "workflow": ".github/workflows/context-compiler-qualification.yml",
+    "receiptArtifact": "context-compiler-qualification-receipt",
+    "commands": [
+      "python3 scripts/generate_context_compiler_module_docs.py --check",
+      "python3 scripts/verify-context-compiler-truth.py",
+      "python3 -m unittest discover -s scripts -p context_compiler_qualification_tests.py",
+      "python3 -m unittest discover -s scripts -p test_hepta_implementation_maps.py",
+      "cargo fmt --all -- --check",
+      "just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0",
+      "cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings",
+      "cargo clippy --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib",
+      "cargo deny --locked check bans licenses sources",
+      "cargo deny --locked check advisories",
+      "just bazel-lock-check",
+      "bazel test --jobs=2 //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors",
+      "python3 scripts/hepta-readiness.py verify",
+      "python3 scripts/hepta-docs.py verify"
+    ]
+  },
+  "knownOpenItems": [
+    "Move admission issuance and current revocation snapshots to a construction-closed registry authority owner.",
+    "Select and independently qualify the concrete provider/model tokenizer executable and artifacts.",
+    "Run prepare_delivery_from_successor_v2 from the exact-body pre-transport callback, not only before staging.",
+    "Make ContextDeliveryReceiptV2 the sole durable terminal accounting path and reconcile Indeterminate attempts.",
+    "Feature-gate the V1 runtime path after strict-path product qualification.",
+    "Produce exact-head, synthetic-merge, target-host benchmark and independent security-review evidence."
+  ],
+  "workPackage": {
+    "id": "CTX-1-CONTEXT-COMPILER",
+    "state": "integration_in_progress"
+  },
+  "productCallers": [
+    {
+      "phase": "registry compile",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "nativeSymbol": "compile_prompt_registry_v2",
+      "state": "legacy-compatible source composed"
+    },
+    {
+      "phase": "strict canonical compile",
+      "sourcePath": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+      "nativeSymbol": "prepare_provider_bound_prompt_v2",
+      "state": "source composed; not yet the default ingress"
+    },
+    {
+      "phase": "named product owner",
+      "sourcePath": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+      "nativeSymbol": "AgentdPromptPipelineOwner",
+      "state": "legacy compile/stage owner active"
+    },
+    {
+      "phase": "strict durable stage",
+      "sourcePath": "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
+      "nativeSymbol": "AgentdProviderBoundPromptRuntimeV2",
+      "state": "durable source composed; not sole serving owner"
+    },
+    {
+      "phase": "exact encoded body",
+      "sourcePath": "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
+      "nativeSymbol": "LeaseFinalRequestObserver",
+      "state": "physical pre-transport gate composed"
+    },
+    {
+      "phase": "provider lease ABI",
+      "sourcePath": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+      "nativeSymbol": "observe_final_request",
+      "state": "exact-body callback composed"
+    },
+    {
+      "phase": "V2 terminal observation",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
+      "nativeSymbol": "observe_provider_bound_delivery_v2",
+      "state": "source composed; terminal product adapter remains partial"
+    },
+    {
+      "phase": "legacy compile and stage",
+      "sourcePath": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+      "nativeSymbol": "compile_and_stage",
+      "state": "existing product path retained"
+    },
+    {
+      "phase": "qualified signed-source compile",
+      "sourcePath": "codex-rs/hepta-intelligence/src/qualified_prompt_context.rs",
+      "nativeSymbol": "compile_qualified_v3",
+      "state": "explicit public path; requires host-pinned authority and tokenizer capabilities"
+    },
+    {
+      "phase": "explicit runtime selection",
+      "sourcePath": "codex-rs/ext/hepta-prompt/src/lib.rs",
+      "nativeSymbol": "new_context_compiler_v2",
+      "state": "opt-in per-host mode; legacy constructor retains existing behavior"
+    },
+    {
+      "phase": "qualified runtime lifecycle",
+      "sourcePath": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension.rs",
+      "nativeSymbol": "install_context_compiler_runtime_v2",
+      "state": "prepare, final-use, dispatch-claim and terminal callbacks connected"
+    },
+    {
+      "phase": "developer payload final use",
+      "sourcePath": "codex-rs/core/src/model_provider_policy/ephemeral_input.rs",
+      "nativeSymbol": "prepare_ephemeral_model_input",
+      "state": "new developer-policy source requires a final-use guard; existing source limits retained"
+    }
+  ],
+  "adapterTruth": {
+    "admissionVerifier": "SignedAdmissionVerifierV2 verifies record and snapshot signatures with the official Ed25519 verifier. The qualified host must pin the issuer key; the verifier does not create an independent authority owner.",
+    "tokenizer": "Strict APIs tokenize actual canonical/final bytes and bind provider/model/binary/version/vocabulary/normalization identities; a concrete independently qualified production executable is not yet selected.",
+    "serializer": "The existing root provider-request codec, provider_bound canonical full-request family, and qualified_codec developer-payload family retain separate identities and digest domains.",
+    "providerRequest": "Core observes the exact encoded body immediately before transport and fails closed when a required observer is absent.",
+    "deliveryEvidence": "Canonical provider receipt validation exists; Agentd has not yet made the V2 receipt the sole durable terminal record.",
+    "runtimeMode": "PromptRuntimeHost::new preserves the legacy path. new_context_compiler_v2 explicitly selects a developer-payload lifecycle; it does not itself establish full provider-body coverage or default activation.",
+    "durablePayload": "Provider-bound durable schema 2 stores identities, digest and length, claims, and terminal state. Raw provider bytes remain in controlled memory; unclaimed recovery requires exact identity revalidation and claimed attempts require reconciliation."
+  },
+  "roleSupport": [
+    {
+      "role": "DeveloperInstruction",
+      "state": "supported by the current runtime projection"
+    },
+    {
+      "role": "SystemInstruction",
+      "state": "fail closed: no exact typed provider slot"
+    },
+    {
+      "role": "UserTemplate",
+      "state": "fail closed: no exact typed provider slot"
+    },
+    {
+      "role": "ToolSchemaFragment",
+      "state": "fail closed: no exact typed provider slot"
+    }
+  ],
+  "legacyPath": {
+    "state": "compatibility path still compiled and currently active",
+    "cutoverCondition": "Enable the strict path by default only after authoritative admission, exact-body pre-dispatch preparation and V2 terminal persistence are composed and qualified."
+  },
+  "reviewedBaseTree": "f900cfeaea3849a80023f1f3bfcf3cb3d6e3fb64",
+  "productionImplementation": false,
+  "nativeOperations": [
+    {
+      "operation": "verify_admission_snapshot_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_snapshot_v2",
+      "state": "verified snapshot library primitive"
+    },
+    {
+      "operation": "verify_admission_snapshot_successor_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_snapshot_successor_v2",
+      "state": "verified monotonic successor library primitive"
+    },
+    {
+      "operation": "verify_admission_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "verify_admission_v2",
+      "state": "verified admission used by explicit qualified compilation"
+    },
+    {
+      "operation": "compile_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "compile_v2",
+      "state": "product composed through registry and explicit qualified consumers"
+    },
+    {
+      "operation": "record_serialization",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "record_serialization",
+      "state": "low-level compatibility primitive; strict families add their own codec proofs"
+    },
+    {
+      "operation": "build_attachment",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "build_attachment",
+      "state": "product composed with compilation and serialization binding"
+    },
+    {
+      "operation": "prepare_delivery_v2",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "prepare_delivery_v2",
+      "state": "explicit qualified preparation; not the sole physical pre-send path"
+    },
+    {
+      "operation": "observe_delivery",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
+      "nativeSymbol": "observe_delivery",
+      "state": "validated terminal observation; not yet sole durable product accounting"
+    }
+  ],
+  "proofNamespaces": [
+    {
+      "namespace": "crate root",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+      "contract": "Existing provider-request encoding, proof domains, limits and public exports remain unchanged."
+    },
+    {
+      "namespace": "provider_bound",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/provider_bound.rs",
+      "contract": "Canonical context and full provider-request coverage have distinct proofs; consumers bind this namespace explicitly."
+    },
+    {
+      "namespace": "qualified_codec",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/qualified_codec.rs",
+      "contract": "Signed-source developer-payload compilation uses its own codec identities; its payload digest does not attest a full provider body."
+    }
+  ],
+  "canonicalImplementationMapOwner": "scripts/hepta-implementation-maps.py"
+}

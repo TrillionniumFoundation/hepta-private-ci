@@ -61,13 +61,12 @@ use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
 use codex_hepta_intelligence::prepare_intelligence_run;
+use codex_hepta_intelligence::suspend_after_ndu;
 use codex_hepta_intelligence::validate_current_snapshot;
 use codex_hepta_intelligence_eval::EvaluationRequest;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
 use codex_hepta_intuition::CalibratedDispositionV1;
 use codex_hepta_intuition::decide_calibrated_v2;
-#[cfg(feature = "qualification-legacy-learning-write")]
-use codex_hepta_learning_ledger::DurableLearningJournal;
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::DurableLedgerError;
@@ -562,13 +561,23 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
 pub struct PreparedAgentdIntelligenceRunV1 {
     pub envelope: IntelligenceHostEnvelopeV1,
     pub dispatch_proposal_digest: Digest32,
+    canonical_request_digest: Digest32,
     snapshot: CanonicalIntelligenceSnapshotV1,
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+    // The original preparation cutoff survives authentication and lock waits.
+    // It is process-local budget state, not a replacement for signed RunStart time.
+    run_start_deadline: Option<Instant>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    #[must_use]
+    pub const fn canonical_request_digest(&self) -> Digest32 {
+        self.canonical_request_digest
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -578,11 +587,57 @@ impl PreparedAgentdIntelligenceRunV1 {
     pub fn context_attachment(&self) -> crate::AgentContextAttachment {
         self.context_attachment.clone()
     }
+
+    pub(crate) fn require_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+    ) -> Result<(), AgentdIntelligenceProductError> {
+        let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)?;
+        if self.run_start.as_ref() != Some(&original)
+            || self.run_snapshot != original.runtime_snapshot()
+            || self.context_attachment != original.context_attachment(&self.envelope)
+            || self.dispatch_proposal_digest
+                != canonical_dispatch_proposal_digest_v2(
+                    self.envelope.envelope_digest,
+                    self.snapshot.revocation_frontier_digest(),
+                    self.canonical_request_digest,
+                )
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
+        self.require_run_start_budget()
+    }
+
+    pub(crate) fn require_run_start_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
+        let deadline = self
+            .run_start_deadline
+            .ok_or(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ))?;
+        if Instant::now() >= deadline {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(())
+    }
+}
+
+fn canonical_dispatch_proposal_digest_v2(
+    envelope_digest: Digest32,
+    revocation_frontier_digest: Digest32,
+    canonical_request_digest: Digest32,
+) -> Digest32 {
+    let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v2\0".to_vec();
+    bytes.extend_from_slice(envelope_digest.as_array());
+    bytes.extend_from_slice(revocation_frontier_digest.as_array());
+    bytes.extend_from_slice(canonical_request_digest.as_array());
+    Digest32::of_bytes(&bytes)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum AgentdIntelligenceProductOutcomeV1 {
-    Ready(PreparedAgentdIntelligenceRunV1),
+    Ready(Box<PreparedAgentdIntelligenceRunV1>),
     Abstained,
     SlowPath,
 }
@@ -592,7 +647,7 @@ pub enum AgentdIntelligenceProductOutcomeV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum AgentdIntelligenceAdmittedOutcomeV1 {
     Ready {
-        prepared: PreparedAgentdIntelligenceRunV1,
+        prepared: Box<PreparedAgentdIntelligenceRunV1>,
         run_receipt: crate::RunReceipt,
     },
     Abstained,
@@ -722,7 +777,7 @@ pub struct PendingIntelligenceLedgerAppendV1 {
 pub enum AgentdIntelligenceLedgerError {
     Currentness(CanonicalIntelligenceError),
     Ledger(DurableLedgerError),
-    Indeterminate(PendingIntelligenceLedgerAppendV1),
+    Indeterminate(Box<PendingIntelligenceLedgerAppendV1>),
     NotSelected,
     InvalidOutcome,
 }

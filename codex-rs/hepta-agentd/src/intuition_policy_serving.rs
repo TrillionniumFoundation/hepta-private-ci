@@ -49,7 +49,7 @@ impl ServingProfile {
     pub(crate) fn from_environment() -> Result<Self, AgentdError> {
         let result = match std::env::var("HEPTA_INTUITION_PROFILE") {
             Ok(value) => Self::parse(Some(&value), cfg!(test)),
-            Err(std::env::VarError::NotPresent) => Self::parse(None, cfg!(test)),
+            Err(std::env::VarError::NotPresent) => Self::parse(/*value*/ None, cfg!(test)),
             Err(std::env::VarError::NotUnicode(_)) => Err("agentd.intuition.profile.invalid"),
         };
         result.map_err(|code| AgentdError::Invalid(code.to_string()))
@@ -80,8 +80,9 @@ pub(crate) fn authenticate_canonical_intuition(
     episode_id: StableId,
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
-    now: u64,
+    mut current_run_start: impl FnMut() -> Result<u64, AgentdError>,
 ) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+    let now = current_run_start()?;
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -146,7 +147,12 @@ pub(crate) fn authenticate_canonical_intuition(
 
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
+            .commit_intuition_policy_v3(
+                policy_prepared,
+                expected_ledger_head,
+                decision_evidence,
+                current_run_start,
+            )
             .map_err(AgentdError::from)?;
         let final_check = (|| {
             require_outcome_parity(
@@ -173,7 +179,7 @@ pub(crate) fn authenticate_canonical_intuition(
         if let Err(source) = final_check {
             return Err(
                 crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                    receipt: committed,
+                    receipt: Box::new(committed),
                     source: Box::new(source),
                 }
                 .into(),
@@ -286,7 +292,7 @@ fn emit_counter(name: &'static str, tags: &[(&str, &str)]) {
     let Some(metrics) = codex_otel::global() else {
         return;
     };
-    if let Err(error) = metrics.counter(name, 1, tags) {
+    if let Err(error) = metrics.counter(name, /*inc*/ 1, tags) {
         tracing::debug!(metric = name, error = %error, "intuition policy counter emission failed");
     }
 }
@@ -313,7 +319,9 @@ const fn agentd_error_class(error: &AgentdError) -> &'static str {
         AgentdError::Invalid(_) => "invalid",
         AgentdError::GenerationFenced(_) => "generation_fenced",
         AgentdError::CognitiveWriteRuntimeUnavailable => "runtime_unavailable",
-        AgentdError::Protocol(_) | AgentdError::Compaction(_) => "protocol",
+        AgentdError::Protocol(_)
+        | AgentdError::Compaction(_)
+        | AgentdError::CompactionSourceUse(_) => "protocol",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",
@@ -401,34 +409,50 @@ mod tests {
     #[test]
     fn missing_profile_defaults_to_production_in_all_builds() {
         assert_eq!(
-            ServingProfile::parse(None, false),
+            ServingProfile::parse(/*value*/ None, /*test_build*/ false),
             Ok(ServingProfile::Production)
         );
         assert_eq!(
-            ServingProfile::parse(None, true),
+            ServingProfile::parse(/*value*/ None, /*test_build*/ true),
             Ok(ServingProfile::Production)
         );
     }
 
     #[test]
     fn production_profile_rejects_missing_or_legacy_only_host() {
-        assert!(ServingProfile::Production.require_host(false).is_err());
-        assert!(ServingProfile::Production.require_host(true).is_ok());
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ false)
+                .is_err()
+        );
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ true)
+                .is_ok()
+        );
     }
 
     #[test]
     fn compatibility_profile_must_be_explicit() {
         assert_eq!(
-            ServingProfile::parse(Some("development"), false),
+            ServingProfile::parse(Some("development"), /*test_build*/ false),
             Ok(ServingProfile::Development)
         );
-        assert!(ServingProfile::Development.require_host(false).is_ok());
+        assert!(
+            ServingProfile::Development
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
         assert_eq!(
-            ServingProfile::parse(Some("test"), true),
+            ServingProfile::parse(Some("test"), /*test_build*/ true),
             Ok(ServingProfile::Test)
         );
-        assert!(ServingProfile::Test.require_host(false).is_ok());
-        assert!(ServingProfile::parse(Some("test"), false).is_err());
+        assert!(
+            ServingProfile::Test
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
+        assert!(ServingProfile::parse(Some("test"), /*test_build*/ false).is_err());
     }
 
     #[test]
@@ -442,7 +466,7 @@ mod tests {
             "prod",
             "unknown",
         ] {
-            assert!(ServingProfile::parse(Some(value), true).is_err());
+            assert!(ServingProfile::parse(Some(value), /*test_build*/ true).is_err());
         }
     }
 

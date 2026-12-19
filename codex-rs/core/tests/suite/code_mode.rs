@@ -64,6 +64,7 @@ use core_test_support::apps_test_server::DIRECT_CALENDAR_APP_ONLY_TOOL;
 use core_test_support::apps_test_server::recorded_apps_tool_calls;
 use core_test_support::apps_test_server::search_capable_apps_builder;
 use core_test_support::assert_regex_match;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::responses;
 use core_test_support::responses::ResponseMock;
 use core_test_support::responses::ResponsesRequest;
@@ -849,356 +850,537 @@ async fn code_mode_only_restricts_prompt_tools() -> Result<()> {
     Ok(())
 }
 
+#[test_case(1, &["code_mode"], false, false, false; "omit_code_mode__fff")]
+#[test_case(2, &["code_mode"], false, false, true; "omit_code_mode__fft")]
+#[test_case(3, &["code_mode"], false, true, false; "omit_code_mode__ftf")]
+#[test_case(4, &["code_mode"], false, true, true; "omit_code_mode__ftt")]
+#[test_case(5, &["code_mode"], true, false, false; "omit_code_mode__tff")]
+#[test_case(6, &["code_mode"], true, false, true; "omit_code_mode__tft")]
+#[test_case(7, &["code_mode"], true, true, false; "omit_code_mode__ttf")]
+#[test_case(8, &["code_mode"], true, true, true; "omit_code_mode__ttt")]
+#[test_case(9, &["deferred"], false, false, false; "omit_deferred__fff")]
+#[test_case(10, &["deferred"], false, false, true; "omit_deferred__fft")]
+#[test_case(11, &["deferred"], false, true, false; "omit_deferred__ftf")]
+#[test_case(12, &["deferred"], false, true, true; "omit_deferred__ftt")]
+#[test_case(13, &["deferred"], true, false, false; "omit_deferred__tff")]
+#[test_case(14, &["deferred"], true, false, true; "omit_deferred__tft")]
+#[test_case(15, &["deferred"], true, true, false; "omit_deferred__ttf")]
+#[test_case(16, &["deferred"], true, true, true; "omit_deferred__ttt")]
+#[test_case(17, &["direct"], false, false, false; "omit_direct__fff")]
+#[test_case(18, &["direct"], false, false, true; "omit_direct__fft")]
+#[test_case(19, &["direct"], false, true, false; "omit_direct__ftf")]
+#[test_case(20, &["direct"], false, true, true; "omit_direct__ftt")]
+#[test_case(21, &["direct"], true, false, false; "omit_direct__tff")]
+#[test_case(22, &["direct"], true, false, true; "omit_direct__tft")]
+#[test_case(23, &["direct"], true, true, false; "omit_direct__ttf")]
+#[test_case(24, &["direct"], true, true, true; "omit_direct__ttt")]
+#[test_case(25, &["code_mode", "deferred"], false, false, false; "omit_code_mode_deferred__fff")]
+#[test_case(26, &["code_mode", "deferred"], false, false, true; "omit_code_mode_deferred__fft")]
+#[test_case(27, &["code_mode", "deferred"], false, true, false; "omit_code_mode_deferred__ftf")]
+#[test_case(28, &["code_mode", "deferred"], false, true, true; "omit_code_mode_deferred__ftt")]
+#[test_case(29, &["code_mode", "deferred"], true, false, false; "omit_code_mode_deferred__tff")]
+#[test_case(30, &["code_mode", "deferred"], true, false, true; "omit_code_mode_deferred__tft")]
+#[test_case(31, &["code_mode", "deferred"], true, true, false; "omit_code_mode_deferred__ttf")]
+#[test_case(32, &["code_mode", "deferred"], true, true, true; "omit_code_mode_deferred__ttt")]
+#[test_case(33, &["code_mode", "direct"], false, false, false; "omit_code_mode_direct__fff")]
+#[test_case(34, &["code_mode", "direct"], false, false, true; "omit_code_mode_direct__fft")]
+#[test_case(35, &["code_mode", "direct"], false, true, false; "omit_code_mode_direct__ftf")]
+#[test_case(36, &["code_mode", "direct"], false, true, true; "omit_code_mode_direct__ftt")]
+#[test_case(37, &["code_mode", "direct"], true, false, false; "omit_code_mode_direct__tff")]
+#[test_case(38, &["code_mode", "direct"], true, false, true; "omit_code_mode_direct__tft")]
+#[test_case(39, &["code_mode", "direct"], true, true, false; "omit_code_mode_direct__ttf")]
+#[test_case(40, &["code_mode", "direct"], true, true, true; "omit_code_mode_direct__ttt")]
+#[test_case(41, &["deferred", "direct"], false, false, false; "omit_deferred_direct__fff")]
+#[test_case(42, &["deferred", "direct"], false, false, true; "omit_deferred_direct__fft")]
+#[test_case(43, &["deferred", "direct"], false, true, false; "omit_deferred_direct__ftf")]
+#[test_case(44, &["deferred", "direct"], false, true, true; "omit_deferred_direct__ftt")]
+#[test_case(45, &["deferred", "direct"], true, false, false; "omit_deferred_direct__tff")]
+#[test_case(46, &["deferred", "direct"], true, false, true; "omit_deferred_direct__tft")]
+#[test_case(47, &["deferred", "direct"], true, true, false; "omit_deferred_direct__ttf")]
+#[test_case(48, &["deferred", "direct"], true, true, true; "omit_deferred_direct__ttt")]
+#[test_case(49, &["code_mode", "deferred", "direct"], false, false, false; "omit_code_mode_deferred_direct__fff")]
+#[test_case(50, &["code_mode", "deferred", "direct"], false, false, true; "omit_code_mode_deferred_direct__fft")]
+#[test_case(51, &["code_mode", "deferred", "direct"], false, true, false; "omit_code_mode_deferred_direct__ftf")]
+#[test_case(52, &["code_mode", "deferred", "direct"], false, true, true; "omit_code_mode_deferred_direct__ftt")]
+#[test_case(53, &["code_mode", "deferred", "direct"], true, false, false; "omit_code_mode_deferred_direct__tff")]
+#[test_case(54, &["code_mode", "deferred", "direct"], true, false, true; "omit_code_mode_deferred_direct__tft")]
+#[test_case(55, &["code_mode", "deferred", "direct"], true, true, false; "omit_code_mode_deferred_direct__ttf")]
+#[test_case(56, &["code_mode", "deferred", "direct"], true, true, true; "omit_code_mode_deferred_direct__ttt")]
+#[test_case(57, &[], false, false, false; "omit_none__fff")]
+#[test_case(58, &[], false, false, true; "omit_none__fft")]
+#[test_case(59, &[], false, true, false; "omit_none__ftf")]
+#[test_case(60, &[], false, true, true; "omit_none__ftt")]
+#[test_case(61, &[], true, false, false; "omit_none__tff")]
+#[test_case(62, &[], true, false, true; "omit_none__tft")]
+#[test_case(63, &[], true, true, false; "omit_none__ttf")]
+#[test_case(64, &[], true, true, true; "omit_none__ttt")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Result<()> {
+async fn code_mode_excludes_mcp_servers_using_their_configured_identity(
+    diagnostic_iteration: usize,
+    omit_tools_from: &'static [&'static str],
+    code_mode_only: bool,
+    supports_search_tool: bool,
+    non_prefixed_mcp_tool_names: bool,
+) -> Result<()> {
     skip_if_wine_exec!(
         Ok(()),
         "requires a Windows test_stdio_server in the Wine-exec environment"
     );
     skip_if_no_network!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
 
-    for omit_tools_from in [
-        &["code_mode"][..],
-        &["deferred"][..],
-        &["direct"][..],
-        &["code_mode", "deferred"][..],
-        &["code_mode", "direct"][..],
-        &["deferred", "direct"][..],
-        &["code_mode", "deferred", "direct"][..],
-        &[][..],
-    ] {
-        for (code_mode_only, supports_search_tool, non_prefixed_mcp_tool_names) in [
-            (false, false, false),
-            (false, false, true),
-            (false, true, false),
-            (false, true, true),
-            (true, false, false),
-            (true, false, true),
-            (true, true, false),
-            (true, true, true),
-        ] {
-            let server = responses::start_mock_server().await;
-            let response = responses::mount_sse_once(
-                &server,
-                sse(vec![
-                    ev_response_created("resp-1"),
-                    ev_assistant_message("msg-1", "done"),
-                    ev_completed("resp-1"),
-                ]),
-            )
-            .await;
-            let rmcp_test_server_bin = remote_aware_stdio_server_bin()?;
-            let environment_id = remote_aware_environment_id();
-            let mut builder = test_codex()
-                .with_model_info_override("gpt-5.4", move |model| {
-                    model.supports_search_tool = supports_search_tool;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "iteration.begin",
+    );
+    let server = responses::start_mock_server().await;
+    let response = responses::mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-1"),
+            ev_assistant_message("msg-1", "done"),
+            ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let rmcp_test_server_bin = remote_aware_stdio_server_bin()?;
+    let environment_id = remote_aware_environment_id();
+    let mut builder = test_codex()
+        .with_model_info_override("gpt-5.4", move |model| {
+            model.supports_search_tool = supports_search_tool;
+        })
+        .with_config(move |config| {
+            config
+                .features
+                .enable(if code_mode_only {
+                    Feature::CodeModeOnly
+                } else {
+                    Feature::CodeMode
                 })
-                .with_config(move |config| {
-                    config
-                        .features
-                        .enable(if code_mode_only {
-                            Feature::CodeModeOnly
-                        } else {
-                            Feature::CodeMode
-                        })
-                        .expect("test config should allow Code Mode");
-                    if non_prefixed_mcp_tool_names {
-                        config
-                            .features
-                            .enable(Feature::NonPrefixedMcpToolNames)
-                            .expect("test config should allow unprefixed MCP tools");
-                    }
-
-                    let mut servers = config.mcp_servers.get().clone();
-                    servers.insert(
-                        "rmcp".to_string(),
-                        serde_json::from_value(serde_json::json!({
-                            "command": rmcp_test_server_bin,
-                            "environment_id": environment_id,
-                            "omit_tools_from": omit_tools_from,
-                        }))
-                        .expect("test MCP server config should be valid"),
-                    );
-                    config
-                        .mcp_servers
-                        .set(servers)
-                        .expect("test config should allow MCP servers");
-                });
-            let base_test = builder.build_with_auto_env(&server).await?;
-            let namespace = if non_prefixed_mcp_tool_names {
-                "rmcp"
-            } else {
-                "mcp__rmcp"
-            };
-            let new_thread = base_test
-                .thread_manager
-                .start_thread(StartThreadOptions {
-                    dynamic_tools: vec![DynamicToolSpec::Namespace(DynamicToolNamespaceSpec {
-                        name: namespace.to_string(),
-                        description: "An unrelated dynamic tool sharing the MCP namespace."
-                            .to_string(),
-                        tools: vec![DynamicToolNamespaceTool::Function(
-                            DynamicToolFunctionSpec {
-                                name: "unrelated".to_string(),
-                                description: "A dynamic tool that must remain in Code Mode."
-                                    .to_string(),
-                                input_schema: serde_json::json!({
-                                    "type": "object",
-                                    "properties": {},
-                                    "additionalProperties": false,
-                                }),
-                                defer_loading: false,
-                            },
-                        )],
-                    })],
-                    ..StartThreadOptions::new(base_test.config.clone())
-                })
-                .await?;
-            let mut test = base_test;
-            test.codex = new_thread.thread;
-            test.session_configured = new_thread.session_configured;
-            wait_for_mcp_server(&test.codex, "rmcp").await?;
-            test.submit_turn("inspect the directly callable MCP tool")
-                .await?;
-
-            let body = response.single_request().body_json();
-            let omit_code_mode = omit_tools_from.contains(&"code_mode");
-            let omit_deferred = omit_tools_from.contains(&"deferred");
-            let omit_direct = omit_tools_from.contains(&"direct");
-            let available_directly = !omit_direct
-                && (!supports_search_tool || omit_deferred || code_mode_only && omit_code_mode);
-            let visible_directly = available_directly && (!code_mode_only || omit_code_mode);
-            let echo_tool = namespace_child_tool(&body, namespace, "echo");
-            assert_eq!(
-                echo_tool.is_some(),
-                visible_directly,
-                "MCP omissions must determine initial prompt exposure; \
-             omit_tools_from={omit_tools_from:?}, code_mode_only={code_mode_only}, \
-             supports_search_tool={supports_search_tool}, namespace={namespace}, tools={:?}",
-                tool_names(&body)
-            );
-            if let Some(echo_tool) = echo_tool {
-                assert_eq!(
-                    echo_tool["description"]
-                        .as_str()
-                        .is_some_and(|description| description.contains("exec tool declaration:")),
-                    !omit_code_mode,
-                    "the MCP tool description must agree with Code Mode availability; \
-                 omit_tools_from={omit_tools_from:?}, code_mode_only={code_mode_only}, \
-                 namespace={namespace}"
-                );
+                .expect("test config should allow Code Mode");
+            if non_prefixed_mcp_tool_names {
+                config
+                    .features
+                    .enable(Feature::NonPrefixedMcpToolNames)
+                    .expect("test config should allow unprefixed MCP tools");
             }
 
-            let exec_description = body["tools"]
-                .as_array()
-                .expect("request should contain tools")
-                .iter()
-                .find_map(|tool| {
-                    (tool["name"].as_str() == Some("exec"))
-                        .then(|| tool["description"].as_str())
-                        .flatten()
-                })
-                .expect("Code Mode exec should remain available");
-            let nested_tool_name = format!("{namespace}__echo");
-            if code_mode_only {
-                assert_eq!(
-                    exec_description.contains(&nested_tool_name),
-                    !omit_code_mode && (!supports_search_tool || omit_deferred),
-                    "the Code Mode declaration must agree with MCP tool exposure; \
+            let mut servers = config.mcp_servers.get().clone();
+            servers.insert(
+                "rmcp".to_string(),
+                serde_json::from_value(serde_json::json!({
+                    "command": rmcp_test_server_bin,
+                    "environment_id": environment_id,
+                    "omit_tools_from": omit_tools_from,
+                }))
+                .expect("test MCP server config should be valid"),
+            );
+            config
+                .mcp_servers
+                .set(servers)
+                .expect("test config should allow MCP servers");
+        });
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "build.begin",
+    );
+    let base_test = builder.build_with_auto_env(&server).await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "build.ready",
+    );
+    let namespace = if non_prefixed_mcp_tool_names {
+        "rmcp"
+    } else {
+        "mcp__rmcp"
+    };
+    let new_thread = base_test
+        .thread_manager
+        .start_thread(StartThreadOptions {
+            dynamic_tools: vec![DynamicToolSpec::Namespace(DynamicToolNamespaceSpec {
+                name: namespace.to_string(),
+                description: "An unrelated dynamic tool sharing the MCP namespace.".to_string(),
+                tools: vec![DynamicToolNamespaceTool::Function(
+                    DynamicToolFunctionSpec {
+                        name: "unrelated".to_string(),
+                        description: "A dynamic tool that must remain in Code Mode.".to_string(),
+                        input_schema: serde_json::json!({
+                            "type": "object",
+                            "properties": {},
+                            "additionalProperties": false,
+                        }),
+                        defer_loading: false,
+                    },
+                )],
+            })],
+            ..StartThreadOptions::new(base_test.config.clone())
+        })
+        .await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "thread.ready",
+    );
+    let mut test = base_test;
+    test.codex = new_thread.thread;
+    test.session_configured = new_thread.session_configured;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "mcp.wait",
+    );
+    wait_for_mcp_server(&test.codex, "rmcp").await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "mcp.ready",
+    );
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "turn.begin",
+    );
+    test.submit_turn("inspect the directly callable MCP tool")
+        .await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "turn.ready",
+    );
+
+    let body = response.single_request().body_json();
+    let omit_code_mode = omit_tools_from.contains(&"code_mode");
+    let omit_deferred = omit_tools_from.contains(&"deferred");
+    let omit_direct = omit_tools_from.contains(&"direct");
+    let available_directly = !omit_direct
+        && (!supports_search_tool || omit_deferred || code_mode_only && omit_code_mode);
+    let visible_directly = available_directly && (!code_mode_only || omit_code_mode);
+    let echo_tool = namespace_child_tool(&body, namespace, "echo");
+    assert_eq!(
+        echo_tool.is_some(),
+        visible_directly,
+        "MCP omissions must determine initial prompt exposure; \
+             omit_tools_from={omit_tools_from:?}, code_mode_only={code_mode_only}, \
+             supports_search_tool={supports_search_tool}, namespace={namespace}, tools={:?}",
+        tool_names(&body)
+    );
+    if let Some(echo_tool) = echo_tool {
+        assert_eq!(
+            echo_tool["description"]
+                .as_str()
+                .is_some_and(|description| description.contains("exec tool declaration:")),
+            !omit_code_mode,
+            "the MCP tool description must agree with Code Mode availability; \
+                 omit_tools_from={omit_tools_from:?}, code_mode_only={code_mode_only}, \
+                 namespace={namespace}"
+        );
+    }
+
+    let exec_description = body["tools"]
+        .as_array()
+        .expect("request should contain tools")
+        .iter()
+        .find_map(|tool| {
+            (tool["name"].as_str() == Some("exec"))
+                .then(|| tool["description"].as_str())
+                .flatten()
+        })
+        .expect("Code Mode exec should remain available");
+    let nested_tool_name = format!("{namespace}__echo");
+    if code_mode_only {
+        assert_eq!(
+            exec_description.contains(&nested_tool_name),
+            !omit_code_mode && (!supports_search_tool || omit_deferred),
+            "the Code Mode declaration must agree with MCP tool exposure; \
                  omit_tools_from={omit_tools_from:?}, \
                  supports_search_tool={supports_search_tool}, \
                  nested_tool_name={nested_tool_name}"
-                );
-            }
-            let unrelated_nested_tool_name = format!("{namespace}__unrelated");
-            if code_mode_only {
-                assert!(
-                    exec_description.contains(&unrelated_nested_tool_name),
-                    "MCP omissions must not exclude unrelated tools sharing its namespace; \
+        );
+    }
+    let unrelated_nested_tool_name = format!("{namespace}__unrelated");
+    if code_mode_only {
+        assert!(
+            exec_description.contains(&unrelated_nested_tool_name),
+            "MCP omissions must not exclude unrelated tools sharing its namespace; \
                  omit_tools_from={omit_tools_from:?}, \
                  supports_search_tool={supports_search_tool}, \
                  nested_tool_name={unrelated_nested_tool_name}"
-                );
-            } else {
-                let unrelated_tool = namespace_child_tool(&body, namespace, "unrelated")
-                    .unwrap_or_else(|| {
-                        panic!(
-                            "MCP omissions must not hide an unrelated same-namespace tool; \
+        );
+    } else {
+        let unrelated_tool =
+            namespace_child_tool(&body, namespace, "unrelated").unwrap_or_else(|| {
+                panic!(
+                    "MCP omissions must not hide an unrelated same-namespace tool; \
                          omit_tools_from={omit_tools_from:?}, \
                          supports_search_tool={supports_search_tool}, namespace={namespace}, \
                          tools={:?}",
-                            tool_names(&body)
-                        )
-                    });
-                assert!(
-                    unrelated_tool["description"]
-                        .as_str()
-                        .is_some_and(|description| {
-                            description.contains(&unrelated_nested_tool_name)
-                                && description.contains("exec tool declaration:")
-                        }),
-                    "an unrelated same-namespace tool must remain available inside Code Mode; \
+                    tool_names(&body)
+                )
+            });
+        assert!(
+            unrelated_tool["description"]
+                .as_str()
+                .is_some_and(|description| {
+                    description.contains(&unrelated_nested_tool_name)
+                        && description.contains("exec tool declaration:")
+                }),
+            "an unrelated same-namespace tool must remain available inside Code Mode; \
                  omit_tools_from={omit_tools_from:?}, \
                  supports_search_tool={supports_search_tool}, \
                  nested_tool_name={unrelated_nested_tool_name}"
-                );
-            }
-        }
+        );
     }
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "iteration.verified",
+    );
 
     Ok(())
 }
 
+#[test_case(1, &["code_mode"], false, false, false; "omit_code_mode__fff")]
+#[test_case(2, &["code_mode"], false, false, true; "omit_code_mode__fft")]
+#[test_case(3, &["code_mode"], false, true, false; "omit_code_mode__ftf")]
+#[test_case(4, &["code_mode"], false, true, true; "omit_code_mode__ftt")]
+#[test_case(5, &["code_mode"], true, false, false; "omit_code_mode__tff")]
+#[test_case(6, &["code_mode"], true, false, true; "omit_code_mode__tft")]
+#[test_case(7, &["code_mode"], true, true, false; "omit_code_mode__ttf")]
+#[test_case(8, &["code_mode"], true, true, true; "omit_code_mode__ttt")]
+#[test_case(9, &["deferred"], false, false, false; "omit_deferred__fff")]
+#[test_case(10, &["deferred"], false, false, true; "omit_deferred__fft")]
+#[test_case(11, &["deferred"], false, true, false; "omit_deferred__ftf")]
+#[test_case(12, &["deferred"], false, true, true; "omit_deferred__ftt")]
+#[test_case(13, &["deferred"], true, false, false; "omit_deferred__tff")]
+#[test_case(14, &["deferred"], true, false, true; "omit_deferred__tft")]
+#[test_case(15, &["deferred"], true, true, false; "omit_deferred__ttf")]
+#[test_case(16, &["deferred"], true, true, true; "omit_deferred__ttt")]
+#[test_case(17, &["direct"], false, false, false; "omit_direct__fff")]
+#[test_case(18, &["direct"], false, false, true; "omit_direct__fft")]
+#[test_case(19, &["direct"], false, true, false; "omit_direct__ftf")]
+#[test_case(20, &["direct"], false, true, true; "omit_direct__ftt")]
+#[test_case(21, &["direct"], true, false, false; "omit_direct__tff")]
+#[test_case(22, &["direct"], true, false, true; "omit_direct__tft")]
+#[test_case(23, &["direct"], true, true, false; "omit_direct__ttf")]
+#[test_case(24, &["direct"], true, true, true; "omit_direct__ttt")]
+#[test_case(25, &["code_mode", "deferred"], false, false, false; "omit_code_mode_deferred__fff")]
+#[test_case(26, &["code_mode", "deferred"], false, false, true; "omit_code_mode_deferred__fft")]
+#[test_case(27, &["code_mode", "deferred"], false, true, false; "omit_code_mode_deferred__ftf")]
+#[test_case(28, &["code_mode", "deferred"], false, true, true; "omit_code_mode_deferred__ftt")]
+#[test_case(29, &["code_mode", "deferred"], true, false, false; "omit_code_mode_deferred__tff")]
+#[test_case(30, &["code_mode", "deferred"], true, false, true; "omit_code_mode_deferred__tft")]
+#[test_case(31, &["code_mode", "deferred"], true, true, false; "omit_code_mode_deferred__ttf")]
+#[test_case(32, &["code_mode", "deferred"], true, true, true; "omit_code_mode_deferred__ttt")]
+#[test_case(33, &["code_mode", "direct"], false, false, false; "omit_code_mode_direct__fff")]
+#[test_case(34, &["code_mode", "direct"], false, false, true; "omit_code_mode_direct__fft")]
+#[test_case(35, &["code_mode", "direct"], false, true, false; "omit_code_mode_direct__ftf")]
+#[test_case(36, &["code_mode", "direct"], false, true, true; "omit_code_mode_direct__ftt")]
+#[test_case(37, &["code_mode", "direct"], true, false, false; "omit_code_mode_direct__tff")]
+#[test_case(38, &["code_mode", "direct"], true, false, true; "omit_code_mode_direct__tft")]
+#[test_case(39, &["code_mode", "direct"], true, true, false; "omit_code_mode_direct__ttf")]
+#[test_case(40, &["code_mode", "direct"], true, true, true; "omit_code_mode_direct__ttt")]
+#[test_case(41, &["deferred", "direct"], false, false, false; "omit_deferred_direct__fff")]
+#[test_case(42, &["deferred", "direct"], false, false, true; "omit_deferred_direct__fft")]
+#[test_case(43, &["deferred", "direct"], false, true, false; "omit_deferred_direct__ftf")]
+#[test_case(44, &["deferred", "direct"], false, true, true; "omit_deferred_direct__ftt")]
+#[test_case(45, &["deferred", "direct"], true, false, false; "omit_deferred_direct__tff")]
+#[test_case(46, &["deferred", "direct"], true, false, true; "omit_deferred_direct__tft")]
+#[test_case(47, &["deferred", "direct"], true, true, false; "omit_deferred_direct__ttf")]
+#[test_case(48, &["deferred", "direct"], true, true, true; "omit_deferred_direct__ttt")]
+#[test_case(49, &["code_mode", "deferred", "direct"], false, false, false; "omit_code_mode_deferred_direct__fff")]
+#[test_case(50, &["code_mode", "deferred", "direct"], false, false, true; "omit_code_mode_deferred_direct__fft")]
+#[test_case(51, &["code_mode", "deferred", "direct"], false, true, false; "omit_code_mode_deferred_direct__ftf")]
+#[test_case(52, &["code_mode", "deferred", "direct"], false, true, true; "omit_code_mode_deferred_direct__ftt")]
+#[test_case(53, &["code_mode", "deferred", "direct"], true, false, false; "omit_code_mode_deferred_direct__tff")]
+#[test_case(54, &["code_mode", "deferred", "direct"], true, false, true; "omit_code_mode_deferred_direct__tft")]
+#[test_case(55, &["code_mode", "deferred", "direct"], true, true, false; "omit_code_mode_deferred_direct__ttf")]
+#[test_case(56, &["code_mode", "deferred", "direct"], true, true, true; "omit_code_mode_deferred_direct__ttt")]
+#[test_case(57, &[], false, false, false; "omit_none__fff")]
+#[test_case(58, &[], false, false, true; "omit_none__fft")]
+#[test_case(59, &[], false, true, false; "omit_none__ftf")]
+#[test_case(60, &[], false, true, true; "omit_none__ftt")]
+#[test_case(61, &[], true, false, false; "omit_none__tff")]
+#[test_case(62, &[], true, false, true; "omit_none__tft")]
+#[test_case(63, &[], true, true, false; "omit_none__ttf")]
+#[test_case(64, &[], true, true, true; "omit_none__ttt")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> Result<()> {
+async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure(
+    diagnostic_iteration: usize,
+    omit_tools_from: &'static [&'static str],
+    supports_search_tool: bool,
+    non_prefixed_mcp_tool_names: bool,
+    direct_only_namespace: bool,
+) -> Result<()> {
     skip_if_wine_exec!(
         Ok(()),
         "requires a Windows test_stdio_server in the Wine-exec environment"
     );
     skip_if_no_network!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
 
-    for omit_tools_from in [
-        &["code_mode"][..],
-        &["deferred"][..],
-        &["direct"][..],
-        &["code_mode", "deferred"][..],
-        &["code_mode", "direct"][..],
-        &["deferred", "direct"][..],
-        &["code_mode", "deferred", "direct"][..],
-        &[][..],
-    ] {
-        for (supports_search_tool, non_prefixed_mcp_tool_names, direct_only_namespace) in [
-            (false, false, false),
-            (false, false, true),
-            (false, true, false),
-            (false, true, true),
-            (true, false, false),
-            (true, false, true),
-            (true, true, false),
-            (true, true, true),
-        ] {
-            let namespace = if non_prefixed_mcp_tool_names {
-                "rmcp"
-            } else {
-                "mcp__rmcp"
-            };
-            let visible_directly = !omit_tools_from.contains(&"direct")
-                && (!supports_search_tool
-                    || omit_tools_from.contains(&"deferred")
-                    || direct_only_namespace);
-            let server = responses::start_mock_server().await;
-            let response = responses::mount_sse_once(
-                &server,
-                sse(vec![
-                    ev_response_created("resp-1"),
-                    if visible_directly {
-                        responses::ev_function_call_with_namespace(
-                            "call-1",
-                            namespace,
-                            "echo",
-                            r#"{"message":"ping"}"#,
-                        )
-                    } else {
-                        ev_assistant_message("msg-1", "done")
-                    },
-                    ev_completed("resp-1"),
-                ]),
-            )
-            .await;
-            let follow_up_response = if visible_directly {
-                Some(
-                    responses::mount_sse_once(
-                        &server,
-                        sse(vec![
-                            ev_assistant_message("msg-1", "done"),
-                            ev_completed("resp-2"),
-                        ]),
-                    )
-                    .await,
+    let namespace = if non_prefixed_mcp_tool_names {
+        "rmcp"
+    } else {
+        "mcp__rmcp"
+    };
+    let visible_directly = !omit_tools_from.contains(&"direct")
+        && (!supports_search_tool
+            || omit_tools_from.contains(&"deferred")
+            || direct_only_namespace);
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "iteration.begin",
+    );
+    let server = responses::start_mock_server().await;
+    let response = responses::mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-1"),
+            if visible_directly {
+                responses::ev_function_call_with_namespace(
+                    "call-1",
+                    namespace,
+                    "echo",
+                    r#"{"message":"ping"}"#,
                 )
             } else {
-                None
-            };
-            let rmcp_test_server_bin = remote_aware_stdio_server_bin()?;
-            let environment_id = remote_aware_environment_id();
-            let mut builder = test_codex()
-                .with_model_info_override("gpt-5.4", move |model| {
-                    model.supports_search_tool = supports_search_tool;
-                })
-                .with_config(move |config| {
+                ev_assistant_message("msg-1", "done")
+            },
+            ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let follow_up_response = if visible_directly {
+        Some(
+            responses::mount_sse_once(
+                &server,
+                sse(vec![
+                    ev_assistant_message("msg-1", "done"),
+                    ev_completed("resp-2"),
+                ]),
+            )
+            .await,
+        )
+    } else {
+        None
+    };
+    let rmcp_test_server_bin = remote_aware_stdio_server_bin()?;
+    let environment_id = remote_aware_environment_id();
+    let mut builder = test_codex()
+        .with_model_info_override("gpt-5.4", move |model| {
+            model.supports_search_tool = supports_search_tool;
+        })
+        .with_config(move |config| {
+            if non_prefixed_mcp_tool_names {
+                config
+                    .features
+                    .enable(Feature::NonPrefixedMcpToolNames)
+                    .expect("test config should allow unprefixed MCP tools");
+            }
+            if direct_only_namespace {
+                config.code_mode.direct_only_tool_namespaces = vec![
                     if non_prefixed_mcp_tool_names {
-                        config
-                            .features
-                            .enable(Feature::NonPrefixedMcpToolNames)
-                            .expect("test config should allow unprefixed MCP tools");
+                        "rmcp"
+                    } else {
+                        "mcp__rmcp"
                     }
-                    if direct_only_namespace {
-                        config.code_mode.direct_only_tool_namespaces = vec![
-                            if non_prefixed_mcp_tool_names {
-                                "rmcp"
-                            } else {
-                                "mcp__rmcp"
-                            }
-                            .to_string(),
-                        ];
-                    }
+                    .to_string(),
+                ];
+            }
 
-                    let mut servers = config.mcp_servers.get().clone();
-                    servers.insert(
-                        "rmcp".to_string(),
-                        serde_json::from_value(serde_json::json!({
-                            "command": rmcp_test_server_bin,
-                            "environment_id": environment_id,
-                            "omit_tools_from": omit_tools_from,
-                        }))
-                        .expect("test MCP server config should be valid"),
-                    );
-                    config
-                        .mcp_servers
-                        .set(servers)
-                        .expect("test config should allow MCP servers");
-                });
-            let test = builder.build_with_auto_env(&server).await?;
-            wait_for_mcp_server(&test.codex, "rmcp").await?;
-            test.submit_turn("inspect ordinary direct-mode MCP tool exposure")
-                .await?;
+            let mut servers = config.mcp_servers.get().clone();
+            servers.insert(
+                "rmcp".to_string(),
+                serde_json::from_value(serde_json::json!({
+                    "command": rmcp_test_server_bin,
+                    "environment_id": environment_id,
+                    "omit_tools_from": omit_tools_from,
+                }))
+                .expect("test MCP server config should be valid"),
+            );
+            config
+                .mcp_servers
+                .set(servers)
+                .expect("test config should allow MCP servers");
+        });
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "build.begin",
+    );
+    let test = builder.build_with_auto_env(&server).await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "build.ready",
+    );
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "mcp.wait",
+    );
+    wait_for_mcp_server(&test.codex, "rmcp").await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "mcp.ready",
+    );
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "turn.begin",
+    );
+    test.submit_turn("inspect ordinary direct-mode MCP tool exposure")
+        .await?;
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "turn.ready",
+    );
 
-            let body = response.single_request().body_json();
-            assert_eq!(
-                namespace_child_tool(&body, namespace, "echo").is_some(),
-                visible_directly,
-                "MCP omissions must determine direct-mode tool exposure; \
+    let body = response.single_request().body_json();
+    assert_eq!(
+        namespace_child_tool(&body, namespace, "echo").is_some(),
+        visible_directly,
+        "MCP omissions must determine direct-mode tool exposure; \
              omit_tools_from={omit_tools_from:?}, \
              supports_search_tool={supports_search_tool}, \
              direct_only_namespace={direct_only_namespace}, namespace={namespace}, tools={:?}",
-                tool_names(&body)
-            );
-            assert_eq!(
-                tool_names(&body).iter().any(|name| name == "tool_search"),
-                supports_search_tool,
-                "MCP omissions must not disable tool search for other tools; \
+        tool_names(&body)
+    );
+    assert_eq!(
+        tool_names(&body).iter().any(|name| name == "tool_search"),
+        supports_search_tool,
+        "MCP omissions must not disable tool search for other tools; \
              omit_tools_from={omit_tools_from:?}, \
              supports_search_tool={supports_search_tool}, \
              direct_only_namespace={direct_only_namespace}, namespace={namespace}, tools={:?}",
-                tool_names(&body)
-            );
-            if let Some(follow_up_response) = follow_up_response {
-                let output = follow_up_response
-                    .single_request()
-                    .function_call_output("call-1");
-                assert!(
-                    output["output"]
-                        .as_str()
-                        .is_some_and(|output| output.contains("ECHOING: ping")),
-                    "the advertised MCP tool must remain callable; \
+        tool_names(&body)
+    );
+    if let Some(follow_up_response) = follow_up_response {
+        let output = follow_up_response
+            .single_request()
+            .function_call_output("call-1");
+        assert!(
+            output["output"]
+                .as_str()
+                .is_some_and(|output| output.contains("ECHOING: ping")),
+            "the advertised MCP tool must remain callable; \
                      omit_tools_from={omit_tools_from:?}, \
                      supports_search_tool={supports_search_tool}, \
                      direct_only_namespace={direct_only_namespace}, \
                      namespace={namespace}, output={output:?}"
-                );
-            }
-        }
+        );
     }
+    trace_mcp_exclusion_phase(
+        diagnostic_started,
+        diagnostic_iteration,
+        /*phase*/ "iteration.verified",
+    );
 
     Ok(())
 }
@@ -2048,8 +2230,15 @@ Error:\ boom\n
 async fn code_mode_exec_surfaces_handler_errors_as_exceptions() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = responses::start_mock_server().await;
-    let (_test, second_mock) = run_code_mode_turn(
+    let server = FirstPartyMockServer::start().await?;
+    let builder = server
+        .test_codex()
+        .with_model("test-gpt-5.1-codex")
+        .with_config(|config| {
+            let _ = config.features.enable(Feature::CodeMode);
+            let _ = config.features.enable(Feature::ExecutedToolCallMetadata);
+        });
+    let (_test, second_mock) = run_code_mode_turn_with_builder(
         &server,
         "surface nested tool handler failures as script exceptions",
         r#"
@@ -2060,6 +2249,7 @@ try {
   text(`caught:${error?.message ?? String(error)}`);
 }
 "#,
+        builder,
     )
     .await?;
 
@@ -6156,4 +6346,15 @@ text(JSON.stringify({
     assert_eq!(compared.get("waited_long_enough"), Some(&Value::Bool(true)));
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "retain bounded phase diagnostics when the original fixture deadline expires"
+)]
+fn trace_mcp_exclusion_phase(started: std::time::Instant, iteration: usize, phase: &str) {
+    eprintln!(
+        "mcp-exclusion iteration={iteration} phase={phase} elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
 }

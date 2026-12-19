@@ -31,6 +31,7 @@ use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
+use crate::config::CognitiveRetrievalApplication;
 
 #[path = "cognitive_context_core.rs"]
 mod core;
@@ -92,9 +93,10 @@ pub(crate) async fn read(
         query,
         limit,
         ranker,
-        None,
-        None,
-        None,
+        CognitiveRetrievalApplication::Compatibility,
+        /*current_retrieval*/ None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
 }
@@ -117,9 +119,14 @@ pub(crate) async fn read_with_retrieval_context(
         query,
         limit,
         ranker,
+        if current_retrieval.is_some() {
+            CognitiveRetrievalApplication::Apply
+        } else {
+            CognitiveRetrievalApplication::Compatibility
+        },
         current_retrieval,
-        None,
-        None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
 }
@@ -133,6 +140,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     query: &str,
     limit: u16,
     ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    retrieval_application: CognitiveRetrievalApplication,
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
@@ -144,9 +152,12 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         query,
         limit,
         ranker,
-        current_retrieval,
-        learning_sink,
-        request_id,
+        core::RetrievalContextInputs {
+            retrieval_application,
+            current_retrieval,
+            learning_sink,
+            request_id,
+        },
     )
     .await?;
 
@@ -228,33 +239,6 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     Ok(response)
 }
 
-#[cfg(test)]
-pub(crate) async fn revalidate(
-    store: &CognitiveStore,
-    owner: &AgentId,
-    snapshot_digest: &str,
-    read_digest: &str,
-    omitted_records: u64,
-    items: &[CognitiveContextItem],
-    plan: Option<&CognitiveContextPlan>,
-    ranker: Option<&Arc<PinnedCognitiveRanker>>,
-) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
-    revalidate_with_retrieval_context(
-        test_context_plans(),
-        store,
-        owner,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        plan,
-        ranker,
-        1,
-        None,
-    )
-    .await
-}
-
 #[allow(clippy::too_many_arguments)]
 pub(crate) async fn revalidate_with_retrieval_context(
     context_plans: &ContextPlanningHostV1,
@@ -285,19 +269,36 @@ pub(crate) async fn revalidate_with_retrieval_context(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
-    core::revalidate_with_retrieval_context(
+    let response = core::revalidate_with_retrieval_context(
         store,
         owner,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        Some(plan),
+        core::RevalidationInput {
+            snapshot_digest,
+            read_digest,
+            omitted_records,
+            items,
+            plan: Some(plan),
+        },
         ranker,
         body_generation,
         current_retrieval,
     )
-    .await
+    .await?;
+    // Live authority and store checks can suspend beyond the original lease.
+    // Recheck the same generation lease after the final await before release.
+    validate_plan_lease(
+        context_plans,
+        owner,
+        body_generation,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        retrieval_context_digest,
+        ranker_policy_digest,
+    )?;
+    Ok(response)
 }
 
 fn authenticated_records(
@@ -566,7 +567,7 @@ mod integrity_tests {
         register_plan_lease(
             &issuer,
             &owner,
-            1,
+            /*body_generation*/ 1,
             &response,
             ContextPlanLeaseV1 {
                 wire_receipt_digest: original.plan_receipt_digest.clone(),
@@ -582,14 +583,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &issuer,
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &original,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_ok()
         );
@@ -597,14 +598,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &ContextPlanningHostV1::default(),
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &original,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_err()
         );
@@ -614,14 +615,14 @@ mod integrity_tests {
             validate_plan_lease(
                 &issuer,
                 &owner,
-                1,
+                /*body_generation*/ 1,
                 &response.snapshot_digest,
                 &response.read_digest,
-                0,
+                /*omitted_records*/ 0,
                 &[],
                 &substituted,
-                None,
-                None,
+                /*retrieval_context_digest*/ None,
+                /*ranker_policy_digest*/ None,
             )
             .is_err()
         );

@@ -1,0 +1,183 @@
+//! Persistent local stop intent and optional withdrawal floors.
+//!
+//! The sole owner fence is already held when these controls are opened.
+//! Ancestors must be protected by the host. Local records constrain supplied
+//! authority; they do not authenticate actors or detect whole-store rollback.
+
+use std::io;
+use std::path::Path;
+
+use super::LearningArtifactOwnerService;
+use super::LearningArtifactOwnerServiceConfigV1;
+use super::LearningArtifactOwnerServiceError;
+use super::durable_control::DurableDrain;
+use super::durable_withdrawals::DurableWithdrawalFloor;
+use crate::ArtifactOwnerTrustV1;
+use crate::DatasetWithdrawalRegistry;
+use codex_hepta_types::Digest32;
+
+pub(super) struct OwnerDurableControls {
+    drain: DurableDrain,
+    withdrawals: Option<DurableWithdrawalFloor>,
+    pub(super) initial_draining: bool,
+    drain_durable: bool,
+    drain_uncertain: bool,
+    withdrawal_uncertain: bool,
+}
+
+pub(super) fn require_platform_durability(
+    required: bool,
+) -> Result<(), LearningArtifactOwnerServiceError> {
+    if required && !cfg!(unix) {
+        return Err(LearningArtifactOwnerServiceError::ControlIo(
+            io::Error::new(
+                io::ErrorKind::Unsupported,
+                "durable owner controls require directory synchronization",
+            ),
+        ));
+    }
+    Ok(())
+}
+
+impl OwnerDurableControls {
+    pub(super) fn open(
+        root: &Path,
+        trust: &ArtifactOwnerTrustV1,
+        binding: Digest32,
+        frontier: &DatasetWithdrawalRegistry,
+        require_durable_withdrawals: bool,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        let root =
+            std::fs::canonicalize(root).map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        let drain = DurableDrain::new(
+            &root,
+            &trust.registry_id,
+            trust.withdrawal_scope_digest,
+            binding,
+        );
+        let initial_draining = drain
+            .requested()
+            .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        if initial_draining {
+            // The exact existing bytes can follow an uncertain earlier sync.
+            drain
+                .persist()
+                .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        }
+        let floor = DurableWithdrawalFloor::new(
+            &root,
+            &trust.registry_id,
+            trust.withdrawal_scope_digest,
+            binding,
+        );
+        let withdrawals = if require_durable_withdrawals
+            || floor
+                .exists()
+                .map_err(LearningArtifactOwnerServiceError::ControlIo)?
+        {
+            // A compatibility reopen cannot silently discard an existing floor.
+            // The separately authenticated supplied frontier must extend it.
+            floor
+                .persist(frontier)
+                .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+            Some(floor)
+        } else {
+            None
+        };
+        Ok(Self {
+            drain,
+            withdrawals,
+            initial_draining,
+            drain_durable: initial_draining,
+            drain_uncertain: false,
+            withdrawal_uncertain: false,
+        })
+    }
+}
+
+impl LearningArtifactOwnerService {
+    /// Require a local durable withdrawal floor in addition to the existing
+    /// authenticated owner service. Unsupported platforms fail before opening
+    /// or creating the store. The host still supplies authenticated frontiers,
+    /// current time and an independent floor when restoring a whole-store backup.
+    pub fn open_with_durable_withdrawals(
+        config: LearningArtifactOwnerServiceConfigV1,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_inner(config, /*require_durable_withdrawals*/ true)
+    }
+
+    /// Close publication admission for this process without releasing its lock.
+    /// This preserves the existing begin_shutdown behavior: pending work also
+    /// remains fenced. Historical ACK lookup has its separate read-only API.
+    pub fn begin_drain(&mut self) {
+        self.begin_shutdown();
+    }
+
+    /// Persist a scope-bound stop intent before acknowledging an operator stop.
+    ///
+    /// The host must authorize the action. A failed write keeps publication
+    /// admission closed and drain completion uncertain. This does not resolve
+    /// pending publication, release the writer fence, or clear an earlier stop.
+    pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
+        self.begin_shutdown();
+        self.controls.drain_uncertain = true;
+        self.controls
+            .drain
+            .persist()
+            .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+        self.controls.drain_durable = true;
+        self.controls.drain_uncertain = false;
+        Ok(())
+    }
+
+    /// Local storage acknowledgement, not external operator authorization.
+    #[must_use]
+    pub fn durable_drain_requested(&self) -> bool {
+        self.controls.drain_durable && !self.controls.drain_uncertain
+    }
+
+    /// Process-local drain observation. The writer lock remains held, and a
+    /// successful observation does not prove host durability or deployment exit.
+    #[must_use]
+    pub fn is_drained(&self) -> bool {
+        self.draining
+            && !self.controls.drain_uncertain
+            && self.withdrawals_settled()
+            && self.recovery_required.is_none()
+    }
+
+    /// True only when this owner actually uses and has synchronized the local
+    /// withdrawal floor. Compatibility mode without a floor returns false.
+    #[must_use]
+    pub fn withdrawal_frontier_is_durable(&self) -> bool {
+        self.controls.withdrawals.is_some() && self.withdrawals_settled()
+    }
+
+    pub(super) fn withdrawals_settled(&self) -> bool {
+        !self.controls.withdrawal_uncertain
+    }
+
+    pub(super) fn require_settled_withdrawals(
+        &self,
+    ) -> Result<(), LearningArtifactOwnerServiceError> {
+        if !self.withdrawals_settled() {
+            return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
+        }
+        Ok(())
+    }
+
+    pub(super) fn persist_withdrawal_frontier(
+        &mut self,
+    ) -> Result<(), LearningArtifactOwnerServiceError> {
+        if let Some(floor) = &self.controls.withdrawals {
+            // Keep the newer in-memory frontier on failure. Rolling it back
+            // could restore authority that the caller has already withdrawn.
+            self.controls.withdrawal_uncertain = true;
+            floor
+                .persist(&self.withdrawal_registry)
+                .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+            self.controls.withdrawal_uncertain = false;
+        }
+        Ok(())
+    }
+}

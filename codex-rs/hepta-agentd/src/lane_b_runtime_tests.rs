@@ -72,49 +72,81 @@ fn assert_receipt(
 fn freezes_the_complete_run_tuple_before_context_attachment() {
     let mut coordinator =
         AgentRunCoordinator::compose_runtime(composition()).expect("compose runtime");
-    let admitted = coordinator.start_run(100, snapshot()).expect("admit run");
-    assert_receipt(&admitted, 1, RunPhase::Admitted, None);
+    let admitted = coordinator
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("admit run");
+    assert_receipt(
+        &admitted,
+        /*revision*/ 1,
+        RunPhase::Admitted,
+        /*cancel_reason*/ None,
+    );
     assert_eq!(admitted.compilation_receipt_digest, None);
 
     let mut mixed = attachment();
     mixed.body_digest = digest('9');
     assert_eq!(
-        coordinator.attach_context(200, 1, mixed),
+        coordinator.attach_context(/*now_ms*/ 200, /*expected_revision*/ 1, mixed),
         Err(AgentRunError::MixedSnapshot)
     );
 
     let mut wrong_authority = attachment();
     wrong_authority.authority_epoch = 8;
     assert_eq!(
-        coordinator.attach_context(200, 1, wrong_authority),
+        coordinator.attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            wrong_authority
+        ),
         Err(AgentRunError::MixedSnapshot)
     );
 
     let mut wrong_generation = attachment();
     wrong_generation.generation += 1;
     assert_eq!(
-        coordinator.attach_context(200, 1, wrong_generation),
+        coordinator.attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            wrong_generation
+        ),
         Err(AgentRunError::MixedSnapshot)
     );
 
     let mut wrong_fence = attachment();
     wrong_fence.fence_digest = digest('a');
     assert_eq!(
-        coordinator.attach_context(200, 1, wrong_fence),
+        coordinator.attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            wrong_fence
+        ),
         Err(AgentRunError::MixedSnapshot)
     );
 
     let mut wrong_deadline = attachment();
     wrong_deadline.deadline_ms += 1;
     assert_eq!(
-        coordinator.attach_context(200, 1, wrong_deadline),
+        coordinator.attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            wrong_deadline
+        ),
         Err(AgentRunError::MixedSnapshot)
     );
 
     let attached = coordinator
-        .attach_context(200, 1, attachment())
+        .attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            attachment(),
+        )
         .expect("attach context");
-    assert_receipt(&attached, 2, RunPhase::ContextAttached, None);
+    assert_receipt(
+        &attached,
+        /*revision*/ 2,
+        RunPhase::ContextAttached,
+        /*cancel_reason*/ None,
+    );
     assert_eq!(attached.context_digest, Some(digest('7')));
     assert_eq!(attached.compilation_receipt_digest, Some(digest('8')));
 }
@@ -122,42 +154,87 @@ fn freezes_the_complete_run_tuple_before_context_attachment() {
 #[test]
 fn cancellation_preserves_the_dispatch_boundary_and_reason() {
     let mut before = AgentRunCoordinator::compose_runtime(composition()).expect("compose runtime");
-    before.start_run(100, snapshot()).expect("admit run");
+    before
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("admit run");
     let early = before
-        .cancel_run(200, "run.1", 1, "operator_request")
+        .cancel_run(
+            /*now_ms*/ 200,
+            "run.1",
+            /*expected_revision*/ 1,
+            "operator_request",
+        )
         .expect("cancel");
     assert_eq!(early.0, CancellationDisposition::CancelledBeforeDispatch);
-    assert_receipt(&early.1, 2, RunPhase::Cancelled, Some("operator_request"));
+    assert_receipt(
+        &early.1,
+        /*revision*/ 2,
+        RunPhase::Cancelled,
+        Some("operator_request"),
+    );
     assert!(early.1.terminal_observed);
 
     let mut after = AgentRunCoordinator::compose_runtime(composition()).expect("compose runtime");
-    after.start_run(100, snapshot()).expect("admit run");
     after
-        .attach_context(200, 1, attachment())
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("admit run");
+    after
+        .attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            attachment(),
+        )
         .expect("attach context");
-    after.mark_dispatched(300, "run.1", 2).expect("dispatch");
+    after
+        .mark_dispatched(/*now_ms*/ 300, "run.1", /*expected_revision*/ 2)
+        .expect("dispatch");
     let late = after
-        .cancel_run(400, "run.1", 3, "operator_request")
+        .cancel_run(
+            /*now_ms*/ 400,
+            "run.1",
+            /*expected_revision*/ 3,
+            "operator_request",
+        )
         .expect("cancel");
     assert_eq!(late.0, CancellationDisposition::CancellingAfterDispatch);
-    assert_receipt(&late.1, 4, RunPhase::Cancelling, Some("operator_request"));
+    assert_receipt(
+        &late.1,
+        /*revision*/ 4,
+        RunPhase::Cancelling,
+        Some("operator_request"),
+    );
     assert_eq!(late.1.cancel_ack_deadline_ms, Some(3_400));
 
     let repeated = after
-        .cancel_run(450, "run.1", 4, "operator_request")
+        .cancel_run(
+            /*now_ms*/ 450,
+            "run.1",
+            /*expected_revision*/ 4,
+            "operator_request",
+        )
         .expect("idempotent cancel");
     assert!(repeated.1.idempotent);
     assert_eq!(
-        after.cancel_run(450, "run.1", 4, "different_reason"),
+        after.cancel_run(
+            /*now_ms*/ 450,
+            "run.1",
+            /*expected_revision*/ 4,
+            "different_reason"
+        ),
         Err(AgentRunError::Conflict)
     );
 
     let terminal = after
-        .observe_terminal("run.1", 4, RunPhase::Indeterminate, false)
+        .observe_terminal(
+            "run.1",
+            /*expected_revision*/ 4,
+            RunPhase::Indeterminate,
+            /*terminal_observed*/ false,
+        )
         .expect("observe unknown terminality");
     assert_receipt(
         &terminal,
-        5,
+        /*revision*/ 5,
         RunPhase::Indeterminate,
         Some("operator_request"),
     );
@@ -170,23 +247,25 @@ fn operation_identity_is_idempotent_only_for_equal_semantics() {
         AgentRunCoordinator::compose_runtime(composition()).expect("compose runtime");
     let original = snapshot();
     coordinator
-        .start_run(100, original.clone())
+        .start_run(/*now_ms*/ 100, original.clone())
         .expect("admit run");
     coordinator.close_admissions();
-    let repeated = coordinator.start_run(100, original).expect("repeat");
+    let repeated = coordinator
+        .start_run(/*now_ms*/ 100, original)
+        .expect("repeat");
     assert!(repeated.idempotent);
 
     let mut changed = snapshot();
     changed.objective_digest = digest('9');
     assert_eq!(
-        coordinator.start_run(100, changed),
+        coordinator.start_run(/*now_ms*/ 100, changed),
         Err(AgentRunError::Conflict)
     );
 
     let mut new = snapshot();
     new.run_id = "run.2".to_string();
     assert_eq!(
-        coordinator.start_run(100, new),
+        coordinator.start_run(/*now_ms*/ 100, new),
         Err(AgentRunError::AdmissionClosed)
     );
 }
@@ -194,16 +273,20 @@ fn operation_identity_is_idempotent_only_for_equal_semantics() {
 #[test]
 fn active_run_capacity_is_bound_by_runtime_composition() {
     let mut coordinator = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
-    coordinator.start_run(100, snapshot()).expect("first");
+    coordinator
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("first");
 
     let mut second = snapshot();
     second.run_id = "run.2".to_string();
-    coordinator.start_run(100, second).expect("second");
+    coordinator
+        .start_run(/*now_ms*/ 100, second)
+        .expect("second");
 
     let mut third = snapshot();
     third.run_id = "run.3".to_string();
     assert_eq!(
-        coordinator.start_run(100, third),
+        coordinator.start_run(/*now_ms*/ 100, third),
         Err(AgentRunError::CapacityExceeded)
     );
 }
@@ -213,11 +296,11 @@ fn lifecycle_deadline_is_enforced_after_admission() {
     let mut pre = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
     let mut pre_snapshot = snapshot();
     pre_snapshot.deadline_ms = 200;
-    pre.start_run(100, pre_snapshot).expect("start");
+    pre.start_run(/*now_ms*/ 100, pre_snapshot).expect("start");
     assert_eq!(
         pre.attach_context(
-            200,
-            1,
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
             ContextAttachment {
                 deadline_ms: 200,
                 ..attachment()
@@ -225,7 +308,7 @@ fn lifecycle_deadline_is_enforced_after_admission() {
         ),
         Err(AgentRunError::DeadlineElapsed)
     );
-    assert_eq!(pre.expire_deadlines(200).expect("expire"), 1);
+    assert_eq!(pre.expire_deadlines(/*now_ms*/ 200).expect("expire"), 1);
     let expired = pre.run("run.1").expect("retained");
     assert_eq!(expired.phase, RunPhase::Cancelled);
     assert_eq!(expired.cancel_reason.as_deref(), Some("deadline_elapsed"));
@@ -233,24 +316,30 @@ fn lifecycle_deadline_is_enforced_after_admission() {
     let mut post = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
     let mut post_snapshot = snapshot();
     post_snapshot.deadline_ms = 300;
-    post.start_run(100, post_snapshot).expect("start");
+    post.start_run(/*now_ms*/ 100, post_snapshot)
+        .expect("start");
     post.attach_context(
-        150,
-        1,
+        /*now_ms*/ 150,
+        /*expected_revision*/ 1,
         ContextAttachment {
             deadline_ms: 300,
             ..attachment()
         },
     )
     .expect("attach");
-    post.mark_dispatched(200, "run.1", 2).expect("dispatch");
-    assert_eq!(post.expire_deadlines(300).expect("expire"), 1);
+    post.mark_dispatched(/*now_ms*/ 200, "run.1", /*expected_revision*/ 2)
+        .expect("dispatch");
+    assert_eq!(post.expire_deadlines(/*now_ms*/ 300).expect("expire"), 1);
     let expired = post.run("run.1").expect("retained");
     assert_eq!(expired.phase, RunPhase::Cancelling);
     assert_eq!(expired.cancel_reason.as_deref(), Some("deadline_elapsed"));
     assert_eq!(expired.cancel_ack_deadline_ms, Some(3_300));
     assert!(!expired.terminal_observed);
-    assert_eq!(post.expire_deadlines(3_300).expect("ack timeout"), 1);
+    assert_eq!(
+        post.expire_deadlines(/*now_ms*/ 3_300)
+            .expect("ack timeout"),
+        1
+    );
     let indeterminate = post.run("run.1").expect("retained");
     assert_eq!(indeterminate.phase, RunPhase::Indeterminate);
     assert_eq!(indeterminate.cancel_ack_deadline_ms, None);
@@ -259,17 +348,23 @@ fn lifecycle_deadline_is_enforced_after_admission() {
 #[test]
 fn drain_closes_admission_and_preserves_dispatch_uncertainty() {
     let mut coordinator = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
-    coordinator.start_run(100, snapshot()).expect("admit");
     coordinator
-        .attach_context(200, 1, attachment())
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("admit");
+    coordinator
+        .attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            attachment(),
+        )
         .expect("attach");
     coordinator
-        .mark_dispatched(300, "run.1", 2)
+        .mark_dispatched(/*now_ms*/ 300, "run.1", /*expected_revision*/ 2)
         .expect("dispatch");
 
     assert_eq!(
         coordinator
-            .begin_drain(400, "agentd_draining")
+            .begin_drain(/*now_ms*/ 400, "agentd_draining")
             .expect("begin drain"),
         1
     );
@@ -305,7 +400,7 @@ fn recovery_rehydrates_only_an_indeterminate_non_redispatchable_run() {
         .expect("recover");
     assert_receipt(
         &recovered,
-        9,
+        /*revision*/ 9,
         RunPhase::Indeterminate,
         Some("process_restart"),
     );
@@ -314,14 +409,24 @@ fn recovery_rehydrates_only_an_indeterminate_non_redispatchable_run() {
         .expect("repeat recovery");
     assert!(repeated.idempotent);
     assert_eq!(
-        coordinator.mark_dispatched(200, "run.1", 9),
+        coordinator.mark_dispatched(/*now_ms*/ 200, "run.1", /*expected_revision*/ 9),
         Err(AgentRunError::InvalidTransition)
     );
 
     let observed = coordinator
-        .observe_terminal("run.1", 9, RunPhase::Succeeded, true)
+        .observe_terminal(
+            "run.1",
+            /*expected_revision*/ 9,
+            RunPhase::Succeeded,
+            /*terminal_observed*/ true,
+        )
         .expect("terminal reconciliation");
-    assert_receipt(&observed, 10, RunPhase::Succeeded, Some("process_restart"));
+    assert_receipt(
+        &observed,
+        /*revision*/ 10,
+        RunPhase::Succeeded,
+        Some("process_restart"),
+    );
     assert!(observed.terminal_observed);
 }
 
@@ -329,18 +434,34 @@ fn recovery_rehydrates_only_an_indeterminate_non_redispatchable_run() {
 fn terminal_observation_is_idempotent_and_only_closed_runs_can_be_removed() {
     let mut coordinator =
         AgentRunCoordinator::compose_runtime(composition()).expect("compose runtime");
-    coordinator.start_run(100, snapshot()).expect("admit run");
     coordinator
-        .attach_context(200, 1, attachment())
+        .start_run(/*now_ms*/ 100, snapshot())
+        .expect("admit run");
+    coordinator
+        .attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            attachment(),
+        )
         .expect("attach context");
     coordinator
-        .mark_dispatched(300, "run.1", 2)
+        .mark_dispatched(/*now_ms*/ 300, "run.1", /*expected_revision*/ 2)
         .expect("dispatch");
     let completed = coordinator
-        .observe_terminal("run.1", 3, RunPhase::Succeeded, true)
+        .observe_terminal(
+            "run.1",
+            /*expected_revision*/ 3,
+            RunPhase::Succeeded,
+            /*terminal_observed*/ true,
+        )
         .expect("complete");
     let repeated = coordinator
-        .observe_terminal("run.1", 3, RunPhase::Succeeded, true)
+        .observe_terminal(
+            "run.1",
+            /*expected_revision*/ 3,
+            RunPhase::Succeeded,
+            /*terminal_observed*/ true,
+        )
         .expect("repeat terminal observation");
     assert!(repeated.idempotent);
     assert_eq!(repeated.revision, completed.revision);
@@ -377,7 +498,12 @@ fn indeterminate_outcomes_reconcile_without_redispatch_or_leaked_capacity() {
             )
             .expect("unknown outcome");
         assert_eq!(
-            coordinator.cancel_run(400, "run.1", unknown.revision, "operator_request"),
+            coordinator.cancel_run(
+                /*now_ms*/ 400,
+                "run.1",
+                unknown.revision,
+                "operator_request"
+            ),
             Err(AgentRunError::TerminalObservationRequired)
         );
         assert_eq!(
@@ -446,7 +572,7 @@ fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence()
     };
     let mut coordinator = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
     let receipt = coordinator
-        .start_revalidated_run_start(100, &record)
+        .start_revalidated_run_start(/*now_ms*/ 100, &record)
         .expect("admit durable run start");
     let retained = coordinator.run("run.durable").expect("retained run");
     assert_eq!(receipt, retained);
@@ -508,7 +634,7 @@ fn revalidated_durable_explicit_abstain_never_enters_runtime_admission() {
     };
     let mut coordinator = AgentRunCoordinator::compose_runtime(composition()).expect("compose");
     assert_eq!(
-        coordinator.start_revalidated_run_start(100, &record),
+        coordinator.start_revalidated_run_start(/*now_ms*/ 100, &record),
         Err(AgentRunError::InvalidRunStart("objective disposition"))
     );
     assert_eq!(coordinator.run("run.abstain"), None);

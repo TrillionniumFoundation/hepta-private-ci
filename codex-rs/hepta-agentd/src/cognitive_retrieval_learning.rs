@@ -45,9 +45,9 @@ impl CognitiveRetrievalLearningSink {
             request_id,
             observation,
             &[],
-            false,
-            None,
-            None,
+            /*context_exposed*/ false,
+            /*published_context_digest*/ None,
+            /*downstream_policy_digest*/ None,
             ProbabilityQ32::ONE,
         )
     }
@@ -113,4 +113,4 @@ impl CognitiveRetrievalLearningSink {
 
 #[cfg(test)]
 #[path = "cognitive_retrieval_learning_tests.rs"]
-mod tests;
+pub(crate) mod tests;

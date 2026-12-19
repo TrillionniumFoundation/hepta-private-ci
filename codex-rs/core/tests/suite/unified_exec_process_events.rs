@@ -554,6 +554,7 @@ async fn exec_command_consumes_pushed_remote_process_events(
     policy_callbacks: bool,
     foreign_cwd: bool,
 ) -> Result<()> {
+    let diagnostic_started = std::time::Instant::now();
     let listener = TcpListener::bind("127.0.0.1:0").await?;
     let server = start_mock_server().await;
     let tool_call = match scenario {
@@ -660,9 +661,11 @@ timeout = 900
             config.bypass_hook_trust = true;
         }
     });
-    let test = timeout(Duration::from_secs(5), builder.build(&server))
-        .await
-        .context("thread startup should connect to the fake exec-server")??;
+    let test = observe_pushed_startup_result(
+        diagnostic_started,
+        timeout(Duration::from_secs(5), builder.build(&server)).await,
+    )
+    .context("thread startup should connect to the fake exec-server")??;
 
     let turn_permission_profile = if managed_network {
         test.session_configured.permission_profile.clone()
@@ -987,4 +990,29 @@ timeout = 900
     }
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "record the original startup result before mock-drop assertions can obscure it"
+)]
+fn observe_pushed_startup_result<T>(
+    started: std::time::Instant,
+    result: Result<anyhow::Result<T>, tokio::time::error::Elapsed>,
+) -> Result<anyhow::Result<T>, tokio::time::error::Elapsed> {
+    match &result {
+        Ok(Ok(_)) => eprintln!(
+            "pushed-events startup=ready elapsed_ms={}",
+            started.elapsed().as_millis()
+        ),
+        Ok(Err(error)) => eprintln!(
+            "pushed-events startup=error elapsed_ms={} error={error:#}",
+            started.elapsed().as_millis()
+        ),
+        Err(error) => eprintln!(
+            "pushed-events startup=timeout elapsed_ms={} error={error}",
+            started.elapsed().as_millis()
+        ),
+    }
+    result
 }

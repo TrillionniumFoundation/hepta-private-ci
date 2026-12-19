@@ -2474,7 +2474,10 @@ fn qualification_durable_writer_crash_reopen_probe() {
     let temp = TempDir::new().expect("H4 qualification temp dir");
     let fleet_root = temp.path().join("fleet");
     let marker_dir = temp.path().join("markers");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("H4 fleet root");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).expect("H4 fleet root");
     fs::create_dir_all(&marker_dir).expect("H4 marker root");
     let executable = env::current_exe().expect("H4 qualification test executable");
     let timeout = Duration::from_secs(30);

@@ -10,8 +10,11 @@ use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+#[cfg(not(unix))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
+#[cfg(not(unix))]
 use crate::lease::ProcessLease;
+#[cfg(not(unix))]
 use crate::lease::ProcessLeaseRemoval;
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
@@ -33,9 +36,17 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
+        #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
         let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
+            #[cfg(unix)]
+            if let Err(error) = self.acknowledge_runtime_launch(agent_id, &mut runtime) {
+                slot.runtime = Some(runtime);
+                return Err(error);
+            }
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
                 Err(error) => {
@@ -58,6 +69,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 .restart_not_before
                 .is_none_or(|eligible| now >= eligible)
         {
+            #[cfg(unix)]
+            crate::process_exit_witness::check_startable(
+                self.record(agent_id)?.layout.run_root(),
+                agent_id,
+            )?;
             let release = slot.active_release.clone().or_else(|| {
                 slot.last_command
                     .clone()
@@ -67,6 +83,14 @@ impl<D: ProcessDriver> Supervisor<D> {
                 release.ok_or_else(|| SupervisorError::NoPreviousCommand(agent_id.clone()))?;
             if let Err(error) = self.start_release_slot(agent_id, slot, release, now) {
                 let record = self.record(agent_id)?;
+                #[cfg(unix)]
+                if !crate::process_launch_witness::failed_restart_was_before_creation(
+                    record.layout.run_root(),
+                    &record.lifecycle,
+                    slot.restart_attempt,
+                )? {
+                    return Err(error);
+                }
                 crate::restart_budget::complete_restart(record.layout.run_root())
                     .map_err(|persist| SupervisorError::Invalid(persist.to_string()))?;
                 slot.restart_pending = false;
@@ -146,6 +170,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
         // A failed registry/driver/cleanup attempt cannot leave stale readiness.
         runtime.healthy = false;
+        #[cfg(unix)]
+        if runtime.pending_exit.is_some() {
+            return self.finish_pending_exit(agent_id, slot, runtime);
+        }
+        #[cfg(not(unix))]
         if let Some(exit) = slot.observed_exit {
             // The retained owner already proved this exact terminal outcome.
             // Retry only durable cleanup, never a signal or another driver poll.
@@ -154,7 +183,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
-        let registry_generation = self.record(agent_id)?.lifecycle.generation;
+        let observed_record = self.record(agent_id)?;
+        let registry_generation = observed_record.lifecycle.generation;
         if registry_generation != runtime.generation && !runtime.fenced {
             self.kill_matrix_now(agent_id, slot)?;
             runtime
@@ -194,12 +224,26 @@ impl<D: ProcessDriver> Supervisor<D> {
             } else {
                 None
             };
-            slot.observed_exit = Some(exit);
-            slot.observed_exit_restart_fault = restart_fault;
-            self.finalize_exit(agent_id, slot, runtime, exit)?;
-            return Ok(RuntimeTickOutcome::Exited {
-                restart_fault: slot.observed_exit_restart_fault.take(),
-            });
+            #[cfg(unix)]
+            {
+                runtime.pending_exit = Some(crate::process_exit_settlement::PendingExit {
+                    expected: observed_record.lifecycle,
+                    exit,
+                    awaiting_health: matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }),
+                    already_fenced: runtime.fenced,
+                    restart_fault,
+                });
+                return self.finish_pending_exit(agent_id, slot, runtime);
+            }
+            #[cfg(not(unix))]
+            {
+                slot.observed_exit = Some(exit);
+                slot.observed_exit_restart_fault = restart_fault;
+                self.finalize_exit(agent_id, slot, runtime, exit)?;
+                return Ok(RuntimeTickOutcome::Exited {
+                    restart_fault: slot.observed_exit_restart_fault.take(),
+                });
+            }
         }
         if runtime.fenced {
             return Ok(RuntimeTickOutcome::Keep);
@@ -297,6 +341,23 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(RuntimeTickOutcome::Keep)
     }
 
+    #[cfg(unix)]
+    fn finish_pending_exit(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        runtime: &mut AgentRuntime<D::Process>,
+    ) -> Result<RuntimeTickOutcome, SupervisorError> {
+        self.settle_owned_exit(agent_id, slot, runtime)?;
+        let pending = runtime.pending_exit.take().ok_or_else(|| {
+            SupervisorError::Invalid("settled exit lost its original observation".to_owned())
+        })?;
+        Ok(RuntimeTickOutcome::Exited {
+            restart_fault: pending.restart_fault,
+        })
+    }
+
+    #[cfg(not(unix))]
     fn finalize_exit(
         &mut self,
         agent_id: &AgentId,
@@ -360,6 +421,7 @@ impl<D: ProcessDriver> Supervisor<D> {
     }
 }
 
-#[cfg(test)]
+// The Unix path uses the durable ExitWitness tests instead.
+#[cfg(all(test, not(unix)))]
 #[path = "exit_finalization_tests.rs"]
 mod exit_finalization_tests;

@@ -52,6 +52,9 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_history.rs"]
+mod history;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -82,7 +85,8 @@ impl ObjectiveRuntimeHost {
         identity: &AgentdIdentity,
         profile_file: &Path,
     ) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(profile_file, identity, 262_144)?;
+        let bytes =
+            read_private_owner_file(profile_file, identity, /*maximum_bytes*/ 262_144)?;
         let profile = decode_admission_profile_json_v1(&bytes)
             .map_err(|error| invalid(&format!("objective profile: {error}")))?;
         if profile.allowed_trusted_source_identities.is_empty() {
@@ -399,7 +403,7 @@ fn permits_frozen_credit_preview(disposition: &str) -> bool {
     matches!(disposition, "compiled" | "canonical_ready")
 }
 
-fn objective_payload(
+pub(super) fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
     current_generation: u64,

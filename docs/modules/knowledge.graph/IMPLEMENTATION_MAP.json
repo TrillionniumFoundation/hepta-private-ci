@@ -40,7 +40,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "canonical_generation_from_projection"
         }
-      ]
+      ],
+      "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
     },
     {
       "operation": "apply_incremental_delta",
@@ -55,7 +56,8 @@
       "sourcePathExists": true,
       "designOperation": "apply_incremental_delta",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
     },
     {
       "operation": "publish_generation",
@@ -74,6 +76,10 @@
         {
           "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
           "symbol": "qualification_knowledge_graph_capacity_receipt"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+          "symbol": "qualification_kg_history_reopen_no_resurrection"
         }
       ],
       "sourcePathExists": true,
@@ -84,7 +90,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "refresh_scope_projection_tx"
         }
-      ]
+      ],
+      "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
     },
     {
       "operation": "query_relations",
@@ -101,7 +108,19 @@
           "symbol": "qualification_knowledge_graph_capacity_receipt"
         },
         "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
-        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "generation_validation_rejects_conflicting_support_identity_with_valid_digest"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "indexed_relation_queries_preserve_full_scan_receipts_and_request_errors"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints"
+        }
       ],
       "sourcePathExists": true,
       "designOperation": "query_relations",
@@ -115,7 +134,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -143,7 +163,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
     }
   ],
   "repositoryControlledGaps": [
@@ -200,12 +221,15 @@
     "codex-rs/hepta-prompt-optimizer/Cargo.toml",
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-kg/src/indexed_query.rs",
+    "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+    "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs"
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "84c40da44771e21bbd46bbb009f2db3624531595",
+    "tree": "1dfc484ae65411e90fe51b31576dfd68d9965d4f"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -223,6 +247,10 @@
     "codex-rs/hepta-contracts/CALLERS.toml",
     "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
     "codex-rs/hepta-kg",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/generation_tests.rs",
+    "codex-rs/hepta-kg/src/prompt_factor.rs",
+    "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
@@ -239,7 +267,8 @@
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-registry/Cargo.toml",
     "codex-rs/hepta-prompt-registry/src/lib.rs",
-    "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
+    "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+    "docs/modules/knowledge.graph/TECHNICAL.md"
   ],
   "productCallers": [
     {
@@ -256,19 +285,19 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
-      "object": "f8c0ab649059308c6abb72be7a68b4d805075b1f"
+      "object": "91415937a8b97313a27086ecf91a2d26ff8c880e"
     },
     {
       "path": "codex-rs/hepta-kg",
-      "object": "5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd"
+      "object": "735e0e0e7bde049813dbc99c6e0ad47fe3b64b10"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation.rs",
-      "object": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
+      "object": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation_tests.rs",
-      "object": "a5d1916619229701e1e004ed54b4c3724870fb15"
+      "object": "7c3cf563f5a1f6ae4e8853bdf2763bff90e8eb20"
     },
     {
       "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
@@ -280,7 +309,11 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
-      "object": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
+      "object": "70178865e24972b97eb125512fb0e1c4e1d1ae33"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+      "object": "6c25e1a74eb7e83751b2019ee1a04bf389f9a9b6"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
@@ -292,15 +325,15 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
-      "object": "1daace7420ef08e8b28a44a273df104e6d6a4a00"
+      "object": "506a55aae283f856d7b2af3daae6c9a0592932a4"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-      "object": "97ee5e63a5e382f515a00515fc1f4fb0380a6384"
+      "object": "dfb174c3f2a78638df71326d46fd39baceefd68a"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-      "object": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5"
+      "object": "04cd05a0d16fb797291f6bdb4fc9473eca529d75"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
@@ -308,7 +341,7 @@
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
-      "object": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054"
+      "object": "f8e5fdc822a2d0f4573549178d9766ae3487b791"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
@@ -316,7 +349,8 @@
     },
     {
       "path": "docs/modules/knowledge.graph/TECHNICAL.md",
-      "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
+      "object": "a21128b0b1e1f7eee380b80a2c39d22ecf4a39bd"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

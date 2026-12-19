@@ -381,7 +381,7 @@ mod tests {
                 OpenOptions::new()
                     .read(true)
                     .write(true)
-                    .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+                    .custom_flags(0x0200_0000 | 0x0020_0000) // BACKUP_SEMANTICS | OPEN_REPARSE_POINT
                     .open(self._temp.path())
                     .unwrap_or_else(|err| panic!("open outcome credit directory: {err}"))
             }

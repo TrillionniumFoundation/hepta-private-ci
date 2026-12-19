@@ -1,3 +1,4 @@
+#[cfg(not(windows))]
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -44,15 +45,20 @@ use crate::cognitive_model::MAX_SOURCE_BYTES;
 use crate::cognitive_model::SourceDraft;
 use crate::cognitive_model::SourceEventId;
 use crate::cognitive_model::SourceRevisionId;
+#[cfg(not(windows))]
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+#[cfg(windows)]
+#[path = "cognitive_store_windows.rs"]
+mod windows;
 pub use recovery::CognitiveRecoveryAnchor;
 pub use recovery::CognitiveRecoveryError;
 pub use recovery::CognitiveRecoveryRequirement;
 pub use recovery::RecoveredCognitiveReadOnly;
+pub(crate) use recovery::capture as capture_recovery_anchor;
 
 const COGNITIVE_DB_FILENAME: &str = "cognitive_1.sqlite3";
 const COGNITIVE_ACTIVE_DB_POINTER: &str = ".cognitive-active-v1";
@@ -61,6 +67,13 @@ const COGNITIVE_RECOVERED_DB_PREFIX: &str = "cognitive_recovered_v1_";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
+    ("cognitive_objective_sender_requests", "table"),
+    ("cognitive_objective_sender_requests_no_update", "trigger"),
+    ("cognitive_objective_sender_requests_no_delete", "trigger"),
+    ("cognitive_objective_sender_events", "table"),
+    ("cognitive_objective_sender_events_no_update", "trigger"),
+    ("cognitive_objective_sender_events_no_delete", "trigger"),
+    ("cognitive_objective_sender_events_append", "trigger"),
     ("cognitive_atomic_semantic_commits", "table"),
     ("cognitive_atomic_semantic_commits_no_update", "trigger"),
     ("cognitive_atomic_semantic_commits_no_delete", "trigger"),
@@ -201,9 +214,32 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_no_delete", "trigger"),
     ("cognitive_operation_dispatch_claims_active_lookup", "index"),
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
+    ("cognitive_operation_destination_terminal", "table"),
+    (
+        "cognitive_operation_destination_terminal_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_no_delete",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_disposition_lookup",
+        "index",
+    ),
+    ("cognitive_operation_pre_boundary_rejections", "table"),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_delete",
+        "trigger",
+    ),
+    ("cognitive_local_outbox_hos2_delivery", "index"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8";
+    "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -231,10 +267,12 @@ pub struct CognitiveStore {
 pub(crate) struct CognitiveStoreOpenGuard {
     _file: File,
     _path: PathBuf,
+    #[cfg(windows)]
+    _directory: File,
 }
 
 impl CognitiveStoreOpenGuard {
-    fn open_lock_file(root: &Path) -> Result<(File, PathBuf), CognitiveStoreError> {
+    fn open_lock_file(root: &Path) -> Result<Self, CognitiveStoreError> {
         let path = root.join(COGNITIVE_STORE_LOCK_FILENAME);
         #[cfg(unix)]
         let file = {
@@ -249,7 +287,9 @@ impl CognitiveStoreOpenGuard {
                 .open(&path)
                 .map_err(unavailable)?
         };
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        let (file, directory) = windows::open_lock_file(root, COGNITIVE_STORE_LOCK_FILENAME)?;
+        #[cfg(not(any(unix, windows)))]
         let file = OpenOptions::new()
             .read(true)
             .write(true)
@@ -268,33 +308,32 @@ impl CognitiveStoreOpenGuard {
                 ));
             }
         }
-        Ok((file, path))
+        Ok(Self {
+            _file: file,
+            _path: path,
+            #[cfg(windows)]
+            _directory: directory,
+        })
     }
 
     pub(crate) fn acquire_shared(root: &Path) -> Result<Arc<Self>, CognitiveStoreError> {
-        let (file, path) = Self::open_lock_file(root)?;
-        file.try_lock_shared().map_err(|error| {
+        let guard = Self::open_lock_file(root)?;
+        guard._file.try_lock_shared().map_err(|error| {
             CognitiveStoreError::Unavailable(format!(
                 "cognitive store is fenced by recovery: {error}"
             ))
         })?;
-        Ok(Arc::new(Self {
-            _file: file,
-            _path: path,
-        }))
+        Ok(Arc::new(guard))
     }
 
     pub(crate) fn acquire_exclusive(root: &Path) -> Result<Self, CognitiveStoreError> {
-        let (file, path) = Self::open_lock_file(root)?;
-        file.try_lock().map_err(|error| {
+        let guard = Self::open_lock_file(root)?;
+        guard._file.try_lock().map_err(|error| {
             CognitiveStoreError::Unavailable(format!(
                 "cognitive recovery cannot fence active store handles: {error}"
             ))
         })?;
-        Ok(Self {
-            _file: file,
-            _path: path,
-        })
+        Ok(guard)
     }
 }
 
@@ -318,6 +357,9 @@ impl CognitiveStore {
     /// must use `open_with_recovery` and never fall back here on recovery failure.
     /// Existing Unix main files must be owner-held, single-link and mode 0600.
     /// New files are created privately before SQLite creates any sidecars.
+    /// On Windows, the nearest existing ancestor must already be private. Missing
+    /// descendants and the main file are created with current-user ownership;
+    /// existing objects are validated without repairing their owner or ACL.
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, CognitiveStoreError> {
         let root = create_private_directory(layout.cognitive_root())?;
         let open_guard = CognitiveStoreOpenGuard::acquire_shared(&root)?;
@@ -330,11 +372,21 @@ impl CognitiveStore {
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
+        #[cfg(windows)]
+        windows::prepare_private_bootstrap_database(&root, &path)?;
         let pool = sqlite_config
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
+        let mut migration = pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
+        MIGRATOR
+            .run_direct(/*target*/ None, &mut *migration, /*skip*/ false)
+            .await
+            .map_err(classify_migrate_error)?;
+        migration.commit().await.map_err(unavailable)?;
         #[cfg(not(unix))]
         protect_database_file(&path)?;
         sqlx::query(
@@ -514,6 +566,8 @@ pub(crate) async fn open_v2_test_pool(
     let root = layout.cognitive_root();
     create_private_directory(root)?;
     let path = root.join(COGNITIVE_DB_FILENAME);
+    #[cfg(windows)]
+    windows::prepare_private_bootstrap_database(root, &path)?;
     let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
@@ -827,6 +881,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
     crate::logical_turn_registry::verify_logical_turn_registry(pool, owner).await?;
     crate::local_lease_outbox::verify_local_lease_outbox(pool, owner).await?;
     crate::local_compact_executor::verify_local_compact_events(pool, owner).await?;
+    crate::production_writer::verify_sender_store(pool, owner).await?;
     Ok(())
 }
 
@@ -1544,6 +1599,7 @@ fn valid_recovered_database_filename(value: &str) -> bool {
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
+#[cfg(not(windows))]
 fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
     let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
 
@@ -1626,6 +1682,12 @@ fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreEr
     Ok(path)
 }
 
+#[cfg(windows)]
+fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    windows::resolve_active_database_path(root)
+}
+
+#[cfg(not(windows))]
 pub(crate) fn publish_active_database(
     root: &Path,
     database: &Path,
@@ -1689,6 +1751,20 @@ pub(crate) fn publish_active_database(
     result
 }
 
+#[cfg(windows)]
+pub(crate) fn publish_active_database(
+    root: &Path,
+    database: &Path,
+) -> Result<(), CognitiveStoreError> {
+    windows::publish_active_database(root, database)
+}
+
+#[cfg(windows)]
+fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    windows::create_private_directory(path)
+}
+
+#[cfg(not(windows))]
 fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {
     fs::create_dir_all(path).map_err(unavailable)?;
     let canonical = canonical_path_without_redirection(path)
@@ -1721,3 +1797,7 @@ fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
 #[cfg(test)]
 #[path = "cognitive_schema_tests.rs"]
 mod schema_tests;
+
+#[cfg(test)]
+#[path = "cognitive_migration_atomicity_tests.rs"]
+mod migration_atomicity_tests;

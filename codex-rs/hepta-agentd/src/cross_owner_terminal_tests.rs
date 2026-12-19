@@ -449,9 +449,11 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
                 &request,
                 &recipient,
                 &f.policy,
-                a,
-                b,
-                &f.owner,
+                validation::ValidationOwners {
+                    ledger: a,
+                    evaluation_ledger: b,
+                    owner: &f.owner,
+                },
                 start_ms,
                 start_us,
                 || {

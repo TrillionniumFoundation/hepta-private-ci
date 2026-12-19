@@ -412,12 +412,12 @@ mod tests {
                 }],
             },
         ]));
-        let clock = Arc::new(ManualClock::new(1_100));
+        let clock = Arc::new(ManualClock::new(/*now*/ 1_100));
         let coordinator = must(FleetRevocationCoordinator::new(
             feed,
             convergence,
             clock.clone(),
-            500,
+            /*convergence_sla_ms*/ 500,
         ));
         let update = FinalUseRevocationUpdate::new(
             "revocation-distributor".into(),
@@ -426,8 +426,8 @@ mod tests {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::from(["grant-a".into()]),
             },
-            1_000,
-            2_000,
+            /*issued_at_unix_ms*/ 1_000,
+            /*expires_at_unix_ms*/ 2_000,
         );
         let signed_update = SignedFinalUseRevocationUpdate {
             signature: distributor
@@ -475,12 +475,12 @@ mod tests {
             must(coordinator.node_state("node-a")),
             FleetNodeRevocationState::CatchingUp
         );
-        clock.set(1_500);
+        clock.set(/*now*/ 1_500);
         assert_eq!(
             must(coordinator.node_state("node-a")),
             FleetNodeRevocationState::Quarantined
         );
-        clock.set(2_000);
+        clock.set(/*now*/ 2_000);
         assert_eq!(
             must(coordinator.node_state("node-a")),
             FleetNodeRevocationState::FeedStale
@@ -494,8 +494,8 @@ mod tests {
     fn exact_ack_makes_node_ready_and_duplicate_is_idempotent() {
         let (mut coordinator, clock, _distributor, node, update) = setup();
         must(coordinator.install_update(update.clone()));
-        clock.set(1_200);
-        let ack = signed_ack(&node, &update, 1_200);
+        clock.set(/*now*/ 1_200);
+        let ack = signed_ack(&node, &update, /*applied_at_unix_ms*/ 1_200);
         let first = must(coordinator.record_ack(ack.clone()));
         let retry = must(coordinator.record_ack(ack));
         assert_eq!(first, retry);
@@ -510,8 +510,10 @@ mod tests {
     fn new_head_forces_catchup_and_same_revision_drift_conflicts() {
         let (mut coordinator, clock, distributor, node, update) = setup();
         must(coordinator.install_update(update.clone()));
-        clock.set(1_200);
-        must(coordinator.record_ack(signed_ack(&node, &update, 1_200)));
+        clock.set(/*now*/ 1_200);
+        must(coordinator.record_ack(signed_ack(
+            &node, &update, /*applied_at_unix_ms*/ 1_200,
+        )));
 
         let mut drifted = update.clone();
         drifted
@@ -528,7 +530,7 @@ mod tests {
             FleetRevocationError::ConflictingUpdate
         );
 
-        clock.set(1_300);
+        clock.set(/*now*/ 1_300);
         let mut removed = update.clone();
         removed.update.head.revision = 3;
         removed.update.head.revoked_grant_ids.clear();

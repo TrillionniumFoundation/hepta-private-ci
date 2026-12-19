@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.agentd-test-binary-post-format.v1",
+  "tested_base": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+  "publication_parent": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "same_unchanged_test_inputs": [
+    {
+      "path": "scripts/hepta_ci_runtime_binaries.py",
+      "base_bytes_equal": true,
+      "sha256": "63d83ce7fcd76c3c1a25de8ac2828b725a89a47da3281f22a2d85c16c86a3035"
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_dependencies.py",
+      "base_bytes_equal": true,
+      "sha256": "4591d11139790a92927376d8dde14f8905f07514354606466daad8c8bd54f63b"
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "base_bytes_equal": true,
+      "sha256": "6f722d7166e6d04b55f62ab06f2603035ee9364d20e8c15b9c2c104bc395112a"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "base_bytes_equal": true,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    },
+    {
+      "path": "scripts/pyproject.toml",
+      "base_bytes_equal": true,
+      "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0"
+    },
+    {
+      "path": "scripts/uv.lock",
+      "base_bytes_equal": true,
+      "sha256": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c"
+    },
+    {
+      "path": "justfile",
+      "base_bytes_equal": true,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "base_bytes_equal": true,
+      "sha256": "f2b62b6078ae68362ea8d1731097b853d44963998729c64ad06cac7ea68c6a23"
+    }
+  ],
+  "formatted_files": [
+    {
+      "path": "scripts/hepta_ci_runtime_binaries.py",
+      "sha256": "bef3eed99ebc2d07e66e749dd68fce8109f659cff789273dbd883dea63c2ba20",
+      "same_ast_as_tested": true
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_dependencies.py",
+      "sha256": "5b41bae332c3bcdb1dd94047bc7a80ae81d88e4edcf29c8510adcd1f8d02c225",
+      "same_ast_as_tested": true
+    }
+  ],
+  "post_format_behavior_tests": 0,
+  "scope": "Static AST/byte comparison only. No native CLI build or 3-target pass claimed."
+}

@@ -15,7 +15,8 @@ use crate::PlanningRequestV1;
 use crate::ResourceReservationV1;
 use crate::SnapshotRequestV1;
 
-fn fixture() -> Result<(SnapshotRequestV1, OwnerSummaryV1, PlanningRequestV1), Box<dyn Error>> {
+pub(super) fn fixture()
+-> Result<(SnapshotRequestV1, OwnerSummaryV1, PlanningRequestV1), Box<dyn Error>> {
     let owner = StableId::new("owner")?;
     let axis = StableId::new("compute")?;
     let digest = Digest32::of_bytes(b"fixture");

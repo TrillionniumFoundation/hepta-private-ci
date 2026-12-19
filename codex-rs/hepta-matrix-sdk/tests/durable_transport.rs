@@ -1414,3 +1414,640 @@ fn sdk_store_paths_are_private_and_per_agent() -> TestResult {
     }
     Ok(())
 }
+
+// These regressions preserve the removed in-memory observer's terminality
+// matrices through the current durable public APIs. Qualified rows are reached
+// only through the real SDK dispatcher and final-use authority, never by filling
+// a claim struct. The legacy path stays explicitly ObservedUnqualified.
+#[cfg(unix)]
+struct ObserverReplayFixture {
+    _temp: TempDir,
+    _authorizer: Option<TestAuthorizer>,
+    layout: HeptaAgentLayout,
+    store: MatrixDurableStore,
+    txn_id: MatrixTransactionId,
+    observation: MatrixSyncMutationV2,
+    terminal: codex_hepta_matrix_store::MatrixDispatchRecord,
+    outbox: OutboxRecord,
+    authority_claim: Option<MatrixDispatchAuthorityClaim>,
+}
+
+#[cfg(unix)]
+fn observer_replay_config() -> OutboxDispatchConfig {
+    OutboxDispatchConfig {
+        lease_ms: 5_000,
+        retry_delay_ms: 10,
+        max_retry_delay_ms: 40,
+        max_attempts: 3,
+        claim_limit: 1,
+        idle_poll: Duration::from_millis(10),
+    }
+}
+
+#[cfg(unix)]
+fn observer_replay_observation(
+    txn_id: &MatrixTransactionId,
+    observed_at_ms: u64,
+) -> TestResult<MatrixSyncMutationV2> {
+    Ok(MatrixSyncMutationV2 {
+        source_event_id: event("$observer-replay-outbound")?,
+        room_id: room(ALLOWED_ROOM)?,
+        sender: user(AGENT_MXID)?,
+        transaction_id: Some(txn_id.clone()),
+        binding_revision: 1,
+        generation: 1,
+        origin_server_ts_ms: observed_at_ms,
+        received_at_ms: observed_at_ms,
+        body: MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"observed outbound"}"#.to_vec(),
+        },
+    })
+}
+
+#[cfg(unix)]
+fn observer_replay_decision(
+    expected_next_batch: Option<&str>,
+    next_batch: &str,
+    mutation: MatrixSyncMutationV2,
+) -> MatrixSyncDecisionV2 {
+    MatrixSyncDecisionV2::Commit {
+        batch: MatrixSyncBatchV2 {
+            schema_version: 2,
+            operation_id: format!("observer-replay-{next_batch}"),
+            checkpoint_revision: 1,
+            checkpoint_generation: 1,
+            expected_next_batch: expected_next_batch.map(ToOwned::to_owned),
+            next_batch: next_batch.to_string(),
+            observed_at_ms: mutation.received_at_ms,
+            mutations: vec![mutation],
+        },
+    }
+}
+
+#[cfg(unix)]
+impl ObserverReplayFixture {
+    async fn observed(qualified: bool) -> TestResult<Self> {
+        let temp = TempDir::new()?;
+        let agent_id = agent(FIRST_AGENT)?;
+        let layout = layout(&temp, &agent_id)?;
+        let store = prepared_store(&layout).await?;
+        let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+        let event_id = event("$observer-replay-outbound")?;
+        let authorizer = if qualified {
+            let authorizer = TestAuthorizer::new()?;
+            let transport = FakeTransport::new([Ok(event_id.clone())]);
+            let result = dispatch_outbox_once(
+                &store,
+                &transport,
+                &authorizer,
+                &observer_replay_config(),
+                &CancellationToken::new(),
+                /*now_ms*/ 10,
+            )
+            .await?;
+            assert_eq!(result.transport_accepted, 1);
+            assert_eq!(result.sent, 0);
+            assert_eq!(
+                transport.txn_ids()?.as_slice(),
+                std::slice::from_ref(&original.stable_txn_id)
+            );
+            Some(authorizer)
+        } else {
+            let claims = store
+                .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?;
+            assert_eq!(claims.len(), 1);
+            store
+                .prepare_outbox_dispatch(&claims[0], /*now_ms*/ 11)
+                .await?;
+            store
+                .record_outbox_transport_accepted(
+                    &original.stable_txn_id,
+                    claims[0].attempts,
+                    &event_id,
+                    /*now_ms*/ 12,
+                )
+                .await?;
+            None
+        };
+        let accepted = store
+            .dispatch_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("accepted observer replay row missing")?;
+        assert_eq!(accepted.state, MatrixDispatchState::Accepted);
+        let observed_at_ms = accepted
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("observation time overflow")?;
+        let observation = observer_replay_observation(&original.stable_txn_id, observed_at_ms)?;
+        assert!(matches!(
+            store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    /*expected_next_batch*/ None,
+                    "terminal-1",
+                    observation.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        let terminal = store
+            .dispatch_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("terminal observer replay row missing")?;
+        assert_eq!(
+            terminal.state,
+            if qualified {
+                MatrixDispatchState::Succeeded
+            } else {
+                MatrixDispatchState::ObservedUnqualified
+            }
+        );
+        assert_eq!(terminal.accepted_event_id, Some(event_id.clone()));
+        assert_eq!(terminal.terminal_event_id, Some(event_id));
+        assert!(terminal.transport_observation_digest.is_some());
+        assert!(terminal.send_observation_digest.is_some());
+        assert!(terminal.redaction_observation_digest.is_none());
+        let authority_claim = store
+            .dispatch_authority_claim(&original.stable_txn_id, terminal.attempts)
+            .await?;
+        assert_eq!(authority_claim.is_some(), qualified);
+        let outbox = store
+            .outbox_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("terminal outbox missing")?;
+        assert_eq!(outbox.state, OutboxState::Sent);
+        Ok(Self {
+            _temp: temp,
+            _authorizer: authorizer,
+            layout,
+            store,
+            txn_id: original.stable_txn_id,
+            observation,
+            terminal,
+            outbox,
+            authority_claim,
+        })
+    }
+
+    async fn assert_unchanged(
+        &self,
+        expected: &codex_hepta_matrix_store::MatrixDispatchRecord,
+    ) -> TestResult {
+        assert_eq!(
+            self.store.dispatch_for_txn(&self.txn_id).await?,
+            Some(expected.clone())
+        );
+        assert_eq!(
+            self.store.outbox_for_txn(&self.txn_id).await?,
+            Some(self.outbox.clone())
+        );
+        assert_eq!(
+            self.store
+                .dispatch_authority_claim(&self.txn_id, expected.attempts)
+                .await?,
+            self.authority_claim
+        );
+        let now = expected
+            .updated_at_ms
+            .checked_add(10_000)
+            .ok_or("claim time overflow")?;
+        assert!(
+            self.store
+                .claim_outbox(now, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?
+                .is_empty()
+        );
+        assert_eq!(self.store.unresolved_dispatch_count().await?, 0);
+        Ok(())
+    }
+
+    async fn assert_reopen_unchanged(
+        &self,
+        expected: &codex_hepta_matrix_store::MatrixDispatchRecord,
+    ) -> TestResult {
+        self.store.close().await;
+        let reopened =
+            MatrixDurableStore::open(&self.layout, MatrixDurableConfig::default()).await?;
+        assert_eq!(
+            reopened.dispatch_for_txn(&self.txn_id).await?,
+            Some(expected.clone())
+        );
+        assert_eq!(
+            reopened.outbox_for_txn(&self.txn_id).await?,
+            Some(self.outbox.clone())
+        );
+        assert_eq!(
+            reopened
+                .dispatch_authority_claim(&self.txn_id, expected.attempts)
+                .await?,
+            self.authority_claim
+        );
+        let now = expected
+            .updated_at_ms
+            .checked_add(10_000)
+            .ok_or("reopen claim time overflow")?;
+        assert!(
+            reopened
+                .claim_outbox(now, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?
+                .is_empty()
+        );
+        assert_eq!(reopened.unresolved_dispatch_count().await?, 0);
+        reopened.close().await;
+        Ok(())
+    }
+
+    fn redaction(&self) -> TestResult<MatrixSyncMutationV2> {
+        let now = self
+            .terminal
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("redaction time overflow")?;
+        Ok(MatrixSyncMutationV2 {
+            source_event_id: event("$observer-replay-redaction")?,
+            room_id: room(ALLOWED_ROOM)?,
+            sender: user("@moderator:example.test")?,
+            transaction_id: None,
+            binding_revision: 1,
+            generation: 1,
+            origin_server_ts_ms: now,
+            received_at_ms: now,
+            body: MatrixSyncMutationBodyV2::Redaction {
+                target_event_id: self.observation.source_event_id.clone(),
+            },
+        })
+    }
+
+    async fn redact(
+        &self,
+        mutation: MatrixSyncMutationV2,
+    ) -> TestResult<codex_hepta_matrix_store::MatrixDispatchRecord> {
+        assert!(matches!(
+            self.store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("terminal-1"),
+                    "redaction-1",
+                    mutation,
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        let redacted = self
+            .store
+            .dispatch_for_txn(&self.txn_id)
+            .await?
+            .ok_or("redacted row missing")?;
+        assert_eq!(
+            redacted.state,
+            if self.authority_claim.is_some() {
+                MatrixDispatchState::Redacted
+            } else {
+                MatrixDispatchState::ObservedUnqualified
+            }
+        );
+        assert_eq!(
+            redacted.send_observation_digest,
+            self.terminal.send_observation_digest
+        );
+        assert_eq!(
+            redacted.transport_observation_digest,
+            self.terminal.transport_observation_digest
+        );
+        assert_eq!(redacted.terminal_event_id, self.terminal.terminal_event_id);
+        assert!(redacted.redaction_observation_digest.is_some());
+        assert_ne!(
+            redacted.redaction_observation_digest,
+            redacted.send_observation_digest
+        );
+        self.assert_unchanged(&redacted).await?;
+        Ok(redacted)
+    }
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn failed_send_replays_preserve_original_durable_terminal() -> TestResult {
+    let authorizer = TestAuthorizer::new()?;
+    let temp = TempDir::new()?;
+    let agent_id = agent(FIRST_AGENT)?;
+    let layout = layout(&temp, &agent_id)?;
+    let store = prepared_store(&layout).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+    let transport = FakeTransport::new([Err(MatrixTransportError::Permanent)]);
+    let result = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &observer_replay_config(),
+        &CancellationToken::new(),
+        /*now_ms*/ 10,
+    )
+    .await?;
+    assert_eq!(result.permanent_failure, 1);
+    let terminal = store
+        .dispatch_for_txn(&original.stable_txn_id)
+        .await?
+        .ok_or("failed terminal missing")?;
+    assert_eq!(terminal.state, MatrixDispatchState::Failed);
+    assert!(terminal.transport_observation_digest.is_some());
+    assert!(terminal.send_observation_digest.is_none());
+    assert!(terminal.redaction_observation_digest.is_none());
+    assert!(terminal.accepted_event_id.is_none());
+    assert!(terminal.terminal_event_id.is_none());
+    let authority_claim = store
+        .dispatch_authority_claim(&original.stable_txn_id, terminal.attempts)
+        .await?;
+    assert!(authority_claim.is_some());
+    let outbox = store
+        .outbox_for_txn(&original.stable_txn_id)
+        .await?
+        .ok_or("failed outbox missing")?;
+    let now = terminal
+        .updated_at_ms
+        .checked_add(1)
+        .ok_or("failure replay time overflow")?;
+    let observation = observer_replay_observation(&original.stable_txn_id, now)?;
+    let fixture = ObserverReplayFixture {
+        _temp: temp,
+        _authorizer: Some(authorizer),
+        layout,
+        store,
+        txn_id: original.stable_txn_id,
+        observation,
+        terminal: terminal.clone(),
+        outbox,
+        authority_claim,
+    };
+    for replay_at in [terminal.updated_at_ms, now] {
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_rejected(&fixture.txn_id, terminal.attempts, replay_at)
+                .await?,
+            terminal
+        );
+        fixture.assert_unchanged(&terminal).await?;
+    }
+    // The current API may record a late transport observation while returning
+    // the original terminal row. It must never replace its original evidence.
+    assert_eq!(
+        fixture
+            .store
+            .record_outbox_transport_indeterminate(&fixture.txn_id, terminal.attempts, now)
+            .await?,
+        terminal
+    );
+    assert_eq!(
+        fixture
+            .store
+            .record_outbox_transport_accepted(
+                &fixture.txn_id,
+                terminal.attempts,
+                &fixture.observation.source_event_id,
+                now
+            )
+            .await,
+        Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+    );
+    assert_eq!(
+        fixture
+            .store
+            .apply_sync_decision_v2(&observer_replay_decision(
+                /*expected_next_batch*/ None,
+                "failed-echo",
+                fixture.observation.clone(),
+            ))
+            .await,
+        Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+    );
+    assert!(
+        fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none()
+    );
+    fixture.assert_unchanged(&terminal).await?;
+    fixture.assert_reopen_unchanged(&terminal).await
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn successful_send_replay_binds_outcome_event_and_terminal_observation() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let mut replay = fixture.observation.clone();
+        replay.received_at_ms = replay
+            .received_at_ms
+            .checked_add(1)
+            .ok_or("replay time overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("terminal-1"),
+                    "terminal-2",
+                    replay.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        fixture.assert_unchanged(&fixture.terminal).await?;
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_rejected(
+                    &fixture.txn_id,
+                    fixture.terminal.attempts,
+                    replay.received_at_ms
+                )
+                .await,
+            Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+        );
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_indeterminate(
+                    &fixture.txn_id,
+                    fixture.terminal.attempts,
+                    replay.received_at_ms
+                )
+                .await?,
+            fixture.terminal
+        );
+        let mut changed_event = replay.clone();
+        changed_event.source_event_id = event("$observer-replay-different-event")?;
+        let mut changed_digest = replay;
+        changed_digest.body = MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"changed observation"}"#.to_vec(),
+        };
+        for changed in [changed_event, changed_digest] {
+            assert_eq!(
+                fixture
+                    .store
+                    .apply_sync_decision_v2(&observer_replay_decision(
+                        Some("terminal-2"),
+                        "rejected-terminal-change",
+                        changed,
+                    ))
+                    .await,
+                Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+            );
+            assert_eq!(
+                fixture
+                    .store
+                    .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                    .await?,
+                checkpoint
+            );
+            fixture.assert_unchanged(&fixture.terminal).await?;
+        }
+        fixture.assert_reopen_unchanged(&fixture.terminal).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn redacted_send_cannot_be_resurrected_by_delayed_observations() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let redacted = fixture.redact(fixture.redaction()?).await?;
+        let mut delayed = fixture.observation.clone();
+        delayed.received_at_ms = redacted
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("delayed observation overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("redaction-1"),
+                    "delayed-echo",
+                    delayed.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_accepted(
+                    &fixture.txn_id,
+                    redacted.attempts,
+                    &delayed.source_event_id,
+                    delayed.received_at_ms
+                )
+                .await?,
+            redacted
+        );
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_indeterminate(
+                    &fixture.txn_id,
+                    redacted.attempts,
+                    delayed.received_at_ms
+                )
+                .await?,
+            redacted
+        );
+        fixture.assert_unchanged(&redacted).await?;
+        delayed.body = MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"attempted resurrection"}"#.to_vec(),
+        };
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        assert_eq!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("delayed-echo"),
+                    "rejected-resurrection",
+                    delayed,
+                ))
+                .await,
+            Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+        );
+        assert_eq!(
+            fixture
+                .store
+                .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                .await?,
+            checkpoint
+        );
+        fixture.assert_unchanged(&redacted).await?;
+        fixture.assert_reopen_unchanged(&redacted).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn redaction_replay_is_idempotent_without_replacing_original_evidence() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let redaction = fixture.redaction()?;
+        let redacted = fixture.redact(redaction.clone()).await?;
+        let mut replay = redaction;
+        replay.received_at_ms = replay
+            .received_at_ms
+            .checked_add(1)
+            .ok_or("redaction replay time overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("redaction-1"),
+                    "redaction-2",
+                    replay.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        fixture.assert_unchanged(&redacted).await?;
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        let mut changed_semantics = replay.clone();
+        changed_semantics.origin_server_ts_ms = changed_semantics
+            .origin_server_ts_ms
+            .checked_add(1)
+            .ok_or("redaction identity overflow")?;
+        let mut changed_evidence = replay;
+        changed_evidence.source_event_id = event("$observer-replay-other-redaction")?;
+        for changed in [changed_semantics, changed_evidence] {
+            assert_eq!(
+                fixture
+                    .store
+                    .apply_sync_decision_v2(&observer_replay_decision(
+                        Some("redaction-2"),
+                        "rejected-redaction-change",
+                        changed,
+                    ))
+                    .await,
+                Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+            );
+            assert_eq!(
+                fixture
+                    .store
+                    .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                    .await?,
+                checkpoint
+            );
+            fixture.assert_unchanged(&redacted).await?;
+        }
+        fixture.assert_reopen_unchanged(&redacted).await?;
+    }
+    Ok(())
+}

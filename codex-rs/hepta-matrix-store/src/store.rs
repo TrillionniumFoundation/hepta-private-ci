@@ -59,6 +59,9 @@ use crate::RoomThreadBindingDraft;
 use crate::model::MAX_PAGE_ITEMS;
 use crate::model::MAX_PAYLOAD_BYTES;
 
+#[path = "admission_diagnostics.rs"]
+mod admission_diagnostics;
+
 #[path = "recovery.rs"]
 mod recovery;
 pub use recovery::MatrixRecoveryDisposition;
@@ -90,6 +93,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
+    include_str!("../migrations/0017_remove_legacy_outbox_message_index.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -984,6 +988,13 @@ impl MatrixDurableStore {
         &self,
         draft: &InboxAdmissionDraft,
     ) -> Result<InboxDispatchRecord, MatrixDurableError> {
+        admission_diagnostics::scope(self.record_inbox_admitted_inner(draft)).await
+    }
+
+    async fn record_inbox_admitted_inner(
+        &self,
+        draft: &InboxAdmissionDraft,
+    ) -> Result<InboxDispatchRecord, MatrixDurableError> {
         validate_local_identity(&draft.client_user_message_id)?;
         validate_local_identity(&draft.project_id)?;
         validate_local_identity(&draft.thread_id)?;
@@ -992,6 +1003,7 @@ impl MatrixDurableStore {
             validate_local_identity(queued_submission_id)?;
         }
         let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ReadDispatch);
         let existing = inbox_dispatch_by_event_tx(&mut transaction, &draft.event_id)
             .await?
             .ok_or(MatrixDurableError::Conflict)?;
@@ -1015,6 +1027,9 @@ impl MatrixDurableStore {
                     && existing.queued_submission_id == draft.queued_submission_id
                     && existing.turn_id.as_deref() == Some(&draft.turn_id)
                 {
+                    admission_diagnostics::set_step(
+                        admission_diagnostics::AdmissionStep::IdempotentCommit,
+                    );
                     transaction.commit().await.map_err(unavailable)?;
                     return Ok(existing);
                 }
@@ -1025,6 +1040,7 @@ impl MatrixDurableStore {
         if draft.admitted_at_ms < existing.updated_at_ms {
             return Err(MatrixDurableError::Conflict);
         }
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::CurrentBinding);
         require_current_binding(
             &mut transaction,
             &self.owner_agent_id,
@@ -1033,6 +1049,7 @@ impl MatrixDurableStore {
             existing.generation,
         )
         .await?;
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ThreadBinding);
         ensure_dispatch_thread_tx(
             &mut transaction,
             &existing,
@@ -1048,6 +1065,7 @@ impl MatrixDurableStore {
                 return Err(MatrixDurableError::Conflict);
             }
         };
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::UpdateAdmitted);
         let updated = sqlx::query(
             "UPDATE inbox_dispatches
              SET state = 'admitted', thread_id = ?, queued_submission_id = ?,
@@ -1067,6 +1085,7 @@ impl MatrixDurableStore {
         if updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
         }
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::AppendChange);
         self.append_change(
             &mut transaction,
             ChangeKind::InboxDispatchAdmitted,
@@ -1084,6 +1103,7 @@ impl MatrixDurableStore {
             updated_at_ms: draft.admitted_at_ms,
             ..existing
         };
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::Commit);
         transaction.commit().await.map_err(unavailable)?;
         Ok(record)
     }
@@ -1274,17 +1294,9 @@ impl MatrixDurableStore {
             }
             return Err(MatrixDurableError::Conflict);
         }
-        if sync_v2_tombstone::is_room_tombstoned_tx(
-            &mut transaction,
-            &draft.room_id,
-            draft.binding_revision,
-            draft.generation,
-        )
-        .await?
-        {
-            return Err(MatrixDurableError::AccessDenied);
-        }
-        require_current_binding(
+        // Read both admission checks in one worker request on the same reserved
+        // writer transaction. Exact historical duplicates remain handled above.
+        require_enqueue_binding(
             &mut transaction,
             &self.owner_agent_id,
             &draft.room_id,
@@ -2663,6 +2675,7 @@ impl MatrixDurableStore {
         .execute(&mut **transaction)
         .await
         .map_err(unavailable)?;
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::PruneChange);
         sqlx::query(
             "DELETE FROM change_log
              WHERE cursor <= (SELECT COALESCE(MAX(cursor), 0) - ? FROM change_log)",
@@ -2761,7 +2774,54 @@ struct OutboxFragment {
     generation: u64,
 }
 
-async fn require_current_binding(
+async fn require_enqueue_binding(
+    transaction: &mut Transaction<'_, Sqlite>,
+    owner_agent_id: &AgentId,
+    room_id: &MatrixRoomId,
+    revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
+    let row = sqlx::query(
+        "SELECT owner_agent_id, revision, generation,
+                EXISTS(
+                    SELECT 1 FROM matrix_sync_mutations_v2
+                    WHERE tombstone_scope_kind = 'room' AND tombstone_scope_id = ?
+                      AND (tombstone_reason_kind = 'room_replacement'
+                           OR (tombstone_reason_kind = 'room_leave'
+                               AND binding_revision = ? AND generation = ?))
+                ) AS room_tombstoned
+         FROM room_bindings WHERE room_id = ?",
+    )
+    .bind(room_id.as_str())
+    .bind(to_i64(revision)?)
+    .bind(to_i64(generation)?)
+    .bind(room_id.as_str())
+    .fetch_optional(&mut **transaction)
+    .await
+    .map_err(unavailable)?
+    .ok_or(MatrixDurableError::AccessDenied)?;
+    // Keep the existing tombstone-before-identity error order. Missing bindings
+    // are denied by the query above, independently of the tombstone decision.
+    if row
+        .try_get::<i64, _>("room_tombstoned")
+        .map_err(unavailable)?
+        == 1
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    let owner: String = row.try_get("owner_agent_id").map_err(unavailable)?;
+    let stored_revision = to_u64(row.try_get("revision").map_err(unavailable)?)?;
+    let stored_generation = to_u64(row.try_get("generation").map_err(unavailable)?)?;
+    if owner != owner_agent_id.as_str()
+        || stored_revision != revision
+        || stored_generation != generation
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    Ok(())
+}
+
+async fn require_binding_identity(
     transaction: &mut Transaction<'_, Sqlite>,
     owner_agent_id: &AgentId,
     room_id: &MatrixRoomId,
@@ -2785,6 +2845,17 @@ async fn require_current_binding(
     {
         return Err(MatrixDurableError::AccessDenied);
     }
+    Ok(())
+}
+
+async fn require_current_binding(
+    transaction: &mut Transaction<'_, Sqlite>,
+    owner_agent_id: &AgentId,
+    room_id: &MatrixRoomId,
+    revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
+    require_binding_identity(transaction, owner_agent_id, room_id, revision, generation).await?;
     if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
         return Err(MatrixDurableError::AccessDenied);
     }
@@ -2896,6 +2967,7 @@ async fn ensure_dispatch_thread_tx(
     {
         return Err(MatrixDurableError::Conflict);
     }
+    admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ThreadConflict);
     let conflicting_thread: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM room_threads
          WHERE thread_id = ? AND room_id != ?",
@@ -2909,6 +2981,7 @@ async fn ensure_dispatch_thread_tx(
         return Err(MatrixDurableError::Conflict);
     }
     if room_thread.thread_id.is_none() {
+        admission_diagnostics::set_step(admission_diagnostics::AdmissionStep::ThreadUpdate);
         let updated = sqlx::query(
             "UPDATE room_threads SET thread_id = ?, changed_at_ms = ?
              WHERE room_id = ? AND binding_revision = ? AND generation = ?
@@ -4236,7 +4309,8 @@ fn to_u64(value: i64) -> Result<u64, MatrixDurableError> {
     u64::try_from(value).map_err(|_| MatrixDurableError::Corrupt)
 }
 
-fn unavailable(_error: impl std::fmt::Display) -> MatrixDurableError {
+fn unavailable(error: impl std::fmt::Display + std::any::Any) -> MatrixDurableError {
+    admission_diagnostics::observe(&error);
     MatrixDurableError::Unavailable
 }
 

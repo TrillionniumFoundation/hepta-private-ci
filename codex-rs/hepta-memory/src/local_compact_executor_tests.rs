@@ -1539,7 +1539,11 @@ fn host_restart_reopen_replay_process_soak() {
     let temp = TempDir::new().expect("process soak temp dir");
     let fleet_root = temp.path().join("fleet");
     let marker_dir = temp.path().join("markers");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("process soak fleet root");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root)
+        .expect("process soak fleet root");
     fs::create_dir_all(&marker_dir).expect("process soak marker root");
     let executable = env::current_exe().expect("process soak test executable");
     let mut choices = SeededChoices(PROCESS_SOAK_SEED);

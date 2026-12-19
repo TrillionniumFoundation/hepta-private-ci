@@ -27,6 +27,7 @@ jobs:
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
       windows_wal: ${{ steps.scope.outputs.windows_wal }}
+      memory_federation: ${{ steps.scope.outputs.memory_federation }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -85,6 +86,12 @@ jobs:
     with:
       profile: development
     secrets: inherit
+
+  memory-federation:
+    name: Memory federation qualification
+    needs: scope
+    if: needs.scope.outputs.memory_federation == 'true'
+    uses: ./.github/workflows/memory-federation-v2-final-verify.yml
 
   bazel:
     name: Bazel
@@ -194,10 +201,27 @@ jobs:
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py --timeout-seconds ${{ matrix.shard == 0 && 6600 || 3600 }}
+          --output "$RUNNER_TEMP/impact-test.json" --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
+
+      - name: Install pinned Supervisor qualification tools
+        if: matrix.shard == 0
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.43.0,nextest@0.9.111
+
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
 
       - name: Record disk and target usage after native checks
         if: always()
@@ -269,6 +293,7 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - memory-federation
       - bazel
       - blob-size-policy
       - cargo-deny
@@ -291,6 +316,7 @@ jobs:
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
           WINDOWS_WAL: ${{ needs.scope.outputs.windows_wal }}
+          MEMORY_FEDERATION: ${{ needs.scope.outputs.memory_federation }}
         shell: bash
         run: |
           set -euo pipefail

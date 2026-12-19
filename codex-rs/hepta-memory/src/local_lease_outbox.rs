@@ -33,6 +33,20 @@ use crate::CognitiveStore;
 use crate::CognitiveStoreError;
 use crate::framing::frame_part;
 
+use crate::production_hos2::Hos2ProtocolConflict;
+use crate::production_hos2::Hos2TerminalReceipt;
+
+#[path = "local_hos2_ordering.rs"]
+mod hos2_ordering;
+pub(crate) use hos2_ordering::validate_hos2_predecessor;
+
+#[derive(Clone, Copy)]
+enum DestinationReconciliationEvidence<'a> {
+    Notes(&'a crate::production_notes::NotesTerminalReceipt),
+    Hos2Terminal(&'a Hos2TerminalReceipt),
+    Hos2ProtocolConflict(&'a Hos2ProtocolConflict),
+}
+
 #[path = "local_lease_outbox_readback.rs"]
 mod readback;
 
@@ -1515,6 +1529,15 @@ impl LocalLeaseOutbox {
         }
         let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
+        if topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            hos2_ordering::validate_hos2_admission(
+                transaction,
+                &self.owner_agent_id,
+                operation.as_ref(),
+                &payload_json,
+            )
+            .await?;
+        }
         // CognitiveStore::open/reopen performs the complete append-only
         // journal audit. Under this BEGIN IMMEDIATE owner transaction the hot
         // path validates only the exact occurrence/operation rows it consumes.
@@ -2083,6 +2106,11 @@ impl LocalLeaseOutbox {
             ));
         }
 
+        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            let request = crate::Hos2InstallBudgetV1::from_json(&outbox.payload_json)
+                .map_err(LocalLeaseOutboxError::Corrupt)?;
+            validate_hos2_predecessor(&mut transaction, &self.owner_agent_id, &request).await?;
+        }
         let kind = "indeterminate";
         let payload = format!("dispatch_started_pending_ack:{}", operation_digest.as_str());
         let payload_digest = Sha256Digest::for_bytes(payload.as_bytes());
@@ -2365,21 +2393,92 @@ impl LocalLeaseOutbox {
         outcome: LocalReconcileOutcome,
         payload: String,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key,
+            outcome,
+            payload,
+            /*evidence*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_notes_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_notes::NotesTerminalReceipt,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            receipt.as_str().to_string(),
+            Some(DestinationReconciliationEvidence::Notes(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_hos2_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &Hos2TerminalReceipt,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            receipt.to_json().map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn record_hos2_protocol_conflict(
+        &self,
+        occurrence_key: &str,
+        evidence: &Hos2ProtocolConflict,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            LocalReconcileOutcome::StillIndeterminate,
+            evidence.to_json().map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(
+                evidence,
+            )),
+        )
+        .await
+    }
+
+    async fn reconcile_with_destination_evidence(
+        &self,
+        occurrence_key: String,
+        outcome: LocalReconcileOutcome,
+        payload: String,
+        evidence: Option<DestinationReconciliationEvidence<'_>>,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         validate_text(
             &payload,
             "reconciliation payload",
             /*max_bytes*/ 65_536,
         )?;
-        let (kind, resulting_state) = match outcome {
-            LocalReconcileOutcome::Committed => {
-                ("reconcile_committed", LocalOutcomeState::Committed)
+        let (kind, resulting_state) = if matches!(
+            evidence,
+            Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(_))
+        ) {
+            // Local rollback disables this intent, without asserting an undo
+            // or a terminal destination observation.
+            ("rolled_back", LocalOutcomeState::RolledBack)
+        } else {
+            match outcome {
+                LocalReconcileOutcome::Committed => {
+                    ("reconcile_committed", LocalOutcomeState::Committed)
+                }
+                LocalReconcileOutcome::Rejected => {
+                    ("reconcile_rejected", LocalOutcomeState::Rejected)
+                }
+                LocalReconcileOutcome::StillIndeterminate => (
+                    "reconcile_still_indeterminate",
+                    LocalOutcomeState::Indeterminate,
+                ),
             }
-            LocalReconcileOutcome::Rejected => ("reconcile_rejected", LocalOutcomeState::Rejected),
-            LocalReconcileOutcome::StillIndeterminate => (
-                "reconcile_still_indeterminate",
-                LocalOutcomeState::Indeterminate,
-            ),
         };
         let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
 
@@ -2417,6 +2516,42 @@ impl LocalLeaseOutbox {
             &admission,
             &outbox,
         )?;
+
+        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            match evidence {
+                Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)) => receipt
+                    .matches(&outbox.payload_json)
+                    .map_err(LocalLeaseOutboxError::Invalid)?,
+                Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(conflict)) => conflict
+                    .matches(&occurrence_key, &outbox.payload_json)
+                    .map_err(LocalLeaseOutboxError::Invalid)?,
+                Some(DestinationReconciliationEvidence::Notes(_)) => {
+                    return Err(LocalLeaseOutboxError::Invalid(
+                        "Notes evidence targets HOS2".to_string(),
+                    ));
+                }
+                None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                None => {
+                    return Err(LocalLeaseOutboxError::AccessDenied(
+                        "HOS2 terminal settlement requires the native observation owner"
+                            .to_string(),
+                    ));
+                }
+            }
+        } else if let Some(DestinationReconciliationEvidence::Notes(receipt)) = evidence {
+            if outbox.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+                return Err(LocalLeaseOutboxError::Invalid(
+                    "Notes evidence targets another outbox".to_string(),
+                ));
+            }
+            receipt
+                .matches(&outbox.payload_json)
+                .map_err(LocalLeaseOutboxError::Invalid)?;
+        } else if evidence.is_some() {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "HOS2 observation targets a different outbox".to_string(),
+            ));
+        }
 
         let current = current_outcome(
             &mut transaction,
@@ -2679,6 +2814,18 @@ impl LocalLeaseOutbox {
         .await?
         .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
         ensure_current_occurrence_fence(self, &admission, &outbox)?;
+        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            if matches!(kind, "reconcile_committed" | "reconcile_rejected") {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "HOS2 terminal settlement requires the native observation owner".to_string(),
+                ));
+            }
+            if kind == "indeterminate" && !allow_exact_replay {
+                let request = crate::Hos2InstallBudgetV1::from_json(&outbox.payload_json)
+                    .map_err(LocalLeaseOutboxError::Corrupt)?;
+                validate_hos2_predecessor(transaction, &self.owner_agent_id, &request).await?;
+            }
+        }
         let current = current_outcome(
             transaction,
             &self.lease_id,
@@ -3061,6 +3208,22 @@ impl LocalLeaseOutbox {
             event_rows,
             outbox_rows,
         })
+    }
+
+    /// Reuse the original host-bound lease fence in a caller-owned SQLite write
+    /// transaction without appending an effect or opening a second transaction.
+    pub(crate) async fn require_current_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+    ) -> Result<LocalLease, LocalLeaseOutboxError> {
+        if self.binding().is_none() {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "owner transaction requires a host-bound lease".to_string(),
+            ));
+        }
+        let lease = self.current_lease(transaction).await?;
+        ensure_current_active(&lease, self)?;
+        Ok(lease)
     }
 
     async fn current_lease(

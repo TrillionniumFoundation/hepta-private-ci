@@ -8,10 +8,14 @@ mod fast_memory;
 mod generation_bound;
 mod generator;
 mod memory_cell;
+mod memory_cell_shadow;
 mod v2;
 
 pub use memory_cell::MemorySourceVerifierV1;
 pub use memory_cell::revalidate_memory_readout_v1;
+pub use memory_cell_shadow::MemoryCellRuntimeErrorV1;
+pub use memory_cell_shadow::MemoryCellShadowTickV1;
+pub use memory_cell_shadow::run_memory_cell_tick;
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;

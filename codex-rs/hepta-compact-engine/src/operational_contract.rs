@@ -8,6 +8,9 @@ use std::pin::Pin;
 
 use codex_hepta_types::Digest32;
 
+const CURRENT_SOURCE_USE_BINDING_DOMAIN: &[u8] =
+    b"hepta.compaction.current-source-use-binding.v1\0";
+
 pub use crate::durable_v2::CompactionErrorClassV1;
 pub use crate::durable_v2::CompactionErrorSemanticsV1;
 pub use crate::durable_v2::CompactionRecoveryDirectiveV1;
@@ -205,6 +208,57 @@ pub struct CurrentSourceUseBindingV1 {
     pub payload_digest: Digest32,
 }
 
+impl CurrentSourceUseBindingV1 {
+    pub fn validate(&self) -> Result<(), CurrentSourceUseErrorV1> {
+        if self.owner_id.trim().is_empty()
+            || self.owner_id.len() > 128
+            || self.scope_id.trim().is_empty()
+            || self.scope_id.len() > 256
+            || self.purpose_id.trim().is_empty()
+            || self.purpose_id.len() > 256
+            || self.owner_generation == 0
+            || self.source_snapshot_digest.is_zero()
+            || self.source_memory_snapshot_digest.is_zero()
+            || self.checkpoint_digest.is_zero()
+            || self.payload_digest.is_zero()
+        {
+            return Err(CurrentSourceUseErrorV1::InvalidBinding);
+        }
+        Ok(())
+    }
+
+    /// Canonical immutable source-owner cut. A cached receipt is reusable only
+    /// when this digest and its validation revision are unchanged; the product
+    /// boundary still invokes the validator on every returned payload.
+    pub fn owner_cut_digest(&self) -> Result<Digest32, CurrentSourceUseErrorV1> {
+        self.validate()?;
+        let owner_length = u64::try_from(self.owner_id.len())
+            .map_err(|_| CurrentSourceUseErrorV1::InvalidBinding)?
+            .to_be_bytes();
+        let scope_length = u64::try_from(self.scope_id.len())
+            .map_err(|_| CurrentSourceUseErrorV1::InvalidBinding)?
+            .to_be_bytes();
+        let purpose_length = u64::try_from(self.purpose_id.len())
+            .map_err(|_| CurrentSourceUseErrorV1::InvalidBinding)?
+            .to_be_bytes();
+        let owner_generation = self.owner_generation.to_be_bytes();
+        Ok(Digest32::of_parts(&[
+            CURRENT_SOURCE_USE_BINDING_DOMAIN,
+            &owner_length,
+            self.owner_id.as_bytes(),
+            &owner_generation,
+            self.source_snapshot_digest.as_array(),
+            self.source_memory_snapshot_digest.as_array(),
+            &scope_length,
+            self.scope_id.as_bytes(),
+            &purpose_length,
+            self.purpose_id.as_bytes(),
+            self.checkpoint_digest.as_array(),
+            self.payload_digest.as_array(),
+        ]))
+    }
+}
+
 /// Source-owner response. Caches may retain this only for the exact immutable
 /// owner cut and validation revision represented here; revocation is never
 /// skipped by cache freshness alone.
@@ -216,6 +270,26 @@ pub struct CurrentSourceUseReceiptV1 {
     pub validation_revision: u64,
     pub validated_at_unix_seconds: u64,
     pub expires_at_unix_seconds: u64,
+}
+
+impl CurrentSourceUseReceiptV1 {
+    pub fn validate_for(
+        &self,
+        binding: &CurrentSourceUseBindingV1,
+        now_unix_seconds: u64,
+    ) -> Result<(), CurrentSourceUseErrorV1> {
+        if self.owner_cut_digest != binding.owner_cut_digest()?
+            || self.deletion_correction_frontier_digest.is_zero()
+            || self.retention_revocation_state_digest.is_zero()
+            || self.validation_revision == 0
+            || self.validated_at_unix_seconds > now_unix_seconds
+            || self.validated_at_unix_seconds >= self.expires_at_unix_seconds
+            || now_unix_seconds >= self.expires_at_unix_seconds
+        {
+            return Err(CurrentSourceUseErrorV1::Stale);
+        }
+        Ok(())
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -312,6 +386,43 @@ mod tests {
         assert_eq!(
             MutationFenceContextV1::new("owner", digest, digest, digest, 0, 0),
             Err(MutationFenceContextErrorV1::InvalidLeaseEpoch)
+        );
+    }
+
+    #[test]
+    fn current_source_receipt_is_bound_to_exact_owner_cut_and_live_window() {
+        let binding = CurrentSourceUseBindingV1 {
+            owner_id: "owner".to_string(),
+            owner_generation: 7,
+            source_snapshot_digest: Digest32::of_bytes(b"source-snapshot"),
+            source_memory_snapshot_digest: Digest32::of_bytes(b"source-memory"),
+            scope_id: "scope".to_string(),
+            purpose_id: "purpose".to_string(),
+            checkpoint_digest: Digest32::of_bytes(b"checkpoint"),
+            payload_digest: Digest32::of_bytes(b"payload"),
+        };
+        let receipt = CurrentSourceUseReceiptV1 {
+            owner_cut_digest: binding.owner_cut_digest().expect("valid binding"),
+            deletion_correction_frontier_digest: Digest32::of_bytes(b"frontier"),
+            retention_revocation_state_digest: Digest32::of_bytes(b"retention"),
+            validation_revision: 11,
+            validated_at_unix_seconds: 100,
+            expires_at_unix_seconds: 200,
+        };
+        assert_eq!(
+            receipt.validate_for(&binding, /*now_unix_seconds*/ 150),
+            Ok(())
+        );
+        assert_eq!(
+            receipt.validate_for(&binding, /*now_unix_seconds*/ 200),
+            Err(CurrentSourceUseErrorV1::Stale)
+        );
+
+        let mut other_cut = binding;
+        other_cut.owner_generation += 1;
+        assert_eq!(
+            receipt.validate_for(&other_cut, /*now_unix_seconds*/ 150),
+            Err(CurrentSourceUseErrorV1::Stale)
         );
     }
 }

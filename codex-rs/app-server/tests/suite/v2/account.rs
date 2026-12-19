@@ -2432,6 +2432,11 @@ async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> 
 
     let token_redirect_uri = callback_url.clone();
     let mut callback_url = Url::parse(&callback_url)?;
+    assert_eq!(callback_url.scheme(), "http");
+    assert_eq!(callback_url.host_str(), Some("localhost"));
+    // The login listener binds IPv4; keep the advertised URI unchanged for the
+    // OAuth assertion while connecting directly to that listener in the fixture.
+    callback_url.set_host(Some("127.0.0.1"))?;
     let callback_state = format!("{state}.onboarding_entrypoint=life_sciences");
     callback_url
         .query_pairs_mut()

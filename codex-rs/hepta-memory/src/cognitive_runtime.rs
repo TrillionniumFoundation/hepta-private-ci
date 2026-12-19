@@ -63,6 +63,9 @@ use crate::RetrievalRequest;
 
 #[path = "cognitive_runtime_identity.rs"]
 mod identity;
+#[path = "cognitive_runtime_owner_budget.rs"]
+mod owner_budget;
+pub use owner_budget::MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET;
 
 pub const MAX_PRODUCT_FEDERATION_TOTAL_BUDGET: Duration = Duration::from_secs(30);
 pub const MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS: usize = 128;
@@ -79,6 +82,7 @@ const PRODUCT_FEDERATION_PURPOSE: &[u8] = b"hepta.cognitive.federated-recall.pro
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MemoryFederationHostProfile {
     total_budget: Duration,
+    per_owner_budget: Duration,
     max_owner_candidates: usize,
     max_admitted_peers: usize,
     discovery_concurrency: usize,
@@ -137,6 +141,7 @@ impl MemoryFederationHostProfile {
         }
         Ok(Self {
             total_budget,
+            per_owner_budget: total_budget.min(MAX_PRODUCT_FEDERATION_PER_OWNER_BUDGET),
             max_owner_candidates,
             max_admitted_peers,
             discovery_concurrency,
@@ -188,6 +193,7 @@ impl Default for MemoryFederationHostProfile {
     fn default() -> Self {
         Self {
             total_budget: Duration::from_secs(2),
+            per_owner_budget: Duration::from_secs(2),
             max_owner_candidates: MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS,
             max_admitted_peers: MAX_FEDERATION_SOURCES_PER_AGENT,
             discovery_concurrency: 8,
@@ -655,12 +661,22 @@ async fn retrieve_federated_product(
         let discovery_deadline = tokio::time::Instant::from_std(started_at + budget / 2);
         let discovery = stream::iter(owner_layouts.iter().cloned())
             .map(|owner_layout| async move {
-                let outcome = FederatedMemoryReader::discover(
-                    &owner_layout,
-                    consumer_agent_id,
-                    request.now_unix_seconds(),
-                )
-                .await;
+                let outcome = host_profile
+                    .bound_owner_operation(
+                        discovery_deadline,
+                        FederatedMemoryReader::discover(
+                            &owner_layout,
+                            consumer_agent_id,
+                            request.now_unix_seconds(),
+                        ),
+                    )
+                    .await
+                    .map_err(|_| {
+                        CognitiveStoreError::Unavailable(
+                            "memory federation owner discovery timed out".to_string(),
+                        )
+                    })
+                    .and_then(|result| result);
                 (owner_layout, outcome)
             })
             .buffer_unordered(host_profile.discovery_concurrency());
@@ -864,11 +880,12 @@ where
 {
     futures::pin_mut!(discovery);
     let mut outcomes = Vec::with_capacity(expected_outcomes);
-    loop {
+    while tokio::time::Instant::now() < deadline {
         match tokio::time::timeout_at(deadline, discovery.next()).await {
-            Ok(Some(outcome)) => outcomes.push(outcome),
-            Ok(None) => break,
-            Err(_) => break,
+            Ok(Some(outcome)) if tokio::time::Instant::now() < deadline => {
+                outcomes.push(outcome);
+            }
+            Ok(Some(_)) | Ok(None) | Err(_) => break,
         }
     }
     let timed_out = expected_outcomes.saturating_sub(outcomes.len());
@@ -1078,7 +1095,10 @@ async fn revalidate_federated_product_batch(
                         .revalidate_many(&access, &group_bindings, now_unix_seconds)
                         .await
                 };
-                let statuses = match tokio::time::timeout_at(deadline, operation).await {
+                let statuses = match host_profile
+                    .bound_owner_operation(deadline, operation)
+                    .await
+                {
                     Err(_) => vec![
                         FederatedRevalidationStatus::Stale(
                             FederationRevalidationDrift::TimedOut,
@@ -1112,14 +1132,25 @@ async fn revalidate_federated_product_batch(
             statuses[index] = Some(status);
         }
     }
-    Ok(statuses
+    let statuses = statuses
         .into_iter()
         .map(|status| {
             status.unwrap_or(FederatedRevalidationStatus::Stale(
                 FederationRevalidationDrift::CapabilityMissing,
             ))
         })
-        .collect())
+        .collect();
+    // Do not publish an otherwise ready group result after the common
+    // final-use deadline. Preserve one typed timeout for each input binding.
+    if tokio::time::Instant::now() >= deadline {
+        return Ok(vec![
+            FederatedRevalidationStatus::Stale(
+                FederationRevalidationDrift::TimedOut
+            );
+            bindings.len()
+        ]);
+    }
+    Ok(statuses)
 }
 
 struct ProductReaderTransport<'a> {

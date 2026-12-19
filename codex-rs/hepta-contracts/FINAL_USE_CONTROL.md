@@ -214,3 +214,26 @@ The repository-controlled candidate implements the primitives above but does
 
 The canonical target/current/product/evidence table is
 [`TRACEABILITY.md`](../../docs/modules/kernel.authority/TRACEABILITY.md).
+
+## Windows authority-store implementation
+
+On Windows, `AuthorityLeaseRegistry` uses the native `codex-utils-path`
+private-state directory and file handles also used by FinalUse and Prompt
+Registry. The helper checks current-user ownership and a private DACL,
+rejects reparse points and hardlinked state files, and retains the directory
+handle. The store retains its exclusive `authority-leases.lock` lock and
+publishes the bounded state through file synchronization and replacement.
+It does not fall back to an ordinary inherited-ACL `File::open` path.
+Unsupported non-Unix/non-Windows storage remains fail-closed.
+
+The Windows regression source covers exact lease/frontier reopen, durable
+revocation across owner reopen, rejection of a future frontier or foreign
+owner, and rejection of an NTFS hardlink alias before trusting state bytes.
+FinalUse also retains nonce replay, corrupt-claim and issuer/epoch checks.
+These are implementation and test-oracle descriptions. A platform result
+must remain bound to its actual source and executed test identities; this
+section does not assert that a Windows CI run or power-loss test passed.
+
+The local owner and filesystem locks do not supply an authenticated host
+clock, an external anti-rollback frontier, or a signed downstream receipt.
+The explicit trust interfaces and current non-claims above still apply.

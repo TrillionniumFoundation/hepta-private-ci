@@ -381,6 +381,51 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_disk_cache_follows_ci_config_and_preserves_remote_policy(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-token",
+            "BAZEL_DISK_CACHE": "/tmp/owned build cache",
+        }
+        command = run_bazel_with_buildbuddy.bazel_command(
+            "build",
+            "--config=ci-linux-native",
+            "--config=argument-comment-lint",
+            "--",
+            "//codex-rs/...",
+            env=env,
+        )
+        self.assertIn("--config=buildbuddy-generic-native", command)
+        self.assertIn("--remote_header=x-buildbuddy-api-key=test-token", command)
+        cache_arg = "--disk_cache=/tmp/owned build cache"
+        self.assertGreater(
+            command.index(cache_arg), command.index("--config=ci-linux-native")
+        )
+        self.assertLess(command.index(cache_arg), command.index("--"))
+        self.assertEqual(command[command.index("--") + 1 :], ["//codex-rs/..."])
+
+    def test_caller_disk_cache_settings_override_environment_default(self) -> None:
+        for settings in (
+            ["--disk_cache="],
+            ["--disk_cache", ""],
+            ["--disk_cache", "/caller cache"],
+        ):
+            with self.subTest(settings=settings):
+                command = run_bazel_with_buildbuddy.bazel_command(
+                    "build",
+                    *settings,
+                    "--",
+                    "//codex-rs/...",
+                    env={"BAZEL_DISK_CACHE": "/tmp/default-cache"},
+                )
+                self.assertEqual(
+                    command, ["bazel", "build", *settings, "--", "//codex-rs/..."]
+                )
+
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (
             r"--test_env=PATH=C:\Program Files\PowerShell\7;C:\Program Files\Git\bin"

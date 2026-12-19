@@ -148,6 +148,10 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
         }),
         ..Default::default()
     };
+    let original_plan_mode = plan_settings
+        .collaboration_mode
+        .clone()
+        .expect("original Plan settings");
     let initial_submission = test
         .codex
         .start_or_steer_turn(
@@ -156,6 +160,10 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
         )
         .await
         .expect("initial turn should start");
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
     let TurnInputSubmission::Started { turn_id } = initial_submission else {
         panic!("initial recovery fixture turn must start: {initial_submission:?}");
     };
@@ -190,6 +198,19 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
             )
         })
         .expect("Ready marker must be durable before physical sampling");
+    let last_recovery_state = rollout_items.iter().rev().find_map(|item| match item {
+        codex_rollout::RolloutItem::EventMsg(EventMsg::TurnRecoveryCandidate(marker))
+            if marker.turn_id == turn_id =>
+        {
+            Some(marker.state)
+        }
+        _ => None,
+    });
+    assert_eq!(
+        last_recovery_state,
+        Some(codex_protocol::protocol::TurnRecoveryCandidateState::Ready),
+        "no response headers or body may consume Ready before the interrupt"
+    );
     assert!(
         user_index < ready_index,
         "Ready must follow the durable original input"
@@ -258,6 +279,30 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
             if message == "turn recovery cannot override the interrupted turn settings"
     ));
 
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
+    assert_eq!(
+        test.codex.recovery_epoch_if_idle(&turn_id).await,
+        Some(expected_epoch)
+    );
+    let physical_requests = server
+        .received_requests()
+        .await
+        .expect("recorded physical requests after rejected recovery");
+    assert_eq!(
+        physical_requests
+            .iter()
+            .filter(|request| {
+                request.method == wiremock::http::Method::POST
+                    && request.url.path() == "/v1/responses"
+            })
+            .count(),
+        1,
+        "rejected recovery must not send another response request"
+    );
+
     let recovered_response = responses::mount_sse_once(
         &server,
         responses::sse(vec![
@@ -300,6 +345,25 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
     })
     .await;
 
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
+    let physical_requests = server
+        .received_requests()
+        .await
+        .expect("recorded physical requests after completed recovery");
+    assert_eq!(
+        physical_requests
+            .iter()
+            .filter(|request| {
+                request.method == wiremock::http::Method::POST
+                    && request.url.path() == "/v1/responses"
+            })
+            .count(),
+        2,
+        "recovery must retain exactly the original and recovered response requests"
+    );
     assert_eq!(initial_response.requests().len(), 1);
     let recovered_request = recovered_response.single_request().body_json().to_string();
     assert_eq!(

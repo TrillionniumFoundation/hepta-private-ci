@@ -18,6 +18,20 @@ The following states are independent and must not share one `complete` flag:
 
 A source directory or green unit test proves none of the later states. Each module records the dimensions in a machine-readable maturity projection.
 
+`MODULES.json` owns current declared registry facts; `SOURCE_BINDINGS.json`
+and `MODULE_DOCS.json` are generated projections with matching typed facts.
+Implementation maps preserve their historical source anchors and evidence claim
+boundaries alongside explicit current-source observations. Refreshing navigation
+must not turn a current source/composition fact into new historical execution,
+activation or release evidence. Claim changes require the corresponding named
+caller, source and test evidence; existing false claims are not rewritten merely
+to match a registry projection.
+
+Document and navigation checks do not execute that evidence. Production
+composition, target-host qualification, model use, learning efficacy, acceptance
+and release remain separately observable dimensions. Live CI results belong in
+exact-candidate reports, not copied into this static baseline.
+
 ## 2. Deterministic kernel and bounded adapters
 
 Module computation follows:

@@ -42,7 +42,10 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let temp = TempDir::new()?;
     let fleet = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet)?;
+    #[cfg(windows)]
+    let _private_fleet = codex_utils_path::create_private_state_directory(&fleet)?;
     let owner = AgentId::parse("00000000-0000-4000-8000-00000000c057")?;
     let layout = HeptaFleetRoot::parse(fleet)?.layout().agent(&owner);
     let scopes = profile_scopes(&owner, requested);

@@ -6,9 +6,9 @@ Git source revision, and every original file checksum. `Cargo.toml.orig` remains
 upstream source, while the normalized `Cargo.toml` is the build manifest.
 
 The local patch advances P-256 from 0.13.2 to 0.14.0 so Cargo resolves the fixed
-RustCrypto crypto-bigint line. AWS credentials-login stays enabled. The only
-runtime adaptation uses the renamed SEC1 conversion trait and rand 0.10's
-fallible OS-seeded StdRng. ES256 remains randomized; RNG failure is propagated
+RustCrypto crypto-bigint line. AWS credentials-login stays enabled. The runtime
+adaptations use the renamed SEC1 conversion trait with explicit uncompressed
+public-key encoding and rand 0.10's fallible OS-seeded StdRng. ES256 remains randomized; RNG failure is propagated
 as a login error. Existing JWK/PEM tests remain, with a signature verification
 and tamper rejection regression added. No advisory ignore is added.
 

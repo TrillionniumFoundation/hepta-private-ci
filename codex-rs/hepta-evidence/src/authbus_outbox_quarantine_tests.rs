@@ -26,7 +26,7 @@ async fn enqueue(
     let key = SigningKey::from_bytes(&[43; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:relay").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
         verifying_key: key.verifying_key(),
         revoked: false,
     };
@@ -238,7 +238,7 @@ async fn quarantine_rechecks_current_issuer_and_does_not_retire_other_messages()
         .authbus_delivery_status(queued.delivery_id)
         .await
         .unwrap();
-    issuer.key_epoch = Generation::new(2).unwrap();
+    issuer.key_epoch = Generation::new(/*value*/ 2).unwrap();
     assert!(matches!(
         store
             .quarantine_authbus_delivery(&issuer, &delivery.lease)

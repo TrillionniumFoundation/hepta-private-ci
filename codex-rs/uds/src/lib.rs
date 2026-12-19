@@ -1,5 +1,10 @@
 //! Cross-platform async Unix domain socket helpers.
 
+mod owner_local;
+pub use owner_local::OwnerLocalIncoming;
+pub use owner_local::OwnerLocalListener;
+pub use owner_local::OwnerLocalStream;
+
 use std::io::Result as IoResult;
 use std::path::Path;
 use std::pin::Pin;
@@ -9,6 +14,9 @@ use std::task::Poll;
 use tokio::io::AsyncRead;
 use tokio::io::AsyncWrite;
 use tokio::io::ReadBuf;
+
+#[cfg(target_os = "linux")]
+mod inherited;
 
 /// Creates `socket_dir` if needed and restricts it to the current user where
 /// the platform exposes Unix permissions.
@@ -156,6 +164,11 @@ mod platform {
 
     pub(super) async fn bind_listener(socket_path: &Path) -> IoResult<Listener> {
         UnixListener::bind(socket_path).map(Listener)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(super) fn from_std(listener: std::os::unix::net::UnixListener) -> IoResult<Listener> {
+        UnixListener::from_std(listener).map(Listener)
     }
 
     impl Listener {
@@ -335,7 +348,13 @@ mod platform {
     }
 
     pub(super) async fn is_stale_socket_path(socket_path: &Path) -> IoResult<bool> {
-        tokio::fs::try_exists(socket_path).await
+        // AF_UNIX rendezvous entries are reparse points. Following one can
+        // report NotFound even though the owned path still needs unlinking.
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Ok(_) => Ok(true),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(error),
+        }
     }
 
     async fn spawn_blocking_io<T>(

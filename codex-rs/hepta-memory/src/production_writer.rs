@@ -58,6 +58,48 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "objective_sender.rs"]
+mod objective_sender;
+pub use objective_sender::ObjectiveSenderCheckpoint;
+pub use objective_sender::ObjectiveSenderCheckpointError;
+pub use objective_sender::ObjectiveSenderError;
+pub use objective_sender::ObjectiveSenderIdentity;
+pub use objective_sender::ObjectiveSenderInputError;
+pub use objective_sender::ObjectiveSenderObservation;
+pub use objective_sender::ObjectiveSenderObservationKind;
+pub use objective_sender::ObjectiveSenderOrigin;
+pub use objective_sender::ObjectiveSenderRequest;
+pub use objective_sender::ObjectiveSenderRetainedCursor;
+pub use objective_sender::ObjectiveSenderRetainedPage;
+pub use objective_sender::ObjectiveSenderRetainedPosition;
+pub use objective_sender::ObjectiveSenderSnapshot;
+pub use objective_sender::ObjectiveSenderTicket;
+pub use objective_sender::ObjectiveSenderWriterFence;
+pub use objective_sender::ProductionObjectiveSender;
+pub(crate) use objective_sender::verify_sender_store;
+
+#[path = "memory_cell_invocation.rs"]
+mod memory_cell_invocation;
+#[path = "memory_cell_source.rs"]
+mod memory_cell_source;
+#[path = "memory_cell_types.rs"]
+mod memory_cell_types;
+pub use memory_cell_invocation::MemoryCellAdmissionV1;
+pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_types::MemoryCellDocumentV1;
+pub use memory_cell_types::MemoryCellKeyV1;
+pub use memory_cell_types::MemoryCellQueryV1;
+pub use memory_cell_types::MemoryCellRoleV1;
+pub use memory_cell_types::MemoryCellSourceBindingV1;
+pub use memory_cell_types::MemoryCellSourceClaimV1;
+pub use memory_cell_types::MemoryCellSourceError;
+#[cfg(test)]
+#[path = "memory_cell_test_support.rs"]
+mod memory_cell_test_support;
+#[cfg(test)]
+#[path = "memory_cell_tests.rs"]
+mod memory_cell_tests;
+
 #[path = "production_cognitive_readback.rs"]
 mod cognitive_readback;
 pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
@@ -68,6 +110,33 @@ pub use cognitive_readback::ProductionCognitiveReadbackError;
 
 #[path = "production_cognitive_marker.rs"]
 mod cognitive_marker;
+
+#[path = "production_reauthorization.rs"]
+mod reauthorization;
+pub(crate) use reauthorization::PreBoundaryRejected;
+
+#[path = "production_hos2_owner.rs"]
+mod hos2_owner;
+pub use hos2_owner::Hos2RetirementObservation;
+pub use hos2_owner::Hos2RetirementPermit;
+
+#[path = "production_hos2_execution.rs"]
+mod hos2_execution;
+use hos2_execution::Hos2OwnerGate;
+use hos2_execution::Hos2OwnerUse;
+
+#[path = "production_hos2_dispatch.rs"]
+mod hos2_dispatch;
+#[path = "production_hos2_reconcile.rs"]
+mod hos2_reconcile;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_tests.rs"]
+mod hos2_tests;
+
+#[path = "production_notes_owner.rs"]
+mod notes_owner;
+pub use notes_owner::NotesRetirementPermit;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
@@ -454,6 +523,7 @@ pub struct ProductionDurableWriter {
 struct DurableWriterLock {
     _file: File,
     _path: PathBuf,
+    hos2_uses: Hos2OwnerGate,
 }
 
 impl DurableWriterLock {
@@ -505,6 +575,7 @@ impl DurableWriterLock {
             Ok(()) => Ok(Arc::new(Self {
                 _file: file,
                 _path: path,
+                hos2_uses: Hos2OwnerGate::default(),
             })),
             Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
             Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
@@ -961,6 +1032,11 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
+        if target.destination_id() == crate::HOS2_DESTINATION_V1 {
+            return self
+                .reconcile_hos2_target_batch(target, limit, cursor)
+                .await;
+        }
         self.verify_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
@@ -982,20 +1058,43 @@ impl ProductionDurableWriter {
                 .reconciliation_request(&operation_id, target.destination_id())
                 .await?;
             match target.observe_terminal(&request).await {
+                ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
+                    self.settle_hos2_protocol_conflict(request, &evidence)
+                        .await?;
+                    reconciled += 1;
+                }
                 ProductionTerminalObservation::Applied { receipt } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Committed { receipt: &receipt },
-                    )
-                    .await?;
+                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::Committed { receipt: &receipt },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::NotApplied { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::NotApplied { reason: &reason },
-                    )
-                    .await?;
+                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                        self.settle_notes_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else {
+                        self.reconcile_terminal_observation(
+                            &request,
+                            TerminalObservation::NotApplied { reason: &reason },
+                        )
+                        .await?;
+                    }
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Quarantined { reason } => {
@@ -1014,6 +1113,8 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::Unavailable { .. } => {}
             }
         }
+        // Failure retains source terminality and permits a later exact ACK.
+        let _ = self.retry_notes_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1260,6 +1361,11 @@ impl ProductionDurableWriter {
         expected: &FinalUseBinding,
         receipt: ProductionQueuedReceipt,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
+        if receipt.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+            return self
+                .dispatch_hos2_final_use_target(final_use, target, signed, expected, receipt)
+                .await;
+        }
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
         if receipt.inherited_from_generation.is_none() {
@@ -1437,6 +1543,14 @@ impl ProductionDurableWriter {
             )
             .await;
         }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::NOTES_REPLACE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_notes_receipt(target, &receipt.request.occurrence_key)
+                .await;
+        }
         settled
     }
 
@@ -1461,13 +1575,23 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed { receipt } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::Committed { receipt: &receipt },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Committed,
@@ -1479,12 +1603,19 @@ impl ProductionDurableWriter {
                 })
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::NotApplied { reason: &reason },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1532,10 +1663,29 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed {
                 receipt: target_receipt,
             } => {
-                let applied = self.apply(occurrence_key, target_receipt.clone()).await;
+                let applied = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else {
+                    self.apply(occurrence_key, target_receipt.clone()).await
+                };
                 match applied {
                     Ok(local) => Ok(ProductionDispatchReceipt {
                         request,
@@ -1552,7 +1702,15 @@ impl ProductionDurableWriter {
                 }
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self.reject(occurrence_key, &reason).await?;
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reject(occurrence_key, &reason).await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1649,8 +1807,12 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
     ) -> ProductionCognitiveMutationFuture<'a> {
         Box::pin(async move {
             self.writer.verify_current_authority().await?;
-            let prepared =
-                self.prepare_semantic_mutation("remember", source, None, &(draft, facts))?;
+            let prepared = self.prepare_semantic_mutation(
+                "remember",
+                source,
+                /*expected_predecessor_revision*/ None,
+                &(draft, facts),
+            )?;
             let mut transaction = self
                 .writer
                 .store()
@@ -2180,6 +2342,9 @@ pub struct ProductionDispatchRequest {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTargetOutcome {
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
     Committed {
         receipt: String,
     },
@@ -2212,11 +2377,24 @@ pub type ProductionDispatchFuture<'a> =
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTerminalObservation {
-    Applied { receipt: String },
-    NotApplied { reason: String },
-    Quarantined { reason: String },
-    Indeterminate { reason: String },
-    Unavailable { reason: String },
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
+    Applied {
+        receipt: String,
+    },
+    NotApplied {
+        reason: String,
+    },
+    Quarantined {
+        reason: String,
+    },
+    Indeterminate {
+        reason: String,
+    },
+    Unavailable {
+        reason: String,
+    },
 }
 
 pub type ProductionTerminalObservationFuture<'a> =
@@ -2231,6 +2409,12 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Metadata-only receipt acknowledgement. A target without the exact
+    /// Notes recovery lane refuses it and retains its ordinary behavior.
+    fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
+        Err("target does not provide Notes receipt retirement".to_string())
+    }
 
     fn observe_terminal<'a>(
         &'a self,
@@ -2622,7 +2806,10 @@ mod tests {
 
     async fn store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).unwrap();
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).unwrap();
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap()).unwrap();
         CognitiveStore::open(&fleet.layout().agent(&agent_id(OWNER)))
             .await
@@ -3530,7 +3717,10 @@ mod takeover_regression_tests {
 
     async fn test_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet-takeover");
+        #[cfg(not(windows))]
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
+        #[cfg(windows)]
+        crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root).expect("fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
             .expect("fleet");
         CognitiveStore::open(&fleet.layout().agent(&test_agent()))

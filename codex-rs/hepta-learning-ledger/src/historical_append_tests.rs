@@ -559,3 +559,132 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
     assert!(writer.read_dataset_records(&dataset, 75).is_err());
     assert_eq!(persistent_state(&mut writer), before);
 }
+
+#[test]
+fn intelligence_binding_checks_every_original_relation_without_writes()
+-> Result<(), Box<dyn std::error::Error>> {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let episode = append_episode(&mut writer);
+    let decision = &episode.decision;
+    let before = persistent_state(&mut writer);
+    writer.verify_active_intelligence_decision_binding(
+        &decision.record_id,
+        &decision.episode_id,
+        decision.run_snapshot_digest,
+        &decision.selected_candidate_id,
+        decision.support_digest,
+    )?;
+    writer.verify_recorded_intelligence_decision_binding(
+        &decision.record_id,
+        &decision.episode_id,
+        decision.run_snapshot_digest,
+        &decision.selected_candidate_id,
+        decision.support_digest,
+    )?;
+    let mut variants = Vec::new();
+    for field in 0..5 {
+        let mut wrong = decision.clone();
+        match field {
+            0 => wrong.record_id = id("different-decision"),
+            1 => wrong.episode_id = id("different-episode"),
+            2 => wrong.run_snapshot_digest = digest("different-snapshot"),
+            3 => wrong.selected_candidate_id = id("different-selection"),
+            _ => wrong.support_digest = digest("different-decision-support"),
+        }
+        variants.push(wrong);
+    }
+    for wrong in variants {
+        assert!(matches!(
+            writer.verify_active_intelligence_decision_binding(
+                &wrong.record_id,
+                &wrong.episode_id,
+                wrong.run_snapshot_digest,
+                &wrong.selected_candidate_id,
+                wrong.support_digest,
+            ),
+            Err(ProductionLedgerError::Binding(_))
+        ));
+        assert!(matches!(
+            writer.verify_recorded_intelligence_decision_binding(
+                &wrong.record_id,
+                &wrong.episode_id,
+                wrong.run_snapshot_digest,
+                &wrong.selected_candidate_id,
+                wrong.support_digest,
+            ),
+            Err(ProductionLedgerError::Binding(_))
+        ));
+    }
+    assert_eq!(persistent_state(&mut writer), before);
+    Ok(())
+}
+
+#[test]
+fn withdrawn_decision_keeps_historical_binding_without_current_admission()
+-> Result<(), Box<dyn std::error::Error>> {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let episode = append_episode(&mut writer);
+    let plan = DatasetFreezePlanV2 {
+        snapshot_id: id("intelligence-binding-dataset"),
+        objective_digest: digest("objective"),
+        inclusion_policy_digest: digest("all-eligible"),
+    };
+    let evidence = sign(
+        writer.verifier(),
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        &dataset_freeze_signing_payload_v2(&writer.snapshot()?, &plan)?,
+    );
+    let dataset = writer.freeze_dataset(plan, &evidence, /*now*/ 50)?;
+    assert!(
+        dataset
+            .snapshot
+            .source_record_digests
+            .contains(&episode.decision_receipt.event_digest)
+    );
+    let request = UnlearningLineageRequestV1 {
+        record_id: id("intelligence-decision-withdrawal"),
+        lineage_id: id("intelligence-decision-lineage"),
+        source_record_id: episode.decision.record_id.clone(),
+        dataset_snapshot_id: dataset.snapshot.snapshot_id.clone(),
+        dataset_digest: dataset.snapshot.dataset_digest,
+        artifact_id: id("intelligence-artifact"),
+        reason_digest: digest("decision-withdrawn"),
+    };
+    let evidence = sign(
+        writer.verifier(),
+        "privacy-owner",
+        LearningEvidenceRoleV1::UnlearningAuthority,
+        &unlearning_signing_payload_v1(&request),
+    );
+    writer.append_unlearning(
+        episode.outcome_receipt.chain_digest,
+        request,
+        &dataset,
+        &evidence,
+        /*now*/ 50,
+    )?;
+    let before = persistent_state(&mut writer);
+    let decision = &episode.decision;
+    assert!(matches!(
+        writer.verify_active_intelligence_decision_binding(
+            &decision.record_id,
+            &decision.episode_id,
+            decision.run_snapshot_digest,
+            &decision.selected_candidate_id,
+            decision.support_digest,
+        ),
+        Err(ProductionLedgerError::Binding(_))
+    ));
+    writer.verify_recorded_intelligence_decision_binding(
+        &decision.record_id,
+        &decision.episode_id,
+        decision.run_snapshot_digest,
+        &decision.selected_candidate_id,
+        decision.support_digest,
+    )?;
+    assert_eq!(persistent_state(&mut writer), before);
+    Ok(())
+}

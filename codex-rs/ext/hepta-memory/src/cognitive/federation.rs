@@ -42,6 +42,7 @@ use super::secret_like;
 use crate::extension::HeptaMemoryThreadState;
 use crate::framing::digest_many;
 use crate::framing::path_identity_bytes;
+use crate::framing::registered_workspace_path;
 use crate::framing::workspace_digest;
 
 #[path = "combined_digest_table.rs"]
@@ -241,9 +242,11 @@ impl FederatedCognitiveExtension {
             return None;
         }
         let prepared = input.turn_store.get::<PreparedFederatedAttachment>()?;
+        let workspace = registered_workspace_path(input.cwd)?;
         if prepared.thread_id != input.thread_id
             || prepared.turn_id != input.turn_id
-            || path_identity_bytes(prepared.workspace.as_path()) != path_identity_bytes(input.cwd)
+            || path_identity_bytes(prepared.workspace.as_path())
+                != path_identity_bytes(workspace.as_path())
         {
             return None;
         }
@@ -258,7 +261,7 @@ impl FederatedCognitiveExtension {
         }
         let now = now_unix_seconds()?;
         let access =
-            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(input.cwd));
+            FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(&workspace));
         let Ok(statuses) = self.revalidate_many(&access, &prepared.bindings, now).await else {
             return None;
         };
@@ -288,7 +291,7 @@ impl FederatedCognitiveExtension {
         let source_binding_sha256 = federation_source_binding(
             input.thread_id,
             input.turn_id,
-            input.cwd,
+            workspace.as_path(),
             &prepared.query_sha256,
             &prepared.coverage,
             &prepared.bindings,
@@ -395,10 +398,9 @@ impl TurnInputContributor for FederatedCognitiveExtension {
             if primary_environments.next().is_some() {
                 return Vec::new();
             }
-            let workspace = primary.cwd.to_path_buf();
-            if !workspace.is_absolute() {
+            let Some(workspace) = registered_workspace_path(&primary.cwd.to_path_buf()) else {
                 return Vec::new();
-            }
+            };
             let capture = capture_directive(&input.user_input);
             let Some(query) = capture.query else {
                 return Vec::new();
@@ -540,7 +542,8 @@ fn combine_cognitive_materials(
     let federated_value = serde_json::from_str::<Value>(&federated.content).ok()?;
     let local_memory = compact_local_memory(local_value.get("memories")?.as_array()?.first()?)?;
     let memory = federated_value.get("memories")?.as_array()?.first()?;
-    let federated_memory = match federated_value.get("schema_version")?.as_u64()? {
+    let schema_version = federated_value.get("schema_version")?.as_u64()?;
+    let federated_memory = match schema_version {
         2 => compact_federated_memory(memory)?,
         3 | 4 => compact_federated_memory_v3(memory)?,
         _ => return None,
@@ -550,13 +553,19 @@ fn combine_cognitive_materials(
         "requested_peers",
         "completed_peers",
         "failed_peers",
-        "partial_peers",
         "truncated_peers",
         "omitted_peer_candidates",
         "truncated_items",
     ] {
         federation_coverage.get(field)?.as_u64()?;
     }
+    // V2/V3 did not report partial peers. Preserve that absence rather than
+    // claiming those snapshots observed zero partial peers.
+    let partial_peers = match (schema_version, federation_coverage.get("partial_peers")) {
+        (2 | 3, None) => None,
+        (_, Some(value)) => Some(value.as_u64()?),
+        _ => return None,
+    };
     let failures = federation_coverage.get("failures")?.as_object()?;
     for field in [
         "discovery_unavailable",
@@ -571,11 +580,10 @@ fn combine_cognitive_materials(
     // counts; x.d/e/a/i/t retain discovery/deadline/authority/integrity/
     // transport failures. The full source coverage remains in both the source
     // binding and final-use guard. Do not raise the physical attachment budget.
-    let compact_coverage = json!({
+    let mut compact_coverage = json!({
         "r": federation_coverage.get("requested_peers")?,
         "c": federation_coverage.get("completed_peers")?,
         "f": federation_coverage.get("failed_peers")?,
-        "p": federation_coverage.get("partial_peers")?,
         "t": federation_coverage.get("truncated_peers")?,
         "o": federation_coverage.get("omitted_peer_candidates")?,
         "i": federation_coverage.get("truncated_items")?,
@@ -587,6 +595,9 @@ fn combine_cognitive_materials(
             "t": failures.get("transport_unavailable")?,
         },
     });
+    if let Some(partial_peers) = partial_peers {
+        compact_coverage["p"] = json!(partial_peers);
+    }
     let mut memories = [local_memory, federated_memory];
     // V3 stores complete SHA-256 strings once. Each h is an index into sha256,
     // including citation h fields. This is lossless interning, not truncation:
@@ -1061,7 +1072,7 @@ mod tests {
         );
         assert_eq!(payload["f"]["c"], serde_json::json!(1));
         assert_eq!(payload["f"]["f"], serde_json::json!(1));
-        assert_eq!(payload["f"]["p"], serde_json::json!(0));
+        assert!(payload["f"].get("p").is_none());
         assert_eq!(
             payload["f"]["x"]["t"],
             serde_json::json!(1),
@@ -1119,7 +1130,7 @@ mod tests {
     }
 
     #[test]
-    fn combined_proposal_accepts_v4_and_preserves_partial_peer_coverage() {
+    fn combined_proposal_distinguishes_legacy_and_v4_partial_peer_coverage() {
         let temp = tempfile::tempdir().expect("tempdir");
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-v4-session");
@@ -1158,6 +1169,30 @@ mod tests {
         let payload =
             serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
         assert_eq!(payload["f"]["p"], serde_json::json!(1));
+
+        let mut material = compact_federated_material_v4(1);
+        let mut legacy_payload = serde_json::from_str::<serde_json::Value>(&material.content)
+            .expect("federated attachment");
+        legacy_payload["coverage"]
+            .as_object_mut()
+            .expect("coverage object")
+            .remove("partial_peers");
+        material.content = serde_json::to_string(&legacy_payload).expect("V4 without coverage");
+        material.content_sha256 = Sha256Digest::for_bytes(material.content.as_bytes());
+        material.claimed_token_count = u32::try_from(material.content.len()).expect("V4 length");
+        assert!(combine_cognitive_materials(&input, local_material(0), material).is_none());
+
+        let mut legacy = compact_federated_material_v4(1);
+        legacy_payload["schema_version"] = serde_json::json!(3);
+        legacy.content = serde_json::to_string(&legacy_payload).expect("original V3 attachment");
+        legacy.content_sha256 = Sha256Digest::for_bytes(legacy.content.as_bytes());
+        legacy.claimed_token_count = u32::try_from(legacy.content.len()).expect("V3 length");
+        let combined = combine_cognitive_materials(&input, local_material(0), legacy)
+            .expect("V3 attachment never had partial peer coverage");
+        assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
+        let payload =
+            serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
+        assert!(payload["f"].get("p").is_none());
     }
 
     #[test]
@@ -1223,7 +1258,6 @@ mod tests {
                 "requested_peers": 2,
                 "completed_peers": 1,
                 "failed_peers": 1,
-                "partial_peers": 0,
                 "truncated_peers": 0,
                 "omitted_peer_candidates": 0,
                 "truncated_items": 0,
@@ -1322,6 +1356,11 @@ mod tests {
     async fn revoke_removes_prepared_federated_context_from_next_physical_send() {
         let temp = tempfile::tempdir().expect("tempdir");
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::open_private_state_directory(&fleet_root)
+                .expect("private fleet root"),
+        );
         std::fs::create_dir_all(&fleet_root).expect("fleet root");
         // Resolve temporary-directory aliases before the store's canonical-root
         // guard; the provider workspace below has its own PathUri wire identity.
@@ -1373,10 +1412,10 @@ mod tests {
         let workspace = temp.path().join("consumer-workspace");
         std::fs::create_dir_all(&workspace).expect("consumer workspace");
         let workspace = workspace.canonicalize().expect("canonical workspace");
-        // Model observations carry a PathUri, which is rendered back to a native
-        // path at the attachment boundary. On Windows, the canonical \\?\ prefix
-        // may be normalized during this round trip. Grant the exact workspace
-        // identity used at physical-send time; do not weaken the scope check.
+        // Agentd grants against the registry's canonical physical workspace.
+        // Keep the transported spelling for model input so this fixture covers
+        // the Windows PathUri roundtrip without changing the grant namespace.
+        let registered_workspace = workspace.clone();
         let workspace_uri = PathUri::from_host_native_path(&workspace).expect("workspace uri");
         let workspace = workspace_uri.to_path_buf();
         assert!(
@@ -1390,7 +1429,7 @@ mod tests {
                     consumer_agent_id: consumer_id.clone(),
                     scope: FederationGrantScope::new(
                         CognitiveScope::AgentPrivate,
-                        workspace_digest(&workspace),
+                        workspace_digest(&registered_workspace),
                     ),
                     effective_at_unix_seconds: now - 1,
                     expires_at_unix_seconds: now + 3_600,

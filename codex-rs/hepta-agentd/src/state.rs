@@ -11,7 +11,9 @@ use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentRecord;
 use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_fleet::FleetRegistryError;
 use codex_hepta_learning_ledger::DurableRunStartJournal;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_types::Digest32;
@@ -29,6 +31,8 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_generation_read.rs"]
+mod generation_read;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -37,6 +41,7 @@ pub(crate) struct AgentdState {
     pub(crate) intelligence_invocation:
         std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
+    pub(crate) cognitive_retrieval_mode: std::sync::OnceLock<crate::CognitiveRetrievalMode>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     pub(crate) cognitive_retrieval_learning:
@@ -56,6 +61,7 @@ pub(crate) struct AgentdState {
     >,
     identity: AgentdIdentity,
     registry: FleetRegistry,
+    generation_reads: Arc<tokio::sync::Semaphore>,
     runtime: Mutex<RuntimeState>,
     events: Mutex<EventBuffer>,
     automation: Mutex<Option<AutomationStore>>,
@@ -201,6 +207,7 @@ impl AgentdState {
             objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
+            cognitive_retrieval_mode: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
@@ -218,6 +225,7 @@ impl AgentdState {
             }),
             identity,
             registry,
+            generation_reads: Arc::new(tokio::sync::Semaphore::new(generation_read::CAPACITY)),
             events: Mutex::new(events),
             automation: Mutex::new(None),
             cognitive: Mutex::new(None),
@@ -240,8 +248,47 @@ impl AgentdState {
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
     }
 
-    /// Named Agentd-owned producer boundary for governed parameter plasticity.
+    /// Qualification-only Agentd-owned self-iteration entry. The owner revalidates
+    /// current authority and withholds success until the terminal journal sync.
+    /// A missing journal rejects before product invocation; this does not enable
+    /// an automatic learning scheduler or supply a journal through a descriptor.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter_v1(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    /// Qualification-only topology entry on the same bounded runtime owner.
+    /// Product-attempt and response-loss errors retain their uncertain outcome.
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology_v1(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, crate::PlasticityRuntimeCallErrorV1> {
+        let producer = self
+            .plasticity_runtime
+            .get()
+            .ok_or(crate::PlasticityRuntimeCallErrorV1::Closed)?;
+        producer
+            .submit_self_iteration_topology(submission, now, cancellation)
+            .await
+    }
+
+    /// Qualification-only Agentd-owned producer boundary for parameter plasticity.
     /// Callers never receive the mutable writer or a second owner handle.
+    #[cfg(test)]
     pub(crate) async fn submit_parameter_plasticity_v1(
         &self,
         request: codex_hepta_intelligence::ParameterPlasticityProductRequestV1,
@@ -257,8 +304,9 @@ impl AgentdState {
         producer.submit_parameter(request, now).await
     }
 
-    /// Named Agentd-owned producer boundary for governed topology plasticity.
+    /// Qualification-only Agentd-owned producer boundary for topology plasticity.
     /// The long-lived owner performs final artifact/ledger/trust/anchor checks.
+    #[cfg(test)]
     pub(crate) async fn submit_topology_plasticity_v1(
         &self,
         request: codex_hepta_intelligence::TopologyPlasticityProductRequestV1,
@@ -378,16 +426,38 @@ impl AgentdState {
     pub(crate) fn refresh_generation(&self) -> Result<(), AgentdError> {
         // Registration/startup retains fleet-wide validation. Serving an
         // already admitted generation must not scan or depend on peer stores.
-        let record = self
-            .registry
-            .load_agent(&self.identity.agent_id)
-            .map_err(|_| {
-                self.mark_fenced();
-                AgentdError::GenerationFenced(format!(
-                    "agent {} control record is unavailable or invalid",
-                    self.identity.agent_id
-                ))
-            })?;
+        self.apply_generation_observation(self.registry.load_agent(&self.identity.agent_id))
+    }
+
+    pub(crate) async fn refresh_generation_async(&self) -> Result<(), AgentdError> {
+        let registry = self.registry.clone();
+        let agent_id = self.identity.agent_id.clone();
+        // The worker owns only a read-only registry observation and its capacity
+        // permit. It cannot mutate State after this awaiting request is dropped.
+        let record = generation_read::observe(Arc::clone(&self.generation_reads), move || {
+            registry.load_agent(&agent_id)
+        })
+        .await
+        .map_err(|_error| {
+            self.mark_fenced();
+            AgentdError::GenerationFenced(
+                "agent control observation worker is unavailable".to_string(),
+            )
+        })?;
+        self.apply_generation_observation(record)
+    }
+
+    fn apply_generation_observation(
+        &self,
+        record: Result<AgentRecord, FleetRegistryError>,
+    ) -> Result<(), AgentdError> {
+        let record = record.map_err(|_| {
+            self.mark_fenced();
+            AgentdError::GenerationFenced(format!(
+                "agent {} control record is unavailable or invalid",
+                self.identity.agent_id
+            ))
+        })?;
         if record.layout.home_root() != self.identity.home_root
             || record.layout.run_root() != self.identity.run_root
             || record.layout.cognitive_root() != self.identity.layout.cognitive_root()
@@ -421,6 +491,13 @@ impl AgentdState {
         }
 
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        // An observation may complete before a newer concurrent refresh but be
+        // applied later. It must not reopen admission after that newer cut.
+        if record.lifecycle.generation < runtime.current_generation {
+            return Err(AgentdError::GenerationFenced(
+                "agent lifecycle observation predates the applied generation".to_string(),
+            ));
+        }
         if runtime.current_generation != record.lifecycle.generation
             || runtime.lifecycle != record.lifecycle.lifecycle
         {
@@ -635,7 +712,9 @@ impl AgentdState {
     }
 
     pub(crate) fn canonical_intelligence_enabled(&self) -> bool {
-        self.intelligence_product.get().is_some() && self.intelligence_invocation.get().is_some()
+        self.intelligence_product.get().is_some()
+            && self.intelligence_invocation.get().is_some()
+            && self.require_intuition_host_configuration().is_ok()
     }
 
     pub(crate) fn require_intuition_host_configuration(&self) -> Result<(), AgentdError> {
@@ -685,7 +764,13 @@ impl AgentdState {
             intuition_product,
         } = invocation;
         let episode_id = request.run_id.clone();
-        let run_snapshot_digest = request.snapshot.digest();
+        let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
+            record,
+            request.snapshot.digest(),
+        )
+        .map_err(|error| {
+            AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
+        })?;
         let intuition_request = inputs.intuition_request.clone();
 
         // Carry the current, authenticated durable generation and fence into both
@@ -699,7 +784,12 @@ impl AgentdState {
                 ))
             })?;
 
-        let policy_now = self.require_current_run_start(record)?;
+        if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+            prepared.require_run_start(record).map_err(|error| {
+                AgentdError::Protocol(format!("canonical original RunStart provenance: {error}"))
+            })?;
+        }
+
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -708,7 +798,15 @@ impl AgentdState {
                 episode_id,
                 run_snapshot_digest,
                 &outcome,
-                policy_now,
+                || {
+                    let now = self.require_current_policy_run_start(record)?;
+                    if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
+                        prepared.require_run_start_budget().map_err(|error| {
+                            AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                        })?;
+                    }
+                    Ok(now)
+                },
             )?;
 
         // All fallible operations after policy commit stay inside this result.
@@ -716,47 +814,27 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
+                // Authentication may have consumed the narrower canonical budget.
+                prepared.require_run_start_budget().map_err(|error| {
+                    AgentdError::Protocol(format!("canonical remaining budget: {error}"))
+                })?;
+                let first_now = self.require_current_policy_run_start(record)?;
+                let second_now = self.require_current_policy_run_start(record)?;
                 let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
+                // Do not acquire State/Fleet/AuthBus locks while holding runs.
+                // Recheck both retained time boundaries after this final lock wait.
+                let run_receipt = prepared
+                    .admit_revalidated_run_start(&mut runs, record, now_ms)
+                    .map_err(|error| match error {
+                        crate::AgentdIntelligenceProductError::TimedOut => {
+                            run_error(AgentRunError::InvalidDeadline)
+                        }
+                        crate::AgentdIntelligenceProductError::Run(source) => run_error(source),
+                        source => {
+                            AgentdError::Protocol(format!("original RunStart admission: {source}"))
+                        }
+                    })?;
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -812,9 +890,30 @@ impl AgentdState {
             .map_err(run_error)
     }
 
+    fn require_current_policy_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
+        let now_ms = self.require_current_run_start(record)?;
+        // The runtime representation still rounds to milliseconds, but current
+        // policy admission must never gain validity from that representation.
+        let now_micros = crate::intelligence_run_start::require_original_run_start_time(record)
+            .map_err(|error| match error {
+                crate::AgentdIntelligenceProductError::TimedOut => {
+                    run_error(AgentRunError::InvalidDeadline)
+                }
+                source => AgentdError::Protocol(format!("original RunStart deadline: {source}")),
+            })?;
+        if now_micros / 1_000 < now_ms {
+            return Err(AgentdError::Protocol(
+                "original RunStart clock moved backwards".to_string(),
+            ));
+        }
+        Ok(now_micros / 1_000)
+    }
+
     fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
-        let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
             .runtime
             .lock()
@@ -849,9 +948,11 @@ impl AgentdState {
             },
             signature: authentication.signature,
         };
+        let issuer = trust.issuer()?;
+        let now_ms = crate::authbus_ingress::now_ms()?;
         message
             .authenticate(
-                &trust.issuer()?,
+                &issuer,
                 objective_run_scope(&self.identity),
                 authentication.signed_body_digest,
                 now_ms,

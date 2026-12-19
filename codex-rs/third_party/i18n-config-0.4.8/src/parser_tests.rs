@@ -84,7 +84,10 @@ fn invalid_toml_keeps_the_original_error_boundary_and_path() {
             assert_eq!(observed_path, path);
             assert!(!error.to_string().is_empty());
         }
-        other => panic!("malformed TOML did not preserve the parse boundary: {other:?}"),
+        other => panic!(
+            "malformed TOML did not preserve the parse boundary: {:?}",
+            other
+        ),
     }
 }
 
@@ -181,7 +184,7 @@ fn malformed_configuration_preserves_source_path_in_error() {
                 assert_eq!(actual, path);
                 assert!(!source.to_string().is_empty());
             }
-            other => panic!("unexpected parse error: {other}"),
+            other => panic!("unexpected parse error: {}", other),
         }
     }
 }

@@ -14,8 +14,8 @@
   "resolvedRoots": [
     "apps/hepta-native"
   ],
-  "stateOwnerDisposition": "Owns shell/window/session state and opaque platform references; domain facts and secrets remain with their owners.",
-  "terminalObserverDisposition": "The backend, platform permission adapter, and updater each supply their own observations; the shell cannot self-issue success.",
+  "stateOwnerDisposition": "Maps the historical JavaScript native-shell compatibility reference and injected window/session/platform examples only; it is not an installed native product or the active Rust client.",
+  "terminalObserverDisposition": "The injected backend, permission and updater adapters provide the reference observations. Sequential fixture behavior does not establish concurrent/epoch fencing or retained uncertain-update state.",
   "operations": [
     {
       "designOperation": "connect_runtime",
@@ -34,11 +34,12 @@
           "command": "node --test apps/hepta-native/test/shell-runtime.test.js"
         }
       ],
-      "sourceSemantics": "Authenticates endpoint manifest, protocol version, session identity, and process generation.",
+      "sourceSemantics": "JavaScript compatibility reference only: checks the injected manifest/protocol/session/generation fields; it is not authentication of an installed native endpoint.",
       "operation": "connect_runtime",
       "nativeSymbol": "async connectRuntime(",
       "sourcePath": "apps/hepta-native/src/shell-runtime.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3ea3076124be1eede2c3a0c64297692cd6ed3acd"
     },
     {
       "designOperation": "render_runtime_view",
@@ -57,11 +58,12 @@
           "command": "node --test apps/hepta-native/test/shell-runtime.test.js"
         }
       ],
-      "sourceSemantics": "Rejects mixed/regressed view generations and exposes one coherent presentation state.",
+      "sourceSemantics": "JavaScript compatibility reference only: rejects the mixed/regressed generation examples covered by its sequential fixtures. It is not an epoch-fenced active Rust presentation proof.",
       "operation": "render_runtime_view",
       "nativeSymbol": "renderRuntimeView(",
       "sourcePath": "apps/hepta-native/src/shell-runtime.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3ea3076124be1eede2c3a0c64297692cd6ed3acd"
     },
     {
       "designOperation": "request_platform_capability",
@@ -80,11 +82,12 @@
           "command": "node --test apps/hepta-native/test/shell-runtime.test.js"
         }
       ],
-      "sourceSemantics": "Requires both platform permission and final-payload-bound operation identity before invoking a narrow OS adapter.",
+      "sourceSemantics": "JavaScript compatibility reference only: checks injected permission and operation/payload fields before its narrow adapter call. It does not qualify pre-await reservation, concurrent calls, real OS permission or ambiguous-failure retention.",
       "operation": "request_platform_capability",
       "nativeSymbol": "async requestPlatformCapability(",
       "sourcePath": "apps/hepta-native/src/shell-runtime.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3ea3076124be1eede2c3a0c64297692cd6ed3acd"
     },
     {
       "designOperation": "apply_shell_update",
@@ -103,11 +106,12 @@
           "command": "node --test apps/hepta-native/test/shell-runtime.test.js"
         }
       ],
-      "sourceSemantics": "Requires independent selection, signature/compatibility verification, explicit restart, and predecessor rollback on uncertain update.",
+      "sourceSemantics": "JavaScript compatibility reference only: exercises injected selection, verification, restart and predecessor examples. It does not establish real updater trust, concurrent/epoch fencing, or durable retention and reconciliation of an uncertain update.",
       "operation": "apply_shell_update",
       "nativeSymbol": "async applyShellUpdate(",
       "sourcePath": "apps/hepta-native/src/shell-runtime.js",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3ea3076124be1eede2c3a0c64297692cd6ed3acd"
     }
   ],
   "repositoryControlledGaps": [],
@@ -141,5 +145,17 @@
   "technicalGuide": "docs/modules/ui.native/TECHNICAL.md",
   "sourceRoot": [
     "apps/hepta-native"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "90864a61449e01fd54809c0fcf6a748d5a119172",
+    "tree": "3b3839b729120efd6fb2ec9553990b497d83a4b3"
+  },
+  "observedSourcePaths": [
+    "apps/hepta-native",
+    "apps/hepta-native/src/shell-runtime.js",
+    "apps/hepta-native/test/shell-runtime.test.js",
+    "docs/modules/ui.native/TECHNICAL.md"
   ]
 }

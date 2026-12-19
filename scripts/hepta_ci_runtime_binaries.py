@@ -8,7 +8,8 @@ from pathlib import Path
 
 # These edges are runtime calls, not Cargo dependencies. Keep them explicit:
 # core/tests/{common,suite}, app-server/tests/suite/v2, rmcp-client's remote
-# transport support, tui/tests/suite, and infer-worker-host's native test.
+# transport support, tui/tests/suite, and the native Agentd/infer-worker tests.
+# Arg0 unit tests also need their normal-main executable, not a libtest harness.
 REQUIREMENTS = {
     "codex-core": (
         "codex",
@@ -17,13 +18,16 @@ REQUIREMENTS = {
         "test_streamable_http_server",
     ),
     "codex-app-server": ("codex", "codex-code-mode-host", "test_stdio_server"),
+    "codex-arg0": ("test_arg0_preflight",),
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
+    "codex-hepta-agentd": ("codex",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
+    "test_arg0_preflight": ("codex-arg0", "arg0"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),
 }
@@ -196,6 +200,9 @@ def test_environment(artifacts, packages, inherited):
         name = artifact["target"]
         for key in {name, name.replace("-", "_")}:
             environment[f"CARGO_BIN_EXE_{key}"] = str(path)
-        if name == "codex" and "codex-hepta-infer-worker-host" in packages:
+        if name == "codex" and any(
+            package in packages
+            for package in ("codex-hepta-infer-worker-host", "codex-hepta-agentd")
+        ):
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
     return environment

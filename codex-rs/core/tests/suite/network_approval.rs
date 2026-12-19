@@ -13,7 +13,9 @@ use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_exec_server::REMOTE_ENVIRONMENT_ID;
 use codex_exec_server::RemoveOptions;
 use codex_features::Feature;
+use codex_network_proxy::NetworkMode;
 use codex_network_proxy::NetworkProxyConfig;
+use codex_network_proxy::RemoteNetworkProxyConfig;
 use codex_protocol::approvals::NetworkApprovalContext;
 use codex_protocol::approvals::NetworkApprovalProtocol;
 use codex_protocol::approvals::NetworkPolicyAmendment;
@@ -60,6 +62,8 @@ use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_no_remote_env;
 use core_test_support::skip_if_sandbox;
 use core_test_support::skip_if_target_windows;
+use core_test_support::streaming_sse::StreamingSseChunk;
+use core_test_support::streaming_sse::start_streaming_sse_server;
 use core_test_support::test_codex::TestCodex;
 use core_test_support::test_codex::local;
 use core_test_support::test_codex::test_codex;
@@ -79,6 +83,8 @@ use tempfile::TempDir;
 use test_case::test_case;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
+use tokio::sync::oneshot;
+use wiremock::Match;
 
 const NETWORK_TEST_HOST: &str = "codex-network-test.invalid";
 const NETWORK_TEST_TARGET: &str = "http://codex-network-test.invalid:80";
@@ -115,25 +121,15 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
         ("deny the network request", second_call_id, false),
     ] {
         let response_id = format!("{call_id}-parent");
-        mount_sse_once_match(
-            &server,
-            move |request: &wiremock::Request| {
-                !is_guardian_request(request)
-                    && request_body_contains(request, prompt)
-                    && !request_body_contains(request, call_id)
-            },
-            sse(vec![
-                ev_response_created(&response_id),
-                ev_function_call(
-                    call_id,
-                    "exec_command",
-                    &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
-                ),
-                ev_completed(&response_id),
-            ]),
-        )
-        .await;
-
+        let parent = sse(vec![
+            ev_response_created(&response_id),
+            ev_function_call(
+                call_id,
+                "exec_command",
+                &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
+            ),
+            ev_completed(&response_id),
+        ]);
         let review_id = format!("{call_id}-review");
         let decision = if approved {
             json!({
@@ -150,38 +146,36 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
                 "rationale": denial,
             })
         };
-        let review = mount_sse_once_match(
-            &server,
-            move |request: &wiremock::Request| guardian_request_is_for(request, call_id),
-            sse(vec![
-                ev_response_created(&review_id),
-                ev_assistant_message(&format!("{review_id}-message"), &decision.to_string()),
-                ev_completed(&review_id),
-            ]),
-        )
-        .await;
-
+        let guardian = sse(vec![
+            ev_response_created(&review_id),
+            ev_assistant_message(&format!("{review_id}-message"), &decision.to_string()),
+            ev_completed(&review_id),
+        ]);
         let final_id = format!("{call_id}-final");
-        let completion = mount_sse_once_match(
+        let done = sse(vec![
+            ev_response_created(&final_id),
+            ev_assistant_message(
+                &format!("{final_id}-message"),
+                if approved { "approved" } else { "denied" },
+            ),
+            ev_completed(&final_id),
+        ]);
+        let responses = mount_network_response_fixture(
             &server,
-            move |request: &wiremock::Request| {
-                !is_guardian_request(request) && request_body_contains(request, call_id)
-            },
-            sse(vec![
-                ev_response_created(&final_id),
-                ev_assistant_message(
-                    &format!("{final_id}-message"),
-                    if approved { "approved" } else { "denied" },
-                ),
-                ev_completed(&final_id),
-            ]),
+            vec![NetworkTurnScript {
+                call_id: call_id.to_string(),
+                prompt: prompt.to_string(),
+                parent,
+                guardian: Some(guardian),
+                done,
+            }],
         )
         .await;
 
         submit_managed_network_turn(
             &test,
             prompt,
-            vec![local(test.config.cwd.clone())],
+            vec![local(test.cwd.path().abs())],
             ApprovalsReviewer::AutoReview,
             AskForApproval::OnRequest,
         )
@@ -198,25 +192,26 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
             event => anyhow::bail!("{call_id}: expected turn completion, received {event:?}"),
         }
 
-        actions.extend(guardian_network_actions(&review)?);
-        let requests = completion.requests();
+        actions.extend(guardian_network_actions(&responses.requests)?);
+        let requests = responses.terminal_requests(call_id);
         assert_eq!(
             requests.len(),
             1,
             "{call_id}: expected one parent follow-up"
         );
-        let output = requests[0]
-            .function_call_output_text(call_id)
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected network tool output for {call_id}"))?;
         if approved {
             assert!(!output.contains("rejected"));
         } else {
             assert!(output.contains(denial));
         }
+        responses.verify(/*original_requests*/ 3);
     }
 
-    // Count even requests rejected by the one-shot mocks. A third review still
-    // fails the test, but cannot reorder the two parents' replies.
+    // Count even unmatched requests. Each exact action still permits only
+    // one review; process continuation cannot consume a Guardian response.
     let all_requests = server
         .received_requests()
         .await
@@ -240,7 +235,7 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
             "trigger": {
                 "callId": first_call_id,
                 "command": expected_command,
-                "cwd": test.config.cwd,
+                "cwd": test.cwd.path().abs(),
                 "sandboxPermissions": "use_default",
                 "toolName": "exec_command",
                 "tty": false,
@@ -341,7 +336,7 @@ async fn strict_auto_review_routes_network_approval_to_guardian_when_user_review
     submit_managed_network_turn(
         &test,
         "grant turn permissions, then automatically review network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -424,7 +419,7 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     submit_managed_network_turn(
         &test,
         marker,
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -433,11 +428,21 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     test.codex.submit(Op::Interrupt).await?;
     let mut saw_turn_aborted = false;
     let mut saw_guardian_aborted = false;
+    let mut cancellation_events = Vec::new();
     while !saw_turn_aborted || !saw_guardian_aborted {
         let event = tokio::time::timeout(Duration::from_secs(5), test.codex.next_event())
             .await
-            .context("timed out waiting for parent and Guardian cancellation")?
+            .with_context(|| format!("timed out waiting for parent and Guardian cancellation: turn_aborted={saw_turn_aborted}, guardian_aborted={saw_guardian_aborted}, recent_events={cancellation_events:?}"))?
             .context("event stream ended while waiting for cancellation")?;
+        if cancellation_events.len() == 16 {
+            cancellation_events.remove(0);
+        }
+        cancellation_events.push(
+            format!("{:?}", &event.msg)
+                .chars()
+                .take(512)
+                .collect::<String>(),
+        );
         saw_turn_aborted |= matches!(&event.msg, EventMsg::TurnAborted(_));
         saw_guardian_aborted |= matches!(
             &event.msg,
@@ -462,7 +467,7 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     submit_managed_network_turn(
         &test,
         "verify preserved state",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -488,10 +493,13 @@ async fn disconnected_network_request_explains_failure_to_model(
     skip_if_host_windows!(Ok(()));
     skip_if_no_network!(Ok(()));
     skip_if_sandbox!(Ok(()));
+    let diagnostic_started = std::time::Instant::now();
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "fixture.begin");
 
     let server = start_mock_server().await;
     // This tests the controller-local proxy; remote disconnect forwarding is not supported yet.
     let test = managed_network_unified_exec_test(&server).await?;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "fixture.ready");
     let call_id = "network-disconnect";
     let poll_call_id = "network-disconnect-poll";
     let command = format!(
@@ -559,15 +567,29 @@ PY"#
     submit_managed_network_turn(
         &test,
         "explain why the network request fails",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
     .await?;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "turn.submitted");
     wait_for_response_request(&pending_guardian).await;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "guardian.request.received",
+    );
     wait_for_response_request(&parent_poll).await;
-    fs::write(test.config.cwd.join("disconnect-now"), "close")?;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "parent.poll.request.received",
+    );
+    fs::write(test.cwd.path().join("disconnect-now"), "close")?;
+    trace_disconnect_fixture_phase(
+        diagnostic_started,
+        /*phase*/ "disconnect.marker.written",
+    );
     wait_for_completion_without_network_prompt(&test).await;
+    trace_disconnect_fixture_phase(diagnostic_started, /*phase*/ "turn.completed");
 
     let output = parent_final
         .single_request()
@@ -669,7 +691,7 @@ async fn timed_out_guardian_network_review_uses_timeout_outcome_without_user_fal
     submit_managed_network_turn(
         &test,
         "time out the Guardian network review",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -711,11 +733,6 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     skip_if_sandbox!(Ok(()));
 
     let server = start_mock_server().await;
-    let test = managed_network_unified_exec_test_with_features(
-        &server,
-        &[Feature::RequestPermissionsTool],
-    )
-    .await?;
     let start_call_id = "cross-turn-network-start";
     let permission_call_id = "cross-turn-network-permissions";
     let stdin_call_id = "cross-turn-network-stdin";
@@ -732,72 +749,98 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     start_args["environment_id"] = json!(LOCAL_ENVIRONMENT_ID);
     start_args["tty"] = json!(true);
     start_args["yield_time_ms"] = json!(250);
-    let responses = mount_sse_sequence(
+    let scripted_responses = vec![
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-start"),
+            ev_function_call(
+                start_call_id,
+                "exec_command",
+                &serde_json::to_string(&start_args)?,
+            ),
+            ev_completed("resp-cross-turn-network-start"),
+        ]),
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-first-complete"),
+            ev_assistant_message("msg-cross-turn-network-first-complete", "terminal started"),
+            ev_completed("resp-cross-turn-network-first-complete"),
+        ]),
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-permissions"),
+            ev_function_call(
+                permission_call_id,
+                "request_permissions",
+                &serde_json::to_string(&json!({
+                    "reason": "Automatically review the existing terminal's network access",
+                    "permissions": requested_permissions,
+                }))?,
+            ),
+            ev_completed("resp-cross-turn-network-permissions"),
+        ]),
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-stdin"),
+            ev_function_call(
+                stdin_call_id,
+                "write_stdin",
+                &serde_json::to_string(&json!({
+                    "session_id": 1000,
+                    "chars": "continue\n",
+                    "yield_time_ms": 1_000,
+                }))?,
+            ),
+            ev_completed("resp-cross-turn-network-stdin"),
+        ]),
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-guardian"),
+            ev_assistant_message(
+                "msg-cross-turn-network-guardian",
+                r#"{"risk_level":"low","user_authorization":"high","outcome":"allow","rationale":"The existing terminal's network request is safe."}"#,
+            ),
+            ev_completed("resp-cross-turn-network-guardian"),
+        ]),
+        sse(vec![
+            ev_response_created("resp-cross-turn-network-second-complete"),
+            ev_assistant_message(
+                "msg-cross-turn-network-second-complete",
+                "network request approved",
+            ),
+            ev_completed("resp-cross-turn-network-second-complete"),
+        ]),
+    ];
+    let stdin_completion = sse(vec![ev_completed("resp-cross-turn-network-stdin")]);
+    let stdin_call = scripted_responses[3]
+        .strip_suffix(&stdin_completion)
+        .context("stdin response must end with its completion event")?
+        .to_string();
+    let mut streams = scripted_responses
+        .into_iter()
+        .map(|body| vec![StreamingSseChunk { gate: None, body }])
+        .collect::<Vec<_>>();
+    let (complete_stdin, stdin_completion_gate) = oneshot::channel();
+    // Tool dispatch starts when the function call arrives. Retain this stream
+    // until the real assessment so the parent cannot consume Guardian's reply.
+    streams[3] = vec![
+        StreamingSseChunk {
+            gate: None,
+            body: stdin_call,
+        },
+        StreamingSseChunk {
+            gate: Some(stdin_completion_gate),
+            body: stdin_completion,
+        },
+    ];
+    let (streaming, completions) = start_streaming_sse_server(streams).await;
+    let test = managed_network_unified_exec_test_with_proxy_mode(
         &server,
-        vec![
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-start"),
-                ev_function_call(
-                    start_call_id,
-                    "exec_command",
-                    &serde_json::to_string(&start_args)?,
-                ),
-                ev_completed("resp-cross-turn-network-start"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-first-complete"),
-                ev_assistant_message("msg-cross-turn-network-first-complete", "terminal started"),
-                ev_completed("resp-cross-turn-network-first-complete"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-permissions"),
-                ev_function_call(
-                    permission_call_id,
-                    "request_permissions",
-                    &serde_json::to_string(&json!({
-                        "reason": "Automatically review the existing terminal's network access",
-                        "permissions": requested_permissions,
-                    }))?,
-                ),
-                ev_completed("resp-cross-turn-network-permissions"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-stdin"),
-                ev_function_call(
-                    stdin_call_id,
-                    "write_stdin",
-                    &serde_json::to_string(&json!({
-                        "session_id": 1000,
-                        "chars": "continue\n",
-                        "yield_time_ms": 1_000,
-                    }))?,
-                ),
-                ev_completed("resp-cross-turn-network-stdin"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-guardian"),
-                ev_assistant_message(
-                    "msg-cross-turn-network-guardian",
-                    r#"{"risk_level":"low","user_authorization":"high","outcome":"allow","rationale":"The existing terminal's network request is safe."}"#,
-                ),
-                ev_completed("resp-cross-turn-network-guardian"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-cross-turn-network-second-complete"),
-                ev_assistant_message(
-                    "msg-cross-turn-network-second-complete",
-                    "network request approved",
-                ),
-                ev_completed("resp-cross-turn-network-second-complete"),
-            ]),
-        ],
+        &[Feature::RequestPermissionsTool],
+        /*remote_plain_http_proxy*/ false,
+        Some(format!("{}/v1", streaming.uri())),
     )
-    .await;
+    .await?;
 
     submit_managed_network_turn(
         &test,
         "start a background terminal that waits before requesting network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -814,7 +857,7 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     submit_managed_network_turn(
         &test,
         "allow the existing background terminal to request network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -860,8 +903,46 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     };
     assert_eq!(assessment.turn_id, active_turn.turn_id);
     assert_ne!(assessment.turn_id, first_turn.turn_id);
+    complete_stdin
+        .send(())
+        .expect("stdin response must remain open until real approval");
     wait_for_turn_complete(&test).await;
 
+    let recorded = streaming.requests_with_headers().await;
+    assert_eq!(recorded.len(), 6, "all six original responses must be used");
+    let responses = ResponseMock::default();
+    for (index, recorded) in recorded.into_iter().enumerate() {
+        let mut lines = recorded.head.lines();
+        let mut request_line = lines
+            .next()
+            .context("recorded HTTP request line")?
+            .split_whitespace();
+        let method = request_line
+            .next()
+            .context("recorded HTTP method")?
+            .parse::<wiremock::http::Method>()?;
+        let target = request_line.next().context("recorded HTTP target")?;
+        assert_eq!(method, wiremock::http::Method::POST);
+        assert_eq!(target, "/v1/responses");
+        let mut headers = wiremock::http::HeaderMap::new();
+        for line in lines.filter(|line| !line.is_empty()) {
+            let (name, value) = line.split_once(':').context("recorded HTTP header")?;
+            headers.append(
+                name.parse::<wiremock::http::HeaderName>()?,
+                value.trim().parse()?,
+            );
+        }
+        let request = wiremock::Request {
+            url: format!("{}{target}", streaming.uri()).parse()?,
+            method,
+            headers,
+            body: recorded.body,
+        };
+        assert_eq!(is_guardian_request(&request), index == 4);
+        // Reuse the original exact-body recorder and its orphan-call/output
+        // invariant checks, including content-encoding-aware decoding.
+        assert!(responses.matches(&request));
+    }
     let actions = guardian_network_actions(&responses)?;
     assert_eq!(actions.len(), 1);
     assert_eq!(
@@ -882,6 +963,12 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
         "approved network access must not terminate the background process"
     );
     test.codex.submit(Op::CleanBackgroundTerminals).await?;
+    for completion in completions {
+        completion
+            .await
+            .context("scripted response stream completed")?;
+    }
+    streaming.shutdown().await;
 
     Ok(())
 }
@@ -899,7 +986,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
 
     mount_exec_network_turn(
         &server,
@@ -925,7 +1012,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
     assert_eq!(approval.approval_id.as_deref(), None);
     let first_approval_call_id = approval.call_id.clone();
     assert!(!approval.turn_id.is_empty());
-    assert_eq!(approval.cwd, test.config.cwd);
+    assert_eq!(approval.cwd, test.cwd.path().abs());
     assert_eq!(
         approval.reason.as_deref(),
         Some("codex-network-test.invalid is not in the allowed_domains")
@@ -1045,7 +1132,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
     submit_managed_network_turn(
         &test,
         "a different protocol must prompt and the user abort must stay a user outcome",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1099,7 +1186,7 @@ async fn latest_network_rejection_wins_for_multiple_reviews_of_one_execution() -
     submit_managed_network_turn(
         &test,
         "review both network requests from one execution",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1173,7 +1260,7 @@ async fn allowing_network_policy_amendment_persists_context_and_bypasses_prompt(
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
     let first_responses = mount_exec_network_turn(
         &server,
         "resp-network-amendment-1",
@@ -1270,7 +1357,7 @@ async fn denying_network_policy_amendment_persists_and_blocks_request() -> Resul
     submit_managed_network_turn(
         &test,
         "persist a deny rule for this host",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1316,7 +1403,7 @@ async fn failed_network_policy_amendment_denies_request_and_does_not_approve_hos
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
     let first_responses = mount_exec_network_turn(
         &server,
         "resp-network-failed-amendment-1",
@@ -1408,7 +1495,7 @@ async fn unattributed_network_request_uses_active_turn_environment_fallback() ->
     submit_managed_network_turn(
         &test,
         "hold the active turn",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1425,7 +1512,7 @@ async fn unattributed_network_request_uses_active_turn_environment_fallback() ->
     let proxy_request = tokio::spawn(raw_http_proxy_request(proxy_addr, NETWORK_TEST_HOST));
     let approval = expect_network_approval(&test, LOCAL_ENVIRONMENT_ID).await?;
     assert_eq!(approval.command, ["network-access", NETWORK_TEST_TARGET]);
-    assert_eq!(approval.cwd, test.config.cwd);
+    assert_eq!(approval.cwd, test.cwd.path().abs());
     test.codex
         .submit(Op::ExecApproval {
             id: approval.effective_approval_id(),
@@ -1490,7 +1577,7 @@ async fn ambiguous_unattributed_network_request_is_not_assigned_to_active_calls(
     submit_managed_network_turn(
         &test,
         "start two active commands",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1654,7 +1741,7 @@ async fn guardian_receives_exact_triggers_for_concurrent_network_requests() -> R
     submit_managed_network_turn(
         &test,
         "run both network requests",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -1741,7 +1828,7 @@ async fn guardian_receives_exact_trigger_for_single_network_request() -> Result<
     submit_managed_network_turn(
         &test,
         "run one network request",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -1768,9 +1855,16 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let test = managed_network_unified_exec_test(&server).await?;
+    let test = managed_network_unified_exec_test_with_remote_proxy(&server).await?;
     let remote = test.executor_environment().selection().clone();
     assert_eq!(remote.environment_id, REMOTE_ENVIRONMENT_ID);
+    let remote_shell = test
+        .executor_environment()
+        .environment()
+        .info()
+        .await?
+        .shell;
+    assert_eq!(remote_shell.name, "bash");
     let session_call_id = "remote-guardian-session-approval";
     let session_command = remote_network_proxy_request_command("REMOTE_GUARDIAN_SESSION");
     let session_probe_call_id = "remote-guardian-session-probe";
@@ -1809,14 +1903,17 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
     ];
 
     let mut scripted_responses = Vec::with_capacity(cases.len() * 3 + 4);
-    for (call_id, command, _, rationale, approved) in &cases {
+    for (call_id, command, environment, rationale, approved) in &cases {
         if *call_id == "local-guardian-deny" {
             scripted_responses.push(sse(vec![
                 ev_response_created("resp-remote-guardian-session-approval-parent"),
                 ev_function_call(
                     session_call_id,
                     "exec_command",
-                    &serde_json::to_string(&network_exec_args(&session_command))?,
+                    &serde_json::to_string(&network_exec_args_for_environment(
+                        &session_command,
+                        REMOTE_ENVIRONMENT_ID,
+                    ))?,
                 ),
                 ev_completed("resp-remote-guardian-session-approval-parent"),
             ]));
@@ -1831,7 +1928,10 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             ev_function_call(
                 call_id,
                 "exec_command",
-                &serde_json::to_string(&network_exec_args(command))?,
+                &serde_json::to_string(&network_exec_args_for_environment(
+                    command,
+                    &environment.environment_id,
+                ))?,
             ),
             ev_completed(&format!("resp-{call_id}-parent")),
         ]));
@@ -1857,7 +1957,10 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         ev_function_call(
             session_probe_call_id,
             "exec_command",
-            &serde_json::to_string(&network_exec_args(&session_probe_command))?,
+            &serde_json::to_string(&network_exec_args_for_environment(
+                &session_probe_command,
+                REMOTE_ENVIRONMENT_ID,
+            ))?,
         ),
         ev_completed("resp-remote-guardian-session-probe-parent"),
     ]));
@@ -1866,7 +1969,46 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         ev_assistant_message("msg-remote-guardian-session-probe-done", "done"),
         ev_completed("resp-remote-guardian-session-probe-done"),
     ]));
-    let responses = mount_sse_sequence(&server, scripted_responses).await;
+    let mut bodies = scripted_responses.into_iter();
+    let mut scripts = Vec::new();
+    for (call_id, _, _, _, _) in &cases {
+        if *call_id == "local-guardian-deny" {
+            scripts.push(NetworkTurnScript {
+                call_id: session_call_id.to_string(),
+                prompt: "approve the remote destination for this session".to_string(),
+                parent: bodies.next().context("original session parent response")?,
+                guardian: None,
+                done: bodies
+                    .next()
+                    .context("original session terminal response")?,
+            });
+        }
+        scripts.push(NetworkTurnScript {
+            call_id: call_id.to_string(),
+            prompt: format!("review network request {call_id}"),
+            parent: bodies.next().context("original network parent response")?,
+            guardian: Some(bodies.next().context("original Guardian response")?),
+            done: bodies
+                .next()
+                .context("original network terminal response")?,
+        });
+    }
+    scripts.push(NetworkTurnScript {
+        call_id: session_probe_call_id.to_string(),
+        prompt: "verify the remote session approval remains active".to_string(),
+        parent: bodies
+            .next()
+            .context("original session-probe parent response")?,
+        guardian: None,
+        done: bodies
+            .next()
+            .context("original session-probe terminal response")?,
+    });
+    assert!(
+        bodies.next().is_none(),
+        "all original responses must be assigned"
+    );
+    let responses = mount_network_response_fixture(&server, scripts).await;
 
     for (call_id, _, environment, _, _) in &cases {
         if *call_id == "local-guardian-deny" {
@@ -1931,7 +2073,7 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
         let command = if environment.environment_id == LOCAL_ENVIRONMENT_ID {
             local_shell.derive_exec_args(command, /*use_login_shell*/ false)
         } else {
-            vec!["/bin/sh".to_string(), "-c".to_string(), command.clone()]
+            vec![remote_shell.path.clone(), "-c".to_string(), command.clone()]
         };
         expected_actions.push(json!({
             "host": NETWORK_TEST_HOST,
@@ -1949,9 +2091,12 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             },
         }));
     }
-    assert_eq!(guardian_network_actions(&responses)?, expected_actions);
+    assert_eq!(
+        guardian_network_actions(&responses.requests)?,
+        expected_actions
+    );
 
-    let requests = responses.requests();
+    responses.verify(/*original_requests*/ cases.len() * 3 + 4);
     for (call_id, marker) in [
         (session_call_id, "REMOTE_GUARDIAN_SESSION:HTTP/1.1 502"),
         (
@@ -1959,17 +2104,15 @@ async fn remote_guardian_network_decisions_are_scoped_to_each_request_and_enviro
             "REMOTE_GUARDIAN_SESSION_PROBE:HTTP/1.1 502",
         ),
     ] {
-        let output = requests
-            .iter()
-            .find_map(|request| request.function_call_output_text(call_id))
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected remote session network output for {call_id}"))?;
         assert!(output.contains(marker));
         assert!(!output.contains("rejected"));
     }
     for (call_id, _, _, rationale, approved) in &cases {
-        let output = requests
-            .iter()
-            .find_map(|request| request.function_call_output_text(call_id))
+        let output = responses
+            .terminal_output(call_id)
             .with_context(|| format!("expected network tool output for {call_id}"))?;
         if *approved {
             assert!(output.contains("REMOTE_GUARDIAN_ALLOW:HTTP/1.1 502"));
@@ -1992,7 +2135,10 @@ async fn owner_network_policy_follows_the_selected_remote_command() -> Result<()
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let mut scenarios = vec![("ROOTED", managed_network_unified_exec_test(&server).await?)];
+    let mut scenarios = vec![(
+        "ROOTED",
+        managed_network_unified_exec_test_with_remote_proxy(&server).await?,
+    )];
     for (scenario, configured_controller) in [("ROOTLESS", false), ("USER_ROOTED", true)] {
         let mut builder = test_codex().with_config(move |config| {
             for feature in [Feature::UnifiedExec, Feature::ExecPermissionApprovals] {
@@ -2090,7 +2236,7 @@ async fn owner_network_policy_follows_the_selected_remote_command() -> Result<()
             } else {
                 remote_network_proxy_request_command(&marker)
             };
-            let mut args = network_exec_args(&command);
+            let mut args = network_exec_args_for_environment(&command, REMOTE_ENVIRONMENT_ID);
             args["environment_id"] = json!(REMOTE_ENVIRONMENT_ID);
             if suffix == "ESCALATED" {
                 args["sandbox_permissions"] = json!("require_escalated");
@@ -2184,7 +2330,7 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     skip_if_no_remote_env!(Ok(()));
 
     let server = start_mock_server().await;
-    let test = managed_network_unified_exec_test(&server).await?;
+    let test = managed_network_unified_exec_test_with_remote_proxy(&server).await?;
     let local_cwd = TempDir::new()?;
     let remote_cwd = PathBuf::from(format!(
         "/tmp/codex-network-approval-{}",
@@ -2212,7 +2358,7 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         },
     ];
 
-    mount_exec_network_turn(
+    let local_responses = mount_exec_network_turn(
         &server,
         "resp-network-local",
         "exec-network-local",
@@ -2227,7 +2373,22 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         AskForApproval::UnlessTrusted,
     )
     .await?;
-    let approval = expect_network_approval(&test, LOCAL_ENVIRONMENT_ID).await?;
+    let local_command = network_fetch_args(LOCAL_ENVIRONMENT_ID)["cmd"]
+        .as_str()
+        .context("expected local network fixture command")?
+        .to_string();
+    let local_command = get_shell(ShellType::Sh)
+        .context("expected local sh")?
+        .derive_exec_args(&local_command, /*use_login_shell*/ false);
+    let approval =
+        approve_fixture_execution_then_expect_network(&test, LOCAL_ENVIRONMENT_ID, local_command)
+            .await
+            .with_context(|| {
+                format!(
+                    "local network fixture output before approval: {:?}",
+                    local_responses.function_call_output_text("exec-network-local")
+                )
+            })?;
     test.codex
         .submit(Op::ExecApproval {
             id: approval.effective_approval_id(),
@@ -2252,7 +2413,32 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
         AskForApproval::UnlessTrusted,
     )
     .await?;
-    let approval = expect_network_approval(&test, REMOTE_ENVIRONMENT_ID).await?;
+    let remote_shell = test
+        .executor_environment()
+        .environment()
+        .info()
+        .await?
+        .shell;
+    assert_eq!(remote_shell.name, "bash");
+    let remote_command = vec![
+        remote_shell.path,
+        "-c".to_string(),
+        network_fetch_args(REMOTE_ENVIRONMENT_ID)["cmd"]
+            .as_str()
+            .context("expected remote network fixture command")?
+            .to_string(),
+    ];
+    let remote_command_for_display =
+        codex_shell_command::parse_command::shlex_join(&remote_command);
+    let approval =
+        approve_fixture_execution_then_expect_network(&test, REMOTE_ENVIRONMENT_ID, remote_command)
+            .await
+            .with_context(|| {
+                format!(
+                    "remote network fixture output before approval: {:?}",
+                    remote_responses.function_call_output_text("exec-network-remote")
+                )
+            })?;
     let rejection = "approval request failed because the client disconnected";
     test.codex
         .submit(Op::ExecApproval {
@@ -2264,7 +2450,9 @@ async fn approved_network_host_for_one_environment_still_prompts_in_another() ->
     wait_for_turn_complete(&test).await;
     assert_eq!(
         remote_responses.function_call_output_text("exec-network-remote"),
-        Some(rejection.to_string())
+        Some(format!(
+            "exec_command failed for `{remote_command_for_display}`: ProcessFailed {{ message: {rejection:?} }}"
+        ))
     );
 
     test.fs()
@@ -2289,6 +2477,30 @@ async fn managed_network_unified_exec_test(server: &wiremock::MockServer) -> Res
 async fn managed_network_unified_exec_test_with_features(
     server: &wiremock::MockServer,
     features: &[Feature],
+) -> Result<TestCodex> {
+    managed_network_unified_exec_test_with_proxy_mode(
+        server, features, /*remote_plain_http_proxy*/ false, /*response_base_url*/ None,
+    )
+    .await
+}
+
+async fn managed_network_unified_exec_test_with_remote_proxy(
+    server: &wiremock::MockServer,
+) -> Result<TestCodex> {
+    managed_network_unified_exec_test_with_proxy_mode(
+        server,
+        &[],
+        /*remote_plain_http_proxy*/ true,
+        /*response_base_url*/ None,
+    )
+    .await
+}
+
+async fn managed_network_unified_exec_test_with_proxy_mode(
+    server: &wiremock::MockServer,
+    features: &[Feature],
+    remote_plain_http_proxy: bool,
+    response_base_url: Option<String>,
 ) -> Result<TestCodex> {
     let home = Arc::new(TempDir::new()?);
     fs::write(
@@ -2317,6 +2529,15 @@ allow_local_binding = true
         .with_home(home)
         .with_cloud_config_bundle(managed_network_requirements_loader())
         .with_config(move |config| {
+            if let Some(response_base_url) = response_base_url {
+                config.model_provider.base_url = Some(response_base_url);
+                // The streaming fixture owns this loopback listener. Bind the
+                // existing explicit test-only permission to its exact URL.
+                codex_model_provider_info::test_support::allow_internal_metadata_for_mock(
+                    &mut config.model_provider,
+                )
+                .expect("streaming response fixture must be a local mock endpoint");
+            }
             for feature in &features {
                 config
                     .features
@@ -2328,6 +2549,38 @@ allow_local_binding = true
                 .permissions
                 .set_permission_profile(permission_profile_for_config)
                 .expect("set permission profile");
+            if remote_plain_http_proxy {
+                // These fixtures exercise plain HTTP policy routing, not TLS interception.
+                // TOML Limited mode enables MITM, which the remote executor cannot carry.
+                let original_policy = config
+                    .permissions
+                    .network
+                    .as_ref()
+                    .expect("managed proxy fixture")
+                    .environment_policy();
+                let requirements = config
+                    .config_layer_stack
+                    .requirements()
+                    .network
+                    .as_ref()
+                    .map(|network| network.value.clone());
+                let proxy_config = NetworkProxyConfig {
+                    enabled: true,
+                    mode: NetworkMode::Limited,
+                    allow_local_binding: true,
+                    ..NetworkProxyConfig::default()
+                };
+                RemoteNetworkProxyConfig::from_effective_config(&proxy_config)
+                    .expect("plain HTTP fixture proxy must support remote execution");
+                let proxy = NetworkProxySpec::from_config_and_constraints(
+                    proxy_config,
+                    requirements,
+                    config.permissions.permission_profile(),
+                )
+                .expect("preserve managed proxy constraints");
+                assert_eq!(proxy.environment_policy(), original_policy);
+                config.permissions.network = Some(proxy);
+            }
         });
     let test = builder.build_with_remote_and_local_env(server).await?;
     assert!(
@@ -2371,7 +2624,7 @@ fn network_fetch_args(environment_id: &str) -> Value {
     let command = format!(
         "python3 -c \"import urllib.request; opener = urllib.request.build_opener(urllib.request.ProxyHandler()); print('OK:' + opener.open('http://{NETWORK_TEST_HOST}', timeout=2).read().decode(errors='replace'))\""
     );
-    let mut args = network_exec_args(&command);
+    let mut args = network_exec_args_for_environment(&command, environment_id);
     args["environment_id"] = json!(environment_id);
     args
 }
@@ -2436,6 +2689,257 @@ async fn submit_managed_network_turn(
         .await?;
 
     Ok(())
+}
+
+#[derive(Clone)]
+struct NetworkTurnScript {
+    call_id: String,
+    prompt: String,
+    parent: String,
+    guardian: Option<String>,
+    done: String,
+}
+
+#[derive(Default)]
+struct NetworkTurnState {
+    parent_sent: bool,
+    guardian_sent: bool,
+    expected_output_call_id: String,
+    polls: usize,
+    process_id: Option<i32>,
+    terminal_request: Option<core_test_support::responses::ResponsesRequest>,
+    terminal_output: Option<String>,
+    output_segments: Vec<String>,
+}
+
+#[derive(Clone)]
+struct NetworkResponseFixture {
+    scripts: Arc<Vec<NetworkTurnScript>>,
+    states: Arc<std::sync::Mutex<Vec<NetworkTurnState>>>,
+    requests: ResponseMock,
+}
+
+impl NetworkResponseFixture {
+    fn script_index(&self, request: &wiremock::Request) -> Option<usize> {
+        let bytes = decoded_request_body(request)?;
+        let body: Value = serde_json::from_slice(&bytes).ok()?;
+        let user = body
+            .get("input")?
+            .as_array()?
+            .iter()
+            .rev()
+            .find(|item| item.get("role").and_then(Value::as_str) == Some("user"))?;
+        let texts = user
+            .get("content")?
+            .as_array()?
+            .iter()
+            .filter_map(|part| part.get("text").and_then(Value::as_str))
+            .collect::<Vec<_>>();
+        if is_guardian_request(request) {
+            let action = texts.iter().rev().find_map(|text| {
+                serde_json::from_str::<Value>(text).ok().filter(|value| {
+                    value.get("tool").and_then(Value::as_str) == Some("network_access")
+                })
+            })?;
+            let call_id = action.pointer("/trigger/callId")?.as_str()?;
+            self.scripts
+                .iter()
+                .position(|script| script.call_id == call_id)
+        } else {
+            self.scripts
+                .iter()
+                .position(|script| texts.contains(&script.prompt.as_str()))
+        }
+    }
+
+    fn respond(&self, request: &wiremock::Request) -> wiremock::ResponseTemplate {
+        let index = self
+            .script_index(request)
+            .expect("request must match one exact network script");
+        let current_request = ResponseMock::default();
+        assert!(current_request.matches(request));
+        let recorded = current_request.single_request();
+        assert!(self.requests.matches(request));
+        let script = &self.scripts[index];
+        let mut states = self.states.lock().expect("network script state");
+        let state = &mut states[index];
+        assert!(
+            state.terminal_request.is_none(),
+            "request after terminal network response"
+        );
+        let body = if is_guardian_request(request) {
+            assert!(
+                state.parent_sent,
+                "Guardian must review an issued tool call"
+            );
+            assert!(
+                !state.guardian_sent,
+                "each network action must receive exactly one review"
+            );
+            state.guardian_sent = true;
+            script
+                .guardian
+                .as_ref()
+                .expect("this turn must not ask Guardian for approval")
+                .clone()
+        } else if !state.parent_sent {
+            assert!(!recorded.has_function_call(&script.call_id));
+            state.parent_sent = true;
+            state.expected_output_call_id = script.call_id.clone();
+            script.parent.clone()
+        } else {
+            let input = recorded.input();
+            let latest_output = input
+                .iter()
+                .rev()
+                .find(|item| {
+                    item.get("type").and_then(Value::as_str) == Some("function_call_output")
+                })
+                .expect("parent continuation must contain the actual tool output");
+            assert_eq!(
+                latest_output.get("call_id").and_then(Value::as_str),
+                Some(state.expected_output_call_id.as_str()),
+                "continuation must answer the one outstanding tool call"
+            );
+            let output = recorded
+                .function_call_output_text(&state.expected_output_call_id)
+                .expect("capture the actual output of the outstanding tool call");
+            state.output_segments.push(output.clone());
+            let session = output
+                .lines()
+                .take_while(|line| *line != "Output:" && *line != "Final output:")
+                .find_map(|line| {
+                    line.strip_prefix("Process running with session ID ")
+                        .map(|value| {
+                            value
+                                .parse::<i32>()
+                                .expect("actual unified-exec session id")
+                        })
+                });
+            if let Some(session_id) = session {
+                if let Some(process_id) = state.process_id {
+                    assert_eq!(
+                        session_id, process_id,
+                        "continuations must keep the same actual process"
+                    );
+                } else {
+                    state.process_id = Some(session_id);
+                }
+                state.polls = state
+                    .polls
+                    .checked_add(1)
+                    .expect("network continuation count");
+                let poll_call_id = format!("{}-network-poll-{}", script.call_id, state.polls);
+                state.expected_output_call_id = poll_call_id.clone();
+                let response_id = format!("{poll_call_id}-response");
+                // Continue the same real process. The original exec yield and
+                // enclosing turn/test deadlines remain unchanged.
+                sse(vec![
+                    ev_response_created(&response_id),
+                    ev_function_call(
+                        &poll_call_id,
+                        "write_stdin",
+                        &json!({
+                            "session_id": session_id,
+                            "chars": "",
+                            "yield_time_ms": 1_000,
+                        })
+                        .to_string(),
+                    ),
+                    ev_completed(&response_id),
+                ])
+            } else {
+                assert_eq!(
+                    state.guardian_sent,
+                    script.guardian.is_some(),
+                    "the terminal output must retain the original review obligation"
+                );
+                state.terminal_output = Some(state.output_segments.join("\n"));
+                state.terminal_request = Some(recorded);
+                script.done.clone()
+            }
+        };
+        sse_response(body)
+    }
+
+    fn terminal_requests(
+        &self,
+        call_id: &str,
+    ) -> Vec<core_test_support::responses::ResponsesRequest> {
+        let index = self
+            .scripts
+            .iter()
+            .position(|script| script.call_id == call_id)
+            .expect("known original network call");
+        self.states.lock().expect("network script state")[index]
+            .terminal_request
+            .iter()
+            .cloned()
+            .collect()
+    }
+
+    fn terminal_output(&self, call_id: &str) -> Result<String> {
+        let index = self
+            .scripts
+            .iter()
+            .position(|script| script.call_id == call_id)
+            .context("known original network call")?;
+        self.states.lock().expect("network script state")[index]
+            .terminal_output
+            .clone()
+            .context("model must receive a terminal output for the original network call")
+    }
+
+    fn verify(&self, original_requests: usize) {
+        let states = self.states.lock().expect("network script state");
+        let required = self
+            .scripts
+            .iter()
+            .map(|script| 2 + usize::from(script.guardian.is_some()))
+            .sum::<usize>();
+        assert_eq!(
+            required, original_requests,
+            "preserve every original scripted response"
+        );
+        for (script, state) in self.scripts.iter().zip(states.iter()) {
+            assert!(state.parent_sent, "original parent response was not used");
+            assert!(
+                state.terminal_request.is_some(),
+                "original terminal response was not used"
+            );
+            assert_eq!(state.guardian_sent, script.guardian.is_some());
+        }
+        let polls = states.iter().map(|state| state.polls).sum::<usize>();
+        assert_eq!(
+            self.requests.requests().len(),
+            original_requests + polls,
+            "every physical request must be one original response or one real-process continuation"
+        );
+    }
+}
+
+async fn mount_network_response_fixture(
+    server: &wiremock::MockServer,
+    scripts: Vec<NetworkTurnScript>,
+) -> NetworkResponseFixture {
+    let fixture = NetworkResponseFixture {
+        states: Arc::new(std::sync::Mutex::new(
+            (0..scripts.len())
+                .map(|_| NetworkTurnState::default())
+                .collect(),
+        )),
+        scripts: Arc::new(scripts),
+        requests: ResponseMock::default(),
+    };
+    let matcher = fixture.clone();
+    let responder = fixture.clone();
+    wiremock::Mock::given(wiremock::matchers::method("POST"))
+        .and(wiremock::matchers::path_regex(".*/responses$"))
+        .and(move |request: &wiremock::Request| matcher.script_index(request).is_some())
+        .respond_with(move |request: &wiremock::Request| responder.respond(request))
+        .mount(server)
+        .await;
+    fixture
 }
 
 fn decoded_request_body(request: &wiremock::Request) -> Option<Vec<u8>> {
@@ -2552,6 +3056,47 @@ fn guardian_network_actions(responses: &ResponseMock) -> Result<Vec<Value>> {
         .collect()
 }
 
+// UnlessTrusted requires a distinct execution approval before the filtered network request.
+async fn approve_fixture_execution_then_expect_network(
+    test: &TestCodex,
+    expected_environment_id: &str,
+    expected_command: Vec<String>,
+) -> Result<ExecApprovalRequestEvent> {
+    // The original network-approval wait allowed 30 seconds; both stages share that budget.
+    tokio::time::timeout(Duration::from_secs(30), async {
+        let event = wait_for_event_with_timeout(
+            &test.codex,
+            |event| {
+                matches!(
+                    event,
+                    EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+                )
+            },
+            Duration::from_secs(30),
+        )
+        .await;
+        let EventMsg::ExecApprovalRequest(approval) = event else {
+            anyhow::bail!("expected fixture execution approval before completion: {event:?}");
+        };
+        assert_eq!(approval.command, expected_command);
+        assert_eq!(
+            approval.environment_id.as_deref(),
+            Some(expected_environment_id)
+        );
+        assert_eq!(approval.network_approval_context, None);
+        test.codex
+            .submit(Op::ExecApproval {
+                id: approval.effective_approval_id(),
+                turn_id: Some(approval.turn_id),
+                decision: ReviewDecision::Approved,
+            })
+            .await?;
+        expect_network_approval(test, expected_environment_id).await
+    })
+    .await
+    .context("timed out waiting for execution and network approval")?
+}
+
 async fn expect_network_approval(
     test: &TestCodex,
     expected_environment_id: &str,
@@ -2606,7 +3151,9 @@ async fn expect_network_approval_target(
             Ok(approval)
         }
         EventMsg::TurnComplete(_) => {
-            panic!("expected network approval request before completion");
+            anyhow::bail!(
+                "expected network approval request for {expected_environment_id} before completion"
+            );
         }
         other => panic!("unexpected event: {other:?}"),
     }
@@ -2677,4 +3224,23 @@ async fn wait_for_turn_complete(test: &TestCodex) {
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
+}
+
+fn network_exec_args_for_environment(command: &str, environment_id: &str) -> Value {
+    let mut args = network_exec_args(command);
+    if environment_id == REMOTE_ENVIRONMENT_ID {
+        args["shell"] = json!("bash");
+    }
+    args
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "retain disconnect fixture ordering at the original event deadline"
+)]
+fn trace_disconnect_fixture_phase(started: std::time::Instant, phase: &str) {
+    eprintln!(
+        "network-disconnect phase={phase} elapsed_ms={}",
+        started.elapsed().as_millis()
+    );
 }

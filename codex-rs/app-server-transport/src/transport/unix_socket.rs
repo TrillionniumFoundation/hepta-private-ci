@@ -74,7 +74,8 @@ async fn run_control_socket_acceptor(
             }
         };
 
-        #[cfg(unix)]
+        // Every platform must verify the peer before the WebSocket upgrade.
+        // Windows AF_UNIX currently reports Unsupported, so those peers are rejected.
         if let Err(err) = stream.ensure_current_user_peer() {
             warn!("rejecting unauthenticated control socket peer: {err}");
             continue;

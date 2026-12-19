@@ -375,11 +375,11 @@ mod tests {
             ReleaseTransactionKind::Upgrade,
             "v1",
             "v2",
-            None,
-            None,
-            None,
-            1,
-            2,
+            /*rollback_predecessor*/ None,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 1,
+            /*expected_lifecycle_generation*/ 2,
         )
         .expect("transaction");
         write_release_transaction(dir.path(), &value).expect("prepared");

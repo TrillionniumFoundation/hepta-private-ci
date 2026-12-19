@@ -69,6 +69,7 @@ pub struct AgentdIntuitionPolicyPinsV2 {
 struct AgentdIntuitionProductRuntimeV1 {
     pins: AgentdIntuitionPolicyPinsV2,
     learning: Arc<IntuitionPolicyLearningSink>,
+    recording: Option<crate::AgentdIntelligenceLearningHostV1>,
 }
 
 pub struct AgentdIntuitionPolicyHostV1 {
@@ -230,13 +231,27 @@ pub enum AgentdIntuitionPolicyError {
     PreparedEvidenceExpired,
     PreparedClockReversed,
     FinalClock(crate::AgentdError),
+    RunStartAdmission(crate::AgentdError),
+    LearningRecording(Box<crate::AgentdIntelligenceLearningErrorV1>),
+    AdmissionWithRetainedLearning {
+        intent_id: StableId,
+        knowledge: Box<crate::AgentdIntelligenceAppendKnowledgeV1>,
+        source: Box<Self>,
+    },
+    RecordingRecoveryRequired {
+        receipt: Box<crate::AgentdIntelligenceLearningReceiptV1>,
+        source: crate::IntelligenceLearningOutboxError,
+        admission: Option<Box<Self>>,
+    },
     MissingDecisionEvidence,
     UnexpectedDecisionEvidence,
     Qualification(IntuitionQualificationError),
     QualificationV3(IntuitionQualificationErrorV3),
     LearningLockPoisoned,
     Learning(ProductionLedgerError),
-    IndeterminateAfterLedgerCommit { receipt: AppendReceipt },
+    IndeterminateAfterLedgerCommit {
+        receipt: AppendReceipt,
+    },
 }
 
 impl AgentdIntuitionPolicyError {
@@ -263,6 +278,14 @@ impl AgentdIntuitionPolicyError {
             Self::PreparedEvidenceExpired => "agentd.intuition.prepared_evidence_expired",
             Self::PreparedClockReversed => "agentd.intuition.prepared_clock_reversed",
             Self::FinalClock(_) => "agentd.intuition.final_clock_unavailable",
+            Self::RunStartAdmission(_) => "agentd.intuition.current_run_start_required",
+            Self::LearningRecording(_) => "agentd.intuition.learning_recording_failed",
+            Self::AdmissionWithRetainedLearning { .. } => {
+                "agentd.intuition.admission_with_retained_learning"
+            }
+            Self::RecordingRecoveryRequired { .. } => {
+                "agentd.intuition.recording_recovery_required"
+            }
             Self::MissingDecisionEvidence => "agentd.intuition.missing_decision_evidence",
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
@@ -288,7 +311,10 @@ impl StdError for AgentdIntuitionPolicyError {
             Self::Qualification(source) => Some(source),
             Self::QualificationV3(source) => Some(source),
             Self::Learning(source) => Some(source),
-            Self::FinalClock(source) => Some(source),
+            Self::FinalClock(source) | Self::RunStartAdmission(source) => Some(source),
+            Self::LearningRecording(source) => Some(source.as_ref()),
+            Self::AdmissionWithRetainedLearning { source, .. } => Some(source.as_ref()),
+            Self::RecordingRecoveryRequired { source, .. } => Some(source),
             _ => None,
         }
     }
@@ -366,8 +392,55 @@ impl AgentdIntuitionPolicyHostV1 {
             spawn_generation,
             verifier,
             legacy_pins,
-            product: Some(AgentdIntuitionProductRuntimeV1 { pins, learning }),
+            product: Some(AgentdIntuitionProductRuntimeV1 {
+                pins,
+                learning,
+                recording: None,
+            }),
         })
+    }
+
+    /// Opt in to durable policy recording on this host's existing sole writer.
+    /// This does not configure a daemon or enable a production profile.
+    pub fn with_learning_outbox(
+        mut self,
+        outbox: crate::IntelligenceLearningOutboxV1,
+    ) -> Result<Self, AgentdIntuitionPolicyError> {
+        let product = self
+            .product
+            .as_ref()
+            .ok_or(AgentdIntuitionPolicyError::ProductHostRequired)?;
+        if product.recording.is_some() {
+            return Err(AgentdIntuitionPolicyError::InvalidHost(
+                "policy recording already configured",
+            ));
+        }
+        let recording = crate::AgentdIntelligenceLearningHostV1::new(
+            &self,
+            Arc::clone(&product.learning),
+            outbox,
+        )
+        .map_err(|error| AgentdIntuitionPolicyError::LearningRecording(Box::new(error)))?;
+        self.product
+            .as_mut()
+            .ok_or(AgentdIntuitionPolicyError::ProductHostRequired)?
+            .recording = Some(recording);
+        Ok(self)
+    }
+
+    /// Observe pending policy facts after reopening. Missing full prepared proof
+    /// returns a typed admission-required error; this method never appends.
+    pub fn observe_learning_recording(
+        &self,
+    ) -> Result<crate::AgentdIntelligenceReconciliationSummaryV1, AgentdIntuitionPolicyError> {
+        self.product
+            .as_ref()
+            .and_then(|product| product.recording.as_ref())
+            .ok_or(AgentdIntuitionPolicyError::InvalidHost(
+                "policy recording is not configured",
+            ))?
+            .observe_policy_records()
+            .map_err(|error| AgentdIntuitionPolicyError::LearningRecording(Box::new(error)))
     }
 
     pub fn require_identity(
@@ -587,59 +660,84 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        let (production_record_id, learning) =
-            product.learning.with_current_writer(clock, |writer, now| {
-                if writer.verifier().trust_digest() != prepared.owner_trust_digest {
-                    return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
-                }
-                validate_prepared_time(
-                    prepared.prepared_at,
-                    prepared.qualification_expires_at,
-                    now,
-                )?;
-                prepared.qualification.verify_at(writer.verifier(), now)?;
+        let recorded_request = match (&prepared.production, &decision_evidence) {
+            (Some(decision), Some(evidence)) => Some(crate::AgentdIntelligenceDecisionAppendV1 {
+                expected_predecessor: expected_ledger_head,
+                run_id: decision.record_id.clone(),
+                run_snapshot_digest: decision.run_snapshot_digest,
+                decision_digest: decision.support_digest,
+                decision: decision.clone(),
+                evidence: evidence.clone(),
+            }),
+            _ => None,
+        };
+        let prepared_digest = prepared.prepared_digest;
+        let commit = |writer: &mut LedgerWriter, now| {
+            if writer.verifier().trust_digest() != prepared.owner_trust_digest {
+                return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
+            }
+            validate_prepared_time(prepared.prepared_at, prepared.qualification_expires_at, now)?;
+            prepared.qualification.verify_at(writer.verifier(), now)?;
 
-                match (prepared.production, decision_evidence) {
-                    (Some(production), Some(evidence)) => {
-                        let record_id = production.record_id.clone();
-                        let retry_production = production.clone();
-                        let receipt = match append_decision_locked(
-                            writer,
-                            expected_ledger_head,
-                            production,
-                            &evidence,
-                            now,
-                        ) {
-                            Ok(receipt) => receipt,
-                            Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+            match (prepared.production, decision_evidence) {
+                (Some(production), Some(evidence)) => {
+                    let record_id = production.record_id.clone();
+                    let retry_production = production.clone();
+                    let receipt = match append_decision_locked(
+                        writer,
+                        expected_ledger_head,
+                        production,
+                        &evidence,
+                        now,
+                    ) {
+                        Ok(receipt) => receipt,
+                        Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+                            receipt,
+                        }) => {
+                            // A failed reconciliation must still return the known commit.
+                            preserve_known_commit(
                                 receipt,
-                            }) => {
-                                // A failed reconciliation must still return the known commit.
-                                preserve_known_commit(
+                                append_decision_locked(
+                                    writer,
+                                    expected_ledger_head,
+                                    retry_production,
+                                    &evidence,
+                                    now,
+                                ),
+                            )
+                            .map_err(|receipt| {
+                                AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
                                     receipt,
-                                    append_decision_locked(
-                                        writer,
-                                        expected_ledger_head,
-                                        retry_production,
-                                        &evidence,
-                                        now,
-                                    ),
-                                )
-                                .map_err(|receipt| {
-                                    AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
-                                        receipt,
-                                    }
-                                })?
-                            }
-                            Err(error) => return Err(error),
-                        };
-                        Ok((Some(record_id), Some(receipt)))
-                    }
-                    (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
-                    (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
-                    (None, None) => Ok((None, None)),
+                                }
+                            })?
+                        }
+                        Err(error) => return Err(error),
+                    };
+                    Ok((Some(record_id), Some(receipt)))
                 }
-            })?;
+                (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
+                (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
+                (None, None) => Ok((None, None)),
+            }
+        };
+        let (production_record_id, learning) = match (&product.recording, recorded_request) {
+            (Some(recording), Some(request)) => {
+                let record_id = request.decision.record_id.clone();
+                let receipt = recording.record_policy_decision(
+                    request,
+                    prepared_digest,
+                    clock,
+                    |writer, now| {
+                        let (_, receipt) = commit(writer, now)?;
+                        receipt.ok_or(AgentdIntuitionPolicyError::InvalidHost(
+                            "selected policy append missing",
+                        ))
+                    },
+                )?;
+                (Some(record_id), Some(receipt))
+            }
+            _ => product.learning.with_current_writer(clock, commit)?,
+        };
 
         let mut bytes = b"hepta.agentd.committed-intuition.v1\0".to_vec();
         bytes.extend_from_slice(prepared.prepared_digest.as_array());
@@ -1031,7 +1129,7 @@ mod tests {
         );
         let host = AgentdIntuitionPolicyHostV1::new(
             agent_id.clone(),
-            7,
+            /*spawn_generation*/ 7,
             verifier,
             AgentdIntuitionPolicyPinsV1 {
                 model_artifact_digest: digest("model"),
@@ -1040,9 +1138,12 @@ mod tests {
             },
         )
         .expect("host");
-        assert!(host.require_identity(&agent_id, 7).is_ok());
+        assert!(
+            host.require_identity(&agent_id, /*spawn_generation*/ 7)
+                .is_ok()
+        );
         assert!(matches!(
-            host.require_identity(&agent_id, 8),
+            host.require_identity(&agent_id, /*spawn_generation*/ 8),
             Err(AgentdIntuitionPolicyError::GenerationFence)
         ));
         assert!(!host.is_product_ready());
@@ -1088,15 +1189,29 @@ mod tests {
 
     #[test]
     fn prepared_time_rejects_expiry_and_clock_rollback() {
-        assert!(validate_prepared_time(150, 200, 150).is_ok());
-        assert!(validate_prepared_time(150, 200, 199).is_ok());
+        assert!(
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 150
+            )
+            .is_ok()
+        );
+        assert!(
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 199
+            )
+            .is_ok()
+        );
         assert!(matches!(
-            validate_prepared_time(150, 200, 149),
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 149
+            ),
             Err(AgentdIntuitionPolicyError::PreparedClockReversed)
         ));
         for now in [200, 201, u64::MAX] {
             assert!(matches!(
-                validate_prepared_time(150, 200, now),
+                validate_prepared_time(
+                    /*prepared_at*/ 150, /*qualification_expires_at*/ 200, now
+                ),
                 Err(AgentdIntuitionPolicyError::PreparedEvidenceExpired)
             ));
         }
@@ -1133,7 +1248,7 @@ mod tests {
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("profile"),
             policy_digest: digest("policy"),
-            policy_generation: PolicyGeneration::new(4).expect("generation"),
+            policy_generation: PolicyGeneration::new(/*value*/ 4).expect("generation"),
             objective_class_digest: digest("class"),
             model_artifact_digest: digest("model"),
             scorer_contract_digest: digest("scorer"),
@@ -1143,7 +1258,13 @@ mod tests {
             rng_owner_digest: Some(digest("rng")),
         };
         let binding = |value: &AgentdIntuitionPolicyPinsV2| {
-            product_host_binding_digest(&agent, 7, digest("trust"), value, digest("authentication"))
+            product_host_binding_digest(
+                &agent,
+                /*spawn_generation*/ 7,
+                digest("trust"),
+                value,
+                digest("authentication"),
+            )
         };
         let original = binding(&pins);
         for field in 0..11 {
@@ -1151,7 +1272,10 @@ mod tests {
             match field {
                 0 => changed.policy_profile_digest = digest("changed-profile"),
                 1 => changed.policy_digest = digest("changed-policy"),
-                2 => changed.policy_generation = PolicyGeneration::new(5).expect("generation"),
+                2 => {
+                    changed.policy_generation =
+                        PolicyGeneration::new(/*value*/ 5).expect("generation")
+                }
                 3 => changed.objective_class_digest = digest("changed-class"),
                 4 => changed.model_artifact_digest = digest("changed-model"),
                 5 => changed.scorer_contract_digest = digest("changed-scorer"),
@@ -1174,3 +1298,7 @@ mod tests {
 #[cfg(test)]
 #[path = "shared_terminal_runtime_tests.rs"]
 pub(crate) mod shared_terminal_runtime_tests;
+
+#[cfg(test)]
+#[path = "intuition_policy_recording_tests.rs"]
+mod policy_recording_tests;

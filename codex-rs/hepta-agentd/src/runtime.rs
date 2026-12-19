@@ -10,6 +10,7 @@ use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_memory::CognitiveRuntime;
+use codex_hepta_memory::MemoryFederationHostProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use tokio::time::Instant;
 use tokio::time::sleep;
@@ -35,10 +36,22 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_with_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Run the ordinary composition with an explicit embedded-host stop request.
+/// Startup, readiness, generation fences and the existing drain sequence remain
+/// unchanged. Completing the future requests shutdown; it grants no authority.
+pub async fn run_with_shutdown(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
 ) -> Result<(), AgentdError> {
+    let compaction_recovery = config.take_compaction_recovery_runtime();
+    if let Some(recovery) = &compaction_recovery {
+        recovery.require_configuration(&config)?;
+    }
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
@@ -81,8 +94,9 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
-    let _writer_lock = writer_lock;
+    let writer_lock = Arc::new(writer_lock);
     let federation_owner_layouts = registry
         .load()?
         .agents
@@ -95,6 +109,12 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    state
+        .cognitive_retrieval_mode
+        .set(retrieval_mode)
+        .map_err(|_| {
+            AgentdError::Invalid("cognitive retrieval mode already attached".to_string())
+        })?;
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
     if let Some(host) = intuition_policy_host {
@@ -223,10 +243,22 @@ pub async fn run(
         }
         None => None,
     };
+    let compaction_recovery = match compaction_recovery {
+        Some(recovery) => {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "compaction recovery lost its recovered writer owner".to_string(),
+                )
+            })?;
+            Some(recovery.attach(&identity, Arc::clone(writer))?)
+        }
+        None => None,
+    };
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,
         federation_owner_layouts,
+        memory_federation_host_profile,
     )
     .await?;
     let automation_layout = identity.layout.clone();
@@ -244,6 +276,9 @@ pub async fn run(
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
     }
+    if let Some(owner) = &compaction_recovery {
+        owner.reconcile_once(state.as_ref()).await?;
+    }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
     let control = AgentdControlServer::bind(
@@ -260,6 +295,16 @@ pub async fn run(
             tasks.spawn_required(
                 "production-operation-reconciler",
                 run_production_operation_reconciler(host, interval, cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = compaction_recovery {
+            tasks.spawn_required(
+                "compaction-metadata-recovery",
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
@@ -296,7 +341,11 @@ pub async fn run(
         if let Some(owner) = plasticity_runtime {
             tasks.spawn_required(
                 "plasticity-owner",
-                owner.run(Arc::clone(&state), cancellation.clone()),
+                owner.run(
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                    Arc::clone(&writer_lock),
+                ),
             )?;
         }
         if let Some(owner) = shared_terminal_runtime {
@@ -322,7 +371,7 @@ pub async fn run(
     }
     tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
@@ -335,10 +384,21 @@ fn require_cognitive_retrieval_context_for_mode(
 ) -> Result<(), AgentdError> {
     match (mode, configured) {
         (CognitiveRetrievalMode::Compatibility, false)
-        | (CognitiveRetrievalMode::HnmfRequired, true) => Ok(()),
+        | (
+            CognitiveRetrievalMode::Shadow
+            | CognitiveRetrievalMode::Canary
+            | CognitiveRetrievalMode::HnmfRequired,
+            true,
+        ) => Ok(()),
         (CognitiveRetrievalMode::Compatibility, true) => Err(AgentdError::Invalid(
             "compatibility retrieval profile forbids an HNMF current context; select HnmfRequired explicitly"
                 .to_string(),
+        )),
+        (CognitiveRetrievalMode::Shadow, false) => Err(AgentdError::Invalid(
+            "shadow retrieval profile requires a current authenticated retrieval context".to_string(),
+        )),
+        (CognitiveRetrievalMode::Canary, false) => Err(AgentdError::Invalid(
+            "canary retrieval profile requires a current authenticated retrieval context".to_string(),
         )),
         (CognitiveRetrievalMode::HnmfRequired, false) => Err(AgentdError::Invalid(
             "HNMF-required retrieval profile requires a current authenticated retrieval context"
@@ -393,12 +453,17 @@ async fn attach_federation_after_generation_fence(
     state: &AgentdState,
     runtime: CognitiveRuntime,
     owner_layouts: Vec<codex_hepta_paths::HeptaAgentLayout>,
+    host_profile: MemoryFederationHostProfile,
 ) -> Result<CognitiveRuntime, AgentdError> {
     if runtime.available_store().is_none() || owner_layouts.is_empty() {
         return Ok(runtime);
     }
     state.refresh_generation()?;
-    let runtime = runtime.with_federation_sources(state.identity().agent_id.clone(), owner_layouts);
+    let runtime = runtime.with_federation_sources_profile(
+        state.identity().agent_id.clone(),
+        owner_layouts,
+        host_profile,
+    );
     // Physical federation reads rediscover current grants. Fence the fleet
     // generation on both sides of composition without freezing a reader set.
     state.refresh_generation()?;
@@ -428,9 +493,13 @@ async fn run_production_operation_reconciler(
     cancellation: CancellationToken,
 ) -> Result<(), AgentdError> {
     loop {
-        // Reconcile immediately after startup/restart, then at a bounded
-        // cadence. Agentd never dispatches from this recovery loop.
-        host.reconcile(256).await?;
+        // Native pre-boundary proofs require a fresh external grant even on
+        // restart. The separate observer below never resends unknown effects.
+        if cancellation.is_cancelled() {
+            return Ok(());
+        }
+        host.reauthorize_pending(/*limit*/ 256).await?;
+        host.reconcile(/*limit*/ 256).await?;
         tokio::select! {
             _ = cancellation.cancelled() => return Ok(()),
             _ = tokio::time::sleep(interval) => {}
@@ -449,7 +518,12 @@ async fn monitor_runtime(
                 "agentd runtime was fenced by an owner or generation violation".to_string(),
             ));
         }
-        if let Err(error) = state.refresh_generation() {
+        let observation = tokio::select! {
+            biased;
+            () = cancellation.cancelled() => return Ok(()),
+            observation = state.refresh_generation_async() => observation,
+        };
+        if let Err(error) = observation {
             state.mark_fenced();
             return Err(error);
         }
@@ -572,3 +646,7 @@ async fn shutdown_signal() -> Result<(), AgentdError> {
 #[cfg(test)]
 #[path = "runtime_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_host_tests.rs"]
+mod hos2_recovery_tests;

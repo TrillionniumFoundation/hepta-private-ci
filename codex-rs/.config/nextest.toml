@@ -5,6 +5,12 @@
 slow-timeout = { period = "30s", terminate-after = 2 }
 retries = 1
 
+[[profile.default.overrides]]
+# Every delta in this correctness case commits with FULL synchronous durability.
+# Reserve the nextest pool while 10,000 commits use the shared test filesystem.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 
@@ -24,6 +30,9 @@ max-threads = 1
 # on common developer machines.
 [test-groups.app_server_integration_local]
 max-threads = 4
+
+[test-groups.login_callback_port]
+max-threads = 1
 
 [test-groups.core_apply_patch_cli_integration]
 max-threads = 1
@@ -48,10 +57,22 @@ filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_
 test-group = 'app_server_protocol_codegen'
 
 [[profile.default.overrides]]
+# These cases share OAuth callback ports across separate nextest processes.
+# Keep their existing deadlines and assertions while preventing mutual cancellation.
+filter = '(binary_id(=codex-app-server::all) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (binary_id(=codex-login::all) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use))'
+test-group = 'login_callback_port'
+
+[[profile.default.overrides]]
 # These integration tests spawn a fresh app-server subprocess per case.
 # Keep the library unit tests parallel.
 filter = 'package(codex-app-server) & kind(test)'
 test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# These cases share OAuth callback ports across separate nextest processes.
+# Keep their existing deadlines and assertions while preventing mutual cancellation.
+filter = '(binary_id(=codex-app-server::all) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (binary_id(=codex-login::all) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use))'
+test-group = 'login_callback_port'
 
 [[profile.local.overrides]]
 # Use up to four app-server subprocesses locally. The global nextest pool still
@@ -127,3 +148,12 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# The rolling-upgrade fixture serializes these two real fleets in-process.
+# Nextest gives each case its own process, so carry the same exclusion here.
+[test-groups.hepta_agentd_rolling_fleet]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & (test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers) | test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated))'
+test-group = 'hepta_agentd_rolling_fleet'

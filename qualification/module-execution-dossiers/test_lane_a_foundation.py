@@ -44,22 +44,60 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         mapped = [
             (entry["module"], entry["summary"])
             for entry in self.capability_map["entries"]
-            if entry["module"] != "kernel.operations"
         ]
-        mapped.extend(
-            ("kernel.operations", entry["summary"])
-            for entry in self.operations_capability_map["entries"]
+        standalone = verify.validate_operations_capability_map(
+            self.operations_capability_map
         )
-        mapped.append(
-            ("kernel.operations", verify.REFERENCE_OPERATIONS_SUMMARY)
-        )
+        flat_by_id = {
+            entry["capabilityId"]: entry
+            for entry in self.capability_map["entries"]
+        }
+        for capability_id, entry in standalone.items():
+            self.assertEqual(
+                flat_by_id[capability_id], {"module": "kernel.operations", **entry}
+            )
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(len(mapped), len(set(mapped)))
-        self.assertCountEqual(mapped, declared)
+        self.assertEqual(mapped, declared)
         self.assertEqual(
             self.operations_capability_map["entryCount"],
             len(self.operations_capability_map["entries"]),
         )
+
+    def test_standalone_operations_declaration_cannot_drop_or_promote_capabilities(
+        self,
+    ) -> None:
+        for mutation in (
+            lambda value: value["entries"].pop(),
+            lambda value: value["entries"][0].__setitem__("productionCaller", "unproven"),
+            lambda value: value["entries"][0].__setitem__("activation", "activated"),
+            lambda value: value["entries"][0].__setitem__("receiptStatus", "passed"),
+        ):
+            with self.subTest(mutation=mutation):
+                value = deepcopy(self.operations_capability_map)
+                mutation(value)
+                with self.assertRaises(verify.VerificationError):
+                    verify.validate_operations_capability_map(value)
+        value = deepcopy(self.capability_map)
+        standalone = next(
+            row for row in value["entries"]
+            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
+        )
+        standalone["durability"] = self.matrix["modules"][3]["states"]["durability"]
+        with self.assertRaises(verify.VerificationError):
+            verify.validate_capability_map(self.matrix, value)
+
+        renamed = deepcopy(self.capability_map)
+        standalone = next(
+            row for row in renamed["entries"]
+            if row["capabilityId"] == verify.OPS_CAPABILITY_IDS[0]
+        )
+        standalone["capabilityId"] += ".unregistered"
+        state = self.matrix["modules"][3]["states"]
+        standalone["durability"] = state["durability"]
+        standalone["activation"] = state["activation"]
+        with self.assertRaises(verify.VerificationError):
+            verify.validate_capability_map(self.matrix, renamed)
 
     def test_operations_cannot_claim_unimplemented_durability(self) -> None:
         value = deepcopy(self.matrix)
@@ -135,8 +173,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertEqual(receipt["moduleCoverage"], 7)
         self.assertEqual(
             receipt["capabilityCoverage"],
-            self.capability_map["entryCount"]
-            + self.operations_capability_map["entryCount"],
+            self.capability_map["entryCount"],
         )
         self.assertEqual(
             receipt["currentImplementationTruth"], "source_and_test_anchored"
@@ -185,7 +222,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertIn('begin_with("BEGIN IMMEDIATE")', store)
         self.assertIn("recover_expired_leases_tx", store)
         self.assertIn("authority.claim(signed, &binding)?", store)
-        self.assertIn(".with_verified_use(token, &self.binding", store)
+        self.assertIn(".with_verified_effect(token, &self.binding", store)
         self.assertIn(
             "crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable",
             tests,
@@ -212,9 +249,26 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertEqual(registry["authority"], "none")
         self.assertEqual(
             [row["module"] for row in registry["protocols"]],
-            verify.EXPECTED_MODULES,
+            [
+                *verify.EXPECTED_MODULES[:4],
+                "kernel.operations",
+                *verify.EXPECTED_MODULES[4:],
+            ],
         )
-        self.assertEqual(len(registry["protocols"]), 7)
+        self.assertEqual(
+            [row["protocolId"] for row in registry["protocols"]],
+            [
+                "hepta.platform.types.primitives.v1",
+                "hepta.platform.wire.versioned-envelope.v2",
+                "hepta.kernel.authority.final-use.v1",
+                "hepta.kernel.operations.durable-ledger-outbox.v1",
+                "hepta.kernel.operations.durable-owner.v1",
+                "hepta.kernel.evidence.sqlite-lineage.v1",
+                "hepta.authbus.signed-message.v1",
+                "hepta.secrets.heptabao.kv-v2-read.v1",
+            ],
+        )
+        self.assertEqual(len(registry["protocols"]), 8)
         for row in registry["protocols"]:
             self.assertTrue(row["protocolId"].startswith("hepta."))
             self.assertTrue(row["source"])

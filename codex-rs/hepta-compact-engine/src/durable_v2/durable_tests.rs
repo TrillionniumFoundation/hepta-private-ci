@@ -36,13 +36,100 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
     let owner = StableId::new("agent-owner").expect("owner");
     let trust = crate::durable_v2::product_e2e_tests::ProductTrustFixture::new(&owner);
     let now = 1_800_000_000;
+    // Seed the exact pre-upgrade schema and original unleased claim state in a
+    // real FULL-durability transaction. New claims have a 300-second lease;
+    // this original immediate-reset regression specifically remains legacy.
+    let legacy_pool = codex_state::SqliteConfig::open_durable_evidence_url(&url)
+        .await
+        .expect("pre-upgrade private pool");
+    let mut legacy = legacy_pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("legacy transaction");
+    sqlx::raw_sql(include_str!("compaction_schema.sql"))
+        .execute(&mut *legacy)
+        .await
+        .expect("exact pre-upgrade schema without a protocol marker or worker lease");
+    let publication = digest("publication");
+    insert_outbox_raw(
+        &mut legacy,
+        owner.as_str(),
+        &publication.to_string(),
+        "checkpoint-published",
+        b"event".to_vec(),
+        now + 10,
+    )
+    .await
+    .expect("legacy event");
+    let event_id = outbox_event_id(publication, "checkpoint-published");
+    let updated = sqlx::query(
+        "UPDATE compaction_outbox SET state = 'claimed', claim_token = ?,
+                attempt_count = attempt_count + 1
+         WHERE owner_id = ? AND event_id = ? AND state = 'pending'",
+    )
+    .bind("claim-1")
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .execute(&mut *legacy)
+    .await
+    .expect("original unleased claim transition");
+    assert_eq!(updated.rows_affected(), 1);
+    let row = sqlx::query(
+        "SELECT event_id, publication_digest, event_kind, payload, attempt_count, claim_token
+         FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&mut *legacy)
+    .await
+    .expect("actual stored legacy claim");
+    let claimed = DurableCompactionOutboxEventV1 {
+        event_id: parse_digest(&row.get::<String, _>("event_id"), "event").expect("event"),
+        publication_digest: parse_digest(
+            &row.get::<String, _>("publication_digest"),
+            "publication",
+        )
+        .expect("publication"),
+        event_kind: row.get("event_kind"),
+        payload: row.get("payload"),
+        attempt_count: u32::try_from(row.get::<i64, _>("attempt_count")).expect("attempt"),
+        claim_token: row.get("claim_token"),
+    };
+    type LegacyImage = (
+        String,
+        String,
+        String,
+        String,
+        Vec<u8>,
+        String,
+        String,
+        i64,
+        Option<String>,
+        i64,
+        i64,
+        Option<i64>,
+        Option<String>,
+    );
+    let original_image: LegacyImage = sqlx::query_as(
+        "SELECT owner_id, event_id, publication_digest, event_kind, payload, payload_digest,
+                    state, attempt_count, claim_token, next_attempt_at_unix_seconds,
+                    created_at_unix_seconds, delivered_at_unix_seconds, terminal_error_digest
+             FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&mut *legacy)
+    .await
+    .expect("all historical outbox columns");
+    legacy.commit().await.expect("durable pre-upgrade claim");
+    legacy_pool.close().await;
     crate::durable_v2::MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
         &url,
         owner.as_str(),
         trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&trust.manifest_bytes),
         "outbox-test-lease",
-        1,
+        /*lease_epoch*/ 1,
         now + 100,
         now,
     )
@@ -55,41 +142,47 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         lease_epoch: 1,
         now_unix_seconds: time,
     };
-    let store = DurableCompactionStoreV1::open(&url, "agent-owner")
-        .await
-        .expect("open store");
-    let publication = digest("publication");
-    let mut connection = store.pool.acquire().await.expect("connection");
-    sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *connection)
-        .await
-        .expect("begin");
-    insert_outbox_raw(
-        &mut connection,
-        store.owner_id(),
-        &publication.to_string(),
-        "checkpoint-published",
-        b"event".to_vec(),
-        now + 10,
-    )
-    .await
-    .expect("insert outbox");
-    sqlx::query("COMMIT")
-        .execute(&mut *connection)
-        .await
-        .expect("commit");
-    drop(connection);
-
-    let claimed = store
-        .claim_next_outbox(now + 10, "claim-1", &fence(now + 10))
-        .await
-        .expect("claim")
-        .expect("event");
-    drop(store);
-
     let reopened = DurableCompactionStoreV1::open(&url, "agent-owner")
         .await
         .expect("reopen");
+    let migrated_image: LegacyImage = sqlx::query_as(
+        "SELECT owner_id, event_id, publication_digest, event_kind, payload, payload_digest,
+                    state, attempt_count, claim_token, next_attempt_at_unix_seconds,
+                    created_at_unix_seconds, delivered_at_unix_seconds, terminal_error_digest
+             FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&reopened.pool)
+    .await
+    .expect("unchanged historical outbox columns");
+    // Rust tuple equality/debug implementations stop at 12 fields.
+    // Keep all 13 historical columns in the unchanged-image assertion.
+    assert_eq!(migrated_image.0, original_image.0, "owner_id");
+    assert_eq!(migrated_image.1, original_image.1, "event_id");
+    assert_eq!(migrated_image.2, original_image.2, "publication_digest");
+    assert_eq!(migrated_image.3, original_image.3, "event_kind");
+    assert_eq!(migrated_image.4, original_image.4, "payload");
+    assert_eq!(migrated_image.5, original_image.5, "payload_digest");
+    assert_eq!(migrated_image.6, original_image.6, "state");
+    assert_eq!(migrated_image.7, original_image.7, "attempt_count");
+    assert_eq!(migrated_image.8, original_image.8, "claim_token");
+    assert_eq!(
+        migrated_image.9, original_image.9,
+        "next_attempt_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.10, original_image.10,
+        "created_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.11, original_image.11,
+        "delivered_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.12, original_image.12,
+        "terminal_error_digest"
+    );
     assert_eq!(
         reopened
             .reconcile_claims(now + 11, &fence(now + 11))

@@ -56,6 +56,9 @@ pub(crate) async fn is_room_tombstoned_tx(
     binding_revision: u64,
     generation: u64,
 ) -> Result<bool, MatrixDurableError> {
+    super::admission_diagnostics::set_step(
+        super::admission_diagnostics::AdmissionStep::RoomTombstone,
+    );
     let blocked: i64 = sqlx::query_scalar(
         "SELECT EXISTS(
             SELECT 1 FROM matrix_sync_mutations_v2
@@ -621,6 +624,7 @@ fn to_usize(value: i64) -> Result<usize, MatrixDurableError> {
     usize::try_from(value).map_err(|_| MatrixDurableError::Corrupt)
 }
 
-fn unavailable(_: sqlx::Error) -> MatrixDurableError {
+fn unavailable(error: sqlx::Error) -> MatrixDurableError {
+    super::admission_diagnostics::observe(&error);
     MatrixDurableError::Unavailable
 }

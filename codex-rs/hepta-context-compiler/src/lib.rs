@@ -14,14 +14,27 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+mod developer_serializer;
+mod error_code;
+mod provider_bound_delivery;
+#[path = "provider_bound.rs"]
+mod provider_bound_impl;
+mod provider_delivery;
 mod provider_request;
+#[path = "qualified_codec.rs"]
+mod qualified_codec_impl;
+mod redacted;
 mod requirements;
+mod signed_admission;
+mod snapshot_lineage;
 mod v2;
 mod wire;
 
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use provider_bound_delivery::VerifiedProviderBoundDeliveryReceiptV2;
+pub use provider_bound_delivery::observe_provider_bound_delivery_v2;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
@@ -46,6 +59,73 @@ pub use provider_request::VerifiedAdmissionSnapshotSuccessorV2;
 pub use provider_request::prepare_provider_bound_delivery_v2;
 pub use provider_request::record_canonical_serialization_v2;
 pub use provider_request::verify_typed_admission_snapshot_successor_v2;
+
+/// Canonical-payload provider proofs with their own V2 digest domains.
+///
+/// These records are distinct from the provider-request proofs exported at the
+/// crate root. Keep serialization, tokenizer, successor and delivery records
+/// within one namespace; no conversion between the proof domains is implied.
+pub mod provider_bound {
+    pub use super::provider_bound_impl::CanonicalContextCoverageV2;
+    pub use super::provider_bound_impl::CanonicalContextPayloadV2;
+    pub use super::provider_bound_impl::CanonicalContextSegmentKindV2;
+    pub use super::provider_bound_impl::CanonicalContextSegmentV2;
+    pub use super::provider_bound_impl::CanonicalContextSerializerV2;
+    pub use super::provider_bound_impl::CanonicalSerializedContextProofV2;
+    pub use super::provider_bound_impl::ExactProviderRequestTokenizerV2;
+    pub use super::provider_bound_impl::FinalProviderRequestTokenizationV2;
+    pub use super::provider_bound_impl::MAX_PROVIDER_REQUEST_BYTES_V2;
+    pub use super::provider_bound_impl::MAX_PROVIDER_REQUEST_SEGMENTS_V2;
+    pub use super::provider_bound_impl::ProviderBoundContextErrorV2;
+    pub use super::provider_bound_impl::ProviderRequestFramingPolicyV2;
+    pub use super::provider_bound_impl::ProviderRequestSegmentKindV2;
+    pub use super::provider_bound_impl::ProviderRequestSegmentV2;
+    pub use super::provider_bound_impl::ProviderTokenizerIdentityV2;
+    pub use super::provider_bound_impl::VerifiedAdmissionSnapshotSuccessorV2;
+    pub use super::provider_bound_impl::VerifiedProviderRequestV2;
+    pub use super::provider_bound_impl::canonical_context_serializer_digest;
+    pub use super::provider_bound_impl::prepare_delivery_from_successor_v2;
+    pub use super::provider_bound_impl::record_canonical_serialization_v2;
+    pub use super::provider_bound_impl::tokenize_verified_provider_request_v2;
+    pub use super::provider_bound_impl::verify_provider_request_coverage_v2;
+    pub use super::provider_bound_impl::verify_typed_admission_snapshot_successor_v2;
+    pub use super::provider_delivery::ProviderBoundDeliveryErrorV2;
+    pub use super::provider_delivery::ProviderBoundDeliveryReceiptV2;
+    pub use super::provider_delivery::observe_provider_bound_delivery_v2;
+}
+pub use developer_serializer::CanonicalDeveloperPolicySerializerV2;
+pub use developer_serializer::DeveloperPolicyPayloadV2;
+pub use developer_serializer::DeveloperPolicySegmentKindV2;
+pub use developer_serializer::DeveloperPolicySegmentV2;
+pub use developer_serializer::developer_policy_framing_digest_v2;
+pub use error_code::ContextCompilerV2ErrorExt;
+pub use error_code::ContextCompilerV2RetryClass;
+pub use redacted::RedactedRealizedItemV2;
+pub use redacted::RedactedSerializedContextV2;
+pub use signed_admission::SignedAdmissionAuthorityErrorV2;
+pub use signed_admission::SignedAdmissionRecordV2;
+pub use signed_admission::SignedAdmissionSnapshotV2;
+pub use signed_admission::SignedAdmissionVerifierV2;
+pub use signed_admission::admission_record_signing_payload_v2;
+pub use signed_admission::admission_snapshot_signing_payload_v2;
+pub use snapshot_lineage::VerifiedSnapshotLineageV2;
+
+/// Canonical context codecs with explicit tokenizer and serializer identities.
+///
+/// These framing and digest domains differ from the root provider-request and
+/// provider_bound contracts; their segment records are not interchangeable.
+pub mod qualified_codec {
+    pub use super::qualified_codec_impl::CanonicalContextSegmentKindV2;
+    pub use super::qualified_codec_impl::CanonicalContextSegmentV2;
+    pub use super::qualified_codec_impl::CanonicalContextSerializerV2;
+    pub use super::qualified_codec_impl::CanonicalSerializedPayloadV2;
+    pub use super::qualified_codec_impl::CanonicalSerializerIdentityV2;
+    pub use super::qualified_codec_impl::ExactTokenCounterV2;
+    pub use super::qualified_codec_impl::QualifiedContextProfileV2;
+    pub use super::qualified_codec_impl::QualifiedExactTokenizerV2;
+    pub use super::qualified_codec_impl::TokenizerIdentityV2;
+}
+
 pub use requirements::CompilationRequirementsV1;
 pub use requirements::MandatoryContextGroup;
 pub use requirements::compile_with_requirements;

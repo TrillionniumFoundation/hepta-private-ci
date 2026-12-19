@@ -41,6 +41,8 @@ async fn source(owner_id: &str) -> Source {
     let fleet = HeptaFleetRoot::parse(root.path().to_path_buf())
         .unwrap()
         .layout();
+    #[cfg(windows)]
+    drop(codex_utils_path::create_private_state_directory(fleet.agents_root()).unwrap());
     let owner_id = AgentId::parse(owner_id).unwrap();
     let store = CognitiveStore::open(&fleet.agent(&owner_id)).await.unwrap();
     let owner = CognitiveAccess::agent_private(owner_id);
