@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "intuition-selection",
     feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
@@ -366,3 +367,8 @@ pub use prompt_request_admission::prompt_request_admission;
 mod prompt_portfolio_selection;
 #[cfg(feature = "prompt-portfolio-selection")]
 pub use prompt_portfolio_selection::prompt_portfolio_selection;
+
+#[cfg(feature = "intuition-selection")]
+mod intuition_selection;
+#[cfg(feature = "intuition-selection")]
+pub use intuition_selection::intuition_selection;

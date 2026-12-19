@@ -19,6 +19,10 @@ use codex_hepta_types::StableId;
 #[path = "calibrated_binding.rs"]
 mod binding;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_selection.rs"]
+mod selection;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;
@@ -404,6 +408,15 @@ fn validate_assignment(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn select(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<CalibratedDispositionV1, CalibratedError> {
+    selection::select(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn select(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],

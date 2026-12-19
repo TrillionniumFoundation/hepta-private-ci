@@ -1,0 +1,353 @@
+{
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "integer_semantics": {
+    "confidence": "Complete ProbabilityQ32 u64 comparison.",
+    "counter": "Original candidate order and first draw<cumulative; maximum128*2^32=2^39 exactly fits u64 and matches original u128.",
+    "maximum_cumulative": 549755813888,
+    "randomness": "No generated/reseeded/normalized/replaced draw or stream.",
+    "utility": "Complete signed i64 comparison without subtraction or rescaling."
+  },
+  "native_error_mapping": "ABI failure, bad framing/echo/status/index panics; it never forges an ordinary CalibratedError or silently falls back.",
+  "ownership": "Existing Rust writers, authoritative owners and DENY_ALL advisory receipt remain unchanged; no persistent HIA owner.",
+  "planned_qualification": {
+    "original_rust_compile_seconds": 60,
+    "original_rust_profiles": [
+      "checked",
+      "optimized"
+    ],
+    "source_only_at_authoring": true,
+    "whole_product_qualified": false
+  },
+  "production_consumers": [
+    {
+      "entry": "decide_calibrated_with_routing -> select",
+      "feature": "hia-native -> bridge/intuition-selection",
+      "package": "codex-hepta-intuition"
+    },
+    {
+      "entry": "configured canonical_continuation -> AgentdOwnerPortsV1::decide_intuition -> V2",
+      "feature": "hia-native -> Intuition/hia-native",
+      "package": "codex-hepta-agentd",
+      "unchanged": "objective guard, budgets, receipt binding, provider defaults"
+    },
+    {
+      "entry": "existing evaluated shadow and qualification V2/V3/V4",
+      "feature": "hia-native -> Intuition/hia-native",
+      "package": "codex-hepta-intelligence",
+      "scope": "library shadow/qualification, not an additional daemon writer"
+    }
+  ],
+  "qualification_binding_scope": "Independent original fixtures, typed adapter/tests, real Agentd callsite/tests and raw ABI/helper inputs. Shared registries and aggregate build helpers bind through whole source/tree and original manifest validation.",
+  "qualification_inputs": [
+    {
+      "bytes": 6127,
+      "git_blob": "c2dc23c703b88ac184cd692a8421874d79338892",
+      "path": "codex-rs/hepta-agentd/src/intelligence_intuition_selection_tests.rs",
+      "sha256": "523d768e8405ec46b04fa8a09ce3048564009ca6b49438a579ac88ec4f480dd6"
+    },
+    {
+      "bytes": 28456,
+      "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae"
+    },
+    {
+      "bytes": 21833,
+      "git_blob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa",
+      "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+      "sha256": "aa094bf710f9ab2e882dc2db8765faa05a255351c3a77154807dcfc310f8e577"
+    },
+    {
+      "bytes": 13515,
+      "git_blob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47",
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+      "sha256": "884ddf64fc4770130072d1f449e45b10a997d4daba265876f3ac1a702e533cde"
+    },
+    {
+      "bytes": 9219,
+      "git_blob": "40161e3c560b02d61da60c4de1725db6b4178359",
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "sha256": "320157ed6445b1a348025d16cae53eb2aabbb89791eedaa4a7a1ef05f03a38b2"
+    },
+    {
+      "bytes": 23428,
+      "git_blob": "15cf66c81ea6895fc0bce58e2248c5033b237365",
+      "path": "codex-rs/hepta-intuition/src/calibrated.rs",
+      "sha256": "9e388f71e7eb8e67f87a019df849a2504152cc51c867e8ef9a7d519357675f01"
+    },
+    {
+      "bytes": 5305,
+      "git_blob": "0e1c701bcc49c68098a5e8fb583e3a4af331f880",
+      "path": "codex-rs/hepta-intuition/src/calibrated_binding.rs",
+      "sha256": "da2416e004d124c0bb0675d53fbb6d76de9d112ac0331cdb1c5fa722179ef379"
+    },
+    {
+      "bytes": 5112,
+      "git_blob": "8448b7fcbc20d2190c8bb7cc459d7fec5afe2ae0",
+      "path": "codex-rs/hepta-intuition/src/calibrated_selection.rs",
+      "sha256": "d845d046841048fae8a915a86f870c2dd85745ab62c0ec4738b9cb490dff65c2"
+    },
+    {
+      "bytes": 15505,
+      "git_blob": "cd1904d602d2c8e6eed1f5863d924bd1fca5df8a",
+      "path": "codex-rs/hepta-intuition/src/calibrated_selection_tests.rs",
+      "sha256": "bdca95bfbda41652770c56edc962c5fbdf5c75cfb3bb35ff83b2ed19ab4902dd"
+    },
+    {
+      "bytes": 2886,
+      "git_blob": "c2c5102141e5009552bcfe5300f7be82f5b439da",
+      "path": "codex-rs/hepta-intuition/src/production_native.rs",
+      "sha256": "0a99700fd68634822a4fa7e3769625b92abf2d29458a1961a8324d529081960e"
+    },
+    {
+      "bytes": 613,
+      "git_blob": "24841ddb5a639e195de6eb5e0b647402562ea9f1",
+      "path": "codex-rs/utils/hia-native/src/intuition_selection.rs",
+      "sha256": "8bc0a67aa4c4d943af9b3e1d0868104c058616ccbb6857c474dd142ae145c6dc"
+    },
+    {
+      "bytes": 9649,
+      "git_blob": "2b8b274b85fe1e9a9c58049b1d7ba5be9e0e7043",
+      "path": "hia/intuition_selection.hepta",
+      "sha256": "5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1"
+    },
+    {
+      "bytes": 2598,
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf",
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337"
+    },
+    {
+      "bytes": 7288,
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d",
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0"
+    },
+    {
+      "bytes": 7867,
+      "git_blob": "8aae0e41b1a9111f67bf5bd32f54d41dd11b9e7a",
+      "path": "hia/tests/fixtures/intuition_selection/manifest.json",
+      "sha256": "bebb5cf9b37f32d013f7a93831214424e18d35cd7583468697d120b31479a015"
+    },
+    {
+      "bytes": 966,
+      "git_blob": "236874f1b92be7783d89bbee12edcdf3182e1aaa",
+      "path": "hia/tests/fixtures/intuition_selection/oracle_main.rs.txt",
+      "sha256": "bff7cb942279254077891b54e412b6d80d6930d0327e5bb25fc0bcef1ff9ffbc"
+    },
+    {
+      "bytes": 33427,
+      "git_blob": "8e676b4888832106d7b25ca28723afae9f3b5aaa",
+      "path": "hia/tests/fixtures/intuition_selection/original.rs.txt",
+      "sha256": "176da9a16d0a1fec458540ef4739895e19721b1f5bd319eed694dacdea75e89c"
+    },
+    {
+      "bytes": 5305,
+      "git_blob": "0e1c701bcc49c68098a5e8fb583e3a4af331f880",
+      "path": "hia/tests/fixtures/intuition_selection/original_binding.rs.txt",
+      "sha256": "da2416e004d124c0bb0675d53fbb6d76de9d112ac0331cdb1c5fa722179ef379"
+    },
+    {
+      "bytes": 3413,
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "path": "hia/tests/fixtures/intuition_selection/original_bounded.rs.txt",
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    {
+      "bytes": 23066,
+      "git_blob": "77d55b75eadf1de48c48e80ca43ba2c0e452fa12",
+      "path": "hia/tests/fixtures/intuition_selection/original_calibrated.rs.txt",
+      "sha256": "2065453e6679df731b3e3620338c42c7d3858331153909c23a9123932f6a5594"
+    },
+    {
+      "bytes": 648,
+      "git_blob": "4b568a0f3cc3dccac7f26652ce7545fb5cb60089",
+      "path": "hia/tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+      "sha256": "f16286901529e8a946451f070dafd565a706625c705c49a35aa1c37d8ee4bd19"
+    },
+    {
+      "bytes": 2471,
+      "git_blob": "0c5479c0aea2163ba3fbfa0f92dc47764c4ec5da",
+      "path": "hia/tests/fixtures/intuition_selection/original_decide_calibrated_with_routing.rs.txt",
+      "sha256": "4b3eaaa8238a5155bbbe4e5eba85e951b6f0d87675e239e0f2b2b1796e5933de"
+    },
+    {
+      "bytes": 4681,
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "path": "hia/tests/fixtures/intuition_selection/original_digest.rs.txt",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    {
+      "bytes": 5451,
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e",
+      "path": "hia/tests/fixtures/intuition_selection/original_fixed.rs.txt",
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "bytes": 14230,
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af",
+      "path": "hia/tests/fixtures/intuition_selection/original_identity.rs.txt",
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+    },
+    {
+      "bytes": 9502,
+      "git_blob": "0a2932f23db60a6bbe03114c289f839cbb292c5f",
+      "path": "hia/tests/fixtures/intuition_selection/original_intuition_lib.rs.txt",
+      "sha256": "13dbc11a85728b50f66c8293ea2dc596bf34c1d36c247eb6c49c7eb17723ac15"
+    },
+    {
+      "bytes": 1707,
+      "git_blob": "11284c01d22de47f66c345024f849c83ac524f4a",
+      "path": "hia/tests/fixtures/intuition_selection/original_select.rs.txt",
+      "sha256": "41483095c486239cc9e3bbc5f2d40c5fbfbc786133c2e4293c8dd47aa7447925"
+    },
+    {
+      "bytes": 7302,
+      "git_blob": "e44308514b638beea89efe9358f7cffbab86d250",
+      "path": "hia/tests/intuition_selection_cases.py",
+      "sha256": "af093e7151dae54aaf37d1da9141723a9fcf940c7515ec8fb5740bb92cfe4d7c"
+    },
+    {
+      "bytes": 9150,
+      "git_blob": "428d82577d755582817559871b9896bd127d9b28",
+      "path": "hia/tests/intuition_selection_oracle.py",
+      "sha256": "0e8f060de2ed2c278c8bb27b3f0551d6ce31e6d0e07cc25570323ac61cda8733"
+    },
+    {
+      "bytes": 17973,
+      "git_blob": "6938e088796445e38a48d47945d23992db709915",
+      "path": "hia/tests/native_archive_admission.py",
+      "sha256": "d3cb1b3a11b1a421d176cb4530f81430eabc19f168a65c9aa64cdef3d20bb7ac"
+    },
+    {
+      "bytes": 17430,
+      "git_blob": "e13119eb676100336af2c5f0e8b8de7240b61686",
+      "path": "hia/tests/native_elf_naming_admission.py",
+      "sha256": "8611a5c255a7c4576f28948befef831ba95a5c431d786a79a772de15fa525ea3"
+    },
+    {
+      "bytes": 29441,
+      "git_blob": "9596318f53aca4d9a7e59cab5f07c28f72328070",
+      "path": "hia/tests/native_elf_remainders_admission.py",
+      "sha256": "d77b7d7090ead9d69956134e4d287a5428061d1a3f401a6e4805336cda5027aa"
+    },
+    {
+      "bytes": 23900,
+      "git_blob": "81f4e5bcad37577e2268ae5f45c11e995b4696bc",
+      "path": "hia/tests/native_elf_shared_admission.py",
+      "sha256": "b71635b18cde348a1295846ca6df314379c65090c7d87fc73154482c669925a9"
+    },
+    {
+      "bytes": 10593,
+      "git_blob": "b35f0ac9b534bc1fe087a5c8bd3cd4c40d026307",
+      "path": "hia/tests/native_producer_admission.py",
+      "sha256": "c36b997352eed177e2d6d14537ae86bbd28788288f3c30ab532995eb1f743081"
+    },
+    {
+      "bytes": 10344,
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a",
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87"
+    },
+    {
+      "bytes": 12926,
+      "git_blob": "a316fe4fd3e089187a7547d33613dc1e0d7d4d54",
+      "path": "hia/tests/test_intuition_selection_abi.py",
+      "sha256": "dc4faab1a97d5973a1c92c691812aeedeb5c57da7e509d242bb7bebc6aa66cce"
+    },
+    {
+      "bytes": 30316,
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca",
+      "path": "hia/tests/test_network_host_abi.py",
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "bytes": 942,
+      "git_blob": "ce7b102690821968d06440ef04f157302827458f",
+      "path": "hia/tests/toolchain_identity.py",
+      "sha256": "0638315e537274a191831759c789390b22cc07206b17e4f5101bdb918986e9ca"
+    }
+  ],
+  "refusal": {
+    "malformed": 4294967295,
+    "priority": "All canonical source checks before capacity; rejected calls leave output/workspace entirely unchanged.",
+    "short_output": 4294967294
+  },
+  "reply": {
+    "absent_index": "18446744073709551615",
+    "header_bytes": 64,
+    "header_words": [
+      "1",
+      "mode",
+      "status",
+      "n",
+      "index",
+      "source_len",
+      "0",
+      "0"
+    ],
+    "length_formula": "source_len + 80",
+    "maximum_bytes": 4240,
+    "minimum_bytes": 176,
+    "output_tail": "Unchanged after returned length.",
+    "request_echo": {
+      "byte_start": 64,
+      "length": "source_len"
+    },
+    "statuses": {
+      "0": "selected original candidate index<n",
+      "1": "CounterBased randomized abstention",
+      "2": "deterministic empty eligible -> original Arithmetic"
+    },
+    "zero_trailer_bytes": 16
+  },
+  "request": {
+    "byte_order": "little-endian",
+    "candidate_bytes": 32,
+    "candidate_words": [
+      "utility_i64_bits",
+      "confidence_u64",
+      "assignment_probability_u64",
+      "eligible_flag_u64"
+    ],
+    "canonical": "Known schema/mode, exact length, n 1..128, zero reserved words, flags0/1 with exact count, confidence/probability<=2^32, deterministic draw0, CounterBased raw draw<=2^32.",
+    "header_bytes": 64,
+    "header_words": [
+      "1",
+      "mode:0 deterministic,1 CounterBased",
+      "n",
+      "draw",
+      "eligible_count",
+      "0",
+      "0",
+      "0"
+    ],
+    "length_formula": "64 + 32 * n",
+    "maximum_bytes": 4160,
+    "maximum_candidates": 128,
+    "minimum_bytes": 96,
+    "minimum_candidates": 1,
+    "public_preconditions": "Raw draw ONE/non-normalized bounded mass are private-select differential inputs only. Existing public validate_assignment rejects draw ONE, non-normalization and positive mass on ineligible candidates before select."
+  },
+  "schema": "codex.hia.intuition-selection-buffer-contract.v1",
+  "scope": "Exact pure computation at original calibrated::select; request validation, randomness, distributions, receipt hashing and writers retain their existing position.",
+  "source_authority": {
+    "original_calibrated_sha256": "2065453e6679df731b3e3620338c42c7d3858331153909c23a9123932f6a5594",
+    "original_select_bytes": 1707,
+    "original_select_sha256": "41483095c486239cc9e3bbc5f2d40c5fbfbc786133c2e4293c8dd47aa7447925",
+    "revision": "b28db7b3f34155bb0a78eccde992d699ff9600e9",
+    "tree": "330099206b531c0cff2a25eb76e122fe4fbdeeab"
+  },
+  "source_bytes": 9649,
+  "source_sha256": "5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1",
+  "stable_id_tie_proof": {
+    "equivalence": "Equal utility/confidence retains earliest eligible, exactly minimum StableId. No bridge sorting or ID approximation.",
+    "position": "Original select call after validation, eligible filtering, assignment validation and risk routing.",
+    "precondition": "Original validate_request rejects prior>=candidate_id; original eligible filter preserves order."
+  },
+  "symbol": "codex_hia_intuition_selection",
+  "workspace": {
+    "bytes": 0,
+    "semantics": "All workspace bytes remain unchanged."
+  }
+}
