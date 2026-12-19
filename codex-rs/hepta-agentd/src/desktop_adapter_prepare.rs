@@ -270,7 +270,7 @@ impl AgentdNotesLiteralAdapter {
         let permit = Arc::clone(&self.blocking)
             .try_acquire_owned()
             .map_err(|_| invalid("Desktop signer slot is occupied"))?;
-        let grants = Arc::clone(&self.grants);
+        let authbus = Arc::clone(&self.authbus);
         let root = Arc::clone(&self.root);
         let human_check = Some((
             human.ingress().clone(),
@@ -289,8 +289,8 @@ impl AgentdNotesLiteralAdapter {
                 return Err(invalid("Desktop source expired before Root signing"));
             }
             if let Some((ingress, original, route)) = human_check {
-                let current = crate::AgentdUnixFinalUseGrantProvider::verify_original_human_text(
-                    grants.as_ref(),
+                let current = OriginalRootAuthBusClientV1::verify_original_human_text(
+                    authbus.as_ref(),
                     &ingress,
                 )
                 .map_err(|_| {
@@ -311,7 +311,7 @@ impl AgentdNotesLiteralAdapter {
                 }
             }
             end.remaining()?;
-            grants
+            authbus
                 .sign_objective(&body)
                 .map_err(|error| invalid(&error.to_string()))
         })

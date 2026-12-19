@@ -587,6 +587,73 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         .train(replay.policy_id(), &ledger, &data, profile(1), 50)
         .await
         .unwrap();
+    let candidate_bytes = encode_tabular_payload_v1(candidate.artifact()).unwrap();
+    assert_eq!(candidate.dataset(), &data);
+    assert_eq!(candidate.training_samples(), 2);
+    assert_eq!(data.snapshot.source_record_digests.len(), 4);
+    assert_eq!(
+        (candidate.payload_digest(), candidate.payload_bytes()),
+        (
+            Digest32::of_bytes(&candidate_bytes),
+            candidate_bytes.len() as u64
+        )
+    );
+    assert_eq!(
+        host.train(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            /*now*/ 50
+        )
+        .await
+        .unwrap(),
+        candidate
+    );
+    let frontier = ledger.witness_frontier().unwrap();
+    let mut bindings = Vec::new();
+    for record in ledger.read_dataset_records(&data, /*now*/ 50).unwrap() {
+        if !matches!(&record.event, LedgerEvent::AuthenticatedDecisionV2(_)) {
+            continue;
+        }
+        let binding = codex_hepta_agentd::DecisionReplayBindingV1::for_decision(
+            &replay,
+            data.snapshot.dataset_digest,
+            &record,
+        )
+        .unwrap();
+        let evidence = sign(
+            ledger.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &codex_hepta_agentd::decision_replay_binding_payload_v1(&binding).unwrap(),
+        );
+        bindings.push(codex_hepta_agentd::SignedDecisionReplayBindingV1 { binding, evidence });
+    }
+    let bound = host
+        .train_bound(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            bindings,
+            /*now*/ 50,
+        )
+        .await
+        .unwrap();
+    assert_eq!(bound.artifact(), candidate.artifact());
+    assert_eq!(bound.dataset(), candidate.dataset());
+    assert_eq!(bound.training_samples(), 2);
+    assert_eq!(
+        (bound.payload_digest(), bound.payload_bytes()),
+        (candidate.payload_digest(), candidate.payload_bytes())
+    );
+    assert_ne!(bound.source_use_digest(), candidate.source_use_digest());
+    assert_ne!(
+        bound, candidate,
+        "signed source relations are part of candidate identity"
+    );
+    assert_eq!(ledger.witness_frontier().unwrap(), frontier);
     let mut registry = artifacts::ArtifactRegistry::new();
     let _ = persist_reload(&fixture.root, &mut registry, candidate.artifact(), None);
     let payload = std::fs::read(fixture.root.join("payload-1")).unwrap();

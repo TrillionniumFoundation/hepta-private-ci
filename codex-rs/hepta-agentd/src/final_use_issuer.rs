@@ -28,8 +28,11 @@ const MAX_REQUEST_BYTES: usize = 16 * 1024;
 const MAX_RESPONSE_BYTES: usize = 64 * 1024;
 const MAX_TIMEOUT: Duration = Duration::from_secs(30);
 
+#[path = "root_authbus_client.rs"]
+mod authbus_client;
 #[path = "root_final_use_client.rs"]
 mod root_client;
+pub(crate) use authbus_client::OriginalRootAuthBusClientV1;
 pub(crate) use root_client::OriginalRootModelVersionIssuerV1;
 pub(crate) use root_client::OriginalRootRetainedVersionIssuerV1;
 

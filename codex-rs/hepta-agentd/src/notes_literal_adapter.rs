@@ -29,9 +29,9 @@ use crate::AgentdNotesObjectiveConfig;
 use crate::AgentdRootAuthoritySession;
 use crate::AgentdRootProductionAttachment;
 use crate::AgentdUnixCognitiveCheckpointTransport;
-use crate::AgentdUnixFinalUseGrantProvider;
 use crate::AuthBusObjectiveBody;
 use crate::AuthBusObjectiveIngress;
+use crate::final_use_issuer::OriginalRootAuthBusClientV1;
 use crate::notes_literal_prepare::LiteralOperationInput;
 use crate::notes_literal_prepare::prepare_original_literal;
 use crate::notes_literal_prepare::utc_millis;
@@ -117,7 +117,7 @@ pub struct AgentdNotesLiteralAdapter {
     sender: Arc<ProductionObjectiveSender<RootCheckpoint>>,
     root: Arc<AgentdRootAuthoritySession>,
     pub(crate) observer: AgentdNotesDocumentObserver,
-    grants: Arc<AgentdUnixFinalUseGrantProvider>,
+    authbus: Arc<OriginalRootAuthBusClientV1>,
     pub(crate) bindings: AgentdNotesLiteralBindings,
     pub(crate) profile_digest: Digest32,
     input_schema_digest: Digest32,
@@ -168,6 +168,10 @@ impl AgentdConfig {
             .notes
             .clone()
             .ok_or_else(|| invalid("actual Session Notes observer is absent"))?;
+        let authbus = Arc::new(
+            OriginalRootAuthBusClientV1::from_original_root(Arc::clone(&attachment.grants))
+                .map_err(|error| invalid(&error.to_string()))?,
+        );
         let host = self
             .production_writer_host()
             .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?;
@@ -235,7 +239,7 @@ impl AgentdConfig {
             sender: Arc::new(sender),
             root: Arc::clone(&attachment.root_session),
             observer,
-            grants: Arc::clone(&attachment.grants),
+            authbus,
             bindings,
             profile_digest,
             input_schema_digest: selected.expected_input_schema_digest,
@@ -310,7 +314,7 @@ impl AgentdNotesLiteralAdapter {
         let permit = Arc::clone(&self.blocking)
             .try_acquire_owned()
             .map_err(|_| invalid("original human verification worker is occupied"))?;
-        let grants = Arc::clone(&self.grants);
+        let authbus = Arc::clone(&self.authbus);
         let root = Arc::clone(&self.root);
         let ingress = ingress.clone();
         let expected = route.clone();
@@ -318,7 +322,7 @@ impl AgentdNotesLiteralAdapter {
             self.deadline,
             tokio::task::spawn_blocking(move || {
                 let _permit = permit;
-                let receipt = grants
+                let receipt = authbus
                     .verify_original_human_text(&ingress)
                     .map_err(|_| invalid("Root did not verify this original human input"))?;
                 let now = root
@@ -600,7 +604,7 @@ impl AgentdNotesLiteralAdapter {
         let permit = Arc::clone(&self.blocking)
             .try_acquire_owned()
             .map_err(|_| invalid("Notes signer slot is occupied"))?;
-        let grants = Arc::clone(&self.grants);
+        let authbus = Arc::clone(&self.authbus);
         let root = Arc::clone(&self.root);
         let human_check = thread.as_ref().map(|binding| {
             (
@@ -621,7 +625,7 @@ impl AgentdNotesLiteralAdapter {
                 return Err(invalid("Notes source expired before Root signing"));
             }
             if let Some((ingress, original, route)) = human_check {
-                let current = grants.verify_original_human_text(&ingress).map_err(|_| {
+                let current = authbus.verify_original_human_text(&ingress).map_err(|_| {
                     invalid("original human session is unavailable before Notes signing")
                 })?;
                 if !current.validate()
@@ -638,7 +642,7 @@ impl AgentdNotesLiteralAdapter {
                     ));
                 }
             }
-            grants
+            authbus
                 .sign_objective(&body)
                 .map_err(|error| invalid(&error.to_string()))
         })
