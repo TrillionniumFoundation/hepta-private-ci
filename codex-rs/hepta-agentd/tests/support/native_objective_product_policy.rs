@@ -1,12 +1,20 @@
 //! Host pins and signed commitments consumed by the existing V3 policy owner.
-use codex_hepta_agentd::{AgentdIntuitionPolicyPinsV2, intuition_risk_rule_digest_v1};
-use codex_hepta_intuition::{
-    AssignmentCommitmentV2, CalibratedDecisionRequestV1, CanonicalPolicyProfileV1,
-    CanonicalRiskRuleV1, LearnedScorerContractV1, PolicyGeneration, ScoringCommitmentV2,
-    canonical_assignment_distribution_digest_v2, canonical_candidate_identity_digest_v2,
-    canonical_policy_profile_digest_v1, canonical_scored_outputs_digest_v2,
-};
-use codex_hepta_types::{Digest32, ProbabilityQ32, StableId};
+use codex_hepta_agentd::AgentdIntuitionPolicyPinsV2;
+use codex_hepta_agentd::intuition_risk_rule_digest_v1;
+use codex_hepta_intuition::AssignmentCommitmentV2;
+use codex_hepta_intuition::CalibratedDecisionRequestV1;
+use codex_hepta_intuition::CanonicalPolicyProfileV1;
+use codex_hepta_intuition::CanonicalRiskRuleV1;
+use codex_hepta_intuition::LearnedScorerContractV1;
+use codex_hepta_intuition::PolicyGeneration;
+use codex_hepta_intuition::ScoringCommitmentV2;
+use codex_hepta_intuition::canonical_assignment_distribution_digest_v2;
+use codex_hepta_intuition::canonical_candidate_identity_digest_v2;
+use codex_hepta_intuition::canonical_policy_profile_digest_v1;
+use codex_hepta_intuition::canonical_scored_outputs_digest_v2;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
 
 use super::TestResult;
 use super::owners::digest;

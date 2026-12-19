@@ -1,40 +1,54 @@
 //! Same-domain qualification through the existing physical product and owners.
 //! Controlled fixture labels are not evidence of measured user usefulness.
 //! The existing public integration case remains a separate, unchanged gate.
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::ffi::OsStr;
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::{FileTypeExt, PermissionsExt};
-use std::path::{Path, PathBuf};
+use std::os::unix::fs::FileTypeExt;
+use std::os::unix::fs::PermissionsExt;
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use codex_hepta_bellman_operator::{
-    LoadedTabularOperatorV1, TerminalCellProfileV1, TerminalSupportedCellProfileV1,
-    encode_tabular_payload_v1,
-};
+use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
+use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::TerminalSupportedCellProfileV1;
+use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
-use codex_hepta_infer_worker_host::native_app_server::{
-    NativeDurableCaptureV1, NativeDurableTerminalLearningV1,
-};
-use codex_hepta_learning_ledger::{
-    DatasetFreezePlanV2, HistoricalAppendStateV1, LearningEvidenceRoleV1, LedgerAnchor,
-    LedgerEvent, dataset_freeze_signing_payload_v2,
-};
-use codex_hepta_types::{AuthorityPosture, Digest32, FixedQ32, Generation};
+use codex_hepta_infer_worker_host::native_app_server::NativeDurableCaptureV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeDurableTerminalLearningV1;
+use codex_hepta_learning_ledger::DatasetFreezePlanV2;
+use codex_hepta_learning_ledger::HistoricalAppendStateV1;
+use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_learning_ledger::LedgerAnchor;
+use codex_hepta_learning_ledger::LedgerEvent;
+use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
-use serde_json::{Value, json};
+use serde_json::Value;
+use serde_json::json;
 use tokio_util::sync::CancellationToken;
 
-use codex_hepta_agentd::{
-    CognitiveContextItem, CognitiveRankEvaluationContextV1, CognitiveRankerMetricsV1,
-    DecisionReplayBindingV1, SharedRetrievalDatasetEvidenceV1, SharedRetrievalDatasetV1,
-    SharedRetrievalOutcomeRelationV1, SharedTerminalRuntimeReplyV1 as Reply,
-    SharedTerminalRuntimeRequestV1 as Request, SignedDecisionReplayBindingV1, cognitive_action_id,
-    cognitive_rank_context_digest_v1, cognitive_sensor_id, decision_replay_binding_payload_v1,
-};
+use codex_hepta_agentd::CognitiveRankEvaluationContextV1;
+use codex_hepta_agentd::CognitiveRankerMetricsV1;
+use codex_hepta_agentd::DecisionReplayBindingV1;
+use codex_hepta_agentd::SharedRetrievalDatasetEvidenceV1;
+use codex_hepta_agentd::SharedRetrievalDatasetV1;
+use codex_hepta_agentd::SharedRetrievalOutcomeRelationV1;
+use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
+use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
+use codex_hepta_agentd::SignedDecisionReplayBindingV1;
+use codex_hepta_agentd::cognitive_action_id;
+use codex_hepta_agentd::cognitive_rank_context_digest_v1;
+use codex_hepta_agentd::cognitive_sensor_id;
+use codex_hepta_agentd::decision_replay_binding_payload_v1;
 
 type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
@@ -50,6 +64,18 @@ mod evaluation;
 mod evaluation_owners;
 #[path = "native_capture_driver_host.rs"]
 mod host;
+#[path = "native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "native_objective_product_source.rs"]
+mod objective_source;
 #[path = "native_capture_observer.rs"]
 mod observer;
 #[path = "../../src/native_terminal_owners_test_support.rs"]

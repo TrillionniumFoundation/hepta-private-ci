@@ -91,9 +91,9 @@ fn sign(
     evidence
 }
 
-use codex_hepta_agentd::{
-    AgentdEvaluationBindingV1, AgentdSignedEvaluationV1, intelligence_evaluation_binding_payload_v1,
-};
+use codex_hepta_agentd::AgentdEvaluationBindingV1;
+use codex_hepta_agentd::AgentdSignedEvaluationV1;
+use codex_hepta_agentd::intelligence_evaluation_binding_payload_v1;
 use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
 use codex_hepta_learning_ledger::LearningTrustDistributionV1;
 use codex_hepta_learning_ledger::LearningTrustRootV1;
@@ -162,14 +162,14 @@ pub(super) fn trust_fixture(objective_digest: Digest32, now: u64) -> ActivatedLe
         signers: vec![
             TrustedLearningSignerV1 {
                 principal: generator.clone(),
-                controller_id: generator.principal_id.clone(),
+                controller_id: generator.principal_id,
                 verifying_key: generator_key.verifying_key().to_bytes(),
                 roles: vec![LearningEvidenceRoleV1::Generator],
                 revoked_at: None,
             },
             TrustedLearningSignerV1 {
                 principal: evaluator.clone(),
-                controller_id: evaluator.principal_id.clone(),
+                controller_id: evaluator.principal_id,
                 verifying_key: evaluator_key.verifying_key().to_bytes(),
                 roles: vec![LearningEvidenceRoleV1::Evaluator],
                 revoked_at: None,

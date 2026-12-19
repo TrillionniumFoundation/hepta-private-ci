@@ -1,15 +1,21 @@
 //! Authenticated ObjectiveStart input for the real first product path.
 //! Only this host fixture owns the admission profile and issuer key.
-use crate::{TestResult, owners};
-use codex_hepta_agentd::{
-    AgentdConfig, AgentdIdentity, AuthBusObjectiveBody, AuthBusObjectiveIngress,
-};
+use crate::TestResult;
+use crate::owners;
+use codex_hepta_agentd::AgentdConfig;
+use codex_hepta_agentd::AgentdIdentity;
+use codex_hepta_agentd::AuthBusObjectiveBody;
+use codex_hepta_agentd::AuthBusObjectiveIngress;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_evidence::HeptaEvidenceStore;
 use codex_hepta_objective::*;
-use codex_hepta_types::{Digest32, Generation, Revision, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use ed25519_dalek::{Signer, SigningKey};
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
 use serde_json::json;
 use std::path::Path;
 
@@ -62,8 +68,9 @@ impl ObjectiveSource {
                 source_digest: envelope.structured_intent.provenance.source_digest,
             },
         };
-        let objective =
-            admit_and_compile_objective_v1(&envelope, &profile, &context)?.compile_result?;
+        let objective = admit_and_compile_objective_v1(&envelope, &profile, &context)?
+            .compile_result
+            .map_err(|receipt| format!("objective compilation conflict: {receipt:?}"))?;
         Ok(Self {
             profile,
             envelope,

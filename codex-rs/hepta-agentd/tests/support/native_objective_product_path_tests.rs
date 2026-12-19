@@ -5,27 +5,44 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use codex_hepta_agentd::{
-    DecisionReplayBindingV1, SharedRetrievalDatasetEvidenceV1, SharedRetrievalOutcomeRelationV1,
-    SharedTerminalRuntimeReplyV1 as Reply, SharedTerminalRuntimeRequestV1 as Request,
-    SignedDecisionReplayBindingV1, decision_replay_binding_payload_v1,
-};
-use codex_hepta_bellman_operator::{
-    LoadedTabularOperatorV1, TabularPayloadPinV1, TerminalCellProfileV1,
-    TerminalSupportedCellProfileV1, encode_tabular_payload_v1,
-};
+use codex_hepta_agentd::DecisionReplayBindingV1;
+use codex_hepta_agentd::SharedRetrievalDatasetEvidenceV1;
+use codex_hepta_agentd::SharedRetrievalOutcomeRelationV1;
+use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
+use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
+use codex_hepta_agentd::SignedDecisionReplayBindingV1;
+use codex_hepta_agentd::decision_replay_binding_payload_v1;
+use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
+use codex_hepta_bellman_operator::TabularPayloadPinV1;
+use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::TerminalSupportedCellProfileV1;
+use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_worker_host::native_app_server::*;
-use codex_hepta_learning_ledger::{
-    DatasetFreezePlanV2, HistoricalAppendStateV1, LearningEvidenceRoleV1, LedgerEvent,
-    dataset_freeze_signing_payload_v2,
-};
-use codex_hepta_types::{AuthorityPosture, Digest32, FixedQ32, Generation};
+use codex_hepta_learning_ledger::AuthenticatedDecisionRecordV2;
+use codex_hepta_learning_ledger::DatasetFreezePlanV2;
+use codex_hepta_learning_ledger::HistoricalAppendStateV1;
+use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_learning_ledger::LedgerEvent;
+use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
+use codex_hepta_learning_ledger::decision_signing_payload_v2;
+use codex_hepta_learning_ledger::validate_candidate_set_completeness;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use tokio_util::sync::CancellationToken;
 
-use super::{TestResult, candidate_loop, endpoint, host, ledger_bytes, observer, owners, response};
+use super::TestResult;
+use super::candidate_loop;
+use super::endpoint;
+use super::host;
+use super::ledger_bytes;
+use super::observer;
+use super::owners;
+use super::response;
 
 async fn freeze_request(
     host: &host::DriverHost,
@@ -110,9 +127,46 @@ async fn published_objective_memory_kg_ndu_context_output_and_learning_reach_nex
     // service. Querying it does not append a fixture-authored replacement.
     let initial = host.records().await?;
     assert_eq!(initial.len(), 1);
+    let decision = &host.original.decision;
+    let evidence = &host.original.evidence;
+    let signing_payload = decision_signing_payload_v2(decision)
+        .map_err(|error| format!("original Decision payload invalid: {error:?}"))?;
+    let verified_generator = host
+        .signing
+        .verifier
+        .verify(
+            LearningEvidenceRoleV1::Generator,
+            evidence,
+            &signing_payload,
+            owners::now_ms()?,
+        )
+        .map_err(|error| format!("original Decision evidence invalid: {error:?}"))?;
+    let generator = verified_generator.principal();
+    let mut authentication_bytes = evidence.signing_bytes();
+    authentication_bytes.extend_from_slice(&evidence.signature);
+    let expected_decision = AuthenticatedDecisionRecordV2 {
+        record_id: decision.record_id.clone(),
+        episode_id: decision.episode_id.clone(),
+        run_snapshot_digest: decision.run_snapshot_digest,
+        objective_digest: decision.objective_digest,
+        policy_digest: decision.policy_digest,
+        generator_id: generator.principal_id.clone(),
+        generator_controller_id: verified_generator.controller_id().clone(),
+        generator_credential_chain_digest: generator.credential_chain_digest,
+        generator_signing_key_digest: generator.signing_key_digest,
+        generator_scope_digest: generator.scope_digest,
+        generator_authority_epoch: generator.authority_epoch,
+        candidate_ids: decision.candidate_ids.clone(),
+        selected_candidate_id: decision.selected_candidate_id.clone(),
+        selected_propensity: decision.selected_propensity,
+        candidate_completeness_digest: validate_candidate_set_completeness(&decision.completeness)
+            .map_err(|error| format!("original Decision completeness invalid: {error:?}"))?,
+        support_digest: decision.support_digest,
+        authentication_digest: Digest32::of_bytes(&authentication_bytes),
+    };
     assert_eq!(
         initial[0].event,
-        LedgerEvent::AuthenticatedDecisionV2(host.original.decision.clone())
+        LedgerEvent::AuthenticatedDecisionV2(expected_decision)
     );
     let Reply::HistoricalAppend(Some(decision_receipt)) = host
         .handle

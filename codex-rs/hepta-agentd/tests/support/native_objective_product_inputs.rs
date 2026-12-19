@@ -2,27 +2,50 @@
 //! an actual Memory/KG owner observation. Pure previews supply the next owner's
 //! required digest; the public runtime independently executes all seven stages.
 use codex_hepta_agentd::AgentdIntelligenceOwnerInputsV1;
-use codex_hepta_context_compiler::{CompilationRequest, ContextItem, ContextRole, compile};
-use codex_hepta_intelligence::{
-    CanonicalBudgetV1, CanonicalIntelligenceRunRequestV1, CanonicalIntelligenceSnapshotV1,
-    CanonicalSnapshotRequestV1, LegalActionCandidateSetRequestV1, LegalActionCandidateV1,
-    OwnerBindingV1,
-};
+use codex_hepta_context_compiler::CompilationRequest;
+use codex_hepta_context_compiler::ContextItem;
+use codex_hepta_context_compiler::ContextRole;
+use codex_hepta_context_compiler::compile;
+use codex_hepta_intelligence::CanonicalBudgetV1;
+use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
+use codex_hepta_intelligence::CanonicalIntelligenceSnapshotV1;
+use codex_hepta_intelligence::CanonicalSnapshotRequestV1;
+use codex_hepta_intelligence::LegalActionCandidateSetRequestV1;
+use codex_hepta_intelligence::LegalActionCandidateV1;
+use codex_hepta_intelligence::OwnerBindingV1;
 use codex_hepta_intelligence_eval::EvaluationRequest;
-use codex_hepta_intuition::{
-    AssignmentModeV1, CalibratedActionCandidateV1, CalibratedDecisionRequestV1,
-    CalibrationArtifactV1, CandidateSetCompletenessBindingV1, OodArtifactV1, RiskClass,
-    canonical_candidate_order_digest_v1, canonical_candidate_set_digest_v1,
-};
+use codex_hepta_intuition::AssignmentModeV1;
+use codex_hepta_intuition::CalibratedActionCandidateV1;
+use codex_hepta_intuition::CalibratedDecisionRequestV1;
+use codex_hepta_intuition::CalibrationArtifactV1;
+use codex_hepta_intuition::CandidateSetCompletenessBindingV1;
+use codex_hepta_intuition::OodArtifactV1;
+use codex_hepta_intuition::RiskClass;
+use codex_hepta_intuition::canonical_candidate_order_digest_v1;
+use codex_hepta_intuition::canonical_candidate_set_digest_v1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
-use codex_hepta_ndu::{
-    AggregationOperator, AxisAggregationRule, AxisDirection, AxisValue, ContributionSet,
-    EvaluationPolicyV1, FeasibilityPosture, RequiredOrganSet, ScalarizationProfile,
-    UtilityContribution, UtilityProfile, evaluate_candidates_with_policy,
-};
-use codex_hepta_neuron::{SparseConfig, SparseTick, sparse_tick};
-use codex_hepta_prompt_optimizer::{OptimizationRequest, PromptCandidate};
-use codex_hepta_types::{Digest32, FixedQ32, Generation, ProbabilityQ32, StableId};
+use codex_hepta_ndu::AggregationOperator;
+use codex_hepta_ndu::AxisAggregationRule;
+use codex_hepta_ndu::AxisDirection;
+use codex_hepta_ndu::AxisValue;
+use codex_hepta_ndu::ContributionSet;
+use codex_hepta_ndu::EvaluationPolicyV1;
+use codex_hepta_ndu::FeasibilityPosture;
+use codex_hepta_ndu::RequiredOrganSet;
+use codex_hepta_ndu::ScalarizationProfile;
+use codex_hepta_ndu::UtilityContribution;
+use codex_hepta_ndu::UtilityProfile;
+use codex_hepta_ndu::evaluate_candidates_with_policy;
+use codex_hepta_neuron::SparseConfig;
+use codex_hepta_neuron::SparseTick;
+use codex_hepta_neuron::sparse_tick;
+use codex_hepta_prompt_optimizer::OptimizationRequest;
+use codex_hepta_prompt_optimizer::PromptCandidate;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
 
 use super::TestResult;
 use super::objective_memory::MemoryEvidence;
