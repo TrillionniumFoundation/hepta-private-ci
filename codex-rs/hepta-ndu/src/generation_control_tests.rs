@@ -149,16 +149,18 @@ fn entropic_utility_changes_action_and_has_stable_mean_limit() {
 
 #[test]
 fn finite_tree_matches_exhaustive_contingent_policies_at_each_budget_and_horizon() {
-    let refinement = |cost_units, utility_charge, outcomes: Vec<(f64, usize)>| {
-        GenerationRefinementV1 {
+    let refinement =
+        |cost_units, utility_charge, outcomes: Vec<(f64, usize)>| GenerationRefinementV1 {
             cost_units,
             utility_charge,
             outcomes: outcomes
                 .into_iter()
-                .map(|(probability, next_state)| GenerationOutcomeV1 { probability, next_state })
+                .map(|(probability, next_state)| GenerationOutcomeV1 {
+                    probability,
+                    next_state,
+                })
                 .collect(),
-        }
-    };
+        };
     let mut states: Vec<_> = [0.0, 0.2, 0.1, 0.8, 0.9]
         .into_iter()
         .map(|emit_utility| GenerationStateV1 {
@@ -168,38 +170,77 @@ fn finite_tree_matches_exhaustive_contingent_policies_at_each_budget_and_horizon
         })
         .collect();
     states[0].refinements = vec![
-        refinement(/*cost_units*/ 1, /*utility_charge*/ 0.02, vec![(0.25, 1), (0.75, 2)]),
-        refinement(/*cost_units*/ 2, /*utility_charge*/ 0.15, vec![(1.0, 3)]),
+        refinement(
+            /*cost_units*/ 1,
+            /*utility_charge*/ 0.02,
+            vec![(0.25, 1), (0.75, 2)],
+        ),
+        refinement(
+            /*cost_units*/ 2,
+            /*utility_charge*/ 0.15,
+            vec![(1.0, 3)],
+        ),
     ];
-    states[1].refinements = vec![refinement(/*cost_units*/ 1, /*utility_charge*/ 0.1, vec![(1.0, 3)])];
-    states[2].refinements = vec![refinement(/*cost_units*/ 2, /*utility_charge*/ 0.05, vec![(1.0, 4)])];
-    for utility in [GenerationUtilityV1::ExpectedValue, GenerationUtilityV1::Entropic { risk_aversion: 2.0 }] {
+    states[1].refinements = vec![refinement(
+        /*cost_units*/ 1,
+        /*utility_charge*/ 0.1,
+        vec![(1.0, 3)],
+    )];
+    states[2].refinements = vec![refinement(
+        /*cost_units*/ 2,
+        /*utility_charge*/ 0.05,
+        vec![(1.0, 4)],
+    )];
+    for utility in [
+        GenerationUtilityV1::ExpectedValue,
+        GenerationUtilityV1::Entropic { risk_aversion: 2.0 },
+    ] {
         let solution = solve_generation_control_v1(GenerationControlModelV1 {
-            states: states.clone(), budget_units: 5, horizon: 2, utility,
-        }).unwrap();
+            states: states.clone(),
+            budget_units: 5,
+            horizon: 2,
+            utility,
+        })
+        .unwrap();
         for steps in 0..=2 {
             for budget in 2..=5 {
-                let mut expected = if steps > 0 && budget >= 4 { 0.65_f64 } else { 0.0 };
+                let mut expected = if steps > 0 && budget >= 4 {
+                    0.65_f64
+                } else {
+                    0.0
+                };
                 if steps > 0 && budget >= 3 {
                     // Enumerate all four complete contingent policies, including
                     // suboptimal child actions. No Bellman backup/table is reused.
                     for policy in 0..4 {
                         if (policy & 1 != 0 && (steps < 2 || budget < 4))
-                            || (policy & 2 != 0 && (steps < 2 || budget < 5)) {
+                            || (policy & 2 != 0 && (steps < 2 || budget < 5))
+                        {
                             continue;
                         }
                         let left = if policy & 1 == 0 { 0.2 } else { 0.7 };
                         let right = if policy & 2 == 0 { 0.1 } else { 0.85 };
                         let value = match utility {
                             GenerationUtilityV1::ExpectedValue => 0.25 * left + 0.75 * right,
-                            GenerationUtilityV1::Entropic { risk_aversion } =>
-                                -(0.25 * (-risk_aversion * left).exp() + 0.75 * (-risk_aversion * right).exp()).ln() / risk_aversion,
+                            GenerationUtilityV1::Entropic { risk_aversion } => {
+                                -(0.25 * (-risk_aversion * left).exp()
+                                    + 0.75 * (-risk_aversion * right).exp())
+                                .ln()
+                                    / risk_aversion
+                            }
                         };
                         expected = expected.max(value - 0.02);
                     }
                 }
-                let actual = solution.decision(steps, budget, /*state*/ 0).unwrap().unwrap().value;
-                assert!((actual - expected).abs() < 1e-12, "steps={steps}, budget={budget}: {actual} != {expected}");
+                let actual = solution
+                    .decision(steps, budget, /*state*/ 0)
+                    .unwrap()
+                    .unwrap()
+                    .value;
+                assert!(
+                    (actual - expected).abs() < 1e-12,
+                    "steps={steps}, budget={budget}: {actual} != {expected}"
+                );
             }
         }
     }

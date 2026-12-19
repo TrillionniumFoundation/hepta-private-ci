@@ -7,8 +7,8 @@ use super::NduCoefficientProfileError;
 use super::NduCoefficientProfileV1;
 use super::admit_ndu_coefficient_profile;
 use super::project_z_estimate_to_coefficient_q24;
-use crate::CovarianceConventionV1;
 use crate::ConditionalMomentSampleV1;
+use crate::CovarianceConventionV1;
 use crate::NduCovarianceProfileV1;
 use crate::NduZConversionProfileV1;
 use crate::ZCoordinateConventionV1;
@@ -203,7 +203,7 @@ fn projection_rejects_a_previously_bound_whitened_profile() {
             &conversion,
             /*now_unix_ms*/ 5_000,
         )
-            .expect_err("do not apply a second inverse coordinate transform"),
+        .expect_err("do not apply a second inverse coordinate transform"),
         NduCoefficientProfileError::ProfileMismatch
     );
 }

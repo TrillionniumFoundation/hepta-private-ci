@@ -153,38 +153,65 @@ fn solved_complementary_refinements_charge_before_feedback_and_seal_joint_output
 /// This bridge covers one fixed-cost refinement and a fixed emit cost only.
 /// The owner retains its improvement margin; the reference keeps strict `>`.
 #[test]
-fn near_tie_preserves_owner_margin_with_bounded_one_step_value_loss() -> Result<(), Box<dyn Error>> {
+fn near_tie_preserves_owner_margin_with_bounded_one_step_value_loss() -> Result<(), Box<dyn Error>>
+{
     let mut states: Vec<_> = [0.0, 0.5e-12]
         .into_iter()
-        .map(|emit_utility| GenerationStateV1 { emit_utility, emit_units: 1, refinements: Vec::new() })
+        .map(|emit_utility| GenerationStateV1 {
+            emit_utility,
+            emit_units: 1,
+            refinements: Vec::new(),
+        })
         .collect();
     states[0].refinements.push(GenerationRefinementV1 {
-        cost_units: 1, utility_charge: 0.0,
-        outcomes: vec![GenerationOutcomeV1 { probability: 1.0, next_state: 1 }],
+        cost_units: 1,
+        utility_charge: 0.0,
+        outcomes: vec![GenerationOutcomeV1 {
+            probability: 1.0,
+            next_state: 1,
+        }],
     });
     let solution = solve_generation_control_v1(GenerationControlModelV1 {
-        states, budget_units: 2, horizon: 1, utility: GenerationUtilityV1::ExpectedValue,
+        states,
+        budget_units: 2,
+        horizon: 1,
+        utility: GenerationUtilityV1::ExpectedValue,
     })?;
-    let reference = solution.decision(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?.ok_or("no reference decision")?;
+    let reference = solution
+        .decision(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
+        .ok_or("no reference decision")?;
     let mut owner = FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
-        session_id: 8, budget_macs: 2, emit_macs: 1, refine_macs: 1,
-        max_refinements: 1, portfolio_index: 0,
+        session_id: 8,
+        budget_macs: 2,
+        emit_macs: 1,
+        refine_macs: 1,
+        max_refinements: 1,
+        portfolio_index: 0,
         latent_digest: Digest32::of_bytes(b"near-tie test state"),
     })?;
-    let actions: Vec<_> = solution.action_values(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
+    let actions: Vec<_> = solution
+        .action_values(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
         .into_iter()
         .map(|value| FeedbackActionValueV1 {
             action: match value.action {
                 GenerationActionV1::Emit => FeedbackActionV1::Emit,
-                GenerationActionV1::Refine(index) => { assert_eq!(index, 0); FeedbackActionV1::Refine }
+                GenerationActionV1::Refine(index) => {
+                    assert_eq!(index, 0);
+                    FeedbackActionV1::Refine
+                }
             },
-            value: value.value, cost_macs: u64::from(value.cost_units),
-        }).collect();
+            value: value.value,
+            cost_macs: u64::from(value.cost_units),
+        })
+        .collect();
     let observed = owner.choose(owner.snapshot(), &actions)?;
     assert_eq!(reference.action, GenerationActionV1::Refine(0));
     assert_eq!(observed.action, FeedbackActionV1::Emit);
     let value_loss = reference.value - observed.value;
     assert!(value_loss > 0.0 && value_loss <= 1e-12);
-    assert_eq!((owner.phase(), owner.remaining_macs()), (FeedbackPhaseV1::AwaitOutputs, 1));
+    assert_eq!(
+        (owner.phase(), owner.remaining_macs()),
+        (FeedbackPhaseV1::AwaitOutputs, 1)
+    );
     Ok(())
 }
