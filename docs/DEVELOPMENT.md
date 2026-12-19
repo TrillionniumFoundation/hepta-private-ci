@@ -649,6 +649,30 @@ are qualified. Preserve per-event decoding and error order during recovery. A
 native invocation failure remains NativeBoundary and cannot be reclassified as
 stored corruption, trigger repair, or fall back to the previous computation.
 
+The current Ledger and Artifact migration increments delegate pure validation
+and transition predicates at their existing owner callsites. Ledger delegates
+bounded retrieval assignment validation, authenticated outcome presence/time
+ordering and exact signed credit conservation. Artifact delegates registry,
+lifecycle and iteration state relations. Default Rust implementations remain
+available through the original default feature; an opt-in native boundary error
+does not invoke a Rust fallback.
+
+Their existing Rust writers still own identities, authority and evidence checks,
+predecessor CAS, record encoding, journal append, witness advancement, recovery
+and rollback. These predicate increments do not complete HIA P4 state ownership
+or authorize HIA default activation. Navigation is maintained in the existing
+[Ledger guide](modules/learning.ledger/TECHNICAL.md),
+[Artifact guide](modules/learning.artifacts/TECHNICAL.md), operation maps and both
+source registries.
+
+Required evidence includes the complete current module/FD build and original
+admission checks, public current-bundle raw gates, complete default/native owner
+packages with zero retries and exact compiled-to-JUnit identity equality, and
+Ledger's two `qualification-ack-only-recovery` configurations. The original
+forty-map, Cargo/module registry and document qualification gates bind the real
+final source. Actual run counts and completion states remain in their immutable
+execution receipts; this document does not transfer prior results to a new tree.
+
 Keep main as the formal product line and rewrite/hia-native as the temporary
 integration line. Retire a branch only after its source pins and selected behavior
 are accounted for and the complete source objects have been restored from an

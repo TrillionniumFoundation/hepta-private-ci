@@ -32,6 +32,7 @@ use crate::UnlearningLineageEventV1;
 const MAX_RECORDS: usize = 1_000_000;
 const MAX_CANDIDATES: usize = 128;
 const MAX_RETRIEVAL_CANDIDATES: usize = 512;
+#[cfg(not(feature = "hia-native"))]
 const MAX_RETRIEVAL_SELECTED: usize = 16;
 const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const EVENT_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
@@ -388,6 +389,15 @@ impl LearningLedger {
         Ok(())
     }
 
+    #[cfg(feature = "hia-native")]
+    fn validate_retrieval_assignment(
+        &self,
+        assignment: &RetrievalAssignmentFact,
+    ) -> Result<(), LedgerError> {
+        crate::validation_native::retrieval_assignment(assignment)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     fn validate_retrieval_assignment(
         &self,
         assignment: &RetrievalAssignmentFact,
@@ -671,20 +681,27 @@ impl LearningLedger {
                 ));
             }
         }
-        let allocated = batch
-            .allocations
-            .iter()
-            .try_fold(0_i128, |sum, allocation| {
-                sum.checked_add(i128::from(allocation.credit.raw()))
-                    .ok_or(LedgerError::Arithmetic)
-            })?;
-        let conserved = allocated
-            .checked_add(i128::from(batch.conservation_residual.raw()))
-            .ok_or(LedgerError::Arithmetic)?;
-        if conserved != i128::from(batch.terminal_outcome.raw()) {
-            return Err(LedgerError::CreditConservation);
+        #[cfg(feature = "hia-native")]
+        {
+            crate::validation_native::credit_conservation(batch)
         }
-        Ok(())
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let allocated = batch
+                .allocations
+                .iter()
+                .try_fold(0_i128, |sum, allocation| {
+                    sum.checked_add(i128::from(allocation.credit.raw()))
+                        .ok_or(LedgerError::Arithmetic)
+                })?;
+            let conserved = allocated
+                .checked_add(i128::from(batch.conservation_residual.raw()))
+                .ok_or(LedgerError::Arithmetic)?;
+            if conserved != i128::from(batch.terminal_outcome.raw()) {
+                return Err(LedgerError::CreditConservation);
+            }
+            Ok(())
+        }
     }
 
     fn validate_revocation(&self, revocation: &Revocation) -> Result<(), LedgerError> {
@@ -939,6 +956,14 @@ impl LearningLedger {
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_authenticated_outcome_state(
+    outcome: &AuthenticatedOutcomeRecordV2,
+) -> Result<(), LedgerError> {
+    crate::validation_native::outcome_state(outcome)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_authenticated_outcome_state(
     outcome: &AuthenticatedOutcomeRecordV2,
 ) -> Result<(), LedgerError> {

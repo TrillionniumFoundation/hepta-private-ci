@@ -161,6 +161,12 @@ membership, current trust, corrections/revocations, witness failures and origina
 V3 compatibility. Their listing does not assert that this integrated candidate
 has passed its execution gates.
 
+### Partial HIA validation source boundary
+
+The `hia-native` feature delegates three bounded predicates through `validation_native.rs`, the typed `ledger_validation` bridge and `hia/ledger_validation.hepta`: retrieval candidate/selection and exposure validation, authenticated outcome state and full-width time ordering, and exact signed credit conservation. The default feature keeps the original Rust predicates. Optional values retain explicit presence flags, and credit accumulation keeps the original `i128` result semantics.
+
+`LedgerWriter::append_retrieval_assignment` and `LedgerWriter::append_retrieval_assignment_current` are existing public owner entrypoints. The latter resolves the historical predecessor for an existing record identity or the current tail under the writer lock before using the former. Both retain the same Rust normalization, identity checks, predecessor CAS, durable append and witness advancement. These owner facts do not acquire an external-signature requirement. The HIA kernel neither owns a writer nor grants execution authority.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -262,6 +268,10 @@ Logical revocation and `UnlearningLineageEventV1` preserve audit bytes while exc
 
 [Shared failure, recovery and rollback requirements](../README.md#shared-failure-and-recovery) remain mandatory.
 
+### Native validation failure during append and recovery
+
+An unavailable native boundary, an invalid reply, or a status from another validation domain returns `LedgerError::NativeBoundary` (`LRN-E013`). The native configuration does not execute a Rust fallback. The durable and segmented replay paths preserve this semantic failure instead of treating it as a corrupt tail: a native failure must not truncate, repair, append or publish a witness. Existing corruption, incomplete-tail and indeterminate-write rules remain unchanged.
+
 ## 9. Security, privacy and threat controls
 
 Owned threat entries:
@@ -315,6 +325,12 @@ Current focused test sources (source references, not pass receipts):
 In `codex-rs`, run `just test -p codex-hepta-learning-ledger`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/learning.ledger.md) separately labels target acceptance designs.
 
 [Shared verification and qualification requirements](../README.md#shared-verification-and-qualification) retain the source/merge, failure, compilation and independent-evidence obligations.
+
+### Partial HIA qualification obligations
+
+`validation_native_tests.rs` checks typed field packing, optional presence, full-width time ordering, signed conservation and invalid replies. `validation_native_recovery_tests.rs` exercises the real writer, historical retry and durable/segmented reopen paths, including unchanged file bytes on native failure. `hia/tests/test_ledger_validation_abi.py` binds the current native bundle and compares every reference case with freshly compiled original Rust predicates at O0 and O3.
+
+Qualification requires the complete Ledger package in default and native configurations, plus both configurations with `qualification-ack-only-recovery`; compiled test identities must match executed JUnit identities with zero retries. Source navigation and a partial native predicate implementation do not establish current product execution, independent acceptance, activation or release. Those claims require the existing exact-source qualification gates.
 
 ## 13. Implementation sequence and work packages
 

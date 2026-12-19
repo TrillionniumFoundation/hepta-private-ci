@@ -27,12 +27,47 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/registry.rs",
       "state": "source_implemented",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/registry_native_tests.rs",
+          "symbol": "registry_native_matches_original_validator_for_every_state_pair"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/registry_native_tests.rs",
+          "symbol": "registry_native_preserves_error_priority_and_failed_append_atomicity"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+          "symbol": "artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies"
+        },
+        {
+          "path": "hia/tests/test_artifact_lifecycle_abi.py",
+          "symbol": "run"
+        }
+      ],
       "sourcePathExists": true,
       "designOperation": "artifact_registry_append",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/registry.rs",
+          "symbol": "validate_state_change"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+          "symbol": "registry"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+          "symbol": "artifact_lifecycle"
+        },
+        {
+          "path": "hia/artifact_lifecycle.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42",
+      "sourceSemantics": "The existing ArtifactRegistry::append keeps identifier and idempotence, event and record limits, sequence, hash and state checks in their original order. With hia-native enabled, validate_state_change delegates the complete Candidate/Quarantined/Revoked relation and producer-versus-actor decision to the bounded artifact lifecycle HIA kernel. Producer self-evaluation, already revoked and repeated-state errors retain their original priority and artifact identifiers. Public registry events remain Quarantine and Revoke. Invalid transport or cross-domain status replies return InternalInvariant before registry mutation. The existing registry remains the sole writer; record construction, snapshots, persistence and recovery retain their original owners. Authorization and authority-epoch enforcement remain the responsibility of the existing outer owners; this in-memory append does not introduce either check."
     },
     {
       "operation": "sensor_core_registry_read",
@@ -196,12 +231,47 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
       "state": "source_implemented",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+          "symbol": "lifecycle_native_preserves_every_original_edge_actor_decision_and_digest"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+          "symbol": "lifecycle_native_preserves_digest_authority_and_actor_error_order"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+          "symbol": "artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies"
+        },
+        {
+          "path": "hia/tests/test_artifact_lifecycle_abi.py",
+          "symbol": "run"
+        }
+      ],
       "sourcePathExists": true,
       "designOperation": "lifecycle_journal_append",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "symbol": "validate_artifact_lifecycle_transition"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+          "symbol": "lifecycle"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+          "symbol": "artifact_lifecycle"
+        },
+        {
+          "path": "hia/artifact_lifecycle.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+      "sourceSemantics": "ArtifactLifecycleJournalV2::append retains its original head, actor, producer and event validation before invoking the lifecycle predicate. validate_artifact_lifecycle_transition keeps exact event-digest and identity checks, then uses the opt-in HIA predicate for the complete ten-state edge relation and producer self-decision restriction. The native typed boundary preserves the original error priority and rejects malformed or cross-domain replies as InternalInvariant. The journal still performs its original append only after validation; event hashes, authoritative writer, snapshot encoding and recovery are unchanged, with no duplicate append for comparison."
     },
     {
       "operation": "durable_withdrawal_snapshot",
@@ -235,12 +305,47 @@
       "sourcePath": "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
       "state": "source_implemented",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+          "symbol": "iteration_native_matches_every_original_state_pair"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+          "symbol": "iteration_native_keeps_candidate_rollback_validation_and_failed_transition_atomicity"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+          "symbol": "artifact_native_boundary_rejects_cross_domain_status_and_malformed_replies"
+        },
+        {
+          "path": "hia/tests/test_artifact_lifecycle_abi.py",
+          "symbol": "run"
+        }
+      ],
       "sourcePathExists": true,
       "designOperation": "iteration_transition",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "a0b1fd3db118cba0498209e38ad650850270c807"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+          "symbol": "validate_iteration_transition"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+          "symbol": "iteration"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+          "symbol": "artifact_lifecycle"
+        },
+        {
+          "path": "hia/artifact_lifecycle.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "a0b1fd3db118cba0498209e38ad650850270c807",
+      "sourceSemantics": "IterationLedgerV1::transition retains the event budget, candidate lookup, evidence validation and cloned-candidate update order. The candidate's validate_iteration_transition delegates the complete twelve-state transition predicate to HIA when hia-native is enabled, including terminal-state refusal before invalid-edge reporting. Original transition error strings remain exact. Malformed transport or cross-domain replies fail before candidate mutation. Evidence identifiers, rollback admission, event construction, ledger append, snapshot recovery and the single authoritative writer retain their existing implementation and ordering."
     },
     {
       "operation": "owner_service_open",

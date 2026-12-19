@@ -77,13 +77,34 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-learning-ledger/src/production_tests.rs",
-        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs"
+        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+        "hia/tests/test_ledger_validation_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "append_outcome",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "symbol": "validate_authenticated_outcome_state"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+          "symbol": "outcome_state"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
+          "symbol": "ledger_validation"
+        },
+        {
+          "path": "hia/ledger_validation.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+      "sourceSemantics": "The Rust writer retains authenticated provenance, independent principal validation, decision identity, revocation and linear correction lineage. Under hia-native only terminal/value/watermark presence and full-u64 temporal ordering delegate through outcome_state to the pure HIA kernel; the default feature retains the original Rust predicates. Option presence is distinct from a present zero value."
     },
     {
       "operation": "append_credit_batch",
@@ -94,13 +115,34 @@
       "tests": [
         "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
         "codex-rs/hepta-learning-ledger/src/production_tests.rs",
-        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs"
+        "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+        "hia/tests/test_ledger_validation_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "append_credit_batch",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "symbol": "LearningLedger::validate_credit_batch"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+          "symbol": "credit_conservation"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
+          "symbol": "ledger_validation"
+        },
+        {
+          "path": "hia/ledger_validation.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+      "sourceSemantics": "The Rust owner retains authority, current outcome identity, duplicate and target checks, limits, encoding and durable commit. Under hia-native only exact conservation of signed allocation values plus residual against the outcome value delegates through credit_conservation. The sum has the original i128 semantics over at most 256 signed-i64 allocations; no wrapped-sum or host fallback is accepted."
     },
     {
       "operation": "append_unlearning",
@@ -450,6 +492,84 @@
         "codex-rs/hepta-learning-ledger/src/witness_tests.rs"
       ],
       "sourceSemantics": "Reads bounded frontiers actually recovered and synced by this independent witness handle or published after successful append sync. Full frontier equality includes segment and sealed/open state, even at the same record sequence. It performs no disk scan, witness repair or inference of acknowledgement from a causal Ledger alone."
+    },
+    {
+      "operation": "append_retrieval_assignment",
+      "designOperation": "append_retrieval_assignment",
+      "nativeSymbol": "LedgerWriter::append_retrieval_assignment",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "state": "source_implemented_owner_native_retrieval_assignment",
+      "authority": "none",
+      "mappingClass": "owner_native",
+      "sourcePathExists": true,
+      "sourceSemantics": "Append the exact retrieval-owner assignment using the supplied predecessor through the sole product writer. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority.",
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+        "hia/tests/test_ledger_validation_abi.py"
+      ],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "symbol": "LearningLedger::validate_retrieval_assignment"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+          "symbol": "retrieval_assignment"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
+          "symbol": "ledger_validation"
+        },
+        {
+          "path": "hia/ledger_validation.hepta",
+          "symbol": "f0"
+        }
+      ]
+    },
+    {
+      "operation": "append_retrieval_assignment_current",
+      "designOperation": "append_retrieval_assignment_current",
+      "nativeSymbol": "LedgerWriter::append_retrieval_assignment_current",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "state": "source_implemented_owner_native_retrieval_assignment",
+      "authority": "none",
+      "mappingClass": "owner_native",
+      "sourcePathExists": true,
+      "sourceSemantics": "Select the historical predecessor for an existing record identity or the current tail for a new identity under the sole writer lock; then append the exact retrieval assignment. The Rust owner retains normalization, record identity, predecessor CAS, authority boundaries, encoding, durable writes and witness advancement. Under hia-native only the bounded retrieval set, propensity and exposure predicates delegate to the pure HIA kernel; the default feature retains the Rust predicates. This navigation grants no external-effect or product qualification authority.",
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+        "hia/tests/test_ledger_validation_abi.py"
+      ],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "symbol": "LedgerWriter::append_retrieval_assignment"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+          "symbol": "LearningLedger::validate_retrieval_assignment"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+          "symbol": "retrieval_assignment"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
+          "symbol": "ledger_validation"
+        },
+        {
+          "path": "hia/ledger_validation.hepta",
+          "symbol": "f0"
+        }
+      ]
     }
   ],
   "repositoryControlledGaps": [

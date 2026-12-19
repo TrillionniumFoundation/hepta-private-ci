@@ -30,6 +30,13 @@ mod segments;
 mod shadow;
 mod signed_evidence;
 mod trust_distribution;
+#[cfg(feature = "hia-native")]
+mod validation_native;
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "validation_native_recovery_tests.rs"]
+mod validation_native_recovery_tests;
+#[cfg(all(test, feature = "hia-native"))]
+mod validation_native_test_support;
 mod witness;
 
 #[cfg(feature = "qualification-ack-only-recovery")]
