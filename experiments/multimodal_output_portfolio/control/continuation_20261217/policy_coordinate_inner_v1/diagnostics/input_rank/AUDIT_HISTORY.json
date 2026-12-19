@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.exact-rank-data-audit-history.v1",
+  "first_failed_attempt": {
+    "source": {
+      "bytes": 9397,
+      "sha256": "e962bd9bf0b7a7ac09776763ea25a5c2f537ccf14bf542c6cbef23ca6cdcc6d2",
+      "git_blob": "04c16782dc7d250f43546cfb989e71c0ef125fe6",
+      "lines": 192
+    },
+    "exit_code": 1,
+    "error": "TypeError: string indices must be integers, not 'str' at audit line99; parent manifest files is a name-keyed object, not list. No rank or model executed.",
+    "tool_chunk_id": "03a07d"
+  },
+  "failed_source": {
+    "bytes": 9397,
+    "sha256": "e962bd9bf0b7a7ac09776763ea25a5c2f537ccf14bf542c6cbef23ca6cdcc6d2",
+    "git_blob": "04c16782dc7d250f43546cfb989e71c0ef125fe6",
+    "lines": 192
+  },
+  "final_source": {
+    "bytes": 9371,
+    "sha256": "9a68e2bb7878694ddc4254bfd20cb82e28c77eb1d3d6baa548ce216d8a9ad49f",
+    "git_blob": "b386b2318b4ace492691b450da6e4b4ec6e486c5",
+    "lines": 192
+  },
+  "exact_fix": {
+    "before": "items = {x[\"name\"]: x for x in manifest[\"files\"]}\ncheck(len(items) == len(manifest[\"files\"]) == 489, \"489-listed-originals\")",
+    "after": "items = manifest[\"files\"]\ncheck(type(items) is dict and len(items) == 489, \"489-listed-originals\")"
+  },
+  "final_exit_code": 0,
+  "final_stdout": "{\"file\": \"/tmp/hepta_ndu_20261217/policy_actor_input_rank_v1/EXACT_RANK_RESULT.json\", \"bytes\": 35334, \"sha256\": \"6fcc11cc734c651e9f7e0a82948734766ec0eb82fc47aa6519525c053b259d74\", \"git_blob_computed\": \"a8f1fb368643567b2b9ae89e91d04c15b3da8926\"}\n{\"file\": \"/tmp/hepta_ndu_20261217/policy_actor_input_rank_v1/SAVED_TRAIN_ACTOR_INPUTS.json\", \"bytes\": 31510, \"sha256\": \"a74064cea087326348c797b2123c7664cc7aa9a23c020e47582f0933da761c48\", \"git_blob_computed\": \"2fb707efa2563f85903cebce47b9948a7d13e19e\"}\n{\"exact_fraction_rank\": 18, \"h_only_rank\": 16, \"seven_extra_columns_rank\": 2, \"nullity\": 5, \"declared_relations_rank\": 5, \"declared_relations_span_entire_nullspace\": true, \"unique_complete_input_words\": 40, \"five_action_affine_map_rank\": 90, \"linear_kernel_dimension\": 25, \"selected_control_words\": {\"old_locally_verified_words\": [\"c3998c3b\", \"c3998c3b\"], \"new_both_words_root_message_only\": \"9a8c803f\", \"old_exact\": [\"9214403\", \"2147483648\"], \"new_exact\": [\"4212301\", \"4194304\"], \"equal_actual_delta_exact\": [\"2147483709\", \"2147483648\"], \"delta_minus_one_exact\": [\"61\", \"2147483648\"], \"new_word_original_artifact_received_here\": false}, \"checks_passed\": 1863}\n",
+  "no_actor_or_interval_or_candidate_execution": true,
+  "additional_pure_data_alias_statistics": {
+    "full_input_groups": 40,
+    "history_digest_values": 64,
+    "group_size_frequencies": {
+      "1": 8,
+      "2": 32
+    },
+    "input_groups_with_multiple_history_digests": 24,
+    "rows_in_such_groups": 48
+  }
+}

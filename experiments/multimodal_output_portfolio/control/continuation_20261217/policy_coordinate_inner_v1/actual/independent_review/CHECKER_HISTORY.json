@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.saved-data-checker-history.v1",
+  "candidate_executed": false,
+  "preliminary_probe_failure": {
+    "kind": "schema-inspection AttributeError",
+    "reason": "completed_files is a list; a preliminary display used .items(). Display corrected without touching original data."
+  },
+  "first_full_checker_failure": "ValueError primary: completed list/manifest at line183; original manifest value shape inspection pending; no actor/core execution",
+  "exact_checker_delta": {
+    "before": "             {k: entry[k] for k in (\"bytes\", \"sha256\")} == manifest[\"files\"][entry[\"name\"]],",
+    "after": "             entry == manifest[\"files\"][entry[\"name\"]],",
+    "reason": "manifest value includes name as well as bytes and sha256; compare the entire exact three-field record instead of a two-field projection"
+  },
+  "first_source_identity": {
+    "bytes": 23022,
+    "sha256": "d8f0595bc596439f2a033b732cecfd315c7297d8cdaf7182193f1911866afcf6",
+    "git_blob": "d6138cd4a7038b66383b3784e815d31893a54b5e",
+    "lines": 357
+  },
+  "final_source_identity": {
+    "bytes": 22985,
+    "sha256": "5b4da209e5dbb362eb0b05f2070e3ee123f11f3853d372af490718be7c0f9ac7",
+    "git_blob": "af66f78728b218351917d1f5d6d9ca114a6634e3",
+    "lines": 357
+  },
+  "final_execution": {
+    "chunk_id": "8d68b4",
+    "wall_time_seconds": 0.000020061,
+    "exit_code": 0,
+    "original_token_count": 73,
+    "output": "{\"complete\": true, \"checks\": 478057, \"files\": 60, \"bytes\": 10037249, \"candidates\": 920, \"unique_laws\": 40, \"selected\": 855, \"bias\": 919, \"transitions\": [134, 839, 855], \"bias_transitions\": [886, 919], \"output_root\": \"/tmp/hepta_ndu_20261217/policy_coordinate_independent_actual_audit_v1\"}\n"
+  },
+  "original_scientific_bytes_mutated": false
+}

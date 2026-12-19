@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.policy-coordinate.root-reported-actual-summary.v1",
+  "provenance": "Parent /root collaboration message in current task; not a fetched normal H receipt or complete artifact reception",
+  "job_id": "1a28eba4313-774e-8da4",
+  "reported_status": "succeeded",
+  "reported_candidates_completed": 920,
+  "reported_candidates_in_box": 920,
+  "reported_actor_calls": 66600,
+  "reported_original_reference_calls": 6,
+  "reported_wall_seconds_decimal": "32.1166",
+  "reported_cpu_seconds_decimal": "28.1227",
+  "reported_peak_rss_bytes": 341381120,
+  "selected_all": {
+    "candidate_index": 855,
+    "coordinate": 106,
+    "parameter": "policy_w[4,18]",
+    "input": "text requested mask, constant 1 on this fixed cohort",
+    "step": "1",
+    "sign": 1
+  },
+  "selected_bias": {
+    "candidate_index": 919,
+    "coordinate": 114,
+    "parameter": "policy_b[4]",
+    "step": "1",
+    "sign": 1
+  },
+  "reported_train_count_laws_equal": true,
+  "reported_train_ce_gain_decimal_approx": "0.03113842096",
+  "reported_eval_ce_gain_decimal_approx": {
+    "all": "0.0203871332",
+    "bias": "0.0204593790"
+  },
+  "reported_eval_all_text_weighted_quality_change_decimal_approx": "-0.000009398",
+  "reported_main_stop_count_shift": [
+    4,
+    6
+  ],
+  "reported_fee_before_decimal": "0.25",
+  "reported_fee_after_decimal": "0.2294921875",
+  "artifacts_expected": 60,
+  "complete_artifacts_received_here": false,
+  "normal_status_original_pin": null,
+  "result_original_pin": null,
+  "independent_recomputation": false,
+  "used_to_change_frozen_scan": false,
+  "declared_quality_floor": null,
+  "interpretation_limits": [
+    "constant input coefficient update retains original state-dependent W; it is not a new feedback feature",
+    "real-arithmetic constant-feature and bias offsets can differ after F32 coefficient addition and linear accumulation",
+    "positive finite CE does not imply componentwise policy-weighted quality improvement",
+    "no eval-based threshold or selection changes"
+  ]
+}
