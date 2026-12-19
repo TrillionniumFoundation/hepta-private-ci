@@ -1,0 +1,3127 @@
+{
+  "schema": "hepta.affine-yz-actions-v2.control-theory-review.v1",
+  "package": "7243e54bec50d9b908a104a5ea6155f75cce5446",
+  "source": "0a263443d951ba28eb2f989f0dc9767625af5423",
+  "tree": "83d6357c137b7c63753484de8c49229f63d07ef3",
+  "base": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+  "review_scope": {
+    "helper_lines": 423,
+    "workflow_lines": 114,
+    "protocol_lines": 56,
+    "resource_lines": 82,
+    "full_source_read": "Operative helper/workflow/protocol; current two affine postimages inherited from independent full review1206dd; lib8line export previously reviewed. Not74source semantic reread.",
+    "fresh_fixed_source_reads": 8,
+    "old_pin_tuples_inherited": 72,
+    "tree_objects_rehashed": 11,
+    "tree_entries_rehashed": 456,
+    "required": 37,
+    "new_affine_definitions_recounted": 11
+  },
+  "counts": {
+    "records": 275,
+    "passed": 254,
+    "reader_false_entries_retained": 21,
+    "unresolved": 0
+  },
+  "checks": [
+    {
+      "name": "helper forward unique 0",
+      "pass": true,
+      "detail": "source"
+    },
+    {
+      "name": "helper forward unique 1",
+      "pass": true,
+      "detail": "tree"
+    },
+    {
+      "name": "helper forward unique 2",
+      "pass": true,
+      "detail": "gate"
+    },
+    {
+      "name": "helper forward unique 3",
+      "pass": true,
+      "detail": "workflow"
+    },
+    {
+      "name": "helper forward unique 4",
+      "pass": true,
+      "detail": "RUST_PINS"
+    },
+    {
+      "name": "helper forward unique 5",
+      "pass": true,
+      "detail": "FORMAT_RUST_PINS"
+    },
+    {
+      "name": "helper forward unique 6",
+      "pass": true,
+      "detail": "ARCHIVED_RUST"
+    },
+    {
+      "name": "helper forward unique 7",
+      "pass": true,
+      "detail": "receipt_schema"
+    },
+    {
+      "name": "helper forward unique 8",
+      "pass": true,
+      "detail": "RUN_schema"
+    },
+    {
+      "name": "helper forward unique 9",
+      "pass": true,
+      "detail": "eight_Rust_partition"
+    },
+    {
+      "name": "helper forward unique 10",
+      "pass": true,
+      "detail": "format_distance"
+    },
+    {
+      "name": "helper forward unique 11",
+      "pass": true,
+      "detail": "format_paths"
+    },
+    {
+      "name": "helper forward unique 12",
+      "pass": true,
+      "detail": "history_distance"
+    },
+    {
+      "name": "helper forward unique 13",
+      "pass": true,
+      "detail": "history_paths"
+    },
+    {
+      "name": "helper forward unique 14",
+      "pass": true,
+      "detail": "complete_Rust_partition_message"
+    },
+    {
+      "name": "helper forward exact",
+      "pass": true
+    },
+    {
+      "name": "helper reverse unique 0",
+      "pass": true,
+      "detail": "complete_Rust_partition_message"
+    },
+    {
+      "name": "helper reverse unique 1",
+      "pass": true,
+      "detail": "history_paths"
+    },
+    {
+      "name": "helper reverse unique 2",
+      "pass": true,
+      "detail": "history_distance"
+    },
+    {
+      "name": "helper reverse unique 3",
+      "pass": true,
+      "detail": "format_paths"
+    },
+    {
+      "name": "helper reverse unique 4",
+      "pass": true,
+      "detail": "format_distance"
+    },
+    {
+      "name": "helper reverse unique 5",
+      "pass": true,
+      "detail": "eight_Rust_partition"
+    },
+    {
+      "name": "helper reverse unique 6",
+      "pass": true,
+      "detail": "RUN_schema"
+    },
+    {
+      "name": "helper reverse unique 7",
+      "pass": true,
+      "detail": "receipt_schema"
+    },
+    {
+      "name": "helper reverse unique 8",
+      "pass": true,
+      "detail": "ARCHIVED_RUST"
+    },
+    {
+      "name": "helper reverse unique 9",
+      "pass": true,
+      "detail": "FORMAT_RUST_PINS"
+    },
+    {
+      "name": "helper reverse unique 10",
+      "pass": true,
+      "detail": "RUST_PINS"
+    },
+    {
+      "name": "helper reverse unique 11",
+      "pass": true,
+      "detail": "workflow"
+    },
+    {
+      "name": "helper reverse unique 12",
+      "pass": true,
+      "detail": "gate"
+    },
+    {
+      "name": "helper reverse unique 13",
+      "pass": true,
+      "detail": "tree"
+    },
+    {
+      "name": "helper reverse unique 14",
+      "pass": true,
+      "detail": "source"
+    },
+    {
+      "name": "helper reverse exact",
+      "pass": true
+    },
+    {
+      "name": "workflow forward unique 0",
+      "pass": true,
+      "detail": "push_path"
+    },
+    {
+      "name": "workflow forward unique 1",
+      "pass": true,
+      "detail": "concurrency"
+    },
+    {
+      "name": "workflow forward unique 2",
+      "pass": true,
+      "detail": "gate_env"
+    },
+    {
+      "name": "workflow forward unique 3",
+      "pass": true,
+      "detail": "out_env"
+    },
+    {
+      "name": "workflow forward unique 4",
+      "pass": true,
+      "detail": "engineering_sparse"
+    },
+    {
+      "name": "workflow forward unique 5",
+      "pass": true,
+      "detail": "source_checkout"
+    },
+    {
+      "name": "workflow forward unique 6",
+      "pass": true,
+      "detail": "source_event"
+    },
+    {
+      "name": "workflow forward unique 7",
+      "pass": true,
+      "detail": "new_artifact_output"
+    },
+    {
+      "name": "workflow forward exact",
+      "pass": true
+    },
+    {
+      "name": "workflow reverse unique 0",
+      "pass": true,
+      "detail": "new_artifact_output"
+    },
+    {
+      "name": "workflow reverse unique 1",
+      "pass": true,
+      "detail": "source_event"
+    },
+    {
+      "name": "workflow reverse unique 2",
+      "pass": true,
+      "detail": "source_checkout"
+    },
+    {
+      "name": "workflow reverse unique 3",
+      "pass": true,
+      "detail": "engineering_sparse"
+    },
+    {
+      "name": "workflow reverse unique 4",
+      "pass": true,
+      "detail": "out_env"
+    },
+    {
+      "name": "workflow reverse unique 5",
+      "pass": true,
+      "detail": "gate_env"
+    },
+    {
+      "name": "workflow reverse unique 6",
+      "pass": true,
+      "detail": "concurrency"
+    },
+    {
+      "name": "workflow reverse unique 7",
+      "pass": true,
+      "detail": "push_path"
+    },
+    {
+      "name": "workflow reverse exact",
+      "pass": true
+    },
+    {
+      "name": "RUN old field schema",
+      "pass": true
+    },
+    {
+      "name": "RUN old field source_commit",
+      "pass": true
+    },
+    {
+      "name": "RUN old field source_tree",
+      "pass": true
+    },
+    {
+      "name": "RUN old field pins",
+      "pass": true
+    },
+    {
+      "name": "RUN old field engineering_sources",
+      "pass": true
+    },
+    {
+      "name": "RUN old field all_changed_paths",
+      "pass": true
+    },
+    {
+      "name": "RUN old field reviewed_contract",
+      "pass": true
+    },
+    {
+      "name": "RUN old field required_test_source_bindings",
+      "pass": true
+    },
+    {
+      "name": "RUN old field format_rust_pins",
+      "pass": true
+    },
+    {
+      "name": "RUN old field history_changed_rust",
+      "pass": true
+    },
+    {
+      "name": "RUN old field all_history_changed_paths",
+      "pass": true
+    },
+    {
+      "name": "RUN old field format_scope",
+      "pass": true
+    },
+    {
+      "name": "RUN old field archived_rust",
+      "pass": true
+    },
+    {
+      "name": "RUN forward exact",
+      "pass": true
+    },
+    {
+      "name": "RUN new field archived_rust",
+      "pass": true
+    },
+    {
+      "name": "RUN new field format_scope",
+      "pass": true
+    },
+    {
+      "name": "RUN new field all_history_changed_paths",
+      "pass": true
+    },
+    {
+      "name": "RUN new field history_changed_rust",
+      "pass": true
+    },
+    {
+      "name": "RUN new field format_rust_pins",
+      "pass": true
+    },
+    {
+      "name": "RUN new field required_test_source_bindings",
+      "pass": true
+    },
+    {
+      "name": "RUN new field reviewed_contract",
+      "pass": true
+    },
+    {
+      "name": "RUN new field all_changed_paths",
+      "pass": true
+    },
+    {
+      "name": "RUN new field engineering_sources",
+      "pass": true
+    },
+    {
+      "name": "RUN new field pins",
+      "pass": true
+    },
+    {
+      "name": "RUN new field source_tree",
+      "pass": true
+    },
+    {
+      "name": "RUN new field source_commit",
+      "pass": true
+    },
+    {
+      "name": "RUN new field schema",
+      "pass": true
+    },
+    {
+      "name": "RUN reverse exact",
+      "pass": true
+    },
+    {
+      "name": "aux exact need",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity need",
+      "pass": false,
+      "detail": {
+        "git": "bc649dac999dc43a6645f18540dbfec5f3699617",
+        "bytes": 72,
+        "sha256": "bb3f7ff1e3116562b6f5df3a01682ea54e9a843aa823d6bf4b34b4ed04147281",
+        "expected_bytes": 73,
+        "expected_sha256": "f84eba4fbe9c9f241b68c2185d67c80d4701cc83d491a1de62b87f2d3cb009df"
+      },
+      "superseded": true,
+      "resolution": "Independent reader trimmed one terminal LF; literal-boundary replay below corrects the bookkeeping only."
+    },
+    {
+      "name": "aux exact identity",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity identity",
+      "pass": true,
+      "detail": {
+        "git": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59",
+        "bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "expected_bytes": 192,
+        "expected_sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203"
+      }
+    },
+    {
+      "name": "aux exact identity_file",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity identity_file",
+      "pass": false,
+      "detail": {
+        "git": "a540ec1c94713ab9afe29f30c15dd2939eb437db",
+        "bytes": 493,
+        "sha256": "db4bd01d73a8b6a77ffae3a3fb058efd3de0f66f11380e53b1e4fb70bfac228b",
+        "expected_bytes": 494,
+        "expected_sha256": "aafc8bc8daa4dc98bb28c6226f8afbffe5c870fd8e9c5a28c145a93631e08753"
+      },
+      "superseded": true,
+      "resolution": "Independent reader trimmed one terminal LF; literal-boundary replay below corrects the bookkeeping only."
+    },
+    {
+      "name": "aux exact protected_lines",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity protected_lines",
+      "pass": false,
+      "detail": {
+        "git": "4940435ffcf14163eab910cf3e56d1ed215e89e2",
+        "bytes": 222,
+        "sha256": "df8585794b328ef52e18ebe38ed4ec55edf287e081ef40b00fefadd0469a50f7",
+        "expected_bytes": 223,
+        "expected_sha256": "540e2190d373c79706e2f24335daeab123f2d23827498f7b18be8e0047388ca2"
+      },
+      "superseded": true,
+      "resolution": "Independent reader trimmed one terminal LF; literal-boundary replay below corrects the bookkeeping only."
+    },
+    {
+      "name": "aux exact owned",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity owned",
+      "pass": false,
+      "detail": {
+        "git": "287440813406665fdda450e42d8efd3f4355b4f2",
+        "bytes": 516,
+        "sha256": "687c31ee777a8e75ae946b58d5912b3981ce3ae46f8d7c458717a440c4f0848f",
+        "expected_bytes": 517,
+        "expected_sha256": "aa116afc699587e7d596dafd11dbeb3d7f91fd6204fbd9af4974fbd8b184d561"
+      },
+      "superseded": true,
+      "resolution": "Independent reader trimmed one terminal LF; literal-boundary replay below corrects the bookkeeping only."
+    },
+    {
+      "name": "aux exact save",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity save",
+      "pass": true,
+      "detail": {
+        "git": "612ae14e3ebdb7338c1f1754fc6d932a8b79a3be",
+        "bytes": 321,
+        "sha256": "b2073d5c1ae8b1b3023f14d50ff7563a9854d8b48cb2c99e51c87156cd18c95e",
+        "expected_bytes": 321,
+        "expected_sha256": "b2073d5c1ae8b1b3023f14d50ff7563a9854d8b48cb2c99e51c87156cd18c95e"
+      }
+    },
+    {
+      "name": "aux exact save_json",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity save_json",
+      "pass": true,
+      "detail": {
+        "git": "087777422ae8a33e42eaf01727b0b8c97fec724e",
+        "bytes": 131,
+        "sha256": "9198c8934fa6ceb7c5b8cf8d8d467c7d59ceb775ed8dfed504ab45895cdd0961",
+        "expected_bytes": 131,
+        "expected_sha256": "9198c8934fa6ceb7c5b8cf8d8d467c7d59ceb775ed8dfed504ab45895cdd0961"
+      }
+    },
+    {
+      "name": "aux exact absent",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity absent",
+      "pass": true,
+      "detail": {
+        "git": "f01e367e01911074078b5922c2c850d0dfa8ff29",
+        "bytes": 150,
+        "sha256": "3a7a3aa274503846a09c649dc4993f6569a87cc14b747ea053620ac6aae49e10",
+        "expected_bytes": 150,
+        "expected_sha256": "3a7a3aa274503846a09c649dc4993f6569a87cc14b747ea053620ac6aae49e10"
+      }
+    },
+    {
+      "name": "aux exact cleanup",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity cleanup",
+      "pass": true,
+      "detail": {
+        "git": "9e887ae3281ebfafcd696b9b617174e5cb2a457e",
+        "bytes": 875,
+        "sha256": "666759acbbba389442f3e2f27bbd28ea7b6b30b95606c2724509ff59d80a0a83",
+        "expected_bytes": 875,
+        "expected_sha256": "666759acbbba389442f3e2f27bbd28ea7b6b30b95606c2724509ff59d80a0a83"
+      }
+    },
+    {
+      "name": "aux exact run",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity run",
+      "pass": true,
+      "detail": {
+        "git": "7d291c699740a79e5a01606ffa11daec66389343",
+        "bytes": 2359,
+        "sha256": "68bb81ff6b1dce3fa49257f8d9f7abe89631f939936601ceb43c90fd467490dc",
+        "expected_bytes": 2359,
+        "expected_sha256": "68bb81ff6b1dce3fa49257f8d9f7abe89631f939936601ceb43c90fd467490dc"
+      }
+    },
+    {
+      "name": "aux exact git",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity git",
+      "pass": true,
+      "detail": {
+        "git": "ee4f9febb5d351555678b666180f3c3ed9ad350e",
+        "bytes": 207,
+        "sha256": "e681f6bdae4adab16ab865bf208cf38faa9d184028cf3f81d40062b49e5eddd6",
+        "expected_bytes": 207,
+        "expected_sha256": "e681f6bdae4adab16ab865bf208cf38faa9d184028cf3f81d40062b49e5eddd6"
+      }
+    },
+    {
+      "name": "aux exact text",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity text",
+      "pass": true,
+      "detail": {
+        "git": "4b3c2c3a9335be4f9632bb698d41e0e12fc84734",
+        "bytes": 60,
+        "sha256": "8db20f0dafb2d93f662616f20dcef9d023a21bf5110ac00443a45517ed902938",
+        "expected_bytes": 60,
+        "expected_sha256": "8db20f0dafb2d93f662616f20dcef9d023a21bf5110ac00443a45517ed902938"
+      }
+    },
+    {
+      "name": "aux exact snapshot",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity snapshot",
+      "pass": true,
+      "detail": {
+        "git": "5dcd586d90b6067bbc1165b9d7341fef12e9c84b",
+        "bytes": 3089,
+        "sha256": "a9fd4f6dd12365bd081524e9892beccb548c8152582e7c4552d1d9c5a92ab8bd",
+        "expected_bytes": 3089,
+        "expected_sha256": "a9fd4f6dd12365bd081524e9892beccb548c8152582e7c4552d1d9c5a92ab8bd"
+      }
+    },
+    {
+      "name": "aux exact retain_junit_original",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity retain_junit_original",
+      "pass": true,
+      "detail": {
+        "git": "9bf90a6c29a2357dd3b9d87854c9a85fbc2a26ab",
+        "bytes": 772,
+        "sha256": "00f5089dc20d5754afa5e7ec65b297f1a9d7430ca38a17ff9207de94fad0f26e",
+        "expected_bytes": 772,
+        "expected_sha256": "00f5089dc20d5754afa5e7ec65b297f1a9d7430ca38a17ff9207de94fad0f26e"
+      }
+    },
+    {
+      "name": "aux exact retain_junit",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity retain_junit",
+      "pass": true,
+      "detail": {
+        "git": "1f02265bcd7dbd3e4f8d0afe9f2ea06160febfa2",
+        "bytes": 1022,
+        "sha256": "778209465497ab14fcd04995030a141416fce2aa66d28240ca1ebdebde3961f7",
+        "expected_bytes": 1022,
+        "expected_sha256": "778209465497ab14fcd04995030a141416fce2aa66d28240ca1ebdebde3961f7"
+      }
+    },
+    {
+      "name": "aux exact interrupted",
+      "pass": true
+    },
+    {
+      "name": "aux body supplied identity interrupted",
+      "pass": true,
+      "detail": {
+        "git": "6656ee5e6d242b54e1f7ecbc4be0ff5098af2e91",
+        "bytes": 94,
+        "sha256": "5dc3893937d57574a089113d52d7abf0280503465a485fe6853aea38c806eb90",
+        "expected_bytes": 94,
+        "expected_sha256": "5dc3893937d57574a089113d52d7abf0280503465a485fe6853aea38c806eb90"
+      }
+    },
+    {
+      "name": "aux literal boundary need",
+      "pass": false,
+      "detail": {
+        "bytes": 74,
+        "sha256": "23068793cf9a198a0108a179abc2384974ac38e2ca5f1255c60d58cf30956dde"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary identity",
+      "pass": false,
+      "detail": {
+        "bytes": 193,
+        "sha256": "07557cb7fb4ea3d7cba269ce7c40bd427bcba7eccc5be6bff7a34372f435b6bf"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary identity_file",
+      "pass": false,
+      "detail": {
+        "bytes": 495,
+        "sha256": "14838437465780f378ed83f4be42bca8411f70410777f059d5758f03e50f92ae"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary protected_lines",
+      "pass": false,
+      "detail": {
+        "bytes": 224,
+        "sha256": "b815a98c72817342c99e8b9a7b149f397d8e637911ce0b8e5fc43b241afb6e11"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary owned",
+      "pass": false,
+      "detail": {
+        "bytes": 518,
+        "sha256": "ea84259c2624f13e549b3bb1aa82ed0fed3d55b43fc8ff3ed82958b83cc913c1"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary save",
+      "pass": false,
+      "detail": {
+        "bytes": 322,
+        "sha256": "ec21e56b46ec2f00f2ae4c24a23b369a0d7a6c107e9fea8c318a4052ba37fec1"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary save_json",
+      "pass": false,
+      "detail": {
+        "bytes": 132,
+        "sha256": "00d778dafe3a59480b3de487d55fa3026a83688577c11ffdf13beb4cb5f48d08"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary absent",
+      "pass": false,
+      "detail": {
+        "bytes": 151,
+        "sha256": "6b66ae68239a59d9ed4d246129fc6534c71ef9a122ac13d8654ed63236443de3"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary cleanup",
+      "pass": false,
+      "detail": {
+        "bytes": 876,
+        "sha256": "66b0f43d958024ad2e1c255445426d5a0c13cda1d30868a11e20dda4913074dc"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary run",
+      "pass": false,
+      "detail": {
+        "bytes": 2360,
+        "sha256": "59aa2a7d3003e04dbb0c9a3f50c654380b489782c624aaa3431a0a6d051141d7"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary git",
+      "pass": false,
+      "detail": {
+        "bytes": 208,
+        "sha256": "63f6c3bd274c62adb8ddbaf8b60fae3bcf96aad34ab47be76b812f47a096687e"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary text",
+      "pass": false,
+      "detail": {
+        "bytes": 61,
+        "sha256": "418e88e43f293b7a12c7f8ebfdf93b54ef7797c0cef1f18b07d41493f9100712"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary snapshot",
+      "pass": false,
+      "detail": {
+        "bytes": 3090,
+        "sha256": "48f502ef6d700ee3a0dc6a19ee699453790788324bc309e164e9f457c6cf1f79"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary retain_junit_original",
+      "pass": false,
+      "detail": {
+        "bytes": 773,
+        "sha256": "e291d1a9a3504e4c5e52b3b8df25341a093ebccab7e4c76e4fac41582f2b83cc"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary retain_junit",
+      "pass": false,
+      "detail": {
+        "bytes": 1023,
+        "sha256": "a4f021b0cc503fa3fae12ee0e0c101dce44a132bf8111686c15d748f3334f75c"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "aux literal boundary interrupted",
+      "pass": false,
+      "detail": {
+        "bytes": 95,
+        "sha256": "a3d5aa7861f3204ec24f9345a30768dec28111e209e8dd938f88bf74e23e257b"
+      },
+      "superseded": true,
+      "resolution": "Author span excludes the last LF before next top-level block; correction removes exactly that LF, preserving all body bytes."
+    },
+    {
+      "name": "tree canonical root",
+      "pass": true,
+      "detail": {
+        "sha": "83d6357c137b7c63753484de8c49229f63d07ef3",
+        "entries": 56
+      }
+    },
+    {
+      "name": "tree canonical codex-rs",
+      "pass": true,
+      "detail": {
+        "sha": "33f35c547f2a1c1e2cd9d03595a5e954df44d45f",
+        "entries": 166
+      }
+    },
+    {
+      "name": "tree parent link codex-rs",
+      "pass": true
+    },
+    {
+      "name": "tree canonical .cargo",
+      "pass": true,
+      "detail": {
+        "sha": "2bda429a2fe745dd75b8c2d00789c8b9174ac39b",
+        "entries": 1
+      }
+    },
+    {
+      "name": "tree parent link .cargo",
+      "pass": true
+    },
+    {
+      "name": "tree canonical scripts",
+      "pass": true,
+      "detail": {
+        "sha": "3006ab1907ba897df39717b306f21e0f3a0deb43",
+        "entries": 148
+      }
+    },
+    {
+      "name": "tree parent link scripts",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/.cargo",
+      "pass": true,
+      "detail": {
+        "sha": "a3f7c485d1e6fd65ea0faf8bd03ea66a491ca67a",
+        "entries": 2
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/.cargo",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/.config",
+      "pass": true,
+      "detail": {
+        "sha": "73de22b750c45359648b9340626f119b1c752c4b",
+        "entries": 1
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/.config",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/hepta-contracts",
+      "pass": true,
+      "detail": {
+        "sha": "90886c74c21e738f6e4173b1507c287922debf48",
+        "entries": 9
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/hepta-contracts",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/hepta-types",
+      "pass": true,
+      "detail": {
+        "sha": "cd49963da777d8d87848b6a144d412d9dc460010",
+        "entries": 9
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/hepta-types",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/hepta-ndu/src/bin",
+      "pass": true,
+      "detail": {
+        "sha": "11b3cbe624af89ab16f6804f96da8c233d0dd37a",
+        "entries": 5
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/hepta-ndu/src/bin",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/hepta-ndu",
+      "pass": true,
+      "detail": {
+        "sha": "153c6dac6ee8a23d8c2d7f32f4cdbea83f72d83d",
+        "entries": 5
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/hepta-ndu",
+      "pass": true
+    },
+    {
+      "name": "tree canonical codex-rs/hepta-ndu/src",
+      "pass": true,
+      "detail": {
+        "sha": "f05f29c4ea16c368fde780b53e0dbe9f4fd66976",
+        "entries": 54
+      }
+    },
+    {
+      "name": "tree parent link codex-rs/hepta-ndu/src",
+      "pass": true
+    },
+    {
+      "name": "pin current tree .cargo/config.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree AGENTS.md",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/.cargo/config.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/.config/nextest.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/Cargo.lock",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/Cargo.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-contracts/Cargo.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/Cargo.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/covariance.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/error.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/evaluator.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/fixed.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/group_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/group.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/hardening.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/information_action.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/lib.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/model.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/owner_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/owner.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/preference_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/preference.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/projection_journal.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/projection_store.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/recursive.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/scoring.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/z_conversion.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-types/Cargo.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/rust-toolchain.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/rustfmt.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree justfile",
+      "pass": true
+    },
+    {
+      "name": "pin current tree scripts/format.py",
+      "pass": true
+    },
+    {
+      "name": "pin current tree scripts/just-shell.py",
+      "pass": true
+    },
+    {
+      "name": "pin current tree scripts/pyproject.toml",
+      "pass": true
+    },
+    {
+      "name": "pin current tree scripts/run-nextest.py",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "pin current tree codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "74 pins exact closure",
+      "pass": true
+    },
+    {
+      "name": "only two fmt pins changed",
+      "pass": true,
+      "detail": [
+        {
+          "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+          "bytes": 14603,
+          "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+          "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+          "bytes": 16003,
+          "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+          "git_blob": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288"
+        }
+      ]
+    },
+    {
+      "name": "fresh compare metadata",
+      "pass": true
+    },
+    {
+      "name": "fresh 188 paths exact",
+      "pass": true
+    },
+    {
+      "name": "8 Rust 3 live plus 5 archive exact",
+      "pass": true
+    },
+    {
+      "name": "fresh source tree and parent",
+      "pass": false,
+      "detail": {
+        "shape": [
+          "sha",
+          "message",
+          "url",
+          "html_url",
+          "diff",
+          "files",
+          "repository_full_name",
+          "comments",
+          "author",
+          "committer",
+          "created_at",
+          "git_author_email",
+          "display_url",
+          "display_title"
+        ]
+      },
+      "superseded": true,
+      "resolution": "Connector fetch_commit omits tree/parents. Do not infer missing fields. Full source Git commit object is separately retained in binding; fresh compare and three exact source-path reads verified."
+    },
+    {
+      "name": "fresh live source codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "fresh live source codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fresh live source codex-rs/hepta-ndu/src/lib.rs",
+      "pass": true
+    },
+    {
+      "name": "37 required unchanged",
+      "pass": true
+    },
+    {
+      "name": "3 live only and package unchanged",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention need",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention identity",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention identity_file",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention protected_lines",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention owned",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention save",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention save_json",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention absent",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention cleanup",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention run",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention git",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention text",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention snapshot",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention retain_junit_original",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention retain_junit",
+      "pass": true
+    },
+    {
+      "name": "aux supplied exact byte convention interrupted",
+      "pass": true
+    },
+    {
+      "name": "fresh commit identity only",
+      "pass": true
+    },
+    {
+      "name": "retained normal commit metadata matches Merkle root",
+      "pass": true
+    },
+    {
+      "name": "fresh raw Git commit tree and exact parent",
+      "pass": true
+    },
+    {
+      "name": "fresh archive source experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "pass": true,
+      "detail": {
+        "git": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+        "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+        "bytes": 14603
+      }
+    },
+    {
+      "name": "fresh archive source experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "pass": true,
+      "detail": {
+        "git": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288",
+        "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+        "bytes": 16003
+      }
+    },
+    {
+      "name": "fresh archive source experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+      "pass": true,
+      "detail": {
+        "git": "50f1b908055209ad623d9c8eaef60e2391af949e",
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "bytes": 14148
+      }
+    },
+    {
+      "name": "fresh archive source experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+      "pass": true,
+      "detail": {
+        "git": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "bytes": 14631
+      }
+    },
+    {
+      "name": "fresh archive source experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+      "pass": true,
+      "detail": {
+        "git": "64574bd53bf6c5f181200bdbf692be917de95a98",
+        "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+        "bytes": 9630
+      }
+    },
+    {
+      "name": "RUN engineering self pin helper",
+      "pass": true
+    },
+    {
+      "name": "RUN engineering self pin workflow",
+      "pass": true
+    },
+    {
+      "name": "RUN unchanged keys outside explicit13",
+      "pass": true
+    },
+    {
+      "name": "historical188 complete exact",
+      "pass": true
+    },
+    {
+      "name": "required binding37 exact identity",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_exact_mean_and_covariance_are_not_renormalized",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_rotation_transforms_innovation_driver_and_z_together",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_two_levels_enclose_the_exact_recursive_rational",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_extreme_net_minus_128_fits_without_clamping",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+      "pass": true
+    },
+    {
+      "name": "actual new affine definition affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+      "pass": true
+    },
+    {
+      "name": "unchanged declared command and artifact limits",
+      "pass": true
+    },
+    {
+      "name": "source base byte arithmetic",
+      "pass": true
+    },
+    {
+      "name": "historical failure/new result remain distinct",
+      "pass": true
+    }
+  ],
+  "reader_aborted_attempts": [
+    {
+      "stage": "tree hash bookkeeping",
+      "error": "TypeError: a.push is not a function",
+      "cause": "Our SHA1 helper expects a plain Array; supplied Uint8Array to this data-only check. Retried with plain bytes; no candidate code ran."
+    }
+  ],
+  "normal_git_commit": {
+    "sha": "0a263443d951ba28eb2f989f0dc9767625af5423",
+    "node_id": "C_kwDOTrgxoNoAKDBhMjYzNDQzZDk1MWJhMjhlYjJmOTg5ZjBkYzk3Njc2MjVhZjU0MjM",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/0a263443d951ba28eb2f989f0dc9767625af5423",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0a263443d951ba28eb2f989f0dc9767625af5423",
+    "author": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-19T15:40:38Z"
+    },
+    "committer": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-19T15:40:38Z"
+    },
+    "tree": {
+      "sha": "83d6357c137b7c63753484de8c49229f63d07ef3",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/83d6357c137b7c63753484de8c49229f63d07ef3"
+    },
+    "message": "Preserve 176 passing affine NDU tests and failed format guard; apply reviewed original formatting postimages",
+    "parents": [
+      {
+        "sha": "65765581b3effd8d5ede08dc45baf936ab9f8e6a",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/65765581b3effd8d5ede08dc45baf936ab9f8e6a",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/65765581b3effd8d5ede08dc45baf936ab9f8e6a"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "normal_compare": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "base": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+    "head": "0a263443d951ba28eb2f989f0dc9767625af5423",
+    "status": "ahead",
+    "ahead_by": 7,
+    "behind_by": 0,
+    "total_commits": 7,
+    "too_large": null,
+    "base_commit": {
+      "sha": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/85399b21ad734277bd969a55d9e6491fc4c35b84",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/85399b21ad734277bd969a55d9e6491fc4c35b84"
+    },
+    "merge_base_commit": {
+      "sha": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/85399b21ad734277bd969a55d9e6491fc4c35b84",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/85399b21ad734277bd969a55d9e6491fc4c35b84"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/ndu-affine-yz-engineering-v1.yml",
+        "status": "added",
+        "additions": 114,
+        "deletions": 0,
+        "changes": 114,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+        "status": "added",
+        "additions": 400,
+        "deletions": 0,
+        "changes": 400,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "status": "added",
+        "additions": 424,
+        "deletions": 0,
+        "changes": 424,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/lib.rs",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 0,
+        "changes": 8,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 3,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/CONTROL_THEORY_CHECKS.json",
+        "status": "added",
+        "additions": 1440,
+        "deletions": 0,
+        "changes": 1440,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/CONTROL_THEORY_DELIVERY.json",
+        "status": "added",
+        "additions": 64,
+        "deletions": 0,
+        "changes": 64,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/CONTROL_THEORY_PEER.md",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/DELIVERY.json",
+        "status": "added",
+        "additions": 250,
+        "deletions": 0,
+        "changes": 250,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/EXACT_DELTA.json",
+        "status": "added",
+        "additions": 2090,
+        "deletions": 0,
+        "changes": 2090,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/NORMAL_FORMAT_COMPARE.json",
+        "status": "added",
+        "additions": 174,
+        "deletions": 0,
+        "changes": 174,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/NORMAL_PREVIOUS_SOURCE_COMPARE.json",
+        "status": "added",
+        "additions": 2422,
+        "deletions": 0,
+        "changes": 2422,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/PROTOCOL_ZH.md",
+        "status": "added",
+        "additions": 61,
+        "deletions": 0,
+        "changes": 61,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/RESOURCE_RECONCILIATION.json",
+        "status": "added",
+        "additions": 69,
+        "deletions": 0,
+        "changes": 69,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/REVIEW_PACKAGE.json",
+        "status": "added",
+        "additions": 167,
+        "deletions": 0,
+        "changes": 167,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/ROOT_REVIEW.json",
+        "status": "added",
+        "additions": 661,
+        "deletions": 0,
+        "changes": 661,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/RUN_ACTIONS.json",
+        "status": "added",
+        "additions": 849,
+        "deletions": 0,
+        "changes": 849,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/SOURCE_BINDING.json",
+        "status": "added",
+        "additions": 7579,
+        "deletions": 0,
+        "changes": 7579,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/STATIC_CHECKS.json",
+        "status": "added",
+        "additions": 2707,
+        "deletions": 0,
+        "changes": 2707,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/DELIVERY.json",
+        "status": "added",
+        "additions": 213,
+        "deletions": 0,
+        "changes": 213,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/INDEPENDENT_POSTIMAGE_CHECKS.json",
+        "status": "added",
+        "additions": 69,
+        "deletions": 0,
+        "changes": 69,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/INDEPENDENT_POSTIMAGE_PEER_ZH.md",
+        "status": "added",
+        "additions": 36,
+        "deletions": 0,
+        "changes": 36,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/ROOT_POSTIMAGE_CHECKS.json",
+        "status": "added",
+        "additions": 242,
+        "deletions": 0,
+        "changes": 242,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/affine_yz_ndu_50501371957.zip",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/artifact_manifest.json",
+        "status": "added",
+        "additions": 3075,
+        "deletions": 0,
+        "changes": 3075,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/execution_receipt.json",
+        "status": "added",
+        "additions": 7429,
+        "deletions": 0,
+        "changes": 7429,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/junit.xml",
+        "status": "added",
+        "additions": 183,
+        "deletions": 0,
+        "changes": 183,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/logs/27_just_test.stderr",
+        "status": "added",
+        "additions": 322,
+        "deletions": 0,
+        "changes": 322,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/logs/33_just_fix.stderr",
+        "status": "added",
+        "additions": 52,
+        "deletions": 0,
+        "changes": 52,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+        "status": "added",
+        "additions": 400,
+        "deletions": 0,
+        "changes": 400,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "status": "added",
+        "additions": 424,
+        "deletions": 0,
+        "changes": 424,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/source.patch",
+        "status": "added",
+        "additions": 581,
+        "deletions": 0,
+        "changes": 581,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/CHECKS.json",
+        "status": "added",
+        "additions": 36155,
+        "deletions": 0,
+        "changes": 36155,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/EXACT_POSTIMAGE_DELTA.json",
+        "status": "added",
+        "additions": 244,
+        "deletions": 0,
+        "changes": 244,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/FRESH_PREIMAGES.json",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/MEMBERS.json",
+        "status": "added",
+        "additions": 4349,
+        "deletions": 0,
+        "changes": 4349,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/NORMAL_ARTIFACT_METADATA.json",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/NORMAL_JOB_METADATA.json",
+        "status": "added",
+        "additions": 101,
+        "deletions": 0,
+        "changes": 101,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/PLATFORM_JOB.log",
+        "status": "added",
+        "additions": 692,
+        "deletions": 0,
+        "changes": 692,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/READER_NEGATIVE_HISTORY.json",
+        "status": "added",
+        "additions": 42,
+        "deletions": 0,
+        "changes": 42,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/REVIEW_ZH.md",
+        "status": "added",
+        "additions": 76,
+        "deletions": 0,
+        "changes": 76,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/VERIFICATION.json",
+        "status": "added",
+        "additions": 220,
+        "deletions": 0,
+        "changes": 220,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/verify_affine_yz_50501371957.py",
+        "status": "added",
+        "additions": 304,
+        "deletions": 0,
+        "changes": 304,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/workflow_context.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/workflow_metadata.sha256",
+        "status": "added",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/review/workflow_steps.json",
+        "status": "added",
+        "additions": 41,
+        "deletions": 0,
+        "changes": 41,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/run_affine_yz_ndu_ci.py",
+        "status": "added",
+        "additions": 421,
+        "deletions": 0,
+        "changes": 421,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/CONTRACT_ZH.md",
+        "status": "added",
+        "additions": 44,
+        "deletions": 0,
+        "changes": 44,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/EXACT_DELTA.json",
+        "status": "added",
+        "additions": 51,
+        "deletions": 0,
+        "changes": 51,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/MANIFEST.json",
+        "status": "added",
+        "additions": 69,
+        "deletions": 0,
+        "changes": 69,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PATCH.diff",
+        "status": "added",
+        "additions": 692,
+        "deletions": 0,
+        "changes": 692,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PEER_CHECKS.json",
+        "status": "added",
+        "additions": 539,
+        "deletions": 0,
+        "changes": 539,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PEER_DELIVERY.json",
+        "status": "added",
+        "additions": 78,
+        "deletions": 0,
+        "changes": 78,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PEER_ZH.md",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PUBLIC_POLICY_IMPROVEMENT_ZH.md",
+        "status": "added",
+        "additions": 31,
+        "deletions": 0,
+        "changes": 31,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/REVIEW_PACKAGE.json",
+        "status": "added",
+        "additions": 221,
+        "deletions": 0,
+        "changes": 221,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/ROOT_REVIEW.json",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/ROOT_REVIEW_ZH.md",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0,
+        "changes": 9,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/SOURCE_REVIEW.json",
+        "status": "added",
+        "additions": 78,
+        "deletions": 0,
+        "changes": 78,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/STATIC_REVIEW.json",
+        "status": "added",
+        "additions": 68,
+        "deletions": 0,
+        "changes": 68,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+        "status": "added",
+        "additions": 359,
+        "deletions": 0,
+        "changes": 359,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+        "status": "added",
+        "additions": 294,
+        "deletions": 0,
+        "changes": 294,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+        "status": "added",
+        "additions": 219,
+        "deletions": 0,
+        "changes": 219,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/ALTERNATING_ACCEPTANCE_ZH.md",
+        "status": "added",
+        "additions": 208,
+        "deletions": 0,
+        "changes": 208,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/BEFORE_FULL_D16_ZH.md",
+        "status": "added",
+        "additions": 203,
+        "deletions": 0,
+        "changes": 203,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/BEFORE_SCOPE_CLARIFICATION_ZH.md",
+        "status": "added",
+        "additions": 203,
+        "deletions": 0,
+        "changes": 203,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/EXACT_SCOPE_DELTA.json",
+        "status": "added",
+        "additions": 25,
+        "deletions": 0,
+        "changes": 25,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/FULL_D16_COUNTEREXAMPLE_CHECKS.json",
+        "status": "added",
+        "additions": 116,
+        "deletions": 0,
+        "changes": 116,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/FULL_D16_COUNTEREXAMPLE_PEER_ZH.md",
+        "status": "added",
+        "additions": 14,
+        "deletions": 0,
+        "changes": 14,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/FULL_D16_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/INDEPENDENT_MATH_CHECKS.json",
+        "status": "added",
+        "additions": 166,
+        "deletions": 0,
+        "changes": 166,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/INDEPENDENT_MATH_PEER_ZH.md",
+        "status": "added",
+        "additions": 28,
+        "deletions": 0,
+        "changes": 28,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/alternating_policy_generator_acceptance_v1/SOURCE_REVIEW.json",
+        "status": "added",
+        "additions": 345,
+        "deletions": 0,
+        "changes": 345,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/ACTUAL_INPUT_PURE_DATA_CHECKS.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/BUDGET.json",
+        "status": "added",
+        "additions": 74,
+        "deletions": 0,
+        "changes": 74,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/BUILD_HISTORY.json",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/CACHE_CHECKS.json",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0,
+        "changes": 39,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/CACHE_PEER_DELIVERY.json",
+        "status": "added",
+        "additions": 32,
+        "deletions": 0,
+        "changes": 32,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/CACHE_PEER_ZH.md",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/CANDIDATE_ROW_CAP_PROJECTION.json",
+        "status": "added",
+        "additions": 814,
+        "deletions": 0,
+        "changes": 814,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/CREATE.json",
+        "status": "added",
+        "additions": 6,
+        "deletions": 0,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/EXTERNAL_EVIDENCE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/FUNCTION_REUSE_MAP.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/INPUT.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/METHOD_CONTRACT_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/PROCESS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/REPO_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/REPO_PEER_DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/REPO_PEER_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/ROOT_BINDING_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/ROOT_REVIEW_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/SOURCE_CLOSURE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/STATIC_TEXT_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/ACTUAL_RESULT_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/ARTIFACT_MANIFEST.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/POLICY_COORDINATE_ARCHIVE_RECEPTION.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/POLICY_COORDINATE_SAVED_RESULTS_ANALYSIS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/PROCESS_LOGS.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/PROCESS_START.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/PROCESS_TERMINAL.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/SOURCE_WRITE.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/analyze_policy_coordinate_saved_results.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/evaluation.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/ACTUAL_DATA_AUDIT.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/CANDIDATE_LAW_INDEX.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/CHECKER_HISTORY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/GENERATOR_CONTINUATION_ACTUAL_INPUT_ROLES.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/POLICY_ACTUAL_RECEPTION_REVIEW_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/audit_checker_first_draft.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/independent_review/audit_policy_coordinate_saved_data_v1.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/originals_60.zip",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/policy_word_diff.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/receive_policy_coordinate_archive.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/result.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/actual/selection.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/check_existing_input_data.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/AUDIT_HISTORY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/EXACT_RANK_RESULT.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/FAILED_AUDIT_SOURCE.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/POLICY_INPUT_RANK_DIAGNOSTIC_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/SAVED_TRAIN_ACTOR_INPUTS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/diagnostics/input_rank/audit_policy_actor_input_rank.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/generator_interface/DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/generator_interface/POLICY_GENERATOR_INTERFACE_GAP_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/generator_interface/ROOT_REPORTED_POLICY_ACTUAL_SUMMARY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/generator_interface/SOURCE_MAP.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/generator_interface/STATIC_INTERFACE_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/policy_coordinate_inner.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/ARCHIVE_RECEIPT.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/BINARY_RECEPTION.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/INDEPENDENT_PEER_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/PROCESS_LOGS.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/PROCESS_REQUEST.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/PROCESS_START.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/PROCESS_TERMINAL.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/SOURCE_WRITE.original.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_coordinate_inner_v1/preservation/preserve_policy_coordinate_originals.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/ACCEPTED_POLICY_INPUT_ROLE_DATA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/BUDGET.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/BUILD_HISTORY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/COMPLETE_REVIEW_PACKAGE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/LOCAL_INPUT_DATA_CHECK.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/LOCAL_INPUT_DATA_CHECK.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/LOCAL_INPUT_DATA_CHECK_EXEC_RAW.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MATERIALIZER_CONTRACT_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MATERIALIZER_CREATE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MATERIALIZER_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MATERIALIZER_INPUT.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MATERIALIZER_PROCESS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MEDIA_RECEPTION_CONTRACT_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/METHOD_AND_CONTRACT_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MKDIR_PROCESS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MODEL_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MODEL_PEER_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MODEL_PEER_DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/MODEL_PEER_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/OUTPUT_CAPS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/PARENT_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/PROCESS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/PROPOSAL_JSON_CAP_PROJECTION.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/README_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/ROOT_REVIEW_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/ROOT_STATIC_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/RUN_BOUND.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/RUN_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/SOURCE_CLOSURE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/SOURCE_MANIFEST_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/SOURCE_REVIEW_PACKAGE.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/STAGING_FILES.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/STATIC_DATA_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/WORKER_EXACT_DELTA.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/WORKER_PARENT_RESOURCE_PEER_CHECKS.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/WORKER_PARENT_RESOURCE_PEER_DELIVERY.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/WORKER_PARENT_RESOURCE_PEER_ZH.md",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/control/admit_training_inputs.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/control/frozen_phase.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/control/run_training_parent.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/materialize_eighteen_inputs.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/SOURCE_MANIFEST.json",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/empirical_entropic_interval.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/neural_media_codecs.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/neural_media_model.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/neural_media_tree.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy_fixed_generator_q1_v1/sources/neural_media_worker.py",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "previous_filename": null
+      }
+    ]
+  },
+  "source_identities": [
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "git": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+      "bytes": 14603
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "git": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288",
+      "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+      "bytes": 16003
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "bytes": 9630
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "git": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+      "bytes": 14603
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/actual/originals/stages/final/files/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "git": "6df6f0eb023c7aa87d05ca60d83fa4a977a1f288",
+      "sha256": "c431fe89d8e699b01c8b6ed6c5db75e3191ea644a0a170f2c937a91bc4f1f1e0",
+      "bytes": 16003
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+      "git": "50f1b908055209ad623d9c8eaef60e2391af949e",
+      "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+      "bytes": 14148
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+      "git": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+      "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+      "bytes": 14631
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+      "git": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "bytes": 9630
+    }
+  ],
+  "manual_review": {
+    "test_fix_fmt_order_unchanged": true,
+    "whole_crate_not_required_subset": true,
+    "archive_absence_each_snapshot": true,
+    "write_permission_only_three_live_rust": true,
+    "protected_lines_byte_identical": true,
+    "default_authority_unchanged": true,
+    "unknown_cleanup_prevents_followup": true,
+    "junit8MiB_is_acceptance_not_retention": true,
+    "postprocessed_bytes_need_separate_review": true,
+    "exact_current_pass_unknown": true
+  },
+  "candidate_AST": false,
+  "candidate_execution": false,
+  "H": false,
+  "ref_write": false
+}

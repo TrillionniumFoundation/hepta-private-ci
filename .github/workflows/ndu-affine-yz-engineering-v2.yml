@@ -1,0 +1,114 @@
+name: NDU affine-yz whole crate test fix and format
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v2/RUN_ACTIONS.json
+permissions:
+  contents: read
+concurrency:
+  group: ndu-affine-yz-0a263-v2
+  cancel-in-progress: false
+jobs:
+  ndu-crate:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v2
+      NDU_OUT_NAME: ndu-affine-yz-engineering-v2
+    steps:
+      - name: Check out the exact engineering event
+        id: engineering
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: engineering
+          persist-credentials: false
+          fetch-depth: 64
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            .github/workflows
+            experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v2
+      - name: Check out the fixed original Rust workspace
+        id: source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 0a263443d951ba28eb2f989f0dc9767625af5423
+          path: source
+          persist-credentials: false
+          fetch-depth: 64
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            .cargo
+            codex-rs
+            docs
+            scripts
+      - name: Select fixed CPython
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Select fixed just and nextest
+        id: tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,cargo-nextest@0.9.143
+      - name: Install the repository Rust toolchain
+        id: rust
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/$NDU_OUT_NAME"
+          mkdir -p "$out/setup"
+          rustup toolchain install 1.96.0 --profile minimal --component rustfmt --component clippy \
+            > "$out/setup/rustup.stdout" 2> "$out/setup/rustup.stderr"
+      - name: Run the full NDU package then scoped fix and format
+        id: gate
+        if: always() && steps.engineering.outcome == 'success' && steps.source.outcome == 'success'
+        timeout-minutes: 36
+        shell: bash
+        env:
+          NDU_PYTHON_OUTCOME: ${{ steps.python.outcome }}
+          NDU_TOOLS_OUTCOME: ${{ steps.tools.outcome }}
+          NDU_RUST_OUTCOME: ${{ steps.rust.outcome }}
+        run: |
+          python3 -I -B "$GITHUB_WORKSPACE/engineering/$NDU_GATE/run_affine_yz_ndu_ci.py" \
+            --engineering "$GITHUB_WORKSPACE/engineering" \
+            --source "$GITHUB_WORKSPACE/source" --out "$RUNNER_TEMP/$NDU_OUT_NAME/gate"
+      - name: Retain original platform outcomes
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        env:
+          NDU_STEPS_JSON: ${{ toJSON(steps) }}
+          NDU_EVENT_JSON: >-
+            {"sha":"${{ github.sha }}","run_id":"${{ github.run_id }}","run_attempt":"${{ github.run_attempt }}","source_commit":"0a263443d951ba28eb2f989f0dc9767625af5423","format_base":"85399b21ad734277bd969a55d9e6491fc4c35b84","history_base":"85399b21ad734277bd969a55d9e6491fc4c35b84"}
+        run: |
+          out="$RUNNER_TEMP/$NDU_OUT_NAME"
+          mkdir -p "$out"
+          printf '%s\n' "$NDU_STEPS_JSON" > "$out/workflow_steps.json"
+          printf '%s\n' "$NDU_EVENT_JSON" > "$out/workflow_context.json"
+          sha256sum "$out/workflow_steps.json" "$out/workflow_context.json" > "$out/workflow_metadata.sha256"
+      - name: Upload original logs and source identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-affine-yz-engineering-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ndu-affine-yz-engineering-v2/
+            !${{ runner.temp }}/ndu-affine-yz-engineering-v2/gate/work/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
