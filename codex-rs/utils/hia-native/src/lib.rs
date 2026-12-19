@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "neuron-output-plan",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
@@ -81,6 +82,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-interval-plan",
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
+    feature = "neuron-calibration-profile",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
@@ -294,3 +296,13 @@ pub use neuron_calibration::neuron_calibration;
 mod neuron_runtime_config;
 #[cfg(feature = "neuron-runtime-config")]
 pub use neuron_runtime_config::neuron_runtime_config;
+
+#[cfg(feature = "neuron-output-plan")]
+mod neuron_output_plan;
+#[cfg(feature = "neuron-output-plan")]
+pub use neuron_output_plan::neuron_output_plan;
+
+#[cfg(feature = "neuron-calibration-profile")]
+mod neuron_calibration_profile;
+#[cfg(feature = "neuron-calibration-profile")]
+pub use neuron_calibration_profile::neuron_calibration_profile;

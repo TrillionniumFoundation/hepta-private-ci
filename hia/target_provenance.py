@@ -20,6 +20,9 @@ SCHEMA = "codex.hia.cargo-target.v1"
 ORIGIN = ".hia-target-origin.json"
 ACTIVE = ".hia-target-active.json"
 CACHE = ".hia-target-products.json"
+CLIPPY_CONFIGURATION = ("codex-rs/Cargo.toml", "codex-rs/clippy.toml")
+CLIPPY_DEP_ENV = ("# env-dep:CLIPPY_ARGS=--no-deps__CLIPPY_HACKERY__",
+                  "# env-dep:CLIPPY_CONF_DIR")
 
 
 def require(value, message):
@@ -134,6 +137,13 @@ def toolchain(repo, rustc, env):
         require(executable.is_file(), "missing qualification tool: " + name)
         tools[name] = str(executable)
         paths.append(executable)
+    # A normal Rust target does not require the optional Clippy component.
+    # If present, bind both actual tools before any Clippy dep-info can use it.
+    clippy = [actual.with_name(name) for name in ("cargo-clippy", "clippy-driver")]
+    if all(path.is_file() and not path.is_symlink() for path in clippy):
+        for path in clippy:
+            tools[path.name] = str(path)
+            paths.append(path)
     return {"rustc": str(actual), "version": version, "tools": tools,
             "files": {str(path): file_record(path) for path in sorted(set(paths))}}
 
@@ -285,7 +295,60 @@ def dep_paths(text, repo):
             for word in words}
 
 
-def products(repo, target):
+def build_script_inputs(repo, source_root, owner, text, expected, tools):
+    """Admit the Rust closure and only the observed, proven Clippy config pair."""
+    require(owner in expected, "unknown compiled HIA build script")
+    rust_names = {str(path.relative_to(repo)) for path in expected[owner]}
+    wanted = {source_root / name for name in rust_names}
+    dependencies = dep_paths(text, source_root)
+    require(wanted <= dependencies, "HIA build-script dependency closure differs from current source")
+    extra = dependencies - wanted
+    clippy = None
+    names = rust_names
+    if extra:
+        require(extra == {source_root / name for name in CLIPPY_CONFIGURATION},
+                "HIA build-script dependency closure differs from current source")
+        observed_env = tuple(line for line in text.splitlines() if line.startswith("# env-dep:CLIPPY_"))
+        require(observed_env == CLIPPY_DEP_ENV, "Clippy configuration lacks its actual dep-info provenance")
+        require(tools is not None and "rustc" in tools, "Clippy compiler identity is missing")
+        compiler = {}
+        for name in ("cargo-clippy", "clippy-driver"):
+            path = str(Path(tools["rustc"]).with_name(name))
+            row = tools.get("files", {}).get(path)
+            require(tools.get("tools", {}).get(name) == path and isinstance(row, dict)
+                    and type(row.get("bytes")) is int and row["bytes"] > 0
+                    and isinstance(row.get("sha256"), str)
+                    and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]),
+                    "Clippy compiler identity is missing or differs")
+            compiler[name] = {"path": path, **row}
+        tracked = subprocess.check_output(["git", "-C", str(repo), "ls-tree", "-z", "HEAD", "--",
+                                           *CLIPPY_CONFIGURATION])
+        configuration = {}
+        for raw_entry in tracked.split(b"\0"):
+            if not raw_entry:
+                continue
+            metadata, raw_name = raw_entry.split(b"\t", 1)
+            mode, kind, blob = metadata.decode().split()
+            name = os.fsdecode(raw_name)
+            path = repo / name
+            require(kind == "blob" and mode in ("100644", "100755")
+                    and name in CLIPPY_CONFIGURATION and path.is_file() and not path.is_symlink(),
+                    "Clippy configuration must be a frozen regular source file")
+            data = path.read_bytes()
+            require(hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob
+                    and bool(path.stat().st_mode & 0o111) == (mode == "100755"),
+                    "frozen Clippy configuration bytes or mode changed")
+            configuration[name] = {"mode": mode, "git_blob": blob,
+                                   "bytes": len(data), "sha256": digest(data)}
+        require(set(configuration) == set(CLIPPY_CONFIGURATION),
+                "Clippy configuration must be a frozen source pair")
+        clippy = {"dep_info_environment": list(observed_env), "compiler": compiler,
+                  "configuration": configuration}
+        names = rust_names | set(CLIPPY_CONFIGURATION)
+    return {name: file_record(repo / name) for name in sorted(names)}, clippy
+
+
+def products(repo, target, tools=None):
     """Freeze all target bytes, and check the actual HIA build-script dep-info."""
     files, closures = {}, {}
     expected = helper_closures(repo)
@@ -309,17 +372,18 @@ def products(repo, target):
             require(not any("hia/cargo_build.rs" in str(path) for path in dependencies),
                     "build-script dep-info names another source checkout")
             continue
-        require(len(owners) == 1 and dependencies == expected[owners[0]],
-                "HIA build-script dependency closure differs from current source")
+        require(len(owners) == 1, "HIA build-script dependency closure differs from current source")
+        inputs, clippy = build_script_inputs(repo, repo, owners[0], path.read_text(), expected, tools)
         binary = path.with_suffix("")
         require(binary.is_file() and not binary.is_symlink(), "build-script binary is missing")
         alias = path.parent / "build-script-build"
         require(not alias.exists() or file_record(alias) == file_record(binary),
                 "Cargo executed a different build-script binary")
         closures[str(path.relative_to(target))] = {
-            "owner": owners[0], "dep_info": path.read_text(), "inputs": {str(p.relative_to(repo)): file_record(p)
-                                         for p in sorted(dependencies)},
+            "owner": owners[0], "dep_info": path.read_text(), "inputs": inputs,
             "binary": str(binary.relative_to(target)), "binary_sha256": file_record(binary)["sha256"]}
+        if clippy is not None:
+            closures[str(path.relative_to(target))]["clippy"] = clippy
     return {"files": files, "hia_build_scripts": closures}
 
 
@@ -362,7 +426,7 @@ class Lease:
                         "Cargo target source, path, compiler, mode or configuration differs")
                 require(cache.is_file() and not cache.is_symlink(),
                         "target origin lacks a completed qualification")
-                require(decode(cache.read_bytes()) == products(self.repo, self.target),
+                require(decode(cache.read_bytes()) == products(self.repo, self.target, self.before["tools"]),
                         "Cargo target products changed outside its completed lease")
             else:
                 atomic(origin, {"schema": SCHEMA, "target": str(self.target), "identity": identity})
@@ -394,8 +458,9 @@ class Lease:
             require(all(file_record(Path(path)) == row for path, row in self.metadata.items()),
                     "target origin or active claim changed")
             require(successful, "failed command leaves the target claim unqualified")
-            frozen = products(self.repo, self.target)
-            require(products(self.repo, self.target) == frozen, "target products changed during final recheck")
+            frozen = products(self.repo, self.target, self.before["tools"])
+            require(products(self.repo, self.target, self.before["tools"]) == frozen,
+                    "target products changed during final recheck")
             atomic(self.target / CACHE, frozen)
             self.record.update(status="passed", inputs_unchanged=True, products=frozen)
             self.save()
@@ -466,10 +531,9 @@ def replay(repo, report, source, mode, target, source_root, rust, native_build=N
     expected = helper_closures(repo)
     for dep_name, item in frozen["hia_build_scripts"].items():
         require(item["owner"] in expected, "unknown compiled HIA build script")
-        wanted = {str(p.relative_to(repo)): file_record(p) for p in expected[item["owner"]]}
-        require(item["inputs"] == wanted and
-                dep_paths(item["dep_info"], Path(source_root)) ==
-                {Path(source_root) / name for name in wanted},
+        wanted, clippy = build_script_inputs(repo, Path(source_root), item["owner"],
+                                             item["dep_info"], expected, tools)
+        require(item["inputs"] == wanted and item.get("clippy") == clippy,
                 "compiled HIA helper source closure differs")
         require(frozen["files"][item["binary"]]["sha256"] == item["binary_sha256"],
                 "compiled HIA build-script artifact differs")

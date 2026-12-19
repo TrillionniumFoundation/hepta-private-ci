@@ -36,6 +36,9 @@ mod calibration_original;
 #[path = "runtime_config_original_tests.rs"]
 mod config_original;
 
+#[path = "runtime_output_plan_tests.rs"]
+mod output_plan;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
@@ -933,3 +936,6 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     checked(recovered.tick(&mut model, input(5, final_anchor.checkpoint_digest)));
     assert_eq!(model.calls, 1);
 }
+
+#[path = "runtime_calibration_profile_original_tests.rs"]
+mod calibration_profile_original_tests;

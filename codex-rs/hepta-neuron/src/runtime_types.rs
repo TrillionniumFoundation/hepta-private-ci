@@ -21,6 +21,7 @@ use crate::SparseSignalReceipt;
 
 const Q24: i64 = 1 << 24;
 const H_Q24: i64 = 8 * Q24;
+#[cfg(not(feature = "hia-native"))]
 const MAX_PREDICTION_ERROR_Q24: i64 = 16 * Q24;
 const PPM: u64 = 1_000_000;
 const MAX_INPUT_FEATURES: usize = 512;
@@ -107,7 +108,8 @@ impl NeuronCalibrationProfileV1 {
         if self.ood_artifact_digest.is_zero() {
             return Err(NeuronRuntimeError::EmptyDigest("ood artifact"));
         }
-        if self.generation != generation
+        #[cfg(not(feature = "hia-native"))]
+        let invalid = self.generation != generation
             || self.valid_from_sequence == 0
             || self.valid_from_sequence > self.expires_after_sequence
             || !(1..=MAX_PREDICTION_ERROR_Q24).contains(&self.zero_confidence_error_q24)
@@ -119,8 +121,10 @@ impl NeuronCalibrationProfileV1 {
             || self.maximum_ece_ppm > PPM as u32
             || self.maximum_false_acceptance_ppm > PPM as u32
             || self.measured_ece_ppm > self.maximum_ece_ppm
-            || self.measured_false_acceptance_ppm > self.maximum_false_acceptance_ppm
-        {
+            || self.measured_false_acceptance_ppm > self.maximum_false_acceptance_ppm;
+        #[cfg(feature = "hia-native")]
+        let invalid = calibration_profile_native::invalid(self, generation);
+        if invalid {
             return Err(NeuronRuntimeError::InvalidCalibration);
         }
         Ok(())
@@ -641,3 +645,11 @@ mod config_native;
 #[cfg(test)]
 #[path = "runtime_config_original.rs"]
 pub(crate) mod config_original;
+
+#[cfg(feature = "hia-native")]
+#[path = "runtime_calibration_profile_native.rs"]
+mod calibration_profile_native;
+
+#[cfg(test)]
+#[path = "runtime_calibration_profile_original.rs"]
+pub(crate) mod calibration_profile_original;

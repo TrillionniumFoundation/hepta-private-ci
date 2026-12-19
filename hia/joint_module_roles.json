@@ -2077,6 +2077,100 @@
       "source_sha256": "90263b86e95344e2bcc2d1097f320082158ed01d7232088f5f2db15de63e2bc2",
       "authored_from_revision": "71ffe9546a962211e400b0b66f8dffdfada5f4c9",
       "abi_contract": "hia/neuron_runtime_config.buffer_contract.json"
+    },
+    {
+      "module": "neuron_output_plan",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_output_plan.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original runtime_output::prepare_output post-calibration resource and activity plan: journal-byte projection, integer upward-rounded write amplification with u32 conversion, ordered latency/allocation/checkpoint/amplification envelope comparisons, retention of calibrated abstention, and signed-positive activation indices in original order. Reached by AgentdNeuronOwner::tick and Intelligence run_neuron_tick_v1 through tick_with_inference_control/apply_tick/prepare_model, and tick_reference_memory. Agentd composition is not daemon startup activation. The original sparse checkpoint bound is 5..256, all u64 measurements/envelopes and i64 signs are retained. Rust owns immutable checkpoint measurement, existing calibration call, identity/digests, post-commit timing, journal and witness; this is not a persistent-owner migration.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-output-plan"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-output-plan"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-output-plan"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_output_plan_abi.py",
+      "source_revision": null,
+      "source_git_blob": "3a3b045923fc113a40b85c9a21292b7dbdf11897",
+      "source_sha256": "6a049161c9ede66e4e85881a3cfb1a655106e00dcdac630b3fde249d3fe0f72f",
+      "authored_from_revision": "00f93527219d52e2454b4d477b09a8e72c233ad9",
+      "abi_contract": "hia/neuron_output_plan.buffer_contract.json"
+    },
+    {
+      "module": "neuron_calibration_profile",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_calibration_profile.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original NeuronCalibrationProfileV1 numeric predicate reached by runtime bootstrap/recovery and Cell/protocol configuration. Generation/window equality and ordering, signed Q24 error bounds, PPM limits and measured-error pairs are unchanged. Earlier calibration/OOD digest errors retain priority; maximum_projection_count gains no extra restriction. Existing journal/witness writers, inference/model formulas and daemon activation are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-calibration-profile"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-calibration-profile"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-calibration-profile"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_calibration_profile_abi.py",
+      "source_revision": null,
+      "source_git_blob": "e0a0e1c7412de04a13863238b41c635549b9599d",
+      "source_sha256": "8dfcda34885a5187d8fa56044b201093c161079c10b54429dc9bfb19a0b8408e",
+      "authored_from_revision": "818aee4efeea5acbdf187454897d24e2577e218b",
+      "abi_contract": "hia/neuron_calibration_profile.buffer_contract.json"
     }
   ],
   "platform_components": [
