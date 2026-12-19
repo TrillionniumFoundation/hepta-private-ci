@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.native-capture-history.exact-text-delta.v1",
+  "fixed_source": "1da0eef9897cd878d8544a84663e34995c82c820",
+  "transform": "unique literal replacements; author pure-text reconstruction only",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+      "before": {
+        "bytes": 14755,
+        "sha256": "2f7383b5bd9b655cd625ac2bf7566140e704a9888dd7a8e5e5e35c0865f6c999",
+        "git_blob": "92a50ff703961ec3f454c9351d5bc96109d63929"
+      },
+      "after": {
+        "bytes": 15559,
+        "sha256": "3d9e5dcb179d0a497ca9adb152e5970edf7f598dd106af9e2df417742f56fdc8",
+        "git_blob": "817fda2d368a43c971f2b27c692f559b50fdd2d8"
+      },
+      "replacements": [
+        {
+          "before": "    fn require_capture_writer(&self) -> Result<(), Error> {\n",
+          "after": "    /// Read a complete response from the exact durable historical attempt.\n    /// Begin and response replay already checked the then-current native record.\n    /// Later usage or authority observations do not rewrite those original bytes.\n    /// None means no complete response, not that no pending attempt exists.\n    /// This is untrusted history, not current admission or a ledger acknowledgement.\n    pub fn historical_native_capture_response_v1(\n        &self,\n        native_request_id: &str,\n    ) -> Result<Option<&NativeCaptureRecordV1>, Error> {\n        if self.poisoned {\n            return Err(Error::WriterUnavailable);\n        }\n        Ok(self\n            .capture\n            .records\n            .get(native_request_id)\n            .filter(|record| record.response.is_some()))\n    }\n\n    fn require_capture_writer(&self) -> Result<(), Error> {\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "before": {
+        "bytes": 21167,
+        "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e"
+      },
+      "after": {
+        "bytes": 21815,
+        "sha256": "ea8fe9184b2ea1b36c443193b425a8852e4e3e4b1cfa69b8ca68f4c22f7fc491",
+        "git_blob": "2521fdb50903c012e2f81e8ea109ec03644fb184"
+      },
+      "replacements": [
+        {
+          "before": "use codex_hepta_infer_core::durable_control::DurableInferenceControl;\n",
+          "after": "use codex_hepta_infer_core::durable_control::DurableInferenceControl;\nuse codex_hepta_infer_core::durable_control::Error as InferenceControlError;\n"
+        },
+        {
+          "before": "        let record = match control.native_capture_record(request_id) {",
+          "after": "        let record = match capture_record_for_reconciliation(control, request_id) {"
+        },
+        {
+          "before": "            Err(error) => match control.native_capture_record(request_id) {",
+          "after": "            Err(error) => match capture_record_for_reconciliation(control, request_id) {"
+        },
+        {
+          "before": "        match control.native_capture_record(&request_id) {",
+          "after": "        match capture_record_for_reconciliation(control, &request_id) {"
+        },
+        {
+          "before": "fn validate_request(\n",
+          "after": "// Only an already-stored complete response can bypass current snapshot matching.\n// Pending attempts still use the strict reader; this helper never writes or sends.\nfn capture_record_for_reconciliation<'a>(\n    control: &'a DurableInferenceControl,\n    request_id: &str,\n) -> std::result::Result<Option<&'a NativeCaptureRecordV1>, InferenceControlError> {\n    if let Some(record) = control.historical_native_capture_response_v1(request_id)? {\n        return Ok(Some(record));\n    }\n    control.native_capture_record(request_id)\n}\n\nfn validate_request(\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+      "before": {
+        "bytes": 14903,
+        "sha256": "4a1fe46ee1fd46b79097181303793476aeeb9523a4ae7db758dd6eac0314a726",
+        "git_blob": "a2d50203e1997c276af9b5d1c6ceb025c5067aa6"
+      },
+      "after": {
+        "bytes": 17575,
+        "sha256": "9b8d10758b93da2d6e8b0b3a038fd5d23753f20c3cc59609aec205c19b7b4da6",
+        "git_blob": "339123dd75d47ebab67f6b32d791d968965bde1c"
+      },
+      "replacements": [
+        {
+          "before": "        assert_eq!(\n            owner.native_capture_record(\"one\"),\n            Err(Error::WriterUnavailable)\n        );",
+          "after": "        assert_eq!(\n            owner.native_capture_record(\"one\"),\n            Err(Error::WriterUnavailable)\n        );\n        assert_eq!(\n            owner.historical_native_capture_response_v1(\"one\"),\n            Err(Error::WriterUnavailable)\n        );"
+        },
+        {
+          "before": "    assert_eq!(recovered.response, None);\n    Ok(())\n}\n",
+          "after": "    assert_eq!(recovered.response, None);\n    Ok(())\n}\n\n#[test]\nfn completed_history_survives_usage_refinement_but_pending_remains_current() -> TestResult {\n    let directory = Directory::new()?;\n    let original;\n    let stored;\n    {\n        let mut owner = DurableInferenceControl::open(directory.path(), 2)?;\n        let native = physical(&mut owner, \"complete\")?;\n        original = request(&native)?;\n        owner.begin_native_capture(original.clone())?;\n        stored = owner.record_native_capture_response(\n            \"complete\",\n            &original.attempt_id,\n            &original.request_digest,\n            r#\"{\"claim\":\"historical-response\"}\"#.to_string(),\n        )?;\n        let mut refined = native.observation.clone().ok_or(\"terminal observation\")?;\n        refined.observed_output_tokens = Some(7);\n        let current = owner.settle_native(\"complete\", refined.clone())?;\n        assert_eq!(current.observation, Some(refined));\n        assert_ne!(current.revision, native.revision);\n        assert_eq!(owner.native_capture_record(\"complete\"), Err(Error::Conflict));\n        assert_eq!(\n            owner.historical_native_capture_response_v1(\"complete\")?,\n            Some(&stored)\n        );\n\n        let pending = physical(&mut owner, \"pending\")?;\n        owner.begin_native_capture(request(&pending)?)?;\n        let mut refined = pending.observation.ok_or(\"pending terminal observation\")?;\n        refined.observed_output_tokens = Some(9);\n        owner.settle_native(\"pending\", refined)?;\n        assert_eq!(owner.native_capture_record(\"pending\"), Err(Error::Conflict));\n        assert_eq!(owner.historical_native_capture_response_v1(\"pending\")?, None);\n    }\n    let mut owner = DurableInferenceControl::open(directory.path(), 2)?;\n    let bytes = fs::read(directory.path())?;\n    assert_eq!(\n        owner.historical_native_capture_response_v1(\"complete\")?,\n        Some(&stored)\n    );\n    assert_eq!(owner.native_capture_record(\"complete\"), Err(Error::Conflict));\n    assert_eq!(\n        owner.begin_native_capture(original.clone()),\n        Err(Error::Conflict)\n    );\n    assert_eq!(\n        owner.record_native_capture_response(\n            \"complete\",\n            &original.attempt_id,\n            &original.request_digest,\n            r#\"{\"claim\":\"historical-response\"}\"#.to_string(),\n        ),\n        Err(Error::Conflict)\n    );\n    assert_eq!(owner.historical_native_capture_response_v1(\"pending\")?, None);\n    assert_eq!(owner.native_capture_record(\"pending\"), Err(Error::Conflict));\n    assert_eq!(fs::read(directory.path())?, bytes);\n    Ok(())\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "before": {
+        "bytes": 7069,
+        "sha256": "de4d18b92c18d12066541a5c46cc8994c31933490bcb6c01f156999d0f067d1d",
+        "git_blob": "0422f822665e95a08b9eee1e2e170cedfda8edec"
+      },
+      "after": {
+        "bytes": 9215,
+        "sha256": "074252e1346eb93c07d4dc62aec8cb138a88218fd3000b0e9daedd7034976a89",
+        "git_blob": "5b832c329881e88ae5e998fbd29e20a26c502682"
+      },
+      "replacements": [
+        {
+          "before": "    assert_eq!(physical.requests().len(), 1);\n    endpoint.stop().await?;",
+          "after": "    assert_eq!(physical.requests().len(), 1);\n    // A trusted usage refinement changes the physical snapshot but not the\n    // signed historical request/response. Recovery must not contact the Observer\n    // again or append another learning event.\n    let stored = control\n        .native_capture_record(&request_id)?\n        .ok_or(\"stored historical response\")?\n        .clone();\n    assert!(stored.response.is_some());\n    let native = control\n        .native_record(&request_id)\n        .ok_or(\"physical record\")?\n        .clone();\n    let mut refined = native.observation.ok_or(\"terminal observation\")?;\n    refined.observed_output_tokens = Some(match refined.observed_output_tokens {\n        Some(tokens) => tokens.checked_add(1).ok_or(\"fixture usage overflow\")?,\n        None => 1,\n    });\n    control.settle_native(&request_id, refined)?;\n    assert!(matches!(\n        control.native_capture_record(&request_id),\n        Err(codex_hepta_infer_core::durable_control::Error::Conflict)\n    ));\n    drop(control);\n    let mut control = DurableInferenceControl::open(&journal, 8)?;\n    let journal_before = std::fs::read(&journal)?;\n    assert_eq!(\n        control.historical_native_capture_response_v1(&request_id)?,\n        Some(&stored)\n    );\n    let NativeDurableCaptureV1::HistoricalOutcomeReceipt {\n        attempt_id: recovered_attempt,\n        recovery: recovered,\n    } = learning\n        .reconcile_capture(&mut control, &request_id, &CancellationToken::new())\n        .await\n    else {\n        return Err(\"usage refinement must retain exact historical Outcome recovery\".into());\n    };\n    assert_eq!(recovered_attempt, attempt_id);\n    let SharedTerminalRuntimeRecoveryV1::HistoricalAppend(recovered) = *recovered else {\n        return Err(\"expected historical append after usage refinement\".into());\n    };\n    assert_eq!(recovered, receipt);\n    assert_eq!(host.records().await?, before);\n    assert_eq!(std::fs::read(&journal)?, journal_before);\n    assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);\n    assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);\n    assert_eq!(observer.calls.load(Ordering::SeqCst), 1);\n    assert_eq!(physical.requests().len(), 1);\n    endpoint.stop().await?;"
+        }
+      ]
+    }
+  ],
+  "execution": false
+}

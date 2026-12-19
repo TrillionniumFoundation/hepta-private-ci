@@ -175,6 +175,55 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
     assert_eq!(observer.calls.load(Ordering::SeqCst), 1);
     assert_eq!(physical.requests().len(), 1);
+    // A trusted usage refinement changes the physical snapshot but not the
+    // signed historical request/response. Recovery must not contact the Observer
+    // again or append another learning event.
+    let stored = control
+        .native_capture_record(&request_id)?
+        .ok_or("stored historical response")?
+        .clone();
+    assert!(stored.response.is_some());
+    let native = control
+        .native_record(&request_id)
+        .ok_or("physical record")?
+        .clone();
+    let mut refined = native.observation.ok_or("terminal observation")?;
+    refined.observed_output_tokens = Some(match refined.observed_output_tokens {
+        Some(tokens) => tokens.checked_add(1).ok_or("fixture usage overflow")?,
+        None => 1,
+    });
+    control.settle_native(&request_id, refined)?;
+    assert!(matches!(
+        control.native_capture_record(&request_id),
+        Err(codex_hepta_infer_core::durable_control::Error::Conflict)
+    ));
+    drop(control);
+    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let journal_before = std::fs::read(&journal)?;
+    assert_eq!(
+        control.historical_native_capture_response_v1(&request_id)?,
+        Some(&stored)
+    );
+    let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
+        attempt_id: recovered_attempt,
+        recovery: recovered,
+    } = learning
+        .reconcile_capture(&mut control, &request_id, &CancellationToken::new())
+        .await
+    else {
+        return Err("usage refinement must retain exact historical Outcome recovery".into());
+    };
+    assert_eq!(recovered_attempt, attempt_id);
+    let SharedTerminalRuntimeRecoveryV1::HistoricalAppend(recovered) = *recovered else {
+        return Err("expected historical append after usage refinement".into());
+    };
+    assert_eq!(recovered, receipt);
+    assert_eq!(host.records().await?, before);
+    assert_eq!(std::fs::read(&journal)?, journal_before);
+    assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
+    assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);
+    assert_eq!(observer.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(physical.requests().len(), 1);
     endpoint.stop().await?;
     host.shutdown().await;
     Ok(())

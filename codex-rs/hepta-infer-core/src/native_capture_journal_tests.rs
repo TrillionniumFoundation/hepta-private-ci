@@ -417,6 +417,10 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
             Err(Error::WriterUnavailable)
         );
         assert_eq!(
+            owner.historical_native_capture_response_v1("one"),
+            Err(Error::WriterUnavailable)
+        );
+        assert_eq!(
             owner.begin_native_capture(original.clone()),
             Err(Error::WriterUnavailable)
         );
@@ -429,5 +433,66 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
         .ok_or("missing persisted request")?;
     assert_eq!(recovered.request, original);
     assert_eq!(recovered.response, None);
+    Ok(())
+}
+
+#[test]
+fn completed_history_survives_usage_refinement_but_pending_remains_current() -> TestResult {
+    let directory = Directory::new()?;
+    let original;
+    let stored;
+    {
+        let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+        let native = physical(&mut owner, "complete")?;
+        original = request(&native)?;
+        owner.begin_native_capture(original.clone())?;
+        stored = owner.record_native_capture_response(
+            "complete",
+            &original.attempt_id,
+            &original.request_digest,
+            r#"{"claim":"historical-response"}"#.to_string(),
+        )?;
+        let mut refined = native.observation.clone().ok_or("terminal observation")?;
+        refined.observed_output_tokens = Some(7);
+        let current = owner.settle_native("complete", refined.clone())?;
+        assert_eq!(current.observation, Some(refined));
+        assert_ne!(current.revision, native.revision);
+        assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
+        assert_eq!(
+            owner.historical_native_capture_response_v1("complete")?,
+            Some(&stored)
+        );
+
+        let pending = physical(&mut owner, "pending")?;
+        owner.begin_native_capture(request(&pending)?)?;
+        let mut refined = pending.observation.ok_or("pending terminal observation")?;
+        refined.observed_output_tokens = Some(9);
+        owner.settle_native("pending", refined)?;
+        assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
+        assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
+    }
+    let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+    let bytes = fs::read(directory.path())?;
+    assert_eq!(
+        owner.historical_native_capture_response_v1("complete")?,
+        Some(&stored)
+    );
+    assert_eq!(owner.native_capture_record("complete"), Err(Error::Conflict));
+    assert_eq!(
+        owner.begin_native_capture(original.clone()),
+        Err(Error::Conflict)
+    );
+    assert_eq!(
+        owner.record_native_capture_response(
+            "complete",
+            &original.attempt_id,
+            &original.request_digest,
+            r#"{"claim":"historical-response"}"#.to_string(),
+        ),
+        Err(Error::Conflict)
+    );
+    assert_eq!(owner.historical_native_capture_response_v1("pending")?, None);
+    assert_eq!(owner.native_capture_record("pending"), Err(Error::Conflict));
+    assert_eq!(fs::read(directory.path())?, bytes);
     Ok(())
 }

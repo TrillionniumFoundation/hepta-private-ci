@@ -17,6 +17,7 @@ use codex_hepta_agentd::native_terminal_capture_payload_v1;
 use codex_hepta_agentd::native_terminal_outcome_relation_payload_v1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_infer_core::durable_control::Error as InferenceControlError;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRecordV1;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
 use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
@@ -75,7 +76,7 @@ impl NativeDurableTerminalLearningV1 {
         request_id: &str,
         cancellation: &CancellationToken,
     ) -> NativeDurableCaptureV1 {
-        let record = match control.native_capture_record(request_id) {
+        let record = match capture_record_for_reconciliation(control, request_id) {
             Ok(Some(record)) => record.clone(),
             Ok(None) => return no_attempt("no durable capture attempt exists"),
             Err(error) => return journal_unavailable(None, error.to_string()),
@@ -86,7 +87,7 @@ impl NativeDurableTerminalLearningV1 {
             .await
         {
             Ok(value) => value,
-            Err(error) => match control.native_capture_record(request_id) {
+            Err(error) => match capture_record_for_reconciliation(control, request_id) {
                 Ok(Some(record)) if record.response.is_some() => stored(record, &error.to_string()),
                 Ok(Some(record)) => pending(record, &error.to_string()),
                 Ok(None) => journal_unavailable(Some(attempt_id), error.to_string()),
@@ -258,7 +259,7 @@ impl AppServerModelDriver {
         };
         // A resumed terminal uses the existing attempt. It never re-prepares,
         // resubmits to the Observer, or retries the ledger append.
-        match control.native_capture_record(&request_id) {
+        match capture_record_for_reconciliation(control, &request_id) {
             Ok(Some(_)) => {
                 let capture = learning
                     .reconcile_capture(control, &request_id, cancellation)
@@ -428,6 +429,18 @@ async fn capture_prepared(
         attempt_id: record.request.attempt_id,
         recovery: Box::new(recovery),
     }
+}
+
+// Only an already-stored complete response can bypass current snapshot matching.
+// Pending attempts still use the strict reader; this helper never writes or sends.
+fn capture_record_for_reconciliation<'a>(
+    control: &'a DurableInferenceControl,
+    request_id: &str,
+) -> std::result::Result<Option<&'a NativeCaptureRecordV1>, InferenceControlError> {
+    if let Some(record) = control.historical_native_capture_response_v1(request_id)? {
+        return Ok(Some(record));
+    }
+    control.native_capture_record(request_id)
 }
 
 fn validate_request(

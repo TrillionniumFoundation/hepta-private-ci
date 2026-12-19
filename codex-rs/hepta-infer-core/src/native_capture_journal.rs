@@ -208,6 +208,25 @@ impl DurableInferenceControl {
         Ok(Some(record))
     }
 
+    /// Read a complete response from the exact durable historical attempt.
+    /// Begin and response replay already checked the then-current native record.
+    /// Later usage or authority observations do not rewrite those original bytes.
+    /// None means no complete response, not that no pending attempt exists.
+    /// This is untrusted history, not current admission or a ledger acknowledgement.
+    pub fn historical_native_capture_response_v1(
+        &self,
+        native_request_id: &str,
+    ) -> Result<Option<&NativeCaptureRecordV1>, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        Ok(self
+            .capture
+            .records
+            .get(native_request_id)
+            .filter(|record| record.response.is_some()))
+    }
+
     fn require_capture_writer(&self) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);

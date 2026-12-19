@@ -1,0 +1,30 @@
+# Native capture 历史响应恢复：独立源码审阅
+审阅者control_theory；候选8c5c090dbd6273a53b44b79248844f3cf6b41d70。无 AST/import、编译、测试、H、模型或ref操作。
+结论：在原owner/journal及历史ledger信任前提下，本范围未发现静态阻断；待ROOT实际应用和正常工程门，不是运行通过声明。
+## 固定身份与范围
+固定源1da0eef9897cd878d8544a84663e34995c82c820；四路径均正常fetch_file独取前像。
+完整读core817fda2d368a43c971f2b27c692f559b50fdd2d8（423行）、worker2521fdb50903c012e2f81e8ea109ec03644fb184（526）、coretests339123dd75d47ebab67f6b32d791d968965bde1c（498）、Agentd fixture5b832c329881e88ae5e998fbd29e20a26c502682（230）。
+四源64,164B；合同67f66934e4ac132143f7bc0c5b613d5bbee88620和delta187084dcf764ba3e36eb94d173b9dd21ac0b0f6b完整已读。9唯一替换独立正反重建，四前像/后像bytes、Git、SHA均同。
+补读native_control de71aa4a4b75b46cff0f95a9adfd69dd6704bab6之448–508/749–874，durable_control ded28965e4c2420fb7847560858a609df7e8d9dc之193–277/452–506。
+historical_append727f5a23efb460922b399294bf5972b2603cc94f全文210行，protocol1d7ac6787022f18534da64b8158cc821d5752bbd相关recovery段及三Cargo全文已读；未扩大为全部库覆盖。
+## 因果与历史真实性
+原settle_native允许合法终态usage补齐/增加，append后revision改变；完整native摘要变化，使旧current lookup按原validate_request拒绝旧snapshot。
+Begin/Response仍在当时snapshot上校验；commit_capture先clone/apply，再原write/flush/sync，成功才更新私有map。
+open按事件顺序重放，每个capture用当时native.records，不把末态usage倒灌较早response。
+新getter仅借出私有map中response.is_some的原记录；poison仍拒绝。public可clone返回类型不能向私有map注入数据。
+此getter是未信任历史JSON读取，不独立认证签名、不授权当前使用、不提供最新usage或完整成本。
+## 实际接线与权限边界
+私有helper仅在完整response已存时取history；否则回原current reader，所以pending加snapshot变化仍Conflict，不会被当成新attempt或无工作。
+cold首读、错误后重读、resumed-run分流三处均接helper。冷读先clone再进入async；显式'a只绑定control，NLL分流无遗留可变借用；新增Error别名和原capture类型相符。
+完整response跳过Observer query，保原request/endpoint/attempt/request-digest及payload/relation-digest绑定，然后实际调用原HistoricalOutcome。
+原ledger比对完整Outcome、原签名承诺、前驱、原事件和独立witness；只查询，不新append、重签或推进witness。
+单独relation签名不由历史Outcome证明。仍返回HistoricalOutcomeReceipt，不能升级KnownCommit或当前capture准入；故意坏relation的真实fixture正验证该范围。
+没有response时的旧Observer query/响应持久化没变；pending旧snapshot如何收回响应仍是另项设计，不在此次放行。
+## 回归和局限
+新core叶用真实文件/物理journal：完整response后补usage，旧current拒绝、新history可读，drop/reopen后保持同原记录；pending无response仍严格拒绝。
+新叶同时核begin/record_response仍Conflict及journal原字不变；原真实只读文件写失败fixture扩展新getter也受poison限制。
+原Unix集成叶保持App Server、Observer、真实Outcome签名和故意坏relation；usage增加后重开，比较整个HistoricalAppendReceipt。
+完整ledger记录/journal字节及Observer submit/query/sign/physical请求数均要求不增；不把core未信任JSON fixture冒称签名认证。
+新1叶、扩展2叶；原正文保留，三个Cargo已有依赖，无新宏依赖或wire格式变化。未运行，不能据此承诺编译/平台或App Server通过。
+恢复字段仍是原历史快照，新usage不是自动学习correction；unknown不填0。没有扩大容量、解除poison、截尾修复或新执行权限。
+生产+35/−3，四源合+149/−3。本peer只覆盖明列范围；ROOT实际应用后须另冻正常工程门，旧CI不覆盖本增量。
