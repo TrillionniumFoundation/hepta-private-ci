@@ -1,12 +1,12 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [529bface](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/529bfacebcf1f6e5f4027675cf5a700294184c20)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [3605d2eb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3605d2eb725526f64bc37e239706df2ba449bcfa)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 最新实际更新
 
-[持久初态训练单步](continuation_20261217/memory_generator_law_floor_v1/actual/REPORT_ZH.md)完整101原件已收齐并通过独立保存数据核验：CE严格改善但8项条件质量下降，候选HOLD。后继[音频反馈保持选择器](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)已实际找到64对共享PCM改变量，全部152训练音频SSE严格下降，最小573888，反馈字保持。后继[原head2_b逆求解](continuation_20261217/audio_bias_inverse_v1/failed_actual/REPORT_ZH.md)已实现全部64对原幅度修正、128个F32偏置词改变并生成16棵完整训练树；保存CE严格增益下界4.856471382270302e−9。原作业随后因CE端点格式转换以exit1终止，32floor/完整方法验收和判后8dev正在独立恢复。完整59件失败前缀已打包保全，最近accepted仍为95899/6d982。
+[持久初态训练单步](continuation_20261217/memory_generator_law_floor_v1/actual/REPORT_ZH.md)完整101原件已收齐并通过独立保存数据核验：CE严格改善但8项条件质量下降，候选HOLD。后继[音频反馈保持选择器](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)已实际找到64对共享PCM改变量，全部152训练音频SSE严格下降，最小573888，反馈字保持。后继[原head2_b逆求解](continuation_20261217/audio_bias_inverse_v1/failed_actual/REPORT_ZH.md)已实现全部64对原幅度修正、128个F32偏置词改变并生成16棵完整训练树；保存CE严格增益下界4.856471382270302e−9。原作业随后因CE端点格式转换以exit1终止。[独立恢复](continuation_20261217/audio_bias_inverse_recovery_v1/actual/REPORT_ZH.md)已正常exit0并决定COMMIT：32floor/152方法门全通过，判后8dev整体CE量化差严格下界6.821925872603018e−10，但音频条件均值3个场景正、5个负。新保留checkpoint677ddee8/functional c836a1be，整包接收完成前接受记录待最终确认；deployment=false。原59与恢复44文件分别保全，原失败不改写。
 
-主调用链审计同时推进[Agentd返回时原租约复核修复](continuation_20261217/agentd_context_lease_return_v1/CONTRACT_ZH.md)：在awaited core读取完成后再次验证原租约，并在registry锁内采样时间。已审两处生产修改和两项隔离回归，正常whole-crate测试待新源提交后执行；旧CI不覆盖本次字节。数学上新增[共享参数可行步及反馈零空间](continuation_20261217/feedback_parameter_feasible_step_v1/FEEDBACK_PARAMETER_FEASIBLE_STEP.md)，明确输出可行方向还须属于原参数Jacobian的像，并给二阶底线/目标误差条件及正核非负传播条件。
+主调用链审计同时推进[Agentd返回时租约复核修复](continuation_20261217/agentd_context_lease_return_v1/CONTRACT_ZH.md)：在awaited core读取完成后再次验证同绑定key的当前租约，并在registry锁内采样时间；不宣称原发布期限跨await原子保持。已审两处生产修改和两项隔离回归，新增[固定3605源码的whole-crate工程门](continuation_20261217/agentd_context_lease_actions_v1/CONTRACT_ZH.md)，本次push将触发同源CLI build→完整Agentd just test→scoped fix→fmt，实际终态另报；旧CI不覆盖本次字节。数学上新增[共享参数可行步及反馈零空间](continuation_20261217/feedback_parameter_feasible_step_v1/FEEDBACK_PARAMETER_FEASIBLE_STEP.md)，明确输出可行方向还须属于原参数Jacobian的像，并给二阶底线/目标误差条件及正核非负传播条件。
 
 ## 研究结论与可实现模型
 
@@ -51,7 +51,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
 | 持久初态的训练梯度 | [实际完整梯度验证](continuation_20261217/memory_consistent_training_v1/actual/REPORT_ZH.md)正常exit0：4280head、28autograd；旧/default和memory/独立H2展开两对完整827136梯度词原字相同；24解析探针maxabs4.84e−9；wall24.722s/CPU21.292s/RSS418,615,296B | 18件13,887,410B已全部逐字收齐；132项独立数据核通过，4×827136 F32全有限，两对全梯度逐字相同，24×16解析探针复核通过；本轮验证未产生参数候选。软质量/feedback/连续policy与实际字节law仍需完整候选验收 |
 | 饱和文本与新单步协议 | 原strict-all-B在当前text=1下不可能再通过。单独冻结当前6d982/95899基线下32个context×modality实际law有理底线；有限命题为候选自身law的CE严格改善且32均值非降。旧门独立保留false | 最终W974818及P63c217均已全文审阅，canonical末LF缺陷已修；18项414608B执行输入正常落盘，10新文件/8已有原字同，无覆盖。[真实单步已完成](continuation_20261217/memory_generator_law_floor_v1/actual/REPORT_ZH.md)：job1a28ff2e54b-774e-9a10退出0，量化CE差下界+6.17303446e-9、未量化下界+5.94020381e-9；32底线8项失败，HOLD保留95899/6d982旧类与权重。24新树/1824媒体，wall54.376s、aggregateCPU43.663s；全部101原件36,307,634B已收齐；5,060,864B单一XZ经78块完整接收，CRC/SHA、40棵保存树的概率/收益和3份完整checkpoint经独立正常数据作业复核，HOLD保持 |
-| 音频反馈保持方向 | [完整8原件与实际结果](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)190,769B已收齐；64对/128坐标、全部152份SSE严格改善、D_min573888、15组反馈保持。固定搜索wall5.497s/CPU4.856s；零模型/BP调用。数学稿、原bias查询core与独审均保存 | 此为输出整数空间可行方向，原模型bias实现、完整CE区间、32底线及开发观察尚待实际执行。PCM范数平方149338不等于参数范数；缩幅后须重算收益 |
+| 音频反馈保持方向 | [完整8原件与实际结果](continuation_20261217/audio_feedback_preserving_v1/selector/actual/REPORT_ZH.md)190,769B已收齐；64对/128坐标、全部152份SSE严格改善、D_min573888、15组反馈保持。固定搜索wall5.497s/CPU4.856s；零模型/BP调用。数学稿、原bias查询core与独审均保存 | 原bias实际实现和恢复验收已完成：128个F32词改动，32底线全过并COMMIT；训练CE量化下界+4.85647e−9，dev整体+6.82193e−10但5个场景audio下降。完整59+44原件接收推进，实际参数范数约0.0117943；不把PCM范数当参数范数 |
 | HIA | [Q32 U/Z修正工作负载](continuation_20261217/q3_affine_hia_q32_v1/corrected_actual/)正常执行512案例，作业1a28fc2d8fe-774e-97cd终态成功、outcome unchanged、完整工作负载回执；同一Core的baseline/candidate均13,800B direct ELF，原先两处arity失败和修正保全 | 完整1,699,312B逐例测量已收齐，512×四路独核通过，每路472返回/40越界；ROOT7607核与独审均通过，80个原生SIGABRT隔离终止原样保留。有限整数符合性闭合；F32张量、梯度、GPU、普遍refinement及生产连接仍开放 |
 
 ## 本轮推导与当前后继
@@ -61,7 +61,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 1. 同seed8dev三law和58件完整原件已闭合。持久初值路由在该混合分布上改善了同seed表现，原seed权重损失更大；逐context正负和原总体负差保留。
 2. Q3实际32树四profile与14,348项独立核、完整124件原件均已接收并发表；一般g、critic和实测物理费用继续推进。
 3. 真实H2 fixture的V3 whole-crate原门与全部ZIP/源针/保护快照验收完成。唯一格式后像经ROOT正反核后应用，测试身份不扩大。
-4. 持久初态训练路由已通过实际完整梯度验证，并已完成一次真实14块更新与文本修复。候选912e92的量化CE严格提升，但32个条件质量底线中8个下降，故HOLD；保留95899/6d982，retained dev与baseline完整相同。反馈保持选择器已完成82,110个固定pair扫描，76合格、64选中，全部152份真实训练PCM的SSE改善且反馈分组整数和与F64字相同。原CE与32底线门保持；原head2_b有界逆量化core已完成独审，后继模型执行包在准备。
+4. 持久初态训练路由已通过实际完整梯度验证，并已完成一次真实14块更新与文本修复。候选912e92的量化CE严格提升，但32个条件质量底线中8个下降，故HOLD；保留95899/6d982，retained dev与baseline完整相同。反馈保持选择器已完成82,110个固定pair扫描，76合格、64选中，全部152份真实训练PCM的SSE改善且反馈分组整数和与F64字相同。原CE与32底线门保持；原head2_b已实际完成5472次head逆查询和16棵训练树。端点解析失败保留后，新恢复程序只生成8dev，实际method∧CE∧32floor全部通过并决定COMMIT；两次任务合计CPU73.710s。原件分目录完整接收后确认本次保留状态，规模与泛化边界仍在。
 5. [隐藏context有符号承诺证明](continuation_20261217/hidden_context_signed_promises_v1/HIDDEN_CONTEXT_SIGNED_PROMISES_ZH.md)的32行现已有当前基线的精确有理底线。直接finite-tree准入不等于共享actor已实现promise-state Bellman。原strict-all-B不改名，不回写历史HOLD。
 6. HIA bounded Q32 U/Z两个export的修正512工作负载及26页完整测量已接收，baseline/candidate的VM/native四路逐例一致。大于2^53的12个参数原整数保持，带符号除法和有向舍入独立BigInt重算。旧arity、原未知读取和SSH255均保留；unchanged不产生速度收益或adopt。
 7. [持久文字三支持与稳定域](continuation_20261217/memory_text_support_v1/SUPPORT_AND_STABILITY_ZH.md)已独审：8×3探针覆盖152次发生；exact-real条件 M√(1+E²)r_A+√34 r_T<μ 可保持唯一argmax。冻结adapter/text四块留下535088生成词供后继研究；实际F32误差、正margin及新候选收益仍分别待核。当前14块训练不改动。
@@ -71,6 +71,8 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 10. [当前完整H2的必要质量界](continuation_20261217/candidate_law_necessary_bounds_v1/NECESSARY_BOUNDS.md)在9节点全部五动作合法的域内给文字三支持正质量下界、错误文字的精确质量缺口、其余payload/均值的必要界及CE<=105/128。32底线有理变换已独立复核；不宣称严格改善存在。
 
 11. [反馈保持编辑充分条件](continuation_20261217/audio_feedback_preserving_v1/theory/AUDIO_FEEDBACK_PRESERVING_EDIT.md)以当前codec的整数零和证明反馈、同路径状态与law保持，区分raw history变化；全发生SSE改善推出32底线与条件CE改进。固定selector已实际完成；原F32 bias查询只找候选，未证明单调或不可行。最终仍以实际24树验收为准。
+
+12. [共享音频全局CE与8球约束](continuation_20261217/shared_audio_global_ce_v1/SHARED_AUDIO_CE_ZH.md)已形成完整推导：相对新677d/c836起点保留原95899来源κ，固定law连续松弛是强凹目标/凸可行域；64不相交pair子域给全盒分支检验、精确Hessian和对偶上界。当前没有新solver运行、分支检验结果或全局最优声明；整数PCM、原bias可实现性与原CE∧32floor继续单独验收。[decoder规模说明](continuation_20261217/decoder_capacity_scope_v1/DECODER_SCOPE_ZH.md)保留单仿射头、16维状态与真实格式/指标边界。
 
 ## 云资源与执行事实
 

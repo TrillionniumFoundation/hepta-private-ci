@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.agentd-context-lease.root-engineering-review.v1",
+  "helper": "f2ee2a2f577dcb1deda6d3cb91a447dab6d59bed",
+  "helper_full427_read": true,
+  "workflow": "b3ffac5af520eb29b781ce39793127fdf6ec1ba9",
+  "workflow_full114_read": true,
+  "run": "1e6ddcbf6403b7940788fc9efb49cf0d61dac628",
+  "source": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+  "tree": "e0aa9073aac4ec02148263eb6816891c100863c5",
+  "checks": [
+    {
+      "name": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/run_agentd_context_lease_ci.py",
+      "passed": true
+    },
+    {
+      "name": ".github/workflows/ndu-agentd-context-lease-engineering-v1.yml",
+      "passed": true
+    },
+    {
+      "name": "exact new Rust pin codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "passed": true
+    },
+    {
+      "name": "exact new Rust pin codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "same actual application diff",
+      "passed": true
+    },
+    {
+      "name": "210 pins exact total",
+      "passed": true
+    },
+    {
+      "name": "30 tests with two patched regressions",
+      "passed": true
+    }
+  ],
+  "scope": "Existing normal pinned-source CLI build, whole patched Agentd just test, scoped fix and fmt; same short private TMPDIR and resource bounds; complete source/commands/JUnit/postimages retained. No old-version execution or authorization widening. Preserve unknown/full-test counts, nextest retries/skips and untested formatting postimages.",
+  "pin_semantic_scope": "210 complete byte pins are not a full semantic audit of transitive dependencies.",
+  "actual_execution": false
+}

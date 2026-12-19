@@ -15,7 +15,7 @@
 5. 此补丁只在 core 成功之后、同步返回之前重用相同 validate_plan_lease，不续租、不注册新 plan、不改变 owner 当前性规则。
 6. validator 的 Instant 在 registry mutex 成功获取后采样，避免把等待该锁以前的时间用于返回检查。
 7. 原核心错误仍由 ? 原样传播。返回复核失败沿原 Conflict → AgentdError::Protocol 路径处理；不会使 SQLite store 被标成 corrupt/unavailable。
-8. 新结论仅限返回检查时原租约仍有效；不是跨 await 原子租约、不是后续物理 attachment 的未来有效保证，也不能撤回 core 已经发生的读取。
+8. 新结论仅限返回检查时同绑定 plan_lease_key 在 registry 当前登记的租约仍有效。两次校验都重新查询当前条目；既有 register_plan_lease 可按同 key 覆盖，因此不保证并发重新发布时仍沿原 publication 的 expires_at。补丁自身不续租；这不是跨 await 原子租约、不是后续物理 attachment 的未来有效保证，也不能撤回 core 已经发生的读取。
 9. 原公共 API/wire/schema、默认 profile、owner、授权 posture 和 DENY_ALL 约束均无源变更；没有声称默认四模态 numeric producer/decoder 或一般 BSDE 已闭合。
 
 ## 两项修复后测试

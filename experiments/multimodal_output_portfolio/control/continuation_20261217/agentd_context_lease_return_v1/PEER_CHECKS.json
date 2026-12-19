@@ -1,0 +1,125 @@
+{
+  "schema": "control-theory.agentd-final-use-lease.static-checks.v1",
+  "product": "1b5ca292b7725d4f08edda8ac59fdd3f3ac078ed",
+  "tests": "a4be9ba63351396590a31532ad67edad029da762",
+  "contract": "dfb6a4b6453f078391e600046f2db2cdeeefc545",
+  "checks": [
+    {
+      "name": "preimage_identity_0",
+      "passed": true
+    },
+    {
+      "name": "postimage_identity_0",
+      "passed": true
+    },
+    {
+      "name": "unique_forward_edit_1",
+      "passed": true
+    },
+    {
+      "name": "unique_forward_edit_2",
+      "passed": true
+    },
+    {
+      "name": "unique_reverse_edit_2",
+      "passed": true
+    },
+    {
+      "name": "unique_reverse_edit_1",
+      "passed": true
+    },
+    {
+      "name": "whole_bidirectional_0",
+      "passed": true
+    },
+    {
+      "name": "preimage_identity_1",
+      "passed": true
+    },
+    {
+      "name": "postimage_identity_1",
+      "passed": true
+    },
+    {
+      "name": "append_exact_tail",
+      "passed": true
+    },
+    {
+      "name": "whole_bidirectional_1",
+      "passed": true
+    },
+    {
+      "name": "old434_tests_prefix",
+      "passed": true
+    },
+    {
+      "name": "two_new_tests",
+      "passed": true
+    },
+    {
+      "name": "pre_and_post_same_gate",
+      "passed": true
+    },
+    {
+      "name": "no_await_after_final_gate",
+      "passed": true
+    },
+    {
+      "name": "time_sample_after_lock",
+      "passed": true
+    },
+    {
+      "name": "digest_reusable_copy",
+      "passed": true
+    },
+    {
+      "name": "independent_fixture_registry",
+      "passed": true
+    },
+    {
+      "name": "no_sleep_or_added_await_in_provider",
+      "passed": true
+    },
+    {
+      "name": "final_contract_identity",
+      "passed": true,
+      "evidence": "full final contract read"
+    },
+    {
+      "name": "contract_unique_delta",
+      "passed": true,
+      "evidence": "one scope-only replacement, source unchanged"
+    },
+    {
+      "name": "private_descendant_test_path",
+      "passed": true,
+      "evidence": "actual cognitive_context::core::tests::hnmf descendant; no privacy widening"
+    },
+    {
+      "name": "return_whole_eq_available",
+      "passed": true,
+      "evidence": "actual derived Eq/PartialEq read at790–796"
+    },
+    {
+      "name": "provider_send_sync_and_private_state",
+      "passed": true,
+      "evidence": "Arc<Mutex registry>, Arc<AtomicUsize>, cloned context; no guard across await"
+    },
+    {
+      "name": "current_key_not_original_expiry",
+      "passed": true,
+      "evidence": "both checks query current same binding; captured original expiry is not claimed"
+    },
+    {
+      "name": "return_boundary_only",
+      "passed": true,
+      "evidence": "precheck remains; successful core postcheck before sync return; original core error early propagation"
+    }
+  ],
+  "count": 26,
+  "all_passed": true,
+  "compiler_or_tests_run": false,
+  "AST": false,
+  "H": false,
+  "ref_write": false
+}

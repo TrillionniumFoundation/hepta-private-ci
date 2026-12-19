@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.agentd.lease-contract-scope-delta.v1",
+  "before": {
+    "bytes": 4335,
+    "sha256": "3f7d9ff8e8b363b7b6d012b6ec5d420275c5346f94e12c8e614163f1f0c33b60",
+    "git_blob": "b0cb4cb5eb66c430913037213acbb6749e92f959"
+  },
+  "after": {
+    "bytes": 4579,
+    "sha256": "9e5db6940978ce474ec44a4d33a788da93a020f54bbe6f7ea718a94ca836d06d",
+    "git_blob": "dfb6a4b6453f078391e600046f2db2cdeeefc545"
+  },
+  "replacements": [
+    {
+      "before": "8. 新结论仅限返回检查时原租约仍有效；不是跨 await 原子租约、不是后续物理 attachment 的未来有效保证，也不能撤回 core 已经发生的读取。",
+      "after": "8. 新结论仅限返回检查时同绑定 plan_lease_key 在 registry 当前登记的租约仍有效。两次校验都重新查询当前条目；既有 register_plan_lease 可按同 key 覆盖，因此不保证并发重新发布时仍沿原 publication 的 expires_at。补丁自身不续租；这不是跨 await 原子租约、不是后续物理 attachment 的未来有效保证，也不能撤回 core 已经发生的读取。",
+      "occurrences": 1
+    }
+  ],
+  "whole_forward_reverse_equal": true,
+  "source_and_tests_unchanged": true,
+  "reason": "Independent peer identifies existing same-key re-registration semantics; return check observes the current bound registry entry, not a captured original expiry."
+}

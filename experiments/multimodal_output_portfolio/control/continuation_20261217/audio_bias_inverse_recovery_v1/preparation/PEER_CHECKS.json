@@ -1,0 +1,185 @@
+{
+  "schema": "control-theory.audio-inverse-recovery.static-checks.v1",
+  "source": "a0e3ab55239e754302499ba9a737d654439d9bea",
+  "checks": [
+    {
+      "name": "source_full_bytes_git_sha",
+      "passed": true,
+      "evidence": "full605 lines read"
+    },
+    {
+      "name": "input_full_bytes_git_sha",
+      "passed": true,
+      "evidence": "raw stdin not reserialized"
+    },
+    {
+      "name": "process_stdin_exact",
+      "passed": true,
+      "evidence": "all3396 bytes"
+    },
+    {
+      "name": "process_source_and_input_binding",
+      "passed": true,
+      "evidence": "argparse digest flags"
+    },
+    {
+      "name": "normal_resource_request",
+      "passed": true,
+      "evidence": "new recovery budget, not previous inverse"
+    },
+    {
+      "name": "output_count_caps",
+      "passed": true,
+      "evidence": "44/sum27122636/max3308492"
+    },
+    {
+      "name": "budget_maps_exact",
+      "passed": true,
+      "evidence": "budget/input canonical key order same"
+    },
+    {
+      "name": "reserve",
+      "passed": true,
+      "evidence": "three final caps equal reserve"
+    },
+    {
+      "name": "create_source_keys_absent",
+      "passed": true,
+      "evidence": "current normal request schema"
+    },
+    {
+      "name": "create_source_raw_identity",
+      "passed": true,
+      "evidence": "whole base64 decoded as pure bytes"
+    },
+    {
+      "name": "create_terminal_keys_absent",
+      "passed": true,
+      "evidence": "current normal request schema"
+    },
+    {
+      "name": "create_terminal_raw_identity",
+      "passed": true,
+      "evidence": "whole base64 decoded as pure bytes"
+    },
+    {
+      "name": "failure_identity_and_exact_prefix",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "Full source224–282: originalfailed/exit1 terminal, exact59 namespace and total, SHA all58+self; no decision or dev prior"
+    },
+    {
+      "name": "definition_import_not_replay",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "285–309: nonmain ModuleType names, verified bodies, inversebodySHAonly; O.main/run and W.run nevercalled"
+    },
+    {
+      "name": "shared_recovery_clock",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "old.check and old.READS rebound at308; TracedModel fresh mode invokes reboundcheck, notinversewindow"
+    },
+    {
+      "name": "fixed_checkpoint_nonbias_identity",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "358–363 plus actual O.bias_change486–514: full3308492 bytes, allnonbias same,128 finiteboxed changedwords, exactdyadicnorm"
+    },
+    {
+      "name": "saved_method_reconstruction",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "364–396 plus O.verify_method517–615: 16hashboundtrees,152PCM/SSE/feedback, allh/p/count andnon-audio pathconditions, oldrootreadonly"
+    },
+    {
+      "name": "correct_CE_dict_parser",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "T.rational21–22; recovery323,406–407,489–490 use explicitnumerator/denominator"
+    },
+    {
+      "name": "quality_pairs_unchanged",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "methodbound and W.cohort_metrics/law_floor_gate retain twoelementarrayFraction; no globalschema rewrite"
+    },
+    {
+      "name": "strict_saved_law",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "312–325 reconstructsame8x1024 positivecountatominput bytes includingFAIL, matchingoriginalreporthash/count; no trainingenclose"
+    },
+    {
+      "name": "same_baseline_floors",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "401–416 acceptedinterval/content exact and all32baselinefloor differences exactlyzero"
+    },
+    {
+      "name": "candidate_gate_conjunction",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "417–443 method and originalstrictCE and samecandidateownlaw32floor andnonemptybias; oldstrictallB keptfalse"
+    },
+    {
+      "name": "decision_before_named_dev",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "443decision then459–470 elevennameddevroles/load_bank/from_checkpoint; oldparentdevsummary notselection"
+    },
+    {
+      "name": "only_eight_new_dev",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "only fresh_batch call480–481; expected8initial608head72policy64advance,1interval, no oldinverse/propose/traincall"
+    },
+    {
+      "name": "HOLD_and_negative_dev",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "484–500 HOLDfulloldrecords/interval/content same; T.rational reports eitherdelta sign; no independentfinaltest"
+    },
+    {
+      "name": "complete_publication_required",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "530–605 complete44 thennormal0/fullreception needed; normalexit2 may coexist withdiskcomplete marker, contract explicitly preserves boundary"
+    },
+    {
+      "name": "limits_and_create_only",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "fullsource resource/check/Output:156wall120CPU+174alarm/180outer,1GiB1CPU; no capincrease, no guaranteefinish"
+    },
+    {
+      "name": "readback_and_original_failure",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "postreadsREADS+bank, exactoutputinventory; oldoriginalsfixedexternal, no rewriting failedjob"
+    },
+    {
+      "name": "reviewer_scope",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "manualstatic605+contract+requests+namedactualdependencies; pureJSidentityonly, no AST/import/model/H/refs"
+    },
+    {
+      "name": "original_review_miss_retained",
+      "passed": true,
+      "method": "manual static interface review",
+      "evidence": "negativepeer be3ded0fbbbcd52be5163250d04a15052b79e7df remains; source7fe untouched; thispeeronlynewa0e3recovery"
+    }
+  ],
+  "passed": true,
+  "count": 30,
+  "reader_negative": {
+    "kind": "pure-data reviewer helper type mismatch",
+    "error": "H.sha256 expects Array; first base64 decoder supplied Uint8Array and failed before checks stored",
+    "resolution": "rerun same byte checks with Array; no candidate or tools executed"
+  },
+  "candidate_execution": false,
+  "AST_or_import": false,
+  "H_process": false,
+  "ref_write": false
+}
