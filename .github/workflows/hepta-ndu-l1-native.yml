@@ -1,0 +1,198 @@
+name: Hepta fixed L1 four-package native
+
+on:
+  push:
+    branches: ["ci/ndu-l1-native-*"]
+    paths:
+      - ".github/workflows/hepta-ndu-l1-native.yml"
+      - "scripts/hepta_ndu_l1_native_gate.py"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-ndu-l1-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    # Same job ceiling as the existing cold native CI lane.
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      HEPTA_L1_WORKFLOW_SHA: ${{ github.workflow_sha }}
+    steps:
+      - name: Initialize task-owned evidence, target and short temporary paths
+        id: paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_output="$RUNNER_TEMP/hepta-l1-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          task_target="$RUNNER_TEMP/hepta-l1-target-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          task_cargo="$RUNNER_TEMP/hepta-l1-cargo-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          task_tmp="$(mktemp -d /tmp/hn.XXXXXX)"
+          mkdir -p "$task_output" "$task_target" "$task_cargo"
+          {
+            echo "HEPTA_L1_OUTPUT=$task_output"
+            echo "CARGO_TARGET_DIR=$task_target"
+            echo "CARGO_HOME=$task_cargo"
+            echo "TMPDIR=$task_tmp"
+            echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE/l1-source"
+          } >> "$GITHUB_ENV"
+          python3 - "$task_output" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          with (Path(sys.argv[1]) / "REQUEST.json").open("x") as stream:
+              json.dump({"status": "requested", "source_sha": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+                         "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"]}, stream)
+          PY
+
+      - name: Checkout reviewed gate driver
+        id: driver
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          path: gate-driver
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hepta-ndu-l1-native.yml
+            /scripts/hepta_ndu_l1_native_gate.py
+
+      - name: Checkout fixed L1 source
+        id: source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: 956a8b507ccd01921ff3516f84fb9bd109b0afe5
+          path: l1-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify source tree and driver syntax before native setup
+        id: identity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          source = root / "l1-source"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(source), *args], text=True).strip()
+          assert git("rev-parse", "HEAD") == "956a8b507ccd01921ff3516f84fb9bd109b0afe5"
+          assert git("rev-parse", "HEAD^{tree}") == "6b3d2efc467b69d602d74ffb401e3d174f4cf056"
+          assert not git("status", "--porcelain", "--untracked-files=normal")
+          ast.parse((root / "gate-driver/scripts/hepta_ndu_l1_native_gate.py").read_text())
+          PY
+
+      - name: Prepare runner disk using the existing bounded policy
+        id: disk_prepare
+        working-directory: l1-source
+        run: python3 .github/scripts/hepta_runner_disk.py --phase prepare --output "$HEPTA_L1_OUTPUT/disk-prepare.json"
+
+      - name: Install existing native prerequisites
+        id: dependencies
+        working-directory: l1-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update 2>&1 | tee "$HEPTA_L1_OUTPUT/prerequisites.log"
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config 2>&1 | tee -a "$HEPTA_L1_OUTPUT/prerequisites.log"
+          sudo sysctl -w kernel.unprivileged_userns_clone=1 2>&1 | tee -a "$HEPTA_L1_OUTPUT/prerequisites.log"
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 2>&1 | tee -a "$HEPTA_L1_OUTPUT/prerequisites.log"
+          fi
+
+      - name: Install fixed source toolchain
+        id: toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt,rust-src
+
+      - name: Install repository-pinned just and nextest
+        id: tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Install repository-pinned DotSlash
+        id: dotslash
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+
+      - name: Make DotSlash available to original integration fixtures
+        id: dotslash_path
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+
+      - name: Fetch the exact formatting comparison snapshot
+        id: history
+        working-directory: l1-source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --with-blobs --commit 09c83d7406bae8e0b063f4b094f0c233a5d60326
+
+      - name: Resolve original checksum-verified V8 inputs
+        id: v8
+        working-directory: l1-source
+        env:
+          PYTHONPATH: ${{ github.workspace }}/l1-source/scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Run one fixed four-package native gate
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/gate-driver/scripts/hepta_ndu_l1_native_gate.py" \
+            --source "$GITHUB_WORKSPACE/l1-source" --output "$HEPTA_L1_OUTPUT" \
+            2>&1 | tee "$HEPTA_L1_OUTPUT/driver.log"
+
+      - name: Record disk after native work
+        id: disk_after
+        if: always() && steps.source.outcome == 'success'
+        working-directory: l1-source
+        run: python3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$HEPTA_L1_OUTPUT/disk-after.json"
+
+      - name: Preserve final workflow phase outcomes
+        if: always()
+        env:
+          PHASE_OUTCOMES: >-
+            {"paths":"${{ steps.paths.outcome }}","driver":"${{ steps.driver.outcome }}","source":"${{ steps.source.outcome }}",
+            "identity":"${{ steps.identity.outcome }}","disk_prepare":"${{ steps.disk_prepare.outcome }}",
+            "dependencies":"${{ steps.dependencies.outcome }}","toolchain":"${{ steps.toolchain.outcome }}",
+            "tools":"${{ steps.tools.outcome }}","dotslash":"${{ steps.dotslash.outcome }}",
+            "dotslash_path":"${{ steps.dotslash_path.outcome }}",
+            "history":"${{ steps.history.outcome }}","v8":"${{ steps.v8.outcome }}",
+            "native":"${{ steps.native.outcome }}","disk_after":"${{ steps.disk_after.outcome }}"}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, tempfile
+          from pathlib import Path
+          output = Path(os.environ["RUNNER_TEMP"]) / ("hepta-l1-native-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          output.mkdir(parents=True, exist_ok=True)
+          with tempfile.NamedTemporaryFile("w", dir=output, delete=False) as stream:
+              json.dump({"phases": json.loads(os.environ["PHASE_OUTCOMES"]),
+                         "native_status_is_only_in_native_receipt": True}, stream, indent=2)
+              stream.flush()
+              os.fsync(stream.fileno())
+              pending = Path(stream.name)
+          pending.replace(output / "WORKFLOW_PHASES.json")
+          PY
+
+      - name: Retain all original native logs and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-l1-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-l1-native-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 14
