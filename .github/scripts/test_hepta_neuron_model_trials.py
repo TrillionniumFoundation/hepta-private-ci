@@ -1,4 +1,5 @@
 """Synthetic, diagnostic-only tests: no model invocation or deployment evidence."""
+
 import hashlib
 import json
 import sys
@@ -8,41 +9,79 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from hepta_neuron_model_trials import (ARMS, InvalidTrial, blind_rows, canonical_jsonl,
-                                      compare, load_inputs, metrics, parameter_budget,
-                                      run_head, sha_file, write_new)
+from hepta_neuron_model_trials import (
+    ARMS,
+    InvalidTrial,
+    blind_rows,
+    canonical_jsonl,
+    compare,
+    load_inputs,
+    metrics,
+    parameter_budget,
+    run_head,
+    sha_file,
+    write_new,
+)
 
 
 def fixture(root, family="decisions"):
     rows = []
-    for idx, split in enumerate(("train", "calibration", "holdout", "future_1", "future_2")):
-        for language in (("en", "zh", "cross") if family == "multilingual" else ("en",)):
-            row = {"id": f"{split}-{language}", "split": split,
-                   "source_group": f"{split}-{language}", "observed_at_ms": (idx + 1) * 1000,
-                   "language": language, "domain": "test", "is_ood": idx >= 2,
-                   "state": "fixture-only", "question": {
-                       "type": "choice", "instructions": "Which?", "criteria": {"yes": "Yes", "no": "No"}},
-                   "gold": "yes"}
+    for idx, split in enumerate(
+        ("train", "calibration", "holdout", "future_1", "future_2")
+    ):
+        for language in ("en", "zh", "cross") if family == "multilingual" else ("en",):
+            row = {
+                "id": f"{split}-{language}",
+                "split": split,
+                "source_group": f"{split}-{language}",
+                "observed_at_ms": (idx + 1) * 1000,
+                "language": language,
+                "domain": "test",
+                "is_ood": idx >= 2,
+                "state": "fixture-only",
+                "question": {
+                    "type": "choice",
+                    "instructions": "Which?",
+                    "criteria": {"yes": "Yes", "no": "No"},
+                },
+                "gold": "yes",
+            }
             if family == "heads":
                 row.update({"features_q24": [0] * 512, "target_q24": [0] * 512})
             rows.append(row)
     dataset = root / "dataset.jsonl"
     dataset.write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
-    manifest = {"schema": "hepta.neuron.model-trial.v1", "family": family,
-                "source_sha": "a" * 40, "dataset_sha256": sha_file(dataset),
-                "blind_dataset_sha256": hashlib.sha256(canonical_jsonl(blind_rows(rows, family))).hexdigest(),
-                "host_profile_digest": "1" * 64,
-                "parameter_cap": 262656 if family == "heads" else 425000000,
-                "max_len": 512, "head": {"input_dimension": 512, "state_width": 256, "encoder_digest": "d" * 64}}
+    manifest = {
+        "schema": "hepta.neuron.model-trial.v1",
+        "family": family,
+        "source_sha": "a" * 40,
+        "dataset_sha256": sha_file(dataset),
+        "blind_dataset_sha256": hashlib.sha256(
+            canonical_jsonl(blind_rows(rows, family))
+        ).hexdigest(),
+        "host_profile_digest": "1" * 64,
+        "parameter_cap": 262656 if family == "heads" else 425000000,
+        "max_len": 512,
+        "head": {
+            "input_dimension": 512,
+            "state_width": 256,
+            "encoder_digest": "d" * 64,
+        },
+    }
     if family != "heads":
-        manifest["models"] = {a: {"model_id": {
-            "laya": "convaiinnovations/laya",
-            "typed": "convaiinnovations/laya-typed-decisions",
-            "multilingual": "convaiinnovations/laya-multilingual"}[a],
-            "revision": ("b" if a == "laya" else "c") * 40,
-            "weights_sha256": ("2" if a == "laya" else "3") * 64,
-            "artifact_tree_sha256": ("4" if a == "laya" else "5") * 64}
-            for a in ARMS[family]}
+        manifest["models"] = {
+            a: {
+                "model_id": {
+                    "laya": "convaiinnovations/laya",
+                    "typed": "convaiinnovations/laya-typed-decisions",
+                    "multilingual": "convaiinnovations/laya-multilingual",
+                }[a],
+                "revision": ("b" if a == "laya" else "c") * 40,
+                "weights_sha256": ("2" if a == "laya" else "3") * 64,
+                "artifact_tree_sha256": ("4" if a == "laya" else "5") * 64,
+            }
+            for a in ARMS[family]
+        }
     mpath = root / "manifest.json"
     mpath.write_text(json.dumps(manifest), encoding="utf-8")
     return manifest, rows, dataset, mpath
@@ -56,24 +95,44 @@ def packet(manifest, rows, arm, damaged=False):
             continue
         r = {"id": row["id"], "split": row["split"], "latency_ms": 2.0}
         if family == "heads":
-            r["prediction_q24"] = [1 if damaged and row["split"] == "future_2" else 0] * 512
+            r["prediction_q24"] = [
+                1 if damaged and row["split"] == "future_2" else 0
+            ] * 512
         else:
-            r["probabilities"] = ([.2, .8] if damaged and row["split"] == "future_2" else [.9, .1])
+            r["probabilities"] = (
+                [0.2, 0.8] if damaged and row["split"] == "future_2" else [0.9, 0.1]
+            )
         records.append(r)
-    result = {"schema": manifest["schema"], "family": family, "arm": arm,
-              "source_sha": manifest["source_sha"], "dataset_sha256": manifest["dataset_sha256"],
-              "blind_dataset_sha256": manifest["blind_dataset_sha256"],
-              "host_profile_digest": manifest["host_profile_digest"], "device": "cpu",
-              "parameters": (parameter_budget(512, 256)[0][arm] if family == "heads" else 420000000),
-              "observations": records}
+    result = {
+        "schema": manifest["schema"],
+        "family": family,
+        "arm": arm,
+        "source_sha": manifest["source_sha"],
+        "dataset_sha256": manifest["dataset_sha256"],
+        "blind_dataset_sha256": manifest["blind_dataset_sha256"],
+        "host_profile_digest": manifest["host_profile_digest"],
+        "device": "cpu",
+        "parameters": (
+            parameter_budget(512, 256)[0][arm] if family == "heads" else 420000000
+        ),
+        "observations": records,
+    }
     if family == "heads":
-        result["runtime"] = {"head_profile_sha256": hashlib.sha256(
-            json.dumps(manifest["head"], sort_keys=True).encode()).hexdigest()}
+        result["runtime"] = {
+            "head_profile_sha256": hashlib.sha256(
+                json.dumps(manifest["head"], sort_keys=True).encode()
+            ).hexdigest()
+        }
     if family != "heads":
         model = manifest["models"][arm]
-        result.update({"model_id": model["model_id"], "model_revision": model["revision"],
-                       "weights_sha256": model["weights_sha256"],
-                       "runtime": {"artifact_tree_sha256": model["artifact_tree_sha256"]}})
+        result.update(
+            {
+                "model_id": model["model_id"],
+                "model_revision": model["revision"],
+                "weights_sha256": model["weights_sha256"],
+                "runtime": {"artifact_tree_sha256": model["artifact_tree_sha256"]},
+            }
+        )
     return result
 
 
@@ -101,7 +160,12 @@ class TrialTests(unittest.TestCase):
                 files[arm] = out
             result = compare(manifest, rows, files, sha_file(files["laya"]))
             self.assertEqual(result["results"]["laya"]["holdout"]["accuracy"], 1)
-            self.assertEqual(result["negative_transfer"]["typed"]["future_2"]["negative_transfer_rate"], 1)
+            self.assertEqual(
+                result["negative_transfer"]["typed"]["future_2"][
+                    "negative_transfer_rate"
+                ],
+                1,
+            )
             self.assertFalse(result["promotion_authorized"])
             self.assertFalse(result["ndu_selection_authorized"])
             with self.assertRaisesRegex(InvalidTrial, "baseline receipt changed"):
@@ -110,8 +174,12 @@ class TrialTests(unittest.TestCase):
             bad["model_revision"] = "f" * 40
             write_new(root / "tampered.json", bad)
             with self.assertRaisesRegex(InvalidTrial, "identity, bytes or revision"):
-                compare(manifest, rows, {"laya": files["laya"], "typed": root / "tampered.json"},
-                        sha_file(files["laya"]))
+                compare(
+                    manifest,
+                    rows,
+                    {"laya": files["laya"], "typed": root / "tampered.json"},
+                    sha_file(files["laya"]),
+                )
 
     def test_multilingual_windows_and_head_packet(self):
         with tempfile.TemporaryDirectory() as path:
@@ -121,9 +189,13 @@ class TrialTests(unittest.TestCase):
                 files = {}
                 for arm in ARMS[family]:
                     out = root / f"{family}-{arm}.json"
-                    write_new(out, packet(manifest, rows, arm, damaged=arm != ARMS[family][0]))
+                    write_new(
+                        out, packet(manifest, rows, arm, damaged=arm != ARMS[family][0])
+                    )
                     files[arm] = out
-                result = compare(manifest, rows, files, sha_file(files[ARMS[family][0]]))
+                result = compare(
+                    manifest, rows, files, sha_file(files[ARMS[family][0]])
+                )
                 self.assertIn("future_2", result["results"][ARMS[family][-1]])
                 self.assertFalse(result["production_evidence_verified"])
 
@@ -173,7 +245,9 @@ class TrialTests(unittest.TestCase):
                 changed = dict(manifest)
                 changed["blind_dataset_sha256"] = "e" * 64
                 mpath.write_text(json.dumps(changed))
-                with self.assertRaisesRegex(InvalidTrial, "blinded dataset is not derived"):
+                with self.assertRaisesRegex(
+                    InvalidTrial, "blinded dataset is not derived"
+                ):
                     load_inputs(mpath, dataset, role="evaluator")
 
     def test_actual_torch_head_execution_on_synthetic_data_only(self):
@@ -185,20 +259,24 @@ class TrialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as path:
             root = Path(path)
             manifest, rows, _, mpath = fixture(root, "heads")
-            manifest["head"].update({"seed": 17, "epochs": 1, "batch_size": 2,
-                                     "learning_rate": .0003})
+            manifest["head"].update(
+                {"seed": 17, "epochs": 1, "batch_size": 2, "learning_rate": 0.0003}
+            )
             mpath.write_text(json.dumps(manifest))
             run_rows = blind_rows(rows, "heads")
             for arm in ARMS["heads"]:
                 artifact = root / f"{arm}.safetensors"
                 count, digest, observations, runtime = run_head(
-                    manifest, run_rows, arm, "cpu", artifact)
+                    manifest, run_rows, arm, "cpu", artifact
+                )
                 self.assertTrue(artifact.exists())
                 self.assertEqual(count, parameter_budget(512, 256)[0][arm])
                 self.assertEqual(digest, sha_file(artifact))
                 self.assertEqual(len(observations), 3)
                 self.assertEqual(runtime["optimizer"], "AdamW")
-                with self.assertRaisesRegex(InvalidTrial, "new absolute safetensors path"):
+                with self.assertRaisesRegex(
+                    InvalidTrial, "new absolute safetensors path"
+                ):
                     run_head(manifest, run_rows, arm, "cpu", artifact)
 
     def test_no_overwrite_existing_diagnostic_receipt(self):

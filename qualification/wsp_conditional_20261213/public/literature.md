@@ -90,7 +90,7 @@ $$
 
 ## 三、相近研究的证据边界
 
-下列 2026 年工作均按作者公开稿或实验记录使用，未将其作为已同行评审的论文。正式发表的定位与保护技术可另参见 [ROME，NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html)、[LEACE，NeurIPS 2023](https://papers.nips.cc/paper_files/paper/2023/hash/d066d21c619d0a78c5b557fa3291a8f4-Abstract-Conference.html)、[AlphaEdit，ICLR 2025](https://openreview.net/pdf/603d5074d070d2a044477e975703809626e3557e.pdf)。闭式处理单个线性层、在表示空间清除可线性预测的信息，以及投影到保留键的零空间，分别解决不同的问题。任何需要优化中间目标的步骤均要单独计入训练预算。
+下列 2026 年工作均按作者公开稿或实验记录使用，未将其作为已同行评审的论文。正式发表的定位与保护技术可另参见 [ROME，NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html)、[线性概念擦除，NeurIPS 2023](https://papers.nips.cc/paper_files/paper/2023/hash/d066d21c619d0a78c5b557fa3291a8f4-Abstract-Conference.html)、[AlphaEdit，ICLR 2025](https://openreview.net/pdf/603d5074d070d2a044477e975703809626e3557e.pdf)。闭式处理单个线性层、在表示空间清除可线性预测的信息，以及投影到保留键的零空间，分别解决不同的问题。任何需要优化中间目标的步骤均要单独计入训练预算。
 
 | 原始来源 | 证据与对 Hepta 的影响 |
 |---|---|

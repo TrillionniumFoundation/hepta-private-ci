@@ -1,4 +1,5 @@
 """Test that the local acceptance runner cannot manufacture a closure claim."""
+
 from __future__ import annotations
 
 import contextlib
@@ -26,8 +27,23 @@ class LocalCloseoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             src = Path(root)
             subprocess.run(["git", "init", "-q", str(src)], check=True)
-            subprocess.run(["git", "-C", str(src), "-c", "user.name=LocalTest", "-c", "user.email=local@example.invalid",
-                            "commit", "-q", "--allow-empty", "-m", "baseline"], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-q",
+                    "--allow-empty",
+                    "-m",
+                    "baseline",
+                ],
+                check=True,
+            )
             result = mod.git_snapshot(src)
             self.assertTrue(result["usable"])
             self.assertEqual(len(result["commit"]), 40)
@@ -42,11 +58,36 @@ class LocalCloseoutTests(unittest.TestCase):
             original = base / "original"
             sibling = base / "sibling"
             subprocess.run(["git", "init", "-q", str(original)], check=True)
-            subprocess.run(["git", "-C", str(original), "-c", "user.name=LocalTest",
-                            "-c", "user.email=local@example.invalid",
-                            "commit", "-q", "--allow-empty", "-m", "baseline"], check=True)
-            subprocess.run(["git", "-C", str(original), "worktree", "add", "-qb",
-                            "test-sibling", str(sibling)], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(original),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-q",
+                    "--allow-empty",
+                    "-m",
+                    "baseline",
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(original),
+                    "worktree",
+                    "add",
+                    "-qb",
+                    "test-sibling",
+                    str(sibling),
+                ],
+                check=True,
+            )
             self.assertTrue((sibling / ".git").is_file())
             snap = mod.git_snapshot(sibling)
             self.assertTrue(snap["usable"])
@@ -62,8 +103,13 @@ class LocalCloseoutTests(unittest.TestCase):
 
     def test_p3_checks_moved_pure_contract_not_removed_adapter_file(self):
         required = mod.STAGES["P3"]["required"]
-        self.assertIn(("hepta", "codex-rs/hepta-types/src/execution_contract.rs"), required)
-        self.assertNotIn(("hepta", "codex-rs/hepta-codex-adapter/src/execution_contract.rs"), required)
+        self.assertIn(
+            ("hepta", "codex-rs/hepta-types/src/execution_contract.rs"), required
+        )
+        self.assertNotIn(
+            ("hepta", "codex-rs/hepta-codex-adapter/src/execution_contract.rs"),
+            required,
+        )
 
     def test_dirty_repository_blocks_exact_source_checks_even_if_mocked_green(self):
         with tempfile.TemporaryDirectory() as root:
@@ -79,21 +125,60 @@ class LocalCloseoutTests(unittest.TestCase):
                     file.touch()
             for path in roots.values():
                 subprocess.run(["git", "-C", str(path), "add", "."], check=True)
-                subprocess.run(["git", "-C", str(path), "-c", "user.name=LocalTest",
-                                "-c", "user.email=local@example.invalid", "commit", "-qm", "baseline"], check=True)
+                subprocess.run(
+                    [
+                        "git",
+                        "-C",
+                        str(path),
+                        "-c",
+                        "user.name=LocalTest",
+                        "-c",
+                        "user.email=local@example.invalid",
+                        "commit",
+                        "-qm",
+                        "baseline",
+                    ],
+                    check=True,
+                )
             (roots["hepta"] / "untracked-src").write_text("uncommitted bytes")
-            with patch.object(mod, "run_check", return_value={"status": "PASS_LOCAL"}) as mocked, patch.object(
-                sys, "argv", ["run", "--hepta", str(roots["hepta"]), "--runtime", str(roots["runtime"]),
-                              "--report-dir", str(base / "results"), "--execute-checks"]
-            ), contextlib.redirect_stdout(io.StringIO()):
+            with (
+                patch.object(
+                    mod, "run_check", return_value={"status": "PASS_LOCAL"}
+                ) as mocked,
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "run",
+                        "--hepta",
+                        str(roots["hepta"]),
+                        "--runtime",
+                        str(roots["runtime"]),
+                        "--report-dir",
+                        str(base / "results"),
+                        "--execute-checks",
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 code = mod.main()
             self.assertEqual(code, 2)
             self.assertEqual(mocked.call_count, 0)
-            report = json.loads(next((base / "results").glob("run-*/acceptance.json")).read_text())
-            self.assertTrue(all(s["status"] == "BLOCKED_DIRTY_WORKTREE" for s in report["stages"].values()))
+            report = json.loads(
+                next((base / "results").glob("run-*/acceptance.json")).read_text()
+            )
+            self.assertTrue(
+                all(
+                    s["status"] == "BLOCKED_DIRTY_WORKTREE"
+                    for s in report["stages"].values()
+                )
+            )
 
     def test_p6_exact_head_workflow_includes_contract_and_native_owner_triggers(self):
-        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/hepta-p6-codex-native-parity.yml"
+        workflow = (
+            Path(__file__).resolve().parents[1]
+            / ".github/workflows/hepta-p6-codex-native-parity.yml"
+        )
         self.assertTrue(workflow.is_file())
         source = workflow.read_text(encoding="utf-8")
         for path in (
@@ -114,13 +199,20 @@ class LocalCloseoutTests(unittest.TestCase):
 
     def test_absent_binary_fail_closed(self):
         with tempfile.TemporaryDirectory() as root:
-            r = mod.run_check(["nonexistent-hepta-executor-check-binary-000", "--version"], Path(root), 10, Path(root) / "log")
+            r = mod.run_check(
+                ["nonexistent-hepta-executor-check-binary-000", "--version"],
+                Path(root),
+                10,
+                Path(root) / "log",
+            )
             self.assertEqual(r["status"], "BLOCKED_TOOL_MISSING")
 
     def test_passing_check_produces_nonworldwritable_provenance_log(self):
         with tempfile.TemporaryDirectory() as root:
             p = Path(root) / "test.log"
-            r = mod.run_check([sys.executable, "-c", "print('test-only')"], Path(root), 10, p)
+            r = mod.run_check(
+                [sys.executable, "-c", "print('test-only')"], Path(root), 10, p
+            )
             self.assertEqual(r["status"], "PASS_LOCAL")
             self.assertEqual(p.stat().st_mode & 0o777, 0o600)
             self.assertIn("test-only", p.read_text())
@@ -128,20 +220,41 @@ class LocalCloseoutTests(unittest.TestCase):
 
     def test_failing_check_not_relabelled(self):
         with tempfile.TemporaryDirectory() as root:
-            r = mod.run_check([sys.executable, "-c", "raise SystemExit(7)"], Path(root), 10, Path(root) / "f.log")
+            r = mod.run_check(
+                [sys.executable, "-c", "raise SystemExit(7)"],
+                Path(root),
+                10,
+                Path(root) / "f.log",
+            )
             self.assertEqual(r["status"], "FAIL_LOCAL")
             self.assertEqual(r["exit_code"], 7)
 
     def test_timed_out_check_stays_blocked(self):
         with tempfile.TemporaryDirectory() as root:
-            r = mod.run_check([sys.executable, "-c", "import time; time.sleep(3)"], Path(root), 1, Path(root) / "x.log")
+            r = mod.run_check(
+                [sys.executable, "-c", "import time; time.sleep(3)"],
+                Path(root),
+                1,
+                Path(root) / "x.log",
+            )
             self.assertEqual(r["status"], "BLOCKED_TIMEOUT")
 
     def test_missing_repositories_report_every_stage_blocked(self):
         with tempfile.TemporaryDirectory() as root:
             report_path = Path(root) / "results"
-            args = ["run", "--hepta", str(Path(root) / "missing1"), "--runtime", str(Path(root) / "missing2"), "--report-dir", str(report_path)]
-            with patch.object(sys, "argv", args), contextlib.redirect_stdout(io.StringIO()):
+            args = [
+                "run",
+                "--hepta",
+                str(Path(root) / "missing1"),
+                "--runtime",
+                str(Path(root) / "missing2"),
+                "--report-dir",
+                str(report_path),
+            ]
+            with (
+                patch.object(sys, "argv", args),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 code = mod.main()
             self.assertEqual(code, 2)
             reports = list(report_path.glob("run-*/acceptance.json"))
@@ -149,7 +262,9 @@ class LocalCloseoutTests(unittest.TestCase):
             data = json.loads(reports[0].read_text())
             self.assertFalse(data["production_qualified"])
             self.assertEqual(set(data["stages"]), set(mod.STAGES))
-            self.assertTrue(all(s["status"].startswith("BLOCKED") for s in data["stages"].values()))
+            self.assertTrue(
+                all(s["status"].startswith("BLOCKED") for s in data["stages"].values())
+            )
 
     def test_mounted_clean_sources_but_not_run_are_still_blocked(self):
         with tempfile.TemporaryDirectory() as root:
@@ -165,13 +280,47 @@ class LocalCloseoutTests(unittest.TestCase):
                     file.touch()
             for name, path in roots.items():
                 subprocess.run(["git", "-C", str(path), "add", "."], check=True)
-                subprocess.run(["git", "-C", str(path), "-c", "user.name=LocalTest", "-c", "user.email=local@example.invalid",
-                                "commit", "-q", "--allow-empty", "-m", "test"], check=True)
-            with patch.object(sys, "argv", ["run", "--hepta", str(roots["hepta"]), "--runtime", str(roots["runtime"]), "--report-dir", str(base / "results")]), contextlib.redirect_stdout(io.StringIO()):
+                subprocess.run(
+                    [
+                        "git",
+                        "-C",
+                        str(path),
+                        "-c",
+                        "user.name=LocalTest",
+                        "-c",
+                        "user.email=local@example.invalid",
+                        "commit",
+                        "-q",
+                        "--allow-empty",
+                        "-m",
+                        "test",
+                    ],
+                    check=True,
+                )
+            with (
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "run",
+                        "--hepta",
+                        str(roots["hepta"]),
+                        "--runtime",
+                        str(roots["runtime"]),
+                        "--report-dir",
+                        str(base / "results"),
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 code = mod.main()
             self.assertEqual(code, 2)
-            report = json.loads(next((base / "results").glob("run-*/acceptance.json")).read_text())
-            self.assertTrue(all(s["status"] == "BLOCKED_NOT_RUN" for s in report["stages"].values()))
+            report = json.loads(
+                next((base / "results").glob("run-*/acceptance.json")).read_text()
+            )
+            self.assertTrue(
+                all(s["status"] == "BLOCKED_NOT_RUN" for s in report["stages"].values())
+            )
             self.assertFalse(report["production_qualified"])
 
     def test_source_mutation_during_green_tests_never_reports_exact_source(self):
@@ -188,21 +337,54 @@ class LocalCloseoutTests(unittest.TestCase):
                     file.write_text("baseline")
             for path in roots.values():
                 subprocess.run(["git", "-C", str(path), "add", "."], check=True)
-                subprocess.run(["git", "-C", str(path), "-c", "user.name=LocalTest",
-                                "-c", "user.email=local@example.invalid", "commit", "-qm", "baseline"], check=True)
+                subprocess.run(
+                    [
+                        "git",
+                        "-C",
+                        str(path),
+                        "-c",
+                        "user.name=LocalTest",
+                        "-c",
+                        "user.email=local@example.invalid",
+                        "commit",
+                        "-qm",
+                        "baseline",
+                    ],
+                    check=True,
+                )
 
             def claims_pass_but_changes_source(*args, **kwargs):
                 (roots["hepta"] / "uncommitted-during-test").write_text("mutation")
                 return {"status": "PASS_LOCAL"}
 
-            with patch.object(mod, "run_check", side_effect=claims_pass_but_changes_source), patch.object(
-                sys, "argv", ["run", "--hepta", str(roots["hepta"]), "--runtime", str(roots["runtime"]),
-                              "--report-dir", str(base / "results"), "--execute-checks"]
-            ), contextlib.redirect_stdout(io.StringIO()):
+            with (
+                patch.object(
+                    mod, "run_check", side_effect=claims_pass_but_changes_source
+                ),
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "run",
+                        "--hepta",
+                        str(roots["hepta"]),
+                        "--runtime",
+                        str(roots["runtime"]),
+                        "--report-dir",
+                        str(base / "results"),
+                        "--execute-checks",
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 code = mod.main()
             self.assertEqual(code, 2)
-            report = json.loads(next((base / "results").glob("run-*/acceptance.json")).read_text())
-            self.assertEqual(report["stages"]["P0"]["status"], "BLOCKED_SOURCE_CHANGED_DURING_CHECKS")
+            report = json.loads(
+                next((base / "results").glob("run-*/acceptance.json")).read_text()
+            )
+            self.assertEqual(
+                report["stages"]["P0"]["status"], "BLOCKED_SOURCE_CHANGED_DURING_CHECKS"
+            )
             self.assertFalse(report["production_qualified"])
 
     def test_all_local_checks_cannot_claim_full_acceptance(self):
@@ -219,17 +401,57 @@ class LocalCloseoutTests(unittest.TestCase):
                     file.touch()
             for path in roots.values():
                 subprocess.run(["git", "-C", str(path), "add", "."], check=True)
-                subprocess.run(["git", "-C", str(path), "-c", "user.name=LocalTest", "-c", "user.email=local@example.invalid",
-                                "commit", "-q", "--allow-empty", "-m", "test"], check=True)
-            with patch.object(mod, "run_check", return_value={"status": "PASS_LOCAL"}), patch.object(
-                sys, "argv", ["run", "--hepta", str(roots["hepta"]), "--runtime", str(roots["runtime"]),
-                              "--report-dir", str(base / "results"), "--execute-checks"]
-            ), contextlib.redirect_stdout(io.StringIO()):
+                subprocess.run(
+                    [
+                        "git",
+                        "-C",
+                        str(path),
+                        "-c",
+                        "user.name=LocalTest",
+                        "-c",
+                        "user.email=local@example.invalid",
+                        "commit",
+                        "-q",
+                        "--allow-empty",
+                        "-m",
+                        "test",
+                    ],
+                    check=True,
+                )
+            with (
+                patch.object(mod, "run_check", return_value={"status": "PASS_LOCAL"}),
+                patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "run",
+                        "--hepta",
+                        str(roots["hepta"]),
+                        "--runtime",
+                        str(roots["runtime"]),
+                        "--report-dir",
+                        str(base / "results"),
+                        "--execute-checks",
+                    ],
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 code = mod.main()
-            self.assertEqual(code, 3, "passing local checks must never give a green production exit code")
-            report = json.loads(next((base / "results").glob("run-*/acceptance.json")).read_text())
+            self.assertEqual(
+                code,
+                3,
+                "passing local checks must never give a green production exit code",
+            )
+            report = json.loads(
+                next((base / "results").glob("run-*/acceptance.json")).read_text()
+            )
             self.assertFalse(report["production_qualified"])
-            self.assertTrue(all(x["status"] == "SOURCE_TESTED_EXTERNAL_EVIDENCE_PENDING" for x in report["stages"].values()))
+            self.assertTrue(
+                all(
+                    x["status"] == "SOURCE_TESTED_EXTERNAL_EVIDENCE_PENDING"
+                    for x in report["stages"].values()
+                )
+            )
 
 
 if __name__ == "__main__":

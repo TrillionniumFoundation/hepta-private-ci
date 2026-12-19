@@ -60,9 +60,9 @@ for equal in (False,True):
   ac,_,pr=evalq(X,Y,w,r);base,g0,p0=evalq(X,Y,flat,r)
   oracle,info=fit(sel,np.arange(m),equal)
   delta=np.log(p0/pr)[np.arange(len(Y)),Y]
-  nd=np.unique(d[sel]);A=(nd[:,None]==d[sel]).astype(float);values=(A@delta)/A.sum(1)
-  B=np.random.default_rng(121735).multinomial(len(nd),np.full(len(nd),1/len(nd)),20000)
-  boot=B@values/len(nd) if equal else (B@(A@delta))/(B@A.sum(1))
+  unique_days=np.unique(d[sel]);A=(unique_days[:,None]==d[sel]).astype(float);values=(A@delta)/A.sum(1)
+  B=np.random.default_rng(121735).multinomial(len(unique_days),np.full(len(unique_days),1/len(unique_days)),20000)
+  boot=B@values/len(unique_days) if equal else (B@(A@delta))/(B@A.sum(1))
   out[str(equal)][name]=dict(fit=diag,histogram=float(base),selected=float(ac),best_direction=float(g0.min()),oracle=info,
     selected_hits=int(sum(pr.argmax(1)==Y)),constant_hits=int(sum(p0.argmax(1)==Y)),
     delta_ci=np.quantile(boot,[.025,.975]).tolist(),days_better=int(sum(values<0)))
