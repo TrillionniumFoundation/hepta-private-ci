@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.ndu.affine-yz.exact-text-delta.v1",
+  "base_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "lib_before": {
+    "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a",
+    "bytes": 9189,
+    "sha256": "5e1c7dc5a064be7ff2cfd9bab153183c18805b89a9ec10d1767132703c0272e5"
+  },
+  "lib_after": {
+    "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+    "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+    "bytes": 9630,
+    "lines": 219
+  },
+  "lib_replacements": [
+    {
+      "before": "mod coefficient_profile;\n",
+      "after": "mod affine_yz_step_shadow;\nmod coefficient_profile;\n"
+    },
+    {
+      "before": "pub use coefficient_profile::AdmittedNduCoefficientProfileV1;\n",
+      "after": "pub use affine_yz_step_shadow::AffineYzAtomShadowV1;\npub use affine_yz_step_shadow::AffineYzDurationShadowV1;\npub use affine_yz_step_shadow::AffineYzIntervalQ32ShadowV1;\npub use affine_yz_step_shadow::AffineYzStepErrorShadowV1;\npub use affine_yz_step_shadow::AffineYzStepReceiptShadowV1;\npub use affine_yz_step_shadow::AffineYzStepRequestShadowV1;\npub use affine_yz_step_shadow::evaluate_affine_yz_step_shadow_v1;\npub use coefficient_profile::AdmittedNduCoefficientProfileV1;\n"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "before": "normal 404 at fixed base",
+      "after": {
+        "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "bytes": 14148,
+        "lines": 359
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "before": "normal 404 at fixed base",
+      "after": {
+        "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "bytes": 14631,
+        "lines": 294
+      }
+    }
+  ],
+  "unified_patch_forward_exact": true,
+  "unified_patch_reverse_exact": true,
+  "added_rust_lines": 661,
+  "deleted_rust_lines": 0
+}

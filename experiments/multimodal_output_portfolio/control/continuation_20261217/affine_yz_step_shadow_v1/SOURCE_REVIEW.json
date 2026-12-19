@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.ndu.affine-yz.source-review.v1",
+  "base_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "scope": "Fresh fixed-ref source reads and literal/JSON/hash checks; mathematical derivation by hand. No Rust parsing/AST, compilation, fmt/fix, tests, H, science or ref writes.",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "scope": "full"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a",
+      "scope": "full"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "scope": "full"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+      "scope": "full, unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "scope": "full, unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+      "scope": "full"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "git_blob": "c0e76d806aa32d554bf288b7feb1528b47c77f0f",
+      "scope": "full exports"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "scope": "current first 205 lines for context and cost domain; Observation enum reused from prior full review, no new whole-source semantic claim"
+    }
+  ],
+  "normal_404_paths": [
+    "codex-rs/AGENTS.md",
+    "codex-rs/hepta-ndu/AGENTS.md",
+    "codex-rs/hepta-ndu/src/AGENTS.md",
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs"
+  ],
+  "math_references": [
+    "36379dc312b6d3b3e73d632354f23522c8493995",
+    "3e72041e5071daa29d0b6c345c4cdb805d09255d"
+  ],
+  "candidate_sources": {
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs": {
+      "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+      "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+      "bytes": 14148,
+      "lines": 359
+    },
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs": {
+      "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+      "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+      "bytes": 14631,
+      "lines": 294
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "bytes": 9630,
+      "lines": 219
+    }
+  }
+}

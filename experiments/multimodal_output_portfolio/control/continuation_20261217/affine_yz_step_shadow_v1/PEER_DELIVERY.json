@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.ndu.affine-yz.independent-peer-delivery.v1",
+  "conclusion": "No static blocker within the declared finite arithmetic/type scope; uncompiled and untested.",
+  "review_package": "ef65fbecb216ec74448bb178b728c6022ebd2917",
+  "fixed_source": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "fixed_tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+  "sources": {
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs": {
+      "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+      "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+      "bytes": 14148,
+      "lines": 359
+    },
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs": {
+      "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+      "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+      "bytes": 14631,
+      "lines": 294
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "bytes": 9630,
+      "lines": 219
+    }
+  },
+  "artifacts": {
+    "peer": {
+      "name": "AFFINE_YZ_NUMERIC_TYPE_PEER_ZH.md",
+      "bytes": 6701,
+      "sha256": "3f5815c10088cf3440ba66ba5a6dd918745f60437ebdbd3b2613aea601ec7aa0",
+      "git_blob": "3f303e740f4d96a7fa1cbe5c928d47f68f1a3857"
+    },
+    "checks": {
+      "name": "AFFINE_YZ_INDEPENDENT_CHECKS.json",
+      "bytes": 13895,
+      "sha256": "309b1196e9ef9275ba20e23fa97b702fb7bd197a513e70684e4698277289b3e2",
+      "git_blob": "43b8e7e4e53ebebef3b4699922f2ffe37d5ca842"
+    }
+  },
+  "independent_passed_predicates": 112,
+  "full_sources_read": [
+    359,
+    294,
+    219
+  ],
+  "contract_read_lines": 44,
+  "patch": {
+    "git_blob": "f4070fc0056510f8f0060e89a28040ec648e1b11",
+    "forward_exact": true,
+    "reverse_exact": true,
+    "raw_plus": 663,
+    "raw_minus": 2,
+    "minimal_source_added": 661,
+    "minimal_source_removed": 0
+  },
+  "manual_math": "Finite implicit affine y,z step, exact joint moments, cost dates, signed outward rounding, i128/i64 bounds, nonzero orthogonal remainder, and all 11 expected test outcomes reviewed by hand; not executed.",
+  "application_boundary": "ROOT must fresh-check current lib after receiving actual CI postprocessing; base lib a09e is not asserted to be the later branch preimage.",
+  "no_candidate_execution": true,
+  "no_ast": true,
+  "no_compiler_or_tests": true,
+  "no_H": true,
+  "no_ref": true,
+  "tree_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/AFFINE_YZ_NUMERIC_TYPE_PEER_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f303e740f4d96a7fa1cbe5c928d47f68f1a3857"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/AFFINE_YZ_INDEPENDENT_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43b8e7e4e53ebebef3b4699922f2ffe37d5ca842"
+    }
+  ]
+}

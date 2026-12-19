@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.ndu.affine-yz.static-review.v1",
+  "candidate_executed": false,
+  "AST": false,
+  "H": false,
+  "ref": false,
+  "checks": [
+    {
+      "kind": "literal",
+      "result": "Two lib insertions forward/reverse reproduce exact bytes; all old lib lines retained."
+    },
+    {
+      "kind": "literal",
+      "result": "Three-file unified patch independently replayed in both directions; new files delete back to empty and lib restores exact a09e."
+    },
+    {
+      "kind": "identity",
+      "result": "All three source create_blob responses and complete fetch_blob readbacks match independent Git SHA/UTF8 length/SHA256."
+    },
+    {
+      "kind": "scope",
+      "result": "359-line core, 294-line separate tests, +8 lib lines: +661/-0 Rust, with 44-line contract +705/-0 review unit."
+    },
+    {
+      "kind": "manual numeric",
+      "result": "xi range [-128,64] derived from v[-64,64] minus right_fee[0,64]; no cost clamp."
+    },
+    {
+      "kind": "manual numeric",
+      "result": "Integer mean/covariance equality, nonnegative ell, mass one and implicit denominator checked before numeric output."
+    },
+    {
+      "kind": "manual numeric",
+      "result": "Cancel S from original rational, derive N/D and Z/R expressions independently; exact constants compared below only as pure arithmetic data, not candidate execution."
+    },
+    {
+      "kind": "manual numeric",
+      "result": "Euclidean 32-bit long division handles both signs and exact endpoints without multiplying N by 2^32."
+    },
+    {
+      "kind": "manual fixture",
+      "result": "11 fixture expected outcomes derived by hand: ±1/10, shifted -7/10/-9/10, rotated 5/36, three-atom orthogonal remainder, two-level [42949672,42949674], extreme -1280/17/-256; no fixture run."
+    },
+    {
+      "kind": "domain",
+      "result": "Both Pending and Unknown rejected before probabilities/tilt can discard rows; RandomMacro rejected; known-time flag remains caller assertion."
+    },
+    {
+      "kind": "bounds",
+      "result": "Bounded 128 atoms, 4 dimensions and 4096 history bytes; at most 134 enclosures and 8576 fixed quotient-bit iterations. No dependency/process/network/default authority added."
+    },
+    {
+      "kind": "limits of result",
+      "result": "All continuous/model/critic/owner errors None; DENY_ALL; no claim of finite-noise PRP, global policy optimization or observed owner timing."
+    }
+  ],
+  "integer_bounds": {
+    "N_abs_max": "1547425049106725343623905280000000",
+    "D_max": "20551738933448695970004992000000",
+    "orthogonal_numerator_abs_max": "928455029464035206174343168000000",
+    "pre_mass_moment_abs_max": "36028797018963968000000",
+    "N_lt_2_111": true,
+    "D_lt_2_105": true,
+    "remainder_lt_2_110": true,
+    "moments_lt_2_75": true,
+    "residual_q32_lt_2_62": true
+  }
+}

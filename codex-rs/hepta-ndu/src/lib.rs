@@ -9,6 +9,7 @@
 
 #![forbid(unsafe_code)]
 
+mod affine_yz_step_shadow;
 mod coefficient_profile;
 mod conditional_moments;
 mod conditional_operator_shadow;
@@ -36,6 +37,13 @@ mod sngr_affine_shadow;
 mod sngr_graph_shadow;
 mod z_conversion;
 
+pub use affine_yz_step_shadow::AffineYzAtomShadowV1;
+pub use affine_yz_step_shadow::AffineYzDurationShadowV1;
+pub use affine_yz_step_shadow::AffineYzIntervalQ32ShadowV1;
+pub use affine_yz_step_shadow::AffineYzStepErrorShadowV1;
+pub use affine_yz_step_shadow::AffineYzStepReceiptShadowV1;
+pub use affine_yz_step_shadow::AffineYzStepRequestShadowV1;
+pub use affine_yz_step_shadow::evaluate_affine_yz_step_shadow_v1;
 pub use coefficient_profile::AdmittedNduCoefficientProfileV1;
 pub use coefficient_profile::NduCoefficientProfileError;
 pub use coefficient_profile::NduCoefficientProfileV1;

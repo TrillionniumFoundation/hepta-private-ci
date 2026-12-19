@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.ndu.affine-yz-step.candidate-manifest.v1",
+  "base_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "base_tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+  "status": "uncompiled_untested_static_candidate",
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "before": null,
+      "after": {
+        "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "bytes": 14148,
+        "lines": 359
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "before": null,
+      "after": {
+        "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "bytes": 14631,
+        "lines": 294
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "before": "a09e111514a3b89ebaba020ae746512853215b7a",
+      "after": {
+        "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+        "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+        "bytes": 9630,
+        "lines": 219
+      }
+    }
+  ],
+  "rust_added": 661,
+  "rust_deleted": 0,
+  "nonmechanical_review_lines": 705,
+  "required_test_leaves": [
+    "affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+    "affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+    "affine_yz_exact_mean_and_covariance_are_not_renormalized",
+    "affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+    "affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+    "affine_yz_rotation_transforms_innovation_driver_and_z_together",
+    "affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+    "affine_yz_two_levels_enclose_the_exact_recursive_rational",
+    "affine_yz_extreme_net_minus_128_fits_without_clamping",
+    "affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+    "affine_yz_bounded_history_identity_and_deny_all_are_preserved"
+  ],
+  "unchanged_scope": [
+    "conditional_operator_shadow.rs",
+    "conditional_operator_shadow_tests.rs",
+    "recursive.rs",
+    "Cargo.toml",
+    "owner/WAL/default permissions",
+    "frozen nine scientific sources"
+  ],
+  "candidate_executed": false,
+  "AST": false,
+  "H": false,
+  "ref": false,
+  "compiler_result": null,
+  "test_result": null,
+  "peer_result": null
+}

@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.ndu.affine-yz-step.review-package.v1",
+  "status": "complete_static_candidate_pending_independent_peer",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/",
+  "base_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "base_tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+  "sources": {
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs": {
+      "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+      "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+      "bytes": 14148,
+      "lines": 359
+    },
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs": {
+      "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+      "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+      "bytes": 14631,
+      "lines": 294
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "bytes": 9630,
+      "lines": 219
+    }
+  },
+  "artifacts": {
+    "contract": {
+      "name": "CONTRACT_ZH.md",
+      "git_blob": "4427eee78c2c15c9693dd26eb06869bdb44dde4f",
+      "bytes": 6781,
+      "sha256": "09b05c972f7ee9a4d07543388fbcb10222d71bcb0be06c41912f579299558ede",
+      "lines": 44
+    },
+    "patch": {
+      "name": "PATCH.diff",
+      "git_blob": "f4070fc0056510f8f0060e89a28040ec648e1b11",
+      "bytes": 31017,
+      "sha256": "357cfb63b393d1669090bd169dd1031e83543dae6e3161764408dec40d64e921",
+      "lines": 692
+    },
+    "delta": {
+      "name": "EXACT_DELTA.json",
+      "git_blob": "d8c6caaae9599f98668681e8174b557af03562c9",
+      "bytes": 2102,
+      "sha256": "45e80f8034805e69e74a09d7aa621a063249bc92d81d01d901517d5fe5f65bed",
+      "lines": 51
+    },
+    "source_review": {
+      "name": "SOURCE_REVIEW.json",
+      "git_blob": "fe32bc11f7c641a8440a2335f7d90aa448a74d86",
+      "bytes": 2823,
+      "sha256": "841ccac32907b3118d3a59dce70ddbf9bb84e1bd8fc8ff8961b0ab20d2a32815",
+      "lines": 78
+    },
+    "checks": {
+      "name": "STATIC_REVIEW.json",
+      "git_blob": "bb1d7e55cdcab7ac9453b00a52c13fa2a23d3e87",
+      "bytes": 2821,
+      "sha256": "b0ae90d38fb431eaedb663cb167f3cf100a8a6aa5ec93def5c17fcff49d24cfc",
+      "lines": 68
+    },
+    "manifest": {
+      "name": "MANIFEST.json",
+      "git_blob": "7ae2944d60fe379cce51a194a13e4618e6b4adcd",
+      "bytes": 2463,
+      "sha256": "a4697bd1991b0b18d5d555dd6f4fe064450003ea346834673eb4cdb876e59fe1"
+    }
+  },
+  "change": {
+    "rust_added": 661,
+    "rust_deleted": 0,
+    "core_lines": 359,
+    "test_lines": 294,
+    "contract_lines": 44,
+    "total_review_nonmechanical": 705
+  },
+  "source_read_scope": {
+    "schema": "hepta.ndu.affine-yz.source-review.v1",
+    "base_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "scope": "Fresh fixed-ref source reads and literal/JSON/hash checks; mathematical derivation by hand. No Rust parsing/AST, compilation, fmt/fix, tests, H, science or ref writes.",
+    "sources": [
+      {
+        "path": "AGENTS.md",
+        "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "scope": "full"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/lib.rs",
+        "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a",
+        "scope": "full"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/Cargo.toml",
+        "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+        "scope": "full"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+        "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+        "scope": "full, unchanged"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "scope": "full, unchanged"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/fixed.rs",
+        "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+        "scope": "full"
+      },
+      {
+        "path": "codex-rs/hepta-types/src/lib.rs",
+        "git_blob": "c0e76d806aa32d554bf288b7feb1528b47c77f0f",
+        "scope": "full exports"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/information_action.rs",
+        "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+        "scope": "current first 205 lines for context and cost domain; Observation enum reused from prior full review, no new whole-source semantic claim"
+      }
+    ],
+    "normal_404_paths": [
+      "codex-rs/AGENTS.md",
+      "codex-rs/hepta-ndu/AGENTS.md",
+      "codex-rs/hepta-ndu/src/AGENTS.md",
+      "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs"
+    ],
+    "math_references": [
+      "36379dc312b6d3b3e73d632354f23522c8493995",
+      "3e72041e5071daa29d0b6c345c4cdb805d09255d"
+    ],
+    "candidate_sources": {
+      "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs": {
+        "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e",
+        "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+        "bytes": 14148,
+        "lines": 359
+      },
+      "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs": {
+        "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7",
+        "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+        "bytes": 14631,
+        "lines": 294
+      },
+      "codex-rs/hepta-ndu/src/lib.rs": {
+        "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+        "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+        "bytes": 9630,
+        "lines": 219
+      }
+    }
+  },
+  "important_boundaries": [
+    "xi=v-right_fee lies in [-128,64]",
+    "N/D cancels one S; N_abs<2^111 and denominator<2^105",
+    "Exact Q16 moments imply admitted microsecond duration is a multiple of 15625",
+    "Driver y refers to U after new left utility jump; receipt value is U-new_left_fee",
+    "Finite atomic orthogonal remainder may be nonzero",
+    "All continuous/model/critic/owner errors None and DENY_ALL",
+    "All candidates uncompiled and untested; only literal patch/identity/data checks"
+  ],
+  "tree_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50f1b908055209ad623d9c8eaef60e2391af949e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64574bd53bf6c5f181200bdbf692be917de95a98"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/CONTRACT_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4427eee78c2c15c9693dd26eb06869bdb44dde4f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/PATCH.diff",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4070fc0056510f8f0060e89a28040ec648e1b11"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/EXACT_DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8c6caaae9599f98668681e8174b557af03562c9"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/SOURCE_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe32bc11f7c641a8440a2335f7d90aa448a74d86"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/STATIC_REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb1d7e55cdcab7ac9453b00a52c13fa2a23d3e87"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ae2944d60fe379cce51a194a13e4618e6b4adcd"
+    }
+  ]
+}
