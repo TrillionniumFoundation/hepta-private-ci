@@ -123,6 +123,30 @@ The target [HNMF contract](../../hnmf/TECHNICAL.md) and
 [migration sequence](../../hnmf/MIGRATION.md#7a-shared-experience-delivery-through-existing-owners)
 retain current source, wire and capability states.
 
+### Partial HIA lifecycle predicate delegation
+
+The opt-in `hia-native` feature delegates three pure relations through
+`transition_native.rs`, the typed `artifact_lifecycle` bridge and
+`hia/artifact_lifecycle.hepta`. `ArtifactRegistry::append` uses the registry
+state/actor predicate; `ArtifactLifecycleJournalV2::append` uses the lifecycle
+transition predicate; and `IterationLedgerV1::transition` uses the iteration
+transition predicate. Their public entrypoints, identifiers, error priority,
+evidence checks and mutation order remain with the existing Rust owners.
+
+The kernel has no writer or I/O authority. Hashes, durable journal append,
+snapshots, recovery, rollback admission and the single authoritative writer
+retain their current implementation. A malformed transport or reply returns
+`InternalInvariant` before mutation; the native feature does not execute an old
+Rust implementation as a fallback. Default-feature behavior is preserved.
+
+Qualification binds the exact current native bundle, the complete original
+relation/error oracle, typed owner tests and the whole Artifact package in both
+feature configurations. The public raw ABI entry is
+`hia/tests/test_artifact_lifecycle_abi.py`; its result is combined with the
+existing package, delegated-worker and final-source gates. Predicate source
+navigation does not establish full HIA state ownership, product activation or
+release.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
