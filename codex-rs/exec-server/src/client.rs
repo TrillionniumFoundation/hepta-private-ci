@@ -1712,7 +1712,7 @@ impl OrderedSessionEvents {
                 self.terminal_evidence = terminal_evidence;
                 return Ok(());
             }
-            if &*previous != &event {
+            if *previous != event {
                 return Err(format!("conflicting process events at sequence {seq}"));
             }
             return Ok(());
