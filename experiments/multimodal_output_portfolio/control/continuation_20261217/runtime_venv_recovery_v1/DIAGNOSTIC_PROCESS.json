@@ -1,0 +1,22 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "-"
+  ],
+  "stdin": "import hashlib, importlib.util, json, os, resource, stat, sys, time\nstarted = time.monotonic()\nreport = {\"schema\": \"hepta.stdlib-runtime-readonly-preflight.v1\",\n          \"complete\": False, \"restored\": False, \"model_imported\": False,\n          \"network_requested\": False, \"limits_changed\": False, \"paths\": []}\ntry:\n    expected = \"/usr/bin/python3.12\"\n    report[\"python\"] = {\"executable\": sys.executable, \"version\": sys.version,\n                        \"version_info\": list(sys.version_info[:3]), \"platform\": sys.platform}\n    fd = os.open(expected, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)\n    with os.fdopen(fd, \"rb\") as f:\n        before = os.fstat(f.fileno())\n        if not stat.S_ISREG(before.st_mode) or before.st_size != 8014048:\n            raise ValueError(\"fixed system executable identity\")\n        digest = hashlib.sha256()\n        for block in iter(lambda: f.read(1048576), b\"\"):\n            digest.update(block)\n        after = os.fstat(f.fileno())\n    key = lambda v: [v.st_dev, v.st_ino, v.st_size, v.st_mtime_ns, v.st_ctime_ns]\n    report[\"binary\"] = {\"bytes\": before.st_size, \"sha256\": digest.hexdigest(),\n                        \"stat_before\": key(before), \"stat_after\": key(after)}\n    import venv\n    report[\"venv\"] = {\"module\": venv.__file__, \"EnvBuilder_available\": callable(venv.EnvBuilder)}\n    for path in (\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/verify_01\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/assembly_model_02/model\",\n        \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/wheelhouse\"):\n        try:\n            v = os.lstat(path)\n            report[\"paths\"].append({\"path\": path, \"exists\": True, \"mode\": v.st_mode,\n                                    \"uid\": v.st_uid, \"gid\": v.st_gid, \"stat\": key(v)})\n        except FileNotFoundError:\n            report[\"paths\"].append({\"path\": path, \"exists\": False})\n    report[\"rlimits\"] = {str(k): list(resource.getrlimit(k)) for k in\n                         (resource.RLIMIT_CPU, resource.RLIMIT_AS, resource.RLIMIT_FSIZE)}\n    report[\"complete\"] = (sys.executable == expected and sys.version_info[:3] == (3, 12, 3)\n        and sys.platform == \"linux\" and key(before) == key(after)\n        and digest.hexdigest() == \"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a\")\nexcept BaseException as exc:\n    report[\"error\"] = {\"type\": type(exc).__name__, \"text\": str(exc)[:1024]}\nreport[\"elapsed_seconds\"] = time.monotonic()-started\nreport[\"model_modules_loaded\"] = sorted(k for k in sys.modules if k.split(\".\")[0] in\n                                        {\"torch\", \"transformers\", \"numpy\", \"PIL\", \"av\"})\nprint(json.dumps(report, sort_keys=True, allow_nan=False), flush=True)\nraise SystemExit(0 if report[\"complete\"] and not report[\"model_modules_loaded\"] else 2)\n",
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "ndu-stdlib-runtime-metadata-root-20261218-v1",
+  "timeout_seconds": 60,
+  "memory_max_bytes": 268435456,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

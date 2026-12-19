@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.runtime-environment-readonly-recheck.v1",
+  "scope": "Eight normal readonly H observations, no process start or runtime mutation",
+  "observations": [
+    {
+      "name": "legacy_venv_listing_0.original.txt",
+      "request": {
+        "path": "ssh://desktop-ts/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv",
+        "max_depth": 1,
+        "include_hidden": false
+      },
+      "git_blob": "107413525e373b6f86909f84d06fe10d47a8fd9c",
+      "bytes": 203,
+      "sha256": "14ae65474332129dbe2419a25ae4c529d430ec363ced1dcfb4c6920d2dd2ad07"
+    },
+    {
+      "name": "encoder_v6_root_listing_0.original.txt",
+      "request": {
+        "path": "ssh://desktop-ts/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6",
+        "max_depth": 1,
+        "include_hidden": false
+      },
+      "git_blob": "696fb4e41864608b3f1ab877a698f6b1a16fa4ab",
+      "bytes": 4478,
+      "sha256": "da8e407872e760403da0c63f1825f0b94302d6d8f9c070040b112214216905c3"
+    },
+    {
+      "name": "encoder_v6_venv_listing_0.original.txt",
+      "request": {
+        "tool": "mcp__codex_apps__h_view",
+        "path": "ssh://desktop-ts/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv",
+        "max_depth": 1,
+        "include_hidden": false
+      },
+      "git_blob": "63eaeb40bb1d37d69ebb104d6a1faadd4d0f9227",
+      "bytes": 207,
+      "sha256": "6b37998b7c90620b8e740cb5085071299e7c3eabf9fd4bab9256e323d98c0124"
+    },
+    {
+      "name": "encoder_v6_runtime_lock_info_0.original.txt",
+      "request": {
+        "tool": "mcp__codex_apps__h_file_info",
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/evidence/runtime_lock.json"
+      },
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "name": "assembled_model_directory_0.original.txt",
+      "request": {
+        "path": "ssh://desktop-ts/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/assembly_model_02/model",
+        "max_depth": 1,
+        "include_hidden": false
+      },
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "name": "fixed_data_directory_0.original.txt",
+      "request": {
+        "path": "ssh://desktop-ts/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1",
+        "max_depth": 2,
+        "pattern": "verify_01/receipt.json|assembly_model_02/receipt.json|fragmented_phase_20_subphase_02_mib_v1_successor_01/receipt.json|recovery_epic18_mib_02/receipt.json",
+        "include_hidden": false
+      },
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "name": "system_python312_file_info_0.original.txt",
+      "request": {
+        "tool": "mcp__codex_apps__h_file_info",
+        "host": "desktop",
+        "path": "/usr/bin/python3.12"
+      },
+      "git_blob": "b0d4ed78b8114bdc54415cf262a8e6e84723025f",
+      "bytes": 404,
+      "sha256": "973aa2d4b91380528c99276a5f8578970d1a86f3f0639c10f50bee2cafc48b9a"
+    },
+    {
+      "name": "encoder_runtime_lock_full_0.original.txt",
+      "request": {
+        "tool": "mcp__codex_apps__h_read_multiple_files",
+        "host": "desktop",
+        "paths": [
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/evidence/runtime_lock.json"
+        ],
+        "max_file_bytes": 8192,
+        "max_response_bytes": 16384
+      },
+      "git_blob": "bedbbfc8c3d0694a8342c4d8024506032107b658",
+      "bytes": 3664,
+      "sha256": "72ef6da89a21f25a92edb43bbdb796b26bf4bacaa719c96214d083534a4883b1"
+    }
+  ],
+  "conclusions": {
+    "old_transport_venv_directory": "path_not_found",
+    "model_encoder_venv_directory": "path_not_found",
+    "encoder_v6_task_root": "listed evidence and wheelhouse; directory listing is not wheel integrity or environment admission",
+    "runtime_lock": "complete actual 2971 bytes matches original SHA d42873ef; historical lock does not recreate missing venv",
+    "system_python312": "regular executable 8014048 bytes SHA665275d9; current runtime version not executed/verified here",
+    "assembled_model_and_data": "two SSH connection-closed observations; availability unknown, no deletion inference",
+    "deletion_cause": "unknown, no attribution"
+  },
+  "model_imported": false,
+  "candidate_executed": false,
+  "H_mutations": false,
+  "resource_limits_modified": false
+}
