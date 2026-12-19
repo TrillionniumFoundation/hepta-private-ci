@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn id(value: &str) -> StableId {
@@ -112,9 +114,15 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
     assert_eq!(pool.drain().requests.len(), MAX_BATCH_ITEMS);
     assert_eq!(pool.drain().requests.len(), 1);
     assert_eq!(
-        pool.metrics().activations_committed,
+        pool.metrics().activations_drained,
         (MAX_BATCH_ITEMS + 1) as u64
     );
+    assert_eq!(
+        pool.metrics().activations_prepared,
+        (MAX_BATCH_ITEMS + 1) as u64
+    );
+    assert_eq!(pool.metrics().groups_committed, 0);
+    assert_eq!(pool.metrics().activations_committed, 0);
 }
 
 #[test]
@@ -128,9 +136,27 @@ fn shared_pool_reports_group_and_drop_metrics() {
     );
     let batch = pool.drain();
     assert_eq!(batch.requests.len(), 1);
-    assert_eq!(pool.metrics().groups_committed, 1);
-    assert_eq!(pool.metrics().activations_committed, 1);
+    assert_eq!(pool.metrics().groups_prepared, 1);
+    assert_eq!(pool.metrics().activations_prepared, 1);
+    assert_eq!(pool.metrics().groups_drained, 1);
+    assert_eq!(pool.metrics().activations_drained, 1);
+    assert_eq!(pool.metrics().groups_committed, 0);
+    assert_eq!(pool.metrics().activations_committed, 0);
     assert_eq!(pool.metrics().dropped_requests, 1);
+
+    // Empty drains and additional unexecuted work must never fabricate a
+    // durable group-commit receipt, even if the work was grouped successfully.
+    assert!(pool.drain().requests.is_empty());
+    assert_eq!(pool.metrics().groups_prepared, 1);
+    pool.submit(request(/*index*/ 3, "scope:b"))
+        .expect("second submit");
+    assert_eq!(pool.drain().requests.len(), 1);
+    assert_eq!(pool.metrics().groups_prepared, 2);
+    assert_eq!(pool.metrics().activations_prepared, 2);
+    assert_eq!(pool.metrics().groups_drained, 2);
+    assert_eq!(pool.metrics().activations_drained, 2);
+    assert_eq!(pool.metrics().groups_committed, 0);
+    assert_eq!(pool.metrics().activations_committed, 0);
 }
 
 fn committed_batch(requests: Vec<QueuedCellRequestV1>) -> SharedWorkerBatchV1 {
@@ -521,8 +547,12 @@ fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
     assert!(pool.drain().requests.is_empty());
 
     // An empty drain and deferred incompatible heads are not dropped.
-    assert_eq!(pool.metrics().groups_committed, 2);
-    assert_eq!(pool.metrics().activations_committed, 5);
+    assert_eq!(pool.metrics().groups_prepared, 2);
+    assert_eq!(pool.metrics().activations_prepared, 5);
+    assert_eq!(pool.metrics().groups_drained, 2);
+    assert_eq!(pool.metrics().activations_drained, 5);
+    assert_eq!(pool.metrics().groups_committed, 0);
+    assert_eq!(pool.metrics().activations_committed, 0);
     assert_eq!(pool.metrics().dropped_requests, 0);
 }
 
@@ -561,7 +591,10 @@ fn shared_worker_prioritizes_deferred_generation_after_a_full_batch() {
     assert_eq!(pool.drain().requests.len(), 2);
     assert_eq!(pool.drain().requests.len(), 2);
     assert!(pool.drain().requests.is_empty());
-    assert_eq!(pool.metrics().activations_committed, 7);
+    assert_eq!(pool.metrics().activations_prepared, 7);
+    assert_eq!(pool.metrics().activations_drained, 7);
+    assert_eq!(pool.metrics().groups_committed, 0);
+    assert_eq!(pool.metrics().activations_committed, 0);
     assert_eq!(pool.metrics().dropped_requests, 0);
 }
 
