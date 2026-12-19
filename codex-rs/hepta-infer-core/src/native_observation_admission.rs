@@ -240,7 +240,9 @@ fn lost_reason(value: &NativeOwnerAuthority) -> &str {
 
 #[cfg(any(feature = "hia-native", test))]
 fn word(source: &[u8], offset: usize) -> u64 {
-    u64::from_le_bytes(source[offset..offset + 8].try_into().expect("complete u64"))
+    let mut value = [0; 8];
+    value.copy_from_slice(&source[offset..offset + 8]);
+    u64::from_le_bytes(value)
 }
 
 #[cfg(any(feature = "hia-native", test))]
@@ -412,7 +414,7 @@ fn decode(source: &[u8], written: u32, reply: &[u8]) -> Result<Step, Error> {
     );
     let offset: usize = word(source, 9928)
         .try_into()
-        .expect("bounded window offset");
+        .unwrap_or_else(|error| panic!("bounded window offset: {error:?}"));
     assert!(matches!(offset, 0 | WINDOW_BYTES) || offset == 2 * WINDOW_BYTES);
     assert_eq!(word(source, 9920), u64::from(offset != 0));
     let current_length = word(source, 208).min(MAX_OUTPUT_BYTES as u64) as usize;
