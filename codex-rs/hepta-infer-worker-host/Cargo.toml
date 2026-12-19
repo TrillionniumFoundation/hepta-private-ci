@@ -9,8 +9,13 @@ publish = false
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
 default = ["codex-hepta-agentd/default"]
-# Only the legacy public-library validator; native daemon routing is unchanged.
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/inference-admission"]
+# Legacy execute admission and the native journal Reserve validation prefix.
+# The existing Rust owner, dispatch and journal writes retain their original route.
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/inference-admission",
+    "codex-hepta-infer-core/hia-native",
+]
 
 [lib]
 name = "codex_hepta_infer_worker_host"

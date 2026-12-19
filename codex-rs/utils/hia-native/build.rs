@@ -14,6 +14,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
         link_native("inference_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_RESERVE_ADMISSION").is_some() {
+        link_native("native_reserve_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
         link_native("neuron_runtime_config");
     }

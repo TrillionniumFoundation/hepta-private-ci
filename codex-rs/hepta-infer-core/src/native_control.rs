@@ -12,6 +12,9 @@ use super::Error;
 use super::validate_digest;
 use super::validate_identity;
 
+#[path = "native_reserve_admission.rs"]
+mod reserve_admission;
+
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -521,18 +524,7 @@ impl NativeJournal {
             maximum_in_flight,
         } = event
         {
-            validate_identity(&request.request_id, "native request")?;
-            validate_identity(&request.principal_id, "native principal")?;
-            validate_digest(&request.payload_digest, "native payload")?;
-            if request.worker_generation == 0
-                || request.model.is_empty()
-                || request.model.len() > 256
-            {
-                return Err(Error::InvalidIdentity("native worker/model"));
-            }
-            if !(1..=256).contains(&maximum_in_flight) {
-                return Err(Error::CapacityExceeded);
-            }
+            reserve_admission::validate(&request, maximum_in_flight)?;
             if self
                 .maximum_in_flight
                 .is_some_and(|limit| limit != maximum_in_flight)

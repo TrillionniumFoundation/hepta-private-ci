@@ -53,6 +53,7 @@ impl Error for NativeAbiError {}
 #[cfg(any(
     feature = "neuron-output-plan",
     feature = "inference-admission",
+    feature = "native-reserve-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
@@ -318,3 +319,8 @@ pub use neuron_tick_input::neuron_tick_input;
 mod inference_admission;
 #[cfg(feature = "inference-admission")]
 pub use inference_admission::inference_admission;
+
+#[cfg(feature = "native-reserve-admission")]
+mod native_reserve_admission;
+#[cfg(feature = "native-reserve-admission")]
+pub use native_reserve_admission::native_reserve_admission;
