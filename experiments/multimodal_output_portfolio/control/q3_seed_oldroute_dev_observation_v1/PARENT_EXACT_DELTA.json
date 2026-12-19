@@ -1,0 +1,534 @@
+{
+  "schema": "hepta.q3-oldroute-dev.parent-exact-delta.v1",
+  "base": {
+    "path": "control/run_training_parent.py",
+    "bytes": 45569,
+    "sha256": "5fa366947bf6bcf77a87f308bd3f7388598654550ddbf22ab918ba9c8a54c621",
+    "git_blob": "b199f561908543f98b628f0e72715026a839492c",
+    "lines": 700
+  },
+  "after": {
+    "path": "control/run_training_parent.py",
+    "bytes": 49880,
+    "sha256": "0161d88b7979d1f3fa35ab1a6e05733f69617e62c5f7e348744daf196736122f",
+    "git_blob": "362461defdf02b86ab285f7b8f62ac8c6771d501",
+    "lines": 776
+  },
+  "group_count": 22,
+  "replacement_count": 24,
+  "offset_unit": "zero-based UTF-16 string code units, each group's own stage; source ASCII makes this equal byte offset",
+  "application": "forward groups in listed order, replace positions descending; reverse groups in reverse order, replace recorded after positions descending, including the one empty-after insertion",
+  "source_ascii": true,
+  "changes": [
+    {
+      "index": 1,
+      "label": "observational module scope",
+      "count": 1,
+      "before": "\"\"\"Q3 persistent initial-memory text route; original resource and owned child lifecycle.\"\"\"",
+      "after": "\"\"\"Q3 same-seed old-route dev observation; pure-data parent and owned child lifecycle.\"\"\"",
+      "before_stage_identity": {
+        "bytes": 45569,
+        "sha256": "5fa366947bf6bcf77a87f308bd3f7388598654550ddbf22ab918ba9c8a54c621",
+        "git_blob": "b199f561908543f98b628f0e72715026a839492c"
+      },
+      "after_stage_identity": {
+        "bytes": 45567,
+        "sha256": "6ab6c01c99b1763fe164ddaca85ef5f7d2e97d65a836198aa13527ae3a26e6fb",
+        "git_blob": "fe8a272efeaaf80f3491602f9d480301542d4386"
+      },
+      "positions_utf16_in_before": [
+        0
+      ],
+      "positions_utf16_in_after": [
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "label": "180 shared wall window",
+      "count": 1,
+      "before": "CHILD_END, END = START+576, START+600",
+      "after": "CHILD_END, END = START+156, START+180",
+      "before_stage_identity": {
+        "bytes": 45567,
+        "sha256": "6ab6c01c99b1763fe164ddaca85ef5f7d2e97d65a836198aa13527ae3a26e6fb",
+        "git_blob": "fe8a272efeaaf80f3491602f9d480301542d4386"
+      },
+      "after_stage_identity": {
+        "bytes": 45567,
+        "sha256": "6b1daf6672484a7f86bd8dedf2bb0bd06d5724c5b8e48847bf22d2e80598facc",
+        "git_blob": "c0d0d146546c884a34b3ba6ebb456def8b600f45"
+      },
+      "positions_utf16_in_before": [
+        378
+      ],
+      "positions_utf16_in_after": [
+        378
+      ]
+    },
+    {
+      "index": 3,
+      "label": "new source manifest",
+      "count": 1,
+      "before": "MANIFEST_SHA = \"59e9bbba151c968b78b93c73bdadc2e52322edbb749fc85dc2601c4677cfc7ca\"",
+      "after": "MANIFEST_SHA = \"c9a067171df1af3737b8bf498b7056a4dd7f597d600047ced5b10004399aabc1\"",
+      "before_stage_identity": {
+        "bytes": 45567,
+        "sha256": "6b1daf6672484a7f86bd8dedf2bb0bd06d5724c5b8e48847bf22d2e80598facc",
+        "git_blob": "c0d0d146546c884a34b3ba6ebb456def8b600f45"
+      },
+      "after_stage_identity": {
+        "bytes": 45567,
+        "sha256": "25c0ea2093d7a7b746560be0afb116c9aebd6a2a390895abcc6eea7e85955667",
+        "git_blob": "4cf8b0648b82dffbc6b2c89f838160bcfc43ce78"
+      },
+      "positions_utf16_in_before": [
+        578
+      ],
+      "positions_utf16_in_after": [
+        578
+      ]
+    },
+    {
+      "index": 4,
+      "label": "43 actual original roles",
+      "count": 1,
+      "before": "CONTINUATION_SHA = \"6e2ddb08a28f2ec7e7cd8521fe76890506f7a6a9fe44e690f1affe586de89a37\"",
+      "after": "CONTINUATION_SHA = \"99cfa25ad6f3bcd92ae6a9b4f6197cc6e469a5a58e523c0b2885dfc3b2aaea1c\"",
+      "before_stage_identity": {
+        "bytes": 45567,
+        "sha256": "25c0ea2093d7a7b746560be0afb116c9aebd6a2a390895abcc6eea7e85955667",
+        "git_blob": "4cf8b0648b82dffbc6b2c89f838160bcfc43ce78"
+      },
+      "after_stage_identity": {
+        "bytes": 45567,
+        "sha256": "15f298b55699c8da17d07e134440c19b6771b6c24371351604035d505bfdbcca",
+        "git_blob": "55ce6d4705e88c00f2fdf91fa4fc1af3e287f4b2"
+      },
+      "positions_utf16_in_before": [
+        660
+      ],
+      "positions_utf16_in_after": [
+        660
+      ]
+    },
+    {
+      "index": 5,
+      "label": "explicit dev identities",
+      "count": 1,
+      "before": "TRAIN_TEXT = (b\"carry bowl\", b\"pick up teapot\", b\"pick up plate\", b\"get plate\",\n              b\"stir frying pan contents\", b\"walk into the kitchen\", b\"enter kitchen\", b\"open fridge\")",
+      "after": "DEV_IDS = (\"P03_26\", \"P26_30\", \"P28_23\", \"P32_07\",\n           \"P02_13\", \"P11_21\", \"P04_26\", \"P07_18\")",
+      "before_stage_identity": {
+        "bytes": 45567,
+        "sha256": "15f298b55699c8da17d07e134440c19b6771b6c24371351604035d505bfdbcca",
+        "git_blob": "55ce6d4705e88c00f2fdf91fa4fc1af3e287f4b2"
+      },
+      "after_stage_identity": {
+        "bytes": 45486,
+        "sha256": "3ea737e5adbf43991880aa9219e955886b3b0218cc847a1c37977a1ac28ec7fa",
+        "git_blob": "a46839543f3d6c51b3a894ed033e18de78f3e9e1"
+      },
+      "positions_utf16_in_before": [
+        1327
+      ],
+      "positions_utf16_in_after": [
+        1327
+      ]
+    },
+    {
+      "index": 6,
+      "label": "explicit independent limits",
+      "count": 1,
+      "before": "LIMITS = {\"whole_seconds\": 600, \"child_absolute_offset_seconds\": 576, \"cleanup_seconds\": 2,\n          \"cpu_soft_seconds\": 480, \"cpu_hard_seconds\": 481, \"memory_bytes\": 1 << 30,",
+      "after": "LIMITS = {\"whole_seconds\": 180, \"child_absolute_offset_seconds\": 156, \"cleanup_seconds\": 2,\n          \"cpu_soft_seconds\": 120, \"cpu_hard_seconds\": 121, \"memory_bytes\": 1 << 30,",
+      "before_stage_identity": {
+        "bytes": 45486,
+        "sha256": "3ea737e5adbf43991880aa9219e955886b3b0218cc847a1c37977a1ac28ec7fa",
+        "git_blob": "a46839543f3d6c51b3a894ed033e18de78f3e9e1"
+      },
+      "after_stage_identity": {
+        "bytes": 45486,
+        "sha256": "9da4bc03a360a47d54179edc80adb5c172aa4767d23ae5daf49af01241b5de99",
+        "git_blob": "93e6120763c780c1d88b527a8f947e120d800876"
+      },
+      "positions_utf16_in_before": [
+        1429
+      ],
+      "positions_utf16_in_after": [
+        1429
+      ]
+    },
+    {
+      "index": 7,
+      "label": "per-process CPU limits",
+      "count": 1,
+      "before": "resource.setrlimit(resource.RLIMIT_CPU, (480, 481))",
+      "after": "resource.setrlimit(resource.RLIMIT_CPU, (120, 121))",
+      "before_stage_identity": {
+        "bytes": 45486,
+        "sha256": "9da4bc03a360a47d54179edc80adb5c172aa4767d23ae5daf49af01241b5de99",
+        "git_blob": "93e6120763c780c1d88b527a8f947e120d800876"
+      },
+      "after_stage_identity": {
+        "bytes": 45486,
+        "sha256": "de7b71f0a3136fb89f7fdf15da6763bb5a7ecf6f2a272098c04c180c6cfa034b",
+        "git_blob": "3a69df9b8896759f6be7183f3abcf33c05a46705"
+      },
+      "positions_utf16_in_before": [
+        3601
+      ],
+      "positions_utf16_in_after": [
+        3601
+      ]
+    },
+    {
+      "index": 8,
+      "label": "typed actual Q3 input admission",
+      "count": 1,
+      "before": "def admit_continuation(A, spec, task):\n    need(ident(encoded(spec, 131072))[\"sha256\"] == CONTINUATION_SHA\n         and spec[\"schema\"] == \"encoder-memory-q1-originals.v1\", \"exact continuation table\")\n    snapshot, total = {}, 0\n    for item in spec[\"originals\"].values():\n        path = Path(item[\"path\"])\n        need(set(item) == {\"name\", \"path\", \"identity\"} and path.is_absolute()\n             and path.resolve() == path and not path.is_relative_to(task)\n             and str(path) not in snapshot, \"distinct external canonical originals\")\n        body = A.read(path, item[\"identity\"][\"bytes\"])\n        A.pin(body, item[\"identity\"])\n        snapshot[str(path)] = ident(body); total += len(body)\n    need(len(snapshot) == 51 and total == 15894538 and total+131072 <= 16 << 20,\n         \"all original bytes plus bounded complete new plan\")\n    return snapshot, {\"schema\": \"encoder-memory-q3-input-admission.v1\",\n        \"original_count\": 51, \"complete_input_bytes\": total, \"originals\": spec[\"originals\"],\n        \"all_Q1_120_originals_revalidated_here\": False, \"source_job_authenticated_here\": False,\n        \"cached_baselines_not_reexecuted\": True}\n\n\n",
+      "after": "def admit_continuation(A, spec, task):\n    need(ident(encoded(spec, 131072))[\"sha256\"] == CONTINUATION_SHA\n         and spec[\"schema\"] == \"q3-seed-oldroute-dev-observation-originals.v1\",\n         \"exact observational original table\")\n    snapshot, incoming, total = {}, {}, 0\n    for role, item in spec[\"originals\"].items():\n        path = Path(item[\"path\"])\n        need(set(item) == {\"name\", \"path\", \"identity\"} and path.is_absolute()\n             and path.resolve() == path and not path.is_relative_to(task)\n             and str(path) not in snapshot, \"distinct external canonical originals\")\n        body = A.read(path, item[\"identity\"][\"bytes\"])\n        A.pin(body, item[\"identity\"])\n        incoming[role] = body\n        snapshot[str(path)] = ident(body); total += len(body)\n    need(len(snapshot) == 43 and total == 15561722 and total+131072 <= 16 << 20,\n         \"all 43 original bytes plus bounded complete new plan\")\n    outer, child, parent, verification, decision, models = [\n        A.parse(incoming[k]) for k in (\"outer_manifest\", \"child_manifest\", \"parent_receipt\",\n                                      \"verification\", \"decision\", \"functional_models\")]\n    need(outer[\"schema\"] == \"hepta.neural-media.encoder-memory-q3.parent-artifacts.v1\"\n         and outer[\"manifest_excludes_itself\"] is True and len(outer[\"files\"]) == 123\n         and child[\"schema\"] == \"neural-media-artifact-manifest-encoder-memory-q3-v1\"\n         and len(child[\"files\"]) == 118, \"actual Q3 outer and child manifests\")\n    listed = {r[\"name\"]: r for r in child[\"files\"]}\n    need(len(listed) == 118, \"unique original child members\")\n    for role, item in spec[\"originals\"].items():\n        if role in (\"outer_manifest\", \"q3_run\", \"q3_source_manifest\", \"q3_terminal\"):\n            continue\n        need(outer[\"files\"][item[\"name\"]] == item[\"identity\"], \"exact outer original mapping\")\n        if item[\"name\"].startswith(\"calculation/\") and role != \"child_manifest\":\n            name = item[\"name\"][12:]\n            need(listed[name] == {\"name\": name, **item[\"identity\"]}, \"exact child original mapping\")\n    terminal = A.parse(incoming[\"q3_terminal\"])\n    need(terminal[\"job_id\"] == \"1a28f78b3cd-774e-94e7\" and terminal[\"state\"] == \"succeeded\"\n         and terminal[\"exit_code\"] == 0 and terminal[\"timed_out\"] is False\n         and terminal[\"cancelled\"] is False and terminal[\"automatic_retry\"] is False\n         and all(terminal[k] is True for k in (\"output_complete\", \"output_durable\",\n                                              \"terminal_publication_confirmed\")),\n         \"pinned normal Q3 terminal; authentication remains external\")\n    need(parent[\"passed\"] is True and parent[\"child_started\"] is True and parent[\"group_absent\"] is True\n         and parent[\"all_admitted_originals_after_verified\"] is True\n         and verification[\"completed\"] is True and verification[\"input_and_source_postcheck_passed\"] is True\n         and verification[\"decision\"] == decision and decision[\"committed\"] is True\n         and decision[\"old_checkpoint_sha256\"] == ACCEPTED_SHA\n         and decision[\"retained_checkpoint_sha256\"] == SEED_SHA\n         and decision[\"retained_text_memory_route\"] is True\n         and models[\"retained\"] == decision[\"retained_functional_model\"],\n         \"preserve Q3 actual accepted memory model, no new selection\")\n    old_run, old_source = A.parse(incoming[\"q3_run\"]), A.parse(incoming[\"q3_source_manifest\"])\n    need(parent[\"plan_identity\"] == spec[\"originals\"][\"q3_run\"][\"identity\"]\n         and old_run[\"schema\"] == \"hepta.neural-media.encoder-memory-q3.training-plan.v1\"\n         and verification[\"source_manifest_sha256\"] == ident(incoming[\"q3_source_manifest\"])[\"sha256\"]\n         and verification[\"source_sha256\"] == {n: p[\"sha256\"] for n, p in old_source[\"files\"].items()},\n         \"complete prior source and plan bindings\")\n    return snapshot, {\"schema\": \"q3-oldroute-dev-originals-admission.v1\",\n        \"original_count\": 43, \"complete_input_bytes\": total, \"originals\": spec[\"originals\"],\n        \"all_Q3_124_originals_revalidated_here\": False, \"source_job_authenticated_here\": False,\n        \"current_accepted_functional_model\": models[\"retained\"],\n        \"cached_references_not_reexecuted\": True}, incoming\n\n\n",
+      "before_stage_identity": {
+        "bytes": 45486,
+        "sha256": "de7b71f0a3136fb89f7fdf15da6763bb5a7ecf6f2a272098c04c180c6cfa034b",
+        "git_blob": "3a69df9b8896759f6be7183f3abcf33c05a46705"
+      },
+      "after_stage_identity": {
+        "bytes": 48571,
+        "sha256": "62ee63565e4d2ac0ac7119c1e420fa6e9a7c6b840122c1f7f15820c84512d0bf",
+        "git_blob": "e7c9a25430a94e4ed4608be57261d8ec63878df9"
+      },
+      "positions_utf16_in_before": [
+        4385
+      ],
+      "positions_utf16_in_after": [
+        4385
+      ]
+    },
+    {
+      "index": 9,
+      "label": "one fresh dev cohort and exact files",
+      "count": 1,
+      "before": "def output_schedule():\n    caps = {\"initialization.json\": 65536, \"input_originals.json\": 65536,\n            \"functional_models.json\": 32768, \"proposal.json\": 262144, \"decision.json\": 16384,\n            \"seed_invariance.json\": 131072, \"distances.json\": 16384,\n            \"verification.json\": 262144, \"ARTIFACT_MANIFEST.json\": 262144}\n    for role in (\"accepted\", \"seed\", \"proposed\"):\n        caps[f\"checkpoints/{role}.f32le\"] = 3308492\n        caps[f\"checkpoints/{role}.layout.json\"] = 16384\n    prefixes = [\"reference/\"+label for label in (\"baseline_train\", \"seed_train\", \"baseline_eval\")]\n    prefixes += [\"candidate_train\", \"retained_eval\"]\n    for prefix in prefixes:\n        for i in range(8):\n            caps[f\"{prefix}/tree_{i:02d}.json\"] = 131072 if prefix.startswith(\"reference/\") else 196608\n            if not prefix.startswith(\"reference/\"):\n                caps[f\"{prefix}/tree_{i:02d}.payloads.bin\"] = 76*32768\n        caps[prefix+\"/interval_input.json\"] = 196608\n        caps[prefix+\"/interval.json\"] = 65536\n        caps[prefix+\"/content.json\"] = 4096\n    for i in range(8):\n        for name in (\"text.txt\", \"image.png\", \"audio.wav\", \"video.avi\"):\n            caps[f\"representatives/packet_{i:02d}/{name}\"] = 32768\n    caps[\"representatives.json\"] = 65536\n    need(len(caps) == 119 and sum(caps.values()) == 59671396\n         and sum(caps.values())+PARENT_RESERVE == 60195684 <= TOTAL,\n         \"all 119 child files and original parent reserve\")\n    return caps\n\n\n",
+      "after": "def output_schedule():\n    caps = {\"initialization.json\": 65536, \"input_originals.json\": 65536,\n            \"functional_models.json\": 32768, \"route_checks.json\": 131072,\n            \"comparison.json\": 32768, \"cohort_metrics.json\": 131072,\n            \"verification.json\": 262144, \"ARTIFACT_MANIFEST.json\": 262144}\n    for role in (\"accepted\", \"seed\"):\n        caps[f\"checkpoints/{role}.f32le\"] = 3308492\n        caps[f\"checkpoints/{role}.layout.json\"] = 16384\n    for prefix in (\"reference/baseline_dev\", \"reference/memory_dev\", \"seed_oldroute_dev\"):\n        for i in range(8):\n            caps[f\"{prefix}/tree_{i:02d}.json\"] = 131072 if prefix.startswith(\"reference/\") else 196608\n            if not prefix.startswith(\"reference/\"):\n                caps[f\"{prefix}/tree_{i:02d}.payloads.bin\"] = 76*32768\n        caps[prefix+\"/interval_input.json\"] = 196608\n        caps[prefix+\"/interval.json\"] = 65536\n        caps[prefix+\"/content.json\"] = 4096\n    need(len(caps) == 53 and sum(caps.values()) == 32024472\n         and sum(caps.values())+PARENT_RESERVE == 32548760 <= TOTAL,\n         \"all 53 child files and original parent reserve\")\n    return caps\n\n\n",
+      "before_stage_identity": {
+        "bytes": 48571,
+        "sha256": "62ee63565e4d2ac0ac7119c1e420fa6e9a7c6b840122c1f7f15820c84512d0bf",
+        "git_blob": "e7c9a25430a94e4ed4608be57261d8ec63878df9"
+      },
+      "after_stage_identity": {
+        "bytes": 48244,
+        "sha256": "1d38386f33647d588f35c44e6072c724b3b5858bb90491ee476e129cfeedc412",
+        "git_blob": "48e12d54da9eecbc8f883d696020910d4eabc55a"
+      },
+      "positions_utf16_in_before": [
+        8623
+      ],
+      "positions_utf16_in_after": [
+        8623
+      ]
+    },
+    {
+      "index": 10,
+      "label": "three functional roles without proposal",
+      "count": 1,
+      "before": "def units(word):\n    e, m = (word >> 23) & 255, word & 0x7fffff\n    need(e != 255, \"finite F32 word\")\n    value = m if e == 0 else ((1 << 23)+m) << (e-1)\n    return -value if word >> 31 else value\n\n\ndef distance(a, b):\n    total, changed = 0, 0\n    need(len(a) == len(b) == 3308492, \"complete distance operands\")\n    for (x,), (y,) in zip(struct.iter_unpack(\"<I\", a), struct.iter_unpack(\"<I\", b)):\n        if x != y:\n            changed += 1; total += (units(y)-units(x))**2\n    return {\"words_compared\": 827123, \"changed_words\": changed,\n            \"squared_integer_units_2pow_minus298\": str(total)}\n\n\ndef inspect_functional(A, files, report):\n    def functional(checkpoint_sha, memory):\n        value = {\"schema\": \"neural-media-functional-model.v1\", \"checkpoint_sha256\": checkpoint_sha,\n            \"model_source_sha256\": MODEL_SHA, \"codec_source_sha256\": CODEC_SHA,\n            \"tree_route_source_sha256\": TREE_SHA if memory else OLD_TREE_SHA,\n            \"tree_entrypoint\": \"build_tree_text_memory\" if memory else \"build_tree\",\n            \"route\": \"text-initial-memory-v1\" if memory else \"current-h-v1\"}\n        return {**value, \"identity_sha256\": ident(encoded(value))[\"sha256\"]}\n    identities = {\"accepted\": functional(ACCEPTED_SHA, False),\n        \"historical_seed\": functional(SEED_SHA, False), \"candidate\": functional(SEED_SHA, True)}\n    mapping = {\"definition_source_sha256\": OLD_TREE_SHA, \"exact_prefix_bytes\": OLD_TREE_BYTES,\n        \"actual_module_sha256\": TREE_SHA, \"original_build_tree_definition_unchanged\": True}\n    need(report[\"functional_models\"] == identities\n         and report[\"continuation\"][\"functional_models\"] == identities\n         and report[\"continuation\"][\"old_route_execution_mapping\"] == mapping\n         and report[\"source_sha256\"][\"neural_media_tree.py\"] == TREE_SHA\n         and report[\"source_sha256\"][\"neural_media_model.py\"] == MODEL_SHA\n         and report[\"source_sha256\"][\"neural_media_codecs.py\"] == CODEC_SHA,\n         \"whole functional identity and distinct legacy-definition/execution-module roles\")\n    expected_proposal = {\"schema\": \"q3-encoder-memory-route-proposal.v1\", \"candidate_exists\": True,\n        \"complete_checkpoint_saved\": True, \"source_method\": \"text uses persistent c=h0; other heads and actor use current h\",\n        \"candidate_functional_identity\": identities[\"candidate\"], \"seed_functional_identity\": identities[\"historical_seed\"],\n        \"parameter_words_edited\": 0, \"policy_words_edited\": 0, \"new_BP\": 0, \"new_policy_search\": 0,\n        \"new_optimizer_or_margin_solver\": 0, \"cached_payload_used_as_emission\": False,\n        \"targets_or_packet_ids_enter_candidate_builder\": False, \"acceptance_not_decided_at_proposal_publication\": True}\n    need(A.parse(files[\"proposal.json\"]) == expected_proposal == report[\"routing_proposal\"],\n         \"one new routing proposal with no parameter or solver update\")\n    accepted, seed, proposed = [files[f\"checkpoints/{r}.f32le\"] for r in (\"accepted\", \"seed\", \"proposed\")]\n    need(ident(accepted)[\"sha256\"] == ACCEPTED_SHA and ident(seed)[\"sha256\"] == SEED_SHA\n         and proposed == seed and accepted[57088:57548] == seed[57088:57548]\n         and ident(seed[57088:57548])[\"sha256\"] == POLICY_SHA, \"all seed and policy words unchanged\")\n    seed_layout = A.parse(files[\"checkpoints/seed.layout.json\"])\n    for role in (\"accepted\", \"seed\", \"proposed\"):\n        raw = files[f\"checkpoints/{role}.f32le\"]; layout = A.parse(files[f\"checkpoints/{role}.layout.json\"])\n        need(len(raw) == 3308492 and layout[\"layout\"] == seed_layout[\"layout\"]\n             and layout[\"sha256\"] == ident(raw)[\"sha256\"] and layout[\"parameters\"] == 827123\n             and layout[\"static_output_feedback\"] is False, \"complete original typed layout\")\n    need(A.parse(files[\"checkpoints/proposed.layout.json\"]) == seed_layout\n         and all(math.isfinite(x) and abs(x) <= 4 for (x,) in struct.iter_unpack(\"<f\", proposed)),\n         \"original seed layout and finite bounded full words\")\n    measured = {\"schema\": \"q3-full-checkpoint-distances.v1\",\n        \"seed_to_candidate\": distance(seed, proposed), \"accepted_to_candidate\": distance(accepted, proposed),\n        \"new_parameter_edit_applied\": False, \"accepted_total_radius_claimed\": False,\n        \"functional_model_changed_despite_identical_seed_weights\": True,\n        \"seed_sha256\": SEED_SHA, \"accepted_sha256\": ACCEPTED_SHA, \"candidate_sha256\": SEED_SHA}\n    need(measured[\"seed_to_candidate\"][\"changed_words\"] == 0\n         and measured[\"seed_to_candidate\"][\"squared_integer_units_2pow_minus298\"] == \"0\"\n         and A.parse(files[\"distances.json\"]) == measured == report[\"distances\"],\n         \"exact complete distance with route change kept separate from parameter distance\")\n    return identities, mapping\n\n\n",
+      "after": "def inspect_functional(A, files, report, incoming):\n    def functional(checkpoint_sha, memory):\n        value = {\"schema\": \"neural-media-functional-model.v1\", \"checkpoint_sha256\": checkpoint_sha,\n            \"model_source_sha256\": MODEL_SHA, \"codec_source_sha256\": CODEC_SHA,\n            \"tree_route_source_sha256\": TREE_SHA if memory else OLD_TREE_SHA,\n            \"tree_entrypoint\": \"build_tree_text_memory\" if memory else \"build_tree\",\n            \"route\": \"text-initial-memory-v1\" if memory else \"current-h-v1\"}\n        return {**value, \"identity_sha256\": ident(encoded(value))[\"sha256\"]}\n    identities = {\"accepted_oldroute\": functional(ACCEPTED_SHA, False),\n        \"seed_oldroute\": functional(SEED_SHA, False), \"seed_memory\": functional(SEED_SHA, True)}\n    mapping = {\"definition_source_sha256\": OLD_TREE_SHA, \"exact_prefix_bytes\": OLD_TREE_BYTES,\n        \"actual_module_sha256\": TREE_SHA, \"original_build_tree_definition_unchanged\": True}\n    original = A.parse(incoming[\"functional_models\"])\n    need(original[\"accepted\"] == identities[\"accepted_oldroute\"]\n         and original[\"historical_seed\"] == identities[\"seed_oldroute\"]\n         and original[\"retained\"] == identities[\"seed_memory\"],\n         \"same weights for route ablation, ef11 is only the separate old reference\")\n    expected = {\"models\": identities, \"old_route_execution_mapping\": mapping,\n        \"newly_observed\": \"seed_oldroute\", \"cached\": [\"accepted_oldroute\", \"seed_memory\"],\n        \"current_accepted_before_and_after\": identities[\"seed_memory\"],\n        \"scientific_acceptance_performed\": False}\n    need(A.parse(files[\"functional_models.json\"]) == expected and report[\"functional_models\"] == identities\n         and report[\"continuation\"][\"functional_models\"] == identities\n         and report[\"continuation\"][\"old_route_execution_mapping\"] == mapping\n         and report[\"current_accepted_functional_model_before\"] == identities[\"seed_memory\"]\n         and report[\"current_accepted_functional_model_after\"] == identities[\"seed_memory\"],\n         \"no acceptance or model-state transition in observational execution\")\n    accepted, seed = [files[f\"checkpoints/{r}.f32le\"] for r in (\"accepted\", \"seed\")]\n    need(len(accepted) == len(seed) == 3308492\n         and ident(accepted)[\"sha256\"] == ACCEPTED_SHA and ident(seed)[\"sha256\"] == SEED_SHA\n         and accepted == incoming[\"accepted_checkpoint\"] and seed == incoming[\"seed_checkpoint\"]\n         and accepted[57088:57548] == seed[57088:57548]\n         and ident(seed[57088:57548])[\"sha256\"] == POLICY_SHA, \"complete checkpoint and all policy words\")\n    seed_layout = A.parse(files[\"checkpoints/seed.layout.json\"])\n    for role in (\"accepted\", \"seed\"):\n        raw = files[f\"checkpoints/{role}.f32le\"]; layout_raw = files[f\"checkpoints/{role}.layout.json\"]\n        layout = A.parse(layout_raw)\n        need(layout_raw == incoming[role+\"_layout\"] and layout[\"layout\"] == seed_layout[\"layout\"]\n             and layout[\"sha256\"] == ident(raw)[\"sha256\"] and layout[\"parameters\"] == 827123\n             and layout[\"static_output_feedback\"] is False\n             and all(math.isfinite(x) and abs(x) <= 4 for (x,) in struct.iter_unpack(\"<f\", raw)),\n             \"complete original finite checkpoint and exact layout\")\n    return identities, mapping\n\n\n",
+      "before_stage_identity": {
+        "bytes": 48244,
+        "sha256": "1d38386f33647d588f35c44e6072c724b3b5858bb90491ee476e129cfeedc412",
+        "git_blob": "48e12d54da9eecbc8f883d696020910d4eabc55a"
+      },
+      "after_stage_identity": {
+        "bytes": 46767,
+        "sha256": "66fda20ae50ebb8eade487f6187e61f881dd5c9ba2228978ce5033c12a971c8d",
+        "git_blob": "71b7c734d75f0b9b6888b588c238923edc91b9f5"
+      },
+      "positions_utf16_in_before": [
+        9777
+      ],
+      "positions_utf16_in_after": [
+        9777
+      ]
+    },
+    {
+      "index": 11,
+      "label": "remove unused acceptance gate",
+      "count": 1,
+      "before": "def interval_gate(old, new):\n    def endpoint(row):\n        return F(int(row[\"numerator\"]), int(row[\"denominator\"]))\n    lower = endpoint(new[\"ce_interval\"][\"lower\"])-endpoint(old[\"ce_interval\"][\"upper\"])\n    margin = F(1, 1 << 32)\n    return {\"new_minus_old_quantized_ce_lower\": pair(lower), \"required_unquantized_margin\": pair(margin),\n            \"strictly_accepted\": lower > margin, \"unquantized_ce_gain_lower\": pair(lower-margin)}\n\n\n",
+      "after": "",
+      "before_stage_identity": {
+        "bytes": 46767,
+        "sha256": "66fda20ae50ebb8eade487f6187e61f881dd5c9ba2228978ce5033c12a971c8d",
+        "git_blob": "71b7c734d75f0b9b6888b588c238923edc91b9f5"
+      },
+      "after_stage_identity": {
+        "bytes": 46329,
+        "sha256": "0960a0f378607104649f5703a2cc570ceff57a564abff449080905bc9ae58155",
+        "git_blob": "75d8cfeb3962d946e0f2a3343278f2314b5e3fc4"
+      },
+      "positions_utf16_in_before": [
+        13135
+      ],
+      "positions_utf16_in_after": [
+        13135
+      ]
+    },
+    {
+      "index": 12,
+      "label": "copy three frozen pure-data observation helpers",
+      "count": 1,
+      "before": "def inspect_child(A, calculation, bank_sha, continuation_spec):",
+      "after": "def cohort_metrics(records):\n    def qp(value):\n        return F(*map(int, value))\n    def pack(values):\n        return [[str(x.numerator), str(x.denominator)] for x in values]\n    rows = []\n    for record in records:\n        qualities = [qp(p[\"quality\"]) for p in record[\"payloads\"]]\n        weighted, uniform, fee, reward, incomplete_mass = [F(0)]*4, [F(0)]*4, F(0), F(0), 0\n        depth_mass = [0, 0, 0]\n        for leaf in record[\"leaves\"]:\n            count = leaf[\"count\"]\n            for m, index in enumerate(leaf[\"payload_ids\"]):\n                uniform[m] += qualities[index]\n                weighted[m] += count*qualities[index]\n            fee += count*qp(leaf[\"fee\"])\n            reward += count*qp(leaf[\"reward\"])\n            depth_mass[leaf[\"depth\"]] += count\n            incomplete_mass += count*int(not leaf[\"structural_complete\"])\n        need(sum(depth_mass) == 1024, \"all recorded law mass\")\n        rows.append({\"video_id\": record[\"video_id\"], \"targets_sha256\": record[\"targets_sha256\"],\n            \"fixed_mu_quality\": pack([q/73 for q in uniform]),\n            \"policy_weighted_quality\": pack([q/1024 for q in weighted]),\n            \"expected_fee\": pack([fee/1024])[0], \"expected_reward\": pack([reward/1024])[0],\n            \"depth_mass\": depth_mass, \"incomplete_mass\": incomplete_mass,\n            \"law_denominator\": 1024,\n            \"root_counts\": record[\"policy_nodes\"][0][\"integer_counts\"],\n            \"all_node_counts\": [n[\"integer_counts\"] for n in record[\"policy_nodes\"]]})\n    need(len(rows) == 8, \"fixed eight dev contexts\")\n    return {\"schema\": \"q3-observational-cohort-metrics.v1\", \"contexts\": rows,\n        \"fixed_mu_quality\": pack([sum(qp(r[\"fixed_mu_quality\"][m]) for r in rows)/8 for m in range(4)]),\n        \"policy_weighted_quality\": pack([sum(qp(r[\"policy_weighted_quality\"][m]) for r in rows)/8 for m in range(4)]),\n        \"expected_fee\": pack([sum(qp(r[\"expected_fee\"]) for r in rows)/8])[0],\n        \"expected_reward\": pack([sum(qp(r[\"expected_reward\"]) for r in rows)/8])[0],\n        \"incomplete_mass\": sum(r[\"incomplete_mass\"] for r in rows),\n        \"law_denominator\": 8192, \"fixed_mu_denominator\": 584,\n        \"qualities_recomputed_from_saved_rational_fields_only\": True,\n        \"natural_population_guarantee\": False}\n\n\ndef route_observation(old_records, old_bundles, memory_records, memory_bundles):\n    rows, terminal = [], []\n    for packet, (old, old_body, new, new_body) in enumerate(zip(\n            old_records, old_bundles, memory_records, memory_bundles)):\n        need(old[\"video_id\"] == new[\"video_id\"]\n             and old[\"targets_sha256\"] == new[\"targets_sha256\"], \"same observation context and targets\")\n        old_raw, new_raw = [], []\n        for record, body, result in ((old, old_body, old_raw), (new, new_body, new_raw)):\n            storage = record[\"payload_storage\"]\n            cursor = 0\n            for index, payload in enumerate(record[\"payloads\"]):\n                need(storage[\"offsets\"][index] == cursor, \"complete observation offsets\")\n                part = body[cursor:cursor+payload[\"bytes\"]]\n                need(len(part) == payload[\"bytes\"] and hashlib.sha256(part).hexdigest() == payload[\"sha256\"],\n                     \"complete observation payload bytes\")\n                result.append(part)\n                cursor += len(part)\n            need(len(result) == 76 and cursor == len(body)\n                 and storage[\"bundle\"][\"bytes\"] == len(body)\n                 and storage[\"bundle\"][\"sha256\"] == hashlib.sha256(body).hexdigest(),\n                 \"all 76 observed payloads\")\n        node_equal = [{k: v for k, v in n.items() if k != \"encoder_memory_f32_sha256\"} == o\n                      for o, n in zip(old[\"policy_nodes\"], new[\"policy_nodes\"])]\n        counts_equal = [a[\"path\"] == b[\"path\"] and a[\"count\"] == b[\"count\"]\n                        for a, b in zip(old[\"leaves\"], new[\"leaves\"])]\n        nontext = [old_raw[j] == new_raw[j] for j, p in enumerate(old[\"payloads\"]) if p[\"mode\"] != \"text\"]\n        roots = [old_raw[j] == new_raw[j] for j in (0, 4, 13)]\n        row = {\"video_id\": old[\"video_id\"], \"packet_index\": packet,\n            \"initial_h0_f32_hex\": old[\"policy_nodes\"][0][\"state_f32_hex\"],\n            \"memory_c_equals_fresh_old_h0\": new[\"encoder_memory\"][\"f32_hex\"] == old[\"policy_nodes\"][0][\"state_f32_hex\"],\n            \"policy_nodes_equal_ignoring_added_memory_field\": node_equal,\n            \"canonical_paths_and_counts_equal\": counts_equal,\n            \"nontext_payload_bytes_equal\": nontext, \"root_text_payload_bytes_equal\": roots}\n        need(len(node_equal) == 9 and len(counts_equal) == 73 and len(nontext) == 57, \"complete comparison shape\")\n        rows.append(row)\n        for branch in range(8):\n            for j, sigma in enumerate((-1, 1)):\n                index = 5+9*branch+j\n                a, b = old[\"payloads\"][index], new[\"payloads\"][index]\n                need(a[\"mode\"] == b[\"mode\"] == \"text\", \"terminal text index\")\n                terminal.append({\"video_id\": old[\"video_id\"], \"payload_index\": index,\n                    \"first_action\": branch//2, \"first_sigma\": (-1, 1)[branch % 2], \"last_sigma\": sigma,\n                    \"old_raw_hex\": old_raw[index].hex(), \"memory_raw_hex\": new_raw[index].hex(),\n                    \"old_sha256\": a[\"sha256\"], \"memory_sha256\": b[\"sha256\"],\n                    \"old_quality\": a[\"quality\"], \"memory_quality\": b[\"quality\"],\n                    \"raw_equal\": old_raw[index] == new_raw[index]})\n    need(len(rows) == 8 and len(terminal) == 128, \"complete eight-context route observation\")\n    comparable = all(r[\"memory_c_equals_fresh_old_h0\"]\n        and all(r[\"policy_nodes_equal_ignoring_added_memory_field\"])\n        and all(r[\"canonical_paths_and_counts_equal\"])\n        and all(r[\"nontext_payload_bytes_equal\"])\n        and all(r[\"root_text_payload_bytes_equal\"]) for r in rows)\n    return {\"schema\": \"q3-seed-oldroute-vs-memory-observed-bytes.v1\", \"contexts\": rows,\n        \"terminal_text\": terminal, \"all_route_isolation_checks_passed\": comparable,\n        \"all_608_raw_payloads_checked_per_law\": True, \"same_frozen_seed_weights\": True,\n        \"old_route_reexecuted\": True, \"memory_route_reexecuted\": False,\n        \"used_for_training_selection_or_acceptance\": False,\n        \"different_functional_model_observation_not_a_new_checkpoint\": True}\n\n\ndef observational_comparisons(intervals, metrics):\n    def endpoint(value):\n        return F(int(value[\"numerator\"]), int(value[\"denominator\"]))\n    def qp(value):\n        return F(*map(int, value))\n    def packed(value):\n        return [str(value.numerator), str(value.denominator)]\n    margin, rows = F(1, 1 << 32), {}\n    for name, before, after in (\n            (\"seed_oldroute_minus_accepted_oldroute\", \"accepted_oldroute\", \"seed_oldroute\"),\n            (\"seed_memory_minus_seed_oldroute\", \"seed_oldroute\", \"seed_memory\"),\n            (\"seed_memory_minus_accepted_oldroute\", \"accepted_oldroute\", \"seed_memory\")):\n        old, new = intervals[before][\"ce_interval\"], intervals[after][\"ce_interval\"]\n        lo = endpoint(new[\"lower\"])-endpoint(old[\"upper\"])\n        hi = endpoint(new[\"upper\"])-endpoint(old[\"lower\"])\n        a, b = metrics[before], metrics[after]\n        rows[name] = {\"before\": before, \"after\": after,\n            \"quantized_ce_difference\": {\"lower\": packed(lo), \"upper\": packed(hi)},\n            \"unquantized_ce_difference\": {\"lower\": packed(lo-margin), \"upper\": packed(hi+margin)},\n            \"Q32_difference_error_allowance\": packed(margin),\n            \"strictly_positive_from_interval\": lo > margin,\n            \"strictly_negative_from_interval\": hi < -margin,\n            \"fixed_mu_quality_difference\": [packed(qp(b[\"fixed_mu_quality\"][m])-qp(a[\"fixed_mu_quality\"][m])) for m in range(4)],\n            \"policy_weighted_quality_difference\": [packed(qp(b[\"policy_weighted_quality\"][m])-qp(a[\"policy_weighted_quality\"][m])) for m in range(4)],\n            \"expected_fee_difference\": packed(qp(b[\"expected_fee\"])-qp(a[\"expected_fee\"])),\n            \"expected_reward_difference\": packed(qp(b[\"expected_reward\"])-qp(a[\"expected_reward\"]))}\n    return {\"schema\": \"q3-observational-dev-three-laws.v1\", \"comparisons\": rows,\n        \"within_saved_finite_dev_benchmark_only\": True, \"candidate_selection_performed\": False,\n        \"training_or_scientific_acceptance_performed\": False, \"quality_floor_contract\": None,\n        \"three_law_path_decomposition_not_full_factorial_design\": True,\n        \"same_seed_route_interpretation_requires_route_checks\": True,\n        \"search_or_solver_called\": False, \"confirmatory_unseen_test_claimed\": False}\n\n\ndef inspect_child(A, calculation, bank_sha, continuation_spec):",
+      "before_stage_identity": {
+        "bytes": 46329,
+        "sha256": "0960a0f378607104649f5703a2cc570ceff57a564abff449080905bc9ae58155",
+        "git_blob": "75d8cfeb3962d946e0f2a3343278f2314b5e3fc4"
+      },
+      "after_stage_identity": {
+        "bytes": 54930,
+        "sha256": "6a47ff2fed83dccb41b4ebbd7cfede8c075f63ba0125aea2aeeb3894b479a273",
+        "git_blob": "e262578337807f9b857fd4e2c8e32fdaadd6555b"
+      },
+      "positions_utf16_in_before": [
+        21325
+      ],
+      "positions_utf16_in_after": [
+        21325
+      ]
+    },
+    {
+      "index": 13,
+      "label": "pure-data observational three-law artifact validation",
+      "count": 1,
+      "before": "def inspect_child(A, calculation, bank_sha, continuation_spec):\n    caps = output_schedule()\n    files = A.inventory(calculation, 119, TOTAL-PARENT_RESERVE, 4 << 20)\n    need(set(files) == set(caps) and all(len(files[n]) <= caps[n] for n in caps),\n         \"exact complete Q3 child namespace\")\n    v, manifest = A.parse(files[\"verification.json\"]), A.parse(files[\"ARTIFACT_MANIFEST.json\"])\n    listed = {r[\"name\"]: r for r in manifest[\"files\"]}\n    expected = {n: {\"name\": n, **ident(b)} for n, b in files.items() if n != \"ARTIFACT_MANIFEST.json\"}\n    need(len(listed) == len(manifest[\"files\"]) == 118 and listed == expected\n         and manifest[\"schema\"] == \"neural-media-artifact-manifest-encoder-memory-q3-v1\"\n         and manifest[\"verification_sha256\"] == ident(files[\"verification.json\"])[\"sha256\"]\n         and manifest[\"total_before_manifest\"] == sum(r[\"bytes\"] for r in listed.values())\n         and manifest[\"output_cap\"] == TOTAL, \"full child manifest including its own reserved size\")\n    need(v[\"schema\"] == \"natural-neural-media-encoder-memory-q3-v1\" and v[\"completed\"] is True\n         and v[\"input_and_source_postcheck_passed\"] is True and v[\"baseline_reexecuted\"] is False\n         and v[\"source_manifest_sha256\"] == MANIFEST_SHA and v[\"input_bank\"][\"manifest_sha256\"] == bank_sha\n         and v[\"torch_version\"] == \"2.14.1+cpu\" and v[\"torch_threads\"] == 1\n         and v[\"model_parameters\"] == 827123 and v[\"frozen_policy_parameters\"] == 115\n         and v[\"frozen_policy_sha256\"] == POLICY_SHA\n         and v[\"new_policy_search_calls\"] == v[\"backprop_calls\"] == v[\"large_encoder_new_forward_calls_in_worker\"] == 0\n         and v[\"optimizer_calls\"] == v[\"head_parameter_words_edited\"] == 0\n         and v[\"proposal_count_completed\"] == 1 and v[\"all_seed_parameter_words_unchanged\"] is True\n         and v[\"actual_tree_count\"] == 16 and v[\"strict_batch_count\"] == 2\n         and v[\"actual_policy_calls\"] == 144 and v[\"actual_advance_calls\"] == 128\n         and v[\"actual_initial_calls\"] == 16 and v[\"exact_leaf_scores\"] == 1168\n         and v[\"cached_tree_records_reused\"] == 24 and v[\"cached_interval_reports_reused\"] == 3\n         and v[\"cached_interval_enclose_calls\"] == 0, \"complete work and explicit cached baseline roles\")\n    need(all(v[k] is False for k in (\"foundation_encoder_trained\", \"pretrained_decoder_used\",\n              \"natural_population_improvement_established\", \"full_neural_global_optimality_established\",\n              \"deployment_accepted\")) and v[\"torch_cpu_rng_state_unchanged\"] is True\n         and v[\"policy_parameters_unchanged\"] is True, \"scientific and deployment boundaries\")\n    originals = continuation_spec[\"originals\"]\n    need(A.parse(files[\"initialization.json\"]) == v[\"continuation\"]\n         and v[\"continuation\"][\"originals\"] == originals\n         and A.parse(files[\"input_originals.json\"])[\"originals\"] == originals,\n         \"same full admitted original roles\")\n    for role in (\"accepted\", \"seed\"):\n        for suffix, original_role in ((\".f32le\", role+\"_checkpoint\"), (\".layout.json\", role+\"_layout\")):\n            need(ident(files[f\"checkpoints/{role}\"+suffix]) == originals[original_role][\"identity\"],\n                 \"whole saved checkpoint/layout exactly copied from actual original\")\n    for label in (\"baseline_train\", \"seed_train\", \"baseline_eval\"):\n        for i in range(8):\n            need(ident(files[f\"reference/{label}/tree_{i:02d}.json\"]) == originals[f\"{label}_tree_{i}\"][\"identity\"],\n                 \"cached original tree body retained verbatim\")\n        for name in (\"interval_input\", \"interval\"):\n            need(ident(files[f\"reference/{label}/{name}.json\"]) == originals[label+\"_\"+name][\"identity\"],\n                 \"cached original numerical record retained verbatim\")\n    identities, old_mapping = inspect_functional(A, files, v)\n    need(type(v[\"decision\"][\"committed\"]) is bool, \"typed retained route decision\")\n    cohorts = {label: inspect_cohort(A, files, label, not label.startswith(\"reference/\"),\n                   memory=label == \"candidate_train\" or (label == \"retained_eval\" and v[\"decision\"][\"committed\"]))\n               for label in (\"reference/baseline_train\", \"reference/seed_train\", \"reference/baseline_eval\",\n                             \"candidate_train\", \"retained_eval\")}\n    old_records, old_interval, old_content, _ = cohorts[\"reference/baseline_train\"]\n    seed_records, _si, _sc, _ = cohorts[\"reference/seed_train\"]\n    new_records, new_interval, new_content, new_bytes = cohorts[\"candidate_train\"]\n    eval_records, eval_interval, eval_content, eval_bytes = cohorts[\"retained_eval\"]\n    _old_eval_records, old_eval_interval, old_eval_content, _ = cohorts[\"reference/baseline_eval\"]\n    invariant_rows, invariants_passed = [], True\n    roots_for_text = {0: 0, 4: 4, 13: 13}\n    for b in range(8):\n        for j, root in enumerate((4, 13)):\n            roots_for_text[5+9*b+j] = root\n    for i, (old, new) in enumerate(zip(seed_records, new_records)):\n        item = originals[f\"seed_bundle_{i}\"]; seed_body = A.read(Path(item[\"path\"]), item[\"identity\"][\"bytes\"])\n        A.pin(seed_body, item[\"identity\"])\n        new_body = files[f\"candidate_train/tree_{i:02d}.payloads.bin\"]\n        memory = new[\"encoder_memory\"]; c_words = bytes.fromhex(memory[\"f32_hex\"])\n        memory_same = (len(c_words) == 64 and ident(c_words)[\"sha256\"] == memory[\"sha256\"]\n            and memory[\"f32_hex\"] == old[\"policy_nodes\"][0][\"state_f32_hex\"]\n            and memory[\"policy_reads_memory_as_extra_feature\"] is False)\n        node_flags = [set(after) == set(before) | {\"encoder_memory_f32_sha256\"}\n            and all(after[k] == value for k, value in before.items())\n            and after[\"encoder_memory_f32_sha256\"] == ident(c_words)[\"sha256\"]\n            for before, after in zip(old[\"policy_nodes\"], new[\"policy_nodes\"])]\n        nodes = len(node_flags) == 9 and all(node_flags)\n        nontext, roots, routed, targets, arguments = [], [], [], [], []\n        need(new[\"video_id\"] == old[\"video_id\"], \"same immutable training context\")\n        for j, p in enumerate(old[\"payloads\"]):\n            start = old[\"payload_storage\"][\"offsets\"][j]\n            old_raw = seed_body[start:start+p[\"bytes\"]]\n            q = new[\"payloads\"][j]; offset = new[\"payload_storage\"][\"offsets\"][j]\n            new_raw = new_body[offset:offset+q[\"bytes\"]]; is_text = p[\"mode\"] == \"text\"\n            node_index = 0 if j < 4 or (j-4) % 9 == 0 else (j-4)//9+1\n            public_hex = new[\"policy_nodes\"][node_index][\"state_f32_hex\"]\n            arguments.append(q[\"emission_public_state_f32_hex\"] == public_hex\n                and q[\"model_head_argument_state_f32_hex\"] == (memory[\"f32_hex\"] if is_text else public_hex)\n                and q[\"text_uses_encoder_memory\"] is is_text)\n            if not is_text: nontext.append(old_raw == new_raw)\n            if j in (0, 4, 13): roots.append(old_raw == new_raw)\n            if is_text:\n                r = roots_for_text[j]; root = old[\"payloads\"][r]\n                root_start = old[\"payload_storage\"][\"offsets\"][r]\n                root_raw = seed_body[root_start:root_start+root[\"bytes\"]]\n                routed.append(new_raw == root_raw and q[\"head_f32_sha256\"] == root[\"head_f32_sha256\"])\n                targets.append(new_raw == TRAIN_TEXT[i])\n        counts = [l[\"count\"] for l in old[\"leaves\"]] == [l[\"count\"] for l in new[\"leaves\"]]\n        need((len(nontext), len(roots), len(routed), len(targets), len(arguments)) == (57, 3, 19, 19, 76),\n             \"all raw memory-route witnesses present\")\n        invariants_passed = invariants_passed and memory_same and nodes and counts and all(nontext+roots+routed+targets+arguments)\n        invariant_rows.append({\"packet_index\": i, \"video_id\": new[\"video_id\"],\n            \"memory_equals_seed_h0\": memory_same, \"all_nine_original_node_fields_equal\": nodes,\n            \"node_original_fields_equal\": node_flags, \"all_leaf_counts_equal\": counts,\n            \"nontext_original_bytes_equal\": nontext, \"three_root_original_bytes_equal\": roots,\n            \"text_heads_and_bytes_equal_original_root_sigma\": routed, \"all_text_payloads_equal_train_target\": targets,\n            \"recorded_public_and_routed_arguments_correct\": arguments})\n    invariants = {\"schema\": \"encoder-memory-fresh-tree-invariants.v1\", \"contexts\": invariant_rows,\n        \"nodes_compared\": 72, \"nontext_payloads_compared\": 456, \"root_text_payloads_compared\": 24,\n        \"text_heads_and_payloads_compared\": 152, \"head_arguments_checked\": 608, \"all_passed\": invariants_passed,\n        \"hash_only_nontext_comparison\": False, \"targets_only_used_after_tree\": True}\n    need(A.parse(files[\"seed_invariance.json\"]) == invariants == v[\"seed_invariants\"],\n         \"independent full raw route, h/actor/count and media invariants\")\n    need(all(old_content[k] == new_content[k] for k in\n             (\"schema\", \"contexts\", \"paths_per_context\", \"denominator\", \"canonical_paths_sha256\", \"context_ids\")),\n         \"same complete train comparison domain\")\n    gains = [F(*map(int, b))-F(*map(int, a))\n             for a, b in zip(old_content[\"quality_means\"], new_content[\"quality_means\"])]\n    complete, improved = new_content[\"incomplete_path_count\"] == 0, all(q > 0 for q in gains)\n    content_gate = {\"schema\": \"actual-completion-and-content-gate-v1\", \"mu_denominator\": 584,\n        \"canonical_paths_sha256\": new_content[\"canonical_paths_sha256\"], \"context_ids\": new_content[\"context_ids\"],\n        \"quality_before\": old_content[\"quality_means\"], \"quality_after\": new_content[\"quality_means\"],\n        \"quality_gain\": [pair(q) for q in gains], \"strict_per_modality_threshold\": [\"0\", \"1\"],\n        \"candidate_incomplete_path_count\": new_content[\"incomplete_path_count\"],\n        \"all_candidate_paths_complete\": complete, \"all_modalities_strictly_improved\": improved,\n        \"content_gate_passed\": complete and improved, \"incomplete_path_locations_preserved_in_actual_trees\": True,\n        \"selection_uses_evaluation_targets\": False}\n    gate = interval_gate(old_interval, new_interval); both = gate[\"strictly_accepted\"] and content_gate[\"content_gate_passed\"]\n    commit = bool(both and invariants_passed)\n    proposed_sha = ident(files[\"checkpoints/proposed.f32le\"])[\"sha256\"]\n    retained_identity = identities[\"candidate\"] if commit else identities[\"accepted\"]\n    decision = {\"schema\": \"encoder-memory-q3-decision.v1\", \"gate\": gate, \"content_gate\": content_gate,\n        \"ndu_and_content_passed\": both, \"candidate_certificate_passed\": invariants_passed,\n        \"seed_invariants_passed\": invariants_passed, \"committed\": commit,\n        \"old_checkpoint_sha256\": ACCEPTED_SHA, \"seed_checkpoint_sha256\": SEED_SHA,\n        \"proposed_checkpoint_sha256\": proposed_sha,\n        \"retained_checkpoint_sha256\": proposed_sha if commit else ACCEPTED_SHA,\n        \"old_functional_model\": identities[\"accepted\"], \"proposed_functional_model\": identities[\"candidate\"],\n        \"retained_functional_model\": retained_identity, \"retained_text_memory_route\": commit,\n        \"frozen_policy_sha256\": POLICY_SHA, \"selection_used_evaluation_targets\": False,\n        \"baseline_reexecuted\": False, \"historical_seed_route_was_accepted\": False}\n    need(A.parse(files[\"decision.json\"]) == decision == v[\"decision\"], \"complete latest-accepted-state gate\")\n    need(v[\"evaluation\"][\"finite_pairwise\"] == interval_gate(old_eval_interval, eval_interval)\n         and v[\"evaluation\"][\"content_before\"] == old_eval_content\n         and v[\"evaluation\"][\"content_after\"] == eval_content\n         and v[\"evaluation\"][\"used_for_selection\"] is False\n         and v[\"evaluation\"][\"baseline_reexecuted\"] is False\n         and v[\"evaluation\"][\"retained_functional_model\"] == retained_identity,\n         \"post-decision held-out observation with exact retained route\")\n    need(A.parse(files[\"functional_models.json\"]) == {**identities, \"retained\": retained_identity,\n         \"old_route_execution_mapping\": old_mapping}, \"full functional identity handoff\")\n    if not commit:\n        for old, new in zip(_old_eval_records, eval_records):\n            need(all(old[k] == new[k] for k in\n                     (\"policy_nodes\", \"payloads\", \"leaves\", \"first_branches\", \"initial_public_sha256\",\n                      \"video_id\", \"targets_sha256\", \"source_record_schema\")),\n                 \"HOLD restores both original parameter bytes and original route\")\n    reps = A.parse(files[\"representatives.json\"])\n    need(len(reps) == 8, \"one representative per eval context\")\n    for i, (row, record) in enumerate(zip(reps, eval_records)):\n        leaf_index = min(range(73), key=lambda j: (-record[\"leaves\"][j][\"count\"], j))\n        leaf = record[\"leaves\"][leaf_index]\n        need(row[\"packet_index\"] == i and row[\"leaf_index\"] == leaf_index\n             and row[\"count\"] == leaf[\"count\"] and row[\"selection_uses_target\"] is False\n             and len(row[\"files\"]) == 4, \"probability/source-order representative rule\")\n        body = files[f\"retained_eval/tree_{i:02d}.payloads.bin\"]\n        for item, payload_id in zip(row[\"files\"], leaf[\"payload_ids\"]):\n            p = record[\"payloads\"][payload_id]; offset = record[\"payload_storage\"][\"offsets\"][payload_id]\n            need(item == {\"name\": item[\"name\"], **ident(files[item[\"name\"]])}\n                 and files[item[\"name\"]] == body[offset:offset+p[\"bytes\"]],\n                 \"representative raw byte aliases match complete original media\")\n    retained_name = \"checkpoints/proposed.f32le\" if commit else \"checkpoints/accepted.f32le\"\n    need(v[\"final_checkpoint\"] == {\"name\": retained_name, **ident(files[retained_name])}\n         and v[\"full_checkpoint_count\"] == 3 and v[\"full_checkpoint_bytes\"] == 9925476\n         and v[\"canonical_tree_payload_bundle_files\"] == 16\n         and v[\"canonical_tree_payloads_saved\"] == 1216\n         and v[\"canonical_tree_payload_bytes\"] == new_bytes+eval_bytes\n         and v[\"canonical_tree_head_emissions\"] == v[\"canonical_tree_byte_decodes\"] == 1216\n         and v[\"diagnostic_head_emissions\"] == v[\"diagnostic_byte_decodes\"] == 0,\n         \"complete bounded new media with unchanged parameters and explicit route metadata\")\n    return {\"verification\": ident(files[\"verification.json\"]), \"child_files\": 119,\n        \"child_output_bytes\": sum(map(len, files.values())), \"cached_tree_records\": 24,\n        \"new_trees\": 16, \"new_payloads\": 1216, \"new_payload_bytes\": new_bytes+eval_bytes,\n        \"functional_models\": {**identities, \"retained\": retained_identity},\n        \"independently_checked_memory_route_invariants\": invariants,\n        \"actual_candidate_committed\": commit,\n        \"codec_or_model_reexecuted_by_parent\": False, \"scientific_gain_required_for_execution_pass\": False}\n\n\n",
+      "after": "def inspect_child(A, calculation, bank_sha, continuation_spec, incoming, source_spec, bank_root):\n    caps = output_schedule()\n    files = A.inventory(calculation, 53, TOTAL-PARENT_RESERVE, 4 << 20)\n    need(set(files) == set(caps) and all(len(files[n]) <= caps[n] for n in caps),\n         \"exact complete observational child namespace\")\n    v, manifest = A.parse(files[\"verification.json\"]), A.parse(files[\"ARTIFACT_MANIFEST.json\"])\n    listed = {r[\"name\"]: r for r in manifest[\"files\"]}\n    expected = {n: {\"name\": n, **ident(b)} for n, b in files.items() if n != \"ARTIFACT_MANIFEST.json\"}\n    need(len(listed) == len(manifest[\"files\"]) == 52 and listed == expected\n         and manifest[\"schema\"] == \"neural-media-artifact-manifest-q3-oldroute-dev-observation-v1\"\n         and manifest[\"verification_sha256\"] == ident(files[\"verification.json\"])[\"sha256\"]\n         and manifest[\"total_before_manifest\"] == sum(r[\"bytes\"] for r in listed.values())\n         and manifest[\"output_cap\"] == TOTAL, \"full child manifest\")\n    prefix = {r[\"name\"]: r for r in v[\"artifact_prefix\"]}\n    need(len(prefix) == len(v[\"artifact_prefix\"]) == 51\n         and prefix == {n: r for n, r in expected.items() if n != \"verification.json\"}\n         and v[\"artifact_bytes_before_final\"] == sum(r[\"bytes\"] for r in prefix.values()),\n         \"actual original publication prefix\")\n    need(v[\"schema\"] == \"natural-neural-media-q3-oldroute-dev-observation-v1\"\n         and v[\"completed\"] is True and v.get(\"failure\") is None\n         and v[\"input_and_source_postcheck_passed\"] is True and v[\"baseline_reexecuted\"] is False\n         and v[\"observational_only\"] is True and v[\"scientific_acceptance_performed\"] is False\n         and v[\"source_manifest_sha256\"] == MANIFEST_SHA\n         and v[\"source_sha256\"] == {n: p[\"sha256\"] for n, p in source_spec.items()}\n         and v[\"input_bank\"][\"manifest_sha256\"] == bank_sha\n         and v[\"torch_version\"] == \"2.14.1+cpu\" and v[\"torch_threads\"] == 1\n         and v[\"model_parameters\"] == 827123 and v[\"frozen_policy_parameters\"] == 115\n         and v[\"frozen_policy_sha256\"] == POLICY_SHA, \"fixed observation and complete source roles\")\n    zeros = (\"new_policy_search_calls\", \"backprop_calls\", \"optimizer_calls\",\n             \"large_encoder_new_forward_calls_in_worker\", \"parameter_words_edited\",\n             \"training_tree_count\", \"cached_interval_enclose_calls\", \"diagnostic_head_emissions\",\n             \"diagnostic_byte_decodes\", \"observed_extra_candidate_attempts\")\n    need(all(v[k] == 0 for k in zeros)\n         and v[\"actual_tree_count\"] == 8 and v[\"strict_batch_count\"] == 1\n         and v[\"actual_policy_calls\"] == 72 and v[\"actual_advance_calls\"] == 64\n         and v[\"actual_initial_calls\"] == 8 and v[\"exact_leaf_scores\"] == 584\n         and v[\"cached_tree_records_reused\"] == 16 and v[\"cached_interval_reports_reused\"] == 2\n         and v[\"observed_dev_contexts\"] == list(DEV_IDS), \"single fresh dev cohort without optimization\")\n    need(all(v[k] is False for k in (\"foundation_encoder_trained\", \"pretrained_decoder_used\",\n             \"natural_population_improvement_established\", \"full_neural_global_optimality_established\",\n             \"deployment_accepted\", \"provenance_authority_created_here\"))\n         and all(v[k] is True for k in (\"torch_cpu_rng_state_unchanged\", \"policy_parameters_unchanged\",\n             \"all_parameter_words_unchanged\", \"all_Q1_Q2_Q3_scientific_files_left_unchanged\",\n             \"evaluator_observation_not_training_or_checkpoint_selection\")),\n         \"unchanged models and explicit non-authorizing scope\")\n    originals = continuation_spec[\"originals\"]\n    need(A.parse(files[\"initialization.json\"]) == v[\"continuation\"]\n         and v[\"continuation\"][\"originals\"] == originals\n         and v[\"continuation\"][\"complete_input_bytes_including_plan\"] == 15580078\n         and A.parse(files[\"input_originals.json\"]) == {\"originals\": originals, \"all_revalidated\": True,\n             \"original_count\": 43, \"two_cached_dev_references_not_new_execution\": True},\n         \"same actual admitted input table\")\n    for label in (\"baseline_dev\", \"memory_dev\"):\n        for i in range(8):\n            need(files[f\"reference/{label}/tree_{i:02d}.json\"] == incoming[f\"{label}_tree_{i}\"],\n                 \"cached original tree byte equality\")\n        for name in (\"interval_input\", \"interval\", \"content\"):\n            need(files[f\"reference/{label}/{name}.json\"] == incoming[label+\"_\"+name],\n                 \"cached original numerical bytes, no fresh interval claim\")\n    identities, mapping = inspect_functional(A, files, v, incoming)\n    cohorts = {\n        \"accepted_oldroute\": inspect_cohort(A, files, \"reference/baseline_dev\", False),\n        \"seed_oldroute\": inspect_cohort(A, files, \"seed_oldroute_dev\", True),\n        \"seed_memory\": inspect_cohort(A, files, \"reference/memory_dev\", False, memory=True)}\n    bank_raw = A.read(bank_root/\"BANK_MANIFEST.json\", 262144)\n    need(ident(bank_raw)[\"sha256\"] == bank_sha, \"same pinned bank for exact dev target identities\")\n    dev = [p for p in A.parse(bank_raw)[\"packets\"] if p[\"split\"] == \"eval\"]\n    need(tuple(p[\"video_id\"] for p in dev) == DEV_IDS, \"actual original dev membership\")\n    for label, (records, interval, content, _size) in cohorts.items():\n        need(content[\"context_ids\"] == list(DEV_IDS)\n             and interval[\"schema\"] == \"empirical-count-entropic-exact-input-interval-v1\"\n             and interval[\"interval_for_declared_exact_inputs\"] is True\n             and interval[\"input_provenance_verified\"] is False\n             and interval[\"population_error_bound\"] is None\n             and interval[\"production_adopted\"] is False and interval[\"candidate_accepted\"] is False,\n             \"finite saved interval scope, never acceptance\")\n        lo, hi = interval[\"ce_interval\"][\"lower\"], interval[\"ce_interval\"][\"upper\"]\n        need(F(int(lo[\"numerator\"]), int(lo[\"denominator\"])) <=\n             F(int(hi[\"numerator\"]), int(hi[\"denominator\"])), \"ordered saved exact endpoints\")\n        for record, packet in zip(records, dev):\n            need(record[\"video_id\"] == packet[\"video_id\"]\n                 and record[\"targets_sha256\"] == [p[\"sha256\"] for p in packet[\"targets\"]],\n                 \"same dev/target role across all three laws\")\n    baseline, baseline_interval, baseline_content, _ = cohorts[\"accepted_oldroute\"]\n    fresh, fresh_interval, fresh_content, new_bytes = cohorts[\"seed_oldroute\"]\n    memory, memory_interval, memory_content, _ = cohorts[\"seed_memory\"]\n    old_evaluation = A.parse(incoming[\"verification\"])[\"evaluation\"]\n    need(old_evaluation[\"content_before\"] == baseline_content\n         and old_evaluation[\"content_after\"] == memory_content\n         and old_evaluation[\"retained_functional_model\"] == identities[\"seed_memory\"],\n         \"preserve prior Q3 dev report and current accepted route\")\n    fresh_bodies = [files[f\"seed_oldroute_dev/tree_{i:02d}.payloads.bin\"] for i in range(8)]\n    memory_bodies = [incoming[f\"memory_bundle_{i}\"] for i in range(8)]\n    route = route_observation(fresh, fresh_bodies, memory, memory_bodies)\n    need(A.parse(files[\"route_checks.json\"]) == route\n         and v[\"same_seed_route_isolation_checks_passed\"] == route[\"all_route_isolation_checks_passed\"],\n         \"recompute observational isolation booleans; false is not an acceptance failure\")\n    metrics = {key: cohort_metrics(rows[0]) for key, rows in cohorts.items()}\n    need(A.parse(files[\"cohort_metrics.json\"]) == metrics\n         and all(metrics[k][\"fixed_mu_quality\"] == rows[2][\"quality_means\"] for k, rows in cohorts.items()),\n         \"exact rational per-context and mixture metrics\")\n    comparison = observational_comparisons({k: rows[1] for k, rows in cohorts.items()}, metrics)\n    need(A.parse(files[\"comparison.json\"]) == comparison == v[\"comparison\"],\n         \"three complete law comparisons; no result-dependent decision\")\n    need(v[\"full_checkpoint_count\"] == 2 and v[\"full_checkpoint_bytes\"] == 6616984\n         and v[\"canonical_tree_head_emissions\"] == v[\"canonical_tree_byte_decodes\"] == 608\n         and v[\"canonical_tree_payload_bundle_files\"] == 8 and v[\"canonical_tree_payloads_saved\"] == 608\n         and v[\"canonical_tree_payload_bytes\"] == new_bytes\n         and v[\"content_summary_count\"] == 1 and v[\"strict_positive_atoms\"] == fresh_interval[\"atom_count\"]\n         and v[\"fixed_mu_contexts\"] == 8 and v[\"fixed_mu_paths_per_context\"] == 73\n         and v[\"failure_net_reward\"] == [\"-1\", \"1\"]\n         and v[\"input_validation_byte_decodes\"] == 128\n         and v[\"all_input_validation_decodes_excluded_from_output_count\"] is True\n         and v[\"all_new_canonical_payloads_saved\"] is True, \"exact finite work and full output roles\")\n    return {\"verification\": ident(files[\"verification.json\"]), \"child_files\": 53,\n        \"child_bytes\": sum(map(len, files.values())), \"fresh_dev_trees\": 8,\n        \"fresh_payloads\": 608, \"cached_memory_payloads_checked\": 608,\n        \"new_payload_bytes\": new_bytes, \"whole_functional_identities\": identities,\n        \"current_accepted_functional_model_unchanged\": identities[\"seed_memory\"],\n        \"same_seed_route_isolation_checks_passed\": route[\"all_route_isolation_checks_passed\"],\n        \"observational_only\": True, \"scientific_acceptance_performed\": False,\n        \"comparison\": comparison, \"codec_or_model_reexecuted_by_parent\": False,\n        \"interval_engine_reexecuted_by_parent\": False}\n\n\n",
+      "before_stage_identity": {
+        "bytes": 54930,
+        "sha256": "6a47ff2fed83dccb41b4ebbd7cfede8c075f63ba0125aea2aeeb3894b479a273",
+        "git_blob": "e262578337807f9b857fd4e2c8e32fdaadd6555b"
+      },
+      "after_stage_identity": {
+        "bytes": 49677,
+        "sha256": "ad6282e906d5d1af0758b61469bb0ff9e1bd3e9c62f19ad677a8df5514dff831",
+        "git_blob": "ee155a70d7fa398e3c02f5152fd473bff12e2b28"
+      },
+      "positions_utf16_in_before": [
+        29926
+      ],
+      "positions_utf16_in_after": [
+        29926
+      ]
+    },
+    {
+      "index": 14,
+      "label": "non-authorizing observational parent report",
+      "count": 1,
+      "before": "    report = {\"schema\": \"hepta.neural-media.encoder-memory-q3.parent.v1\", \"passed\": False,\n              \"deployment_accepted\": False, \"automatic_retries\": 0, \"child_started\": False,",
+      "after": "    report = {\"schema\": \"hepta.neural-media.q3-oldroute-dev.observation-parent.v1\", \"passed\": False,\n              \"observational_only\": True, \"scientific_acceptance_performed\": False,\n              \"current_accepted_model_change_requested\": False,\n              \"deployment_accepted\": False, \"automatic_retries\": 0, \"child_started\": False,",
+      "before_stage_identity": {
+        "bytes": 49677,
+        "sha256": "ad6282e906d5d1af0758b61469bb0ff9e1bd3e9c62f19ad677a8df5514dff831",
+        "git_blob": "ee155a70d7fa398e3c02f5152fd473bff12e2b28"
+      },
+      "after_stage_identity": {
+        "bytes": 49835,
+        "sha256": "be8993cd9e6ed9102d7f88d7dae67dfa8183175b5a2416083620b8ef3c9f8dc3",
+        "git_blob": "33754399df99fb8b94b1f5c59eb32fa578449388"
+      },
+      "positions_utf16_in_before": [
+        41401
+      ],
+      "positions_utf16_in_after": [
+        41401
+      ]
+    },
+    {
+      "index": 15,
+      "label": "new continuation plan field",
+      "count": 3,
+      "before": "\"memory_continuation\"",
+      "after": "\"observation_continuation\"",
+      "before_stage_identity": {
+        "bytes": 49835,
+        "sha256": "be8993cd9e6ed9102d7f88d7dae67dfa8183175b5a2416083620b8ef3c9f8dc3",
+        "git_blob": "33754399df99fb8b94b1f5c59eb32fa578449388"
+      },
+      "after_stage_identity": {
+        "bytes": 49850,
+        "sha256": "1a653e0679c1035b62b345b234f1dfdb2dd2e83b95c4961a7de2b2f3a381f8bd",
+        "git_blob": "7a68ddd4c5c46b4619416035494e918e2509a795"
+      },
+      "positions_utf16_in_before": [
+        42796,
+        44538,
+        46586
+      ],
+      "positions_utf16_in_after": [
+        42796,
+        44543,
+        46596
+      ]
+    },
+    {
+      "index": 16,
+      "label": "new exact observation plan schema",
+      "count": 1,
+      "before": "and plan[\"schema\"] == \"hepta.neural-media.encoder-memory-q3.training-plan.v1\"",
+      "after": "and plan[\"schema\"] == \"hepta.neural-media.q3-oldroute-dev.observation-plan.v1\"",
+      "before_stage_identity": {
+        "bytes": 49850,
+        "sha256": "1a653e0679c1035b62b345b234f1dfdb2dd2e83b95c4961a7de2b2f3a381f8bd",
+        "git_blob": "7a68ddd4c5c46b4619416035494e918e2509a795"
+      },
+      "after_stage_identity": {
+        "bytes": 49851,
+        "sha256": "acaa2fde57dda829de4c75faab19f2866bb7ad1acf5a2b6066f4179e128c8cda",
+        "git_blob": "4f91d94bd9adfc18cb8f60482b2a32c88052f922"
+      },
+      "positions_utf16_in_before": [
+        42837
+      ],
+      "positions_utf16_in_after": [
+        42837
+      ]
+    },
+    {
+      "index": 17,
+      "label": "keep admitted whole originals for pure-data inspection",
+      "count": 1,
+      "before": "        continuation_snapshot, continuation_report = admit_continuation(A, plan[\"observation_continuation\"], task)",
+      "after": "        continuation_snapshot, continuation_report, incoming = admit_continuation(\n            A, plan[\"observation_continuation\"], task)",
+      "before_stage_identity": {
+        "bytes": 49851,
+        "sha256": "acaa2fde57dda829de4c75faab19f2866bb7ad1acf5a2b6066f4179e128c8cda",
+        "git_blob": "4f91d94bd9adfc18cb8f60482b2a32c88052f922"
+      },
+      "after_stage_identity": {
+        "bytes": 49874,
+        "sha256": "cab72b39ebb602b5cb8de253f91fbc4db29fe6ac8f74476238574a42f3ff6db3",
+        "git_blob": "6fb472f925a8ece4275825a3ddaf067e320a1138"
+      },
+      "positions_utf16_in_before": [
+        44464
+      ],
+      "positions_utf16_in_after": [
+        44464
+      ]
+    },
+    {
+      "index": 18,
+      "label": "observational input report key",
+      "count": 1,
+      "before": "report[\"memory_continuation_admission\"]",
+      "after": "report[\"observation_continuation_admission\"]",
+      "before_stage_identity": {
+        "bytes": 49874,
+        "sha256": "cab72b39ebb602b5cb8de253f91fbc4db29fe6ac8f74476238574a42f3ff6db3",
+        "git_blob": "6fb472f925a8ece4275825a3ddaf067e320a1138"
+      },
+      "after_stage_identity": {
+        "bytes": 49879,
+        "sha256": "bd2edd8a73ed33a56e43ac38e5533d7dbc9d8efef644b37ec3470ca830003ef9",
+        "git_blob": "957d526a541b33119d63e1d8f8ef077851b1018a"
+      },
+      "positions_utf16_in_before": [
+        44759
+      ],
+      "positions_utf16_in_after": [
+        44759
+      ]
+    },
+    {
+      "index": 19,
+      "label": "reduced shared child clock",
+      "count": 1,
+      "before": "need(0 < remaining <= 576, \"remaining shared stage-plus-child duration\")",
+      "after": "need(0 < remaining <= 156, \"remaining shared stage-plus-child duration\")",
+      "before_stage_identity": {
+        "bytes": 49879,
+        "sha256": "bd2edd8a73ed33a56e43ac38e5533d7dbc9d8efef644b37ec3470ca830003ef9",
+        "git_blob": "957d526a541b33119d63e1d8f8ef077851b1018a"
+      },
+      "after_stage_identity": {
+        "bytes": 49879,
+        "sha256": "a69afe8d566bad585b8a72e3a5b38041ea0441bfc63fbe3824f895f5c3a09a02",
+        "git_blob": "059ba83564441669b907dc2e3d02a2b7156becc5"
+      },
+      "positions_utf16_in_before": [
+        44965
+      ],
+      "positions_utf16_in_after": [
+        44965
+      ]
+    },
+    {
+      "index": 20,
+      "label": "pure-data inspector receives exact roles",
+      "count": 1,
+      "before": "        report[\"child_result\"] = inspect_child(A, out/\"calculation\", plan[\"bank_manifest\"][\"sha256\"],\n                                                plan[\"observation_continuation\"])",
+      "after": "        report[\"child_result\"] = inspect_child(A, out/\"calculation\", plan[\"bank_manifest\"][\"sha256\"],\n            plan[\"observation_continuation\"], incoming, source_spec, bank_root)",
+      "before_stage_identity": {
+        "bytes": 49879,
+        "sha256": "a69afe8d566bad585b8a72e3a5b38041ea0441bfc63fbe3824f895f5c3a09a02",
+        "git_blob": "059ba83564441669b907dc2e3d02a2b7156becc5"
+      },
+      "after_stage_identity": {
+        "bytes": 49877,
+        "sha256": "03f7fa66f96729528e092b09b693f949815f1d70da9b9ee29691d8c886ffcf23",
+        "git_blob": "1a9ba16b9125a0e8c6601bd0dd23cfab200c2246"
+      },
+      "positions_utf16_in_before": [
+        46470
+      ],
+      "positions_utf16_in_after": [
+        46470
+      ]
+    },
+    {
+      "index": 21,
+      "label": "CPU measurement scope wording",
+      "count": 1,
+      "before": "\"per process 480/481; no aggregate 480-second CPU claim\"",
+      "after": "\"per process 120/121; no aggregate 120-second CPU claim\"",
+      "before_stage_identity": {
+        "bytes": 49877,
+        "sha256": "03f7fa66f96729528e092b09b693f949815f1d70da9b9ee29691d8c886ffcf23",
+        "git_blob": "1a9ba16b9125a0e8c6601bd0dd23cfab200c2246"
+      },
+      "after_stage_identity": {
+        "bytes": 49877,
+        "sha256": "8676d8aa987500ae58ddedda752bf77dbc41279897685cfdc7c3f2eeb1402140",
+        "git_blob": "fa0b0be365bf9f351d49b28050de851ba57897c0"
+      },
+      "positions_utf16_in_before": [
+        48323
+      ],
+      "positions_utf16_in_after": [
+        48323
+      ]
+    },
+    {
+      "index": 22,
+      "label": "observational outer manifest schema",
+      "count": 1,
+      "before": "    index = encoded({\"schema\": \"hepta.neural-media.encoder-memory-q3.parent-artifacts.v1\",",
+      "after": "    index = encoded({\"schema\": \"hepta.neural-media.q3-oldroute-dev.observation-artifacts.v1\",",
+      "before_stage_identity": {
+        "bytes": 49877,
+        "sha256": "8676d8aa987500ae58ddedda752bf77dbc41279897685cfdc7c3f2eeb1402140",
+        "git_blob": "fa0b0be365bf9f351d49b28050de851ba57897c0"
+      },
+      "after_stage_identity": {
+        "bytes": 49880,
+        "sha256": "0161d88b7979d1f3fa35ab1a6e05733f69617e62c5f7e348744daf196736122f",
+        "git_blob": "362461defdf02b86ab285f7b8f62ac8c6771d501"
+      },
+      "positions_utf16_in_before": [
+        48712
+      ],
+      "positions_utf16_in_after": [
+        48712
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Observation input materialization
+1. The unchanged 108-line stdlib stager changes only ten fixed TASK paths from Q3. It creates or verifies ten exact new source/manifest/RUN files and verifies eight existing origins. No scientific module is imported or executed by this staging step.
+2. Eighteen original payloads total382612B: ten new files234849B plus eight old originals147763B. The complete canonical request is515200B; all items remain <=262144B, raw sum<=524288B and stdin<=1048576B.
+3. Materializer60wall/128MiB/CPU100/nice15 and50-second internal alarm remain. CREATE uses current data_base64 with expected_version=absent, at a source mother outside the scientific TASK. The observation directory contains only its exact ten files before run_01 is created.
+4. The already ROOT-staged Q3 terminal is one of the43 read-only observation originals, not a nineteenth materialized payload. Old Q1/Q2/Q3 sources, results and accepted model are unchanged.
+5. Existing files are accepted only after complete stable size/SHA validation; differing files are not overwritten. Every new file is exclusive-created, fsynced and completely read back. Partial prefixes and errors remain; this is not an atomic eighteen-file transaction.
+6. The materializer request carries its complete source and complete stdin with independent SHA arguments; the standalone source CREATE is review/staging provenance. Normal process idempotency and any actual H receipt remain ROOT's responsibility.

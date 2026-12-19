@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.q3-h2.actual-saved-data-independent-review.v1",
+  "input": {
+    "bytes": 2151122,
+    "sha256": "bc522600a775e047ad1a3d13fa0bd67991d4c470f074141f64112a297f78dd3e",
+    "git_blob": "bde659fce2104c6f545df18b628a7ae7e765ea66",
+    "lines": 4795
+  },
+  "input_git": "bde659fce2104c6f545df18b628a7ae7e765ea66",
+  "actual_Q3_decision": {
+    "bytes": 3845,
+    "sha256": "e855c2a3534a97182e26f3d78e9f5cd9ba8686b9943296c9b3ab3569a77fa021",
+    "git_blob": "0e169eb56c4a7911248b21441f02778d4d2e29f8",
+    "lines": 1
+  },
+  "actual_Q3_verification": {
+    "bytes": 83203,
+    "sha256": "a36f3e2fb9e0c89ba2ce0ec5ec4e300c80942702b723a04c96c4ef968887f82e",
+    "git_blob": "d4f5fb853aff40d50902035df723f8e4a88bd54d",
+    "lines": 1
+  },
+  "rows": {
+    "header": 1,
+    "saved_decision_metadata": 1,
+    "tree_input": 32,
+    "generation_step": 4608,
+    "tree_profile": 128,
+    "cohort_mean": 16,
+    "cohort_difference": 8,
+    "final": 1
+  },
+  "checks": 14348,
+  "all_passed": true,
+  "exact_differences": [
+    {
+      "split": "train",
+      "profile": 0,
+      "exact": [
+        "36635247230807265247",
+        "756581647830220800000"
+      ],
+      "approx": 0.04842206698493475,
+      "q32": [
+        "207971190",
+        "207971198"
+      ],
+      "sign": "strictly positive"
+    },
+    {
+      "split": "train",
+      "profile": 1,
+      "exact": [
+        "11162703705526225147",
+        "230577264100638720000"
+      ],
+      "approx": 0.04841198783872336,
+      "q32": [
+        "207927901",
+        "207927909"
+      ],
+      "sign": "strictly positive"
+    },
+    {
+      "split": "train",
+      "profile": 2,
+      "exact": [
+        "187572466074709292999",
+        "3995696827603353600000"
+      ],
+      "approx": 0.04694361813912107,
+      "q32": [
+        "201621300",
+        "201621309"
+      ],
+      "sign": "strictly positive"
+    },
+    {
+      "split": "train",
+      "profile": 3,
+      "exact": [
+        "396896132291345873019",
+        "8456501222440960000000"
+      ],
+      "approx": 0.046933846735350226,
+      "q32": [
+        "201579333",
+        "201579341"
+      ],
+      "sign": "strictly positive"
+    },
+    {
+      "split": "dev_eval",
+      "profile": 0,
+      "exact": [
+        "-1269020231397656939",
+        "1581255643965161472000"
+      ],
+      "approx": -0.000802539574319215,
+      "q32": [
+        "-3446885",
+        "-3446878"
+      ],
+      "sign": "strictly negative"
+    },
+    {
+      "split": "dev_eval",
+      "profile": 1,
+      "exact": [
+        "-2170340580790613439319",
+        "2530009030344258355200000"
+      ],
+      "approx": -0.0008578390649045609,
+      "q32": [
+        "-3684395",
+        "-3684386"
+      ],
+      "sign": "strictly negative"
+    },
+    {
+      "split": "dev_eval",
+      "profile": 2,
+      "exact": [
+        "-51092011643261359451",
+        "65242237263211008000000"
+      ],
+      "approx": -0.0007831125017546154,
+      "q32": [
+        "-3363447",
+        "-3363438"
+      ],
+      "sign": "strictly negative"
+    },
+    {
+      "split": "dev_eval",
+      "profile": 3,
+      "exact": [
+        "-8223724541312535015053",
+        "9824713376107069440000000"
+      ],
+      "approx": -0.0008370447285833281,
+      "q32": [
+        "-3595085",
+        "-3595075"
+      ],
+      "sign": "strictly negative"
+    }
+  ],
+  "source_reported_work": {
+    "checks": 898026,
+    "fraction_results": 339178,
+    "steps": 4608,
+    "tree_profiles": 128,
+    "trees": 32
+  },
+  "independently_checked_generation_fraction_fields": 23040,
+  "scope": {
+    "whole_UTF8_input_SHA_and_Git": true,
+    "all32_tree_identities_match_actual_outer": true,
+    "all4608_unique_generation_keys": true,
+    "saved_U_Z_Q32_containment": true,
+    "canonical_saved_rational_values": true,
+    "tree_profile_Q32_containment": true,
+    "zero_profile_expected_reward_equality": true,
+    "all16_exact_means_and8_exact_differences": true,
+    "difference_Q32_endpoint_subtraction": true,
+    "original_Q3_decision_and_eval_metadata_equal": true,
+    "reran_reference_recurrence": false,
+    "actor_or_model_or_codec_or_interval_engine_run": false,
+    "complete124_Q3_payloads_independently_received_here": false,
+    "H_or_ref_calls": false
+  },
+  "errors": {
+    "continuous_model_error": null,
+    "critic_error": null,
+    "owner_evidence_error": null
+  },
+  "new_acceptance_decision": null,
+  "reported_original_passed": true,
+  "actual_all_Q3_acceptance_not_replaced": true
+}
