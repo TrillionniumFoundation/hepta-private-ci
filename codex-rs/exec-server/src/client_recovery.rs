@@ -100,8 +100,7 @@ impl SessionState {
         // Keep them before any failure/gap/output-order refusal, without
         // advancing the ordered cursor or inventing an exit/close event.
         // The same validator rejects contradictions with the original owner.
-        self.retain_read_observation(&response)
-            .map_err(ExecServerError::Protocol)?;
+        let retained_observation = self.retain_read_observation(&response);
         if response.closed
             && response.chunks.iter().any(|chunk| {
                 chunk.seq == response.next_seq.saturating_sub(/*rhs*/ 1)
@@ -112,6 +111,7 @@ impl SessionState {
                 response.next_seq.saturating_sub(/*rhs*/ 1),
             )));
         }
+        retained_observation.map_err(ExecServerError::Protocol)?;
         response
             .validate_exit_observation()
             .map_err(|message| ExecServerError::Protocol(message.to_string()))?;

@@ -208,6 +208,7 @@ pub(crate) struct SessionState {
     events: ExecProcessEventLog,
     ordered_events: StdMutex<OrderedSessionEvents>,
     recoverable: AtomicBool,
+    active_registration: AtomicBool,
     next_write_id: AtomicU64,
     network_policy: NetworkPolicyState,
 }
@@ -367,7 +368,7 @@ struct PendingProcessStartSession {
 impl Drop for PendingProcessStartSession {
     fn drop(&mut self) {
         if self.armed {
-            self.inner.remove_session_if(&self.process_id, &self.state);
+            self.inner.unregister_session(&self.process_id, &self.state);
         }
     }
 }
@@ -1333,6 +1334,7 @@ impl SessionState {
             ),
             ordered_events: StdMutex::new(OrderedSessionEvents::default()),
             recoverable: AtomicBool::new(recoverable),
+            active_registration: AtomicBool::new(true),
             next_write_id: AtomicU64::new(1),
             network_policy: NetworkPolicyState {
                 controller: ArcSwapOption::empty(),
@@ -1889,13 +1891,27 @@ impl Session {
     pub(crate) async fn unregister(&self) {
         self.client
             .inner
-            .remove_session_if(&self.process_id, &self.state);
+            .unregister_session(&self.process_id, &self.state);
     }
 }
 
 impl Inner {
     fn get_session(&self, process_id: &ProcessId) -> Option<Arc<SessionState>> {
+        self.get_observation_route(process_id)
+            .filter(|session| session.active_registration.load(Ordering::Acquire))
+    }
+
+    fn get_observation_route(&self, process_id: &ProcessId) -> Option<Arc<SessionState>> {
         self.sessions.load().get(process_id).cloned()
+    }
+
+    fn unregister_session(&self, process_id: &ProcessId, expected: &Arc<SessionState>) {
+        // Caller registration and policy callbacks can end before a process
+        // has an observed exit. Keep the same route for lifecycle observations.
+        expected.active_registration.store(false, Ordering::Release);
+        expected.network_policy.cancelled.cancel();
+        expected.network_policy.controller.store(None);
+        self.remove_session_if(process_id, expected);
     }
 
     fn insert_session(
@@ -1945,6 +1961,7 @@ impl Inner {
         let mut next_sessions = sessions.as_ref().clone();
         next_sessions.remove(process_id);
         self.sessions.store(Arc::new(next_sessions));
+        expected.active_registration.store(false, Ordering::Release);
         expected.network_policy.cancelled.cancel();
         expected.network_policy.controller.store(None);
     }
@@ -1998,7 +2015,7 @@ async fn handle_server_notification(
         EXEC_OUTPUT_DELTA_METHOD => {
             let params: ExecOutputDeltaNotification =
                 serde_json::from_value(notification.params.unwrap_or(Value::Null))?;
-            if let Some(session) = inner.get_session(&params.process_id) {
+            if let Some(session) = inner.get_observation_route(&params.process_id) {
                 let result =
                     session.publish_ordered_event(ExecProcessEvent::Output(ProcessOutputChunk {
                         seq: params.seq,
@@ -2014,7 +2031,7 @@ async fn handle_server_notification(
         EXEC_EXITED_METHOD => {
             let params: ExecExitedNotification =
                 serde_json::from_value(notification.params.unwrap_or(Value::Null))?;
-            if let Some(session) = inner.get_session(&params.process_id) {
+            if let Some(session) = inner.get_observation_route(&params.process_id) {
                 let result = session.publish_ordered_event(ExecProcessEvent::Exited {
                     seq: params.seq,
                     exit_code: params.exit_code,
@@ -2029,7 +2046,7 @@ async fn handle_server_notification(
         EXEC_INDETERMINATE_METHOD => {
             let params: ExecIndeterminateNotification =
                 serde_json::from_value(notification.params.unwrap_or(Value::Null))?;
-            if let Some(session) = inner.get_session(&params.process_id) {
+            if let Some(session) = inner.get_observation_route(&params.process_id) {
                 let result = session.publish_ordered_event(ExecProcessEvent::Indeterminate {
                     seq: params.seq,
                     reason: params.reason,
@@ -2045,7 +2062,7 @@ async fn handle_server_notification(
         EXEC_CLOSED_METHOD => {
             let params: ExecClosedNotification =
                 serde_json::from_value(notification.params.unwrap_or(Value::Null))?;
-            if let Some(session) = inner.get_session(&params.process_id) {
+            if let Some(session) = inner.get_observation_route(&params.process_id) {
                 // Closed is terminal, but it can arrive before tail output or
                 // exited. Keep routing this process until the ordered publisher
                 // says Closed has actually been delivered.

@@ -730,7 +730,7 @@ fn assert_unconfirmed_exit_has_not_changed_owner(
 ) {
     let retained = client
         .inner
-        .get_session(&session.process_id)
+        .get_observation_route(&session.process_id)
         .expect("original owner remains registered");
     assert!(Arc::ptr_eq(&retained, &session.state));
     let observed = session
@@ -880,7 +880,7 @@ async fn confirmed_resume_recovers_retained_history_after_draining_unconfirmed_n
         );
     }
     assert!(
-        client.inner.get_session(&process_id).is_none(),
+        client.inner.get_observation_route(&process_id).is_none(),
         "the real retained close releases the route"
     );
 }
@@ -931,7 +931,7 @@ fn assert_same_route(
 ) {
     let current = client
         .inner
-        .get_session(process_id)
+        .get_observation_route(process_id)
         .expect("original route must remain registered");
     assert!(Arc::ptr_eq(&current, expected));
 }
@@ -1029,7 +1029,7 @@ async fn recovery_error_and_cleanup_ack_retain_owner_until_a_real_terminal_read(
         assert_eq!(read.exit_code, Some(17));
         assert_eq!(read.failure, unknown.failure);
         assert!(read.sandbox_denied);
-        assert!(client.inner.get_session(&process_id).is_none());
+        assert!(client.inner.get_observation_route(&process_id).is_none());
         let final_snapshot = original
             .failed_response()
             .expect("diagnostic is not cleared");
@@ -1155,7 +1155,7 @@ async fn notification_conflict_keeps_route_and_accepts_later_true_exit_and_close
     assert_eq!(observed.failure, diagnostic.failure);
     assert_eq!(observed.exit_code, Some(0));
     assert!(observed.closed);
-    assert!(client.inner.get_session(&process_id).is_none());
+    assert!(client.inner.get_observation_route(&process_id).is_none());
     for expected in [
         ExecProcessEvent::Failed(diagnostic.failure.expect("failure message")),
         ExecProcessEvent::Exited {
@@ -1463,7 +1463,7 @@ async fn contradictory_terminal_read_cannot_release_a_failed_original_route() {
             assert_eq!(result.exit_code, Some(7));
             assert!(result.closed);
             assert_eq!(result.failure.as_deref(), Some("tail replay failed"));
-            assert!(client.inner.get_session(&process_id).is_none());
+            assert!(client.inner.get_observation_route(&process_id).is_none());
         } else {
             assert!(matches!(result, Err(ExecServerError::Protocol(_))));
             assert_same_route(&client, &process_id, &original);
@@ -1599,7 +1599,7 @@ async fn recovery_replay_refusals_keep_real_terminal_facts_without_inventing_eve
             .await;
         });
         recovered.expect("per-process replay failure preserves the connection");
-        assert!(client.inner.get_session(&process_id).is_none());
+        assert!(client.inner.get_observation_route(&process_id).is_none());
         let retained = original.failed_response().expect("diagnostic retained");
         assert!(retained.exited);
         assert_eq!(retained.exit_code, Some(code));
@@ -1695,9 +1695,162 @@ async fn recovery_terminal_conflict_keeps_owner_until_a_matching_failed_replay()
         );
         assert_eq!(original.last_published_seq(), 1);
         if accepted {
-            assert!(client.inner.get_session(&process_id).is_none());
+            assert!(client.inner.get_observation_route(&process_id).is_none());
         } else {
             assert_same_route(&client, &process_id, &original);
         }
     }
+}
+
+#[test]
+fn conflicting_replay_retains_only_valid_terminal_facts() {
+    for exit_code in [None, Some(23)] {
+        let state = SessionState::new(/*recoverable*/ true);
+        let error = state
+            .recover_events(ReadResponse {
+                chunks: vec![ProcessOutputChunk {
+                    seq: 1,
+                    stream: ExecOutputStream::Stdout,
+                    chunk: b"output occupying the close sequence".to_vec().into(),
+                }],
+                next_seq: 2,
+                exited: exit_code.is_some(),
+                exit_code,
+                closed: true,
+                failure: None,
+                indeterminate: None,
+                sandbox_denied: true,
+            })
+            .expect_err("conflicting output cannot be replayed");
+        assert!(
+            error
+                .to_string()
+                .contains("conflicts with recovered output")
+        );
+        let snapshot = state.synthesized_failure("replay conflict".to_string());
+        assert_eq!(snapshot.exit_code, exit_code);
+        assert_eq!(snapshot.exited, exit_code.is_some());
+        assert_eq!(snapshot.closed, exit_code.is_some());
+        assert_eq!(snapshot.sandbox_denied, exit_code.is_some());
+        assert_eq!(state.last_published_seq(), 0);
+        let ordered = state
+            .ordered_events
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        assert!(ordered.pending.is_empty());
+        assert!(!ordered.closed_published);
+    }
+}
+
+#[tokio::test]
+async fn unregistered_owner_routes_late_lifecycle_without_reenabling_policy() {
+    let (client, _peer) = acknowledged_initialization_client().await;
+    let process_id = crate::ProcessId::from("unregistered-observation-owner");
+    let session = client.register_session(&process_id).await.expect("owner");
+    let original = Arc::clone(&session.state);
+    let mut events = session.subscribe_events();
+
+    session.unregister().await;
+    assert!(client.inner.get_session(&process_id).is_none());
+    assert_same_route(&client, &process_id, &original);
+    assert!(original.network_policy.cancelled.is_cancelled());
+    assert!(original.network_policy.controller.load_full().is_none());
+    assert!(matches!(
+        client.register_session(&process_id).await,
+        Err(ExecServerError::Protocol(_))
+    ));
+    let unknown = original.synthesized_failure("caller unregistered".to_string());
+    assert!(!unknown.exited);
+    assert!(!unknown.closed);
+    assert_eq!(unknown.exit_code, None);
+
+    let output = ProcessOutputChunk {
+        seq: 1,
+        stream: ExecOutputStream::Stdout,
+        chunk: b"actual late output".to_vec().into(),
+    };
+    let notifications = [
+        codex_exec_server_protocol::JSONRPCNotification {
+            method: EXEC_OUTPUT_DELTA_METHOD.to_string(),
+            params: Some(
+                serde_json::to_value(crate::protocol::ExecOutputDeltaNotification {
+                    process_id: process_id.clone(),
+                    seq: output.seq,
+                    stream: output.stream,
+                    chunk: output.chunk.clone(),
+                })
+                .expect("actual output"),
+            ),
+        },
+        codex_exec_server_protocol::JSONRPCNotification {
+            method: EXEC_EXITED_METHOD.to_string(),
+            params: Some(
+                serde_json::to_value(crate::protocol::ExecExitedNotification {
+                    process_id: process_id.clone(),
+                    seq: 2,
+                    exit_code: 7,
+                    sandbox_denied: Some(false),
+                })
+                .expect("actual exit"),
+            ),
+        },
+        codex_exec_server_protocol::JSONRPCNotification {
+            method: EXEC_CLOSED_METHOD.to_string(),
+            params: Some(
+                serde_json::to_value(crate::protocol::ExecClosedNotification {
+                    process_id: process_id.clone(),
+                    seq: 3,
+                })
+                .expect("actual close"),
+            ),
+        },
+    ];
+    let expected_events = [
+        ExecProcessEvent::Output(output),
+        ExecProcessEvent::Exited {
+            seq: 2,
+            exit_code: 7,
+            sandbox_denied: Some(false),
+        },
+        ExecProcessEvent::Closed { seq: 3 },
+    ];
+    for (notification, expected) in notifications.into_iter().zip(expected_events) {
+        super::super::handle_server_notification(&client.inner, notification)
+            .await
+            .expect("actual lifecycle dispatch");
+        assert!(client.inner.get_session(&process_id).is_none());
+        assert_eq!(
+            timeout(Duration::from_secs(1), events.recv())
+                .await
+                .expect("event deadline")
+                .expect("retained event"),
+            expected
+        );
+        if original.last_published_seq() < 3 {
+            assert_same_route(&client, &process_id, &original);
+        }
+    }
+    assert!(client.inner.get_observation_route(&process_id).is_none());
+    let terminal = original.synthesized_failure("caller unregistered".to_string());
+    assert_eq!(terminal.exit_code, Some(7));
+    assert!(terminal.exited);
+    assert!(terminal.closed);
+
+    let replacement = client
+        .register_session(&process_id)
+        .await
+        .expect("same ID can be registered after the actual close");
+    drop(super::super::PendingProcessStartSession {
+        inner: Arc::clone(&client.inner),
+        process_id: process_id.clone(),
+        state: Arc::clone(&original),
+        armed: true,
+    });
+    let active = client
+        .inner
+        .get_session(&process_id)
+        .expect("stale unregister must retain the replacement");
+    assert!(Arc::ptr_eq(&active, &replacement.state));
+    assert_same_route(&client, &process_id, &replacement.state);
+    assert!(!replacement.state.network_policy.cancelled.is_cancelled());
 }
