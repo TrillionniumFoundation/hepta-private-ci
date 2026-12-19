@@ -31,11 +31,15 @@ pub struct FederationNonceV1([u8; FEDERATION_NONCE_BYTES]);
 
 impl FederationNonceV1 {
     pub fn generate() -> Result<Self, FederationProtocolError> {
-        let mut bytes = [0_u8; FEDERATION_NONCE_BYTES];
-        OsRng
-            .try_fill_bytes(&mut bytes)
-            .map_err(|_| FederationProtocolError::EntropyUnavailable)?;
-        Ok(Self(bytes))
+        let next_word = || {
+            OsRng
+                .try_next_u64()
+                .map_err(|_| FederationProtocolError::EntropyUnavailable)
+        };
+        let words = [next_word()?, next_word()?, next_word()?, next_word()?];
+        Ok(Self(std::array::from_fn(|index| {
+            words[index / 8].to_le_bytes()[index % 8]
+        })))
     }
 
     pub const fn from_bytes(bytes: [u8; FEDERATION_NONCE_BYTES]) -> Self {

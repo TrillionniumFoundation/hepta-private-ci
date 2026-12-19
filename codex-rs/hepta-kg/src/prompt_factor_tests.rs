@@ -51,8 +51,14 @@ fn signed_grant(
     binding: FinalUseBinding,
 ) -> TestResult<SignedFinalUseGrant> {
     let now = now_unix_ms()?;
-    let mut nonce = [0_u8; 32];
-    rand::rngs::OsRng.try_fill_bytes(&mut nonce)?;
+    let mut rng = rand::rngs::OsRng;
+    let words = [
+        rng.try_next_u64()?,
+        rng.try_next_u64()?,
+        rng.try_next_u64()?,
+        rng.try_next_u64()?,
+    ];
+    let nonce = std::array::from_fn(|index| words[index / 8].to_le_bytes()[index % 8]);
     let grant = FinalUseGrant {
         schema_version: 1,
         signer_id: "review-authority:kg-tests".to_owned(),
