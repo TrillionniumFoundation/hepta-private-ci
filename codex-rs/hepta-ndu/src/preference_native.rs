@@ -71,7 +71,7 @@ fn solve_with(
     let written = invoke(&source, &mut output, &mut workspace)
         .map_err(|error| boundary(&format!("native NDU preference failed: {error}")))?
         as usize;
-    if written < HEADER_BYTES || written > output.len() || written % 8 != 0 {
+    if written < HEADER_BYTES || written > output.len() || !written.is_multiple_of(8) {
         return Err(boundary("native NDU preference reply length differs"));
     }
     let words = output[..written]

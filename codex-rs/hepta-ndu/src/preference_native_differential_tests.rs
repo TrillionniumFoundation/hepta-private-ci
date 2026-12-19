@@ -17,7 +17,7 @@ fn values(raw: &[i64]) -> Vec<AxisValue> {
     raw.iter()
         .enumerate()
         .map(|(index, value)| AxisValue {
-            axis: StableId::new(&format!("axis-{index:02}")).expect("fixed valid axis"),
+            axis: StableId::new(format!("axis-{index:02}")).expect("fixed valid axis"),
             value: FixedQ32::from_raw(*value),
         })
         .collect()
