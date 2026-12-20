@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.ndu.raw-constrained-conditional-moment-critic-plan.v1",
+  "scope": "Separate raw-only constrained-generation comparison; the old free-generation 36-candidate plan remains unchanged.",
+  "cohort_selection_commit": "315a8e9ab1e64ac650f21b28b108a0419cfb35d8",
+  "cohort_selection_sha256": "0cbbb6d1f40975173b6f6e0c4ecfff1fd8f46df2075e33a483d1e9e710eaf549",
+  "split_indices_inclusive": {"train": [0,31], "calibration": [32,63], "sealed_test": [64,95]},
+  "actor_admission": {
+    "source_directory": "../new_cohort/constrained_generation_v1",
+    "separate_frozen_source_and_plan_required": true,
+    "expected_packets": 96, "expected_initial_calls": 96, "expected_refinement_calls": 96,
+    "initial_seed_base": 2026122900, "refinement_seed_base": 2026123900,
+    "unknown_physical_calls_allowed": 0, "target_bytes_received": 0,
+    "encoder_weights_updated": false, "decoder_weights_updated": false,
+    "tokenizer_live_admission_and_independent_token_path_replay_required": true,
+    "maximum_output_tokens_including_eos": 64,
+    "per_packet_maximum_output_tokens": "input ASCII byte length plus one",
+    "refinement_predecessor": "Exact same-packet initial raw output, without cleanup or projection",
+    "incomplete_policy": "Retain failed/partial/unknown costs; refuse a complete critic comparison; no imputation, replacement cohort, or repaired output"
+  },
+  "terminal_variants": ["raw"],
+  "raw_output_contract": {
+    "scored_field": "raw_text", "cleaning_applied": false, "known_character_projection_applied": false,
+    "known_positions": "Every visible mask byte, including spaces, is exact",
+    "missing_positions": "ASCII bytes 33 through 126 except underscore 95",
+    "character_and_byte_length": "Exactly the mask length",
+    "quality": "Existing UTF-8 byte normalized edit quality applied directly to raw_text"
+  },
+  "feature_families": {
+    "raw7": [
+      "intercept", "input_length/63", "clip(raw_initial_length_minus_input_length,-63,63)/63",
+      "raw_initial_known_violation_fraction", "raw_initial_missing_unresolved_fraction",
+      "raw_initial_ascii_valid", "initial_output_tokens/64"
+    ],
+    "uncertainty10": [
+      "intercept", "input_length/63", "clip(raw_initial_length_minus_input_length,-63,63)/63",
+      "raw_initial_known_violation_fraction", "raw_initial_missing_unresolved_fraction",
+      "raw_initial_ascii_valid", "initial_output_tokens/64",
+      "clip(initial_non_eos_mean_normalized_score_nll/16,0,1)",
+      "clip(initial_non_eos_max_normalized_score_nll/16,0,1)",
+      "mean_initial_non_eos_normalized_score_entropy"
+    ]
+  },
+  "raw_feature_definition": "Use exact initial raw_text; never call old strip/outer-quote-removal preprocessing.",
+  "feature_rank_boundary": {"structurally_zero_coordinates": [2,3,4], "constant_one_coordinates": [0,5], "maximum_raw7_rank": 3, "maximum_uncertainty10_rank": 6, "all_coefficients_regularized": true, "duplicate_columns_not_dropped": true},
+  "normalized_score_observations": {
+    "source": "Actual model.generate returned torch.float32 scores after mask processor, temperature, top-k and top-p; output_scores=True, return_dict_in_generate=True",
+    "recorded_support": "Every finite final-score token ID in ascending order with its exact binary32 score; do not truncate top-k ties beyond twenty",
+    "canonical_source": "uncertainty_observation.py",
+    "canonical_source_sha256": "9fe88600acdd1442a33fbf2e68f05b1d70f7b2a3cdc440501410f91fc8cbc5ab",
+    "arithmetic": "a=max(scores); logZ=log(math.fsum(exp(score-a))); logp=score-a-logZ; H=-math.fsum(exp(logp)*logp), in ascending token-ID order and binary64",
+    "per_step_fields": ["step_index", "selected_token_id", "is_eos", "support_token_ids", "post_warper_scores", "finite_support_count", "selected_normalized_score_log_probability", "selected_normalized_score_nll", "normalized_score_entropy_nats", "normalized_score_entropy"],
+    "entropy_normalization": "H/log(n_finite); singleton zero; project numerical ratio to [0,1]",
+    "aggregate_scope": "Initial call non-EOS steps only; retain and verify terminal EOS statistics but exclude them from aggregates",
+    "nll_features": "Mean and maximum non-EOS NLL, each aggregate divided by sixteen then clipped to [0,1]",
+    "entropy_feature": "Mean per-step normalized entropy over initial non-EOS steps, projected to [0,1] for numerical range",
+    "use_refinement_or_targets_as_features": false,
+    "gpu_multinomial_probabilities_bitwise_identity_claim": false,
+    "calibrated_semantic_uncertainty_or_true_posterior_claim": false,
+    "interpretation": "Deterministic observable functions of actual final sampling scores; no posterior interpretation is required"
+  },
+  "rho": "1", "output_token_utility_rates": ["0", "1/256", "1/64"],
+  "regularization_candidates": ["1/100", "1/10", "1"], "objectives": ["ndu", "expected_value"],
+  "candidates_per_feature_family": 18, "candidate_count": 36, "selected_family_count": 12,
+  "heads_per_candidate": ["stop", "refine"],
+  "targets": {"ndu_stop": "exp(-raw_quality_initial)", "ndu_refine": "exp(eta*refine_output_tokens-raw_quality_refine)", "expected_value_stop": "raw_quality_initial", "expected_value_refine": "raw_quality_refine-eta*refine_output_tokens"},
+  "fit": {
+    "training_split": "train only",
+    "ndu_objective": "mean(exp(Xw)-target*(Xw)) + lambda/2*||w||^2",
+    "expected_value_objective": "mean((Xw-target)^2)/2 + lambda/2*||w||^2",
+    "regularization_includes_all_constants": true,
+    "solver": "Frozen dimension-generic critic.py behind new raw7/uncertainty10 shape-checked entry points",
+    "solver_sha256": "4fbdc5fc9f18a894a79d317f79db3c4708bb4a2816f08f3fbc091aa6d7369e8c",
+    "old_seven_dimensional_inference_source_modified": false,
+    "numerical_fit_gap_is_strict_real_bound": false
+  },
+  "regularization_selection": "Within each feature family/objective/eta, maximize calibration empirical net CE including initial output-token costs; CE differences at most 1e-12 choose larger lambda.",
+  "log_moment_clips": {"stop": ["-1","0"], "refine": ["-1","64*eta"]},
+  "expected_value_clips": {"stop": ["0","1"], "refine": ["-64*eta","1"]},
+  "decision": "NDU refines only if clipped refine log moment is strictly below stop; expected value only if clipped refine value strictly exceeds stop; exact ties stop",
+  "decision_arithmetic": "Seven or ten binary64 products in frozen family-specific order; math.fsum, clips, strict compare; no deadband",
+  "token_budget": 128, "refinement_reservation": 64,
+  "offline_policies": {"fitted": "All twelve feature-family/objective/eta families with calibration-selected lambda", "fixed_baselines": ["always_initial/raw", "always_refine/raw", "input_copy"], "policy_count": 15, "constraint_rules": "Complete raw FSA makes old known/unknown gates identical to always_initial; do not count duplicates as distinct comparators"},
+  "primary_online_comparison_if_separately_executed": {
+    "policies": ["ndu/uncertainty10/eta_1_256", "always_initial/raw", "always_refine/raw"],
+    "same_per_input_seeds_across_policies": true, "fresh_initial_for_every_policy": true,
+    "order": "Rotate policy list left by packet_index modulo three",
+    "selection": "Primary feature family and eta fixed here; lambda from calibration only",
+    "cost": "Fresh actual execution distinct from prefix replay; shared setup reported separately",
+    "source_and_dispatch_freeze_required": true
+  },
+  "test_access": "Sealed labels remain inaccessible until all compared generator sources, complete outputs, fitted weights and sealed-input decisions are frozen. No test-label selection of feature family, prompt, seed, lambda, rate or policy.",
+  "reporting": {
+    "all_candidates_selected_families_policies_and_rates_retained": true,
+    "whole_test_and_four_participant_groups": true,
+    "metrics": ["raw exact caption", "UTF-8 byte edit quality", "Unicode character edit quality", "missing-character accuracy", "known-character accuracy", "actual calls and measured costs", "global empirical net CE"],
+    "structural_validity_is_not_semantic_accuracy": true, "winner_selection_from_test_results": false,
+    "pretraining_contamination_known": false, "foundation_model_training_claim": false,
+    "multimodal_semantic_validation_claim": false, "global_conditional_sampling_claim": false,
+    "prior_development_and_train_cal_results_informed_method": true
+  },
+  "execution_at_plan_authoring": {"model_calls": 0, "gpu_calls": 0, "critic_fits": 0, "sealed_targets_read": false}
+}
