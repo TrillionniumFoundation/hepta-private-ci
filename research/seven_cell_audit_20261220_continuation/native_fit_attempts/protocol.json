@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.native-fit-attempt-fixture.v1",
+  "namespace": "hepta.native-fit-attempts.20261220.fixture-v1",
+  "scope": "bounded Python LEARN ToolCell deduplication of one native LS profile; no new independent efficacy cohort, Rust Agentd, learned optimizer, or RSI",
+  "data": {
+    "roles": [
+      "train",
+      "evaluation"
+    ]
+  },
+  "forward_library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+  "estimator_library_sha256": "7e89c44cc7610a9b27398a2e395bf06cb3e80efa32be7bffc9362e2805501356",
+  "estimator_runtime_sha256": "2a2fde0fcd32f496b76ca97b430fd1e71828b43040ce1604c48855d64af0fa81",
+  "estimator_build_sha256": "b240cfef9e8af5bcc01396734ac78e7877a9fd0f0a89845ca921fe0b5bf97a99",
+  "inherited_teacher_source_sha256": "857a925aeb2769c4a2252d5ef64009ab06c6cbb13767a1e925f6d555e8305a95",
+  "cases": {
+    "no-update": {
+      "source": [
+        64,
+        0
+      ],
+      "training_teacher": [
+        192,
+        128
+      ],
+      "evaluation_teacher": [
+        192,
+        128
+      ],
+      "zero_training_time": true,
+      "first_fit": "NoUpdate",
+      "fault": "lost-ack-after-original-native-reply-persisted",
+      "extra_teacher": [
+        192,
+        128
+      ]
+    },
+    "hold": {
+      "source": [
+        64,
+        0
+      ],
+      "training_teacher": [
+        512,
+        -768
+      ],
+      "evaluation_teacher": [
+        64,
+        0
+      ],
+      "zero_training_time": false,
+      "first_fit": "Candidate",
+      "fault": null,
+      "extra_teacher": [
+        512,
+        -768
+      ]
+    },
+    "unknown": {
+      "source": [
+        64,
+        0
+      ],
+      "training_teacher": [
+        192,
+        128
+      ],
+      "evaluation_teacher": [
+        192,
+        128
+      ],
+      "zero_training_time": true,
+      "first_fit": "PendingExecution",
+      "fault": "connection-error-before-native-port-invocation",
+      "extra_teacher": null
+    }
+  },
+  "training": {
+    "rows_per_case": 64,
+    "state_radius": 8,
+    "T_range": [
+      64,
+      512
+    ],
+    "drive_range": [
+      -4096,
+      4096
+    ]
+  },
+  "extra_observation": {
+    "H": [
+      0,
+      0
+    ],
+    "T": 256,
+    "U": [
+      4096,
+      0
+    ],
+    "new_session": true
+  },
+  "evaluation": {
+    "case": "hold",
+    "episodes": 1,
+    "steps": 16,
+    "initial_state_q24": [
+      0,
+      0
+    ],
+    "rule": "candidate SSE < source SSE and 4*candidate SSE <= 3*source SSE and candidate SSE < zero SSE",
+    "qualification": "exact source identity, candidate identity and separately retained evaluation SHA; never cached by LEARN",
+    "process_scope": "independent heldout labels/evaluator and exact qualification inside warm process; no claim of a new external EVAL seal"
+  },
+  "replay": {
+    "same_batch_triggers": 2,
+    "original_receipt_full_equality": true,
+    "cold_process": true,
+    "unknown_retry_never_invokes_native": true,
+    "target_partitions": [
+      "management",
+      "original-observation-session"
+    ],
+    "cold_completed_receipts": 4
+  },
+  "expected_completed_warm": {
+    "forward_calls": 226,
+    "estimator_calls": 4,
+    "estimator_fold_rows": 194,
+    "state_target_computations": 210,
+    "fit_request_rows": 5,
+    "estimator_completed_input_rows": 258
+  },
+  "expected_cold": {
+    "forward_calls": 0,
+    "estimator_calls": 0,
+    "state_target_computations": 0
+  },
+  "publication_before_execution": true,
+  "stages": {
+    "warm": "published full source + external source pin before any labels",
+    "cold": "external warm index pin + different full kernel process lifetime; no native/target calls"
+  }
+}
