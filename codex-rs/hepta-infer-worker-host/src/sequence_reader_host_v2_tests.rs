@@ -239,7 +239,7 @@ async fn existing_control_or_worker_intent_never_acquires_even_with_empty_host_f
         let mut control = host.control();
         host.assign(&mut control, &plan);
         if !worker_intent {
-            control.begin_neuron_feature(
+            control.begin_neuron_feature_request(
                 unix_ms()?,
                 plan.request().clone(),
                 plan.runtime().clone(),
