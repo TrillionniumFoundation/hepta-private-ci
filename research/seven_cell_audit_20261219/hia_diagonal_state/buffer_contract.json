@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.hia-diagonal-state-buffer-contract.v1",
+  "module": "temporal_diag_q12_step",
+  "entry": "f0",
+  "parameters": [
+    "readbuf",
+    "mutbuf",
+    "mutbuf"
+  ],
+  "return": "u32",
+  "scale": 4096,
+  "width": {
+    "minimum": 1,
+    "maximum": 1024
+  },
+  "source": {
+    "length": "4*width bytes",
+    "encoding": "signed int16 little-endian",
+    "layout": [
+      "a[width]",
+      "b[width]"
+    ],
+    "a_range": [
+      -4095,
+      4095
+    ],
+    "b_range": [
+      -4096,
+      4096
+    ],
+    "mutation": "none"
+  },
+  "output": {
+    "length": "2*width bytes",
+    "encoding": "signed int16 little-endian",
+    "layout": [
+      "next_state[width]"
+    ],
+    "range": [
+      -4096,
+      4096
+    ]
+  },
+  "workspace": {
+    "length": "16+4*width bytes",
+    "header": "uint64 little-endian mode, uint64 little-endian width",
+    "body": "signed int16 little-endian state[width], input[width]",
+    "state_range": [
+      -4096,
+      4096
+    ],
+    "input_range": [
+      -4096,
+      4096
+    ],
+    "mutation": "none"
+  },
+  "modes": {
+    "0": "step: clip(floor((a*state+b*input+2048)/4096), -4096, 4096)",
+    "1": "reset: write exact zero after complete validation"
+  },
+  "rounding": "half ties toward positive infinity, exact integer arithmetic",
+  "validation": "all lengths, header fields and every coordinate before first write",
+  "success": {
+    "status": "2*width",
+    "source_and_workspace": "unchanged"
+  },
+  "rejection": {
+    "status": 4294967295,
+    "all_three_buffers": "unchanged"
+  },
+  "preconditions": [
+    "three valid disjoint buffer allocations",
+    "source and workspace stable for the entire call",
+    "no concurrent mutation or aliasing"
+  ],
+  "host_responsibilities": [
+    "parameter artifact identity and custody",
+    "previous state and current input identity",
+    "model version, epoch, cursor and reset authority",
+    "live permissions and original execution costs",
+    "persistent state commit and any optimizer state"
+  ],
+  "reference_scope": "same quantized a/4096 and b/4096; no float-model export error included"
+}
