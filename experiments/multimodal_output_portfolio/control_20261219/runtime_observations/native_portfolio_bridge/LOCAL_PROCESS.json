@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.ndu.native-portfolio.local-process.v1",
+  "task_id": "native-portfolio-local-first-58d4c8392f7a79ffe93f989ed48267581ca28016",
+  "scientific_freeze_commit": "58d4c8392f7a79ffe93f989ed48267581ca28016",
+  "launcher_freeze_commit": "c604f2a039bf32742c5cb7b1b0af3d244d3f0e67",
+  "launcher_sha256": "47721811da52e284675e7defeb3ca9cfbf4111bf2313f8a8c19981391741fcaa",
+  "started_utc": "2026-12-20T00:45:18.831151+00:00",
+  "state": "completed",
+  "execution_site": "current local workspace",
+  "cloud_execution_claimed": false,
+  "scientific_timeout_seconds": 300,
+  "outer_alarm_seconds": 330,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_THREAD_LIMIT": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "cgroup_quota_modified": false,
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "training_updates": 0,
+  "production_adoption": false,
+  "scientific_launches": 1,
+  "inherited_cgroup_files_at_mount_root": {
+    "cpu.max": "unavailable",
+    "memory.max": "unavailable",
+    "cpuset.cpus.effective": "unavailable"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/native_portfolio_bridge/verify_native_bridge.py",
+    "--freeze-commit",
+    "58d4c8392f7a79ffe93f989ed48267581ca28016"
+  ],
+  "pid": 105,
+  "child_started_utc": "2026-12-20T00:46:06.992402+00:00",
+  "exit_code": 0,
+  "scientific_child_wall_seconds": 27.572664731999794,
+  "wall_seconds": 75.56961838499956,
+  "resource_observation_count": 245,
+  "maximum_observed_threads": 1,
+  "observed_cpu_affinities": [
+    [
+      0
+    ]
+  ],
+  "thread_peak_claim": "maximum of periodic observations; not a continuous peak proof",
+  "all_launcher_children_maxrss_kib": 75172,
+  "source_after_unchanged": true,
+  "launcher_after_unchanged": true,
+  "artifacts": {
+    "native_portfolio_bridge/ATTEMPTS.json": {
+      "bytes": 3186,
+      "sha256": "4c717c18c24787066ffbe7a9475aa97768ac0fd996bc4226b81ab4d75691d4f3"
+    },
+    "native_portfolio_bridge/attempt_001.json.gz": {
+      "bytes": 5959,
+      "sha256": "0c7e03a78a3ca7699997366180feb31acdfc6e65547b128210473000c771ab74"
+    },
+    "runtime_observations/native_portfolio_bridge/STDOUT.log": {
+      "bytes": 2802,
+      "sha256": "10456f74ebbe84357902fa6df9a21e0f12f3fb8b523d60262ef743cd7824bcd0"
+    },
+    "runtime_observations/native_portfolio_bridge/STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime_observations/native_portfolio_bridge/CHILD_LIMITS.json": {
+      "bytes": 291,
+      "sha256": "55e120fde93d8a6ab5599ac2fe0d6c07248930f14a5cf9379a135fd3d0bad7fb"
+    },
+    "runtime_observations/native_portfolio_bridge/SOURCE_BINDING.json": {
+      "bytes": 2405,
+      "sha256": "19019ea634f3c16ffdb505ee08e798fd95ed37ee8afa9fe5bfa4e789117e7d10"
+    },
+    "runtime_observations/native_portfolio_bridge/RESOURCE_OBSERVATIONS.jsonl": {
+      "bytes": 49304,
+      "sha256": "537739ce494d1fcec6ecc23a0a9e756d567e6b9ef51c4f282799206ca7266ee6"
+    }
+  },
+  "launcher_success": true
+}
