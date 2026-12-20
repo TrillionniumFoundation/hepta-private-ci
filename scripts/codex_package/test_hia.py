@@ -55,6 +55,11 @@ class QualifiedHiaPackageTest(unittest.TestCase):
         self.patcher = patch.object(hia, "REPO_ROOT", self.repo)
         self.patcher.start()
         self.addCleanup(self.patcher.stop)
+        # These tests isolate package staging from the full owner evidence suite.
+        # test_validation_matrix.py exercises the real authoritative report gate.
+        admission = patch.object(hia, "admit_complete_report")
+        self.admission = admission.start()
+        self.addCleanup(admission.stop)
         self.spec = TARGET_SPECS[hia.TARGET]
         self.variant = PACKAGE_VARIANTS["codex"]
         self.output = self.root / "qualification"
@@ -137,6 +142,7 @@ class QualifiedHiaPackageTest(unittest.TestCase):
             arguments.extend([flag, str(helpers)])
         with patch.object(sys, "argv", arguments):
             self.assertEqual(cli.main(), 0)
+        self.admission.assert_called_once_with(self.summary_path)
         selected = self.select()
         self.assertEqual(
             (package / "bin/codex").read_bytes(), selected.binary.read_bytes()
@@ -158,6 +164,11 @@ class QualifiedHiaPackageTest(unittest.TestCase):
         self.write_summary("default")
         selected = self.select()
         self.assertEqual((selected.mode, selected.receipt["features"]), ("default", []))
+
+    def test_incomplete_report_admission_prevents_packaging(self) -> None:
+        self.admission.side_effect = ValueError("missing applicable stages")
+        with self.assertRaisesRegex(ValueError, "missing applicable stages"):
+            self.select()
 
     def test_changed_cli_or_retained_policy_artifact_is_rejected(self) -> None:
         for path in (

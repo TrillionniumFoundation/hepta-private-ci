@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,6 +40,26 @@ def source_state() -> dict:
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise RuntimeError(message)
+
+
+def admit_complete_report(summary_path: Path) -> None:
+    # Use an isolated interpreter so the existing validator's absolute imports
+    # cannot resolve to an unrelated module already imported by the packager.
+    subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            "import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
+            "from validation_matrix import admit_package_report; "
+            "admit_package_report(Path(sys.argv[2]), Path(sys.argv[3]))",
+            str(REPO_ROOT / "hia"),
+            str(REPO_ROOT),
+            str(summary_path),
+        ],
+        check=True,
+    )
 
 
 @dataclass(frozen=True)
@@ -99,6 +120,7 @@ def select_qualified_cli(
         summary.get("toolchain") == toolchain and toolchain.get("target") == TARGET,
         "HIA qualification compiler or target differs",
     )
+    admit_complete_report(summary_path)
     name = f"{mode}-agentd-codex-" + (
         "policy-admission" if mode == "native" else "build"
     )
