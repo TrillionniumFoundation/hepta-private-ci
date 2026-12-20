@@ -2,6 +2,10 @@
 //! The signing fixture is not a deployed issuer; this does not run an Encoder,
 //! establish a Cell/Circuit lease, or connect ordinary Agentd startup.
 
+#[cfg(unix)]
+#[path = "neuron_feature_issuer_integration_tests.rs"]
+mod issuer_integration;
+
 use super::*;
 use crate::model_worker::SequenceAttentionPolicyV3;
 use crate::model_worker::SequenceCellHeadV3;

@@ -102,3 +102,14 @@ owner state that establishes currentness and admission before it requests
 this grant. Adding this typed client does not create those absent owners or
 configuration. The code provides an acquisition boundary for that consumer
 and independently deployed issuer; it does not establish deployment.
+
+## Qualification scope
+
+Functional tests use a real Unix socket, the existing authority store and
+worker, both durable journals, and the existing CPU Q24 Sequence Reader V3
+kernel. They check complete proposal binding, an unchanged nonce count during
+acquisition, explicit unsupported/denied/schema errors, revocation visibility
+to an already-created worker, one numeric dispatch, and cold readback without
+another acquisition or backend call. These are client/worker qualification
+tests with fixture admission. They do not establish ordinary product or HIA
+model deployment.
