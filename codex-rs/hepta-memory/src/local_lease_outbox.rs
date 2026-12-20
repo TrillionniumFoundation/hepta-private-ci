@@ -1209,148 +1209,161 @@ impl LocalLeaseOutbox {
         })?;
         validate_lease_binding(&handle_binding)?;
 
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let (latest, _) =
-            load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let Some(previous) = latest else {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "local lease disappeared".to_string(),
-            ));
-        };
-
-        // `ensure_current_active` intentionally rejects an expired lease.  An
-        // expiry transition needs the same identity/fence checks without that
-        // final deadline check, so perform the identity check first and apply
-        // the monotonic deadline condition below.  A matching rolled-back
-        // head is accepted as an idempotent retry of a timeout that committed
-        // before the host observed its result; no second terminal row is
-        // appended.
-        ensure_current_handle_fields(&previous, self)?;
-        let persisted_binding = prior_binding(&previous).ok_or_else(|| {
-            LocalLeaseOutboxError::Invalid(
-                "explicit authority/owner/expiry binding is required to expire a local lease"
-                    .to_string(),
+        let mut transaction = self.store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let (latest, _) = load_lease_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
             )
-        })?;
-        if persisted_binding != handle_binding {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "local lease authority/owner/expiry binding changed".to_string(),
-            ));
-        }
+            .await?;
+            let Some(previous) = latest else {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "local lease disappeared".to_string(),
+                ));
+            };
 
-        // Validate both append-only child journals before closing the lease;
-        // expiry must not become a way to hide a damaged event or outbox
-        // chain.  These reads remain inside the write transaction, so the
-        // checked head is the one immediately preceding the terminal row.
-        let events =
-            verify_event_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let outbox =
-            verify_outbox_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        verify_event_outbox_pairing(&events, &outbox)?;
-        self.verify_bound_compact_journals(&mut transaction).await?;
+            // `ensure_current_active` intentionally rejects an expired lease.  An
+            // expiry transition needs the same identity/fence checks without that
+            // final deadline check, so perform the identity check first and apply
+            // the monotonic deadline condition below.  A matching rolled-back
+            // head is accepted as an idempotent retry of a timeout that committed
+            // before the host observed its result; no second terminal row is
+            // appended.
+            ensure_current_handle_fields(&previous, self)?;
+            let persisted_binding = prior_binding(&previous).ok_or_else(|| {
+                LocalLeaseOutboxError::Invalid(
+                    "explicit authority/owner/expiry binding is required to expire a local lease"
+                        .to_string(),
+                )
+            })?;
+            if persisted_binding != handle_binding {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "local lease authority/owner/expiry binding changed".to_string(),
+                ));
+            }
 
-        let now = match now_override {
-            Some(now) => now,
-            None => u64::try_from(now_unix_seconds()?)
-                .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?,
-        };
-        if now < persisted_binding.lease_expires_at_unix_seconds {
-            return Err(LocalLeaseOutboxError::StaleFence(format!(
-                "local lease has not expired (deadline {})",
-                persisted_binding.lease_expires_at_unix_seconds
-            )));
-        }
+            // Validate both append-only child journals before closing the lease;
+            // expiry must not become a way to hide a damaged event or outbox
+            // chain.  These reads remain inside the write transaction, so the
+            // checked head is the one immediately preceding the terminal row.
+            let events = verify_event_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            let outbox = verify_outbox_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            verify_event_outbox_pairing(&events, &outbox)?;
+            self.verify_bound_compact_journals(transaction.transaction())
+                .await?;
 
-        if previous.state == LocalLeaseState::RolledBack {
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(previous);
-        }
-        if previous.state != LocalLeaseState::Active {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "local lease is no longer active".to_string(),
-            ));
-        }
+            let now = match now_override {
+                Some(now) => now,
+                None => u64::try_from(now_unix_seconds()?).map_err(|_| {
+                    LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string())
+                })?,
+            };
+            if now < persisted_binding.lease_expires_at_unix_seconds {
+                return Err(LocalLeaseOutboxError::StaleFence(format!(
+                    "local lease has not expired (deadline {})",
+                    persisted_binding.lease_expires_at_unix_seconds
+                )));
+            }
 
-        let lease = append_lease(
-            &mut transaction,
-            &self.lease_id,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            LocalLeaseState::RolledBack,
-            Some(&previous),
-            Some(&persisted_binding),
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(lease)
+            if previous.state == LocalLeaseState::RolledBack {
+                return Ok(previous);
+            }
+            if previous.state != LocalLeaseState::Active {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "local lease is no longer active".to_string(),
+                ));
+            }
+
+            let lease = append_lease(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                LocalLeaseState::RolledBack,
+                Some(&previous),
+                Some(&persisted_binding),
+            )
+            .await?;
+            Ok(lease)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     async fn transition_lease(
         &self,
         state: LocalLeaseState,
     ) -> Result<LocalLease, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let (latest, _) =
-            load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let Some(previous) = latest else {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "local lease disappeared".to_string(),
-            ));
-        };
-        ensure_current_active(&previous, self)?;
-        // A terminal transition must never be usable as a way to hide a
-        // damaged child journal. Keep both chain checks inside this same
-        // write transaction, immediately before appending the terminal
-        // lease row, so a concurrent writer cannot change the checked heads
-        // between validation and commit.
-        let events =
-            verify_event_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let outbox =
-            verify_outbox_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        verify_event_outbox_pairing(&events, &outbox)?;
-        // A host terminal decision must not strand a queued or indeterminate
-        // outbox intent behind a terminal lease fence.  Once the lease is
-        // closed, the exact generation/token can no longer append the
-        // reconcile marker needed to distinguish a committed target write
-        // from a rejected/rolled-back one.  Keep this check in the same
-        // BEGIN IMMEDIATE transaction as the terminal append so a concurrent
-        // outcome writer cannot race the decision.
-        ensure_no_unresolved_outcomes(&events, self.generation, &self.fencing_token)?;
-        self.verify_bound_compact_journals(&mut transaction).await?;
-        let binding = self.binding();
-        let lease = append_lease(
-            &mut transaction,
-            &self.lease_id,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            state,
-            Some(&previous),
-            binding.as_ref(),
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(lease)
+        let mut transaction = self.store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let (latest, _) = load_lease_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            let Some(previous) = latest else {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "local lease disappeared".to_string(),
+                ));
+            };
+            ensure_current_active(&previous, self)?;
+            // A terminal transition must never be usable as a way to hide a
+            // damaged child journal. Keep both chain checks inside this same
+            // write transaction, immediately before appending the terminal
+            // lease row, so a concurrent writer cannot change the checked heads
+            // between validation and commit.
+            let events = verify_event_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            let outbox = verify_outbox_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            verify_event_outbox_pairing(&events, &outbox)?;
+            // A host terminal decision must not strand a queued or indeterminate
+            // outbox intent behind a terminal lease fence.  Once the lease is
+            // closed, the exact generation/token can no longer append the
+            // reconcile marker needed to distinguish a committed target write
+            // from a rejected/rolled-back one.  Keep this check in the same
+            // BEGIN IMMEDIATE transaction as the terminal append so a concurrent
+            // outcome writer cannot race the decision.
+            ensure_no_unresolved_outcomes(&events, self.generation, &self.fencing_token)?;
+            self.verify_bound_compact_journals(transaction.transaction())
+                .await?;
+            let binding = self.binding();
+            let lease = append_lease(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                state,
+                Some(&previous),
+                binding.as_ref(),
+            )
+            .await?;
+            Ok(lease)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     /// Atomically admit one legacy local event and its paired local outbox

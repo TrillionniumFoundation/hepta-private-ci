@@ -2954,3 +2954,6 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
 
 #[path = "local_lease_acquisition_settlement_tests.rs"]
 mod acquisition_settlement_tests;
+
+#[path = "local_lease_terminal_settlement_tests.rs"]
+mod terminal_settlement_tests;
