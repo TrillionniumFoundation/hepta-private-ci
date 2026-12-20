@@ -24,8 +24,11 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_feature_grant_proposal_v2.rs"]
+mod feature_grant_proposal_v2;
 #[path = "neuron_feature_plan_v2.rs"]
 mod feature_plan_v2;
+pub use feature_grant_proposal_v2::NeuronFeatureGrantProposalV2;
 pub use feature_plan_v2::NeuronFeaturePlanV2;
 
 #[path = "neuron_feature_control_v2.rs"]
@@ -35,6 +38,16 @@ pub use feature_control_v2::NeuronFeatureControlErrorV2;
 pub use feature_control_v2::NeuronFeatureDispatchV2;
 pub use feature_control_v2::NeuronFeatureObservedV2;
 pub use feature_control_v2::recover_neuron_feature_v2;
+
+#[path = "sequence_reader_host_v2.rs"]
+mod sequence_host_v2;
+pub use sequence_host_v2::CellSequenceBridgeErrorV1;
+pub use sequence_host_v2::CellSequenceDispatchV1;
+pub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;
+pub(crate) use sequence_host_v2::SequenceHostMaterialV1;
+pub use sequence_host_v2::SequenceReaderHostErrorV2;
+pub use sequence_host_v2::SequenceReaderHostOutcomeV2;
+pub use sequence_host_v2::SequenceReaderHostV2;
 
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
