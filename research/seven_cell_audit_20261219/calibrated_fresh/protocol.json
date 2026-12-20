@@ -1,0 +1,153 @@
+{
+  "aggregation": "equal task/family panels within each case, equal 3 correlations within seed, then equal 8 seeds",
+  "base_fit_protocol": {
+    "arms": [
+      "independent8",
+      "independent36",
+      "coupled8"
+    ],
+    "base_commit": "bbc1d3ba26768390803356f3a08dd6136f175581",
+    "baseline": "independent36 is the predeclared near-equal dense-MAC primary control; not selected after outcomes. Retain independent8 as secondary step-matched control and frozen source as reference.",
+    "candidate_mac_ceiling": 651744,
+    "confirmation_rows": 64,
+    "correlations": [
+      -0.6,
+      0.0,
+      0.6
+    ],
+    "cost": "Executed dense products, actual owner work, process CPU/wall and artifact bytes. Dense MAC excludes scalar/optimizer arithmetic and I/O; energy unmeasured. No dummy budget padding.",
+    "coupling": "MEM SGD on CE(M+frozen Q0); PRED Adam/BPTT on CE(frozen M1+Q). M1 offset reuses the charged final MEM forward.",
+    "data": "Fresh source/teacher/input/label seeds; regenerate warmup using the fixed original data generator. No reuse of old confirmation checkpoints or labels. Task-1 train and gate, task-0 old guard; confirmation role generated only after sealing all 24 cases.",
+    "episode_length": 6,
+    "expected_training_dense_mac": {
+      "coupled8": 651216,
+      "independent36": 650976,
+      "independent8": 621408
+    },
+    "feedback_delay_batches": 2,
+    "gate_rows": 32,
+    "gradient_clip": 5.0,
+    "hidden_dim": 6,
+    "inference": "descriptive raw NLL, no significance or confidence-bound claim",
+    "mem_learning_rate": 0.1,
+    "mem_steps": 8,
+    "minimum_gate_improvement": 1e-12,
+    "old_task_tolerance_nll": 0.02,
+    "pred_learning_rate": 0.01,
+    "pred_steps": 8,
+    "primary_comparison": "coupled8_minus_independent36",
+    "primary_metric": "equal correlations, task 0/1 and Gaussian/shifted-Laplace panels; then equal seeds",
+    "sampling_unit": "seed; correlations and task/family panels are within-seed observations",
+    "schema": "hepta.coupled-fresh-study.v1",
+    "scope": "One-adoption synthetic mechanism and real research owner study. No seven learned competencies, native product deployment, long-term superiority, or RSI claim. Full failed/HOLD outcomes retained.",
+    "secondary_comparison": "coupled8_minus_independent8",
+    "seeds": [
+      2026122081,
+      2026122082,
+      2026122083,
+      2026122084,
+      2026122085,
+      2026122086,
+      2026122087,
+      2026122088
+    ],
+    "selection": "the identical ordinary four-combination enumeration for every arm",
+    "train_rows": 24,
+    "warmup_rows": 64,
+    "warmup_steps": 64
+  },
+  "calibration": {
+    "adoption_scope": "standalone research prediction profile; no inherited raw old-guard or new owner adoption qualification",
+    "batch": 7,
+    "endpoint_rule": "check both normalized endpoint derivatives; use boundary optimum when applicable",
+    "family_indices": [
+      0
+    ],
+    "final_selection": "minimum stable measured BCE among 0,1 and final bracket endpoints; ties prefer smaller alpha",
+    "generator_role": "old",
+    "interior_bisection_maximum": 64,
+    "interval": [
+      0.0,
+      1.0
+    ],
+    "labels_available_only_after": "externally pinned complete CANDIDATE_SEAL",
+    "logical_release_clock": 9,
+    "numerical_stop": "stop if the float64 midpoint equals either bracket endpoint; no 64-bit accuracy claim",
+    "parameter": "one alpha per case and prediction arm; multiply final margin by alpha",
+    "rows_per_task": 64,
+    "semantic_role": "calibration",
+    "task_indices": [
+      0,
+      1
+    ],
+    "uniform_endpoint": 0.0,
+    "zero_derivative_rule": "if an interior normalized derivative is exactly zero, set both bracket endpoints to that midpoint before final candidate selection"
+  },
+  "confirmation": {
+    "batch": 0,
+    "class_tie_rule": "margin > 0 selects class 1; margin == 0 selects class 0, including alpha=0",
+    "ece_definition": "top-class confidence=max(p,1-p), correctness uses margin>0; ten equal-width bins [j/10,(j+1)/10), last includes 1; concatenate all equal-size task/family/correlation panels within seed, then average eight seed ECE values",
+    "ece_scope": "diagnostic only; NLL and Brier are the proper scoring rules",
+    "families": [
+      0,
+      1
+    ],
+    "generator_role": "confirmation",
+    "labels_available_only_after": "externally pinned complete CALIBRATION_SEAL and its CANDIDATE_SEAL",
+    "logical_release_clock": 9,
+    "metrics": [
+      "nll",
+      "error",
+      "brier",
+      "ece_10bin"
+    ],
+    "no_confirmation_fallback_or_retuning": true,
+    "outputs": [
+      "raw",
+      "calibrated",
+      "uniform"
+    ],
+    "rows_per_panel": 64,
+    "tasks": [
+      0,
+      1
+    ]
+  },
+  "cost": "actual dense MAC, model calls, explicit algorithm-level scalar operations, row visits, checkpoint bytes and stage clocks; no hardware FLOP, energy or peak-memory claim",
+  "inference": "descriptive seed-level scores; no confidence bound, significance, task-general superiority or RSI claim",
+  "linear_baseline": {
+    "dimensions": 26,
+    "feature": "two public context 0/1 blocks of [1, flattened 6x2 raw numeric episode]",
+    "full_batch_updates": 256,
+    "initial_weights": "zero",
+    "l2_lambda": 0.1,
+    "normalization": "none",
+    "objective": "pooled mean BCE + lambda/2 * squared L2 norm",
+    "regularize_context_biases": true,
+    "scope": "ordinary replay control with extra historical access and separately charged compute; not compute-matched",
+    "step_rule": "1 / (sum(feature**2)/(4*n) + lambda)",
+    "training_rows": {
+      "new_train": 24,
+      "warmup_replay": 64
+    }
+  },
+  "prediction_arms": [
+    "frozen",
+    "independent8",
+    "independent36",
+    "coupled8",
+    "replay_logistic"
+  ],
+  "primary_comparison": "calibrated_coupled8_minus_uniform",
+  "sampling_unit": "seed; 24 cases and within-case panels are not independent replications",
+  "schema": "hepta.calibrated-fresh-study.v1",
+  "scope": "fresh synthetic calibration/replay comparison; previous uncalibrated experiment and its negative uniform-baseline result remain unchanged",
+  "sealing": "raw fits remain untouched; linear checkpoints live separately; outer CANDIDATE_SEAL binds both; separate CALIBRATION_SEAL before confirmation",
+  "secondary_comparisons": [
+    "raw_coupled8_minus_uniform",
+    "calibrated_replay_logistic_minus_uniform",
+    "calibrated_coupled8_minus_calibrated_replay_logistic",
+    "calibrated_coupled8_minus_calibrated_independent36"
+  ],
+  "timing": "stage clocks begin before protocol/source/artifact checks and model restoration; end after scoring and source recheck, before final seal/report JSON persistence; overlapping process CPU spans must not be summed"
+}
