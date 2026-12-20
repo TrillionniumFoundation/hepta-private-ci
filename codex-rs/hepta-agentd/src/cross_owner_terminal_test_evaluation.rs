@@ -1,4 +1,6 @@
 //! Synthetic observations and keys; actual sealed product/selection constructors.
+use super::TestResult;
+
 use codex_hepta_intelligence_eval as eval;
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_types::Digest32;
@@ -72,9 +74,11 @@ impl ProductQualificationEvidenceSinkV1 for Sink {
             .create_new(true)
             .write(true)
             .open(&self.path)
-            .expect("new evidence file");
-        file.write_all(&bytes).expect("write evidence");
-        file.sync_all().expect("persist evidence");
+            .map_err(|_| ProductEvidenceSinkErrorV1::Unavailable)?;
+        file.write_all(&bytes)
+            .map_err(|_| ProductEvidenceSinkErrorV1::Indeterminate)?;
+        file.sync_all()
+            .map_err(|_| ProductEvidenceSinkErrorV1::Indeterminate)?;
         Ok(Digest32::of_bytes(&bytes))
     }
 }
@@ -323,13 +327,13 @@ fn additional_observation(
     artifact: &codex_hepta_bellman_operator::TabularOperatorArtifactV1,
     dataset: Digest32,
     evaluation_model_digest: Digest32,
-) -> Digest32 {
+) -> TestResult<Digest32> {
     let mut data = fixture(artifact, dataset, evaluation_model_digest);
     data.cross_fold.plan_id = id("additional-observation-plan");
     data.cross_fold.final_holdout_window_id = id("other-window");
     data.cross_fold.final_holdout_digest = digest("additional-holdout");
     data.provider.manifest = digest("additional-holdout");
-    let inputs = data.provider.inputs.as_mut().expect("unreleased inputs");
+    let inputs = data.provider.inputs.as_mut().ok_or("unreleased inputs")?;
     for target in &mut inputs.targets {
         target.window_id = id("other-window");
         target.decision_id = id(&format!("later-{}", target.decision_id.as_str()));
@@ -361,17 +365,14 @@ fn additional_observation(
         data.sources,
         &data.candidate_plan,
         &data.baseline_plan,
-    )
-    .expect("additional frozen plan");
+    )?;
     let file = OpenOptions::new()
         .create_new(true)
         .read(true)
         .write(true)
-        .open(root.join("holdout-additional"))
-        .expect("additional holdout file");
+        .open(root.join("holdout-additional"))?;
     let binding = digest("additional-cross-owner-holdout");
-    let store =
-        LockedFileFinalHoldoutCasStoreV1::create(file, binding).expect("additional locked CAS");
+    let store = LockedFileFinalHoldoutCasStoreV1::create(file, binding)?;
     let holdout = FencedFinalHoldoutOwnerV1::initialize(
         store,
         binding,
@@ -380,19 +381,16 @@ fn additional_observation(
             generation: 1,
             lease_digest: digest("additional-observation-lease"),
         },
-    )
-    .expect("additional fenced owner");
+    )?;
     let mut runner = ProductEvaluationRunnerV1::new(holdout);
-    let observed = runner
-        .evaluate_temporal_comparison(
-            &frozen,
-            &data.candidate_plan,
-            &data.baseline_plan,
-            &mut data.provider,
-        )
-        .expect("additional actual held-out estimator");
+    let observed = runner.evaluate_temporal_comparison(
+        &frozen,
+        &data.candidate_plan,
+        &data.baseline_plan,
+        &mut data.provider,
+    )?;
     assert_eq!(data.provider.release_count, 1);
-    observed.execution_digest
+    Ok(observed.execution_digest)
 }
 
 pub(super) fn qualify(
@@ -401,15 +399,15 @@ pub(super) fn qualify(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
-) -> (
+) -> TestResult<(
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
-) {
+)> {
     qualify_artifact(
         root,
         candidate.artifact(),
         candidate.artifact().artifact_digest,
-        codex_hepta_types::Generation::new(1).expect("generation"),
+        codex_hepta_types::Generation::new(1)?,
         dataset,
         snapshot,
         signing,
@@ -424,22 +422,21 @@ pub(super) fn qualify_published_payload(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
-) -> (
+) -> TestResult<(
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
-) {
-    let payload = codex_hepta_bellman_operator::encode_tabular_payload_v1(artifact)
-        .expect("actual candidate payload");
+)> {
+    let payload = codex_hepta_bellman_operator::encode_tabular_payload_v1(artifact)?;
     let predecessor = artifact
         .generation
         .get()
         .checked_sub(1)
-        .expect("predecessor");
+        .ok_or("predecessor")?;
     qualify_artifact(
         root,
         artifact,
         Digest32::of_bytes(&payload),
-        codex_hepta_types::Generation::new(predecessor).expect("nonzero predecessor"),
+        codex_hepta_types::Generation::new(predecessor)?,
         dataset,
         snapshot,
         signing,
@@ -454,22 +451,22 @@ fn qualify_artifact(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
-) -> (
+) -> TestResult<(
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
-) {
+)> {
     let additional = additional_observation(
         root,
         artifact,
         dataset.snapshot.dataset_digest,
         selected_digest,
-    );
+    )?;
     let mut fixture = fixture(artifact, dataset.snapshot.dataset_digest, selected_digest);
     fixture
         .provider
         .inputs
         .as_mut()
-        .expect("unreleased final cohort")
+        .ok_or("unreleased final cohort")?
         .snapshot_ids
         .push(dataset.snapshot.snapshot_id.clone());
     let frozen = freeze_product_evaluation_plan_v1(
@@ -478,16 +475,13 @@ fn qualify_artifact(
         fixture.sources.clone(),
         &fixture.candidate_plan,
         &fixture.baseline_plan,
-    )
-    .expect("actual product plan");
+    )?;
     let file = OpenOptions::new()
         .create_new(true)
         .read(true)
         .write(true)
-        .open(root.join("holdout"))
-        .expect("holdout file");
-    let store = LockedFileFinalHoldoutCasStoreV1::create(file, digest("cross-owner-holdout"))
-        .expect("real locked CAS store");
+        .open(root.join("holdout"))?;
+    let store = LockedFileFinalHoldoutCasStoreV1::create(file, digest("cross-owner-holdout"))?;
     let holdout = FencedFinalHoldoutOwnerV1::initialize(
         store,
         digest("cross-owner-holdout"),
@@ -496,17 +490,14 @@ fn qualify_artifact(
             generation: 1,
             lease_digest: digest("qualification-evaluation-lease"),
         },
-    )
-    .expect("fenced holdout owner");
+    )?;
     let mut runner = ProductEvaluationRunnerV1::new(holdout);
-    let temporal = runner
-        .evaluate_temporal_comparison(
-            &frozen,
-            &fixture.candidate_plan,
-            &fixture.baseline_plan,
-            &mut fixture.provider,
-        )
-        .expect("actual estimator and holdout consumption");
+    let temporal = runner.evaluate_temporal_comparison(
+        &frozen,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+        &mut fixture.provider,
+    )?;
     assert_eq!(fixture.provider.release_count, 1);
     let context = ProductQualificationContextV1 {
         generator: signing.principals[0].clone(),
@@ -517,9 +508,7 @@ fn qualify_artifact(
         ],
         unlearning_receipt_digest: digest("qualification-unlearning"),
     };
-    let bundle = runner
-        .qualification_bundle(&temporal, &context)
-        .expect("sealed bundle");
+    let bundle = runner.qualification_bundle(&temporal, &context)?;
     let minimum = 50_000;
     let frozen_at = signing.now - 400_000;
     let mut timing = LongitudinalTimeEvidenceV1 {
@@ -549,7 +538,7 @@ fn qualify_artifact(
     };
     timing.observer = signing.sign_at(
         LearningEvidenceRoleV1::Observer,
-        &future_window_signing_payload_v1(&bundle, &timing, minimum).expect("window payload"),
+        &future_window_signing_payload_v1(&bundle, &timing, minimum)?,
         signing.now - 150_000,
     );
     let evidence = SignedEvaluationEvidenceV1 {
@@ -560,27 +549,24 @@ fn qualify_artifact(
         ),
         evaluator_bundle: signing.sign(
             LearningEvidenceRoleV1::Evaluator,
-            &longitudinal_evaluation_signing_payload_v3(&bundle, &fixture.roles, &timing, minimum)
-                .expect("longitudinal evaluation payload"),
+            &longitudinal_evaluation_signing_payload_v3(&bundle, &fixture.roles, &timing, minimum)?,
         ),
     };
     let mut sink = Sink {
         path: root.join("evaluation-evidence"),
     };
-    let qualification = runner
-        .qualify_and_persist(
-            &temporal,
-            &context,
-            &evidence,
-            ProductTimingEvidenceV1::SystemLongitudinal {
-                timing: &timing,
-                minimum_window_micros: minimum,
-            },
-            &signing.verifier,
-            super::super::now_pair().expect("actual evaluation clock").1,
-            &mut sink,
-        )
-        .expect("sealed independent qualification");
+    let qualification = runner.qualify_and_persist(
+        &temporal,
+        &context,
+        &evidence,
+        ProductTimingEvidenceV1::SystemLongitudinal {
+            timing: &timing,
+            minimum_window_micros: minimum,
+        },
+        &signing.verifier,
+        super::super::now_pair()?.1,
+        &mut sink,
+    )?;
     eprintln!(
         "qualification-only metric intervals: {:?}; decision: {:?}",
         temporal.metrics, qualification.decision.decision
@@ -615,21 +601,17 @@ fn qualify_artifact(
         dataset,
         snapshot,
         &signing.verifier,
-        super::super::now_pair()
-            .expect("actual preparation clock")
-            .1,
-    )
-    .expect("actual ledger-backed selection preparation");
+        super::super::now_pair()?.1,
+    )?;
     let selector = signing.sign(
         LearningEvidenceRoleV1::Selector,
-        &selection_signing_payload_v1(prepared.receipt()).expect("selection payload"),
+        &selection_signing_payload_v1(prepared.receipt())?,
     );
     let selected = admit_self_evolution_selection_v1(
         prepared,
         &selector,
         &signing.verifier,
-        super::super::now_pair().expect("actual admission clock").1,
-    )
-    .expect("independent opaque selector admission");
-    (qualification, selected)
+        super::super::now_pair()?.1,
+    )?;
+    Ok((qualification, selected))
 }

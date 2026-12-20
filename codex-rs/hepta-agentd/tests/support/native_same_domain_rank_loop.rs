@@ -611,7 +611,7 @@ async fn same_query_memory_choices_reach_physical_learning_actual_evaluation_and
         return Err("original complete snapshot".into());
     };
     let (_, evaluation_signing) =
-        evaluation_owners::signing(evaluation::clock()?.evidence_unix_micros(), 1_000);
+        evaluation_owners::signing(evaluation::clock()?.evidence_unix_micros(), 1_000)?;
     let evaluated = evaluation::qualify(
         &host.root.path().join("next-independent-evaluation"),
         &artifact,

@@ -42,11 +42,11 @@ fn append_phase(
     for (index, action) in actions.iter().enumerate() {
         for replicate in 0..2 {
             let name = format!("same-domain-historical-{phase}-{index}-{replicate}");
-            let mut decision = evaluation_owners::decision(&name);
+            let mut decision = evaluation_owners::decision(&name)?;
             decision.candidate_ids = actions.to_vec();
             decision
                 .candidate_ids
-                .push(evaluation_owners::id("abstain"));
+                .push(evaluation_owners::id("abstain")?);
             decision.completeness.candidate_count = decision.candidate_ids.len().try_into()?;
             decision.selected_candidate_id = action.clone();
             decision.completeness.candidates_digest =
@@ -73,8 +73,8 @@ fn append_phase(
                 FixedQ32::ZERO
             };
             let outcome = AuthenticatedOutcomeV1 {
-                record_id: evaluation_owners::id(&format!("{name}.outcome-record")),
-                outcome_id: evaluation_owners::id(&format!("{name}.outcome")),
+                record_id: evaluation_owners::id(&format!("{name}.outcome-record"))?,
+                outcome_id: evaluation_owners::id(&format!("{name}.outcome"))?,
                 episode_id: decision.episode_id,
                 observer: signing.principals[1].clone(),
                 observed_at: Some(now - 20_000),
@@ -113,7 +113,9 @@ fn fit(
 ) -> TestResult<(TabularOperatorArtifactV1, DatasetSnapshotReceiptV3)> {
     let now = evaluation::clock()?.evidence_unix_micros();
     let plan = DatasetFreezePlanV2 {
-        snapshot_id: evaluation_owners::id(&format!("same-domain-historical-dataset-{generation}")),
+        snapshot_id: evaluation_owners::id(&format!(
+            "same-domain-historical-dataset-{generation}"
+        ))?,
         objective_digest: evaluation_owners::digest("native-objective"),
         inclusion_policy_digest: evaluation_owners::digest(
             "original-query-memory-terminal-profile",
@@ -126,11 +128,11 @@ fn fit(
     );
     let dataset = writer.freeze_dataset(plan, &signature, now)?;
     let mut candidate_ids = actions.to_vec();
-    candidate_ids.push(evaluation_owners::id("abstain"));
+    candidate_ids.push(evaluation_owners::id("abstain")?);
     let profile = TerminalSupportedCellProfileV1 {
         cells: TerminalCellProfileV1 {
-            artifact_id: evaluation_owners::id(&format!("same-domain-ranker-{generation}")),
-            producer_id: evaluation_owners::id("same-domain-original-terminal-trainer"),
+            artifact_id: evaluation_owners::id(&format!("same-domain-ranker-{generation}"))?,
+            producer_id: evaluation_owners::id("same-domain-original-terminal-trainer")?,
             generation: Generation::new(generation)?,
             sensor_id: cognitive_sensor_id("kumquat")?,
             objective_digest: evaluation_owners::digest("native-objective"),
@@ -170,7 +172,7 @@ fn fit(
     let mut changed_grammar = profile.clone();
     changed_grammar
         .candidate_ids
-        .push(evaluation_owners::id("unobserved-other-candidate"));
+        .push(evaluation_owners::id("unobserved-other-candidate")?);
     assert!(
         freeze_supported_terminal_cells_from_owner_v1(writer, &dataset, changed_grammar, now)
             .is_err()
@@ -223,7 +225,7 @@ pub(super) fn prepare(
     assert_ne!(actions[0], actions[1]);
     let now = evaluation::clock()?.evidence_unix_micros();
     let (mut writer, signing) =
-        evaluation_owners::learning(&root.join("historical-training-owner"), now, 1_000);
+        evaluation_owners::learning(&root.join("historical-training-owner"), now, 1_000)?;
     append_phase(&mut writer, &signing, 0, &actions, items)?;
     let (baseline, _) = fit(&writer, &signing, &actions, 2)?;
     append_phase(&mut writer, &signing, 1, &actions, items)?;

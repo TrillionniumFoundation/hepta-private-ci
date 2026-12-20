@@ -1,5 +1,7 @@
 //! Existing signed evaluator fixture data, now bound to the actual published run.
 //! Copied from the original owner fixture; no evaluation or dispatch authority is minted.
+use super::TestResult;
+
 use codex_hepta_intelligence_eval::CrossFoldPartitionV1;
 use codex_hepta_intelligence_eval::CrossFoldPlanV1;
 use codex_hepta_intelligence_eval::EvaluationClaimScopeV1;
@@ -26,8 +28,8 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
-fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+fn id(value: &str) -> TestResult<StableId> {
+    Ok(StableId::new(value.to_owned())?)
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -40,30 +42,30 @@ fn principal(
     key: &SigningKey,
     scope: Digest32,
     now: u64,
-) -> AuthenticatedPrincipalV1 {
-    AuthenticatedPrincipalV1 {
-        principal_id: id(name),
+) -> TestResult<AuthenticatedPrincipalV1> {
+    Ok(AuthenticatedPrincipalV1 {
+        principal_id: id(name)?,
         credential_chain_digest: digest(credential),
         signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
         scope_digest: scope,
         authority_epoch: 11,
         authenticated_at: now - 100,
         expires_at: now + 60_000,
-    }
+    })
 }
 
-fn fold(index: u8) -> CrossFoldPartitionV1 {
-    CrossFoldPartitionV1 {
-        fold_id: id(&format!("fold-{index}")),
-        training_principals: vec![id(&format!("train-principal-{index}"))],
-        training_episodes: vec![id(&format!("train-episode-{index}"))],
-        training_windows: vec![id(&format!("train-window-{index}"))],
-        holdout_principals: vec![id(&format!("holdout-principal-{index}"))],
-        holdout_episodes: vec![id(&format!("holdout-episode-{index}"))],
-        holdout_windows: vec![id(&format!("holdout-window-{index}"))],
+fn fold(index: u8) -> TestResult<CrossFoldPartitionV1> {
+    Ok(CrossFoldPartitionV1 {
+        fold_id: id(&format!("fold-{index}"))?,
+        training_principals: vec![id(&format!("train-principal-{index}"))?],
+        training_episodes: vec![id(&format!("train-episode-{index}"))?],
+        training_windows: vec![id(&format!("train-window-{index}"))?],
+        holdout_principals: vec![id(&format!("holdout-principal-{index}"))?],
+        holdout_episodes: vec![id(&format!("holdout-episode-{index}"))?],
+        holdout_windows: vec![id(&format!("holdout-window-{index}"))?],
         model_digest: digest(&format!("model-{index}")),
         predictions_digest: digest(&format!("predictions-{index}")),
-    }
+    })
 }
 
 fn sign(
@@ -73,9 +75,9 @@ fn sign(
     role: LearningEvidenceRoleV1,
     objective_digest: Digest32,
     payload: &[u8],
-) -> SignedLearningEvidenceV1 {
+) -> TestResult<SignedLearningEvidenceV1> {
     let mut evidence = SignedLearningEvidenceV1 {
-        evidence_id: id(&format!("{}-evidence", principal.principal_id)),
+        evidence_id: id(&format!("{}-evidence", principal.principal_id))?,
         principal_id: principal.principal_id.clone(),
         role,
         trust_digest: verifier.trust_digest(),
@@ -88,7 +90,7 @@ fn sign(
         signature: [0; 64],
     };
     evidence.signature = key.sign(&evidence.signing_bytes()).to_bytes();
-    evidence
+    Ok(evidence)
 }
 
 use codex_hepta_agentd::AgentdEvaluationBindingV1;
@@ -100,10 +102,10 @@ use codex_hepta_learning_ledger::LearningTrustRootV1;
 use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
 use codex_hepta_learning_ledger::activate_learning_trust;
 
-fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV1 {
+fn activate(trust: LearningEvidenceTrustV1, now: u64) -> TestResult<ActivatedLearningTrustV1> {
     let root_key = SigningKey::from_bytes(&[99; 32]);
     let root = LearningTrustRootV1 {
-        root_id: id("learning-root"),
+        root_id: id("learning-root")?,
         scope_digest: trust.scope_digest,
         verifying_key: root_key.verifying_key().to_bytes(),
         valid_from: now - 200,
@@ -112,7 +114,7 @@ fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV
     };
     let mut distribution = SignedLearningTrustDistributionV1 {
         distribution: LearningTrustDistributionV1 {
-            distribution_id: id("distribution"),
+            distribution_id: id("distribution")?,
             generation: 1,
             effective_at: now - 100,
             trust,
@@ -122,10 +124,8 @@ fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV
         expires_at: now + 60_000,
         signature: [0; 64],
     };
-    distribution.signature = root_key
-        .sign(&distribution.signing_bytes().unwrap())
-        .to_bytes();
-    activate_learning_trust(&root, distribution, None, now).unwrap()
+    distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
+    Ok(activate_learning_trust(&root, distribution, None, now)?)
 }
 
 fn fixture_evaluator_key() -> SigningKey {
@@ -136,7 +136,10 @@ pub(super) fn fixture_evaluator_key_digest() -> Digest32 {
     Digest32::of_bytes(&fixture_evaluator_key().verifying_key().to_bytes())
 }
 
-pub(super) fn trust_fixture(objective_digest: Digest32, now: u64) -> ActivatedLearningTrustV1 {
+pub(super) fn trust_fixture(
+    objective_digest: Digest32,
+    now: u64,
+) -> TestResult<ActivatedLearningTrustV1> {
     let scope_digest = digest("shared-learning-scope");
     let generator_key = SigningKey::from_bytes(&[31; 32]);
     let evaluator_key = fixture_evaluator_key();
@@ -146,14 +149,14 @@ pub(super) fn trust_fixture(objective_digest: Digest32, now: u64) -> ActivatedLe
         &generator_key,
         scope_digest,
         now,
-    );
+    )?;
     let evaluator = principal(
         "evaluator",
         "evaluator-credential",
         &evaluator_key,
         scope_digest,
         now,
-    );
+    )?;
 
     let trust_definition = LearningEvidenceTrustV1 {
         scope_digest,
@@ -182,7 +185,7 @@ pub(super) fn trust_fixture(objective_digest: Digest32, now: u64) -> ActivatedLe
 pub(super) fn evidence_fixture(
     binding: &AgentdEvaluationBindingV1,
     now: u64,
-) -> (ActivatedLearningTrustV1, AgentdSignedEvaluationV1) {
+) -> TestResult<(ActivatedLearningTrustV1, AgentdSignedEvaluationV1)> {
     let objective_digest = binding.objective_digest;
     let dataset_digest = digest("dataset");
     let estimand_digest = digest("qualification-estimand");
@@ -195,50 +198,49 @@ pub(super) fn evidence_fixture(
         &generator_key,
         scope_digest,
         now,
-    );
+    )?;
     let evaluator = principal(
         "evaluator",
         "evaluator-credential",
         &evaluator_key,
         scope_digest,
         now,
-    );
+    )?;
 
     let roles = vec![MetricRoleContractV2 {
-        metric_id: id("task-utility"),
+        metric_id: id("task-utility")?,
         role: MetricRoleV2::PrimarySuperiority {
             minimum_improvement: FixedQ32::from_raw(5),
         },
     }];
     let frozen_plan = freeze_cross_fold_plan_v2(
         CrossFoldPlanV1 {
-            plan_id: id("qualification-plan"),
+            plan_id: id("qualification-plan")?,
             claim_scope: EvaluationClaimScopeV1::Qualification,
             candidate_id: binding.selected_candidate_id.clone(),
-            baseline_id: id("baseline"),
+            baseline_id: id("baseline")?,
             objective_digest,
             dataset_digest,
             estimand_digest,
             metric_contracts: vec![MetricContractV1 {
-                metric_id: id("task-utility"),
+                metric_id: id("task-utility")?,
                 direction: EvaluationDirectionV1::Maximize,
                 safety_floor: Some(FixedQ32::from_raw(80)),
             }],
             family_alpha_ppm: 50_000,
             simultaneous_comparisons: 1,
-            folds: vec![fold(1), fold(2)],
-            final_holdout_window_id: id("holdout-window-2"),
+            folds: vec![fold(1)?, fold(2)?],
+            final_holdout_window_id: id("holdout-window-2")?,
             final_holdout_digest: digest("final-holdout"),
         },
         roles.clone(),
-    )
-    .unwrap();
-    let holdout_use = FinalHoldoutRegistry::new().consume(&frozen_plan).unwrap();
+    )?;
+    let holdout_use = FinalHoldoutRegistry::new().consume(&frozen_plan)?;
 
     let bundle = IndependentEvaluationBundleV1 {
-        evaluation_id: id("evaluation"),
+        evaluation_id: id("evaluation")?,
         candidate_id: binding.selected_candidate_id.clone(),
-        baseline_id: id("baseline"),
+        baseline_id: id("baseline")?,
         claim_scope: EvaluationClaimScopeV1::Qualification,
         generator: generator.clone(),
         evaluator: evaluator.clone(),
@@ -252,12 +254,12 @@ pub(super) fn evidence_fixture(
         confidence_receipt_digest: digest("confidence"),
         retention_receipt_digests: Vec::new(),
         unlearning_receipt_digest: Digest32::ZERO,
-        snapshot_ids: vec![id("snapshot-1")],
-        future_window_ids: vec![id("future-window-1")],
+        snapshot_ids: vec![id("snapshot-1")?],
+        future_window_ids: vec![id("future-window-1")?],
         family_alpha_ppm: 50_000,
         simultaneous_comparisons: 1,
         metrics: vec![MetricGateV1 {
-            metric_id: id("task-utility"),
+            metric_id: id("task-utility")?,
             direction: EvaluationDirectionV1::Maximize,
             candidate: EvaluationIntervalV1 {
                 lower: FixedQ32::from_raw(100),
@@ -272,10 +274,10 @@ pub(super) fn evidence_fixture(
         }],
     };
 
-    let trust = trust_fixture(objective_digest, now);
+    let trust = trust_fixture(objective_digest, now)?;
     let verifier = trust.verifier();
 
-    let payload = evaluation_signing_payload_v2(&bundle, &roles).unwrap();
+    let payload = evaluation_signing_payload_v2(&bundle, &roles)?;
     let evidence = SignedEvaluationEvidenceV1 {
         generator_plan: sign(
             verifier,
@@ -284,7 +286,7 @@ pub(super) fn evidence_fixture(
             LearningEvidenceRoleV1::Generator,
             objective_digest,
             bundle.frozen_plan.plan_digest.as_array(),
-        ),
+        )?,
         evaluator_bundle: sign(
             verifier,
             &evaluator,
@@ -292,10 +294,10 @@ pub(super) fn evidence_fixture(
             LearningEvidenceRoleV1::Evaluator,
             objective_digest,
             &payload,
-        ),
+        )?,
     };
 
-    let payload = intelligence_evaluation_binding_payload_v1(binding, &evidence).unwrap();
+    let payload = intelligence_evaluation_binding_payload_v1(binding, &evidence)?;
     let use_attestation = sign(
         verifier,
         &evaluator,
@@ -303,8 +305,8 @@ pub(super) fn evidence_fixture(
         LearningEvidenceRoleV1::Evaluator,
         objective_digest,
         &payload,
-    );
-    (
+    )?;
+    Ok((
         trust,
         AgentdSignedEvaluationV1 {
             bundle,
@@ -312,5 +314,5 @@ pub(super) fn evidence_fixture(
             evidence,
             use_attestation,
         },
-    )
+    ))
 }

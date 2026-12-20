@@ -147,8 +147,8 @@ fn finish(
     )?;
     let now = evaluation::clock()?.ledger_unix_millis();
     let key = SigningKey::from_bytes(&[23; 32]);
-    let signer_id = evaluation_owners::id("evaluated-read-ranker-current-signer");
-    let registry_id = evaluation_owners::id("evaluated-read-ranker-registry");
+    let signer_id = evaluation_owners::id("evaluated-read-ranker-current-signer")?;
+    let registry_id = evaluation_owners::id("evaluated-read-ranker-registry")?;
     let scope = evaluation_owners::digest("evaluated-read-ranker-current-scope");
     let signer = TrustedArtifactSignerV1 {
         signer_id: signer_id.clone(),
@@ -223,7 +223,7 @@ pub(super) fn publish_seed(
     let mut registry = ArtifactRegistry::new();
     let baseline_manifest = manifest(baseline, None)?;
     registry.append(ArtifactEvent::Register {
-        event_id: evaluation_owners::id("same-domain-register-baseline"),
+        event_id: evaluation_owners::id("same-domain-register-baseline")?,
         manifest: baseline_manifest.clone(),
     })?;
     write_candidate_payload(
@@ -235,7 +235,7 @@ pub(super) fn publish_seed(
     let prior = registry.snapshot().head_digest;
     let candidate_manifest = manifest(candidate, Some(baseline.artifact_id.clone()))?;
     registry.append(ArtifactEvent::Register {
-        event_id: evaluation_owners::id("same-domain-register-seed"),
+        event_id: evaluation_owners::id("same-domain-register-seed")?,
         manifest: candidate_manifest.clone(),
     })?;
     finish(
@@ -259,7 +259,7 @@ pub(super) fn publish_next(
     let prior = registry.snapshot().head_digest;
     let next_manifest = manifest(candidate, Some(seed.manifest.artifact_id.clone()))?;
     registry.append(ArtifactEvent::Register {
-        event_id: evaluation_owners::id("same-domain-register-next"),
+        event_id: evaluation_owners::id("same-domain-register-next")?,
         manifest: next_manifest.clone(),
     })?;
     finish(root, "next", &registry, candidate, next_manifest, prior)
