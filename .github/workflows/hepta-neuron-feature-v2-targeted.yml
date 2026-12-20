@@ -1,0 +1,680 @@
+name: Hepta typed V2 Worker targeted source qualification
+
+on:
+  push:
+    branches:
+      - experiment/neuron-feature-v2-worker-v123
+    paths:
+      - codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+      - codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs
+      - codex-rs/hepta-infer-worker-host/src/neuron_feature_execution_v2.rs
+      - codex-rs/hepta-infer-worker-host/src/neuron_feature_execution_v2_tests.rs
+      - .github/workflows/hepta-neuron-feature-v2-targeted.yml
+
+permissions:
+  contents: read
+
+jobs:
+  typed-v2-source:
+    if: ${{ github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SOURCE_SHA: ${{ github.sha }}
+      TESTED_SHA: ${{ github.sha }}
+      BASE_SHA: "5294d3be9e7344a47bc346810c97cbf3241a9b62"
+      HEPTA_CI_LANE: source-head
+      QUAL_ROOT: ${{ runner.temp }}/neuron-feature-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      CARGO_TARGET_DIR: ${{ runner.temp }}/neuron-feature-v2-${{ github.run_id }}-${{ github.run_attempt }}-target
+      CARGO_BUILD_JOBS: "2"
+      CARGO_TERM_COLOR: never
+      RUST_BACKTRACE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        timeout-minutes: 10
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Bind complete exact source and create the one-invocation owner
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -- "$QUAL_ROOT"
+          cat > "$QUAL_ROOT/OWNER.py" <<'PY'
+          """One fixed V2 source-head qualification, using the repository's original runner.
+          
+          This is source/test qualification only. It does not exercise a learned backend,
+          HCSN F64, native inference, a remote provider, or model-quality acceptance.
+          """
+          
+          import hashlib
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import resource
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import time
+          import xml.etree.ElementTree as ET
+          
+          BASE = "5294d3be9e7344a47bc346810c97cbf3241a9b62"
+          
+          BASE_TREE = "ad4c7a88dcef0c4fc375ddbdf459c049a1c60c25"
+          
+          BRANCH = "experiment/neuron-feature-v2-worker-v123"
+          
+          WORKFLOW = ".github/workflows/hepta-neuron-feature-v2-targeted.yml"
+          
+          FIXED = {
+              "AGENTS.md": {
+                  "bytes": 22519,
+                  "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+                  "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+              },
+              "justfile": {
+                  "bytes": 7838,
+                  "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+                  "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+              },
+              "scripts/format.py": {
+                  "bytes": 18117,
+                  "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+                  "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+              },
+              "scripts/just-shell.py": {
+                  "bytes": 2030,
+                  "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+                  "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+              },
+              "scripts/run-nextest.py": {
+                  "bytes": 10206,
+                  "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+                  "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+              },
+              "scripts/hepta_ci_exec.py": {
+                  "bytes": 12863,
+                  "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+                  "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de"
+              },
+              "scripts/hepta_ci_v8.py": {
+                  "bytes": 2335,
+                  "sha256": "530994abf5992a4482d8468cea88a5c15e5dcbf798d814afb185920bee5ae808",
+                  "git_blob": "ec37399ea946a839e6161f3076eff3c291b52091"
+              },
+              "scripts/codex_package/__init__.py": {
+                  "bytes": 61,
+                  "sha256": "e2140b37ed4d66a3758079a0961ee4d7dc01328f892d2b53a98582427bce341b",
+                  "git_blob": "bf8a68ab7816022154af77f91000b647898e5729"
+              },
+              "scripts/codex_package/targets.py": {
+                  "bytes": 4775,
+                  "sha256": "258f670b624c31a72e6680c1860f0b4e968aec5da1b56e1d40933eaca6d62299",
+                  "git_blob": "9c1fa10145849751152a3aed7d03f56c8daafe33"
+              },
+              "scripts/codex_package/v8.py": {
+                  "bytes": 5665,
+                  "sha256": "d7739840d17ea4f1afff15e552add403f2a479cde6422c27c92c2ef3823c27fc",
+                  "git_blob": "66ecb6351e870a44c9a2d1694ad3eb0dc32365a2"
+              },
+              ".cargo/config.toml": {
+                  "bytes": 347,
+                  "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+                  "git_blob": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f"
+              },
+              "codex-rs/.cargo/config.toml": {
+                  "bytes": 634,
+                  "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+                  "git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44"
+              },
+              "codex-rs/Cargo.toml": {
+                  "bytes": 23519,
+                  "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+                  "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+              },
+              "codex-rs/Cargo.lock": {
+                  "bytes": 419825,
+                  "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+                  "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155"
+              },
+              "codex-rs/rust-toolchain.toml": {
+                  "bytes": 78,
+                  "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+                  "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+              },
+              "codex-rs/rustfmt.toml": {
+                  "bytes": 164,
+                  "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+                  "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec"
+              },
+              "codex-rs/.config/nextest.toml": {
+                  "bytes": 5681,
+                  "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+                  "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+              },
+              "codex-rs/hepta-infer-worker-host/Cargo.toml": {
+                  "bytes": 1694,
+                  "sha256": "ef7b277b730b9e5812fbdb2adf67123f019dfd86d8ff58595383fde940e78746",
+                  "git_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790"
+              }
+          }
+          
+          PRODUCT = {
+              "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": {
+                  "bytes": 21790,
+                  "sha256": "c05d81c37fb798c8fe81b25e9a5acd19796acf45f2b0b1cea905cc4c50ef743a",
+                  "git_blob": "0ee9452bbc8831f2a554ca758266d76304de0ff5"
+              },
+              "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs": {
+                  "bytes": 23514,
+                  "sha256": "3035c0884967f1f3c0508c5bd2399f9e32f7b719177bc20e72d38c0a709c489b",
+                  "git_blob": "c898c666f383b5fc5a1616c767b5d861e18c124a"
+              },
+              "codex-rs/hepta-infer-worker-host/src/neuron_feature_execution_v2.rs": {
+                  "bytes": 5112,
+                  "sha256": "e3066ee5c236c4f84d430be294761b7a1a78650f07dd3c91eb3122907464fbce",
+                  "git_blob": "f10d13dc86c3837f64c52ffd4f13098fef06e713"
+              },
+              "codex-rs/hepta-infer-worker-host/src/neuron_feature_execution_v2_tests.rs": {
+                  "bytes": 15185,
+                  "sha256": "ffc35048bbfb2dfa55e74a94f5a14b4aef89fe9b65c9089307c5fda9d6447c7c",
+                  "git_blob": "6d802403de88e1221090776f5d6fedd9610bd134"
+              }
+          }
+          
+          EXPECTED_TESTS = [
+              "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+              "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+              "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+              "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+              "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+              "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+              "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries",
+              "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+              "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+              "neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes",
+              "neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding",
+              "neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan",
+              "neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt",
+              "neuron_microbatch::tests::feature_execution_v2::typed_feature_execution_retains_complete_receipt_and_never_replays_after_reopen",
+              "neuron_microbatch::tests::feature_execution_v2::typed_feature_execution_rejects_v1_and_changed_v2_grants_before_backend",
+              "neuron_microbatch::tests::feature_execution_v2::typed_feature_invalid_runtime_or_output_leaves_only_intent",
+              "neuron_microbatch::tests::feature_execution_v2::typed_feature_non_success_or_unknown_backend_never_acknowledges_or_replays",
+              "neuron_microbatch::tests::feature_execution_v2::typed_feature_missing_authority_and_expired_plan_do_not_dispatch_or_record"
+          ]
+          
+          COMMANDS = [
+              {
+                  "id": "format",
+                  "argv": ["just", "fmt", "--check", "--base", BASE],
+                  "timeout_seconds": 180,
+                  "minimum_tests": 0,
+              },
+              {
+                  "id": "targeted18",
+                  "argv": [
+                      "just", "test", "--locked", "-p",
+                      "codex-hepta-infer-worker-host", "--lib", "-E",
+                      "test(neuron_microbatch::)", "--retries", "0",
+                      "--test-threads", "1",
+                  ],
+                  "timeout_seconds": 3600,
+                  "minimum_tests": 18,
+              },
+              {
+                  "id": "clippy",
+                  "argv": [
+                      "just", "clippy", "--locked", "-p",
+                      "codex-hepta-infer-worker-host", "--lib", "--", "-D", "warnings",
+                  ],
+                  "timeout_seconds": 1200,
+                  "minimum_tests": 0,
+              },
+          ]
+          
+          
+          def need(condition, message):
+              if not condition:
+                  raise ValueError(message)
+          
+          
+          def pin(raw):
+              return {
+                  "bytes": len(raw),
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "git_blob": hashlib.sha1(
+                      b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+                  ).hexdigest(),
+              }
+          
+          
+          def regular_bytes(path, maximum):
+              entry = path.lstat()
+              need(stat.S_ISREG(entry.st_mode), f"not a regular file: {path.name}")
+              need(entry.st_size <= maximum, f"file exceeds bound: {path.name}")
+              raw = path.read_bytes()
+              after = path.lstat()
+              need(
+                  (entry.st_dev, entry.st_ino, entry.st_size, entry.st_mtime_ns)
+                  == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+                  and len(raw) == entry.st_size,
+                  f"file changed while reading: {path.name}",
+              )
+              return raw
+          
+          
+          def write_new(path, raw):
+              with path.open("xb") as stream:
+                  stream.write(raw)
+                  stream.flush()
+                  os.fsync(stream.fileno())
+          
+          
+          def json_bytes(value):
+              return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
+          
+          
+          def write_json_new(path, value):
+              write_new(path, json_bytes(value))
+          
+          
+          def replace_owned_result(path, value):
+              pending = path.with_name(path.name + ".pending")
+              write_new(pending, json_bytes(value))
+              os.replace(pending, path)
+          
+          
+          def checked(argv, cwd):
+              return subprocess.check_output(argv, cwd=cwd, timeout=30).decode("utf-8")
+          
+          
+          def git(root, *args):
+              return checked(["git", *args], root).strip()
+          
+          
+          def locations():
+              root = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+              output = Path(os.environ["QUAL_ROOT"]).resolve(strict=True)
+              target = Path(os.environ["CARGO_TARGET_DIR"])
+              need(root.is_dir() and output.is_dir(), "source and output directories required")
+              need(not output.is_relative_to(root), "evidence must be outside the source checkout")
+              need(target.is_absolute(), "absolute fresh target required")
+              need(target.parent.resolve(strict=True) == output.parent, "target parent differs")
+              need(target.name == output.name + "-target", "unexpected target path")
+              need(Path(__file__).resolve(strict=True) == output / "OWNER.py", "owner path differs")
+              need(os.environ["GITHUB_REPOSITORY"] == "TrillionniumFoundation/hepta-private-ci",
+                   "repository differs")
+              need(os.environ["GITHUB_EVENT_NAME"] == "push", "only one normal push is admitted")
+              need(os.environ["GITHUB_REF"] == "refs/heads/" + BRANCH, "branch differs")
+              need(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "reruns are not this prepared attempt")
+              need(os.environ["SOURCE_SHA"] == os.environ["GITHUB_SHA"]
+                   == os.environ["TESTED_SHA"], "source-head environment differs")
+              need(os.environ["BASE_SHA"] == BASE and os.environ["HEPTA_CI_LANE"] == "source-head",
+                   "original executor lane differs")
+              return root, output, target
+          
+          
+          def source_identity(root):
+              head = git(root, "rev-parse", "HEAD")
+              tree = git(root, "rev-parse", "HEAD^{tree}")
+              parents = git(root, "show", "-s", "--format=%P", "HEAD").split()
+              need(re.fullmatch(r"[0-9a-f]{40}", head) is not None, "invalid HEAD")
+              need(head == os.environ["SOURCE_SHA"] and parents == [BASE],
+                   "not the one-source-commit child of fixed base")
+              need(git(root, "rev-parse", BASE + "^{tree}") == BASE_TREE, "base tree differs")
+              need(not git(root, "status", "--porcelain", "--untracked-files=normal"),
+                   "source checkout is dirty")
+              changed = checked(
+                  ["git", "diff", "--no-renames", "--name-only", "-z", BASE, "HEAD", "--"],
+                  root,
+              ).split("\0")
+              changed = [value for value in changed if value]
+              need(len(changed) == 5 and set(changed) == set(PRODUCT) | {WORKFLOW},
+                   "the complete Git delta is not the four source files and this workflow")
+              leaves = {}
+              for name, expected in {**FIXED, **PRODUCT}.items():
+                  raw = regular_bytes(root / name, expected["bytes"])
+                  actual = pin(raw)
+                  need(actual == expected, f"source bytes differ: {name}")
+                  need(git(root, "rev-parse", "HEAD:" + name) == actual["git_blob"],
+                       f"worktree does not match committed leaf: {name}")
+                  if name in PRODUCT:
+                      need(git(root, "ls-tree", "HEAD", "--", name).split()[0] == "100644",
+                           f"product file mode differs: {name}")
+                  leaves[name] = actual
+              raw = regular_bytes(root / WORKFLOW, 128 * 1024)
+              workflow = pin(raw)
+              need(git(root, "rev-parse", "HEAD:" + WORKFLOW) == workflow["git_blob"],
+                   "workflow worktree differs")
+              return {
+                  "commit": head, "tree": tree, "parents": parents,
+                  "base_commit": BASE, "base_tree": BASE_TREE,
+                  "changed_paths": sorted(changed), "bound_leaves": leaves,
+                  "workflow": workflow, "git_clean": True,
+                  "whole_checkout_binding": "fresh full Git checkout; one parent; exact five-path delta",
+              }
+          
+          
+          def filesystem(path):
+              info = os.statvfs(path)
+              return {
+                  "device": path.stat().st_dev,
+                  "available_bytes": info.f_bavail * info.f_frsize,
+                  "total_bytes": info.f_blocks * info.f_frsize,
+                  "fragment_bytes": info.f_frsize,
+              }
+          
+          
+          def file_identity(path):
+              path = path.resolve(strict=True)
+              entry = path.stat()
+              need(stat.S_ISREG(entry.st_mode), "executable is not a regular file")
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for raw in iter(lambda: stream.read(1024 * 1024), b""):
+                      digest.update(raw)
+              after = path.stat()
+              need((entry.st_dev, entry.st_ino, entry.st_size, entry.st_mtime_ns)
+                   == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
+                   "executable changed during hashing")
+              return {
+                  "canonical_path": str(path), "bytes": entry.st_size,
+                  "sha256": digest.hexdigest(), "mode": stat.S_IMODE(entry.st_mode),
+              }
+          
+          
+          def toolchain(root):
+              cwd = root / "codex-rs"
+              commands = {
+                  "python": [sys.executable, "--version"],
+                  "rustc": ["rustc", "-vV"],
+                  "cargo": ["cargo", "--version"],
+                  "rustfmt": ["rustfmt", "--version"],
+                  "clippy": ["cargo", "clippy", "--version"],
+                  "just": ["just", "--version"],
+                  "nextest": ["cargo", "nextest", "--version"],
+              }
+              versions = {name: checked(argv, cwd) for name, argv in commands.items()}
+              need(re.search(r"^release: 1\.96\.0$", versions["rustc"], re.M) is not None,
+                   "pinned Rust 1.96.0 required")
+              need(re.search(r"^host: x86_64-unknown-linux-gnu$", versions["rustc"], re.M)
+                   is not None, "the prepared Linux x86_64 host differs")
+              need(versions["cargo"].startswith("cargo 1.96.0 "), "Cargo version differs")
+              need(versions["just"].strip() == "just 1.51.0", "just version differs")
+              need(versions["nextest"].startswith("cargo-nextest 0.9.103 "),
+                   "nextest version differs")
+              paths = {"python": Path(sys.executable)}
+              for name in ("rustc", "cargo", "rustfmt", "clippy-driver"):
+                  paths[name] = Path(checked(
+                      ["rustup", "which", "--toolchain", "1.96.0", name], cwd
+                  ).strip())
+              for name in ("just", "cargo-nextest"):
+                  value = shutil.which(name)
+                  need(value is not None, f"missing executable: {name}")
+                  paths[name] = Path(value)
+              return {
+                  "versions": versions,
+                  "executables": {name: file_identity(path) for name, path in paths.items()},
+                  "scope": "actual entrypoint binary pins and version outputs; not every shared library",
+              }
+          
+          
+          def cpu():
+              own = resource.getrusage(resource.RUSAGE_SELF)
+              children = resource.getrusage(resource.RUSAGE_CHILDREN)
+              return {
+                  "self_user_seconds": own.ru_utime, "self_system_seconds": own.ru_stime,
+                  "reaped_children_user_seconds": children.ru_utime,
+                  "reaped_children_system_seconds": children.ru_stime,
+              }
+          
+          
+          def check_record(path, spec, root, original_identity):
+              raw = regular_bytes(path, 2 * 1024 * 1024)
+              value = json.loads(raw)
+              need(value["schema_version"] == 1 and value["status"] == "passed"
+                   and value["exit_code"] == 0 and value["command_exit_code"] == 0
+                   and value["returncode"] == 0
+                   and value["timed_out"] is False
+                   and value["output_limit_exceeded"] is False,
+                   f"original command did not pass: {spec['id']}")
+              need(value["command"] == spec["argv"]
+                   and value["minimum_tests"] == spec["minimum_tests"]
+                   and value["source_sha"] == original_identity["commit"]
+                   and value["tested_sha"] == original_identity["commit"]
+                   and value["base_sha"] == BASE and value["lane"] == "source-head",
+                   "original command identity differs")
+              expected_git = {
+                  "commit": original_identity["commit"], "tree": original_identity["tree"],
+                  "parents": [BASE], "dirty": False,
+              }
+              need(value["before"] == value["after"] == expected_git,
+                   "original command changed Git identity")
+              need(value["working_directory"] == str(root / "codex-rs"),
+                   "original command working directory differs")
+              log_name = value["log_file"]
+              need(Path(log_name).name == log_name and log_name.startswith(path.name + ".")
+                   and log_name.endswith(".log"), "original log name differs")
+              log = regular_bytes(path.parent / log_name, 64 * 1024 * 1024)
+              need(len(log) == value["log_bytes"]
+                   and hashlib.sha256(log).hexdigest() == value["log_sha256"],
+                   "original raw log pin differs")
+              return value, log
+          
+          
+          def exact_test_evidence(target, output, record, log):
+              raw = regular_bytes(target / "nextest/local/junit.xml", 8 * 1024 * 1024)
+              need(b"<!DOCTYPE" not in raw and b"<!ENTITY" not in raw, "unexpected XML declarations")
+              report = ET.fromstring(raw)
+              need(report.tag == "testsuites", "unexpected nextest JUnit root")
+              suites = report.findall("testsuite")
+              need(len(suites) == 1, "expected one selected library suite")
+              cases = suites[0].findall("testcase")
+              names = [case.attrib.get("name") for case in cases]
+              need(len(names) == 18 and len(set(names)) == 18
+                   and set(names) == set(EXPECTED_TESTS), "exact selected 18 names differ")
+              suite_name = suites[0].attrib.get("name")
+              need(bool(suite_name) and all(case.attrib.get("classname") == suite_name
+                                          for case in cases), "test binary identity differs")
+              for case in cases:
+                  need(all(child.tag in {"system-out", "system-err", "properties"}
+                           for child in case), "non-success, skipped or retry testcase")
+              need(record["observed_passed_tests"] == 18
+                   and record["observed_failed_tests"] == 0, "original terminal summary differs")
+              text = re.sub(r"\x1b\[[0-9;]*m", "", log.decode("utf-8"))
+              summaries = re.findall(
+                  r"Summary[^\n]*?(\d+) tests? run: ([^\n]+)", text
+              )
+              need(len(summaries) == 1 and summaries[0][0] == "18"
+                   and re.search(r"(?:^|[ ,])18 passed(?:[ (,]|$)", summaries[0][1])
+                   is not None, "one exact 18-test terminal summary required")
+              skipped = re.findall(r"(\d+) skipped", summaries[0][1])
+              need(len(skipped) <= 1, "ambiguous filtered count")
+              write_new(output / "JUNIT.original.xml", raw)
+              result = {
+                  "scope": "exact selected tests; unselected library tests remain outside this gate",
+                  "expected_names": sorted(EXPECTED_TESTS), "observed_names": sorted(names),
+                  "selected_count": 18, "selected_passed": 18,
+                  "selected_skipped_or_ignored": 0, "selected_retries": 0,
+                  "unselected_skipped_reported": int(skipped[0]) if skipped else None,
+                  "terminal_summary_fields": list(summaries[0]),
+                  "test_binary_id": suite_name, "original_junit": pin(raw),
+                  "nextest_source_note": "0.9.103 JUnit omits TestSkipped; all 18 exact successful names are required",
+              }
+              write_json_new(output / "EXACT_18.json", result)
+              return result
+          
+          
+          def prepare(root, output, target):
+              need(not target.exists() and not target.is_symlink(), "target is not fresh")
+              need({p.name for p in output.iterdir()} == {"OWNER.py"}, "output directory is not fresh")
+              identity = source_identity(root)
+              admission = {
+                  "schema": "hepta.typed-feature-v2-targeted-admission.v123.1",
+                  "status": "SOURCE_BOUND_NO_COMMANDS_EXECUTED",
+                  "source": identity,
+                  "owner": pin(regular_bytes(output / "OWNER.py", 128 * 1024)),
+                  "target": str(target), "output": str(output),
+                  "commands": COMMANDS, "expected_selected_tests": sorted(EXPECTED_TESTS),
+                  "filesystem": filesystem(output),
+                  "job_wall_minutes": 120, "cpu_os_limit_claim": False,
+                  "run_id": os.environ["GITHUB_RUN_ID"],
+                  "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              }
+              write_json_new(output / "ADMISSION.json", admission)
+              print(json.dumps({"status": admission["status"], "source": identity["commit"]}))
+          
+          
+          def execute(root, output, target):
+              began = time.monotonic()
+              start_cpu = cpu()
+              admission = json.loads(regular_bytes(output / "ADMISSION.json", 128 * 1024))
+              result = {
+                  "schema": "hepta.typed-feature-v2-targeted-result.v123.1",
+                  "status": "RUNNING", "commands": [], "error": None,
+                  "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                  "scope": "fmt + original just test selected18 + scoped Clippy; no model/native quality claim",
+                  "reservation": {"job_wall_minutes": 120, "hard_aggregate_cpu_bound": None},
+              }
+              result_path = output / "RESULT.json"
+              write_json_new(result_path, result)
+              success = False
+              try:
+                  before = source_identity(root)
+                  need(before == admission["source"], "source changed since admission")
+                  need(pin(regular_bytes(output / "OWNER.py", 128 * 1024)) == admission["owner"],
+                       "owner changed since admission")
+                  need(admission["commands"] == COMMANDS
+                       and admission["target"] == str(target) and admission["output"] == str(output)
+                       and admission["run_id"] == os.environ["GITHUB_RUN_ID"]
+                       and admission["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"],
+                       "admission belongs to a different invocation")
+                  result["before"] = before
+                  result["toolchain"] = toolchain(root)
+                  result["filesystem_before"] = filesystem(output)
+                  target.mkdir(mode=0o700)
+                  need(not (target / "nextest/local/junit.xml").exists(), "stale JUnit present")
+                  module_path = root / "scripts/hepta_ci_exec.py"
+                  spec = importlib.util.spec_from_file_location("_fixed_hepta_ci_exec", module_path)
+                  need(spec is not None and spec.loader is not None, "original CI runner unavailable")
+                  module = importlib.util.module_from_spec(spec)
+                  spec.loader.exec_module(module)
+                  os.chdir(root / "codex-rs")
+                  for command in COMMANDS:
+                      record_path = output / (command["id"] + ".json")
+                      code = module.run(
+                          record_path, command["argv"],
+                          minimum_tests=command["minimum_tests"],
+                          timeout_seconds=command["timeout_seconds"],
+                      )
+                      result["commands"].append({
+                          "id": command["id"], "returned_exit_code": code,
+                          "record": pin(regular_bytes(record_path, 2 * 1024 * 1024)),
+                      })
+                      need(code == 0, f"original {command['id']} command failed; no later command dispatched")
+                      record, log = check_record(record_path, command, root, before)
+                      if command["id"] == "targeted18":
+                          result["exact18"] = exact_test_evidence(target, output, record, log)
+                  result["status"] = "TARGETED_SOURCE_QUALIFIED_NOT_NATIVE_OR_MODEL_QUALITY"
+                  success = True
+              except BaseException as error:
+                  result["status"] = "FAILED"
+                  result["error"] = {"type": type(error).__name__, "message": str(error)}
+              finally:
+                  try:
+                      after = source_identity(root)
+                      result["after"] = after
+                      need(after == admission["source"], "source after differs")
+                      need(pin(regular_bytes(output / "OWNER.py", 128 * 1024)) == admission["owner"],
+                           "owner after differs")
+                      result["filesystem_after"] = filesystem(output)
+                  except BaseException as error:
+                      success = False
+                      result["status"] = "FAILED"
+                      result["final_source_error"] = {"type": type(error).__name__, "message": str(error)}
+                  finish_cpu = cpu()
+                  result["cpu_observation"] = {
+                      "start": start_cpu, "finish": finish_cpu,
+                      "delta": {key: finish_cpu[key] - start_cpu[key] for key in start_cpu},
+                      "scope": "owner and reaped children; tool installation and runner tails are outside this sample",
+                  }
+                  result["elapsed_owner_seconds"] = time.monotonic() - began
+                  result["source_unchanged"] = result.get("before") == result.get("after") == admission["source"]
+                  replace_owned_result(result_path, result)
+                  manifest = {}
+                  for path in sorted(output.iterdir()):
+                      need(path.is_file() and not path.is_symlink(), "unexpected evidence entry")
+                      manifest[path.name] = pin(regular_bytes(path, 64 * 1024 * 1024))
+                  write_json_new(output / "OUTPUT_MANIFEST.json", {
+                      "schema": "hepta.typed-feature-v2-targeted-output.v123.1",
+                      "self_excluded": True, "files": manifest,
+                  })
+              print(json.dumps({
+                  "status": result["status"], "completed_command_count": len(result["commands"]),
+                  "source_unchanged": result["source_unchanged"],
+              }))
+              return 0 if success else 1
+          
+          
+          def main():
+              need(len(sys.argv) == 2 and sys.argv[1] in {"prepare", "run"}, "expected prepare or run")
+              root, output, target = locations()
+              if sys.argv[1] == "prepare":
+                  prepare(root, output, target)
+                  return 0
+              return execute(root, output, target)
+          
+          
+          if __name__ == "__main__":
+              raise SystemExit(main())
+          PY
+          python3 "$QUAL_ROOT/OWNER.py" prepare
+
+      - name: Install normal native build prerequisites
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev
+
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        timeout-minutes: 10
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt,rust-src
+
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        timeout-minutes: 10
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Resolve the original checksum-verified V8 artifact pair
+        timeout-minutes: 10
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Run original format, exact selected eighteen tests, and scoped Clippy
+        timeout-minutes: 87
+        run: python3 "$QUAL_ROOT/OWNER.py" run
+
+      - name: Preserve complete original records and logs
+        if: ${{ always() }}
+        timeout-minutes: 5
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-typed-v2-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.QUAL_ROOT }}/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6

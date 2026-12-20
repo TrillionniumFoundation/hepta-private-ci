@@ -728,3 +728,6 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         digest_before,
     );
 }
+
+#[path = "neuron_feature_execution_v2_tests.rs"]
+mod feature_execution_v2;

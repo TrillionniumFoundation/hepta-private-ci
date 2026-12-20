@@ -24,8 +24,12 @@ use codex_hepta_types::StableId;
 
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
+#[path = "neuron_feature_execution_v2.rs"]
+mod feature_execution_v2;
 #[path = "neuron_feature_plan_v2.rs"]
 mod feature_plan_v2;
+pub use feature_execution_v2::NeuronFeatureBackendV2;
+pub use feature_execution_v2::NeuronFeatureExecutionV2;
 pub use feature_plan_v2::NeuronFeaturePlanV2;
 
 const MAX_BATCH: usize = 256;
