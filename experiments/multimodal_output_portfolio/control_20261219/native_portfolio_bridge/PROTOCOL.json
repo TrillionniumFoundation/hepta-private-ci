@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.ndu.native-portfolio.protocol.v1",
+  "source_files": [
+    "verify_native_bridge.py",
+    "PROTOCOL.json",
+    "METHOD_ZH.md"
+  ],
+  "inputs": {
+    "../episode_calibration/RESULTS.json.gz": "d033fd886369f6c3a271d90cee53800891ca6df78e40f19d9ab61e5f12ee5562",
+    "../episode_calibration/calibration_core.py": "cced9180d53ac5c7a2615deb6e3f6ea97eb08e0978d76328f9c556ec86d8db56",
+    "../../control_20261214/LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "../../control_20261214/learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "../../control_20261214/constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "../../control_20261214/CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef",
+    "../../control_20261214/ROBUSTNESS_RESULTS.json": "b454ae926656babdf624c284aca35a37f9615b884f648b8a42e843c1c522fda3",
+    "../portfolio_execution/portfolio_executor.py": "341605d26f24ededeb222bc09d69dd0beaf044d319f171c9256f671878c5427e",
+    "../portfolio_execution/verify_execution.py": "58653fa71cc35c25a631b6c0cb5d44c0845a40ad205df3e9f3f5da2664a7f752",
+    "../portfolio_execution/EXECUTION_PROTOCOL.json": "176dd3808a3b241d43f8750cc877ad183282cb9ddb90af623441addd300c49a6",
+    "../portfolio_execution/root_lottery.hia": "c3d4fa23b82b739e0800268d31c256a1b332eb9650852f3a3c4a1819ec35b1f2",
+    "../portfolio_execution/hia_actual/root_lottery.so": "61f682cd4c76af7ee14bb3c9934f0687014ae5cd1186e96f28845a7df35079af",
+    "../portfolio_execution/hia_actual/core.json": "0ce79ee7f448db9511d3962fa05e7d5c83a69efa9fddbbff177dcd86fbdf3647",
+    "../portfolio_execution/hia_actual/build_receipt.json": "ba22f62c6daadbeb74d723ca12e75d61fce7ab44840a5502eb32431cd943d51d",
+    "../portfolio_execution/hia_actual/machine_proof_evidence.json": "4ea93f527f21872aebc6e56092254f9ebcad561522da8bbc78dc978eda881f58"
+  },
+  "native_image": "../portfolio_execution/hia_actual/root_lottery.so",
+  "prior_execution_freeze": "7ea0c36bad9d9b03d8369236a8f0a104df85f22c",
+  "HIA_source_freeze": "e6088cb385322e0189b71b57d2429af900f0b726",
+  "scope": "Actual HIA native root decision controlling every admitted complete finite-model episode; same draws compare implementations, not new efficacy evidence",
+  "contexts": 128,
+  "profiles": [
+    "expected",
+    "entropic"
+  ],
+  "episodes_per_selected_lottery": 8192,
+  "native_calls_per_episode": 1,
+  "same_as_frozen_reference_seed": 2026121943,
+  "source_and_inputs_checked_before_import_or_native_load": true,
+  "limits": {
+    "scientific_wall_seconds": 300,
+    "outer_wall_seconds": 330,
+    "memory_bytes": 2147483648,
+    "cpu_cores": 1
+  },
+  "retention": "All refusals, attempts, output/component/terminal identities and mismatches; no outcome-dependent retry",
+  "training_updates": 0,
+  "real_media_generation": false,
+  "speedup_or_production_adoption_claimed": false
+}
