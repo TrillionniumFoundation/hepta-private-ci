@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.fixed677d.same-CE.dual-DP.v1.prepared-process",
+  "scientific_dispatch": "not_performed",
+  "only_launcher": "ROOT",
+  "preferred_cloud": {
+    "status": "no current task admission evidence; preserve prior normal private-input and resource blockers",
+    "data_must_remain_private": true,
+    "no_inline_cloud_bypass": true,
+    "no_SSH_or_alternative_router": true,
+    "reviewed_actual_sources": {
+      "adoption": "91f279cbcf0e0c18eb67d14d1ce9bd3c1c33d60b",
+      "base": "7b440647992d6a19747b72552a3be602a9542584",
+      "current_runner": "c0f712d8144b0636fa3924c79a3f211635e5d627",
+      "resource_profiles": "0f1244b4ad9fc9041b976fa5c521abaad0e75494",
+      "adapter": "cecd2673c5976f816f334afce68f6f603a80bd19"
+    },
+    "new_cloud_observation": false
+  },
+  "authorized_fallbacks": [
+    "one local stdlib process after complete source/peer review",
+    "otherwise one separately frozen ordinary private Actions carrier with identical source and inputs"
+  ],
+  "selected_for_author_execution": null,
+  "normal_local_request": {
+    "tool": "exec_command",
+    "args": {
+      "cmd": "exec '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' '-I' '-S' '-B' '-u' '/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/dual_dp.py' '5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535' '/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/INPUT.json' 'c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641' '/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/data-source' '/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_result_v1_run_01'",
+      "workdir": "/workspace/scratch/722d298732ac",
+      "shell": "bash",
+      "login": false,
+      "yield_time_ms": 1000,
+      "max_output_tokens": 4000
+    },
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/dual_dp.py",
+      "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535",
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/INPUT.json",
+      "c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641",
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/data-source",
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_result_v1_run_01"
+    ]
+  },
+  "local_staging": {
+    "science_sources_already_present": {
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/dual_dp.py": {
+        "bytes": 45549,
+        "git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4",
+        "sha256": "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535"
+      },
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/INPUT.json": {
+        "bytes": 62071,
+        "git_blob": "c62fe40373b6dd983e73793d1b15dd303e6ebcc2",
+        "sha256": "c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641"
+      },
+      "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/MAPPING.json": {
+        "bytes": 261403,
+        "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+        "git_blob": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+        "lines": 1
+      }
+    },
+    "archive_copy_source": "/workspace/scratch/722d298732ac/.audit_tmp/originals_59_failed_prefix.zip.xz",
+    "archive_copy_destination": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz",
+    "archive_bytes": 3961184,
+    "archive_sha256": "27a5632dddea320ed38e48bc64d1fa57162f48482e750319930e97e25a82b130",
+    "only_data_staging_by_ROOT": true,
+    "archive_copy_not_created_by_author": true,
+    "output_must_be_absent": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_result_v1_run_01"
+  },
+  "resources": {
+    "DP_rational_bits": 512,
+    "RLIMIT_AS_bytes": 268435456,
+    "RLIMIT_CORE": 0,
+    "RLIMIT_CPU": [
+      160,
+      161
+    ],
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "RLIMIT_NOFILE": 32,
+    "allowed_CPU_affinity_count": 1,
+    "cgroup_claim": false,
+    "child_processes": 0,
+    "external_watchdog_enforced": false,
+    "hard_exit_wall_seconds": 175,
+    "interrupt_wall_seconds": 170,
+    "network_calls": 0,
+    "nice_minimum": 15,
+    "python": "3.12.16",
+    "self_hard_exit_seconds": 175,
+    "soft_CPU_seconds": 150,
+    "soft_wall_seconds": 165,
+    "work_units": 8000000
+  },
+  "scope": {
+    "source_clock_starts_at_main_after_stdlib_imports": true,
+    "source_hard_wall_seconds": 175,
+    "exec_command_has_no_independent_timeout_field": true,
+    "no_claim_of_an_installed_outer_watchdog": true,
+    "whole_native_wall_must_be_saved": true,
+    "cgroup_limit_claim": false,
+    "source_child_processes": 0,
+    "network_calls": 0,
+    "no_Torch_or_training": true,
+    "self_hard_exit_seconds": 175,
+    "external_watchdog_enforced": false
+  },
+  "completion": {
+    "required_normal_exit": true,
+    "exit0_alone_is_not_an_optimality_or_full_output_claim": true,
+    "success_status": "BOUNDED_DUAL_MENU_COMPLETE",
+    "complete_files": 14,
+    "source_enforced_total_bytes": 4194304,
+    "individual_caps_sum": 4083712,
+    "full_originals_and_manifest_sha_required": true,
+    "unknown_prefix_retained": true,
+    "new_NN_or_weight_acceptance": false
+  },
+  "source": {
+    "bytes": 45549,
+    "git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4",
+    "sha256": "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535"
+  },
+  "input": {
+    "bytes": 62071,
+    "git_blob": "c62fe40373b6dd983e73793d1b15dd303e6ebcc2",
+    "sha256": "c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641"
+  },
+  "mapping": {
+    "bytes": 261403,
+    "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+    "git_blob": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+    "lines": 1
+  },
+  "budget": {
+    "bytes": 4002,
+    "sha256": "d34ee5c59767abfa9940257c8120abdd32146467aca2617cee2bdc12c032bf3d",
+    "git_blob": "0f02f2795b10f04af218c0ed5ac3028e110a2f1a",
+    "lines": 207
+  },
+  "method": {
+    "bytes": 11524,
+    "sha256": "f838a70f06d2fd679ffec6695c0c0f98fc8387ea5627a9501dea5b97301581e3",
+    "git_blob": "20def4fac23a9abad3b52b90e8bf94e2d66d67e9",
+    "lines": 101
+  },
+  "feature_tightening_proof": "541aae7989ffad17759fd5f1ce80d3834f90744c",
+  "feature_tightening_delivery": "2e7fe1423f10a20c11249ecf58888c4bcbf8b486",
+  "actual": {
+    "native_terminal": null,
+    "CPU": null,
+    "RSS": null,
+    "wall": null,
+    "exp_intervals": null,
+    "dual_bound": null
+  },
+  "metadata_correction": {
+    "source_literal_delta": "4bc3b3b1f89eee4f5fa0dbbaa010677bf686407e",
+    "operators_schedule_resources_changed": false
+  }
+}

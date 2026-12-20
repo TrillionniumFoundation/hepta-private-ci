@@ -1,0 +1,257 @@
+{
+  "schema": "hepta.fixed677d.same-CE.dual-DP.independent-static-checks.v1",
+  "all_passed": true,
+  "count": 46,
+  "source": {
+    "git_blob": "cb1ccd447f3ffb975d357022e7ebe825c786566f",
+    "bytes": 45519,
+    "sha256": "d133657b9496e1e5c1d16b6d8d9962db32cac16eb59bf1a497aa65d0b1fceb84",
+    "lf_lines": 879
+  },
+  "final_method": {
+    "git_blob": "20def4fac23a9abad3b52b90e8bf94e2d66d67e9",
+    "bytes": 11524,
+    "sha256": "f838a70f06d2fd679ffec6695c0c0f98fc8387ea5627a9501dea5b97301581e3"
+  },
+  "checks": [
+    {
+      "name": "quality_and_floor_LCM",
+      "passed": true,
+      "detail": {
+        "decimal": "3377596642099200000",
+        "bits": 62,
+        "v2": 21,
+        "odd": "1610563584375"
+      }
+    },
+    {
+      "name": "grid_common_denominator",
+      "passed": true,
+      "detail": {
+        "bits": 233
+      }
+    },
+    {
+      "name": "conditional_DP_denominator_bit_bound",
+      "passed": true,
+      "detail": {
+        "bits": 243
+      }
+    },
+    {
+      "name": "global_average_denominator_bit_bound",
+      "passed": true,
+      "detail": {
+        "bits": 246
+      }
+    },
+    {
+      "name": "conservative_retained_numerator_bits",
+      "passed": true,
+      "detail": {
+        "bound_bits": 271,
+        "note": "Symbolic |retained arithmetic|<2^25 on this fixed finite matrix/menu; not a temporary-integer or arbitrary LP bound."
+      }
+    },
+    {
+      "name": "source_complete_identity",
+      "passed": true,
+      "detail": {
+        "git_blob": "cb1ccd447f3ffb975d357022e7ebe825c786566f",
+        "bytes": 45519,
+        "sha256": "d133657b9496e1e5c1d16b6d8d9962db32cac16eb59bf1a497aa65d0b1fceb84",
+        "lf_lines": 879
+      }
+    },
+    {
+      "name": "input_complete_identity",
+      "passed": true,
+      "detail": {
+        "git_blob": "9ce26cab1a5cbf4e5eee37afd2f79a9bce754771",
+        "bytes": 62032,
+        "sha256": "b58b4259a087771fce1a5739bb2fd2ad4ece50b38a43ace66f2605ea3f6d4166",
+        "lf_lines": 1
+      }
+    },
+    {
+      "name": "method_complete_identity",
+      "passed": true,
+      "detail": {
+        "git_blob": "49f288d21a7509b8226963a13ca4d89502e0704c",
+        "bytes": 11530,
+        "sha256": "ec4f897af4fa413a509e7b537b998ff5ee1af0a4fc3cef855fee230fcc19a646",
+        "lf_lines": 101
+      }
+    },
+    {
+      "name": "budget_complete_identity",
+      "passed": true,
+      "detail": {
+        "git_blob": "ec6c1624979ab04135a8e58f484501b2478ac51a",
+        "bytes": 3957,
+        "sha256": "878ac81f4b07492a89a4c910188e92eae4ed3d042114be55c390dc12a068eb20",
+        "lf_lines": 206
+      }
+    },
+    {
+      "name": "input_source_SHA",
+      "passed": true
+    },
+    {
+      "name": "original_public_matrix_source",
+      "passed": true
+    },
+    {
+      "name": "feature_data_independent",
+      "passed": true,
+      "detail": "541aae proof / db974 report"
+    },
+    {
+      "name": "two_fixed_domains",
+      "passed": true
+    },
+    {
+      "name": "fixed_centers",
+      "passed": true
+    },
+    {
+      "name": "original_interval_identity",
+      "passed": true
+    },
+    {
+      "name": "bounded_menus",
+      "passed": true
+    },
+    {
+      "name": "exponent_arguments_below_half",
+      "passed": true
+    },
+    {
+      "name": "exp_max_terms",
+      "passed": true
+    },
+    {
+      "name": "log_max_calls_terms",
+      "passed": true
+    },
+    {
+      "name": "quality_subtraction",
+      "passed": true
+    },
+    {
+      "name": "feature_or_text_join",
+      "passed": true
+    },
+    {
+      "name": "average_before_min",
+      "passed": true
+    },
+    {
+      "name": "alias_sign",
+      "passed": true
+    },
+    {
+      "name": "independent_original_columns",
+      "passed": true
+    },
+    {
+      "name": "witness_modified_objective",
+      "passed": true
+    },
+    {
+      "name": "conditional_mix_once",
+      "passed": true
+    },
+    {
+      "name": "strict_log_lower_direction",
+      "passed": true
+    },
+    {
+      "name": "two_rounding_errors",
+      "passed": true
+    },
+    {
+      "name": "cache_original_endpoints",
+      "passed": true
+    },
+    {
+      "name": "same_coeff_baseline",
+      "passed": true
+    },
+    {
+      "name": "zero_before_grid",
+      "passed": true
+    },
+    {
+      "name": "strict_grid_update",
+      "passed": true
+    },
+    {
+      "name": "no_adopt",
+      "passed": true
+    },
+    {
+      "name": "resource_unknown",
+      "passed": true
+    },
+    {
+      "name": "same_generator",
+      "passed": true
+    },
+    {
+      "name": "fixed_kappa_unit_interval",
+      "passed": true
+    },
+    {
+      "name": "no_model_library_import",
+      "passed": true
+    },
+    {
+      "name": "only_declared_interval_dynamic_load",
+      "passed": true
+    },
+    {
+      "name": "cap_consistency",
+      "passed": true
+    },
+    {
+      "name": "output_sum",
+      "passed": true
+    },
+    {
+      "name": "complete_source_read_extent",
+      "passed": true
+    },
+    {
+      "name": "method_one_occurrence",
+      "passed": true
+    },
+    {
+      "name": "method_forward",
+      "passed": true
+    },
+    {
+      "name": "method_reverse",
+      "passed": true
+    },
+    {
+      "name": "process_same_source_input",
+      "passed": true
+    },
+    {
+      "name": "local_outer_watchdog_not_invented",
+      "passed": true
+    }
+  ],
+  "denominator_arithmetic": {
+    "D": "3377596642099200000",
+    "v2": 21,
+    "odd": "1610563584375",
+    "H0_bits": 233,
+    "conditional_bits": 243,
+    "global_bits": 246,
+    "loose_numerator_bits": 271
+  },
+  "scientific_function_executions": 0,
+  "methodology": "Source text, fixed saved-data integers and manual algebra. No AST/exp/log/DP/optimizer/model/H/CI/ref."
+}

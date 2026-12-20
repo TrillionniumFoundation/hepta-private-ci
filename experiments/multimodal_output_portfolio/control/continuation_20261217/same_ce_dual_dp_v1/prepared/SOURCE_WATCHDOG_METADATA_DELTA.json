@@ -1,0 +1,22 @@
+{
+  "schema": "exact-text-replacement.v1",
+  "before": {
+    "bytes": 45519,
+    "sha256": "d133657b9496e1e5c1d16b6d8d9962db32cac16eb59bf1a497aa65d0b1fceb84",
+    "git_blob": "cb1ccd447f3ffb975d357022e7ebe825c786566f"
+  },
+  "after": {
+    "bytes": 45549,
+    "sha256": "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535",
+    "git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4"
+  },
+  "replacements": [
+    {
+      "before": "'science_outer_timeout_seconds': 180",
+      "after": "'self_hard_exit_seconds': 175, 'external_watchdog_enforced': False",
+      "count": 1
+    }
+  ],
+  "reverse_exact": true,
+  "scope": "Receipt metadata only. Operators, schedule, time/resource enforcement unchanged."
+}

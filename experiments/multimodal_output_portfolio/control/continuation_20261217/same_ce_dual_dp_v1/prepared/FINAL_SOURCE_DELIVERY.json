@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.fixed677d.same-CE.dual-DP.v1.final-source-delivery",
+  "status": "final frozen source and prepared proposal preserved; actual run is separately recorded",
+  "payloads": [
+    {
+      "name": "dual_dp.py",
+      "bytes": 45549,
+      "lines": 879,
+      "sha256": "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535",
+      "git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4",
+      "role": "frozen scientific source actually used",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 62071,
+      "lines": 1,
+      "sha256": "c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641",
+      "git_blob": "c62fe40373b6dd983e73793d1b15dd303e6ebcc2",
+      "role": "frozen input actually used",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "MAPPING.json",
+      "bytes": 261403,
+      "lines": 1,
+      "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+      "git_blob": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+      "role": "original public-history occupancy mapping; feature rows are explicit in source",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "METHOD_AND_RESOURCE_PLAN.md",
+      "bytes": 11524,
+      "lines": 101,
+      "sha256": "f838a70f06d2fd679ffec6695c0c0f98fc8387ea5627a9501dea5b97301581e3",
+      "git_blob": "20def4fac23a9abad3b52b90e8bf94e2d66d67e9",
+      "role": "method proof with resource wording superseded as noted below",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "BUDGET.json",
+      "bytes": 4002,
+      "lines": 207,
+      "sha256": "d34ee5c59767abfa9940257c8120abdd32146467aca2617cee2bdc12c032bf3d",
+      "git_blob": "0f02f2795b10f04af218c0ed5ac3028e110a2f1a",
+      "role": "final source-enforced bounds; no external watchdog claim",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 6931,
+      "lines": 165,
+      "sha256": "0c2f0bbc911c104c4302e997e34e73a6210b17ecd7468f5b5c4c16573cf7d8c1",
+      "git_blob": "c4652c3c12501891e3c11ff5e3dd3647b11adf7b",
+      "role": "prepared request only; not the actual launcher command",
+      "published_normal_git_blob": true
+    },
+    {
+      "name": "SOURCE_WATCHDOG_METADATA_DELTA.json",
+      "bytes": 718,
+      "lines": 22,
+      "sha256": "24ea5d269b137c678a0ba534cebf659b8dd74819d6d70cbf2d01fe2a19d6e7f5",
+      "git_blob": "4bc3b3b1f89eee4f5fa0dbbaa010677bf686407e",
+      "role": "unique receipt-metadata literal change",
+      "published_normal_git_blob": true
+    }
+  ],
+  "source_delta_check": {
+    "source_unique_literal_reverse_and_forward_exact": true,
+    "old_git_blob": "cb1ccd447f3ffb975d357022e7ebe825c786566f",
+    "new_git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4",
+    "actual_source_original_equals_final_local": true,
+    "actual_input_original_equals_final_local": true,
+    "operator_or_schedule_execution": false
+  },
+  "effective_resource_metadata": {
+    "external_watchdog_enforced": false,
+    "self_hard_exit_seconds": 175,
+    "source_clock_starts_at_main_after_stdlib_imports": true,
+    "source_soft_CPU_seconds": 150,
+    "source_soft_wall_seconds": 165,
+    "source_interrupt_wall_seconds": 170,
+    "source_RLIMIT_CPU": [
+      160,
+      161
+    ],
+    "source_RLIMIT_AS_bytes": 268435456,
+    "cgroup_hard_limit_claim": false,
+    "historical_method_sentence": "METHOD_AND_RESOURCE_PLAN.md line 89: 本版本正常外层180秒",
+    "correction": "The cited 180-second external envelope was a proposal, not an installed watchdog. Final SOURCE/INPUT/BUDGET/PROCESS explicitly declare external_watchdog_enforced=false and self_hard_exit_seconds=175. No numerical operator, schedule, or resource-enforcement code changed."
+  },
+  "existing_proof_and_data_bindings": {
+    "public_protocol": "3f26c003ecdcfe0d1599a4c59582eb2316082b94",
+    "public_mapping": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+    "public_mapping_delivery": "36585f23342522ecba1a5b6ba93cc462167a7ccd",
+    "public_mapping_peer": "9af446b2502995f74a2c21299e48ebf8fd18d865",
+    "feature_proof": "541aae7989ffad17759fd5f1ce80d3834f90744c",
+    "feature_delivery": "2e7fe1423f10a20c11249ecf58888c4bcbf8b486",
+    "method_wording_delta": "dad0a8d26c7dbdcb9d9c3875748cfe3f73e74b1c",
+    "interval_core": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+    "fixed_private_data_commit": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+    "archive_member_computed_git_pins": "Computed original ZIP member identities need not be separately published blobs; resolve original members through the pinned archive. All fourteen actual outputs below were separately created and full-read back."
+  },
+  "actual": {
+    "full_originals_delivery": "8cd3dd92f3f66b178073d06d63d9e30c14e9a5ec",
+    "reported_ROOT_exec_session": 63907,
+    "actual_command_prefix": [
+      "python3",
+      "-B"
+    ],
+    "actual_output_directory": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/actual_local_one",
+    "differs_from_prepared_PROCESS": {
+      "interpreter_resolved_by_PATH": true,
+      "isolated_I": false,
+      "no_site_S": false,
+      "unbuffered_u": false,
+      "output_directory_different": true
+    },
+    "source_and_input_exact_same": true,
+    "status": "BOUNDED_DUAL_MENU_COMPLETE",
+    "receipt_exit_code": 0,
+    "files": 14,
+    "total_bytes": 1285835,
+    "native_launcher_record": "ROOT owns the original normal tool/terminal record; no command identity is retroactively changed.",
+    "no_rerun_to_match_proposal": true
+  },
+  "scientific_scope": {
+    "fixed_generator_checkpoint_SHA256": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+    "original_quality_floors_checkpoint_SHA256": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+    "public_and_feature_actor_only_upper_bounds": true,
+    "finite_nonnegative_multiplier_menu_not_global_optimality": true,
+    "new_policy_or_model_adoption": false,
+    "changed_generator_must_have_new_mapping_and_coefficients": true,
+    "original_science_reexecution_by_author": false,
+    "ref_changes_by_author": false
+  }
+}
