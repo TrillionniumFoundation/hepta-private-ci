@@ -32,6 +32,12 @@ pub enum NduError {
     },
     UnknownAxis(String),
     DuplicateAxis(String),
+    NegativeContributionValue {
+        candidate: String,
+        organ: String,
+        field: &'static str,
+        axis: String,
+    },
     NegativeCeiling(String),
     MissingAggregationRule(String),
     DuplicateAggregationRule(String),
@@ -88,6 +94,7 @@ impl NduError {
             Self::MissingAxis { .. }
             | Self::UnknownAxis(_)
             | Self::DuplicateAxis(_)
+            | Self::NegativeContributionValue { .. }
             | Self::NegativeCeiling(_)
             | Self::MissingAggregationRule(_)
             | Self::DuplicateAggregationRule(_)
@@ -157,6 +164,15 @@ impl fmt::Display for NduError {
             }
             Self::UnknownAxis(axis) => write!(formatter, "unknown utility axis: {axis}"),
             Self::DuplicateAxis(axis) => write!(formatter, "duplicate utility axis: {axis}"),
+            Self::NegativeContributionValue {
+                candidate,
+                organ,
+                field,
+                axis,
+            } => write!(
+                formatter,
+                "candidate {candidate} contribution from organ {organ} has negative {field} value for axis {axis}"
+            ),
             Self::NegativeCeiling(axis) => {
                 write!(formatter, "ceiling must be non-negative: {axis}")
             }

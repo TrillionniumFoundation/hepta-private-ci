@@ -7,27 +7,6 @@ pub(super) fn signed_fixture() -> (
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
     let mut value = fixture();
-    value.request.legal_candidates.candidates.insert(
-        /*index*/ 0,
-        LegalActionCandidateV1 {
-            candidate_id: id("abstain"),
-            support_digest: digest("abstain-support"),
-        },
-    );
-    let intuition = &mut value.inputs.intuition_request;
-    let mut abstain = intuition.candidates[0].clone();
-    abstain.candidate_id = id("abstain");
-    abstain.utility = FixedQ32::ZERO;
-    abstain.support_digest = digest("abstain-support");
-    intuition.candidates.insert(/*index*/ 0, abstain);
-    intuition.completeness.candidate_set_digest =
-        canonical_candidate_set_digest_v1(&intuition.candidates)
-            .expect("complete candidate digest");
-    intuition.completeness.canonical_order_digest =
-        canonical_candidate_order_digest_v1(&intuition.candidates)
-            .expect("complete candidate order");
-    intuition.completeness.candidate_count =
-        u32::try_from(intuition.candidates.len()).expect("candidate count");
     let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
@@ -58,6 +37,151 @@ pub(super) fn signed_fixture() -> (
     let (trust, signed) = evidence_fixture(&binding, wall_clock_ms().expect("clock"));
     value.inputs.signed_evaluation = Some(signed);
     (value, trust)
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn stale_utility_generation_is_rejected_before_owner_work() {
+    let mut value = fixture();
+    value.inputs.utility_contributions.generation = generation(6);
+    for contribution in &mut value.inputs.utility_contributions.contributions {
+        contribution.generation = generation(6);
+    }
+    let directory = tempfile::tempdir().expect("directory");
+    let runner = AgentdIntelligenceProductRunnerV1::new(
+        directory.path().join("authority.json"),
+        authority_verifier(),
+    )
+    .expect("runner");
+    runner.worker_slots.close();
+    assert!(matches!(
+        runner
+            .prepare(&product_test_coordinator(), value.request, value.inputs)
+            .await,
+        Err(AgentdIntelligenceProductError::UtilityGenerationMismatch {
+            expected,
+            actual,
+        }) if expected == generation(7) && actual == generation(6)
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn missing_utility_candidate_is_rejected_before_owner_work() {
+    let mut value = fixture();
+    value
+        .inputs
+        .utility_contributions
+        .contributions
+        .retain(|contribution| contribution.candidate_id.as_str() == "abstain");
+    let directory = tempfile::tempdir().expect("directory");
+    let runner = AgentdIntelligenceProductRunnerV1::new(
+        directory.path().join("authority.json"),
+        authority_verifier(),
+    )
+    .expect("runner");
+    runner.worker_slots.close();
+    assert!(matches!(
+        runner
+            .prepare(&product_test_coordinator(), value.request, value.inputs)
+            .await,
+        Err(AgentdIntelligenceProductError::UtilityCandidateSetMismatch)
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn extra_utility_candidate_is_rejected_before_owner_work() {
+    let mut value = fixture();
+    let mut extra = value.inputs.utility_contributions.contributions[0].clone();
+    extra.candidate_id = id("action.extra");
+    value.inputs.utility_contributions.contributions.push(extra);
+    let directory = tempfile::tempdir().expect("directory");
+    let runner = AgentdIntelligenceProductRunnerV1::new(
+        directory.path().join("authority.json"),
+        authority_verifier(),
+    )
+    .expect("runner");
+    runner.worker_slots.close();
+    assert!(matches!(
+        runner
+            .prepare(&product_test_coordinator(), value.request, value.inputs)
+            .await,
+        Err(AgentdIntelligenceProductError::UtilityCandidateSetMismatch)
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn utility_coverage_accepts_multiple_organs_and_contribution_orders() {
+    for reverse in [false, true] {
+        let (mut value, trust) = signed_fixture();
+        let secondary = value
+            .inputs
+            .utility_contributions
+            .contributions
+            .iter()
+            .cloned()
+            .map(|mut contribution| {
+                contribution.organ_id = id("observer");
+                contribution.utility[0].value = FixedQ32::ZERO;
+                contribution.support_digest = digest("observer-utility-support");
+                contribution
+            })
+            .collect::<Vec<_>>();
+        value
+            .inputs
+            .utility_contributions
+            .contributions
+            .extend(secondary);
+        value
+            .inputs
+            .utility_profile
+            .required_organs
+            .organ_ids
+            .push(id("observer"));
+        if reverse {
+            value.inputs.utility_contributions.contributions.reverse();
+        }
+        let utility = evaluate_candidates_with_policy(
+            value.inputs.utility_contributions.clone(),
+            value.inputs.utility_profile.clone(),
+            value.inputs.utility_scalarization.clone(),
+            value.inputs.utility_policy.clone(),
+        )
+        .expect("complete multi-organ utility");
+        value.inputs.neural_tick.ndu_digest = utility.evaluation_digest_v2;
+        let (_, neural) = sparse_tick(
+            &value.inputs.neural_config,
+            &value.inputs.neural_tick,
+            value.inputs.neural_previous.as_ref(),
+        )
+        .expect("neural input bound to actual utility");
+        value.inputs.intuition_request.state_digest = neural.checkpoint_after;
+        let directory = tempfile::tempdir().expect("directory");
+        let path = directory.path().join("authority.json");
+        write_authority_file(
+            &path,
+            &value.owners,
+            value.request.snapshot.revocation_frontier_digest(),
+        );
+        let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("host-root trust");
+        let outcome = runner
+            .prepare_and_admit(&mut product_test_coordinator(), value.request, value.inputs)
+            .await
+            .expect("matching coverage reaches the original owner flow");
+        let AgentdIntelligenceAdmittedOutcomeV1::Ready {
+            prepared,
+            run_receipt,
+        } = outcome
+        else {
+            panic!("valid multi-organ inputs must reach ready");
+        };
+        assert_eq!(
+            prepared.envelope.utility_receipt_digest,
+            utility.evaluation_digest_v2
+        );
+        assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

@@ -1,6 +1,8 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn action(name: &str, successor: &str, cost: f64) -> SngrActionShadowV1 {
@@ -51,6 +53,88 @@ fn test_graph() -> SngrGraphShadowV1 {
         ]),
         legal_actions: BTreeSet::from(["guess".to_owned(), "inspect".to_owned()]),
     }
+}
+
+fn chance_with_unavailable_successor(probability: f64) -> SngrGraphShadowV1 {
+    SngrGraphShadowV1 {
+        root: "root".to_owned(),
+        nodes: BTreeMap::from([
+            (
+                "root".to_owned(),
+                SngrGraphNodeShadowV1::Chance {
+                    outcomes: vec![
+                        chance("good", 1.0 - probability),
+                        chance("unavailable", probability),
+                    ],
+                },
+            ),
+            ("good".to_owned(), terminal(1.0)),
+            (
+                "unavailable".to_owned(),
+                SngrGraphNodeShadowV1::Decision {
+                    actions: vec![action("masked", "good", /*cost*/ 0.0)],
+                },
+            ),
+        ]),
+        legal_actions: BTreeSet::new(),
+    }
+}
+
+#[test]
+fn zero_mass_successor_does_not_enter_values_or_decision_trace() {
+    for probability in [0.0, -0.0] {
+        let graph = chance_with_unavailable_successor(probability);
+        let result = evaluate_sngr_graph_shadow(&graph).expect("feasible probability support");
+        assert_eq!(
+            (
+                result.root_utility,
+                result.node_values,
+                result.selected_actions,
+                result.unique_evaluated_nodes,
+                result.memoized_references,
+            ),
+            (
+                1.0,
+                BTreeMap::from([("good".to_owned(), 1.0), ("root".to_owned(), 1.0)]),
+                BTreeMap::new(),
+                2,
+                0,
+            )
+        );
+    }
+}
+
+#[test]
+fn every_positive_mass_successor_still_requires_a_legal_continuation() {
+    for probability in [f64::from_bits(1), 0.5] {
+        let graph = chance_with_unavailable_successor(probability);
+        assert_eq!(
+            evaluate_sngr_graph_shadow(&graph),
+            Err(SngrGraphShadowError::NoLegalAction)
+        );
+    }
+}
+
+#[test]
+fn zero_mass_successors_still_receive_full_graph_preflight() {
+    let mut missing = chance_with_unavailable_successor(/*probability*/ 0.0);
+    missing.nodes.remove("unavailable");
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&missing),
+        Err(SngrGraphShadowError::MissingSuccessor)
+    );
+
+    let mut cyclic = chance_with_unavailable_successor(/*probability*/ 0.0);
+    cyclic.nodes.insert(
+        "unavailable".to_owned(),
+        SngrGraphNodeShadowV1::Decision {
+            actions: vec![action("masked", "root", /*cost*/ 0.0)],
+        },
+    );
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&cyclic),
+        Err(SngrGraphShadowError::Cycle)
+    );
 }
 
 #[test]

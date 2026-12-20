@@ -508,7 +508,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         }],
     };
 
-    let intuition_candidates = vec![CalibratedActionCandidateV1 {
+    let mut intuition_candidates = vec![CalibratedActionCandidateV1 {
         candidate_id: id("action.read"),
         legal: true,
         hard_veto: false,
@@ -518,6 +518,11 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: digest("action-support"),
     }];
+    let mut abstain = intuition_candidates[0].clone();
+    abstain.candidate_id = id("abstain");
+    abstain.utility = FixedQ32::ZERO;
+    abstain.support_digest = digest("abstain-support");
+    intuition_candidates.insert(/*index*/ 0, abstain);
     let intuition_candidate_digest =
         canonical_candidate_set_digest_v1(&intuition_candidates).expect("candidate digest");
     let intuition_order_digest =
@@ -544,7 +549,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
             truncation_digest: digest("truncation"),
             candidate_set_digest: intuition_candidate_digest,
             canonical_order_digest: intuition_order_digest,
-            candidate_count: 1,
+            candidate_count: u32::try_from(intuition_candidates.len()).expect("candidate count"),
             omitted_count_bound: 0,
         },
         calibration: CalibrationArtifactV1 {
@@ -624,10 +629,16 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
                 state_digest: objective_digest,
                 generator_id: id("intelligence.control"),
                 grammar_digest: digest("legal-grammar"),
-                candidates: vec![LegalActionCandidateV1 {
-                    candidate_id: id("action.read"),
-                    support_digest: digest("action-support"),
-                }],
+                candidates: vec![
+                    LegalActionCandidateV1 {
+                        candidate_id: id("abstain"),
+                        support_digest: digest("abstain-support"),
+                    },
+                    LegalActionCandidateV1 {
+                        candidate_id: id("action.read"),
+                        support_digest: digest("action-support"),
+                    },
+                ],
                 support_floor_ppm: 1,
             },
             budget: CanonicalBudgetV1 {

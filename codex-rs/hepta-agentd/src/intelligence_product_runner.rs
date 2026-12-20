@@ -1,6 +1,7 @@
 //! Bounded execution of the existing canonical owner composition.
 
 use super::*;
+use std::collections::BTreeSet;
 
 impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
@@ -125,6 +126,24 @@ impl AgentdIntelligenceProductRunnerV1 {
             .collect::<Vec<_>>();
         if candidate_ids != intuition_ids {
             return Err(AgentdIntelligenceProductError::CandidateSetMismatch);
+        }
+        if inputs.utility_contributions.generation != request.snapshot.body_generation() {
+            return Err(AgentdIntelligenceProductError::UtilityGenerationMismatch {
+                expected: request.snapshot.body_generation(),
+                actual: inputs.utility_contributions.generation,
+            });
+        }
+        // Contributions are per organ, so compare candidate coverage without
+        // changing the intuition order or rejecting multiple organs per candidate.
+        let utility_candidate_ids = inputs
+            .utility_contributions
+            .contributions
+            .iter()
+            .map(|contribution| &contribution.candidate_id)
+            .collect::<BTreeSet<_>>();
+        let legal_candidate_ids = candidate_ids.iter().collect::<BTreeSet<_>>();
+        if utility_candidate_ids != legal_candidate_ids {
+            return Err(AgentdIntelligenceProductError::UtilityCandidateSetMismatch);
         }
 
         let snapshot = request.snapshot.clone();
