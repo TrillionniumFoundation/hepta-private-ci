@@ -1,0 +1,128 @@
+--- v1/optimize_two_stage_ndu.py
++++ exact_real_v2/optimize_two_stage_ndu.py
+@@ -229,20 +229,19 @@
+                      parameters, residual)
+ 
+ 
+-# Phase II driver; the preceding 8,999 bytes are unchanged adjoint definitions.
++# Exact-real Phase II v2; the preceding 8,999 bytes are unchanged adjoint definitions.
+ import hashlib, importlib.util, importlib.metadata, io, json, math, os
+ from pathlib import Path
+ import resource, signal, stat, struct, sys, time
+ from fractions import Fraction as F
+ START=time.monotonic()
+-SCHEMA="hepta.two-stage-shared-ndu-phase2.v1"
++SCHEMA="hepta.two-stage-shared-ndu-phase2.exact-real.v2"
+ FIXED={
+  "bundle":(670503,"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"),
+  "seed":(209280,"44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0"),
+  "polynomials":(19748,"fb348e1c4547d4255d6e458136ae82efad1ce431157f4d2da87aea1c7451f093"),
+  "independent_report":(22377,"160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91"),
+  "independent_final":(471,"11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c"),
+- "f32_candidate":(7553,"4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c"),
+  "exact_R":(15300,"f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a"),
+  "catalog_reader":(48773,"1654ff5427623f34ba57c5ae7fb328db41e27d0fa93cc97ceb254da8fd66d7de")}
+ PROFILES={"mean":Profile(),"recursive_mean_variance":Profile(alpha=.25),
+@@ -266,7 +265,7 @@
+ def clock(seal=False):
+  if time.process_time()>(28 if seal else 25) or time.monotonic()-START>(43 if seal else 40):raise Limited("time")
+  caps={"cohorts":900,"local_float_calls":57600,"objective_calls":1200,"constraint_calls":2400,
+-       "callbacks":160,"ray_candidates":26,"exact_cohorts":18,"exact_R_calls":1152}
++       "callbacks":160,"ray_candidates":26,"exact_cohorts":12,"exact_R_calls":768}
+  if any(COUNTS[k]>v for k,v in caps.items()):raise Limited("work_cap")
+ 
+ def bounded(x):
+@@ -368,8 +367,8 @@
+  return value,t,len(points)==3
+ 
+ def admit(spec):
+- check(spec["schema"]==SCHEMA+".input" and spec["state"]=="FROZEN_AFTER_ACTUAL_TORCH","no_unbound_dispatch")
+- check(set(spec["files"])==set(FIXED)|{"torch_result","torch_assessment","torch_normal"} and spec["selected_index"]==3,"input_roles")
++ check(spec["schema"]==SCHEMA+".input" and spec["state"]=="FROZEN_EXACT_REAL_INDEX3_NOT_TORCH","no_unbound_dispatch")
++ check(set(spec["files"])==set(FIXED) and spec["selected_index"]==3,"input_roles")
+  raw={k:read_pin(k,p) for k,p in spec["files"].items()};check(sum(map(len,raw.values()))<=6<<20,"joint_inputs")
+  for k,(n,h) in FIXED.items():check(len(raw[k])==n and hashlib.sha256(raw[k]).hexdigest()==h,"fixed_"+k)
+  seed=parse(raw["seed"])["records"][3];report=parse(raw["independent_report"]);final=parse(raw["independent_final"])
+@@ -385,14 +384,6 @@
+  for row,d in zip(guarded,delta):row[0]-=d+gamma
+  x0=q0[0][:4]+q0[1][:4]
+  check(all(poly(row,x0)>=0 for row in orig) and all(poly(row,x0)>0 for row in guarded),"strict_seed")
+- actual=parse(raw["torch_result"]);assessment=parse(raw["torch_assessment"]);parse(raw["torch_normal"])
+- att=spec["root_normal_attestation"]
+- check(att["normal_terminal_observed"] is True and att["exit_code"]==0 and type(att["original_operation_id"])is str and len(att["original_operation_id"])>0,"ROOT_original_normal")
+- for k in ("torch_result","torch_assessment","torch_normal"):check(att[k+"_sha256"]==hashlib.sha256(raw[k]).hexdigest(),"normal_pin_"+k)
+- check(actual["complete"] is True and actual["baseline_exact"] is True and actual["status"]=="COMPLETE_INDEX3_SAVED_NODE_TORCH_DIAGNOSTIC_NO_ADOPTION","actual_Torch_complete")
+- check(actual["candidate_policy_sha256"]=="88102b197b1c66dcb20115e082d87700817f101eaa3978a1b7ef6ddee0d75990","actual_fixed_index3")
+- check(all(actual["candidate_action_laws"][k]["all_32_saved_law_quality_floors_pass"] is True for k in ("continuous_q","fine64_q")),"actual_quality_gate")
+- check(assessment["complete"] is True and assessment["shared_public_filtering_not_actor_feature_filtering"] is True and assessment["same_frozen_net_Q32_leaf_values"] is True,"actual_semantics")
+  C=load_module("catalog_reader","hepta_phase2_catalog_reader")
+  members,_=C.unpack_bundle(raw["bundle"]);problems=C.admit_catalog(members)
+  for p in problems:
+@@ -408,19 +399,8 @@
+    margin=sum(seedlaw[i]*p["quality"][i][m] for i in range(73))-p["kappa"][m]
+    check(margin==poly(orig[4*c+m],x0),"seed_direct_quality_equals_original_polynomial")
+    if m:check(delta[3*c+m-1]*p["scales"][m]==F.from_float(1e-10),"same_exact_margin_guard")
+- references={}
+- for label,name in (("incumbent_677d","actual_incumbent_continuous"),("two_stage_index3","actual_index3_continuous")):
+-  rows=[x for x in assessment["laws"] if x["label"]==label and x["law_kind"]=="continuous_q"]
+-  check(len(rows)==1 and len(rows[0]["roots"])==8,"one_actual_law")
+-  laws=[]
+-  for c,row in enumerate(rows[0]["roots"]):
+-   law=list(map(frac,row["leaf_probabilities"]))
+-   check(row["context"]==c and len(law)==73 and sum(law)==1 and min(law)>0,"actual_complete_law")
+-   check(all(frac(row["quality"][m]["kappa"])==problems[c]["kappa"][j] for j,m in enumerate(C.MODES)),"actual_kappa")
+-   laws.append(law)
+-  references[name]=laws
+  return {"problems":problems,"q0":q0,"x0":x0,"tau":tau,"gamma":gamma,
+-         "original_poly":orig,"guarded_poly":guarded,"references":references,"catalog_reader_checks":C.COUNTERS["checks"]}
++         "original_poly":orig,"guarded_poly":guarded,"catalog_reader_checks":C.COUNTERS["checks"]}
+ 
+ 
+ def numeric_law(q):
+@@ -576,13 +556,13 @@
+  check(R.BITS==80 and R.START is None,"original_R_guard_and_precision");R.START=START
+  seedlaw=leaf_law(*problem["q0"])
+  policies=[("index3_exact_real",[seedlaw]*8),("original_Hamilton16_incumbent",[p["baseline"] for p in problem["problems"]])]
+- policies.extend(problem["references"].items());policies.extend((s["label"],[leaf_law(*s["q"])]*8) for s in selected)
+- assessed=[exact_assess(label,laws,problem,R) for label,laws in policies];check(len(assessed)==6,"six_comparisons")
+- check(assessed[0]["all_32_quality_pass"] and all(x["all_32_quality_pass"] for x in assessed[4:]),"selected_exact_physical_quality")
++ policies.extend((s["label"],[leaf_law(*s["q"])]*8) for s in selected)
++ assessed=[exact_assess(label,laws,problem,R) for label,laws in policies];check(len(assessed)==4,"four_exact_real_comparisons")
++ check(all(x["all_32_quality_pass"] for x in assessed),"all_four_exact_physical_quality")
+  differences=[]
+- for k,candidate in enumerate(assessed[4:]):
++ for k,candidate in enumerate(assessed[2:]):
+   per={}
+-  for reference in assessed[:4]:
++  for reference in assessed[:2]:
+    d={}
+    for name in PROFILES:
+     lo,hi=map(frac,candidate["profiles"][name]["global_interval"])
+@@ -624,6 +604,9 @@
+   directory.mkdir(mode=0o700);owned=True;problem=admit(spec)
+   publish(directory,"ADMISSION.json",{"schema":SCHEMA+".admission","input_pins":{k:v["pin"] for k,v in READS.items()},
+     "selected_index":3,"original_kappa_unchanged":True,"primary_profile":TRAIN[1],"control_profile":TRAIN[0],
++    "scope":"exact-real shared two-stage class with fixed original physical catalog",
++    "reference_laws":["index3_exact_real","original_Hamilton16_incumbent"],
++    "Torch_stage_or_science_execution_claimed":False,"v1_Torch_route_replaced":False,
+     "three_profiles_separate":True,"tau":pair(problem["tau"]),"gamma":pair(problem["gamma"]),
+     "entire_ray_prefix_quality_checked":True,"runtime":runtime,"catalog_reader_checks":problem["catalog_reader_checks"],
+     "catalog_reader_only_unpack_bundle_admit_catalog_and_masses_called":True,"catalog_reader_Torch_forward_called":False})
+@@ -639,7 +622,7 @@
+   check(COUNTS["SLSQP_entered"]==COUNTS["SLSQP_returned"]==2 and COUNTS["ray_candidates"]==26,"fixed_menu_complete")
+   compared=exact_comparisons(selected,problem)
+   for entry in READS.values():check(Path(entry["pin"]["path"]).read_bytes()==entry["raw"],"inputs_after_equal")
+-  status,exit_code="BOUNDED_NDU_PHASE2_MENU_COMPLETE",0
++  status,exit_code="COMPLETE_EXACT_REAL_FIXED_MENU_NO_DEPLOYMENT_CLAIM",0
+  except Invalid as e:status,reason="REJECTED_INPUT_OR_INVARIANT",str(e)
+  except (Limited,MemoryError,TimeoutError) as e:status,reason="UNKNOWN_RESOURCE_LIMIT",type(e).__name__+":"+str(e)
+  except OSError as e:status,reason="UNKNOWN_IO",type(e).__name__+":"+str(e)
+@@ -652,6 +635,8 @@
+   publish(directory,"EXACT_COMPARISONS.json",{"schema":SCHEMA+".exact","result":compared})
+   publish(directory,"RESULT.json",{"schema":SCHEMA+".result",**primary,"finite_menu_complete":exit_code==0,
+     "global_optimum":None,"new_model_or_F32_candidate_execution":False,"adopted":False,
++    "scope":"exact-real fixed-catalog shared two-stage class",
++    "F32_deployment_blocker_closed":False,"v1_Torch_route_replaced":False,
+     "all_original_32_kappa_unchanged":True,"normal_exit0_eight_files_required":True})
+   publish(directory,"RECEIPT.json",{"schema":SCHEMA+".receipt",**primary,"runtime":runtime,"CPU_seconds":time.process_time(),
+     "wall_seconds":time.monotonic()-START,"maxrss_bytes_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,

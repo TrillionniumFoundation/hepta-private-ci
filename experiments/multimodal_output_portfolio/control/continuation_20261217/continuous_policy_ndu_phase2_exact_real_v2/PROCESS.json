@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.two-stage-shared-ndu-phase2.exact-real.process-preparation.v2",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/optimize_two_stage_ndu.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/INPUT.json'",
+    "login": false,
+    "max_output_tokens": 4000,
+    "yield_time_ms": 1000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/optimize_two_stage_ndu.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/optimize_two_stage_ndu.py",
+    "bytes": 34321,
+    "sha256": "e18a59e375bac7a386f5ea7351b0f321ccb157599fbe9789d5e602f678ac717a"
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "reason": "Independent exact-real route. All seven source/data inputs exist with exact pins; no Torch output or terminal is assumed.",
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/INPUT.json",
+    "bytes": 2461,
+    "sha256": "1c674c7f7fbdccea2e65d03cc1188b348c8a9f7839666295548d5c48b3f9da97"
+  },
+  "same_original_resource_budget_as_v1": true,
+  "not_authorization_to_relaunch_unknown_Torch_stage": true
+}

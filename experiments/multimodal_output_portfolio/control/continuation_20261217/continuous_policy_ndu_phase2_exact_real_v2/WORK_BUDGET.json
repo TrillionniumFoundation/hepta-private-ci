@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.two-stage-shared-ndu-phase2.exact-real.budget.v2",
+  "status": "PREPARED_NOT_EXECUTED",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_exact_real_v2/optimize_two_stage_ndu.py",
+    "bytes": 34321,
+    "sha256": "e18a59e375bac7a386f5ea7351b0f321ccb157599fbe9789d5e602f678ac717a"
+  },
+  "original_known_files": {
+    "bundle": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/shared_policy_ndu_training_v1/original_inputs_v2.zip",
+      "bytes": 670503,
+      "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+    },
+    "seed": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/actual_one/CANDIDATES.json",
+      "bytes": 209280,
+      "sha256": "44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0"
+    },
+    "polynomials": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_head_v1/actual_one/POLYNOMIALS.json",
+      "bytes": 19748,
+      "sha256": "fb348e1c4547d4255d6e458136ae82efad1ce431157f4d2da87aea1c7451f093"
+    },
+    "independent_report": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_audit_v1/actual_one/REPORT.json",
+      "bytes": 22377,
+      "sha256": "160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91"
+    },
+    "independent_final": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_audit_v1/actual_one/FINAL.json",
+      "bytes": 471,
+      "sha256": "11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c"
+    },
+    "exact_R": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_ndu_v1/recursive_event_ndu.py",
+      "bytes": 15300,
+      "sha256": "f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a"
+    },
+    "catalog_reader": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_torch_v1/validate_index3.py",
+      "bytes": 48773,
+      "sha256": "1654ff5427623f34ba57c5ae7fb328db41e27d0fa93cc97ceb254da8fd66d7de"
+    }
+  },
+  "known_payload_bytes_including_source": 1020773,
+  "pending_actual_Torch_files": 0,
+  "input_request_cap": 32768,
+  "single_input_cap": 2097152,
+  "joint_input_payload_cap": 6291456,
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "thread_env_before_numpy": "six keys set to 1",
+  "original_R_80_bisections_unchanged": true,
+  "original_R_100second_guard_unchanged": true,
+  "R_START_set_once_to_new_driver_START": true,
+  "wall_START_after_stdlib_imports": true,
+  "catalog_reader_original_guards_unchanged": "26 process CPU / 75 wall cooperative limit, used only for initial saved-data helpers",
+  "primary_profile": "implicit_cubic_q8over9",
+  "control_profile": "mean",
+  "reported_profiles": [
+    "mean",
+    "recursive_mean_variance",
+    "implicit_cubic_q8over9"
+  ],
+  "SLSQP_calls": 2,
+  "maxiter_each": 80,
+  "ftol": 1e-12,
+  "callback_cap": 160,
+  "cohort_cap": 900,
+  "local_binary64_R_call_cap": 57600,
+  "objective_fun_jac_cap": 1200,
+  "constraint_fun_jac_cap": 2400,
+  "gradient_records": 8,
+  "finite_difference_directions": 2,
+  "finite_difference_steps": [
+    0.0001,
+    2e-05
+  ],
+  "ray_candidates": 26,
+  "lambdas_each": [
+    "1",
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32",
+    "1/64",
+    "1/128",
+    "1/256",
+    "1/512",
+    "1/1024",
+    "1/2048",
+    "1/4096"
+  ],
+  "whole_ray_prefix_rows_each": 56,
+  "quality_rows": 32,
+  "extra_guarded_active_rows": 24,
+  "extra_guard": "seed_tau/16",
+  "exact_comparison_policies": 4,
+  "exact_profile_cohort_cap": 12,
+  "exact_R_aggregate_call_cap": 768,
+  "rational_result_bits": 8192,
+  "output_names": [
+    "ADMISSION.json",
+    "GRADIENT_CHECK.json",
+    "TRACE.json",
+    "CANDIDATES.json",
+    "EXACT_COMPARISONS.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "single_output_cap": 1048576,
+  "total_output_cap": 4194304,
+  "manifest_excludes_itself": true,
+  "model_encoder_generator_BP_sampling_new_calls": 0,
+  "new_F32_realization": false,
+  "global_optimality_claim": false,
+  "counter_scope": "explicit calls and checks; not all Python/Fraction/BLAS/native operations",
+  "initial_candidate_is_fixed_index3": true,
+  "no_reselection_after_exact_interval_failure": true,
+  "same_work_CPU_and_wall_as_v1": true,
+  "no_actual_Torch_dependency_or_claim": true
+}

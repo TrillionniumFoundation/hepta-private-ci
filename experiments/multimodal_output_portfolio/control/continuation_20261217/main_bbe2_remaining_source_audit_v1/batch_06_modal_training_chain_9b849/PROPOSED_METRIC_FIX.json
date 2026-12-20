@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.audit.static-correctness-proposal.v1",
+  "base_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "finding": "Policy-only context revalidation calls rank(empty), inflating rankings_applied and degrading the unsupported-abstention ratio.",
+  "change": "Use a dedicated private current-policy observation with unchanged generation and CURRENT-cache gates; preserve all rank work and state transitions.",
+  "validation_proposed": [
+    "Dedicated current-policy observation leaves ranking metrics unchanged and retains generation/current-view/reload fences.",
+    "Existing actual SQLite cognitive-context read increments rankings_applied exactly once."
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "original_git_blob": "cd0a1860b11c33c152b3d59ad331c3bb311924fc",
+      "original_bytes": 19677,
+      "proposed_git_blob": "5e82b14c14d62fa20dc327b13996c43e3ba0e801",
+      "proposed_sha256": "672179f8ef243aeb0f3e99f0203183051b6f75094edad3b8c5f3ba5a8be56a3f",
+      "proposed_bytes": 20008,
+      "proposed_lines": 500,
+      "status": "static_proposal_only_not_compiled_or_tested"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "original_git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471",
+      "original_bytes": 20664,
+      "proposed_git_blob": "338f0238be29c589f0c562acfecef141ad424af1",
+      "proposed_sha256": "78184bf338d2c4b7aab9d9e1ce52c62110666a09b888fcbe517cf52bc55dff7d",
+      "proposed_bytes": 20519,
+      "proposed_lines": 623,
+      "status": "static_proposal_only_not_compiled_or_tested"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "original_git_blob": "c15d62fce8609e13f1784d52532b7ed41b43a3ae",
+      "original_bytes": 23350,
+      "proposed_git_blob": "1a5cc349f3b206c6b5811e17270f2985e1269b43",
+      "proposed_sha256": "01db072a70bfe11fb359b5a6bf7106f7faa7e13a6b3ab0d2fad947b199cb4590",
+      "proposed_bytes": 24943,
+      "proposed_lines": 690,
+      "status": "static_proposal_only_not_compiled_or_tested"
+    }
+  ],
+  "patch_git_blob": "1dc939d8d7534662d6a738493822721b5ec01b6b",
+  "patch_bytes": 4567,
+  "rust_compiled": false,
+  "tests_executed": false,
+  "scientific_source_changed": false,
+  "git_ref_updated": false
+}

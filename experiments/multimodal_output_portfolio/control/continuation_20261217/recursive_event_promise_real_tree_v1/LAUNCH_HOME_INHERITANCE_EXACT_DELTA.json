@@ -1,0 +1,33 @@
+{
+  "forward_reverse_exact": true,
+  "postimage": {
+    "bytes": 22698,
+    "git_blob": "71d97c38716746fdc9a8f16e14c2c54dba2df689",
+    "sha256": "7a7e738a04555e8349b29268bc19ef048c8735591bb8e4c4aed9a697d550b211"
+  },
+  "preimage": {
+    "bytes": 22733,
+    "git_blob": "85b09363ecac711c05b0a6c22dc931a11f68fcd6",
+    "sha256": "97e120d30388ec7d71278b423dc0e92eff593e15079ee32b45068229d1d83837"
+  },
+  "previous_source_was_executed": false,
+  "reason": "Pending launcher inherits the actual user HOME; no HOME/home/CODEX_HOME reassignment. TMPDIR and scientific/resource settings unchanged.",
+  "schema": "hepta.literal-delta.v1",
+  "stages": [
+    {
+      "after": "        argv += ['--setenv=TMPDIR='+str(TASK/'tmp'),\n",
+      "after_identity": {
+        "bytes": 22698,
+        "git_blob": "71d97c38716746fdc9a8f16e14c2c54dba2df689",
+        "sha256": "7a7e738a04555e8349b29268bc19ef048c8735591bb8e4c4aed9a697d550b211"
+      },
+      "before": "        argv += ['--setenv=HOME='+str(TASK/'home'), '--setenv=TMPDIR='+str(TASK/'tmp'),\n",
+      "before_identity": {
+        "bytes": 22733,
+        "git_blob": "85b09363ecac711c05b0a6c22dc931a11f68fcd6",
+        "sha256": "97e120d30388ec7d71278b423dc0e92eff593e15079ee32b45068229d1d83837"
+      },
+      "offset_char": 18547
+    }
+  ]
+}

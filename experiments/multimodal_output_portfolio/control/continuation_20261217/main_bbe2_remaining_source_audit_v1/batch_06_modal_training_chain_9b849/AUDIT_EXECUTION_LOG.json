@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.audit.batch06.execution-evidence.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_scope": "full static semantic reads; code identity and coverage only",
+  "normal_metadata_terminals": [
+    {
+      "chunk": "82d518",
+      "purpose": "initial13 source identities"
+    },
+    {
+      "chunk": "776d66",
+      "purpose": "12 learning artifact source identities"
+    },
+    {
+      "chunk": "2e0f11",
+      "purpose": "14 Agentd source identities"
+    },
+    {
+      "chunk": "978741",
+      "purpose": "3 artifact service/coordinator source identities"
+    },
+    {
+      "chunk": "a23a09",
+      "purpose": "2 ledger sources and1 ranker test identity"
+    },
+    {
+      "chunk": "44276c",
+      "purpose": "remaining3 infer implementation identities"
+    },
+    {
+      "chunk": "8b5f47",
+      "purpose": "45-file pure metadata coverage,547 checks",
+      "exit_code": 0
+    },
+    {
+      "chunk": "d13f9e",
+      "purpose": "48-file pure metadata coverage,562 checks",
+      "exit_code": 0
+    },
+    {
+      "chunk": "e266ba",
+      "purpose": "static proposed source identities and exact diffs",
+      "exit_code": 0
+    },
+    {
+      "chunk": "7784aa",
+      "purpose": "entire4567B proposed patch visibly read",
+      "exit_code": 0
+    },
+    {
+      "chunk": "86dbcb",
+      "purpose": "completed local artifact metadata inventory",
+      "exit_code": 0
+    }
+  ],
+  "retained_failures_and_recovery": [
+    {
+      "operation": "initial combined lib/cell_bundle/cell_parameter_bundle source presentation",
+      "outcome": "tool output exceeded available model context and was truncated; bodies not visible",
+      "handling": "Not counted as read. Complete visible rereads7f020c,c2e911,4ae003."
+    },
+    {
+      "operation": "model_worker_gated lines701..1363 presentation89d2aa",
+      "outcome": "middle output truncated",
+      "handling": "Missing1060..1150 reread visibly in fb006a; only complete reconstructed full-source coverage counted."
+    },
+    {
+      "operation": "apply_patch attempted delete+add READ_NOTES.progress.json in one patch",
+      "outcome": "verification rejected multiple operations target same path; no write",
+      "handling": "Original progress preserved. New READ_NOTES.progress_22.json written normally, followed by33/final/V2 successor files."
+    },
+    {
+      "operation": "29b4e4 metadata display of inventory and all group counts",
+      "outcome": "display output truncated",
+      "handling": "Only presentation; no semantic read credited. Pure saved-byte coverage readers8b5f47/d13f9e computed exact full ledgers; selected group display80039d."
+    },
+    {
+      "operation": "local artifact metadata inventory request before86dbcb",
+      "outcome": "aborted before dispatch",
+      "handling": "No command dispatched; repeated bounded read-only inventory normally in86dbcb."
+    }
+  ],
+  "repository_or_scientific_code_executed": false,
+  "ast_used": false,
+  "rust_compiled": false,
+  "rust_tests_executed": false,
+  "H_or_cloud_calls": false,
+  "git_ref_updated": false,
+  "frozen_torch_package_written": false,
+  "static_proposal": {
+    "patch_git_blob": "1dc939d8d7534662d6a738493822721b5ec01b6b",
+    "bytes": 4567,
+    "compile_and_test_status": "not_run",
+    "merged": false
+  },
+  "coverage_history": {
+    "v1": {
+      "new_files": 45,
+      "total_reviewed_paths": 299,
+      "lines": 19678,
+      "bytes": 743350
+    },
+    "v2": {
+      "new_files": 48,
+      "total_reviewed_paths": 302,
+      "lines": 20892,
+      "bytes": 785875
+    }
+  }
+}

@@ -1,0 +1,185 @@
+[
+  {
+    "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+    "prior_blob": "3c1d637fa85df0845611299f0ee9f5a88908c04d",
+    "current_blob": "66d53382d2bcc5dc52cc64aa0b2ed86d67d22d3e",
+    "segments": [
+      {
+        "old_start_line": 6,
+        "new_start_line": 6,
+        "old": "",
+        "new": "        \"src/cell_sequence_input_v1.rs\",\n        \"src/cell_sequence_reader_v1.rs\",\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+    "prior_blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+    "current_blob": "1c90897d59610f53276786936da4c0470ba8f7b8",
+    "segments": [
+      {
+        "old_start_line": 32,
+        "new_start_line": 32,
+        "old": "",
+        "new": "pub use sequence_reader_provider_v1::CellSequenceReaderV1;\npub use sequence_reader_provider_v1::CellSequenceReadoutV1;\n"
+      },
+      {
+        "old_start_line": 38,
+        "new_start_line": 40,
+        "old": "",
+        "new": "pub use neuron_microbatch::CellSequenceBridgeErrorV1;\npub use neuron_microbatch::CellSequenceDispatchV1;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+    "prior_blob": "6b90f174070b53816e1a98a77970d9df65e46b2c",
+    "current_blob": "e974530a68185bbf689bb3ca3b861a487254c27f",
+    "segments": [
+      {
+        "old_start_line": 44,
+        "new_start_line": 44,
+        "old": "",
+        "new": "pub use sequence_host_v2::CellSequenceBridgeErrorV1;\npub use sequence_host_v2::CellSequenceDispatchV1;\n"
+      },
+      {
+        "old_start_line": 45,
+        "new_start_line": 47,
+        "old": "",
+        "new": "pub(crate) use sequence_host_v2::SequenceHostMaterialV1;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+    "prior_blob": "0f94c219f9a24d3d2008ed045879b0137807019b",
+    "current_blob": "b9f7b6c39e0fbb4ba7743a6b0c245a178f64d41a",
+    "segments": [
+      {
+        "old_start_line": 20,
+        "new_start_line": 20,
+        "old": "",
+        "new": "use super::NeuronFeaturePlanV2;\n"
+      },
+      {
+        "old_start_line": 36,
+        "new_start_line": 37,
+        "old": "",
+        "new": "\n/// Internal selected material reconstructs its complete plan and enters the\n/// original authorized worker. This trait is not an external backend API.\npub(crate) trait SequenceHostMaterialV1 {\n    fn freeze_plan(\n        &self,\n        context: &SequenceReaderPlanContextV1,\n    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1>;\n    fn run_authorized(\n        &mut self,\n        dispatch: SequenceReaderDispatchV1<'_>,\n    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1>;\n}\n\nstruct ScalarMaterial<'a>(&'a SequenceReaderProviderV1);\n\nimpl SequenceHostMaterialV1 for ScalarMaterial<'_> {\n    fn freeze_plan(\n        &self,\n        context: &SequenceReaderPlanContextV1,\n    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1> {\n        self.0.freeze_plan(context)\n    }\n    fn run_authorized(\n        &mut self,\n        dispatch: SequenceReaderDispatchV1<'_>,\n    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1> {\n        self.0.run_authorized(dispatch)\n    }\n}\n"
+      },
+      {
+        "old_start_line": 101,
+        "new_start_line": 132,
+        "old": "        let plan = provider\n",
+        "new": "        self.run_existing_material(\n            &mut ScalarMaterial(provider),\n            context,\n            control,\n            attempt_file,\n            resources,\n        )\n        .await\n    }\n\n    async fn run_existing_material<M: SequenceHostMaterialV1>(\n        &mut self,\n        material: &mut M,\n        context: &SequenceReaderPlanContextV1,\n        control: &mut DurableInferenceControl,\n        attempt_file: File,\n        resources: NeuronHostResourceSampleV1,\n    ) -> Result<SequenceReaderHostOutcomeV2, SequenceReaderHostErrorV2> {\n        let plan = material\n"
+      },
+      {
+        "old_start_line": 142,
+        "new_start_line": 191,
+        "old": "        let rebuilt = provider\n",
+        "new": "        let rebuilt = material\n"
+      },
+      {
+        "old_start_line": 152,
+        "new_start_line": 201,
+        "old": "        let receipt = provider\n",
+        "new": "        let receipt = material\n"
+      },
+      {
+        "old_start_line": 165,
+        "new_start_line": 214,
+        "old": "",
+        "new": "\n#[path = \"cell_sequence_bridge_v1.rs\"]\nmod cell_bridge;\npub use cell_bridge::CellSequenceBridgeErrorV1;\npub use cell_bridge::CellSequenceDispatchV1;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+    "prior_blob": "25f3d7d1dab2c0084f055abe5dff8660e4c167e4",
+    "current_blob": "e4caf43d1b3c13b0dd307aa1803c4ae315c269ad",
+    "segments": [
+      {
+        "old_start_line": 4,
+        "new_start_line": 4,
+        "old": "",
+        "new": "#[path = \"cell_sequence_bridge_tests.rs\"]\nmod cell_bridge;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+    "prior_blob": "9cefcf15c0cf4ed951e02dc5561139cbdd4379b7",
+    "current_blob": "a9e2eea9894ddc5b2218e4ac9d106c8aed5cc026",
+    "segments": [
+      {
+        "old_start_line": 302,
+        "new_start_line": 302,
+        "old": "",
+        "new": "#[path = \"cell_sequence_reader_v1.rs\"]\nmod cell_reader;\npub use cell_reader::CellSequenceReaderV1;\npub use cell_reader::CellSequenceReadoutV1;\n\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+    "prior_blob": "c2cbf00fb7d6ff5fb0e9af64d1962ff7c3b85691",
+    "current_blob": "a1a10837c47ce5a7dcd9bbeffdcd35d5faeb8de6",
+    "segments": [
+      {
+        "old_start_line": 184,
+        "new_start_line": 184,
+        "old": "",
+        "new": "#[path = \"cell_population_staged.rs\"]\nmod staged;\npub use staged::CellDeferredPreparationV1;\npub use staged::CellDispatchTimingV1;\npub use staged::CellPendingDispatchV1;\npub use staged::CellPreparedDispatchV1;\n\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+    "prior_blob": "9e440194aee9b812809a2c13eb874b24f00deb2d",
+    "current_blob": "3362baee5a0c4e9ac743993146cc38d229654c61",
+    "segments": [
+      {
+        "old_start_line": 2,
+        "new_start_line": 2,
+        "old": "",
+        "new": "#[path = \"cell_population_staged_tests.rs\"]\nmod staged;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/lib.rs",
+    "prior_blob": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+    "current_blob": "833bb5df9806311b591454f68d9612ceff8d728d",
+    "segments": [
+      {
+        "old_start_line": 89,
+        "new_start_line": 89,
+        "old": "",
+        "new": "pub use cell_population::CellDeferredPreparationV1;\npub use cell_population::CellDispatchTimingV1;\npub use cell_population::CellPendingDispatchV1;\n"
+      },
+      {
+        "old_start_line": 90,
+        "new_start_line": 93,
+        "old": "",
+        "new": "pub use cell_population::CellPreparedDispatchV1;\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  }
+]

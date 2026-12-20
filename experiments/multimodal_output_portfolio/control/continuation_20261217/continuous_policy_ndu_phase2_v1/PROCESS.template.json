@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.two-stage-shared-ndu-phase2.process-preparation.v1",
+  "status": "WAITING_ACTUAL_TORCH_AND_ROOT_REVIEW",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "exec_command_request": null,
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_v1/optimize_two_stage_ndu.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_phase2_v1/optimize_two_stage_ndu.py",
+    "bytes": 35910,
+    "sha256": "4351c7679d29ad24cb0dee2fba729d13a5384792c2eedd0d2073e17f0da0f64d"
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "reason": "No actual Torch terminal/result/assessment has been bound; source rejects this template state."
+}

@@ -1,0 +1,226 @@
+{
+  "forward_reverse_exact": true,
+  "postimage": {
+    "bytes": 17581,
+    "git_blob": "36db94ba60ee33065c33993cecda599cf6161988",
+    "sha256": "2cb8aba73e09318a8744d5bc9049eae5e483dda83f29459cf5623b2d2829cc5f"
+  },
+  "preimage": {
+    "bytes": 15479,
+    "git_blob": "53fea8dd139fe8192bf011896e157dbb06ff7932",
+    "sha256": "c3aeeae8bf7538949194ad9086fe55188004a92be64fa4bbbe80db929e343e45"
+  },
+  "schema": "hepta.literal-delta.v1",
+  "stages": [
+    {
+      "after": "ndu-fixed677d-promise-real-tree-v1",
+      "after_identity": {
+        "bytes": 15479,
+        "git_blob": "1bd04d315caa4104cfa7482996f8d01ec164cdf5",
+        "sha256": "fa37cc41abd27df1492bcc8bff08ae382a3fdd00ad69562720eafcedc2068fb0"
+      },
+      "before": "ndu-p50-dyadic64-real-tree-677d-v1",
+      "before_identity": {
+        "bytes": 15479,
+        "git_blob": "53fea8dd139fe8192bf011896e157dbb06ff7932",
+        "sha256": "c3aeeae8bf7538949194ad9086fe55188004a92be64fa4bbbe80db929e343e45"
+      },
+      "offset_char": 325
+    },
+    {
+      "after": "PRIOR = '/home/qian-qi/HeptaRuntimeTasks/ndu-p50-dyadic64-real-tree-677d-v1'\nBULKS = {'p64':'catalog_hidden_J_p64.json.gz',\n         'all_A':'catalog_hidden_J_all_A.json.gz',\n         'replay':'replay_hidden_J_unknown_preaction_error_rate.json.gz'}\nBULK_INBOX = {role:str(TASK)+'-input-'+name for role,name in BULKS.items()}\nSTART = time.monotonic()",
+      "after_identity": {
+        "bytes": 15804,
+        "git_blob": "5b1fd1ceb3ec32e58e5427e14419b5c53cd4e3ee",
+        "sha256": "0c140c851ab9087d2bb771bf01c7df698c443b14026aac3b1d75b1e39beaa41b"
+      },
+      "before": "START = time.monotonic()",
+      "before_identity": {
+        "bytes": 15479,
+        "git_blob": "1bd04d315caa4104cfa7482996f8d01ec164cdf5",
+        "sha256": "fa37cc41abd27df1492bcc8bff08ae382a3fdd00ad69562720eafcedc2068fb0"
+      },
+      "offset_char": 779
+    },
+    {
+      "after": "hepta.fixed677d.promise-tree-desktop-staging.v1",
+      "after_identity": {
+        "bytes": 15804,
+        "git_blob": "d6468d5ae8c98f78564a94949b714e2b61bd2844",
+        "sha256": "905c9580bca8e926287be8300b7f456873d65f08e102579e9e8ac32c7a0edb8e"
+      },
+      "before": "hepta.fixed677d.episode-tree-desktop-staging.v1",
+      "before_identity": {
+        "bytes": 15804,
+        "git_blob": "5b1fd1ceb3ec32e58e5427e14419b5c53cd4e3ee",
+        "sha256": "0c140c851ab9087d2bb771bf01c7df698c443b14026aac3b1d75b1e39beaa41b"
+      },
+      "offset_char": 1187
+    },
+    {
+      "after": "hepta.fixed677d.promise-tree-stage-wire.v1",
+      "after_identity": {
+        "bytes": 15804,
+        "git_blob": "d7d8e3a4f015ceb5015520fd338180da6646bcd2",
+        "sha256": "521fdc0603a9553c6852935e20c7fec14cef1a3d35c7f87dfc908b2167e6fcea"
+      },
+      "before": "hepta.fixed677d.episode-tree-stage-wire.v1",
+      "before_identity": {
+        "bytes": 15804,
+        "git_blob": "d6468d5ae8c98f78564a94949b714e2b61bd2844",
+        "sha256": "905c9580bca8e926287be8300b7f456873d65f08e102579e9e8ac32c7a0edb8e"
+      },
+      "offset_char": 4934
+    },
+    {
+      "after": "hepta.fixed677d.promise-tree-desktop-stage-input.v1",
+      "after_identity": {
+        "bytes": 15804,
+        "git_blob": "6988c565b46c9cc0999d017d0ba3258dd566313c",
+        "sha256": "2f27ccaaf55cca0c43ab62e44557fbd461c62149a53f083f79bfe4209223af4e"
+      },
+      "before": "hepta.fixed677d.episode-tree-desktop-stage-input.v1",
+      "before_identity": {
+        "bytes": 15804,
+        "git_blob": "d7d8e3a4f015ceb5015520fd338180da6646bcd2",
+        "sha256": "521fdc0603a9553c6852935e20c7fec14cef1a3d35c7f87dfc908b2167e6fcea"
+      },
+      "offset_char": 6425
+    },
+    {
+      "after": "== 23, 'twenty-three frozen payloads'",
+      "after_identity": {
+        "bytes": 15808,
+        "git_blob": "9c7b71888cb00c0a2215ac0a21027bebdec722ac",
+        "sha256": "1a3c8bb0932c3d5df0a150d4b3b8c7f4a0a2a70ef38a7990f446a31e05138eac"
+      },
+      "before": "== 14, 'fourteen frozen payloads'",
+      "before_identity": {
+        "bytes": 15804,
+        "git_blob": "6988c565b46c9cc0999d017d0ba3258dd566313c",
+        "sha256": "2f27ccaaf55cca0c43ab62e44557fbd461c62149a53f083f79bfe4209223af4e"
+      },
+      "offset_char": 7313
+    },
+    {
+      "after": "cap = (1 << 20) if item['name'] == 'archives/controller_data.zip' else (262144 if item['name'] == 'data/audit.json' else 131072)",
+      "after_identity": {
+        "bytes": 15859,
+        "git_blob": "dbf698f226b480e60d9289a7e012f4d459f1b35c",
+        "sha256": "cfb136b2c0020bb6a7e944fc2f54c05fd5c147c54097e9956ce6bb692fa48252"
+      },
+      "before": "cap = (1 << 20) if item['name'] == 'archives/controller_data.zip' else 131072",
+      "before_identity": {
+        "bytes": 15808,
+        "git_blob": "9c7b71888cb00c0a2215ac0a21027bebdec722ac",
+        "sha256": "1a3c8bb0932c3d5df0a150d4b3b8c7f4a0a2a70ef38a7990f446a31e05138eac"
+      },
+      "offset_char": 7449
+    },
+    {
+      "after": "'evidence/runtime_lock.original.json', 'archives/controller_data.zip', 'data/audit.json'}\n    expected |= {'evidence/assembly_'+role+'.json' for role in ('report','receipt','manifest','normal')}",
+      "after_identity": {
+        "bytes": 15983,
+        "git_blob": "32d2903610f72045fc982ecfa3bfac68623f41a8",
+        "sha256": "8e782dd6bcbf46412dcde7dc5f22292778f8565f0c1b95e101c2dcdc45e19a33"
+      },
+      "before": "'evidence/runtime_lock.original.json', 'archives/controller_data.zip'}",
+      "before_identity": {
+        "bytes": 15859,
+        "git_blob": "dbf698f226b480e60d9289a7e012f4d459f1b35c",
+        "sha256": "cfb136b2c0020bb6a7e944fc2f54c05fd5c147c54097e9956ce6bb692fa48252"
+      },
+      "offset_char": 8079
+    },
+    {
+      "after": "len(spec['sources']) == 11,\n         'only authorized eleven-module staging namespace'",
+      "after_identity": {
+        "bytes": 15985,
+        "git_blob": "70daa7e083f71c2885f6b86c7111075bd483ba5f",
+        "sha256": "317a664232b91ee852af888cd05a9b6ca285bcf97e7acd350050dcc5d3c903eb"
+      },
+      "before": "len(spec['sources']) == 7,\n         'only authorized seven-module staging namespace'",
+      "before_identity": {
+        "bytes": 15983,
+        "git_blob": "32d2903610f72045fc982ecfa3bfac68623f41a8",
+        "sha256": "8e782dd6bcbf46412dcde7dc5f22292778f8565f0c1b95e101c2dcdc45e19a33"
+      },
+      "offset_char": 8400
+    },
+    {
+      "after": "{'controller','public_mapping','feature_mapping','exp_cache','archive','audit','real_tree_manifest'}",
+      "after_identity": {
+        "bytes": 16014,
+        "git_blob": "6a2d1abd7bb5b710f81303c431ddb7bf287ebfd7",
+        "sha256": "10e830258d335a2f4d69c2a60bd1a7715064c555914e96f6651db93ee86af666"
+      },
+      "before": "{'controller','public_mapping','feature_mapping','exp_cache','archive'}",
+      "before_identity": {
+        "bytes": 15985,
+        "git_blob": "70daa7e083f71c2885f6b86c7111075bd483ba5f",
+        "sha256": "317a664232b91ee852af888cd05a9b6ca285bcf97e7acd350050dcc5d3c903eb"
+      },
+      "offset_char": 8659
+    },
+    {
+      "after": "    need(config['bulk_inbox'] == BULK_INBOX and set(spec['saved_bulk']) == set(BULKS),\n         'three fixed prior saved bulk inputs')\n    for role,name in BULKS.items():\n        pin=spec['saved_bulk'][role]\n        need(pin['path'] == str(TASK/'data/saved_menu'/name) and pin['bytes'] <= 1 << 20,\n             'one bounded original gzip file per normal upload')\n        body=read(BULK_INBOX[role],pin,1 << 20)\n        need(hashlib.sha1(b'blob '+str(len(body)).encode()+b'\\0'+body).hexdigest() == pin['git_blob'],\n             'uploaded original gzip full identity')\n        write('data/saved_menu/'+name,body,1 << 20)\n    manifest_pin=spec['data']['real_tree_manifest']\n    need(manifest_pin['path'] == PRIOR+'/run_01/ARTIFACT_MANIFEST.json', 'original successful tree manifest')\n    manifest=parse(read(manifest_pin['path'],manifest_pin))\n    rows={row['name']:row for row in manifest['files']}\n    need(manifest['complete'] is True and manifest['expected_success_file_count_including_manifest'] == 38\n         and len(spec['graphs']) == 22 and sum(row['bytes'] for row in spec['graphs']) == 45538452,\n         'prior complete physical graphs')\n    for index,row in enumerate(spec['graphs']):\n        member=f'graphs/column_{index:02d}.json'\n        need(row['member'] == member and row['path'] == PRIOR+'/run_01/'+member\n             and {key:row[key] for key in ('bytes','sha256','git_blob')} ==\n                 {key:rows[member][key] for key in ('bytes','sha256','git_blob')},\n             'closed original physical graph role')\n        read(row['path'],row)\n    item = spec['data']['archive']",
+      "after_identity": {
+        "bytes": 17579,
+        "git_blob": "ef5bd274d375b4530e0071fc417667b7ec5053e5",
+        "sha256": "c8e22fa09a051d7c29853d46d836374d8b26e1d106d618acd731b038f1736689"
+      },
+      "before": "    item = spec['data']['archive']",
+      "before_identity": {
+        "bytes": 16014,
+        "git_blob": "6a2d1abd7bb5b710f81303c431ddb7bf287ebfd7",
+        "sha256": "10e830258d335a2f4d69c2a60bd1a7715064c555914e96f6651db93ee86af666"
+      },
+      "offset_char": 9155
+    },
+    {
+      "after": "hepta.fixed677d.promise-tree-existing-desktop-runtime.v1",
+      "after_identity": {
+        "bytes": 17579,
+        "git_blob": "744e1fa9f29d31b63bac2db7481b41ee0193e8cd",
+        "sha256": "b2280d7865bd48b027968f331c146b35c9d090bd2b367e90fc01855905f763dd"
+      },
+      "before": "hepta.fixed677d.episode-tree-existing-desktop-runtime.v1",
+      "before_identity": {
+        "bytes": 17579,
+        "git_blob": "ef5bd274d375b4530e0071fc417667b7ec5053e5",
+        "sha256": "c8e22fa09a051d7c29853d46d836374d8b26e1d106d618acd731b038f1736689"
+      },
+      "offset_char": 13823
+    },
+    {
+      "after": "len(WRITES) == 107",
+      "after_identity": {
+        "bytes": 17580,
+        "git_blob": "19059c56fde5bd30d9dce84fbdb54bed9708e6f4",
+        "sha256": "d27263800d6159fded6df8890d1f8779db30a7a25eb59d003293cd3fbe8b80fb"
+      },
+      "before": "len(WRITES) == 95",
+      "before_identity": {
+        "bytes": 17579,
+        "git_blob": "744e1fa9f29d31b63bac2db7481b41ee0193e8cd",
+        "sha256": "b2280d7865bd48b027968f331c146b35c9d090bd2b367e90fc01855905f763dd"
+      },
+      "offset_char": 14818
+    },
+    {
+      "after": "'107 observed files before final staging report, no extracted59 or dev inputs'",
+      "after_identity": {
+        "bytes": 17581,
+        "git_blob": "36db94ba60ee33065c33993cecda599cf6161988",
+        "sha256": "2cb8aba73e09318a8744d5bc9049eae5e483dda83f29459cf5623b2d2829cc5f"
+      },
+      "before": "'95 observed files before final staging report, no extracted59 or dev inputs'",
+      "before_identity": {
+        "bytes": 17580,
+        "git_blob": "19059c56fde5bd30d9dce84fbdb54bed9708e6f4",
+        "sha256": "d27263800d6159fded6df8890d1f8779db30a7a25eb59d003293cd3fbe8b80fb"
+      },
+      "offset_char": 14903
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+[
+  {
+    "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+    "git_blob": "b25375be9219be18baba2ab4d3488658d0040897",
+    "sha256": "313af76d8751af231db4146c0db07b75c53993b5894cbbf755f523ba8276698d",
+    "bytes": 10776,
+    "lines": 261,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "18184b"
+    ],
+    "finding": "真实Agentd嵌入Codex App Server入口：启用治理、turn恢复、只读memory，生产mutation需显式recovered host或编译feature；prompt host由owner提供，legacy local-turn mutation关闭。未接入本批Q24 sequence/stem/gated worker/全模态encoder或参数训练producer。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471",
+    "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+    "bytes": 20664,
+    "lines": 629,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1c97a1",
+      "f170ed"
+    ],
+    "finding": "正式cognitive read wrapper：core→actual context plan→1s monotonic process-local lease→owner cut再验，记录来源/检索/ranker identity。重要窄正确性：current_ranker_policy_digest用no_items调用rank，虽然未给用户排序仍增加rankings_applied；已准备仅观测语义修复，不改授权门。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+    "git_blob": "4e3d21695929f1459d96df6f22355e532ed03806",
+    "sha256": "59003660f96603ac9d416e89fddf12ff5596155661e9f94a795ab36284f91a9d",
+    "bytes": 28223,
+    "lines": 741,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "026b23",
+      "5f8eb1"
+    ],
+    "finding": "正式SQLite query→bounded候选exact-ID准入→可选HNMF recall→tabular rerank→最终materialize1..4条文本→context plan→durable retrieval assignment链。记录policy/propensity并重验CURRENT及owner cut，但不调用token/patch/audio/video编码器，不执行网络参数训练。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+    "git_blob": "cd0a1860b11c33c152b3d59ad331c3bb311924fc",
+    "sha256": "31ba564230f41353c4402155c6ea61e9be9f18fe1c1b851f38ba4befabdc920e",
+    "bytes": 19677,
+    "lines": 490,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c7eda3"
+    ],
+    "finding": "host显式selected tabular operator/current view支持真实只读rerank已admitted SQLite条目；query encoder是exact文本digest ID，非embedding。无训练、未知sensor/action whole-ranking abstention；加载/rollback需独立evaluation token，使用fresh CURRENT，输出只是排序、propensity1。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+    "git_blob": "c15d62fce8609e13f1784d52532b7ed41b43a3ae",
+    "sha256": "3c6b123c3f02d192518477d739a99766f8621debf96e13595bc4e4e766e1a1af",
+    "bytes": 23350,
+    "lines": 643,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "8f2d04",
+      "58ef4d"
+    ],
+    "finding": "全文测试含实际fit tabular model→保存snapshot/payload→reopen consumer→SQLite及control socket手动composition，数据是两memory/固定score fixture；源码明确非provider/AppServer启动与独立task-benefit实验。所有测试仅阅读未运行。为metrics修复准备复用fixture及实际read入口断言。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs",
+    "git_blob": "14b482e9e523274d3af6f7f513d025bf4ac704ad",
+    "sha256": "0f38ef036eb4d00efd60878950021c225223d88dca840df7310006ca22a9145d",
+    "bytes": 960,
+    "lines": 22,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "5e1cb6"
+    ],
+    "finding": "外部host提供current generation/profile/encoder等opaque context的trait，Agentd不凭空创建这些事实；注释要求有界I/O与publish前再核，trait自身无encoder实现。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+    "git_blob": "4f1b1376da8c068e643ca00d329d4e599771c7e9",
+    "sha256": "952760739493f54f00e877c73793a7f447fd7041f65c053afeba6b5f21590e7c",
+    "bytes": 4004,
+    "lines": 116,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "5e1cb6"
+    ],
+    "finding": "真实durable LedgerWriter sink记录actual候选/曝光/context/downstream policy及delivery propensity，learning在这里指因果assignment证据落盘；不计算loss/梯度/模型参数更新。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+    "git_blob": "bfcfb952621d4603b6853455ffb329663b501336",
+    "sha256": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041",
+    "bytes": 11145,
+    "lines": 269,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "aa4108"
+    ],
+    "finding": "真实固定HCSNPD01模型加载与预测消费者：精确10664B、normalization原始字节、当前artifact/source Replay双重复核；predict执行24Cell/10logit、输入16个raw坐标u8。窄PenDigits功能，不是文本/音频/图像/视频通用Encoder；不训练、不授权adoption，需已发布精确manifest及调用host。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/objective_dispatch.rs",
+    "git_blob": "59c6bb135a57f2b29fd318df19aa7d7374305e1e",
+    "sha256": "929dbfb9ee3e3714c8a7bab451246cc95d05eb941c0957312142a67fe5a724d2",
+    "bytes": 7933,
+    "lines": 231,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "e08292"
+    ],
+    "finding": "旧AuthBus Objective outbox dispatch完整源码：250ms poll、16候选claim、30s lease、retry/ack identity。本批验证当前lib.rs未声明本模块、运行时使用objective_runtime；不得计作默认已部署执行路径，读取不代表运行。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/objective_frozen_credit.rs",
+    "git_blob": "01b9fe97bd4fe77ac47c669e3fae41b8db8b8f28",
+    "sha256": "f13a749bf00e32e6acb2c7e1d9fc267a14194bad0d940f435364cc17d3670c06",
+    "bytes": 7655,
+    "lines": 194,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f41ac5"
+    ],
+    "finding": "真实signed owner frozen credit适配：<=64local rows、<=1024global trainingcount，两个signed-drive方向各运行width5/top1 sparseCell并累计Q24eligibility×(label-probability)，fixed trust region输出2delta preview。无全张量BP，无输出组合optimizer或参数持久化，DENY_ALL。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/objective_ingress.rs",
+    "git_blob": "ec6440803a0f1284bbc1ef98b5121075fe74dbd4",
+    "sha256": "990fc15c75a08aa36cfc54fcff7e31d76f4f3723d36000931fb806fdfd6fad5b",
+    "bytes": 23939,
+    "lines": 598,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fd6d58",
+      "986526"
+    ],
+    "finding": "历史/未从当前crate入口接入的Objective ingress；引用LedgerEvent::RunStart但当前public LedgerEvent不存在该variant。当前正式objective_runtime使用独立DurableRunStartJournal。由此不能把旧文件名当集成能力，也不能仅此声称默认构建失败；保留历史，不直接修补成新第二owner。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/objective_input.rs",
+    "git_blob": "b50346687a142d8a50bdbc8bb7b2d6d32973c788",
+    "sha256": "4dd0bb03739f752972fa0dc34f56a7d9a8e58468b39faffb6f33c2abdfe5dbc8",
+    "bytes": 8439,
+    "lines": 228,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "e08292"
+    ],
+    "finding": "现objective_runtime以#[path]接入的owner-only实际RunStart字节缓存；<=256record/16MiB目标vectors、每payload<=256KiB，满则refusecapture不阻塞普通任务。它存objective语义/function bytes不是embedding/训练许可；Authority DENY_ALL。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+    "git_blob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
+    "sha256": "786f55ce2a77e8e990e1d8ca5a78e4731bf5df4cc4fe936feae32b92a6c13515",
+    "bytes": 21266,
+    "lines": 549,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "26a279"
+    ],
+    "finding": "显式externally verified lease/live verifier和exact-cut恢复后才提供memory/KG mutation与FinalUse outbox dispatch；默认startup不自动install，qualification seam单独编译。该production writer持久化的是cognitive语义和外部operation，不是神经网络optimizer/parameter写回。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/runtime_executable.rs",
+    "git_blob": "08d713812793023d06a251191b50e7bf159e62e4",
+    "sha256": "e2de8c0a87133d1e6362f898c25dfa5fbc26bf6e62c6147d73cc89c46b6a6a88",
+    "bytes": 4244,
+    "lines": 125,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "18184b"
+    ],
+    "finding": "真实runtime executable observation（Linux /proc/self/exe、其它平台显式较弱path），2GiB cap完整读取，process-local OnceLock、文件前后尺寸mtime一致再绑定module manifest。代码身份不证明build provenance/激活；此审阅未执行该逻辑。"
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/runtime_module_state.rs",
+    "git_blob": "943ab244ad7e199e2568a3da77ac1d1d8e276eae",
+    "sha256": "d758920d6525a7be82f0a63a5379370e6a9c486fab2bc37dd0552443e02aa7e8",
+    "bytes": 1505,
+    "lines": 37,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "18184b"
+    ],
+    "finding": "完整显式catalog spelling→stateless/stateful/external-stateful映射，未知拒绝；影子/可重建/追加状态仍需handoff，未扩大default权限或模型载入。"
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/cell_batch.rs",
+    "git_blob": "fa8bbe165f0d400599e60715e0d00088c0e2468d",
+    "sha256": "3455c3f901895fa2c1d96fe1cf231b219d4b09dc009a8fd13859af70913535ef",
+    "bytes": 14116,
+    "lines": 464,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "cb5703"
+    ],
+    "finding": "V1 deterministic serving skeleton. encode hashes supplied bytes into eight u32-derived integer features; explicitly parity/routing reference, not learned or Q24 physical encoder. <=256 feature/head width; scalar checked integer dot+bias, no Q24 rescale. with_delta adds caller-supplied integers to successor head without training or live mutation. Immutable shared batches <=1024, round-robin <=16384 queued items, same-generation drain preserves scope fairness. Separate from V2/V3 calibrated feature contracts."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/cell_worker.rs",
+    "git_blob": "e96de8e5f2afe110b171632b92b503798a6a06c9",
+    "sha256": "d7e2278bf836b09abeac508fe0fd29f4ce88a26017e887b395dd2e97fe63db2f",
+    "bytes": 13573,
+    "lines": 387,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "cb5703"
+    ],
+    "finding": "In-process routing/cache/index/queue. Monotone scope/global generation cache fences, immutable same-generation conflict checks; no TTL/principal/source admission here. SharedWorkerPoolV1::drain increments groups_committed/activations_committed on dequeuing, without model arithmetic or fsync/WAL; those names must not be used as durable/computed evidence. No process creation, online training or trained-weight persistence. Model-compatible index and length-framed batch identity are structural contracts."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+    "git_blob": "e44544bf6b43173e500e767c278ecaafdedee7ca",
+    "sha256": "8c432ae17b8196dd6a37c6e17fb1cf356f752a9f2afcf8174686706f0fb48bdd",
+    "bytes": 31982,
+    "lines": 953,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "a6160f"
+    ],
+    "finding": "Actual ordinary request owner: exclusive file lock before replay, Pending→Reserved→Assigned, cancellation and terminal observation/Indeterminate; expected revisions; fsync per write, poisoned on uncertain write; 64MiB journal/16k records and reserved response budgets. It stores supplied owner/reservation/assignment facts, does not obtain grants, compute model or settle external tokens. Numerical neuron journal is a separate subrecord. settle checks assigned identities/tokens and requires observed completed output. Static follow-up: generic decode/apply replay checks event shape/revisions/transitions but does not reapply all live API field and cross-binding validation; integrity strengthening merits narrowly scoped review, no malformed journal executed. quota_units and usage_units are stored; no demonstrated full NDU physical resource accounting."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+    "git_blob": "bcb764cdb9f11c27fc81d9cc573af25e17850294",
+    "sha256": "56eca2396d58759232d0af86cd05a16ce68d928f66efbf22f308d0b47d667f70",
+    "bytes": 8624,
+    "lines": 237,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "73aa9d"
+    ],
+    "finding": "Stores complete frozen NeuronFeature request/runtime and optional receipt under original Assigned owner. begin checks original deadline/reservation expiry; full request digest/manifest owner binding; repeated begin conflicts. Observation builds existing receipt from arrays/metrics; indeterminate retains pending and recovery-space reservation. Owner-only mode for writes; 64KiB per pending receipt budget. Replays full neuron binding; no inference, source admission, ordinary reservation release or token settlement."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs",
+    "git_blob": "b392ec531b4744a5eecd9c96962e52d547edf6b3",
+    "sha256": "c141b1cadcdaa2dfe86f8435d99929bb165fd571953169fc03996956a2fbbb1d",
+    "bytes": 6778,
+    "lines": 187,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "73aa9d"
+    ],
+    "finding": "Private deny_unknown_fields DTOs record full input features, selected runtime tuple, output arrays and measurements. Rebuilds receipt using canonical functional builder at replay and checks recorded digest; status Indeterminate cannot decode as completed. Unlike generic ordinary event replay, this subjournal revalidates complete numeric record structure/bindings. Format verification is not model execution or grant issuance."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+    "git_blob": "865378e0e2119ffceb73d4f56b64d2984e081286",
+    "sha256": "695087e063a64c7f4610b6738a34d5a5d92750b2364d356dedde5cb61899beed",
+    "bytes": 16551,
+    "lines": 423,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "94cd3a"
+    ],
+    "finding": "Complete actual dense Q24 projection from <=1024 supplied source features to <=512 values, pins full matrix/bias and source identity. i128 accumulate, ties-to-even divide, bias then +/-8Q reject; no clipping/truncation. Derived normalizer distinguishes projections, preserves complete source owner identity, inserts V2 pooled snapshot (not V3 sequence coordinates). Caller supplies already admitted Q24 and weights; no pretrained load/train/grant. project_into_cache recomputes matrix before cache insertion even on identity hit; reuse is immutable output allocation, not evidence of skipped arithmetic. Inline fixtures use named digest labels, not actual ModernBERT execution."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/shared_feature_snapshot.rs",
+    "git_blob": "7edb517c0f5f1d54ddb6bd0014c8f501f36df32b",
+    "sha256": "29c43a46df43df43ba5e520314262a870955d50a797403b947a4bb44aab036a1",
+    "bytes": 15811,
+    "lines": 417,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "94cd3a"
+    ],
+    "finding": "Opt-in in-process immutable Arc Q24 buffer <=512, values +/-8Q. Complete caller-provided owner binding must match at share/borrow/request_view; freshness/authenticity remains upstream. Per-Cell view shares memory, but owned/wire request copies. No raw encoder call, source admission, worker wire or default production routing. Inline tests read, not run."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+    "git_blob": "962147b3d3e517d7ce1fcc8364e313135a03a624",
+    "sha256": "2fcf3fd29e62d105222df0d2711a4f9750a813bf1572b4dd7ff2e05beacf7cc6",
+    "bytes": 30093,
+    "lines": 793,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "657e95"
+    ],
+    "finding": "Local scoped immutable Q24 cache: principal/purpose/scope/generation/epoch and all preprocessing/frontier/full-input pins. <=512 +/-8Q, exact identity+full bytes+expiry on hit; live same-key conflicts fail, expired keys may be readmitted. Charges retired buffers until snapshot/features readers drop; persistent epoch/generation watermarks, fence capacity exhaustion seals reuse. Cache sizes count numeric payload not allocation/peak/metadata. No encoder or grant; public Arc availability is not live authorization. Inline 4096-reader test asserts shared allocation, not end-to-end speedup; all tests read only."
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+    "git_blob": "44eac9d83530fff8bd98252de2bbfa5798ed7033",
+    "sha256": "067f5fcd1d606e63b229babee9420587f0e30029dfadde261c64e281e0245d59",
+    "bytes": 20447,
+    "lines": 516,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fb006a"
+    ],
+    "finding": "Full input/pin/scope/lease/epoch and borrowed Arc compatibility tests. Named Jina/matryoshka digests are fixture labels with two or512 supplied Q24 values, not model execution. 4096 logical-head loop only borrows same immutable allocation and compares identities; explicitly not4096 forward passes orSLO. All tests read only."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+    "git_blob": "3d6629e95daab4d918c8fc399bdd564a95a89b75",
+    "sha256": "8b125fb136750d29b12abbcb6c3ad8b3c3274e0c802d0bff6e8d824658956e20",
+    "bytes": 31524,
+    "lines": 785,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c6924c"
+    ],
+    "finding": "Crate-private research batch seam, 1..32 independently bound requests and distinct reservations, compatible model/encoder/input/output dimensions, exact payload identity. Calls driver batch once, no loop fallback; per-row terminality/output validation; unknown backend result poisons worker. Memory floor includes all input Vec and output arrays plus model memory; caller/provider reports remain distinct from RSS. Receipt compatibility wrapper clones requests. Inline BatchMock tests are interface/validation fixtures; no physical batched backend or performance proof."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+    "git_blob": "96d1f3fab8c900ec0f84efca03338ab0e62eb303",
+    "sha256": "b9b61597031157b5432ea65032801749b78ae1a546d5466ca89876074f04a98f",
+    "bytes": 58072,
+    "lines": 1363,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "84bab8:1-700",
+      "89d2aa:701-1363 (middle truncated)",
+      "fb006a:1060-1150 repair"
+    ],
+    "finding": "Actual bounded CPU Q24 gate plus two dense output arrays, complete head/catalog parameter digests, <=4096 immutable selected heads and <=262144 parameters/head; load seals selected tensors. Single and batch/shared Arc forward supported, but qualification-only module/re-export crate-private; accepts precomputed Q24, no Transformer, CAS-authorized load, optimizer or trained-weight write. Batch is one driver call looping scalar kernels, not fused GEMM. observed_memory counts owned tensor bytes, queue=0 internal, each row carries same whole-batch time; no production RSS/SLO. Inline scale tests are synthetic two-feature heads and diagnostic timing, not measured here."
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs",
+    "git_blob": "e00f4fd191bcf01d9d75db04d95ac43da0f40a1e",
+    "sha256": "1c18c6f689497c09bee273eb7f22788f1bc001d413d7562d0ddd1cd387802993",
+    "bytes": 12269,
+    "lines": 318,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fb006a"
+    ],
+    "finding": "Full fixed head/executable provider→existing authorized worker→two actual WAL fixture integration tests; ordinary owner submits/reserves/assigns in fixture, actual Q24 head values expected; same-process drop/open reads old receipt, no duplicate computation. Independent issuer signing is standard-library fixture, not deployed Cell/Circuit admission. No test execution in this audit."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+    "git_blob": "64c7018f44b1365d7e2fb51926209758cef00468",
+    "sha256": "73aa1067d49ed19d58266be4c2ea2052aa760bd6a56a2294be712c7fc0a52769",
+    "bytes": 10758,
+    "lines": 330,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c2e911"
+    ],
+    "finding": "绑定完整 base/adapter/head/encoder/状态语义及训练谱系，prepare 仅生成 sealed cutover plan；Preserve 要求全部 components 相同；Reset/Migrate 显式目标 checkpoint。readback 比较全部计划值，但 receipt 身份认证由现有 state owner 承担，无 live install 或权重写入。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+    "git_blob": "4a2363d5f3e28ae59952dddb9c7d9d07e11ec8d1",
+    "sha256": "93295c21e57917b0ca7e39ec2e352b5f1085d19d643dc10049813dca0491cacd",
+    "bytes": 18030,
+    "lines": 480,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "4ae003"
+    ],
+    "finding": "参数 bundle 是精确 3 项 shared-base/adapter/head CAS 引用组合；校验谱系、generation、克隆/重初始化、manifest 与 bundle identity，不持有张量 bytes、不计算更新。继承所有组件的兼容性和 optimizer lineage，但兼容性是 digest 绑定而非数值适配验证。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+    "git_blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+    "sha256": "00307d1ea8f3a4b524e80cdb602f4c171c6d54591056b1e3f7d78b02a699e6c3",
+    "bytes": 14810,
+    "lines": 357,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "639a2b"
+    ],
+    "finding": "4096-record 内存 Vec/BTreeMap CAS owner；exact operation 重放、前驱继承与新 generation 回滚；receipt DENY_ALL。没有文件写、flush/fsync 或磁盘恢复，不能单凭 journal/receipt 名称认作持久化训练权重。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+    "git_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+    "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+    "bytes": 8804,
+    "lines": 237,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "4cdc77"
+    ],
+    "finding": "把固定宽 BP handoff、完整 candidate/receipt bytes 和 admitted binding 接入 existing owner.publish；覆盖 2..16 cells、完整 step/parameter/cell counts、训练 code/runtime/dataset/checkpoint lineage。只校验身份/计数/字节一致，源码明确不证明导数正确、独立评测或 NDU 增益。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+    "git_blob": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+    "sha256": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+    "bytes": 19595,
+    "lines": 485,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "00dae9"
+    ],
+    "finding": "7-stage只消费owner receipts的纯coordinator，保持deployed bundle不可变；Dataset/Training/评测/Proposal/Selection/真实新任务Use均强类型绑定与预算，NoUpdate仍需Selection+retainedModelNextUse才完成。Training观测带candidate/步数/毫秒/bytes，不执行这些工作；回放不替代独立rollback/current认证。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+    "git_blob": "bcd18a4618af0702b7e1ea456fa0b849b8f9ee01",
+    "sha256": "cf664e9a28b7cb538fa7b45de696d4c132dfad5c49da10ec51491c1a2290ea44",
+    "bytes": 6455,
+    "lines": 190,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "965e49"
+    ],
+    "finding": "完整7owner观察合同与separatelearningbudgets；candidate是compatibilitybundle、Training metadata计数，NextUse/RetainedModelNextUse需真实已commit receipt及不同run。定义不是optimizer/backend producer。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+    "git_blob": "06a34149ed3f1928c10859f231d57b9ee399a72d",
+    "sha256": "e7d64cc7bdff1ab00b31ae3b64c95aba1aef73b92d9be369846ca0063d74a1e8",
+    "bytes": 11233,
+    "lines": 243,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7f020c"
+    ],
+    "finding": "公开合同将注册资格与 selection/activation 分离；导出 BP/PFT handoff、shard 持久化、Cell bundle、owner service、current-reader 与 selection 功能，没有编码器或 optimizer 的执行入口。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+    "git_blob": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e",
+    "sha256": "f34c66777ddd1a7f6ce2e73142bfbc6e721bd3d1fec1f284295f7fce80bcf38a",
+    "bytes": 13919,
+    "lines": 358,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "0d0bfa"
+    ],
+    "finding": "真实只读 owner CURRENT/headchain+durable registry snapshot，独立保留的floor、完整chain与checkpoint一致；最多两次前后头读保持point-in-time；每次 final-use 必须重读，返回view无推理执行锁。无writer lease/发布路线。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+    "git_blob": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+    "sha256": "c6d624bbd9de3de9ddc2c43fb2c05fd73092b8459d1fe1bb5fe8f23421cbf428",
+    "bytes": 32959,
+    "lines": 812,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1039e4",
+      "9b18d8"
+    ],
+    "finding": "真实调用现有owner host：纯request/完整byte validation→mode marker/Prepared→persist sidecars→payload/registry/witness durable→ACK；不确定阶段仅原operation恢复、terminal重放查receipt。已完成本service全部源码；host实现其余完整文件未由本批新增覆盖，因此不冒充owner_host全审。服务不调用trainer/evaluator/activation。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/pft_boundary_candidate.rs",
+    "git_blob": "a8c6982c199c69b6594e17ac9e304d6845e00c41",
+    "sha256": "fe4fc56c8ae49c030440fe2cd36b42ac1eda1bda9bedb1eb8e1d52bdf1530945",
+    "bytes": 11522,
+    "lines": 294,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "4cdc77"
+    ],
+    "finding": "独立 PFT solver handoff，2..16 owners，Converged 与 budget/counted-parameter覆盖及4件证据内容一致；要求 admitted host 独立核验线性 primal/metric-dual 与实际非线性 forward。自身不计算优化、没有 BP 梯度或最优性证明，也不激活候选。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shard_storage.rs",
+    "git_blob": "708e12c30bce73c9f6ca69c0c1d87f9a89572a82",
+    "sha256": "33afca306a8380a60c789a89b98e007888beeb0d52767831bde0930e089b1710",
+    "bytes": 14193,
+    "lines": 380,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1b90b2"
+    ],
+    "finding": "实现真实 create-only 参数 bytes 写入与重新加载。owner-managed Unix 路线逐文件同步+两级目录同步，正确existing文件可幂等，partial/corrupt不覆写；legacy capability 路线只有每文件完成，跨文件部分失败必须owner reconcile。加载先总预算并完整复核，payload 是全量内存，不是32KiB scratch承诺；无模型载入/激活权限。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+    "git_blob": "0d85e9f710ca1d6f7f1244eb573aebee4f4b9c1c",
+    "sha256": "49f0d5cf9919d5830a18774f840697eb1399f7200d4b655663f3fa9bd9ecf2d0",
+    "bytes": 11544,
+    "lines": 363,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "35c8db"
+    ],
+    "finding": "参数分片真实全字节读取/匹配 admitted shape-layout manifest，float32/64 LE，2..16 canonical owners，每片最多64MiB，完整参数数目总和。Verified 只证明当次读取且需后续存储/加载复核，不把 bytes 当 tensor semantics/训练正确性。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+    "git_blob": "aa4c5ddf61967715220d08d29389043e2f9de7e8",
+    "sha256": "d782f099c8871386243f6dc4023acdd42d4cdd6532fdadd988b63d5a8ff72434",
+    "bytes": 31904,
+    "lines": 868,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fb07f5",
+      "3141aa"
+    ],
+    "finding": "Prepared→PayloadDurable→RegistryDurable→WitnessDurable→Acknowledged 的严格 phase 合同，每阶段复核 withdrawal frontier，完整V2 sidecar绑定V1 registry projection。此文件仅状态机与snapshot逻辑，record_*接受host提供的durability证据不执行I/O；receipt DENY_ALL，inline tests为静态fixture未运行。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+    "git_blob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+    "sha256": "f2265cf40e582d6b6386d479023b9343c55138adee5d2104f2530cca5b8cfd05",
+    "bytes": 30693,
+    "lines": 805,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "d6bb9e",
+      "b5448a"
+    ],
+    "finding": "使用既有ed25519库验证独立selector与当前owner精确registry绑定，producer/selector角色分离，公有load_selected_candidate只返回需每次fresh CURRENT重验的immutable cache。选择无activation权，真正consumer composition另行完成；只做功能/互操作静态读取，无密码分析。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/storage.rs",
+    "git_blob": "83c8c7ac939d059e024728343a9bb728ac7fa23f",
+    "sha256": "4d7c09e49b88944cb2e4f19c582b21a1360dedf3b893acf5f30dca9292c81147",
+    "bytes": 25992,
+    "lines": 733,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "932c51",
+      "f0fdd1"
+    ],
+    "finding": "真实bounded create-only payload/snapshot文件I/O，原始bytes写入+sync_all，读前shared-lock长度pin检查、读后长度复核、full digest与canonical registry replay。candidate<=64MiB；父目录稳定性/目录同步/selector/current revocation外部host承担，storage本身不install/activate模型。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "git_blob": "abec485dc9d752fa8f588d3f06ee54a671990d96",
+    "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3",
+    "bytes": 8366,
+    "lines": 203,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "be9e0e"
+    ],
+    "finding": "公开LedgerEvent来自model，RunStart为独立run_start模块/journal export；retrieval assignment只是causal facts。确认旧objective_ingress的RunStart引用不属当前event API；无训练引擎export。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+    "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+    "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+    "bytes": 12595,
+    "lines": 348,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "be9e0e"
+    ],
+    "finding": "完整10variant LedgerEvent定义（含retrieval、authenticated outcome/credit/unlearning，不含RunStart），已有record_id完整方法。区分Pending/Censored/Terminal及独立creditbatch守恒，数据模型不等价全局NDU最优性或learning update执行。"
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs",
+    "git_blob": "9ec9351626d5ddb0714da3dffe469e16aa2c27a7",
+    "sha256": "421d38e70993a58db7fd28ffcb7ad434d81208a3cb9489a793cacffb4928a005",
+    "bytes": 6358,
+    "lines": 216,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "89d2aa"
+    ],
+    "finding": "Complete five tests of typed precomputed text/image Q24 linear projectors, manifest order, missing-mask appended features, input-order-independent source digest and mismatch rejection. Labels text/image/audio do not execute tokenizer/image/audio encoders; audio is an unknown-modality rejection fixture. No video physical model or training evidence; tests not run."
+  }
+]

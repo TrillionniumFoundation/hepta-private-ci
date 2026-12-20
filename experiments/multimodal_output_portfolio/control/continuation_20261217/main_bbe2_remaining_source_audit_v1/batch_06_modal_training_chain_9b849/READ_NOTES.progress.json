@@ -1,0 +1,98 @@
+{
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "full_read_notes": {
+    "codex-rs/hepta-infer-core/src/shared_feature_snapshot.rs": {
+      "lines": 417,
+      "read_chunks": [
+        "94cd3a"
+      ],
+      "note": "Opt-in in-process immutable Arc Q24 buffer <=512, values +/-8Q. Complete caller-provided owner binding must match at share/borrow/request_view; freshness/authenticity remains upstream. Per-Cell view shares memory, but owned/wire request copies. No raw encoder call, source admission, worker wire or default production routing. Inline tests read, not run."
+    },
+    "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs": {
+      "lines": 423,
+      "read_chunks": [
+        "94cd3a"
+      ],
+      "note": "Complete actual dense Q24 projection from <=1024 supplied source features to <=512 values, pins full matrix/bias and source identity. i128 accumulate, ties-to-even divide, bias then +/-8Q reject; no clipping/truncation. Derived normalizer distinguishes projections, preserves complete source owner identity, inserts V2 pooled snapshot (not V3 sequence coordinates). Caller supplies already admitted Q24 and weights; no pretrained load/train/grant. project_into_cache recomputes matrix before cache insertion even on identity hit; reuse is immutable output allocation, not evidence of skipped arithmetic. Inline fixtures use named digest labels, not actual ModernBERT execution."
+    },
+    "codex-rs/hepta-infer-core/src/shared_feature_v2.rs": {
+      "lines": 793,
+      "read_chunks": [
+        "657e95"
+      ],
+      "note": "Local scoped immutable Q24 cache: principal/purpose/scope/generation/epoch and all preprocessing/frontier/full-input pins. <=512 +/-8Q, exact identity+full bytes+expiry on hit; live same-key conflicts fail, expired keys may be readmitted. Charges retired buffers until snapshot/features readers drop; persistent epoch/generation watermarks, fence capacity exhaustion seals reuse. Cache sizes count numeric payload not allocation/peak/metadata. No encoder or grant; public Arc availability is not live authorization. Inline 4096-reader test asserts shared allocation, not end-to-end speedup; all tests read only."
+    },
+    "codex-rs/hepta-infer-core/src/cell_batch.rs": {
+      "lines": 464,
+      "read_chunks": [
+        "cb5703"
+      ],
+      "note": "V1 deterministic serving skeleton. encode hashes supplied bytes into eight u32-derived integer features; explicitly parity/routing reference, not learned or Q24 physical encoder. <=256 feature/head width; scalar checked integer dot+bias, no Q24 rescale. with_delta adds caller-supplied integers to successor head without training or live mutation. Immutable shared batches <=1024, round-robin <=16384 queued items, same-generation drain preserves scope fairness. Separate from V2/V3 calibrated feature contracts."
+    },
+    "codex-rs/hepta-infer-core/src/cell_worker.rs": {
+      "lines": 387,
+      "read_chunks": [
+        "cb5703"
+      ],
+      "note": "In-process routing/cache/index/queue. Monotone scope/global generation cache fences, immutable same-generation conflict checks; no TTL/principal/source admission here. SharedWorkerPoolV1::drain increments groups_committed/activations_committed on dequeuing, without model arithmetic or fsync/WAL; those names must not be used as durable/computed evidence. No process creation, online training or trained-weight persistence. Model-compatible index and length-framed batch identity are structural contracts."
+    },
+    "codex-rs/hepta-infer-core/src/durable_control.rs": {
+      "lines": 953,
+      "read_chunks": [
+        "a6160f"
+      ],
+      "note": "Actual ordinary request owner: exclusive file lock before replay, Pending→Reserved→Assigned, cancellation and terminal observation/Indeterminate; expected revisions; fsync per write, poisoned on uncertain write; 64MiB journal/16k records and reserved response budgets. It stores supplied owner/reservation/assignment facts, does not obtain grants, compute model or settle external tokens. Numerical neuron journal is a separate subrecord. settle checks assigned identities/tokens and requires observed completed output. Static follow-up: generic decode/apply replay checks event shape/revisions/transitions but does not reapply all live API field and cross-binding validation; integrity strengthening merits narrowly scoped review, no malformed journal executed. quota_units and usage_units are stored; no demonstrated full NDU physical resource accounting."
+    },
+    "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs": {
+      "lines": 237,
+      "read_chunks": [
+        "73aa9d"
+      ],
+      "note": "Stores complete frozen NeuronFeature request/runtime and optional receipt under original Assigned owner. begin checks original deadline/reservation expiry; full request digest/manifest owner binding; repeated begin conflicts. Observation builds existing receipt from arrays/metrics; indeterminate retains pending and recovery-space reservation. Owner-only mode for writes; 64KiB per pending receipt budget. Replays full neuron binding; no inference, source admission, ordinary reservation release or token settlement."
+    },
+    "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs": {
+      "lines": 187,
+      "read_chunks": [
+        "73aa9d"
+      ],
+      "note": "Private deny_unknown_fields DTOs record full input features, selected runtime tuple, output arrays and measurements. Rebuilds receipt using canonical functional builder at replay and checks recorded digest; status Indeterminate cannot decode as completed. Unlike generic ordinary event replay, this subjournal revalidates complete numeric record structure/bindings. Format verification is not model execution or grant issuance."
+    },
+    "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs": {
+      "lines": 785,
+      "read_chunks": [
+        "c6924c"
+      ],
+      "note": "Crate-private research batch seam, 1..32 independently bound requests and distinct reservations, compatible model/encoder/input/output dimensions, exact payload identity. Calls driver batch once, no loop fallback; per-row terminality/output validation; unknown backend result poisons worker. Memory floor includes all input Vec and output arrays plus model memory; caller/provider reports remain distinct from RSS. Receipt compatibility wrapper clones requests. Inline BatchMock tests are interface/validation fixtures; no physical batched backend or performance proof."
+    },
+    "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs": {
+      "lines": 1363,
+      "read_chunks": [
+        "84bab8:1-700",
+        "89d2aa:701-1363 (middle truncated)",
+        "fb006a:1060-1150 repair"
+      ],
+      "note": "Actual bounded CPU Q24 gate plus two dense output arrays, complete head/catalog parameter digests, <=4096 immutable selected heads and <=262144 parameters/head; load seals selected tensors. Single and batch/shared Arc forward supported, but qualification-only module/re-export crate-private; accepts precomputed Q24, no Transformer, CAS-authorized load, optimizer or trained-weight write. Batch is one driver call looping scalar kernels, not fused GEMM. observed_memory counts owned tensor bytes, queue=0 internal, each row carries same whole-batch time; no production RSS/SLO. Inline scale tests are synthetic two-feature heads and diagnostic timing, not measured here."
+    },
+    "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs": {
+      "lines": 216,
+      "read_chunks": [
+        "89d2aa"
+      ],
+      "note": "Complete five tests of typed precomputed text/image Q24 linear projectors, manifest order, missing-mask appended features, input-order-independent source digest and mismatch rejection. Labels text/image/audio do not execute tokenizer/image/audio encoders; audio is an unknown-modality rejection fixture. No video physical model or training evidence; tests not run."
+    },
+    "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs": {
+      "lines": 516,
+      "read_chunks": [
+        "fb006a"
+      ],
+      "note": "Full input/pin/scope/lease/epoch and borrowed Arc compatibility tests. Named Jina/matryoshka digests are fixture labels with two or512 supplied Q24 values, not model execution. 4096 logical-head loop only borrows same immutable allocation and compares identities; explicitly not4096 forward passes orSLO. All tests read only."
+    },
+    "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_integration_tests.rs": {
+      "lines": 318,
+      "read_chunks": [
+        "fb006a"
+      ],
+      "note": "Full fixed head/executable provider→existing authorized worker→two actual WAL fixture integration tests; ordinary owner submits/reserves/assigns in fixture, actual Q24 head values expected; same-process drop/open reads old receipt, no duplicate computation. Independent issuer signing is standard-library fixture, not deployed Cell/Circuit admission. No test execution in this audit."
+    }
+  }
+}

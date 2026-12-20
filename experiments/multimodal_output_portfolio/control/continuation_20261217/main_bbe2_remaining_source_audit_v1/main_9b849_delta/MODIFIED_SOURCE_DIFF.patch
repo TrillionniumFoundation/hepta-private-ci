@@ -1,0 +1,208 @@
+--- a7c6/codex-rs/hepta-infer-worker-host/BUILD.bazel
++++ 9b849/codex-rs/hepta-infer-worker-host/BUILD.bazel
+@@ -3,6 +3,8 @@
+ codex_rust_crate(
+     name = "hepta-infer-worker-host",
+     compile_data = [
++        "src/cell_sequence_input_v1.rs",
++        "src/cell_sequence_reader_v1.rs",
+         "src/model_worker_sequence_v3.rs",
+         "src/sequence_reader_artifact_v1.rs",
+         "src/sequence_reader_provider_v1.rs",
+--- a7c6/codex-rs/hepta-infer-worker-host/src/lib.rs
++++ 9b849/codex-rs/hepta-infer-worker-host/src/lib.rs
+@@ -29,12 +29,16 @@
+ pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
+ 
+ mod sequence_reader_provider_v1;
++pub use sequence_reader_provider_v1::CellSequenceReaderV1;
++pub use sequence_reader_provider_v1::CellSequenceReadoutV1;
+ pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
+ pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
+ pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
+ pub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;
+ pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
+ 
++pub use neuron_microbatch::CellSequenceBridgeErrorV1;
++pub use neuron_microbatch::CellSequenceDispatchV1;
+ pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
+ pub use neuron_microbatch::SequenceReaderHostErrorV2;
+ pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
+--- a7c6/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
++++ 9b849/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs
+@@ -41,7 +41,10 @@
+ 
+ #[path = "sequence_reader_host_v2.rs"]
+ mod sequence_host_v2;
++pub use sequence_host_v2::CellSequenceBridgeErrorV1;
++pub use sequence_host_v2::CellSequenceDispatchV1;
+ pub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;
++pub(crate) use sequence_host_v2::SequenceHostMaterialV1;
+ pub use sequence_host_v2::SequenceReaderHostErrorV2;
+ pub use sequence_host_v2::SequenceReaderHostOutcomeV2;
+ pub use sequence_host_v2::SequenceReaderHostV2;
+--- a7c6/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs
++++ 9b849/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs
+@@ -17,6 +17,7 @@
+ use codex_hepta_types::StableId;
+ 
+ use super::NeuronFeatureControlErrorV2;
++use super::NeuronFeaturePlanV2;
+ use super::NeuronHostResourceSampleV1;
+ use super::NeuronMicrobatchErrorV1;
+ use super::NeuronMicrobatchWorkerV1;
+@@ -33,6 +34,36 @@
+ mod acquisition_fence;
+ use acquisition_fence::AcquisitionFenceV2;
+ pub use acquisition_fence::NeuronFeatureAcquisitionFenceErrorV2;
++
++/// Internal selected material reconstructs its complete plan and enters the
++/// original authorized worker. This trait is not an external backend API.
++pub(crate) trait SequenceHostMaterialV1 {
++    fn freeze_plan(
++        &self,
++        context: &SequenceReaderPlanContextV1,
++    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1>;
++    fn run_authorized(
++        &mut self,
++        dispatch: SequenceReaderDispatchV1<'_>,
++    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1>;
++}
++
++struct ScalarMaterial<'a>(&'a SequenceReaderProviderV1);
++
++impl SequenceHostMaterialV1 for ScalarMaterial<'_> {
++    fn freeze_plan(
++        &self,
++        context: &SequenceReaderPlanContextV1,
++    ) -> Result<NeuronFeaturePlanV2, SequenceProviderErrorV1> {
++        self.0.freeze_plan(context)
++    }
++    fn run_authorized(
++        &mut self,
++        dispatch: SequenceReaderDispatchV1<'_>,
++    ) -> Result<NeuronFeatureReceiptV1, SequenceProviderErrorV1> {
++        self.0.run_authorized(dispatch)
++    }
++}
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub enum SequenceReaderHostOutcomeV2 {
+@@ -98,7 +129,25 @@
+         attempt_file: File,
+         resources: NeuronHostResourceSampleV1,
+     ) -> Result<SequenceReaderHostOutcomeV2, SequenceReaderHostErrorV2> {
+-        let plan = provider
++        self.run_existing_material(
++            &mut ScalarMaterial(provider),
++            context,
++            control,
++            attempt_file,
++            resources,
++        )
++        .await
++    }
++
++    async fn run_existing_material<M: SequenceHostMaterialV1>(
++        &mut self,
++        material: &mut M,
++        context: &SequenceReaderPlanContextV1,
++        control: &mut DurableInferenceControl,
++        attempt_file: File,
++        resources: NeuronHostResourceSampleV1,
++    ) -> Result<SequenceReaderHostOutcomeV2, SequenceReaderHostErrorV2> {
++        let plan = material
+             .freeze_plan(context)
+             .map_err(SequenceReaderHostErrorV2::Provider)?;
+         let mut fence = AcquisitionFenceV2::open(attempt_file, plan.digest())
+@@ -139,7 +188,7 @@
+             .acquire_neuron_feature_v2(&plan)
+             .await
+             .map_err(SequenceReaderHostErrorV2::Acquisition)?;
+-        let rebuilt = provider
++        let rebuilt = material
+             .freeze_plan(context)
+             .map_err(SequenceReaderHostErrorV2::Provider)?;
+         if rebuilt.digest() != plan.digest() {
+@@ -149,7 +198,7 @@
+         }
+         // C reconstructs again; B checks the ordinary owner and the original
+         // worker owns the sole claim, current revocation fence and both WALs.
+-        let receipt = provider
++        let receipt = material
+             .run_authorized(SequenceReaderDispatchV1 {
+                 worker: &mut self.worker,
+                 control,
+@@ -162,3 +211,8 @@
+         Ok(SequenceReaderHostOutcomeV2::Executed(Box::new(receipt)))
+     }
+ }
++
++#[path = "cell_sequence_bridge_v1.rs"]
++mod cell_bridge;
++pub use cell_bridge::CellSequenceBridgeErrorV1;
++pub use cell_bridge::CellSequenceDispatchV1;
+--- a7c6/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs
++++ 9b849/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs
+@@ -1,6 +1,8 @@
+ //! Actual Unix cancellation/acquisition and the existing Q24 provider. All
+ //! authority/source/reservation selections here are fixtures, not deployment.
+ use super::*;
++#[path = "cell_sequence_bridge_tests.rs"]
++mod cell_bridge;
+ use crate::NeuronFeatureAcquisitionFenceErrorV2;
+ use crate::SequenceReaderHostErrorV2;
+ use crate::SequenceReaderHostOutcomeV2;
+--- a7c6/codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs
++++ 9b849/codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs
+@@ -299,6 +299,11 @@
+     }
+ }
+ 
++#[path = "cell_sequence_reader_v1.rs"]
++mod cell_reader;
++pub use cell_reader::CellSequenceReaderV1;
++pub use cell_reader::CellSequenceReadoutV1;
++
+ #[cfg(test)]
+ #[path = "sequence_reader_provider_v1_tests.rs"]
+ mod tests;
+--- a7c6/codex-rs/hepta-neuron/src/cell_population.rs
++++ 9b849/codex-rs/hepta-neuron/src/cell_population.rs
+@@ -181,6 +181,13 @@
+     }
+ }
+ 
++#[path = "cell_population_staged.rs"]
++mod staged;
++pub use staged::CellDeferredPreparationV1;
++pub use staged::CellDispatchTimingV1;
++pub use staged::CellPendingDispatchV1;
++pub use staged::CellPreparedDispatchV1;
++
+ #[cfg(test)]
+ #[path = "cell_population_tests.rs"]
+ mod tests;
+--- a7c6/codex-rs/hepta-neuron/src/cell_population_tests.rs
++++ 9b849/codex-rs/hepta-neuron/src/cell_population_tests.rs
+@@ -1,4 +1,6 @@
+ use super::*;
++#[path = "cell_population_staged_tests.rs"]
++mod staged;
+ use crate::cell_test_support::*;
+ use crate::*;
+ use codex_hepta_infer_core::NeuronFeatureObservationV1;
+--- a7c6/codex-rs/hepta-neuron/src/lib.rs
++++ 9b849/codex-rs/hepta-neuron/src/lib.rs
+@@ -86,7 +86,11 @@
+ pub use cell_journal::CellWitnessedCheckpointV1;
+ pub use cell_journal::CellWitnessedHistoryV1;
+ pub use cell_owner::CellPartitionOwnerV1;
++pub use cell_population::CellDeferredPreparationV1;
++pub use cell_population::CellDispatchTimingV1;
++pub use cell_population::CellPendingDispatchV1;
+ pub use cell_population::CellPopulationRunV1;
++pub use cell_population::CellPreparedDispatchV1;
+ pub use cell_types::CellCandidateKindV1;
+ pub use cell_types::CellCandidateMaskV1;
+ pub use cell_types::CellCandidateV1;

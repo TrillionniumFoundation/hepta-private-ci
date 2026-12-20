@@ -1,0 +1,129 @@
+--- a/codex-rs/hepta-agentd/src/cognitive_ranker.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker.rs
+@@ -367,10 +367,20 @@
+ 
+     pub(crate) fn revalidate(&self) -> Result<(), String> {
+         self.with_current(|| Ok(()))
+     }
+ 
++    /// Revalidate the selected policy without recording a ranking operation.
++    pub(crate) fn current_policy_digest(
++        &self,
++        owner: &AgentId,
++        generation: u64,
++    ) -> Result<Digest32, String> {
++        self.require_identity(owner, generation)?;
++        self.with_current(|| Ok(self.policy_digest))
++    }
++
+     pub(crate) fn rank(
+         &self,
+         owner: &AgentId,
+         generation: u64,
+         query: &str,
+--- a/codex-rs/hepta-agentd/src/cognitive_context.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context.rs
+@@ -499,23 +499,17 @@
+     let Some(ranker) = ranker else {
+         return Ok(None);
+     };
+     let ranker = Arc::clone(ranker);
+     let owner = owner.clone();
+-    let observation = tokio::task::spawn_blocking(move || {
+-        let mut no_items = Vec::new();
+-        ranker.rank(
+-            &owner,
+-            body_generation,
+-            "control-runtime-policy-revalidation",
+-            &mut no_items,
+-        )
++    let policy_digest = tokio::task::spawn_blocking(move || {
++        ranker.current_policy_digest(&owner, body_generation)
+     })
+     .await
+     .map_err(|_| CognitiveContextError::RankerUnavailable)?
+     .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+-    Ok(Some(observation.policy_digest))
++    Ok(Some(policy_digest))
+ }
+ 
+ fn push_bytes(bytes: &mut Vec<u8>, value: &[u8]) {
+     bytes.extend_from_slice(&u64::try_from(value.len()).unwrap_or(u64::MAX).to_be_bytes());
+     bytes.extend_from_slice(value);
+--- a/codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs
+@@ -167,10 +167,51 @@
+         ranker,
+     }
+ }
+ 
+ #[test]
++fn policy_revalidation_preserves_ranking_counts_and_currentness_fences() {
++    let original = vec![item("one"), item("two")];
++    let fixture = fixture(&original, &[0, 10]);
++    let before = fixture.ranker.metrics();
++    for _ in 0..2 {
++        assert_eq!(
++            fixture.ranker.current_policy_digest(&owner(), 1).unwrap(),
++            fixture.ranker.policy_digest,
++        );
++    }
++    assert_eq!(fixture.ranker.metrics(), before);
++    assert!(
++        fixture
++            .ranker
++            .current_policy_digest(&owner(), 2)
++            .is_err()
++    );
++    assert_eq!(fixture.ranker.metrics().identity_rejections, 1);
++    assert_eq!(fixture.ranker.metrics().rankings_applied, 0);
++
++    let original_view = fixture.view.0.lock().unwrap().take();
++    assert!(
++        fixture
++            .ranker
++            .current_policy_digest(&owner(), 1)
++            .is_err()
++    );
++    assert_eq!(fixture.ranker.metrics().current_view_failures, 1);
++    *fixture.view.0.lock().unwrap() = original_view;
++    assert!(
++        fixture
++            .ranker
++            .current_policy_digest(&owner(), 1)
++            .is_err(),
++        "a failed current-view refresh still requires explicit model reload"
++    );
++    assert_eq!(fixture.ranker.metrics().ranker_unavailable, 1);
++    assert_eq!(fixture.ranker.metrics().rankings_applied, 0);
++}
++
++#[test]
+ fn current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_records() {
+     let original = vec![item("one"), item("two")];
+     let fixture = fixture(&original, &[0, 10]);
+     let mut ranked = original.clone();
+     fixture
+@@ -364,16 +405,22 @@
+     let baseline = crate::cognitive_context::read(&store, &owner(), 1, "lemon", 4, None)
+         .await
+         .unwrap();
+     assert_eq!(baseline.items.len(), 2);
+     let fixture = fixture(&baseline.items, &[0, 10]);
++    let rankings_before = fixture.ranker.metrics().rankings_applied;
+     let ranked =
+         crate::cognitive_context::read(&store, &owner(), 1, "lemon", 1, Some(&fixture.ranker))
+             .await
+             .unwrap();
+     assert_eq!(ranked.items, vec![baseline.items[1].clone()]);
+     assert!(ranked.plan.as_ref().unwrap().read_allowed);
++    assert_eq!(
++        fixture.ranker.metrics().rankings_applied,
++        rankings_before + 1,
++        "context policy revalidation must not count as a second user ranking",
++    );
+     // The read owner, not the learned ranker, remains authoritative on deletion.
+     let selected_id = memory_ids
+         .into_iter()
+         .find(|value| value.as_str() == ranked.items[0].memory_id)
+         .unwrap();

@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.stage-encoding.literal-delta.v1",
+  "preimage": {
+    "bytes": 10599,
+    "sha256": "d3c639abb8dd8cafb3ac960639ed42916f91875462577ee472ac057df12cfc5d",
+    "git_blob": "26336a9c138ad09a3f837a41e15e9bea76bc8071"
+  },
+  "postimage": {
+    "bytes": 10781,
+    "sha256": "aafacf330ff19fb887eed429b18f5b0afb17616d1dd7b385a34eacfc456c024c",
+    "git_blob": "1b1b74ac99639e1ef7bc8b76e3a3fec224b5acff"
+  },
+  "before": "            b=base64.b64decode(row['base64'],validate=True)\n            need(len(b)==row['bytes']<=1<<20 and sha(b)==row['sha256'],'inline_payload_identity')",
+  "after": "            need(row['encoding'] in ('utf-8','base64') and type(row['content']) is str,'payload_encoding')\n            b=(row['content'].encode() if row['encoding']=='utf-8' else\n               base64.b64decode(row['content'],validate=True))\n            need(len(b)==row['bytes']<=1<<20 and sha(b)==row['sha256'],'inline_payload_identity')",
+  "same_21_payload_bytes_and_original_caps": true,
+  "reason": "Keep text in UTF-8 so the complete normal stdin envelope meets the original 1MiB limit; binary still base64; no request dispatched"
+}
