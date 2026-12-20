@@ -115,3 +115,20 @@ See [independent review](OBSERVED_RICCATI_REVIEW.md),
 [complete aggregate results](OBSERVED_RICCATI_CHECK_RESULT.json).
 These are newly constructed linear models from previously observed arrays,
 not a replay of original nonlinear field4 training or a new quality test.
+
+## Fixed-head preservation constraints
+
+[PRESERVATION_CONSTRAINTS.md](PRESERVATION_CONSTRAINTS.md) derives full-vocabulary
+winner-margin halfspaces with a fixed total-error budget. The separate
+`preservation_interval.py` implements their intersection along one fixed head
+direction. Nonwritable competitors are compressed only by the exact shared
+coefficient rule; the parent's own winner is excluded. Signed lower bounds,
+negative budgets, ties and infeasible intersections retain explicit outcomes.
+
+The [21-test receipt](PRESERVATION_INTERVAL_TEST_RECEIPT.json) includes 96 exact
+Fraction full-vocabulary comparisons. The [independent review](PRESERVATION_INTERVAL_REVIEW.md)
+also retains a binary64 endpoint example where zero rounded slack is not an
+exact-real margin guarantee. The API reports floating-point diagnostics,
+performs no CE optimization, and makes no new quality claim. See the
+[API and numerical limits](PRESERVATION_INTERVAL_README.md). Access to the
+original calibration cache remains unresolved after SSH deadlines.
