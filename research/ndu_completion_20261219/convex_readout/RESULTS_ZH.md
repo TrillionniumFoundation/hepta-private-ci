@@ -63,3 +63,7 @@
 原 bank provenance 明确记录 `semantic_caption_truth_validated=false`、`source_queries_equal_serialized_frame_times=false`、`resampling_is_bandlimited=false`。当前结果属于文件重建和控制开发。数字全范围归一化使安静音频也可能获得很高分，它不能替代语义、可懂度和感知质量验证。新增实验必须建立目标语义、时间对齐与效用校准。
 
 投影完整 622,102 bytes 结果已保存 Library，SHA `de224e86dc48c4651e686edf3880d605a3109a221f4e2577db035a5afe438220`，见 `observation_projection/RESULTS_SUMMARY.json`。原完整 archive 继续按原 SHA 独立回收。`generative_text_pilot/` 已在新模型输出之前冻结模型 revision、输入、提示、32 次调用及实际成本协议；其计算成败和质量结果需根据后续原回执判断。
+
+## 原始归档回收补记
+
+完整原始归档现已回收：25,430,323 字节，SHA256 `b57c2d4868530dca345c76f3e7f16823e8b04b6673188ef815a01254e427c390`。1,001 个计算文件的长度及哈希逐项通过，12 个原始 NPZ checkpoint 均已真实取回；归档另含原始 manifest、源码准入记录及 stdout/stderr。Library 文件为 `Hepta_NDU_Readout_Original_Artifacts_20261219.tar.gz`。原先的独立重建记录保持当时 `original_full_archive_or_checkpoints_recovered=false` 的事实，本次后续回收由 `CURRENT_RETENTION.json` 与原始归档验证报告单独记载。
