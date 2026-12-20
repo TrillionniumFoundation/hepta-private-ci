@@ -1,0 +1,214 @@
+835:         PASS [   0.078s] (181/285) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal
+836:         PASS [   0.081s] (182/285) codex-hepta-infer-worker-host native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure
+837:         PASS [   1.245s] (183/285) codex-hepta-infer-worker-host final_use_authorizer::tests::forged_grant_never_reaches_effect_entry
+838:   TRY 1 FAIL [   0.118s] (───────) codex-hepta-infer-worker-host native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch
+839:   stdout ───
+840: 
+841:     running 1 test
+842:     test native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch ... FAILED
+843: 
+844:     failures:
+845: 
+846:     failures:
+847:         native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch
+848: 
+849:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.03s
+850: 
+851:   stderr ───
+852: 
+853:     thread 'native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch' (3586685) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:
+854:     Verifications failed:
+855:     - Mock #1.
+856:     Expected range of matching incoming requests: == 3
+857:     Number of matched incoming requests: 0
+858: 
+859:     The server did not receive any request.
+860:     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+861: 
+862:         PASS [   0.060s] (184/285) codex-hepta-infer-worker-host native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses
+863:         PASS [   0.059s] (185/285) codex-hepta-infer-worker-host native_app_server::tests::only_the_bound_turn_can_complete_the_native_request
+864:         PASS [   0.061s] (186/285) codex-hepta-infer-worker-host native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread
+865:         PASS [   0.061s] (187/285) codex-hepta-infer-worker-host native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback
+866:         PASS [   0.065s] (188/285) codex-hepta-infer-worker-host native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start
+867:         PASS [   0.035s] (189/285) codex-hepta-infer-worker-host native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner
+868:         PASS [   0.062s] (190/285) codex-hepta-infer-worker-host native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions
+869:         PASS [   0.045s] (191/285) codex-hepta-infer-worker-host native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed
+870:         PASS [   0.063s] (192/285) codex-hepta-infer-worker-host native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary
+871:         PASS [   0.046s] (193/285) codex-hepta-infer-worker-host native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success
+872:         PASS [   0.040s] (194/285) codex-hepta-infer-worker-host native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success
+873:         PASS [   0.063s] (195/285) codex-hepta-infer-worker-host native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift
+874:         PASS [   0.077s] (196/285) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample
+875:         PASS [   1.322s] (197/285) codex-hepta-infer-core durable_control::tests::reopens_exact_committed_state
+876:         PASS [   0.094s] (198/285) codex-hepta-infer-worker-host native_app_server::tests::in_progress_is_not_a_terminal_observation
+877:         PASS [   0.031s] (199/285) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot
+878:         PASS [   0.055s] (200/285) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed
+879:         PASS [   1.364s] (201/285) codex-hepta-infer-core durable_control::tests::missing_terminal_observation_becomes_indeterminate
+880:         PASS [   0.076s] (202/285) codex-hepta-infer-worker-host neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries
+881:         PASS [   0.077s] (203/285) codex-hepta-infer-worker-host runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted
+882:         PASS [   0.077s] (204/285) codex-hepta-infer-worker-host runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity
+883:   TRY 1 FAIL [   0.113s] (───────) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+884:   stdout ───
+885: 
+886:     running 1 test
+887:     test native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone ... FAILED
+888: 
+889:     failures:
+890: 
+891:     failures:
+892:         native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+893: 
+894:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.04s
+895: 
+896:   stderr ───
+897:     Error: NotFound { name: "codex", env_keys: ["CARGO_BIN_EXE_codex"], fallback: "Cargo binary was not found at /home/qian-qi/hepta-candidate-seal-cbdf-20261220/target/debug/codex" }
+898: 
+899:         PASS [   0.076s] (205/285) codex-hepta-infer-worker-host runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry
+900:         PASS [   0.079s] (206/285) codex-hepta-infer-worker-host runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent
+901:         PASS [   0.027s] (207/285) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected
+902:         PASS [   0.059s] (208/285) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence
+903:         PASS [   0.032s] (209/285) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback
+904:   TRY 2 FAIL [   0.108s] (210/285) codex-hepta-infer-worker-host native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch
+905:   stdout ───
+906: 
+907:     running 1 test
+908:     test native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch ... FAILED
+909: 
+910:     failures:
+911: 
+912:     failures:
+913:         native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch
+914: 
+915:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.03s
+916: 
+917:   stderr ───
+918: 
+919:     thread 'native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch' (3586748) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:
+920:     Verifications failed:
+921:     - Mock #1.
+922:     Expected range of matching incoming requests: == 3
+923:     Number of matched incoming requests: 0
+924: 
+925:     The server did not receive any request.
+926:     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+927: 
+
+970:         PASS [   2.013s] (253/285) codex-hepta-infer-core durable_control::native::tests::legacy_journal_completion_without_authority_cannot_be_replayed_as_success
+971:         PASS [   0.566s] (254/285) codex-hepta-infer-worker-host::native_generation_cli missing_profile_schema_fails_before_authority_or_journal_io
+972:         PASS [   0.723s] (255/285) codex-hepta-infer-worker-host neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics
+973:   TRY 2 FAIL [   0.643s] (256/285) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+974:   stdout ───
+975: 
+976:     running 1 test
+977:     test native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone ... FAILED
+978: 
+979:     failures:
+980: 
+981:     failures:
+982:         native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+983: 
+984:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.58s
+985: 
+986:   stderr ───
+987:     Error: NotFound { name: "codex", env_keys: ["CARGO_BIN_EXE_codex"], fallback: "Cargo binary was not found at /home/qian-qi/hepta-candidate-seal-cbdf-20261220/target/debug/codex" }
+988: 
+989:   TRY 1 FAIL [   0.572s] (───────) codex-hepta-infer-worker-host::native_generation_cli executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls
+990:   stdout ───
+991: 
+992:     running 1 test
+993:     test executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls ... FAILED
+994: 
+995:     failures:
+996: 
+997:     failures:
+998:         executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls
+999: 
+1000:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.54s
+1001: 
+1002:   stderr ───
+1003: 
+1004:     thread 'executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls' (3586826) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:
+1005:     Verifications failed:
+1006:     - Mock #1.
+1007:     Expected range of matching incoming requests: == 2
+1008:     Number of matched incoming requests: 0
+1009: 
+1010:     The server did not receive any request.
+1011:     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+1012: 
+1013:         PASS [   0.728s] (257/285) codex-hepta-infer-worker-host neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric
+1014:         PASS [   2.062s] (258/285) codex-hepta-infer-core durable_control::native::tests::post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal
+1015:   TRY 2 FAIL [   0.064s] (259/285) codex-hepta-infer-worker-host::native_generation_cli executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls
+1016:   stdout ───
+1017: 
+1018:     running 1 test
+1019:     test executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls ... FAILED
+1020: 
+1021:     failures:
+1022: 
+1023:     failures:
+1024:         executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls
+1025: 
+1026:     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.02s
+1027: 
+1028:   stderr ───
+1029: 
+1030:     thread 'executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls' (3586992) panicked at /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wiremock-0.6.5/src/mock_server/exposed_server.rs:367:17:
+1031:     Verifications failed:
+1032:     - Mock #1.
+1033:     Expected range of matching incoming requests: == 2
+1034:     Number of matched incoming requests: 0
+1035: 
+1036:     The server did not receive any request.
+1037:     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+1039:         PASS [   0.872s] (260/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::missing_or_unpersisted_candidate_never_becomes_a_new_model_request
+1040:         PASS [   2.445s] (261/285) codex-hepta-infer-core durable_control::native::tests::late_completed_releases_slot_without_erasing_authority_loss
+1041:         PASS [   2.445s] (262/285) codex-hepta-infer-core durable_control::capture::tests::replay_rejects_changed_response_bytes_and_unknown_fields
+1042:         PASS [   2.383s] (263/285) codex-hepta-infer-worker-host final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back
+1043:         PASS [   1.505s] (264/285) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown
+1044:         PASS [   2.647s] (265/285) codex-hepta-infer-core durable_control::native::tests::unknown_execution_holds_slot_and_late_terminal_settles_real_usage
+1045:         PASS [   2.726s] (266/285) codex-hepta-infer-core durable_control::native::tests::cancellation_intent_and_terminal_failure_do_not_invent_zero_usage
+1046:         PASS [   2.763s] (267/285) codex-hepta-infer-core durable_control::capture::tests::pending_and_response_survive_reopen_without_mutating_physical_work
+1047:         PASS [   1.449s] (268/285) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline
+1048:         PASS [   2.791s] (269/285) codex-hepta-infer-core durable_control::capture::tests::pending_captures_keep_space_for_their_own_responses
+1049:         PASS [   1.481s] (270/285) codex-hepta-infer-worker-host neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack
+1050:         PASS [   1.885s] (271/285) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider
+1051:         PASS [   1.530s] (272/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::validator_rejection_and_wrong_bytes_do_not_prepare_or_regenerate
+1052:         PASS [   1.538s] (273/285) codex-hepta-infer-worker-host::final_use_process linux_connected_peer_is_bound_before_and_after_grant_exchange
+1053:         PASS [   1.619s] (274/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::every_binding_drift_and_changed_bytes_leave_the_preparation_unchanged
+1054:         PASS [   1.613s] (275/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::raw_candidate_requires_the_existing_owner_only_file_mode
+1055:         PASS [   2.133s] (276/285) codex-hepta-infer-worker-host native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims
+1056:         PASS [   1.762s] (277/285) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen
+1057:         PASS [   3.195s] (278/285) codex-hepta-infer-core durable_control::native::tests::completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success
+1058:         PASS [   1.781s] (279/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::local_completion_seals_observed_bytes_without_another_model_call
+1059:         PASS [   1.775s] (280/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::torn_commit_is_not_replayed_as_success_and_existing_owner_lock_is_preserved
+1060:         PASS [   1.941s] (281/285) codex-hepta-infer-worker-host neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
+1061:         PASS [   1.845s] (282/285) codex-hepta-infer-worker-host::generation_execution local_candidate_tests::prepared_and_lost_commit_reply_recover_exactly_without_a_worker
+1062:         PASS [  13.871s] (283/285) codex-hepta-infer-core durable_control::native::tests::native_incremental_slot_counter_replays_across_many_released_records
+1063:         PASS [  15.652s] (284/285) codex-hepta-infer-core durable_control::native::tests::journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes
+1064:         SLOW [> 30.000s] (───────) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1065: TRY 1 TRMNTG [> 60.000s] (───────) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1066:    TRY 1 TMT [  60.011s] (───────) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1067:   stdout ───
+1068: 
+1069:     running 1 test
+1070: 
+1071:     (test timed out)
+1072: 
+1073:   TRY 2 SLOW [> 30.000s] (───────) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1074: TRY 2 TRMNTG [> 60.000s] (───────) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1075:    TRY 2 TMT [  60.036s] (285/285) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1076:   stdout ───
+1077: 
+1078:     running 1 test
+1079: 
+1080:     (test timed out)
+1081: 
+1082: ────────────
+1083:      Summary [ 121.390s] 285 tests run: 281 passed, 3 failed, 1 timed out, 1 skipped
+1084:   TRY 2 FAIL [   0.108s] (210/285) codex-hepta-infer-worker-host native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch
+1085:   TRY 2 FAIL [   0.643s] (256/285) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+1086:   TRY 2 FAIL [   0.064s] (259/285) codex-hepta-infer-worker-host::native_generation_cli executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls
+1087:    TRY 2 TMT [  60.036s] (285/285) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+1088: error: test run failed
+1089: error: recipe `test` failed on line 89 with exit code 100

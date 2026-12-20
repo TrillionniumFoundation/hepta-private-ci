@@ -15,6 +15,8 @@ use std::path::PathBuf;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "local_candidate_completion.rs"]
+pub mod local_candidate;
 #[path = "native_control.rs"]
 pub mod native;
 
@@ -176,6 +178,7 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    local_candidate: local_candidate::LocalCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -215,6 +218,7 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -246,11 +250,16 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
+                local_candidate.replay(json, &records)?;
             } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
+                let event = decode_event(line)?;
+                apply_event(&mut records, &event, /*replay*/ true)?;
+                local_candidate.observe_source(&event);
             }
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
+                || local_candidate.records.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
             {
                 return Err(Error::CapacityExceeded);
@@ -270,6 +279,7 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            local_candidate,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -461,6 +471,7 @@ impl DurableInferenceControl {
         self.append(&encoded)?;
         let request_id = event.request_id().to_string();
         self.records = next;
+        self.local_candidate.observe_source(&event);
         let record = self
             .records
             .get(&request_id)
@@ -477,6 +488,19 @@ impl DurableInferenceControl {
         encoded: &str,
         pending_response_bytes: u64,
     ) -> Result<(), Error> {
+        self.append_with_reservations(
+            encoded,
+            pending_response_bytes,
+            self.local_candidate.pending_commit_bytes(),
+        )
+    }
+
+    fn append_with_reservations(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_completion_bytes: u64,
+    ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -486,6 +510,7 @@ impl DurableInferenceControl {
             .ok_or(Error::ArithmeticOverflow)?;
         let required_bytes = next_bytes
             .checked_add(pending_response_bytes)
+            .and_then(|bytes| bytes.checked_add(pending_completion_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);

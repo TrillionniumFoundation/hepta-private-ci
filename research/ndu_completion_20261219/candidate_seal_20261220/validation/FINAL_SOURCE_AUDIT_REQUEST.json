@@ -1,0 +1,11 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import subprocess,json,pathlib,hashlib\nr=pathlib.Path(\"/home/qian-qi/hepta-candidate-seal-cbdf-20261220/worktree/\")\ndef git(*a):\n p=subprocess.run([\"/usr/bin/git\",*a],cwd=r,capture_output=True,text=True);return {\"argv\":list(a),\"exit_code\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}\nfs=[\"codex-rs/hepta-infer-core/src/durable_control.rs\",\"codex-rs/hepta-infer-core/src/local_candidate_completion.rs\",\"codex-rs/hepta-infer-worker-host/src/model_worker.rs\",\"codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs\",\"codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs\",\"codex-rs/hepta-infer-worker-host/tests/generation_execution.rs\",\"codex-rs/hepta-infer-worker-host/tests/generation_execution/local_candidate_tests.rs\",\"codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs\",\"codex-rs/Cargo.lock\"]\no={\"head\":git(\"rev-parse\",\"HEAD\"),\"status\":git(\"status\",\"--porcelain=v1\",\"--untracked-files=all\"),\"diff_check\":git(\"diff\",\"--check\"),\"tracked_diff_stat\":git(\"diff\",\"--stat\"),\"files\":[{\"path\":p,\"bytes\":(r/p).stat().st_size,\"sha256\":hashlib.sha256((r/p).read_bytes()).hexdigest()} for p in fs]}\nprint(json.dumps(o,ensure_ascii=False))\n"
+  ],
+  "cwd": "/home/qian-qi/hepta-candidate-seal-cbdf-20261220/worktree",
+  "idempotency_key": "hepta-cbdf-candidate-final-source-audit-v1",
+  "timeout_seconds": 60
+}

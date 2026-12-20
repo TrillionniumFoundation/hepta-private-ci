@@ -1,0 +1,30 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/.cargo/bin/just",
+  "args": [
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--test",
+    "native_generation_cli",
+    "-E",
+    "test(executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls)",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0",
+    "--success-output",
+    "immediate"
+  ],
+  "cwd": "/home/qian-qi/hepta-candidate-seal-cbdf-20261220/worktree",
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-candidate-seal-cbdf-20261220/target",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "RUST_BACKTRACE": "1",
+    "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+  },
+  "idempotency_key": "hepta-cbdf-candidate-native-cli-lossless-diagnostic-v1",
+  "timeout_seconds": 600
+}

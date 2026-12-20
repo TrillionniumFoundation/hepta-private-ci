@@ -1,0 +1,27 @@
+{
+  "initial_uncertain_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "observed_before_retry": {
+    "path": "/home/qian-qi/hepta-candidate-seal-cbdf-20261220/worktree/codex-rs/hepta-infer-worker-host/tests/native_generation_cli.rs",
+    "sha256": "32600742ce61872acc6ea3da9a9d42335de946df15fc75ee0a459a0833ae9954",
+    "version": "2050:58474780:13034:1797749671519985434:1797749671578475499"
+  },
+  "confirmed": {
+    "observation": "version-conditional atomic write after full byte reconciliation",
+    "mode": 384,
+    "sha256": "a52be8c3409758cf50a1a1c748295bf33856ae31a8282ee6eb1690b67db2f20a",
+    "size": 11712,
+    "version": "2050:58474783:11712:1797750319532637415:1797750319605725119",
+    "written": 11712
+  }
+}
