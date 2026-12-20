@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.native-iv-w-reference.protocol.v1",
+  "purpose": "Fixed arithmetic and ABI qualification; no statistical or learning-effect claim",
+  "native_interface": {
+    "symbol": "f0", "module": "temporal_iv_w_q8",
+    "source_format": "<iiiiHhhhh", "source_row_bytes": 26,
+    "row_fields": ["Hx", "Hy", "Zx", "Zy", "T", "Ux", "Uy", "Wx", "Wy"],
+    "workspace_format": "<QHhI", "workspace_bytes": 16, "workspace_version": 1,
+    "output_bytes": 240, "candidate_return": 240, "hold_return": 0,
+    "reject_return": 4294967295
+  },
+  "counts": {
+    "valid_cases": 24, "candidate_cases": 18, "hold_cases": 6,
+    "rejection_cases": 34, "native_calls_if_one_per_frame": 58,
+    "valid_input_rows": 3091, "candidate_fold_rows": 2575,
+    "ratio_cases": 22, "ratio_box_checks": 44
+  },
+  "valid_cases": [
+    "empty_hold", "zero_time_hold", "zero_instrument_hold",
+    "cancellation_two_hold", "cancellation_512_hold", "exact_single_x",
+    "exact_single_y", "exact_negative_instrument", "positive_half",
+    "negative_half", "upper_outside_half", "lower_clamp",
+    "almost_cancelled_moments", "max_det_negative_numerator_512",
+    "max_det_other_signs_512", "max_det_negative_rotation_512", "mixed_exact_512",
+    "unchanged_candidate", "alternate_prior", "empty_max_prior_hold",
+    "smallest_time", "zero_z_contributes_to_moments",
+    "zero_drive_nonzero_instrument", "mixed_exact_reversed_512"
+  ],
+  "rejection_cases": [
+    "short_workspace", "long_workspace", "count_513", "count_u64_max",
+    "version_zero", "version_two", "short_source", "long_source",
+    "legacy_22_byte_source", "short_output", "long_output", "lambda_below",
+    "lambda_above", "omega_below", "omega_above", "h_component", "h_norm",
+    "z_component", "z_norm", "time_above", "time_u16_max", "drive_x_above",
+    "drive_y_below", "instrument_x_above", "instrument_y_below", "h_signed32_min",
+    "z_negative_component", "z_signed32_max", "drive_x_below", "drive_y_above",
+    "instrument_x_below", "instrument_y_above", "late_invalid_instrument_512",
+    "late_invalid_state_2"
+  ],
+  "expected_coefficients": {
+    "exact_single_x": [192, 128], "exact_single_y": [192, 128],
+    "exact_negative_instrument": [320, -384],
+    "positive_half": [65, 1], "negative_half": [65, 0],
+    "upper_outside_half": [512, 768], "lower_clamp": [64, -768],
+    "max_det_negative_numerator_512": [64, 32],
+    "max_det_negative_rotation_512": [64, -32],
+    "mixed_exact_512": [192, 128], "mixed_exact_reversed_512": [192, 128],
+    "unchanged_candidate": [64, 0], "alternate_prior": [192, 128],
+    "smallest_time": [192, 128], "zero_drive_nonzero_instrument": [192, 128]
+  },
+  "hold_names": [
+    "empty_hold", "zero_time_hold", "zero_instrument_hold",
+    "cancellation_two_hold", "cancellation_512_hold", "empty_max_prior_hold"
+  ],
+  "controls": {
+    "new_study_seeds": 0, "study_samples_generated": 0,
+    "native_calls_by_reference_runner": 0, "random_generator_used": false,
+    "quality_endpoint": null, "source_external_pin_before_fixture_execution": true,
+    "failure_records_preserved": true, "old_22_byte_evidence_unchanged": true,
+    "instrument_validity_inferred_from_ABI": false
+  }
+}
