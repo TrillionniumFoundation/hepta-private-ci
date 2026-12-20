@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "FAIL": 0,
+    "PASS": 0,
+    "TIMEOUT": 2
+  },
+  "instrumented_source": true,
+  "just_wall_seconds": 863.3763652639464,
+  "local_recomputed_from_complete_raw_stderr": true,
+  "native_process_exit_code": 100,
+  "nextest_summary_seconds": 122.54,
+  "overlay_sha256": "965f82c0cf016afa2dbc74cf04349ecf0fde4a08a0530306683fc2dca95b47f4",
+  "raw_just_returncode": 100,
+  "raw_nextest_returncode": 100,
+  "rows": [
+    {
+      "binary": "codex-hepta-agentd",
+      "ordinal": 1,
+      "seconds": 60.488,
+      "status": "TIMEOUT",
+      "test": "authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay"
+    },
+    {
+      "binary": "codex-hepta-agentd",
+      "ordinal": 2,
+      "seconds": 60.355,
+      "status": "TIMEOUT",
+      "test": "authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission"
+    }
+  ],
+  "scope": "One instrumented objective diagnostic on fixed 054cc with the declared 965f82c0 overlay; rows parsed only before the final summary to exclude repeated failure recaps.",
+  "skipped_reported": 333,
+  "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "summary": "Summary [ 122.540s] 2 tests run: 0 passed, 2 timed out, 333 skipped",
+  "tests_run": 2
+}

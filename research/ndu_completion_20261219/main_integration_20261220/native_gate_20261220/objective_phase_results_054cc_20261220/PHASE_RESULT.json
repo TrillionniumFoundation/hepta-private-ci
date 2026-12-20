@@ -1,0 +1,315 @@
+{
+  "automatic_test_retry_performed": false,
+  "base_source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "base_source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+  "diagnostic_does_not_reclassify_old_331_results": true,
+  "driver": {
+    "bytes": 12213,
+    "sha256": "afa3bff2c32a70663f194fe240f85da51348625b4555beee3ce30d569e8e6791"
+  },
+  "driver_requested_exit_code": 100,
+  "helper_binary_after": {
+    "bytes": 565222704,
+    "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+  },
+  "instrumented_source": true,
+  "instrumented_source_and_helper_unchanged": true,
+  "observer_after": {
+    "bytes": 4130,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "original_7fc_exit_254_root_cause": "undetermined",
+  "original_source_after": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths_against_expected_manifest": [],
+    "git_status": "",
+    "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "source_files_checked": 493,
+    "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+  },
+  "original_source_before": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths_against_expected_manifest": [],
+    "git_status": "",
+    "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "source_files_checked": 493,
+    "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+  },
+  "original_uninstrumented_source_unchanged": true,
+  "postflight": {
+    "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "changed_paths_against_expected_manifest": [],
+    "git_status": "M codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs\n M codex-rs/hepta-agentd/src/objective_input_replay_tests.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_phase_timing_test_support.rs",
+    "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "source_files_checked": 494,
+    "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+  },
+  "preflight": {
+    "base_source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+    "command": [
+      "<DESKTOP_HOME>/.cargo/bin/just",
+      "--set",
+      "python",
+      "/usr/bin/python3 <DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission)",
+      "--success-output",
+      "final",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd_relative_to_checkout": "codex-rs",
+    "failure_output": "unchanged default",
+    "helper_binary": {
+      "bytes": 565222704,
+      "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+    },
+    "helper_result_sha256": "53c6b2c231d264db40f0b5db82d6da218ebc3f10f10fc96483b2642afccda1de",
+    "instrumented_source": true,
+    "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+    "overlay_patch": {
+      "bytes": 18144,
+      "sha256": "965f82c0cf016afa2dbc74cf04349ecf0fde4a08a0530306683fc2dca95b47f4"
+    },
+    "retries": 0,
+    "selection": [
+      "authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay",
+      "authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission"
+    ],
+    "signal_handlers_installed_by_driver": false,
+    "source": {
+      "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "changed_paths_against_expected_manifest": [],
+      "git_status": "M codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs\n M codex-rs/hepta-agentd/src/objective_input_replay_tests.rs\n M codex-rs/hepta-agentd/src/objective_input_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_phase_timing_test_support.rs",
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "source_files_checked": 494,
+      "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+    },
+    "source_manifest": {
+      "bytes": 92465,
+      "sha256": "0d83e9785d1a343d100b490990e8c5d3f88a3272d10aec87df2f5f295b753575"
+    },
+    "success_output": "final",
+    "test_threads": 1,
+    "unchanged_repository_launcher_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+    "watchdog_and_assertions_unchanged": true
+  },
+  "prior_uninstrumented_gates": {
+    "INFER_PAIR": {
+      "raw_just_returncode": 100,
+      "result": {
+        "bytes": 5849,
+        "sha256": "a01f0b19d5759458b8e69ac7e46b52b0df72f4aa4f5bf71f9a83032006c89f8a"
+      }
+    },
+    "SIGNED_REGRESSION": {
+      "raw_just_returncode": 100,
+      "result": {
+        "bytes": 6050,
+        "sha256": "feec0e9ae952441dc1078dc022258d31796be172d54e56c5a0fa198dc169b53a"
+      }
+    }
+  },
+  "raw_child_return_observation": {
+    "available": true,
+    "bytes": 2097,
+    "call_returns": [
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3119273785162583,
+        "observer_pid": 482673,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3120134965844566,
+        "observer_pid": 482673,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "events": [
+      {
+        "automatic_retries": 0,
+        "event": "observer_begin",
+        "monotonic_ns": 3119273533236333,
+        "observer_pid": 482673,
+        "observer_sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b",
+        "original_script_argv": [
+          "../scripts/run-nextest.py",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission)",
+          "--success-output",
+          "final",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "original_script_sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "schema": "hepta.ndu.raw-child-return-observation.v1",
+        "signal_handlers_installed": false
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1"
+        ],
+        "call_number": 1,
+        "event": "call_begin",
+        "keyword_names": [
+          "stdout"
+        ],
+        "monotonic_ns": 3119273557472084,
+        "observer_pid": 482673,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 1,
+        "event": "call_returned",
+        "monotonic_ns": 3119273785162583,
+        "observer_pid": 482673,
+        "raw_returncode": 0,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "argv": [
+          "cargo",
+          "nextest",
+          "run",
+          "--no-fail-fast",
+          "-p",
+          "codex-hepta-agentd",
+          "-E",
+          "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission)",
+          "--success-output",
+          "final",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--cargo-metadata",
+          "/tmp/hepta-nextest-cu88eb7e/metadata.json"
+        ],
+        "call_number": 2,
+        "event": "call_begin",
+        "keyword_names": [],
+        "monotonic_ns": 3119273930050790,
+        "observer_pid": 482673,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      },
+      {
+        "call_number": 2,
+        "event": "call_returned",
+        "monotonic_ns": 3120134965844566,
+        "observer_pid": 482673,
+        "raw_returncode": 100,
+        "schema": "hepta.ndu.raw-child-return-observation.v1"
+      }
+    ],
+    "sha256": "ac41bd17152ef3cbd93a293cb9d4244592540e62fdc8f537df6631e8fae12f3f"
+  },
+  "raw_just_returncode": 100,
+  "schema": "hepta.ndu.objective-phase-diagnostic.v1",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc",
+      "elapsed_seconds": 10.190177015960217,
+      "name": "isolated_local_shared_clone",
+      "raw_returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "054cc78a4c32295b627f464f465b5c44ebefd54d"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree",
+      "elapsed_seconds": 4.956417663954198,
+      "name": "fixed_base_checkout",
+      "raw_returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "--whitespace=error",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree/research/ndu_completion_20261219/main_integration_20261220/native_gate_20261220/objective_phase_diagnostic_20261220/objective_input_phase_timing.patch"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree",
+      "elapsed_seconds": 0.0038056946359574795,
+      "name": "overlay_apply_check",
+      "raw_returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--whitespace=error",
+        "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree/research/ndu_completion_20261219/main_integration_20261220/native_gate_20261220/objective_phase_diagnostic_20261220/objective_input_phase_timing.patch"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree",
+      "elapsed_seconds": 0.004296718165278435,
+      "name": "apply_approved_overlay",
+      "raw_returncode": 0
+    },
+    {
+      "argv": [
+        "<DESKTOP_HOME>/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "054cc78a4c32295b627f464f465b5c44ebefd54d"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree/codex-rs",
+      "elapsed_seconds": 1.1523492159321904,
+      "name": "required_scoped_format",
+      "raw_returncode": 0
+    },
+    {
+      "argv": [
+        "<DESKTOP_HOME>/.cargo/bin/just",
+        "--set",
+        "python",
+        "/usr/bin/python3 <DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission)",
+        "--success-output",
+        "final",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/objective_phase_diagnostic_054cc/worktree/codex-rs",
+      "elapsed_seconds": 863.3763652639464,
+      "name": "instrumented_two_case_just_test",
+      "raw_returncode": 100
+    }
+  ],
+  "tests_started": true
+}

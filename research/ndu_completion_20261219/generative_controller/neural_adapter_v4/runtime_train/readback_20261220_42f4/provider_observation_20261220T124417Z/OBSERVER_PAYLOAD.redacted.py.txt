@@ -1,0 +1,259 @@
+"""One original-v4 provider observation using the verified installed read APIs."""
+import contextlib
+import datetime
+import hashlib
+import io
+import json
+import logging
+import os
+from pathlib import Path
+import re
+import sqlite3
+import sys
+import time
+import types
+
+REQUEST = "ndu-adapter-train-cbdf-20261219-v4"
+PROVISION = "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632"
+ACCOUNT = "<account-alias>"
+ENDPOINT = "<original-endpoint>"
+KERNEL = "<original-kernel-id>"
+PROFILE = "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a"
+SPEC = {"accelerator": "T4", "shape": "STANDARD", "variant": "GPU"}
+DISPATCH_PATH = Path("<operator-home>/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py")
+DISPATCH_SHA = "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+RELEASE = Path("<operator-home>/.hepta-colab-releases/private-inputs-process-control-v1")
+CONTROL_SHA = "eb59390fcf87f21f75860e318c6b48a971b375f7b89cd99954c1d5f78608c94b"
+SDK_PATH = Path("<operator-home>/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli/client.py")
+SDK_SHA = "7081d2c9decbc9a4cafb4ab89202c7e7a644f72bd74a7e846bffce5344839a06"
+SOURCE_SHAS = {
+    "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "manage_colab.py": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+    "authorize_colab.py": "2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9",
+}
+
+
+def utc():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def require(condition, code):
+    if not condition:
+        error = RuntimeError(code)
+        error.code = code
+        raise error
+
+
+def load_dispatcher():
+    raw = DISPATCH_PATH.read_bytes()
+    require(sha(raw) == DISPATCH_SHA, "DISPATCH_SOURCE_CHANGED")
+    module = types.ModuleType("ndu_v4_verified_dispatcher")
+    module.__file__ = str(DISPATCH_PATH)
+    sys.modules[module.__name__] = module
+    exec(compile(raw, str(DISPATCH_PATH), "exec"), module.__dict__)
+    return module
+
+
+def file_identity(dispatch, path):
+    try:
+        raw = dispatch._read_file(path, private=True, limit=67108864)
+    except FileNotFoundError:
+        return {"exists": False}
+    return {"exists": True, "bytes": len(raw), "sha256": sha(raw)}
+
+
+started = time.monotonic()
+result = {
+    "schema": "hepta.ndu.original-v4-provider-readonly-observation.v1",
+    "business_request_id": REQUEST, "provision_key": PROVISION,
+    "observed_start_utc": utc(), "observer_payload_sha256": sys.argv[1],
+    "business_mutation": False, "model_calls": 0,
+    "controller_query_mode": "ro", "query_only": None,
+    "assignment_read_attempts": 0, "session_read_attempts": 0,
+    "automatic_observation_retries": 0, "checkpoint_retrieval_performed": False,
+    "actual_training_steps": "unknown", "actual_gpu_seconds": "unknown",
+    "historical_cost": "unknown", "resource_release": "unknown", "passed": False,
+}
+backend = None
+dispatch = None
+state_paths = {}
+captured = io.StringIO()
+with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
+    try:
+        dispatch = load_dispatcher()
+        plan = dispatch.make_plan([ACCOUNT, "manage", "inventory"])
+        require(plan.reason == "current_manage_control", "MANAGE_CONTROL_ROUTE_CHANGED")
+        require(plan.command[5] == str(RELEASE / "account_launcher.py"), "MANAGE_CONTROL_RELEASE_CHANGED")
+        require(Path(sys.executable).resolve() == Path(plan.command[0]).resolve(), "SDK_INTERPRETER_MISMATCH")
+        registry = dispatch._json_file(Path(plan.home) / ".config/hepta-colab/release-map.json")
+        require(registry["control"]["sha256"] == CONTROL_SHA, "CONTROL_CLOSURE_CHANGED")
+        result["verified_control_release"] = plan.release
+        result["control_closure_sha256"] = CONTROL_SHA
+        result["dispatcher_sha256"] = DISPATCH_SHA
+        result["source_identities"] = {}
+        for name, expected in SOURCE_SHAS.items():
+            raw = dispatch._read_file(RELEASE / name)
+            require(sha(raw) == expected, "INSTALLED_SOURCE_CHANGED")
+            result["source_identities"][name] = {"bytes": len(raw), "sha256": expected}
+        raw_sdk = dispatch._read_file(SDK_PATH)
+        require(sha(raw_sdk) == SDK_SHA, "SDK_SOURCE_CHANGED")
+        result["source_identities"]["sdk_client.py"] = {"bytes": len(raw_sdk), "sha256": SDK_SHA}
+
+        database = Path(plan.home) / ".local/state/hepta-compute/router.sqlite3"
+        with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=5) as connection:
+            connection.execute("PRAGMA query_only=ON")
+            result["query_only"] = connection.execute("PRAGMA query_only").fetchone()[0]
+            require(result["query_only"] == 1, "CONTROLLER_QUERY_NOT_READONLY")
+            row = connection.execute("SELECT data FROM jobs WHERE request_id = ?", (REQUEST,)).fetchone()
+            require(row is not None and isinstance(row[0], str), "ORIGINAL_CONTROLLER_ROW_MISSING")
+            raw_row = row[0].encode()
+            require(len(raw_row) <= 1048576, "ORIGINAL_CONTROLLER_ROW_TOO_LARGE")
+            job = json.loads(raw_row)
+        require(job.get("request_id") == REQUEST and job.get("provision_key") == PROVISION
+                and job.get("provider_request_id") == PROVISION
+                and job.get("provider") == "colab" and job.get("account") == ACCOUNT,
+                "ORIGINAL_CONTROLLER_IDENTITY_MISMATCH")
+        for name in ("allocate", "bind", "provision_observation"):
+            binding = job.get("receipts", {}).get(name, {})
+            require(binding.get("key") == PROVISION and binding.get("endpoint") == ENDPOINT
+                    and binding.get("kernel_id") == KERNEL and binding.get("profile_hash") == PROFILE,
+                    "ORIGINAL_CONTROLLER_BINDING_MISMATCH")
+        result["controller_row"] = {"bytes": len(raw_row), "sha256": sha(raw_row),
+            "state": job.get("state"), "updated_at": job.get("updated_at"),
+            "is_provider_observation": False}
+
+        config = dispatch._json_file(Path(plan.home) / ".config/hepta-colab/accounts.json")
+        sys.path.insert(0, str(RELEASE))
+        runtime_directory = "/run/user/" + str(os.getuid())
+        # Existing launcher settings, confined to this observer process.
+        os.environ["XDG_RUNTIME_DIR"] = runtime_directory
+        os.environ["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=" + runtime_directory + "/bus"
+        logging.disable(logging.CRITICAL)
+        import account_launcher
+        entry = account_launcher.configure(ACCOUNT, config)
+        import manage_colab
+        import colab_cli.client
+        require(Path(colab_cli.client.__file__) == SDK_PATH, "IMPORTED_SDK_PATH_MISMATCH")
+        provision_path = (Path(entry["state_dir"]) / "bootstrap/provisioning"
+                          / (sha(PROVISION.encode()) + ".json"))
+        raw_provision = dispatch._read_file(provision_path, private=True, limit=1048576)
+        record = json.loads(raw_provision)
+        require(record.get("schema") == 1 and record.get("key") == PROVISION,
+                "ORIGINAL_PROVISION_IDENTITY_MISMATCH")
+        require(record.get("endpoint") == ENDPOINT and record.get("kernel_id") == KERNEL
+                and record.get("profile_hash") == PROFILE
+                and record.get("account_email", "").casefold() == entry["email"].casefold()
+                and record.get("owned_runtime") is True and record.get("owned_kernel") is True,
+                "ORIGINAL_PROVISION_BINDING_MISMATCH")
+        require(record.get("requested_spec") == SPEC, "ORIGINAL_PROVISION_SPEC_MISMATCH")
+        require(isinstance(record.get("kernel_path"), str)
+                and 1 <= len(record["kernel_path"]) <= 1024
+                and isinstance(record.get("server_session_id"), str),
+                "ORIGINAL_SESSION_BINDING_MISSING")
+        state_root = Path(entry["state_dir"])
+        state_paths = {"original_provision": provision_path,
+                       "session_state": state_root / "bootstrap/credentials/sessions.json"}
+        if isinstance(record.get("profile_path"), str):
+            profile_path = Path(record["profile_path"])
+            require(profile_path.is_relative_to(state_root), "PROFILE_OUTSIDE_ACCOUNT_STATE")
+            state_paths["original_profile"] = profile_path
+        for suffix in ("", "-wal", "-shm", "-journal"):
+            state_paths["job_ledger" + suffix] = state_root / ("jobs/jobs.sqlite3" + suffix)
+        result["state_files_before"] = {name: file_identity(dispatch, path) for name, path in state_paths.items()}
+        result["state_file_observation_is_atomic"] = False
+        result["provision_record"] = {"bytes": len(raw_provision), "sha256": sha(raw_provision),
+            "phase": record.get("phase"), "updated_at": record.get("updated_at"),
+            "endpoint_sha256": sha(ENDPOINT.encode()), "kernel_id_sha256": sha(KERNEL.encode()),
+            "profile_hash": PROFILE, "kernel_path_sha256": sha(record["kernel_path"].encode()),
+            "server_session_id_sha256": sha(record["server_session_id"].encode())}
+        result["original_identity_verified"] = True
+        result["authentication_scope"] = "Installed noninteractive Backend; issuer reads/credential refresh may occur. No credential values are logged."
+        backend = manage_colab.Backend(entry["email"], quota_project=entry.get("quota_project"))
+        require(backend.account.get("account_email", "").casefold() == entry["email"].casefold(),
+                "AUTHENTICATED_ACCOUNT_MISMATCH")
+        result["account_verified"] = True
+        result["assignment_read_started_utc"] = utc()
+        result["assignment_read_attempts"] = 1
+        assignments = list(backend.assignments())
+        result["assignment_read_completed_utc"] = utc()
+        require(len(assignments) <= 64, "ASSIGNMENT_READ_BOUND_EXCEEDED")
+        matches = [item for item in assignments if item.endpoint == ENDPOINT]
+        result["assignment_list_count"] = len(assignments)
+        result["original_endpoint_match_count"] = len(matches)
+        result["unique_original_assignment"] = len(matches) == 1
+        if len(matches) != 1:
+            result["kernel_observation"] = "not_requested_without_unique_original_assignment"
+            result["interpretation"] = "Current exact-endpoint match count only; no claim about historical execution, release, or cost."
+        else:
+            projection = manage_colab.assignment_projection(matches[0])
+            actual = {name: projection[name] for name in ("accelerator", "shape", "variant")}
+            result["current_actual_spec"] = actual
+            require(actual == SPEC, "OBSERVED_ASSIGNMENT_SPEC_MISMATCH")
+            result["session_read_started_utc"] = utc()
+            result["session_read_attempts"] = 1
+            sessions = backend.jupyter(matches[0], "GET", "/api/sessions")
+            result["session_read_completed_utc"] = utc()
+            require(isinstance(sessions, list) and len(sessions) <= 1024,
+                    "SESSION_READ_SCHEMA_OR_BOUND_INVALID")
+            selected = [item for item in sessions if isinstance(item, dict)
+                        and item.get("path") == record["kernel_path"]]
+            result["original_session_path_match_count"] = len(selected)
+            result["original_kernel_session_identity_verified"] = False
+            if len(selected) == 1:
+                session = selected[0]
+                kernel = session.get("kernel", {})
+                require(isinstance(kernel, dict), "OBSERVED_KERNEL_SCHEMA_INVALID")
+                matches_original = (kernel.get("id") == KERNEL
+                                    and session.get("id") == record["server_session_id"])
+                result["original_kernel_session_identity_verified"] = matches_original
+                if matches_original:
+                    result["original_kernel_observation"] = {
+                        key: kernel[key] for key in ("execution_state", "last_activity", "connections")
+                        if key in kernel and isinstance(kernel[key], (str, int))
+                        and (not isinstance(kernel[key], str) or len(kernel[key]) <= 256)}
+            result["interpretation"] = "Current original runtime/session metadata only; no claim that this training actor completed or produced artifacts."
+        require(sha(dispatch._read_file(provision_path, private=True, limit=1048576)) == sha(raw_provision),
+                "ORIGINAL_PROVISION_CHANGED_DURING_OBSERVATION")
+        for name, expected in SOURCE_SHAS.items():
+            require(sha(dispatch._read_file(RELEASE / name)) == expected, "INSTALLED_SOURCE_CHANGED_DURING_OBSERVATION")
+        require(sha(dispatch._read_file(SDK_PATH)) == SDK_SHA, "SDK_SOURCE_CHANGED_DURING_OBSERVATION")
+        result["source_and_original_provision_unchanged"] = True
+        result["passed"] = True
+    except Exception as error:
+        code = getattr(error, "code", None)
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Z0-9_]{1,128}", code):
+            code = "READONLY_OBSERVATION_FAILED"
+        result["error"] = {"class": type(error).__name__, "code": code}
+        response = getattr(error, "response", None)
+        status = getattr(response, "status_code", None)
+        if isinstance(status, int):
+            result["error"]["http_status"] = status
+        body = getattr(error, "response_body", None)
+        if isinstance(body, str):
+            raw_error_body = body.encode()
+            result["error"]["response_body_bytes"] = len(raw_error_body)
+            result["error"]["response_body_sha256"] = sha(raw_error_body)
+        result["error"]["credential_bearing_messages_omitted"] = True
+    finally:
+        if backend is not None:
+            try:
+                backend.close()
+            except Exception:
+                result["client_close_error"] = True
+        if dispatch is not None and state_paths:
+            try:
+                result["state_files_after"] = {name: file_identity(dispatch, path) for name, path in state_paths.items()}
+                result["state_files_unchanged"] = result.get("state_files_before") == result["state_files_after"]
+            except Exception as error:
+                result["state_files_after_error"] = type(error).__name__
+                result["state_files_unchanged"] = None
+                result["passed"] = False
+        result["observed_end_utc"] = utc()
+        result["wall_seconds"] = time.monotonic() - started
+captured.close()
+print(json.dumps(result, sort_keys=True, indent=2), flush=True)
+raise SystemExit(0 if result["passed"] else 2)

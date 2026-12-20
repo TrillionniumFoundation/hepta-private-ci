@@ -36,6 +36,7 @@
 | [114c712d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/114c712d5228b0f1c306d08b49bfb837e1cbce0b) | 发布 054cc helper 成功、静态门、workspace 原脚本通过及两例 objective 诊断的执行前规格 |
 | [17949d41](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17949d41a1f1fe599bc1b4571c43574309f7a50a) | 根据 054cc 实际失败补齐混合 journal fixture 的五个 native 来源字段，保留生产校验与全部组合断言 |
 | [59395d72](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/59395d7289d05f54dd4830a0a5c2d1843af79cd3) | 同步 signed fixture 的 legal/intuition 候选顺序，并保留后继断言失败的实际错误详情；未改生产选择或目标断言 |
+| [930bc64f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/930bc64fd0802318c3f744ffb446591d106fbd99) | 将 evidence 的 66 项 required-schema 读取合为一次有界查询，保留原校验与首行语义，新增对原 SQL oracle 的完整有序结果回归；原生资格尚待结果 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -279,7 +280,32 @@ p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
 
 生成器参数、动作分配策略和价值估计应分开保存为 \(\theta,\psi,\omega\)，encoder 参数为 \(\phi\)。一次训练样本是一条完整任务轨迹，包含原始任务与输入身份、各模态共享状态、实际动作、条件 log probability、已交付输出、费用和终态。仅收集最终输出不足以重建动态分配梯度；仅收集控制器意图也不足以证明模型实际执行。
 
-对当前 entropic 试验，固定正风险参数 \(\rho\)、任务分布及输出支持，在可交换微分与积分的离散轨迹模型下，令 \(\vartheta=(\phi,\theta,\psi)\)，可用
+原始仿射 NDU 已有覆盖 actor、generator、共享 encoder、真实时钟、费用和停止的联合梯度，见[形成文稿 F5–F6](conditional_bridge_20261219/AFFINE_NDU_FORMATION_ZH.md)。这里的“固定策略”是评价已指定的参数化策略族，并非冻结 actor。固定原始历史和事件坐标、任务分布 \(\mu\)，将允许更新的参数记为 \(\vartheta\)，完整路径律及折扣收益写为
+
+\[
+P_\vartheta(\tau)=\mu(s_0)\prod_{k<N}
+\pi_\vartheta(a_k\mid h_k)K_\vartheta(z_k\mid h_k,a_k),
+\qquad
+F_\vartheta(\tau)=\sum_{k<N}\Gamma_kR_k+\Gamma_NG_N,
+\quad
+\Gamma_k=\prod_{j<k}\beta_j .
+\]
+
+在固定有限标签和可微局部量的条件下，直接概率导数为
+
+\[
+\nabla J=\sum_\tau
+\left[F_\vartheta(\tau)\nabla P_\vartheta(\tau)
++P_\vartheta(\tau)\nabla F_\vartheta(\tau)\right].
+\]
+
+正支持条件允许进一步写成完整路径 score 形式，包含每步 \(\nabla\log\pi_\vartheta+\nabla\log K_\vartheta\)。共享 encoder 同时影响两者时必须保留两个通道。真实时长标签取 \(\beta=e^{-\delta\Delta}\)：开始费用不乘本步折扣，结束费用按结束时点折扣；时长分布的参数变化若已进入联合核，就不能再把同一变化作为完整 pathwise 项重复计算。停止动作及终止结果属于路径概率，吸收后的填充步不再生成、收费或再次计终值。
+
+直接有限和不需要除以概率，但零概率标签仍需有定义完备的后继值。在约束参数边界，当前分布的普通 score 采样可能漏掉尚未出现标签的可行方向导数。学习中的 actor 梯度与精确内层最优包络也有不同条件，详见[最优策略训练文稿 §§3、5–6](main_integration_20261220/AFFINE_OPTIMAL_POLICY_TRAINING_ZH.md)。既有 33 条有限路径及漏项负控已经核对该数学接口，本次没有重复计算。
+
+当前真实 affine arm 实际更新的是固定条件生成器：保留完整条件配分的导数，使用固定偏好、\(\delta=0\) 和固定长度费用。它尚未同时学习独立 actor、真实 encoder、随机时钟或动态停止。下一步联合实现需要记录参数相关的完整执行核；只有生成概率与参数无关的后续执行核确实分解时，token score 才足以替代联合核 score。
+
+已有 entropic 对照试验使用另一目标。固定正风险参数 \(\rho\)、任务分布及输出支持，在可交换微分与积分的离散轨迹模型下，令 \(\vartheta=(\phi,\theta,\psi)\)，可用
 
 \[
 M(\vartheta)=E_{x\sim\mu,\,\tau\sim p_\vartheta(\cdot\mid x)}[e^{-\rho R_\vartheta(\tau)}],\qquad
@@ -419,6 +445,16 @@ HEAD/tree、482 项输入、Cargo.lock、观察器及 codex helper 在原 gate �
 
 固定 054cc 的 signed 单例随后实际运行 **1 项 FAIL，334 skipped**；nextest 0.074 秒、单例 0.040 秒，整个 just 428.648 秒，均为实际不同包含范围。它已经越过原 `NonCanonicalCandidateOrder` 前置错误，但 `IntuitionDecided / Rejected` 断言未满足；日志没有打印 result 的实际变体。静态展开同一固定源码可确定：fixture 的 legal 序列仍为 `[abstain, action.read, action.other]`，intuition 已排序为 `[abstain, action.other, action.read]`，runner 在任何 owner 工作前严格比较两个 Vec 并拒绝。59395 同步排序 legal 输入，并让保留原条件的断言在未来失败时输出 Debug 详情。原失败与该源码推论分别保留，见[signed 单例完整结果](main_integration_20261220/native_gate_20261220/native_v2_signed_20261220/REPORT_ZH.md)；修后固定源的三项精确回归尚未在本文预填结果。
 
+### 两个旧 objective-input 超时的阶段观察
+
+同一固定 054cc 基线的独立插桩诊断完成 2 项：0 PASS、2 TIMEOUT，333 skipped。原 60 秒 watchdog、断言、fixture 数量和故障分支未改；nextest 122.540 秒包含在 just 的 863.376365 秒中，两者及外层执行均退出 100。插桩的 494 项输入、原未插桩检出的 493 项输入，以及 helper、observer 和锁的前后身份一致。完整流中有两个进程、各 62 条阶段标记，共 124 条；summary 重列不代表重跑。见[完整阶段结果](main_integration_20261220/native_gate_20261220/objective_phase_results_054cc_20261220/REPORT_ZH.md)。
+
+capture 用例前两次 fixture 构造分别为 24.655121 秒和 22.609667 秒，相关请求与 server join 已结束；第三次 fixture 在累计 49.814201 秒进入 evidence.open，未观察到结束即于 60.488 秒被 watchdog 终止。第四次 fault_bytes fixture 尚未到达。replay 用例的首次 fixture 构造为 36.433015 秒，receiver 的新 evidence open 为 9.577504 秒；首次 iteration 连同局部析构在 49.971543 秒结束，第二次 fixture 在 54.809152 秒进入 evidence.open，未观察到结束即于 60.355 秒终止。
+
+这些原件将耗时定位到重复持久化存储初始化的粗粒度阶段，不能据此确定迁移、SQL、磁盘、fsync 或锁的具体根因，也不能把未到达断言视为通过。初始 evidence 的 drop 与显式 await close、state 中另一个 attach pool 的存活分别记录；尚无充分证据认定资源泄漏。
+
+静态审阅发现 evidence schema manifest 每次 open 仍按 66 个既定对象逐项读取，cognitive 的 131 项读取已批处理。后续候选 930bc64f 已发布，将 evidence 的读取往返合并，同时保留原对象顺序、未排序首行选择、type/table/SQL-fragment 校验和错误分类。原大文件减少到 906 行，新增逻辑与测试分别置于私有模块；完整有序结果的新增回归使用原逐对象 SQL 作参照，覆盖合法额外对象、同名 trigger、缺失和错误类型。派生索引检查返回 0，原生 fmt/fix、语义回归及原负载测试仍待结果；观察到初始化较慢不等于候选已经消除超时。
+
 ### 原 v4 神经训练仍需对账
 
 v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，最后可引用的 router 历史观察为 RECONCILIATION_REQUIRED，更新时间为 2026-12-20 05:39:09.390622 UTC。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
@@ -426,6 +462,8 @@ v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，�
 56 更新、256 训练采样、384 评价是协议计数，不能当实测。第二阶段未物化。原身份未决期间，不能换 key 重复提交同一业务操作。见[原请求对账](generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md)。
 
 原 provider observer 的同一历史退出结果已取回；随后原单行 observer 的五次同身份回读只得到目录或宿主连接错误，其历史执行仍 unknown。11:38 UTC 的固定健康检查确认 ROG 恢复连接后，另一次独立只读程序在 11:40:21 UTC 成功读取了同一个原业务行：原 ID/原 provision 双重匹配、query_only=1、进程 exit 0。读到的 controller 状态仍为 RECONCILIATION_REQUIRED，行更新时间仍是 05:39:09.390622 UTC；该行没有 outcome 或 outputs 登记，缓存的 binding/submit lookup 不是新的 provider 查询。这恢复了原行读取，实际云训练及释放仍无权威终态。新程序仅执行 SQL 读取，未调用 provision、submit、reconcile 或 release；旧 observer 的未决历史保持。见[本轮只读回查与恢复记录](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
+
+12:44:13.944339–12:44:17.285663 UTC，另一次固定身份的只读 observer 成功通过当前已安装 SDK 调用一次 `list_assignments()`，返回总数 0，原 endpoint 的精确匹配数为 0。observer exit 0、输出完整且持久，原 provision/profile/session state 与 job ledger 前后身份一致；未调用 session GET 或 artifact 下载。这个新观察澄清了当前匹配数，不能回填旧 05:52 观察的数量，也不证明历史未训练、零费用或已释放。原行仍为历史 RECONCILIATION_REQUIRED；没有当前已验证的原 runtime proxy，历史结果继续未知。见[当前 provider 观察与原件身份](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/provider_observation_20261220T124417Z/README_ZH.md)。
 
 ## 7. HIA 的作用
 
@@ -445,9 +483,9 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 四模态生成与训练 | 已有微型四模态重建与后续文本实验，尚缺达到任务质量并连接动态组合的联合模型 | 两通道同步输出和联合指标打通，再扩展四模态并计全成本 |
 | 原始递归 NDU | 已新增固定偏好、delta=0 的仿射目标真实训练；偏好形成动力学、动态资源与一般递归尚未统一联合训练 | 在真实联合状态中固定形成动态、外部评价和离散算子，实际更新并验证对应参数 |
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
-| v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
+| v4 原请求 | 12:44 的单次只读 provider 查询已明确当前原 endpoint 匹配数 0；历史效果、checkpoint、费用和释放仍未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | native 同候选完成的 core/显式 V2 已写入；普通 canonical provider 的真实七 owner 输入、每步绑定与资源结算未装配 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 包含两类 fixture 修复，三项后继验证和四个不同超时的定位未完成。main a7c6c378 的异步增量已正常合并 | 新修复的实际回归、超时的可复核阶段与必要运行资格分别闭合；保护主线的 required checks 另行取得成功终态 |
+| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 包含两类 fixture 修复，三项后继验证仍待结果。旧两项超时已有初始化阶段原件，四个不同超时均尚未取得修后通过。main a7c6c378 的异步增量已正常合并 | 新修复的实际回归、超时的可复核阶段与必要运行资格分别闭合；保护主线的 required checks 另行取得成功终态 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 
