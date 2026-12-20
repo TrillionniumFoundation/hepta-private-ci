@@ -8,6 +8,7 @@
 |---|---|---|
 | 递归梯度 | 固定可微DAG伴随已实现；修后12案例×2步长，最大差2.98e−11；独立peer完成 | 包含law/归一化/profile导数；真实整数策略与模型Jacobian另需接入 |
 | 递归目标 | 288 条实际评价；独立保存数据复核 296727 项 | mean、逐层 mean−Var/4、隐式三次目标；明确 hidden-J / revealed-J |
+| 近似与约束理论 | 已推导law-TV/critic/可行集误差、physical promise余量及质量扩状态HJB | 8/9仅用于继续效用；law系数10/9、质量系数1；实测误差仍未知 |
 | 组合最优性 | 16 根、6 个双列根、56312 项实际检查；独立 reader 64350 项 | 冻结一列/两列策略族内；质量可行区间 [L,1]，当前 dyadic64 是最小可行格点 |
 | 真实生成 | b5fc 正常 succeeded/exit0；22 条完整条件列、1672 次 head 和 decode、16 个根 law | 原677d权重与95899质量底线；未更新权重/调用实际entropy/安装一般R或promise |
 | 生成原件 | 已全收九件主原件137604 B；完整56件预期45965732 B | 22张完整事件图仍在正常接收，未把报告通过当全量独立复核 |
@@ -24,6 +25,8 @@
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
 
 [递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。
+
+[近似误差与可行余量](continuation_20261217/recursive_ndu_approximation_margins_v1/THEORY_ZH.md)和[质量promise/HJB](continuation_20261217/quality_promise_hjb_v1/THEORY_ZH.md)已补齐条件推导。质量乘子不能直接塞进非线性终值；增广promise扩散通常使Merton局部式多出线性项。
 
 质量 promise 的有限树等价证明已成立；动态 Bellman 还要求可观察分支拼接封闭及递归算子条件。当前继续把 promise 和递归值接到真实事件接口，不能以文档定义替代执行。
 
