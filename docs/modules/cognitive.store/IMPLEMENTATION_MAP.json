@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "96ec8fdd3e599d9e84af0ddfa3e959809ebe6686",
-    "tree": "8d499d94e53252ea9ae7439ab60a43f1091dd58b"
+    "commit": "25e2348376d80de691a3993bcff39254da114338",
+    "tree": "8fbd7d967be235787d773a0225b5ab4a44f96988"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -401,7 +401,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "1bc612eb58801a8f412ae95eefb2482f4a24e3a1"
+      "object": "c9a9cd99761c8f842ab84139a675faa1d8b88805"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -410,6 +410,10 @@
     {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
       "object": "5e38587ea8d0a41e936f6d4e771abc151571981c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "119fe63eae2de0b0ce36696b02384f87a9e702a0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
@@ -441,11 +445,11 @@
     },
     {
       "path": "codex-rs/hepta-memory/Cargo.toml",
-      "object": "9e83e41abb2d694e78823e96a4255be9fe75a655"
+      "object": "562d00dbaf4a0206d984be0cd1e32e95ae952023"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
-      "object": "26114e096164f82b70503c4c0640dbbe5388a47c"
+      "object": "42dc40fbc1aedcd0823118de02c6942c54704cca"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
@@ -466,6 +470,18 @@
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs",
       "object": "b0a0c3b6c9b73512624f877cb7d842dcb05e18fa"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native.rs",
+      "object": "c0f09140ed553378255c1661d3750f640d2bf13d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native_tests.rs",
+      "object": "ed782140a8d5273ead06dccd89b353585526921e"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_owner_tests.rs",
+      "object": "2e85771b0b9a7a21bbf78c05b3600f16fafc5aee"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
@@ -496,6 +512,22 @@
       "object": "c2a0e4505ba6b7a22f89da33bd813ec5039ce6f5"
     },
     {
+      "path": "codex-rs/hepta-memory/src/recall.rs",
+      "object": "f34831915a98a987ce06e9f74460c1f58bd180bf"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/recall_native.rs",
+      "object": "7a42ae9d96cb8a9c56e30dc85995d903e673357e"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/recall_native_consumer_tests.rs",
+      "object": "65ee4c34138673f70b28cc93ebcb5a5fa704ce3c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/recall_native_tests.rs",
+      "object": "2659c7e90ab8c842d84746314eda9340b6b8c525"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/shared_experience.rs",
       "object": "8d30cdf47f2b6ba3da4c707705f01526221e8521"
     },
@@ -509,19 +541,27 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "07f7cf99c78eeefc3e82d866413ace9e96076aec"
+      "object": "4362e21b50ffb627d0b65fc0eb74fb4484f653a5"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "7a121faeb381150e29808fb10531d9a250a178c9"
+      "object": "9d4daf1d6312537ef4cc4130792dfdb4c529cd87"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "c55695cfe02c1f039488ad5804a54773a474eda6"
+      "object": "eb6d7c6107e961bca7aec152cb1245ef8c2b2c57"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_recall_decision.rs",
+      "object": "adac0cd0fd40ebebb8c9ca3434a3590902b112ef"
     },
     {
       "path": "codex-rs/utils/hia-native/src/retrieval_rank.rs",
       "object": "04a6bafe667333297d979fae84b94e7e7ed8d10e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/revalidation.rs",
+      "object": "0ed6af4ff0cc6e7286cc2e8b74536de2335e971a"
     },
     {
       "path": "docs/modules/cognitive.store/TECHNICAL.md",
@@ -532,24 +572,56 @@
       "object": "ca9d9270b59994687d444ee386e934bd7303ae42"
     },
     {
+      "path": "hia/cognitive_revalidation.hepta",
+      "object": "9e6f1f6dd6ce155728a9734021dd67f8ef694516"
+    },
+    {
       "path": "hia/joint_module_roles.json",
-      "object": "53f34c12807b88b2552fd160d0ac6edfb8ff4ac0"
+      "object": "e70c92bc41d499ada21603d5b2844a44707323fa"
+    },
+    {
+      "path": "hia/memory_recall_decision.hepta",
+      "object": "c4ec4873402ff29e2c8cf4154bbf0942832c818f"
     },
     {
       "path": "hia/tests/cognitive_retrieval_rank_original.py",
       "object": "dbf240aef21d8896d19e3a9bd90417076aa92f1c"
     },
     {
+      "path": "hia/tests/cognitive_revalidation_original.py",
+      "object": "8a2b29a84e649f86031a34184fe9cff827bbaf7c"
+    },
+    {
       "path": "hia/tests/fixtures/cognitive_retrieval_rank",
       "object": "9069fb82c0bca1a9ef899c266a14e9d2e921d5d6"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/cognitive_model.rs.txt",
+      "object": "38f87484a8e07da934ceb429ff73f9104d9241a0"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/cognitive_retrieval.rs.txt",
+      "object": "26114e096164f82b70503c4c0640dbbe5388a47c"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/original.json",
+      "object": "79cb5bab6f3eef3f65292cd9bdf0961305877fe5"
     },
     {
       "path": "hia/tests/test_cognitive_retrieval_rank_abi.py",
       "object": "b01c0ca7bf2a0060be7b63bd98e94aee76e602d0"
     },
     {
+      "path": "hia/tests/test_cognitive_revalidation_abi.py",
+      "object": "6e9910dae3b839272c3eabd829b79a509e8b2c19"
+    },
+    {
+      "path": "hia/tests/test_memory_recall_decision_abi.py",
+      "object": "c5ce93c147777198d39b27a685e13b0287ee8b8f"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "e383ab781017d0eb7efcd6b26b147bc28dbc2893"
+      "object": "3339ee475143ff9f28586cf8826bdda0e870fee7"
     }
   ]
 }

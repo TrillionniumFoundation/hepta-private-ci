@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "96ec8fdd3e599d9e84af0ddfa3e959809ebe6686",
-    "tree": "8d499d94e53252ea9ae7439ab60a43f1091dd58b"
+    "commit": "25e2348376d80de691a3993bcff39254da114338",
+    "tree": "8fbd7d967be235787d773a0225b5ab4a44f96988"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "inference.control",
@@ -130,7 +130,8 @@
         "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
         "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
       ],
-      "sourceSemantics": "The same exclusive DurableInferenceControl journal validates the live pre-effect owner token, exact dispatch revision and complete negotiated ACK selector before appending its versioned binding. An identical retained binding is read-only; a different selector cannot replace it. The append preserves the original abort authority, creates no Started event, changes no native revision and grants no physical-send permission. Append failure keeps the original writer poison rule."
+      "sourceSemantics": "The same exclusive DurableInferenceControl journal validates the live pre-effect owner token, exact dispatch revision and complete negotiated ACK selector before appending its versioned binding. An identical retained binding is read-only; a different selector cannot replace it. The append preserves the original abort authority, creates no Started event, changes no native revision and grants no physical-send permission. Append failure keeps the original writer poison rule.",
+      "sourcePathExists": true
     },
     {
       "operation": "current_native_retrieval_assignment_terminal",
@@ -156,7 +157,8 @@
         "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
         "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
       ],
-      "sourceSemantics": "Read through the existing borrowed native journal owner, requiring its unchanged private file, exact retained binding and physical-record/context digests, an independent earlier Started revision and a matching observed released terminal. Missing, uncertain or quarantined observations are rejected. The immutable view does not append, open another writer, contact a provider or establish current eligibility in the separately owned retrieval Ledger."
+      "sourceSemantics": "Read through the existing borrowed native journal owner, requiring its unchanged private file, exact retained binding and physical-record/context digests, an independent earlier Started revision and a matching observed released terminal. Missing, uncertain or quarantined observations are rejected. The immutable view does not append, open another writer, contact a provider or establish current eligibility in the separately owned retrieval Ledger.",
+      "sourcePathExists": true
     }
   ],
   "repositoryControlledGaps": [

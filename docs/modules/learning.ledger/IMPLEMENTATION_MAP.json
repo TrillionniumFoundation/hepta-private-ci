@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "96ec8fdd3e599d9e84af0ddfa3e959809ebe6686",
-    "tree": "8d499d94e53252ea9ae7439ab60a43f1091dd58b"
+    "commit": "25e2348376d80de691a3993bcff39254da114338",
+    "tree": "8fbd7d967be235787d773a0225b5ab4a44f96988"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.ledger",
@@ -665,6 +665,10 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "object": "2151c88b19fabb6dcbd9c1cb751a59944c9ee6ad"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
       "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
     },
@@ -686,7 +690,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "c1c27fcfa5ccaf127c74110ba1ff9c465a7546b0"
+      "object": "b18895255b273b9c95bc2dfc6cf7eae0fba3f19a"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
@@ -706,7 +710,15 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/durable.rs",
-      "object": "0c74f7c5f43b67623641fcfd7d36b39014e178fa"
+      "object": "a95ebe04aa15fb6745fff50cdd7fb20a1e5da564"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+      "object": "8ebf64632db0897c7c192dea2236491cce867a96"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "object": "39fc680d97ee1f09b69820c72fc7e5dfee9ddf19"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
@@ -714,11 +726,11 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-      "object": "9b45e099134fb06df367fd13eac87f06f26f4980"
+      "object": "8a447040c50edafc4f969601e5ade846ecfe38b0"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
-      "object": "db99394dce5e97d1e229b0824374ecc9e083a407"
+      "object": "4654719432b3b34d860930d20d44a1bede9f5a2f"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/protocol.rs",
@@ -731,6 +743,54 @@
     {
       "path": "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
       "object": "17605c9a41c57aaacc843b4069c2a1733ed673af"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+      "object": "c0044565e497eb0343d7927c3eb1412d5ddd1e18"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+      "object": "87d3fbe9827981384fea9a9dba710596498e1b66"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
+      "object": "16f953649233313703bcbef03563a79c2964702c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_wire.rs",
+      "object": "1acdf438f75a054cef916dd69403162d30e26fc0"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+      "object": "f321c4ba7dc46476c95be980d2baa21522dad3e6"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_encoding.rs",
+      "object": "8f195d60b0ce0bf863c91512704f502d050a415b"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+      "object": "750fd0808b456353393f0e5a9e026d8b5b65212f"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation.rs",
+      "object": "839c77a4c09dff3f1cd2329ae8ea2315c7f380ea"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs",
+      "object": "e14b2f102cf21bfdcf889c832fe1a24872887125"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_wire.rs",
+      "object": "864e10add336990f8e79095d2f95c27cea7d7af9"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_projection_tests.rs",
+      "object": "6c57cb254bedc69af7ec0cf6469bbab88ea9d0a7"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_validation_native.rs",
+      "object": "b8b4bc293d229cd4f979bfd2ad4d0fcb62574c77"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
@@ -757,16 +817,56 @@
       "object": "dc41111ed5077df4abe9210fae43a090a4f9e16e"
     },
     {
+      "path": "codex-rs/hepta-learning-ledger/src/validation_native.rs",
+      "object": "5c4dcf25d9c780d8e0fbfeae55eeaaac5a583e1d"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/validation_native_recovery_tests.rs",
+      "object": "c41243b096927d3bf553ae9b9259cdc58bb95130"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/validation_native_tests.rs",
+      "object": "3aac44ce7e05edcc8f8013eace5240484504ed8c"
+    },
+    {
       "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
-      "object": "ad877be4c70683d45457c927db944faef01ae9d9"
+      "object": "a1ef60031e6317893ff2d4c437e2bf0209935532"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
+      "object": "8b94d3603baa6b1bca27b9c06934892d1e72f92d"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
-      "object": "3195e8bcdf3b487ea5e78b2a16b4dc5657ea03ab"
+      "object": "fb5174baa14350cab3118a80f4be3bcca9f2cf93"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/learning_ledger_retrieval.rs",
+      "object": "c4955bdf6b85289b533b1ae455b128ce2942f307"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ledger_validation.rs",
+      "object": "47e0dac314fabd09056aef1b67db7f9abfee102c"
     },
     {
       "path": "docs/modules/learning.ledger/TECHNICAL.md",
       "object": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54"
+    },
+    {
+      "path": "hia/learning_ledger_retrieval.hepta",
+      "object": "42bd0e7efbea5113c82ced25afe0620834d8c0db"
+    },
+    {
+      "path": "hia/ledger_validation.hepta",
+      "object": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350"
+    },
+    {
+      "path": "hia/tests/test_learning_ledger_retrieval_abi.py",
+      "object": "4d565944a64c1ee39012a4d0640f79ef094d3b6e"
+    },
+    {
+      "path": "hia/tests/test_ledger_validation_abi.py",
+      "object": "c6a87f792958ca41998e99eec6ac3ac23f492902"
     }
   ]
 }

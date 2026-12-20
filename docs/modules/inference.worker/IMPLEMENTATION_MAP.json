@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "96ec8fdd3e599d9e84af0ddfa3e959809ebe6686",
-    "tree": "8d499d94e53252ea9ae7439ab60a43f1091dd58b"
+    "commit": "25e2348376d80de691a3993bcff39254da114338",
+    "tree": "8fbd7d967be235787d773a0225b5ab4a44f96988"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "inference.worker",
@@ -144,7 +144,8 @@
           "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
         }
       ],
-      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required."
+      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required.",
+      "sourcePathExists": true
     },
     {
       "operation": "run_intelligence_with_retrieval_durable_learning",
@@ -186,7 +187,8 @@
         "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
         "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs"
       ],
-      "sourceSemantics": "An explicit retrieval capture profile retains the original negotiated serving ACK before dispatch, then requires the actual owner-recorded Started and terminal plus fresh original retrieval-owner evidence before preparing a V2 capture. The ordinary V1 profile and the existing send/abort/terminal authorities remain unchanged. Prepared relation bytes are journaled before the original Observer signatures and existing learning-owner commit; retries reconcile acknowledged capture records without another provider submission or writer. Physical output, retrieval exposure and independent evaluation targets remain distinct facts."
+      "sourceSemantics": "An explicit retrieval capture profile retains the original negotiated serving ACK before dispatch, then requires the actual owner-recorded Started and terminal plus fresh original retrieval-owner evidence before preparing a V2 capture. The ordinary V1 profile and the existing send/abort/terminal authorities remain unchanged. Prepared relation bytes are journaled before the original Observer signatures and existing learning-owner commit; retries reconcile acknowledged capture records without another provider submission or writer. Physical output, retrieval exposure and independent evaluation targets remain distinct facts.",
+      "sourcePathExists": true
     }
   ],
   "repositoryControlledGaps": [
