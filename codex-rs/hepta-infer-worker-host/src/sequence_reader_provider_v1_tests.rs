@@ -1,5 +1,8 @@
-#[cfg(not(target_os = "linux"))]
 use super::*;
+
+#[cfg(target_os = "linux")]
+#[path = "sequence_reader_provider_host_tests.rs"]
+mod host_tests;
 
 #[cfg(not(target_os = "linux"))]
 #[test]
