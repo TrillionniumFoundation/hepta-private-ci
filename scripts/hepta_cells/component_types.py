@@ -198,3 +198,42 @@ class Qualification:
     def __post_init__(self):
         for value in asdict(self).values():
             _hex(value)
+
+
+@dataclass(frozen=True)
+class GroupQualification:
+    """One host evaluation of an exact candidate combination and source population.
+
+    Members are sorted (partition digest, source identity, candidate identity).
+    This binds an evaluation claim; it does not authenticate or prove that claim.
+    """
+
+    source_population_digest: str
+    members: tuple[tuple[str, str, str], ...]
+    evaluation_digest: str
+
+    def __post_init__(self):
+        _hex(self.source_population_digest)
+        _hex(self.evaluation_digest)
+        if type(self.members) is not tuple or not 2 <= len(self.members) <= 3:
+            raise CellError("group qualification requires two or three members")
+        for member in self.members:
+            if type(member) is not tuple or len(member) != 3:
+                raise CellError("group member must bind partition, source and candidate")
+            for value in member:
+                _hex(value)
+        if self.members != tuple(sorted(self.members)) or len(
+            {member[0] for member in self.members}
+        ) != len(self.members):
+            raise CellError("group members must be sorted and unique")
+
+    def record(self):
+        return dict(
+            source_population_digest=self.source_population_digest,
+            members=[list(member) for member in self.members],
+            evaluation_digest=self.evaluation_digest,
+        )
+
+    @property
+    def digest(self):
+        return digest(["hepta.cell.group-qualification.v1", self.record()])

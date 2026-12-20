@@ -14,12 +14,17 @@ import time
 from typing import Callable
 
 from .population_owner import PopulationPolicy
+from .group_adoption import (
+    adopt_group as group_adopt,
+    population_snapshot as group_population_snapshot,
+)
 
 from .component_types import (
     Budget as Budget,
     CellError as CellError,
     Component as Component,
     ComponentIdentity as ComponentIdentity,
+    GroupQualification as GroupQualification,
     OwnerLimits as OwnerLimits,
     Partition as Partition,
     PendingExecution as PendingExecution,
@@ -57,12 +62,14 @@ class CellOwner:
         *,
         limits: OwnerLimits | None = None,
         population=None,
+        qualify_group: Callable[[GroupQualification], bool] | None = None,
     ):
         if limits is not None and not isinstance(limits, OwnerLimits):
             raise CellError("limits must be OwnerLimits")
         self.db = sqlite3.connect(str(database), isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.qualify = qualify
+        self.qualify_group = qualify_group
         self.db.executescript("""
             PRAGMA journal_mode=WAL;
             PRAGMA synchronous=FULL;
@@ -86,6 +93,8 @@ class CellOwner:
                 digest TEXT PRIMARY KEY, partition TEXT NOT NULL, snapshot TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS owner_settings(
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS group_adoptions(
+                digest TEXT PRIMARY KEY, receipt TEXT NOT NULL);
         """)
         self._begin()
         try:
@@ -639,10 +648,16 @@ class CellOwner:
         expected_identity,
         mode,
         checkpoint_id=None,
+        *,
+        _transaction_open=False,
     ):
         if self._identity(component) != identity:
             raise CellError("target identity changed before transition")
-        self._begin()
+        if _transaction_open:
+            if not self.db.in_transaction:
+                raise CellError("group transition requires the owner transaction")
+        else:
+            self._begin()
         try:
             cell = self._cell(partition)
             self._idle(partition)
@@ -704,11 +719,19 @@ class CellOwner:
                 (partition.digest, generation, identity.digest),
             )
             checkpoint = self._checkpoint(partition, self._cell(partition))
-            self.db.commit()
+            if not _transaction_open:
+                self.db.commit()
         except BaseException:
-            self.db.rollback()
+            if not _transaction_open:
+                self.db.rollback()
             raise
         return checkpoint
+
+    def population_snapshot(self):
+        return group_population_snapshot(self)
+
+    def adopt_group(self, members, qualification: GroupQualification):
+        return group_adopt(self, members, qualification)
 
     def adopt(self, partition, component, qualification: Qualification):
         if type(qualification) is not Qualification:
