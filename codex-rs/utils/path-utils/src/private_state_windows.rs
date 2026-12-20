@@ -414,7 +414,7 @@ unsafe fn dacl_grants_untrusted_access(dacl: *mut ACL, current_user: *mut c_void
         }
         // Validate the complete SID lies within the ACE before Win32 reads it.
         let sid_offset = std::mem::offset_of!(ACCESS_ALLOWED_ACE, SidStart);
-        if !sid_length_fits_ace(usize::from(header.AceSize), 0) {
+        if !sid_length_fits_ace(usize::from(header.AceSize), /*sub_authority_count*/ 0) {
             return true;
         }
         let sid = unsafe { ace.cast::<u8>().add(sid_offset) }.cast::<c_void>();

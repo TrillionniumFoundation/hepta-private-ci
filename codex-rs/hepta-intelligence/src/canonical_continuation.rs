@@ -112,8 +112,8 @@ pub fn prepare_intelligence_run<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessO
     ports: &mut P,
     oracle: &mut O,
 ) -> Result<CanonicalRunOutcomeV1, CanonicalIntelligenceError> {
-    let p = prefix(request, ports, oracle, None)?;
-    finish(p, ports, oracle, None)
+    let p = prefix(request, ports, oracle, /*window*/ None)?;
+    finish(p, ports, oracle, /*window*/ None)
 }
 fn prefix<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessOracleV1>(
     request: CanonicalIntelligenceRunRequestV1,

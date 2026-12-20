@@ -45,7 +45,7 @@ fn config() -> SparseConfig {
     SparseConfig {
         model_digest: Digest32::of_bytes(b"model"),
         normalization_digest: Digest32::of_bytes(b"normalization"),
-        generation: checked(Generation::new(1)),
+        generation: checked(Generation::new(/*value*/ 1)),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q / 2,

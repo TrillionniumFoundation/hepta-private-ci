@@ -4,6 +4,7 @@ use pretty_assertions::assert_eq;
 
 use super::MAX_CACHED_RUSTLS_DESTINATIONS;
 use super::RustlsClientCache;
+use super::SCHANNEL_HANDSHAKE_MESSAGE_ERROR;
 use super::SCHANNEL_PROTOCOL_VERSION_ERROR;
 use super::has_retryable_tls_error;
 use crate::HttpClientBuilder;
@@ -76,6 +77,61 @@ fn recognizes_schannel_protocol_version_error_codes() {
         ),
         (true, false)
     );
+}
+
+#[test]
+fn recognizes_structured_schannel_handshake_message_errors() {
+    let error = io::Error::from_raw_os_error(SCHANNEL_HANDSHAKE_MESSAGE_ERROR);
+    assert!(has_retryable_tls_error(&error));
+
+    let nested_error = io::Error::other(error);
+    assert!(has_retryable_tls_error(&nested_error));
+}
+
+#[test]
+fn schannel_handshake_text_and_certificate_statuses_do_not_enable_fallback() {
+    for message in [
+        "The message received was unexpected or badly formatted.",
+        "The message received was unexpected or badly formatted. (os error -2146893018)",
+        "Schannel handshake error 0x80090326",
+        "SCHANNEL HANDSHAKE ERROR 0X80090326",
+    ] {
+        assert!(
+            !has_retryable_tls_error(&io::Error::other(message)),
+            "{message}"
+        );
+    }
+
+    // Unknown/untrusted, expired, and revoked certificate statuses remain non-retryable.
+    for code in [0x8009_0327_u32, 0x8009_0325, 0x8009_0328, 0x8009_2010] {
+        let error = io::Error::from_raw_os_error(code as i32);
+        assert!(!has_retryable_tls_error(&error), "{code:#x}");
+    }
+}
+
+#[test]
+fn certificate_error_around_a_schannel_handshake_status_vetoes_fallback() {
+    #[derive(Debug)]
+    struct CertificateError {
+        source: io::Error,
+    }
+
+    impl std::fmt::Display for CertificateError {
+        fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            formatter.write_str("certificate verification failed")
+        }
+    }
+
+    impl std::error::Error for CertificateError {
+        fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+            Some(&self.source)
+        }
+    }
+
+    let error = io::Error::other(CertificateError {
+        source: io::Error::from_raw_os_error(SCHANNEL_HANDSHAKE_MESSAGE_ERROR),
+    });
+    assert!(!has_retryable_tls_error(&error));
 }
 
 #[test]

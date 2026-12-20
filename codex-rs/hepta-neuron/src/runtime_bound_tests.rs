@@ -207,7 +207,9 @@ fn witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindin
     type ConfigMutation = (&'static str, fn(&mut SparseConfig));
     let mutations: &[ConfigMutation] = &[
         ("kernel", |n| n.temporal_decay_q24 = Q / 4),
-        ("generation", |n| n.generation = checked(Generation::new(2))),
+        ("generation", |n| {
+            n.generation = checked(Generation::new(/*value*/ 2))
+        }),
         ("width", |n| n.width = 10),
     ];
     for (name, mutate) in mutations {

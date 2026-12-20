@@ -53,7 +53,7 @@ fn summary() -> OwnerSummaryV1 {
         owner_id: id("planner"),
         revision: must(Revision::new(1)),
         objective_digest: digest("objective"),
-        body_generation: must(Generation::new(1)),
+        body_generation: must(Generation::new(/*value*/ 1)),
         configuration_digest: digest("configuration"),
         observed_at_micros: 90,
         expires_at_micros: 500,
@@ -66,7 +66,7 @@ fn summary() -> OwnerSummaryV1 {
 fn snapshot_request() -> SnapshotRequestV1 {
     SnapshotRequestV1 {
         objective_digest: digest("objective"),
-        body_generation: must(Generation::new(1)),
+        body_generation: must(Generation::new(/*value*/ 1)),
         configuration_digest: digest("configuration"),
         revocation_frontier_digest: digest("revocations"),
         snapshot_policy_digest: digest("snapshot-policy"),

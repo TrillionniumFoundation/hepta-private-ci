@@ -110,7 +110,7 @@ fn decision(
 ) -> Result<(PlannerDecisionEnvelopeV1, FeasiblePlanReceiptV1), Box<dyn Error>> {
     let owner = StableId::new("owner")?;
     let objective = digest(seed);
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let snapshot = crate::collect_snapshot(
         SnapshotRequestV1 {
             objective_digest: objective,

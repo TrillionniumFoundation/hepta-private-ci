@@ -295,7 +295,7 @@ pub fn resolve_weight_utility_context(
     ] {
         for limit in limits {
             expected.insert((class, limit.axis.clone()));
-            check_registration(&record, class, &limit.axis, None)?;
+            check_registration(&record, class, &limit.axis, /*direction*/ None)?;
         }
     }
     if record.axis_registry.len() != expected.len() || record.normalizations.len() != expected.len()

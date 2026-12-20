@@ -166,7 +166,7 @@ fn world_model_predictions_reject_modified_fitted_statistics_and_lineage() {
     for operation in 0..12 {
         let mut changed = original.clone();
         match operation {
-            0 => changed.estimates[0].mean_outcome = FixedQ32::from_raw(16),
+            0 => changed.estimates[0].mean_outcome = FixedQ32::from_raw(/*raw*/ 16),
             1 => changed.estimates[0].branches[0].count += 1,
             2 => {
                 // Preserve the probability sum while changing the fitted law.

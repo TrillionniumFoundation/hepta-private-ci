@@ -26,19 +26,31 @@ EXPECTED_JOBS = frozenset(
         "rust-ci",
         "sdk",
         "hepta-scoped",
+        "windows-scope-wal",
         "lightweight",
     }
 )
 FULL_REPO_ONLY = frozenset({"bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"})
 
 
-def allowed_skipped(native: str | None, full_repo: str | None) -> set[str]:
-    if native not in ("true", "false") or full_repo not in ("true", "false"):
-        raise ValueError("native and full_repo must be explicit lowercase booleans")
+def allowed_skipped(
+    native: str | None, full_repo: str | None, windows_wal: str | None
+) -> set[str]:
+    if any(
+        value not in ("true", "false") for value in (native, full_repo, windows_wal)
+    ):
+        raise ValueError(
+            "native, full_repo and windows_wal must be explicit lowercase booleans"
+        )
     has_native = native == "true"
     is_full = full_repo == "true"
+    has_windows_wal = windows_wal == "true"
     if is_full and not has_native:
         raise ValueError("full_repo=true requires native=true")
+    if has_windows_wal and not has_native:
+        raise ValueError("windows_wal=true requires native=true")
+    if is_full and not has_windows_wal:
+        raise ValueError("full_repo=true requires windows_wal=true")
 
     allowed: set[str] = set()
     if not has_native:
@@ -49,17 +61,26 @@ def allowed_skipped(native: str | None, full_repo: str | None) -> set[str]:
         allowed.add("hepta-scoped")
     if has_native:
         allowed.add("lightweight")
+    if not has_windows_wal:
+        allowed.add("windows-scope-wal")
     return allowed
 
 
-def check(needs: object, native: str | None, full_repo: str | None) -> None:
-    validate(needs, allowed_skipped(native, full_repo), set(EXPECTED_JOBS))
+def check(
+    needs: object, native: str | None, full_repo: str | None, windows_wal: str | None
+) -> None:
+    validate(needs, allowed_skipped(native, full_repo, windows_wal), set(EXPECTED_JOBS))
 
 
 def main() -> None:
     try:
         needs = json.loads(os.environ["NEEDS"])
-        check(needs, os.environ.get("NATIVE"), os.environ.get("FULL_REPO"))
+        check(
+            needs,
+            os.environ.get("NATIVE"),
+            os.environ.get("FULL_REPO"),
+            os.environ.get("WINDOWS_WAL"),
+        )
     except (KeyError, ValueError, TypeError) as error:
         print(f"Blocking CI rejected: {error}")
         raise SystemExit(1) from None

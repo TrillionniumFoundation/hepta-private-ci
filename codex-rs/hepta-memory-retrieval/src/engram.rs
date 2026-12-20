@@ -11,6 +11,7 @@ use std::fmt;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
@@ -28,6 +29,10 @@ use crate::RecallSelectionV1;
 use crate::RetrievalChannelCandidateV1;
 use crate::RetrievalPolicyV1;
 use crate::build_candidate_union;
+use crate::generation_bound::admitted_distinct_channel_count;
+use crate::generation_bound::contradiction_population_count;
+use crate::generation_bound::risk_admitted_entries;
+use crate::generation_bound::score_admitted_entries;
 
 pub const MAX_ENGRAM_NODES: usize = 4096;
 pub const MAX_ENGRAM_SYNAPSES: usize = 32_768;
@@ -179,7 +184,7 @@ impl EngramSnapshotV1 {
             node.validate(generation_vector_digest)?;
         }
         nodes.sort_by(|left, right| left.node_id.cmp(&right.node_id));
-        synapses.sort_by_key(synapse_key);
+        synapses.sort_by(|left, right| synapse_key(left).cmp(&synapse_key(right)));
         let mut value = Self {
             generation_vector_digest,
             engram_generation_digest,
@@ -194,6 +199,12 @@ impl EngramSnapshotV1 {
     }
 
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
+        self.indexed().map(|_| ())
+    }
+
+    // Public snapshots can be edited between calls. Only this borrow can use
+    // the resolved endpoints. Neither the address nor a caller's digest is a cache key.
+    fn indexed(&self) -> Result<IndexedSnapshot<'_>, EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
         }
@@ -209,42 +220,68 @@ impl EngramSnapshotV1 {
         if self.authority.grants_any() {
             return Err(EngramErrorV1::AuthorityGranted);
         }
-        if !strictly_sorted_by(&self.nodes, |node| node.node_id.clone()) {
+        if self
+            .nodes
+            .windows(2)
+            .any(|pair| pair[0].node_id >= pair[1].node_id)
+        {
             return Err(EngramErrorV1::NonCanonical("nodes"));
         }
-        let mut node_ids = BTreeSet::new();
         for node in &self.nodes {
             node.validate(self.generation_vector_digest)?;
-            if !node_ids.insert(node.node_id.clone()) {
-                return Err(EngramErrorV1::DuplicateNode(node.node_id.to_string()));
-            }
         }
-        let mut edges = BTreeSet::new();
-        let mut previous = None;
-        for synapse in &self.synapses {
-            synapse.validate(self.generation_vector_digest)?;
-            if !node_ids.contains(&synapse.source_node_id)
-                || !node_ids.contains(&synapse.target_node_id)
-            {
-                return Err(EngramErrorV1::MissingSynapseEndpoint);
-            }
-            let key = synapse_key(synapse);
-            if !edges.insert(key.clone()) {
-                return Err(EngramErrorV1::DuplicateSynapse);
-            }
-            if previous.as_ref().is_some_and(|value| value >= &key) {
+
+        let mut endpoints = Vec::with_capacity(self.synapses.len());
+        let mut offsets = vec![0_usize; self.nodes.len() + 1];
+        let mut source = 0;
+        let mut target = 0;
+        for (i, edge) in self.synapses.iter().enumerate() {
+            edge.validate(self.generation_vector_digest)?;
+            source = self.resolve_endpoint(&edge.source_node_id, source)?;
+            target = self.resolve_endpoint(&edge.target_node_id, target + 1)?;
+            let key = synapse_key(edge);
+            if i > 0 && synapse_key(&self.synapses[i - 1]) >= key {
+                // The prefix is strictly sorted. A non-adjacent duplicate must
+                // keep the same error priority as the old set-based validator.
+                if self.synapses[..i]
+                    .binary_search_by(|prior| synapse_key(prior).cmp(&key))
+                    .is_ok()
+                {
+                    return Err(EngramErrorV1::DuplicateSynapse);
+                }
                 return Err(EngramErrorV1::NonCanonical("synapses"));
             }
-            previous = Some(key);
+            endpoints.push((
+                u16::try_from(source).map_err(|_| EngramErrorV1::NodeLimitExceeded)?,
+                u16::try_from(target).map_err(|_| EngramErrorV1::NodeLimitExceeded)?,
+            ));
+            offsets[source + 1] += 1;
         }
         if self.snapshot_digest != self.compute_snapshot_digest() {
             return Err(EngramErrorV1::DigestMismatch("engram_snapshot"));
         }
-        Ok(())
+        for i in 1..offsets.len() {
+            offsets[i] += offsets[i - 1];
+        }
+        Ok(IndexedSnapshot {
+            snapshot: self,
+            endpoints,
+            offsets,
+        })
+    }
+
+    fn resolve_endpoint(&self, id: &StableId, hint: usize) -> Result<usize, EngramErrorV1> {
+        if self.nodes.get(hint).is_some_and(|node| &node.node_id == id) {
+            return Ok(hint);
+        }
+        self.nodes
+            .binary_search_by(|node| node.node_id.cmp(id))
+            .map_err(|_| EngramErrorV1::MissingSynapseEndpoint)
     }
 
     #[must_use]
     pub fn compute_snapshot_digest(&self) -> Digest32 {
+        let mut state = Digest32Builder::default();
         let mut bytes = Vec::new();
         bytes.extend_from_slice(ENGRAM_SNAPSHOT_DOMAIN);
         push_digest(&mut bytes, self.generation_vector_digest);
@@ -259,6 +296,10 @@ impl EngramSnapshotV1 {
             for support in &node.support {
                 push_id(&mut bytes, &support.record_id);
                 push_u64(&mut bytes, support.record_revision.get());
+                if bytes.len() >= 32 * 1024 {
+                    state.update(&bytes);
+                    bytes.clear();
+                }
             }
         }
         push_len(&mut bytes, self.synapses.len());
@@ -268,8 +309,13 @@ impl EngramSnapshotV1 {
             bytes.push(relation_code(synapse.relation));
             push_i64(&mut bytes, synapse.weight.raw());
             push_digest(&mut bytes, synapse.support_digest);
+            if bytes.len() >= 32 * 1024 {
+                state.update(&bytes);
+                bytes.clear();
+            }
         }
-        Digest32::of_bytes(&bytes)
+        state.update(&bytes);
+        state.finish()
     }
 }
 
@@ -304,7 +350,7 @@ impl EngramDynamicsPolicyV1 {
             maximum_activation_paths: u32::try_from(MAX_ACTIVATION_PATHS).unwrap_or(u32::MAX),
             leak: FixedQ32::from_raw(1_i64 << 30),
             lateral_inhibition: FixedQ32::from_raw(1_i64 << 26),
-            minimum_activation: FixedQ32::from_raw(1),
+            minimum_activation: FixedQ32::from_raw(/*raw*/ 1),
             contradiction_forces_abstention: true,
         };
         value.validate()?;
@@ -642,6 +688,15 @@ impl EngramRecallReceiptV1 {
 
     #[must_use]
     pub fn compute_receipt_digest(&self) -> Digest32 {
+        // Preserve the exact framing. Hash contiguous batches so a receipt
+        // with outside supports does not need a second multi-megabyte copy.
+        let mut state = Digest32Builder::default();
+        let mut flush = |bytes: &mut Vec<u8>| {
+            if bytes.len() >= 16 * 1024 {
+                state.update(bytes);
+                bytes.clear();
+            }
+        };
         let mut bytes = Vec::new();
         bytes.extend_from_slice(ENGRAM_RECALL_DOMAIN);
         push_digest(&mut bytes, self.generation_vector_digest);
@@ -661,6 +716,7 @@ impl EngramRecallReceiptV1 {
             for support in &node.support {
                 push_id(&mut bytes, &support.record_id);
                 push_u64(&mut bytes, support.record_revision.get());
+                flush(&mut bytes);
             }
         }
         push_len(&mut bytes, self.activation_paths.len());
@@ -669,18 +725,22 @@ impl EngramRecallReceiptV1 {
             push_id(&mut bytes, &path.target_node_id);
             bytes.push(relation_code(path.relation));
             push_i64(&mut bytes, path.contribution.raw());
+            flush(&mut bytes);
         }
         push_len(&mut bytes, self.contradictions.len());
         for contradiction in &self.contradictions {
             push_id(&mut bytes, &contradiction.left_node_id);
             push_id(&mut bytes, &contradiction.right_node_id);
+            flush(&mut bytes);
         }
         push_len(&mut bytes, self.selected_support.len());
         for support in &self.selected_support {
             push_id(&mut bytes, &support.record_id);
             push_u64(&mut bytes, support.record_revision.get());
+            flush(&mut bytes);
         }
-        Digest32::of_bytes(&bytes)
+        state.update(&bytes);
+        state.finish()
     }
 }
 
@@ -692,7 +752,7 @@ pub fn settle_engram(
 ) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     union.validate().map_err(EngramErrorV1::Recall)?;
-    snapshot.validate()?;
+    let graph = snapshot.indexed()?;
     policy.validate()?;
     if cue.digest() != union.cue_digest {
         return Err(EngramErrorV1::NonCanonical("engram_cue"));
@@ -722,218 +782,172 @@ pub fn settle_engram(
         })
         .collect::<BTreeMap<_, _>>();
 
-    let node_map = snapshot
-        .nodes
-        .iter()
-        .map(|node| (node.node_id.clone(), node))
-        .collect::<BTreeMap<_, _>>();
-    let seeds = snapshot
-        .nodes
-        .iter()
-        .filter(|node| {
-            node.support
-                .iter()
-                .any(|support| candidate_scores.contains_key(support))
-        })
-        .map(|node| node.node_id.clone())
-        .collect::<BTreeSet<_>>();
-    if seeds.is_empty() {
-        return empty_receipt(union, snapshot, policy);
-    }
-
-    let expanded = expand_nodes(snapshot, &node_map, &seeds, policy)?;
-    let mut direct = BTreeMap::new();
-    for node_id in &expanded {
-        let node = node_map
-            .get(node_id)
-            .copied()
-            .ok_or(EngramErrorV1::MissingNode)?;
-        let drive = node
-            .support
-            .iter()
-            .filter_map(|support| candidate_scores.get(support).copied())
-            .try_fold(FixedQ32::ZERO, |acc, value| {
-                acc.checked_add(value)
-                    .map_err(|_| EngramErrorV1::Arithmetic)
-            })?
+    let size = snapshot.nodes.len();
+    let mut distance = vec![u8::MAX; size];
+    let mut direct = vec![FixedQ32::ZERO; size];
+    for (id, node) in snapshot.nodes.iter().enumerate() {
+        let mut drive = FixedQ32::ZERO;
+        for support in &node.support {
+            if let Some(score) = candidate_scores.get(support) {
+                // A supported node is a seed even if its total drive is zero.
+                distance[id] = 0;
+                drive = drive
+                    .checked_add(*score)
+                    .map_err(|_| EngramErrorV1::Arithmetic)?;
+            }
+        }
+        direct[id] = drive
             .clamp(FixedQ32::ZERO, FixedQ32::ONE)
             .map_err(|_| EngramErrorV1::Arithmetic)?;
-        direct.insert(node_id.clone(), drive);
     }
-
-    let mut activation = expanded
+    if !distance.contains(&0) {
+        return empty_receipt(union, snapshot, policy);
+    }
+    graph.expand(&mut distance, policy.maximum_graph_hops);
+    let expanded = distance
         .iter()
-        .map(|node_id| (node_id.clone(), FixedQ32::ZERO))
-        .collect::<BTreeMap<_, _>>();
-    let mut incoming_synapses = BTreeMap::new();
-    for synapse in &snapshot.synapses {
-        if expanded.contains(&synapse.source_node_id) && expanded.contains(&synapse.target_node_id)
-        {
-            incoming_synapses
-                .entry(synapse.target_node_id.clone())
-                .or_insert_with(Vec::new)
-                .push(synapse);
-        }
-    }
+        .enumerate()
+        .filter_map(|(id, &d)| (d != u8::MAX).then_some(id))
+        .collect::<Vec<_>>();
 
+    // The receipt counts every eligible edge at every step, including
+    // inactive sources. Compute this logical count before skipping any work.
+    let edges_per_step = graph
+        .endpoints
+        .iter()
+        .zip(&snapshot.synapses)
+        .filter(|&(&(source, target), edge)| {
+            edge.weight != FixedQ32::ZERO
+                && distance[usize::from(source)] != u8::MAX
+                && distance[usize::from(target)] != u8::MAX
+        })
+        .count();
+    let traversed_synapses = edges_per_step
+        .checked_mul(usize::from(policy.maximum_settling_steps))
+        .ok_or(EngramErrorV1::Arithmetic)?;
+
+    let mut activation = vec![FixedQ32::ZERO; size];
+    let mut raw = vec![FixedQ32::ZERO; size];
     let mut last_paths = Vec::new();
-    let mut traversed_synapses = 0_usize;
-    for _step in 0..policy.maximum_settling_steps {
-        let mut raw = BTreeMap::new();
-        let mut paths = Vec::new();
-        for node_id in &expanded {
-            let node = node_map
-                .get(node_id)
-                .copied()
-                .ok_or(EngramErrorV1::MissingNode)?;
-            let previous = activation.get(node_id).copied().unwrap_or(FixedQ32::ZERO);
-            let mut value = direct
-                .get(node_id)
-                .copied()
-                .unwrap_or(FixedQ32::ZERO)
+    for step in 0..policy.maximum_settling_steps {
+        for &id in &expanded {
+            raw[id] = direct[id]
                 .checked_add(
-                    previous
+                    activation[id]
                         .checked_mul(policy.leak)
                         .map_err(|_| EngramErrorV1::Arithmetic)?,
                 )
-                .and_then(|value| value.checked_sub(node.threshold))
+                .and_then(|value| value.checked_sub(snapshot.nodes[id].threshold))
                 .map_err(|_| EngramErrorV1::Arithmetic)?;
-            for synapse in incoming_synapses
-                .get(node_id)
-                .into_iter()
-                .flat_map(|synapses| synapses.iter().copied())
-            {
-                traversed_synapses = traversed_synapses
-                    .checked_add(1)
-                    .ok_or(EngramErrorV1::Arithmetic)?;
-                let source = activation
-                    .get(&synapse.source_node_id)
-                    .copied()
-                    .unwrap_or(FixedQ32::ZERO);
-                if source <= FixedQ32::ZERO {
+        }
+        // Edges are grouped by source in the validated snapshot. Scattering
+        // in this order leaves every target's checked Q32 additions in the
+        // original incoming order. No activation is changed mid-step.
+        for &source in &expanded {
+            if activation[source] <= FixedQ32::ZERO {
+                continue;
+            }
+            for i in graph.outgoing(source) {
+                let edge = &snapshot.synapses[i];
+                let target = usize::from(graph.endpoints[i].1);
+                if edge.weight == FixedQ32::ZERO || distance[target] == u8::MAX {
                     continue;
                 }
-                let magnitude = source
-                    .checked_mul(abs_fixed(synapse.weight)?)
+                let delta = contribution(edge, activation[source])?;
+                raw[target] = raw[target]
+                    .checked_add(delta)
                     .map_err(|_| EngramErrorV1::Arithmetic)?;
-                let negative = synapse.relation.negative() || synapse.weight < FixedQ32::ZERO;
-                let contribution = if negative {
-                    FixedQ32::ZERO
-                        .checked_sub(magnitude)
-                        .map_err(|_| EngramErrorV1::Arithmetic)?
-                } else {
-                    magnitude
-                };
-                value = value
-                    .checked_add(contribution)
-                    .map_err(|_| EngramErrorV1::Arithmetic)?;
-                if contribution != FixedQ32::ZERO {
-                    paths.push(EngramActivationPathV1 {
-                        source_node_id: synapse.source_node_id.clone(),
-                        target_node_id: synapse.target_node_id.clone(),
-                        relation: synapse.relation,
-                        contribution,
-                    });
+                if step + 1 == policy.maximum_settling_steps && delta != FixedQ32::ZERO {
+                    last_paths.push((i, delta));
                 }
             }
-            raw.insert(
-                node_id.clone(),
-                value
-                    .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-                    .map_err(|_| EngramErrorV1::Arithmetic)?,
-            );
         }
-        activation = sparse_select(&raw, &node_map, policy)?;
-        last_paths = paths;
+        for &id in &expanded {
+            raw[id] = raw[id]
+                .clamp(FixedQ32::ZERO, FixedQ32::ONE)
+                .map_err(|_| EngramErrorV1::Arithmetic)?;
+        }
+        sparse_select(&snapshot.nodes, &raw, &mut activation, policy)?;
     }
 
-    let mut active_nodes = activation
+    let active =
+        |id: usize| activation[id] > FixedQ32::ZERO && activation[id] >= policy.minimum_activation;
+    let mut active_nodes = expanded
         .iter()
-        .filter_map(|(node_id, activation)| {
-            (*activation > FixedQ32::ZERO && *activation >= policy.minimum_activation)
-                .then_some((node_id, activation))
-        })
-        .map(|(node_id, activation)| {
-            let node = node_map
-                .get(node_id)
-                .copied()
-                .ok_or(EngramErrorV1::MissingNode)?;
-            Ok(ActiveEngramNodeV1 {
-                node_id: node_id.clone(),
+        .copied()
+        .filter(|&id| active(id))
+        .map(|id| {
+            let node = &snapshot.nodes[id];
+            ActiveEngramNodeV1 {
+                node_id: node.node_id.clone(),
                 population: node.population,
-                activation: *activation,
+                activation: activation[id],
                 confidence: node.confidence,
                 support: node.support.clone(),
-            })
+            }
         })
-        .collect::<Result<Vec<_>, EngramErrorV1>>()?;
+        .collect::<Vec<_>>();
     active_nodes.sort_by(|left, right| {
         right
             .activation
             .cmp(&left.activation)
             .then_with(|| left.node_id.cmp(&right.node_id))
     });
-    active_nodes.truncate(usize::try_from(policy.maximum_active_nodes).unwrap_or(usize::MAX));
-    let active_ids = active_nodes
-        .iter()
-        .map(|node| node.node_id.clone())
-        .collect::<BTreeSet<_>>();
 
-    let mut activation_paths = last_paths
+    // Exactly one contribution per canonical edge. The edge ordinal breaks
+    // ties by source, target and relation, without cloning discarded IDs.
+    last_paths.retain(|&(i, _)| {
+        let (source, target) = graph.endpoints[i];
+        active(usize::from(source)) && active(usize::from(target))
+    });
+    let path_limit = usize::try_from(policy.maximum_activation_paths).unwrap_or(usize::MAX);
+    let path_key = |&(i, value): &(usize, FixedQ32)| (std::cmp::Reverse(abs_raw(value.raw())), i);
+    if last_paths.len() > path_limit {
+        last_paths.select_nth_unstable_by_key(path_limit, path_key);
+        last_paths.truncate(path_limit);
+    }
+    last_paths.sort_unstable_by_key(path_key);
+    let activation_paths = last_paths
         .into_iter()
-        .filter(|path| {
-            active_ids.contains(&path.source_node_id) && active_ids.contains(&path.target_node_id)
-        })
-        .collect::<Vec<_>>();
-    activation_paths.sort_by(|left, right| {
-        abs_raw(right.contribution.raw())
-            .cmp(&abs_raw(left.contribution.raw()))
-            .then_with(|| left.source_node_id.cmp(&right.source_node_id))
-            .then_with(|| left.target_node_id.cmp(&right.target_node_id))
-            .then_with(|| left.relation.cmp(&right.relation))
-    });
-    activation_paths.dedup_by(|left, right| {
-        left.source_node_id == right.source_node_id
-            && left.target_node_id == right.target_node_id
-            && left.relation == right.relation
-    });
-    activation_paths
-        .truncate(usize::try_from(policy.maximum_activation_paths).unwrap_or(usize::MAX));
-
-    let contradictions = snapshot
-        .synapses
-        .iter()
-        .filter(|synapse| {
-            synapse.relation == SynapseRelationV1::Contradicts
-                && active_ids.contains(&synapse.source_node_id)
-                && active_ids.contains(&synapse.target_node_id)
-        })
-        .map(|synapse| {
-            let (left_node_id, right_node_id) = if synapse.source_node_id <= synapse.target_node_id
-            {
-                (
-                    synapse.source_node_id.clone(),
-                    synapse.target_node_id.clone(),
-                )
-            } else {
-                (
-                    synapse.target_node_id.clone(),
-                    synapse.source_node_id.clone(),
-                )
-            };
-            EngramContradictionV1 {
-                left_node_id,
-                right_node_id,
+        .map(|(i, contribution)| {
+            let edge = &snapshot.synapses[i];
+            EngramActivationPathV1 {
+                source_node_id: edge.source_node_id.clone(),
+                target_node_id: edge.target_node_id.clone(),
+                relation: edge.relation,
+                contribution,
             }
         })
-        .collect::<BTreeSet<_>>()
+        .collect();
+
+    let mut pairs = BTreeSet::new();
+    for &source in &expanded {
+        if active(source) {
+            for i in graph.outgoing(source) {
+                let edge = &snapshot.synapses[i];
+                let target = usize::from(graph.endpoints[i].1);
+                if edge.relation == SynapseRelationV1::Contradicts
+                    && edge.weight != FixedQ32::ZERO
+                    && active(target)
+                {
+                    pairs.insert((source.min(target), source.max(target)));
+                }
+            }
+        }
+    }
+    let contradictions = pairs
         .into_iter()
-        .collect::<Vec<_>>();
+        .map(|(left, right)| EngramContradictionV1 {
+            left_node_id: snapshot.nodes[left].node_id.clone(),
+            right_node_id: snapshot.nodes[right].node_id.clone(),
+        })
+        .collect();
 
     let selected_support = active_nodes
         .iter()
-        .flat_map(|node| node.support.iter().cloned())
-        .filter(|support| candidate_scores.contains_key(support))
+        .flat_map(|node| node.support.iter())
+        .filter(|support| candidate_scores.contains_key(*support))
+        .cloned()
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect::<Vec<_>>();
@@ -968,6 +982,34 @@ pub fn settle_engram(
     Ok(receipt)
 }
 
+pub(crate) fn build_admitted_union(
+    full: &CandidateUnionV1,
+    admitted: &[&CandidateUnionEntryV1],
+) -> Result<CandidateUnionV1, RecallErrorV1> {
+    let entries = admitted
+        .iter()
+        .map(|entry| (*entry).clone())
+        .collect::<Vec<_>>();
+    let distinct_channels = entries
+        .iter()
+        .flat_map(|entry| entry.channels.iter().copied())
+        .collect::<BTreeSet<_>>()
+        .len();
+    let mut value = CandidateUnionV1 {
+        cue_digest: full.cue_digest,
+        policy_digest: full.policy_digest,
+        generation_vector_digest: full.generation_vector_digest,
+        entries,
+        distinct_channels: u32::try_from(distinct_channels).unwrap_or(u32::MAX),
+        omitted_by_channel_limits: full.omitted_by_channel_limits,
+        union_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    value.union_digest = value.compute_union_digest();
+    value.validate()?;
+    Ok(value)
+}
+
 pub fn recall_with_engram(
     cue: &MemoryCueV1,
     retrieval_policy: &RetrievalPolicyV1,
@@ -979,9 +1021,12 @@ pub fn recall_with_engram(
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
     let union =
         build_candidate_union(cue, retrieval_policy, candidates).map_err(EngramErrorV1::Recall)?;
-    let engram = settle_engram(cue, &union, engram_snapshot, dynamics_policy)?;
+    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
+    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
+    let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-    let (_, mut selections) = select_engram_candidates(&union, retrieval_policy, &engram);
+    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram);
     let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
         EngramContradictionPolicy::ForceAbstention
     } else {
@@ -1009,7 +1054,7 @@ pub fn recall_with_engram(
         disposition,
         selections,
         omitted_count,
-        distinct_channels: union.distinct_channels,
+        distinct_channels: admitted_union.distinct_channels,
         engram: Some(engram),
         packet_digest: Digest32::ZERO,
         authority: AuthorityPosture::DENY_ALL,
@@ -1034,17 +1079,21 @@ pub(crate) fn engram_disposition(
     selections: &[RecallSelectionV1],
     contradiction_policy: EngramContradictionPolicy,
 ) -> RecallDispositionV1 {
-    let maximum_ood = union
-        .entries
-        .iter()
-        .map(|entry| entry.maximum_ood)
-        .max()
-        .unwrap_or(ProbabilityQ32::ZERO);
+    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
+    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
     let contradiction =
-        !engram.contradictions.is_empty() || contradiction_population_count(&union.entries) > 0;
-    let reason = if union.entries.is_empty() || engram.selected_support.is_empty() {
+        !engram.contradictions.is_empty() || contradiction_population_count(&admitted) > 0;
+    let reason = if union.entries.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
-    } else if union.distinct_channels < retrieval_policy.minimum_distinct_channels {
+    } else if score_admitted.is_empty() {
+        Some(RecallAbstentionReasonV1::ScoreBelowFloor)
+    } else if admitted.is_empty() {
+        Some(RecallAbstentionReasonV1::OutOfDistribution)
+    } else if engram.selected_support.is_empty() {
+        Some(RecallAbstentionReasonV1::NoCandidate)
+    } else if admitted_distinct_channel_count(&admitted)
+        < usize::try_from(retrieval_policy.minimum_distinct_channels).unwrap_or(usize::MAX)
+    {
         Some(RecallAbstentionReasonV1::InsufficientChannelCoverage)
     } else if contradiction
         && (retrieval_policy.abstain_on_contradiction
@@ -1054,8 +1103,6 @@ pub(crate) fn engram_disposition(
             ))
     {
         Some(RecallAbstentionReasonV1::ContradictoryEvidence)
-    } else if maximum_ood > retrieval_policy.maximum_ood {
-        Some(RecallAbstentionReasonV1::OutOfDistribution)
     } else if selections.is_empty() {
         Some(RecallAbstentionReasonV1::ScoreBelowFloor)
     } else {
@@ -1108,7 +1155,7 @@ pub(crate) fn select_engram_candidates(
             maximum_ood: entry.maximum_ood,
             channels: entry.channels.clone(),
             support_digests: entry.support_digests.clone(),
-            contradiction_group_digests: entry.contradiction_group_digests.clone(),
+            contradiction_evidence: entry.contradiction_evidence.clone(),
         })
         .collect();
     (eligible_support, selections)
@@ -1148,91 +1195,108 @@ fn empty_receipt(
     Ok(receipt)
 }
 
-fn expand_nodes(
-    snapshot: &EngramSnapshotV1,
-    node_map: &BTreeMap<StableId, &EngramNodeV1>,
-    seeds: &BTreeSet<StableId>,
-    policy: &EngramDynamicsPolicyV1,
-) -> Result<BTreeSet<StableId>, EngramErrorV1> {
-    let mut selected = seeds.clone();
-    let mut frontier = seeds.clone();
-    let maximum_nodes = usize::try_from(policy.maximum_nodes).unwrap_or(usize::MAX);
-    for _ in 0..policy.maximum_graph_hops {
-        if frontier.is_empty() || selected.len() >= maximum_nodes {
-            break;
+// Node ordinals are stable because nodes and edges have both been validated
+// in canonical order. Every edge stays at its original position, including
+// zero-weight edges which are excluded from expansion and resource accounting.
+struct IndexedSnapshot<'a> {
+    snapshot: &'a EngramSnapshotV1,
+    endpoints: Vec<(u16, u16)>,
+    offsets: Vec<usize>,
+}
+
+impl IndexedSnapshot<'_> {
+    fn expand(&self, distance: &mut [u8], hops: u8) {
+        if !distance.contains(&u8::MAX) {
+            return;
         }
-        let mut next = BTreeSet::new();
-        for synapse in &snapshot.synapses {
-            let mut consider = Vec::new();
-            if frontier.contains(&synapse.source_node_id) {
-                consider.push(synapse.target_node_id.clone());
-            }
-            if matches!(
-                synapse.relation,
-                SynapseRelationV1::Associative | SynapseRelationV1::Contradicts
-            ) && frontier.contains(&synapse.target_node_id)
-            {
-                consider.push(synapse.source_node_id.clone());
-            }
-            for node_id in consider {
-                if selected.len() >= maximum_nodes || selected.contains(&node_id) {
+        for hop in 0..hops {
+            let mut changed = false;
+            for (&(source, target), edge) in self.endpoints.iter().zip(&self.snapshot.synapses) {
+                if edge.weight == FixedQ32::ZERO {
                     continue;
                 }
-                if !node_map.contains_key(&node_id) {
-                    return Err(EngramErrorV1::MissingNode);
+                let source = usize::from(source);
+                let target = usize::from(target);
+                if distance[source] == hop && distance[target] == u8::MAX {
+                    distance[target] = hop + 1;
+                    changed = true;
                 }
-                selected.insert(node_id.clone());
-                next.insert(node_id);
+                if matches!(
+                    edge.relation,
+                    SynapseRelationV1::Associative | SynapseRelationV1::Contradicts
+                ) && distance[target] == hop
+                    && distance[source] == u8::MAX
+                {
+                    distance[source] = hop + 1;
+                    changed = true;
+                }
+            }
+            if !changed {
+                break;
             }
         }
-        frontier = next;
     }
-    Ok(selected)
+
+    fn outgoing(&self, source: usize) -> std::ops::Range<usize> {
+        self.offsets[source]..self.offsets[source + 1]
+    }
+}
+
+fn contribution(edge: &SynapseV1, source: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
+    let magnitude = source
+        .checked_mul(abs_fixed(edge.weight)?)
+        .map_err(|_| EngramErrorV1::Arithmetic)?;
+    if edge.relation.negative() || edge.weight < FixedQ32::ZERO {
+        FixedQ32::ZERO
+            .checked_sub(magnitude)
+            .map_err(|_| EngramErrorV1::Arithmetic)
+    } else {
+        Ok(magnitude)
+    }
 }
 
 fn sparse_select(
-    raw: &BTreeMap<StableId, FixedQ32>,
-    node_map: &BTreeMap<StableId, &EngramNodeV1>,
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
     policy: &EngramDynamicsPolicyV1,
-) -> Result<BTreeMap<StableId, FixedQ32>, EngramErrorV1> {
-    let mut selected = BTreeMap::new();
-    let maximum_per_population =
-        usize::try_from(policy.maximum_active_per_population).unwrap_or(usize::MAX);
-    for population in EngramPopulationV1::ALL {
-        let mut group = raw
-            .iter()
-            .filter_map(|(node_id, value)| {
-                node_map
-                    .get(node_id)
-                    .filter(|node| node.population == population && *value > FixedQ32::ZERO)
-                    .map(|_| (node_id.clone(), *value))
-            })
-            .collect::<Vec<_>>();
-        group.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| left.0.cmp(&right.0)));
-        group.truncate(maximum_per_population);
-        for (rank, (node_id, value)) in group.into_iter().enumerate() {
+) -> Result<(), EngramErrorV1> {
+    use std::cmp::Reverse;
+
+    let mut groups = EngramPopulationV1::ALL.map(|_| Vec::new());
+    for (id, (node, value)) in nodes.iter().zip(raw).enumerate() {
+        if *value > FixedQ32::ZERO {
+            let population = usize::from(population_code(node.population));
+            groups[population].push((Reverse(*value), id));
+        }
+    }
+    let maximum = usize::try_from(policy.maximum_active_per_population).unwrap_or(usize::MAX);
+    let mut ranked = Vec::new();
+    for mut group in groups {
+        // The node ordinal breaks ties exactly as StableId did. Partition
+        // before sorting to keep work bounded by the population cutoff.
+        if group.len() > maximum {
+            group.select_nth_unstable(maximum);
+            group.truncate(maximum);
+        }
+        group.sort_unstable();
+        for (rank, (Reverse(value), id)) in group.into_iter().enumerate() {
             let inhibition = scalar_mul(policy.lateral_inhibition, rank)?;
             let inhibited = value
                 .checked_sub(inhibition)
                 .unwrap_or(FixedQ32::ZERO)
                 .clamp(FixedQ32::ZERO, FixedQ32::ONE)
                 .map_err(|_| EngramErrorV1::Arithmetic)?;
-            selected.insert(node_id, inhibited);
+            ranked.push((Reverse(inhibited), id));
         }
     }
-    let mut ranked = selected.into_iter().collect::<Vec<_>>();
-    ranked.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| left.0.cmp(&right.0)));
+    ranked.sort_unstable();
     ranked.truncate(usize::try_from(policy.maximum_active_nodes).unwrap_or(usize::MAX));
-    let active = ranked.into_iter().collect::<BTreeMap<_, _>>();
-    Ok(raw
-        .keys()
-        .map(|node_id| {
-            (
-                node_id.clone(),
-                active.get(node_id).copied().unwrap_or(FixedQ32::ZERO),
-            )
-        })
-        .collect())
+    activation.fill(FixedQ32::ZERO);
+    for (Reverse(value), id) in ranked {
+        activation[id] = value;
+    }
+    Ok(())
 }
 
 fn active_support_strength(
@@ -1272,13 +1336,27 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
     }
-    let total = active_nodes.iter().try_fold(0_u128, |sum, node| {
-        sum.checked_add(u128::from(node.confidence.raw()))
-            .ok_or(EngramErrorV1::Arithmetic)
-    })?;
-    let average =
-        total / u128::try_from(active_nodes.len()).map_err(|_| EngramErrorV1::Arithmetic)?;
-    ProbabilityQ32::from_raw(u64::try_from(average).map_err(|_| EngramErrorV1::Arithmetic)?)
+    let mut activation_total = 0_u128;
+    let mut weighted_confidence = 0_u128;
+    for node in active_nodes {
+        let activation =
+            u128::try_from(node.activation.raw()).map_err(|_| EngramErrorV1::Arithmetic)?;
+        activation_total = activation_total
+            .checked_add(activation)
+            .ok_or(EngramErrorV1::Arithmetic)?;
+        weighted_confidence = weighted_confidence
+            .checked_add(
+                activation
+                    .checked_mul(u128::from(node.confidence.raw()))
+                    .ok_or(EngramErrorV1::Arithmetic)?,
+            )
+            .ok_or(EngramErrorV1::Arithmetic)?;
+    }
+    if activation_total == 0 {
+        return Err(EngramErrorV1::Arithmetic);
+    }
+    let raw = weighted_confidence / activation_total;
+    ProbabilityQ32::from_raw(u64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?)
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
@@ -1304,16 +1382,6 @@ fn support_for_entry(entry: &CandidateUnionEntryV1) -> EngramSupportV1 {
         record_id: entry.record.record_id.clone(),
         record_revision: entry.record.revision,
     }
-}
-
-fn contradiction_population_count(entries: &[CandidateUnionEntryV1]) -> usize {
-    let mut groups = BTreeMap::<Digest32, usize>::new();
-    for entry in entries {
-        for group in &entry.contradiction_group_digests {
-            *groups.entry(*group).or_insert(0) += 1;
-        }
-    }
-    groups.values().filter(|count| **count > 1).count()
 }
 
 fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
@@ -1348,20 +1416,16 @@ fn activation_path_before(left: &EngramActivationPathV1, right: &EngramActivatio
                             && left.relation < right.relation)))))
 }
 
-fn synapse_key(synapse: &SynapseV1) -> (StableId, StableId, SynapseRelationV1) {
+fn synapse_key(synapse: &SynapseV1) -> (&StableId, &StableId, SynapseRelationV1) {
     (
-        synapse.source_node_id.clone(),
-        synapse.target_node_id.clone(),
+        &synapse.source_node_id,
+        &synapse.target_node_id,
         synapse.relation,
     )
 }
 
 fn strictly_sorted_unique<T: Ord>(values: &[T]) -> bool {
     values.windows(2).all(|pair| pair[0] < pair[1])
-}
-
-fn strictly_sorted_by<T, K: Ord>(values: &[T], key: impl Fn(&T) -> K) -> bool {
-    values.windows(2).all(|pair| key(&pair[0]) < key(&pair[1]))
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

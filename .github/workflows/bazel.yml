@@ -26,7 +26,9 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Linux and xcode exhausted the old job budget while building cold toolchains.
+    # Keep every test deadline and target; Intel retains its existing limit.
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -92,6 +94,7 @@ jobs:
           sha256sum /usr/bin/ssh-keygen
 
       - name: bazel test //...
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -195,6 +198,18 @@ jobs:
             //codex-rs/app-server:app-server-all-wine-exec-test \
             //codex-rs/exec-server:exec-server-capability_discovery-test
 
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -222,7 +237,9 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    timeout-minutes: 60
+    # Only shards 3 and 4 exhausted their budgets while compiling test binaries.
+    # Shards 1 and 2 keep 60 minutes; their actual test/evidence failures stay failures.
+    timeout-minutes: ${{ (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -325,6 +342,18 @@ jobs:
           ./.github/scripts/report-windows-loader-faults.ps1
           ./.github/scripts/probe-windows-fs-helper-loader.ps1
 
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.windows_test_shard.outcome }}' \
+            --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -361,7 +390,9 @@ jobs:
     # 30-minute PR budget. Run this only for post-merge commits to main and give
     # it a larger timeout.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    timeout-minutes: 40
+    # The observed native main run was still compiling at its former 40-minute cap.
+    # Preserve the complete target set and each test's original timeout.
+    timeout-minutes: 90
     runs-on: windows-latest
     name: Bazel test on windows-latest for x86_64-pc-windows-msvc (native main)
     environment:
@@ -381,6 +412,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel test //...
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -412,6 +444,18 @@ jobs:
             -- \
             "${bazel_targets[@]}"
 
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -436,7 +480,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    timeout-minutes: 60
+    # The observed platforms were still compiling their full cold lint graphs.
+    # Use smaller Windows headroom without removing any lint flag or target.
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -470,6 +516,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel build --config=clippy lint targets
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -503,6 +550,18 @@ jobs:
             -- \
             "${bazel_targets[@]}"
 
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true
@@ -527,7 +586,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    timeout-minutes: 60
+    # Cold release-configuration checks need toolchain build headroom.
+    # Keep debug-assertion flags, native ABI selection, and every release target.
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -557,6 +618,7 @@ jobs:
           cache-scope: bazel-${{ github.job }}
 
       - name: bazel build verify-release-build targets
+        id: bazel_execution
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -612,6 +674,18 @@ jobs:
             --build_metadata=TAG_job=verify-bwrap \
             -- \
             //codex-rs/bwrap:bwrap
+
+      - name: Capture unverified MODULE.bazel.lock evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python_bin=python3
+          if [[ "${RUNNER_OS}" == "Windows" ]]; then
+            python_bin=python
+          fi
+          "${python_bin}" .github/scripts/capture_module_lock_evidence.py \
+            --build-outcome '${{ steps.bazel_execution.outcome }}' \
+            --prior-status '${{ job.status }}'
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()

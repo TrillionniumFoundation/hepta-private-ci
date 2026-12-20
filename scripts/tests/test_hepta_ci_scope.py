@@ -9,6 +9,40 @@ from scripts.hepta_ci_scope import GROUPS, changed_paths, select
 
 
 class ScopeTests(unittest.TestCase):
+    def test_wal_windows_inputs_keep_scoped_native_and_add_windows(self):
+        for path in (
+            "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+            "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+            "codex-rs/hepta-control-plane/src/lib.rs",
+            "codex-rs/hepta-control-plane/Cargo.toml",
+        ):
+            with self.subTest(path=path):
+                scope = select([path])
+                self.assertTrue(scope["native"])
+                self.assertTrue(scope["windows_wal"])
+                self.assertFalse(scope["full_repo"])
+                self.assertTrue(scope["lifecycle"] and scope["effects"])
+
+    def test_full_repository_fallback_keeps_original_wal_shared_triggers(self):
+        for path in (
+            "codex-rs/Cargo.lock",
+            ".github/workflows/hepta-windows-scope-lane-wal.yml",
+            "codex-rs/Cargo.toml",
+        ):
+            with self.subTest(path=path):
+                scope = select([path])
+                self.assertTrue(scope["native"] and scope["full_repo"])
+                self.assertTrue(scope["windows_wal"])
+
+    def test_unrelated_scoped_and_prose_changes_do_not_run_windows_wal(self):
+        for paths in (
+            ["README.md"],
+            ["codex-rs/hepta-infer-core/src/lib.rs"],
+            ["codex-rs/hepta-control-plane/src/module_runtime.rs"],
+        ):
+            with self.subTest(paths=paths):
+                self.assertFalse(select(paths)["windows_wal"])
+
     def test_repository_policy_regressions_keep_their_python_scope(self):
         paths = [
             "scripts/hepta_repository_controls.py",

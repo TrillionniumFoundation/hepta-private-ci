@@ -1,0 +1,73 @@
+--- a/src/io/owned.rs
++++ b/src/io/owned.rs
+@@ -178,8 +178,12 @@
+     #[inline]
+     fn as_mut_slice(&mut self) -> &mut [u8] {
+         let len = self.buf_len();
+-        // SAFETY: `[0, buf_len)` is initialized.
+-        unsafe { self.as_uninit()[..len].assume_init_mut() }
++        let initialized = &mut self.as_uninit()[..len];
++        // SAFETY: the checked prefix is initialized, and `MaybeUninit<u8>` has
++        // the same layout as `u8`. The slice keeps the original exclusive borrow.
++        unsafe {
++            std::slice::from_raw_parts_mut(initialized.as_mut_ptr().cast(), initialized.len())
++        }
+     }
+
+     /// A read-target view of just the writable spare `[buf_len, capacity)`.
+@@ -741,8 +745,11 @@
+ unsafe impl<const N: usize> IoBuf for ArrayBuf<N> {
+     #[inline]
+     fn as_init(&self) -> &[u8] {
+-        // SAFETY: `[0, init)` is initialized (upheld by `SetLen::set_len`).
+-        unsafe { self.buf[..self.init].assume_init_ref() }
++        let initialized = &self.buf[..self.init];
++        // SAFETY: `SetLen::set_len` upholds the initialized-prefix invariant.
++        // `MaybeUninit<u8>` has the same layout as `u8`, and the slice keeps
++        // the original shared borrow and checked length.
++        unsafe { std::slice::from_raw_parts(initialized.as_ptr().cast(), initialized.len()) }
+     }
+ }
+
+@@ -810,6 +817,8 @@
+     #[test]
+     fn array_buf_try_into_array_requires_full_init() {
+         let mut partial = ArrayBuf::<4>::new();
++        partial.as_uninit()[..2].copy_from_slice(&[MaybeUninit::new(b't'), MaybeUninit::new(b'e')]);
++        // SAFETY: the first two bytes were initialized above.
+         unsafe { partial.set_len(2) };
+         let partial = partial.try_into_array().unwrap_err();
+         assert_eq!(partial.buf_len(), 2);
+@@ -829,6 +838,32 @@
+         assert_eq!(full, *b"test");
+     }
+
++    #[test]
++    fn array_buf_views_preserve_initialized_prefix_and_spare_bytes() {
++        let mut empty = ArrayBuf::<0>::new();
++        assert_eq!(empty.as_init(), b"");
++        assert_eq!(empty.as_mut_slice(), b"");
++
++        let mut buf = ArrayBuf::<4>::new();
++        for (slot, byte) in buf.as_uninit().iter_mut().zip(*b"abcd") {
++            slot.write(byte);
++        }
++        // SAFETY: all four bytes are initialized, while only two are declared.
++        unsafe {
++            buf.set_len(/*len*/ 2)
++        };
++        assert_eq!(buf.as_init(), b"ab");
++        buf.as_mut_slice().copy_from_slice(b"xy");
++        assert_eq!(buf.as_init(), b"xy");
++        assert_eq!(buf.buf_capacity(), 4);
++
++        // SAFETY: the remaining two initialized bytes were outside the mutable view.
++        unsafe {
++            buf.set_len(/*len*/ 4)
++        };
++        assert_eq!(buf.as_init(), b"xycd");
++    }
++
+     #[tokio::test]
+     async fn owned_roundtrip_vec() {
+         // a tokio duplex half is an owned transport for free (blanket).

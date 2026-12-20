@@ -97,15 +97,21 @@ pub struct CompactionLossReportV2 {
 
 impl CompactionLossReportV2 {
     pub fn validate(&self) -> Result<(), QualifiedCompactionError> {
-        if self.live_source_heads + self.deleted_records != self.source_current_heads {
+        if self.live_source_heads.checked_add(self.deleted_records)
+            != Some(self.source_current_heads)
+        {
             return Err(QualifiedCompactionError::InvalidLossAccounting);
         }
-        if self.retained_records + self.omitted_live_records != self.live_source_heads {
+        if self.retained_records.checked_add(self.omitted_live_records)
+            != Some(self.live_source_heads)
+        {
             return Err(QualifiedCompactionError::InvalidLossAccounting);
         }
         if self.protected_retained_records != self.protected_live_records
-            || self.protected_live_records + self.protected_deleted_records
-                > self.source_current_heads
+            || self
+                .protected_live_records
+                .checked_add(self.protected_deleted_records)
+                .is_none_or(|value| value > self.source_current_heads)
         {
             return Err(QualifiedCompactionError::ProtectedReferenceLost);
         }
@@ -565,3 +571,7 @@ fn push_u64(bytes: &mut Vec<u8>, value: u64) {
 #[cfg(test)]
 #[path = "qualified_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "qualified_accounting_tests.rs"]
+mod accounting_tests;

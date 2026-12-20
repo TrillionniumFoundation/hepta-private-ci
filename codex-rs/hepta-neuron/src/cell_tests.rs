@@ -408,8 +408,8 @@ fn update_request() -> CellUpdateRequestV1 {
         credit_profile_digest: d("credit"),
         trainable_mask_digest: Digest32::of_bytes(&mask),
         trainable_parameters: vec![parameter],
-        from_generation: checked(Generation::new(1)),
-        candidate_generation: checked(Generation::new(2)),
+        from_generation: checked(Generation::new(/*value*/ 1)),
+        candidate_generation: checked(Generation::new(/*value*/ 2)),
         budget: CellUpdateBudgetV1 {
             maximum_dataset_bytes: 2048,
             maximum_steps: 10,

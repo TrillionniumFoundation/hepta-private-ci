@@ -19,7 +19,7 @@ fn fixture() -> Result<(SnapshotRequestV1, OwnerSummaryV1, PlanningRequestV1), B
     let owner = StableId::new("owner")?;
     let axis = StableId::new("compute")?;
     let digest = Digest32::of_bytes(b"fixture");
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let snapshot = SnapshotRequestV1 {
         objective_digest: digest,
         body_generation: generation,

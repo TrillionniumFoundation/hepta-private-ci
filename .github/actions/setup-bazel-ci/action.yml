@@ -15,7 +15,28 @@ runs:
     - id: setup_ci
       uses: ./.github/actions/setup-ci
 
+    - name: Install verified Bazelisk (macOS Intel)
+      if: runner.os == 'macOS' && runner.arch == 'X64'
+      shell: bash
+      run: |
+        set -euo pipefail
+        bazelisk_directory="${RUNNER_TEMP}/hepta-bazelisk-1.28.1"
+        mkdir -p "$bazelisk_directory"
+        download="$(mktemp "${bazelisk_directory}/bazelisk.XXXXXX")"
+        trap 'rm -f "$download"' EXIT
+        curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+          --proto '=https' --proto-redir '=https' \
+          --output "$download" \
+          https://github.com/bazelbuild/bazelisk/releases/download/v1.28.1/bazelisk-darwin-amd64
+        printf '%s  %s\n' \
+          023225736cea5dc88f2b0807d5b1af4eb0f69a4ed45e3994b2c18c263bc80e48 \
+          "$download" | shasum -a 256 --check
+        chmod +x "$download"
+        mv "$download" "${bazelisk_directory}/bazel"
+        printf '%s\n' "$bazelisk_directory" >> "$GITHUB_PATH"
+
     - name: Set up Bazel
+      if: runner.os != 'macOS' || runner.arch != 'X64'
       uses: bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86 # 0.19.0
       # Without an explicit Bazelisk version, setup-bazel leaves PATH unchanged
       # and Windows can use the runner's standalone Bazel, ignoring .bazelversion.
@@ -23,6 +44,13 @@ runs:
         bazelisk-version: 1.28.1
         # setup-bazel writes an explicit output_base, which otherwise overrides
         # BAZEL_OUTPUT_USER_ROOT and leaves Bazel's I/O-heavy trees on C:.
+        output-base: ${{ steps.setup_ci.outputs.bazel-output-base }}
+
+    - name: Configure Bazel caches (macOS Intel)
+      if: runner.os == 'macOS' && runner.arch == 'X64'
+      uses: bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86 # 0.19.0
+      # Keep the verified binary on PATH while applying the same cache setup.
+      with:
         output-base: ${{ steps.setup_ci.outputs.bazel-output-base }}
 
     - name: Configure Bazel repository cache

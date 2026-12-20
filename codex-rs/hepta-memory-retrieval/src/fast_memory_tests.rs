@@ -1,4 +1,7 @@
 use super::*;
+
+use crate::ContradictionEvidenceV1;
+use crate::ContradictionPolarityV1;
 use crate::RecallAbstentionReasonV1;
 use crate::RecallDispositionV1;
 use crate::RetrievalChannelV1;
@@ -38,8 +41,8 @@ fn snapshot() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 5,
         tombstone_frontier: 1,
         source_ledger_frontier: 5,
-        knowledge_graph_generation: Generation::new(1).expect("generation"),
-        compact_checkpoint_generation: Generation::new(1).expect("generation"),
+        knowledge_graph_generation: Generation::new(/*value*/ 1).expect("generation"),
+        compact_checkpoint_generation: Generation::new(/*value*/ 1).expect("generation"),
         prompt_registry_revision: Revision::new(1).expect("revision"),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
@@ -258,8 +261,8 @@ fn source_or_permission_drift_requires_new_empty_state_and_rejects_old_restore()
 #[test]
 fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     let mut current = snapshot().vector;
-    current.knowledge_graph_generation = Generation::new(2).expect("generation");
-    current.compact_checkpoint_generation = Generation::new(2).expect("generation");
+    current.knowledge_graph_generation = Generation::new(/*value*/ 2).expect("generation");
+    current.compact_checkpoint_generation = Generation::new(/*value*/ 2).expect("generation");
     current.prompt_registry_revision = Revision::new(2).expect("revision");
     let memory = FastMemoryV1::new(
         config(),
@@ -267,8 +270,9 @@ fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     )
     .expect("new");
     let mut regressions = vec![current; 3];
-    regressions[0].knowledge_graph_generation = Generation::new(1).expect("generation");
-    regressions[1].compact_checkpoint_generation = Generation::new(1).expect("generation");
+    regressions[0].knowledge_graph_generation = Generation::new(/*value*/ 1).expect("generation");
+    regressions[1].compact_checkpoint_generation =
+        Generation::new(/*value*/ 1).expect("generation");
     regressions[2].prompt_registry_revision = Revision::new(1).expect("revision");
     for regression in regressions {
         assert_eq!(
@@ -325,7 +329,7 @@ fn recall_input() -> (MemoryCueV1, RetrievalPolicyV1, Vec<FastMemoryCandidateV1>
                 normalized_score: FixedQ32::ONE,
                 ood: ProbabilityQ32::ZERO,
                 support_digest: digest("source-support"),
-                contradiction_group_digest: None,
+                contradiction_evidence: None,
                 generation_vector_digest: snapshot().vector_digest,
             },
         })
@@ -362,7 +366,14 @@ fn associations_only_permute_eligible_results_and_preserve_abstention() {
         vec![id("memory:1")]
     );
     for row in &mut candidates {
-        row.candidate.contradiction_group_digest = Some(digest("contradiction"));
+        row.candidate.contradiction_evidence = Some(ContradictionEvidenceV1 {
+            proposition_digest: digest("contradiction"),
+            polarity: if row.candidate.record.record_id == id("memory:1") {
+                ContradictionPolarityV1::Supports
+            } else {
+                ContradictionPolarityV1::Opposes
+            },
+        });
     }
     let abstained = memory
         .rerank(&cue, &policy, &[1.0, 0.0], &candidates)

@@ -138,7 +138,7 @@ mod authenticated_tests {
         let records = vec![record.clone(), record];
         let error = plan_authenticated_observed_context(AuthenticatedObservedContextV1 {
             owner_id: id("owner"),
-            body_generation: Generation::new(1).unwrap(),
+            body_generation: Generation::new(/*value*/ 1).unwrap(),
             source_snapshot_digest: digest("snapshot"),
             read_digest: digest("read"),
             request_binding_digest: digest("request"),

@@ -825,5 +825,69 @@ class RuntimeBinaryTests(unittest.TestCase):
             )
 
 
+class BatchedExactTreeTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = GitGraphTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.root = self.fixture.root
+
+    def test_many_sources_keep_every_input_with_bounded_git_processes(self):
+        documents = set()
+        for index in range(192):
+            document = f"docs/batch/input-{index}.md"
+            documents.add((document, "leaf"))
+            self.fixture.write(document, f"# Input {index}\n")
+            self.fixture.write(
+                f"codex-rs/leaf/src/input_{index}.rs",
+                f'const INPUT: &str = include_str!("../../../{document}");\n',
+            )
+        head = self.fixture.commit()
+        original_popen = subprocess.Popen
+        launches = []
+
+        def launch(command, *args, **kwargs):
+            if command[0] == "git":
+                launches.append(command)
+            return original_popen(command, *args, **kwargs)
+
+        with patch.object(subprocess, "Popen", side_effect=launch):
+            graph = ci.graph(self.root, head)
+        self.assertTrue(documents <= graph.external_inputs)
+        self.assertLessEqual(len(launches), 6)
+        self.assertEqual(
+            ci.select_packages(["docs/batch/input-191.md"], graph, graph)["packages"],
+            ["leaf"],
+        )
+
+    def test_blob_identity_keeps_unusual_paths_and_exact_revision(self):
+        path = "codex-rs/leaf/src/odd\n\tname.rs"
+        before = b'include!("old.rs");\n\x00\xff'
+        target = self.root / path
+        target.write_bytes(before)
+        head = self.fixture.commit()
+        target.write_bytes(b"changed worktree bytes")
+        with ci.ExactTree(self.root, head) as reader:
+            self.assertEqual(reader.read(path), before)
+            self.assertEqual(
+                reader.read("codex-rs/leaf/Cargo.toml"),
+                (self.root / "codex-rs/leaf/Cargo.toml").read_bytes(),
+            )
+        self.assertIsNotNone(reader.process.poll())
+
+    def test_missing_source_fragment_keeps_consumer_conservative(self):
+        self.fixture.write(
+            "codex-rs/leaf/src/lib.rs",
+            'include!("missing-source.rs");\n',
+        )
+        head = self.fixture.commit()
+        graph = ci.graph(self.root, head)
+        self.assertIn("leaf", graph.opaque_input_consumers)
+        self.assertEqual(
+            ci.select_packages(["docs/ordinary.md"], graph, graph)["packages"],
+            ["leaf"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

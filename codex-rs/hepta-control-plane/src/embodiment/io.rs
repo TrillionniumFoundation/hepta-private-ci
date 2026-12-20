@@ -150,7 +150,7 @@ mod tests {
 
     fn profile() -> CartSensorProfileV1 {
         CartSensorProfileV1 {
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             clock: Digest32::of_bytes(b"io.clock"),
             synthetic_calibration: Digest32::of_bytes(b"io.calibration"),
             valid_until_tick: 100,

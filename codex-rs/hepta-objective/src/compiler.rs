@@ -34,7 +34,7 @@ const CONSTRAINT_DIGEST_DOMAIN: &[u8] = b"hepta.objective.constraints.v1";
 pub(crate) fn compile(
     source: ObjectiveSourceEnvelope,
 ) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
-    compile_with_published_conflict(source, None)
+    compile_with_published_conflict(source, /*published_conflict_digest*/ None)
 }
 
 pub(crate) fn compile_with_published_conflict(

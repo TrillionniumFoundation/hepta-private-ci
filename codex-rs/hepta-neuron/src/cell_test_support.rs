@@ -25,7 +25,7 @@ pub(crate) fn definition() -> CellDefinitionV1 {
     let native = SparseConfig {
         model_digest: d("head"),
         normalization_digest: d("normalizer"),
-        generation: checked(Generation::new(1)),
+        generation: checked(Generation::new(/*value*/ 1)),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q / 2,

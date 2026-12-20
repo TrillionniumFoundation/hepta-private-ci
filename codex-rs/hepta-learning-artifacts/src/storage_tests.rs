@@ -75,7 +75,7 @@ fn binding() -> Digest32 {
 fn head_witness() -> RegistryHeadWitnessV1 {
     RegistryHeadWitnessV1 {
         registry_id: id("artifact-registry"),
-        generation: Generation::new(2).fixture("test fixture"),
+        generation: Generation::new(/*value*/ 2).fixture("test fixture"),
         head_digest: Digest32::of_bytes(b"current-head"),
         predecessor_head_digest: Digest32::ZERO,
         authority_epoch: 3,
@@ -89,7 +89,7 @@ fn head_witness() -> RegistryHeadWitnessV1 {
 fn head_requirement(now: u64) -> RegistryHeadRequirementV1 {
     RegistryHeadRequirementV1 {
         registry_id: id("artifact-registry"),
-        minimum_generation: Generation::new(1).fixture("test fixture"),
+        minimum_generation: Generation::new(/*value*/ 1).fixture("test fixture"),
         expected_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 2,
         now,
@@ -391,7 +391,7 @@ fn sensor_core_kind_survives_durable_registry_roundtrip() {
             manifest: ArtifactManifest {
                 artifact_id: id("sensor-core"),
                 kind: ArtifactKind::SensorCore,
-                generation: Generation::new(1).fixture("test fixture"),
+                generation: Generation::new(/*value*/ 1).fixture("test fixture"),
                 predecessor_id: None,
                 content_digest: Digest32::of_bytes(b"sensor-core-bytes"),
                 objective_digest: Digest32::of_bytes(b"objective"),

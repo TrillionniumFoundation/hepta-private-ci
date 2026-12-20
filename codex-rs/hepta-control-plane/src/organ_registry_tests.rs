@@ -14,7 +14,7 @@ fn id(value: &str) -> StableId {
 fn graph() -> OrganGraphsV1 {
     let port = id("message.v1");
     OrganGraphsV1 {
-        generation: Generation::new(1).expect("valid generation"),
+        generation: Generation::new(/*value*/ 1).expect("valid generation"),
         organs: vec![
             OrganNodeV1 {
                 id: id("source"),
