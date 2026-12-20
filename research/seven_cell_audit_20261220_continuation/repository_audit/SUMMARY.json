@@ -1,0 +1,66 @@
+{
+  "blobs_read": 12636,
+  "head": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "limits": [
+    "no code execution or compilation",
+    "no Rust macro expansion or name/type resolution",
+    "attributes retained, cfg combinations not evaluated",
+    "a grammar finding can be an intentional fixture or parser version mismatch",
+    "source census does not establish behavioral correctness or full manual semantic review"
+  ],
+  "non_blob_entries": [],
+  "outputs": {
+    "FILES.json": "78730de3f70e10a19ac313c321bac6af4491c98f6ceb91fc05a2bf5a4dc8787f",
+    "RUST_STRUCTURE.json": "8621c09b56008b83b8a10f3567c0cb380a6bc5c20fe6124d11b2aa355f344568",
+    "SYNTAX.json": "37ecc46851c0668283a787e01b1f67c57ced0154e98f4f1c348c958178803073"
+  },
+  "parser_script_sha256": "fa4f8b21911f5e783e17436b93c4fa683ff9811eb307ce480fdea133390b112f",
+  "rust_functions": 93413,
+  "rust_impls": 13450,
+  "rust_target_call_sites": 129,
+  "schema": "hepta.fixed-tree-source-census.v1",
+  "scope": "all tracked blobs read; Rust/Python/TOML/JSON syntax and selected Rust source structure",
+  "syntax_counts": [
+    {
+      "count": 4,
+      "language": ".json",
+      "status": "GRAMMAR_ERROR"
+    },
+    {
+      "count": 855,
+      "language": ".json",
+      "status": "PARSED"
+    },
+    {
+      "count": 533,
+      "language": ".py",
+      "status": "PARSED"
+    },
+    {
+      "count": 3,
+      "language": ".rs",
+      "status": "GRAMMAR_ERROR"
+    },
+    {
+      "count": 6915,
+      "language": ".rs",
+      "status": "PARSED"
+    },
+    {
+      "count": 272,
+      "language": ".toml",
+      "status": "PARSED"
+    }
+  ],
+  "tool_versions": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-rust": "0.24.2"
+  },
+  "total_bytes": 176525286,
+  "tracked_entries": 12636,
+  "tree_listing_sha256": "bea5d432eb101f3b1bdb3dbb260077e98d2ae1385b876fe3c7899dfb604bd287",
+  "unique_blobs": 12416,
+  "utf8_files": 12390,
+  "utf8_lines": 3489356,
+  "wall_seconds": 77.79771118999997
+}
