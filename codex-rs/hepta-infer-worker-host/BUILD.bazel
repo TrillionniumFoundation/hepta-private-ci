@@ -7,7 +7,15 @@ load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
-    compile_data = ["//hia:inference_admission_original_fixture"],
+    compile_data = [
+        "//hia:inference_admission_original_fixture",
+        "src/cell_sequence_input_v1.rs",
+        "src/cell_sequence_reader_v1.rs",
+        "src/model_worker_sequence_v3.rs",
+        "src/sequence_reader_artifact_v1.rs",
+        "src/sequence_reader_provider_v1.rs",
+        "src/sequence_reader_runtime_v1.rs",
+    ],
     crate_name = "codex_hepta_infer_worker_host",
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
     test_data_extra = ["//codex-rs/cli:codex"],
