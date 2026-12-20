@@ -1,0 +1,15 @@
+# 共享115参数训练v1：准入失败与修复
+
+固定source070b41464ae7992d1b91a9ebc4a8806561199619，55985B/SHA40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7；ZIP670503B/SHA74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d。
+
+normal plan 1a29245a113-774e-ba18 succeeded0，sunfo authenticated/ready、0 active。execute 1a292465ff5-774e-ba1e正常exit0只是调度结果；科学job ce8558fc-d5b4-4a52-93cc-59835f98b3a6为failed、compute_succeeded=false、cloud_execution_stopped=true、submit_attempts=1。
+
+正常账号绑定readonly job1a2924b6434-774e-ba5b succeeded0，取得完整stdout582B/SHA bc6f009c6a744b497801e36e4a6e7029c60db40482d22b7c210195b4f60439f5：reason=full_public_observation_lookup，13693准入谓词，CPU0.166219764s、wall0.173922851s，cohort/policy/recursive/有限差分/Adam/dual均0。没有训练收益或候选。
+
+根因是错误强制public_history与actor_feature的observations逐字相等。ROOT纯JSON正常读取0be480确认八根各九项、72个public SHA全吻合；public帧为192..64314hex，actor22F32帧恒176hex，二者全不等。修复须分别验证两种原表示，保持公开归组、677d生成器、32原kappa、两套96步及ZIP；修正版独立router身份绑定同一逻辑实验，不重放旧science。修后先作明确本地admission-only功能检查，再执行正常Colab。
+
+ROOT及独立runtime初读都漏掉该错误；负peer保留，静态数学链不等于运行通过。
+
+原collection1a29248ee9f-774e-ba3d和readonly inspect1a29249edeb-774e-ba48为launch_unknown，原jobdir/system+user unit未见。原collect exact-key reconciliation未重启；两身份已normal retire_unobserved未来fence，历史及current quiescence仍未知。没有用新key重放原请求。科学失败原文通过同account/provision/job的正常read取得；另派三个独立normal fetch收RESULT/attestation/resources，最后状态读取遇SSH255/no eligible reachable endpoint，尚未回读三原文或确认runtime释放。metadata中的artifact清单不代替完整接收。
+
+本报告只确认输入准入失败及零训练。完整源、固定ZIP、请求、stdout和正常操作记录一起保留。

@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.shared-policy-ndu-training.observation-repair-work-budget.v2",
+  "state": "PREPARED_ONLY",
+  "source": {
+    "git_blob": "d4d4e146ae36ed46f63f2a5f906c1d1e66a6c19a",
+    "bytes": 56473,
+    "sha256": "9a806729d083dd515509f4477aedb7e7110fb2471f07b82e439a8be3ba0c7f95",
+    "lines": 1073
+  },
+  "single_attempt": true,
+  "repeat_on_failure": false,
+  "scientific_execution_performed": false,
+  "normal_profile": {
+    "name": "private-cpu-process-60-v1",
+    "implementation": "CPython",
+    "python": [
+      3,
+      13,
+      18
+    ],
+    "cpu_soft_seconds": 45,
+    "cpu_hard_seconds": 46,
+    "address_space_bytes": 1073741824,
+    "rlimit_fsize_bytes": 4194304,
+    "nofile": 64,
+    "core_bytes": 0,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup_enforced": false,
+    "aggregate_kernel_memory_or_CPU_limit_claimed": false
+  },
+  "application": {
+    "cpu_seconds": 32,
+    "wall_seconds": 45,
+    "wall_origin": "Linux process birth ticks/CLOCK_BOOTTIME; includes prefix and bootstrap",
+    "alarm_seconds": 58,
+    "cohort_evaluation_cap": 240,
+    "max_independent_new_processes": 0
+  },
+  "fixed_success_counts": {
+    "gradient_check_analytic_cohort_calls": 2,
+    "finite_difference_cohort_calls": 16,
+    "continuous_initial_cohort_calls": 3,
+    "training_cohort_calls": 194,
+    "candidate_continuous_assessment_cohort_calls": 12,
+    "total_cohort_calls": 227,
+    "policy_node_forwards": 16488,
+    "policy_affine_dot_products": 82440,
+    "policy_tanh_calls": 82440,
+    "policy_exp_calls": 82440,
+    "affine_dot_scalar_products": 1813680,
+    "recursive_root_evaluations": 1888,
+    "recursive_local_evaluations": 15104,
+    "implicit_local_solves": 7296,
+    "implicit_bisection_iterations_upper": 700416,
+    "adam_parameter_updates": 192,
+    "individual_dual_row_updates": 6144,
+    "candidate_integer_node_allocations": 144,
+    "original_integer_policy_rechecks": 72,
+    "trees_supplied": 8,
+    "complete_leaves": 584,
+    "actual_Torch_generator_codec_calls": 0,
+    "random_trials": 0
+  },
+  "inputs": {
+    "private_files": 1,
+    "zip_bytes": 670503,
+    "zip_members": 16,
+    "zip_uncompressed_bytes": 2903455,
+    "zip_uncompressed_cap_bytes": 4194304,
+    "member_cap_bytes": 2097152,
+    "source_read_cap_bytes": 131072,
+    "attestation_read_cap_bytes": 65536
+  },
+  "outputs": {
+    "names": [
+      "ADMISSION.json",
+      "GRADIENT_CHECK.json",
+      "TRACE.json",
+      "CANDIDATES.json",
+      "RESULT.json"
+    ],
+    "science_files": 5,
+    "each_bytes": 1048576,
+    "total_bytes": 3145728,
+    "create_only": true,
+    "readback": true,
+    "normal_attestations_and_logs_are_separate": true,
+    "normal_collect_max_bytes": 4194304,
+    "hard_termination_can_leave_unverified_prefix": true,
+    "early_complete_does_not_substitute_normal_exit_and_all_files": true
+  },
+  "transport": {
+    "plan_process_seconds": 180,
+    "execute_process_seconds": 600,
+    "collect_process_seconds": 180,
+    "each_router_process_memory_bytes": 268435456,
+    "router_cpu_percent": 100,
+    "nice": 15,
+    "cloud_allocation_or_upload_cost_in_child_budget": false
+  },
+  "actual": {
+    "cpu_seconds": null,
+    "wall_seconds": null,
+    "gradient_check_pass": null,
+    "trained_iterations": null,
+    "candidates": null,
+    "resource_measurements": null
+  },
+  "run_id": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+  "prior_attempt": {
+    "source": "070b41464ae7992d1b91a9ebc4a8806561199619",
+    "actual_status": "FAILED_ADMISSION",
+    "reason": "full_public_observation_lookup",
+    "cohort_evaluations": 0,
+    "adam_updates": 0,
+    "not_replayed": true
+  }
+}

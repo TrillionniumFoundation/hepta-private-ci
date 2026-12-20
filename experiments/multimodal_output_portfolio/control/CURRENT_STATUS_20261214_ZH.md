@@ -8,11 +8,12 @@
 |---|---|---|
 | 递归梯度 | 固定可微DAG伴随已实现；修后12案例×2步长，最大差2.98e−11；独立peer完成 | 包含law/归一化/profile导数；真实整数策略与模型Jacobian另需接入 |
 | 连续策略执行接口 | 16票随机舍入的分布证明与一次有限整数检查完成；585权重/68400输入字 | 单64位字条件均匀独立为前提；实际源/HIA/模型执行仍待验证 |
+| 共享policy | v1在观察域准入失败、0优化；修后本地45380准入核通过 | 新Colab训练尚待执行；原数学/96步/32κ保持 |
 | 递归目标 | 288 条实际评价；独立保存数据复核 296727 项 | mean、逐层 mean−Var/4、隐式三次目标；明确 hidden-J / revealed-J |
 | 近似与约束理论 | 已推导law-TV/critic/可行集误差、physical promise余量及质量扩状态HJB | 8/9仅用于继续效用；law系数10/9、质量系数1；实测误差仍未知 |
 | 组合最优性 | 16 根、6 个双列根、56312 项实际检查；独立 reader 64350 项 | 冻结一列/两列策略族内；质量可行区间 [L,1]，当前 dyadic64 是最小可行格点 |
 | 真实生成 | b5fc 正常 succeeded/exit0；22 条完整条件列、1672 次 head 和 decode、16 个根 law | 原677d权重与95899质量底线；未更新权重/调用实际entropy/安装一般R或promise |
-| 生成原件 | 已全收九件主原件137604 B；完整56件预期45965732 B | 22张完整事件图仍在正常接收，未把报告通过当全量独立复核 |
+| 生成原件 | 已全收九件主原件137604 B；完整56件预期45965732 B | 19图及34小件完整原字已核；余3图49块未收 |
 | 固定55权重修改 | 完整105原件35181602 B已收齐；844433项独立保存检查通过 | 110个F32词，一次共同安装；训练PCM精确实现；开发集负向结果保留 |
 | Colab私有输入通路 | 三入口切换成功；私有4096B同kernel往返COLLECTED，所属runtime释放，6原件7787B全收 | 本次CPU文件通路；Torch/GPU及扩规模尚未验证 |
 | HIA | 已有整数控制和U/Z有限原生对照证据 | 未完成全模态张量后端/联合训练；a97f原任务仍UNKNOWN |
@@ -25,7 +26,7 @@
 
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
 
-[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。共享115参数参考训练程序现已接好完整事件梯度，准备在正常Colab私有输入通路执行；尚无该训练的实际结果。
+[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。共享115参数链已接好。[首次Colab实际](continuation_20261217/shared_policy_ndu_training_v1/actual_failure/ROOT_REPORT_ZH.md)因错误要求公开历史与22F32特征相等而在准入失败，0梯度/Adam；[修后本地完整准入](continuation_20261217/shared_policy_ndu_training_observation_repair_v2/ADMISSION_ONLY_ACTUAL.json)正常exit0、45380检查、0科学计算。新Colab训练尚未执行，ROG正常路由现不可达。
 
 [16票接口的细概率执行候选](continuation_20261217/unbiased_action_ticket_v1/ROOT_REPORT_ZH.md)已完成证明和唯一正常整数检查：一个均匀64位字的60/4位字段产生随机票数组和动作，边际概率精确为(N+11w_i)/2^64，N=2^60。与连续q的TV上界为33/(40N)；量化目标仍是分段常数，未声称连续梯度等于实际梯度。新独立字、公开filtration及物理kernel必须保持，实际源成本/分布尚未验证。
 
@@ -39,7 +40,7 @@
 
 科学作业1a291f7459b-774e-b5fc正常终态 succeeded、exit0、stdout159 B/stderr0，日志完整持久。verification快照为CPU32.6939137 s、wall45.3281702 s、RSS361742336 B；稍后receipt的CPU32.945928135 s/wall45.641730345 s属于同次出版阶段。科学cgroup实测1 GiB、swap0，OOM0。
 
-[九主件](continuation_20261217/p50_tree_controller_adapter_v1/actual_primary) 与 [ROOT正常接收记录](continuation_20261217/p50_tree_controller_adapter_v1/PRIMARY_RECEPTION.json) 分开保存。完整科学38件45921394 B、carrier18件44338 B；22图仍逐块接收，随后独立检查公开状态、物理输出与完整law。原encoder没有在这次任务重跑；输入来自固定bank。
+[九主件](continuation_20261217/p50_tree_controller_adapter_v1/actual_primary) 与 [ROOT正常接收记录](continuation_20261217/p50_tree_controller_adapter_v1/PRIMARY_RECEPTION.json) 分开保存。完整科学38件45921394 B、carrier18件44338 B；19图39327724B及34小原件427280B已由ROOT核全字size/SHA/Git，合53件39755004B；余3图49块待正常desktop连接恢复。原encoder没有在这次任务重跑；输入来自固定bank。
 
 纯复制打包b658的历史launch outcome仍UNKNOWN。正常运行时已对原身份发布future-launch fence；不重放原请求、不改名重启来掩盖未知，也不把该状态算到已成功的科学任务上。后续通过正常原件读取完成接收。[原始操作记录](continuation_20261217/p50_tree_controller_adapter_v1/reception_pack_history/ROOT_NORMAL.json) 保留。
 
@@ -54,6 +55,8 @@
 [Colab补全实际回执](continuation_20261217/colab_private_release_completion_v1/actual_reception) 确认complete及最终namespace。原af35 failed124保留；b56d是独立已完成操作。三入口现已按冻结74a4871产品正常切换并全字读回；原sunfo/4096B私有roundtrip已COLLECTED、全收并释放所属runtime。[完整正常记录](continuation_20261217/colab_private_activation_v1/roundtrip_actual/ROOT_REPORT_ZH.md)保存实际输入、输出、资源与身份；未声称GPU或Torch训练已可用。Kaggle此前认证失败是已观察状态，不推定永久不可用。
 
 主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与本研究分支并非已合并的同一版本。NDU规范、模块技术文档、recursive.rs、modality_portfolio.rs、generation_rollout.rs、lib.rs及数值说明已新增语义审阅；全仓清单覆盖不等于每个文件全文审完。普通标量Q32递推、事后rollout评分与研究FBSDE/在线生成仍应按真实消费者区分。两个bin入口已全文核对：MP1通过#[path]显式接入研究modality模块，feedback入口调用已导出的protocol；普通lib未导出MP1不代表该研究模块不可达。
+
+[有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3完整源码/合同已准备，Python3.13及adapter缺字段已修；待全22图才打包并正常执行。
 
 ## 接下来闭合的具体项
 

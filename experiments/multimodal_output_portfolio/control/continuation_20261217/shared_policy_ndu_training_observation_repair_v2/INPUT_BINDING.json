@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.shared-policy-ndu-training.observation-repair-input-binding.v2",
+  "state": "PREPARED_ONLY",
+  "source": {
+    "git_blob": "d4d4e146ae36ed46f63f2a5f906c1d1e66a6c19a",
+    "bytes": 56473,
+    "sha256": "9a806729d083dd515509f4477aedb7e7110fb2471f07b82e439a8be3ba0c7f95",
+    "lines": 1073
+  },
+  "adjoint_prefix": {
+    "bytes": 8999,
+    "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+    "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+    "exact_prefix": true
+  },
+  "input_bundle": {
+    "name": "original_inputs_v2.zip",
+    "bytes": 670503,
+    "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d",
+    "members": 16,
+    "uncompressed_bytes": 2903455
+  },
+  "contract_member": {
+    "bytes": 4380,
+    "sha256": "97ca5105f9b2ca1ebaff2df0c59975cc9a1e4bb6f740c5f7c1646413ee415fe6"
+  },
+  "current_checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "floor_checkpoint": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+  "modes": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "dimensions": [
+    16448,
+    3072,
+    16000,
+    12288
+  ],
+  "remote_paths": {
+    "source": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2.py",
+    "manifest": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2.manifest.json",
+    "bundle": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.input.zip"
+  },
+  "same_source_for_two_profiles": true,
+  "training_profiles": [
+    "mean",
+    "implicit_cubic_q8over9"
+  ],
+  "iterations_each": 96,
+  "initial_iterate_is_in_selection": true,
+  "dual_units": {
+    "per_request_residual_step": 4,
+    "equivalent_globally_averaged_L_gradient_step": 32
+  },
+  "quality_gate": {
+    "original_kappa_unchanged": true,
+    "min_complete_support_greater_equal_kappa_is_exact_sufficient": true,
+    "constant_support_value_exact_and_parameter_derivative_zero": true,
+    "other_rows_numeric_margin": 1e-10
+  },
+  "parameter_and_integer_semantics": {
+    "continuous_q": "1/16+(11/16)*softmax(1.5*tanh(Wf+b))",
+    "terminal_Phi": "fixed original Q32 net reward",
+    "integer_reference": "round selected theta to F32; mathematical forward; round softmax p to F32; original exact Fraction Hamilton11 plus min-one",
+    "actual_saved_NN_integer_baseline_is_separate": true,
+    "actual_Torch_forward_done": false,
+    "full_checkpoint_or_adoption": false
+  },
+  "execution_authority": "ROOT only after complete source/contract/request review",
+  "prepare_agent_actions": {
+    "source_execution": false,
+    "AST": false,
+    "optimization": false,
+    "model": false,
+    "remote_process": false,
+    "ref_write": false
+  },
+  "logical_task": "ndu-colab-shared-policy-ndu-training-v1",
+  "run_id": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+  "observation_semantics": {
+    "public_history": "original full frame; SHA matches policy_nodes public_history_sha256; only this domain groups recursive continuations",
+    "actor_feature": "original little-endian 22 F32 words; struct.pack('<22f',h16,remaining/2,(2-remaining)/2,mask4)",
+    "arrays_required_equal": false,
+    "each_length": 9,
+    "all_72_saved_actor_keys_exactly_checked": true
+  }
+}

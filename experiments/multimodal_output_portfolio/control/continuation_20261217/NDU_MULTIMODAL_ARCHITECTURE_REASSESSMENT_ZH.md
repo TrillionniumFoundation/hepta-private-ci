@@ -140,6 +140,12 @@ fixed55 一次实际修改了 110 个 F32 参数词，得到 583913b2…；完�
 
 近似critic扩规模的[误差递推与选择界](recursive_ndu_approximation_margins_v1/THEORY_ZH.md)已单独给出。当前implicit profile的继续值Lipschitz系数8/9、条件law-TV系数10/9；physical质量误差按系数1累积。2epsilon+xi的选择界要求同一个可行候选集，近似质量门改变菜单时另有inner/outer差。全部实际统一误差尚未测得，原饱和文字floor=1须保留精确支持或一侧质量证明。
 
+### 新执行与连续尺度
+
+[有限递归到连续NDU](finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3完整源码/合同已准备，Python3.13及adapter缺字段已修；待全22图才打包并正常执行。
+
+共享115参数首次Colab在public/actor域错误等式处失败，0policy/梯度/Adam；修版分别核两域，保持数学、96步配方及32κ，ROOT本地admission-only 45380项通过。修复不是训练收益证据，新的正常Colab运行尚未执行。
+
 ## 6. HIA 的实际用处
 
 HIA 最直接的落点是控制器与数值契约：整数动作票、固定点算术、可行集检查、状态转移、停止、预算与结果身份。它能把已验证规则变成小而可检查的原生执行路径。已有 U/Z 固定点对照与有限原生运行证据属于这一层；某个长期未取得正常终态的 HIA 作业仍保留 UNKNOWN，不从其他测试替它补成成功。

@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.shared-policy-ndu-training.input-binding.v1",
+  "state": "PREPARED_ONLY",
+  "task": "ndu-colab-shared-policy-ndu-training-v1",
+  "source": {
+    "git_blob": "070b41464ae7992d1b91a9ebc4a8806561199619",
+    "bytes": 55985,
+    "sha256": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7",
+    "lines": 1066
+  },
+  "adjoint_prefix": {
+    "bytes": 8999,
+    "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+    "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+    "exact_prefix": true
+  },
+  "input_bundle": {
+    "name": "original_inputs_v2.zip",
+    "bytes": 670503,
+    "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d",
+    "members": 16,
+    "uncompressed_bytes": 2903455
+  },
+  "contract_member": {
+    "bytes": 4380,
+    "sha256": "97ca5105f9b2ca1ebaff2df0c59975cc9a1e4bb6f740c5f7c1646413ee415fe6"
+  },
+  "current_checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "floor_checkpoint": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+  "modes": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "dimensions": [
+    16448,
+    3072,
+    16000,
+    12288
+  ],
+  "remote_paths": {
+    "source": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.py",
+    "manifest": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.manifest.json",
+    "bundle": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.input.zip"
+  },
+  "same_source_for_two_profiles": true,
+  "training_profiles": [
+    "mean",
+    "implicit_cubic_q8over9"
+  ],
+  "iterations_each": 96,
+  "initial_iterate_is_in_selection": true,
+  "dual_units": {
+    "per_request_residual_step": 4,
+    "equivalent_globally_averaged_L_gradient_step": 32
+  },
+  "quality_gate": {
+    "original_kappa_unchanged": true,
+    "min_complete_support_greater_equal_kappa_is_exact_sufficient": true,
+    "constant_support_value_exact_and_parameter_derivative_zero": true,
+    "other_rows_numeric_margin": 1e-10
+  },
+  "parameter_and_integer_semantics": {
+    "continuous_q": "1/16+(11/16)*softmax(1.5*tanh(Wf+b))",
+    "terminal_Phi": "fixed original Q32 net reward",
+    "integer_reference": "round selected theta to F32; mathematical forward; round softmax p to F32; original exact Fraction Hamilton11 plus min-one",
+    "actual_saved_NN_integer_baseline_is_separate": true,
+    "actual_Torch_forward_done": false,
+    "full_checkpoint_or_adoption": false
+  },
+  "execution_authority": "ROOT only after complete source/contract/request review",
+  "prepare_agent_actions": {
+    "source_execution": false,
+    "AST": false,
+    "optimization": false,
+    "model": false,
+    "remote_process": false,
+    "ref_write": false
+  }
+}

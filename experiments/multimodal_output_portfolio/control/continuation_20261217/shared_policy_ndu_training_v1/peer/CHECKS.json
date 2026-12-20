@@ -1,0 +1,397 @@
+{
+  "schema": "hepta.shared-policy-final.source-peer-checks.v1",
+  "scope": "source text, exact literal deltas and bounded integer arithmetic only; no source import, AST, evaluation or optimizer",
+  "literal": {
+    "steps": [
+      {
+        "reported_offset": 15788,
+        "actual_offset": 15788,
+        "unique": true,
+        "after": {
+          "bytes": 55881,
+          "sha256": "f48e34ce67bfe8f3d2ffc33a718e25a69b86d9c577ff90bbb2ed201e036f140b"
+        }
+      },
+      {
+        "reported_offset": 17853,
+        "actual_offset": 17853,
+        "unique": true,
+        "after": {
+          "bytes": 55985,
+          "sha256": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7"
+        }
+      }
+    ],
+    "forward_equal": true,
+    "reverse_equal": true,
+    "adjoint_exact_prefix": true,
+    "adjoint_identity": {
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"
+    },
+    "source_identity": {
+      "bytes": 55985,
+      "sha256": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7"
+    }
+  },
+  "arithmetic": [
+    {
+      "name": "cohort calls",
+      "expected": 227,
+      "actual": 227,
+      "pass": true
+    },
+    {
+      "name": "node forwards",
+      "expected": 16488,
+      "actual": 16488,
+      "pass": true
+    },
+    {
+      "name": "affine and tanh",
+      "expected": 82440,
+      "actual": 82440,
+      "pass": true
+    },
+    {
+      "name": "dot scalar products",
+      "expected": 1813680,
+      "actual": 1813680,
+      "pass": true
+    },
+    {
+      "name": "recursive roots",
+      "expected": 1888,
+      "actual": 1888,
+      "pass": true
+    },
+    {
+      "name": "recursive locals",
+      "expected": 15104,
+      "actual": 15104,
+      "pass": true
+    },
+    {
+      "name": "implicit local solves",
+      "expected": 7296,
+      "actual": 7296,
+      "pass": true
+    },
+    {
+      "name": "implicit bisection upper",
+      "expected": 700416,
+      "actual": 700416,
+      "pass": true
+    },
+    {
+      "name": "Adam updates",
+      "expected": 192,
+      "actual": 192,
+      "pass": true
+    },
+    {
+      "name": "dual row updates",
+      "expected": 6144,
+      "actual": 6144,
+      "pass": true
+    },
+    {
+      "name": "candidate Hamilton rows",
+      "expected": 144,
+      "actual": 144,
+      "pass": true
+    },
+    {
+      "name": "complete candidate words each",
+      "expected": 115,
+      "actual": 115,
+      "pass": true
+    },
+    {
+      "name": "predeclared central comparisons",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "name": "central value calls",
+      "expected": 16,
+      "actual": 16,
+      "pass": true
+    },
+    {
+      "name": "INPUT source bytes",
+      "expected": 55985,
+      "actual": 55985,
+      "pass": true
+    },
+    {
+      "name": "INPUT source SHA",
+      "expected": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7",
+      "actual": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7",
+      "pass": true
+    },
+    {
+      "name": "BUDGET source SHA",
+      "expected": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7",
+      "actual": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7",
+      "pass": true
+    },
+    {
+      "name": "exact two profiles",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "final source lines",
+      "expected": 1066,
+      "actual": 1066,
+      "pass": true
+    }
+  ],
+  "count": 19,
+  "all_passed": true,
+  "actual_run": "ROOT reported scientific failure before ADMISSION/gradient/training; not independently attributed or re-executed by reviewer",
+  "overall_source_assessment": "BLOCKED full_public_observation_lookup",
+  "domain_evidence": {
+    "controller_git": "5134783afdd839794434024af0771bb0d59fca6b",
+    "roots": [
+      {
+        "root_prefix": "00000000000000400fa89f3c1ccd2bbd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          246,
+          246,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "00000000000000402fb4463ca0eb28bd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          252,
+          252,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "00000000000000404b35da3c24bf17bd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          252,
+          252,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "00000000000000405a7c763c6fbbdebc",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          244,
+          244,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "00000000000000406784553cc3970dbd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          248,
+          248,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "0000000000000040a07ae13c248e37bd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          274,
+          274,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "0000000000000040a7327d3ca3ddcbbc",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          254,
+          254,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      },
+      {
+        "root_prefix": "0000000000000040d7d4f23c45b841bd",
+        "public_nodes": 9,
+        "feature_nodes": 9,
+        "public_hex_lengths": [
+          192,
+          268,
+          268,
+          6570,
+          6570,
+          64314,
+          64314,
+          25458,
+          25458
+        ],
+        "feature_hex_lengths": [
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176,
+          176
+        ],
+        "arrays_equal": false,
+        "equal_rows": 0
+      }
+    ],
+    "all_8_arrays_different": true,
+    "all_72_rows_different": true
+  },
+  "review_missed_before_ROOT_actual_message": true
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.fixed677d.promise-carrier.v3.exact-delta",
+  "source_execution_or_AST": false,
+  "files": [
+    {
+      "name": "promise_saved_driver.py",
+      "preimage": {
+        "git_blob": "15ae45c134d223e8bc58da78aa87a58064bce703",
+        "bytes": 24018,
+        "sha256": "6dae2bc9d1125bbc6bd3b17d2d80efdddceecf8754663557107ac2b3b5931078"
+      },
+      "postimage": {
+        "git_blob": "fabc2652645e64eb0e4a186f75703db0047f0b28",
+        "bytes": 26460,
+        "sha256": "74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56"
+      },
+      "operations": [
+        {
+          "old": "import gc\nimport hashlib",
+          "new": "import gc\nimport gzip\nimport hashlib",
+          "offset_utf8": 333,
+          "before": "6dae2bc9d1125bbc6bd3b17d2d80efdddceecf8754663557107ac2b3b5931078",
+          "after": "f6dd9e40192fe9ed7321aa144aaa028f803dca5d39a69912303289b403e206f3"
+        },
+        {
+          "old": "import zipfile\n",
+          "new": "import zipfile\nimport zlib\n",
+          "offset_utf8": 479,
+          "before": "f6dd9e40192fe9ed7321aa144aaa028f803dca5d39a69912303289b403e206f3",
+          "after": "47241db84f1024001a54fdabb7f6835c2d8ec1634ee6e71aacde099bbdb27e35"
+        },
+        {
+          "old": "SCHEMA = \"hepta.fixed677d.promise-saved-driver.v2\"",
+          "new": "SCHEMA = \"hepta.fixed677d.promise-saved-driver.v3\"\nPYTHON_PROFILES = {\"local_cpython31216\": (3, 12, 16), \"colab_cpython31318\": (3, 13, 18)}",
+          "offset_utf8": 507,
+          "before": "47241db84f1024001a54fdabb7f6835c2d8ec1634ee6e71aacde099bbdb27e35",
+          "after": "675df645f829bd80ad361a7a8161ac561a23ae31271a6b03dab609116a801b45"
+        },
+        {
+          "old": "JOINT_OUTPUT_CAP = 28 << 20\n",
+          "new": "JOINT_OUTPUT_CAP = 28 << 20\nBULK_DECODED_CAP = 12 << 20\n",
+          "offset_utf8": 1196,
+          "before": "675df645f829bd80ad361a7a8161ac561a23ae31271a6b03dab609116a801b45",
+          "after": "ce97eabf13593b396a2d8eb915feec9518440a2af8064c8c471d71ebe88f2b7e"
+        },
+        {
+          "old": "CAPS[\"catalog_\" + _v + \"_\" + _p + \".json\"]",
+          "new": "CAPS[\"catalog_\" + _v + \"_\" + _p + \".json.gz\"]",
+          "offset_utf8": 1863,
+          "before": "ce97eabf13593b396a2d8eb915feec9518440a2af8064c8c471d71ebe88f2b7e",
+          "after": "3c491361907433d6c0b2db240669e17f23f2a6e92dde9d15b039e857f45c4b69"
+        },
+        {
+          "old": "CAPS[\"replay_\" + _v + \"_\" + _m + \".json\"]",
+          "new": "CAPS[\"replay_\" + _v + \"_\" + _m + \".json.gz\"]",
+          "offset_utf8": 1948,
+          "before": "3c491361907433d6c0b2db240669e17f23f2a6e92dde9d15b039e857f45c4b69",
+          "after": "dddbf55c2950899e2ca14178dd688b468a904c0e694b16923fc7bb6b60a10a2d"
+        },
+        {
+          "old": "\"public_alias_comparisons\": 0, \"compiler_checks\": 0,",
+          "new": "\"public_alias_comparisons\": 0, \"compiler_checks\": 0,\n         \"bulk_files_written\": 0, \"bulk_decoded_bytes\": 0, \"bulk_physical_bytes\": 0,",
+          "offset_utf8": 2237,
+          "before": "dddbf55c2950899e2ca14178dd688b468a904c0e694b16923fc7bb6b60a10a2d",
+          "after": "b5bb826cb98568f79a93849b826eb41c764e2553c0819620b9f39def2e5b4dfe"
+        },
+        {
+          "old": "\"Python_patch_and_backend_equivalence_not_claimed\": True}",
+          "new": "\"Python_patch_and_backend_equivalence_not_claimed\": True,\n             \"python_flags\": {\"isolated\": sys.flags.isolated, \"no_site\": sys.flags.no_site,\n                              \"dont_write_bytecode\": sys.flags.dont_write_bytecode}}",
+          "offset_utf8": 6230,
+          "before": "b5bb826cb98568f79a93849b826eb41c764e2553c0819620b9f39def2e5b4dfe",
+          "after": "2d2440289aa431d0d2f929f800554692decbc0e31835fc4a59d40e39cc072900"
+        },
+        {
+          "old": "    def finish(self, complete):\n",
+          "new": "    def bulk_json(self, name, value):\n        need(name.endswith(\".json.gz\") and STATE[\"bulk_files_written\"] < 8, \"eight_bulk_outputs\")\n        encoder = json.JSONEncoder(sort_keys=True, separators=(\",\", \":\"), allow_nan=False)\n        decoded = bytearray()\n        for piece in encoder.iterencode(value):\n            budget()\n            decoded.extend(piece.encode())\n            if len(decoded) > BULK_DECODED_CAP-1:\n                raise Limited(\"decoded_bulk_exceeds_declared_12MiB_cap\")\n        decoded.extend(b\"\\n\")\n        payload = bytes(decoded)\n        del decoded\n        compressed = gzip.compress(payload, compresslevel=1, mtime=0)\n        need(len(compressed) <= CAPS[name] and compressed[:2] == b\"\\x1f\\x8b\"\n             and compressed[4:8] == b\"\\0\"*4, \"gzip_level1_mtime0_physical_cap\")\n        decoder = zlib.decompressobj(31)\n        roundtrip = decoder.decompress(compressed, BULK_DECODED_CAP+1)\n        need(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail\n             and roundtrip == payload, \"single_gzip_crc_and_complete_original_roundtrip\")\n        self.save(name, compressed)\n        self.rows[name].update({\n            \"decoded\": identity(payload), \"decoded_cap_bytes\": BULK_DECODED_CAP,\n            \"encoding\": {\"format\": \"gzip\", \"compresslevel\": 1, \"mtime\": 0,\n                         \"single_member\": True, \"full_original_roundtrip_equal\": True}})\n        STATE[\"bulk_files_written\"] += 1\n        STATE[\"bulk_decoded_bytes\"] += len(payload)\n        STATE[\"bulk_physical_bytes\"] += len(compressed)\n\n    def finish(self, complete):\n",
+          "offset_utf8": 7478,
+          "before": "2d2440289aa431d0d2f929f800554692decbc0e31835fc4a59d40e39cc072900",
+          "after": "c75d4a27de330a608fc0c1a3e50355c3494acad26144c6171b2cc7f09481cc21"
+        },
+        {
+          "old": "        need(sys.version_info[:2] == (3, 12), \"declared_stdlib_Python_3_12_family\")\n        spec = parse(input_raw)",
+          "new": "        spec = parse(input_raw)\n        need(spec[\"runtime_profile\"] in PYTHON_PROFILES\n             and sys.implementation.name == \"cpython\"\n             and sys.version_info[:3] == PYTHON_PROFILES[spec[\"runtime_profile\"]],\n             \"one_exact_predeclared_CPython_patch_profile\")\n        runtime[\"declared_python_profile\"] = spec[\"runtime_profile\"]",
+          "offset_utf8": 15641,
+          "before": "c75d4a27de330a608fc0c1a3e50355c3494acad26144c6171b2cc7f09481cc21",
+          "after": "19f88c2970edfa62c0077552843afcdcf0d85d4f6a343d4c34be336a9d8b6f28"
+        },
+        {
+          "old": "spec[\"joint_output_cap_bytes\"] == JOINT_OUTPUT_CAP\n             and spec[\"new_model_or_entropy_or_optimizer_calls\"] == 0",
+          "new": "spec[\"joint_output_cap_bytes\"] == JOINT_OUTPUT_CAP\n             and spec[\"bulk_decoded_cap_bytes\"] == BULK_DECODED_CAP\n             and spec[\"new_model_or_entropy_or_optimizer_calls\"] == 0",
+          "offset_utf8": 16361,
+          "before": "19f88c2970edfa62c0077552843afcdcf0d85d4f6a343d4c34be336a9d8b6f28",
+          "after": "a969bd5de898a2e39e3f6247f8789a1f95e254e85d78dc053718193e8f37b0ef"
+        },
+        {
+          "old": "writer.json(\"catalog_\" + visibility + \"_p64.json\", C.catalog_record(lower))",
+          "new": "writer.bulk_json(\"catalog_\" + visibility + \"_p64.json.gz\", C.catalog_record(lower))",
+          "offset_utf8": 21625,
+          "before": "a969bd5de898a2e39e3f6247f8789a1f95e254e85d78dc053718193e8f37b0ef",
+          "after": "c60e8a91ef0c4c48eeee3f017b584eda5a7a0080e1c3d121665127067a85b8c7"
+        },
+        {
+          "old": "writer.json(\"catalog_\" + visibility + \"_all_A.json\", C.catalog_record(high))",
+          "new": "writer.bulk_json(\"catalog_\" + visibility + \"_all_A.json.gz\", C.catalog_record(high))",
+          "offset_utf8": 22048,
+          "before": "c60e8a91ef0c4c48eeee3f017b584eda5a7a0080e1c3d121665127067a85b8c7",
+          "after": "03a54b76bec8acf11eed4a67c5df07e0780bd718ab553aa866d5e474af4aa76d"
+        },
+        {
+          "old": "writer.json(\"replay_\" + visibility + \"_\" + mode + \".json\",",
+          "new": "writer.bulk_json(\"replay_\" + visibility + \"_\" + mode + \".json.gz\",",
+          "offset_utf8": 22949,
+          "before": "03a54b76bec8acf11eed4a67c5df07e0780bd718ab553aa866d5e474af4aa76d",
+          "after": "e111320e1071d5d05d683f8d600f4d35c2b4e72128f351fc01165d93978e7f54"
+        },
+        {
+          "old": "and STATE[\"replayed_events\"] == 11176, \"complete_frozen_menu\")",
+          "new": "and STATE[\"replayed_events\"] == 11176 and STATE[\"bulk_files_written\"] == 8,\n             \"complete_frozen_menu\")",
+          "offset_utf8": 23462,
+          "before": "e111320e1071d5d05d683f8d600f4d35c2b4e72128f351fc01165d93978e7f54",
+          "after": "81ea848e7310aa2ab708ddec0b80af0c2181f90dc6834aa1506e39bcbadc8da1"
+        },
+        {
+          "old": "\"all_input_bytes_and_stats_unchanged\": True}",
+          "new": "\"all_input_bytes_and_stats_unchanged\": True,\n                  \"bulk_outputs\": {n: p for n, p in writer.rows.items() if n.endswith(\".json.gz\")}}",
+          "offset_utf8": 23967,
+          "before": "81ea848e7310aa2ab708ddec0b80af0c2181f90dc6834aa1506e39bcbadc8da1",
+          "after": "74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56"
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "colab_entry.py",
+      "preimage": {
+        "git_blob": "22a46a0eaa125c1775961137c1bfab3952bd8076",
+        "bytes": 5602,
+        "sha256": "e453f1892ffac89d3ec1b31187c84c85e07c6f421a2f9cd55f41a65089277020"
+      },
+      "postimage": {
+        "git_blob": "3912e42db50e67049d5f319bc4ff2bdbe08c5fd5",
+        "bytes": 5758,
+        "sha256": "a5165285a8ed6b0399a320555da3876e0b28335c6ee8eb2d9a043b2dd0a4eb21"
+      },
+      "operations": [
+        {
+          "old": "{\"bytes\":24018,\"sha256\":\"6dae2bc9d1125bbc6bd3b17d2d80efdddceecf8754663557107ac2b3b5931078\",\"git_blob\":\"15ae45c134d223e8bc58da78aa87a58064bce703\"}",
+          "new": "{\"bytes\":26460,\"sha256\":\"74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56\",\"git_blob\":\"fabc2652645e64eb0e4a186f75703db0047f0b28\"}",
+          "offset_utf8": 380,
+          "before": "e453f1892ffac89d3ec1b31187c84c85e07c6f421a2f9cd55f41a65089277020",
+          "after": "25ef9246894f2fbb9595e1a229f0e251e5ce2391628fcf3830a3125c1c58b5bf"
+        },
+        {
+          "old": "IMMUTABLE_DIRECTORY_INPUT_SHA256 = \"c11f146fcb4b687fd3e73c548bd901c0bb93526d9746539477f589218eee29d6\"",
+          "new": "IMMUTABLE_COLAB_TEMPLATE_SHA256 = \"2573d12879af0ea7313709c404060c383d7a705de92748fde0170bc8fea6b8e1\"",
+          "offset_utf8": 526,
+          "before": "25ef9246894f2fbb9595e1a229f0e251e5ce2391628fcf3830a3125c1c58b5bf",
+          "after": "985f10e0cdb33a15aecb26045e4539c21f46bd04fe8a38d613b305930af27571"
+        },
+        {
+          "old": "    root = Path(os.environ[\"HEPTA_PRIVATE_INPUT_ROOT\"])",
+          "new": "    need(sys.implementation.name == \"cpython\" and sys.version_info[:3] == (3,13,18),\n         \"declared_actual_colab_CPython_3_13_18_only\")\n    root = Path(os.environ[\"HEPTA_PRIVATE_INPUT_ROOT\"])",
+          "offset_utf8": 2013,
+          "before": "985f10e0cdb33a15aecb26045e4539c21f46bd04fe8a38d613b305930af27571",
+          "after": "24fea8bef9290158f4e8b847b05cc9474d27f214de7abb995cd531ae5fbce39c"
+        },
+        {
+          "old": "need(spec[\"transport_mode\"] == \"single_xz\" and type(spec[\"bundle_pin\"]) is dict,",
+          "new": "need(spec[\"transport_mode\"] == \"single_xz\" and spec[\"runtime_profile\"] == \"colab_cpython31318\"\n         and type(spec[\"bundle_pin\"]) is dict,",
+          "offset_utf8": 3956,
+          "before": "24fea8bef9290158f4e8b847b05cc9474d27f214de7abb995cd531ae5fbce39c",
+          "after": "42726f3813611b67c67c9c1cac3c05eb57b1075ab9081fcd8d375b78e05417fb"
+        },
+        {
+          "old": "    normalized[\"transport_mode\"], normalized[\"bundle_pin\"] = \"directory\", None\n    need(digest(canonical(normalized)) == IMMUTABLE_DIRECTORY_INPUT_SHA256,",
+          "new": "    normalized[\"bundle_pin\"] = None\n    need(digest(canonical(normalized)) == IMMUTABLE_COLAB_TEMPLATE_SHA256,",
+          "offset_utf8": 4178,
+          "before": "42726f3813611b67c67c9c1cac3c05eb57b1075ab9081fcd8d375b78e05417fb",
+          "after": "a5165285a8ed6b0399a320555da3876e0b28335c6ee8eb2d9a043b2dd0a4eb21"
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    }
+  ],
+  "input_blobs": {
+    "old_directory": "53abe68cc50c8dc0de64b6002b12d69a1709b3bf",
+    "new_local": "9313dc15c497cc444a8761a258794d2b6f3c602b",
+    "new_Colab_template": "3124b480c2d8ad42486e08b1b3838db7f65eaad9"
+  },
+  "five_scientific_sources_unchanged": [
+    {
+      "name": "promise_event_compiler.py",
+      "git_blob": "ef1791ec696c41886d6d10f9f07357332d48a440",
+      "bytes": 33012,
+      "sha256": "40a210c495613f793fedf4c567437e4f001b35c82654ca873ceef086d25a8330"
+    },
+    {
+      "name": "promise_event_adapter.py",
+      "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c",
+      "bytes": 14208,
+      "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6"
+    },
+    {
+      "name": "neural_media_tree_promise.py",
+      "git_blob": "3f69d522a7bb27221d03f148142f1604446c7a8a",
+      "bytes": 41065,
+      "sha256": "2022a2db4e1d6a6e1e2e83880b758ba88b1bc2053cb64ab02bb3100fb7d31d9f"
+    },
+    {
+      "name": "promise_event_replay.py",
+      "git_blob": "8c670bea22bcbd4d3ff66ca53f6bca988d608180",
+      "bytes": 5558,
+      "sha256": "ecc982444af342b0d571411a63f0167634dc7bd56139c6cf5c8d28e21c7bdecb"
+    },
+    {
+      "name": "promise_tree_caller.py",
+      "git_blob": "7bbc4bb99ff93c249bdcdc052c306db45fd4c886",
+      "bytes": 4003,
+      "sha256": "613548cb26d2e70991997591831b35bb41927a692736ba156b2cc236d3c5d5e9"
+    }
+  ],
+  "correction": "528fd1acba7274f0c719da81fddf4b63747a471a"
+}

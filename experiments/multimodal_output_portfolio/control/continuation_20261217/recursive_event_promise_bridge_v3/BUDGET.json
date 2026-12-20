@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.fixed677d.promise-bridge.budget.v3",
+  "prepared_only": true,
+  "actual": null,
+  "data": {
+    "graphs": 22,
+    "graph_bytes": 45538452,
+    "metadata": 3,
+    "members": 25,
+    "expanded_bytes": 47311025,
+    "stored_zip_bytes": 47313967,
+    "xz_actual_bytes": null,
+    "xz_cap_bytes": 4194304
+  },
+  "inputs": {
+    "directory_files": 33,
+    "imported_modules": 6,
+    "module_bytes": 131938,
+    "normal_private_flat_files": 9,
+    "private_file_cap_bytes": 4194304,
+    "private_total_cap_bytes": 8388608,
+    "private_bound_with_INPUT_at_64KiB": 4418238
+  },
+  "work": {
+    "visibility_profiles": 2,
+    "endpoint_catalogs": 4,
+    "compiled_graph_decodings": 88,
+    "replay_graph_parses": 88,
+    "replays": 88,
+    "events": 11176,
+    "aggregate_entered_cap": 2304,
+    "implicit_bisections_per_endpoint": 80,
+    "conservative_implicit_comparisons": 122880,
+    "shared_checks_cap": 5000000,
+    "input_fraction_bits": 512,
+    "compiler_result_fraction_bits": 8192,
+    "frame_bytes": 393216,
+    "frame_pool_each_catalog_bytes": 67108864,
+    "model_entropy_optimizer_exp_log_calls": 0
+  },
+  "application": {
+    "work_cpu": 35,
+    "work_wall": 45,
+    "publication_cpu": 39,
+    "publication_wall": 54,
+    "self_hard_exit_wall": 58,
+    "RLIMIT_CPU": [
+      40,
+      41
+    ],
+    "RLIMIT_AS_bytes": 1073741824,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "RLIMIT_NOFILE": 48,
+    "RLIMIT_CORE_bytes": 0,
+    "affinity": 1,
+    "nice_min": 15,
+    "subprocesses": 0,
+    "cgroup": false,
+    "aggregate_parent_kernel_limit": false,
+    "exact_profiles": {
+      "local_cpython31216": [
+        3,
+        12,
+        16
+      ],
+      "colab_cpython31318": [
+        3,
+        13,
+        18
+      ]
+    }
+  },
+  "installed_colab": {
+    "profile": "private-cpu-process-60-v1",
+    "wall": 60,
+    "CPU": [
+      45,
+      46
+    ],
+    "AS_bytes": 1073741824,
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 64,
+    "CORE_bytes": 0,
+    "affinity": 1,
+    "nice_min": 15,
+    "cgroup": false,
+    "production_change": false,
+    "parent_and_application_are_distinct": true
+  },
+  "output": {
+    "files": 20,
+    "bulk_files": 8,
+    "physical_caps": {
+      "source.original.py": 65536,
+      "input.original.json": 65536,
+      "input_admission.json": 131072,
+      "source_originals/dyadic64_controller.py": 65536,
+      "source_originals/episode_policy_adapter.py": 32768,
+      "source_originals/recursive_event_ndu.py": 32768,
+      "source_originals/promise_event_compiler.py": 65536,
+      "source_originals/promise_event_adapter.py": 32768,
+      "source_originals/promise_event_replay.py": 16384,
+      "RESULT.json": 262144,
+      "RECEIPT.json": 65536,
+      "ARTIFACT_MANIFEST.json": 65536,
+      "catalog_hidden_J_p64.json.gz": 4194304,
+      "catalog_hidden_J_all_A.json.gz": 4194304,
+      "replay_hidden_J_declared_exact.json.gz": 4194304,
+      "replay_hidden_J_unknown_preaction_error_rate.json.gz": 4194304,
+      "catalog_J_visible_at_first_continuation_p64.json.gz": 4194304,
+      "catalog_J_visible_at_first_continuation_all_A.json.gz": 4194304,
+      "replay_J_visible_at_first_continuation_declared_exact.json.gz": 4194304,
+      "replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz": 4194304
+    },
+    "sum_individual_caps_bytes": 34455552,
+    "joint_physical_cap_bytes": 29360128,
+    "decoded_each_bulk_cap_bytes": 12582912,
+    "sum_decoded_bulk_caps_bytes": 100663296,
+    "bulk_codec": "gzip level1/mtime0; one member; bounded CRC/decode whole roundtrip",
+    "decoded_cap_not_a_guarantee_all_8192bit_rows_fit": true,
+    "dual_identities_in_RESULT_and_manifest": true,
+    "partial_may_lack_manifest": true
+  },
+  "normal_logs": {
+    "stdout_cap_bytes": 8388608,
+    "stderr_cap_bytes": 8388608,
+    "science_plus_two_stream_caps_bytes": 46137344,
+    "normal_receipts_manifests_additional": true,
+    "artifact_max32MiB_is_per_artifact": true,
+    "no_total_host_disk_quota_claim": true
+  },
+  "packer": {
+    "science_calls": 0,
+    "processes": 1,
+    "subprocesses": 0,
+    "work_CPU": 28,
+    "work_wall": 75,
+    "publication_CPU": 29,
+    "publication_wall": 88,
+    "self_hard_exit_wall": 90,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "AS_bytes": 805306368,
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 32,
+    "CORE_bytes": 0,
+    "affinity": 1,
+    "nice_min": 15,
+    "dict_bytes": 16777216,
+    "decode_memlimit_bytes": 67108864,
+    "files_complete": 5,
+    "joint_output_cap_bytes": 5242880,
+    "split_or_profile_change": false
+  },
+  "limits_statement": "Admission, decode, compile, replay, compression, roundtrip, postread and publication share one application budget. Completion time, compressed size and actual RSS are unmeasured. Any cap failure leaves an honest UNKNOWN prefix; no automatic repartition or retry."
+}

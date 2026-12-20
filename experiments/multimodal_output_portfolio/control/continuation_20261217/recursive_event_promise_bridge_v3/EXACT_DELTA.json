@@ -1,0 +1,934 @@
+{
+  "schema": "hepta.fixed677d.promise-bridge.exact-line-delta.v2",
+  "basis": "literal UTF-8 text comparison only; no AST, source import, compiler or scientific execution",
+  "files": [
+    {
+      "name": "promise_event_compiler.py",
+      "preimage": {
+        "git_blob": "5d544c232e1f249b6af123e1f56dcc576afd69c8",
+        "bytes": 29470,
+        "sha256": "81405121dabf1378345cd381d23891d1697f67d3e8b48c542d39c653d534ea62"
+      },
+      "postimage": {
+        "git_blob": "ef1791ec696c41886d6d10f9f07357332d48a440",
+        "bytes": 33012,
+        "sha256": "40a210c495613f793fedf4c567437e4f001b35c82654ca873ceef086d25a8330"
+      },
+      "operations": [
+        {
+          "old_lines": [
+            "PROFILE = \"fixed677d-recursive-promise-event-v1\"",
+            "SCHEMA = \"hepta.fixed677d.recursive-promise-catalog.v1\""
+          ],
+          "new_lines": [
+            "PROFILE = \"fixed677d-recursive-promise-event-v2\"",
+            "SCHEMA = \"hepta.fixed677d.recursive-promise-catalog.v2\""
+          ],
+          "old_start_line": 14,
+          "new_start_line": 14
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "WORK_GUARD = None",
+            "",
+            ""
+          ],
+          "old_start_line": 30,
+          "new_start_line": 30
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "    if WORK_GUARD is not None:",
+            "        WORK_GUARD()"
+          ],
+          "old_start_line": 31,
+          "new_start_line": 34
+        },
+        {
+          "old_lines": [
+            "        need(p64 <= p <= 1 and (len(columns) == 2 or p == 1), \"declared_error_to_A_family\")"
+          ],
+          "new_lines": [
+            "        need(0 < p64 <= p <= 1 and (len(columns) == 2 or p == 1), \"declared_error_to_A_family\")"
+          ],
+          "old_start_line": 524,
+          "new_start_line": 529
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "               \"catalog_identity_is_not_complete_runtime_or_source_identity\": True,",
+            "               \"source_status_and_source_word_are_not_evaluator_observations\": True,"
+          ],
+          "old_start_line": 551,
+          "new_start_line": 556
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "    pa, pb = dict(a.posterior), dict(b.posterior)",
+            "    need(low.private[state.private_key_for_promise].quality ==",
+            "         high.private[state.private_key_for_promise].quality,",
+            "         \"private_conditional_quality_independent_of_mixture_parameter\")"
+          ],
+          "old_start_line": 576,
+          "new_start_line": 583
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        \"posterior_intervals\": [[j, pair(min(pa.get(j, F()), pb.get(j, F()))),",
+            "                                 pair(max(pa.get(j, F()), pb.get(j, F())))]",
+            "                                for j in low.columns],"
+          ],
+          "old_start_line": 577,
+          "new_start_line": 588
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "",
+            "def catalog_record(catalog):",
+            "    \"\"\"Private audit serialization; full framed keys remain the runtime lookup keys.",
+            "    Serialized hashes are indices into the pinned original graphs, not observations",
+            "    that can replace those full bytes. No new R call is made by serialization.",
+            "    \"\"\"",
+            "    need(type(catalog) is Catalog, \"catalog_record_type\")",
+            "    tokens = {}",
+            "",
+            "    def encode(key):",
+            "        kind, raw, action, column = key",
+            "        description = {",
+            "            \"kind\": kind, \"public_frame_bytes\": len(raw),",
+            "            \"public_frame_sha256\": A.digest(raw),",
+            "            \"action\": action, \"disclosed_column\": column}",
+            "        token = A.digest(A.D.canonical(description))",
+            "        old = tokens.setdefault(token, key)",
+            "        need(old == key, \"serialized_key_hash_is_an_unambiguous_index\")",
+            "        return token, description",
+            "",
+            "    families = []",
+            "    for (domain, root), family in sorted(catalog.families.items()):",
+            "        tables = {}",
+            "        for scope in (\"public\", \"private\"):",
+            "            table = getattr(family, scope)",
+            "            rows = []",
+            "            for key, row in table.items():",
+            "                token, description = encode(key)",
+            "                rows.append({",
+            "                    \"state_id\": token, \"key_index\": description,",
+            "                    \"reach\": pair(row.reach), \"conditional_quality\": list(map(pair, row.quality)),",
+            "                    \"posterior\": [[j, pair(w)] for j, w in row.posterior],",
+            "                    \"children\": [[encode(child)[0], pair(p)] for child, p in row.children],",
+            "                    \"terminal_support\": [{\"probability\": pair(p),",
+            "                        \"quality\": list(map(pair, q)), \"net_q32_reward\": pair(r)}",
+            "                        for p, q, r in row.terminal_support],",
+            "                    \"recursive_values\": {name: list(map(pair, v))",
+            "                                         for name, v in row.recursive_values}})",
+            "            tables[scope] = sorted(rows, key=lambda x: x[\"state_id\"])",
+            "        families.append({",
+            "            \"domain\": domain, \"policy_root_key_hex\": root, \"family_id\": family.identity,",
+            "            \"probability_A\": pair(family.probability_A),",
+            "            \"original_kappa\": list(map(pair, family.original_kappa)),",
+            "            \"columns\": list(family.columns),",
+            "            \"saved_column_bindings\": [dict(p) for p in family.saved_column_bindings],",
+            "            \"root_state_id\": encode(family.root_key)[0], \"tables\": tables})",
+            "    return {\"schema\": SCHEMA + \".private-audit-record\",",
+            "            \"catalog_id\": catalog.identity, \"visibility\": catalog.visibility,",
+            "            \"summary\": dict(catalog.summary), \"families\": families,",
+            "            \"record_visibility\": \"private_audit_only\",",
+            "            \"full_keys_reconstructible_from_pinned_original_graphs\": True,",
+            "            \"hashes_are_indices_only\": True, \"new_recursive_evaluations\": 0,",
+            "            \"actual_random_source_or_physical_clock_verified\": False}",
+            ""
+          ],
+          "old_start_line": 585,
+          "new_start_line": 599
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "promise_event_adapter.py",
+      "preimage": {
+        "git_blob": "a13708f1c3035d8c10f5fe42c2e7bb135b868025",
+        "bytes": 8489,
+        "sha256": "106fb478d5a8501661050c5da90e208e0c86dd0066b4a1b8410b14ea670b6b38"
+      },
+      "postimage": {
+        "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c",
+        "bytes": 14208,
+        "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6"
+      },
+      "operations": [
+        {
+          "old_lines": [
+            "\"\"\"Prepared monitor for the fixed physical episode adapter.",
+            "Promises and recursive predictions are audit state; counts and emissions do not consult them.",
+            "No entropy, head, codec, optimizer, or recursive inversion is called by this adapter."
+          ],
+          "new_lines": [
+            "\"\"\"Prepared fixed-677d promise monitor with an explicit public boundary.",
+            "Counts/emissions never consult promises. No entropy, model or R inversion runs here."
+          ],
+          "old_start_line": 1,
+          "new_start_line": 1
+        },
+        {
+          "old_lines": [
+            "from promise_event_compiler import PROFILE, Catalog, state_key, need, pair, rat"
+          ],
+          "new_lines": [
+            "from promise_event_compiler import (",
+            "    PROFILE, Catalog, state_key, need, pair, rat, public_promise_envelope)",
+            "",
+            "PROBABILITY_MODES = (\"declared_exact\", \"unknown_preaction_error_rate\")",
+            "PUBLIC_FIELDS = (",
+            "    \"profile\", \"promise_process_id\", \"promise_family_id\", \"domain\",",
+            "    \"policy_root_key_hex\", \"phase\", \"remaining_refines\", \"pending_action\",",
+            "    \"public_event_schema\", \"public_event_sha256\", \"evaluator_information\",",
+            "    \"column_revealed_to_evaluator\", \"revealed_column_id\", \"probability_mode\",",
+            "    \"probability_A\", \"probability_A_interval\", \"initial_quality_commitment\",",
+            "    \"promise_value\", \"promise_intervals\", \"promise_measure\", \"promise_status\",",
+            "    \"evaluator_posterior\", \"evaluator_posterior_intervals\",",
+            "    \"recursive_value_intervals\", \"source_conditional_law_is_interface_assumption\",",
+            "    \"source_cost_and_physical_duration\", \"terminal_truth_observed\",",
+            "    \"new_recursive_operator_calls_during_episode\", \"permissions\")",
+            "PRIVATE_FIELDS_NEVER_PUBLIC = (",
+            "    \"private_column_id\", \"private_column_promise\", \"preaction_source_outcome\",",
+            "    \"preaction_source_call_cap\", \"source_result\", \"source_word\", \"source_error\",",
+            "    \"native\", \"inner\", \"private_key_for_promise\", \"execution_mode\")"
+          ],
+          "old_start_line": 8,
+          "new_start_line": 7
+        },
+        {
+          "old_lines": [
+            "        # The frozen T reads phase/event_frame/public_key/feature_key from this view."
+          ],
+          "new_lines": [
+            "        # Trusted T uses this private state; the evaluator receives only public_view."
+          ],
+          "old_start_line": 21,
+          "new_start_line": 38
+        },
+        {
+          "old_lines": [
+            "    def __init__(self, plan_raw, domain, catalog, execution_mode):"
+          ],
+          "new_lines": [
+            "    def __init__(self, plan_raw, domain, catalog, execution_mode,",
+            "                 probability_mode, all_A_catalog=None):"
+          ],
+          "old_start_line": 26,
+          "new_start_line": 43
+        },
+        {
+          "old_lines": [
+            "            \"explicit_compiled_catalog_and_execution_semantics\")"
+          ],
+          "new_lines": [
+            "            \"explicit_catalog_and_execution_semantics\")",
+            "        need(probability_mode in PROBABILITY_MODES, \"explicit_probability_knowledge\")"
+          ],
+          "old_start_line": 29,
+          "new_start_line": 47
+        },
+        {
+          "old_lines": [
+            "        self.owner = PROFILE + \":\" + catalog.identity + \":\" + domain",
+            "        need({root for d, root in catalog.families if d == domain} == set(self.controller.roots),",
+            "             \"same_observed_root_catalog\")"
+          ],
+          "new_lines": [
+            "        self.probability_mode, self.all_A_catalog = probability_mode, all_A_catalog",
+            "        self.owner = PROFILE + \":\" + catalog.identity + \":\" + domain + \":\" + probability_mode",
+            "        roots = {root for d, root in catalog.families if d == domain}",
+            "        need(roots == set(self.controller.roots), \"same_observed_root_catalog\")",
+            "        if probability_mode == \"unknown_preaction_error_rate\":",
+            "            need(type(all_A_catalog) is Catalog",
+            "                 and all_A_catalog.visibility == catalog.visibility",
+            "                 and set(all_A_catalog.families) == set(catalog.families),",
+            "                 \"two_endpoints_of_one_probability_family\")",
+            "            for root in roots:",
+            "                low, high = catalog.families[domain, root], all_A_catalog.families[domain, root]",
+            "                p64 = rat(self.controller.roots[root][\"success_probability_A\"])",
+            "                need(low.probability_A == p64 and high.probability_A == 1",
+            "                     and low.columns == high.columns",
+            "                     and low.saved_column_bindings == high.saved_column_bindings",
+            "                     and low.root_frame == high.root_frame",
+            "                     and low.original_kappa == high.original_kappa,",
+            "                     \"unknown_rate_uses_exact_p64_and_all_A_endpoints\")",
+            "        else:",
+            "            need(all_A_catalog is None, \"exact_profile_has_no_implicit_error_envelope\")"
+          ],
+          "old_start_line": 33,
+          "new_start_line": 52
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "    def public_view(self, state):",
+            "        \"\"\"The only evaluator-facing view. It is never formed by filtering private metadata.\"\"\"",
+            "        family = self._checked(state)",
+            "        row = family.public[state.public_key_for_evaluation]",
+            "        if self.probability_mode == \"declared_exact\":",
+            "            point = list(map(pair, row.quality))",
+            "            intervals = [[pair(v), pair(v)] for v in row.quality]",
+            "            posterior = [[j, pair(w)] for j, w in row.posterior]",
+            "            posterior_intervals = [[j, pair(w), pair(w)] for j, w in row.posterior]",
+            "            probability = pair(family.probability_A)",
+            "            probability_interval = [probability, probability]",
+            "            recursive = {name: list(map(pair, bounds)) for name, bounds in row.recursive_values}",
+            "            status = \"conditional mean for one declared physical law; source law remains an assumption\"",
+            "        else:",
+            "            envelope = public_promise_envelope(self.catalog, self.all_A_catalog, state)",
+            "            point, posterior, probability, recursive = None, None, None, None",
+            "            intervals = envelope[\"quality_intervals\"]",
+            "            posterior_intervals = envelope[\"posterior_intervals\"]",
+            "            probability_interval = envelope[\"one_fixed_input_conditional_probability_interval\"]",
+            "            status = \"parameterized interval for one fixed unknown preaction error rate; no point promise\"",
+            "        view = {",
+            "            \"profile\": PROFILE, \"promise_process_id\": self.catalog.identity,",
+            "            \"promise_family_id\": family.identity, \"domain\": self.domain,",
+            "            \"policy_root_key_hex\": family.root, \"phase\": state.inner.phase,",
+            "            \"remaining_refines\": state.inner.remaining,",
+            "            \"pending_action\": state.inner.pending_action,",
+            "            \"public_event_schema\": A.FRAME_SCHEMA,",
+            "            \"public_event_sha256\": A.digest(state.inner.event_frame),",
+            "            \"evaluator_information\": family.visibility,",
+            "            \"column_revealed_to_evaluator\": state.column_revealed,",
+            "            \"revealed_column_id\": state.public_key_for_evaluation[-1] if state.column_revealed else None,",
+            "            \"probability_mode\": self.probability_mode,",
+            "            \"probability_A\": probability, \"probability_A_interval\": probability_interval,",
+            "            \"initial_quality_commitment\": list(map(pair, family.original_kappa)),",
+            "            \"promise_value\": point, \"promise_intervals\": intervals,",
+            "            \"promise_measure\": \"original physical law; never risk-tilted\",",
+            "            \"promise_status\": status, \"evaluator_posterior\": posterior,",
+            "            \"evaluator_posterior_intervals\": posterior_intervals,",
+            "            \"recursive_value_intervals\": recursive,",
+            "            \"source_conditional_law_is_interface_assumption\": True,",
+            "            \"source_cost_and_physical_duration\": None, \"terminal_truth_observed\": False,",
+            "            \"new_recursive_operator_calls_during_episode\": 0, \"permissions\": \"DENY_ALL\"}",
+            "        need(tuple(view) == PUBLIC_FIELDS",
+            "             and not any(k in view for k in PRIVATE_FIELDS_NEVER_PUBLIC), \"public_field_whitelist\")",
+            "        need(state.column_revealed or view[\"revealed_column_id\"] is None, \"no_early_selected_J\")",
+            "        return view",
+            ""
+          ],
+          "old_start_line": 117,
+          "new_start_line": 153
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        \"\"\"Private audit record, never the payload supplied to the public evaluator.\"\"\""
+          ],
+          "old_start_line": 118,
+          "new_start_line": 201
+        },
+        {
+          "old_lines": [
+            "        public = family.public[state.public_key_for_evaluation]"
+          ],
+          "new_lines": [],
+          "old_start_line": 119,
+          "new_start_line": 203
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        view = self.public_view(state)"
+          ],
+          "old_start_line": 121,
+          "new_start_line": 204
+        },
+        {
+          "old_lines": [
+            "            \"promise_family_id\": family.identity, \"promise_value\": list(map(pair, public.quality)),"
+          ],
+          "new_lines": [
+            "            \"promise_family_id\": family.identity, \"promise_value\": view[\"promise_value\"],",
+            "            \"promise_intervals\": view[\"promise_intervals\"],"
+          ],
+          "old_start_line": 124,
+          "new_start_line": 208
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "            \"private_promise_exact_conditional_on_J_and_preserved_future_kernel\": True,"
+          ],
+          "old_start_line": 126,
+          "new_start_line": 211
+        },
+        {
+          "old_lines": [
+            "            \"promise_measure\": \"original physical law; never risk-tilted\",",
+            "            \"promise_status\": \"saved conditional mean, not observed terminal truth\",",
+            "            \"promise_probability_A\": pair(family.probability_A),",
+            "            \"evaluator_information\": family.visibility, \"column_revealed_to_evaluator\": state.column_revealed,",
+            "            \"evaluator_posterior\": [[j, pair(w)] for j, w in public.posterior],",
+            "            \"recursive_value_intervals\": {",
+            "                name: list(map(pair, bounds)) for name, bounds in public.recursive_values},"
+          ],
+          "new_lines": [
+            "            \"promise_measure\": view[\"promise_measure\"], \"promise_status\": view[\"promise_status\"],",
+            "            \"promise_probability_A\": view[\"probability_A\"],",
+            "            \"promise_probability_A_interval\": view[\"probability_A_interval\"],",
+            "            \"evaluator_information\": family.visibility,",
+            "            \"column_revealed_to_evaluator\": state.column_revealed,",
+            "            \"evaluator_posterior\": view[\"evaluator_posterior\"],",
+            "            \"recursive_value_intervals\": view[\"recursive_value_intervals\"],",
+            "            \"public_view\": view, \"record_visibility\": \"private_audit_only\",",
+            "            \"execution_mode\": self.execution_mode,"
+          ],
+          "old_start_line": 127,
+          "new_start_line": 213
+        },
+        {
+          "old_lines": [
+            "            \"execution_mode\": self.execution_mode,"
+          ],
+          "new_lines": [],
+          "old_start_line": 135,
+          "new_start_line": 223
+        },
+        {
+          "old_lines": [
+            "        need(state.phase == \"DONE\" and type(net_q32_raw) is int, \"irreversible_terminal_only\")"
+          ],
+          "new_lines": [
+            "        need(state.phase == \"DONE\" and type(net_q32_raw) is int",
+            "             and 0 <= net_q32_raw <= 1 << 32, \"irreversible_terminal_only\")"
+          ],
+          "old_start_line": 143,
+          "new_start_line": 230
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "neural_media_tree_promise.py",
+      "preimage": {
+        "git_blob": "53c95491de578bf3b6f7da64b293daee5ce6435b",
+        "bytes": 40530,
+        "sha256": "f17c0c38dfb959fbb2623ce08bce53ff9b02d29697b3503e28d2539a08997eda"
+      },
+      "postimage": {
+        "git_blob": "3f69d522a7bb27221d03f148142f1604446c7a8a",
+        "bytes": 41065,
+        "sha256": "2022a2db4e1d6a6e1e2e83880b758ba88b1bc2053cb64ab02bb3100fb7d31d9f"
+      },
+      "operations": [
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        public = adapter.public_view(after)",
+            "        codec.need(meta[\"public_view\"] == public, \"one actual public evaluator view\")"
+          ],
+          "old_start_line": 500,
+          "new_start_line": 500
+        },
+        {
+          "old_lines": [
+            "                       \"promise_value\": meta[\"promise_value\"],"
+          ],
+          "new_lines": [
+            "                       \"promise_value\": public[\"promise_value\"],",
+            "                        \"promise_intervals\": public[\"promise_intervals\"],",
+            "                        \"public_view\": public, \"record_visibility\": \"private_audit_only\","
+          ],
+          "old_start_line": 513,
+          "new_start_line": 515
+        },
+        {
+          "old_lines": [
+            "                       \"evaluator_information\": meta[\"evaluator_information\"],",
+            "                       \"column_revealed_to_evaluator\": meta[\"column_revealed_to_evaluator\"],",
+            "                       \"evaluator_posterior\": meta[\"evaluator_posterior\"],",
+            "                       \"recursive_value_intervals\": meta[\"recursive_value_intervals\"],"
+          ],
+          "new_lines": [
+            "                       \"evaluator_information\": public[\"evaluator_information\"],",
+            "                       \"column_revealed_to_evaluator\": public[\"column_revealed_to_evaluator\"],",
+            "                       \"evaluator_posterior\": public[\"evaluator_posterior\"],",
+            "                       \"recursive_value_intervals\": public[\"recursive_value_intervals\"],"
+          ],
+          "old_start_line": 517,
+          "new_start_line": 521
+        },
+        {
+          "old_lines": [
+            "    record.update({\"schema\": \"neural-media-episode-column-promise-tree-v1\","
+          ],
+          "new_lines": [
+            "    record.update({\"schema\": \"neural-media-episode-column-promise-tree-v2\","
+          ],
+          "old_start_line": 667,
+          "new_start_line": 671
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "                    \"public_event_views\": [e[\"public_view\"] for e in tree[\"controller_events\"]],",
+            "                    \"record_visibility\": \"private_audit_only\",",
+            "                    \"evaluator_interface_field\": \"public_event_views\","
+          ],
+          "old_start_line": 671,
+          "new_start_line": 675
+        },
+        {
+          "old_lines": [
+            "        \"schema\": \"hepta.fixed677d.public-event-promise-graph.v1\","
+          ],
+          "new_lines": [
+            "        \"schema\": \"hepta.fixed677d.public-event-promise-graph.v2\","
+          ],
+          "old_start_line": 710,
+          "new_start_line": 717
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "promise_event_replay.py",
+      "preimage": {
+        "git_blob": "70af80d01931953d6e76aa5ec8308da3dae1d97e",
+        "bytes": 4139,
+        "sha256": "c1c1e1ae0de66e365a5a0d51d3d78a36167c0b37f191756d2d16310e560a1dab"
+      },
+      "postimage": {
+        "git_blob": "8c670bea22bcbd4d3ff66ca53f6bca988d608180",
+        "bytes": 5558,
+        "sha256": "ecc982444af342b0d571411a63f0167634dc7bd56139c6cf5c8d28e21c7bdecb"
+      },
+      "operations": [
+        {
+          "old_lines": [
+            "from promise_event_adapter import EpisodePolicyAdapter"
+          ],
+          "new_lines": [
+            "from promise_event_adapter import EpisodePolicyAdapter, PUBLIC_FIELDS, PRIVATE_FIELDS_NEVER_PUBLIC"
+          ],
+          "old_start_line": 4,
+          "new_start_line": 4
+        },
+        {
+          "old_lines": [
+            "def replay_saved_column(catalog, plan_raw, graph_raw, graph_pin):"
+          ],
+          "new_lines": [
+            "def replay_saved_column(catalog, plan_raw, graph_raw, graph_pin, *,",
+            "                        probability_mode, all_A_catalog=None):"
+          ],
+          "old_start_line": 7,
+          "new_start_line": 7
+        },
+        {
+          "old_lines": [
+            "    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\")"
+          ],
+          "new_lines": [
+            "    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\",",
+            "                                   probability_mode, all_A_catalog)"
+          ],
+          "old_start_line": 18,
+          "new_start_line": 19
+        },
+        {
+          "old_lines": [
+            "        records.append({\"event_for_audit_only\": i, \"kind\": event[\"kind\"], **meta})"
+          ],
+          "new_lines": [
+            "        public = adapter.public_view(states[i])",
+            "        need(public == meta[\"public_view\"] and set(public) == set(PUBLIC_FIELDS)",
+            "             and not any(k in public for k in PRIVATE_FIELDS_NEVER_PUBLIC), \"only_public_whitelist\")",
+            "        need(public[\"column_revealed_to_evaluator\"] or public[\"revealed_column_id\"] is None,",
+            "             \"no_selected_J_before_declared_observation\")",
+            "        if probability_mode == \"unknown_preaction_error_rate\":",
+            "            need(public[\"promise_value\"] is None and public[\"probability_A\"] is None",
+            "                 and public[\"evaluator_posterior\"] is None",
+            "                 and public[\"recursive_value_intervals\"] is None,",
+            "                 \"unknown_rate_does_not_publish_p64_point\")",
+            "        records.append({\"event_for_audit_only\": i, \"kind\": event[\"kind\"],",
+            "            \"action\": event[\"action\"], \"phase\": meta[\"phase\"],",
+            "            \"public_event_sha256\": meta[\"public_event_sha256\"],",
+            "            \"private_column_id\": column_id,",
+            "            \"private_column_promise\": meta[\"private_column_promise\"],",
+            "            \"public_view\": public, \"record_visibility\": \"private_audit_only\"})"
+          ],
+          "old_start_line": 56,
+          "new_start_line": 58
+        },
+        {
+          "old_lines": [
+            "    return {\"schema\": \"hepta.fixed677d.promise-saved-event-replay.v1\","
+          ],
+          "new_lines": [
+            "    return {\"schema\": \"hepta.fixed677d.promise-saved-event-replay.v2\","
+          ],
+          "old_start_line": 58,
+          "new_start_line": 75
+        },
+        {
+          "old_lines": [
+            "            \"root_quality\": list(map(pair, family.public[family.root_key].quality)),"
+          ],
+          "new_lines": [
+            "            \"probability_mode\": probability_mode,",
+            "            \"root_quality\": (list(map(pair, family.public[family.root_key].quality))",
+            "                             if probability_mode == \"declared_exact\" else None),",
+            "            \"root_quality_intervals\": records[0][\"public_view\"][\"promise_intervals\"],"
+          ],
+          "old_start_line": 61,
+          "new_start_line": 78
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "promise_tree_caller.py",
+      "preimage": {
+        "git_blob": "99a826cdb0d56284ca3827cbfaad53f60060217e",
+        "bytes": 2994,
+        "sha256": "30e04d8ec43df5c4349c7113fffed1d3373191299f91237d791c87a75954201c"
+      },
+      "postimage": {
+        "git_blob": "7bbc4bb99ff93c249bdcdc052c306db45fd4c886",
+        "bytes": 4003,
+        "sha256": "613548cb26d2e70991997591831b35bb41927a692736ba156b2cc236d3c5d5e9"
+      },
+      "operations": [
+        {
+          "old_lines": [
+            "from promise_event_adapter import EpisodePolicyAdapter"
+          ],
+          "new_lines": [
+            "from promise_event_adapter import EpisodePolicyAdapter, PUBLIC_FIELDS, PRIVATE_FIELDS_NEVER_PUBLIC"
+          ],
+          "old_start_line": 5,
+          "new_start_line": 5
+        },
+        {
+          "old_lines": [
+            "                        shared_reference, shared_counts):"
+          ],
+          "new_lines": [
+            "                        shared_reference, shared_counts, *, probability_mode, all_A_catalog=None):"
+          ],
+          "old_start_line": 10,
+          "new_start_line": 10
+        },
+        {
+          "old_lines": [
+            "    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\")"
+          ],
+          "new_lines": [
+            "    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\",",
+            "                                   probability_mode, all_A_catalog)"
+          ],
+          "old_start_line": 12,
+          "new_start_line": 12
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        public = current[\"public_view\"]",
+            "        need(set(public) == set(PUBLIC_FIELDS)",
+            "             and not any(k in public for k in PRIVATE_FIELDS_NEVER_PUBLIC), \"public_view_only\")",
+            "        need(public[\"column_revealed_to_evaluator\"] or public[\"revealed_column_id\"] is None,",
+            "             \"selected_J_not_published_before_declared_reveal\")",
+            "        if public[\"probability_mode\"] == \"unknown_preaction_error_rate\":",
+            "            need(public[\"promise_value\"] is None and public[\"probability_A\"] is None",
+            "                 and public[\"recursive_value_intervals\"] is None, \"unknown_rate_has_no_point_claim\")",
+            "    need(record[\"public_event_views\"] == [e[\"public_view\"] for e in record[\"controller_events\"]],",
+            "         \"actual_evaluator_export_not_private_event_records\")"
+          ],
+          "old_start_line": 44,
+          "new_start_line": 45
+        },
+        {
+          "old_lines": [
+            "        \"fixed_catalog_only\": True, \"general_optimum_or_deployment\": False}"
+          ],
+          "new_lines": [
+            "        \"fixed_catalog_only\": True, \"general_optimum_or_deployment\": False,",
+            "        \"evaluator_receives_only\": \"public_event_views\", \"record_itself_is_private_audit\": True}"
+          ],
+          "old_start_line": 47,
+          "new_start_line": 58
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    },
+    {
+      "name": "promise_saved_driver.py",
+      "preimage": {
+        "git_blob": "98bd896ea362ec4591d4d5d4d6e322a1277122c8",
+        "bytes": 20173,
+        "sha256": "2a030b9449aff40b2161cb97b04b3a23607fcde6ea900286d0cfaf38ea1bca0e"
+      },
+      "postimage": {
+        "git_blob": "15ae45c134d223e8bc58da78aa87a58064bce703",
+        "bytes": 24018,
+        "sha256": "6dae2bc9d1125bbc6bd3b17d2d80efdddceecf8754663557107ac2b3b5931078"
+      },
+      "operations": [
+        {
+          "old_lines": [],
+          "new_lines": [
+            "import io"
+          ],
+          "old_start_line": 10,
+          "new_start_line": 10
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "import lzma"
+          ],
+          "old_start_line": 11,
+          "new_start_line": 12
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "import zipfile"
+          ],
+          "old_start_line": 17,
+          "new_start_line": 19
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "JOINT_OUTPUT_CAP = 28 << 20",
+            "INNER_TOTAL = 47311025"
+          ],
+          "old_start_line": 28,
+          "new_start_line": 31
+        },
+        {
+          "old_lines": [
+            "    maximum_wall, maximum_cpu = (108, 39) if STATE[\"phase\"] == \"publication\" else (90, 35)"
+          ],
+          "new_lines": [
+            "    maximum_wall, maximum_cpu = (54, 39) if STATE[\"phase\"] == \"publication\" else (45, 35)"
+          ],
+          "old_start_line": 60,
+          "new_start_line": 65
+        },
+        {
+          "old_lines": [
+            "    signal.alarm(110)"
+          ],
+          "new_lines": [
+            "    signal.alarm(58)"
+          ],
+          "old_start_line": 120,
+          "new_start_line": 125
+        },
+        {
+          "old_lines": [
+            "            \"self_hard_exit_seconds\": 110, \"parent_or_cloud_resources_not_claimed\": True}"
+          ],
+          "new_lines": [
+            "            \"self_hard_exit_seconds\": 58, \"parent_or_cloud_resources_not_claimed\": True,",
+            "             \"Python_patch_and_backend_equivalence_not_claimed\": True}"
+          ],
+          "old_start_line": 141,
+          "new_start_line": 146
+        },
+        {
+          "old_lines": [
+            "        need(self.total + len(raw) <= sum(CAPS.values()), \"cumulative_output_budget\")"
+          ],
+          "new_lines": [
+            "        need(self.total + len(raw) <= JOINT_OUTPUT_CAP, \"cumulative_output_budget\")"
+          ],
+          "old_start_line": 155,
+          "new_start_line": 161
+        },
+        {
+          "old_lines": [
+            "            \"total_before_manifest\": self.total, \"sum_caps_bytes\": sum(CAPS.values())})"
+          ],
+          "new_lines": [
+            "            \"total_before_manifest\": self.total, \"sum_individual_caps_bytes\": sum(CAPS.values()),",
+            "             \"joint_output_cap_bytes\": JOINT_OUTPUT_CAP})"
+          ],
+          "old_start_line": 174,
+          "new_start_line": 180
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "def dataset_from_archive(data, spec, originals):",
+            "    \"\"\"Read one explicitly declared application archive; never extract or execute it.\"\"\"",
+            "    pin = spec[\"bundle_pin\"]",
+            "    need(type(pin) is dict and set(pin) == {\"xz\", \"stored_zip\", \"inner_count\", \"expanded_bytes\"}",
+            "         and pin[\"inner_count\"] == 25 and pin[\"expanded_bytes\"] == INNER_TOTAL,",
+            "         \"complete_frozen_bundle_identity_required\")",
+            "    need(pin[\"xz\"][\"path\"] == \"originals.zip.xz\" and data.name == pin[\"xz\"][\"path\"]",
+            "         and pin[\"stored_zip\"][\"bytes\"] <= 64 << 20, \"declared_bundle_path_and_raw_cap\")",
+            "    compressed, before = read_pin(data, pin[\"xz\"], 4 << 20)",
+            "    originals.append((data, pin[\"xz\"], 4 << 20, before))",
+            "    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=64 << 20)",
+            "    plain, first = bytearray(), True",
+            "    while not decoder.eof:",
+            "        budget()",
+            "        chunk = decoder.decompress(compressed if first else b\"\", max_length=65536)",
+            "        first = False",
+            "        plain.extend(chunk)",
+            "        need(len(plain) <= pin[\"stored_zip\"][\"bytes\"], \"bounded_xz_expansion\")",
+            "        need(decoder.eof or not decoder.needs_input, \"one_complete_xz_stream\")",
+            "    need(not decoder.unused_data and decoder.check == lzma.CHECK_CRC64,",
+            "         \"single_crc64_xz_stream_no_trailing_data\")",
+            "    raw = bytes(plain)",
+            "    del plain",
+            "    need(identity(raw) == pin[\"stored_zip\"], \"complete_stored_zip_identity\")",
+            "    pins = {row[\"path\"]: row for row in list(spec[\"metadata\"].values()) + spec[\"graphs\"]}",
+            "    need(len(pins) == 25 and sum(p[\"bytes\"] for p in pins.values()) == INNER_TOTAL,",
+            "         \"same_original_25_member_bytes\")",
+            "    result = {}",
+            "    with zipfile.ZipFile(io.BytesIO(raw), \"r\") as archive:",
+            "        infos = archive.infolist()",
+            "        need(len(infos) == 25 and [i.filename for i in infos] == sorted(pins)",
+            "             and not archive.comment, \"exact_sorted_archive_namespace\")",
+            "        need(len(raw) == INNER_TOTAL + 22 + sum(76+2*len(n.encode()) for n in pins),",
+            "             \"canonical_stored_zip_size_no_hidden_prefix_or_tail\")",
+            "        for info in infos:",
+            "            budget()",
+            "            expected = pins[info.filename]",
+            "            need(info.compress_type == zipfile.ZIP_STORED and info.flag_bits == 0",
+            "                 and info.create_system == 3 and stat.S_ISREG(info.external_attr >> 16)",
+            "                 and not info.is_dir() and not info.extra and not info.comment",
+            "                 and info.file_size == info.compress_size == expected[\"bytes\"],",
+            "                 \"stored_regular_member\")",
+            "            member = archive.read(info)",
+            "            need(identity(member) == {k: expected[k] for k in (\"bytes\", \"sha256\", \"git_blob\")},",
+            "                 \"crc_and_original_member_identity\")",
+            "            result[info.filename] = member",
+            "    return result, {\"mode\": \"single_declared_xz_application_data\",",
+            "                    \"xz\": identity(compressed), \"stored_zip\": identity(raw),",
+            "                    \"inner_originals\": 25, \"inner_original_bytes\": INNER_TOTAL,",
+            "                    \"no_extraction_or_embedded_code_execution\": True}",
+            "",
+            ""
+          ],
+          "old_start_line": 227,
+          "new_start_line": 234
+        },
+        {
+          "old_lines": [
+            "        need(spec[\"output_caps\"] == CAPS and spec[\"new_model_or_entropy_or_optimizer_calls\"] == 0,",
+            "             \"frozen_caps_and_scope\")"
+          ],
+          "new_lines": [
+            "        need(spec[\"output_caps\"] == CAPS and spec[\"joint_output_cap_bytes\"] == JOINT_OUTPUT_CAP",
+            "             and spec[\"new_model_or_entropy_or_optimizer_calls\"] == 0, \"frozen_caps_and_scope\")"
+          ],
+          "old_start_line": 248,
+          "new_start_line": 307
+        },
+        {
+          "old_lines": [
+            "             and data.resolve() == data and data.is_dir(), \"physical_data_root_and_explicit_mode\")"
+          ],
+          "new_lines": [
+            "             and data.resolve() == data and spec[\"transport_mode\"] in (\"directory\", \"single_xz\"),",
+            "             \"physical_input_and_explicit_mode\")"
+          ],
+          "old_start_line": 253,
+          "new_start_line": 312
+        },
+        {
+          "old_lines": [
+            "            need(pin[\"path\"] == \"modules/\" + name + \".py\", \"fixed_module_path\")"
+          ],
+          "new_lines": [
+            "            need(pin[\"path\"] == name + \".py\", \"fixed_module_path\")"
+          ],
+          "old_start_line": 261,
+          "new_start_line": 321
+        },
+        {
+          "old_lines": [],
+          "new_lines": [
+            "        archive_members = None",
+            "        transport = {\"mode\": \"directory\", \"compressed_size_not_claimed\": True}",
+            "        if spec[\"transport_mode\"] == \"single_xz\":",
+            "            archive_members, transport = dataset_from_archive(data, spec, originals)",
+            "        else:",
+            "            need(data.is_dir() and spec[\"bundle_pin\"] is None, \"explicit_directory_input\")",
+            "",
+            "        def data_read(pin, cap):",
+            "            if archive_members is not None:",
+            "                body = archive_members[pin[\"path\"]]",
+            "                need(len(body) <= cap, \"member_role_cap\")",
+            "                return body",
+            "            path = data / pin[\"path\"]",
+            "            body, before = read_pin(path, pin, cap)",
+            "            originals.append((path, pin, cap, before))",
+            "            return body",
+            ""
+          ],
+          "old_start_line": 268,
+          "new_start_line": 328
+        },
+        {
+          "old_lines": [
+            "            path = data / pin[\"path\"]",
+            "            raw, before = read_pin(path, pin, 2 << 20)"
+          ],
+          "new_lines": [
+            "            raw = data_read(pin, 2 << 20)"
+          ],
+          "old_start_line": 272,
+          "new_start_line": 349
+        },
+        {
+          "old_lines": [
+            "            originals.append((path, pin, 2 << 20, before))"
+          ],
+          "new_lines": [],
+          "old_start_line": 275,
+          "new_start_line": 351
+        },
+        {
+          "old_lines": [
+            "            path = data / pin[\"path\"]",
+            "            raw, before = read_pin(path, pin, 4 << 20)"
+          ],
+          "new_lines": [
+            "            raw = data_read(pin, 4 << 20)"
+          ],
+          "old_start_line": 293,
+          "new_start_line": 368
+        },
+        {
+          "old_lines": [
+            "            originals.append((path, pin, 4 << 20, before))"
+          ],
+          "new_lines": [],
+          "old_start_line": 296,
+          "new_start_line": 370
+        },
+        {
+          "old_lines": [
+            "            \"files\": observed, \"all_complete_bytes_verified\": True,"
+          ],
+          "new_lines": [
+            "            \"files\": observed, \"all_complete_bytes_verified\": True, \"transport\": transport,"
+          ],
+          "old_start_line": 302,
+          "new_start_line": 375
+        }
+      ],
+      "forward_reverse_full_bytes_equal": true
+    }
+  ],
+  "unpublished_later_monitor197_or_tree730_not_used": true
+}

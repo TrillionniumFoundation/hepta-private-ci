@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.shared-policy-ndu-training.exact-delta.v1",
+  "before": {
+    "git_blob": "e0f0ae065b895e80d28069a9685a9d6a87c905be",
+    "bytes": 55754,
+    "sha256": "c2fd5922a264590d847ef32d624f412fde551e71496e20784f531ca3fc411a44"
+  },
+  "after": {
+    "git_blob": "070b41464ae7992d1b91a9ebc4a8806561199619",
+    "bytes": 55985,
+    "sha256": "40488038f1dd91926a5f76f0ee9a8dcc6667aba3d7820327de88e7bfeb4769b7"
+  },
+  "changes": [
+    {
+      "offset": 15788,
+      "before": "def admit_environment():\n    global PROCESS_BIRTH\n",
+      "after": "def admit_environment():\n    global PROCESS_BIRTH\n    require(sys.implementation.name == \"cpython\" and sys.version_info[:3] == (3, 13, 18),\n            \"fixed_cpython_3_13_18\")\n"
+    },
+    {
+      "offset": 17853,
+      "before": "            and resources[\"code_sha256\"] == sha(source)\n",
+      "after": "            and resources[\"code_sha256\"] == sha(source)\n            and resources[\"python\"] == sys.version and resources[\"python_executable\"] == sys.executable\n"
+    }
+  ],
+  "reason": "ROOT execution-preparation amendment: require fixed CPython3.13.18 and bind normal resource Python receipt to this process; no mathematical/optimizer/input change",
+  "old_source_executed": false,
+  "forward_and_reverse_exact": true
+}
