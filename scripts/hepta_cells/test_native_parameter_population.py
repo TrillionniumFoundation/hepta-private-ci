@@ -264,6 +264,7 @@ class TestNativeParameterPopulation(unittest.TestCase):
         first = session.step("pred", "step:0", self.payload(0))
         saved = session.snapshot
         self.owner.close()
+        self.previous_native = self.native
         self.native = NativeTemporalRuntime(self.library, self.library_sha)
         self.owner = CellOwner(self.path)
         self.addCleanup(self.owner.close)
