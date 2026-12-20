@@ -58,6 +58,7 @@ pub mod material;
 pub mod native;
 #[path = "neuron_control.rs"]
 pub mod neuron;
+pub use feature::request::NeuronFeatureJournalRecordV1;
 pub use feature_readback::NeuronFeatureRecordQuery;
 
 #[cfg(feature = "qualification-owned-file-read")]

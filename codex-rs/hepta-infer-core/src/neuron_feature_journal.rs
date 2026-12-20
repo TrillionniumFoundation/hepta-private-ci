@@ -24,6 +24,8 @@ use crate::verify_neuron_feature_receipt_v1;
 
 #[path = "neuron_feature_journal_codec.rs"]
 mod codec;
+#[path = "neuron_feature_request_journal.rs"]
+pub(super) mod request;
 use codec::ReceiptWire;
 use codec::RequestWire;
 use codec::RuntimeWire;
@@ -53,6 +55,7 @@ pub struct NeuronFeatureRecordV1 {
 #[derive(Debug, Default)]
 pub(super) struct NeuronFeatureJournal {
     pub(super) records: BTreeMap<String, NeuronFeatureRecordV1>,
+    pub(super) requests: request::NeuronFeatureRequestJournal,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -178,8 +181,12 @@ impl DurableInferenceControl {
     }
 }
 
-/// The two retained V1 encodings share a prefix. Probe only their discriminator;
+/// The three retained V1 encodings share a prefix. Probe only their discriminator;
 /// the selected complete decoder still rejects duplicate and unknown fields.
+pub(super) fn request_event_limit(json: &str) -> Result<Option<usize>, Error> {
+    Ok(request::is_request_event(json)?.then_some(request::MAX_EVENT_BYTES))
+}
+
 pub(super) fn is_legacy_event(json: &str) -> Result<bool, Error> {
     #[derive(Deserialize)]
     struct Format {
@@ -191,12 +198,21 @@ pub(super) fn is_legacy_event(json: &str) -> Result<bool, Error> {
 }
 
 impl NeuronFeatureJournal {
+    pub(super) fn is_empty(&self) -> bool {
+        self.records.is_empty() && self.requests.records.is_empty()
+    }
+
+    pub(super) fn same_retained_state(&self, other: &Self) -> bool {
+        self.records == other.records && self.requests.records == other.requests.records
+    }
+
     pub(super) fn pending_response_bytes(&self) -> u64 {
         self.records
             .values()
             .filter(|record| record.receipt.is_none())
             .count() as u64
             * MAX_EVENT_BYTES as u64
+            + self.requests.pending_receipt_bytes()
     }
 
     pub(super) fn replay(
@@ -204,6 +220,9 @@ impl NeuronFeatureJournal {
         json: &str,
         controls: &BTreeMap<String, RequestRecord>,
     ) -> Result<(), Error> {
+        if request::is_request_event(json)? {
+            return self.requests.replay(json, controls, &self.records);
+        }
         if json.len() + JOURNAL_PREFIX.len() + 1 > MAX_EVENT_BYTES {
             return Err(Error::CapacityExceeded);
         }
@@ -242,7 +261,7 @@ impl NeuronFeatureJournal {
                     admitted_at_ms: *admitted_at_ms,
                 };
                 let id = dispatch.request.request_id.as_str().to_string();
-                if self.records.contains_key(&id) {
+                if self.records.contains_key(&id) || self.requests.records.contains_key(&id) {
                     return Err(Error::Conflict);
                 }
                 let control = controls.get(&id).ok_or(Error::RequestNotFound)?;
@@ -306,29 +325,43 @@ impl NeuronFeatureJournal {
         if observation.request_id != request_id {
             return Err(Error::Conflict);
         }
-        let Some(receipt) = self
-            .records
-            .get(request_id)
-            .and_then(|record| record.receipt.as_ref())
-        else {
-            return Ok(());
-        };
-        let status = match receipt.status {
-            NeuronFeatureTerminalStatusV1::Succeeded => Some(RequestState::Completed),
-            NeuronFeatureTerminalStatusV1::Failed => Some(RequestState::Failed),
-            NeuronFeatureTerminalStatusV1::Cancelled => Some(RequestState::Cancelled),
-            NeuronFeatureTerminalStatusV1::Indeterminate => None,
-        };
-        let output = (receipt.status == NeuronFeatureTerminalStatusV1::Succeeded)
-            .then(|| receipt.output_digest.to_string());
-        if observation.terminal_observed != status.is_some()
-            || observation.terminal_status != status
-            || observation.output_digest != output
+        for receipt in [
+            self.records
+                .get(request_id)
+                .and_then(|record| record.receipt.as_ref()),
+            self.requests
+                .records
+                .get(request_id)
+                .and_then(|record| record.receipt.as_ref()),
+        ]
+        .into_iter()
+        .flatten()
         {
-            return Err(Error::Conflict);
+            validate_receipt_settlement(receipt, observation)?;
         }
         Ok(())
     }
+}
+
+fn validate_receipt_settlement(
+    receipt: &NeuronFeatureReceiptV1,
+    observation: &TerminalObservation,
+) -> Result<(), Error> {
+    let status = match receipt.status {
+        NeuronFeatureTerminalStatusV1::Succeeded => Some(RequestState::Completed),
+        NeuronFeatureTerminalStatusV1::Failed => Some(RequestState::Failed),
+        NeuronFeatureTerminalStatusV1::Cancelled => Some(RequestState::Cancelled),
+        NeuronFeatureTerminalStatusV1::Indeterminate => None,
+    };
+    let output = (receipt.status == NeuronFeatureTerminalStatusV1::Succeeded)
+        .then(|| receipt.output_digest.to_string());
+    if observation.terminal_observed != status.is_some()
+        || observation.terminal_status != status
+        || observation.output_digest != output
+    {
+        return Err(Error::Conflict);
+    }
+    Ok(())
 }
 
 fn validate_dispatch(
