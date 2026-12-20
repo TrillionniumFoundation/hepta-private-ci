@@ -101,6 +101,8 @@ def inspect_cargo_delta(before, after, policy):
     assert set(local_map) == {
         ("codex-hepta-agent-loop", "0.0.0", None),
         ("codex-hepta-agent-qualification", "0.0.0", None),
+        ("codex-hepta-authbus", "0.0.0", None),
+        ("codex-hepta-evidence", "0.0.0", None),
     }
     new_local = {key for key, row in local_map.items() if row["beforePackage"] is None}
     assert new_local == {("codex-hepta-agent-qualification", "0.0.0", None)}
@@ -339,6 +341,13 @@ def inspect_locked_metadata(raw, source, policy):
     }
     local_rules = policy["reviewedLocalPackages"]
     assert len(members) == local_rules["expectedWorkspaceMembers"]
+    expected_member_manifests = {
+        source / relative for relative in local_rules["workspaceMemberManifests"]
+    }
+    assert len(expected_member_manifests) == local_rules["expectedWorkspaceMembers"]
+    assert {
+        Path(packages[member]["manifest_path"]) for member in members
+    } == expected_member_manifests
     bindings = []
     for row in local_rules["packages"]:
         name, version, kind = row["identity"]
