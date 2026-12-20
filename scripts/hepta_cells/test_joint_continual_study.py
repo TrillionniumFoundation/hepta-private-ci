@@ -10,12 +10,23 @@ from collections import defaultdict
 import numpy as np
 
 from .joint_continual_study import confirm_case, select
-from .joint_continual_support import StudyOwner, combinations, initial_pair, margins, panel, propose, save_pair
+from .joint_continual_support import (
+    StudyOwner,
+    combinations,
+    initial_pair,
+    margins,
+    panel,
+    propose,
+    save_pair,
+)
 
 
 class JointContinualTests(unittest.TestCase):
     def setUp(self):
-        path = Path(__file__).resolve().parents[2] / "research/seven_cell_audit_20261219/joint_continual_protocol.json"
+        path = (
+            Path(__file__).resolve().parents[2]
+            / "research/seven_cell_audit_20261219/joint_continual_protocol.json"
+        )
         self.p = json.loads(path.read_text())
 
     def test_joint_and_strong_sequential_each_have_a_failure_example(self):
@@ -24,7 +35,9 @@ class JointContinualTests(unittest.TestCase):
         for u, v, joint, sequential in ((3, -2, [0, 1], []), (1, -2, [], [0])):
             gate = [risk(z) for z in (0, u, v, u + v)]
             self.assertEqual(select(gate, [0] * 4, 0, "joint", [0, 1], self.p), joint)
-            self.assertEqual(select(gate, [0] * 4, 0, "sequential", [0, 1], self.p), sequential)
+            self.assertEqual(
+                select(gate, [0] * 4, 0, "sequential", [0, 1], self.p), sequential
+            )
         gate = [risk(z) for z in (0, 1.5, 1.5, 3)]
         self.assertEqual(select(gate, [0] * 4, 0, "sequential", [0, 1], self.p), [0])
 
@@ -49,7 +62,9 @@ class JointContinualTests(unittest.TestCase):
         kernel = child[1].kernel
         state = kernel.initial_state("parity")
         for cursor, observation in enumerate(data["episodes"][0]):
-            state = kernel.observe(state, observation, episode_id="parity", cursor=cursor)
+            state = kernel.observe(
+                state, observation, episode_id="parity", cursor=cursor
+            )
         logits = kernel.predict(state, [0.0], episode_id="parity")
         _, batch = margins(child, data, p, defaultdict(int), "test")
         self.assertAlmostEqual(batch[0], logits[1] - logits[0], places=12)
@@ -59,16 +74,30 @@ class JointContinualTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             models = [save_pair(root, "initial", pair)]
-            case = dict(seed=101, rho=1, models=models, initial=pair, arms={}, root=root)
+            case = dict(
+                seed=101, rho=1, models=models, initial=pair, arms={}, root=root
+            )
             seal = root / "SEALED_MODELS.json"
-            seal.write_text(json.dumps(dict(cases=[dict(seed=101, rho=1, models=models)])))
+            seal.write_text(
+                json.dumps(dict(cases=[dict(seed=101, rho=1, models=models)]))
+            )
             pair[1].kernel._model.params["Wh"][0, 0] += 1
-            with patch("hepta_cells.joint_continual_study.panel", side_effect=AssertionError("unsealed data access")):
+            with patch(
+                "hepta_cells.joint_continual_study.panel",
+                side_effect=AssertionError("unsealed data access"),
+            ):
                 with self.assertRaises(ValueError):
                     confirm_case(case, self.p, seal)
 
     def test_real_consumption_across_partial_then_group_adoption(self):
-        p = dict(self.p, train_rows=2, episode_length=2, hidden_dim=2, mem_steps=1, pred_steps=1)
+        p = dict(
+            self.p,
+            train_rows=2,
+            episode_length=2,
+            hidden_dim=2,
+            mem_steps=1,
+            pred_steps=1,
+        )
         current = initial_pair(p, 101)
         with tempfile.TemporaryDirectory() as directory:
             bridge = StudyOwner(Path(directory) / "owner.sqlite", current, p)
@@ -76,11 +105,26 @@ class JointContinualTests(unittest.TestCase):
                 for batch, chosen, expected in ((0, [0], 1), (1, [0, 1], 9)):
                     data = panel(p, 101, 1, 0, batch, "train", 2, clock=batch + 2)
                     source, parts = bridge.observe(current, data)
-                    candidate, _ = propose(source, data, p, "test:" + str(batch), bridge.meter)
-                    current, receipt = bridge.adopt(source, candidate, parts, chosen,
-                        dict(arm="joint" if batch else "sequential", purpose="test-only owner authorization"))
+                    candidate, _ = propose(
+                        source, data, p, "test:" + str(batch), bridge.meter
+                    )
+                    current, receipt = bridge.adopt(
+                        source,
+                        candidate,
+                        parts,
+                        chosen,
+                        dict(
+                            arm="joint" if batch else "sequential",
+                            purpose="test-only owner authorization",
+                        ),
+                    )
                     self.assertEqual(receipt["consumed"], expected)
-                self.assertEqual(bridge.owner.db.execute("SELECT count(*) FROM population_consumed").fetchone()[0], 10)
+                self.assertEqual(
+                    bridge.owner.db.execute(
+                        "SELECT count(*) FROM population_consumed"
+                    ).fetchone()[0],
+                    10,
+                )
             finally:
                 bridge.owner.close()
 
