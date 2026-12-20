@@ -1,0 +1,204 @@
+{
+  "clocks": {
+    "end": {
+      "perf_counter_ns": 1273430549297995,
+      "pid": 2861956,
+      "process_time_ns": 12629956873,
+      "thread_id": 139995115909632,
+      "thread_time_ns": 12629958216
+    },
+    "process_cpu_seconds": 11.912638864,
+    "start": {
+      "perf_counter_ns": 1273404712423548,
+      "pid": 2861956,
+      "process_time_ns": 717318009,
+      "thread_id": 139995115909632,
+      "thread_time_ns": 717320123
+    },
+    "thread_cpu_seconds": 11.912638093,
+    "wall_seconds": 25.836874447
+  },
+  "cost_scope": "count executed dense products in the frozen linear head and GRU forward/BPTT code; report observed wall/CPU separately; exclude scalar arithmetic, optimizer elementwise work, I/O from dense MAC; energy and physical peak memory unmeasured",
+  "cpu_accounting": "process CPU includes all threads; overlapping case/arm process-clock spans must not be summed; thread CPU belongs to the recording thread",
+  "denominators": {
+    "arm_count": 4,
+    "correlation_count": 3,
+    "family_count": 2,
+    "introduced_task_counts": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "phase_count": 4,
+    "sampling_unit": "seed"
+  },
+  "development_replay_of": null,
+  "driver_sha256": "c97174c0d94dc310c9df2a5ba521c0011fd4eb4e73a34505bb9109efbd73edb6",
+  "execution_workers": 1,
+  "fit_performed": false,
+  "fit_shard_clocks": [
+    {
+      "clocks": {
+        "end": {
+          "perf_counter_ns": 883209709949,
+          "pid": 2356,
+          "process_time_ns": 196489679631,
+          "thread_id": 137638380474496,
+          "thread_time_ns": 298471572
+        },
+        "process_cpu_seconds": 196.217101279,
+        "start": {
+          "perf_counter_ns": 608064570613,
+          "pid": 2356,
+          "process_time_ns": 272578352,
+          "thread_id": 137638380474496,
+          "thread_time_ns": 272579943
+        },
+        "thread_cpu_seconds": 0.025891629,
+        "wall_seconds": 275.145139336
+      },
+      "fit_shard_sha256": "fe026a025b0298ca185fbe0d74754350af4e9d8c072cdc4dce1785008bd946e0",
+      "protocol_file_sha256": "52c4f908f2a2918a9c2f011b044e6fcfb0dfa011b7efb72c2c559a41b6f26e15",
+      "shard_index": 0
+    },
+    {
+      "clocks": {
+        "end": {
+          "perf_counter_ns": 2004096860490,
+          "pid": 6112,
+          "process_time_ns": 284168858146,
+          "thread_id": 139261646721152,
+          "thread_time_ns": 499302917
+        },
+        "process_cpu_seconds": 283.689801577,
+        "start": {
+          "perf_counter_ns": 1558886112236,
+          "pid": 6112,
+          "process_time_ns": 479056569,
+          "thread_id": 139261646721152,
+          "thread_time_ns": 479058534
+        },
+        "thread_cpu_seconds": 0.020244383,
+        "wall_seconds": 445.210748254
+      },
+      "fit_shard_sha256": "58b304f2e7fb455469c1ba6842d553273fd5d14696cef6789d2f43b6b606ce9c",
+      "protocol_file_sha256": "419ac5a6a08910da1ff3500b9b46f8555c89f2c2220b2035da7bf1b7ff8e0798",
+      "shard_index": 1
+    }
+  ],
+  "inferential_claims": false,
+  "native_adoption": false,
+  "parent_cpu_seconds": 11.912638864,
+  "partition": "confirmation",
+  "primary_comparison": "joint_minus_enumeration",
+  "primary_mean_delta": 0.013620199774550298,
+  "rsi_claim": false,
+  "schema": "hepta.joint-continual-result.v2",
+  "scope": "synthetic mechanism/owner study with four real trajectories; no general held-out or long-term dominance, real agent efficacy, native HIA deployment, global NDU, seven learned competencies, or RSI claim",
+  "seed_aggregates": [
+    {
+      "arms": {
+        "enumeration": 0.67639606320089,
+        "frozen": 0.8650351169051774,
+        "joint": 0.6765269189918541,
+        "sequential": 0.6948019017444421
+      },
+      "enumeration_minus_sequential": -0.018405838543552155,
+      "joint_minus_enumeration": 0.00013085579096416833,
+      "joint_minus_sequential": -0.018274982752587987,
+      "seed": 2026121941
+    },
+    {
+      "arms": {
+        "enumeration": 0.6560812679349407,
+        "frozen": 0.9682490387875466,
+        "joint": 0.6524035747308671,
+        "sequential": 0.66047175782558
+      },
+      "enumeration_minus_sequential": -0.004390489890639282,
+      "joint_minus_enumeration": -0.0036776932040736288,
+      "joint_minus_sequential": -0.00806818309471291,
+      "seed": 2026121942
+    },
+    {
+      "arms": {
+        "enumeration": 0.831762726707382,
+        "frozen": 1.24989259053119,
+        "joint": 0.85981594991534,
+        "sequential": 0.8503968611588402
+      },
+      "enumeration_minus_sequential": -0.018634134451458118,
+      "joint_minus_enumeration": 0.028053223207958,
+      "joint_minus_sequential": 0.009419088756499883,
+      "seed": 2026121943
+    },
+    {
+      "arms": {
+        "enumeration": 0.9892030811031917,
+        "frozen": 1.323141555622408,
+        "joint": 0.9899880647820218,
+        "sequential": 0.9913641014073961
+      },
+      "enumeration_minus_sequential": -0.0021610203042043974,
+      "joint_minus_enumeration": 0.0007849836788301756,
+      "joint_minus_sequential": -0.0013760366253742218,
+      "seed": 2026121944
+    },
+    {
+      "arms": {
+        "enumeration": 0.8277453290450444,
+        "frozen": 1.5835813738604128,
+        "joint": 0.8067886166213359,
+        "sequential": 0.8338382162026267
+      },
+      "enumeration_minus_sequential": -0.006092887157582272,
+      "joint_minus_enumeration": -0.020956712423708446,
+      "joint_minus_sequential": -0.027049599581290718,
+      "seed": 2026121945
+    },
+    {
+      "arms": {
+        "enumeration": 0.7417641340526187,
+        "frozen": 1.1138583940623885,
+        "joint": 0.8041546739104127,
+        "sequential": 0.7417868159102415
+      },
+      "enumeration_minus_sequential": -2.2681857622885992e-05,
+      "joint_minus_enumeration": 0.06239053985779408,
+      "joint_minus_sequential": 0.062367858000171195,
+      "seed": 2026121946
+    },
+    {
+      "arms": {
+        "enumeration": 0.7777401249458591,
+        "frozen": 1.3117955363385263,
+        "joint": 0.7961686075294336,
+        "sequential": 0.7758151800361827
+      },
+      "enumeration_minus_sequential": 0.0019249449096764293,
+      "joint_minus_enumeration": 0.018428482583574546,
+      "joint_minus_sequential": 0.020353427493250975,
+      "seed": 2026121947
+    },
+    {
+      "arms": {
+        "enumeration": 0.789784259766345,
+        "frozen": 1.4523048113017598,
+        "joint": 0.8135921784714085,
+        "sequential": 0.789784259766345
+      },
+      "enumeration_minus_sequential": 0.0,
+      "joint_minus_enumeration": 0.02380791870506349,
+      "joint_minus_sequential": 0.02380791870506349,
+      "seed": 2026121948
+    }
+  ],
+  "seed_groups": 8,
+  "smoke": false,
+  "status": "COMPLETED_DESCRIPTIVE",
+  "thread_cpu_seconds": 11.912638093,
+  "total_cases": 24,
+  "wall_seconds": 25.836874447,
+  "wall_seconds_scope": "cold copy/restore/confirmation stage only; fit clocks are separate and potentially overlapping"
+}

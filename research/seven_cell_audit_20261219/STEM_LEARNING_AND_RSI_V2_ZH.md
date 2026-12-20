@@ -66,15 +66,15 @@ C_i=(F_i,U_i,h_i,w_i,o_i,M_i,\sigma_i),
 
 主比较“联合减顺序”为 **+0.01673243665**；8 个 seed 中 5 个为正。这个结果支持继续研究协同选择，却不支持宣布联合更新已经胜出。不能删除不利 seed，也不能在同一确认数据上调阈值后将其重新称为确认。
 
-下一轮 v2 已固定四组：冻结、强顺序、全取或全拒联合、完整四组合枚举。枚举与联合都可使用原子 group 采纳；顺序采用两次有序单点采纳。这样才能区分“选择了哪个组合”和“如何发布选定组合”。协议使用全新的开发与确认 seed，主比较是 joint minus enumeration。[S6]
+v2 四组完整确认现已完成：冻结、强顺序、全取或全拒联合、完整四组合枚举。确认平均 NLL 分别为 **1.2334823022、0.7922823868、0.7999298231、0.7863096233**；主比较 joint minus enumeration 为 **+0.013620199774550298**，8 个新 seed 中 6 个为正。枚举与联合都可使用原子 group 采纳；顺序按门控结果采用 0、1 或 2 次有序单点采纳。因此应分别评价“选择了哪个组合”和“如何发布选定组合”，不能把事务一致性当成联合策略胜出的证据。[S6]
 
-v2 另保存 warmup、old、train、gate 数组、在线无标签输入、反馈释放时钟、完整模型/Adam 状态和被消耗观测。先完成两份固定训练分片的全部 24 个案例，再形成共同 seal；冷恢复所有模型后才生成确认数据。该设计增加可复核范围，仍不等于独立保管了标签来源或证明全部物理资源成本。
+v2 保存了 warmup、old、train、gate 数组、在线无标签输入、反馈释放时钟、完整模型/Adam 状态和被消耗观测。两份 Colab 分片已正式 COLLECTED、release confirmed；prepare 合计恢复 1,848 个 sealed pair 与 24 个 prewarmup pair。全部 24 案例形成共同 seal 后，confirm 子进程再次恢复 1,848 个 sealed pair 才生成确认数据；独立新进程 verifier 再覆盖 sealed/prewarmup 并重算 1,440 个 gate panel，状态 VERIFIED。原失败、未知状态和回收记录全部保留；没有改写不利 seed。该证据仍不等于逐 optimizer step 重训、独立标签保管或全部物理成本证明。[S6]
 
 ## 6. 三项可以成立的数学结论
 
 ### 6.1 同一候选对上的有限集合选择
 
-令四组合为 \(00,10,01,11\)，其中 00 是现有 MEM/PRED，另外三个分别替换一个或两个组件。将满足预先声明的 gate 改善和旧任务约束的组合纳入 \(\mathcal F\)，并保留 00 作为不变选项。选取
+令四组合为 \(00,10,01,11\)，其中 00 是现有 MEM/PRED，另外三个分别替换一个或两个组件。先要求 source 00 满足绝对 old guard，否则终止该案例；将满足预先声明的 gate 改善和旧任务约束的组合纳入 \(\mathcal F\)，并保留已验证的 00 作为不变选项。选取
 
 \[
 j^*=\arg\min_{j\in\mathcal F}\widehat L_{gate}(j),
@@ -119,6 +119,7 @@ r=B\sqrt{\frac{2\log(M/\alpha)}{n}}.
 | Perks、Petkova、Sawtell，Nature，2026-09-02 | 连接组、记录和计算模型揭示多处可塑性在特定感觉预测回路中协同 | 用联合反事实和连接消融检验协同；单点学习通过不足以推定回路改善。[R3] |
 | Bowler 等，Nature Neuroscience，2026-09-03 | RNN 与小鼠研究显示早期经验结构影响后续策略与概括 | 除更长训练外，还要控制课程顺序和任务提示；跨任务复用应在新组合上测量。[R4] |
 | Rosseau 等，ICML 2026 | 通过动力等距研究持续学习的可塑性维护 | 同时记录新任务学习速度、有效秩和休眠单元；把维护计算纳入总成本。[R5] |
+| Vock、Meisel，Nature Communications，2026-12-18 | CritL 在所研究任务中调节网络动力学，并改善持续学习表现；最大奇异值并不描述完整谱 | 已对本项目开发样本的 GRU 状态 Jacobian 做解析/有限差分核对及完整谱诊断；这是状态敏感度测量，尚未实现或验证该论文的输入输出 CritL 方法。[R7] |
 | Zhao 等，ICML 2026 | 经验因果干预显示，部分自演化代理可能忽略或误用压缩经验 | MEM/LEARN 应加入删除、打乱、替换经验的干预；版本变化或答案改善不足以证明真正使用了经验。[R6] |
 
 细胞类型特异的更新规则、多时间尺度反馈和结构化连接值得研究，但它们尚未提供一个可直接搬入产品、并保证通用智能持续增长的完整算法。把这些机制转化为带对照的可执行变化，才是本项目需要完成的工作。
@@ -129,7 +130,7 @@ r=B\sqrt{\frac{2\log(M/\alpha)}{n}}.
 
 当前主线实际可见的是 `AuthorityLeaseVerifier`、不透明 `LeaseVerifiedUseToken` 和 worker 的 FinalUse 校验路径。`SharedComputePermit`、`CellExecutionLease`、`CircuitExecutionLease` 不是此次精确基线里可以直接调用的既有类型，不应为了完成图示而制造宽松替代许可。[S3]
 
-`bbe2f802` 已将完整 feature 请求、选定 runtime、数值结果及测量放入同一个独占 journal；待定操作为终态回执预留空间，重启时从实际数组重建摘要。它保持原资源 reservation，也不授予执行或结算权限。下一层需通过现有 `run_authorized` 路径，把完整请求和 runtime 绑定到实际 worker；旧 microbatch V1 的摘要含义必须保留，不可静默改成新 profile。
+`bbe2f802` 已将完整 feature 请求、选定 runtime、数值结果及测量放入同一个独占 journal；待定操作为终态回执预留空间，重启时从实际数组重建摘要。后续 A/B 接线已经将完整 FeaturePlanV2 与实际 FinalUse worker、ordinary control 和 worker metrics 两份持久日志连接；C provider 在 main `2ac92f4` 实际加载固定 Sequence Reader 参数、观察 executable 映像并执行真实 Q24 算子。最终库门 161/161、0 skipped、retries 0，fix/fmt 后九文件与测试源码一致。冷恢复覆盖同一测试进程中的 drop/open；测试发行方仍为明确 fixture。普通 Agentd bootstrap、真实未消费 feature grant issuer、Cell/Circuit 当前 admission 仍需接通。旧 microbatch V1 摘要语义保持独立。[S10]
 
 HIA 开发顺序应为：冻结 MEM kernel 的功能与恢复一致性 → 真正可消费的 ordinary inference 路径 → 一个局部更新器及其完整状态 → 时序 kernel → 多组件共同版本发布。每一步都同时保留参照实现与任务质量评价。Q12/Q24 数值正确、HIA 机器码被实际调用、任务质量改善和产品使用新模型，是四个各自需要证据的事项。
 
@@ -157,13 +158,15 @@ HIA 开发顺序应为：冻结 MEM kernel 的功能与恢复一致性 → 真�
 
 [S5] [冻结 v1 完整确认](JOINT_CONTINUAL_CONFIRMATION_V1.md)、[全部 seed 数值](results/joint_continual_confirmation_v1.json)、[作图程序](plot_joint_continual_v1.py)。
 
-[S6] [冻结 v2 四组协议](joint_continual_protocol_v2.json)、[完整 seal 冷确认修复](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fe38f5084f75dbed307c82c597539c5462d4fefd)。本文发表时 v2 完整确认结果尚未产生；开发样本和负控不是确认结果。
+[S6] [冻结 v2 四组协议](joint_continual_protocol_v2.json)、[完整确认和成本范围](JOINT_CONTINUAL_CONFIRMATION_V2.md)、[全部 seed 原始数值](results/joint_continual_confirmation_v2.json)、[明确标记的冷复核摘要](results/joint_continual_cold_summary_v2.json)。科学源码冻结于 `423817d64e5f07251c0dc9d9bf4f0b75506e46af`；v1/v2 协议和 seed 不同，不能据均值变化宣称跨版本因果收益。
 
 [S7] [原生资格验证及精确 adapter 身份](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d0f4e4852580f7a810ceea49a64a1a5ef25b6ec/research/seven_cell_audit_20261219/NATIVE_CORE_QUALIFICATION.md)。该分支来自现有 HIA 产品候选；未改写原有 HIA 分支。
 
 [S8] [四组合选择实现](../../scripts/hepta_cells/joint_continual_selection_v2.py)与[独立冷复核](../../scripts/hepta_cells/joint_continual_verify_v2.py)。
 
 [S9] [新鲜 gate 的完整推导](FRESH_GATE_DERIVATION.md)、[精确二项式核算](check_fresh_gate_bound.py)及[原始结果](results/fresh_gate_exact_binomial_v1.json)。
+
+[S10] [实际 Sequence Reader provider 和最终行为门](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2ac92f4bc93dca813b7954177371a08df951ebb1)，其三片提交各 285、500、631 变动行；完整首次失败和成功日志在 `Hepta_Sequence_Reader_Provider_Evidence_20261219.tar.xz` 中。[多轮风险与功效成本](FRESH_GATE_MULTIROUND_COST.md)已提供精确有限分布核算，生产统计预算账本仍未接入。
 
 ## 正式研究来源
 
@@ -178,3 +181,5 @@ HIA 开发顺序应为：冻结 MEM kernel 的功能与恢复一致性 → 真�
 [R5] Rosseau, Müller, Nowe. *Preserving Plasticity in Continual Learning via Dynamical Isometry*. ICML 2026, PMLR 306. https://proceedings.mlr.press/v306/rosseau26a.html
 
 [R6] Zhao et al. *Large Language Model Agents Are Not Always Faithful Self-Evolvers*. ICML 2026, PMLR 306:162243–162268. https://proceedings.mlr.press/v306/zhao26aw.html
+
+[R7] Vock, Meisel. *Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse*. Nature Communications, 2026-12-18. https://doi.org/10.1038/s41467-026-79645-9 。对应本项目开发诊断见 [PRED 状态敏感度](PRED_STATE_SENSITIVITY_V1_ZH.md)；该诊断不声称任务质量、临界性或可塑性已经改善。
