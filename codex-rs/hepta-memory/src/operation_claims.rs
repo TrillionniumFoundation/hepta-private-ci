@@ -89,20 +89,39 @@ pub(crate) async fn claim(
         now_unix_ms,
         lease_duration_ms,
     )?;
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
+    let mut transaction = store.begin_write_transaction().await?;
+    let result = claim_tx(
+        transaction.transaction(),
+        store,
+        operation_id,
+        owner_generation,
+        fencing_token,
+        now_unix_ms,
+        lease_duration_ms,
+    )
+    .await;
+    let row = transaction.finish(result).await?;
+    Ok(to_receipt(operation_id, &row))
+}
+
+async fn claim_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    store: &CognitiveStore,
+    operation_id: &str,
+    owner_generation: u64,
+    fencing_token: &str,
+    now_unix_ms: u64,
+    lease_duration_ms: u64,
+) -> Result<ClaimRow, LocalLeaseOutboxError> {
     verify_operation_fence(
-        &mut transaction,
+        transaction,
         store,
         operation_id,
         owner_generation,
         fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, operation_id).await?;
+    let previous = latest_claim(transaction, operation_id).await?;
 
     #[cfg(not(feature = "hia-native"))]
     let (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms) = {
@@ -113,11 +132,7 @@ pub(crate) async fn claim(
                         && previous.fencing_token == fencing_token
                         && now_unix_ms < previous.lease_expires_at_unix_ms
                     {
-                        transaction
-                            .commit()
-                            .await
-                            .map_err(crate::cognitive_store::unavailable)?;
-                        return Ok(to_receipt(operation_id, previous));
+                        return Ok(previous.clone());
                     }
                     if now_unix_ms < previous.lease_expires_at_unix_ms {
                         return Err(LocalLeaseOutboxError::StaleFence(
@@ -189,15 +204,11 @@ pub(crate) async fn claim(
                 let previous = previous.as_ref().ok_or_else(|| {
                     native_transition::boundary("Memory claim replay has no previous row")
                 })?;
-                transaction
-                    .commit()
-                    .await
-                    .map_err(crate::cognitive_store::unavailable)?;
-                return Ok(to_receipt(operation_id, previous));
+                return Ok(previous.clone());
             }
         };
     let row = append_claim(
-        &mut transaction,
+        transaction,
         operation_id,
         previous.as_ref(),
         attempt,
@@ -209,11 +220,7 @@ pub(crate) async fn claim(
         now_unix_ms,
     )
     .await?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(to_receipt(operation_id, &row))
+    Ok(row)
 }
 
 pub(crate) async fn renew(
@@ -689,3 +696,7 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
     i64::try_from(value)
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
+
+#[cfg(test)]
+#[path = "operation_claim_settlement_tests.rs"]
+mod settlement_tests;
