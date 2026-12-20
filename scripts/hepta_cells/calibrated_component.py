@@ -9,7 +9,7 @@ episode inference; no recurrent stream is migrated or trained here.
 
 import numpy as np
 
-from .bundle import validate_local_update
+from .bundle import REQUIRED, validate_local_update
 from .component_types import CellError, digest
 from .semantic import (
     CallableFeatureBackend,
@@ -42,6 +42,13 @@ class CalibratedCombiner:
         ):
             raise CellError("the canonical frozen MEM/GRU pair is required")
         self._mem, self._pred = pair
+        expected_binding = SemanticBinding(
+            *(digest(["joint-continual-input-v1", name]) for name in REQUIRED[:5])
+        )
+        if self._mem._cell.binding != expected_binding:
+            raise CellError(
+                "only the original identity MEM provider without a domain is admitted"
+            )
         head, config = self._mem._cell.head, self._pred.kernel.config
         if (
             head.first.shape != (11, 2)

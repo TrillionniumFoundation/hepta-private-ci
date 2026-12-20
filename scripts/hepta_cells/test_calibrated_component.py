@@ -8,7 +8,7 @@ from .bundle import Bundle
 from .calibrated_component import CalibratedCombiner
 from .component_types import Budget, CellError, Partition, StepContext, digest
 from .joint_continual_support import initial_pair
-from .semantic import LocalHead, SemanticCell
+from .semantic import FrozenDomainAdapter, LocalHead, SemanticCell
 from .semantic_component import SemanticComponent, semantic_bundle
 
 
@@ -91,6 +91,17 @@ class CalibratedComponentTests(unittest.TestCase):
         np.testing.assert_array_equal(
             step(restored, values).output["logits"], scaled.output["logits"]
         )
+
+    def test_another_semantic_provider_or_domain_is_not_silently_bypassed(self):
+        mem, pred = source_pair()
+        adapter = FrozenDomainAdapter(mem._cell.binding, 2.0 * np.eye(11))
+        binding = mem._pool.register_domain(adapter)
+        cell = SemanticCell("mem", binding, mem._cell.head, mem._cell.objective)
+        adapted = SemanticComponent(
+            mem._pool, cell, semantic_bundle(cell, "adapted:mem")
+        )
+        with self.assertRaises(CellError):
+            CalibratedCombiner((adapted, pred))
 
     def test_source_pair_changes_are_not_local_calibration_updates(self):
         pair = source_pair()
