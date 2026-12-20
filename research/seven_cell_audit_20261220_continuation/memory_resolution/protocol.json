@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.memory-resolution.protocol.v1",
+  "purpose": "fixed native state-resolution diagnostic, not task-learning evidence",
+  "state_scale": 16777216,
+  "damping_q8": 128,
+  "rotation_q8": [0, 768],
+  "ticks_q8": [16, 64, 256, 512],
+  "physical_horizon_ticks": 8192,
+  "initial_states_q24": [[16777216, 0], [-16777216, 0]],
+  "drive_q12": [0, 0],
+  "bound_fraction_bits": 80,
+  "expected_native_calls": 1376,
+  "expected_cell_updates": 2752,
+  "expected_coordinate_updates": 5504,
+  "training_runs": 0,
+  "teacher_labels": 0,
+  "scientific_seed_count": 0,
+  "forward_library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+  "native_abi": "hepta.hia.temporal-be-q24.v1",
+  "selection_or_retries": false,
+  "acceptance": "all attempted frames retained; Fraction agreement, exact gap bounds, source/library unchanged"
+}
