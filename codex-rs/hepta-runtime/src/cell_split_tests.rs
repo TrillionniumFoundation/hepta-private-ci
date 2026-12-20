@@ -1,3 +1,5 @@
+use std::fs;
+
 use super::*;
 use codex_hepta_types::Generation;
 use tempfile::tempdir;
@@ -282,6 +284,45 @@ fn committed_journal_reopens_with_children_and_witness() {
     assert_eq!(reopened.journal_head(), head);
     assert_eq!(reopened.state().children.len(), 2);
     assert_eq!(reopened.writer_fence(), 8);
+}
+
+#[cfg(unix)]
+#[test]
+fn persistent_journal_requires_an_ordinary_final_entry() {
+    let directory = tempdir().expect("tempdir");
+    let journal = directory.path().join("journal");
+    let alias = directory.path().join("alias");
+    let wrong_kind = directory.path().join("directory");
+    let parent = parent();
+    let plan = plan(&parent);
+    let handoff = digest("handoff");
+    let owner = CellSplitMigrationOwnerV1::create_persistent(
+        &journal,
+        plan.clone(),
+        handoff,
+        parent,
+        children(),
+    )
+    .expect("valid journal");
+    std::os::unix::fs::symlink(&journal, &alias).expect("create fixture alias");
+    std::fs::create_dir(&wrong_kind).expect("create wrong-kind entry");
+
+    for invalid in [&alias, &wrong_kind] {
+        assert!(matches!(
+            CellSplitMigrationOwnerV1::reopen_persistent(
+                invalid,
+                plan.clone(),
+                handoff,
+                children(),
+            ),
+            Err(CellSplitMigrationError::JournalIo),
+        ));
+    }
+
+    let reopened =
+        CellSplitMigrationOwnerV1::reopen_persistent(&journal, plan, handoff, children())
+            .expect("regular journal remains readable");
+    assert_eq!(reopened.journal_head(), owner.journal_head());
 }
 
 #[test]
