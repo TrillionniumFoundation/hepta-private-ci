@@ -91,6 +91,7 @@ class PopulationPolicy:
         )
         from .semantic_component import SemanticComponent
         from .temporal_component import TemporalComponent
+        from .population_timed import PopulationTimedComponent
 
         spec = self.plan.spec(partition)
         bundle = None
@@ -99,7 +100,7 @@ class PopulationPolicy:
             if component._cell.cell_id != spec.cell_id:
                 raise CellError("semantic component belongs to another logical cell")
             bundle = component.bundle
-        elif type(component) is TemporalComponent:
+        elif type(component) in (TemporalComponent, PopulationTimedComponent):
             family, kernel = "stateful_temporal", component.kernel.config.kind
             if (
                 component.kernel.cell_id != spec.cell_id
@@ -186,6 +187,20 @@ class PopulationPolicy:
         if self.plan is None:
             return
         spec, identity, bundle = self.describe(partition, component)
+        from .population_timed import IMPLEMENTATION, execution_binding
+
+        if IMPLEMENTATION in (current.implementation, identity.implementation):
+            state = json.loads(
+                self.db.execute(
+                    "SELECT state FROM cells WHERE partition=?", (partition.digest,)
+                ).fetchone()["state"]
+            )
+            if (
+                current.implementation != identity.implementation
+                or current.configuration_digest != identity.configuration_digest
+                or state.get("execution_binding") != execution_binding(component)
+            ):
+                raise CellError("timed transition changed encoding or run binding")
         if mode not in ("adopt", "rollback"):
             return
         latest = self.db.execute(

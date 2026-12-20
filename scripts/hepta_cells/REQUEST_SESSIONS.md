@@ -39,6 +39,49 @@ SQLite owner assumptions:
    even when unrelated requests adopt or roll back models. This property does
    not freeze hidden state or assert that the model is accurate.
 
+## Timed kernels in a population
+
+`PopulationTimedComponent` adapts the existing event-time encoding and GRU or
+diagonal kernel to the seven-lineage registry. It separates two kinds of identity:
+
+| Binding | Retained values | Lifetime |
+| --- | --- | --- |
+| Model | Complete bundle, value dimension, mask/elapsed encoding and maximum gap | One admitted logical-cell version |
+| Execution | Episode, clock owner/domain/boot and starting microsecond | One run or request partition |
+
+Two runs can therefore share a model while starting at different times or on
+different clock boots. The observed values, missing-value mask and actual elapsed
+seconds still reach the existing kernel. Changing the elapsed gap is not replaced
+by advancing an event counter. This remains an event-updated model.
+
+For a new request the host loader supplies a `PopulationTimedComponent` with that
+request's declared `TimeContract` and `start_us`. Admission retains its exact
+`execution_binding` in the session alongside the model vector. The complete
+record and all partitions commit together. When loading a retained request, use
+the supplied binding:
+
+```python
+run = binding["execution_binding"]
+component = PopulationTimedComponent(
+    retained_kernel, retained_bundle, partition.run_id,
+    TimeContract(**run["contract"]), run["start_us"],
+)
+```
+
+The binding is absent only during the initial load of a new request. Reopening
+an existing request supplies its original binding even after the host restarts,
+the current clock changes, or a new model is adopted. Returning a component with
+another clock/origin fails before the request creates another operation intent.
+The owner also checks that its retained state carries the same execution binding.
+
+A local adoption may change the permitted model parameters while preserving the
+time encoding and that partition's execution binding. Adoption resets the hidden
+state and clock to the run's declared origin under the existing lifecycle rules.
+A continuing stream that needs a different origin opens a new run; this adapter
+does not migrate live hidden state. Existing request partitions keep their
+original version. The earlier `TimedTemporalComponent` v1 and its saved experiment
+identities are unchanged and are not silently reinterpreted as this new type.
+
 ## Atomic model rollback
 
 `owner.rollback_group(members, adoption_digest, expected_population_digest)`
@@ -99,6 +142,11 @@ initialization failure and actual process exit during the transaction.
 Python processes, resumes temporal state and verifies that replaying the ACT
 receipt does not add a tool-ledger operation. The tests also invoke parent and
 candidate GRUs after population adoption and rollback and compare actual outputs.
+
+`test_population_timed` checks GRU and diagonal kernels on missing observations
+and unequal event gaps, with two distinct origins and clock boots. Its cold child
+process replays the original observation and finishes both an old request and a
+new request after model adoption, using their separately retained clocks/models.
 
 Sessions consume the existing bounded partition/history capacity and are not
 automatically evicted. The implementation supplies no unbounded service lifetime

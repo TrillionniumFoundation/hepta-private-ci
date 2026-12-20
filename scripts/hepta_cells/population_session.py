@@ -19,6 +19,7 @@ from .component_types import (
     digest,
 )
 from .group_adoption import _population_snapshot
+from .population_timed import check_retained_time, execution_binding
 
 
 def _fingerprint(plan_digest, request_id, payload, views):
@@ -65,7 +66,7 @@ def _load(db, request_id, plan):
         ):
             raise CellError("retained request component identity is inconsistent")
         active = db.execute(
-            "SELECT c.identity,c.generation,p.epoch,p.cell_id FROM cells c "
+            "SELECT c.identity,c.generation,c.state,p.epoch,p.cell_id FROM cells c "
             "JOIN population_partitions p ON p.partition=c.partition WHERE c.partition=?",
             (part.digest,),
         ).fetchone()
@@ -77,6 +78,7 @@ def _load(db, request_id, plan):
             or active["cell_id"] != cell_id
         ):
             raise CellError("request partition no longer matches its pinned version")
+        check_retained_time(binding, json.loads(active["state"]), record["run_id"])
         expected[cell_id] = part.digest
         versions.append(
             dict(
@@ -137,7 +139,8 @@ class PopulationSessions:
     """The loader receives (Partition, fixed binding), with no latest-version lookup.
 
     A binding contains identity, identity_digest, bundle, logical_epoch and
-    partition. It must resolve the exact retained artifact and run-specific state.
+    partition. Timed requests also retain execution_binding after initial load.
+    The loader must resolve the exact artifact and original run clock/state.
     Admission holds the owner write transaction while loading and initializing
     bounded components. Session rows are bounded by existing partition/history
     capacities and are never evicted or reopened with a different version vector.
@@ -157,6 +160,10 @@ class PopulationSessions:
         if (
             asdict(identity) != binding["identity"]
             or (bundle.record() if bundle is not None else None) != binding["bundle"]
+            or (
+                "execution_binding" in binding
+                and execution_binding(component) != binding["execution_binding"]
+            )
         ):
             raise CellError("artifact loader returned a different pinned component")
         return component
@@ -218,10 +225,14 @@ class PopulationSessions:
                 retrieval_views=views,
                 bindings=bindings,
             )
-            encoded, session_digest = _bounded_json(record), digest(record)
             components = {
                 key: self._component(binding) for key, binding in bindings.items()
             }
+            for key, component in components.items():
+                clock = execution_binding(component)
+                if clock is not None:
+                    bindings[key]["execution_binding"] = clock
+            encoded, session_digest = _bounded_json(record), digest(record)
             owner.db.execute(
                 "INSERT INTO population_sessions VALUES(?,?,?,?)",
                 (request_id, fingerprint, session_digest, encoded),
@@ -291,6 +302,7 @@ class PopulationSession:
         if (
             asdict(identity) != binding["identity"]
             or (bundle.record() if bundle is not None else None) != binding["bundle"]
+            or execution_binding(component) != binding.get("execution_binding")
         ):
             raise CellError("request component no longer matches its pinned binding")
         return part, component
