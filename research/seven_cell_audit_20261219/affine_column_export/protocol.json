@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.affine-column-qualification.protocol.v1",
+  "status": "PRE_EXECUTION_REVIEW",
+  "construction": "h=b; smallest dyadic S covering each column L1; L1>4 rejects",
+  "source_files": ["column_exporter.py", "check.py", "fixtures.py", "protocol.json", "QUALIFICATION_PLAN.md"],
+  "identity_dependencies_sha256": {
+    "exporter.py": "f78ee0eddda69599f8dd3ca2a5d600bd534138326d14461954f31e4d9afb2a1b",
+    "check.py": "0962581f949750df66fae057a2fc61eb4b7c04867432b5a84a58a71477107d7a",
+    "protocol.json": "ac5c39920d72ee06cd1bb9ee5f9e9c691d4b20323fba644447897e17f2b07c74",
+    "PROOF_AND_PROTOCOL.md": "c0e5d8b37833e14f8b0adad6c801a9612ea3662e859aac2b39c26899d575934a"
+  },
+  "input_sha256": {
+    "initial-mem-2026121941-rho0.npz": "0297ee377b4691a302c87d7c421d15b231441e5b640f42f210a7d2b3fa99564e",
+    "original-weight-selection.json": "7704903505f49d7eadd968c96bb4e3340ffc7edc6a69943845fa6414316d2009",
+    "semantic.py": "f29de91a1e030a2e029cf94ddda5508f666b756d32866911e5e637abd807486c",
+    "semantic-source-readback.json": "124ac7d2ceb8fe306cced478173d2507c61dd3bd7cf47ae9ec3521b3d7b39c90"
+  },
+  "repository_dependencies_sha256": {
+    "scripts/hepta_cells/semantic.py": "f29de91a1e030a2e029cf94ddda5508f666b756d32866911e5e637abd807486c",
+    "scripts/hepta_cells/__init__.py": "471b32b04b9cdd19a98294318d7e6be23c4737e0dc27ab646b5dc2fffe6cd2d1",
+    "research/seven_cell_audit_20261219/hia_gate_numeric_check.py": "ada9dd83d1cf43d18b83b55f9b09188951c5be63d379a81f812219aa267adcbe"
+  },
+  "theory_commit": "0508892430fa53217a05c316348646a866c1ce19",
+  "theory_sha256": "73b2ed971e6326ce70660d81abf18f137720c4ba00972ec02a4a798bcbc82b4a",
+  "Q": 4096,
+  "shape_limits": {"n": [1, 512], "h": "b", "b": [1, 32]},
+  "scales": "exact powers 2^j, j=-12..2; zero column takes 1/Q",
+  "inputs_radii_parameters": "finite binary64 interpreted as exact rational values",
+  "rounding": "exact floor(t+1/2), including negative half ties",
+  "overflow_or_unsupported": "reject; no saturation, domain shrink or fallback",
+  "fixtures": [
+    {"name": "zero_columns", "shape": [2, 2], "rows": 5},
+    {"name": "scale_thresholds", "shape": [1, 6], "rows": 5},
+    {"name": "mixed_radii", "shape": [3, 3], "rows": 5},
+    {"name": "clip_ties_mirror", "shape": [3, 2], "rows": 11},
+    {"name": "bias_ties_extremes", "shape": [1, 4], "rows": 3},
+    {"name": "subnormal_radius", "shape": [1, 2], "rows": 3},
+    {"name": "small_radius_large_coefficient", "shape": [1, 1], "rows": 5},
+    {"name": "many_outputs_narrow", "shape": [1, 32], "rows": 5},
+    {"name": "maximum_supported", "shape": [512, 32], "rows": 5},
+    {"name": "original_postwarmup", "shape": [11, 2], "rows": 2093}
+  ],
+  "planned_input_rows": 2140,
+  "planned_native_calls_per_phase": 2140,
+  "planned_total_native_calls": 6420,
+  "planned_rejections_without_native_calls": 40,
+  "clip_edge": "a=[1365.5,1365.5,1365]/Q and its negative column, radii all 1",
+  "original_head_inputs": "same fixed 2048 +/-1 corners plus zero and 44 axis points; radii all 1",
+  "old_unbounded_task_distribution_covered": false,
+  "identity_artifact_construction_allowed": false,
+  "identity_code_use": "only pinned pure helpers; never identity export/load/run_fixture",
+  "acceptance": [
+    "full canonical manifest rederivation and artifact round-trip before native calls",
+    "exact scale minimality, diagonal V, zero B, W range and int16 bias",
+    "actual dot/round/clip/logits and >=0 bit order match independent integers",
+    "positive and negative quantized preactivation clip crossings are observed",
+    "per-output rational error <= E_column; common clip error <= min(E_column,16)",
+    "source arrays and all pinned files unchanged",
+    "unsupported/corrupted/out-of-domain inputs reject without native calls"
+  ],
+  "machine_blas_error_certified": false,
+  "process_environment": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "limits": {"cpu_seconds": 120, "address_space_bytes": 805306368, "core_bytes": 0},
+  "training_executed": false,
+  "confirmation_labels_read": false,
+  "production_manifest_integrated": false,
+  "ordinary_owner_or_issuer_changed": false,
+  "cost_scope": "dense terms, artifact bytes and actual qualification wall/CPU; no physical energy or learning claim"
+}
