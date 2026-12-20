@@ -70,7 +70,10 @@ fn hia_shared_nested(text: &str, key: &str, open: &str, close: &str) -> String {
     hia_archive_expect(text, key, open);
     let lines: Vec<_> = text.lines().collect();
     let prefix = format!("  \"{key}\": {open}");
-    let start = lines.iter().position(|line| *line == prefix).unwrap();
+    let start = lines
+        .iter()
+        .position(|line| *line == prefix)
+        .unwrap_or_else(|| panic!("shared nested prefix"));
     let end = (start + 1..lines.len())
         .find(|i| lines[*i] == format!("  {close}") || lines[*i] == format!("  {close},"))
         .unwrap_or_else(|| panic!("shared nested extent"));
@@ -108,7 +111,11 @@ fn hia_shared_chunks(text: &str) -> Vec<String> {
             .join("\n");
         chunks.push(format!("{{\n{body}\n}}\n"));
         assert_eq!(
-            hia_shared_fields(chunks.last().unwrap()),
+            hia_shared_fields(
+                chunks
+                    .last()
+                    .unwrap_or_else(|| panic!("shared chunk present"))
+            ),
             9,
             "shared chunk fields"
         );
@@ -623,13 +630,17 @@ fn hia_shared_call(
             matches!(hia_word(&source, 60, 2), 6 | 7),
             "shared raw sections"
         );
-        let header = hia_word(&source, 40, 8).checked_add(64).unwrap();
+        let header = hia_word(&source, 40, 8)
+            .checked_add(64)
+            .unwrap_or_else(|| panic!("shared raw section table overflow"));
         assert_eq!(hia_word(&source, header + 24, 8), 64);
         let end = 64usize
             .checked_add(hia_word(&source, header + 32, 8))
-            .unwrap();
+            .unwrap_or_else(|| panic!("shared raw text extent overflow"));
         assert_eq!(
-            source.get(64..end).unwrap(),
+            source
+                .get(64..end)
+                .unwrap_or_else(|| panic!("shared raw text range")),
             hia_object_text(named, symbol),
             "shared raw/named text"
         );
@@ -775,7 +786,9 @@ fn hia_shared_call(
             hia_shared_uint(chunk, "native_elapsed_ns") <= 20_000_000_000usize,
             "shared window duration"
         );
-        offset = offset.checked_add(length).unwrap();
+        offset = offset
+            .checked_add(length)
+            .unwrap_or_else(|| panic!("shared window offset overflow"));
     }
     assert_eq!(offset, library.len(), "shared truncated windows");
     let driver = hia_archive_json(
@@ -823,9 +836,9 @@ fn hia_shared_call(
     let interpreter = arguments[1]
         .rsplit('/')
         .next()
-        .unwrap()
+        .unwrap_or_else(|| panic!("shared interpreter basename"))
         .strip_suffix("\",")
-        .unwrap();
+        .unwrap_or_else(|| panic!("shared interpreter argument suffix"));
     assert!(
         interpreter.starts_with("python3")
             && interpreter[7..]

@@ -587,10 +587,16 @@ fn hia_remainder_wrapper(image: &[u8], stub: &[u8], execution: &[u8]) {
             "closed producer ELF field"
         );
     }
-    let start = image.len().checked_add(15).unwrap() & !15;
+    let start = image
+        .len()
+        .checked_add(15)
+        .unwrap_or_else(|| panic!("execution wrapper alignment overflow"))
+        & !15;
     assert_eq!(
         execution.len(),
-        start.checked_add(stub.len()).unwrap(),
+        start
+            .checked_add(stub.len())
+            .unwrap_or_else(|| panic!("execution wrapper extent overflow")),
         "wrapped execution extent"
     );
     assert_eq!(execution.get(..24), image.get(..24));
@@ -607,7 +613,9 @@ fn hia_remainder_wrapper(image: &[u8], stub: &[u8], execution: &[u8]) {
     );
     assert_eq!(
         hia_word(execution, 24, 8),
-        0x400000usize.checked_add(start).unwrap()
+        0x400000usize
+            .checked_add(start)
+            .unwrap_or_else(|| panic!("execution wrapper entry overflow"))
     );
     assert_eq!(hia_word(execution, 96, 8), execution.len());
     assert_eq!(hia_word(execution, 104, 8), execution.len());
@@ -871,8 +879,10 @@ fn hia_remainder_entry_packing(
         );
         native_elapsed = native_elapsed
             .checked_add(hia_shared_uint(&window, "native_elapsed_ns"))
-            .unwrap();
-        offset = offset.checked_add(written).unwrap();
+            .unwrap_or_else(|| panic!("entry packing duration overflow"));
+        offset = offset
+            .checked_add(written)
+            .unwrap_or_else(|| panic!("entry packing offset overflow"));
     }
     assert_eq!(offset, total, "entry packing complete coverage");
     assert!(
@@ -953,9 +963,9 @@ fn hia_remainder_entry_packing(
     let interpreter = arguments[1]
         .rsplit('/')
         .next()
-        .unwrap()
+        .unwrap_or_else(|| panic!("entry packing interpreter basename"))
         .strip_suffix("\",")
-        .unwrap();
+        .unwrap_or_else(|| panic!("entry packing interpreter argument suffix"));
     assert!(
         interpreter.starts_with("python3")
             && interpreter[7..]
@@ -989,7 +999,7 @@ fn hia_remainder_entry_packing(
             let name = line
                 .strip_prefix("  \"")
                 .and_then(|v| v.strip_suffix("\",").or_else(|| v.strip_suffix('"')))
-                .unwrap();
+                .unwrap_or_else(|| panic!("entry packing removed selector format"));
             assert!(
                 name.starts_with("HEPTA_") && name != "HEPTA_RUNTIME_JOB_ID" && name > last,
                 "entry packing removed selector inventory"
@@ -1039,19 +1049,37 @@ fn hia_entry_packing_frame(image: &[u8], stub: &[u8], offset: usize, count: usiz
         stub[stub.len() - 8..].iter().all(|byte| *byte == 0),
         "entry packing placeholder"
     );
-    let aligned = image.len().checked_add(15).unwrap() & !15;
-    let total = aligned.checked_add(stub.len()).unwrap();
-    let _entry = aligned.checked_add(0x400000).unwrap();
+    let aligned = image
+        .len()
+        .checked_add(15)
+        .unwrap_or_else(|| panic!("entry packing alignment overflow"))
+        & !15;
+    let total = aligned
+        .checked_add(stub.len())
+        .unwrap_or_else(|| panic!("entry packing total extent overflow"));
+    let _entry = aligned
+        .checked_add(0x400000)
+        .unwrap_or_else(|| panic!("entry packing entry address overflow"));
     assert!(
         offset < total && (1..=HIA_ENTRY_PACKING_WINDOW).contains(&count),
         "entry packing window"
     );
     assert!(count <= total - offset, "entry packing window extent");
     let payload_start = image.len().min(offset.max(176));
-    let payload_end = payload_start.max(image.len().min(offset.checked_add(count).unwrap()));
+    let payload_end = payload_start.max(
+        image.len().min(
+            offset
+                .checked_add(count)
+                .unwrap_or_else(|| panic!("entry packing payload extent overflow")),
+        ),
+    );
     let mut frame = Vec::with_capacity(240 + stub.len() + payload_end - payload_start);
     for word in [1usize, image.len(), stub.len(), offset, count, 0, 0, 0] {
-        frame.extend_from_slice(&u64::try_from(word).unwrap().to_le_bytes());
+        frame.extend_from_slice(
+            &u64::try_from(word)
+                .unwrap_or_else(|_| panic!("entry packing frame word range"))
+                .to_le_bytes(),
+        );
     }
     frame.extend_from_slice(&image[..176]);
     frame.extend_from_slice(stub);
@@ -1086,7 +1114,11 @@ fn hia_entry_packing_windows(text: &str, count: usize, fields: usize) -> Vec<Str
             .join("\n");
         windows.push(format!("{{\n{body}\n}}\n"));
         assert_eq!(
-            hia_shared_fields(windows.last().unwrap()),
+            hia_shared_fields(
+                windows
+                    .last()
+                    .unwrap_or_else(|| panic!("entry packing window present"))
+            ),
             fields,
             "entry packing window fields"
         );
