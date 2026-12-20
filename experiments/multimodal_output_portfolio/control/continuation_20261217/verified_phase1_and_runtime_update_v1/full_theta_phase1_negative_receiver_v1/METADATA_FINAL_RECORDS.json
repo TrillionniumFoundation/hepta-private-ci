@@ -1,0 +1,83 @@
+{
+  "schema": "phase-I-negative-receiver-final-static-records.v1",
+  "source_exec_import_AST_compile_count": 0,
+  "receiver_or_stage_H_dispatches": 0,
+  "model_codec_solver_calls": 0,
+  "metadata_initial_failure": {
+    "chunk_id": "c471a1",
+    "wall_time_seconds": 0.000030766,
+    "exit_code": 1,
+    "original_token_count": 131,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/metadata_preflight.py\", line 59, in <module>\n    need(pin(draft) == {\"bytes\": 50604, \"sha256\": \"df5264fabbcc1bb94755179d3a200dd66b23810a2ea68e745fe2d08e0ffed6a9\",\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/metadata_preflight.py\", line 18, in need\n    raise ValueError(why)\nValueError: preserved earlier draft\n"
+  },
+  "local_copy_correction": {
+    "chunk_id": "4bbc78",
+    "wall_time_seconds": 0.036294297,
+    "exit_code": 0,
+    "original_token_count": 110,
+    "output": "{\"normal_metadata_only\": true, \"old_bytes\": 50605, \"old_sha256\": \"44e63e5dfb6939a29a36a8c9869ff40ffa0e15d4b0e9962294c3764fa0eb4bf1\", \"preserved_bad_copy\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/history/receive_negative_50605_local_copy.py\", \"receiver_runs\": 0, \"restored_bytes\": 50604, \"restored_sha256\": \"df5264fabbcc1bb94755179d3a200dd66b23810a2ea68e745fe2d08e0ffed6a9\"}\n"
+  },
+  "metadata_final_execution": {
+    "chunk_id": "936308",
+    "wall_time_seconds": 0.023582312,
+    "exit_code": 0,
+    "original_token_count": 401,
+    "output": "{\n  \"Git_ref_changes\": 0,\n  \"H_calls\": 0,\n  \"all_chunk_bytes_equal_wire\": true,\n  \"all_decoded_payload_bytes_equal_prepared_copies\": true,\n  \"checks_before_publication\": 317,\n  \"input\": {\n    \"bytes\": 18858,\n    \"git_blob\": \"a011b3fa0cd5a790ca2fd837afe7f37c551a1446\",\n    \"sha256\": \"7480526f53e694258c806965e0478f57b2032ead345aba27751741a44c2236c0\"\n  },\n  \"model_codec_solver_calls\": 0,\n  \"normal_metadata_only\": true,\n  \"original_remote_bytes_not_observed_by_this_local_preflight\": true,\n  \"process\": {\n    \"bytes\": 2316,\n    \"git_blob\": \"d1757d73cac0ca8bd049d77ad9053bf5cf1f95f1\",\n    \"sha256\": \"30358057542cb6826f9e8675363142f8fd4ca3a25fbdc0a57c996471fa9d3edf\"\n  },\n  \"schema\": \"phase-I-negative-receiver-metadata-preflight.v1\",\n  \"source\": {\n    \"bytes\": 54363,\n    \"git_blob\": \"366f17e57bf904cbb4d4572aa09c97893984dba1\",\n    \"sha256\": \"c731e6a235c6dfbec9e86ea54314d3488ddd33681b29959999e36b59ae9baec4\"\n  },\n  \"source_executions_or_imports_or_AST_or_compile\": 0,\n  \"stage_payload_bytes\": 623381,\n  \"stage_payload_files\": 14,\n  \"stage_process\": {\n    \"bytes\": 6500,\n    \"git_blob\": \"9d2240ec26c10c02487f348379e58eaa7a56c790\",\n    \"sha256\": \"2725979cb62a1469577cafa623d0adb6e68e90ba05bbc541a1e1a20bfe2a73a3\"\n  },\n  \"stage_source\": {\n    \"bytes\": 5727,\n    \"git_blob\": \"bf6add7362b808706eaa69b2e2a28c3578be8cb0\",\n    \"sha256\": \"69c1e135415ad743f3e6eceb36ef107a727c7c4b9f407e64da75fca5ac0d596d\"\n  },\n  \"upload_chunks\": 13,\n  \"wire\": {\n    \"bytes\": 834069,\n    \"git_blob\": \"509374186110466d1000e51601077733ebc40d3f\",\n    \"sha256\": \"90b3f8a6fe6356cdab3377b94df1a7b9d0885080eac9053a61da7abb279d55fd\"\n  }\n}\n"
+  },
+  "explanation": "Initial metadata-only preflight rejected a local historical draft copy with one extra trailing newline. The incorrect 50,605-byte copy and original failure are preserved; removing exactly that added newline restored the immutable 50,604-byte Git original. The current receiver, INPUT, wire and scientific originals were not changed. Final metadata preflight normally passed 317 pre-publication checks.",
+  "read_evidence": [
+    {
+      "file": "stage.py",
+      "chunk_id": "ef46a3",
+      "scope": "full 127 lines"
+    },
+    {
+      "file": "prepare_upload_metadata.py",
+      "chunk_id": "cbb1eb",
+      "scope": "full"
+    },
+    {
+      "file": "receive_negative.py",
+      "chunk_id": "4291ee",
+      "scope": "lines 695-869 followup, full source author review previously recorded"
+    },
+    {
+      "file": "INPUT.json",
+      "chunk_ids": [
+        "1416ea",
+        "5e3775"
+      ],
+      "scope": "full"
+    },
+    {
+      "files": [
+        "STAGE_FILES.json",
+        "PREPARATION_RECEIPT.json",
+        "BINARY_UPLOAD_PLAN.json",
+        "STAGE_SOURCE_PIN.json"
+      ],
+      "chunk_id": "ffd0bc",
+      "scope": "full"
+    },
+    {
+      "file": "metadata_preflight.py",
+      "chunk_id": "68fe14",
+      "scope": "full before metadata-only execution"
+    },
+    {
+      "file": "SOURCE_FROM_DRAFT.diff",
+      "chunk_id": "ec3884",
+      "scope": "full"
+    },
+    {
+      "files": [
+        "RUN_ZH.md",
+        "PEER_RECORD_ZH.md",
+        "SOURCE_HISTORY_ZH.md"
+      ],
+      "chunk_id": "1d5775",
+      "scope": "full"
+    }
+  ]
+}
+

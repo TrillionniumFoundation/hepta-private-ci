@@ -1,0 +1,2482 @@
+{
+  "schema": "hepta-batch28-source-identities-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "files": [
+    {
+      "path": "codex-rs/hepta-automation/src/effect_executor_tests.rs",
+      "bytes": 2910,
+      "sha256": "b2aaa6589830e91a3b77b4436db8dc86b5b7f53484be022a1c6e24265d91ae33",
+      "git_blob": "5bdf255fb48bf3b77b12ef2811ddb200b82485fb",
+      "lines": 101,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r001"
+      ],
+      "read_ranges": [
+        [
+          1,
+          101
+        ]
+      ],
+      "semantic_note": "In-memory TaskFlowExecutor controlled-driver functional tests; A boolean Driver supplies terminal/success observations. Declared tests verify repeated same-step idempotency, current fence admission, stale fence refusal and that an Indeterminate predecessor cannot satisfy a dependency.",
+      "limitations": "Uses an in-memory executor and supplied observations; no persistent cold-reopen, real provider, HCSN/model execution, or coverage of the B27 durable reconciliation query. No tests run.",
+      "references": [
+        {
+          "start": 3,
+          "end": 55,
+          "reason": "Controlled observation and occurrence/fence/intent fixtures"
+        },
+        {
+          "start": 57,
+          "end": 101,
+          "reason": "In-memory idempotency, stale fence and UNKNOWN dependency contract"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/src/effect_executor_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_job_tests.rs",
+      "bytes": 6650,
+      "sha256": "c13e062d53f98fc549763056ea97ea96f9e00a499972a452b5d598da93c46d73",
+      "git_blob": "8d20a07bdbbeb4203122c96bfa62b0d455116b02",
+      "lines": 192,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r002"
+      ],
+      "read_ranges": [
+        [
+          1,
+          192
+        ]
+      ],
+      "semantic_note": "HCSN job protocol identity/status/cancellation tests; Controlled command and observation fixtures bind original logical TaskFlow effect key and exact payload; completed observation requires matching process/target and receipt/candidate/handoff identities. Cancellation has a distinct dispatch identity, status has no start payload, terminal failure/cancel require durable receipt, and Reserved/Unknown cannot claim terminal evidence.",
+      "limitations": "All process and output digests are constructed fixture values; they neither launch HCSN nor read numerical artifact bytes. No model training, actual process collection or test execution. Existing field-validation cases were only read.",
+      "references": [
+        {
+          "start": 8,
+          "end": 37,
+          "reason": "Constructed start and successful observation fixture"
+        },
+        {
+          "start": 39,
+          "end": 127,
+          "reason": "Exact identity and successful completion contract"
+        },
+        {
+          "start": 129,
+          "end": 192,
+          "reason": "Separate cancellation/status and unknown/terminal evidence"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/src/hcsn_job_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_taskflow_tests.rs",
+      "bytes": 9554,
+      "sha256": "5bca576e7addd1674fc0b6a7da6405ecf4025c612c6f221a29dc5eca877115f9",
+      "git_blob": "e29d68a18e7d1013edfb641cb1ee8d87377ae67f",
+      "lines": 272,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r004",
+        "b28r005"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          272
+        ]
+      ],
+      "semantic_note": "Controlled HCSN supervisor-to-authorized-effect adapter tests; ProbeSupervisor records exact commands and returns supplied state/receipt hashes. Tests classify failed/cancelled starts as terminal failures, reserved/running/unknown as Indeterminate; recovery sends status-only under the original dispatch/target and separately authorized cancellation preserves cancel versus target identities. Pre-contact payload/scope/binding mismatches remain rejected.",
+      "limitations": "No real supervisor process, provider artifact, model checkpoint or training. Status observations and candidate/handoff hashes are fixtures. Does not exercise durable SQLite cold claim/reconciliation logic underlying B27 F27-01/02. No test executed.",
+      "references": [
+        {
+          "start": 13,
+          "end": 118,
+          "reason": "Controlled supervisor and synthetic authorized requests/pending bindings"
+        },
+        {
+          "start": 120,
+          "end": 193,
+          "reason": "Terminal versus UNKNOWN classification and status-only lookup"
+        },
+        {
+          "start": 195,
+          "end": 272,
+          "reason": "Pre-contact validation and separate cancel dispatch identity"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/src/hcsn_taskflow_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "bytes": 12863,
+      "sha256": "1f6054ab0c2381737385a15bd49ce1fe874d23302bfd0016cc982fe91ac71d4f",
+      "git_blob": "d99a6f669c95f3231076d85fbb761e36c4a7a95a",
+      "lines": 338,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r006"
+      ],
+      "read_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "semantic_note": "Durable SQLite migration-history convergence regression definitions; Uses isolated on-disk SQLite owners through the audited connection shim. Replays canonical/displaced migration identities, checks checksum retention and idempotent rebind, rejects unknown/dirty/occupied histories, and VACUUM-persisted cuts reopen via the public owner path. Also covers Circuit V2 old version20 relocating to21 while retaining rows and admitting the canonical provider identity column.",
+      "limitations": "Reads and checks historical migration identities for functional interoperability only. These are unexecuted test definitions, not observed cold-restoration results; they address schema migration history rather than B27 taskflow generation/reconciliation semantics.",
+      "references": [
+        {
+          "start": 8,
+          "end": 61,
+          "reason": "Historical pools and deliberate original branch identity placement"
+        },
+        {
+          "start": 63,
+          "end": 166,
+          "reason": "Isolation, convergence, checksum-retention and rejection assertions"
+        },
+        {
+          "start": 168,
+          "end": 251,
+          "reason": "Persisted before/after-cut public reopen and rollback"
+        },
+        {
+          "start": 253,
+          "end": 338,
+          "reason": "Circuit v20/canonical v20 reconciliation while preserving rows"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_history_tests.rs",
+      "bytes": 7900,
+      "sha256": "7aa5033066d1c7fa0194de1acff0855a5c74983a1e8da746881b89fcc2115c19",
+      "git_blob": "03f74edeea79a62671ee1ebee62e355882b3d01e",
+      "lines": 226,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r007"
+      ],
+      "read_ranges": [
+        [
+          1,
+          226
+        ]
+      ],
+      "semantic_note": "Public-API durable taskflow pagination/current snapshot regression; Builds one owned temporary store and normal workflow, performs130 wait/resume cycles, asserts256+7 event pages form one263-event sequence, compares owner/generation/state identity, excludes raw lease/wait secrets from serialized page metadata, and rejects an old cursor after an additional transition before reading a fresh snapshot.",
+      "limitations": "A test definition using ordinary owned SQLite state and fixed logical time. No test execution or model consumer. Covers stable pagination/current-view invalidation, not expired lease generation recovery or terminal reconciliation query.",
+      "references": [
+        {
+          "start": 20,
+          "end": 119,
+          "reason": "Owned normal workflow and130 wait/resume cycles"
+        },
+        {
+          "start": 121,
+          "end": 191,
+          "reason": "Verified263-event paging identity and safe metadata"
+        },
+        {
+          "start": 192,
+          "end": 226,
+          "reason": "Changed snapshot invalidates old cursor and fresh current token matches"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/src/taskflow_history_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "bytes": 42257,
+      "sha256": "2d2125afdf9f33635aff67d6e7c95e4de21b8b2e7d8679d7b9b8432a5ba7e171",
+      "git_blob": "cd38411236e725b4c81e40af5e034dfcc40d2071",
+      "lines": 1310,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r008",
+        "b28r009",
+        "b28r010",
+        "b28r011",
+        "b28r012"
+      ],
+      "read_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          900
+        ],
+        [
+          901,
+          1200
+        ],
+        [
+          1201,
+          1310
+        ]
+      ],
+      "semantic_note": "Owned SQLite authorized-effect lifecycle and controlled-provider regression definitions; Registers an ordinary fleet owner and prepared workflow, exercises exact wire/final-use binding before provider dispatch, async logical-key matching, durable UNKNOWN quarantine, crash/terminal-reconciliation cold reopen, no redispatch of settled attempts, separately fenced revocation and compensation identity. The pre-contact failure case reopens a Queued run, rejects an epoch-only claim, then accepts a strict next generation and preserves historical absence.",
+      "limitations": "Providers/receipt digests are controlled fixtures; fixture signing uses the established library without cryptographic analysis. No test or provider was run. The cold next-generation absence test starts with BeforeProviderContact; the original Indeterminate path is only followed to success/failure, and async NotFound is only looked up. Therefore this file does not cover F27-02's original Indeterminate → later ProvenAbsent reconciliation → cold next-generation claim. It does not exercise scheduler encoded-generation comparison F27-01.",
+      "references": [
+        {
+          "start": 73,
+          "end": 314,
+          "reason": "Owned fleet/SQLite, standard final-use fixture and prepared attempt"
+        },
+        {
+          "start": 317,
+          "end": 554,
+          "reason": "Controlled sync/async provider and bounded revocation/crash fixtures"
+        },
+        {
+          "start": 556,
+          "end": 837,
+          "reason": "Pre-contact wire/binding checks, unknown lookup and settled at-most-once"
+        },
+        {
+          "start": 839,
+          "end": 1027,
+          "reason": "Cold reopen after missing/Indeterminate observation resolves to terminal success"
+        },
+        {
+          "start": 1029,
+          "end": 1156,
+          "reason": "BeforeProviderContact cold absence and strict next-generation claim; does not start from original Indeterminate"
+        },
+        {
+          "start": 1158,
+          "end": 1310,
+          "reason": "Revocation and compensation terminal-recovery contracts"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/automation.rs",
+      "bytes": 51066,
+      "sha256": "a5829b24181e079430f388a79d61431882ae481ba003c89af8110e0ac20e726f",
+      "git_blob": "481710dfa8f41b67988f8b1cbb14dd42a5d86254",
+      "lines": 1582,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r013",
+        "b28r014",
+        "b28r015",
+        "b28r016",
+        "b28r017",
+        "b28r018"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          470
+        ],
+        [
+          471,
+          770
+        ],
+        [
+          771,
+          1070
+        ],
+        [
+          1071,
+          1370
+        ],
+        [
+          1371,
+          1582
+        ]
+      ],
+      "semantic_note": "Automation scheduler/store integration regression suite with controlled turn queues; Defines normal owned fleet-store fixtures and queues that accept/reject/block/return UNKNOWN. Covers scheduling, disable/cancel, durable uncertainty before external admission, no blind stale-generation retry, explicit negative proof, migration from original v1 and legacy missing schedule revision, preserved occurrence/client identity, exact receipt matching and per-owner backlog isolation. Scheduler-level pre-admission rejection retires/clears intent before retry; expired raw lease reopen test never materializes/prepares its first taskflow run.",
+      "limitations": "All test source, unexecuted. Five real AgentId values and isolated stores do not mean five daemon processes or actual models. F27-01's intermediate already-prepared Running taskflow crash is not covered by initial unprepared-lease reclaim or cleaned-up pre-admission rejection. F27-02 concerns the authorized-effect dispatch ledger, distinct from these automation_dispatch_outcomes absence paths. Draft helper always parses a valid ID, so does not close tentative Q27-01.",
+      "references": [
+        {
+          "start": 46,
+          "end": 279,
+          "reason": "Owned stores, controlled queue outcomes and explicit taskflow-preparation helper"
+        },
+        {
+          "start": 281,
+          "end": 540,
+          "reason": "Drain classification, lifecycle and cleaned pre-admission retry"
+        },
+        {
+          "start": 542,
+          "end": 758,
+          "reason": "Cold/in-flight UNKNOWN preserves original admission identity and requires reconciliation"
+        },
+        {
+          "start": 760,
+          "end": 946,
+          "reason": "Owner-fenced recovery and exact negative-proof retry"
+        },
+        {
+          "start": 948,
+          "end": 1247,
+          "reason": "Original v1 migration and retained legacy missing-revision uncertainty"
+        },
+        {
+          "start": 1249,
+          "end": 1420,
+          "reason": "Stable retry identity, duplicate receipt gate, unprepared lease reopen"
+        },
+        {
+          "start": 1422,
+          "end": 1582,
+          "reason": "Disable semantics, owner isolation and controlled five-store fairness"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/automation.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2.rs",
+      "bytes": 25935,
+      "sha256": "9030b3c6a0a5383bdebfe5e62093b3aa87b846af71ffcc9eca9486991f3e1afc",
+      "git_blob": "2ba855aa0abf21941a72254a5e3592cc54c30d78",
+      "lines": 748,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r019",
+        "b28r020",
+        "b28r021"
+      ],
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          450
+        ],
+        [
+          451,
+          748
+        ]
+      ],
+      "semantic_note": "Circuit V2 durable activation/choice/replay integration definitions; Builds an8-node Observe→Decide→Guard→OrganCall→Effect→Wait→Join→Exit graph with explicit route/parameter/resource identities. Asserts compile_plan grants no authority, exact completion replay is read-only even after expiry, a new completion at expiry fails, and a cold reopen resumes the saved effect predecessor without reselecting the decision. Foreign fence and conflicting completion remain refused.",
+      "limitations": "All decision/model/candidate/parameter/resource digests, lease witness, child run and effect step IDs are supplied fixtures. The test persists and consumes control-plane references; it does not invoke an encoder, numeric head, fleet authority, child organ, provider or NDU optimizer. Comment about a referenced step cannot establish actual numeric/checkpoint loading. No test run.",
+      "references": [
+        {
+          "start": 23,
+          "end": 198,
+          "reason": "Subtest links and supplied graph/lease/model/effect-reference fixtures"
+        },
+        {
+          "start": 201,
+          "end": 421,
+          "reason": "Terminal read-only replay versus new expired completion"
+        },
+        {
+          "start": 423,
+          "end": 599,
+          "reason": "No-authority compile plan and saved Observe/Decide/Guard/child progression"
+        },
+        {
+          "start": 600,
+          "end": 748,
+          "reason": "Cold mid-run continuation and no duplicate successors after terminal replay"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/circuit_v2.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs",
+      "bytes": 8114,
+      "sha256": "950f034939f9a8977b16848b5af08df96bf86a72ae4b68f9e4506a3aa3fbf565",
+      "git_blob": "8a3d8801161493619e57271c380d80992bf0e92d",
+      "lines": 239,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r022"
+      ],
+      "read_ranges": [
+        [
+          1,
+          239
+        ]
+      ],
+      "semantic_note": "Circuit recovery lease and concurrent-owner boundary tests; Asserts initial/recovered leases clamp to the stored fleet expiry, repeated same-fence readback does not renew, expiry refuses recovery, and two owned SQLite connections contending at one generation produce exactly one current fence. Claimed activation remains unchanged until the winning owner supplies completion; no second activation dispatch is claimed.",
+      "limitations": "Controlled supplied fleet reference/input/completion, not a real fleet allocation refresh or provider/model run. Tests are unexecuted. Covers Circuit V2 owner-reconciliation semantics, not scheduler raw-to-encoded taskflow generation or authorized-effect dispatch reconciliation.",
+      "references": [
+        {
+          "start": 7,
+          "end": 93,
+          "reason": "Expiry clamp and nonrenewing readback"
+        },
+        {
+          "start": 95,
+          "end": 198,
+          "reason": "One winner across2connections with no duplicate dispatch"
+        },
+        {
+          "start": 199,
+          "end": 239,
+          "reason": "Losing fence refusal and completion by current winner"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_replay_tests.rs",
+      "bytes": 4612,
+      "sha256": "d33a4b33a57b041e7476c84b8c939d93f410d701838690ae82da520dd17e2dc8",
+      "git_blob": "a13ecf273e719378f351de8044cb6f107164c9ad",
+      "lines": 133,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r023"
+      ],
+      "read_ranges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "semantic_note": "Recovered-owner terminal replay after both lease expiries; For all4terminal roles, explicitly takes a strictly newer recovered fence, saves its terminal completion, closes/reopens, then asserts exact replay remains read-only at and beyond both lease boundaries while original owner and conflicting evidence fail. No new activation is appended.",
+      "limitations": "Constructed control-plane observations, not external process status or model output. Unexecuted test source; historical readback does not extend authority.",
+      "references": [
+        {
+          "start": 6,
+          "end": 73,
+          "reason": "Expired initial lease → strict new fence → committed terminal outcome"
+        },
+        {
+          "start": 74,
+          "end": 133,
+          "reason": "Cold exact replay beyond expiries with identity and no-successor checks"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/circuit_v2/recovery_replay_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs",
+      "bytes": 7200,
+      "sha256": "914c083fe464823244b5e5557cf2e91a17c6204acd728d64a30f421375ac8648",
+      "git_blob": "975a1b244112285254ce7ed2b994a6cd0380f9fb",
+      "lines": 232,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r024"
+      ],
+      "read_ranges": [
+        [
+          1,
+          232
+        ]
+      ],
+      "semantic_note": "Circuit reconciliation identity and no-repeat-dispatch tests; A cold reopened claimed activation can only use the reconciliation API; ready-work claim returnsNone and no duplicate is emitted. Matching-input/current higher generation retains activation, expires within original fleet lease and doesn't renew on replay. Rejects early takeover, stale/lower epoch, wrong activation/input and invalid/expired timing while preserving state.",
+      "limitations": "Uses exact fixture identities and logical times; no provider lookup actually performed and no encoder/head output produced. Circuit-specific recovery, not all taskflow consumers. No tests run.",
+      "references": [
+        {
+          "start": 7,
+          "end": 136,
+          "reason": "Cold original activation recovery without a new ready activation"
+        },
+        {
+          "start": 138,
+          "end": 232,
+          "reason": "No mutation for identity/time/epoch-invalid recovery"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+      "bytes": 30671,
+      "sha256": "6a41d3ee01a70405906e69e04d8c3505139d194d2b9755f9c03a9f0e2b646f08",
+      "git_blob": "da1bbf09fb31b3d1422020b129ee2333eb8824a6",
+      "lines": 955,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r025",
+        "b28r026",
+        "b28r027"
+      ],
+      "read_ranges": [
+        [
+          1,
+          320
+        ],
+        [
+          321,
+          640
+        ],
+        [
+          641,
+          955
+        ]
+      ],
+      "semantic_note": "Automation occurrence→TaskFlow→terminal observation integration contracts; Separates schedule Completed from admitted occurrence and Indeterminate TaskFlow, requires terminal reconciliation before completion, covers overlap/forbid scheduling, observation rotation and durable CAS cursor, same-identity negative-proof retry and schedule-retired absence. Has a prepared pre-uncertainty recovery test from raw generation1 to2 and asserts attempt2/currentclaim2; retains a separate257-occurrence cold-page verification case.",
+      "limitations": "Controlled queues and supplied terminal/absence digests, no real encoder, external provider or training; test source only. Refines F27-01 coverage: there IS a first1→2 prepared recovery regression (768–824), but no repeat recovery starting from already encoded generation>=1000001, same-generation expired prepared attempt, or cold third-generation path. The automation negative-proof flow is not the authorized-effect ledger scenario in F27-02. No tests executed.",
+      "references": [
+        {
+          "start": 44,
+          "end": 147,
+          "reason": "Owned store and frozen schedule at claim"
+        },
+        {
+          "start": 149,
+          "end": 301,
+          "reason": "Admission versus execution success and overlap frontier"
+        },
+        {
+          "start": 303,
+          "end": 551,
+          "reason": "Fair observation, forbid overlap and durable exact cursor progress"
+        },
+        {
+          "start": 553,
+          "end": 765,
+          "reason": "Explicit absence same-identity retry and retired schedule cold terminalization"
+        },
+        {
+          "start": 767,
+          "end": 876,
+          "reason": "Prepared pre-uncertainty recovery only1→2, and retirement counterpart"
+        },
+        {
+          "start": 878,
+          "end": 955,
+          "reason": "257-row cold verification boundary defined in existing defensive regression"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/durable_causal_chain.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/hcsn_taskflow.rs",
+      "bytes": 15949,
+      "sha256": "75d9ccc433491ed01d96b7a3f26c15a1a42990e0f7f186f81aa490ac5a762139",
+      "git_blob": "58f75495c1da11fa99c0a703c24beb00d601af55",
+      "lines": 471,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r028",
+        "b28r029"
+      ],
+      "read_ranges": [
+        [
+          1,
+          260
+        ],
+        [
+          261,
+          471
+        ]
+      ],
+      "semantic_note": "Signed authorized-effect/SQLite integration with an explicitly simulated HCSN supervisor; A normal library-issued fixture grant gates a prepared HCSN start. Initial Running is persisted as Indeterminate; cold reopen rejects relaunch; only original status is queried. A separate authorized cancel workflow targets the original identity, then original start resolves Failed and cancel resolves Succeeded; command sequence is Start/Status/Cancel/Status.",
+      "limitations": "FixtureSupervisor is explicitly a test double (236–268), including process47 and receipt digest. Text labels training/joint-graph-bp and comment about a separate qualification suite provide no real training/process proof here. No signing analysis, model execution or tests run.",
+      "references": [
+        {
+          "start": 60,
+          "end": 234,
+          "reason": "Owned fleet authority and prepared taskflow fixture"
+        },
+        {
+          "start": 236,
+          "end": 271,
+          "reason": "Explicit controlled supervisor, no actual process launch"
+        },
+        {
+          "start": 273,
+          "end": 366,
+          "reason": "Grant gate, durable UNKNOWN and cold no-relaunch"
+        },
+        {
+          "start": 367,
+          "end": 471,
+          "reason": "Distinct cancel authority and original terminal reconciliation"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/hcsn_taskflow.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/kernel_operations_destination.rs",
+      "bytes": 6034,
+      "sha256": "d4c2ce20cf4716f39c95624703c1dcf0366045ea7c28344a36cb8622038a7a0f",
+      "git_blob": "544cc4edce5f490703e43d75b8c4e6f9a4604cbb",
+      "lines": 165,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r030"
+      ],
+      "read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "semantic_note": "Automation destination-operation deduplication regressions; Builds typed normal AutomationTaskDraft and generation7 intent; asserts exact operation replay returns one task/receipt, semantic drift under same identity conflicts, a mismatched destination is refused before mutation and exact dedupe survives store close/reopen.",
+      "limitations": "No actual scheduled execution or model consumer. All draft IDs originate from the normal typed constructor, so this does not test the tentative deserialization question Q27-01. No tests executed.",
+      "references": [
+        {
+          "start": 24,
+          "end": 65,
+          "reason": "Normal owned destination fixture and typed draft"
+        },
+        {
+          "start": 67,
+          "end": 137,
+          "reason": "Exact replay, changed payload conflict and destination boundary"
+        },
+        {
+          "start": 139,
+          "end": 165,
+          "reason": "Cold destination receipt replay"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/kernel_operations_destination.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/operation_timer_fence.rs",
+      "bytes": 6204,
+      "sha256": "256340000c1c3a8f95607713b406dc5bdfbc52be87e18ca87e69e480e5125baa",
+      "git_blob": "952e7b5f6b615fbc231fd18468e036f720a37604",
+      "lines": 182,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r031"
+      ],
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "semantic_note": "Destination writes share the durable timer ownership lifecycle; Tests a new destination operation is refused while draining without consuming identity, old store cannot write after handoff while the successor may, and retirement persists across cold reopen and disallows resume/new effects while exact old receipt replay remains readable.",
+      "limitations": "Normal owned stores and constructed operations, no project execution. These contracts intentionally preserve historical readback independently of current admission; no resource/model training claims.",
+      "references": [
+        {
+          "start": 23,
+          "end": 58,
+          "reason": "Owned fixture and ordinary schedule draft"
+        },
+        {
+          "start": 60,
+          "end": 126,
+          "reason": "Draining and handoff admission boundaries"
+        },
+        {
+          "start": 128,
+          "end": 182,
+          "reason": "Cold retirement blocks new effects but retains historical exact replay"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/operation_timer_fence.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/retirement_recovery.rs",
+      "bytes": 11349,
+      "sha256": "fb786bd1e80f9a262f2f59fc3d04807da2b4835985ba44624c9da6b257ea79f3",
+      "git_blob": "c1eac373961514fccc0914897434ccc68d43e9d9",
+      "lines": 320,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r032",
+        "b28r033"
+      ],
+      "read_ranges": [
+        [
+          1,
+          165
+        ],
+        [
+          166,
+          320
+        ]
+      ],
+      "semantic_note": "Durable retirement, release and historical-receipt regression definitions; UNKNOWN dispatch cannot be released as pre-contact retry and remains quarantined after cold reopen. Crosses Disabled/Cancelled with pre-dispatch, stale-generation and negative-observation paths; only Disabled explicitly resumes under a new occurrence/client identity. Exact historical admission replay preserves later cancellation; mismatched copies refuse owner reopen.",
+      "limitations": "No actual external queue/recovery query performed. Existing defensive fixture-only source and unexecuted tests. Distinguishes retirement from a new model request and keeps current admission separate from immutable historical readback.",
+      "references": [
+        {
+          "start": 23,
+          "end": 109,
+          "reason": "Owned lease and retained unknown witness"
+        },
+        {
+          "start": 111,
+          "end": 219,
+          "reason": "Six retirement/release combinations, cold reopen and permitted explicit resume"
+        },
+        {
+          "start": 221,
+          "end": 320,
+          "reason": "Read-only historical receipt replay and copy-consistency assertions"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/retirement_recovery.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/scheduler_batch.rs",
+      "bytes": 5720,
+      "sha256": "25e9268afbf1f216fb2b8fdda500e681158ef0a3f2ff75262b4271d67fdc270d",
+      "git_blob": "4ca3b9f98c46115c38c0ac6204d601ec0aeefe84",
+      "lines": 185,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r034"
+      ],
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "semantic_note": "Bounded scheduler admission-cycle tests; A constructed runtime policy limits one batch to3 of5 ordinary tasks, next batch reachesIdle after2; a controlled UNKNOWN first dispatch stops before contacting a second task identity.",
+      "limitations": "Admission budget is a control-plane operation count, not a model optimization/runtime computation guarantee. No tests executed, all queue receipts supplied.",
+      "references": [
+        {
+          "start": 28,
+          "end": 95,
+          "reason": "Owned fleet and controlled Success/Unknown queues"
+        },
+        {
+          "start": 97,
+          "end": 185,
+          "reason": "Budget-exhausted/Idle/DispatchUncertain stop contracts"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/scheduler_batch.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/taskflow.rs",
+      "bytes": 31310,
+      "sha256": "d0bdde071bc73291a971333fb9f57f2f3e6e67528090b9ce052c38afb1ef1041",
+      "git_blob": "c0618a4cb212aa2bc7168ac7c4d55c5e0f5f2549",
+      "lines": 984,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r035",
+        "b28r036",
+        "b28r037"
+      ],
+      "read_ranges": [
+        [
+          1,
+          330
+        ],
+        [
+          331,
+          660
+        ],
+        [
+          661,
+          984
+        ]
+      ],
+      "semantic_note": "Base TaskFlow definition/run command and durable-history regression suite; Covers invalid graph/effect contract refusal, same-generation multi-definition registration, immutable definition identity, exact command dedupe, fenced start/wait/resume/cancel, UNKNOWN needing explicit retained-owner reconciliation even after lease expiry, and graph-valid resume-node progression. Existing integrity cases require mutation/read/opener paths to reject damaged or foreign histories and retain projection/event consistency.",
+      "limitations": "Read existing defensive test source only; no corruption/reproduction or cryptographic analysis performed. No model execution. Does not contain RequeueProvenAbsent/CancelProvenAbsent transitions, so it supplies no regression for the F27-03 base/replay state-language mismatch.",
+      "references": [
+        {
+          "start": 33,
+          "end": 203,
+          "reason": "Normal fixture and definition validation/registration"
+        },
+        {
+          "start": 205,
+          "end": 426,
+          "reason": "Fenced lifecycle, dedupe and UNKNOWN terminal receipt reconciliation"
+        },
+        {
+          "start": 428,
+          "end": 582,
+          "reason": "Invalid transition no mutation and graph-bound resume target"
+        },
+        {
+          "start": 584,
+          "end": 750,
+          "reason": "Mutation/read paths require intact durable history"
+        },
+        {
+          "start": 752,
+          "end": 984,
+          "reason": "Opener owner/definition/event/projection consistency contract"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/taskflow.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/taskflow_bounded_startup.rs",
+      "bytes": 7893,
+      "sha256": "089c82d17b37eed6553e4f10f71698368b4df06f6b3fc32791e355252b7d2699",
+      "git_blob": "8e090dca6c9e500316870936dcd807a12bd44e13",
+      "lines": 244,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r038"
+      ],
+      "read_ranges": [
+        [
+          1,
+          244
+        ]
+      ],
+      "semantic_note": "Paged durable-startup validation regressions; Defines257definitions/runs and260successive claims so corruption/validation is asserted beyond the first256-row page. The event case verifies a full intact history before and after cold reopen, then separately requires a damaged late event to refuse reopen.",
+      "limitations": "Existing defensive tests read without execution or reproduction. Base raw TaskFlow queued claims are not the scheduler's prepared encoded-generation comparison; this does not close F27-01. Tests specify bounded page size, not a measured total startup latency.",
+      "references": [
+        {
+          "start": 24,
+          "end": 106,
+          "reason": "Owned fixtures, page size256 and normal definition/claim helpers"
+        },
+        {
+          "start": 108,
+          "end": 180,
+          "reason": "Definition/run second-page admission coverage"
+        },
+        {
+          "start": 182,
+          "end": 244,
+          "reason": "260-claim complete cold history and later-page consistency contract"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/taskflow_bounded_startup.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/taskflow_execution_boundary.rs",
+      "bytes": 21092,
+      "sha256": "239eeecd24c032d241784008ba5174c2b0c99a9abeeb0d88d05a8b52ff50fce9",
+      "git_blob": "6a1d575cc6e8f160e92c2a99c311cc5012ce4537",
+      "lines": 588,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r039",
+        "b28r040",
+        "b28r041"
+      ],
+      "read_ranges": [
+        [
+          1,
+          140
+        ],
+        [
+          141,
+          420
+        ],
+        [
+          421,
+          588
+        ]
+      ],
+      "semantic_note": "Local boundary assessment intentionally carries DENY_ALL authority; Defines deterministic structural assessment of supplied current step/predecessor references. Even valid effect/terminal proposals yield RegisteredEffectOwnerUnavailable or TrustedTerminalObserverUnavailable and DENY_ALL. Tests exact schema/enum/canonical bounds, bounded predecessor ordering, identity-dependent canonical digests, input immutability and nonreflective errors.",
+      "limitations": "Qualification/serialization contract only; no provider, trusted terminal observer, whole-graph completeness or runtime bridge is supplied. Existing defensive/golden tests read, never executed; hashing correctness is not cryptanalysis. This is explicit evidence against treating the local boundary assessor as an implemented model-training executor.",
+      "references": [
+        {
+          "start": 39,
+          "end": 159,
+          "reason": "Well-formed requests still deny all authority"
+        },
+        {
+          "start": 161,
+          "end": 409,
+          "reason": "Schema shape and canonical identity serialization contract"
+        },
+        {
+          "start": 411,
+          "end": 563,
+          "reason": "Bounded predecessors/identifiers, errors and failure atomicity"
+        },
+        {
+          "start": 565,
+          "end": 588,
+          "reason": "Fixed canonical interoperability golden values"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/taskflow_execution_boundary.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/taskflow_kernel.rs",
+      "bytes": 16898,
+      "sha256": "b71500e695a877afa88e8d925cd286277908e241c0a477abeb56965628a86136",
+      "git_blob": "669aba59ab6d273e359449467d23edebef41c732",
+      "lines": 510,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r042",
+        "b28r043"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          510
+        ]
+      ],
+      "semantic_note": "Feature-gated read-only structural replay qualification regressions; Entire file requires taskflow-structural-qualification. Tests sorted blocked/running frontiers, durable current-node replay through Start→Wait→Resume→Succeed, writer rejection of a nonedge target and semantic binding of retained owner/claim identity to history.",
+      "limitations": "Not enabled unconditionally and not a runtime executor. Existing defensive consistency tests were only read, not executed or reconstructed. No RequeueProvenAbsent or CancelProvenAbsent cases: the F27-03 legal-history transition-language gap remains outside these declared regressions.",
+      "references": [
+        {
+          "start": 1,
+          "end": 125,
+          "reason": "Opt-in feature boundary and frontier semantics"
+        },
+        {
+          "start": 127,
+          "end": 257,
+          "reason": "Durable ordinary state/revision/node replay"
+        },
+        {
+          "start": 259,
+          "end": 329,
+          "reason": "Invalid graph target rejected before append"
+        },
+        {
+          "start": 331,
+          "end": 510,
+          "reason": "Existing semantic owner/claim consistency checks, no new reproduction"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/taskflow_kernel.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/taskflow_step.rs",
+      "bytes": 20397,
+      "sha256": "0c21cb4cfbecff1c7f548515665ed0380806b9c879401d42400b6e36d1e5bb50",
+      "git_blob": "a381f440c9eaf8b13626cc0432c935830825d01f",
+      "lines": 642,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r044",
+        "b28r045"
+      ],
+      "read_ranges": [
+        [
+          1,
+          320
+        ],
+        [
+          321,
+          642
+        ]
+      ],
+      "semantic_note": "TaskFlow step outbox, history/refence and SQLite contention regression definitions; Asserts prepare/claim/Indeterminate record/terminal reconcile yields4durable step events, historical settled receipt remains readable under its original fence after a newer run claim, new mutation still needs current ownership, and wrong-order/payload failures append nothing. Two pinned-future contention cases reserve the SQLite writer, permit ordinary reads, then complete the same pending write after release with exact replay.",
+      "limitations": "No actual test run. The claimed run created by prepared_store is still Queued until commands, despite a later comment saying still-Running. No authorized provider-attempt ledger exists in that historical-step refence test, so it does not close F27-02. Explicit timeouts100ms/2s/5s are declared tests, not observed latency.",
+      "references": [
+        {
+          "start": 32,
+          "end": 125,
+          "reason": "Normal owned queued run/step fixture"
+        },
+        {
+          "start": 127,
+          "end": 352,
+          "reason": "Step durability, strict original receipt identity and newer run fence"
+        },
+        {
+          "start": 354,
+          "end": 480,
+          "reason": "Append-only order and failure atomicity"
+        },
+        {
+          "start": 482,
+          "end": 642,
+          "reason": "Same-future write reservation with read availability and exact replay"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-automation/tests/taskflow_step.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/authoritative_tests.rs",
+      "bytes": 13829,
+      "sha256": "fefcdb709bfc238af27a31bf9c7fb70672286467cac46acafae2af06499fe9eb",
+      "git_blob": "3a86c03a3e585f63183abc87249226fe3d0613db",
+      "lines": 390,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r046",
+        "b28r047"
+      ],
+      "read_ranges": [
+        [
+          1,
+          230
+        ],
+        [
+          231,
+          390
+        ]
+      ],
+      "semantic_note": "Authoritative snapshot and canonical HNMF shadow-read binding tests; Constructs a LaneC vector with memory/tombstone/source/model/encoder/template identities, binds result to provider/query/exact snapshot cut, rejects mismatched scope/frontier/epoch/deadline/snapshot, and adapts exact legacy record/provenance/lifecycle to a canonical event shadow with no authority. Shadow canonical wire and later semantic edits are validated against their saved binding.",
+      "limitations": "FixtureProvider always returns an in-memory envelope; model/encoder/NDU/objective values are digests and text spans have feature_blob_sha256=None. This does not acquire a live owner projection, run raw media preprocessing/encoder, compute NDU or load numeric parameters. No tests run.",
+      "references": [
+        {
+          "start": 43,
+          "end": 180,
+          "reason": "Supplied generation vector, canonical event and fixed provider"
+        },
+        {
+          "start": 182,
+          "end": 257,
+          "reason": "Exact authoritative read cut and freshness boundary assertions"
+        },
+        {
+          "start": 259,
+          "end": 390,
+          "reason": "Zero-authority canonical shadow provenance/lifecycle/record binding"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-read/src/authoritative_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/ids_tests.rs",
+      "bytes": 4996,
+      "sha256": "ef3a0670921e9721e801397ff77cb6841d47ba4f5ea24877efe8e55ac7bdb5b9",
+      "git_blob": "2d36e6ed95eb5c08cad4dafd3082542e4b56dcfe",
+      "lines": 146,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r048"
+      ],
+      "read_ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "semantic_note": "Exact-ID projection over full cognitive snapshots; Tests exact-ID lookup reachesrecord1499beyond1024prefix, preserves explicit missing IDs and mandatory tombstone state, only includes requested optional fields, rejects duplicates/oversized requests and resolves the maximum allowed ID batch from a16384-record snapshot.",
+      "limitations": "All snapshots constructed in memory; no live current-generation provider, database scan or encoder/model content. No tests run and no measured throughput/latency claimed.",
+      "references": [
+        {
+          "start": 15,
+          "end": 90,
+          "reason": "Supplied record snapshot and exact-ID/missing/tombstone projection"
+        },
+        {
+          "start": 92,
+          "end": 146,
+          "reason": "Bounded batch and full-snapshot reach"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-read/src/ids_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/tombstone_resurrection_tests.rs",
+      "bytes": 6743,
+      "sha256": "75a6a197592dd59aae2095c1e2324ff4ccd1695d9e79cfc3bec3a5e9efa4c8af",
+      "git_blob": "9253e37866f6fa3768f18b7ff1434fad3cf2ea55",
+      "lines": 239,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r049"
+      ],
+      "read_ranges": [
+        [
+          1,
+          239
+        ]
+      ],
+      "semantic_note": "Supplied-snapshot selected-lineage and terminal tombstone semantics; Defines rejection of a complete same-ID ancestor chain that revives after a tombstone, independent of record ordering; latest live and terminal tombstone projections remain valid. Includes16384-revision boundary and explicitly permits missing ancestors, same-ID unselected fork tombstones and cross-record predecessors because they are not proven ancestors in the supplied snapshot.",
+      "limitations": "The contract is selected lineage in supplied data, not complete global owner history. The maximum-lineage test name does not establish measured complexity or performance. No new defensive reproduction/test execution. Future current-owner consumers must use complete authoritative cuts rather than infer deleted ancestry from missing data.",
+      "references": [
+        {
+          "start": 21,
+          "end": 128,
+          "reason": "Constructed chains, complete terminal edge and16384-revision cases"
+        },
+        {
+          "start": 130,
+          "end": 167,
+          "reason": "Normal live and terminal tombstone result projection"
+        },
+        {
+          "start": 169,
+          "end": 239,
+          "reason": "Explicitly limited missing/fork/cross-record ancestry scope"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-read/src/tombstone_resurrection_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/v2_tests.rs",
+      "bytes": 14863,
+      "sha256": "c72605bf476ecb0a11acdd3ed3d5567880e76b226ae22b9bad49dc80cda10a7d",
+      "git_blob": "ef0e9b6837e591c1047065be5e6e87a180cc92ad",
+      "lines": 447,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r050",
+        "b28r051"
+      ],
+      "read_ranges": [
+        [
+          1,
+          240
+        ],
+        [
+          241,
+          447
+        ]
+      ],
+      "semantic_note": "Canonical V2 bounded read receipts and current-head projections; Tests full envelope roundtrip with explicit query identity and DENY_ALL, exact encoded-byte caps and omitted_count, complete1MiB ceiling including framing, canonical record/citation permutations, exact semantic request validation and strict tags. Kind filtering is applied to the current head so an older fact does not reappear after a latest tombstone or kind change.",
+      "limitations": "Receipts are canonical read metadata; unkeyed content digests confer no authority. Only existing defensive interoperability tests were read, no mutated byte reproduction or cryptographic research executed. Constructed snapshots do not prove live provider freshness or numeric model loading.",
+      "references": [
+        {
+          "start": 26,
+          "end": 154,
+          "reason": "Constructed snapshot, complete canonical framing and deny-all roundtrip"
+        },
+        {
+          "start": 156,
+          "end": 244,
+          "reason": "Exact request and semantic consistency requirements"
+        },
+        {
+          "start": 246,
+          "end": 362,
+          "reason": "Full-envelope byte caps, explicit omissions and canonical ordering"
+        },
+        {
+          "start": 364,
+          "end": 447,
+          "reason": "Tag/authority rejection and current-head-before-filter semantics"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-read/src/v2_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/lib_tests.rs",
+      "bytes": 5661,
+      "sha256": "0457437523c2213034236c652c07f45812ff5a85643a2bc02c56a7a0c90b9677",
+      "git_blob": "a62c7d87cad2e50a17a7cb7afdb82f836be4f3e7",
+      "lines": 190,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r052"
+      ],
+      "read_ranges": [
+        [
+          1,
+          190
+        ]
+      ],
+      "semantic_note": "In-memory cognitive store predecessor/idempotency/exhaustion tests; Tests predecessor-fenced correction, terminal tombstone no revival, exact append retry and atomic refusal at sequence/revision exhaustion. An identical old append preserves its original commit sequence after unrelated writes and still succeeds without mutation at sequence exhaustion.",
+      "limitations": "CognitiveStore::new(8) is in-memory fixture; there is no durable owner IO, raw encoder, NDU update or numeric checkpoint in this file. All tests unexecuted.",
+      "references": [
+        {
+          "start": 24,
+          "end": 106,
+          "reason": "In-memory append/current-predecessor/tombstone lifecycle"
+        },
+        {
+          "start": 108,
+          "end": 190,
+          "reason": "Counter exhaustion atomicity and immutable historical commit sequence"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-store/src/lib_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/v2_tests.rs",
+      "bytes": 30713,
+      "sha256": "b7dd59c3a7dc2606bc9e5504e9839369854bc5aab3aa098cefb74cddbe8235ba",
+      "git_blob": "d5c8aa47d3c9dfb86b9022ba786ae7b09cdea5c8",
+      "lines": 824,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r053",
+        "b28r054",
+        "b28r055"
+      ],
+      "read_ranges": [
+        [
+          1,
+          280
+        ],
+        [
+          281,
+          560
+        ],
+        [
+          561,
+          824
+        ]
+      ],
+      "semantic_note": "Admitted cognitive store full-history/image/page and canonical-shadow regressions; Tests validated candidate admission increments memory/fact frontiers and exact predecessor history, stale snapshot/authorization refuses before mutation, deletion terminality and reserved record/journal capacity, original intent receipt replay after unrelated commits, export-image reopen and derived snapshot consistency. Pages retain cross-page ancestry and exact unchanged cut, with completion/next cursor explicit. Canonical HNMF shadow binds provenance/verification/record/write receipt and grants no authority.",
+      "limitations": "In-memory AdmittedCognitiveStoreV2 plus exported image; verifier is a fixture accepting one fixed authorization digest while ignoring operation/payload. Encoder/model/NDU fields are supplied digests, feature_blob absent. This is no durable production backend, trusted admission, encoder or parameter update execution. Existing defensive tests read only.",
+      "references": [
+        {
+          "start": 38,
+          "end": 171,
+          "reason": "Supplied vector/event/candidate, fixed verifier and in-memory store"
+        },
+        {
+          "start": 173,
+          "end": 337,
+          "reason": "History/frontiers, tombstone, exact retry and image reopen"
+        },
+        {
+          "start": 339,
+          "end": 463,
+          "reason": "Admission gate and dedicated deletion/journal reserves"
+        },
+        {
+          "start": 465,
+          "end": 553,
+          "reason": "Image cross-object/history consistency checks"
+        },
+        {
+          "start": 555,
+          "end": 725,
+          "reason": "Snapshot pages bind ancestry and unchanged current cut"
+        },
+        {
+          "start": 727,
+          "end": 824,
+          "reason": "Zero-authority canonical shadow write binding"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-cognitive-store/src/v2_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/allocation.rs",
+      "bytes": 10063,
+      "sha256": "dee4997f562b343ed03948e3dfe50fc413199f7449cbc9d3365afbc377c19e28",
+      "git_blob": "ad3831ee77d60a34dbbb05bd32f3bcff5db88331",
+      "lines": 271,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r056"
+      ],
+      "read_ranges": [
+        [
+          1,
+          271
+        ]
+      ],
+      "semantic_note": "Pure bounded caller-supplied per-host/per-axis discrete weighted allocation calculator; Validates then sorts hosts/candidates, reserves supplied minimums, distributes remaining demand independently on4resource axes by a prefix of unit events k/weight, fixed u128 scale2^40, bounded binary search and stable request-ID tie break. Allocation is entirely local and returns deny-all calculation metadata; no partial state exists on failure.",
+      "limitations": "Explicit module scope excludes fleet attestation/grant/lease/scheduling/effect authority. It does not query Colab/Kaggle or host health, invoke a model or optimize NDU/output modality utilities. Arithmetic is exact integer resource allocation; no cryptographic analysis. Depend on model/validation bounds for range and uniqueness.",
+      "references": [
+        {
+          "start": 1,
+          "end": 41,
+          "reason": "Explicit no-authority local calculator and discrete fairness scale"
+        },
+        {
+          "start": 42,
+          "end": 110,
+          "reason": "Validation/sorted per-host4-axis execution and result"
+        },
+        {
+          "start": 112,
+          "end": 210,
+          "reason": "Minimum reservation, bounded threshold and deterministic tied unit assignment"
+        },
+        {
+          "start": 213,
+          "end": 271,
+          "reason": "Exact integer event count formulas and checked arithmetic"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/allocation.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/allocation_digest.rs",
+      "bytes": 2752,
+      "sha256": "3462a0f23b4668e05b6aed1d3669cfcac5a99bfbc5e1e94e621f537262603531",
+      "git_blob": "850a736e3418c78f2d967368b72383e5b8d2218b",
+      "lines": 66,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r057"
+      ],
+      "read_ranges": [
+        [
+          1,
+          66
+        ]
+      ],
+      "semantic_note": "Canonical serialization identity for local allocation calculation; Uses established SHA256 over domain/version, caller-supplied scope, length-prefixed host/candidate/share sequences and4fixed-endianresource axes; includes8zero deny-all claim flags in result identity. Text/list lengths use checkedu32conversion.",
+      "limitations": "Content identity only, not signature, actual-capacity attestation or fleet grant. Reviewed serialization correctness and field inclusion, not cryptographic strength/weakness. No execution.",
+      "references": [
+        {
+          "start": 12,
+          "end": 45,
+          "reason": "Canonical domain/inputs/outputs and explicit deny-all flags"
+        },
+        {
+          "start": 48,
+          "end": 66,
+          "reason": "Checked lengths and fixed resource vector order"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/allocation_digest.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/allocation_model.rs",
+      "bytes": 7551,
+      "sha256": "bc383329366e035cb59be4db24f06f37b80a6f3e9dfb925172b5f5efa80623c3",
+      "git_blob": "5a8c2bbd1b82f66fdfaaf9cc5d1715142ce6d75b",
+      "lines": 220,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r058"
+      ],
+      "read_ranges": [
+        [
+          1,
+          220
+        ]
+      ],
+      "semantic_note": "Authority-free fixed4-axis allocation input/output models; Bounds256hosts/4096requests/weight1..1000000, exposes4u64resource axes, caller-prebound host, minimum/desired vectors, immutable result fields and an8category DENY_ALL claim boundary. Result digest is explicitly unkeyed content identity. Types are in-process and do not implement a registered wire/grant schema.",
+      "limitations": "No actual host/resource availability, Colab/Kaggle account ownership or model scheduling established. No utility, modality, NDU, numeric parameter or encoder field. Static model review only.",
+      "references": [
+        {
+          "start": 1,
+          "end": 82,
+          "reason": "Exact calculator bounds and supplied resource requests"
+        },
+        {
+          "start": 84,
+          "end": 184,
+          "reason": "Immutable deny-all scope/result, no grant or lease"
+        },
+        {
+          "start": 186,
+          "end": 220,
+          "reason": "Functional validation/arithmetic error surface"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/allocation_model.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/allocation_tests.rs",
+      "bytes": 15085,
+      "sha256": "c56190dc07f1cac62891286fe9ebd79e7270df31aac8858710d918f9deec6a31",
+      "git_blob": "b826c705331544cfa8ddf065fc3a1270dc9692dd",
+      "lines": 540,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r060",
+        "b28r061"
+      ],
+      "read_ranges": [
+        [
+          1,
+          280
+        ],
+        [
+          281,
+          540
+        ]
+      ],
+      "semantic_note": "Pure local resource allocation correctness regressions; Tests floor reservation and weighted share4/8,4-axis conservation, permutation invariance, discrete capacity monotonicity via exact cross-multiplied normalized shares, stable ties, atomic impossible-minimum refusal, input cardinality/weight/membership bounds, fixed canonical interoperability identity and u64capacity conservation. Everyresultdeniesall8view/grant/scheduling/start/effectclaims.",
+      "limitations": "All capacities/hosts supplied; this suite does not test a live fleet authority or Colab/Kaggle profile. No tests/exact allocation computations executed by audit. No NDU objective or encoder training in the tested algorithm.",
+      "references": [
+        {
+          "start": 6,
+          "end": 185,
+          "reason": "Fixtures, weighted minima, axes and permutation invariance"
+        },
+        {
+          "start": 187,
+          "end": 277,
+          "reason": "Discrete fairness/monotonicity and input atomicity"
+        },
+        {
+          "start": 279,
+          "end": 411,
+          "reason": "Bounded input rejection tests"
+        },
+        {
+          "start": 413,
+          "end": 540,
+          "reason": "Canonical identity, u64 arithmetic and explicit deny-all contract"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/allocation_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/allocation_validation.rs",
+      "bytes": 3771,
+      "sha256": "58550051c6247e4faccf4a4e47e4855630afd3a45082484900f35626dbecbcd2",
+      "git_blob": "a8cf9fabbf6e56a41dbd1b7ad41573244dc8bb6b",
+      "lines": 109,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r059"
+      ],
+      "read_ranges": [
+        [
+          1,
+          109
+        ]
+      ],
+      "semantic_note": "Bounded allocation input admission; Checks nonzero/count ceilings,128-byteASCII identifier shapes, sorted-adjacent host/request uniqueness, host membership, positive boundedweights, some desiredresource and minimum<=desired on everyaxis. These establish safe discretionary subtraction and event-ratio ordering assumptions for allocation.rs.",
+      "limitations": "Supplied capacity is never attested or queried; validation grants no authority. Caller loops must sort as allocation.rs does before adjacency uniqueness checks; functions are super-private. No execution.",
+      "references": [
+        {
+          "start": 13,
+          "end": 46,
+          "reason": "Count and identifier bounds"
+        },
+        {
+          "start": 48,
+          "end": 96,
+          "reason": "Sorted uniqueness, host membership, weights and resource demand invariants"
+        },
+        {
+          "start": 99,
+          "end": 109,
+          "reason": "Strict local identifiers"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/allocation_validation.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "bytes": 12133,
+      "sha256": "3fe0f1fecc244d4eaa09dddc4fd12a289071bf772cf358357ffd9cb607fa3aee",
+      "git_blob": "1949ec6dda808441a64e36d1fb1bcf2f477f7709",
+      "lines": 329,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r062",
+        "b28r063"
+      ],
+      "read_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          201,
+          329
+        ]
+      ],
+      "semantic_note": "Concrete generic-authority lease consumer for fleet ledger issue; Computes principal/operation/destination/scope binding from exact AllocationGrant, calls the configured AuthorityLeaseVerifier and dispatch boundary, then invokes only ledger.issue at witness.verified_at_unix_ms; future caller time is refused and earlier time cannot extend expiry. Returns a nonauthorizing witness. Inline fixed-clock tests declare actual generic registry integration/revocation and exact-resource scope binding.",
+      "limitations": "This is a real typed integration function, distinct from pure local allocation calculator, but requires externally configured verifier/host ledger. It does not obtain physical host observations, translate4-axis local shares to3-axis ledgerresources, schedule a model, persist the ledger or allocate cloud resources. No inline tests executed; no cryptographic weakness work.",
+      "references": [
+        {
+          "start": 1,
+          "end": 83,
+          "reason": "Specific final authority boundary delegates solely to ledger.issue with verifier clock"
+        },
+        {
+          "start": 85,
+          "end": 152,
+          "reason": "Exact allocation scope/canonical digest and typed errors"
+        },
+        {
+          "start": 154,
+          "end": 329,
+          "reason": "Fixed-clock local authority registry fixture and admission semantics"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/authority_port.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/bin/hepta-fleet-leased.rs",
+      "bytes": 233,
+      "sha256": "ef05c6ff03bfef1a27936f648fb7d6a6ae144fc2a73b967e5ad47c4500c25ab7",
+      "git_blob": "be34e1689500a9c7e61786c1caa9193cdc4048d6",
+      "lines": 7,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r064"
+      ],
+      "read_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "semantic_note": "Explicitly disabled standalone fleet lease executable; The only main prints that supervisor-owned FleetRegistry must be used and no physical capacity observer or lease authority is configured, then exits64.",
+      "limitations": "Direct evidence that this binary does not provide independent production resource discovery/allocation service. Source read only; not executed.",
+      "references": [
+        {
+          "start": 1,
+          "end": 7,
+          "reason": "Whole executable is a refusal diagnostic and exit64"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/bin/hepta-fleet-leased.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/error.rs",
+      "bytes": 1713,
+      "sha256": "0936b2483cd750846b535e125327bef923a4ffbd499c4bca9474742cea24c309",
+      "git_blob": "4f94e6a675557093eb4cffedd69ecd148a5f2a4c",
+      "lines": 53,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r065"
+      ],
+      "read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "semantic_note": "Typed fleet registry failure taxonomy; Defines validation/corruption, duplicate registration, release eligibility/revocation, workspace overlap, stale process/release generation, lifecycle transition and IO/TOML encoding errors.",
+      "limitations": "Error surface only, no resource probe, model execution or runtime test.",
+      "references": [
+        {
+          "start": 6,
+          "end": 53,
+          "reason": "Complete error enum and fields"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/error.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "bytes": 11392,
+      "sha256": "26651b897fc385a96564bea6f20b22767e30e40d1eeb5166e1e217f1e36fc3bb",
+      "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+      "lines": 356,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r066",
+        "b28r067"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          356
+        ]
+      ],
+      "semantic_note": "In-memory host observation and allocation grant state machine; Stores up to256hosts and16384retainedgrant IDs in BTreeMaps. Issue validates identities/time/current host generation/failure domain, compares retained exact identity, sums unrevoked unexpired commitments and admits within3-axis capacity. Renewal/revocation are lease-generation/epoch/semantic-identity fenced; revoked cannot renew. No persistence or observer is installed.",
+      "limitations": "Static functional review finds2ordinary correctness gaps: Renew can re-activate an expired commitment without recomputing capacity, while issue excludes expired grants; checked generation increment occurs after mutating revoked/expires fields, so arithmetic exhaustion can returnErr after changing state. No reproduction or test execution. MAX_ACTIVE_GRANTS counts all retained entries, which is a lifetime storage ceiling rather than live-only capacity.",
+      "references": [
+        {
+          "start": 7,
+          "end": 66,
+          "reason": "Bounded in-memory models and3resource units"
+        },
+        {
+          "start": 118,
+          "end": 198,
+          "reason": "Host admission, issue current time and capacity accounting"
+        },
+        {
+          "start": 201,
+          "end": 267,
+          "reason": "Renew/revoke boundary and mutation ordering"
+        },
+        {
+          "start": 269,
+          "end": 282,
+          "reason": "Commitment sum excludes expired/revoked grants"
+        },
+        {
+          "start": 285,
+          "end": 356,
+          "reason": "Input shape/equivalence and test linkage"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "bytes": 2356,
+      "sha256": "2485fd56d953154354f091bfa62e4e4726ba8106df54b235be601f8debb01c80",
+      "git_blob": "27fa9bbbfde2fa936f35da0e4d90a9b9bb272e82",
+      "lines": 81,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r068"
+      ],
+      "read_ranges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "semantic_note": "Minimal ledger issue-capacity and revocation-generation tests; One fixture tests exact issue replay and excess capacity refusal; another rejects stale-generation revocation, performs one normal revoke and rejects renewing that revoked allocation.",
+      "limitations": "No expired-then-reallocated renewal, successful renew, generation-exhaustion failure atomicity, host-refresh, retained-ID saturation or durable restart cases. Tests were not executed. This bounds regression coverage for F28-01/02.",
+      "references": [
+        {
+          "start": 3,
+          "end": 37,
+          "reason": "Fixed host/grant fixtures"
+        },
+        {
+          "start": 39,
+          "end": 81,
+          "reason": "Exactly2declared issue/revoke regression cases"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lib.rs",
+      "bytes": 2617,
+      "sha256": "25266a52077312c778d34d7c609a34ea6f4024ca7f368aaf6ceacf096f2f9830",
+      "git_blob": "fc9f625a9a4d3d6c0dd5aea9831a50ca10f86e75",
+      "lines": 71,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r069"
+      ],
+      "read_ranges": [
+        [
+          1,
+          71
+        ]
+      ],
+      "semantic_note": "Production crate module/export map and explicit runtime ownership boundary; Exports pure local allocation calculator, generic-authority port, reusable in-memory ledger/revocation coordinator, registry/model/release/catalog. Crate docs explicitly say it does not execute turns, forward messages or own a model queue. Authority/lease modules don't install a second runtime owner; default test link adds allocation_tests.",
+      "limitations": "Public exported building blocks are not evidence of a physical resource observer, cloud runner, NDU optimizer or whole model lifecycle. No project/build/test execution.",
+      "references": [
+        {
+          "start": 1,
+          "end": 22,
+          "reason": "Explicit ownership scope and compiled modules"
+        },
+        {
+          "start": 23,
+          "end": 71,
+          "reason": "Actual public exports and allocation test linkage"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/lib.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/manifest_readonly.rs",
+      "bytes": 5463,
+      "sha256": "f7227b835518a88847add208aa0c03c5416f96d8e34eee77199cda7b76a0b744",
+      "git_blob": "55fa808009297ae00c6a1c4765bf254083116707",
+      "lines": 131,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r070"
+      ],
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "semantic_note": "Direct bounded immutable AgentManifest consumer without registry writer; Reads one exact agent_config path after canonical physical spelling/regular-file and unixinode/dev checks, caps bytes at1MiB, parses strict TOML, validates workspace/resources and matches directoryAgentId. Inline tests declare unrelated staging stays untouched, config bytes/mtime unchanged and missing read creates no registry.",
+      "limitations": "Validates registration metadata only, not current process lifecycle, physical capacity, allocation lease or actual model head. No filesystem adversarial reproduction or test execution. This is a concrete read-only single-owner consumption entry.",
+      "references": [
+        {
+          "start": 1,
+          "end": 74,
+          "reason": "Bounded single-agent metadata read and identity/admission"
+        },
+        {
+          "start": 77,
+          "end": 131,
+          "reason": "Unexecuted read-only/no-create tests"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/manifest_readonly.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/model.rs",
+      "bytes": 9656,
+      "sha256": "52fe6bdaff4c1b28d1f522fd82c4cfe21c78392fc1484c3aab1bbb44738e63b3",
+      "git_blob": "0f27a264473039867d32c83f387b6cd0cd2d0d74",
+      "lines": 294,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r071",
+        "b28r072"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          294
+        ]
+      ],
+      "semantic_note": "Manifest workspace/resource/lifecycle data validation; WorkspaceBinding requires an existing absolute normalized physical directory disjoint from fleet control; strict unknown-field-denying manifest checks schema and4resource bounds. Resource defaults are2turns/4096MiB/16tools/256queue. Lifecycle successor enforces its allowed edges and computes checked next generation before constructing new state. Windows only permits exact canonical prefix normalization, covered by platform-gated tests.",
+      "limitations": "Configured maxima describe admission, not measured/available host capacity. Manifest has no encoder/head weights or NDU objective. Lifecycle mutation semantics are data only; successor is failure-atomic, contrasting with ledger's later mutation ordering. Windows tests unexecuted.",
+      "references": [
+        {
+          "start": 15,
+          "end": 127,
+          "reason": "Physical workspace and exact manifest/resource validation"
+        },
+        {
+          "start": 129,
+          "end": 190,
+          "reason": "Allowed lifecycle edges and prevalidated checked successor"
+        },
+        {
+          "start": 192,
+          "end": 294,
+          "reason": "Normalized paths and explicit Windows canonical prefix/test handling"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/model.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+      "bytes": 14778,
+      "sha256": "1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd",
+      "git_blob": "0790a39596629b0d042cd1a343688f9f1cb43400",
+      "lines": 437,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r073",
+        "b28r074"
+      ],
+      "read_ranges": [
+        [
+          1,
+          230
+        ],
+        [
+          231,
+          437
+        ]
+      ],
+      "semantic_note": "Runtime projection/validation of reviewed module registry data; Includes docs/modules/MODULES.json at compile time or parses supplied reviewedJSON within4MiB/128module/64dependency/domain/128byteID bounds. Admits exact state spellings, preserves source row identity, verifies whole dependency DAG and one authoritative writer per domain, offers read-only module lookup. Inline tests cover optional-module changes, missing dependencies, duplicate/cycle/bounds and explicit state interpretations.",
+      "limitations": "Catalog success grants no runtime/writer/selection/promotion/release authority. manifest_digest is expressly row identity rather than executable provenance; this does not load a numeric model/head. State labels need their separate lifecycle consumers. No tests run.",
+      "references": [
+        {
+          "start": 1,
+          "end": 68,
+          "reason": "Explicit no-authority scope, embedded registry and bounded source row model"
+        },
+        {
+          "start": 105,
+          "end": 201,
+          "reason": "Whole-graph admission and lookup"
+        },
+        {
+          "start": 203,
+          "end": 278,
+          "reason": "IDs, DAG and serialization identity helper"
+        },
+        {
+          "start": 280,
+          "end": 437,
+          "reason": "Unexecuted graph/state regression definitions"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry.rs",
+      "bytes": 21604,
+      "sha256": "15484dcc13217484a7adcf53d27750a21b9cd53ff0399c49b6c0b3ee9e47243d",
+      "git_blob": "0cfc1a98ee43af7513810a21ad3a9c50c40f9cd8",
+      "lines": 594,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r075",
+        "b28r076",
+        "b28r077"
+      ],
+      "read_ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          171,
+          400
+        ],
+        [
+          401,
+          594
+        ]
+      ],
+      "semantic_note": "Concrete supervisor-owned durable registration and current local owner read; Initialize creates control roots; open_existing performs one-time Matrix private-root migration then global load. Register validates workspace isolation, stages full directories/manifest/initial lifecycle+release state and publishes directory durably. compare_and_transition validates expected generation and publishes exclusive lifecycle file. load_agent reads only exact agent manifest/current contiguous lifecycle/release history, while global load scans all owners and verifies adjacent sorted workspace nonoverlap.",
+      "limitations": "This is durable process/control metadata, not numeric model state or a physical host lease/observer. open_existing is not read-only; AgentManifest::read_registered is the separately bounded immutable-only reader. Local read is fresh but cost scales with that owner's retained lifecycle/release history; it must still be compared with immutable launch identity by caller. No project or filesystem test execution.",
+      "references": [
+        {
+          "start": 49,
+          "end": 154,
+          "reason": "Initialize/open-existing/global load and staged registration"
+        },
+        {
+          "start": 156,
+          "end": 243,
+          "reason": "Matrix migration, generation CAS and initial persistent state"
+        },
+        {
+          "start": 245,
+          "end": 379,
+          "reason": "Exact owner-local current read and full lifecycle replay"
+        },
+        {
+          "start": 381,
+          "end": 470,
+          "reason": "Workspace isolation and exclusive state file helpers"
+        },
+        {
+          "start": 473,
+          "end": 594,
+          "reason": "Regular/physical/private paths, platform durability and test linkage"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/registry.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_isolation_tests.rs",
+      "bytes": 3380,
+      "sha256": "2d523394796650f5140d818c8be207d61672ca7984de3be3e9afab3c2846b47b",
+      "git_blob": "1e5a2f76e9cf67759ece08e9c346f147d6bc97f2",
+      "lines": 89,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r078"
+      ],
+      "read_ranges": [
+        [
+          1,
+          89
+        ]
+      ],
+      "semantic_note": "Fresh single-owner view versus whole-fleet audit regressions; Repeated local reads ignore128unrelated incomplete peers while global load rejects the incomplete fleet; fresh load_agent observes a newly committed lifecycle generation and rejects its own absent/malformed/symlinked state.",
+      "limitations": "Existing functional/defensive test definitions only. New generation means lifecycle metadata, not a new encoder/head checkpoint. No tests run.",
+      "references": [
+        {
+          "start": 14,
+          "end": 48,
+          "reason": "Normal owner fixture and unrelated-peer failure-domain isolation"
+        },
+        {
+          "start": 50,
+          "end": 89,
+          "reason": "Fresh generation and local own-state validation"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/registry_isolation_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "bytes": 12360,
+      "sha256": "09c14414fc3263732e872048b361d6e231d4c762c4fef01684b2b9602670b695",
+      "git_blob": "0f32083c0407fb10912ed798bfd62c1aac794dd3",
+      "lines": 361,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r079",
+        "b28r082"
+      ],
+      "read_ranges": [
+        [
+          1,
+          220
+        ],
+        [
+          221,
+          361
+        ]
+      ],
+      "semantic_note": "Durable fleet registry ordinary lifecycle, workspace and private-root regression source; Two registered agents reload with isolated paths and independently advanced lifecycle generations; stale generation refuses to append, malformed published state is rejected and temporary publication leftovers are ignored. Workspace fixtures compare the sorted isolation sweep with a pairwise prefix oracle over every subset of eight nested/sibling names and both identity orders. Unix concurrent open tests explicitly exercise legacy Matrix-root migration using two opens and assert physical private directories; Windows fixture opens the registered cognitive private root.",
+      "limitations": "Read-only review of test source; none of these tests were executed in this audit. These fixtures verify registry metadata/layout state, not actual model encoding, optimizer updates, numerical checkpoint loading or a running fleet allocation authority.",
+      "references": [
+        {
+          "start": 63,
+          "end": 208,
+          "reason": "agent reload, stale generation, state publication and workspace overlap fixtures"
+        },
+        {
+          "start": 210,
+          "end": 255,
+          "reason": "concurrent legacy Matrix-root migration fixture"
+        },
+        {
+          "start": 263,
+          "end": 361,
+          "reason": "workspace sweep oracle and platform-specific private-root regressions"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/registry_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "bytes": 49914,
+      "sha256": "b8d950a53bcde9f17936dc4538289f081052637efaba4e75beb466e0f59123de",
+      "git_blob": "ad53ab07c317c784849cf26f21cbf9b67c712b84",
+      "lines": 1366,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r083",
+        "b28r084",
+        "b28r085",
+        "b28r086",
+        "b28r087",
+        "b28r088",
+        "b28r089"
+      ],
+      "read_ranges": [
+        [
+          1,
+          190
+        ],
+        [
+          191,
+          400
+        ],
+        [
+          401,
+          610
+        ],
+        [
+          611,
+          820
+        ],
+        [
+          821,
+          1040
+        ],
+        [
+          1041,
+          1230
+        ],
+        [
+          1231,
+          1366
+        ]
+      ],
+      "semantic_note": "Administrator-installed executable release catalog and per-agent admission/state persistence; install_release_bundle copies required agentd and optional matrixd program bytes into a closed-world immutable release bundle, records exact size/content identifiers and bounded direct-exec arguments; it does not execute those programs. resolve_release requires an existing registered owner, current per-agent allowance and no revocation; resolve_release_binding observes the allowance/revocation frontier and re-admits before returning the binding. Release-state CAS writes append-only contiguous generation metadata with exact agent and distinct current/previous IDs; it deliberately does not itself admit executable IDs. Recovery consumers must still resolve the catalog. Catalog resolution validates exact allowed directory entries, program paths, regular immutable file modes, sizes and digests; schema-v1 compatibility remains agentd-only. Platform publication paths differ, including the separately audited Darwin helper. Inline tests install controlled short shell-text program fixtures and check per-agent admission, paired program metadata, legacy schema and state reload; they provide source-level test intent only.",
+      "limitations": "No program launch, numeric model checkpoint loader, encoder forward, optimizer or NDU computation appears in this source. Release-state persistence must not be reported as executable admission or numeric weight recovery. All source and existing defensive tests were only read; no executable installation, corruption reproduction or test execution occurred.",
+      "references": [
+        {
+          "start": 211,
+          "end": 325,
+          "reason": "copy and publish immutable executable bundle"
+        },
+        {
+          "start": 327,
+          "end": 519,
+          "reason": "allow/revoke/current admission and exact binding"
+        },
+        {
+          "start": 521,
+          "end": 610,
+          "reason": "release-state metadata CAS and contiguous replay"
+        },
+        {
+          "start": 613,
+          "end": 751,
+          "reason": "closed-world program resolution and schema compatibility"
+        },
+        {
+          "start": 865,
+          "end": 1092,
+          "reason": "append-only state publication, file copy, metadata and platform helpers"
+        },
+        {
+          "start": 1094,
+          "end": 1366,
+          "reason": "inline controlled executable fixtures and separate copy-test module"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/release.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release_copy_tests.rs",
+      "bytes": 5689,
+      "sha256": "de2ee6147bff6fbc600fb29eaaf1bc2a939ea2abb330de2fe805f88ec7b15033",
+      "git_blob": "0b3d3a2054fe4d29e6bd4dbd2105db566ada00f3",
+      "lines": 135,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r090"
+      ],
+      "read_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "semantic_note": "Existing functional release-copy and incomplete-publication recovery regressions; The read-only-source fixture installs identical controlled bytes into both program slots, checks modes and source preservation, then asserts duplicate installation leaves program and manifest bytes unchanged. The unsealed-root fixture expresses incomplete publication rejection after reopen through resolve, allow, binding and allowed-list APIs while preserving the existing release bytes. The source explicitly distinguishes release-state metadata CAS from executable admission: a stored ID can replay while catalog resolution still refuses an unsealed bundle.",
+      "limitations": "No fixture was executed and no executable or production filesystem was changed by this audit. These are controlled executable-byte/catalog cases, not actual numeric checkpoint restoration or model inference.",
+      "references": [
+        {
+          "start": 5,
+          "end": 53,
+          "reason": "ordinary immutable-copy and duplicate-install preservation fixture"
+        },
+        {
+          "start": 55,
+          "end": 135,
+          "reason": "recovery admission and metadata/executable boundary"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/release_copy_tests.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release_publication_macos.rs",
+      "bytes": 9165,
+      "sha256": "f0142eb94201907921f6a111cfd83696288e96e28ec1eab790f52d0eba7e67c4",
+      "git_blob": "94d669f14231ecaa08448b10ce84e203ae246984",
+      "lines": 246,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r091"
+      ],
+      "read_ranges": [
+        [
+          1,
+          246
+        ]
+      ],
+      "semantic_note": "Darwin-specific descriptor-bound exclusive executable-bundle publication; Publication retains open catalog and staging directory handles and verifies their device/inode/owner and expected modes at each phase. The final publication sequence validates the complete current-schema bundle, performs exclusive same-catalog rename, revalidates bundle contents and seals using the retained staging handle before syncing. Existing ordinary tests describe missing-manifest refusal, preservation of an occupied release slot and sealing only the retained directory.",
+      "limitations": "The production helper is selected for Apple targets; its module is also compiled under Linux test configuration. Source presence alone is not evidence of either platform's executed test result. This is executable artifact publication, not a model checkpoint serializer, optimizer or inference backend. Read-only code review only; no filesystem race reproduction or native code execution.",
+      "references": [
+        {
+          "start": 52,
+          "end": 112,
+          "reason": "descriptor and named-directory identity admission"
+        },
+        {
+          "start": 115,
+          "end": 158,
+          "reason": "exclusive publish and descriptor-bound seal"
+        },
+        {
+          "start": 161,
+          "end": 246,
+          "reason": "ordinary publication fixture coverage"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/release_publication_macos.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/revocation_control.rs",
+      "bytes": 19946,
+      "sha256": "6ad43c0a472dcd570a1668fc01808234d33008ad5c9e8936bc90acaad0ab3a93",
+      "git_blob": "cd335b88996926eb4d813fc913d8a9dee86209de",
+      "lines": 560,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r092",
+        "b28r093",
+        "b28r094"
+      ],
+      "read_ranges": [
+        [
+          1,
+          190
+        ],
+        [
+          191,
+          380
+        ],
+        [
+          381,
+          560
+        ]
+      ],
+      "semantic_note": "Transport-free bounded current revocation convergence and readiness state machine; The coordinator admits a current authenticated update for a closed enrolled-node set of at most 256, enforces nondecreasing epoch/revision and same-epoch revocation-set inclusion, and clears acknowledgements for a newer head. record_ack retains an exact duplicate idempotently and checks a newly appended acknowledgement through the existing contract verifier, rolling back that append when verification fails. Readiness is based on the current head and clock: missing acknowledgement transitions from CatchingUp to Quarantined at the SLA deadline; expired feed reports FeedStale and converged=false even if old acknowledgements exist. The module explicitly owns no network fanout, persistence or physical resource allocator. Its inline fixtures use a manual clock, one configured node and established signature library calls to exercise state transitions.",
+      "limitations": "Functional integration review only, with no cryptanalytic work, signing-key research, attack reproduction or execution of the existing tests. No evidence here of a running host transport, real cross-machine convergence, model forward or training/checkpoint integration. A cached earlier converged result must not be described as current authority readiness once a newer update or expiry is observed.",
+      "references": [
+        {
+          "start": 1,
+          "end": 158,
+          "reason": "transport-free scope, bounded enrollment and current-head update"
+        },
+        {
+          "start": 160,
+          "end": 205,
+          "reason": "acknowledgement admission and rollback"
+        },
+        {
+          "start": 208,
+          "end": 302,
+          "reason": "current clock-based readiness and status"
+        },
+        {
+          "start": 340,
+          "end": 560,
+          "reason": "manual-clock ordinary functional tests only"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-fleet/src/revocation_control.rs",
+      "local_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+      "bytes": 32501,
+      "sha256": "82f293dedb4192f79c445ea879f84da8719c075620e715659cdd2d017017d2b7",
+      "git_blob": "a93a214b7c8fb8ef1aaaa47b516cdd4c7607d89e",
+      "lines": 898,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "read_credit": 1,
+      "scope": "full_source_semantic_read_batch28_fixed_9b849",
+      "read_ids": [
+        "b28r095",
+        "b28r096",
+        "b28r097",
+        "b28r098",
+        "b28r099"
+      ],
+      "read_ranges": [
+        [
+          1,
+          160
+        ],
+        [
+          161,
+          370
+        ],
+        [
+          371,
+          570
+        ],
+        [
+          571,
+          750
+        ],
+        [
+          751,
+          898
+        ]
+      ],
+      "semantic_note": "Generation-bound knowledge projection/query functional regression source; Tests construct explicit nodes, support records, digests and rational confidence fixtures; incremental updates are compared with full rebuilds, including simultaneous ordinary removal/upsert and tombstone cases. Publication and query are predecessor/generation-bound. Relation kinds, inclusive-start/exclusive-end validity windows, selected-edge limits and exact omission counts remain separate and receipts keep DENY_ALL authority. Indexed queries are compared against full-scan receipts over a fixed menu; sparse fixtures measure incident-edge and support counters, while external support-budget cases distinguish exhaustion from a valid partial selection. Canonical order, duplicate support identities, request binding and stable v2 receipt bytes are tested as data-format contracts.",
+      "limitations": "This is only existing test source, not an executed performance/result report; asserted work counters are not measured wall-time evidence in this audit. Knowledge payload/support digests and projection generations do not load numerical model weights or perform an encoder/forward/NDU/optimizer/checkpoint round trip. No production KG implementation outside this fixed 50-file scope received new semantic credit from these test references.",
+      "references": [
+        {
+          "start": 23,
+          "end": 148,
+          "reason": "supplied support/node/edge fixtures and full/incremental generation"
+        },
+        {
+          "start": 150,
+          "end": 444,
+          "reason": "generation-bound queries, relation/time identity and ordinary mixed updates"
+        },
+        {
+          "start": 446,
+          "end": 665,
+          "reason": "selection/omission and canonical metadata regressions"
+        },
+        {
+          "start": 667,
+          "end": 853,
+          "reason": "index parity, sparse work and external budget fixtures"
+        },
+        {
+          "start": 855,
+          "end": 898,
+          "reason": "persisted v2 receipt byte compatibility"
+        }
+      ],
+      "normal_full_git_fetch": true,
+      "semantic_read_complete": true,
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849/sources/codex-rs/hepta-kg/src/generation_tests.rs",
+      "local_exact": true
+    }
+  ]
+}

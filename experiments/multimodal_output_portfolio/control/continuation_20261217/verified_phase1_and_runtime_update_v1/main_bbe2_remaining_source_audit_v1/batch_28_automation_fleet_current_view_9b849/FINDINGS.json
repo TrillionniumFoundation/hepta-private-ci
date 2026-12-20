@@ -1,0 +1,107 @@
+{
+  "schema": "hepta-batch28-static-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "confirmed_functional_findings": [
+    {
+      "id": "F28-01",
+      "priority": "resource accounting correctness",
+      "status": "static source-confirmed within reusable ledger; production reach and actual occurrence not established",
+      "title": "Expired allocation renewal can reinstate commitments without fresh capacity admission",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 164,
+          "end": 198,
+          "why": "issue performs current host/time/generation and committed-capacity checks"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 241,
+          "end": 264,
+          "why": "Renew checks new expiry and host generation but neither old expiry nor fresh committed capacity"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 273,
+          "end": 282,
+          "why": "expired grants are excluded from committed resources"
+        }
+      ],
+      "conclusion": "The same ledger permits normal capacity reassignment after expiry, while a later old grant Renew may reinstate its resources without accounting for that reassignment. This is an internal capacity-invariant mismatch, not evidence of actual cloud oversubscription.",
+      "minimal_change": "Define expired renewal semantics. Prefer rejecting expired Renew and requiring a fresh authorized allocation. If reactivation is intended, re-admit against the current host observation and all other active commitments before mutation. Preserve existing epoch, generation, semantic identity, revocation and time gates.",
+      "normal_regressions": [
+        "Active authorized Renew within a valid host cut preserves resources and increments exactly one generation.",
+        "Expiry, a separate legitimate replacement allocation, and old Renew must not exceed capacity; refused state remains byte-for-byte equivalent at the typed grant level.",
+        "Keep exact-expiry, revoked, stale generation and current-host rejection boundaries."
+      ],
+      "coverage": "Existing 81-line lease_ledger_tests.rs covers issue/revoke and revoked-renew refusal, not successful renew or expiry/reassignment/renew; tests only read.",
+      "boundary": "FleetAuthorityPort supplies issue admission only; no running physical observer or production Renew adapter was established by this 50-file scope. No execution or reproduction."
+    },
+    {
+      "id": "F28-02",
+      "priority": "functional failure atomicity",
+      "status": "static source-confirmed; not reproduced",
+      "title": "Lease generation overflow returns an error after mutating the grant",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 224,
+          "end": 238,
+          "why": "Revoke writes revoked before checked generation increment"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 241,
+          "end": 264,
+          "why": "Renew writes expires_at_ms before checked generation increment"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "git_blob": "2b70c835242e817fd51ba6eba9d3f1b812483254",
+          "start": 309,
+          "end": 326,
+          "why": "validated generation is nonzero, without a terminal reserve cap"
+        }
+      ],
+      "conclusion": "A rejected bounded state transition can leave an observable changed revoked/expiry field while reporting ArithmeticOverflow.",
+      "minimal_change": "Compute the validated next generation and all remaining candidate fields before any mutation, then commit the full typed state. Preserve exact replay and all prior stale/conflict/revoked gates; no counter wrapping, reset or limit widening.",
+      "normal_regressions": [
+        "Rejected Renew/Revoke at the last representable generation preserve the full prior grant.",
+        "Allowed bounded transitions increment exactly once; already revoked exact replay remains Unchanged."
+      ],
+      "boundary": "Distinct from the previous federation revision/schema issue. Any terminal-generation reserve policy is a separate specification, not silently added here. No project/test/H execution."
+    }
+  ],
+  "prior_findings_coverage_clarifications": [
+    {
+      "id": "F27-01",
+      "new_fact": "Prepared first raw generation 1→2 recovery is present in durable_causal_chain.rs 768–824. Still missing later high encoded 2→3 and same raw owner generation/new step attempt coverage.",
+      "new_finding_count": 0
+    },
+    {
+      "id": "F27-02",
+      "new_fact": "authorized_effect.rs 1029–1156 cold next-generation claim begins BeforeProviderContact, not original Indeterminate followed by later ProvenAbsent reconciliation. Missing/Indeterminate success and compensation cases do not cover the full absence/requeue/cold-claim chain.",
+      "new_finding_count": 0
+    },
+    {
+      "id": "F27-03",
+      "new_fact": "The complete optional TaskFlow kernel test file lacks the two Indeterminate absence transitions; structural qualification remains separate from production execution admission.",
+      "new_finding_count": 0
+    }
+  ],
+  "unpromoted_scope_notes": [
+    {
+      "topic": "MAX_ACTIVE_GRANTS",
+      "conclusion": "16,384 is checked against all retained allocation IDs because entries are not removed; describe the actual retention bound, not a separately confirmed third defect."
+    }
+  ],
+  "production_changes": false,
+  "project_or_test_execution": false,
+  "cryptanalysis": false,
+  "offensive_reproduction": false
+}

@@ -1,0 +1,144 @@
+--- history/receive_negative_50604.py
++++ receive_negative.py
+@@ -38,6 +38,7 @@
+ CHECKS, READ_BYTES = 0, 0
+ CORE, RAT, SPEC = None, None, None
+ OBSERVATIONS = {}
++RUNTIME = {}
+ FILE_CAP, READ_CAP, CHECK_CAP = 8 << 20, 512 << 20, 32000000
+ 
+ 
+@@ -199,6 +200,14 @@
+          and media["original_manifest"]["sha256"] == OLD_MANIFEST_SHA
+          and media["scope"]["all_quality_pairs_and_feedback_words_match_original_records"] is True,
+          "previous independent complete media quality and feedback reception")
++    execution = parse(read_pin(references["media_execution"]))
++    terminal = execution["terminal"]
++    need(terminal["exit_code"] == 0, "persisted normal original media receiver terminal")
++    published = parse(terminal["output"].encode("utf-8"))
++    need(published["normal"] is True and published["sha256"] == MEDIA_RECEIPT_SHA
++         and published["bytes"] == len(media_raw), "actual original media receipt publication")
++    need(type(references["normal_observation_pins"]) is list
++         and references["normal_observation_pins"], "original reference observation records retained")
+     for pin in references["normal_observation_pins"]:
+         read_pin(pin)
+     return old_files, media
+@@ -220,8 +229,20 @@
+         old = original["sources"][name]
+         need((pin["bytes"], pin["sha256"]) == (old["bytes"], old["sha256"]), "unchanged original source bytes")
+         read_pin(pin)
++    need(type(SPEC["producer"]["normal_observation_pins"]) is list
++         and SPEC["producer"]["normal_observation_pins"], "ROOT original producer observations retained")
+     for pin in SPEC["producer"]["normal_observation_pins"]:
+         read_pin(pin)
++    terminal_raw = parse(read_pin(SPEC["producer"]["terminal_observation"]))
++    need(terminal_raw["isError"] is False and terminal_raw["structuredContent"] is None
++         and len(terminal_raw["content"]) == 1 and terminal_raw["content"][0]["type"] == "text",
++         "exact saved original terminal response representation")
++    terminal = parse(terminal_raw["content"][0]["text"].encode("utf-8"))
++    need(terminal["job_id"] == "1a295681260-d253-ed9" and terminal["exit_code"] == 0
++         and terminal["state"] == "succeeded" and terminal["terminal_publication_confirmed"] is True
++         and terminal["output_complete"] is True and terminal["output_durable"] is True
++         and terminal["cancelled"] is False and terminal["timed_out"] is False
++         and terminal["automatic_retry"] is False, "preserved actual normal original producer terminal")
+     result = load_json(files, "RESULT.json")
+     need(result["status"] == "COMPLETE_FIXED_THREE_ENDPOINT_PHASEI_RESTORATION"
+          and result["fixed_menu_completed"] is True and result["publication_complete"] is True
+@@ -261,7 +282,8 @@
+              and pin["sha256"] == files[name]["sha256"], "all native gradients retained by full-byte identity")
+     need(files["DIRECTION.f64le"]["bytes"] == 6616984, "complete saved realized direction")
+     return frozen, {"native_files": 48, "native_words_preserved": 39701904,
+-                    "native_bytes_hashed": 158807616, "native_words_algebraically_reconstructed": 0,
++                    "unique_native_bytes_hashed": 158807616, "full_native_hash_passes": 2,
++                    "native_words_algebraically_reconstructed": 0,
+                     "coefficient_cleanup": adapted["cleanup_receipt"],
+                     "full_Gram_entries_recomputed": 0, "Hildreth_updates_replayed": 0,
+                     "optimality_or_VJP_correctness_proved": False}
+@@ -625,7 +647,11 @@
+             cohort.append(tree)
+         current_partition = literal_partition(cohort, label)
+         structure = structure_record(cohort, old_trees, original_partition, current_partition, text_checks)
+-        need(structure == load_json(files, "structures/" + label + ".json"),
++        saved_structure = load_json(files, "structures/" + label + ".json")
++        OBSERVATIONS.setdefault("saved_partition_diagnostics", {})[label] = {
++            key: saved_structure[key] for key in ("before_root_context_classes", "after_root_context_classes",
++                                                  "before_global_child_members", "after_global_child_members")}
++        need(structure == saved_structure,
+              "all original structural/cell/whole-cohort partition/text fields independently reconstructed")
+         saved = load_json(files, "assessments/" + label + "-train.json")
+         checked = RAT.assessment(cohort, floors, saved)
+@@ -715,6 +741,7 @@
+                       "new_forward_or_VJP_calls": 0, "optimizer_or_Hildreth_calls": 0,
+                       "new_NDU_inverse_solves": 0, "new_inverse_search_iterations": 0,
+                       "strict_entropic_exp_log_recomputations": 0,
++                      "legacy_comparison_conditions_on_original_saved_entropic_certificate": True,
+                       "saved_local_inverse_certificate_endpoints_checked": True,
+                       "baseline_media_quality_inherited_only_after_exact_raw_bytes_and_target_match": True,
+                       "complete_native_gradient_contraction_reconstructed": False,
+@@ -728,18 +755,46 @@
+     raise RuntimeError("fixed data reception resource signal " + str(number))
+ 
+ 
++def carrier_admission():
++    expected = SPEC["runtime"]
++    need(sys.version_info[:3] == tuple(expected["python_version"])
++         and str(Path(sys.executable)) == expected["python_executable"],
++         "fixed ROOT-reviewed data interpreter identity")
++    with Path("/proc/self/cgroup").open("r") as handle:
++        membership = handle.read(8193)
++    need(len(membership) <= 8192, "bounded actual cgroup observation")
++    rows = [line[3:] for line in membership.splitlines() if line.startswith("0::")]
++    need(len(rows) == 1 and rows[0].startswith("/"), "actual cgroup-v2 membership")
++    directory = Path("/sys/fs/cgroup") / rows[0].lstrip("/")
++    values = {}
++    for name in ("memory.max", "memory.swap.max", "cpu.max"):
++        with (directory / name).open("r") as handle:
++            value = handle.read(1025)
++        need(len(value) <= 1024, "bounded cgroup resource observation")
++        values[name] = value.strip()
++    quota, period = values["cpu.max"].split()
++    need(values["memory.max"] == str(1 << 30) and values["memory.swap.max"] == "0"
++         and quota != "max" and int(quota) == int(period), "actual one-GiB/no-swap/one-CPU carrier")
++    need(os.sched_getaffinity(0) == {0} and os.getpriority(os.PRIO_PROCESS, 0) == 15,
++         "actual original CPU0/nice15 carrier")
++    RUNTIME.update(python_version=sys.version, python_executable=sys.executable,
++                   cgroup_directory=str(directory), cgroup_values=values, affinity=[0], nice=15)
++
++
+ def write_exclusive(output, name, raw):
+     if time.process_time() - START_CPU >= 65 or time.monotonic() - START_WALL >= 100:
+         raise RuntimeError("fixed publication reserve exhausted")
+-    need(name in ("RESULT.json", "FAILURE.json", "MANIFEST.json") and len(raw) <= 2 << 20,
+-         "fixed bounded receiver output")
++    if name not in ("RESULT.json", "FAILURE.json", "MANIFEST.json") or len(raw) > 2 << 20:
++        raise ValueError("fixed bounded receiver output")
+     path = output / name
+     with path.open("xb") as handle:
+-        need(handle.write(raw) == len(raw), "complete exclusive receiver write")
++        if handle.write(raw) != len(raw):
++            raise OSError("incomplete exclusive receiver write")
+         handle.flush()
+         os.fsync(handle.fileno())
+     with path.open("rb") as handle:
+-        need(handle.read(len(raw) + 1) == raw, "complete own output readback")
++        if handle.read(len(raw) + 1) != raw:
++            raise OSError("complete own output readback differs")
+     return {"name": name, "bytes": len(raw), "sha256": sha(raw)}
+ 
+ 
+@@ -769,6 +824,7 @@
+     need(output.is_absolute() and output.resolve() == output, "canonical new receiver output")
+     output.mkdir(parents=True, exist_ok=False)
+     try:
++        carrier_admission()
+         sys.dont_write_bytecode = True
+         CORE = import_data_module("phase_i_frozen_data_core", SPEC["data_core"], 52760, CORE_SHA)
+         RAT = import_data_module("original_frozen_rational_receiver", SPEC["rational_receiver"], 48958, RATIONAL_SHA)
+@@ -776,6 +832,7 @@
+         result = run()
+         result.update(input_sha256=args.input_sha256, receiver_source=SPEC["receiver_source"],
+                       data_dependencies={"core": SPEC["data_core"], "rational": SPEC["rational_receiver"]},
++                      actual_runtime=dict(RUNTIME),
+                       root_original_observation_pins=SPEC["producer"]["normal_observation_pins"],
+                       independent_checks=CHECKS + CORE.CHECKS + RAT.CHECKS,
+                       input_bytes_read=READ_BYTES, cpu_seconds=time.process_time() - START_CPU,

@@ -1,0 +1,13 @@
+{
+  "schema": "phase-I-negative-metadata-preflight-local-copy-failure.v1",
+  "original": {
+    "chunk_id": "c471a1",
+    "wall_time_seconds": 0.000030766,
+    "exit_code": 1,
+    "original_token_count": 131,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/metadata_preflight.py\", line 59, in <module>\n    need(pin(draft) == {\"bytes\": 50604, \"sha256\": \"df5264fabbcc1bb94755179d3a200dd66b23810a2ea68e745fe2d08e0ffed6a9\",\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_negative_receiver_v1/metadata_preflight.py\", line 18, in need\n    raise ValueError(why)\nValueError: preserved earlier draft\n"
+  },
+  "candidate_runs": 0,
+  "meaning": "Local history copy differed from immutable draft before any receiver execution; original draft Git blob retained."
+}
+

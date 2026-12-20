@@ -1,0 +1,201 @@
+{
+  "schema": "full-theta-phase1-restoration.static-scope.v1",
+  "prepared_only": true,
+  "author_science_runs": 0,
+  "ROOT_is_unique_launcher": true,
+  "new_task": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1",
+  "unchanged_original_dependencies": [
+    {
+      "name": "actual_ndu_assessment.py",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "f0052d"
+    },
+    {
+      "name": "empirical_entropic_interval.py",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "01149b"
+    },
+    {
+      "name": "neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "dd13b5"
+    },
+    {
+      "name": "neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "7580b0"
+    },
+    {
+      "name": "neural_media_tree.py",
+      "bytes": 24665,
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "e0c9ac"
+    },
+    {
+      "name": "neural_ndu_bridge.py",
+      "bytes": 8779,
+      "sha256": "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6",
+      "git_blob": "9ec11c09d1b2016801296f6d8518a77df92aaa7b",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "77312a"
+    },
+    {
+      "name": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "d304da"
+    },
+    {
+      "name": "shared_ndu_step.py",
+      "bytes": 25353,
+      "sha256": "dfac038e23e2a509ceef3d93f55d16519545cc071bbe71b34ae822f5ac8dae13",
+      "git_blob": "bcdbd667b56a6ae5ea01c13283308801ca33bbc1",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "3e3944"
+    },
+    {
+      "name": "worker_helpers.py",
+      "bytes": 53465,
+      "sha256": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+      "git_blob": "97481871a5e3907985dc8bc9cbfa88364450a4d8",
+      "normal_full_fetch_equal": true,
+      "local_fullread_chunk": "780a8e"
+    }
+  ],
+  "math_delivery_git": "2e4ef52df246e636d041c8f31985dab5a9ff56e5",
+  "math_peer_delivery_git": "db7ddcc706847685ef9d8d433dc6635e9efbb0ac",
+  "baseline_facts": {
+    "source": "ROOT normal independent rational reception; training rows only",
+    "original_kappa_pass_counts": {
+      "baseline": [
+        16,
+        16,
+        32
+      ],
+      "old_mean": [
+        18,
+        18,
+        23
+      ],
+      "old_NDU": [
+        17,
+        17,
+        27
+      ]
+    },
+    "law_order": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "original_selected": null,
+    "shared_feasible_seed_assumed": false
+  },
+  "scope_differences_from_prior_design": [
+    "Finite fixed projected-descent/Hildreth proposal replaces an unimplemented exact three-layer lexicographic local solve; no optimality claim.",
+    "Cross-cell/partition endpoints are independently hard-assessed and may be retained if all new endpoint acceptance rules pass; local-cell theory is separately marked inapplicable.",
+    "Only a common Phase I round is executed. No objective arm, cold replay, heldout evaluation, or automatic next restoration round is included."
+  ],
+  "cross_cell_rule": {
+    "ROOT_explicitly_accepted_before_freeze": true,
+    "actual_all96_target_quality_text_domain_box_and_edit_norm_required_for_thetaF": true,
+    "partial_candidate_requires_all96_baseline_nonregression_and_strict_actual_Psi_descent": true,
+    "CELL_EXIT_and_PARTITION_CHANGED_are_diagnostics_of_proxy_validity": true,
+    "no_pathwise_cross_cell_feasibility_or_derivative_guarantee": true
+  },
+  "training_data": {
+    "only_original_8_train_ids": [
+      "P06_02",
+      "P09_01",
+      "P14_03",
+      "P08_25",
+      "P15_11",
+      "P16_02",
+      "P12_05",
+      "P22_105"
+    ],
+    "only_preencoded_inputs": true,
+    "foundation_encoder_forward_calls": 0,
+    "targets_not_model_inputs": true,
+    "c_initial_text_route_unchanged": true,
+    "original_eval_was_previously_evaluated": true,
+    "eval_values_not_used_for_this_method_or_candidate_selection": true,
+    "this_task_eval_loads": 0
+  },
+  "new_proxy": {
+    "quality": "continuous codec-aligned squared-error quality for nontext; actual anchor text equality represented by constant one",
+    "probability_chain": "attached original F32 p -> F64 p/sum(p) -> (1+11p)/16",
+    "feedback_derivative_included": false,
+    "Hamilton_counts_differentiated": false,
+    "fine_proxy_shares_C_gradient_but_actual_fine_quality_independent": true,
+    "actual_checkpoint_codec_or_partition_derivative_claimed": false
+  },
+  "receiver_boundary": {
+    "normal_exit_is_not_scientific_success": true,
+    "full_VJP_bytes_do_not_independently_prove_autograd_correctness": true,
+    "F64_Gram_is_complete_numeric_model_not_exact_parameter_derivative_proof": true,
+    "actual_output_and_strict_interval_receivers_required_after_normal_run": true,
+    "ROOT_normal_not_created_in_preparation": true
+  },
+  "future_work": {
+    "common_thetaF_exists": "unknown until complete actual assessment and independent ROOT reception",
+    "mean_and_NDU_arms": "future separate equal-budget contract from same received thetaF",
+    "heldout_and_cold": "future separate frozen verification; not performed or inherited for new checkpoints",
+    "global_optimality": "not established; old fixed-catalog bounds not transferred"
+  },
+  "source_fullreads": [
+    {
+      "name": "run_restoration.py",
+      "chunk": "8201fc",
+      "exit_code": 0,
+      "complete_text_equal": true,
+      "characters": 64637
+    },
+    {
+      "name": "finite_restoration.py",
+      "chunk": "2880ec",
+      "exit_code": 0,
+      "complete_text_equal": true,
+      "characters": 19234
+    },
+    {
+      "name": "restoration_proxy.py",
+      "chunk": "4d2280",
+      "exit_code": 0,
+      "complete_text_equal": true,
+      "characters": 10725
+    }
+  ],
+  "resource_priority": {
+    "Colab_metadata_ready": true,
+    "current_private_process_task_compatible": false,
+    "current_private_process_profile": "private-cpu-process-60-v1",
+    "protocol_source_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "Kaggle_authenticated_ready": false,
+    "ROOT_authorized_desktop_fallback_after_protocol_check": true,
+    "no_profile_bypass_or_modification": true,
+    "old_UNKNOWN_not_replayed": true
+  },
+  "partition_diagnostic": {
+    "literal_global_root_context_classes": true,
+    "literal_global_child_context_leaf_members": true,
+    "independent_of_profile_availability": true,
+    "prior_partial_partition_flag_gap_fixed_before_execution": true
+  }
+}

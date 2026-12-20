@@ -1,0 +1,62 @@
+{
+  "schema": "hepta-batch28-local-materialization-history-v1",
+  "library_project_root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_28_automation_fleet_current_view_9b849",
+  "original50_sources_normal_full_git_fetch": true,
+  "original50_sources_exact_local_bytes_verified_again": true,
+  "initial_materialization_exit0_chunks": [
+    "3417fe",
+    "42832d",
+    "a996b4",
+    "53d028",
+    "0e98d4",
+    "373744",
+    "526f61",
+    "0bd628",
+    "695f2f",
+    "e4369f",
+    "a6c42d"
+  ],
+  "complete_notes_checkpoint": {
+    "chunk": "1eead5",
+    "exit_code": 0,
+    "bytes": 75689,
+    "sha256": "3d243cbe5e508bc96dd40c6837793a4db7aec5b1d2e41d3a5904d3def568194c",
+    "git_blob": "ecbf2f6ab5ded38cd1fc6630779ad29524b3f18a"
+  },
+  "complete_ledger_checkpoint": {
+    "chunk": "3f97a7",
+    "exit_code": 0,
+    "bytes": 42446,
+    "sha256": "7b5a71b0722a61c08b27b2fdad1a9b2556c75635e1c8396fbbc91154b3e55c43",
+    "git_blob": "c3b33e98f7fa19fff51e88f59f23ea6fd791fd21"
+  },
+  "interrupted_metadata_attempts": [
+    {
+      "stage": "first JS metadata builder",
+      "error": "TypeError: n.semantics.join is not a function",
+      "cause": "Older valid note fields are strings; newer ones are arrays.",
+      "consequence": "No final payload map saved; normalized note fields without changing their wording."
+    },
+    {
+      "stage": "second JS metadata validation",
+      "error": "gRPC h2 body/broken pipe; following exec reported runtime replaced and store lost",
+      "consequence": "No source changes; local 50 source files and complete final notes/read ledger survived. 87ee8d/864a56/285c9c were normal read-only recovery observations; the standalone metadata script rechecked exact pins."
+    }
+  ],
+  "final_metadata_execution": {
+    "chunk": "6e3eac",
+    "exit_code": 0,
+    "checks": 3507,
+    "work": "text bytes, hashes, line spans and exact coverage sets only"
+  },
+  "rejected_display_segments": [
+    "b28r003",
+    "b28r080",
+    "b28r081"
+  ],
+  "rejected_display_credit": 0,
+  "original_frozen_batches_modified": false,
+  "project_or_test_execution": false,
+  "H_or_native_calls": false,
+  "git_ref_writes": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta-batch27-supplemental-static-read-v1",
+  "coverage_credit": 0,
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "files": [
+    {
+      "path": "codex-rs/hepta-automation/migrations/0001_automation.sql",
+      "bytes": 2080,
+      "sha256": "ba539cbafb9836f5f3b7ea54886378ad06a36bda663c6c89d8d63ab2f0e68cb9",
+      "git_blob": "3b3ca500725428cdaa17227d23fb4c34701b05c2",
+      "git_normal_full_fetch": true,
+      "lines": 59,
+      "full_source_display": true,
+      "role": "Initial schema only: task_id TEXT primary key and ordinary run/lease schema. Later migrations were not read by this supplemental step; no promoted persistence conclusion.",
+      "local_materialized": false,
+      "already_within_formal_coverage": false
+    }
+  ],
+  "all_scope_50_references": "FINDINGS source references are rereads within already fully covered B27 files and add zero duplicate credit."
+}

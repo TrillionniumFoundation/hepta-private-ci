@@ -1,0 +1,184 @@
+{
+  "schema": "hepta-batch27-static-functional-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "confirmed_functional_findings": [
+    {
+      "id": "F27-01",
+      "priority": "functional recovery blocker",
+      "status": "static source-confirmed representation mismatch; not reproduced",
+      "title": "Automation expired-run takeover compares a raw lease generation with an encoded TaskFlow generation",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-automation/src/automation_taskflow.rs",
+          "git_blob": "653713c961a005581434e264d0cc48e803b19633",
+          "start": 78,
+          "end": 142,
+          "why": "current_fence is already computed; expired Running branch compares lease.lease_generation > run.generation"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/automation_taskflow.rs",
+          "git_blob": "653713c961a005581434e264d0cc48e803b19633",
+          "start": 850,
+          "end": 875,
+          "why": "encoded generation = (lease_generation - 1) * 1000000 + step_attempt; owner_epoch remains raw lease_generation"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/store.rs",
+          "git_blob": "6108778de4e8de48bab5ecc16ffebea338331039",
+          "start": 514,
+          "end": 645,
+          "why": "normal claim_due can reclaim expired work absent an uncertainty witness"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+          "git_blob": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7",
+          "start": 311,
+          "end": 404,
+          "why": "changed claim generation/token advances step_attempt when historical step exists"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/scheduler.rs",
+          "git_blob": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde",
+          "start": 147,
+          "end": 175,
+          "why": "prepare occurs after durable materialization and before uncertainty/provider admission boundary"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/taskflow.rs",
+          "git_blob": "58ed59765077e9f7a9580eb78e7b6bdf0065425a",
+          "start": 1000,
+          "end": 1077,
+          "why": "underlying claim retains chain, unknown, provider-contact, generation, epoch and cancellation gates"
+        }
+      ],
+      "conclusion": "The expired Running match arm applies incomparable representations. It can reject an otherwise ordinary reclaim whose encoded candidate fence is strictly newer, including later raw generations and same-owner-generation new step attempts. This is a conditional source-level availability/recovery conclusion; no claim that a live task hit it.",
+      "minimal_change": "Compare current_fence.generation with the stored encoded generation in this arm. Keep current_fence construction, expiry check, immutable occurrence identity and claim_taskflow_run as the authoritative writer; do not compare raw generations as encoded values or relax unknown/provider/owner checks.",
+      "normal_regressions": [
+        "Ordinary pre-admission cold restart with an expired Running projection and newer encoded fence should use the normal claim path while retaining occurrence/client identity.",
+        "Cover both a higher owner generation and a new attempt in the same owner generation; retain token and monotonic history checks.",
+        "A live unexpired foreign fence, unresolved dispatch or Indeterminate run must remain blocked."
+      ],
+      "known_scope": "Actual scheduler/store producer and consumer source; no model or external service execution."
+    },
+    {
+      "id": "F27-02",
+      "priority": "functional recovery blocker",
+      "status": "static source-confirmed effective-observation inconsistency; not reproduced",
+      "title": "Run reclaim ignores terminal reconciliation when counting unresolved provider effects",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+          "git_blob": "46f85c1052b6d444229a1304cb87def38414db75",
+          "start": 159,
+          "end": 191,
+          "why": "effective effect read uses COALESCE(reconciliation.observation, original.observation)"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+          "git_blob": "46f85c1052b6d444229a1304cb87def38414db75",
+          "start": 236,
+          "end": 305,
+          "why": "original Indeterminate may append immutable terminal reconciliation"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+          "git_blob": "7a34e096893b859ebd20496af360c1c7ff87def4",
+          "start": 1143,
+          "end": 1193,
+          "why": "registered-owner recovery facts are recorded then settled without provider redispatch"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+          "git_blob": "7a34e096893b859ebd20496af360c1c7ff87def4",
+          "start": 1373,
+          "end": 1461,
+          "why": "ProvenAbsent settles old step and durably requeues the run"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/taskflow.rs",
+          "git_blob": "58ed59765077e9f7a9580eb78e7b6bdf0065425a",
+          "start": 1028,
+          "end": 1077,
+          "why": "claim unresolved_effects joins original observation only and rejects original Indeterminate after legitimate reconciliation"
+        }
+      ],
+      "conclusion": "A legitimate old Indeterminate -> provider-owned ProvenAbsent reconciliation is visible to effect readers and permits durable requeue, but claim_taskflow_run counts the unchanged original observation as unresolved. A later normal claim can therefore stay blocked after the recovery producer has completed its intended state transition.",
+      "minimal_change": "Join reconciliation r on the same owner/run/step/attempt key in the unresolved-effects query and apply the existing null-or-not-ProvenAbsent predicate to COALESCE(r.observation,o.observation). Preserve immutable original rows, exact registered-owner evidence, required Queued projection, full event-chain verification and all claim/epoch/cancel/unknown gates.",
+      "normal_regressions": [
+        "Through existing ordinary recovery APIs, persist initial Indeterminate and later registered-owner ProvenAbsent; cold reopen must preserve both historical observations and the effective absence.",
+        "After the old step is settled Cancelled and run is durably Queued, a strictly newer valid fence may claim; no provider dispatch occurs merely by reading or reconciling.",
+        "Missing reconciliation or still-Indeterminate evidence must continue to block; Succeeded/Failed/Cancelled terminal facts must never be treated as absence."
+      ],
+      "known_scope": "This is an over-restrictive recovery read/consumer mismatch, not an authorization bypass. No failure reproduction or service call."
+    },
+    {
+      "id": "F27-03",
+      "priority": "qualification compatibility gap",
+      "status": "static source-confirmed transition-language drift; not reproduced",
+      "title": "Optional structural replay rejects two valid absence transitions from Indeterminate",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-automation/src/taskflow.rs",
+          "git_blob": "58ed59765077e9f7a9580eb78e7b6bdf0065425a",
+          "start": 1490,
+          "end": 1526,
+          "why": "durable base transition accepts Queued, Running or Indeterminate for proof-bound requeue/cancel"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/taskflow_kernel.rs",
+          "git_blob": "6ff5ffa99b044e3cde266e34f770401ad09b7690",
+          "start": 1,
+          "end": 35,
+          "why": "explicit qualification-only, read-only, no production/effect/scheduler authority"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/taskflow_kernel.rs",
+          "git_blob": "6ff5ffa99b044e3cde266e34f770401ad09b7690",
+          "start": 412,
+          "end": 442,
+          "why": "structural replay accepts only Queued or Running for the same transition tags"
+        }
+      ],
+      "conclusion": "The opt-in structural qualification reader can reject a history validly written by the base state machine after proof-bound reconciliation. This is not evidence of default production execution failure or of a new execution capability.",
+      "minimal_change": "Bring only the two structural replay state sets and diagnostics into parity with the base transition. Keep all payload/evidence/chain checks and the module's read-only/qualification-only boundary.",
+      "normal_regressions": [
+        "Valid normal Indeterminate -> RequeueProvenAbsent and Indeterminate -> CancelProvenAbsent histories must replay to the same base projection under the qualification build.",
+        "Unknown without owner evidence stays blocked and cannot acquire frontier authority; unrelated transitions and terminal-state restrictions stay unchanged."
+      ],
+      "known_scope": "Qualification-only reader; keep separate from F27-02 production reclaim behavior."
+    }
+  ],
+  "unpromoted_questions": [
+    {
+      "id": "Q27-01",
+      "status": "unpromoted follow-up; no persistence or product reachability conclusion",
+      "topic": "AutomationTaskId derived serde versus explicit v7 parser",
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-automation/src/model.rs",
+          "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd",
+          "start": 14,
+          "end": 29,
+          "why": "derived transparent Deserialize and stricter explicit parser"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/model.rs",
+          "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd",
+          "start": 127,
+          "end": 137,
+          "why": "draft validation does not repeat task-id parser"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/store.rs",
+          "git_blob": "6108778de4e8de48bab5ecc16ffebea338331039",
+          "start": 120,
+          "end": 156,
+          "why": "commit followed by typed row read"
+        }
+      ],
+      "boundary": "Initial schema 0001 was fully read as supplemental context, but the complete current migration/control ingress chain was not additionally audited here. Do not infer a deployed corruption, create an invalid payload, or call this a fourth confirmed product defect. Revisit as ordinary typed-contract compatibility with complete schema and callers."
+    }
+  ],
+  "project_or_test_execution": false,
+  "production_changes": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "ROOT-only-fixed-first-dual-process.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "preflight": {
+    "full_source_review": true,
+    "exact_INPUT_and_all_three_pin_bytes": true,
+    "output_directory_must_not_exist": true,
+    "python_required": "CPython 3.12",
+    "interpreter_metadata": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "chunk": "723cdf"
+    },
+    "resource_limits": "Program applies fixed CPU/wall/AS/affinity/nice limits."
+  },
+  "one_request": {
+    "tool": "exec_command",
+    "arguments": {
+      "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_projection_diagnostic_v1/check_projection.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/full_theta_phase1_projection_diagnostic_v1/INPUT.json'",
+      "workdir": "/",
+      "shell": "/bin/bash",
+      "login": false,
+      "max_output_tokens": 3000,
+      "yield_time_ms": 1000
+    }
+  },
+  "continuation": "Wait only for this same session. No replay, new output namespace or alternate solver.",
+  "normal_acceptance": {
+    "exit_code": 0,
+    "status": "COMPLETE_SAVED_MODEL_FIRST_DUAL_DIAGNOSTIC",
+    "publication_complete": true,
+    "all_six_output_files_full_bytes_and_hashes": true,
+    "all_arithmetic_counts": true
+  },
+  "failure_acceptance": "Preserve terminal and every actual prefix. No neural infeasibility or actual-bound change before independent ROOT reception."
+}
+

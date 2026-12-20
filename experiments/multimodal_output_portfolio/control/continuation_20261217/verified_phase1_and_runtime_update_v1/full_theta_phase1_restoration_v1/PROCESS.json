@@ -1,0 +1,171 @@
+{
+  "schema": "full-theta-phase1-restoration.ROOT-execution-contract.v1",
+  "prepared_only": true,
+  "scientific_dispatches_by_author": 0,
+  "ROOT_is_unique_launcher": true,
+  "provider_contract": "ROOT-authorized desktop fallback after verified incompatible current Colab private-process contract and Kaggle authentication failure",
+  "cloud_gate": {
+    "metadata_ready_not_sufficient": true,
+    "required_single_science_unit_runtime_seconds": 255,
+    "required_memory_bytes": 1073741824,
+    "required_total_output_bytes": 268435456,
+    "required_existing_runtime": "CPython3.12.3 / Torch2.14.1+cpu with complete original sources",
+    "current_ROOT_observation": {
+      "registry": "private-inputs-phase-receipts-v1",
+      "profile": "private-cpu-process-60-v1",
+      "protocol_source_bytes": 15695,
+      "protocol_source_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "wall_seconds": 60,
+      "cpu_soft_seconds": 45,
+      "cpu_hard_seconds": 46,
+      "RLIMIT_AS_bytes": 1073741824,
+      "file_cap_bytes": 4194304,
+      "cgroup_memory_enforced": false,
+      "payload_wall_must_equal_60": true,
+      "outer_profile_does_not_override_private_child": true
+    },
+    "ROOT_must_save_protocol_decision_before_launch": true,
+    "no_60s_truncation_or_reduced_menu_substitution": true,
+    "old_unknown_not_replayed": true,
+    "ROOT_protocol_decision": "desktop fallback authorized; no profile bypass/modification"
+  },
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1",
+  "unit": "hepta-full-theta-phase1-restoration-v1.service",
+  "idempotency_key": "ndu-full-theta-phase1-restoration-science-v1",
+  "input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1/INPUT.json",
+    "bytes": 15751,
+    "sha256": "a06f20b6ae643d959c988fa88f691dfffe64f53417ef6b162dd63eae2453f47f",
+    "git_blob": "1c6bd5cc61500f77741571ea2d537fe29e7f2133"
+  },
+  "driver": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1/source/run_restoration.py",
+    "bytes": 64637,
+    "sha256": "7fc73e8c4e7ad0954b6af9acf21e01abdc542e3ff6957c68cb2009db73400b9c",
+    "git_blob": "b1451e9ab13ac18bd9fb0ee108f4fbbc29c9e8a1"
+  },
+  "scientific_command": {
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1/source/run_restoration.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1/INPUT.json",
+      "--input-sha256",
+      "a06f20b6ae643d959c988fa88f691dfffe64f53417ef6b162dd63eae2453f47f"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-phase1-restoration-v1",
+    "stdin": ""
+  },
+  "systemd_properties": [
+    "Restart=no",
+    "MemoryAccounting=yes",
+    "CPUAccounting=yes",
+    "MemoryMax=1073741824",
+    "MemorySwapMax=0",
+    "CPUQuota=100%",
+    "CPUQuotaPeriodSec=100ms",
+    "RuntimeMaxSec=255s",
+    "CPUAffinity=0",
+    "TimeoutStartSec=10s",
+    "TimeoutStopSec=5s",
+    "KillMode=control-group",
+    "SendSIGKILL=yes",
+    "NoNewPrivileges=yes",
+    "Nice=15"
+  ],
+  "unset_environment": [
+    "ATEN_CPU_CAPABILITY",
+    "DNNL_DEFAULT_FPMATH_MODE",
+    "MKL_CBWR",
+    "MKL_DEBUG_CPU_TYPE",
+    "MKL_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "ONEDNN_DEFAULT_FPMATH_MODE",
+    "OPENBLAS_NUM_THREADS",
+    "LD_LIBRARY_PATH",
+    "LD_PRELOAD",
+    "PYTHONPATH",
+    "PYTHONHOME"
+  ],
+  "set_before_torch_import": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stage": {
+    "scientific_code_must_not_be_executed": true,
+    "create_task_exclusively": true,
+    "copy_all_twelve_pinned_sources": true,
+    "copy_INPUT_verbatim": true,
+    "copy_four_exact_prior_ROOT_provenance_records_to_inputs": true,
+    "read_full_original_bank_in_place": true,
+    "read_original_checkpoint_bundle_bankreceipt_in_place": true,
+    "read_eight_baseline_train_archives_and_assessment_in_place": true,
+    "verify_all_paths_sizes_SHA_before_science": true,
+    "actual_one_must_not_exist": true,
+    "no_install_or_download": true
+  },
+  "control_plane": {
+    "not_an_executed_H_request": true,
+    "ROOT_must_use_actual_read_H_profile": true,
+    "no_guessed_API_arguments": true,
+    "new_unit_must_be_absent_before_launch": true,
+    "cgroup_observed_in_scientific_source": true,
+    "retain_original_start_response_terminal_stdout_stderr_and_unit_stop_evidence": true,
+    "no_auto_retry": true,
+    "carrier_limits_separate_from_science_cgroup": true
+  },
+  "required_normal_work": {
+    "native_quality_VJP_calls": 48,
+    "full_native_gradient_files": 48,
+    "coefficient_stream_blocks": 202,
+    "coefficient_row_visits": 74496,
+    "complete_F32_endpoints": 3,
+    "complete_context_trees": 24,
+    "real_media_payloads": 1824,
+    "actual_policy_calls": 216,
+    "proxy_policy_calls": 72,
+    "proxy_heads": 608,
+    "quality_gate_positions": 288,
+    "exact_cohorts": 3,
+    "legacy_CE_calls": 3,
+    "actual_text_payload_checks": 456,
+    "objective_arms_started": 0,
+    "heldout_contexts": 0,
+    "cold_context_reconstructions": 0,
+    "expected_output_files_including_manifest": 105
+  },
+  "acceptance": {
+    "root_source_review_before_dispatch": true,
+    "normal_terminal_complete_manifest_required": true,
+    "all_three_endpoints_required_even_if_earlier_passes": true,
+    "exit0_means_complete_experiment_not_scientific_success": true,
+    "all96_original_kappa_and_new_baseline_nonregression_independent": true,
+    "actual_text_domain_edit_norm_gates": true,
+    "cross_cell_scientific_gate_truth_preserved": true,
+    "all_three_laws_profiles_kept": true,
+    "partial_is_not_thetaF": true,
+    "no_objective_arm_without_ROOT_received_feasible_thetaF": true,
+    "automatic_adoption": false,
+    "global_optimality_claimed": false
+  },
+  "failure": {
+    "exit1_with_publication_complete_true": "normally packaged incomplete prefix",
+    "missing_or_truncated_manifest": "UNKNOWN publication; preserve original observations",
+    "resource_limit": "no retry, smaller menu, or omitted endpoint success",
+    "no_actual_restoration_candidate": "normal complete negative result",
+    "domain_or_law_unavailable": "retain whole tree/structure/96 positions and explicit failure; never clip",
+    "invalid_pre_Writer_arguments": "no fabricated artifact manifest"
+  },
+  "post_execution": {
+    "independent_ROOT_reception_plan": "RECEPTION_PLAN_ZH.md",
+    "actual_pins": null,
+    "ROOT_NORMAL": null
+  }
+}

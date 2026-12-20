@@ -1,0 +1,329 @@
+{
+  "schema": "hepta-batch27-fixed-next-scope-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "identity preparation only; source semantics unread",
+  "previous_paths_after_batch26_candidate": 1293,
+  "previous_paths_formally_root_accepted": 1243,
+  "pending_prior_batches": [
+    26
+  ],
+  "file_count": 50,
+  "total_bytes": 1038143,
+  "class_counts": {
+    "test_or_test_support_source": 27,
+    "implementation_candidate": 22,
+    "example_source": 1
+  },
+  "priorities": [
+    "Continue actual Agentd automation caller into durable TaskFlow scheduler, owner lifecycle, recovery and HCSN consumers; preserve lease, admission and indeterminate boundaries.",
+    "Read numeric memory, context, objective and prompt consumer regressions completely; distinguish fixture definitions from execution and learned parameter updates."
+  ],
+  "source_semantics_unread": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_recovery_tests.rs",
+      "git_blob": "88fde424d44f8a237639e70fda35a79fb7b23664",
+      "bytes": 974,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_service_tests.rs",
+      "git_blob": "e364d7b19057d654418b3203e90cdaf20a531576",
+      "bytes": 15510,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
+      "git_blob": "aed29fe2689084b405dba3864dfcc3375bbf6708",
+      "bytes": 18381,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "git_blob": "7a34e096893b859ebd20496af360c1c7ff87def4",
+      "bytes": 67455,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/automation_taskflow.rs",
+      "git_blob": "653713c961a005581434e264d0cc48e803b19633",
+      "bytes": 36896,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/bin/hepta-taskflow-runtime.rs",
+      "git_blob": "c44dd26b70a3bff85a37c4b078f69a2087017a1a",
+      "bytes": 223,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/dispatch_recovery.rs",
+      "git_blob": "2c58cf1d5abb553f2ac3a5b4ce5abf08a146ac26",
+      "bytes": 14663,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+      "git_blob": "46f85c1052b6d444229a1304cb87def38414db75",
+      "bytes": 26225,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/effect_executor.rs",
+      "git_blob": "09bd6a0d66542840654b5e358dd2fa996eb21da0",
+      "bytes": 9645,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_job.rs",
+      "git_blob": "42e7fba0c5c10754ec54f03980dc041fcf431d14",
+      "bytes": 9446,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_taskflow.rs",
+      "git_blob": "715208b03a41d42b8e917fbd7519365a9cba34e1",
+      "bytes": 7854,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+      "git_blob": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7",
+      "bytes": 65053,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/model.rs",
+      "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd",
+      "bytes": 7617,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/operation_destination.rs",
+      "git_blob": "326b8e84307fe3c16ecfd25aa5bb5bf4b3dfe954",
+      "bytes": 10434,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/runtime_policy.rs",
+      "git_blob": "7d3e11d2c0e7ff443c17826588108a3efc88af20",
+      "bytes": 6000,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
+      "git_blob": "efd8ce9d853b5fc17f7f71b639aea3f778c0fc6e",
+      "bytes": 46977,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/scheduler.rs",
+      "git_blob": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde",
+      "bytes": 9020,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/store.rs",
+      "git_blob": "6108778de4e8de48bab5ecc16ffebea338331039",
+      "bytes": 59242,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow.rs",
+      "git_blob": "58ed59765077e9f7a9580eb78e7b6bdf0065425a",
+      "bytes": 98706,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_execution_boundary.rs",
+      "git_blob": "bed9cd9422cacdc1211ca11b4915f9bc945b01d9",
+      "bytes": 15439,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_history.rs",
+      "git_blob": "6b869ca7f09f02dccf2dcb477e2013ccf6736a29",
+      "bytes": 12124,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_kernel.rs",
+      "git_blob": "6ff5ffa99b044e3cde266e34f770401ad09b7690",
+      "bytes": 24300,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_recovery.rs",
+      "git_blob": "91fa80776305f0e00e0f0c1f90b133aa4dac7994",
+      "bytes": 7226,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/taskflow_step.rs",
+      "git_blob": "3d3004ff673750d58dd19ff7782c82b867dc69c7",
+      "bytes": 64159,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/timer_lifecycle.rs",
+      "git_blob": "9ff5154eb6c245d14907cfbfb393f9cb5f85e17e",
+      "bytes": 8969,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
+      "git_blob": "28c5a29b1dd4108c3570c3189a8a414ae5728795",
+      "bytes": 4856,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+      "git_blob": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59",
+      "bytes": 3007,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/requirements_tests.rs",
+      "git_blob": "c0b88410e0738246004ec7c9aac01da4ffc13fde",
+      "bytes": 6447,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+      "git_blob": "d8f7712f641ec944545be5f4061d28173288a8c0",
+      "bytes": 52397,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+      "git_blob": "cface04709c5dee4f6cba410e137d4df3c1c46d6",
+      "bytes": 5737,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/examples/mem1_fast_memory.rs",
+      "git_blob": "d8d31b33ae29b4250d7877c4fc4824319dd9fba3",
+      "bytes": 7833,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
+      "git_blob": "6b66cf8aae03bd8ed8e5b96069a736cf6d73e77c",
+      "bytes": 21612,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "git_blob": "881b2b1e5464c3a8b42cfa8dc3af49b775ed9e26",
+      "bytes": 84858,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/fast_memory_tests.rs",
+      "git_blob": "bce596a931c195b40afc9dbfe60c4f7aae31880e",
+      "bytes": 13890,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+      "git_blob": "266211dffb990a6dbb2e74b5f56d0343bd57f386",
+      "bytes": 27017,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+      "git_blob": "dc0e09aa267797c7a5e4780b3afe78eb678a373e",
+      "bytes": 23564,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/lib_tests.rs",
+      "git_blob": "31e7ce2627f0f8d9371d860aef34b0173a706aa0",
+      "bytes": 3830,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/memory_cell_tests.rs",
+      "git_blob": "1aefd78c2a20637de93d7f25cd91d48e4fe1b20b",
+      "bytes": 6094,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/v2_tests.rs",
+      "git_blob": "b7106760e9a336177b4b05973ba9e52ada3d13f7",
+      "bytes": 6698,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/admission_profile_json_tests.rs",
+      "git_blob": "adfda84727fb856c41f4eecf7b75c12b02e33e33",
+      "bytes": 4954,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs",
+      "git_blob": "739030f7945981e43a3075d74d8676ef9e8f5daa",
+      "bytes": 7126,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/feasibility_tests.rs",
+      "git_blob": "c77c620fe88a59619bb71aa041836957e86c6387",
+      "bytes": 18581,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+      "git_blob": "7945a31db9081111c4288db5c90a2c09cb5e6544",
+      "bytes": 20981,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/source_envelope_json_tests.rs",
+      "git_blob": "0f100d4b0ab82b202cbe8eb69dedd0b6f0b1f577",
+      "bytes": 15504,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/source_envelope_v1_tests.rs",
+      "git_blob": "61e356f1d371243e5f5a214e9ceeaf92a3325701",
+      "bytes": 13441,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+      "git_blob": "5092031531b4a035cefed0c55955c57abdb8fc4a",
+      "bytes": 7701,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+      "git_blob": "7a61264c37f9941b8ca0d057b48daef236cece88",
+      "bytes": 2580,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/admission_binding_bounds_tests.rs",
+      "git_blob": "a50be7ed8365990031c11aa00bcd61d6d8f7a00d",
+      "bytes": 6797,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/durable_payloads_tests.rs",
+      "git_blob": "dd679245ecb7e7eedb174b9dc3a9fc639d9919f0",
+      "bytes": 13061,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+      "git_blob": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793",
+      "bytes": 17039,
+      "read_credit": 0
+    }
+  ],
+  "execution_forbidden": [
+    "project/tests/science/models/H/native/ref changes",
+    "cryptanalysis or offensive reproduction"
+  ]
+}

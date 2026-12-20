@@ -1,0 +1,576 @@
+--- a/codex-rs/hepta-automation/src/automation_taskflow.rs
++++ b/codex-rs/hepta-automation/src/automation_taskflow.rs
+@@ -134,7 +134,7 @@
+                     .is_none_or(|expires| expires <= now_ms)
+                     && run
+                         .generation
+-                        .is_some_and(|generation| lease.lease_generation > generation) =>
++                        .is_some_and(|generation| current_fence.generation > generation) =>
+             {
+                 run = self
+                     .claim_taskflow_run(&run.run_id, &current_fence, now_ms, lease_duration_ms)
+--- a/codex-rs/hepta-automation/src/taskflow.rs
++++ b/codex-rs/hepta-automation/src/taskflow.rs
+@@ -1042,8 +1042,14 @@
+               AND o.run_id = a.run_id
+               AND o.step_id = a.step_id
+               AND o.attempt = a.attempt
++             LEFT JOIN taskflow_effect_dispatch_reconciliations r
++               ON r.owner_agent_id = a.owner_agent_id
++              AND r.run_id = a.run_id
++              AND r.step_id = a.step_id
++              AND r.attempt = a.attempt
+              WHERE a.owner_agent_id = ? AND a.run_id = ?
+-               AND (o.observation IS NULL OR o.observation != 'proven_absent')",
++               AND (COALESCE(r.observation, o.observation) IS NULL
++                    OR COALESCE(r.observation, o.observation) != 'proven_absent')",
+         )
+         .bind(self.taskflow_owner_agent_id().as_str())
+         .bind(run_id)
+--- a/codex-rs/hepta-automation/src/taskflow_kernel.rs
++++ b/codex-rs/hepta-automation/src/taskflow_kernel.rs
+@@ -412,10 +412,12 @@
+         TaskFlowTransition::RequeueProvenAbsent { proof_digest } => {
+             if !matches!(
+                 state.state,
+-                TaskFlowRunState::Queued | TaskFlowRunState::Running
++                TaskFlowRunState::Queued
++                    | TaskFlowRunState::Running
++                    | TaskFlowRunState::Indeterminate
+             ) {
+                 return Err(invalid_transition(
+-                    "provider-absence requeue requires queued or running state",
++                    "provider-absence requeue requires queued, running, or indeterminate state",
+                 ));
+             }
+             validate_digest(proof_digest.as_str(), "provider absence proof digest")?;
+@@ -427,10 +429,12 @@
+         TaskFlowTransition::CancelProvenAbsent { proof_digest } => {
+             if !matches!(
+                 state.state,
+-                TaskFlowRunState::Queued | TaskFlowRunState::Running
++                TaskFlowRunState::Queued
++                    | TaskFlowRunState::Running
++                    | TaskFlowRunState::Indeterminate
+             ) {
+                 return Err(invalid_transition(
+-                    "provider-absence cancellation requires queued or running state",
++                    "provider-absence cancellation requires queued, running, or indeterminate state",
+                 ));
+             }
+             validate_digest(proof_digest.as_str(), "provider absence proof digest")?;
+@@ -623,3 +627,7 @@
+ fn corrupt(message: impl Into<String>) -> TaskFlowError {
+     TaskFlowError::Corrupt(message.into())
+ }
++
++#[cfg(test)]
++#[path = "taskflow_kernel_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-automation/src/taskflow_kernel_tests.rs
+@@ -0,0 +1,223 @@
++//! Regression coverage for the opt-in replay seam and its durable base writer.
++//! The crate-private recovery methods stay private. These unit fixtures exercise
++//! writer/replay parity; they do not certify an external provider absence proof.
++
++#![allow(
++    clippy::expect_used,
++    reason = "TaskFlow writer/replay qualification fixtures should fail loudly"
++)]
++
++use codex_hepta_contracts::AgentId;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_fleet::AgentManifest;
++use codex_hepta_fleet::FleetRegistry;
++use codex_hepta_fleet::ResourceBudget;
++use codex_hepta_fleet::WorkspaceBinding;
++use codex_hepta_paths::HeptaFleetRoot;
++use pretty_assertions::assert_eq;
++
++use crate::AutomationStore;
++use crate::TaskFlowCommand;
++use crate::TaskFlowDefinition;
++use crate::TaskFlowEdgeSpec;
++use crate::TaskFlowError;
++use crate::TaskFlowFence;
++use crate::TaskFlowNodeKind;
++use crate::TaskFlowNodeSpec;
++use crate::TaskFlowRunState;
++use crate::TaskFlowStructuralPreview;
++use crate::TaskFlowTransition;
++
++#[tokio::test]
++async fn indeterminate_absence_writer_transitions_replay_after_cold_open() {
++    for cancel in [false, true] {
++        let temp = tempfile::tempdir().expect("temp root");
++        let root = temp.path().canonicalize().expect("canonical temp root");
++        let fleet_root = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet root");
++        let registry = FleetRegistry::initialize(fleet_root.clone()).expect("fleet registry");
++        let workspace = root.join("workspace");
++        std::fs::create_dir(&workspace).expect("workspace");
++        let workspace = workspace.canonicalize().expect("canonical workspace");
++        let agent_id = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
++            .expect("agent id");
++        let manifest = AgentManifest::new(
++            agent_id.clone(),
++            WorkspaceBinding::new(workspace, &fleet_root).expect("workspace binding"),
++            ResourceBudget::local_default(),
++        )
++        .expect("manifest");
++        let layout = registry.register(manifest).expect("register owner").layout;
++        let store = AutomationStore::open(&layout).await.expect("store");
++        let definition = TaskFlowDefinition::new(
++            "absence-replay",
++            /*version*/ 1,
++            "work",
++            vec![
++                TaskFlowNodeSpec::new("work", TaskFlowNodeKind::Activity),
++                TaskFlowNodeSpec::new("success", TaskFlowNodeKind::TerminalSuccess),
++                TaskFlowNodeSpec::new("failure", TaskFlowNodeKind::TerminalFailure),
++            ],
++            vec![
++                TaskFlowEdgeSpec::new("work", "success"),
++                TaskFlowEdgeSpec::new("work", "failure"),
++            ],
++            Vec::new(),
++            Sha256Digest::for_bytes(b"absence-replay-policy"),
++        )
++        .expect("definition");
++        let owner = TaskFlowFence::new(
++            agent_id,
++            "absence-replay-owner",
++            /*owner_epoch*/ 2,
++            /*generation*/ 1_000_001,
++            "absence-replay-fence",
++        )
++        .expect("owner fence");
++        store
++            .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
++            .await
++            .expect("register definition");
++        let run_id = "absence-replay-run";
++        store
++            .create_taskflow_run(
++                run_id,
++                &definition.workflow_id,
++                definition.version,
++                definition.definition_digest(),
++                "thread-absence-replay",
++                /*created_at_ms*/ 10,
++            )
++            .await
++            .expect("create run");
++        let claimed = store
++            .claim_taskflow_run(
++                run_id,
++                &owner,
++                /*now_ms*/ 20,
++                /*lease_duration_ms*/ 1_000,
++            )
++            .await
++            .expect("claim run");
++        let started = store
++            .apply_taskflow_command(
++                &TaskFlowCommand::new(
++                    run_id,
++                    "absence-replay-start",
++                    owner.clone(),
++                    claimed.revision,
++                    TaskFlowTransition::Start,
++                    /*now_ms*/ 21,
++                )
++                .expect("start command"),
++            )
++            .await
++            .expect("start run");
++        let unknown = store
++            .apply_taskflow_command(
++                &TaskFlowCommand::new(
++                    run_id,
++                    "absence-replay-unknown",
++                    owner.clone(),
++                    started.revision,
++                    TaskFlowTransition::Indeterminate {
++                        reason: "provider result awaits owner reconciliation".to_string(),
++                    },
++                    /*now_ms*/ 22,
++                )
++                .expect("uncertainty command"),
++            )
++            .await
++            .expect("record the indeterminate run");
++        let before_absence = store
++            .taskflow_run(run_id)
++            .await
++            .expect("read indeterminate projection")
++            .expect("indeterminate projection");
++        assert_eq!(before_absence.state, TaskFlowRunState::Indeterminate);
++        let proof_digest = Sha256Digest::for_bytes(b"owner absence fixture");
++        let transition = if cancel {
++            TaskFlowTransition::CancelProvenAbsent { proof_digest }
++        } else {
++            TaskFlowTransition::RequeueProvenAbsent { proof_digest }
++        };
++        let command = TaskFlowCommand::new(
++            run_id,
++            "absence-replay-owner-proof",
++            owner,
++            unknown.revision,
++            transition,
++            /*now_ms*/ 2_000,
++        )
++        .expect("trusted recovery command");
++        assert!(matches!(
++            store.apply_taskflow_command(&command).await,
++            Err(TaskFlowError::Invalid(_))
++        ));
++        assert_eq!(
++            store
++                .taskflow_run(run_id)
++                .await
++                .expect("public entry remains restricted"),
++            Some(before_absence)
++        );
++        // The base writer owns the durable transition contract. This internal
++        // fixture uses its existing trusted seam without exporting that seam.
++        let applied = if cancel {
++            store.apply_taskflow_cancel_proven_absent(&command).await
++        } else {
++            store.apply_taskflow_requeue_proven_absent(&command).await
++        }
++        .expect("base writer accepts exact-owner absence after lease expiry");
++        let expected_state = if cancel {
++            TaskFlowRunState::Cancelled
++        } else {
++            TaskFlowRunState::Queued
++        };
++        assert_eq!(applied.state, expected_state);
++        let saved = store
++            .taskflow_run(run_id)
++            .await
++            .expect("read the durable absence projection")
++            .expect("absence projection");
++        assert_eq!(saved.state, expected_state);
++        assert_eq!(saved.generation, None);
++        assert_eq!(saved.lease_expires_at_ms, None);
++        store.close().await;
++
++        let cold = AutomationStore::open(&layout)
++            .await
++            .expect("cold open after trusted absence");
++        assert_eq!(
++            cold.taskflow_run(run_id)
++                .await
++                .expect("read cold absence projection"),
++            Some(saved.clone())
++        );
++        let replay = cold
++            .replay_taskflow_structural(run_id)
++            .await
++            .expect("qualification replay agrees with the base writer");
++        assert_eq!(replay.event_count, 5);
++        assert_eq!(replay.frontier.terminal, cancel);
++        assert_eq!(replay.frontier.blocked, cancel);
++        assert_eq!(
++            TaskFlowStructuralPreview {
++                run_id: replay.run_id.clone(),
++                revision: replay.revision,
++                state: replay.state,
++                current_node: replay.current_node.clone(),
++                frontier: replay.frontier.clone(),
++            },
++            definition
++                .structural_preview(&saved)
++                .expect("frontier from the durable base projection")
++        );
++        assert_eq!(
++            cold.taskflow_run(run_id)
++                .await
++                .expect("replay has no durable write side effect"),
++            Some(saved)
++        );
++        cold.close().await;
++    }
++}
+--- a/codex-rs/hepta-automation/tests/authorized_effect.rs
++++ b/codex-rs/hepta-automation/tests/authorized_effect.rs
+@@ -1308,3 +1308,163 @@
+     );
+     assert_eq!(must_not_dispatch.calls, 0);
+ }
++
++#[tokio::test]
++async fn indeterminate_absence_reconciliation_allows_only_new_fence_after_cold_open() {
++    use pretty_assertions::assert_eq;
++
++    let fixture = Fixture::new();
++    let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
++    let (authority, signed, _authority_dir) =
++        final_use(expected.clone(), "indeterminate-then-absent");
++    let mut driver =
++        RecordingDriver::receipt(AuthorizedEffectOutcome::Indeterminate, b"initial-unknown");
++    let first = store
++        .execute_authorized_taskflow_effect(
++            &authority,
++            &mut driver,
++            &effect,
++            EFFECT_PAYLOAD,
++            &owner,
++            &signed,
++            &expected,
++            "authorized-effect-dispatch",
++            /*now_ms*/ 30,
++        )
++        .await
++        .expect("record the original uncertain provider contact");
++    assert_eq!(first.observation, Some(TaskFlowStepObservation::Indeterminate));
++    assert_eq!(driver.calls, 1);
++    store.close().await;
++
++    let reopened = AutomationStore::open(&fixture.layout)
++        .await
++        .expect("cold open with unresolved provider evidence");
++    let before_absence = reopened
++        .taskflow_run(&effect.run_id)
++        .await
++        .expect("read the original uncertain run")
++        .expect("uncertain run");
++    assert_eq!(before_absence.state, TaskFlowRunState::Indeterminate);
++    let next_owner = TaskFlowFence::new(
++        owner.owner_agent_id.clone(),
++        "authorized-effect-next-owner",
++        /*owner_epoch*/ 2,
++        /*generation*/ 2,
++        "authorized-effect-next-fence",
++    )
++    .expect("next owner fence");
++    assert!(matches!(
++        reopened
++            .claim_taskflow_run(
++                &effect.run_id,
++                &next_owner,
++                /*now_ms*/ 31,
++                /*lease_duration_ms*/ 1_000,
++            )
++            .await,
++        Err(TaskFlowError::Conflict(_))
++    ));
++    assert_eq!(
++        reopened
++            .taskflow_run(&effect.run_id)
++            .await
++            .expect("unknown remains unchanged"),
++        Some(before_absence)
++    );
++    let proof = Sha256Digest::for_bytes(b"registered provider owner proved exact identity absent");
++    assert_eq!(
++        reopened
++            .recover_authorized_taskflow_effect(
++                &effect.run_id,
++                &effect.step_id,
++                effect.attempt,
++                &owner,
++                AuthorizedEffectRecovery::ProvenAbsent {
++                    proof_digest: proof.clone(),
++                },
++                /*observed_at_ms*/ 32,
++            )
++            .await
++            .expect("record owner absence and durably requeue"),
++        AuthorizedEffectRecoveryResult::ProvenAbsent
++    );
++    let settled = reopened
++        .read_settled_authorized_taskflow_effect_absence(
++            &effect.run_id,
++            &effect.step_id,
++            effect.attempt,
++        )
++        .await
++        .expect("read settled immutable evidence")
++        .expect("settled absence");
++    assert_eq!(settled.observation, Some(TaskFlowStepObservation::Indeterminate));
++    assert_eq!(settled.final_outcome, Some(TaskFlowReconcileOutcome::Cancelled));
++    assert_eq!(settled.receipt_digest.as_ref(), Some(&proof));
++    assert_eq!(settled.fence, owner);
++    let queued = reopened
++        .taskflow_run(&effect.run_id)
++        .await
++        .expect("read requeued run")
++        .expect("requeued run");
++    assert_eq!(queued.state, TaskFlowRunState::Queued);
++    assert_eq!(queued.generation, None);
++    assert_eq!(queued.lease_expires_at_ms, None);
++    assert_eq!(driver.calls, 1);
++    reopened.close().await;
++
++    let cold = AutomationStore::open(&fixture.layout)
++        .await
++        .expect("cold open after the durable absence transition");
++    assert_eq!(
++        cold.taskflow_run(&effect.run_id)
++            .await
++            .expect("absence requeue survives restart"),
++        Some(queued.clone())
++    );
++    assert!(matches!(
++        cold.claim_taskflow_run(
++            &effect.run_id,
++            &owner,
++            /*now_ms*/ 33,
++            /*lease_duration_ms*/ 1_000,
++        )
++        .await,
++        Err(TaskFlowError::StaleFence)
++    ));
++    assert_eq!(
++        cold.taskflow_run(&effect.run_id)
++            .await
++            .expect("the old fence cannot change the queued run"),
++        Some(queued)
++    );
++    let claimed = cold
++        .claim_taskflow_run(
++            &effect.run_id,
++            &next_owner,
++            /*now_ms*/ 34,
++            /*lease_duration_ms*/ 1_000,
++        )
++        .await
++        .expect("claim consumes the effective reconciled observation");
++    assert_eq!(claimed.generation, Some(next_owner.generation));
++    assert_eq!(claimed.owner_epoch, Some(next_owner.owner_epoch));
++    assert_eq!(
++        cold.read_settled_authorized_taskflow_effect_absence(
++            &effect.run_id,
++            &effect.step_id,
++            effect.attempt,
++        )
++        .await
++        .expect("new ownership preserves the original settled attempt"),
++        Some(settled)
++    );
++    assert!(
++        cold.pending_authorized_taskflow_effects(/*limit*/ 8)
++            .await
++            .expect("absence is no longer pending")
++            .is_empty()
++    );
++    assert_eq!(driver.calls, 1);
++    cold.close().await;
++}
+--- a/codex-rs/hepta-automation/tests/durable_causal_chain.rs
++++ b/codex-rs/hepta-automation/tests/durable_causal_chain.rs
+@@ -953,3 +953,112 @@
+         Err(AutomationError::Corrupt)
+     ));
+ }
++
++#[tokio::test]
++async fn expired_encoded_generation_recovers_after_cold_open() {
++    for (next_generation, expected_generation) in [(3, 2_000_002), (2, 1_000_002)] {
++        let fixture = Fixture::new();
++        let store = AutomationStore::open(&fixture.layout).await.expect("store");
++        let task = draft(
++            "019153a4-3088-7000-a56a-9b1964f75110",
++            AutomationSchedule::Once,
++            /*due*/ 100,
++        );
++        store.create_task(&task).await.expect("create task");
++        let first_lease = store
++            .claim_due(/*now_ms*/ 100, /*generation*/ 2, /*lease_duration_ms*/ 30_000)
++            .await
++            .expect("claim initial lease")
++            .expect("initial lease");
++        let first_occurrence = store
++            .materialize_occurrence(&first_lease, /*now_ms*/ 100)
++            .await
++            .expect("first occurrence");
++        let first_dispatch = store
++            .prepare_occurrence_taskflow(
++                &first_occurrence,
++                &first_lease,
++                /*now_ms*/ 100,
++                /*lease_duration_ms*/ 30_000,
++            )
++            .await
++            .expect("persist the first intent before queue contact");
++        assert_eq!(first_dispatch.fence.generation, 1_000_001);
++        assert_eq!(first_dispatch.step_attempt, 1);
++        assert!(
++            store
++                .uncertain_dispatches(/*limit*/ 1)
++                .await
++                .expect("no dispatch boundary crossed")
++                .is_empty()
++        );
++        store.close().await;
++
++        let reopened = AutomationStore::open(&fixture.layout)
++            .await
++            .expect("cold open after the first lease expires");
++        let next_lease = reopened
++            .claim_due(
++                /*now_ms*/ 30_101,
++                next_generation,
++                /*lease_duration_ms*/ 30_000,
++            )
++            .await
++            .expect("claim expired scheduler lease")
++            .expect("replacement lease");
++        let next_occurrence = reopened
++            .materialize_occurrence(&next_lease, /*now_ms*/ 30_101)
++            .await
++            .expect("rematerialize the same occurrence");
++        assert_eq!(next_occurrence.occurrence_id, first_occurrence.occurrence_id);
++        assert_eq!(
++            next_occurrence.client_user_message_id,
++            first_occurrence.client_user_message_id
++        );
++        assert_eq!(next_occurrence.taskflow_run_id, first_occurrence.taskflow_run_id);
++        assert_eq!(next_occurrence.claim_generation, next_generation);
++        assert_eq!(next_occurrence.step_attempt, 2);
++        let next_dispatch = reopened
++            .prepare_occurrence_taskflow(
++                &next_occurrence,
++                &next_lease,
++                /*now_ms*/ 30_101,
++                /*lease_duration_ms*/ 30_000,
++            )
++            .await
++            .expect("compare two encoded generations for takeover");
++        assert_eq!(next_dispatch.fence.generation, expected_generation);
++        assert_eq!(next_dispatch.fence.owner_epoch, next_generation);
++        assert_eq!(next_dispatch.run.generation, Some(expected_generation));
++        assert_eq!(next_dispatch.run.state, TaskFlowRunState::Running);
++        assert!(next_dispatch.fence.generation > first_dispatch.fence.generation);
++        assert!(matches!(
++            reopened
++                .claim_taskflow_run(
++                    &next_occurrence.taskflow_run_id,
++                    &first_dispatch.fence,
++                    /*now_ms*/ 30_102,
++                    /*lease_duration_ms*/ 30_000,
++                )
++                .await,
++            Err(codex_hepta_automation::TaskFlowError::StaleFence)
++        ));
++        let saved = reopened
++            .taskflow_run(&next_occurrence.taskflow_run_id)
++            .await
++            .expect("read current run")
++            .expect("current run");
++        reopened.close().await;
++
++        let cold = AutomationStore::open(&fixture.layout)
++            .await
++            .expect("cold open preserves the new fence");
++        assert_eq!(
++            cold.taskflow_run(&next_occurrence.taskflow_run_id)
++                .await
++                .expect("read the cold projection"),
++            Some(saved)
++        );
++        cold.close().await;
++    }
++}

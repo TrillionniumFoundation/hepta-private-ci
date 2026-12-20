@@ -1,0 +1,194 @@
+{
+  "schema": "full-theta-phase1-restoration.fixed-work-budget.v1",
+  "scope": "One shared cap for 48 VJPs, finite proposal, all three actual endpoints, exact assessments and prefix publication.",
+  "budget": {
+    "work_cpu_seconds": 180,
+    "work_wall_seconds": 240,
+    "publication_cpu_deadline": 189,
+    "publication_wall_deadline": 250,
+    "rlimit_cpu_soft": 189,
+    "rlimit_cpu_hard": 190,
+    "service_runtime_max_seconds": 255,
+    "memory_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_quota_percent": 100,
+    "cpu_affinity": [
+      0
+    ],
+    "nice": 15,
+    "file_cap_bytes": 8388608,
+    "total_output_cap_bytes": 268435456,
+    "source_file_cap_bytes": 65536,
+    "no_rlimit_as_override": true
+  },
+  "menu": {
+    "train_contexts": 8,
+    "eval_contexts": 0,
+    "parameter_words": 827123,
+    "policy_words": 115,
+    "restoration_rounds": 1,
+    "quality_VJP_rows": 48,
+    "gradient_dtype": "native_f32le",
+    "coefficient_columns": 48,
+    "coefficient_chunk_words": 4096,
+    "coefficient_blocks": 202,
+    "last_block_words": 3827,
+    "local_variables": 97,
+    "local_rows": 291,
+    "outer_steps": 16,
+    "hildreth_sweeps_per_step": 16,
+    "hildreth_row_visits": 74496,
+    "endpoint_labels": [
+      "lambda_1",
+      "lambda_1_2",
+      "lambda_1_4"
+    ],
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "actual_trees": 24,
+    "soft_graphs": 8,
+    "proxy_head_calls": 608,
+    "actual_head_calls": 1824,
+    "exact_endpoint_cohorts": 3,
+    "quality_rows": 288,
+    "original_quality_rows_per_law": 32,
+    "baseline_nonregression_rows_per_law": 32,
+    "law_names": [
+      "continuous_q",
+      "fine64_q",
+      "legacy_hamilton16"
+    ],
+    "profile_names": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "cold_reconstructions": 0,
+    "objective_arms_started": 0,
+    "foundation_encoder_forwards": 0,
+    "RNG_draws": 0,
+    "automatic_additional_rounds": 0
+  },
+  "actual_calls": {
+    "complete_train_trees": 24,
+    "model_initial": 24,
+    "model_advance": 192,
+    "model_policy": 216,
+    "model_head": 1824,
+    "codec_emit": 1824,
+    "codec_decode": 1824,
+    "codec_feedback": 1824,
+    "codec_quality": 1824,
+    "bank_input_and_target_decodes": 64,
+    "text_byte_equalities": 456
+  },
+  "differentiable_calls": {
+    "shared_train_context_graphs": 8,
+    "model_initial": 8,
+    "model_advance": 64,
+    "model_policy": 72,
+    "model_head": 608,
+    "nontext_aligned_quality": 456,
+    "text_head_commitments": 152,
+    "Torch_VJP_calls": 48,
+    "per_VJP_parameter_blocks": 16,
+    "structural_None_materialized_as_exact_zero": true,
+    "profile_inverse_or_NDU_VJP_calls": 0
+  },
+  "finite_model": {
+    "coefficient_columns": 48,
+    "variables": 97,
+    "model_rows": 291,
+    "row_categories": {
+      "quality_epigraph": 96,
+      "baseline_nonregression": 96,
+      "nonnegative_split_coefficients": 96,
+      "split_L1": 1,
+      "nonnegative_t": 1,
+      "initial_t_upper": 1
+    },
+    "Gram_contraction": {
+      "blocks": 202,
+      "block_words": 4096,
+      "last_block_words": 3827,
+      "unique_gradient_rows": 48,
+      "coefficient_rows": 48,
+      "full_parameter_words": 827123,
+      "source_dtype": "native_f32le",
+      "contraction_dtype": "float64",
+      "order": "fixed blocks, Torch g @ B.T per block, ordered F64 addition",
+      "complexity": "O(48^2 P), not only the 97-variable finite projection"
+    },
+    "outer_steps": 16,
+    "sweeps_per_outer": 16,
+    "total_row_visits": 74496,
+    "coefficient_cleanup": "exact rational normalization, downward F64 parts; exact represented coefficient L1<=1",
+    "direction_composition": "48 separately rounded F64 products and additions in fixed ordinal order",
+    "endpoint_lambda": [
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "nominal_basis_component_bound": [
+      "1",
+      "8192"
+    ],
+    "actual_post_F32_edit_L2_at_most": [
+      "1",
+      "8"
+    ],
+    "finite_convergence_claim": false
+  },
+  "exact_assessment": {
+    "cohorts": 3,
+    "law_profile_attempts": 27,
+    "quality_gate_positions": 288,
+    "quality_values_max": 288,
+    "unavailable_law_gate_positions_are_explicit_failures": true,
+    "reconstructed_actual_node_laws": 216,
+    "leaf_snapshots": 1752,
+    "conservative_local_evaluation_cap": 2016,
+    "conservative_implicit_inverse_cap": 720,
+    "inverse_grid_bits": 80,
+    "conservative_inverse_comparison_cap": 57600,
+    "legacy_entropic_calls": 3,
+    "unmodified_old_modules_retain_original_larger_internal_caps": true,
+    "driver_menu_prevents_extra_cohorts": true
+  },
+  "artifacts": {
+    "native_F32_gradient_files": 48,
+    "native_F32_gradient_file_bytes": 3308492,
+    "native_F32_gradient_total_bytes": 158807616,
+    "complete_F64_direction_files": 1,
+    "complete_F64_direction_bytes": 6616984,
+    "candidate_checkpoints": 3,
+    "checkpoint_bytes_each": 3308492,
+    "complete_tree_archives": 24,
+    "per_tree_archive_subcap_bytes": 2097152,
+    "per_assessment_subcap_bytes": 2097152,
+    "archive_compression": "ZIP_STORED, fixed timestamps/order/permissions",
+    "all_serialized_media_bytes_saved": true,
+    "all_raw_head_arrays_saved": false,
+    "all_raw_head_array_hashes_saved": true,
+    "expected_normal_file_count_including_manifest": 105,
+    "output_reserve_bytes": 8388608
+  },
+  "failure": {
+    "no_automatic_retry": true,
+    "no_smaller_menu_success": true,
+    "known_prefix_preserved": true,
+    "resource_failure_is_incomplete": true,
+    "normal_complete_all_candidate_failures_is_valid_negative_result": true,
+    "new_target_feasibility_not_assumed": true
+  },
+  "preparation": {
+    "science_runs": 0,
+    "Torch_imports": 0,
+    "AST_or_compile_calls": 0,
+    "H_calls": 0,
+    "Git_ref_writes": 0
+  }
+}
