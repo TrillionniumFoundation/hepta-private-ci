@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hia-given-context-equivalence.v1",
+  "purpose": "Functional equivalence and recovery with explicit context known before inference; no automatic differentiation or superiority claim",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "library_sha256": "67f63b9a69e5a044d8f529a3127de650078121fe602471256e8f9bf541181d1f",
+  "dimensions_per_context": 8,
+  "contexts": ["A", "B"],
+  "teacher_a_numerators": [6, -4, 2, -6, 0, 4, 1, -1],
+  "teacher_denominator": 8,
+  "teacher_b": "negate teacher A",
+  "context_source": "Public stage field, available before prediction; never inferred from targets",
+  "stages": [
+    {"context": "A", "steps": 128},
+    {"context": "B", "steps": 128},
+    {"context": "A", "steps": 128}
+  ],
+  "sample_seed": 2026122053,
+  "learning_shift": 2,
+  "train_x_q12": [-4096, -2048, -1024, 1024, 2048, 4096],
+  "evaluation_x_q12": [-3584, -2560, -1536, 1536, 2560, 3584],
+  "initial_weights": "all zero Q24",
+  "cells_model": "Two separately stored 8-coordinate states; explicit host context routing",
+  "baseline_model": "One ordinary 16-parameter block-conditioned diagonal linear map",
+  "matched_work": {
+    "parameters_per_model": 16,
+    "native_calls_per_model_per_tick": 1,
+    "native_coordinates_per_call": 16,
+    "active_coordinates_per_tick": 8,
+    "inactive_features_and_targets": "exact zero, for both models",
+    "samples_updates_and_clock": "identical event stream; no retries, replay, extra epochs or selection"
+  },
+  "cold_checkpoint_after_global_tick": 192,
+  "cold_remaining_ticks": 192,
+  "cold_state": "both cells weights and cursors, baseline weights and cursors, global clock, remaining stream and code identities",
+  "acceptance": [
+    "All 16 weights and predictions agree exactly between models at every tick",
+    "Inactive context weights stay bitwise unchanged at every tick",
+    "Both contexts first acquisition lowers loss relative to their zero-weight baselines",
+    "Fresh child suffix matches every parent state and cursor, and actually updates both restored contexts"
+  ],
+  "evaluation": "Mean coordinate squared loss divided by two, using the fixed disjoint x grid after each stage; same deterministic teachers",
+  "inference_scope": "Given context makes conflicting targets separable; two cells and the ordinary conditioned baseline are mathematically equivalent here",
+  "non_claims": ["learned routing", "spontaneous specialization", "fair speed comparison", "new-task generalization", "RSI"]
+}
