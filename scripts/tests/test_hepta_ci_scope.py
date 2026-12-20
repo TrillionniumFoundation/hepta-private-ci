@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -343,6 +344,121 @@ class ScopeTests(unittest.TestCase):
         self.assertIn("--minimum-tests 30", owner_line)
         self.assertIn("just test --locked -p codex-hepta-control-plane", owner_line)
         self.assertIn("--lib ndu_publication --retries 0 --test-threads 1", owner_line)
+
+
+class ArchitectureJobSplitTests(unittest.TestCase):
+    suites = ("boundaries", "process-lifecycle")
+    native_steps = {
+        "Inference owner regressions and streaming digest": ("boundaries", "inference"),
+        "Durable operation and external-effect recovery": ("boundaries", "effects"),
+        "Module lifecycle generations and migration rollback": (
+            "boundaries",
+            "lifecycle",
+        ),
+        "Objective and prompt policy convergence": ("boundaries", "objective"),
+        "Converged authority and browser semantics": ("boundaries", "effects"),
+        "Fail-closed CellSplit physical CNS Control transaction regression": (
+            "boundaries",
+            "native",
+        ),
+        "Original Control NDU publication and abrupt-exit recovery": (
+            "boundaries",
+            "native",
+        ),
+        "Selected-artifact adoption and explicit rollback": ("boundaries", "learning"),
+        "Compiled service lifecycle and actual process restart": (
+            "process-lifecycle",
+            "lifecycle",
+        ),
+    }
+
+    def workflow(self):
+        return (
+            Path(__file__).resolve().parents[2]
+            / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text(encoding="utf-8")
+
+    def blocks(self):
+        blocks = {}
+        for block in self.workflow().split("\n      - ")[1:]:
+            first, _, body = block.partition("\n")
+            if first.startswith("name: "):
+                blocks[first.removeprefix("name: ")] = body
+        return blocks
+
+    def test_every_native_boundary_runs_in_exactly_one_suite_with_its_original_scope(
+        self,
+    ):
+        blocks = self.blocks()
+        outputs = set()
+        for name, (expected_suite, expected_scope) in self.native_steps.items():
+            with self.subTest(step=name):
+                block = blocks[name]
+                condition = next(
+                    line.strip().removeprefix("if: ")
+                    for line in block.splitlines()
+                    if line.strip().startswith("if: ")
+                )
+                match = re.fullmatch(
+                    r"matrix\.suite == '([^']+)' && "
+                    r"steps\.execution\.outputs\.run_native == 'true' && "
+                    r"steps\.scope\.outputs\.(\w+) == 'true'",
+                    condition,
+                )
+                self.assertIsNotNone(match, condition)
+                assert match is not None
+                suite, scope = match.groups()
+                self.assertEqual((suite, scope), (expected_suite, expected_scope))
+                for run_native in (False, True):
+                    for affected in (False, True):
+                        executions = sum(
+                            lane == suite and run_native and affected
+                            for lane in self.suites
+                        )
+                        self.assertEqual(executions, int(run_native and affected))
+                records = re.findall(
+                    r'--output "\$RUNNER_TEMP/hepta-command-records/([^"/]+)"',
+                    block,
+                )
+                self.assertTrue(records, name)
+                for record in records:
+                    self.assertNotIn(record, outputs, record)
+                    outputs.add(record)
+
+    def test_process_suite_keeps_all_three_original_nonempty_execution_commands(self):
+        block = self.blocks()["Compiled service lifecycle and actual process restart"]
+        commands = [
+            line.strip() for line in block.splitlines() if "hepta_ci_exec.py" in line
+        ]
+        self.assertEqual(len(commands), 3)
+        for command in commands:
+            self.assertIn("--minimum-tests 1", command)
+            self.assertNotIn("--no-run", command)
+        self.assertIn(
+            "just test --locked -p codex-hepta-agentd --lib -E 'test(runtime_tasks::tests)'",
+            commands[0],
+        )
+        self.assertIn(
+            "-p codex-hepta-automation --test operation_timer_fence", commands[1]
+        )
+        self.assertIn(
+            "-p codex-hepta-agentd --test optional_module_restart forty_first_service -- --nocapture",
+            commands[2],
+        )
+
+    def test_all_candidate_suites_remain_required_with_distinct_evidence(self):
+        workflow = self.workflow()
+        self.assertIn("suite: [boundaries, process-lifecycle]", workflow)
+        self.assertIn("fail-fast: false", workflow)
+        self.assertIn("timeout-minutes: 60", workflow)
+        self.assertIn("needs: qualification", workflow)
+        self.assertIn("RESULT: ${{ needs.qualification.result }}", workflow)
+        self.assertIn('test "$RESULT" = success', workflow)
+        self.assertNotIn("continue-on-error", workflow)
+        self.assertIn(
+            "name: hepta-architecture-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}-${{ matrix.suite }}",
+            workflow,
+        )
 
 
 if __name__ == "__main__":

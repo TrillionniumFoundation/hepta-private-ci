@@ -28,7 +28,8 @@
       "sourcePath": "codex-rs/hepta-contracts/src/final_use.rs",
       "additionalSourcePaths": [
         "codex-rs/hepta-contracts/src/final_use_claim.rs",
-        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+        "codex-rs/hepta-contracts/src/final_use_pq.rs"
       ],
       "privilegedMethods": {
         "open_state_dir": "final_use_open_state",
@@ -44,7 +45,8 @@
         "open_state_dir_with_issuer_keys": "final_use_open_state",
         "with_verified_effect": "final_use_guarded_effect",
         "with_verified_use_async": "final_use_async_dispatch_fence",
-        "enter_verified_use": "final_use_delivery_raw"
+        "enter_verified_use": "final_use_delivery_raw",
+        "open_pq_state_dir_with_issuer_keys": "final_use_pq_open_state"
       },
       "nonPrivilegedMethods": [
         "issuer_key_ids",
@@ -115,9 +117,14 @@
         "new_with_keys": "final_use_revocation_feed_trust",
         "apply": "final_use_revocation_feed_apply",
         "open_authority_from_feed": "final_use_revocation_feed_open_authority",
-        "refresh_authority_from_feed": "final_use_revocation_feed_refresh_authority"
+        "refresh_authority_from_feed": "final_use_revocation_feed_refresh_authority",
+        "new_pq_with_keys": "final_use_pq_revocation_feed_trust",
+        "apply_or_confirm_current": "final_use_pq_revocation_feed_confirm"
       },
-      "nonPrivilegedMethods": []
+      "nonPrivilegedMethods": ["authenticate_fresh_head"],
+      "additionalSourcePaths": [
+        "codex-rs/hepta-contracts/src/final_use_control_pq.rs"
+      ]
     },
     {
       "typeName": "FinalUseRevocationConvergenceVerifier",
@@ -135,11 +142,7 @@
         "consume_kv_v2": "bao_final_use_consumer",
         "consume_kv_v2_with_authbus": "bao_final_use_consumer"
       },
-      "nonPrivilegedMethods": [
-        "new",
-        "binding",
-        "authbus_effect_digest"
-      ]
+      "nonPrivilegedMethods": ["new", "binding", "authbus_effect_digest"]
     },
     {
       "typeName": "RegisteredBaoConsumer",
@@ -147,9 +150,7 @@
       "privilegedMethods": {
         "new": "bao_registered_consumer_new"
       },
-      "nonPrivilegedMethods": [
-        "id"
-      ]
+      "nonPrivilegedMethods": ["id"]
     },
     {
       "typeName": "BaoFinalUseHost",
@@ -159,9 +160,7 @@
         "apply_revocation_update": "bao_registered_revocation_update",
         "consume_kv_v2": "bao_registered_final_use_host"
       },
-      "nonPrivilegedMethods": [
-        "consumer_count"
-      ]
+      "nonPrivilegedMethods": ["consumer_count"]
     }
   ],
   "boundaries": [
@@ -184,9 +183,7 @@
       "id": "final_use_claim",
       "typeMarker": "claim_final_use",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\bclaim_final_use\\s*\\("
-      ],
+      "callPatterns": ["\\bclaim_final_use\\s*\\("],
       "allowedCallers": [
         "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
         "codex-rs/hepta-agentd/src/browser_servo.rs",
@@ -246,20 +243,14 @@
       "id": "final_use_delivery",
       "typeMarker": "deliver_final_use",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\bdeliver_final_use\\s*\\("
-      ],
-      "allowedCallers": [
-        "codex-rs/hepta-bao-adapter/src/https_consumer.rs"
-      ]
+      "callPatterns": ["\\bdeliver_final_use\\s*\\("],
+      "allowedCallers": ["codex-rs/hepta-bao-adapter/src/https_consumer.rs"]
     },
     {
       "id": "final_use_delivery_witness",
       "typeMarker": "deliver_final_use_with_witness",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\bdeliver_final_use_with_witness\\s*\\("
-      ],
+      "callPatterns": ["\\bdeliver_final_use_with_witness\\s*\\("],
       "allowedCallers": []
     },
     {
@@ -280,20 +271,14 @@
       "id": "final_use_dispatch",
       "typeMarker": "dispatch_final_use",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\bdispatch_final_use\\s*\\("
-      ],
-      "allowedCallers": [
-        "codex-rs/hepta-agentd/src/browser_servo.rs"
-      ]
+      "callPatterns": ["\\bdispatch_final_use\\s*\\("],
+      "allowedCallers": ["codex-rs/hepta-agentd/src/browser_servo.rs"]
     },
     {
       "id": "final_use_dispatch_witness",
       "typeMarker": "dispatch_final_use_with_witness",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\bdispatch_final_use_with_witness\\s*\\("
-      ],
+      "callPatterns": ["\\bdispatch_final_use_with_witness\\s*\\("],
       "allowedCallers": [
         "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"
       ]
@@ -302,9 +287,7 @@
       "id": "final_use_effect_witness",
       "typeMarker": "effect_final_use_with_witness",
       "definitionPath": "codex-rs/hepta-contracts/src/final_use.rs",
-      "callPatterns": [
-        "\\beffect_final_use_with_witness\\s*\\("
-      ],
+      "callPatterns": ["\\beffect_final_use_with_witness\\s*\\("],
       "allowedCallers": [
         "codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"
       ]
@@ -328,7 +311,6 @@
         "FinalUseAuthority\\s*::\\s*update_revocations\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-agentd/src/automation_effect_host.rs",
         "codex-rs/hepta-contracts/src/final_use_control.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
         "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
@@ -343,9 +325,7 @@
         "FinalUseApprovalVerifier\\s*::\\s*new\\s*\\(",
         "FinalUseApprovalVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
-      "allowedCallers": [
-        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
-      ]
+      "allowedCallers": ["codex-rs/hepta-contracts/src/final_use_controlled.rs"]
     },
     {
       "id": "final_use_approval_verify",
@@ -383,9 +363,7 @@
         "revocation_verifier\\s*\\.\\s*open_authority_from_feed\\s*\\(",
         "FinalUseRevocationFeedVerifier\\s*::\\s*open_authority_from_feed\\s*\\("
       ],
-      "allowedCallers": [
-        "codex-rs/hepta-matrixd/src/final_use.rs"
-      ]
+      "allowedCallers": ["codex-rs/hepta-matrixd/src/final_use.rs"]
     },
     {
       "id": "final_use_revocation_feed_refresh_authority",
@@ -395,9 +373,7 @@
         "revocation_verifier\\s*\\.\\s*refresh_authority_from_feed\\s*\\(",
         "FinalUseRevocationFeedVerifier\\s*::\\s*refresh_authority_from_feed\\s*\\("
       ],
-      "allowedCallers": [
-        "codex-rs/hepta-matrixd/src/final_use.rs"
-      ]
+      "allowedCallers": ["codex-rs/hepta-matrixd/src/final_use.rs"]
     },
     {
       "id": "final_use_revocation_feed_apply",
@@ -429,9 +405,7 @@
         "convergence_verifier\\s*\\.\\s*verify\\s*\\(",
         "FinalUseRevocationConvergenceVerifier\\s*::\\s*verify\\s*\\("
       ],
-      "allowedCallers": [
-        "codex-rs/hepta-fleet/src/revocation_control.rs"
-      ]
+      "allowedCallers": ["codex-rs/hepta-fleet/src/revocation_control.rs"]
     },
     {
       "id": "bao_final_use_consumer",
@@ -447,18 +421,14 @@
       "id": "bao_registered_consumer_new",
       "typeMarker": "RegisteredBaoConsumer",
       "definitionPath": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-      "callPatterns": [
-        "RegisteredBaoConsumer\\s*::\\s*new\\s*\\("
-      ],
+      "callPatterns": ["RegisteredBaoConsumer\\s*::\\s*new\\s*\\("],
       "allowedCallers": []
     },
     {
       "id": "bao_final_use_host_new",
       "typeMarker": "BaoFinalUseHost",
       "definitionPath": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-      "callPatterns": [
-        "BaoFinalUseHost\\s*::\\s*new\\s*\\("
-      ],
+      "callPatterns": ["BaoFinalUseHost\\s*::\\s*new\\s*\\("],
       "allowedCallers": []
     },
     {
@@ -560,9 +530,7 @@
       "id": "authority_lease_delivery_witness",
       "typeMarker": "deliver_authority_lease_with_witness",
       "definitionPath": "codex-rs/hepta-contracts/src/authority_lease.rs",
-      "callPatterns": [
-        "\\bdeliver_authority_lease_with_witness\\s*\\("
-      ],
+      "callPatterns": ["\\bdeliver_authority_lease_with_witness\\s*\\("],
       "allowedCallers": []
     },
     {
@@ -581,12 +549,8 @@
       "id": "authority_lease_dispatch_witness",
       "typeMarker": "dispatch_authority_lease_with_witness",
       "definitionPath": "codex-rs/hepta-contracts/src/authority_lease.rs",
-      "callPatterns": [
-        "\\bdispatch_authority_lease_with_witness\\s*\\("
-      ],
-      "allowedCallers": [
-        "codex-rs/hepta-fleet/src/authority_port.rs"
-      ]
+      "callPatterns": ["\\bdispatch_authority_lease_with_witness\\s*\\("],
+      "allowedCallers": ["codex-rs/hepta-fleet/src/authority_port.rs"]
     },
     {
       "id": "final_use_guarded_effect",
@@ -615,6 +579,41 @@
       "allowedCallers": [
         "codex-rs/hepta-automation/src/authorized_effect.rs",
         "codex-rs/hepta-memory/src/production_writer.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_open_state",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_pq.rs",
+      "callPatterns": [
+        "FinalUseAuthority\\s*::\\s*open_pq_state_dir_with_issuer_keys\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_revocation_feed_trust",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+      "callPatterns": [
+        "FinalUseRevocationFeedVerifier\\s*::\\s*new_pq_with_keys\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs"
+      ]
+    },
+    {
+      "id": "final_use_pq_revocation_feed_confirm",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+      "callPatterns": [
+        "\\.\\s*apply_or_confirm_current\\s*\\(",
+        "FinalUseRevocationFeedVerifier\\s*::\\s*apply_or_confirm_current\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs",
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
       ]
     }
   ]
