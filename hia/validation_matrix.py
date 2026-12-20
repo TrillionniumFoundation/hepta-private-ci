@@ -75,6 +75,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-elf-shared-budget"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
+    if "fd_sync" in data["platform_components"]:
+        reports["fd-sync-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
     if "ndu_fixed" in data["domain_abi_modules"]:

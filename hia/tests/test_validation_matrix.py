@@ -193,6 +193,42 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual((result["status"], result["consumer_modes"], result["whole_product_qualified"]),
                          ("passed", ["default", "native"], False))
 
+    def test_sync_receipt_is_required_by_plan_coverage_and_replay(self):
+        self.data.update(platform_components=["fd_transfer", "fd_sync"], platform_count=2,
+                         domain_abi_modules=["fd_transfer", "fd_sync"])
+        self.write_pair()
+        name = "fd-sync-build-receipt"
+        for summary in self.summaries:
+            self.assertIn(name, summary["plan"]["reports"])
+            self.assertEqual(summary["plan"]["reports"][name], "checks")
+            self.assertIn("fd_sync-abi", summary["plan"]["reports"])
+            self.assertIn("fd-build-receipt", summary["plan"]["reports"])
+        self.assertEqual(self.admit()["status"], "passed")
+        original = copy.deepcopy(self.summaries)
+        for mode in range(2):
+            for corruption in ("missing", "shortened-plan", "zero-checks", "failed"):
+                with self.subTest(mode=mode, corruption=corruption):
+                    self.summaries = copy.deepcopy(original)
+                    row = self.row(name, mode)
+                    if corruption in ("missing", "shortened-plan"):
+                        self.summaries[mode]["stages"].remove(row)
+                        if corruption == "shortened-plan":
+                            self.summaries[mode]["plan"]["stages"].remove(name)
+                            del self.summaries[mode]["plan"]["reports"][name]
+                    elif corruption == "zero-checks":
+                        row["result"]["checks"] = 0
+                    else:
+                        row["status"] = "failed"
+                    with self.assertRaises(ValueError):
+                        self.admit()
+            self.summaries = copy.deepcopy(original)
+            report = self.paths[mode].parent / "reports" / (name + ".json")
+            previous = report.read_bytes()
+            report.write_text(json.dumps({"passed": True, "skipped": 0, "checks": 0}))
+            with self.subTest(mode=mode, corruption="report-replay"), self.assertRaises(ValueError):
+                self.admit()
+            report.write_bytes(previous)
+
     def test_package_report_requires_the_current_full_plan_and_evidence_replay(self):
         self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
         self.write_pair(complete_consumers=True)
