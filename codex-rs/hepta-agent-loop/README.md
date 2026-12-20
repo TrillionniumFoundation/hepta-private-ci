@@ -73,3 +73,37 @@ The default crate suite declares 35 tests. Run
 context-compiler adapter tests, for 40 test declarations at this revision.
 These counts describe the source; execution qualification requires the original
 test gates on the integrated candidate.
+
+## Responses adapters
+
+The optional `responses-api` feature projects the existing Responses parser
+into this loop's bounded text/function-tool profile. It keeps the full typed
+continuation with the supplied owner before publishing completion and exposes
+redacted, bounded failure categories. `managed-responses` also enables this
+feature and accepts a caller-admitted policy lease, scoped authentication and
+the exact encoded-body observer. It uses the existing sensitive-route HTTP
+client and one transport attempt; it does not add provider admission or retries.
+
+When the supplied lease requires final-request observation, the managed adapter
+installs an observer on the same dispatch metadata. Observation temporarily owns
+that same lease; cancellation returns it before terminal settlement can consume
+it. Terminal supervision still attempts both original owner writes and does not
+acknowledge completion unless both succeed. A lease with no such requirement
+retains its existing payload-blind behavior. A conflicting observer rejects the
+send while retaining the original terminal owners.
+
+The ordinary typed request has no hard output-cap field. The explicit
+`stream_admitted_bounded_opaque` API uses the current
+`RequestedOutputLimit` encoder to add `max_output_tokens`, requires the same
+reservation, and retains incomplete usage through the supplied owner. Encoding
+that request does not establish backend enforcement or billing cancellation.
+See [OPAQUE_RESPONSES_CONTINUATION.md](OPAQUE_RESPONSES_CONTINUATION.md),
+[RESPONSES_DIAGNOSTICS.md](RESPONSES_DIAGNOSTICS.md) and
+[RESPONSES_PROVIDER_ERROR_DETAILS.md](RESPONSES_PROVIDER_ERROR_DETAILS.md).
+
+Run `just test -p codex-hepta-agent-loop --features managed-responses` for the
+Responses bridge, loopback HTTP and same-lease cancellation cases. The Bazel
+crate explicitly enables both named features, because rules_rust does not
+expand Cargo feature relationships. Both build systems still require their
+original dependency generation and integrated test gates. The controlled
+fixtures do not establish live-provider authorization or qualification.

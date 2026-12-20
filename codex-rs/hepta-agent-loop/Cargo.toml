@@ -11,12 +11,24 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+managed-responses = ["responses-api", "dep:codex-extension-api", "dep:codex-http-client", "dep:codex-login", "dep:codex-model-provider", "dep:tracing", "tokio/rt"]
+responses-api = ["dep:codex-api", "dep:codex-protocol", "dep:futures", "dep:serde", "dep:serde_json"]
 context-v2 = ["dep:codex-hepta-context-compiler"]
 
 [lints]
 workspace = true
 
 [dependencies]
+serde = { workspace = true, optional = true, features = ["derive"] }
+tracing = { workspace = true, optional = true }
+codex-model-provider = { workspace = true, optional = true }
+codex-login = { workspace = true, optional = true }
+codex-http-client = { workspace = true, optional = true }
+codex-extension-api = { workspace = true, optional = true }
+codex-api = { workspace = true, optional = true }
+codex-protocol = { workspace = true, optional = true }
+futures = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler", optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 thiserror = { workspace = true }
@@ -24,5 +36,6 @@ tokio = { workspace = true, features = ["macros", "sync", "time"] }
 tokio-util = { workspace = true }
 
 [dev-dependencies]
+http = { workspace = true }
 pretty_assertions = { workspace = true }
-tokio = { workspace = true, features = ["macros", "rt", "sync", "time", "test-util"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time", "test-util", "net", "io-util"] }

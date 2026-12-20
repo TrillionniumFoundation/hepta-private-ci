@@ -221,7 +221,8 @@ def codex_rust_crate(
         unit_test_extra_binaries = [],
         extra_binaries = [],
         extra_binaries_non_windows = [],
-        run_tests_with_wine_exec = False):
+        run_tests_with_wine_exec = False,
+        library_enabled = True):
     """Defines a Rust crate with library, binaries, and tests wired for Bazel + Cargo parity.
 
     The macro mirrors Cargo conventions: it builds a library when `src/` exists,
@@ -245,6 +246,8 @@ def codex_rust_crate(
         crate_srcs: Optional explicit srcs; defaults to `src/**/*.rs`.
         crate_edition: Rust edition override, if not default.
             You probably don't want this, it's only here for a single caller.
+        library_enabled: Whether to emit library targets. Set False for a binary-only
+            package whose binaries share Rust modules under src/.
         proc_macro: Whether this crate builds a proc-macro library.
         build_script_data: Data files exposed to the build script at runtime.
         compile_data: Non-Rust compile-time data for the library target.
@@ -351,7 +354,7 @@ def codex_rust_crate(
 
     lib_srcs = crate_srcs or native.glob(["src/**/*.rs"], exclude = binaries.values(), allow_empty = True)
 
-    if binary_library_targets and not lib_srcs:
+    if binary_library_targets and (not library_enabled or not lib_srcs):
         fail("binary_library_targets requires this crate's library sources")
     for binary in binary_library_targets:
         if binary not in binaries:
@@ -381,7 +384,7 @@ def codex_rust_crate(
 
         maybe_deps += [name + "-build-script"]
 
-    if lib_srcs:
+    if library_enabled and lib_srcs:
         lib_rule = rust_proc_macro if proc_macro else rust_library
         lib_rule(
             name = name,
@@ -611,7 +614,7 @@ def codex_rust_crate(
     for test_name in integration_test_dependency_replacements:
         if test_name not in integration_test_names:
             fail("unknown integration_test_dependency_replacements key: {}".format(test_name))
-    if integration_test_library_targets and not lib_srcs:
+    if integration_test_library_targets and (not library_enabled or not lib_srcs):
         fail("integration_test_library_targets requires a crate library")
     for test_name, library_target in integration_test_library_targets.items():
         if test_name not in integration_test_names:

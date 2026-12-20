@@ -39,3 +39,52 @@ pub use context::NativeContextInputV2;
 pub use context::PreparedNativeContextV2;
 #[cfg(feature = "context-v2")]
 pub use context::prepare_native_context_v2;
+
+#[cfg(feature = "responses-api")]
+mod responses_provider_error;
+#[cfg(feature = "responses-api")]
+pub use responses_provider_error::ResponsesProviderError;
+#[cfg(feature = "responses-api")]
+pub use responses_provider_error::ResponsesProviderErrorCode;
+#[cfg(feature = "responses-api")]
+pub use responses_provider_error::ResponsesProviderErrorParam;
+#[cfg(feature = "responses-api")]
+pub use responses_provider_error::ResponsesProviderErrorType;
+
+#[cfg(feature = "responses-api")]
+mod responses_failure;
+#[cfg(feature = "responses-api")]
+pub use responses_failure::ResponsesFailure;
+#[cfg(feature = "responses-api")]
+pub use responses_failure::ResponsesFailureCategory;
+#[cfg(feature = "responses-api")]
+pub use responses_failure::ResponsesFailureStage;
+
+#[cfg(feature = "responses-api")]
+mod responses;
+#[cfg(feature = "responses-api")]
+pub use responses::ResponsesBridgeLimits;
+#[cfg(feature = "responses-api")]
+pub use responses::ResponsesBridgeStatus;
+#[cfg(feature = "responses-api")]
+pub use responses::ResponsesContinuation;
+#[cfg(feature = "responses-api")]
+pub use responses::ResponsesContinuationOwner;
+#[cfg(feature = "responses-api")]
+pub use responses::forward_responses_stream;
+
+#[cfg(feature = "responses-api")]
+mod responses_evidence;
+#[cfg(feature = "responses-api")]
+pub use responses_evidence::response_item_evidence;
+#[cfg(feature = "responses-api")]
+pub use responses_evidence::response_items_evidence;
+
+#[cfg(feature = "managed-responses")]
+mod managed_responses;
+#[cfg(feature = "managed-responses")]
+pub use managed_responses::ManagedResponsesAttempt;
+#[cfg(feature = "managed-responses")]
+pub use managed_responses::ManagedResponsesClient;
+#[cfg(feature = "managed-responses")]
+pub use managed_responses::ManagedResponsesObservation;
