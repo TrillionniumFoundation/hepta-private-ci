@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.ndu.trainable-gradient-independent-initial-review.v1",
+  "document_sha256": "92b46b5dad8f1dd1c8ad614fe6be9f6ceaca551011f02aafd962c2e387306d01",
+  "verification_source_sha256": "0d1b10a43eef29ed4152f5756fddd3f28382b408a9675cced67ad6614b4c4726",
+  "main_identities_have_no_blocking_error": true,
+  "precision_findings": [
+    {
+      "id": "G1",
+      "topic": "baseline variance",
+      "requested_change": "Subtracting a predictable baseline preserves expectation; an arbitrary baseline need not reduce variance."
+    },
+    {
+      "id": "G2",
+      "topic": "paired path identity",
+      "requested_change": "Specify identical complete token paths. Identical decoded text can have different token decompositions, costs and score gradients."
+    },
+    {
+      "id": "G3",
+      "topic": "LoRA update claim",
+      "requested_change": "Parameterization permits distribution updates but nonzero A and zero B alone do not guarantee an effective nonzero update or distribution change."
+    }
+  ],
+  "existing_execution_verified": {
+    "source_commit": "27cc89779cdf54c1b40c3d32c343f884b2d711f4",
+    "exit_code": 0,
+    "wall_seconds": 0.8682258230001025,
+    "cases": 32,
+    "terminal_paths": 368,
+    "independent_path_pairs": 4240,
+    "finite_difference_coordinates": 64,
+    "maximum_absolute_error": 1.3642267870928038e-11
+  },
+  "scope": {
+    "finite_tree_reward_derivative_kappa": 1,
+    "fixed_support_at_theta_zero": true,
+    "arbitrary_real_parameter_values_proved_by_document_not_exhaustively_tested": true,
+    "gpu_sampling_equivalence_established": false,
+    "torch_autograd_established_by_this_script": false,
+    "real_model_training_established": false
+  },
+  "reviewer_model_calls": 0,
+  "reviewer_test_reruns": 0,
+  "reviewer_sealed_targets_read": false
+}
