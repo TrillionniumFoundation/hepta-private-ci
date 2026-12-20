@@ -14,6 +14,8 @@ import time
 from typing import Callable
 
 from .population_owner import PopulationPolicy
+from .owner_creation import create as create_partition
+from .group_rollback import rollback_group as group_rollback
 from .group_adoption import (
     adopt_group as group_adopt,
     population_snapshot as group_population_snapshot,
@@ -94,6 +96,8 @@ class CellOwner:
             CREATE TABLE IF NOT EXISTS owner_settings(
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS group_adoptions(
+                digest TEXT PRIMARY KEY, receipt TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS group_rollbacks(
                 digest TEXT PRIMARY KEY, receipt TEXT NOT NULL);
         """)
         self._begin()
@@ -197,57 +201,13 @@ class CellOwner:
         return state
 
     def create(
-        self,
-        partition,
-        component,
-        retrieval_view=None,
-        budget=Budget(),
-        total_work_units=1000000,
+        self, partition, component, retrieval_view=None, budget=Budget(),
+        total_work_units=1000000, *, _transaction_open=False,
     ):
-        identity = self._identity(component)
-        if (
-            type(total_work_units) is not int
-            or not 1 <= total_work_units <= 1000000000000
-        ):
-            raise CellError("invalid total work budget")
-        view, policy = _bounded_json(retrieval_view), _bounded_json(asdict(budget))
-        self._begin()
-        try:
-            if self.db.execute(
-                "SELECT 1 FROM cells WHERE partition=?", (partition.digest,)
-            ).fetchone():
-                raise CellError(
-                    "partition already exists; reopen its existing database"
-                )
-            for resource in ("cells", "epochs", "checkpoints"):
-                self._capacity(resource, partition)
-            self._population.create(partition, component, budget, total_work_units)
-            state = _bounded_json(
-                self._initial(component, identity), budget.max_state_bytes
-            )
-            self.db.execute(
-                "INSERT INTO cells VALUES(?,?,?,?,?,?,?,?)",
-                (
-                    partition.digest,
-                    _bounded_json(asdict(identity)),
-                    0,
-                    0,
-                    state,
-                    view,
-                    policy,
-                    total_work_units,
-                ),
-            )
-            self.db.execute(
-                "INSERT INTO history VALUES(?,?,?)",
-                (partition.digest, 0, identity.digest),
-            )
-            checkpoint = self._checkpoint(partition, self._cell(partition))
-            self.db.commit()
-        except BaseException:
-            self.db.rollback()
-            raise
-        return checkpoint
+        return create_partition(
+            self, partition, component, retrieval_view, budget, total_work_units,
+            _transaction_open=_transaction_open,
+        )
 
     def step(self, partition, component, request_id, payload):
         _token(request_id)
@@ -732,6 +692,9 @@ class CellOwner:
 
     def adopt_group(self, members, qualification: GroupQualification):
         return group_adopt(self, members, qualification)
+
+    def rollback_group(self, members, adoption_digest, expected_population_digest):
+        return group_rollback(self, members, adoption_digest, expected_population_digest)
 
     def adopt(self, partition, component, qualification: Qualification):
         if type(qualification) is not Qualification:

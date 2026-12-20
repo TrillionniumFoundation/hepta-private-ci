@@ -11,6 +11,7 @@ import json
 from .bundle import Bundle, validate_local_update
 from .component_types import CellError, ComponentIdentity, _bounded_json
 from .population import PopulationPlan
+from .population_session import initialize_sessions, reject_session_transition, annotate_session
 
 
 class PopulationPolicy:
@@ -74,6 +75,7 @@ class PopulationPolicy:
             ).fetchone()
             if missing:
                 raise CellError("retained population admission rows are incomplete")
+        initialize_sessions(db, self.plan)
 
     def describe(self, partition, component):
         # Lazy imports avoid the existing component -> lifecycle import cycle.
@@ -176,6 +178,7 @@ class PopulationPolicy:
         return observed
 
     def transition(self, partition, component, current, mode):
+        reject_session_transition(self.db, partition)
         if self.plan is None:
             return
         spec, identity, bundle = self.describe(partition, component)
@@ -234,6 +237,7 @@ class PopulationPolicy:
         )
 
     def annotate(self, partition, record):
+        annotate_session(self.db, partition, record)
         if self.plan is not None:
             spec = self.plan.spec(partition)
             row = self.db.execute(
