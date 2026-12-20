@@ -1,3 +1,4 @@
+use super::CognitiveRecoveryAnchor;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
 use super::capture_recovery_anchor;
@@ -22,7 +23,7 @@ impl CognitiveStore {
     /// share one whole-pool gate. Clones of the returned store are supported;
     /// binding legacy/shared stores or creating a second coordinator is refused.
     pub async fn bind_protected_checkpoint<T: CognitiveCheckpointTransport + 'static>(
-        mut self,
+        self,
         transport: Arc<T>,
         expected_current: CognitiveCheckpointReceipt,
         deadline: Duration,
@@ -53,6 +54,30 @@ impl CognitiveStore {
             )
             .map_err(unavailable)?,
         );
+        self.bind_retained_checkpoint(coordinator, expected_cut)
+            .await
+    }
+
+    /// Internal handoff for the same checked coordinator used during explicit
+    /// legacy conversion. It never rearms a fenced gate or resets its sequence.
+    pub(super) async fn bind_retained_checkpoint<T: CognitiveCheckpointTransport + 'static>(
+        mut self,
+        coordinator: Arc<ProtectedCognitiveCheckpoint<T>>,
+        expected_cut: CognitiveRecoveryAnchor,
+    ) -> Result<(Self, Arc<ProtectedCognitiveCheckpoint<T>>), CognitiveStoreError> {
+        let exclusive = self
+            ._open_guard
+            .as_ref()
+            .is_some_and(|guard| guard.exclusive && Arc::strong_count(guard) == 1);
+        if !exclusive
+            || !coordinator.shares_gate(&self.commit_gate)
+            || expected_cut.owner_agent_id != self.owner_agent_id
+        {
+            return Err(CognitiveStoreError::Invalid(
+                "retained checkpoint requires the sole owner and its original gate".to_string(),
+            ));
+        }
+        self.commit_gate.require_open()?;
         let mut transaction = self
             .pool
             .begin_with("BEGIN IMMEDIATE")

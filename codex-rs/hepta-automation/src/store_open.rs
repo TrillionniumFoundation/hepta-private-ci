@@ -57,9 +57,10 @@ pub(super) async fn migrate_owner(
             .map_err(|_| AutomationError::Corrupt)?;
         // Relocated migrations 17/18 emitted legacy metadata versions 4/5.
         // Relocated migrations 21/24 emitted metadata version 20.
-        // These lineages never defined owner schema versions 17/18/21/24.
+        // Relocated migration 26 emitted legacy metadata version 23.
+        // These lineages never defined owner schema versions 17/18/21/24/26.
         if singleton != 1
-            || !matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25)
+            || !matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25 | 27)
             || AgentId::parse(&owner).is_err()
         {
             return Err(AutomationError::Corrupt);

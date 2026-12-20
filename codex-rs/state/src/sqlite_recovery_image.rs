@@ -132,7 +132,7 @@ impl SqliteConfig {
             let target_wal = super::sqlite_sidecar_path(target, "-wal");
             let target_journal = super::sqlite_sidecar_path(target, "-journal");
             let mut created = Vec::new();
-            let write_private =
+            let mut write_private =
                 |path: &std::path::Path, bytes: &[u8]| -> Result<(), SqliteRecoveryError> {
                     let mut file = OpenOptions::new()
                         .write(true)
@@ -141,20 +141,20 @@ impl SqliteConfig {
                         .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
                         .open(path)
                         .map_err(super::indeterminate)?;
+                    // CREATE_NEW succeeded: this invocation owns cleanup even
+                    // if the following write or file sync fails partway.
+                    created.push(path.to_path_buf());
                     file.write_all(bytes).map_err(super::indeterminate)?;
                     file.sync_all().map_err(super::indeterminate)
                 };
 
             let result = (|| {
                 write_private(target, &database)?;
-                created.push(target.to_path_buf());
                 if let Some(bytes) = wal.as_deref() {
                     write_private(&target_wal, bytes)?;
-                    created.push(target_wal.clone());
                 }
                 if let Some(bytes) = journal.as_deref() {
                     write_private(&target_journal, bytes)?;
-                    created.push(target_journal.clone());
                 }
                 let directory = std::fs::File::open(self.home()).map_err(super::indeterminate)?;
                 directory.sync_all().map_err(super::indeterminate)?;

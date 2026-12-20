@@ -1,5 +1,6 @@
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 
 use super::*;
 
@@ -436,4 +437,49 @@ fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
         )
         .expect("independent credential keeps capacity");
     assert_eq!(cache.len(), 3);
+}
+
+#[test]
+fn typed_replay_admission_keeps_partition_and_clock_boundaries() {
+    let sender = id("typed-sender");
+    let independent_sender = id("typed-independent");
+    let receiver = id("typed-receiver");
+    let key = id("typed-key");
+    let first_nonce = nonce("typed-first");
+    let second_nonce = nonce("typed-second");
+    let independent_nonce = nonce("typed-independent");
+    let mut cache = ReplayCacheV1::with_limits(3, 1).expect("partitioned replay");
+    let admission = ReplayAdmissionV1 {
+        sender_peer_id: &sender,
+        receiver_peer_id: &receiver,
+        key_id: &key,
+        generation: 1,
+        nonce: &first_nonce,
+        expires_unix_ms: NOW + 100,
+        now_unix_ms: NOW,
+    };
+    cache.admit_admission(admission).expect("first");
+    assert_eq!(cache.admit_admission(admission), Err(ReplayError::Replay));
+    assert_eq!(
+        cache.admit_admission(ReplayAdmissionV1 {
+            nonce: &second_nonce,
+            ..admission
+        }),
+        Err(ReplayError::CredentialCapacityExhausted)
+    );
+    cache
+        .admit_admission(ReplayAdmissionV1 {
+            sender_peer_id: &independent_sender,
+            nonce: &independent_nonce,
+            ..admission
+        })
+        .expect("independent credential retains a partition");
+    assert_eq!(
+        cache.admit_admission(ReplayAdmissionV1 {
+            now_unix_ms: NOW - 1,
+            ..admission
+        }),
+        Err(ReplayError::ClockRegression)
+    );
+    assert_eq!(cache.len(), 2);
 }

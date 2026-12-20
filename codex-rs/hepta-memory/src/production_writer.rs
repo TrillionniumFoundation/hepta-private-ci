@@ -83,6 +83,17 @@ pub(crate) use objective_sender::verify_sender_store;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
+#[path = "production_checkpoint_observation.rs"]
+mod checkpoint_observation;
+
+#[path = "production_effect_entry.rs"]
+mod effect_entry;
+#[path = "production_target_entry.rs"]
+mod target_entry;
+pub use target_entry::ProductionTargetEntry;
+#[path = "production_cognitive_entry.rs"]
+mod cognitive_entry;
+
 #[path = "production_retained_operation.rs"]
 mod retained_operation;
 pub use retained_operation::ProductionRetainedOperation;
@@ -129,12 +140,15 @@ mod hos2_tests;
 
 #[path = "memory_cell_invocation.rs"]
 mod memory_cell_invocation;
+#[path = "memory_cell_retained.rs"]
+mod memory_cell_retained;
 #[path = "memory_cell_source.rs"]
 mod memory_cell_source;
 #[path = "memory_cell_types.rs"]
 mod memory_cell_types;
 pub use memory_cell_invocation::MemoryCellAdmissionV1;
 pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_retained::decode_retained_memory_cell_source_claim_v1;
 pub use memory_cell_types::MemoryCellDocumentV1;
 pub use memory_cell_types::MemoryCellKeyV1;
 pub use memory_cell_types::MemoryCellQueryV1;
@@ -142,6 +156,9 @@ pub use memory_cell_types::MemoryCellRoleV1;
 pub use memory_cell_types::MemoryCellSourceBindingV1;
 pub use memory_cell_types::MemoryCellSourceClaimV1;
 pub use memory_cell_types::MemoryCellSourceError;
+#[cfg(test)]
+#[path = "memory_cell_delivery_tests.rs"]
+mod memory_cell_delivery_tests;
 #[cfg(test)]
 #[path = "memory_cell_test_support.rs"]
 mod memory_cell_test_support;
@@ -1649,6 +1666,14 @@ impl ProductionDurableWriter {
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
+        let target_entry = target.protected_entry();
+        if self.store.commit_gate.is_managed() {
+            target_entry.require_compatible(
+                &self.store,
+                target.destination_id(),
+                &receipt.topic,
+            )?;
+        }
         let durable_operation = self
             .lease
             .verify_operation_dispatch_binding(&receipt.occurrence_key, target.destination_id())
@@ -1800,144 +1825,204 @@ impl ProductionDurableWriter {
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         }
 
-        // Then consume the single-use grant and revalidate it immediately at
-        // target entry. If either check fails before the adapter is entered we
-        // know no external effect happened. HOS2 retains an internal proof
-        // for fresh authorization of the same K/D; other destinations retain
-        // their existing terminal Rejected behavior.
-        let token = match final_use.claim(signed, expected) {
-            Ok(token) => token,
-            Err(error) => {
-                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
-                    && inherited_from_generation.is_none()
-                {
-                    let proof = PreBoundaryRejected::at_rejected_entry(
-                        self.reauthorization_binding(&request),
-                        entered_claim,
-                        dispatch_claim_event_id,
-                        operation_claims::RejectionStage::Claim,
-                        signed.grant.nonce,
-                    );
-                    // If this transaction fails, no proof exists: preserve the
-                    // original Indeterminate state and never infer non-entry.
-                    #[cfg(all(test, unix))]
-                    hos2_tests::checkpoint("before-proof")
-                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
-                    #[cfg(all(test, unix))]
-                    hos2_tests::checkpoint("after-proof")
-                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-                    return Err(ProductionWriterError::FinalUse(error));
-                }
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &request,
-                        &dispatch_claim_event_id,
-                        inherited_from_generation.is_some(),
-                        format!("final-use claim rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
-                }
-                return Err(ProductionWriterError::FinalUse(error));
-            }
-        };
-        // Keep the existing effect fence alive while the selected target future runs.
-        // This covers targets whose durable write begins only when polled.
-        let outcome = match final_use
-            .with_verified_use_async(token, expected, || {
-                // Admission runs synchronously after active-guard acquisition.
-                // Keep that same guard through the actual selected future.
-                let entered = target.enter(request.clone());
-                async move {
-                    match entered {
-                        Ok(future) => Ok(future.await),
-                        Err(reason) => Err(reason),
-                    }
-                }
-            })
-            .await
+        let outcome = if self.store.commit_gate.is_managed()
+            && let Some(cognitive) = target_entry.internal_cognitive()
         {
-            Ok(Ok(outcome)) => outcome,
-            Ok(Err(reason)) => {
-                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
-                    && inherited_from_generation.is_none()
-                {
-                    // The consumer contract proves it did not enter its device.
-                    // Retain the same original K/D and current internal proof;
-                    // refusal is not a fabricated native terminal observation.
-                    let proof = PreBoundaryRejected::at_rejected_entry(
-                        self.reauthorization_binding(&request),
-                        entered_claim,
-                        dispatch_claim_event_id,
-                        operation_claims::RejectionStage::Entry,
-                        signed.grant.nonce,
-                    );
-                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
-                } else {
-                    self.settle_pre_dispatch_rejection(
-                        &request,
-                        &dispatch_claim_event_id,
-                        inherited_from_generation.is_some(),
-                        reason.clone(),
-                    )
-                    .await?;
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(/*default*/ 1),
-                    )
-                    .await;
-                }
-                return Err(ProductionWriterError::ConsumerEntryRejected(reason));
-            }
-            Err(error) => {
-                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
-                    && inherited_from_generation.is_none()
-                {
-                    let proof = PreBoundaryRejected::at_rejected_entry(
-                        self.reauthorization_binding(&request),
-                        entered_claim,
-                        dispatch_claim_event_id,
-                        operation_claims::RejectionStage::Entry,
-                        signed.grant.nonce,
-                    );
-                    // If this transaction fails, no proof exists: preserve the
-                    // original Indeterminate state and never infer non-entry.
-                    #[cfg(all(test, unix))]
-                    hos2_tests::checkpoint("before-proof")
-                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
-                    #[cfg(all(test, unix))]
-                    hos2_tests::checkpoint("after-proof")
-                        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+            self.dispatch_bound_cognitive_entry(cognitive_entry::BoundCognitiveDispatch {
+                target: cognitive,
+                final_use,
+                signed,
+                expected,
+                receipt: &receipt,
+                request: &request,
+                entered: &entered_claim,
+                dispatch_event_id: &dispatch_claim_event_id,
+            })
+            .await?
+        } else {
+            // Then consume the single-use grant and revalidate it immediately at
+            // target entry. If either check fails before the adapter is entered we
+            // know no external effect happened. HOS2 retains an internal proof
+            // for fresh authorization of the same K/D; other destinations retain
+            // their existing terminal Rejected behavior.
+            let mut bound_entry = self
+                .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
+                .await?;
+            let token = match final_use.claim(signed, expected) {
+                Ok(token) => token,
+                Err(error) => {
+                    if let Some(entry) = bound_entry.take() {
+                        entry.release().await?;
+                    }
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                        && inherited_from_generation.is_none()
+                    {
+                        let proof = PreBoundaryRejected::at_rejected_entry(
+                            self.reauthorization_binding(&request),
+                            entered_claim,
+                            dispatch_claim_event_id,
+                            operation_claims::RejectionStage::Claim,
+                            signed.grant.nonce,
+                        );
+                        // If this transaction fails, no proof exists: preserve the
+                        // original Indeterminate state and never infer non-entry.
+                        #[cfg(all(test, unix))]
+                        hos2_tests::checkpoint("before-proof").map_err(|error| {
+                            ProductionWriterError::Durability(error.to_string())
+                        })?;
+                        operation_claims::record_rejection(&self.store, proof, now_unix_ms()?)
+                            .await?;
+                        #[cfg(all(test, unix))]
+                        hos2_tests::checkpoint("after-proof").map_err(|error| {
+                            ProductionWriterError::Durability(error.to_string())
+                        })?;
+                        return Err(ProductionWriterError::FinalUse(error));
+                    }
+                    if self
+                        .settle_pre_dispatch_rejection(
+                            &request,
+                            &dispatch_claim_event_id,
+                            inherited_from_generation.is_some(),
+                            format!("final-use claim rejected: {error}"),
+                        )
+                        .await
+                        .is_ok()
+                    {
+                        let _ = operation_claims::mark_settled(
+                            &self.store,
+                            &entered_claim,
+                            now_unix_ms().unwrap_or(1),
+                        )
+                        .await;
+                    }
                     return Err(ProductionWriterError::FinalUse(error));
                 }
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &request,
-                        &dispatch_claim_event_id,
-                        inherited_from_generation.is_some(),
-                        format!("final-use entry rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
+            };
+            // Keep the existing effect fence alive while the selected target future runs.
+            // This covers targets whose durable write begins only when polled.
+            let pending_entry = &mut bound_entry;
+
+            match final_use
+                .with_verified_use_async(token, expected, || {
+                    // Borrow the optional barrier until this closure is actually
+                    // called: FinalUse rejection must retain it for rollback ACK.
+                    let entry = pending_entry.take();
+                    let entered = if entry.is_some() {
+                        self.effect_entry_live_check(&entered_claim)
+                            .and_then(|()| target_entry.dispatch_sync(request.clone()))
+                    } else {
+                        target
+                            .enter(request.clone())
+                            .map_err(ProductionWriterError::ConsumerEntryRejected)
+                    };
+                    async move {
+                        match entered {
+                            Ok(future) => {
+                                if let Some(entry) = entry {
+                                    entry.release().await?;
+                                }
+                                // The existing FinalUse active-effect guard remains
+                                // held across the selected future, including lazy writes.
+                                Ok(future.await)
+                            }
+                            Err(ProductionWriterError::ConsumerEntryRejected(reason)) => {
+                                // The concrete consumer guarantees synchronous
+                                // non-entry. Settle SQLite before retaining its proof.
+                                if let Some(entry) = entry {
+                                    entry.release().await?;
+                                }
+                                Err(ProductionWriterError::ConsumerEntryRejected(reason))
+                            }
+                            // A live-owner/claim failure is not a non-entry proof.
+                            // Dropping its unsettled barrier irreversibly fences it.
+                            Err(error) => Err(error),
+                        }
+                    }
+                })
+                .await
+            {
+                Ok(Ok(outcome)) => outcome,
+                Ok(Err(ProductionWriterError::ConsumerEntryRejected(reason))) => {
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                        && inherited_from_generation.is_none()
+                    {
+                        // The consumer contract proves it did not enter its device.
+                        // Retain the same original K/D and current internal proof;
+                        // refusal is not a fabricated native terminal observation.
+                        let proof = PreBoundaryRejected::at_rejected_entry(
+                            self.reauthorization_binding(&request),
+                            entered_claim,
+                            dispatch_claim_event_id,
+                            operation_claims::RejectionStage::Entry,
+                            signed.grant.nonce,
+                        );
+                        operation_claims::record_rejection(&self.store, proof, now_unix_ms()?)
+                            .await?;
+                    } else {
+                        self.settle_pre_dispatch_rejection(
+                            &request,
+                            &dispatch_claim_event_id,
+                            inherited_from_generation.is_some(),
+                            reason.clone(),
+                        )
+                        .await?;
+                        let _ = operation_claims::mark_settled(
+                            &self.store,
+                            &entered_claim,
+                            now_unix_ms().unwrap_or(/*default*/ 1),
+                        )
+                        .await;
+                    }
+                    return Err(ProductionWriterError::ConsumerEntryRejected(reason));
                 }
-                return Err(ProductionWriterError::FinalUse(error));
+                Ok(Err(error)) => return Err(error),
+                Err(error) => {
+                    if let Some(entry) = bound_entry.take() {
+                        entry.release().await?;
+                    }
+                    if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                        && inherited_from_generation.is_none()
+                    {
+                        let proof = PreBoundaryRejected::at_rejected_entry(
+                            self.reauthorization_binding(&request),
+                            entered_claim,
+                            dispatch_claim_event_id,
+                            operation_claims::RejectionStage::Entry,
+                            signed.grant.nonce,
+                        );
+                        // If this transaction fails, no proof exists: preserve the
+                        // original Indeterminate state and never infer non-entry.
+                        #[cfg(all(test, unix))]
+                        hos2_tests::checkpoint("before-proof").map_err(|error| {
+                            ProductionWriterError::Durability(error.to_string())
+                        })?;
+                        operation_claims::record_rejection(&self.store, proof, now_unix_ms()?)
+                            .await?;
+                        #[cfg(all(test, unix))]
+                        hos2_tests::checkpoint("after-proof").map_err(|error| {
+                            ProductionWriterError::Durability(error.to_string())
+                        })?;
+                        return Err(ProductionWriterError::FinalUse(error));
+                    }
+                    if self
+                        .settle_pre_dispatch_rejection(
+                            &request,
+                            &dispatch_claim_event_id,
+                            inherited_from_generation.is_some(),
+                            format!("final-use entry rejected: {error}"),
+                        )
+                        .await
+                        .is_ok()
+                    {
+                        let _ = operation_claims::mark_settled(
+                            &self.store,
+                            &entered_claim,
+                            now_unix_ms().unwrap_or(1),
+                        )
+                        .await;
+                    }
+                    return Err(ProductionWriterError::FinalUse(error));
+                }
             }
         };
         let observed_contradiction = matches!(
@@ -2306,13 +2391,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 /*expected_predecessor_revision*/ None,
                 &(draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -2350,13 +2429,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -2403,13 +2476,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -2905,6 +2972,13 @@ pub trait ProductionOutboxTarget: Send + Sync {
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
 
+    /// Explicit concrete entry semantics for a managed checkpoint owner.
+    /// Unsupported targets are refused before consuming the one-shot claim.
+    /// Unmanaged targets retain the existing asynchronous admission contract.
+    fn protected_entry(&self) -> ProductionTargetEntry<'_> {
+        ProductionTargetEntry::unsupported()
+    }
+
     /// Perform synchronous consumer admission before returning the effect future.
     /// Err must mean no device or effect entry occurred. An error after entry
     /// belongs in the returned outcome as indeterminate. The original writer
@@ -3252,11 +3326,11 @@ fn operation_digest(
 
 async fn verify_durable_store(store: &CognitiveStore) -> Result<(), ProductionWriterError> {
     let journal_mode: String = sqlx::query_scalar("PRAGMA journal_mode")
-        .fetch_one(&store.pool)
+        .fetch_one(store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
     let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
-        .fetch_one(&store.pool)
+        .fetch_one(store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
     if !journal_mode.eq_ignore_ascii_case(PRODUCTION_DURABLE_WRITER_JOURNAL_MODE)
@@ -4419,7 +4493,7 @@ mod final_use_dispatch_tests {
 
     type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
 
-    async fn store(temp: &TempDir) -> FixtureResult<CognitiveStore> {
+    pub(super) async fn store(temp: &TempDir) -> FixtureResult<CognitiveStore> {
         let root = temp.path().join("fleet-final-use");
         std::fs::create_dir_all(&root)?;
         let fleet = HeptaFleetRoot::parse(root.canonicalize()?)?;
@@ -4427,7 +4501,7 @@ mod final_use_dispatch_tests {
         Ok(CognitiveStore::open(&fleet.layout().agent(&agent)).await?)
     }
 
-    struct FinalUseVerifier;
+    pub(super) struct FinalUseVerifier;
 
     impl ProductionAuthorityVerifier for FinalUseVerifier {
         fn verify(
@@ -4495,7 +4569,7 @@ mod final_use_dispatch_tests {
         )?)
     }
 
-    fn production_authority(owner: AgentId) -> FixtureResult<ProductionAuthorityLease> {
+    pub(super) fn production_authority(owner: AgentId) -> FixtureResult<ProductionAuthorityLease> {
         Ok(ProductionAuthorityLease::from_verified_parts(
             owner,
             Sha256Digest::for_bytes(b"production-grant"),
@@ -4506,14 +4580,14 @@ mod final_use_dispatch_tests {
         )?)
     }
 
-    fn test_nonce(label: &str) -> FixtureResult<[u8; 32]> {
+    pub(super) fn test_nonce(label: &str) -> FixtureResult<[u8; 32]> {
         let now_nanos = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let material = format!("{label}:{now_nanos}:{}", std::process::id());
         let digest = <sha2::Sha256 as sha2::Digest>::digest(material.as_bytes());
         Ok(digest.into())
     }
 
-    fn signed_final_use(
+    pub(super) fn signed_final_use(
         issuer: &SigningKey,
         binding: FinalUseBinding,
         grant_id: &str,
@@ -4985,3 +5059,7 @@ mod final_use_dispatch_tests {
         Ok(())
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "production_notes_pre_entry_tests.rs"]
+mod notes_pre_entry_tests;

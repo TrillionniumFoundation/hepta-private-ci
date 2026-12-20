@@ -29,6 +29,7 @@ mod shadow;
 mod transaction;
 
 pub use shadow::NeuronShadowRuntime;
+pub use shadow::NeuronShadowRuntimeV1;
 
 #[derive(Clone)]
 struct PendingWitness<O = NeuronRuntimeOutputV1> {

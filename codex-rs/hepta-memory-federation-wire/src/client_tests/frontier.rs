@@ -109,7 +109,12 @@ fn frontier_chain_rejects_unanchored_first_and_wrong_successor() {
     let _ = client
         .begin_query(&id("peer-b"), second_query.clone(), NOW + 5, NOW + 20_000)
         .expect("second query");
-    let wrong_successor = response_for_query(&second_query, "peer-b", NOW + 6);
+    let mut wrong_successor = response_for_query(&second_query, "peer-b", NOW + 6);
+    let FederationWireMessageV1::Response(response) = &mut wrong_successor else {
+        unreachable!()
+    };
+    // Advance position so this case still isolates the wrong-parent boundary.
+    response.frontier.frontier += 1;
     let wrong_payload = encode_from_b(wrong_successor, NOW + 7);
     assert!(matches!(
         client.admit(&id("peer-b"), &wrong_payload, NOW + 8),

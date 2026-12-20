@@ -20,6 +20,11 @@ fn shadow_advances_actual_journal_and_recovers_without_calibrated_publication() 
     ));
     assert_eq!(runtime.shadow_profile(), &profile);
     let mut model = FakeModel::new();
+    assert_eq!(
+        runtime.tick(&mut model, input(1, Digest32::ZERO)).err(),
+        Some(NeuronRuntimeError::InvalidCalibration)
+    );
+    assert_eq!(model.calls, 0);
     let first_input = input(/*sequence*/ 1, Digest32::ZERO);
     let request = checked(runtime.model_request(&first_input));
     let first = checked(runtime.tick_shadow(&mut model, first_input.clone()));
@@ -118,4 +123,80 @@ fn shadow_identity_failure_does_not_commit() {
         Some(NeuronRuntimeError::ModelBindingMismatch)
     );
     assert_eq!(checked(runtime.current_anchor()), None);
+}
+
+#[test]
+fn calibrated_owner_cannot_enter_shadow_or_dispatch_the_model() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        4,
+        config,
+        MemoryWitness::default(),
+    ));
+    let mut model = FakeModel::new();
+    assert_eq!(
+        runtime
+            .tick_shadow(&mut model, input(1, Digest32::ZERO))
+            .err(),
+        Some(NeuronRuntimeError::InvalidConfig)
+    );
+    assert_eq!(model.calls, 0);
+    assert_eq!(checked(runtime.current_anchor()), None);
+}
+
+#[test]
+fn versioned_shadow_adapter_recovers_the_same_journal_and_profile() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let profile = NeuronShadowConfigV1::from(&runtime_config(&native));
+    let witness = MemoryWitness::default();
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        4,
+        profile.clone(),
+        witness.clone(),
+    ));
+    assert_eq!(checked(runtime.shadow_profile()), &profile);
+    let mut model = FakeModel::new();
+    assert_eq!(
+        runtime.tick(&mut model, input(1, Digest32::ZERO)).err(),
+        Some(NeuronRuntimeError::InvalidCalibration)
+    );
+    assert_eq!(model.calls, 0);
+    let first = checked(runtime.tick_shadow(&mut model, input(1, Digest32::ZERO)));
+    let anchor = checked(runtime.current_anchor()).expect("committed versioned shadow anchor");
+    assert_eq!(checked(witness.current()), Some(anchor));
+    assert_eq!(
+        first.authority,
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    drop(runtime);
+    let mut recovered = checked(crate::NeuronShadowRuntimeV1::recover_shadow(
+        fixture.file(),
+        native,
+        scope(),
+        4,
+        profile.clone(),
+        anchor,
+        witness.clone(),
+    ));
+    assert_eq!(checked(recovered.shadow_profile()), &profile);
+    let second = checked(recovered.tick_shadow(&mut model, input(2, anchor.checkpoint_digest)));
+    assert_eq!(second.checkpoint_before, first.checkpoint_after);
+    assert_eq!(
+        checked(witness.current()),
+        checked(recovered.current_anchor())
+    );
+    assert_eq!(model.calls, 2);
+    assert_eq!(
+        second.authority,
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
 }

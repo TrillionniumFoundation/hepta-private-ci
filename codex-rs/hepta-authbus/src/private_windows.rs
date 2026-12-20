@@ -81,15 +81,32 @@ pub(crate) fn prepare_database(path: &Path) -> Result<(), AuthBusAuthorityError>
 }
 
 pub(crate) fn validate_database(path: &Path) -> Result<(), AuthBusAuthorityError> {
+    validate_database_entries(path, /*require_companions*/ true)
+}
+
+pub(crate) fn validate_existing_database(path: &Path) -> Result<(), AuthBusAuthorityError> {
+    validate_database_entries(path, /*require_companions*/ false)
+}
+
+fn validate_database_entries(
+    path: &Path,
+    require_companions: bool,
+) -> Result<(), AuthBusAuthorityError> {
     let directory = private_parent(path).map_err(storage)?;
     let name = leaf_name(path).map_err(storage)?;
     for suffix in ["", "-wal", "-shm"] {
-        open_private_state_child(
+        match open_private_state_child(
             &directory,
             &format!("{name}{suffix}"),
             PrivateFileAccess::Read,
-        )
-        .map_err(storage)?;
+        ) {
+            Ok(_) => {}
+            Err(error)
+                if !suffix.is_empty()
+                    && !require_companions
+                    && error.kind() == io::ErrorKind::NotFound => {}
+            Err(error) => return Err(storage(error)),
+        }
     }
     Ok(())
 }
@@ -107,11 +124,11 @@ pub(crate) fn assert_lease(
     retained: &File,
     path: &Path,
     payload: &[u8],
-    parents: &[File; 2],
+    parent: &File,
 ) -> Result<(), AuthBusAuthorityError> {
     let check = || -> io::Result<()> {
         let directory = private_parent(path)?;
-        if !same_file_handles(&directory, &parents[1])? {
+        if !same_file_handles(&directory, parent)? {
             return Err(unsafe_file());
         }
         let (named, bytes) =

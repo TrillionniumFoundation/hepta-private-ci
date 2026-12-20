@@ -375,3 +375,7 @@ async fn child_process_kill_matrix_preserves_durable_effect_semantics() {
         store.close().await;
     }
 }
+
+#[cfg(unix)]
+#[path = "fault_additional_process_cut_tests.rs"]
+mod additional_process_cuts;

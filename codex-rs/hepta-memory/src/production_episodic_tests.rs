@@ -81,6 +81,9 @@ async fn committed_import_reopens_and_reconciles_lost_response_without_rewriting
         recovered.latest_memory(&access, &id).await?,
         original_memory
     );
+    drop(writer);
+    recovered.close().await;
+    directory.close()?;
     Ok(())
 }
 

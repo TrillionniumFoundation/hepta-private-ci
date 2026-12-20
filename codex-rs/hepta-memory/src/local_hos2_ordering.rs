@@ -282,7 +282,7 @@ impl LocalLeaseOutbox {
 
     /// The exact current writer reads every member of the requested prefix
     /// from its original database. No cursor or caller receipt is trusted.
-    async fn hos2_durable_prefix_in_transaction(
+    pub(crate) async fn hos2_durable_prefix_in_transaction(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         through: &Hos2DeliveryId,

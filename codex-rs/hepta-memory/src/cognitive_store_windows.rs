@@ -5,6 +5,7 @@
 //! bootstrap creates missing private state; existing ACLs are never repaired.
 
 use std::fs;
+use std::fs::File;
 use std::io;
 use std::path::Component;
 use std::path::Path;
@@ -125,6 +126,14 @@ pub(super) fn prepare_private_bootstrap_database(
         Err(error) => return Err(unavailable(error)),
     }
     Ok(())
+}
+
+pub(super) fn open_lock_file(root: &Path, name: &str) -> Result<(File, File), CognitiveStoreError> {
+    let directory = open_existing_private_state_directory(root).map_err(unavailable)?;
+    let file = open_private_state_child(&directory, name, PrivateFileAccess::Create)
+        .map_err(unavailable)?;
+    // The guard retains the directory as well as the original file-lock handle.
+    Ok((file, directory))
 }
 
 pub(super) fn sync_recovery_candidate(root: &Path, candidate: &Path) -> io::Result<()> {

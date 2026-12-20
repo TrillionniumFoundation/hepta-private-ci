@@ -19,6 +19,7 @@ use std::time::UNIX_EPOCH;
 use codex_hepta_automation::AuthorizedEffectDriver;
 use codex_hepta_automation::AuthorizedEffectDriverError;
 use codex_hepta_automation::AuthorizedEffectError;
+use codex_hepta_automation::AuthorizedEffectExecutionRequest;
 use codex_hepta_automation::AuthorizedEffectIntent;
 use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectProviderReceipt;
@@ -1335,3 +1336,6 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
 
 #[path = "authorized_effect/live_admission.rs"]
 mod live_admission;
+
+#[path = "authorized_effect/retained_wire.rs"]
+mod retained_wire;

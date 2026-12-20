@@ -324,6 +324,14 @@ async fn current_0018_upgrade_preserves_cursor_and_original_migration_checksums(
             .fetch_all(&pool)
             .await?;
     assert_eq!(history.len(), 16);
+    // The historical store initializes its durable owner before accepting rows.
+    sqlx::query(
+        "INSERT INTO matrix_meta (singleton, schema_version, owner_agent_id)
+         VALUES (1, 1, ?)",
+    )
+    .bind(agent.as_str())
+    .execute(&pool)
+    .await?;
     let room = MatrixRoomId::parse("!legacy-progress:example.test")?;
     let event = MatrixEventId::parse("$legacy-progress")?;
     sqlx::query(

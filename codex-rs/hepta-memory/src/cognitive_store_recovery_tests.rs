@@ -31,6 +31,10 @@ use crate::cognitive_test_support::source;
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
 
+#[cfg(not(any(unix, windows)))]
+#[path = "cognitive_store_recovery_unsupported_platform_tests.rs"]
+mod unsupported_platform;
+
 #[cfg(unix)]
 #[path = "cognitive_store_bootstrap_crash_tests.rs"]
 mod bootstrap_crash;
@@ -211,7 +215,7 @@ async fn exact_current_cut_recovers_writable_generation_and_persists_activation(
     );
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn graceful_close_retains_store_fence_until_sqlite_connections_finish() {
     let temp = TempDir::new().expect("temp dir");

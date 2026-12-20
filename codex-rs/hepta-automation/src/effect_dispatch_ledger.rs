@@ -95,6 +95,48 @@ impl AutomationStore {
         fence: &TaskFlowFence,
         started_at_ms: u64,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        self.begin_effect_dispatch_attempt_with_retained_wire(
+            run_id,
+            step_id,
+            attempt,
+            intent_digest,
+            payload_digest,
+            provider_effect_key,
+            binding_digest,
+            destination_id,
+            authority_epoch,
+            grant_id,
+            grant_nonce_digest,
+            record_command_id,
+            fence,
+            started_at_ms,
+            /*retained_wire_payload*/ None,
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) async fn begin_effect_dispatch_attempt_with_retained_wire(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        intent_digest: &Sha256Digest,
+        payload_digest: &Sha256Digest,
+        provider_effect_key: Option<&ProviderEffectKey>,
+        binding_digest: &Sha256Digest,
+        destination_id: &str,
+        authority_epoch: u64,
+        grant_id: &str,
+        grant_nonce_digest: &Sha256Digest,
+        record_command_id: &str,
+        fence: &TaskFlowFence,
+        started_at_ms: u64,
+        retained_wire_payload: Option<&[u8]>,
+    ) -> Result<EffectDispatchStart, TaskFlowError> {
+        if let Some(wire_payload) = retained_wire_payload {
+            crate::effect_dispatch_wire::validate_retained_wire(payload_digest, wire_payload)?;
+        }
         let mut transaction = self.begin_taskflow_write().await?;
         let step = self
             .verify_taskflow_effect_dispatch_tx(
@@ -138,6 +180,17 @@ impl AutomationStore {
 
         match inserted {
             Ok(_) => {
+                if let Some(wire_payload) = retained_wire_payload {
+                    self.retain_effect_wire_payload_tx(
+                        &mut transaction,
+                        run_id,
+                        step_id,
+                        attempt,
+                        payload_digest,
+                        wire_payload,
+                    )
+                    .await?;
+                }
                 transaction
                     .commit()
                     .await

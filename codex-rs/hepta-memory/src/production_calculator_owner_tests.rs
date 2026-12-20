@@ -568,7 +568,24 @@ async fn original_final_use_rejection_preserves_calculator_no_entry_settlement()
         let reason: String = sqlx::query_scalar(
             "SELECT payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_rejected'",
         ).bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
-        assert!(reason.starts_with(&format!("final-use {stage} rejected:")));
+        let rejection: serde_json::Value = serde_json::from_str(&reason)?;
+        assert_eq!(
+            rejection["namespace"],
+            "calculator_source_pre_entry_rejection"
+        );
+        assert!(
+            rejection["reason"]
+                .as_str()
+                .ok_or("source rejection reason")?
+                .starts_with(&format!("final-use {stage} rejected:"))
+        );
+        assert_eq!(rejection["operation_id"], operation);
+        assert_eq!(
+            writer
+                .retained_calculator_terminal_receipt(&operation)
+                .await?,
+            None
+        );
         assert_eq!(
             (
                 target.observations.load(Ordering::SeqCst),
@@ -576,7 +593,41 @@ async fn original_final_use_rejection_preserves_calculator_no_entry_settlement()
             ),
             (0, 0)
         );
+        // Reopen the original real SQLite owner. A verified source rejection
+        // remains None, never an invented Calculator application receipt.
+        let rejected_anchor = writer.recovery_anchor().await?;
+        drop(dispatcher);
+        drop(writer);
         store.close().await;
+        let reopened_store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;
+        let reopened = ProductionDurableWriter::open_with_live_verifier(
+            reopened_store.clone(),
+            source(&owner, 1)?,
+            Arc::new(Verifier),
+            LEASE,
+            1,
+        )
+        .await?;
+        assert_eq!(
+            reopened.status(&operation).await?,
+            LocalOutcomeState::Rejected
+        );
+        assert_eq!(
+            reopened
+                .retained_calculator_terminal_receipt(&operation)
+                .await?,
+            None
+        );
+        assert_eq!(reopened.recovery_anchor().await?, rejected_anchor);
+        assert_eq!(
+            (
+                target.observations.load(Ordering::SeqCst),
+                target.retirements.load(Ordering::SeqCst)
+            ),
+            (0, 0)
+        );
+        drop(reopened);
+        reopened_store.close().await;
     }
     Ok(())
 }

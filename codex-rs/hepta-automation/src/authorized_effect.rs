@@ -44,6 +44,7 @@ use crate::TaskFlowTransition;
 use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::EffectDispatchStart;
+use crate::effect_dispatch_wire::EffectWireRetention;
 
 const MAX_AUTHORIZED_EFFECT_DEPENDENCIES: usize = 128;
 const MAX_EFFECT_ID_BYTES: usize = 256;
@@ -275,6 +276,18 @@ impl AuthorizedEffectOutcome {
 pub struct AuthorizedEffectProviderReceipt {
     pub outcome: AuthorizedEffectOutcome,
     pub receipt_digest: Sha256Digest,
+}
+
+/// Caller-owned inputs for one authorized TaskFlow execution attempt.
+///
+/// Grouping these inputs grants no authority. Dispatch still validates the
+/// intent, payload, fence, signed grant and expected binding together.
+pub struct AuthorizedEffectExecutionRequest<'a> {
+    pub intent: &'a AuthorizedEffectIntent,
+    pub wire_payload: &'a [u8],
+    pub fence: &'a TaskFlowFence,
+    pub command_id: &'a str,
+    pub now_ms: u64,
 }
 
 pub struct AuthorizedEffectRequest<'a> {
@@ -771,10 +784,73 @@ impl AutomationStore {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_request(
+            authority,
+            driver,
+            AuthorizedEffectExecutionRequest {
+                intent,
+                wire_payload,
+                fence,
+                command_id,
+                now_ms,
+            },
+            signed_grant,
+            expected_binding,
+        )
+        .await
+    }
+
+    pub async fn execute_authorized_taskflow_effect_request<D: AuthorizedEffectDriver>(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_with_retention(
+            authority,
+            driver,
+            request,
+            signed_grant,
+            expected_binding,
+            EffectWireRetention::DigestOnly,
+        )
+        .await
+    }
+
+    pub(crate) async fn execute_authorized_taskflow_effect_with_retention<
+        D: AuthorizedEffectDriver,
+    >(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        retention: EffectWireRetention,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        let AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence,
+            command_id,
+            now_ms,
+        } = request;
         let operation_intent = intent.operation_intent_v1()?;
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AuthorizedEffectError::BindingMismatch);
         }
+        let retained_wire_payload = match retention {
+            EffectWireRetention::DigestOnly => None,
+            EffectWireRetention::RetainExact => {
+                crate::effect_dispatch_wire::validate_retained_wire(
+                    &intent.payload_digest,
+                    wire_payload,
+                )?;
+                Some(wire_payload)
+            }
+        };
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
         let current = self
@@ -846,7 +922,7 @@ impl AutomationStore {
             .map_err(AuthorizedEffectError::FinalUse)?;
         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
         let start = self
-            .begin_effect_dispatch_attempt(
+            .begin_effect_dispatch_attempt_with_retained_wire(
                 &intent.run_id,
                 &intent.step_id,
                 intent.attempt,
@@ -861,6 +937,7 @@ impl AutomationStore {
                 command_id,
                 fence,
                 now_ms,
+                retained_wire_payload,
             )
             .await?;
         let durable = match start {
@@ -986,6 +1063,31 @@ impl AutomationStore {
         Ok(Some(
             self.settle_effect_dispatch_attempt(&durable, fence).await?,
         ))
+    }
+
+    /// Dispatch grouped inputs through the existing async final-use boundary.
+    pub async fn execute_authorized_taskflow_effect_request_async<
+        D: AsyncAuthorizedEffectDriver,
+    >(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_async(
+            authority,
+            driver,
+            request.intent,
+            request.wire_payload,
+            request.fence,
+            signed_grant,
+            expected_binding,
+            request.command_id,
+            request.now_ms,
+        )
+        .await
     }
 
     /// Async provider variant for exact caller-supplied wire bytes.

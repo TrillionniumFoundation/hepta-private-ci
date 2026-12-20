@@ -39,6 +39,7 @@ mod circuit_task_readback;
 mod circuit_v2;
 mod dispatch_recovery;
 mod effect_dispatch_ledger;
+mod effect_dispatch_wire;
 mod effect_projection;
 mod hcsn_job;
 mod hcsn_taskflow;
@@ -89,6 +90,7 @@ pub use authorized_effect::AuthorizedEffectDependency;
 pub use authorized_effect::AuthorizedEffectDriver;
 pub use authorized_effect::AuthorizedEffectDriverError;
 pub use authorized_effect::AuthorizedEffectError;
+pub use authorized_effect::AuthorizedEffectExecutionRequest;
 pub use authorized_effect::AuthorizedEffectFuture;
 pub use authorized_effect::AuthorizedEffectIntent;
 pub use authorized_effect::AuthorizedEffectOutcome;
@@ -184,6 +186,7 @@ pub use model::AutomationTaskState;
 pub use model::AutomationTick;
 pub use neural_circuit::CircuitCompilationReceiptV1;
 pub use neural_circuit::CircuitEdgeV1;
+pub use neural_circuit::CircuitExecutionRequirementsV1;
 pub use neural_circuit::CircuitNodeRoleV1;
 pub use neural_circuit::CircuitNodeV1;
 pub use neural_circuit::NEURAL_CIRCUIT_SCHEMA_VERSION;
@@ -275,7 +278,7 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 25;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 27;
 
 #[cfg(test)]
 #[path = "circuit_runtime_tests.rs"]

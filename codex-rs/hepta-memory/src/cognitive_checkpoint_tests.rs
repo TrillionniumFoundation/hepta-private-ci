@@ -150,11 +150,12 @@ fn token_for(
 }
 
 struct ManagedFixture {
-    _temp: tempfile::TempDir,
     store: crate::CognitiveStore,
     writer: Arc<ProductionDurableWriter>,
     checkpoint: Arc<ProtectedCognitiveCheckpoint<ProtocolPeer>>,
     peer: Arc<ProtocolPeer>,
+    // Keep the owned temporary directory after all original handles.
+    _temp: tempfile::TempDir,
 }
 
 impl ManagedFixture {
@@ -447,3 +448,27 @@ mod notes_fence_tests;
 
 #[path = "cognitive_checkpoint_gate_interleaving_tests.rs"]
 mod gate_interleaving_tests;
+
+#[path = "cognitive_checkpoint_retained_operation_tests.rs"]
+mod retained_operation_tests;
+
+#[path = "cognitive_checkpoint_hos2_retirement_tests.rs"]
+mod hos2_retirement_tests;
+
+#[path = "cognitive_checkpoint_owner_settlement_tests.rs"]
+mod owner_settlement_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_effect_entry_tests.rs"]
+mod effect_entry_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_internal_entry_tests.rs"]
+mod internal_entry_tests;
+
+#[path = "cognitive_checkpoint_calculator_retirement_tests.rs"]
+mod calculator_retirement_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_calculator_entry_tests.rs"]
+mod calculator_entry_tests;

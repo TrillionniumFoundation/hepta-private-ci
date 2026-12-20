@@ -17,6 +17,19 @@ pub struct FederationReplayKeyV1<'a> {
     pub nonce: &'a [u8; 32],
 }
 
+/// Typed admission input for an already-authenticated frame. Supplying this raw
+/// value does not itself authenticate a peer or grant host authority.
+#[derive(Clone, Copy)]
+pub struct ReplayAdmissionV1<'a> {
+    pub sender_peer_id: &'a StableId,
+    pub receiver_peer_id: &'a StableId,
+    pub key_id: &'a StableId,
+    pub generation: u64,
+    pub nonce: &'a [u8; 32],
+    pub expires_unix_ms: u64,
+    pub now_unix_ms: u64,
+}
+
 pub const MAX_FEDERATION_REPLAY_ENTRIES: usize = 16_384;
 pub const MAX_FEDERATION_REPLAY_ENTRIES_PER_CREDENTIAL: usize = 1_024;
 /// Maximum expired records reclaimed by one admission cleanup batch.
@@ -84,6 +97,22 @@ impl ReplayCacheV1 {
             identity.nonce,
             expires_unix_ms,
             now_unix_ms,
+        )
+    }
+
+    /// Typed adapter retaining the existing key and seven-argument admission
+    /// contracts, including bounded cleanup, clock ordering, and peer partitions.
+    pub fn admit_admission(&mut self, admission: ReplayAdmissionV1<'_>) -> Result<(), ReplayError> {
+        self.admit_key(
+            FederationReplayKeyV1 {
+                sender_peer_id: admission.sender_peer_id,
+                receiver_peer_id: admission.receiver_peer_id,
+                key_id: admission.key_id,
+                generation: admission.generation,
+                nonce: admission.nonce,
+            },
+            admission.expires_unix_ms,
+            admission.now_unix_ms,
         )
     }
 

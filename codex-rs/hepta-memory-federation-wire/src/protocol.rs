@@ -97,7 +97,10 @@ impl AuthenticatedFrontierV1 {
         if self.owner_peer_id != previous.owner_peer_id {
             return Err(FederationProtocolError::FrontierOwnerMismatch);
         }
-        if self.generation < previous.generation || self.frontier < previous.frontier {
+        if self.generation < previous.generation
+            || self.frontier < previous.frontier
+            || (self.generation == previous.generation && self.frontier == previous.frontier)
+        {
             return Err(FederationProtocolError::FrontierRollback);
         }
         if self.parent_witness_digest != previous.binding_digest() {
@@ -260,14 +263,7 @@ impl AuthenticatedFrameProofV1<'_> {
             self.observed_unix_ms,
         )?;
         Ok(VerifiedFederationFrameV1 {
-            sender_peer_id: frame.sender_peer_id.clone(),
-            receiver_peer_id: frame.receiver_peer_id.clone(),
-            key_id: frame.key_id.clone(),
-            key_generation: frame.key_generation,
-            issued_unix_ms: frame.issued_unix_ms,
-            expires_unix_ms: frame.expires_unix_ms,
-            nonce: frame.nonce,
-            message: frame.message.clone(),
+            frame: frame.clone(),
             frame_digest: self.frame_digest,
         })
     }
@@ -281,14 +277,7 @@ impl AuthenticatedFederationFrameV1 {
         nonce: FederationNonceV1,
         message: FederationWireMessageV1,
     ) -> Result<Self, FederationProtocolError> {
-        if issued_unix_ms < credential.effective_unix_ms()
-            || issued_unix_ms >= credential.expires_unix_ms()
-            || expires_unix_ms > credential.expires_unix_ms()
-        {
-            return Err(FederationProtocolError::Credential(
-                CredentialError::Expired,
-            ));
-        }
+        credential.require_frame_interval(issued_unix_ms, expires_unix_ms)?;
         let mut frame = Self {
             sender_peer_id: credential.sender_peer_id().clone(),
             receiver_peer_id: credential.receiver_peer_id().clone(),
@@ -336,6 +325,7 @@ impl AuthenticatedFederationFrameV1 {
             self.key_generation,
             now_unix_ms,
         )?;
+        credential.require_frame_interval(self.issued_unix_ms, self.expires_unix_ms)?;
         let input = self.mac_input();
         let mut verifier = HmacSha256::new_from_slice(credential.secret())
             .map_err(|_| FederationProtocolError::InvalidMacKey)?;
@@ -400,6 +390,11 @@ impl AuthenticatedFederationFrameV1 {
             return Err(FederationProtocolError::Expired);
         }
         self.nonce.validate()?;
+        if let FederationWireMessageV1::Response(response) = &self.message
+            && response.frontier.owner_peer_id != self.sender_peer_id
+        {
+            return Err(FederationProtocolError::FrontierOwnerMismatch);
+        }
         self.message.validate()
     }
 
@@ -419,52 +414,50 @@ impl AuthenticatedFederationFrameV1 {
 }
 
 /// A frame admitted by authenticated verification and replay checks.
-/// Its contents remain immutable after verification and can be inspected through
-/// read-only accessors.
+/// Its contents remain immutable and can be inspected through read-only accessors.
+/// Verification applies at the supplied observation time; later use must still
+/// check the host's current credential, request, and generation boundaries.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct VerifiedFederationFrameV1 {
-    sender_peer_id: StableId,
-    receiver_peer_id: StableId,
-    key_id: StableId,
-    key_generation: u64,
-    issued_unix_ms: u64,
-    expires_unix_ms: u64,
-    nonce: FederationNonceV1,
-    message: FederationWireMessageV1,
+    frame: AuthenticatedFederationFrameV1,
     frame_digest: Digest32,
 }
 
 impl VerifiedFederationFrameV1 {
+    pub const fn frame(&self) -> &AuthenticatedFederationFrameV1 {
+        &self.frame
+    }
+
     pub const fn sender_peer_id(&self) -> &StableId {
-        &self.sender_peer_id
+        &self.frame.sender_peer_id
     }
 
     pub const fn receiver_peer_id(&self) -> &StableId {
-        &self.receiver_peer_id
+        &self.frame.receiver_peer_id
     }
 
     pub const fn key_id(&self) -> &StableId {
-        &self.key_id
+        &self.frame.key_id
     }
 
     pub const fn key_generation(&self) -> u64 {
-        self.key_generation
+        self.frame.key_generation
     }
 
     pub const fn issued_unix_ms(&self) -> u64 {
-        self.issued_unix_ms
+        self.frame.issued_unix_ms
     }
 
     pub const fn expires_unix_ms(&self) -> u64 {
-        self.expires_unix_ms
+        self.frame.expires_unix_ms
     }
 
     pub const fn nonce(&self) -> FederationNonceV1 {
-        self.nonce
+        self.frame.nonce
     }
 
     pub const fn message(&self) -> &FederationWireMessageV1 {
-        &self.message
+        &self.frame.message
     }
 
     pub const fn frame_digest(&self) -> Digest32 {
@@ -472,7 +465,7 @@ impl VerifiedFederationFrameV1 {
     }
 
     pub fn into_message(self) -> FederationWireMessageV1 {
-        self.message
+        self.frame.message
     }
 }
 

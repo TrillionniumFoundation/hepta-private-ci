@@ -564,13 +564,11 @@ async fn retirement_rechecks_original_live_authority_after_sqlite_awaits() -> Te
     let retirement =
         tokio::spawn(async move { writer.retire_hos2_through(&target, &through).await });
     tokio::time::timeout(Duration::from_secs(/*secs*/ 5), checked_rx).await??;
-    // The second issuer check has reached a deterministic rendezvous AFTER
-    // hos2_durable_prefix's SQLite awaits but BEFORE verify_authority's
-    // subsequent SQLite awaits and the native retirement effect. Revocation
-    // must be observed by the final synchronous issuer check, even if the
-    // paused verifier returns Ok after the issuer has revoked the grant.
-    // Observe this ordering directly at the issuer rendezvous; avoid a
-    // second pool-exhaustion timing dependency while that verifier is paused.
+    // The original live verifier has reached a deterministic rendezvous
+    // before native metadata entry. Revoke while it is paused; the final live
+    // check must observe the revocation even if this call returns Ok.
+    // Retirement deliberately retains a SQLite barrier, so do not exhaust its
+    // owning pool to manufacture another wait or assume a released prefix lock.
     assert!(
         !retirement.is_finished(),
         "retirement crossed the paused issuer check before revocation"

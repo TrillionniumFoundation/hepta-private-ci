@@ -21,6 +21,8 @@ mod host;
 mod owner;
 #[cfg(windows)]
 mod private_windows;
+#[cfg(feature = "qualification-issuer-retirement")]
+mod qualification;
 mod quota;
 mod quota_store;
 mod recovery;
@@ -43,6 +45,8 @@ pub use owner::AuthBusAdminPort;
 pub use owner::AuthBusAuthorityOwner;
 pub use owner::AuthBusEffectPort;
 pub use owner::AuthBusReadPort;
+#[cfg(feature = "qualification-issuer-retirement")]
+pub use qualification::retire_message_issuer_in_isolated_store;
 pub use quota::QuotaReservation;
 pub use quota::QuotaSnapshot;
 pub use quota::QuotaSpec;

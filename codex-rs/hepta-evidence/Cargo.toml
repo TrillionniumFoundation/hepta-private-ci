@@ -27,6 +27,7 @@ tokio = { workspace = true, features = ["sync"] }
 codex-utils-path = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-authbus = { path = "../hepta-authbus", features = ["qualification-issuer-retirement"] }
 pretty_assertions = { workspace = true }
 ed25519-dalek = { workspace = true }
 codex-utils-absolute-path = { workspace = true }

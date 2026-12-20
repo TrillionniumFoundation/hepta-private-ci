@@ -30,6 +30,12 @@ mod export_tests;
 #[path = "runtime_prepared_tests.rs"]
 mod prepared_tests;
 
+#[path = "runtime_shadow_tests.rs"]
+mod shadow_tests;
+
+#[path = "runtime_shadow_current_tests.rs"]
+mod shadow_current_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
@@ -971,6 +977,3 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     ));
     assert_eq!(model.calls, 1);
 }
-
-#[path = "runtime_shadow_tests.rs"]
-mod shadow_tests;

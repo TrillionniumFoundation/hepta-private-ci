@@ -8,6 +8,9 @@ use zeroize::Zeroize;
 pub const FEDERATION_MAC_KEY_BYTES: usize = 32;
 pub const MAX_FEDERATION_CREDENTIAL_KEYS: usize = 4_096;
 pub const MAX_FEDERATION_CREDENTIAL_KEYS_PER_PEER_PAIR: usize = 64;
+/// Compatibility name for directional-key records. Retired generations are
+/// compacted into each key's monotone floor, so rotation needs no extra entry.
+pub const MAX_FEDERATION_CREDENTIAL_ENTRIES: usize = MAX_FEDERATION_CREDENTIAL_KEYS;
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
 struct DirectionalCredentialKey {
@@ -90,6 +93,20 @@ impl PeerCredentialV1 {
         self.expires_unix_ms
     }
 
+    pub(crate) fn require_frame_interval(
+        &self,
+        issued_unix_ms: u64,
+        expires_unix_ms: u64,
+    ) -> Result<(), CredentialError> {
+        if issued_unix_ms < self.effective_unix_ms
+            || issued_unix_ms >= self.expires_unix_ms
+            || expires_unix_ms > self.expires_unix_ms
+        {
+            return Err(CredentialError::Expired);
+        }
+        Ok(())
+    }
+
     pub(crate) fn secret(&self) -> &[u8; FEDERATION_MAC_KEY_BYTES] {
         &self.secret
     }
@@ -125,6 +142,10 @@ struct CredentialEntry {
     revoked_through_generation: u64,
 }
 
+/// Bounded in-memory trust state. Only the current secret is retained; retired
+/// generations remain fenced by a monotone floor. Capacity exhaustion never
+/// evicts a current key or its revocation state. Enrollment, durable persistence,
+/// and restart recovery remain the host's responsibility.
 pub struct PeerCredentialRegistryV1 {
     entries: BTreeMap<DirectionalCredentialKey, CredentialEntry>,
     capacity: usize,
@@ -144,6 +165,15 @@ impl Default for PeerCredentialRegistryV1 {
 impl PeerCredentialRegistryV1 {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Sets the directional-key limit while retaining the default per-peer-pair
+    /// partition. Rotation reuses an existing key record and its generation floor.
+    pub fn with_capacity(capacity: usize) -> Result<Self, CredentialError> {
+        Self::with_limits(
+            capacity,
+            capacity.min(MAX_FEDERATION_CREDENTIAL_KEYS_PER_PEER_PAIR),
+        )
     }
 
     pub fn with_limits(
@@ -239,6 +269,25 @@ impl PeerCredentialRegistryV1 {
             }
             Some(current) if generation < current => Err(CredentialError::Revoked),
             Some(_) | None => Err(CredentialError::MissingCredential),
+        }
+    }
+
+    /// Acknowledges an already-fenced generation without altering strict revoke
+    /// callers. Unknown keys and zero generations remain errors; this operation
+    /// never enrolls, rotates, or reactivates a credential.
+    pub fn revoke_idempotent(
+        &mut self,
+        sender_peer_id: &StableId,
+        receiver_peer_id: &StableId,
+        key_id: &StableId,
+        generation: u64,
+    ) -> Result<(), CredentialError> {
+        if generation == 0 {
+            return Err(CredentialError::ZeroGeneration);
+        }
+        match self.revoke(sender_peer_id, receiver_peer_id, key_id, generation) {
+            Ok(()) | Err(CredentialError::Revoked) => Ok(()),
+            Err(error) => Err(error),
         }
     }
 
@@ -365,3 +414,7 @@ impl Error for CredentialError {}
 #[cfg(test)]
 #[path = "credential_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "credential_incoming_tests.rs"]
+mod incoming_tests;

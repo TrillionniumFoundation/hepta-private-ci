@@ -53,11 +53,28 @@ fn response_frontier_is_bound_to_sender_and_frame_time() {
     let _ = wrong_owner_client
         .begin_query(&id("peer-b"), query.clone(), NOW + 1, NOW + 20_000)
         .expect("query");
-    let wrong_owner = encode_from_b(response_for_query(&query, "peer-c", NOW + 2), NOW + 3);
+    // Production sealing now refuses a mismatched owner. Exercise the receiver
+    // with malformed decoded metadata, then prove the original response remains usable.
+    let valid = encode_from_b(response_for_query(&query, "peer-b", NOW + 2), NOW + 3);
+    let (schemas, codec) = registered_codec_v1().expect("codec");
+    let mut frame = decode_registered_frame_v1(&schemas, &codec, &valid).expect("decode");
+    let FederationWireMessageV1::Response(response) = &mut frame.message else {
+        unreachable!()
+    };
+    response.frontier.owner_peer_id = id("peer-c");
+    let wrong_owner = encode_registered_frame_v1(&schemas, &codec, &frame).expect("encode");
+    let before = wrong_owner_client.recovery_snapshot().expect("before");
     assert!(matches!(
         wrong_owner_client.admit(&id("peer-b"), &wrong_owner, NOW + 4),
         Err(FederationClientError::FrontierOwnerMismatch)
     ));
+    assert_eq!(
+        wrong_owner_client.recovery_snapshot().expect("unchanged"),
+        before
+    );
+    wrong_owner_client
+        .admit(&id("peer-b"), &valid, NOW + 5)
+        .expect("original response remains admissible");
 
     let mut future_client = open_client(InMemoryFederationRecoveryStoreV1::default(), NOW);
     let _ = future_client

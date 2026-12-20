@@ -1,8 +1,9 @@
-//! Process-local whole-pool commit interlock for uncertain checkpoint outcomes.
+//! Process-local commit interlock shared by every clone of one store pool.
 //!
-//! This is not an independently retained recovery witness. Production recovery
-//! must still obtain its current cut and publisher-generation fence from the
-//! protected host. There is deliberately no method to reopen this generation.
+//! Unknown transaction settlement or protected publication permanently fences
+//! this pool generation. An explicit protected binding additionally requires a
+//! durable Dirty ACK before commits. Neither permission supplies recovery authority;
+//! an independent Current witness remains mandatory. There is no reset method.
 
 use std::sync::Arc;
 use std::sync::atomic::AtomicU8;
@@ -32,6 +33,11 @@ impl Default for CognitiveCommitGate {
 }
 
 impl CognitiveCommitGate {
+    /// Exact pool generation, including its installed commit hook and fence.
+    pub(crate) fn shares_generation(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
+
     /// This adapter borrows a pool whose installed gate belongs to its owner.
     /// Its own guard remains closed, while read operations retain that pool.
     pub(crate) fn for_read_only_view() -> Self {
@@ -80,8 +86,7 @@ impl CognitiveCommitGate {
     pub(crate) fn require_open(&self) -> Result<(), CognitiveStoreError> {
         if self.is_fenced() {
             return Err(CognitiveStoreError::Unavailable(
-                "cognitive owner generation is fenced after uncertain checkpoint publication"
-                    .to_string(),
+                "cognitive pool is not admitted for guarded writes".to_string(),
             ));
         }
         Ok(())
@@ -96,21 +101,43 @@ impl CognitiveCommitGate {
             });
     }
 
-    /// Must be created while the original BEGIN IMMEDIATE transaction is held.
-    /// That transaction proves no concurrent commit has already passed its
-    /// hook. On drop, the atomic fence is installed before the caller can drop
-    /// the transaction; all subsequently admitted commits then roll back.
-    pub(crate) fn checkpoint_attempt(&self) -> CheckpointAttempt {
-        self.transition_attempt()
+    /// The guard must outlive transaction acquisition, then be moved after the
+    /// transaction binding so it drops before a queued rollback and owner permit.
+    pub(crate) fn transition_attempt(&self) -> TransactionAttempt {
+        TransactionAttempt {
+            gate: self.clone(),
+            acknowledged: false,
+        }
     }
 
-    /// Dirty invalidation also fences on uncertain/drop outcomes, even before
-    /// a write transaction exists. Unlike publication, it cannot introduce a
-    /// Current claim; its late completion only invalidates a recovery witness.
-    pub(crate) fn transition_attempt(&self) -> CheckpointAttempt {
+    /// Publication holds the actual SQLite writer lock. On drop this guard
+    /// fences before that lock is released. Dirty invalidation also uses this
+    /// guard before checkout: it may invalidate Current, never publish a new cut.
+    /// Protocol ACK is distinct from SQLite transaction-settlement ACK.
+    pub(crate) fn checkpoint_attempt(&self) -> CheckpointAttempt {
         CheckpointAttempt {
             gate: self.clone(),
             acknowledged: false,
+        }
+    }
+}
+
+pub(crate) struct TransactionAttempt {
+    gate: CognitiveCommitGate,
+    acknowledged: bool,
+}
+
+impl TransactionAttempt {
+    /// Only call after SQLite has acknowledged commit or rollback completion.
+    pub(crate) fn acknowledge(mut self) {
+        self.acknowledged = true;
+    }
+}
+
+impl Drop for TransactionAttempt {
+    fn drop(&mut self) {
+        if !self.acknowledged {
+            self.gate.fence();
         }
     }
 }
@@ -121,6 +148,7 @@ pub(crate) struct CheckpointAttempt {
 }
 
 impl CheckpointAttempt {
+    /// Only call after the exact protected protocol ACK and final live checks.
     pub(crate) fn acknowledge(mut self) {
         self.acknowledged = true;
     }

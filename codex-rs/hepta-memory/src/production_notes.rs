@@ -444,6 +444,10 @@ impl ProductionOutboxTarget for ProductionNotesTarget {
 }
 
 impl FinalUseProductionOutboxTarget for ProductionNotesTarget {
+    fn protected_entry(&self) -> crate::ProductionTargetEntry<'_> {
+        crate::ProductionTargetEntry::notes(self)
+    }
+
     fn destination_id(&self) -> &str {
         &self.destination
     }

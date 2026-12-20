@@ -239,6 +239,10 @@ struct CalculatorObserve<'a> {
 }
 
 impl FinalUseProductionOutboxTarget for ProductionCalculatorTarget {
+    fn protected_entry(&self) -> crate::ProductionTargetEntry<'_> {
+        crate::ProductionTargetEntry::calculator(self)
+    }
+
     fn destination_id(&self) -> &str {
         &self.destination
     }

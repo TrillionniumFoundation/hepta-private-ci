@@ -2,7 +2,10 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-memory",
-    compile_data = glob(["migrations/**"]) + [
+    compile_data = glob([
+        "migrations/**",
+        "legacy_migrations/**",
+    ]) + [
         "tests/fixtures/notes-document-state-v1.json",
         "tests/fixtures/notes-model-v1.json",
         "tests/fixtures/notes-recovery-v1.json",

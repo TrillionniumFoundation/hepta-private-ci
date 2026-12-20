@@ -111,6 +111,10 @@ impl AuthBusAuthorityHost {
         Ok(host)
     }
 
+    pub(crate) async fn close(&self) {
+        self.store.pool.close().await;
+    }
+
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
         let external = self.checkpoint.read()?;
         if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
