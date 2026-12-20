@@ -1,0 +1,80 @@
+{
+  "schema": "pft.physical-target-gram.registration.v1",
+  "protocol": "pft-physical-target-gram-stdlib-case03-20261220-v1",
+  "run_id": "pft-physical-case03-20261220-4864-v1",
+  "source_commit": "ed5cd3e09d6ea5e4ff672bb84ff7cfc8358c7b29",
+  "source_freeze_sha256": "4c9320520a41f1de10fcbe310b29e9c0bbd8a3252c3963ba8afd0f3cb1c17e0c",
+  "owners": {
+    "owner_0": "ai395",
+    "owner_1": "pocket4"
+  },
+  "model_directory": "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+  "registered_source_and_input_hashes": {
+    "schema": "pft.physical-target-gram-source-freeze.v1",
+    "client_date": "2026-12-20",
+    "source_parent": "aafed22a533b9ef3bef0ba2dc651251ed4d05fae",
+    "protocol": "pft-physical-target-gram-stdlib-case03-20261220-v1",
+    "status_at_freeze": "reviewed_synthetic_only_actual_inputs_not_prepared_scientific_remote_jobs_zero",
+    "files": {
+      "LOCAL_CONTROLLER_REVIEW_ZH.md": "14b612a7bb530b6ec78e62c9371c4a46ab063f17ab03ecf1221eca7e0b47a817",
+      "PROTOCOL.json": "f6a78741e5382661d395f34a4404538057db4554ddc148c45e5d7fa630c6fd02",
+      "README_ZH.md": "42b477b07406a3a851d69d423d80d6aa8596ede0880959817c622607db9b1b92",
+      "RUN_MANIFEST.template.json": "005b975d4bd02d12dfa2d57bff89e65ba84f84e9c275c5a6a84dd94e7bc4e535",
+      "SYNTHETIC_CHECKS.json": "f24b44bdae14a278f11566bc925c20c6561e139d21f2f65dfeda6352d550d3b7",
+      "SYNTHETIC_CONTROLLER_REVIEW.json": "e45fd665ffb806a2ac6149b8575daa302ee537c8ba6663576d9abdfa3b309656",
+      "SYNTHETIC_TEST_OUTPUT.txt": "f2fba3277e80c5a9b06348efb0da9186b4c2c2787e0b47627c7845d5e2b2e656",
+      "coordinator.py": "8d1a2bfd8f354bd4605155ba6633e30544447d7fe61723c19c5533577183f225",
+      "owner_worker.py": "4e58dc8af740e8989ed47d2db2d3b7d2e09595c1b73804df54e6ec42b9f1da15",
+      "run_local_stage.py": "1906865dff6959422734c2f6cd10ac158ebe11fa08e6eef5e6a29f6d90d6d367",
+      "test_local_stage_review.py": "9c11f9d47ed0ebc02782361e29388a20e47a32c2471a9df93abfd7c8863471f3",
+      "test_physical_target_gram.py": "79e78896b9e4e33da3738156cb22740941a909f57326906fa1a74f61f451ee59",
+      "../output_margin/margin_qp.py": "2658baa304f870f97ba1f10ddb9ab4367a3d6ab7a87d5ffca9fb78e154647dda"
+    },
+    "input_files": {
+      "../output_margin/actual_run_v1/case_03_margin_qp_candidate.npz": "dc58bad4c9d33ab500fa9db67a8d98801660e039e6f323ec65711265506eb5d8",
+      "../output_margin/actual_run_v1/RESULTS.json": "494bb4cdeed5875c78629d0592f566928a45914eaaeda9644bef7cee93bcd7d0",
+      "../target_gram_margin/actual_matrix_comparison_v1/case_03_proposal.npz": "733bce7f1c3ecddc3d547a5ccd86fb1d9fa9c1cbde4f679e15904ec9b22f6a22",
+      "../target_gram_margin/actual_matrix_comparison_v1/RESULTS.json": "18fdf8cfbf706ee701f9c8b58bfbe5ab8ea2dd92418095e7b5da791b379bcbf9",
+      "RESOURCE_ADMISSION.json": "42c1df57a90bdfce466b54151953e9ce393b87141c9da6ecdc9eeadb739528c9"
+    },
+    "model": {
+      "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "environment_readback": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "libraries": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "torch": "2.10.0+cpu",
+        "transformers": "4.57.3",
+        "threadpoolctl": "3.6.0"
+      }
+    },
+    "not_self_hashed": true,
+    "scientific_remote_dispatches_before_freeze": 0,
+    "actual_matrix_preparations_before_freeze": 0
+  },
+  "local_bindings": {
+    "COORDINATOR_INPUTS.npz": "200f628fda3a9de5726c4510946817bac447176246220535aecff3d50868a97c",
+    "owner_0/INPUT.json": "63c154cef3f28c4c5c09f4191e5c5b9c0a5d63d9c5689b0010ed3da3168ae54b",
+    "owner_0/phase_1_request.json": "4c4477634bf8b689537ca2d394e4af214952231fefab4112b3641bec1ea20835",
+    "owner_1/INPUT.json": "49fdf8acb52fe837b27627aab9a9bd83cabe8803938ec728f140b6d1c1df0c9b",
+    "owner_1/phase_1_request.json": "524aa640dbf469abbf68cbebaac4cdb5a5dcaed534aac2f78f40d902d69d283e"
+  },
+  "preparation_counts": {
+    "checkpoint_head_reads": 1,
+    "saved_candidate_npz_reads": 1,
+    "offline_reference_npz_reads": 1,
+    "parent_f64_full_head_products": 1,
+    "parent_f64_full_head_seconds": 0.1340474139979051,
+    "model_loads": 0,
+    "model_forwards": 0
+  },
+  "scientific_remote_dispatches_during_preparation": 0,
+  "dispatch_requires_separate_published_input_manifest_receipt": true
+}
