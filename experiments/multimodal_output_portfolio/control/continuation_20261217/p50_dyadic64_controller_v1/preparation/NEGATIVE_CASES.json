@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.p50.dyadic64.negative-and-boundary-cases.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "new_random_trials": 0,
+  "source": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+  "groups": [
+    {
+      "kind": "source_error_becomes_A_before_action",
+      "cases": [
+        "reported error status=1",
+        "timeout status=2",
+        "incomplete status=3",
+        "negative hi",
+        "negative lo",
+        "hi=2^32",
+        "lo=2^32",
+        "boolean hi",
+        "boolean status",
+        "negative status",
+        "unknown integer status",
+        "None status",
+        "string hi"
+      ],
+      "root_profiles": 16,
+      "records": 208,
+      "outcome": "A, stage0; single-column roots do not request a new word"
+    },
+    {
+      "kind": "malformed_signed_word_becomes_A",
+      "cases": [
+        "-2^63-1",
+        "2^63",
+        "bool",
+        "string"
+      ],
+      "root_profiles": 16,
+      "records": 64,
+      "outcome": "A; valid negative i64 words are preserved as bit patterns"
+    },
+    {
+      "kind": "unsigned_signed_boundaries",
+      "values": [
+        "0",
+        "T-1",
+        "T",
+        "min(T+1,2^64-1)",
+        "2^63-1",
+        "2^63",
+        "2^64-1"
+      ],
+      "root_profiles": 6,
+      "maximum_records": 42,
+      "outcome": "unsigned u32 lexicographic comparison and signed bit-pattern alternative select same complete column"
+    },
+    {
+      "kind": "declared_api_rejection",
+      "cases": [
+        "unknown root",
+        "unknown next observation",
+        "action ticket=-1",
+        "action ticket=16",
+        "boolean action ticket",
+        "wrong plan state",
+        "terminal-state reuse",
+        "tampered serialized controller identity"
+      ],
+      "maximum_records": 128,
+      "outcome": "Unknown or ValueError as specifically declared; never silently reclassified as a certified full A law"
+    },
+    {
+      "kind": "full_action_boundaries",
+      "maximum_records": 2500,
+      "scope": "22 saved full columns, nine observations, five actions; interval endpoints, persistent column, immutable caller state, H2 termination"
+    },
+    {
+      "kind": "probability_and_cost_contract_not_functionally_detectable",
+      "cases": [
+        "biased successful words",
+        "uniform u32 marginals without joint uniformity",
+        "reuse/correlation of new word with future action tickets",
+        "error status leaks hidden future physical chance",
+        "source never completes within its claimed contract",
+        "extra cost exceeds the stated pathwise utility bound",
+        "new runtime/decoder changes saved law",
+        "intermediate generation failure"
+      ],
+      "outcome": "No deployment guarantee; these are explicit external premises, not claimed rejected by finite deterministic tests"
+    }
+  ],
+  "proof_not_sampling": "Two half-open word intervals partition all 2^64 words; full saved endpoint laws and linear interpolation cover every root-dependent error rate. No Monte Carlo assertion.",
+  "floor_boundary": "Only original per-input conditional mean floors; seed-conditioned or pathwise floors are not inferred.",
+  "resource_failure": "UNKNOWN with preserved partial publication; source distribution and deployment costs remain unknown."
+}

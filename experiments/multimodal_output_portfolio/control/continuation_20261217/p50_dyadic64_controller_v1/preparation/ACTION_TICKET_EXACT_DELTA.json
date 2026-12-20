@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.p50.dyadic64.action-ticket-conditions.exact-delta.v1",
+  "proof_preimage": "35403d6c85fd124eaed77bce463d99c51e39ff4b",
+  "plan_preimage": "8d7eb7de1ba76f7600fb67fafcd3ad5ceb3c04de",
+  "changes": [
+    {
+      "file": "MATH_AND_DEPLOYMENT_FINAL_ZH.md",
+      "before": "- 给定整个预动作结果（成功/错误状态及成功字）后，每个后来 action-conditional physical chance 核仍为原核。\n",
+      "after": "- 给定整个预动作结果（成功/错误状态及成功字）后，每个后来 action-conditional physical chance 核仍为原核。\n- 给定整个预动作结果及随后可观察历史后，原每次 4-bit 动作票仍须满足原条件均匀接口；不得把新 U/错误状态复用为或关联到后续动作票而改变其条件分布。\n"
+    },
+    {
+      "file": "U64_PLAN_RECONSTRUCTED.json",
+      "before": "\"Conditional on each admitted public root, a successful word is exactly uniform; conditional on the entire pre-action outcome (success/error and word), every later action-conditional physical chance kernel remains the original kernel. Reported pre-action error selects complete column A. Error rates may depend on the public root; biased success and future-chance leakage are not covered.\"",
+      "after": "\"Conditional on each admitted public root, a successful word is exactly uniform; conditional on the entire pre-action outcome (success/error and word), every later action-conditional physical chance kernel remains the original kernel. Reported pre-action error selects complete column A. Error rates may depend on the public root; biased success and future-chance leakage are not covered. Conditional on the entire pre-action outcome and each subsequent observable history, every later original 4-bit action ticket must retain its original conditional uniform interface; the new word or error status must not be reused or correlated so as to change that distribution.\""
+    }
+  ],
+  "scope": "Only explicit conditional action-ticket probability assumption; all weights, thresholds, floors and cost bounds unchanged; no source or scientific execution."
+}

@@ -1,0 +1,85 @@
+{
+  "actual": null,
+  "inputs": {
+    "decompression_cap": 33554432,
+    "file_count": 12,
+    "maximum_readset_admission": 8388608,
+    "single_file_cap": 4194304,
+    "total_bytes": 5715574,
+    "xz_memory_limit": 67108864,
+    "zip_expanded_bytes": 23360175
+  },
+  "output_caps": {
+    "ARTIFACT_MANIFEST.json": 32768,
+    "AUDIT.json": 524288,
+    "CONTROLLER.json": 2097152,
+    "RECEIPT.json": 32768,
+    "SYNTHETIC.json": 131072,
+    "input.original.json": 32768,
+    "source.original.py": 65536
+  },
+  "process": {
+    "CPU_hard_seconds": 61,
+    "CPU_soft_seconds": 60,
+    "address_space_cap_bytes": 268435456,
+    "affinity_cpu_count": 1,
+    "alarm_seconds": 110,
+    "cgroup_group_limit_claimed": false,
+    "core_bytes": 0,
+    "external_watchdog": null,
+    "nice_min": 15,
+    "nofile": 32,
+    "only_tighten_inherited_rlimits": true,
+    "processes": 1,
+    "work_wall_seconds": 100
+  },
+  "schema": "hepta.p50.dyadic64.budget.v1",
+  "source": {
+    "bytes": 52681,
+    "git_blob": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+    "sha256": "3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "sum_file_caps": 2916352,
+  "total_output_admission": 4194304,
+  "work": {
+    "actual_positive_policy_support_max_observed": 2,
+    "basis_slots_per_root": 5,
+    "catalog_policy_columns": 69,
+    "catalog_slack_columns": 64,
+    "contexts_per_domain": 8,
+    "exp_cache_rows_reused": 408,
+    "final_root_records": 16,
+    "floors_per_domain": 32,
+    "new_model_codec_actor_solver_DP_LP_exp_log_or_RNG_calls": 0,
+    "saved_leaves": 584,
+    "saved_payload_segments": 608,
+    "saved_trees": 8,
+    "synthetic_action_boundary_cases_cap": 2500,
+    "fixed_word_bits": 64,
+    "nontrivial_root_profiles": 6,
+    "single_column_root_profiles": 10,
+    "declared_source_call_cap_per_nontrivial_episode": 1,
+    "source_calls_in_this_saved_data_verifier": 0,
+    "complete_endpoint_laws": 32,
+    "endpoint_leaf_probability_records": 2336,
+    "endpoint_occupancy_coordinates": 1440,
+    "endpoint_quality_checks": 128,
+    "word_boundary_case_cap": 128,
+    "reported_error_or_malformed_cases_cap": 256,
+    "malformed_signed_cases": 64,
+    "negative_rejection_cases_cap": 128,
+    "new_exp_log_LP_DP_sampling_calls": 0
+  },
+  "deployment": {
+    "actual_source_latency": null,
+    "actual_source_CPU": null,
+    "actual_utility_fee": null,
+    "pathwise_additional_utility_fee_sufficient_bound": [
+      "1",
+      "32"
+    ],
+    "bounded_completed_source_result_is_a_caller_contract": true,
+    "word_distribution_and_future_action_chance_kernels_verified": false
+  }
+}
