@@ -1,13 +1,3 @@
-use rama_core::futures::TryStreamExt;
-use rama_dns::client::HickoryDnsResolver as HickoryDns;
-use rama_dns::client::hickory::HickoryDnsBuilder;
-use rama_dns::client::hickory::resolver as hickory_resolver;
-use rama_dns::client::resolver::DnsAddressResolver;
-use rama_dns::client::resolver::DnsResolver;
-use rama_dns::client::resolver::DnsTxtResolver;
-use rama_net::address::Domain;
-use std::net::Ipv4Addr;
-use std::net::Ipv6Addr;
 use hickory_resolver::config::NameServerConfig;
 use hickory_resolver::config::ResolveHosts;
 use hickory_resolver::config::ResolverConfig;
@@ -23,6 +13,16 @@ use hickory_resolver::proto::rr::rdata::AAAA;
 use hickory_resolver::proto::rr::rdata::CNAME;
 use hickory_resolver::proto::rr::rdata::TXT;
 use pretty_assertions::assert_eq;
+use rama_core::futures::TryStreamExt;
+use rama_dns::client::HickoryDnsResolver as HickoryDns;
+use rama_dns::client::hickory::HickoryDnsBuilder;
+use rama_dns::client::hickory::resolver as hickory_resolver;
+use rama_dns::client::resolver::DnsAddressResolver;
+use rama_dns::client::resolver::DnsResolver;
+use rama_dns::client::resolver::DnsTxtResolver;
+use rama_net::address::Domain;
+use std::net::Ipv4Addr;
+use std::net::Ipv6Addr;
 use std::time::Duration;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -84,18 +84,30 @@ fn builder(server: NameServerConfig) -> HickoryDnsBuilder {
 async fn query_all(resolver: HickoryDns) {
     let domain = Domain::from_static("resolver.hepta.test");
     let boxed = resolver.clone().into_box_dns_resolver();
-    let v4 = timeout(DEADLINE, resolver.lookup_ipv4(domain.clone()).try_collect::<Vec<_>>())
-        .await
-        .unwrap()
-        .unwrap();
-    let v6 = timeout(DEADLINE, boxed.lookup_ipv6(domain.clone()).try_collect::<Vec<_>>())
-        .await
-        .unwrap()
-        .unwrap();
-    let txt = timeout(DEADLINE, resolver.lookup_txt(domain).map_ok(|part| part.to_vec()).try_collect::<Vec<_>>())
-        .await
-        .unwrap()
-        .unwrap();
+    let v4 = timeout(
+        DEADLINE,
+        resolver.lookup_ipv4(domain.clone()).try_collect::<Vec<_>>(),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let v6 = timeout(
+        DEADLINE,
+        boxed.lookup_ipv6(domain.clone()).try_collect::<Vec<_>>(),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let txt = timeout(
+        DEADLINE,
+        resolver
+            .lookup_txt(domain)
+            .map_ok(|part| part.to_vec())
+            .try_collect::<Vec<_>>(),
+    )
+    .await
+    .unwrap()
+    .unwrap();
     assert_eq!(
         (v4, v6, txt),
         (
@@ -106,7 +118,9 @@ async fn query_all(resolver: HickoryDns) {
     );
     let missing = timeout(
         DEADLINE,
-        resolver.lookup_ipv4(Domain::from_static("missing.hepta.test")).try_collect::<Vec<_>>(),
+        resolver
+            .lookup_ipv4(Domain::from_static("missing.hepta.test"))
+            .try_collect::<Vec<_>>(),
     )
     .await
     .unwrap();
