@@ -81,7 +81,7 @@ pub(super) fn validate(
     // Keep the candidate's original receipt and full signed lineage current.
     // In particular this never backdates validation to bypass producer expiry.
     request.candidate.revalidate_ledger(ledger, now)?;
-    let records = ledger.read_dataset_records(&request.training_dataset, now)?;
+    let records = LedgerWriter::read_dataset_records(ledger, &request.training_dataset, now)?;
     let relation_digest = verify_decision_replay_bindings_v1(
         training,
         training.consumer(),

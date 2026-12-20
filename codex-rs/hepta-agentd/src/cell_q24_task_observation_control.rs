@@ -33,9 +33,7 @@ impl OriginalCellQ24TaskLedgerProducerV1 {
         )?;
         let before = OriginalCellQ24TaskLedgerProducerV1::read_original_task_observation(self)
             .map_err(initial_error)?;
-        let publication = self
-            .source
-            .read_run_publication(identity, &record.snapshot.run_id)
+        let publication = crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source.as_ref(), identity, &record.snapshot.run_id)
             .map_err(initial_error)?;
         if publication.original_record() != record
             || before.run_id != record.snapshot.run_id.as_str()

@@ -227,9 +227,7 @@ impl<'a, W: AnchorWitnessStore> CellQ24DatasetReaderV1<'a, W> {
         if require_work_deadline && started_at >= request.envelope.expiry_unix_seconds {
             return Err(CellQ24DatasetErrorV1::Binding("learning request expired"));
         }
-        let source = self
-            .source
-            .read_run_publication(self.identity, &request.source_run_id)?;
+        let source = crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source, self.identity, &request.source_run_id)?;
         require_source(self.identity, &source, request)?;
         let before = self.ledger.read_current_durable_snapshot()?;
         let receipt = self
@@ -294,9 +292,7 @@ impl<'a, W: AnchorWitnessStore> CellQ24DatasetReaderV1<'a, W> {
         // Both calls reach the original locked data and independent witnesses.
         // A different source, withdrawal, history, or frontier cannot return a
         // previously materialized batch. Neither check repairs suspect bytes.
-        if self
-            .source
-            .read_run_publication(self.identity, &request.source_run_id)?
+        if crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source, self.identity, &request.source_run_id)?
             != source
             || self.ledger.read_current_durable_snapshot()? != before
         {

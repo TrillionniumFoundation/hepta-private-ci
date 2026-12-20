@@ -149,8 +149,7 @@ struct TaskSource<W: AnchorWitnessStore> {
 #[cfg(target_os = "linux")]
 impl<W: AnchorWitnessStore + Send> OriginalTask for TaskSource<W> {
     fn read(&self) -> Result<CircuitTaskSourcePublicationV1, Error> {
-        self.source
-            .read_run_publication(&self.identity, &self.run_id)
+        crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.source, &self.identity, &self.run_id)
             .map_err(|_| Error::Binding("original task source withdrawn or unavailable"))
     }
 }

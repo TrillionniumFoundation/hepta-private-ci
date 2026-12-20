@@ -55,17 +55,13 @@ impl OriginalCircuitFeatureLearningSourcesV1 {
 
     fn require_current(&self) -> Result<(), AgentdError> {
         let run = &self.cell.task.source().scope.run_id;
-        let before = self
-            .source
-            .read_run_publication(&self.identity, run)
+        let before = crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source.as_ref(), &self.identity, run)
             .map_err(invalid)?;
         if before != self.publication {
             return Err(invalid("original Feature source publication changed"));
         }
         self.cell.committed(&before)?;
-        if self
-            .source
-            .read_run_publication(&self.identity, run)
+        if crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source.as_ref(), &self.identity, run)
             .map_err(invalid)?
             != before
         {
@@ -331,7 +327,7 @@ impl OriginalCircuitFeatureIngressV1 {
                 deadline,
                 tokio::task::spawn_blocking(move || {
                     cell.task.require_current()?;
-                    match source.read_run_publication(&identity, &cell.task.source().scope.run_id) {
+                    match crate::CircuitTaskSourceReadbackV1::read_run_publication(source.as_ref(), &identity, &cell.task.source().scope.run_id) {
                         Err(crate::CircuitTaskErrorV1::ReconciliationRequired) => Ok(None),
                         Err(error) => Err(invalid(error)),
                         Ok(_) => {
