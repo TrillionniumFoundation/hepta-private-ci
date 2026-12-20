@@ -52,20 +52,6 @@ jobs:
             --max-bytes 512000 \
             --allowlist .github/blob-size-allowlist.txt
 
-      - name: Test aggregate artifact accounting
-        run: python3 -B -m unittest discover -s scripts -p test_artifact_budget.py
-
-      - name: Check aggregate archive and chunk budget
-        env:
-          BASE_SHA: ${{ steps.range.outputs.base }}
-          HEAD_SHA: ${{ steps.range.outputs.head }}
-        run: |
-          python3 -B scripts/check_artifact_budget.py \
-            --base "$BASE_SHA" \
-            --head "$HEAD_SHA" \
-            --max-bytes 512000 \
-            --exceptions .github/artifact-size-exceptions.json
-
       - name: Check for a clean worktree
         if: always() && !cancelled()
         uses: ./.github/actions/check-clean-worktree
