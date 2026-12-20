@@ -1,0 +1,74 @@
+{
+  "schema": "hepta-v8-feature-unification-regression-v1",
+  "recorded_at_utc": "2026-12-20T00:39:53.700151+00:00",
+  "source_base_commit": "8a786fdabb635bf9cacde83fe41c22f83c2b119c",
+  "input_sha256": {
+    "codex-rs/v8-poc/src/lib.rs": "05202adf7d0f5684508ab1d30a08a743024536044d7735889dcc5ef435959b2b",
+    "codex-rs/v8-poc/Cargo.toml": "e98d307ee1683087debb02cf5fba46cc1a23177a25cd6b03f74f1539239312c9",
+    "codex-rs/Cargo.lock": "6e5743bd09843892112cbf1f9286e92f760f05207eeff1536802f88717c4599c",
+    ".github/actions/setup-rusty-v8/action.yml": "ec4107dfd69f6034d34a558df2c85191a9e6d03dfedf3bce7a94bb0fb0de85b0",
+    "scripts/codex_package/v8.py": "d7739840d17ea4f1afff15e552add403f2a479cde6422c27c92c2ef3823c27fc"
+  },
+  "cases": [
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-v8-poc",
+        "--locked",
+        "--features",
+        "sandbox"
+      ],
+      "exit_code": 0,
+      "passed": 6,
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "/workspace/scratch/5f90a61e491c/.toolchain/run.py",
+        "/workspace/scratch/5f90a61e491c/hepta-private-ci/codex-rs",
+        "just",
+        "test",
+        "-p",
+        "codex-v8-poc",
+        "--locked",
+        "--features",
+        "v8/v8_enable_sandbox"
+      ],
+      "exit_code": 0,
+      "seconds": 113.80126335100067,
+      "case": "dependency sandbox enabled without the crate sandbox forwarding feature",
+      "passed": 6,
+      "skipped": 0
+    }
+  ],
+  "artifact_pair": {
+    "RUSTY_V8_ARCHIVE": {
+      "path": "/workspace/scratch/5f90a61e491c/.toolchain/verified-v8/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "sha256": "a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583"
+    },
+    "RUSTY_V8_SRC_BINDING_PATH": {
+      "path": "/workspace/scratch/5f90a61e491c/.toolchain/verified-v8/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "sha256": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
+    }
+  },
+  "artifact_resolver": "scripts/codex_package/v8.py:resolve_codex_v8_cargo_env",
+  "artifact_base_url": "https://github.com/openai/codex/releases/download/rusty-v8-v150.4.0/",
+  "original_remote_ci_executed": false,
+  "logs": {
+    "v8-sandbox-test.log.gz": {
+      "original_bytes": 4589,
+      "original_sha256": "3889c5e7bc66af6213bbcad97eaaf91887fc0d4efcf08b291c9c84caa8406c93",
+      "stored_bytes": 1247,
+      "stored_sha256": "fc2026794c4a5029b1803ca2c72304355a5ac46c494daf10d3db2396aaa34afe"
+    },
+    "v8-unified-dependency-test.log.gz": {
+      "original_bytes": 4198,
+      "original_sha256": "ab03e070761b32bb8254ae87967b53af6980c222502d120217d292bffd16eb37",
+      "stored_bytes": 1095,
+      "stored_sha256": "638af3d3ec338b9b72383c6341cd811a244ef48e9d981eb0a6310fe9853b6ef2"
+    }
+  }
+}

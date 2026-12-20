@@ -67,8 +67,14 @@ mod tests {
     }
 
     #[test]
-    fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+    fn requested_sandbox_is_present_in_linked_v8() {
+        let linked_sandbox = super::linked_v8_has_sandbox();
+        // Cargo unifies dependency features across selected workspace packages.
+        // code-mode-runtime may enable v8/v8_enable_sandbox even when this
+        // crate's forwarding feature is absent. Absence does not disable it.
+        if cfg!(feature = "sandbox") {
+            assert!(linked_sandbox, "the requested V8 sandbox must be linked");
+        }
     }
 
     #[test]
