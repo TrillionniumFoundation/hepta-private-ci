@@ -24,6 +24,17 @@ mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
 pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
 
+mod sequence_reader_runtime_v1;
+pub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;
+pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
+
+mod sequence_reader_provider_v1;
+pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
+pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
+pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
+pub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;
+pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
+
 use std::error::Error as StdError;
 use std::fmt;
 
