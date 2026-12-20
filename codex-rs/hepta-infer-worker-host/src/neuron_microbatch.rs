@@ -39,6 +39,13 @@ pub use feature_control_v2::NeuronFeatureDispatchV2;
 pub use feature_control_v2::NeuronFeatureObservedV2;
 pub use feature_control_v2::recover_neuron_feature_v2;
 
+#[path = "sequence_reader_host_v2.rs"]
+mod sequence_host_v2;
+pub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;
+pub use sequence_host_v2::SequenceReaderHostErrorV2;
+pub use sequence_host_v2::SequenceReaderHostOutcomeV2;
+pub use sequence_host_v2::SequenceReaderHostV2;
+
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
 const MAX_WIDTH: usize = 512;
