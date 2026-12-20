@@ -368,3 +368,281 @@ def resets(native, a, b, final_state):
     return {"case": "resets", "widths": [1, 6, 1024], "post_reset_state": state}
 
 
+def invalid_cases():
+    source = packed([-Q + 1, Q - 1, Q, -Q])
+    output = b"\x6d" * 4
+    workspace = struct.pack("<QQ", 0, 2) + packed([-Q, Q, Q, -Q])
+    for length in [0, 8, 15]:
+        yield f"reject/header/{length}", source, output, workspace[:length]
+    for mode in [2, 2**64 - 1]:
+        changed = struct.pack("<Q", mode) + workspace[8:]
+        yield f"reject/mode/{mode}", source, output, changed
+    for width in [0, 1025, 2**64 - 1]:
+        if width <= 1025:
+            changed = struct.pack("<QQ", 0, width) + bytes(4 * width)
+            yield f"reject/width/{width}", bytes(4 * width), b"\x6d" * (2 * width), changed
+        else:
+            changed = workspace[:8] + struct.pack("<Q", width) + workspace[16:]
+            yield f"reject/width/{width}", source, output, changed
+    for index, name in enumerate(["source", "output", "workspace"]):
+        for delta in [-1, 1]:
+            buffers = [source, output, workspace]
+            buffers[index] = buffers[index][:-1] if delta < 0 else buffers[index] + b"\0"
+            yield f"reject/length/{name}/{delta}", *buffers
+    ranges = [
+        ("a", 0, 0, [-Q, Q, -32768, 32767]),
+        ("b", 0, 4, [-Q - 1, Q + 1]),
+        ("state", 2, 16, [-Q - 1, Q + 1]),
+        ("input", 2, 20, [-Q - 1, Q + 1]),
+    ]
+    for mode in [0, 1]:
+        for name, buffer_index, offset, values in ranges:
+            for coordinate in [0, 1]:
+                for value in values:
+                    buffers = [source, output, struct.pack("<Q", mode) + workspace[8:]]
+                    raw = bytearray(buffers[buffer_index])
+                    struct.pack_into("<h", raw, offset + 2 * coordinate, value)
+                    buffers[buffer_index] = bytes(raw)
+                    yield f"reject/{name}/{mode}/{coordinate}/{value}", *buffers
+
+
+def verify_build(args, frozen):
+    result_path = args.build / "BUILD_RESULT.json"
+    record = json.loads(result_path.read_bytes())
+    require(record["schema"] == "hepta.hia-diagonal-build.v1", "build schema")
+    require(record["status"] == "PASS", "successful original build")
+    require(record["compiler_revision"] == REVISION, "compiler revision")
+    require(record["compiler_sha256"] == COMPILER_SHA, "original compiler image")
+    require(record["freeze_sha256"] == sha(args.freeze), "build source freeze")
+    require(record["source_files"] == frozen["files"], "build source inventory")
+    require(len(record["modules"]) == 1, "single new module")
+    module = record["modules"][0]
+    require(module["name"] == MODULE, "built module identity")
+    require(module["source_sha256"] == frozen["files"][MODULE + ".hepta"], "module source")
+    require(module["library"] == "lib" + MODULE + ".so", "canonical library name")
+    library = args.build / module["library"]
+    require(library.stat().st_size == module["library_bytes"], "library size")
+    require(sha(library) == module["library_sha256"], "built library identity")
+    return library, module["library_sha256"], sha(result_path)
+
+
+def suffix_child(native, payload_path, expected_sha, build_sha, library_sha, freeze_sha):
+    payload_bytes = payload_path.read_bytes()
+    require(
+        hashlib.sha256(payload_bytes).hexdigest() == expected_sha,
+        "original suffix input identity",
+    )
+    payload = json.loads(payload_bytes)
+    require(payload["schema"] == "hepta.hia-diagonal-saved-state.v1", "suffix schema")
+    require(payload["build_result_sha256"] == build_sha, "suffix original build")
+    require(payload["library_sha256"] == library_sha, "suffix original library")
+    require(payload["freeze_sha256"] == freeze_sha, "suffix original source")
+    a, b, _ = trajectory_parameters()
+    require(payload["a"] == a and payload["b"] == b, "unchanged suffix parameters")
+    require(payload["first_step"] == 65 and payload["last_step"] == 256, "suffix range")
+    require(payload["inputs"] == [input_at(t) for t in range(65, 257)], "suffix inputs")
+    state = payload["saved_actual_state"]
+    states = []
+    for step, inputs in enumerate(payload["inputs"], start=65):
+        state = native.step(f"fresh_process_suffix/{step}", a, b, state, inputs)
+        states.append(state)
+    require(len(states) == 192, "complete fresh-process suffix")
+    return {"case": "fresh_process_suffix", "states": states, "input_sha256": expected_sha}
+
+
+def run_suffix(args, a, b, states, inputs_all, build_sha, library_sha):
+    payload_path = args.output / "RESUME_INPUT.json"
+    write(
+        payload_path,
+        {
+            "schema": "hepta.hia-diagonal-saved-state.v1",
+            "build_result_sha256": build_sha,
+            "library_sha256": library_sha,
+            "freeze_sha256": sha(args.freeze),
+            "a": a, "b": b, "saved_actual_state": states[63],
+            "first_step": 65, "last_step": 256, "inputs": inputs_all[64:],
+        },
+    )
+    child_output = args.output / "fresh-process-suffix"
+    command = [
+        sys.executable, "-B", str(Path(__file__).resolve()),
+        "--build", str(args.build.resolve()), "--freeze", str(args.freeze.resolve()),
+        "--output", str(child_output.resolve()),
+        "--child-payload", str(payload_path.resolve()),
+        "--child-payload-sha256", sha(payload_path),
+    ]
+    record = {
+        "schema": "hepta.hia-diagonal-child-process.v1",
+        "command": command,
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "timeout_seconds": 30,
+        "retried": False,
+    }
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    started = time.perf_counter()
+    try:
+        with (args.output / "CHILD_STDOUT.log").open("xb") as stdout:
+            with (args.output / "CHILD_STDERR.log").open("xb") as stderr:
+                process = subprocess.Popen(command, stdout=stdout, stderr=stderr)
+                record["pid"] = process.pid
+                try:
+                    record["returncode"] = process.wait(timeout=30)
+                    record["timed_out"] = False
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    record["returncode"] = process.wait()
+                    record["timed_out"] = True
+    except Exception:
+        record["error"] = traceback.format_exc()
+        raise
+    finally:
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        record["wall_seconds"] = time.perf_counter() - started
+        record["child_user_seconds"] = after.ru_utime - before.ru_utime
+        record["child_system_seconds"] = after.ru_stime - before.ru_stime
+        write(args.output / "CHILD_PROCESS.json", record)
+    require(record["returncode"] == 0 and not record["timed_out"], "fresh child execution")
+    result_path = child_output / "CHECK_RESULT.json"
+    result = json.loads(result_path.read_bytes())
+    require(result["status"] == "PASS", "fresh child qualification")
+    require(result["library_sha256"] == library_sha, "fresh child library")
+    require(result["build_result_sha256"] == build_sha, "fresh child build")
+    require(result["freeze_sha256"] == sha(args.freeze), "fresh child source")
+    require(result["native"]["native_calls_attempted"] == 192, "fresh child call count")
+    require(result["cases"][0]["states"] == states[64:], "all saved-state suffix outputs")
+    return {
+        "case": "saved_state_continuation",
+        "saved_after_step": 64,
+        "suffix_steps": 192,
+        "all_outputs_equal": True,
+        "child_pid": record["pid"],
+        "child_process_record_sha256": sha(args.output / "CHILD_PROCESS.json"),
+        "child_result_sha256": sha(result_path),
+        "child_native": result["native"],
+        "scope": "explicit state in a fresh process; no owner or crash journal",
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--freeze", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--child-payload", type=Path)
+    parser.add_argument("--child-payload-sha256")
+    args = parser.parse_args()
+    require(
+        bool(args.child_payload) == bool(args.child_payload_sha256), "complete child input"
+    )
+    source = Path(__file__).resolve().parent
+    require(
+        args.output.resolve() != source and source not in args.output.resolve().parents,
+        "output outside frozen source",
+    )
+    require(
+        args.output.resolve() != args.build.resolve()
+        and args.build.resolve() not in args.output.resolve().parents,
+        "output outside original build",
+    )
+    args.output.mkdir(parents=True, exist_ok=False)
+    started, cpu_started = time.perf_counter(), time.process_time()
+    report = {
+        "schema": "hepta.hia-diagonal-check.v1",
+        "status": "FAIL",
+        "role": "fresh_process_suffix" if args.child_payload else "parent",
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "pid": os.getpid(),
+        "python": sys.version,
+        "platform": platform.platform(),
+        "cases": [],
+    }
+    native = None
+    try:
+        cpu_limit = 20 if args.child_payload else 120
+        memory_limit = (256 if args.child_payload else 512) * 1024**2
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_limit, cpu_limit))
+        resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
+        report["limits"] = {"cpu_seconds": cpu_limit, "address_space_bytes": memory_limit}
+        require(
+            platform.system() == "Linux" and platform.machine() == "x86_64", "target"
+        )
+        frozen = verify_source(args.freeze)
+        library, library_sha, build_sha = verify_build(args, frozen)
+        report.update(
+            freeze_sha256=sha(args.freeze),
+            source_files=frozen["files"],
+            compiler_revision=REVISION,
+            compiler_sha256=COMPILER_SHA,
+            library_sha256=library_sha,
+            build_result_sha256=build_sha,
+        )
+        native = Native(library, library_sha, args.output)
+        if args.child_payload:
+            report["cases"].append(
+                suffix_child(
+                    native, args.child_payload, args.child_payload_sha256,
+                    build_sha, library_sha, sha(args.freeze),
+                )
+            )
+            require(
+                native.calls == native.successes == 192
+                and native.coordinates == 1152 and not native.rejections,
+                "complete child execution inventory",
+            )
+        else:
+            report["cases"].extend(boundary_cases(native))
+            record, a, b, states, inputs_all = main_trajectory(native)
+            report["cases"].append(record)
+            report["cases"].append(
+                run_suffix(args, a, b, states, inputs_all, build_sha, library_sha)
+            )
+            report["cases"].extend(counterexamples(native))
+            report["cases"].append(rational_inputs(native))
+            report["cases"].append(resets(native, a, b, states[-1]))
+            invalid = list(invalid_cases())
+            require(len(invalid) == len({row[0] for row in invalid}) == 54, "reject inventory")
+            for name, raw, output, workspace in invalid:
+                native.call(name, raw, output, workspace, reject=True)
+            report["cases"].append({"case": "invalid_inputs", "cases": 54})
+            require(
+                native.calls == 653 and native.successes == 599
+                and native.coordinates == 14544 and len(native.rejections) == 54
+                and native.modes == {"step": 593, "reset": 6},
+                "complete parent execution inventory",
+            )
+            report["parent_and_child_native_calls"] = 845
+            report["parent_and_child_successful_coordinates"] = 15696
+        require(verify_source(args.freeze) == frozen, "source freeze after execution")
+        require(sha(library) == library_sha, "library after execution")
+        require(sha(args.build / "BUILD_RESULT.json") == build_sha, "build record unchanged")
+        report["status"] = "PASS"
+    except Exception:
+        report["error"] = traceback.format_exc()
+        raise
+    finally:
+        if native is not None:
+            native.trace.close()
+            report["native"] = native.summary()
+        report["wall_seconds"] = time.perf_counter() - started
+        report["self_cpu_seconds"] = time.process_time() - cpu_started
+        report["output_files"] = {
+            str(path.relative_to(args.output)): sha(path)
+            for path in sorted(args.output.rglob("*")) if path.is_file()
+        }
+        write(args.output / "CHECK_RESULT.json", report)
+        print(
+            json.dumps(
+                {
+                    "status": report["status"], "role": report["role"],
+                    "native": report.get("native"),
+                    "wall_seconds": report["wall_seconds"],
+                    "self_cpu_seconds": report["self_cpu_seconds"],
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    main()
