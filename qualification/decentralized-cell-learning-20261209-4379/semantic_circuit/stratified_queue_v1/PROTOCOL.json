@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.stratified_fixed_cluster.freeze.v1",
+  "frozen_utc": "2026-12-10T08:40:20.533519+00:00",
+  "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "inputs": {
+    "stratified.py": "4e2e093e84e24e2b1e47a3f2a06ef2227a551f245f918a94d5300a1d5e1c2d23",
+    "controls.py": "8976c9bef9c904429d4568af9d96284be4328b3ca8321a9086cf77baa94b3d32",
+    "README.zh-CN.md": "63136c9470aa8aa909cfd2f9850997280824fd9c1915e60847f3873744f42620",
+    "REVIEW.json": "22268081c19569f6e4c9a8d834c3d188ea36d213cf342216d92f20860b6624ca",
+    "INITIAL_DERIVATION.txt": "8adbe0790c21aa55338c5923e382944b30c37e7f3996779df26eb36ac7c69d41"
+  },
+  "planned_invocation": [
+    "python",
+    "-B",
+    "controls.py"
+  ],
+  "planned_calls": 1,
+  "random_draws": 0,
+  "controls": [
+    "One layer M48 s6 k0 q1 alpha1/20: U=17 and net floor 10 (b=7,d=16,C=12).",
+    "One layer M6 s2 k0 q1 alpha1/5: tie K=3 excluded; four remaining items b=10,d=12, each role owns two, aggregate C4 split evenly. Pool floor 12 and each role floor -6.",
+    "M=(3,2,2),s=(1,1,0),k=(0,0,0),q=(0,2,1),alpha1/2: residual space [0..2] x {0} x [0..2]."
+  ],
+  "exhaustive": "M=(5,4),s=(2,2),q=(2,1),alpha=1/20. Atomic ids 0..4 and 5..8. Owner=id mod2. Tick scale vector (1,2,3,1,2,1,2,3,1). Pass +7 times scale; failure -9 times scale. Each role owes a prior tick plus two per own inspected cluster, including rejected work. Pool additive. 512 fixed label patterns; each of 60 equally likely draws; all 32 remaining subsets, including empty; two roles plus pool. No empirical label weighting.",
+  "predicates": [
+    "For each pattern any strictly positive floor on nonpositive gain implies simultaneous undercoverage, implies count-region miss; the latter at most 3/60.",
+    "Pool lower bound >= sum of role lower bounds, including empty release and rejection charges.",
+    "Report all 512 per-pattern event totals, maxima, and counts of overlapping release options; no sampling or statistical independence of options asserted."
+  ],
+  "scope": "Small exact arithmetic controls only, not live authority, prediction, new users, throughput, adoption or payment."
+}

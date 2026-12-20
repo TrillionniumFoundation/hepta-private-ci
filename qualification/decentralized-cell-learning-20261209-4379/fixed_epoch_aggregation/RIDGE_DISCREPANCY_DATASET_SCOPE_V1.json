@@ -1,0 +1,17 @@
+{
+  "schema": "hepta-ridge-discrepancy-dataset-scope-v1",
+  "original_protocol_sha256": "7d0d3433b82cfa006a6dba6cc359e0237014d215f326c589c37b5bcd571fd024",
+  "reviewer_source_sha256": "9711e2e351cac7f97af42c9402577a7ce606d95d3e03d16e916a554a8ee440ef",
+  "frozen_before_actual_result_bits_read": true,
+  "reason": "The already frozen original-backend harness saves both baseline batch-2 rows and cold partition batch-1 rows. Equal source and parameters do not themselves prove equal floating-point feature bits.",
+  "required_candidates": ["baseline_propose", "merged_normal_solve", "episode-0", "episode-1"],
+  "candidate_names_may_be_canonical_aliases": "An exact raw-byte mapping must identify every original candidate; no candidate is dropped.",
+  "dataset_identity_fields": ["feature_names", "ridge_bits_hex", "ordered row_id", "ordered features_bits_hex", "ordered targets_bits_hex"],
+  "dataset_selection": "Preserve both original datasets. If the listed fields are identical, execute the reviewer once and retain the exact mapping. If any listed field differs, execute the unchanged reviewer once per dataset, over all four candidates and all rows in that dataset.",
+  "maximum_actual_dataset_review_invocations": 2,
+  "local_candidate_interpretation": "Each saved local candidate is evaluated as a parameter proposal under the explicitly selected complete-row quadratic metric; this does not assert that the local candidate optimized the complete-row objective.",
+  "different_feature_datasets_interpretation": "Report numerical domains separately. No equality-of-data, equality-of-optima or partition-equivalence claim is inferred from merely passing discrepancy bounds.",
+  "control_reexecution": false,
+  "new_model_or_teacher_or_native_or_floating_solver_calls": 0,
+  "task_or_source_authorization_claimed": false
+}

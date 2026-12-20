@@ -1,0 +1,61 @@
+{
+  "start": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport sys,hashlib,json\\nroot=Path('/home/qian-qi/HeptaRuntimeTasks/objective-qwen-managed-profile-cpu-4379-v6')\\nraw=sys.stdin.buffer.read()\\nassert len(raw)==37048 and hashlib.sha256(raw).hexdigest()=='1d6a6c0e54c33996c8aecf72b2036315232f744f58066acee4684ac0b5753093'\\ncompile(raw,'qwen_profile_restore_v6.py','exec')\\nroot.mkdir(exist_ok=False)\\np=root/'qwen_profile_restore_v6.py'\\nwith p.open('xb') as f: f.write(raw)\\nprint(json.dumps({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'model_calls':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1796891891381,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25f1a56b5-10ced-2453\",\n    \"idempotency_key\": \"episode-qwen-managed-cpu-v6-source-freeze-4379\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f1a56b5-10ced-2453\",\n    \"request_digest\": \"1964b9180f19059fd72adce40cda1e2165b248cdffb77a7a479f4fe447d1d5af\",\n    \"request_fingerprint\": 1829790861602915743,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25f1a56b5-10ced-2453\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25f1a56b5-10ced-2453\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796891893423,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a25f1a56b5-10ced-2453\",\n  \"launch_nonce\": \"e8d6fd7de3c33146031c7a8a5e5a0e74\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 226,\n      \"stored\": 226\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read_transport_errors": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "verified_via": "Successful remote source preflight plus original SHA in PLANNED intent"
+}

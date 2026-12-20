@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.objective-decision-feature-join.freeze.v2",
+  "base": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "prerequisite": "Previously qualified Episode, Decision-only projection, semantic and canonical JSON owner profile sources. No Cargo dependency changes.",
+  "json_final_source_receipt_sha256": "ba619cda3bdeec69a33bcd9ff426cbcf9268a73072bb96fdffde5c0a60e03b25",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_tests.rs",
+      "prior_sha256": "e0b381a0d1562a500f2917d4902c6d3330607156db36a52fe2c8c05fc9cb46a6",
+      "source_sha256": "c9ecbcc00379dbe10141594639d30d09f72a36e8b8c86229afb2d8b388f79d1d",
+      "source_bytes": 12505
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_test_support.rs",
+      "prior_sha256": "37694160c6966f46b75c6aebc418ec8a374e3a1e75c924b9126d1da506d2f17d",
+      "source_sha256": "f7845ffbc1541e85e5c3d79de9070d02a7a58ca5778fb89f62631e61361d98b6",
+      "source_bytes": 6583
+    }
+  ],
+  "tests": [
+    "objective_decision_join_without_outcome_preserves_member_across_invocations"
+  ],
+  "test_filter": "test(objective_decision_join_without_outcome_preserves_member_across_invocations)",
+  "patch_sha256": "d7f2bc26b69107c5bd54b32e45087a07425852c611bc90847dd806fbdec6d768",
+  "roles": "Test-only numerical fixture; private current Replay relation, complete integer statistics, DENY_ALL; no new teacher, reward, training or deployment authority.",
+  "executed": false,
+  "prior_v1_manifest_sha256": "5491744aa1cd2b5fbd500de22a3591b924741eedfa4f26ff567068a0a32e1dcc",
+  "v1_result": "11 of 12 new tests passed. Only the absence-of-watermark assertion failed: dataset_freeze_signing_payload_v2 itself returns OutcomeWatermarkRequired before any sign/freeze. Fix test expectation at that exact stage. No production or owner change.",
+  "scope": "Two test-only source changes: failed check and removal of compiler-reported redundant glob. Only the one failing test should run."
+}

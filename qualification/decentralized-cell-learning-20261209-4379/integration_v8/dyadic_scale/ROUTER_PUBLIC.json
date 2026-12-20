@@ -1,0 +1,171 @@
+{
+  "created_at": "2026-12-10T11:39:30.835435+00:00",
+  "updated_at": "2026-12-10T11:43:55.253641+00:00",
+  "digest": "61aa1883e8cfbdc5de76757b4e4415d54d6c09d50f5d4ce83b5cf9d3ff162075",
+  "state": "COLLECTED",
+  "request_id": "hepta-operator-scale-cpu-4379-20261210-v1",
+  "provider_request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe",
+  "provider": "kaggle",
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "events": [
+    {
+      "at": "2026-12-10T11:39:30.835444+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-10T11:39:49.464128+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-10T11:39:52.828601+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:40:04.811301+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:40:20.047998+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:40:52.727380+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:42:20.573819+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:43:03.935716+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:43:55.250197+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-10T11:43:55.253645+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "execution_source": {
+    "manifest_name": "hepta-execution-manifest.json",
+    "original_sha256": "a99ec233aefd3190bcb07e5c3debfc26dc32f9fde88c1e3c5126d1f1de65ecc6",
+    "protocol": "kaggle-execution-manifest-v1",
+    "sha256": "fa7fcb3bf635c20febc1ddd4b62ee534374b51af5f7483f9d2c6d615d771e06b"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "scale_evidence.tar.xz"
+    ],
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_provider": "kaggle",
+    "source_sha256": "a99ec233aefd3190bcb07e5c3debfc26dc32f9fde88c1e3c5126d1f1de65ecc6",
+    "timeout": 600
+  },
+  "outputs": {
+    "files": [
+      {
+        "bytes": 233,
+        "name": "hepta-execution-manifest.json",
+        "sha256": "114dcd31fdf4afa3e9c8c12c0109b2af4dbf8b00610d7561cec711ed684427e6"
+      },
+      {
+        "bytes": 263664,
+        "name": "scale_evidence.tar.xz",
+        "sha256": "87b57e0c41736db4b5691deb2262301c5bf4922f28555c9d77a44c5c9d5819cd"
+      }
+    ],
+    "logs": {
+      "stdout": {
+        "bytes": 2072,
+        "complete": true,
+        "provider_snapshot_sha256": "d900db983f7953f6eeb430c78d56d6c358d206d2d534a15bcd8f6dc6b4af1b9f",
+        "redacted": false,
+        "sha256": "d900db983f7953f6eeb430c78d56d6c358d206d2d534a15bcd8f6dc6b4af1b9f"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "receipts": {
+    "observation": {
+      "event_count": 9,
+      "identity_verified": true,
+      "input_digest": "f0f1757d1f5ed17ff4fa6c9edf341a72d5fa9638f46e0676f845c21048e3562f",
+      "kernel_id": 151009221,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "COMPLETE",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:43:03.886226+00:00"
+    },
+    "submit": {
+      "event_count": 5,
+      "identity_verified": false,
+      "input_digest": "f0f1757d1f5ed17ff4fa6c9edf341a72d5fa9638f46e0676f845c21048e3562f",
+      "kernel_id": 151009221,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "UNKNOWN",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:40:04.758917+00:00"
+    }
+  },
+  "processes": [
+    {
+      "stage": "plan",
+      "job_id": "1a25fc02174-10ced-3623",
+      "exit_code": 0,
+      "router_state": "PLANNED",
+      "stdout_sha256": "3444681ea0f6b8a1377c5721038da67ed0f44d1bd205d5a4d627658c6551ab1e",
+      "raw_sha256": "9f0350491e7bb52d98ac1ea0e3cfc7453649d464c3c7d8677c677921a8a92b80",
+      "request_id": "hepta-operator-scale-cpu-4379-20261210-v1",
+      "request_digest": "61aa1883e8cfbdc5de76757b4e4415d54d6c09d50f5d4ce83b5cf9d3ff162075",
+      "provider_request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe"
+    },
+    {
+      "stage": "execute",
+      "job_id": "1a25fc099d0-10ced-362d",
+      "exit_code": 0,
+      "router_state": "RUNNING",
+      "stdout_sha256": "55506e56357bc86e56db29ca46dac14043b2436a12ce5f38cc07fe484395a298",
+      "raw_sha256": "7b42ace740cb7f2e694a5e069a1d9c982612dd811940d286aa90720ad86a1852",
+      "request_id": "hepta-operator-scale-cpu-4379-20261210-v1",
+      "request_digest": "61aa1883e8cfbdc5de76757b4e4415d54d6c09d50f5d4ce83b5cf9d3ff162075",
+      "provider_request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe"
+    },
+    {
+      "stage": "collect",
+      "job_id": "1a25fc350e1-10ced-3660",
+      "exit_code": 0,
+      "router_state": "COLLECTED",
+      "stdout_sha256": "80659927121cf2dc2a53fb3a51d7cf6c5d0929068fdd5cd3c30c6e3ac0636c22",
+      "raw_sha256": "a7122d82ed8d8caf99ecdb804a0862a02a8d65f4b432e3b10cf69d53720d5aa6",
+      "request_id": "hepta-operator-scale-cpu-4379-20261210-v1",
+      "request_digest": "61aa1883e8cfbdc5de76757b4e4415d54d6c09d50f5d4ce83b5cf9d3ff162075",
+      "provider_request_id": "hc-2a6dd290cc588fda03e3533167c1296cfa8b86fe"
+    }
+  ],
+  "derived_excerpt": true,
+  "issuer_signature": null
+}

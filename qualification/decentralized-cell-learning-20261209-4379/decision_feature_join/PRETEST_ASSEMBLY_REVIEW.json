@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.qualification.decision-join.pretest-assembly.v1",
+  "outer_cfg_test_unix": true,
+  "test_only_numerics_parent_chain": [
+    {
+      "source": "authbus_dispatch.rs",
+      "sha256": "efb82bb3991197b914c6b4cdbb4ed642df070d8242a22b67e869910a9fe1ad86",
+      "next": "authbus_dispatch_tests.rs"
+    },
+    {
+      "source": "authbus_dispatch_tests.rs",
+      "sha256": "5ddeb55b0e17bbced6531ba4f46e421e7d2784065a54ed730bee194d59347462",
+      "next": "objective_input_tests.rs"
+    },
+    {
+      "source": "objective_input_tests.rs",
+      "sha256": "056355a7879832580192f5021618065787fbde3569bb9ae5a6591502a1965112",
+      "next": "objective_input_replay_tests.rs"
+    },
+    {
+      "source": "objective_input_replay_tests.rs",
+      "sha256": "827837f6777d312d0ea9096a80db7e5fd2f052db3056e320fbd5bf07c13c57a2",
+      "next": "objective_input_features_tests.rs"
+    },
+    {
+      "source": "objective_input_features_tests.rs",
+      "sha256": "dad243a2ce91b98e76bac2c6b9451709c20e2f1ffb3a7ecf1ba4ec1355fb84ae",
+      "next": "objective_input_decision_tests.rs"
+    },
+    {
+      "source": "objective_input_decision_tests.rs",
+      "sha256": "e0b381a0d1562a500f2917d4902c6d3330607156db36a52fe2c8c05fc9cb46a6",
+      "next": "objective_input_decision_numeric_tests.rs"
+    },
+    {
+      "source": "objective_input_decision_numeric_tests.rs",
+      "sha256": "f2c900c391b0386f6087b7d4c41f30f5bef1a041665ef58d748e5860fc87fb30",
+      "next": null
+    }
+  ],
+  "exact_patch_reconstruction": 13,
+  "prior_existing_sources": 6,
+  "new_tests_queued": 12,
+  "claim": "Static identity and module wiring only. Native execution and final formatting are separate.",
+  "model_native_test_or_solver_executions": 0
+}

@@ -1,0 +1,17 @@
+{
+  "absolute_error_bound": "(14*u*S + 14*eta)/(1-14*u), S=abs(bias)+sum(abs(w_i*x_i)), u=2^-53, eta=2^-1075",
+  "absolute_underflow_term_per_operation": "1/2^1075",
+  "all_forward_rows": 32,
+  "conditions": "finite IEEE binary64 operations, round to nearest; eight source values exactly represented; no overflow in accepted finite evaluation",
+  "driver_sha256": "387172e142ccb9d435f0743905dd049daa39a43111a6aadf27ece9c389b606d8",
+  "expected_native_binary_sha256": "98abaebfd90652a54ec1e94b34b6469e7014e6905cd70b4531ea24adba974424",
+  "frozen_before_cold_native_execution": true,
+  "maximum_arithmetic_operations_per_output": 14,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "producer_equivalence_gate": "FAILED remains unchanged",
+  "schema": "hepta.hcsn-native-forward-dyadic-review.v2",
+  "scope": "only the native FP64 evaluation of each actual stored head at each exact recorded row; no equivalence between feature domains",
+  "selection": "all eight actual candidate/feature-domain pairs and all four rows, no exclusions",
+  "unit_roundoff": "1/9007199254740992"
+}

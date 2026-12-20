@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport base64\nimport hashlib\nimport json\nimport os\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nroot = Path('/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1')\nrepo = root / 'repo'\nout = root / 'objective-feature-v2'\nout.mkdir(exist_ok=False)\npayload = json.load(sys.stdin)\nresult = {'ok': False, 'stages': [], 'scope': 'nine new objective semantic feature and Episode join tests only',\n          'learned_encoder_backend': False, 'new_user_episodes': 0}\nenv = os.environ.copy()\nenv['PATH'] = '/home/qian-qi/.cargo/bin:' + env.get('PATH', '')\nenv['CARGO_TARGET_DIR'] = str(root / 'target')\nenv['CARGO_BUILD_JOBS'] = '2'\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef command(name, args):\n    started = time.perf_counter()\n    print(json.dumps({'stage': name, 'status': 'started'}), flush=True)\n    with (out / (name + '.log')).open('wb') as stream:\n        done = subprocess.run(args, cwd=repo / 'codex-rs', env=env, stdout=stream, stderr=subprocess.STDOUT)\n    item = {'name': name, 'args': args, 'returncode': done.returncode,\n            'wall_seconds': time.perf_counter() - started}\n    result['stages'].append(item)\n    print(json.dumps(item), flush=True)\n    if done.returncode:\n        print((out / (name + '.log')).read_text(errors='replace')[-18000:], flush=True)\n        raise RuntimeError(name + ' failed')\n\ntry:\n    assert subprocess.check_output(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip() == payload['base']\n    assert json.loads((root / 'objective-feature-v1/RESULT.json').read_text())['ok'] is False\n    rows = []\n    for row in payload['files']:\n        relative = Path(row['path'])\n        assert not relative.is_absolute() and '..' not in relative.parts\n        path = repo / relative\n        raw = base64.b64decode(row['content_base64'], validate=True)\n        assert sha(raw) == row['sha256']\n        if row['base_sha256'] is None:\n            assert not path.exists(), row['path']\n        else:\n            assert sha(path.read_bytes()) == row['base_sha256'], row['path']\n        if row['role'] == 'exact_baseline_build_context':\n            assert subprocess.check_output(['/usr/bin/git', 'hash-object', '--stdin'], input=raw, cwd=repo).decode().strip() == row['baseline_git_blob']\n        rows.append((path, raw, row))\n    (out / 'SOURCE_INPUT.json').write_text(json.dumps(payload, separators=(',', ':')) + '\\n')\n    (out / 'SOURCE_INPUT_MANIFEST.json').write_text(json.dumps({\n        'base': payload['base'], 'files': [{key: value for key, value in row.items() if key != 'content_base64'} for _, _, row in rows]\n    }, indent=2) + '\\n')\n    for path, raw, _ in rows:\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(raw)\n    command('feature-test', ['/home/qian-qi/.cargo/bin/just', 'test', '-p', 'codex-hepta-agentd', '--lib', '-E', 'test(objective_semantic_)'])\n    # Preserve unrelated, already-qualified source bytes across baseline Clippy suggestions.\n    owned = {row['path'] for _, _, row in rows}\n    tracked = subprocess.check_output(['/usr/bin/git', 'ls-files', '-z', 'codex-rs'], cwd=repo).decode().split('\\0')\n    protected = {name: (repo / name).read_bytes() for name in tracked if name.endswith('.rs') and name not in owned}\n    command('feature-fix', ['/home/qian-qi/.cargo/bin/just', 'fix', '-p', 'codex-hepta-agentd', '--lib'])\n    command('fmt', ['/home/qian-qi/.cargo/bin/just', 'fmt'])\n    excluded = []\n    for name, before in protected.items():\n        after = (repo / name).read_bytes()\n        if before != after:\n            excluded.append({'path': name, 'before_sha256': sha(before), 'after_sha256': sha(after),\n                             'before_base64': base64.b64encode(before).decode(),\n                             'after_base64': base64.b64encode(after).decode()})\n            (repo / name).write_bytes(before)\n    (out / 'EXCLUDED_UNRELATED_CLIPPY.json').write_text(json.dumps(excluded, separators=(',', ':')) + '\\n')\n    final = []\n    for path, _, row in rows:\n        raw = path.read_bytes()\n        final.append({'path': row['path'], 'role': row['role'], 'bytes': len(raw), 'lines': len(raw.splitlines()),\n                      'pretest_sha256': row['sha256'], 'sha256': sha(raw), 'content_base64': base64.b64encode(raw).decode()})\n    (out / 'FORMATTED_SOURCE.json').write_text(json.dumps({'files': final}, separators=(',', ':')) + '\\n')\n    result.update(ok=True, final_files=[{key: value for key, value in row.items() if key != 'content_base64'} for row in final],\n                  excluded_unrelated_files=[row['path'] for row in excluded], tests_not_rerun_after_fix_and_fmt=True)\nexcept Exception as error:\n    result.update(error=str(error), traceback=traceback.format_exc())\nfinally:\n    result['git_status'] = subprocess.check_output(['/usr/bin/git', 'status', '--short'], cwd=repo, text=True)\n    (out / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\\n')\n    print(json.dumps(result), flush=True)\nsys.exit(0 if result['ok'] else 1)\n"
+    ],
+    "created_unix_ms": 1796882412015,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a25e89b1ef-10ced-14fa",
+    "idempotency_key": "episode-objective-features-build-4379-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25e89b1ef-10ced-14fa",
+    "request_digest": "0de16bdcbb3e200eff48f1d79f2de4636129616206a4610e52a4de64e0a48693",
+    "request_fingerprint": 1000199188031348700,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25e89b1ef-10ced-14fa"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25e89b1ef-10ced-14fa"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

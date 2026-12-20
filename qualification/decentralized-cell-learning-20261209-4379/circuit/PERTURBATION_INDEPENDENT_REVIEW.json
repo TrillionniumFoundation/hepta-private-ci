@@ -1,0 +1,29 @@
+{
+  "schema": "independent-edit-circuit-perturbation-review-v1",
+  "reviewer": "chain_pouw_audit",
+  "source": "/workspace/scratch/4379076ac21a/cells_work/edit_circuit_perturbation.zh-CN.md",
+  "source_sha256": "d984329fb6e7d4c37175441a52a3aa4ee5fd71da82998b8063461ddb06118049",
+  "new_tests_executed": 0,
+  "conclusion": "Three conditional statements are mathematically sound under the explicit final assumptions.",
+  "claims": [
+    {
+      "id": "DAG-all-paths",
+      "result": "For fixed common-domain DAG with nonnegative component gains, strict lower-triangular G is nilpotent and e<=(I+...+G^(n-1))epsilon; all directed path gains, including zero-length path, are included."
+    },
+    {
+      "id": "contractive-fixedpoint-shift",
+      "result": "A contraction F on a nonempty closed finite-dimensional domain has a unique fixed point. If Fprime also has a fixed point and uniform function perturbation<=epsilon on the same domain, distance<=epsilon/(1-kappa). This does not imply Fprime is stable."
+    },
+    {
+      "id": "strict-argmax-margin",
+      "result": "Unique winner gap gamma>0 and infinity-logit perturbation strictly below gamma/2 preserve winner. Equality can create a tie; a finite sample margin is not a uniform-domain statement."
+    }
+  ],
+  "clarification_incorporated": "The matrix Gv<=qv criterion uses the explicitly defined block maximum norm max_i norm(z_i)/v_i, all v_i>0 and 0<=q<1; it is not a generic weighted Euclidean-norm guarantee.",
+  "scope_limits": [
+    "Finite guards do not imply a uniform epsilon on unseen keys.",
+    "Port and encoder coordinate/domain identities must match before composing bounds.",
+    "Equal argmax actions under all other equal state/randomness/cost conditions do not by themselves add task utility.",
+    "No deployed-model gain, generalization, speed, or global safety qualification is claimed."
+  ]
+}
