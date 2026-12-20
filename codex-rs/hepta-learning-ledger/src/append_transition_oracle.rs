@@ -110,25 +110,25 @@ impl Original {
     }
 }
 
-fn fixture_record(head: Digest32) -> LedgerRecord {
-    let stable = |text: &str| StableId::new(text).expect("fixed valid original fixture identity");
-    LedgerRecord {
-        sequence: LogicalSequence::new(1).expect("fixed nonzero original fixture sequence"),
+fn fixture_record(head: Digest32) -> Result<LedgerRecord, LedgerError> {
+    let stable = |text: &str| StableId::new(text).map_err(|_| LedgerError::InternalInvariant);
+    Ok(LedgerRecord {
+        sequence: LogicalSequence::new(1).map_err(|_| LedgerError::InternalInvariant)?,
         predecessor_chain_digest: Digest32::ZERO,
         event_digest: Digest32::ZERO,
         chain_digest: head,
         event: LedgerEvent::Decision(EpisodeDecision {
-            record_id: stable("append-oracle"),
-            episode_id: stable("append-oracle-episode"),
+            record_id: stable("append-oracle")?,
+            episode_id: stable("append-oracle-episode")?,
             objective_digest: Digest32::from_array([1; 32]),
-            policy_id: stable("append-oracle-policy"),
-            candidate_ids: vec![stable("abstain"), stable("choice")],
-            selected_candidate_id: stable("choice"),
+            policy_id: stable("append-oracle-policy")?,
+            candidate_ids: vec![stable("abstain")?, stable("choice")?],
+            selected_candidate_id: stable("choice")?,
             selected_propensity: ProbabilityQ32::ONE,
             completeness: CandidateSetCompleteness::Complete,
             support_digest: Digest32::from_array([2; 32]),
         }),
-    }
+    })
 }
 
 pub(super) fn prepare(
@@ -140,7 +140,7 @@ pub(super) fn prepare(
     let mut original = Original {
         records: LogicalRecords {
             count,
-            row: fixture_record(Digest32::ZERO),
+            row: fixture_record(Digest32::ZERO)?,
         },
         record_digests: BTreeMap::new(),
         index_writes: 0,
@@ -163,12 +163,12 @@ pub(super) fn apply(
     let mut original = Original {
         records: LogicalRecords {
             count,
-            row: fixture_record(head),
+            row: fixture_record(head)?,
         },
         record_digests: BTreeMap::new(),
         index_writes: 0,
     };
-    let mut record = fixture_record(Digest32::ZERO);
+    let mut record = fixture_record(Digest32::ZERO)?;
     record.sequence = LogicalSequence::new(sequence).map_err(|_| LedgerError::SequenceOverflow)?;
     record.predecessor_chain_digest = predecessor;
     original

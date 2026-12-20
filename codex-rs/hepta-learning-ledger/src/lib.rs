@@ -24,6 +24,7 @@ mod durable_codec;
 #[cfg(feature = "hia-native")]
 #[path = "durable_codec_native.rs"]
 mod durable_codec;
+mod durable_io;
 mod durable_lock;
 mod error;
 mod journal;

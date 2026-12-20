@@ -2932,6 +2932,42 @@
       "source_revision": "8802ad12424e9f388365d06720add00b8db88036",
       "source_git_blob": "79e1b66db3405489d91b54731693c0dd1d21e3d0",
       "source_sha256": "8300f41bd0045ea6d808ff9241c0f6c92812aefd8b8d669b88788f79e26bb335"
+    },
+    {
+      "module": "inference_journal_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inference_journal_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "DurableInferenceControl begin_native_capture preflight, append_with_reserved_bytes admission and final replay budget validation. The existing Rust owner retains response-reserve counters, append byte accounting, write/flush/sync, poisoning and file ownership. No second writer or Rust semantic fallback when the HIA feature is enabled.",
+      "raw_abi_gate": "test_inference_journal_budget_abi.py",
+      "source_revision": null,
+      "source_git_blob": "4a6f5c10970a56c1a13b02c69d2677bf99bdaaa2",
+      "source_sha256": "4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956",
+      "authored_from_revision": "fa398d463920751aa34b047ad62700586f7c3b95",
+      "abi_contract": "hia/inference_journal_budget.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "inference-journal-budget"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
+          "link_feature": "inference-journal-budget"
+        }
+      ]
     }
   ],
   "platform_components": [
@@ -2945,11 +2981,21 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "production_entry": "ExecServer descriptor forwarding, Inference capture-journal encoded append, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, and run-start journal reads and writes call the strict inherited-fd-transfer-v1 HIA implementation. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization, poisoning, publication and lifecycle; feature-gated nonce reservation I/O remains separate migration work.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
           "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger",
           "link_feature": "fd-transfer"
         }
       ],
