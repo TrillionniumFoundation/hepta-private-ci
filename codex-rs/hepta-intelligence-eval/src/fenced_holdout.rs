@@ -314,6 +314,11 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
     pub fn into_store(self) -> S {
         self.store
     }
+
+    #[cfg(test)]
+    pub(crate) fn store_mut(&mut self) -> &mut S {
+        &mut self.store
+    }
 }
 
 fn apply_cas<S: FinalHoldoutCasStoreV1>(

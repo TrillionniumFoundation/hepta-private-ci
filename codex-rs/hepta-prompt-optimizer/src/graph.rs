@@ -6,7 +6,7 @@ use codex_hepta_kg::KnowledgeRelationKindV2;
 use codex_hepta_kg::KnowledgeRelationQueryV2;
 use codex_hepta_kg::MAX_KNOWLEDGE_EDGES_V2;
 use codex_hepta_kg::PromptFactorProjectionV1;
-use codex_hepta_kg::query_relations;
+use codex_hepta_kg::query_relations_external;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -102,7 +102,7 @@ pub fn optimize_with_factor_graph(
         .map_err(|_| Error::FactorGraph("knowledge graph edge bound exceeds u32".to_string()))?;
     let query_id = StableId::new("query:prompt-optimizer-factor-relations-v1")
         .map_err(|error| Error::FactorGraph(format!("invalid query identity: {error}")))?;
-    let relation_result = query_relations(
+    let (relation_result, _) = query_relations_external(
         factor_graph.generation(),
         KnowledgeRelationQueryV2 {
             query_id,
@@ -116,6 +116,7 @@ pub fn optimize_with_factor_graph(
             valid_at_unix_seconds: None,
             maximum_edges,
         },
+        None,
     )
     .map_err(|error| Error::FactorGraph(format!("factor relation query failed: {error}")))?;
     if relation_result.omitted_count != 0 {
