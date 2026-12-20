@@ -584,3 +584,7 @@ mod desktop_tests;
 #[cfg(test)]
 #[path = "objective_sender_generation_tests.rs"]
 mod generation_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_gate_tests.rs"]
+mod gate_tests;
