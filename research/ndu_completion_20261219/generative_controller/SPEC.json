@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu.generative-controller-replay-spec.v1",
+  "date": "2026-12-19",
+  "status": "frozen before successful pilot outcomes are available",
+  "cohort": "16 previously studied development contexts, both old splits historical",
+  "actions": ["initial", "refine"],
+  "refine_conditioning": "cleaned raw initial, never known-projected initial",
+  "terminal_variants": ["cleaned", "known_projected"],
+  "policies": [
+    "initial",
+    "refine",
+    "constraint_gate",
+    "constraint_or_unknown_gate",
+    "constraint_or_unknown_token96"
+  ],
+  "input_copy_shadow_baseline": true,
+  "generation_max_new_tokens": 64,
+  "token96_refine_admission": "initial output token count + 64 <= 96",
+  "constraint_failure": "non-ASCII cleaned initial, wrong character length, or known-character mismatch",
+  "unresolved_missing": "a fitted initial character remains underscore at a missing position",
+  "decision_inputs": ["damaged input", "initial response", "initial output token count"],
+  "decision_forbidden_inputs": ["reference target", "refine response", "refine cost", "evaluation score"],
+  "target_read_order": "selection artifact and identity marker are written before the separate scorer loads targets",
+  "cost_contract": {
+    "batch": "all actually retained/attempted calls and actual run wall time",
+    "policy_trace": "sum recorded costs of selected prefixes; counterfactual trace replay, not a new execution",
+    "reported_dimensions": ["call count", "input tokens", "output tokens", "generation call wall seconds", "CUDA event span milliseconds"],
+    "unknown_failed_physical_cost": "retained as unknown, never zeroed",
+    "wall_seconds_to_utility_rates": ["0", "1/1000", "1/100", "1/10"],
+    "rates_are": "declared sensitivity preferences, not fitted prices or measured billing",
+    "full_run_overhead": "reported separately, not silently charged to only one policy"
+  },
+  "score_contract": {
+    "rho": "1",
+    "text": ["exact caption", "normalized Levenshtein", "fixed-length missing-character accuracy", "known-character preservation"],
+    "joint_text_quality": "legacy UTF-8 byte edit quality; responses longer than 63 bytes receive zero legacy quality",
+    "character_edit_metric": "separate Unicode codepoint diagnostic, not substituted into the legacy joint utility",
+    "joint_optional": "all unchanged numeric comparators; G=sum(q)/8+min(q)/2",
+    "aggregation": ["all 16 development packets", "historical_eval 0-7", "historical_train 8-15"],
+    "winner_selection": false,
+    "new_generalization_claim": false
+  },
+  "replay_assumptions": [
+    "same prompt, model identity, generation settings and per-call seed",
+    "same cleaned raw predecessor for refine",
+    "no prediction for unobserved candidate actions",
+    "recorded path is one outcome, not the conditional transition distribution",
+    "latency under changed dispatch schedule requires a separate online execution"
+  ],
+  "admission": "complete 32-response pilot with matching payload hashes, finite nonnegative costs and complete durable attempt ledger",
+  "failure_batch": "diagnostic only; incomplete/uncertain records excluded from complete policy quality tables"
+}
