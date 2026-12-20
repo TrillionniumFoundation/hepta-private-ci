@@ -17,7 +17,7 @@
 
 旧任务暖启动的 a_i=1/64；新阶段 replay 中，64 个旧样本各为 1/128，24 个新样本各为 1/48，两任务总质量各为 1/2。gamma 只取预先固定的 0 与 0.1，不做搜索。
 
-MEM 使用原 SGD lr=0.1，实际梯度改为原 CE 梯度加 gamma*phi。GRU 使用原 Adam lr=0.01，**先将 gamma*psi 加入梯度，再计算原全 GRU 梯度范数与 clip=5，最后进入 Adam**。这不是 decoupled weight decay。gamma=0 分支跳过所有正则化运算，应与原无正则算子逐字节一致。
+MEM 使用原 SGD lr=0.1，实际梯度改为原 CE 梯度加 gamma*phi。GRU 使用原 Adam lr=0.01，**先将 gamma*psi 加入梯度，再计算原全 GRU 梯度范数与 clip=5，最后进入 Adam**。这不是 decoupled weight decay。gamma=0 分支跳过额外训练 penalty 梯度，参数和 Adam 数组应与原无正则算子逐字节一致；终态诊断仍计算 302 参数平方范数，额外计 302 dense MAC，完整成本收据并不相同。
 
 Jacobi 的两块梯度使用同一轮起点的对方；Gauss–Seidel 先更新 MEM，GRU 梯度使用本轮真实新 MEM。正则化不改变这项依赖。
 
@@ -31,9 +31,9 @@ gamma>0 时 F 连续且 coercive，故有限维空间内至少存在全局极小
 
 因为 CE 非负。这只约束真正全局最优点，不能把固定 Adam 终点自动写成满足该界的极小点。实际终点另保存完整损失、参数范数、优化器和梯度工作量。
 
-二 logits 的 L2 与单 margin 的同数值 L2 并不等价：令 w1−w0=beta，最小化 ||w0||²+||w1||² 的解为 w0=−beta/2、w1=beta/2，最小值为 ||beta||²/2。相同 gamma 因而对应 margin 上 gamma/4||beta||²，而普通模型使用 0.1/2||beta||²；GRU 与冗余特征还有额外参数几何。因此本轮的因果比较限于同结构神经四臂；ordinary26 继续作为强质量/成本对照，不能宣称已经与其容量或函数先验完全匹配。
+仅以同一线性特征、两组 logit 权重为例，二 logits 的 L2 与单 margin 的同数值 L2 并不等价：令 w1−w0=beta，最小化 ||w0||²+||w1||² 的解为 w0=−beta/2、w1=beta/2，最小值为 ||beta||²/2。相同 gamma 因而对应 margin 上 gamma/4||beta||²，而普通模型使用 0.1/2||beta||²；GRU 与冗余特征还有额外参数几何。因此本轮的因果比较限于同结构神经四臂；ordinary26 继续作为强质量/成本对照，不能宣称已经与其容量或函数先验完全匹配。
 
-正则化改变有效目标和实际算术成本；共同信息与梯度行访问不等于共同实际 MAC。所有 penalty norm、梯度缩放/相加、完整模型复制、预测与校准均保留真实计数，不填充廉价方法的成本。
+正则化改变有效目标和实际算术成本；共同信息与梯度行访问不等于共同实际 MAC。账本计数覆盖声明的 dense MAC、梯度行访问、penalty norm/缩放/相加、预测和校准调用。完整模型复制、哈希、序列化与部分标量操作没有逐项穷尽计数，其实际时间计入阶段 CPU/wall；不把这份算法账本称为硬件所有运算成本，不填充廉价方法的成本。
 
 ## 3. 固定实验
 
@@ -44,7 +44,7 @@ gamma>0 时 F 连续且 coercive，故有限维空间内至少存在全局极小
 - 固定终点，无 early stopping，无 best checkpoint，无确认后修改强度。完整四臂、ordinary、两个 frozen warm source、ordinary warm source与 uniform 均保留。
 - 先封存全部 24 案例的训练输入、完整模型和 Adam、trace、成本及源 pin；由根执行者另行固定 fit seal。此时没有校准或确认标签。
 - 之后每案例按原生成规则释放两任务各 64 个 Gaussian 校准样本，固定 batch=7、clock=9。每个预测臂独立执行原单 alpha∈[0,1] 的确定校准，最多 64 次二分。再封存全部 profile 和原始预测，由根执行者另行固定 calibration seal。
-- 最后每案例一次释放 task0/task1×Gaussian/shifted-Laplace 各 64 个确认样本。全部方法共享这些样本，raw 和 calibrated NLL/Brier/accuracy 按任务、family、相关性和 seed 完整报告。
+- 最后每案例一次释放 task0/task1×Gaussian/shifted-Laplace 各 64 个确认样本。七个校准臂与 uniform 共享这些样本，raw 和 calibrated NLL/Brier/accuracy 按任务、family、相关性和 seed 完整报告；ordinary warm source 另保留旧任务 raw 诊断，不混入七臂聚合。
 
 ### 3.1 预声明比较
 
@@ -57,7 +57,7 @@ gamma>0 时 F 连续且 coercive，故有限维空间内至少存在全局极小
 `0.5 * [(L_reg_GS-L_reg_J)+(L_zero_GS-L_zero_J)]`；
 `(L_reg_GS-L_reg_J) - (L_zero_GS-L_zero_J)`。
 
-主要比较不按结果挑顺序。另固定每个四臂相对 ordinary 和 uniform 的差、旧任务与各自 frozen warm source 的变化，以及原始分数、Brier 和实际成本。所有负差/正差、失败和零 alpha 均保存。8 个 seed 的描述性结果不能替代跨真实任务总体优势或自动采纳；不进行未声明的 p 值搜索。
+正则化因子涵盖暖启动和 replay 两阶段；顺序因子只改变 replay 阶段。主要比较不按结果挑顺序。另固定每个四臂相对 ordinary 和 uniform 的差、旧任务与各自 frozen warm source 的变化，以及原始分数、Brier 和实际成本。所有负差/正差、失败和零 alpha 均保存。8 个 seed 的描述性结果不能替代跨真实任务总体优势或自动采纳；不进行未声明的 p 值搜索。
 
 ## 4. 执行与验收范围
 
@@ -66,3 +66,9 @@ gamma>0 时 F 连续且 coercive，故有限维空间内至少存在全局极小
 正式实验至多一次执行每个完整案例。失败保留实际前缀和所有工件，不自动重启，不按确认结果删除候选或重跑。分阶段写入实际 process wall/CPU，native calls=0（此处是 NumPy 学习算法因素消融，不能被 HIA 数值资格替代）。本轮不产生 owner admission、参数部署或 RSI 结论。
 
 计算资源优先顺序承接已实际查验的 hepta-runtime Colab/Kaggle；此前正常 collection/reconciliation 受阻、身份边界不能越过时，记录资源不可用证据后可使用现有 CPU 环境。不得为绕开已知阻塞而分配重复正式任务。
+
+### 4.1 V2 的阶段与失败收据
+
+V1 的静态阻断与原源码保持。V2 每次使用全新 python -B，导入前拒绝已有项目模块、字节码缓存、符号链接和未索引源文件；终检逐一核对所有实际项目模块的确切来源。每个正式阶段先写 PROPOSED 产物，随后在成功或失败路径均终检源与全部已捕获上游文件。只有全部终检成功才写正式 seal，下一阶段还必须读到同一原阶段的成功收据，且不得有 FAILURE。若写 seal 后、写成功收据前崩溃，该产物保持不可消费，不自动重试。
+
+Fit seal 要求每个案例唯一绑定原 fit 阶段的 INTENT、完整 RESULT、INDEX、RECORD 和源/协议身份，并覆盖全部 24 案例。旧、新数据各次返回即计数并逐次保留，预处理以 finally 计入实际前缀。失败算子的已完成成本只合并一次；嵌套收据标明已合并，不完整调用另列上界。功能夹具保留六次成功拟合、302 坐标差分的逐坐标结果，以及一次实际 MEM 更新后的 GRU 入口中断；另用明确标记的合成收据检查缺失原成功收据、失败残留文件、改变的上游输入和外部项目模块的拒绝行为。这些合成收据只位于 fixture 子目录，不进入研究阶段登记。

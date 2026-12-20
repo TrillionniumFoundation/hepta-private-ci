@@ -1,152 +1,213 @@
-"""Declared finite-difference and exact-zero-factor fixtures; no study generator."""
+"""Retained functional derivative, optimizer-equivalence and failure fixtures."""
 
-import argparse
-import hashlib
-import json
-import os
-import time
 from pathlib import Path
 
 import neural_fit as original
-import numpy as np
 import regularized_fit as changed
-from learning_core import Budget, prepare_batch
-from penalty_model import squared_norm
+from fixture_barriers import run as barrier_fixture
+from fixture_numerics import data, finite_difference, objective
+from learning_core import Budget
+from reg_cost import absorb_failure
+from reg_io import add, arrays, clock, timing, write
 
 
-def data():
-    index = np.arange(12 * 6 * 2, dtype=float).reshape(12, 6, 2)
-    numeric = np.sin(index / 11) + 0.25 * np.cos(index / 7)
-    tasks = np.repeat([0, 1], [8, 4])
-    context = np.broadcast_to(np.eye(3)[tasks, None], (12, 6, 3))
-    episode = np.concatenate((numeric, context), axis=2)
-    labels = (np.arange(12) % 3 == 0).astype(np.int64)
-    return prepare_batch(episode, labels, {0: 0.5, 1: 0.5})
+def fitted(output, name, module, parent, batch, order, costs, receipts):
+    try:
+        model, receipt = module.fit_pair(parent, batch, 3, order, Budget(72, 10000000))
+    except Exception as error:
+        partial = absorb_failure(costs, error, "fit")
+        write(
+            output / (name + "_FAILURE.json.gz"),
+            {"error": repr(error), "partial": partial},
+        )
+        raise
+    add(costs, "fit", receipt["costs"])
+    pin = write(output / (name + "_RECEIPT.json.gz"), receipt)
+    receipts[name] = {"receipt_pin": pin, "costs_already_in_total": True}
+    arrays(output / (name + "_MODEL.npz"), **module.arrays(model))
+    return model, receipt
 
 
-def objective(pair, batch):
-    logits = changed.predict(pair, batch.episodes, batch.mem_features)
-    margin = logits[:, 1] - logits[:, 0]
-    ce = float(
-        batch.weights @ np.logaddexp(0.0, np.where(batch.labels, -margin, margin))
+def failure_prefix(output, batch, costs):
+    parent = changed.initial_pair(84037, l2=0.1)
+    before = changed.pair_identity(parent)
+    method = changed.Model.fit_step
+
+    def injected(*args, **kwargs):
+        raise RuntimeError("declared fixture interruption at GRU fit_step entry")
+
+    write(
+        output / "FAILURE_FIXTURE_INTENT.json",
+        {
+            "parent": before,
+            "injection": "GRU fit_step entry after the actual MEM update",
+            "expected_completed_mem_updates": 1,
+            "automatic_retry": False,
+        },
     )
-    norm = squared_norm([pair.mem_weight, pair.mem_bias, *pair.pred.params.values()])
-    return ce + 0.5 * pair.pred.l2 * norm
-
-
-def finite_difference(batch):
-    pair = changed.initial_pair(84037, l2=0.1)
-    # Nonzero deterministic MEM coordinates ensure its penalty is actually tested.
-    pair.mem_weight[:] = np.sin(np.arange(22).reshape(11, 2)) / 9
-    pair.mem_bias[:] = [0.12, -0.08]
-    offset = batch.mem_features @ pair.mem_weight + pair.mem_bias
-    q = pair.pred
-    _, q_gradient = q.loss_and_grads(
-        batch.episodes,
-        np.zeros((batch.rows, 1)),
-        np.eye(2, dtype=bool)[batch.labels],
-        sample_weights=batch.weights,
-        logit_offset=offset,
-    )
-    logits = changed.predict(pair, batch.episodes, batch.mem_features)
-    margin = logits[:, 1] - logits[:, 0]
-    residual = (np.exp(-np.logaddexp(0.0, -margin)) - batch.labels) * batch.weights
-    dl = np.column_stack((-residual, residual))
-    gradients = [
-        batch.mem_features.T @ dl + 0.1 * pair.mem_weight,
-        dl.sum(axis=0) + 0.1 * pair.mem_bias,
-        *q_gradient.values(),
-    ]
-    parameters = [pair.mem_weight, pair.mem_bias, *q.params.values()]
-    before = changed.pair_identity(pair)
-    errors = []
-    epsilon = 1e-5
-    evaluations = 0
-    for parameter, gradient in zip(parameters, gradients, strict=True):
-        for index in np.ndindex(parameter.shape):
-            old = parameter[index]
-            parameter[index] = old + epsilon
-            plus = objective(pair, batch)
-            parameter[index] = old - epsilon
-            minus = objective(pair, batch)
-            parameter[index] = old
-            evaluations += 2
-            errors.append(abs((plus - minus) / (2 * epsilon) - gradient[index]))
+    changed.Model.fit_step = injected
+    failure = None
+    try:
+        changed.fit_pair(parent, batch, 3, "parallel_joint", Budget(72, 10000000))
+    except changed.CandidateFailure as error:
+        failure = error
+    finally:
+        changed.Model.fit_step = method
+    if failure is None:
+        raise AssertionError("declared GRU interruption did not occur")
+    retained = absorb_failure(costs, failure, "fit")
+    pin = write(output / "FAILURE_FIXTURE_RECEIPT.json.gz", retained)
+    row = failure.receipt
+    known = row["costs"]
+    expected = {
+        "dense_mac": 1287 * batch.rows + 24,
+        "gradient_loss_rows": batch.rows,
+        "mem_updates": 1,
+        "incomplete_calls": 1,
+        "incomplete_dense_mac_upper_bound": 3187 * batch.rows + 556,
+    }
+    if any(known.get(key) != value for key, value in expected.items()):
+        raise AssertionError("actual MEM prefix or incomplete GRU bound was lost")
     if (
-        len(errors) != 302
-        or max(errors) > 2e-8
-        or changed.pair_identity(pair) != before
+        not row["parent_unchanged"]
+        or changed.pair_identity(parent) != before
+        or row["completed_iterations"]
     ):
-        raise AssertionError("full-coordinate regularized derivative differs")
+        raise AssertionError(
+            "failure changed the parent or claimed a completed iteration"
+        )
+    if (
+        known.get("pred_gradient_calls", 0) != 0
+        or known.get("pred_adam_updates", 0) != 0
+    ):
+        raise AssertionError("interrupted GRU was counted as completed")
     return {
-        "coordinates": len(errors),
-        "forward_objective_evaluations": evaluations,
-        "epsilon": epsilon,
-        "maximum_absolute_difference": max(errors),
+        "receipt_pin": pin,
+        "known_completed_and_incomplete": expected,
+        "costs_already_in_total": True,
+        "scope": "Declared interruption fixture; incomplete bound is not completed MAC.",
     }
 
 
 def run(output):
-    start, cpu = time.perf_counter_ns(), time.process_time_ns()
-    batch = data()
-    receipts = {}
-    for order in ("parallel_joint", "coupled_joint"):
-        parent_old, parent_new = (
-            original.initial_pair(84037),
-            changed.initial_pair(84037),
-        )
-        a, old = original.fit_pair(parent_old, batch, 3, order, Budget(72, 10000000))
-        b, new = changed.fit_pair(parent_new, batch, 3, order, Budget(72, 10000000))
-        aa, bb = original.arrays(a), changed.arrays(b)
-        if set(aa) != set(bb) or any(aa[k].tobytes() != bb[k].tobytes() for k in aa):
-            raise AssertionError("zero factor changed original parameter/Adam bytes")
-        if new["costs"]["dense_mac"] != old["costs"]["dense_mac"] + 302:
-            raise AssertionError("zero factor added more than terminal diagnostic norm")
-        regularized_parent = changed.initial_pair(84037, l2=0.1)
-        parent_pin = changed.pair_identity(regularized_parent)
-        candidate, regularized = changed.fit_pair(
-            regularized_parent, batch, 3, order, Budget(72, 10000000)
-        )
-        if changed.pair_identity(regularized_parent) != parent_pin:
-            raise AssertionError("source changed")
-        if abs(regularized["final"]["objective"] - objective(candidate, batch)) > 1e-13:
-            raise AssertionError("terminal full objective differs")
-        if regularized["costs"]["dense_mac"] != new["costs"]["dense_mac"] + 906:
-            raise AssertionError("penalty dot cost differs")
-        for row in regularized["iterations"]:
-            expected = (
-                row["mem_before"] if order == "parallel_joint" else row["mem_after"]
-            )
-            if row["pred_peer_mem_identity"] != expected:
-                raise AssertionError("updated/old peer mismatch")
-        receipts[order] = {"old": old, "zero": new, "regularized": regularized}
-    derivative = finite_difference(batch)
-    record = {
-        "status": "PASS",
-        "fixture": True,
-        "study_samples": 0,
-        "native_calls": 0,
-        "derivative": derivative,
-        "receipts": receipts,
-        "wall_ns": time.perf_counter_ns() - start,
-        "process_cpu_ns": time.process_time_ns() - cpu,
-        "scope": "fixed derivative and execution fixtures; no quality evidence",
-    }
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    with (output / "RESULT.json").open("x") as stream:
-        json.dump(record, stream, sort_keys=True, indent=2, allow_nan=False)
-        stream.write("\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    return {
-        "status": record["status"],
-        "path": str(output / "RESULT.json"),
-        "sha256": hashlib.sha256((output / "RESULT.json").read_bytes()).hexdigest(),
-    }
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", required=True)
-    print(json.dumps(run(parser.parse_args().output)))
+    start, costs, counters, receipts = clock(), {}, {}, {}
+    write(
+        output / "INTENT.json",
+        {
+            "fixture": True,
+            "study_samples": 0,
+            "constructed_fixture_labels": 12,
+            "native_calls": 0,
+            "orders": ["parallel_joint", "coupled_joint"],
+            "cycles": 3,
+            "formal_generator_called": False,
+            "automatic_retry": False,
+        },
+    )
+    try:
+        batch = data()
+        arrays(
+            output / "INPUT.npz",
+            episodes=batch.episodes,
+            labels=batch.labels,
+            weights=batch.weights,
+            mem_features=batch.mem_features,
+        )
+        for order in ("parallel_joint", "coupled_joint"):
+            a, old = fitted(
+                output,
+                order + "_old",
+                original,
+                original.initial_pair(84037),
+                batch,
+                order,
+                costs,
+                receipts,
+            )
+            b, new = fitted(
+                output,
+                order + "_zero",
+                changed,
+                changed.initial_pair(84037),
+                batch,
+                order,
+                costs,
+                receipts,
+            )
+            aa, bb = original.arrays(a), changed.arrays(b)
+            if set(aa) != set(bb) or any(
+                aa[k].tobytes() != bb[k].tobytes() for k in aa
+            ):
+                raise AssertionError(
+                    "zero factor changed original parameter/Adam bytes"
+                )
+            if new["costs"]["dense_mac"] != old["costs"]["dense_mac"] + 302:
+                raise AssertionError(
+                    "zero factor changed more than terminal diagnostic norm cost"
+                )
+            parent = changed.initial_pair(84037, l2=0.1)
+            before = changed.pair_identity(parent)
+            candidate, regularized = fitted(
+                output,
+                order + "_regularized",
+                changed,
+                parent,
+                batch,
+                order,
+                costs,
+                receipts,
+            )
+            if changed.pair_identity(parent) != before:
+                raise AssertionError("source changed")
+            if (
+                abs(
+                    regularized["final"]["objective"]
+                    - objective(candidate, batch, counters)
+                )
+                > 1e-13
+            ):
+                raise AssertionError("terminal full objective differs")
+            if regularized["costs"]["dense_mac"] != new["costs"]["dense_mac"] + 906:
+                raise AssertionError("penalty dot cost differs")
+            for row in regularized["iterations"]:
+                expected = (
+                    row["mem_before"] if order == "parallel_joint" else row["mem_after"]
+                )
+                if row["pred_peer_mem_identity"] != expected:
+                    raise AssertionError("updated/old peer mismatch")
+        failed = failure_prefix(output, batch, costs)
+        derivative = finite_difference(batch, output, counters)
+        barriers = barrier_fixture(output, output.parent)
+        record = {
+            "status": "PASS",
+            "fixture": True,
+            "study_samples": 0,
+            "constructed_fixture_labels": 12,
+            "native_calls": 0,
+            "derivative": derivative,
+            "failure_prefix": failed,
+            "barrier_fixture": barriers,
+            "receipts": receipts,
+            "costs": costs,
+            "diagnostic_counters": counters,
+            "timing": timing(start),
+            "scope": "Fixed functional checks; declared fit MAC and diagnostic call counters, not all copies/IO; no quality evidence.",
+        }
+        pin = write(output / "RESULT.json", record)
+        return {"status": "PASS", "path": str(output / "RESULT.json"), "sha256": pin}
+    except Exception as error:
+        write(
+            output / "FAILURE.json",
+            {
+                "status": "failed",
+                "error": repr(error),
+                "costs": costs,
+                "diagnostic_counters": counters,
+                "receipts": receipts,
+                "timing": timing(start),
+                "automatic_retry": False,
+            },
+        )
+        raise
