@@ -1,0 +1,184 @@
+{
+  "artifacts": [
+    {
+      "bytes": 156069,
+      "git_blob_sha1": "3785bb67461556934dc2a9081b3c03af166db6f8",
+      "name": "INTEGER_TABLES.json",
+      "sha256": "b5c61b4048bc38e5bf7a7810fcf60a5e014aeab0639c57659b5c49eafd435f3f"
+    },
+    {
+      "bytes": 138703,
+      "git_blob_sha1": "905a774c020aa35f940f5cfc2f55de5b866fd259",
+      "name": "VERTEX_AND_DUAL_CERTIFICATES.json",
+      "sha256": "315eb88ffedddee1fdc1c671ad57ab5ca11444b72b1c94906be92eb6bf352a88"
+    },
+    {
+      "bytes": 21359,
+      "git_blob_sha1": "7fd5b4cbb3f5c682ce8bdf3d44a7cfe659cfd4b6",
+      "name": "F32_GUARD_BOUNDARIES.json",
+      "sha256": "7d279a5a79fe04ffffe582bdda75aa2954d6d967951ef43e4f8eca0e9d1a9408"
+    }
+  ],
+  "checks": [
+    {
+      "detail": {
+        "bytes": 6457,
+        "git_blob_sha1": "36fa2be2b71dcc5d85cbaa61dbf46ff6872917d5",
+        "lines": 111,
+        "sha256": "d0013c2c1945819a529fb4b7476af09b4b8c47e4309dc7704eac0ad8e9a59664"
+      },
+      "label": "fixed_proof_identity",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "positive_D16_compositions",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "vertex_permutation_counts",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "polytope_integer_count",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "box_cap9_count",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "box_cap10_count",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "all_integer_members_classified",
+      "passed": true
+    },
+    {
+      "detail": {
+        "(10, 3, 1, 1, 1)": 20,
+        "(11, 2, 1, 1, 1)": 20,
+        "(12, 1, 1, 1, 1)": 5
+      },
+      "label": "exact_45_exclusions",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "all_A_witnesses",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "all_B_witnesses",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "strict21_boundary_ratio",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "strict21_boundary_outside_P",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "strict21_boundary_F32_guard_rejects",
+      "passed": true
+    },
+    {
+      "detail": {
+        "lower_e": "8/3 (strict from positive omitted series terms)",
+        "upper_cube": "658503/32768",
+        "upper_e": "87/32 (geometric bound on n>=4 tail)"
+      },
+      "label": "e3_rational_bounds",
+      "passed": true
+    },
+    {
+      "detail": {
+        "argument": "quota max < 9+6/25; count 11 needs extra with remainder <6/25; an unselected count-1 quota <= that remainder but ratio<21 requires >9/21"
+      },
+      "label": "cap10_direct_quota_bound",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "all_50_vertices_feasible_ranked_exposed_and_dual_certified",
+      "passed": true
+    },
+    {
+      "detail": {
+        "fraction_vectors": 4,
+        "grid_sha256": "803f593567f132a750ac61cbc65316083d789b2454703574b30e4696749050c5",
+        "ordered_action_cost_vectors": 3125
+      },
+      "label": "closed_form_and_dual_cost_grid",
+      "passed": true
+    },
+    {
+      "detail": {
+        "accepted": 10586,
+        "grid_sha256": "3935369f963c87c3f0e9c6666d5d4e8d2ad165ef494746a6237c47807a28eab8",
+        "not_exhaustive_over_all_word_tuples": true,
+        "rejected": 14795,
+        "vectors": 25381
+      },
+      "label": "u32_guard_matches_independent_Fraction_decoder",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "guard_intermediate_global_integer_bounds",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "d6_minimum_ratio_strictly_exceeds32",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "label": "effective_exponent_subnormal_normal_boundary",
+      "passed": true
+    }
+  ],
+  "data_statistics": {
+    "fraction_cost_vectors": 4,
+    "guard_accept": 10586,
+    "guard_reject": 14795,
+    "guard_vectors": 25381,
+    "integer_cost_vectors": 3125
+  },
+  "grouped_checks": 21,
+  "passed": true,
+  "proof_identity": {
+    "bytes": 6457,
+    "git_blob_sha1": "36fa2be2b71dcc5d85cbaa61dbf46ff6872917d5",
+    "lines": 111,
+    "sha256": "d0013c2c1945819a529fb4b7476af09b4b8c47e4309dc7704eac0ad8e9a59664"
+  },
+  "schema": "hepta.hamilton-local-hull.independent-integer-review.v1",
+  "scope": {
+    "AST": false,
+    "CI": false,
+    "DP": false,
+    "H": false,
+    "Hamilton_source": false,
+    "execution": "This independent pure integer/Fraction reader only.",
+    "exp_log": false,
+    "model": false,
+    "new_scientific_trial": false,
+    "ref_write": false,
+    "source_import": false,
+    "vertices_only_manual_exhaustion_proof": "No general LP solver/active-set search executed; rank witnesses and linear dual columns independently checked."
+  }
+}

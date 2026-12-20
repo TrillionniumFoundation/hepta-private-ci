@@ -1,0 +1,77 @@
+{
+  "actual_child_python_argv_required": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/cached_breakpoint.py",
+    "4605f7f23d3e32d06192c4b87a1eb9a5d98c150ae66a2dbb88973d456f4d3d8e",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/INPUT.json",
+    "2fb474d78a44ba4729363cabaefbe4b10820d72d6c761708cc4300522e6aa8f7",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_dual_dp_v1/actual_local_one",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/actual_local_one"
+  ],
+  "actual_parent_python_argv_required": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/launcher.py",
+    "755fbfcbccd5bfde0e9f240207f5eef9a6f7bb4510f17e0ec5d43984ffcd2e69",
+    "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/RUN.json",
+    "6e256a746bc4e7c99cbceeffcb43a26bb3441b01a38b825b3127f752da403cbc",
+    "one-child"
+  ],
+  "arguments": {
+    "cmd": "exec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/launcher.py 755fbfcbccd5bfde0e9f240207f5eef9a6f7bb4510f17e0ec5d43984ffcd2e69 /workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/RUN.json 6e256a746bc4e7c99cbceeffcb43a26bb3441b01a38b825b3127f752da403cbc one-child",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "cgroup_hard_limit_claim": false,
+  "external_watchdog": {
+    "child_phase_seconds": 180,
+    "cleanup_seconds": 5,
+    "implemented_by": "launcher.py",
+    "parent_hard_exit_seconds": 200
+  },
+  "input": {
+    "bytes": 4686,
+    "git_blob": "21464ac3129a2104e35fed9e26953054eee9aa2e",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/INPUT.json",
+    "sha256": "2fb474d78a44ba4729363cabaefbe4b10820d72d6c761708cc4300522e6aa8f7"
+  },
+  "launcher_source": {
+    "bytes": 15430,
+    "git_blob": "9e2db537e39d1b316dfd6641a58b9093ef7066de",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/launcher.py",
+    "sha256": "755fbfcbccd5bfde0e9f240207f5eef9a6f7bb4510f17e0ec5d43984ffcd2e69"
+  },
+  "new_scientific_execution_by_author": false,
+  "one_launcher_parent_plus_one_science_child": true,
+  "publication": {
+    "UNKNOWN_exit0_does_not_mean_all_LPs_closed": true,
+    "accept_transport_requires_normal_terminal_and_both_manifests": true,
+    "parent_receipt_precedes_manifest": true
+  },
+  "root_is_only_launcher_and_ref_writer": true,
+  "run": {
+    "bytes": 2962,
+    "git_blob": "51253b5b6e0a2a05f1e1d078649b6545fba62cc4",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/RUN.json",
+    "sha256": "6e256a746bc4e7c99cbceeffcb43a26bb3441b01a38b825b3127f752da403cbc"
+  },
+  "schema": "hepta.fixed677d.cached-breakpoint.proposed-local-process.v2",
+  "source": {
+    "bytes": 34462,
+    "git_blob": "5669be05d043fa7e2dd25fa329e985b760b68ace",
+    "path": "/workspace/scratch/722d298732ac/.audit_tmp/same_ce_cached_breakpoint_v2/cached_breakpoint.py",
+    "sha256": "4605f7f23d3e32d06192c4b87a1eb9a5d98c150ae66a2dbb88973d456f4d3d8e"
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "tool": "exec_command"
+}

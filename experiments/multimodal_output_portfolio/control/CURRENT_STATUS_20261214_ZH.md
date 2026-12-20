@@ -1,12 +1,16 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [933af619](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/933af6195a7207b93ab246de3d73ff445a019b53)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [5dd4622d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5dd4622d122c812f509aac964f45d65f2c572898)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
 
 ## 最新实际更新
 
+[严格比值下的Hamilton精确局部凸包](continuation_20261217/hamilton_local_hull_v1/HAMILTON_LOCAL_HULL_ZH.md)及[独立终审](continuation_20261217/hamilton_local_hull_v1/independent_peer/INDEPENDENT_PEER_ZH.md)已完成：五动作reserve-one D16、max/min<21时，sum n=16、1<=n_i<=10、2n_i+n_j<=22的50顶点恰为A=(10,2,2,1,1)与B=(9,4,1,1,1)的排列。闭式成本、显式dual和严格21反例均核；全部1365正整数表、3125整数成本+4有理成本、25381位词向量的21组纯数据核通过。此为新局部类，不追认旧F32后端或共享115参数跨节点可达；HIA count准入核正在准备。
+
+[固定4e3记忆消费链审计](continuation_20261217/integration_memory_consumer_4e3_v1/MEMORY_CONSUMER_CLOSURE_ZH.md)已完成32源身份和明确逐段覆盖、284新增测试行全文/正反diff及180纯数据核。实际native decoder/owner与retrieval/ranker链存在；新population/realizer尚未在已审生产入口闭合。新增测试只覆盖durable outbox/异步FinalUse，独立cost、Readout事实与context owner仍须接线。10个固定4e3 runs当前排队，测试总数未知。
+
 [生成器更新的对偶迁移](continuation_20261217/generator_dual_transfer_v1/GENERATOR_DUAL_TRANSFER_ZH.md)已完成130行推导及独立426组/9393项精确保存数据核：同一叶/机会/信息约束下，将全部flow乘子同时减Δ可把旧有效控制上界迁到新生成器。原16个audio乘子全零，但新F32候选的反馈、law和32floor前提仍待实际验收。另[五动作Hamilton计数界](continuation_20261217/hamilton_count_bound_v1/COUNT_BOUND_ZH.md)证明max/min<47/2时计数≤10，理想实数策略满足；实际F32须全域误差证明或明确的新guard，未把它回填旧策略类。
 
-[缓存折点与occupancy混合协议](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_ZH.md)及[独立数学审阅](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_PEER_ZH.md)已完成：复用已存408个严格指数区间，限定八任务、≤264新DP、零新exp和≤5log。只有完整原矩阵可行与c^-原解/对偶精确相等才能关闭有理LP；c^+与严格log保留真目标区间。新源码正在实现，尚无本协议新运行结果。
+[缓存折点与occupancy混合协议](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_ZH.md)及[独立数学审阅](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_PEER_ZH.md)已完成：复用已存408个严格指数区间，限定八任务、≤264新DP、零新exp和≤5log。只有完整原矩阵可行与c^-原解/对偶精确相等才能关闭有理LP；c^+与严格log保留真目标区间。[668行固定科学源与331行独立父载体](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/CONTRACT.md)已完成ROOT及独立全文审阅；三处矩阵点积接口和资源异常分类问题在运行前修复，原稿负审保留。源/INPUT/完整argv/264 DP/0 exp/5 log/两输出namespace均已冻结，ROOT63项预检与独立142项静态核通过；此更新仍为准备态，实际新运行结果待后续回执。
 
 [三固定源生产调用链审计](continuation_20261217/three_source_producer_review_v1/THREE_SOURCE_CALL_CHAIN_REVIEW.md)确认整合线已有SmolLM物理forward到ranker的实际链路，并给出[下一决策producer契约](continuation_20261217/three_source_producer_review_v1/NEXT_DECISION_PRODUCER_CONTRACT.md)。同轮UtilityEvaluated早于NeuralSignalCollected；真实资源观察不能自动变成完整四模态质量、条件law及成本预测。覆盖29独有blob/5054去重语义行，不冒称全仓源码全文审完。原一句Rational32完成状态已作唯一文本更正，原稿/差分保留；新记忆模块及4e3实际consumer另续审。
 

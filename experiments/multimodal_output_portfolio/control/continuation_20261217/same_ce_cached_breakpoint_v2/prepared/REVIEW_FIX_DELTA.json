@@ -1,0 +1,35 @@
+{
+  "after_sha256": "4605f7f23d3e32d06192c4b87a1eb9a5d98c150ae66a2dbb88973d456f4d3d8e",
+  "before_git_blob": "7990fa857ba008df3ab6b80a1d6c998341100c56",
+  "before_sha256": "f92b64a16bf3d7672f140b7c762d42b8c322859cb031ba35fc350b95f1e118f1",
+  "changes": [
+    {
+      "after_sha256": "49b2ee04fa86c830bae67e419198cb6cc38afe19fdfd4ef74fdb03771a10c2fb",
+      "before_sha256": "f92b64a16bf3d7672f140b7c762d42b8c322859cb031ba35fc350b95f1e118f1",
+      "new": "    for q in (a, b):\n        O.guard(type(q) is F, 'Fraction operand type')\n        if max(abs(q.numerator).bit_length(), q.denominator.bit_length()) > MAX_BITS:\n            raise O.Limited('512-bit normalized operand budget')\n",
+      "occurrences": 1,
+      "old": "    for q in (a, b):\n        O.guard(type(q) is F and max(abs(q.numerator).bit_length(),\n                                    q.denominator.bit_length()) <= MAX_BITS,\n                '512-bit normalized operand')\n"
+    },
+    {
+      "after_sha256": "6922baf50f2a45e10402d29dd01a55253b073dadc1c5449792dd58726db1648c",
+      "before_sha256": "49b2ee04fa86c830bae67e419198cb6cc38afe19fdfd4ef74fdb03771a10c2fb",
+      "new": "    if max(2*n+1, 2*d+1, n+d+1) > MAX_TEMP:\n        raise O.Limited('2048-bit temporary budget')\n",
+      "occurrences": 1,
+      "old": "    O.guard(max(2*n+1, 2*d+1, n+d+1) <= MAX_TEMP, '2048-bit temporary bound')\n"
+    },
+    {
+      "after_sha256": "4605f7f23d3e32d06192c4b87a1eb9a5d98c150ae66a2dbb88973d456f4d3d8e",
+      "before_sha256": "6922baf50f2a45e10402d29dd01a55253b073dadc1c5449792dd58726db1648c",
+      "new": "O.total(O.mul(coefficient, x[j]) for j, coefficient in rr['terms'])",
+      "occurrences": 3,
+      "old": "O.sdot(rr['terms'], x)"
+    }
+  ],
+  "forward_and_reverse_exact": true,
+  "reasons": [
+    "ROOT: bit-resource exhaustion must be Limited/UNKNOWN; type errors remain Rejected",
+    "control: split_matrix uses two-item terms; sdot expects raw three-item terms; direct two-item dot at three primal sites"
+  ],
+  "schema": "hepta.cached-breakpoint.preexecution-review-delta.v1",
+  "science_execution": false
+}

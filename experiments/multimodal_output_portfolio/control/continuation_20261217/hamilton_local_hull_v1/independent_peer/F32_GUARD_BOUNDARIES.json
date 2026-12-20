@@ -1,0 +1,1031 @@
+{
+  "all_grid_sha256": "3935369f963c87c3f0e9c6666d5d4e8d2ad165ef494746a6237c47807a28eab8",
+  "cases": [
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 1,
+        "M_min": 1,
+        "d": 0,
+        "hi": 1,
+        "left": 1,
+        "lo": 1,
+        "right": 21
+      },
+      "label": "all_min_subnormal",
+      "words_hex": [
+        "00000001",
+        "00000001",
+        "00000001",
+        "00000001",
+        "00000001"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 16777215,
+        "M_min": 16777215,
+        "d": 0,
+        "hi": 2139095039,
+        "left": 16777215,
+        "lo": 2139095039,
+        "right": 352321515
+      },
+      "label": "all_max_finite",
+      "words_hex": [
+        "7f7fffff",
+        "7f7fffff",
+        "7f7fffff",
+        "7f7fffff",
+        "7f7fffff"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 20,
+        "M_min": 1,
+        "d": 0,
+        "hi": 20,
+        "left": 20,
+        "lo": 1,
+        "right": 21
+      },
+      "label": "two_subnormal_below21",
+      "words_hex": [
+        "00000001",
+        "00000014",
+        "00000001",
+        "00000014",
+        "00000001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 21,
+        "M_min": 1,
+        "d": 0,
+        "hi": 21,
+        "left": 21,
+        "lo": 1,
+        "right": 21
+      },
+      "label": "two_subnormal_equal21",
+      "words_hex": [
+        "00000001",
+        "00000015",
+        "00000001",
+        "00000015",
+        "00000001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 22,
+        "M_min": 1,
+        "d": 0,
+        "hi": 22,
+        "left": 22,
+        "lo": 1,
+        "right": 21
+      },
+      "label": "two_subnormal_above21",
+      "words_hex": [
+        "00000001",
+        "00000016",
+        "00000001",
+        "00000016",
+        "00000001"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 11010047,
+        "M_min": 8388608,
+        "d": 4,
+        "hi": 1101529087,
+        "left": 176160752,
+        "lo": 1065353216,
+        "right": 176160768
+      },
+      "label": "normal_ratio_21_predecessor",
+      "words_hex": [
+        "3f800000",
+        "41a7ffff",
+        "3f800000",
+        "41a7ffff",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 11010048,
+        "M_min": 8388608,
+        "d": 4,
+        "hi": 1101529088,
+        "left": 176160768,
+        "lo": 1065353216,
+        "right": 176160768
+      },
+      "label": "normal_ratio_21_exact",
+      "words_hex": [
+        "3f800000",
+        "41a80000",
+        "3f800000",
+        "41a80000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 11010049,
+        "M_min": 8388608,
+        "d": 4,
+        "hi": 1101529089,
+        "left": 176160784,
+        "lo": 1065353216,
+        "right": 176160768
+      },
+      "label": "normal_ratio_21_successor",
+      "words_hex": [
+        "3f800000",
+        "41a80001",
+        "3f800000",
+        "41a80001",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 11010047,
+        "M_min": 1048576,
+        "d": 1,
+        "hi": 19398655,
+        "left": 22020094,
+        "lo": 1048576,
+        "right": 22020096
+      },
+      "label": "subnormal_to_normal_predecessor",
+      "words_hex": [
+        "00100000",
+        "0127ffff",
+        "00100000",
+        "0127ffff",
+        "00100000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 11010048,
+        "M_min": 1048576,
+        "d": 1,
+        "hi": 19398656,
+        "left": 22020096,
+        "lo": 1048576,
+        "right": 22020096
+      },
+      "label": "subnormal_to_normal_exact21",
+      "words_hex": [
+        "00100000",
+        "01280000",
+        "00100000",
+        "01280000",
+        "00100000"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 11010026,
+        "M_min": 16777184,
+        "d": 5,
+        "hi": 1109917674,
+        "left": 352320832,
+        "lo": 1073741792,
+        "right": 352320864
+      },
+      "label": "effective_d5_predecessor",
+      "words_hex": [
+        "3fffffe0",
+        "4227ffea",
+        "3fffffe0",
+        "4227ffea",
+        "3fffffe0"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "M_max": 11010027,
+        "M_min": 16777184,
+        "d": 5,
+        "hi": 1109917675,
+        "left": 352320864,
+        "lo": 1073741792,
+        "right": 352320864
+      },
+      "label": "effective_d5_equal21",
+      "words_hex": [
+        "3fffffe0",
+        "4227ffeb",
+        "3fffffe0",
+        "4227ffeb",
+        "3fffffe0"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "d": 6,
+        "reason": "effective exponent gap >= 6"
+      },
+      "label": "effective_d6_lower_ratio_boundary",
+      "words_hex": [
+        "3fffffff",
+        "42800000",
+        "3fffffff",
+        "42800000",
+        "3fffffff"
+      ]
+    },
+    {
+      "accepted": true,
+      "comparison": {
+        "M_max": 8388608,
+        "M_min": 8388607,
+        "d": 0,
+        "hi": 8388608,
+        "left": 8388608,
+        "lo": 8388607,
+        "right": 176160747
+      },
+      "label": "largest_subnormal_to_min_normal",
+      "words_hex": [
+        "007fffff",
+        "00800000",
+        "007fffff",
+        "00800000",
+        "007fffff"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "d": 253,
+        "reason": "effective exponent gap >= 6"
+      },
+      "label": "full_finite_dynamic_range",
+      "words_hex": [
+        "00000001",
+        "7f7fffff",
+        "00000001",
+        "7f7fffff",
+        "00000001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_zero:0",
+      "words_hex": [
+        "00000000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_zero:1",
+      "words_hex": [
+        "3f800000",
+        "00000000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_zero:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "00000000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_zero:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "00000000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_zero:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "00000000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_zero:0",
+      "words_hex": [
+        "80000000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_zero:1",
+      "words_hex": [
+        "3f800000",
+        "80000000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_zero:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "80000000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_zero:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "80000000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_zero:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "80000000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_infinity:0",
+      "words_hex": [
+        "7f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_infinity:1",
+      "words_hex": [
+        "3f800000",
+        "7f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_infinity:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "7f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_infinity:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_infinity:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_infinity:0",
+      "words_hex": [
+        "ff800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_infinity:1",
+      "words_hex": [
+        "3f800000",
+        "ff800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_infinity:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "ff800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_infinity:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ff800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_infinity:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ff800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_qnan:0",
+      "words_hex": [
+        "7fc00000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_qnan:1",
+      "words_hex": [
+        "3f800000",
+        "7fc00000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_qnan:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "7fc00000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_qnan:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7fc00000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_qnan:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7fc00000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_snan:0",
+      "words_hex": [
+        "7f800001",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_snan:1",
+      "words_hex": [
+        "3f800000",
+        "7f800001",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_snan:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "7f800001",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_snan:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f800001",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "positive_snan:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f800001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_qnan:0",
+      "words_hex": [
+        "ffc00000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_qnan:1",
+      "words_hex": [
+        "3f800000",
+        "ffc00000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_qnan:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "ffc00000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_qnan:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ffc00000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_qnan:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ffc00000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_snan:0",
+      "words_hex": [
+        "ff800001",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_snan:1",
+      "words_hex": [
+        "3f800000",
+        "ff800001",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_snan:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "ff800001",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_snan:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ff800001",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_snan:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "ff800001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_min_subnormal:0",
+      "words_hex": [
+        "80000001",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_min_subnormal:1",
+      "words_hex": [
+        "3f800000",
+        "80000001",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_min_subnormal:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "80000001",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_min_subnormal:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "80000001",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_min_subnormal:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "80000001"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_one:0",
+      "words_hex": [
+        "bf800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_one:1",
+      "words_hex": [
+        "3f800000",
+        "bf800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_one:2",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "bf800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_one:3",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "bf800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "negative_one:4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "bf800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "wrong_arity_4",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    },
+    {
+      "accepted": false,
+      "comparison": {
+        "reason": "not five positive finite u32 F32 words"
+      },
+      "label": "wrong_arity_6",
+      "words_hex": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ]
+    }
+  ],
+  "oracle": "independent integer-sign/exponent decoding to exact Fraction; no float/exp/log/softmax/model/Hamilton source",
+  "statistics": {
+    "fraction_cost_vectors": 4,
+    "guard_accept": 10586,
+    "guard_reject": 14795,
+    "guard_vectors": 25381,
+    "integer_cost_vectors": 3125
+  }
+}

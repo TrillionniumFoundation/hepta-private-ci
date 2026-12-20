@@ -1,0 +1,594 @@
+{
+  "schema": "hepta.audit.memory-population-consumer-closure.coverage.v1",
+  "fixed_ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "1a91f7a96fc3fec9604b46dfab2c97d7c25a41fa",
+      "review_kind": "added-lines-full",
+      "ranges": [
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          270,
+          367
+        ],
+        [
+          434,
+          445
+        ],
+        [
+          565,
+          735
+        ]
+      ],
+      "note": "Exact 284 added lines relative to fixed 3377; full file retrieved, not whole-file semantic review.",
+      "bytes": 26129,
+      "sha256": "5c3eeec6c7d7f8e19f76e17d7e076f9609dfe74ff6bb34d4180d67fc900f5cc4",
+      "git_blob_sha1": "1a91f7a96fc3fec9604b46dfab2c97d7c25a41fa",
+      "lines": 737
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/memory_cell_source.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "9883bc737774678b8d8e4da69ae6de47410a390a",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          250
+        ]
+      ],
+      "note": "Current durable-owner source/admission binding.",
+      "bytes": 11676,
+      "sha256": "5983bf9a2e71092dfedc514d48294b5f8517856da64c4d69e87992876c7499a1",
+      "git_blob_sha1": "9883bc737774678b8d8e4da69ae6de47410a390a",
+      "lines": 250
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/memory_cell_invocation.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "68887fbc1e9ad0d643fbaf3c45edae5ddd0c5334",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          249
+        ]
+      ],
+      "note": "Owner admission/revalidation/completion and spent nonce; no new execution.",
+      "bytes": 9611,
+      "sha256": "5f49eb042e9f34ffdd5589e29f4cdab7cb3eb7d8d570ba827931bd1f29241405",
+      "git_blob_sha1": "68887fbc1e9ad0d643fbaf3c45edae5ddd0c5334",
+      "lines": 249
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "c0ed1bfc59a4705bdfad2012b6b06f3ff74d11d6",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          318
+        ]
+      ],
+      "note": "Previously read entire file in this task; exports plus existing compile; not all subordinate modules.",
+      "bytes": 11367,
+      "sha256": "20c8b211aa5e3042bcbb77d49b950bd9b4c1b301627b0559927d49bad25df2fb",
+      "git_blob_sha1": "c0ed1bfc59a4705bdfad2012b6b06f3ff74d11d6",
+      "lines": 318
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/memory_cell_tests.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "6699ed2235099a818ec67a586f91a55f3f3e87e6",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          117
+        ]
+      ],
+      "note": "Three synthetic-readout tests, not an owner/population integration fixture.",
+      "bytes": 4709,
+      "sha256": "d6acaad357bdd88e5f0c53990796bf96050ce32be38026d205202964db573612",
+      "git_blob_sha1": "6699ed2235099a818ec67a586f91a55f3f3e87e6",
+      "lines": 117
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_population_tests.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "729ccd5e86f15be3284dcd8f1bb8803c2852e7cb",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "note": "Three tests using committed parameter fixtures; not executed.",
+      "bytes": 5695,
+      "sha256": "e3f143a00b8a5f4d2542ba2735fb77b918bb327f645095df5b264d191d4e72b1",
+      "git_blob_sha1": "729ccd5e86f15be3284dcd8f1bb8803c2852e7cb",
+      "lines": 141
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/memory_cell.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "cf7afba5702388e1dfce69fa23c1b49c78cc286a",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          70,
+          90
+        ],
+        [
+          123,
+          168
+        ]
+      ],
+      "note": "ROOT already read all 173; this audit only rechecks interface, normalization, output construction.",
+      "bytes": 6489,
+      "sha256": "f71231dce23003c94d42039329812c4561f1ab5a8a9a1f3c5a24c5b56834e743",
+      "git_blob_sha1": "cf7afba5702388e1dfce69fa23c1b49c78cc286a",
+      "lines": 173
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "1c347120150845489f26c9afa25df3b3b11d658b",
+      "review_kind": "exports-locators",
+      "ranges": [
+        [
+          18,
+          19
+        ],
+        [
+          76,
+          78
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          407,
+          410
+        ]
+      ],
+      "note": "Export/module declarations only.",
+      "bytes": 30612,
+      "sha256": "47f7725d56f5ac07168578a158214f2c0a822d6472fc220d625f7d30c7402fec",
+      "git_blob_sha1": "1c347120150845489f26c9afa25df3b3b11d658b",
+      "lines": 729
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_population.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "c278f9ec8d97336ef676b747f6666cfe3d1285dc",
+      "review_kind": "signature-and-getters",
+      "ranges": [
+        [
+          199,
+          236
+        ]
+      ],
+      "note": "Constructor signature and locators; no repeat of ROOT full core review.",
+      "bytes": 9080,
+      "sha256": "9df9a9d639eff87848b931e79c6fd5c107e821db9b1b8d20427e4c5fdbddeb76",
+      "git_blob_sha1": "c278f9ec8d97336ef676b747f6666cfe3d1285dc",
+      "lines": 236
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_population_cache.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "a6c07ee9c8b03f9189740510c49cab1ec8b496ce",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          78,
+          118
+        ]
+      ],
+      "note": "Cost observation and predict signature; ROOT full cache review inherited as separate scope.",
+      "bytes": 6388,
+      "sha256": "951a75363111473d7c2591841ad6f2d5ccf6ee4185d95d70810564c61795573e",
+      "git_blob_sha1": "a6c07ee9c8b03f9189740510c49cab1ec8b496ce",
+      "lines": 182
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_population_cost.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "b552fbdebf54950f165dafa244f2c29ee79c8a1f",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          19,
+          40
+        ],
+        [
+          42,
+          63
+        ]
+      ],
+      "note": "Cost categories and public field declarations, not RSS or quality.",
+      "bytes": 3362,
+      "sha256": "012f222ea7e531032359aabfc3232f80fcbf761c6b99b5107529de73dcf5be1f",
+      "git_blob_sha1": "b552fbdebf54950f165dafa244f2c29ee79c8a1f",
+      "lines": 96
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/associative_memory_port.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "0a3754fff541c48fc30d82d2d835675f371e11e8",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          66,
+          108
+        ]
+      ],
+      "note": "Direct-vs-Q24 contract and actual Q24 conversions.",
+      "bytes": 6289,
+      "sha256": "725513d0899fd209991fe7c512f90f780b517d0bf3fe4eb6ed1177847cc428ca",
+      "git_blob_sha1": "0a3754fff541c48fc30d82d2d835675f371e11e8",
+      "lines": 145
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "6c68509e428f27ad0505cb20f5b271c8046a97f0",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          66,
+          132
+        ],
+        [
+          388,
+          465
+        ]
+      ],
+      "note": "Production request routing for native read and ordinary cognitive context.",
+      "bytes": 65191,
+      "sha256": "0421d0cd0fdc08e4a1cab625b66d6bcf01a2b912815c425b764d2debaeba7cdc",
+      "git_blob_sha1": "6c68509e428f27ad0505cb20f5b271c8046a97f0",
+      "lines": 1578
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "95425aae899471fed2730912295b44f0314b3ffc",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          1,
+          120
+        ]
+      ],
+      "note": "Actual FullControlProfile delegates to state response; remaining transport only locators.",
+      "bytes": 20442,
+      "sha256": "f88d179a2e985e775dee086c5809010fa8ec6c06c1458c4a9b9e1b5ee20676fb",
+      "git_blob_sha1": "95425aae899471fed2730912295b44f0314b3ffc",
+      "lines": 569
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_control.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "fe7b7ebabe87d46f0ba9b1a680117994f59c6f47",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          52
+        ]
+      ],
+      "note": "Actual Start/Status callback and existing lifecycle readiness.",
+      "bytes": 1834,
+      "sha256": "e33e2e607fb40d57463950cd78775b1164630ae1aaf7470cc9abf22a199e8911",
+      "git_blob_sha1": "fe7b7ebabe87d46f0ba9b1a680117994f59c6f47",
+      "lines": 52
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "9bab5dfc1bda0741a9eeddd200176bdf7de7c6e5",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          288,
+          300
+        ],
+        [
+          595,
+          649
+        ]
+      ],
+      "note": "Native configuration defaults and explicit registration APIs.",
+      "bytes": 42938,
+      "sha256": "6f7cc8980c8afc5ebf8414d47796920d043d3d4feb41c1c2e90e2adbad1a11a5",
+      "git_blob_sha1": "9bab5dfc1bda0741a9eeddd200176bdf7de7c6e5",
+      "lines": 1102
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "16eab96ece23398f78460df24ecdb41f8f52d663",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          80,
+          114
+        ],
+        [
+          185,
+          205
+        ],
+        [
+          390,
+          423
+        ]
+      ],
+      "note": "Actual runtime attachment requires explicit source-owner registration.",
+      "bytes": 35301,
+      "sha256": "d456819700ea0ca8ed33065919b3e743e3f9283bd3d1536366fa709eb09e2d22",
+      "git_blob_sha1": "16eab96ece23398f78460df24ecdb41f8f52d663",
+      "lines": 894
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_registration.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "0751cb376dc0136b0b9a32dadb58d6bfb5fd135e",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          92,
+          228
+        ]
+      ],
+      "note": "Attach/current-owner enrollment and concrete from_registered_source/open_shadow call.",
+      "bytes": 8521,
+      "sha256": "86d8d294071f7ddaa04af5a279d7b19227bfaccaf9f8b1f426a2814b280372ad",
+      "git_blob_sha1": "0751cb376dc0136b0b9a32dadb58d6bfb5fd135e",
+      "lines": 228
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "cd30ee1343676e7502ea392682ea7dce5c1d876e",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          278,
+          415
+        ]
+      ],
+      "note": "Concrete start/admit/execute/finish/snapshot.",
+      "bytes": 17918,
+      "sha256": "efc26ddef842fcbc4329acc19a16dfb9fd90e07924d3180ee5f84ff7dbd9d812",
+      "git_blob_sha1": "cd30ee1343676e7502ea392682ea7dce5c1d876e",
+      "lines": 456
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_model.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "ee03dbc10a25c564bad76278b1bdb5cb26d88626",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          147,
+          258
+        ]
+      ],
+      "note": "Actual native worker invocation and conversion to NeuronModelOutput.",
+      "bytes": 14158,
+      "sha256": "b2b4ed9990be623f9724dcf1dc1008aa978dca6003c8f4ae2f21ca50932a2a6f",
+      "git_blob_sha1": "ee03dbc10a25c564bad76278b1bdb5cb26d88626",
+      "lines": 363
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_context_binding.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "6f68a5a8061baaee7b00f534669d2e21644efe94",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          49
+        ]
+      ],
+      "note": "Checked-owner identity is not itself a lease.",
+      "bytes": 1472,
+      "sha256": "277c6653cd0f4374db89d8b641aada38ef881fae82923fb81be0dead67abf1ac",
+      "git_blob_sha1": "6f68a5a8061baaee7b00f534669d2e21644efe94",
+      "lines": 49
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "88c7d93c300ada5e3c94134e18d00a57e3f989e8",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          158,
+          264
+        ]
+      ],
+      "note": "Wrapper admission plan and owner-cut recheck.",
+      "bytes": 23205,
+      "sha256": "6ad9cbea4013b38ad58bacdf750113198f57caee3e45899fbdcb291b983ffb07",
+      "git_blob_sha1": "88c7d93c300ada5e3c94134e18d00a57e3f989e8",
+      "lines": 699
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "515697fed304994a0bc0a1370210e577f53c2061",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          109,
+          484
+        ]
+      ],
+      "note": "Complete main read function; helpers/revalidation bodies not fully reviewed here.",
+      "bytes": 28657,
+      "sha256": "7fdf7dfe0bfbd3e1ffc00c4da4d2ec06647c582bef8f4d77af5840a815d7348b",
+      "git_blob_sha1": "515697fed304994a0bc0a1370210e577f53c2061",
+      "lines": 747
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_current.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "76c7bcfc52494aaa284792cfb8f1c13531f3a3cc",
+      "review_kind": "identity-locators",
+      "ranges": [],
+      "note": "No new full semantic review.",
+      "bytes": 11738,
+      "sha256": "28664fb29af9b838fe2999d1a7b053215d17c5f7e6df5d0ccc5687e3284fe4b5",
+      "git_blob_sha1": "76c7bcfc52494aaa284792cfb8f1c13531f3a3cc",
+      "lines": 312
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_current_model.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "a56b922598bf6b1a326f8699fa4fbcda3240fe24",
+      "review_kind": "identity-locators",
+      "ranges": [],
+      "note": "No new full semantic review.",
+      "bytes": 4280,
+      "sha256": "8e3578667bf1caf704070039297ea0319b160eaa45fb34df4fd793ec4d39f42b",
+      "git_blob_sha1": "a56b922598bf6b1a326f8699fa4fbcda3240fe24",
+      "lines": 96
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "11e1432fd6fc427198ce29da06f7ff875745db6b",
+      "review_kind": "identity-locators",
+      "ranges": [],
+      "note": "Field and module locators only.",
+      "bytes": 43254,
+      "sha256": "e93d415f16204b9f3c916d9bcb4a833bfbec30b2951684418d3bd50d2825398f",
+      "git_blob_sha1": "11e1432fd6fc427198ce29da06f7ff875745db6b",
+      "lines": 1055
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "6b29ad0ed1d56ded7d34265b5888a937e7b8539e",
+      "review_kind": "exports-locators",
+      "ranges": [
+        [
+          8,
+          216
+        ],
+        [
+          607,
+          628
+        ]
+      ],
+      "note": "Module declarations and exports only.",
+      "bytes": 44701,
+      "sha256": "efefd39e5d1adc03aca0274090d61b3f38417ddc646a637f530c1041df84b6fb",
+      "git_blob_sha1": "6b29ad0ed1d56ded7d34265b5888a937e7b8539e",
+      "lines": 979
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "92715e4340c007523610d8fbe8a423519a5cf387",
+      "review_kind": "identity-locators",
+      "ranges": [],
+      "note": "Exports/module locators only; 649 lines not claimed reviewed.",
+      "bytes": 30411,
+      "sha256": "48c9f45dce2fd66ce2c48f62c9c974b70ba8852fbf46868b9ec6b0fad18c630b",
+      "git_blob_sha1": "92715e4340c007523610d8fbe8a423519a5cf387",
+      "lines": 649
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "b5832d1973c3a16bf3f0e0ca68e86d74852f3f6e",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "note": "Complete dependency manifest.",
+      "bytes": 694,
+      "sha256": "cde9e056c16839e32fad81302c5ea6caa0fe02816052518e270ff022314b76c1",
+      "git_blob_sha1": "b5832d1973c3a16bf3f0e0ca68e86d74852f3f6e",
+      "lines": 29
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "fb865a3035de6f908ef551e2f18728dbc594c50c",
+      "review_kind": "full",
+      "ranges": [
+        [
+          1,
+          22
+        ]
+      ],
+      "note": "Complete dependency manifest.",
+      "bytes": 566,
+      "sha256": "8a4219eeb2621fecf83c9c93a830199711bf1283f8685a3e972d000c2e5d095d",
+      "git_blob_sha1": "fb865a3035de6f908ef551e2f18728dbc594c50c",
+      "lines": 22
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "aff6e123d403d9a7cb153e5d1e0a467f6da68580",
+      "review_kind": "selected-blocks",
+      "ranges": [
+        [
+          380,
+          597
+        ]
+      ],
+      "note": "Real destination writes source ledger and terminal proof; not a population model call.",
+      "bytes": 25014,
+      "sha256": "f6f4dd7f2e940247618397a1095ac3440783fad227d40b5e0073ab6f0d4750ae",
+      "git_blob_sha1": "aff6e123d403d9a7cb153e5d1e0a467f6da68580",
+      "lines": 598
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "ref": "4e3e0a4c5e1f6cd481772679565df464804b27e5",
+      "blob": "dbffbdd18cac00bcac2f17644e240029182d78c8",
+      "review_kind": "identity-locators",
+      "ranges": [],
+      "note": "Submodule declarations and function locators only; not 4987-line full review.",
+      "bytes": 190394,
+      "sha256": "985e96f1f74faa2daf055485c4984ec268ff680904b52d35505e263ecb0d01ad",
+      "git_blob_sha1": "dbffbdd18cac00bcac2f17644e240029182d78c8",
+      "lines": 4987
+    }
+  ],
+  "old_test_identity": {
+    "bytes": 16128,
+    "sha256": "75659ae27865a6f302328c17384abdecf570b88ebf5401ca903d98ffd798606c",
+    "git_blob_sha1": "3b32b51dfe2a73383d3548412e61cb5a7e4e6acc",
+    "lines": 453,
+    "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+    "ref": "3377c65d771bacc304499ae422c1574b91d3f985"
+  },
+  "not_full_repository_semantic_audit": true
+}

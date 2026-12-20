@@ -1,0 +1,92 @@
+{
+  "schema": "cached-breakpoint-v2-control-review-v1",
+  "status": "STATIC_COMPLETE_NO_REMAINING_SCOPE_BLOCKER",
+  "author_package": "14dcc25c4583378749e1527406b0aeea4b4b6a5e",
+  "source": "5669be05d043fa7e2dd25fa329e985b760b68ace",
+  "input": "21464ac3129a2104e35fed9e26953054eee9aa2e",
+  "launcher": "9e2db537e39d1b316dfd6641a58b9093ef7066de",
+  "run": "51253b5b6e0a2a05f1e1d078649b6545fba62cc4",
+  "process": "076a357a2fe2041d06619972ebd6f497087ad009",
+  "contract": "71aba581da5b1c1bd406df9f87aa165958822390",
+  "budget": "25ee7db45071edbe578ff0ea70db3a3be46bafd5",
+  "full_read_lines": {
+    "source": 668,
+    "launcher": 331
+  },
+  "exact_fix": "295ad5e6de8b440a37c85dca958845dddf83e567",
+  "historical_source": "7990fa857ba008df3ab6b80a1d6c998341100c56",
+  "historical_executed": false,
+  "payloads": [
+    {
+      "name": "SOURCE_PEER_ZH.md",
+      "git_blob": "45aa7744999aaec7c53c4ce293dd306d609e5d14",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "CARRIER_PEER_ZH.md",
+      "git_blob": "7e7111aa7e045f67d6f6a5a1f06c694a29823ec0",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "NEGATIVE_DRAFT_REVIEW.md",
+      "git_blob": "2c4e1ba6e6fa41dc3d64c5ec792c5ccd80bcc8a8",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "audit_static.py",
+      "git_blob": "3dbb805bf4484c8b98a086ad703ea87febaa337e",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "CHECKS.json",
+      "git_blob": "d89ccdb18b79bbde21ccd531faef36f7e7257c37",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "audit_carrier_static.py",
+      "git_blob": "1a6e2de1e4158cdaecae6f2be6b6f19f2ee83e57",
+      "full_Git_readback_equal": true
+    },
+    {
+      "name": "CARRIER_CHECKS.json",
+      "git_blob": "08b38f692f2a2d0f1ddfef3d538376d19aa495ee",
+      "full_Git_readback_equal": true
+    }
+  ],
+  "checks": {
+    "source": 90,
+    "carrier": 52,
+    "total": 142,
+    "all_passed": true,
+    "scope": "pure text/JSON/hash/fixed integer data only"
+  },
+  "science": {
+    "new_DP_limit": 264,
+    "new_exp": 0,
+    "new_log_limit": 5,
+    "closed_only_if_full_c_minus_primal_dual_equal": true,
+    "all_original_floors_required": true,
+    "actual": null
+  },
+  "resources": {
+    "science_files": 20,
+    "science_bytes": 4194304,
+    "parent_files": 6,
+    "parent_bytes": 2097152,
+    "combined_output_cap": 6291456,
+    "combined_memory_limit": null,
+    "cgroup": false,
+    "unknown_exit0_not_global_optimum": true
+  },
+  "reviewer_execution": {
+    "static_readers": 2,
+    "AST": false,
+    "candidate": false,
+    "DP": false,
+    "exp_log": false,
+    "model": false,
+    "H": false,
+    "CI": false,
+    "ref": false
+  }
+}
