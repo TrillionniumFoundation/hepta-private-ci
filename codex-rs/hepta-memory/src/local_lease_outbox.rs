@@ -4315,26 +4315,30 @@ fn ensure_no_unresolved_outcomes_except(
 ) -> Result<(), LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
     let mut seen_kinds = BTreeSet::new();
+    let mut current_occurrences = BTreeSet::new();
     for event in events {
-        // Historical generations remain part of the verified append-only
-        // chain, but their unresolved outcomes are no longer writable by a
-        // successor (the exact generation/fence is required for every
-        // outcome append).  Only the handle's current generation may block a
-        // normal release/rollback; expiry is the explicit quarantine path
-        // for an older generation.
-        if event.generation != generation || event.fencing_token != fencing_token {
-            continue;
-        }
+        // A successor outcome still depends on its predecessor admission.
+        // Replay the complete verified history before selecting the current
+        // generation's responsibilities; filtering first loses that admission.
         advance_outcome_state(
             &mut states,
             &mut seen_kinds,
             &event.occurrence_key,
             &event.kind,
         )?;
+        if event.generation == generation && event.fencing_token == fencing_token {
+            current_occurrences.insert(event.occurrence_key.as_str());
+        }
     }
     let unresolved = states
         .iter()
         .filter_map(|(occurrence_key, state)| {
+            // Untouched predecessor outcomes retain the existing quarantine
+            // boundary. An inherited occurrence touched by this fence must
+            // still be terminal before ordinary release or rollback.
+            if !current_occurrences.contains(occurrence_key.as_str()) {
+                return None;
+            }
             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {
                 return None;
             }
