@@ -1,6 +1,9 @@
 //! Actual host loader/provider -> existing FinalUse worker -> both real WALs.
 //! Signing/lease context is a verifier fixture, not deployed Cell/Circuit authority.
 
+#[path = "sequence_reader_host_v2_tests.rs"]
+mod async_host;
+
 use super::*;
 use crate::neuron_microbatch::recover_neuron_feature_v2;
 use codex_hepta_contracts::FinalUseAuthority;
