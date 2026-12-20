@@ -1,0 +1,92 @@
+{
+  "schema": "root.original-quality-count-reporting-correction.v1",
+  "prior_commit": "4bfff0491ef3d2a3340e98a447f3dbded64b7e20",
+  "prior_progress_blob": "640e4743745057ce954e9cf7664d59ad303feead",
+  "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/publication_media_restoration_v1/PROGRESS_ZH.md",
+  "error": "Three progress table row labels said failed count but displayed original passed counts.",
+  "corrected_label": "passed count, 32 rows per law",
+  "source": "complete original assessments/{baseline,mean,ndu}-train.json quality[].passed fields",
+  "normal_metadata_observation": {
+    "chunk_id": "ab0341",
+    "wall_time_seconds": 0.141559041,
+    "exit_code": 0,
+    "original_token_count": 248,
+    "output": "{\"baseline\": {\"sha256\": \"df1315513267fef0f1a3eb2651e134d4c16b6f5379c8dbd1576edf6df442f4b0\", \"laws\": {\"continuous_q\": {\"rows\": 32, \"passed\": 16, \"failed\": 16, \"all_pass\": false}, \"fine64_q\": {\"rows\": 32, \"passed\": 16, \"failed\": 16, \"all_pass\": false}, \"legacy_hamilton16\": {\"rows\": 32, \"passed\": 32, \"failed\": 0, \"all_pass\": true}}}, \"mean\": {\"sha256\": \"a4d253e1d10bc21ae5f3998c9427dae06449e711b3395ff4e54ee5bb314578d1\", \"laws\": {\"continuous_q\": {\"rows\": 32, \"passed\": 18, \"failed\": 14, \"all_pass\": false}, \"fine64_q\": {\"rows\": 32, \"passed\": 18, \"failed\": 14, \"all_pass\": false}, \"legacy_hamilton16\": {\"rows\": 32, \"passed\": 23, \"failed\": 9, \"all_pass\": false}}}, \"ndu\": {\"sha256\": \"059a756083f32e60eee4b9f42315166e2242bc5d7b4c7ee39e0869ba3e4a12f2\", \"laws\": {\"continuous_q\": {\"rows\": 32, \"passed\": 17, \"failed\": 15, \"all_pass\": false}, \"fine64_q\": {\"rows\": 32, \"passed\": 17, \"failed\": 15, \"all_pass\": false}, \"legacy_hamilton16\": {\"rows\": 32, \"passed\": 27, \"failed\": 5, \"all_pass\": false}}}}\n"
+  },
+  "counts": {
+    "baseline": {
+      "sha256": "df1315513267fef0f1a3eb2651e134d4c16b6f5379c8dbd1576edf6df442f4b0",
+      "laws": {
+        "continuous_q": {
+          "rows": 32,
+          "passed": 16,
+          "failed": 16,
+          "all_pass": false
+        },
+        "fine64_q": {
+          "rows": 32,
+          "passed": 16,
+          "failed": 16,
+          "all_pass": false
+        },
+        "legacy_hamilton16": {
+          "rows": 32,
+          "passed": 32,
+          "failed": 0,
+          "all_pass": true
+        }
+      }
+    },
+    "mean": {
+      "sha256": "a4d253e1d10bc21ae5f3998c9427dae06449e711b3395ff4e54ee5bb314578d1",
+      "laws": {
+        "continuous_q": {
+          "rows": 32,
+          "passed": 18,
+          "failed": 14,
+          "all_pass": false
+        },
+        "fine64_q": {
+          "rows": 32,
+          "passed": 18,
+          "failed": 14,
+          "all_pass": false
+        },
+        "legacy_hamilton16": {
+          "rows": 32,
+          "passed": 23,
+          "failed": 9,
+          "all_pass": false
+        }
+      }
+    },
+    "ndu": {
+      "sha256": "059a756083f32e60eee4b9f42315166e2242bc5d7b4c7ee39e0869ba3e4a12f2",
+      "laws": {
+        "continuous_q": {
+          "rows": 32,
+          "passed": 17,
+          "failed": 15,
+          "all_pass": false
+        },
+        "fine64_q": {
+          "rows": 32,
+          "passed": 17,
+          "failed": 15,
+          "all_pass": false
+        },
+        "legacy_hamilton16": {
+          "rows": 32,
+          "passed": 27,
+          "failed": 5,
+          "all_pass": false
+        }
+      }
+    }
+  },
+  "scientific_data_modified": false,
+  "thresholds_modified": false,
+  "training_selected": null,
+  "scientific_runs": 0,
+  "prior_commit_retained": true
+}
