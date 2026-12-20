@@ -77,27 +77,41 @@ impl DestinationDedupeStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sqlx_error)?;
-        if let Some(row) = sqlx::query(
-            "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
+        let admission: Result<Option<DestinationApplyReceipt>, DurableOperationError> = async {
+            if let Some(row) = sqlx::query(
+                "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
                     outcome_digest, applied_at_ms
              FROM destination_operation_dedupe
              WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(identity.destination.as_str())
-        .bind(identity.scope_id.as_str())
-        .bind(identity.operation_id.as_str())
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(sqlx_error)?
-        {
-            let receipt = decode_receipt(&row)?;
-            if receipt.semantic_digest != semantic_digest
-                || receipt.identity.payload_digest != identity.payload_digest
+            )
+            .bind(identity.destination.as_str())
+            .bind(identity.scope_id.as_str())
+            .bind(identity.operation_id.as_str())
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(sqlx_error)?
             {
-                return Err(DurableOperationError::Conflict(
-                    identity.operation_id.clone(),
-                ));
+                let receipt = decode_receipt(&row)?;
+                if receipt.semantic_digest != semantic_digest
+                    || receipt.identity.payload_digest != identity.payload_digest
+                {
+                    return Err(DurableOperationError::Conflict(
+                        identity.operation_id.clone(),
+                    ));
+                }
+                return Ok(Some(receipt));
             }
+            Ok(None)
+        }
+        .await;
+        let receipt = match admission {
+            Ok(receipt) => receipt,
+            Err(error) => {
+                tx.rollback().await.map_err(sqlx_error)?;
+                return Err(error);
+            }
+        };
+        if let Some(receipt) = receipt {
             tx.commit().await.map_err(sqlx_error)?;
             return Ok(DestinationApplyStart::AlreadyApplied(receipt));
         }
@@ -182,16 +196,24 @@ impl DestinationApplyTransaction {
         mut self,
         outcome_digest: Digest32,
     ) -> Result<DestinationApplyReceipt, DurableOperationError> {
-        if outcome_digest.is_zero() {
-            return Err(DurableOperationError::Invalid("destination outcome digest"));
-        }
-        let applied_at = now_millis()?;
+        let preparation = if outcome_digest.is_zero() {
+            Err(DurableOperationError::Invalid("destination outcome digest"))
+        } else {
+            now_millis()
+        };
+        let applied_at = match preparation {
+            Ok(applied_at) => applied_at,
+            Err(error) => {
+                self.rollback().await?;
+                return Err(error);
+            }
+        };
         let mut tx = self.tx.take().ok_or_else(|| {
             DurableOperationError::Unavailable(
                 "destination transaction already completed".to_owned(),
             )
         })?;
-        sqlx::query(
+        let inserted = sqlx::query(
             "INSERT INTO destination_operation_dedupe (
                 destination, scope_id, operation_id, semantic_digest, payload_digest,
                 outcome_digest, applied_at_ms
@@ -205,8 +227,12 @@ impl DestinationApplyTransaction {
         .bind(outcome_digest.as_array().as_slice())
         .bind(applied_at)
         .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
+        .await;
+        if let Err(error) = inserted {
+            let error = sqlx_error(error);
+            tx.rollback().await.map_err(sqlx_error)?;
+            return Err(error);
+        }
         tx.commit().await.map_err(sqlx_error)?;
         Ok(DestinationApplyReceipt {
             identity: self.identity,
