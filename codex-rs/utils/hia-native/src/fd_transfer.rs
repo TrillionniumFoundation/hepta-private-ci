@@ -1,4 +1,4 @@
-//! Synchronous write-all consumer of the HIA inherited-descriptor state machine.
+//! Synchronous exact-read and write-all consumers of the HIA inherited-descriptor state machine.
 //! Progress, short writes and EINTR transitions remain inside HIA.
 use std::fs::File;
 use std::io;
@@ -6,9 +6,11 @@ use std::os::fd::AsRawFd;
 
 const INIT: u32 = 0;
 const ADVANCE: u32 = 1;
+const READ: u32 = 0;
 const WRITE: u32 = 1;
 const ACTIVE: u32 = 1;
 const COMPLETE: u32 = 2;
+const EOF: u32 = 3;
 const AGAIN: u32 = 4;
 const ERROR: u32 = 6;
 const ZERO_WRITE: u32 = 8;
@@ -32,13 +34,19 @@ fn invalid_state() -> io::Error {
     )
 }
 
-fn check_state(state: &[u64; 10], status: u32, fd: i32, data: &[u8]) -> io::Result<()> {
+fn check_state(
+    state: &[u64; 10],
+    status: u32,
+    mode: u32,
+    fd: i32,
+    data: &[u8],
+) -> io::Result<()> {
     let length = data.len() as u64;
     if state[..6]
         != [
             STATE_MAGIC,
             1,
-            u64::from(WRITE),
+            u64::from(mode),
             u64::from(fd as u32),
             data.as_ptr() as u64,
             length,
@@ -51,7 +59,9 @@ fn check_state(state: &[u64; 10], status: u32, fd: i32, data: &[u8]) -> io::Resu
     }
     match status {
         COMPLETE if state[6] == length && state[8] == 0 => Ok(()),
-        ACTIVE | ZERO_WRITE if state[6] < length && state[8] == 0 => Ok(()),
+        ACTIVE if state[6] < length && state[8] == 0 => Ok(()),
+        EOF if mode == READ && state[6] < length && state[8] == 0 => Ok(()),
+        ZERO_WRITE if mode == WRITE && state[6] < length && state[8] == 0 => Ok(()),
         AGAIN if state[6] < length && state[8] == 11 => Ok(()),
         ERROR
             if state[6] < length
@@ -89,7 +99,7 @@ pub fn write_all(file: &mut File, contents: &[u8]) -> io::Result<()> {
                 contents.len() as u64,
             )
         };
-        check_state(&state, status, fd, contents)?;
+        check_state(&state, status, WRITE, fd, contents)?;
         match status {
             COMPLETE => return Ok(()),
             ACTIVE => action = ADVANCE,
@@ -104,3 +114,47 @@ pub fn write_all(file: &mut File, contents: &[u8]) -> io::Result<()> {
         }
     }
 }
+
+/// Fill the mutable slice from the borrowed file's existing offset.
+///
+/// HIA owns progress, short reads and EINTR. EOF returns UnexpectedEof and
+/// WouldBlock returns to the caller. A failure can leave a consumed prefix;
+/// the operation never seeks, repairs the file or resubmits that prefix.
+pub fn read_exact(file: &mut File, contents: &mut [u8]) -> io::Result<()> {
+    let fd = file.as_raw_fd();
+    let mut state = [0u64; 10];
+    let mut action = INIT;
+    loop {
+        // SAFETY: state is exclusive, aligned and disjoint from the exclusive
+        // mutable slice. The borrowed file and both regions remain alive for
+        // this call sequence. READ may modify only this slice. The native ABI
+        // accepts the same pointer representation for READ and WRITE modes.
+        let status = unsafe {
+            codex_hia_fd_transfer(
+                state.as_mut_ptr(),
+                action,
+                READ,
+                fd,
+                contents.as_mut_ptr().cast_const(),
+                contents.len() as u64,
+            )
+        };
+        check_state(&state, status, READ, fd, contents)?;
+        match status {
+            COMPLETE => return Ok(()),
+            ACTIVE => action = ADVANCE,
+            ERROR | AGAIN => return Err(io::Error::from_raw_os_error(state[8] as i32)),
+            EOF => {
+                return Err(io::Error::new(
+                    io::ErrorKind::UnexpectedEof,
+                    "failed to fill whole buffer",
+                ));
+            }
+            _ => return Err(invalid_state()),
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "fd_transfer_tests.rs"]
+mod tests;
