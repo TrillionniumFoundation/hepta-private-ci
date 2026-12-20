@@ -30,6 +30,15 @@ NATIVE_KERNEL_TESTS = (
 )
 
 COMMON_LIFECYCLE_TESTS = (
+    "effective_plugin_change::tests::retained_plugin_callback_does_not_keep_runtime_owners_alive",
+    "effective_plugin_change::tests::queued_plugin_callback_does_not_retain_or_revive_retired_owners",
+    "effective_plugin_change::tests::shutdown_joins_entered_plugin_work_before_releasing_runtime_owners",
+    "effective_plugin_change::tests::shutdown_waits_for_entered_config_persistence_before_releasing_runtime_owners",
+    "effective_plugin_change::tests::plugin_worker_shutdown_joins_pending_owner_before_returning",
+    "thread_state::listener_shutdown_tests::shutdown_joins_a_listener_waiting_with_thread_state_locked",
+    "thread_state::listener_shutdown_tests::shutdown_joins_listener_tasks_after_their_thread_entry_is_removed",
+    "thread_state::listener_shutdown_tests::shutdown_rejects_late_listener_registration_without_polling_it",
+    "thread_state::listener_shutdown_tests::shutdown_cancellation_keeps_the_drain_and_later_waiters_join_it",
     "otel_reloader::tests::shutdown_waits_for_retired_provider_after_current_provider_finishes",
 )
 

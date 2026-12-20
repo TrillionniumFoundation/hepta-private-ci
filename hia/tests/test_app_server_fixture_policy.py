@@ -52,7 +52,7 @@ class AppFixturePolicy(unittest.TestCase):
 
     def test_both_modes_keep_every_old_identity_and_only_the_reviewed_additions(self):
         old = json.loads(FIXTURE.read_text())
-        for native, new_count in ((False, 5), (True, 8)):
+        for native, new_count in ((False, 14), (True, 17)):
             with self.subTest(native=native):
                 result = self.admit(inventory(native), native)
                 self.assertEqual(result["compiled_test_count"], 1347 + new_count)
@@ -120,7 +120,7 @@ class AppFixturePolicy(unittest.TestCase):
                  for binary, name in selection["selected_test_ids"]]
         log = ("using zsh path for zsh-fork test: /qualified/zsh\n" * 4)
         result = policy.admit_result(selection, cases, ["2"], log)
-        self.assertEqual(result["executed_test_count"], 1350)
+        self.assertEqual(result["executed_test_count"], 1359)
         for bad_cases in (cases[:-1], cases + [cases[0]]):
             with self.assertRaisesRegex(ValueError, "JUnit differs"):
                 policy.admit_result(selection, bad_cases, ["2"], log)
