@@ -1,5 +1,6 @@
 //! The final witness read must not hide a concurrent CURRENT revocation.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::sync::atomic::AtomicBool;
 
 struct RevokeOnWitnessRead {

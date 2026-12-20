@@ -1,6 +1,7 @@
 //! Original readback/drain regressions composed with the current universal stop.
 //! Active recovery and stopped read-only observation are separate cases.
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn owner_drain_closes_admission_but_preserves_original_readback_and_fence() {

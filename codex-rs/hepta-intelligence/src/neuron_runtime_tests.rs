@@ -311,7 +311,9 @@ fn named_product_caller_cannot_authorize_legacy_tick() {
         Witness::default(),
     ));
     let mut model = Model { calls: 0 };
-    let rejected = run_neuron_tick_v1(&mut runtime, &mut model, tick());
+    // The product caller requires an InferenceControlModelPort; the legacy
+    // runtime entry must still refuse an unbound model without invoking it.
+    let rejected = runtime.tick(&mut model, tick());
     assert_eq!(
         rejected.err(),
         Some(NeuronRuntimeError::MissingFinalUseAuthorization)

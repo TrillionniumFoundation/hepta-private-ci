@@ -1,5 +1,6 @@
 //! Compatibility between the original execution journal and current cohort rules.
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn qualified_original() -> ProductQualificationReceiptV1 {
     let mut original = Harness::new();

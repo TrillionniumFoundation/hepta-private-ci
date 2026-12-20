@@ -285,7 +285,8 @@ async fn invoke(
         &intent.destination_id,
         &intent.run_id,
         &intent.step_id,
-    )?;
+    )
+    .map_err(|error| format!("provider effect fixture binding: {error:?}"))?;
     Ok(driver
         .dispatch(AuthorizedProviderEffectRequest {
             operation_intent: &operation,

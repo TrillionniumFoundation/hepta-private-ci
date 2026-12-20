@@ -9,7 +9,8 @@ fn plan() -> Result<ActionCheckPlanV1, Box<dyn std::error::Error + Send + Sync>>
     Ok(ActionCheckPlanV1 {
         binding: ActionSkillBindingV1 {
             provider_intent: ProviderEffectIntent::new(
-                ProviderEffectKey::for_logical_effect("destination", "effect")?,
+                ProviderEffectKey::for_logical_effect("destination", "effect")
+                    .map_err(|error| format!("provider effect fixture binding: {error:?}"))?,
                 Sha256Digest::for_bytes(b"payload"),
             ),
             effect_intent_digest: Sha256Digest::for_bytes(b"intent"),

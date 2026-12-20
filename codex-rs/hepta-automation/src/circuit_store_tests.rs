@@ -396,22 +396,22 @@ async fn bounded_circuit_migration_coexists_with_existing_v1_definition() {
         "legacy-dag",
         /*version*/ 1,
         /*predecessor_digest*/ None,
-        CircuitProgramV1 {
-            entry_node: "work".to_string(),
-            nodes: vec![
-                CircuitNodeV1::new("work", CircuitNodeRoleV1::Decide),
-                CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
-                CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
-            ],
-            edges: vec![
-                CircuitEdgeV1::new("work", "success"),
-                CircuitEdgeV1::new("work", "failure"),
-            ],
+        "work",
+        vec![
+            CircuitNodeV1::new("work", CircuitNodeRoleV1::Decide),
+            CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
+            CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
+        ],
+        vec![
+            CircuitEdgeV1::new("work", "success"),
+            CircuitEdgeV1::new("work", "failure"),
+        ],
+        CircuitExecutionRequirementsV1 {
             capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("bundle"),
+            resource_profile_digest: digest("resources"),
         },
-        digest("route"),
-        digest("bundle"),
-        digest("resources"),
     )
     .expect("V1 candidate");
     let (legacy, _) = v1.compile_taskflow().expect("compile V1");

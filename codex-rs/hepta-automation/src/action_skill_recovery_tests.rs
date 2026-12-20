@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn retained_provider_keys_are_shared_with_the_current_authorized_owner() {

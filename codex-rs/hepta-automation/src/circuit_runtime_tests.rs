@@ -205,23 +205,23 @@ fn v1_cycle_validation_remains_an_independent_compatibility_gate() {
         "legacy-loop",
         /*version*/ 1,
         /*predecessor_digest*/ None,
-        CircuitProgramV1 {
-            entry_node: "work".to_string(),
-            nodes: vec![
-                CircuitNodeV1::new("work", CircuitNodeRoleV1::Decide),
-                CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
-                CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
-            ],
-            edges: vec![
-                CircuitEdgeV1::new("work", "work"),
-                CircuitEdgeV1::new("work", "success"),
-                CircuitEdgeV1::new("work", "failure"),
-            ],
+        "work",
+        vec![
+            CircuitNodeV1::new("work", CircuitNodeRoleV1::Decide),
+            CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
+            CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
+        ],
+        vec![
+            CircuitEdgeV1::new("work", "work"),
+            CircuitEdgeV1::new("work", "success"),
+            CircuitEdgeV1::new("work", "failure"),
+        ],
+        CircuitExecutionRequirementsV1 {
             capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("bundle"),
+            resource_profile_digest: digest("resources"),
         },
-        digest("route"),
-        digest("bundle"),
-        digest("resources"),
     );
     assert!(result.is_err());
     definition()
