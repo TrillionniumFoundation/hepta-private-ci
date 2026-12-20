@@ -31,7 +31,7 @@ pub async fn run<C: TurnOwner, I: InferenceOwner, E: EffectOwner>(
     if remaining.is_zero() {
         return timeout(
             limits.cancellation_timeout,
-            cancel(context, inference, effects, binding),
+            cancel(context, inference, effects, binding, limits),
         )
         .await
         .unwrap_or(Ok(Outcome::CancellationPending));
@@ -51,14 +51,14 @@ pub async fn run<C: TurnOwner, I: InferenceOwner, E: EffectOwner>(
             // Record and request cancellation before returning the original error.
             let _ = timeout(
                 limits.cancellation_timeout,
-                cancel(context, inference, effects, binding),
+                cancel(context, inference, effects, binding, limits),
             )
             .await;
             Err(error)
         }
         None => timeout(
             limits.cancellation_timeout,
-            cancel(context, inference, effects, binding),
+            cancel(context, inference, effects, binding, limits),
         )
         .await
         .unwrap_or(Ok(Outcome::CancellationPending)),
@@ -78,7 +78,9 @@ async fn drive<C: TurnOwner, I: InferenceOwner, E: EffectOwner>(
         let transition = match &frame.phase {
             Phase::Complete(output) => return Ok(Outcome::Completed(output.clone())),
             Phase::Cancelled => return Ok(Outcome::Cancelled),
-            Phase::CancelRequested => return cancel(context, inference, effects, binding).await,
+            Phase::CancelRequested => {
+                return cancel(context, inference, effects, binding, limits).await;
+            }
             Phase::Model(request) => {
                 let output = match inference.open_or_reconcile(binding, request).await? {
                     ModelSession::Completed(output) => output,
@@ -125,7 +127,7 @@ async fn drive<C: TurnOwner, I: InferenceOwner, E: EffectOwner>(
                 validate_calls(&output.calls, limits)?;
                 if output.text.len() > limits.maximum_output_bytes
                     || output.usage.output_tokens > request.maximum_output_tokens
-                    || output.usage.input_tokens != request.input_tokens
+                    || output.usage.input_tokens > request.maximum_provider_input_tokens
                     || frame
                         .consumed_tokens
                         .checked_add(output.usage.input_tokens)
@@ -217,13 +219,17 @@ async fn cancel<C: TurnOwner, I: InferenceOwner, E: EffectOwner>(
     inference: &mut I,
     effects: &mut E,
     binding: &TurnBinding,
+    limits: &Limits,
 ) -> Result<Outcome> {
     let mut frame = context.load(binding).await?;
     if frame.binding != *binding {
         return Err(Error::Contract("cancellation binding"));
     }
     match &frame.phase {
-        Phase::Complete(output) => return Ok(Outcome::Completed(output.clone())),
+        Phase::Complete(output) => {
+            validate_frame(&frame, binding, limits)?;
+            return Ok(Outcome::Completed(output.clone()));
+        }
         Phase::Cancelled => return Ok(Outcome::Cancelled),
         Phase::CancelRequested => {}
         Phase::Model(_) | Phase::Tools { .. } => {
@@ -253,11 +259,12 @@ fn validate_frame(frame: &Frame, binding: &TurnBinding, limits: &Limits) -> Resu
     if let Phase::Model(request) = &frame.phase {
         if request.payload.is_empty()
             || request.input_tokens == 0
+            || request.input_tokens > request.maximum_provider_input_tokens
             || request.payload.len() > limits.maximum_context_bytes
             || request.maximum_output_tokens == 0
             || frame
                 .consumed_tokens
-                .checked_add(request.input_tokens)
+                .checked_add(request.maximum_provider_input_tokens)
                 .and_then(|v| v.checked_add(request.maximum_output_tokens))
                 .is_none_or(|v| v > limits.maximum_total_tokens)
         {

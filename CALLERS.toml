@@ -63,7 +63,18 @@ required_boundary_ids = [
   "cell_q24_model_material_owner_recover",
   "cell_q24_model_material_owner_commit",
   "cell_q24_model_material_owner_readback",
-  "cell_q24_original_training_observation"
+  "cell_q24_original_training_observation",
+  "cell_learning_evaluation_receipt_prepare",
+  "learning_evidence_original_owner_readback",
+  "cell_completed_evaluation_readback",
+  "learning_original_evaluation_key",
+  "learning_original_evaluation_receipt_create",
+  "learning_original_evaluation_receipt_recover",
+  "learning_original_evaluation_receipt_attest",
+  "learning_original_evaluation_receipt_readback",
+  "cell_learning_evaluation_original_readback",
+  "learning_evidence_original_owner_constructor",
+  "root_learning_original_stage_assembly"
 ]
 
 [[boundary]]
@@ -915,3 +926,230 @@ sequence = ["scope.validate_snapshot(restored.snapshot())?", "else if restored.s
 [[protected_file.required_function_order]]
 function = "fn process("
 sequence = ["self.require_frozen_scope(&request)?", "LearningIterationCoordinatorV1::from_snapshot(snapshot)?", "scope.validate_snapshot(restored.snapshot())?", "else if restored.snapshot().requires_scoped_owner_v2()", "return Err(LearningIterationRuntimeErrorV1::WrongScope)", "self.ports.execute_stage(coordinator.snapshot(), stage)", "if self.scope.is_none()", "LearningIterationObservationV1::TrainingNoUpdateV2(_)", "LearningIterationObservationV1::LocalDecisionV2(_)", "return Err(LearningIterationRuntimeErrorV1::WrongScope)", "authenticate_iteration_receipt_v1(", "scope.validate_observation(&receipt.observation)?", "coordinator.record(receipt, clock()?)?", ".checkpoint(previous, coordinator.snapshot())"]
+
+# Original Evaluation receipt custody follows the current split owner and closed Trainer operation.
+[[boundary]]
+id = "cell_learning_evaluation_receipt_prepare"
+symbol = "prepare_cell_learning_evaluation_v1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_learning_evaluation.rs"
+definition_markers = ["pub fn prepare_cell_learning_evaluation_v1", "revalidate_product_qualification_v1(", "coordinator.record(prepared.clone(), prepared.observed_unix_seconds)?"]
+product_callers = ["codex-rs/hepta-agentd/src/learning_iteration_evaluation_evidence.rs", "codex-rs/hepta-agentd/src/cell_q24_model_projection.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs", "codex-rs/hepta-agentd/src/authority_host_q24_evaluation_execute.rs"]
+caller_markers = ["prepare_cell_learning_evaluation_v1("]
+
+[[boundary]]
+id = "learning_evidence_original_owner_readback"
+symbol = "LearningIterationEvidenceClientV1::readback"
+receiver_type = "LearningIterationEvidenceClientV1"
+definition_path = "codex-rs/hepta-agentd/src/learning_iteration_evidence_client.rs"
+definition_markers = ["pub async fn readback(", "learning_iteration_receipt_signing_bytes_v1(receipt)?", ".verify(role, &signature, &payload, now)"]
+product_callers = ["codex-rs/hepta-agentd/src/learning_iteration_evaluation_evidence.rs", "codex-rs/hepta-agentd/src/learning_iteration_generation_evidence.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_training_source.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_training_operation.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_qualification_sources.rs"]
+caller_markers = []
+
+[[boundary]]
+id = "cell_completed_evaluation_readback"
+symbol = "CellEvaluationRunnerV1::readback_completed"
+receiver_type = "CellEvaluationRunnerV1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation.rs"
+definition_markers = ["pub fn readback_completed(", "plan.require_journals(journals)?", "request.plan != &plan.product", ".readback_temporal_comparison(request, executions)"]
+product_callers = ["codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"]
+caller_markers = ["runner.readback_completed(", "clock: &clock,", "key: &self.execution,"]
+
+[[boundary]]
+id = "learning_original_evaluation_key"
+symbol = "product_evaluation_execution_key_v1"
+definition_path = "codex-rs/hepta-intelligence-eval/src/product_execution.rs"
+definition_markers = ["pub fn product_evaluation_execution_key_v1(", "plan.validate_integrity()?", "plan.receipt_seal.as_array()"]
+product_callers = ["codex-rs/hepta-agentd/src/neuron_cell_evaluation_owner.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs", "codex-rs/hepta-agentd/src/authority_host_q24_evaluation_execution.rs", "codex-rs/hepta-agentd/src/neuron_cell_evaluation_qualification_binding.rs"]
+caller_markers = ["product_evaluation_execution_key_v1("]
+call_pattern = "\\bproduct_evaluation_execution_key_v1\\s*\\("
+
+[[boundary]]
+id = "learning_original_evaluation_receipt_create"
+symbol = "OriginalCellEvaluationReceiptOwnerV1::create"
+receiver_type = "OriginalCellEvaluationReceiptOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"
+definition_markers = ["pub fn create("]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_evaluation_handoff.rs"]
+caller_markers = ["trainer.require_training(&training, &scope)?", "OriginalCellEvaluationReceiptOwnerV1::create(", "self.receipt_file,", "self.receipt_witness,", "self.key,"]
+
+[[boundary]]
+id = "learning_original_evaluation_receipt_recover"
+symbol = "OriginalCellEvaluationReceiptOwnerV1::recover"
+receiver_type = "OriginalCellEvaluationReceiptOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"
+definition_markers = ["pub fn recover("]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_evaluation_handoff.rs"]
+caller_markers = ["trainer.require_training(&training, &scope)?", "OriginalCellEvaluationReceiptOwnerV1::recover(", "self.receipt_file,", "self.receipt_witness,", "self.key,"]
+
+[[boundary]]
+id = "learning_original_evaluation_receipt_attest"
+symbol = "OriginalCellEvaluationReceiptOwnerV1::attest_original_completion"
+receiver_type = "OriginalCellEvaluationReceiptOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"
+definition_markers = ["pub async fn attest_original_completion<"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "learning_original_evaluation_receipt_readback"
+symbol = "OriginalCellEvaluationReceiptOwnerV1::readback"
+receiver_type = "OriginalCellEvaluationReceiptOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"
+definition_markers = ["pub async fn readback<"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "cell_learning_evaluation_original_readback"
+symbol = "read_cell_learning_evaluation_v1"
+definition_path = "codex-rs/hepta-agentd/src/learning_iteration_evaluation_evidence.rs"
+definition_markers = ["pub async fn read_cell_learning_evaluation_v1", "trainer.readback(request.snapshot, training).await?", "evaluator.readback(request.snapshot, &receipt).await?", "verify_signed_actor_separation(&generator, &observer, now)"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "learning_evidence_original_owner_constructor"
+symbol = "LearningIterationEvidenceClientV1::from_owner_stream"
+definition_path = "codex-rs/hepta-agentd/src/learning_iteration_evidence_client.rs"
+definition_markers = ["pub fn from_owner_stream(", "let same_uid", "expected.snapshot() != &initial", "RootObservationStream::from_stream_for_uid("]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "root_learning_original_stage_assembly"
+symbol = "AgentdConfig::with_root_learning_stage_owners"
+definition_path = "codex-rs/hepta-agentd/src/config_root_learning.rs"
+definition_markers = ["pub fn with_root_learning_stage_owners(", "self.root_learning_inputs.take()", "inputs.into_learning_runtime(stages, verifier, capacity)?", "self.with_learning_iteration_bootstrap(bootstrap)?"]
+product_callers = []
+caller_markers = []
+call_pattern = "(?:\\.\\s*|[A-Za-z_]\\w*\\s*::\\s*)with_root_learning_stage_owners\\s*\\("
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_owner.rs"
+required = ["pub struct OriginalCellEvaluationReceiptOwnerV1", "SystemTime::now()", "key: &self.execution,", "ProductEvaluationExecutionStoreErrorV1::Conflict", "mod operation;", "pub(crate) use sources::ReceiptSources;", "enum HostOrigin {", "host_origin: HostOrigin::FreshCreate", "host_origin: HostOrigin::ReadbackOnly", "self.attest_sources_with_training(source, TrainingRead::Independent)", "self.readback_sources_with_training(source, TrainingRead::Independent)", "shared external Trainer observation cannot replace original Q24 readback"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+required_order = [["impl<E: ProductEvaluationExecutionStoreV1> ProductEvaluationExecutionStoreV1", "fn claim(", "Err(ProductEvaluationExecutionStoreErrorV1::Rejected)", "fn complete(", "Err(ProductEvaluationExecutionStoreErrorV1::Rejected)", "fn readback(", "if key != self.key", "return Err(ProductEvaluationExecutionStoreErrorV1::Conflict)", "ProductEvaluationExecutionStoreV1::readback(self.inner, key)"], ["fn attest_original_completion<", "self.attest_original_sources(source.into()).await", "fn readback<"], ["fn readback<", "self.readback_sources(source.into()).await", "fn create("], ["fn attest_original_sources<", "self.attest_sources_with_training(source, TrainingRead::Independent)", ".await", "fn readback_sources<"], ["fn readback_sources<", "self.readback_sources_with_training(source, TrainingRead::Independent)", ".await", "fn original_host_profile("], ["fn prepare<", "LearningIterationCoordinatorV1::from_snapshot(source.snapshot.clone())?", "self.config.scope.validate_snapshot(source.snapshot)?", "source.snapshot.request != self.config.training.request", "starts_with(&self.config.training.receipts)", "source.context.evaluator != self.config.signing.signer.principal", "let clock = || now()", "runner.readback_completed(", "clock: &clock,", "key: &self.execution,", "prepare_cell_learning_evaluation_v1(", "get(self.config.training.receipts.len())", ".is_some_and(|saved| saved != &receipt)", "Ok((receipt, evaluation))", "fn authenticate_roles<"], ["fn authenticate_roles<", "let now = now()?", "config.verifier.require_signer_binding(", "LearningEvidenceRoleV1::Generator", "learning_iteration_receipt_signing_bytes_v1(self.training()?)?", "qualification_bundle(execution, source.context)?", "evaluation_signing_payload_v2(", "LearningEvidenceRoleV1::Evaluator", "generator.principal() != &source.context.generator", "generator.principal().principal_id != self.config.training.owners.trainer", "evaluator.principal() != &config.signer.principal", "evaluator.controller_id() != &config.signer.controller_id", "verify_signed_actor_separation(&generator, &evaluator, now)?", "fn validate_config("]]
+
+[[protected_file.required_function_order]]
+function = "fn create("
+sequence = ["validate_config(&config, &key)?", "LearningOwnerJournalV1::create(file, witness, saved.binding_digest)?", "Ok(Self"]
+top_level = ["let (execution, saved) = validate_config(&config, &key)?"]
+
+[[protected_file.required_function_order]]
+function = "fn recover("
+sequence = ["validate_config(&config, &key)?", "LearningOwnerJournalV1::recover(file, witness, saved.binding_digest)?", "Ok(Self"]
+top_level = ["let (execution, saved) = validate_config(&config, &key)?"]
+
+[[protected_file.required_function_order]]
+function = "fn validate_config("
+sequence = ["LearningIterationCoordinatorV1::from_snapshot(config.training.clone())?", "config.scope.validate_snapshot(&config.training)?", "coordinator.next_stage() != Some(LearningIterationStageV1::Evaluation)", "key.verifying_key().to_bytes() != signing.signer.verifying_key", "signing.signer.principal.principal_id != config.training.owners.evaluator", "config.training.owners.evidence_trust_digest != signing.verifier.trust_digest()", "config.training.request.envelope.objective_digest != signing.verifier.objective_digest()", "config.plan.product_plan() != &signing.plan", "signing.verifier.require_signer_binding(", "product_evaluation_execution_key_v1(", "config.training.head_digest.as_array()", "config.scope.binding().as_array()", "execution.binding_digest.as_array()", "signing.verifier.trust_digest().as_array()"]
+top_level = ["config.scope.validate_snapshot(&config.training)?", "signing.verifier.require_signer_binding("]
+
+[[protected_file.required_function_order]]
+function = "fn original_training_evidence("
+sequence = ["match (trainer, training)", "OriginalCellEvaluationTrainerReadbackV1::External(client)", ".receipt_evidence(", "OriginalCellEvaluationTrainerReadbackV1::External(client)", "snapshot,", "&self.config,", "OriginalCellEvaluationTrainerReadbackV1::OriginalQ24(_)", "TrainingRead::Independent", "OriginalCellEvaluationTrainerReadbackV1::readback(", "&original,", "snapshot,", "self.training()?", "OriginalCellEvaluationTrainerReadbackV1::OriginalQ24(_)", "TrainingRead::Operation(_)", "Err(OwnerError::Binding("]
+
+[[protected_file.required_function_order]]
+function = "fn require_original_host_completed("
+sequence = ["learning_iteration_receipt_signing_bytes_v1(receipt)?", "learning_owner_evidence::encode(&payload, signed)?", "if self.journal.read(&self.saved)? != expected", "return Err(OwnerError::CommitUncertain.into())"]
+
+[[protected_file.required_function_order]]
+function = "fn into_original_evaluation_host("
+sequence = ["fn into_original_evaluation_host(", "crate::OriginalCellEvaluationHostV1::from_original_receipt_owner(self, panel)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_operation.rs"
+required = ["impl<W: AnchorWitnessStore> OriginalCellEvaluationReceiptOwnerV1<W>", "pub(super) async fn attest_sources_with_training<", "pub(super) async fn readback_sources_with_training<", "self.host_origin = HostOrigin::ReadbackOnly;", "if self.journal.read(&self.saved)? != bytes"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+required_order = [["fn attest_with_training<", "self.attest_sources_with_training(source.into(), training)", ".await", "fn readback_with_training<"], ["fn readback_with_training<", "self.readback_sources_with_training(source.into(), training)", ".await", "fn attest_sources_with_training<"], ["fn attest_sources_with_training<", "self.host_origin = HostOrigin::ReadbackOnly", "if now()? >= self.config.training.request.envelope.expiry_unix_seconds", "let prepared = self.prepare(&mut source)?", ".original_training_evidence(source.trainer, source.snapshot, training)", ".await?", "self.authenticate_roles(&source, &prepared.1, &observed_training)?", "if self.prepare(&mut source)? != prepared", "learning_iteration_receipt_signing_bytes_v1(&prepared.0)?", "self.journal.commit_once(&self.saved, ||", "let issued_at = now()?", "if issued_at >= self.config.training.request.envelope.expiry_unix_seconds", "key.sign(&signed.signing_bytes()).to_bytes()", "config.verifier.verify(", "learning_owner_evidence::encode(&payload, &signed)", "self.authenticate_completed(&mut source, prepared, &bytes, training)", ".await", "fn readback_sources_with_training<"], ["fn readback_sources_with_training<", "let prepared = self.prepare(&mut source)?", "let bytes = self.journal.read(&self.saved)?", "self.authenticate_completed(&mut source, prepared, &bytes, training)", ".await", "fn authenticate_completed<"], ["fn authenticate_completed<", "learning_owner_evidence::decode(bytes)?", "if payload != learning_iteration_receipt_signing_bytes_v1(&prepared.0)?", ".original_training_evidence(source.trainer, source.snapshot, training)", ".await?", "if self.prepare(source)? != prepared", "self.authenticate_roles(source, &prepared.1, &observed_training)?", ".verify(LearningEvidenceRoleV1::Evaluator, &signed, &payload, now()?)?", "verified.principal() != &config.signer.principal", "verified.controller_id() != &config.signer.controller_id", "signed.evidence_id != evidence_id(self.saved.binding_digest)?", "if self.journal.read(&self.saved)? != bytes", "Ok((prepared.0, signed))"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_receipt_sources.rs"
+required = ["pub struct OriginalCellEvaluationReceiptSourcesV1<", "pub(crate) struct ReceiptSources<", "pub trainer: &'a LearningIterationEvidenceClientV1,", "pub(crate) trainer: OriginalCellEvaluationTrainerReadbackV1<'a>,"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn from("
+sequence = ["snapshot: source.snapshot,", "runner: source.runner,", "journals: source.journals,", "candidate_plan: source.candidate_plan,", "baseline_plan: source.baseline_plan,", "executions: source.executions,", "qualification: source.qualification,", "context: source.context,", "evidence: source.evidence,", "timing: source.timing,", "trainer: OriginalCellEvaluationTrainerReadbackV1::External(source.trainer)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_training_source.rs"
+required = ["pub(crate) enum OriginalCellEvaluationTrainerReadbackV1<'a>", "External(&'a LearningIterationEvidenceClientV1)", "OriginalQ24(&'a OriginalCellQ24TrainingReadbackV1)"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn readback("
+sequence = ["Self::External(client)", "let client: &LearningIterationEvidenceClientV1 = client;", "client.readback(snapshot, receipt).await", "Self::OriginalQ24(original)", "let original: &OriginalCellQ24TrainingReadbackV1 = original;", "original.readback(snapshot, receipt).await"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_training_operation.rs"
+required = ["pub(crate) struct TrainingOperation {", "trainer: Arc<LearningIterationEvidenceClientV1>,", "pub(crate) enum TrainingRead<'a>", "Operation(&'a TrainingOperation)"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn begin("
+sequence = ["trainer,", "context: context.clone()", "original.read_original().await?", "Ok(original)"]
+
+[[protected_file.required_function_order]]
+function = "fn finish("
+sequence = ["fn finish(", "self.read_original().await"]
+
+[[protected_file.required_function_order]]
+function = "fn read_original("
+sequence = ["self", "context", "training", "receipts", ".last()", "LearningIterationEvidenceClientV1::readback(", "self.trainer.as_ref(),", "&self.context.training,", "receipt,", ".await", "if actual != self.context.training_evidence"]
+
+[[protected_file.required_function_order]]
+function = "fn require_member("
+sequence = ["if !Arc::ptr_eq(&self.trainer, trainer)", "TrainingOperation::require_qualification(self, trainer.as_ref(), config)"]
+
+[[protected_file.required_function_order]]
+function = "fn require_qualification("
+sequence = ["!std::ptr::eq(self.trainer.as_ref(), trainer)", "config.training != self.context.training", "config.training_evidence != self.context.training_evidence", "config.scope != self.context.scope", "config.verifier.trust_digest() != self.context.verifier.trust_digest()", "config.verifier.scope_digest() != self.context.verifier.scope_digest()", "config.verifier.objective_digest() != self.context.verifier.objective_digest()"]
+
+[[protected_file.required_function_order]]
+function = "fn receipt_evidence("
+sequence = ["config", "training", "receipts", ".last()", "match self", "Self::Independent => Ok(trainer.readback(snapshot, receipt).await?)", "Self::Operation(original)", "OriginalCellEvaluationTrainerReadbackV1::External(trainer)", "!std::ptr::eq(original.trainer.as_ref(), trainer)", "snapshot != &original.context.training", "config.training != original.context.training", "config.scope != original.context.scope", "config.signing.verifier.trust_digest()", "original.context.verifier.trust_digest()", "config.signing.verifier.scope_digest()", "original.context.verifier.scope_digest()", "config.signing.verifier.objective_digest()", "original.context.verifier.objective_digest()", "Ok(original.context.training_evidence.clone())"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_qualification_sources.rs"
+required = ["pub trainer: &'a LearningIterationEvidenceClientV1,"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn read_trainer("
+sequence = ["let trainer: &LearningIterationEvidenceClientV1 = self.trainer;", ".readback(&config.training, binding::training_receipt(config)?)", ".await?", "if original != config.training_evidence"]
+
+[[protected_file.required_function_order]]
+function = "fn prepare("
+sequence = ["let before = self.read_original(config)?", "self.read_training(config, training).await?", "let after = self.read_original(config)?", "if before != after", "let current = binding::now()?", "binding::clock_time(started_at, current)?", "binding::authenticate(config, &after, current)?"]
+
+[[protected_file.required_function_order]]
+function = "fn read_training("
+sequence = ["match training", "TrainingRead::Independent => self.read_trainer(config).await", "TrainingRead::Operation(original)", "TrainingOperation::require_qualification(original, self.trainer, config)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_q24_evaluation_handoff.rs"
+required = ["pub(crate) fn into_stage(", "pub receipt_file: File,", "pub receipt_witness: FileAnchorWitnessStore,"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn into_stage("
+sequence = ["trainer.require_training(&training, &scope)?", "OriginalCellEvaluationReceiptConfigV1 {", "training: training.clone(),", "scope: scope.clone(),", "plan: self.plan.clone(),", "signing: self.signing,", "match self.mode", "OriginalCellQ24LearningOpenV1::Create => OriginalCellEvaluationReceiptOwnerV1::create(", "self.receipt_file,", "self.receipt_witness,", "config,", "self.key,", "OriginalCellQ24LearningOpenV1::Recover", "OriginalCellEvaluationReceiptOwnerV1::recover(", "self.receipt_file,", "self.receipt_witness,", "config,", "self.key,", ".map_err(owner_error)?", "Ok(OriginalCellQ24EvaluationStageV1 {"]
+top_level = ["trainer.require_training(&training, &scope)?"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_cell_evaluation_host.rs"
+required = ["evaluator: OriginalCellEvaluationReceiptOwnerV1<FileAnchorWitnessStore>,", "shared_training: Option<Arc<crate::LearningIterationEvidenceClientV1>>", "owners: Mutex<Owners>", "execution_requested: AtomicBool::new(readback_only)"]
+forbidden = ["SigningKey::generate", "SigningKey::from_bytes", "LearningEvidenceVerifierV1::new", "LearningEvidenceTrustV1", "File::open", "UnixStream::connect", "with_root_learning_stage_owners(", "LearningIterationStageOwnerPortsV1 for", "evaluate_or_readback(", "qualify_and_persist(", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn complete_original_operation("
+sequence = ["context.authenticate(started_at)?", "self.begin_training_operation(context).await?", "let training = match operation.as_ref()", "TrainingRead::Operation(original)", "TrainingRead::Independent", ".read_original_completion(context, action, training)", ".await?", "if let Some(original) = operation", "TrainingOperation::finish(original).await?", "self.finish_original_completion(context, action, completed, &after, started_at)"]
+
+[[protected_file.required_function_order]]
+function = "fn read_original_completion("
+sequence = ["context.authenticate(started_at)?", "let before = self.read_panel(training).await?", "before.training() != &context.training", "before.training_evidence() != &context.training_evidence", "before.registration() != &context.registration", "current >= context.training.request.envelope.expiry_unix_seconds", "OriginalCellEvaluationReceiptSourcesV1 {", "snapshot: &context.training,", "qualification: before.primary().qualification(),", "trainer: primary.trainer.as_ref(),", "OriginalCellEvaluationReceiptOwnerV1::attest_with_training(", "&mut self.evaluator,", "sources,", "training,", "OriginalCellEvaluationReceiptOwnerV1::readback_with_training(", "&mut self.evaluator,", "sources,", "training,", "let after = self.read_panel(training).await?", "if before != after", "require_clock(started_at, current)?", "contract::authenticate_receipt(context, completed.0, completed.1, current)?"]
+
+[[protected_file.required_function_order]]
+function = "fn finish_original_completion("
+sequence = ["OriginalCellEvaluationReceiptOwnerV1::require_original_host_completed(", "&mut self.evaluator,", "completed.receipt(),", "completed.attestation(),", "let current = self.current_time()?", "require_clock(started_at, current)?", "current >= context.training.request.envelope.expiry_unix_seconds", "return Err(Error::CommitUncertain)", "self.authenticate_panel(after, current)?", "OriginalCellEvaluationReceiptOwnerV1::original_host_profile(&self.evaluator)", "config.signing.verifier.require_signer_binding(", "contract::authenticate_receipt(", ".is_some_and(|previous| previous != &original)", "self.retained = Some(original.clone())", "Ok(original)"]

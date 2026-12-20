@@ -13,7 +13,11 @@ A model request is frozen until a terminal observation. Preparing the following
 request uses the existing context compiler, memory and compaction owners, with
 mandatory instructions and unfinished calls protected. The loop checks payload
 bytes against their digest and enforces context, output, tool, round and total
-token bounds.
+token bounds. Compiled `input_tokens` is distinct from the explicit
+`maximum_provider_input_tokens` reservation, which includes provider framing and
+tool schemas. Preflight reserves that input bound plus output capacity; terminal
+accounting charges actual provider-reported usage. The inference owner retains
+actual usage even when it exceeds a reservation and the loop rejects the result.
 
 `InferenceOwner` owns dispatch admission and recovery. Its first call may dispatch
 an authorized request. Later calls with the same binding and request ID must
@@ -35,6 +39,9 @@ Cancellation is retained before requesting cancellation from both owners. The
 loop declares cancellation complete only after both acknowledge it. Timeout or
 unknown cancellation leaves `CancellationPending`. Persistence/owner errors
 retain the original cursor for recovery; they do not become successful results.
+Replaying a completed frame through cancellation or an expired deadline checks
+the same caller round and total-token limits as ordinary entry. An active
+turn over those limits still requests cancellation from both existing owners.
 
 ## Qualification scope
 
@@ -54,13 +61,15 @@ Run `just test -p codex-hepta-agent-loop` from the workspace.
 The optional context-v2 feature consumes the existing V2 compilation, exact
 serialization, attachment and verified current admission snapshot. It reuses
 prepare_delivery_v2, preserves the owner-serialized bytes, checks objective
-binding and reserves output capacity inside the same model profile. The
+binding and reserves provider input plus output capacity inside the same model profile. The
 returned preparation must still be bound to a real provider invocation; it
 grants no dispatch authority. Tests exercise mandatory instruction/tool
 retention during recompilation and reject revoked or foreign context. Semantic
 summarization, persisted product continuation and same-model task quality
 remain outside this adapter qualification.
 
-The default crate suite runs 26 existing tests. Run
-`just test -p codex-hepta-agent-loop --features context-v2` to include the four
-context-compiler adapter tests, for 30 tests at this revision.
+The default crate suite declares 35 tests. Run
+`just test -p codex-hepta-agent-loop --features context-v2` to include the five
+context-compiler adapter tests, for 40 test declarations at this revision.
+These counts describe the source; execution qualification requires the original
+test gates on the integrated candidate.

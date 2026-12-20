@@ -57,6 +57,7 @@ fn request(round: u32) -> ModelRequest {
         payload: "fixture-context".into(),
         context_digest: Digest32::of_bytes(b"fixture-context"),
         input_tokens: 3,
+        maximum_provider_input_tokens: 3,
         maximum_output_tokens: 10,
     }
 }
