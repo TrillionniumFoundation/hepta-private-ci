@@ -1,0 +1,26 @@
+{
+  "limits": [
+    "gamma effect applies to the entire warmup plus replay pipeline; order changes only replay because warmup is Jacobi.",
+    "gamma/4 * ||beta||^2 is exact for one linear logit pair sharing the same features after eliminating its common shift; it is not the effective function prior of the complete summed MEM/GRU.",
+    "For that single-pair illustration gamma=.1 corresponds to .05 under the margin-ridge lambda/2 convention; ordinary26 .1 is not matched function regularization.",
+    "Coercivity grants no clipped-Adam convergence or test-quality guarantee."
+  ],
+  "new_model_runs": 0,
+  "new_native_calls": 0,
+  "new_study_samples": 0,
+  "schema": "hepta.learning-regularization.independent-math-review.v1",
+  "source_imports": 0,
+  "source_path": "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/learning_regularization/MATH_PROTOCOL_ZH.md",
+  "source_sha256": "38ab9a17c08b6080b0ae8f25644c21f558e14b5bc62ac3db559c1bce28b8acd8",
+  "status": "PASS_MATH_SOURCE_ONLY",
+  "verified": [
+    "old/new macro weights 1/128 and 1/48",
+    "L2 gradient gamma*theta before joint GRU norm clipping and Adam",
+    "Jacobi/GS peer dependence",
+    "continuous coercive F_gamma for gamma>0 and existence of global minimizer",
+    "global-minimum norm bound 2F(theta_ref)/gamma; no Adam endpoint claim",
+    "two-logit minimum norm equals margin squared norm / 2",
+    "regularization/order main effects and difference-of-differences interaction",
+    "8192 warmup and 22528 replay gradient rows per learning arm"
+  ]
+}
