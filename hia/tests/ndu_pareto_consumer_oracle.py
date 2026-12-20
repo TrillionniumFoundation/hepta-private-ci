@@ -67,15 +67,18 @@ def build_consumers(work, directory, report):
          ROOT / "codex-rs/utils/hia-native/src/ndu_pareto.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+         ROOT / "codex-rs/utils/hia-native/src/ndu_preference.rs",
          ROOT / "codex-rs/utils/hia-native/src/fixed.rs",
          directory / "libcodex_hia_ndu_pareto.a",
          directory / "libcodex_hia_ndu_scalarization.a",
          directory / "libcodex_hia_ndu_aggregation.a",
+         directory / "libcodex_hia_ndu_preference.a",
          directory / "libcodex_hia_types_fixed.a")
     commands.append(command(
         [rustc, "--edition=2024", "--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
          "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="ndu-scalarization"',
          "--cfg", 'feature="ndu-aggregation"',
+         "--cfg", 'feature="ndu-preference"',
          "--cfg", 'feature="types-fixed"',
          "--cfg", 'feature="hia-native"',
          str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)], work, "bridge-build"))
@@ -89,6 +92,7 @@ def build_consumers(work, directory, report):
          "-L", "native=" + str(directory), "-l", "static=codex_hia_ndu_pareto",
          "-l", "static=codex_hia_ndu_scalarization",
          "-l", "static=codex_hia_ndu_aggregation",
+         "-l", "static=codex_hia_ndu_preference",
          "-l", "static=codex_hia_types_fixed",
          "--extern", "codex_utils_hia_native=" + str(bridge),
          "--extern", "codex_hepta_types=" + str(libraries[0]), "-o", str(binary)],
