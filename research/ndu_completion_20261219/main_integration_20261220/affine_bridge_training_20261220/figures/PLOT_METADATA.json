@@ -1,0 +1,120 @@
+{
+  "data_identities": {
+    "run_once/TRAINING.json": {
+      "bytes": 1926,
+      "sha256": "838c2f4c5bdbec72308544599eea53f408f25a4a3d54e0392c5d4f948647fdc2"
+    },
+    "run_once/UPDATES.jsonl": {
+      "bytes": 44314,
+      "sha256": "35237c4873c1653fb4357d1ad92665379e48f460784803948b173d060768d68b"
+    },
+    "scores_once/SUMMARY.json": {
+      "bytes": 326182,
+      "sha256": "961c53e1b746520bfdad03d7a2f2de324639e31ff9fd99bc10ce84e8f3c2a8e8"
+    }
+  },
+  "environment": {
+    "backend": "Agg",
+    "font_family": "DejaVu Sans",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "finished_at_utc": "2026-12-20T10:17:31.779704+00:00",
+  "original_render_output_identities": {
+    "FIGURE_DATA.json": {
+      "bytes": 22112,
+      "sha256": "6c4a0fef44352898d3d6ce915d4afb2d21d30b5cc4a46e3a6be09fb508c19d4d"
+    },
+    "affine_results.png": {
+      "bytes": 306889,
+      "sha256": "32e146bdc6fd6302a571bc627746e71134db3f2d29b1e76c16cc8f61f3d93fa2"
+    },
+    "affine_results.svg": {
+      "bytes": 168874,
+      "sha256": "2814c89c6a5f33ecfb82eb64a2036cbe259cc79bc20d16187710919f4ac1bc32"
+    }
+  },
+  "original_render_source_identity": {
+    "bytes": 16699,
+    "path": "plot_results.py",
+    "sha256": "a4e5bd8a8a02cf594228051f2a331332faf604de309de3f547a43db1cd87fa5c"
+  },
+  "output_identities": {
+    "FIGURE_DATA.json": {
+      "bytes": 22112,
+      "sha256": "6c4a0fef44352898d3d6ce915d4afb2d21d30b5cc4a46e3a6be09fb508c19d4d"
+    },
+    "affine_results.png": {
+      "bytes": 306889,
+      "sha256": "32e146bdc6fd6302a571bc627746e71134db3f2d29b1e76c16cc8f61f3d93fa2"
+    },
+    "affine_results.svg": {
+      "bytes": 167269,
+      "sha256": "dcac4f3cc7a288ef2fb94474800242a1004854b0aea061302bb4219c42f68e5c"
+    }
+  },
+  "rendering_cpu_seconds": 0.8145478909999997,
+  "rendering_wall_seconds": 0.8208704399949056,
+  "reproduction": "Use identical pinned inputs. Binary image identity additionally depends on the recorded plotting environment; SVG timestamps and hash salt are fixed, and publication whitespace is normalized.",
+  "schema": "hepta.ndu.affine-results-plot-execution.v1",
+  "scope": {
+    "cloud_calls": 0,
+    "data_and_png_unchanged_through_svg_normalization": true,
+    "generation_calls": 0,
+    "model_checkpoint_files_read": 0,
+    "new_scientific_experiment": false,
+    "reference_label_files_read": 0,
+    "scoring_calls": 0,
+    "source_and_data_unchanged_during_original_render": true,
+    "training_calls": 0
+  },
+  "source_identity": {
+    "bytes": 17232,
+    "path": "plot_results.py",
+    "sha256": "04316ae7b681687701167a0e71d9da28caeaab6e1d39df76a956c2df65479034"
+  },
+  "source_identity_role": "Current reproduction source including post-savefig SVG normalization; the original render used original_render_source_identity. No second render was executed.",
+  "started_at_utc": "2026-12-20T10:17:30.959498+00:00",
+  "svg_publication_normalization": {
+    "after": {
+      "bytes": 167269,
+      "sha256": "dcac4f3cc7a288ef2fb94474800242a1004854b0aea061302bb4219c42f68e5c"
+    },
+    "before": {
+      "bytes": 168874,
+      "sha256": "2814c89c6a5f33ecfb82eb64a2036cbe259cc79bc20d16187710919f4ac1bc32"
+    },
+    "cpu_seconds": 0.195184607,
+    "exactly_one_final_lf": true,
+    "figure_data_unchanged": true,
+    "finished_at_utc": "2026-12-20T10:30:07.350426+00:00",
+    "idempotent": true,
+    "matplotlib_render_calls": 0,
+    "normalizer_source_identity": {
+      "bytes": 17232,
+      "sha256": "04316ae7b681687701167a0e71d9da28caeaab6e1d39df76a956c2df65479034"
+    },
+    "operation": "Applied only the isolated normalize_svg_bytes helper to the existing SVG; no Matplotlib rendering or scientific program was run.",
+    "png_unchanged": true,
+    "scientific_executions": 0,
+    "started_at_utc": "2026-12-20T10:30:07.191547+00:00",
+    "timing_scope": "Existing SVG normalization, XML equivalence and identity checks, and SVG write; excludes metadata/README/manifest writes.",
+    "trailing_spaces_or_tabs": 0,
+    "wall_seconds": 0.19865347900486086,
+    "xml_equivalence": {
+      "all_parsed_text_and_tails_equal": true,
+      "all_path_command_and_numeric_tokens_equal": true,
+      "attribute_count": 3670,
+      "canonical_structure_sha256": "fbc3d34756dd72e31ddb3f0fc4ac554c76c317ebcf6ed0e2e12982536e0afafc",
+      "element_count": 1928,
+      "other_attributes_byte_equal": true,
+      "passed": true,
+      "path_d_attributes_checked": 124,
+      "path_d_attributes_with_whitespace_changes": 124,
+      "total_nodes_including_comments_and_processing_instructions": 1997
+    }
+  },
+  "svg_whitespace_normalization": "After savefig, remove trailing ASCII spaces/tabs on each UTF-8 line and end the SVG with exactly one LF.",
+  "timing_scope": "Plot input verification, extraction, rendering, and PNG/SVG/data writes; excludes this metadata write. Original rendering timings are retained; publication normalization is timed separately under svg_publication_normalization."
+}

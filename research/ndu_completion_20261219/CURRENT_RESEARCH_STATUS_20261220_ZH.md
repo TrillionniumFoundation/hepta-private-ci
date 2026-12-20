@@ -24,6 +24,11 @@
 | [1cf39ef5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1cf39ef572ec7566698754a333c91690277c19f4) | 正常合并 main 新增的异步 Sequence Reader host 两提交，原样保留七文件及两条提交历史 |
 | [3ccca6dd](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3ccca6ddcc52382d29dfa4d3090305cc02983a68) | 修复零概率后继求值、通用 NDU 非负贡献域及 canonical 入口的 generation / 候选覆盖一致性，新增九个回归函数 |
 | [c2cb2f3c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c2cb2f3cecef6e9ef91f349057b08fb6248559a3) | 保存同次 NDU 回执并让硬可行性约束后续 intuition 选择，新增三项 signed composition 回归，发布普通产品调用链审阅 |
+| [0af3b027](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0af3b027629980c912269521c28935b373f9e9de) | 补齐有限仿射内层最优策略与外层参数梯度的包络、并列方向导数及近似内层反例 |
+| [33136ec6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/33136ec68171a7a074135ac307884652deda8ee6) | 发布四包 lint 与最终格式检查产生的两处等价方法引用及测试排版，固定后续原生验证源码 |
+| [777d0296](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/777d02967052c0a0412c0bcafadac699d29312a8) | 在训练前发布单个 affine arm 的完整协议、直接一阶矩梯度、独立评分器和已通过的人工梯度资格 |
+| [fcbc41de](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fcbc41de516b51dbf8b252f54375fbcc36c3a235) | 在评分前发布实际 100 步更新、最终 float64 checkpoint、384 条新输出及原始过程记录 |
+| [60527c7f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/60527c7f4e0527443b559866a4ae796894dd85f7) | 发布新旧四分支的独立评分，保留主期望收益、实际抽样、MAP、整句指标及参与者差异 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -287,6 +292,33 @@ adaptive 分支此前已完成同一旧 online 评分。本轮是恢复后的独
 
 完整分布积分、实际抽样、参与者差异需要共同报告。见[训练与新增参与者评估](conditional_bridge_20261219/README.md)。
 
+### 本轮新增：原始仿射目标的实际参数训练
+
+在上述同一个 848,350-logit 有限条件生成器上，本轮新增了一个直接优化仿射期望收益的分支。它从原 initial checkpoint 出发，按先发布协议执行 100 步 full-batch Adam；实际改变 370,854 个坐标，保存最终 float64 权重并生成 384 条输出。原 initial、conditional_nll、entropic 三个对照沿用原 checkpoint 与 1,152 条既有 bridge / MAP 输出，没有重训或重采样。新权重和输出在评分前已推送至 fcbc41de。
+
+该分支固定偏好、delta=0、无额外 h 缩放，收益为缺字正确率减去固定长度费用 len(mask)/256。实现直接计算条件律 q=P/H 下的第一矩及其梯度，保留合法事件配分和完整 softmax 行归一化导数，没有以小风险系数近似原目标。一次独立人工枚举资格覆盖 28 条路径和全部 48 个参数坐标，最大有限差分误差为 3.5768e-12；省略两类归一化项的负控均产生明显误差。
+
+预定主指标是在已复用开发切分 sealed_test 上的平均精确条件净收益。新分支相对 NLL 为 **+0.012193607661012684**；相同 context 的费用相消，对应期望缺字正确率提高 **1.21936 个百分点**。
+
+| 同一开发切分，32 个 context | 期望缺字正确率 | 期望净收益 | 质量 CE，rho=2 | 实际 bridge 缺字正确率，96 draws | MAP 缺字正确率，32 条 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| initial，既有对照 | 43.556304% | 0.366349175 | 0.384601762 | 43.477704% | 46.961852% |
+| conditional NLL，既有对照 | 44.850823% | 0.379294360 | 0.392665962 | 44.094567% | 47.025932% |
+| entropic NDU，既有对照 | 45.943097% | 0.390217098 | 0.403114115 | 46.794452% | 46.486497% |
+| affine expected return，本轮新训练 | 46.070183% | 0.391487968 | 0.404738097 | 45.463396% | 46.452836% |
+
+完整分布主指标与实际抽样的排序不同。新分支的期望净收益较旧 entropic 高 0.001270869746，96 次实际 bridge 输出的平均缺字正确率却低 1.331056 个百分点；其 MAP 正确率也略低。开发切分的平均整句条件概率为 affine 0.0430921202、NLL 0.0460945875、entropic 0.0409901937；实际 bridge 整句正确数分别为 3/96、4/96、5/96。不能把主均值收益改善扩大为所有生成指标均改善。
+
+该开发切分的四位参与者中，affine 相对 NLL 的期望收益是三增一减，P21 为 -0.007808222854。把训练、校准和开发测试三个既有切分全部保留并作回顾性合并时，affine 相对 entropic 的平均期望收益差为 -0.000569826439；这个 96-context 汇总包含训练数据，不能当作额外独立测试。预定主比较、其他切分和参与者差异分别保留，范围与完整数值见独立结果文档。
+
+新独立 scorer 在四分支乘全部 96 个 context 上，用 sparse 与独立 dense-state DP 交叉核对 384 组完整分布值；最大误差 3.3473e-14，小于事前固定的 5e-12。初末训练 loss 与独立评分的差均为 0。完整训练/生成进程 wall 为 109.763016 秒，其中训练 105.128597 秒、生成阶段 3.093433 秒；后续评分完整进程为 7.961656 秒。这些内部阶段已包含在相应进程时间内，不能重复相加，也不是匹配硬件条件下的加速比较。
+
+这是一次固定偏好、delta=0 子问题的真实参数更新与条件生成闭环。固定长度费用的参数梯度为零，当前实验没有学习动态资源分配或停止。原 sealed_test 早已复用，三个采样种子属于同一 checkpoint，不是三次独立训练；偏好形成、真实 encoder、联合四模态控制和新数据泛化仍需各自验证。全部原件见[执行与评分目录](main_integration_20261220/affine_bridge_training_20261220/execution_once/)，方法、各参与者差异和完整解读见[本轮仿射训练结果](main_integration_20261220/affine_bridge_training_20261220/RESULTS_ZH.md)。
+
+下图同时展示完整训练轨迹、四分支的开发切分期望指标与真实输出指标；指标坐标轴均从 0 开始。图只读取已冻结结果，没有增加训练或抽样。对应逐项数据及作图源见[图表说明](main_integration_20261220/affine_bridge_training_20261220/figures/README_ZH.md)。
+
+![单次 affine 训练、完整分布期望及实际输出比较](main_integration_20261220/affine_bridge_training_20261220/figures/affine_results.png)
+
 ### 真实冻结 Qwen
 
 | 已复用开发测试切分，32 个上下文 | 缺字正确率 | CE，rho=2、fee=0 | 整句正确 |
@@ -348,7 +380,7 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | --- | --- | --- |
 | 联合状态与 encoder | 内容、跨模态状态、cache、预算、偏好未形成统一部署状态 | 同一真实任务逐事件对应联合输出与观测 |
 | 四模态生成与训练 | 已有微型四模态重建与后续文本实验，尚缺达到任务质量并连接动态组合的联合模型 | 两通道同步输出和联合指标打通，再扩展四模态并计全成本 |
-| 原始递归 NDU | 熵风险、仿射 driver、偏好形成尚未统一实际训练 | 固定目标、形成动态、外部评价和离散算子，实际更新参数 |
+| 原始递归 NDU | 已新增固定偏好、delta=0 的仿射目标真实训练；偏好形成动力学、动态资源与一般递归尚未统一联合训练 | 在真实联合状态中固定形成动态、外部评价和离散算子，实际更新并验证对应参数 |
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |

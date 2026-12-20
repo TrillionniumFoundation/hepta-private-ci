@@ -1,0 +1,774 @@
+{
+  "data_identities": {
+    "run_once/TRAINING.json": {
+      "bytes": 1926,
+      "sha256": "838c2f4c5bdbec72308544599eea53f408f25a4a3d54e0392c5d4f948647fdc2"
+    },
+    "run_once/UPDATES.jsonl": {
+      "bytes": 44314,
+      "sha256": "35237c4873c1653fb4357d1ad92665379e48f460784803948b173d060768d68b"
+    },
+    "scores_once/SUMMARY.json": {
+      "bytes": 326182,
+      "sha256": "961c53e1b746520bfdad03d7a2f2de324639e31ff9fd99bc10ce84e8f3c2a8e8"
+    }
+  },
+  "exact_distribution_development": [
+    {
+      "arm": "initial",
+      "contexts": 32,
+      "expected_affine_return": 0.3663491745507736,
+      "expected_missing_accuracy": 0.4355630417382736,
+      "fixed_character_fee": 0.0692138671875
+    },
+    {
+      "arm": "conditional_nll",
+      "contexts": 32,
+      "expected_affine_return": 0.37929435996380884,
+      "expected_missing_accuracy": 0.44850822715130884,
+      "fixed_character_fee": 0.0692138671875
+    },
+    {
+      "arm": "ndu",
+      "contexts": 32,
+      "expected_affine_return": 0.3902170978788552,
+      "expected_missing_accuracy": 0.4594309650663552,
+      "fixed_character_fee": 0.0692138671875
+    },
+    {
+      "arm": "affine_expected_return",
+      "contexts": 32,
+      "expected_affine_return": 0.3914879676248215,
+      "expected_missing_accuracy": 0.4607018348123215,
+      "fixed_character_fee": 0.0692138671875
+    }
+  ],
+  "observed_output_development": [
+    {
+      "arm": "initial",
+      "constraint_valid_count": 96,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.4347770421299833,
+      "mean_missing_accuracy_fraction": "614653/1413720",
+      "mode": "bridge",
+      "output_draws": 96
+    },
+    {
+      "arm": "initial",
+      "constraint_valid_count": 32,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.4696185197563874,
+      "mean_missing_accuracy_fraction": "1011671/2154240",
+      "mode": "map",
+      "output_draws": 32
+    },
+    {
+      "arm": "conditional_nll",
+      "constraint_valid_count": 96,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.44094567435560084,
+      "mean_missing_accuracy_fraction": "19947959/45239040",
+      "mode": "bridge",
+      "output_draws": 96
+    },
+    {
+      "arm": "conditional_nll",
+      "constraint_valid_count": 32,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.47025931584755115,
+      "mean_missing_accuracy_fraction": "44321/94248",
+      "mode": "map",
+      "output_draws": 32
+    },
+    {
+      "arm": "ndu",
+      "constraint_valid_count": 96,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.46794452313753787,
+      "mean_missing_accuracy_fraction": "21169361/45239040",
+      "mode": "bridge",
+      "output_draws": 96
+    },
+    {
+      "arm": "ndu",
+      "constraint_valid_count": 32,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.4648649706094559,
+      "mean_missing_accuracy_fraction": "1402003/3015936",
+      "mode": "map",
+      "output_draws": 32
+    },
+    {
+      "arm": "affine_expected_return",
+      "constraint_valid_count": 96,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.4546339621707269,
+      "mean_missing_accuracy_fraction": "734543/1615680",
+      "mode": "bridge",
+      "output_draws": 96
+    },
+    {
+      "arm": "affine_expected_return",
+      "constraint_valid_count": 32,
+      "contexts": 32,
+      "mean_missing_accuracy": 0.46452835869196163,
+      "mean_missing_accuracy_fraction": "7004939/15079680",
+      "mode": "map",
+      "output_draws": 32
+    }
+  ],
+  "plotting_contract": {
+    "all_numeric_axis_ranges": [
+      0.0,
+      1.0
+    ],
+    "arm_order": [
+      "initial",
+      "conditional_nll",
+      "ndu",
+      "affine_expected_return"
+    ],
+    "bar_labels": "Python repr of retained binary64 accuracy, no display rounding",
+    "curve_smoothing": false,
+    "rational_sample_accuracy": "Exact retained fractions are provided in this file",
+    "return_axis_caveat": "All observed affine returns lie in 0..1. This does not assert that negative affine returns are impossible.",
+    "training_step_range": [
+      0,
+      100
+    ]
+  },
+  "primary": {
+    "control": "conditional_nll",
+    "control_value": 0.37929435996380884,
+    "difference_new_minus_conditional_nll": 0.012193607661012684,
+    "fresh_prospective_test": false,
+    "metric": "mean exact conditional affine expected return",
+    "new_arm": "affine_expected_return",
+    "new_value": 0.3914879676248215,
+    "result_sign_is_not_an_admission_criterion": true,
+    "reused_development_cohort": true,
+    "split": "sealed_test"
+  },
+  "schema": "hepta.ndu.affine-results-figure-data.v1",
+  "scope": {
+    "complete_distribution_values_are_float64_not_interval_proofs": true,
+    "development_contexts": 32,
+    "error_bars": false,
+    "fresh_prospective_test": false,
+    "new_training_runs": 1,
+    "population_significance_claim": false,
+    "reused_development_data": true,
+    "three_sampling_seeds_are_training_repeats": false,
+    "training_contexts": 32,
+    "training_trace_is_sampled_output_quality": false
+  },
+  "split": "sealed_test",
+  "training_trace": [
+    {
+      "completed_updates": 0,
+      "expected_affine_return": 0.7731956678497742,
+      "source_kind": "pre_update_record",
+      "source_update_step": 1
+    },
+    {
+      "completed_updates": 1,
+      "expected_affine_return": 0.7811220031677157,
+      "source_kind": "pre_update_record",
+      "source_update_step": 2
+    },
+    {
+      "completed_updates": 2,
+      "expected_affine_return": 0.7883959027066834,
+      "source_kind": "pre_update_record",
+      "source_update_step": 3
+    },
+    {
+      "completed_updates": 3,
+      "expected_affine_return": 0.7950209850841861,
+      "source_kind": "pre_update_record",
+      "source_update_step": 4
+    },
+    {
+      "completed_updates": 4,
+      "expected_affine_return": 0.801040724772207,
+      "source_kind": "pre_update_record",
+      "source_update_step": 5
+    },
+    {
+      "completed_updates": 5,
+      "expected_affine_return": 0.8065252627576012,
+      "source_kind": "pre_update_record",
+      "source_update_step": 6
+    },
+    {
+      "completed_updates": 6,
+      "expected_affine_return": 0.8115515038115854,
+      "source_kind": "pre_update_record",
+      "source_update_step": 7
+    },
+    {
+      "completed_updates": 7,
+      "expected_affine_return": 0.8161890480873267,
+      "source_kind": "pre_update_record",
+      "source_update_step": 8
+    },
+    {
+      "completed_updates": 8,
+      "expected_affine_return": 0.8204966014287053,
+      "source_kind": "pre_update_record",
+      "source_update_step": 9
+    },
+    {
+      "completed_updates": 9,
+      "expected_affine_return": 0.8245212336585892,
+      "source_kind": "pre_update_record",
+      "source_update_step": 10
+    },
+    {
+      "completed_updates": 10,
+      "expected_affine_return": 0.8282994299344093,
+      "source_kind": "pre_update_record",
+      "source_update_step": 11
+    },
+    {
+      "completed_updates": 11,
+      "expected_affine_return": 0.8318588264700245,
+      "source_kind": "pre_update_record",
+      "source_update_step": 12
+    },
+    {
+      "completed_updates": 12,
+      "expected_affine_return": 0.8352201226063329,
+      "source_kind": "pre_update_record",
+      "source_update_step": 13
+    },
+    {
+      "completed_updates": 13,
+      "expected_affine_return": 0.838399105529483,
+      "source_kind": "pre_update_record",
+      "source_update_step": 14
+    },
+    {
+      "completed_updates": 14,
+      "expected_affine_return": 0.841408626327032,
+      "source_kind": "pre_update_record",
+      "source_update_step": 15
+    },
+    {
+      "completed_updates": 15,
+      "expected_affine_return": 0.8442602366073101,
+      "source_kind": "pre_update_record",
+      "source_update_step": 16
+    },
+    {
+      "completed_updates": 16,
+      "expected_affine_return": 0.8469652433200234,
+      "source_kind": "pre_update_record",
+      "source_update_step": 17
+    },
+    {
+      "completed_updates": 17,
+      "expected_affine_return": 0.8495351701946048,
+      "source_kind": "pre_update_record",
+      "source_update_step": 18
+    },
+    {
+      "completed_updates": 18,
+      "expected_affine_return": 0.8519818314256149,
+      "source_kind": "pre_update_record",
+      "source_update_step": 19
+    },
+    {
+      "completed_updates": 19,
+      "expected_affine_return": 0.8543172402179898,
+      "source_kind": "pre_update_record",
+      "source_update_step": 20
+    },
+    {
+      "completed_updates": 20,
+      "expected_affine_return": 0.8565534584629668,
+      "source_kind": "pre_update_record",
+      "source_update_step": 21
+    },
+    {
+      "completed_updates": 21,
+      "expected_affine_return": 0.8587024451975549,
+      "source_kind": "pre_update_record",
+      "source_update_step": 22
+    },
+    {
+      "completed_updates": 22,
+      "expected_affine_return": 0.860775972950367,
+      "source_kind": "pre_update_record",
+      "source_update_step": 23
+    },
+    {
+      "completed_updates": 23,
+      "expected_affine_return": 0.8627856506808927,
+      "source_kind": "pre_update_record",
+      "source_update_step": 24
+    },
+    {
+      "completed_updates": 24,
+      "expected_affine_return": 0.8647430143610542,
+      "source_kind": "pre_update_record",
+      "source_update_step": 25
+    },
+    {
+      "completed_updates": 25,
+      "expected_affine_return": 0.8666595858920574,
+      "source_kind": "pre_update_record",
+      "source_update_step": 26
+    },
+    {
+      "completed_updates": 26,
+      "expected_affine_return": 0.868546789658315,
+      "source_kind": "pre_update_record",
+      "source_update_step": 27
+    },
+    {
+      "completed_updates": 27,
+      "expected_affine_return": 0.870415638913343,
+      "source_kind": "pre_update_record",
+      "source_update_step": 28
+    },
+    {
+      "completed_updates": 28,
+      "expected_affine_return": 0.8722761486832566,
+      "source_kind": "pre_update_record",
+      "source_update_step": 29
+    },
+    {
+      "completed_updates": 29,
+      "expected_affine_return": 0.8741364889619575,
+      "source_kind": "pre_update_record",
+      "source_update_step": 30
+    },
+    {
+      "completed_updates": 30,
+      "expected_affine_return": 0.8760019408780768,
+      "source_kind": "pre_update_record",
+      "source_update_step": 31
+    },
+    {
+      "completed_updates": 31,
+      "expected_affine_return": 0.8778737778625122,
+      "source_kind": "pre_update_record",
+      "source_update_step": 32
+    },
+    {
+      "completed_updates": 32,
+      "expected_affine_return": 0.8797483016606009,
+      "source_kind": "pre_update_record",
+      "source_update_step": 33
+    },
+    {
+      "completed_updates": 33,
+      "expected_affine_return": 0.881616325495901,
+      "source_kind": "pre_update_record",
+      "source_update_step": 34
+    },
+    {
+      "completed_updates": 34,
+      "expected_affine_return": 0.8834634047222693,
+      "source_kind": "pre_update_record",
+      "source_update_step": 35
+    },
+    {
+      "completed_updates": 35,
+      "expected_affine_return": 0.885271137059985,
+      "source_kind": "pre_update_record",
+      "source_update_step": 36
+    },
+    {
+      "completed_updates": 36,
+      "expected_affine_return": 0.8870194876884693,
+      "source_kind": "pre_update_record",
+      "source_update_step": 37
+    },
+    {
+      "completed_updates": 37,
+      "expected_affine_return": 0.8886895766372068,
+      "source_kind": "pre_update_record",
+      "source_update_step": 38
+    },
+    {
+      "completed_updates": 38,
+      "expected_affine_return": 0.8902662139414061,
+      "source_kind": "pre_update_record",
+      "source_update_step": 39
+    },
+    {
+      "completed_updates": 39,
+      "expected_affine_return": 0.8917395935858015,
+      "source_kind": "pre_update_record",
+      "source_update_step": 40
+    },
+    {
+      "completed_updates": 40,
+      "expected_affine_return": 0.8931058484227068,
+      "source_kind": "pre_update_record",
+      "source_update_step": 41
+    },
+    {
+      "completed_updates": 41,
+      "expected_affine_return": 0.8943665225951002,
+      "source_kind": "pre_update_record",
+      "source_update_step": 42
+    },
+    {
+      "completed_updates": 42,
+      "expected_affine_return": 0.8955272990524726,
+      "source_kind": "pre_update_record",
+      "source_update_step": 43
+    },
+    {
+      "completed_updates": 43,
+      "expected_affine_return": 0.8965964456494973,
+      "source_kind": "pre_update_record",
+      "source_update_step": 44
+    },
+    {
+      "completed_updates": 44,
+      "expected_affine_return": 0.8975833940488955,
+      "source_kind": "pre_update_record",
+      "source_update_step": 45
+    },
+    {
+      "completed_updates": 45,
+      "expected_affine_return": 0.8984976833564731,
+      "source_kind": "pre_update_record",
+      "source_update_step": 46
+    },
+    {
+      "completed_updates": 46,
+      "expected_affine_return": 0.8993483027224497,
+      "source_kind": "pre_update_record",
+      "source_update_step": 47
+    },
+    {
+      "completed_updates": 47,
+      "expected_affine_return": 0.900143354502943,
+      "source_kind": "pre_update_record",
+      "source_update_step": 48
+    },
+    {
+      "completed_updates": 48,
+      "expected_affine_return": 0.9008899345074567,
+      "source_kind": "pre_update_record",
+      "source_update_step": 49
+    },
+    {
+      "completed_updates": 49,
+      "expected_affine_return": 0.9015941421512939,
+      "source_kind": "pre_update_record",
+      "source_update_step": 50
+    },
+    {
+      "completed_updates": 50,
+      "expected_affine_return": 0.9022611582697966,
+      "source_kind": "pre_update_record",
+      "source_update_step": 51
+    },
+    {
+      "completed_updates": 51,
+      "expected_affine_return": 0.9028953502185126,
+      "source_kind": "pre_update_record",
+      "source_update_step": 52
+    },
+    {
+      "completed_updates": 52,
+      "expected_affine_return": 0.9035003803723065,
+      "source_kind": "pre_update_record",
+      "source_update_step": 53
+    },
+    {
+      "completed_updates": 53,
+      "expected_affine_return": 0.904079305619862,
+      "source_kind": "pre_update_record",
+      "source_update_step": 54
+    },
+    {
+      "completed_updates": 54,
+      "expected_affine_return": 0.904634662927344,
+      "source_kind": "pre_update_record",
+      "source_update_step": 55
+    },
+    {
+      "completed_updates": 55,
+      "expected_affine_return": 0.9051685405809328,
+      "source_kind": "pre_update_record",
+      "source_update_step": 56
+    },
+    {
+      "completed_updates": 56,
+      "expected_affine_return": 0.9056826372368498,
+      "source_kind": "pre_update_record",
+      "source_update_step": 57
+    },
+    {
+      "completed_updates": 57,
+      "expected_affine_return": 0.9061783121070915,
+      "source_kind": "pre_update_record",
+      "source_update_step": 58
+    },
+    {
+      "completed_updates": 58,
+      "expected_affine_return": 0.9066566299432749,
+      "source_kind": "pre_update_record",
+      "source_update_step": 59
+    },
+    {
+      "completed_updates": 59,
+      "expected_affine_return": 0.9071184041964421,
+      "source_kind": "pre_update_record",
+      "source_update_step": 60
+    },
+    {
+      "completed_updates": 60,
+      "expected_affine_return": 0.9075642409447946,
+      "source_kind": "pre_update_record",
+      "source_update_step": 61
+    },
+    {
+      "completed_updates": 61,
+      "expected_affine_return": 0.9079945849808426,
+      "source_kind": "pre_update_record",
+      "source_update_step": 62
+    },
+    {
+      "completed_updates": 62,
+      "expected_affine_return": 0.9084097679748231,
+      "source_kind": "pre_update_record",
+      "source_update_step": 63
+    },
+    {
+      "completed_updates": 63,
+      "expected_affine_return": 0.9088100571176547,
+      "source_kind": "pre_update_record",
+      "source_update_step": 64
+    },
+    {
+      "completed_updates": 64,
+      "expected_affine_return": 0.9091957014024722,
+      "source_kind": "pre_update_record",
+      "source_update_step": 65
+    },
+    {
+      "completed_updates": 65,
+      "expected_affine_return": 0.9095669720344823,
+      "source_kind": "pre_update_record",
+      "source_update_step": 66
+    },
+    {
+      "completed_updates": 66,
+      "expected_affine_return": 0.9099241935654375,
+      "source_kind": "pre_update_record",
+      "source_update_step": 67
+    },
+    {
+      "completed_updates": 67,
+      "expected_affine_return": 0.9102677632453646,
+      "source_kind": "pre_update_record",
+      "source_update_step": 68
+    },
+    {
+      "completed_updates": 68,
+      "expected_affine_return": 0.9105981575736946,
+      "source_kind": "pre_update_record",
+      "source_update_step": 69
+    },
+    {
+      "completed_updates": 69,
+      "expected_affine_return": 0.9109159267591986,
+      "source_kind": "pre_update_record",
+      "source_update_step": 70
+    },
+    {
+      "completed_updates": 70,
+      "expected_affine_return": 0.911221679357952,
+      "source_kind": "pre_update_record",
+      "source_update_step": 71
+    },
+    {
+      "completed_updates": 71,
+      "expected_affine_return": 0.9115160604195338,
+      "source_kind": "pre_update_record",
+      "source_update_step": 72
+    },
+    {
+      "completed_updates": 72,
+      "expected_affine_return": 0.9117997268645975,
+      "source_kind": "pre_update_record",
+      "source_update_step": 73
+    },
+    {
+      "completed_updates": 73,
+      "expected_affine_return": 0.912073323559752,
+      "source_kind": "pre_update_record",
+      "source_update_step": 74
+    },
+    {
+      "completed_updates": 74,
+      "expected_affine_return": 0.9123374628136884,
+      "source_kind": "pre_update_record",
+      "source_update_step": 75
+    },
+    {
+      "completed_updates": 75,
+      "expected_affine_return": 0.9125927090282326,
+      "source_kind": "pre_update_record",
+      "source_update_step": 76
+    },
+    {
+      "completed_updates": 76,
+      "expected_affine_return": 0.9128395692288045,
+      "source_kind": "pre_update_record",
+      "source_update_step": 77
+    },
+    {
+      "completed_updates": 77,
+      "expected_affine_return": 0.9130784893392297,
+      "source_kind": "pre_update_record",
+      "source_update_step": 78
+    },
+    {
+      "completed_updates": 78,
+      "expected_affine_return": 0.9133098554449885,
+      "source_kind": "pre_update_record",
+      "source_update_step": 79
+    },
+    {
+      "completed_updates": 79,
+      "expected_affine_return": 0.9135339989246087,
+      "source_kind": "pre_update_record",
+      "source_update_step": 80
+    },
+    {
+      "completed_updates": 80,
+      "expected_affine_return": 0.9137512041909847,
+      "source_kind": "pre_update_record",
+      "source_update_step": 81
+    },
+    {
+      "completed_updates": 81,
+      "expected_affine_return": 0.9139617178195146,
+      "source_kind": "pre_update_record",
+      "source_update_step": 82
+    },
+    {
+      "completed_updates": 82,
+      "expected_affine_return": 0.9141657579904957,
+      "source_kind": "pre_update_record",
+      "source_update_step": 83
+    },
+    {
+      "completed_updates": 83,
+      "expected_affine_return": 0.9143635233883051,
+      "source_kind": "pre_update_record",
+      "source_update_step": 84
+    },
+    {
+      "completed_updates": 84,
+      "expected_affine_return": 0.9145552009398276,
+      "source_kind": "pre_update_record",
+      "source_update_step": 85
+    },
+    {
+      "completed_updates": 85,
+      "expected_affine_return": 0.9147409720110328,
+      "source_kind": "pre_update_record",
+      "source_update_step": 86
+    },
+    {
+      "completed_updates": 86,
+      "expected_affine_return": 0.9149210168948487,
+      "source_kind": "pre_update_record",
+      "source_update_step": 87
+    },
+    {
+      "completed_updates": 87,
+      "expected_affine_return": 0.9150955176041268,
+      "source_kind": "pre_update_record",
+      "source_update_step": 88
+    },
+    {
+      "completed_updates": 88,
+      "expected_affine_return": 0.9152646591245223,
+      "source_kind": "pre_update_record",
+      "source_update_step": 89
+    },
+    {
+      "completed_updates": 89,
+      "expected_affine_return": 0.9154286293815083,
+      "source_kind": "pre_update_record",
+      "source_update_step": 90
+    },
+    {
+      "completed_updates": 90,
+      "expected_affine_return": 0.9155876182342779,
+      "source_kind": "pre_update_record",
+      "source_update_step": 91
+    },
+    {
+      "completed_updates": 91,
+      "expected_affine_return": 0.9157418158302836,
+      "source_kind": "pre_update_record",
+      "source_update_step": 92
+    },
+    {
+      "completed_updates": 92,
+      "expected_affine_return": 0.9158914106425489,
+      "source_kind": "pre_update_record",
+      "source_update_step": 93
+    },
+    {
+      "completed_updates": 93,
+      "expected_affine_return": 0.9160365874742222,
+      "source_kind": "pre_update_record",
+      "source_update_step": 94
+    },
+    {
+      "completed_updates": 94,
+      "expected_affine_return": 0.9161775256585221,
+      "source_kind": "pre_update_record",
+      "source_update_step": 95
+    },
+    {
+      "completed_updates": 95,
+      "expected_affine_return": 0.916314397615182,
+      "source_kind": "pre_update_record",
+      "source_update_step": 96
+    },
+    {
+      "completed_updates": 96,
+      "expected_affine_return": 0.9164473678544874,
+      "source_kind": "pre_update_record",
+      "source_update_step": 97
+    },
+    {
+      "completed_updates": 97,
+      "expected_affine_return": 0.9165765924540739,
+      "source_kind": "pre_update_record",
+      "source_update_step": 98
+    },
+    {
+      "completed_updates": 98,
+      "expected_affine_return": 0.9167022189776121,
+      "source_kind": "pre_update_record",
+      "source_update_step": 99
+    },
+    {
+      "completed_updates": 99,
+      "expected_affine_return": 0.9168243867624497,
+      "source_kind": "pre_update_record",
+      "source_update_step": 100
+    },
+    {
+      "completed_updates": 100,
+      "expected_affine_return": 0.9169432274773569,
+      "source_kind": "final_post_update_value",
+      "source_update_step": null
+    }
+  ]
+}
