@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_INTUITION_DISTRIBUTION").is_some() {
+        link_native("intuition_distribution");
+    }
     if std::env::var_os("CARGO_FEATURE_INTUITION_ASSIGNMENT").is_some() {
         link_native("intuition_assignment");
     }

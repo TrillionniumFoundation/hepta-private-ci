@@ -274,3 +274,12 @@ filegroup(
     srcs = ["tests/fixtures/intuition_assignment/original_validate_assignment.rs.txt"],
     visibility = ["//codex-rs/hepta-intuition:__pkg__"],
 )
+
+filegroup(
+    name = "intuition_distribution_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_distribution/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_distribution/original_output_distribution.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)

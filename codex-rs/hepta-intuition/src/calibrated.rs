@@ -27,6 +27,10 @@ mod selection;
 #[path = "calibrated_assignment.rs"]
 mod assignment;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_distribution.rs"]
+mod distribution;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;
@@ -472,6 +476,22 @@ fn select(
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn output_distribution(
+    request: &CalibratedDecisionRequestV1,
+    disposition: &CalibratedDispositionV1,
+) -> Result<
+    (
+        Vec<CalibratedCandidatePropensityV1>,
+        ProbabilityQ32,
+        ProbabilityQ32,
+    ),
+    CalibratedError,
+> {
+    distribution::output_distribution(request, disposition)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn output_distribution(
     request: &CalibratedDecisionRequestV1,
     disposition: &CalibratedDispositionV1,

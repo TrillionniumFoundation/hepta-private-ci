@@ -2640,6 +2640,53 @@
       "abi_contract": "hia/intuition_assignment.buffer_contract.json",
       "source_sha256": "68dcb92bba8b05f48b8854487aa2c64f435676a3aacca8bbfae3f500c36c6ee3",
       "source_git_blob": "38c7909b2baae2c391ec5c2c2d5ce4cd640eec5d"
+    },
+    {
+      "module": "intuition_distribution",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_distribution.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::output_distribution call after request/assignment validation and disposition routing. HIA preserves original candidate order and complete StableId equality, deterministic matches, CounterBased unmodified masses and slow-path dominance. The typed host transports the bounded source and admits its complete echo/result. Existing Agentd canonical owner and Intelligence shadow/qualification call paths retain their guards, budget, receipt binding, authority and single writer. Provider defaults are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-distribution"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-distribution"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-distribution"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_distribution_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "f17cc3907ca5c059cfe6311326e08b9b87607048",
+      "abi_contract": "hia/intuition_distribution.buffer_contract.json",
+      "source_sha256": "4ffefb3cc53d86e384fc4810c8529749b6d55484b6cd91b3d0f6f0d7745d35c8",
+      "source_git_blob": "078ac86d9b6d4759d7a0fcee56768aacbc4060af"
     }
   ],
   "platform_components": [

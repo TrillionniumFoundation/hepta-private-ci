@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "intuition-distribution",
     feature = "intuition-selection",
     feature = "intuition-assignment",
     feature = "prompt-portfolio-selection",
@@ -378,3 +379,8 @@ pub use intuition_selection::intuition_selection;
 mod intuition_assignment;
 #[cfg(feature = "intuition-assignment")]
 pub use intuition_assignment::intuition_assignment;
+
+#[cfg(feature = "intuition-distribution")]
+mod intuition_distribution;
+#[cfg(feature = "intuition-distribution")]
+pub use intuition_distribution::intuition_distribution;
