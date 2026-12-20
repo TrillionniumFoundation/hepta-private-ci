@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.actual-T-forward-scope.static-review.recovery-v2",
+  "new_recovery_identity": true,
+  "old_uncreated_local_review": {
+    "bytes": 7668,
+    "git_blob": "2b80ccb9803e0a12909ff5a2ad4deb39cf0d73ab",
+    "sha256": "0cd4ec8577468166fb0aed4540fd4d20a9de34ab8fc05a48113f64ee33fbce85"
+  },
+  "old_uncreated_local_pins": {
+    "bytes": 5053,
+    "git_blob": "2ecbbed0c6f267f6655223cb5b2b9da7492ca583",
+    "sha256": "af8ce221220dc653cfc61ac104daaa1245c24b6b0becb6367090a85a3e9fa071"
+  },
+  "stage_expanded_input": {
+    "bytes": 1554287,
+    "sha256": "2cc15a75ad62ca4a54ef2c47adf31f2d14891472dba62b7d29706a780b398c7c",
+    "git_blob": "1a12f52ba960f221867b043806a21ba4dc8ec290"
+  },
+  "sources": [
+    {
+      "stage_name": "runner.py",
+      "bytes": 31688,
+      "sha256": "6c596d295af52d3bcf95edd2f6d05646be38786f7d5d04de7f85f98193c46d6e",
+      "git_blob": "df7cb2c0f1caa980b2fe4d8c183aacfaa966d6b5",
+      "review_scope": "full file reviewed before reset; actual call entry re-read after reset"
+    },
+    {
+      "stage_name": "sources/neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "review_scope": "full file reviewed before reset"
+    },
+    {
+      "stage_name": "sources/neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "review_scope": "complete actual __init__,initial,policy,head,advance,checkpoint,from_checkpoint,policy_words,tensor_words; initial/head/advance re-read after reset"
+    },
+    {
+      "stage_name": "sources/neural_media_tree_promise.py",
+      "bytes": 41065,
+      "sha256": "2022a2db4e1d6a6e1e2e83880b758ba88b1bc2053cb64ab02bb3100fb7d31d9f",
+      "git_blob": "3f69d522a7bb27221d03f148142f1604446c7a8a",
+      "review_scope": "full file reviewed before reset; actual tree emission/node/action/terminal re-read after reset"
+    },
+    {
+      "stage_name": "sources/promise_cohort_caller.py",
+      "bytes": 23106,
+      "sha256": "ffb20a5154a3fa39cc699784d5b6463064f5dc976b99898ea00867bf4d9039d6",
+      "git_blob": "3f217ad2a7d42b1dd5c864eaed93c08b8f188a65",
+      "review_scope": "full file reviewed before reset"
+    },
+    {
+      "stage_name": "sources/promise_event_adapter.py",
+      "bytes": 14208,
+      "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6",
+      "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c",
+      "review_scope": "full file reviewed before reset"
+    },
+    {
+      "stage_name": "sources/promise_tree_caller.py",
+      "bytes": 4003,
+      "sha256": "613548cb26d2e70991997591831b35bb41927a692736ba156b2cc236d3c5d5e9",
+      "git_blob": "7bbc4bb99ff93c249bdcdc052c306db45fd4c886",
+      "review_scope": "full file reviewed before reset"
+    },
+    {
+      "stage_name": "sources/worker_helpers.py",
+      "bytes": 53465,
+      "sha256": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+      "git_blob": "97481871a5e3907985dc8bc9cbfa88364450a4d8",
+      "review_scope": "complete load_bank,read_relative,unchanged,need,sha,parse; load_bank re-read after reset"
+    }
+  ],
+  "source_AST_import_compile_or_scientific_execution": false,
+  "H_calls": 0,
+  "main_semantic_coverage_increment": 0,
+  "scope_conclusion": "cached encoder embeddings; newly computed adapter h0/c and generator forward; no new full encoder"
+}

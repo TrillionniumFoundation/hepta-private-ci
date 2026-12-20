@@ -1,0 +1,640 @@
+[
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/execution_contract.rs",
+    "git_blob": "f2598c01771209e8e1d8f8af21353ede6e1b39e6",
+    "sha256": "0ad178719eca2bbf6759a315447e297e108937f154ada48f7b08b2ea0d79e825",
+    "bytes": 814,
+    "lines": 20,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "418d60"
+    ],
+    "finding": "仅重导出hepta-types共享execution intent/receipt/fence/runtime contracts与测试module，未实现模型执行器或训练器；消费者必须走实际adapter。"
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/hmi.rs",
+    "git_blob": "70f89d6d8f86e6c2ac4bd53062417260e2dd96fa",
+    "sha256": "989f896850d56a8adf45d329781d938c892e5066f7bfb253ec449ddeff17b4d1",
+    "bytes": 10796,
+    "lines": 333,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "418d60"
+    ],
+    "finding": "真实AppServer连接/恢复既有thread，bounded event receiver、32 request permits、绑定principal/device/organ/thread/session/home/serverversion；connect timeout≤60s并校对非ephemeral thread，初始输出关闭，reconnect先revoke旧handles不重播输入。Core仍唯一会话/模型工具执行owner；公开HMI输出仅textdelta/final/terminal，未实现audio/image/video encoder或生成器。"
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/hmi_events.rs",
+    "git_blob": "c8e694a63fa76ad82e08e8313bb9b3e3707bbaf4",
+    "sha256": "fe52f2b1a686361d058ff518e6f236728d4e096cd878caa619b12dfd989906fa",
+    "bytes": 11144,
+    "lines": 225,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c65b9e"
+    ],
+    "finding": "真实drain AppServer observed events，必须matching thread与pending clientMessageId的UserMessage才能绑定active turn；textdelta/final≤32items合计64KiB；terminal仅TurnCompleted或queued cancel。disconnect/lag/server approval request/超界返回Unknown并fence，late start取消实际turn，重放旧generation不呈现。未解码audio/video或输出音频，不具备all-modal decoder。"
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/hmi_requests.rs",
+    "git_blob": "321978ec120c2f1fad6a4adbae61b9a6a680ac36",
+    "sha256": "24615e8bfc617955df4c812353975afd2776e8d437e6f2223193448ef443d135",
+    "bytes": 13976,
+    "lines": 353,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c65b9e"
+    ],
+    "finding": "真实text-only Core queue请求：64KiB文本、稳定principal/device/logicalsession/requestid派生clientMessageId、typed输入payload digest与队列dedupe；AllowIfAbsent递增utterance sequence，ReconcileOnly不打开呈现门。超时未知关输出而非重提交；cancel先同步fence，再queued delete或turn interrupt并处理late admission；输出现场精确检查设备/organ generation、连接、epoch、utterance、turn。不能声称撤销已发生tool effects。"
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+    "git_blob": "30c74cd64174248c651d6497126c5354bcfac201",
+    "sha256": "b611e897c8aeeea0dffff81f69bd49962d1596049be35f936e8f8d4fe850b261",
+    "bytes": 28169,
+    "lines": 764,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "6ca67f",
+      "6b0a98"
+    ],
+    "finding": "真实Codex adapter admission初始只产Indeterminate/ReconcileSameOperation，Cell入口要求CodexTurn完整binding；成功/失败/中断必须process-local RemoteAppServer observed event同connection/version/home/thread/turn。Server overload才SafeBeforeAdmission，internal error accepted-or-unknown须reconcile；recovery允许新connection但核samehome/version/thread/session+精确clientMessageId/userinput唯一匹配terminal。标准prompt delivery旧helper仍接caller terminal布尔与bytes，不能单凭helper证明provider实际接收；当前结构化provider evidence链在context compiler后继审查。该crate不自行turn/start或训练权重，执行owner在Agentd/Core。"
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/src/wire.rs",
+    "git_blob": "05cb3a796f614f18ea499bd8d324772712e15a49",
+    "sha256": "87f7243092d4b1dab825de0506c50023e49aeefd339cea1b8e36f1eced8c9d21",
+    "bytes": 8236,
+    "lines": 228,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "418d60"
+    ],
+    "finding": "V2 legacy intent wire≤64KiB严格JSON字段/StableIDs/非零相等payload与lease digest/非零deadline，仅producer runtime.agentd；拒绝编码携带app_server_binding的production intent，解码置None后adapt_request。此DTO不能跨wire保留产品actual payload绑定且不能把decode成功视作AppServer执行terminal。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
+    "git_blob": "52efe73b0da51c5cbb054e8cdcfe3e59e4b08ba6",
+    "sha256": "63ba4ebbba864650c7d5b4f269c0a976abbca7ca3db5505f601009fd2f23bde4",
+    "bytes": 4644,
+    "lines": 119,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f0d327"
+    ],
+    "finding": "附加owner-local full caller candidate binding含被packing omitted项，保留legacy compile返回行为，再绑定完整items/count/ids/usedtokens，不声称全可用来源完整性、当前撤销、交付或选择资格。compile(request.clone)后才bound检查，输入需受legacycaps；无新跨模块wire协议。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+    "git_blob": "e9a046f93b4eb987ccca3c192c186205f088697a",
+    "sha256": "37aecea6bc96513d0546bc8ec7941aca60c81a93def55610ffb030d6eb3153cd",
+    "bytes": 11197,
+    "lines": 314,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f0d327"
+    ],
+    "finding": "legacy context compile真实有限packing：≤4096items/1e6token预算，拒绝重复/零digest/token/secret标记；所有TrustedInstruction与explicitmandatory集合先保留，超预算整体InsufficientContext，optional按role/ID顺序能装则装。token_count与role由caller提供，无tokenizer/源认证；receipt仅included semantics，提供V2真实字节/资格/provider桥exports。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+    "git_blob": "700385c52fd6a31bd98b6d7e148eba56879a3082",
+    "sha256": "204bea6a929b4ed67df2c20f22a65d63fa55f4f7866e2dbbc7bb1ff1a81a5da1",
+    "bytes": 53976,
+    "lines": 1565,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "621e53 1-420",
+      "1ebaac 421-840",
+      "5b1762 841-1260",
+      "510275 1261-1565"
+    ],
+    "finding": "真实canonical compiler-owned序列化与final-wire byte覆盖/精确tokenization绑定：final request≤32MiB、token≤4m、segments≤16384；selected ID/content digest标签与encoded spans完整连续无洞，编码语义/JSON转义仍由host formatter负责。opaque proof绑定attachment/canonical coverage/wire semantic digest/实际bytes/tokenizer完整身份；typed current snapshot successor经verifier铸造。prepare_provider_bound_delivery只拼接context preparation/proof/current admission，本层未对final tokenizer provider/model与profile逐一相等或最终token数≤profile作判断，应追实际Core/Agentd consumer后评价整体。ProviderBoundDeliveryReceiptV2::observe_record接受caller终态enum和nonzero observation digest，仅自洽与时间校验，不等同v2::ContextDeliveryReceiptV2所需ProviderInvocationReceipt+independent verifier；实际终态来源须查上层。窄静态正确性问题：canonical serializer先将realizations collect为BTreeMap并按selected数检查，重复ID被静默覆盖后重排，再进入normative record_serialization；v2 validate_realizations已有exact length/duplicate/selected role-content/bytebounds校验，应先复用同一个validator再构造payload。未执行或重现。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+    "git_blob": "97d853a2913404e7782d08c4b6ef85ba3d91bf63",
+    "sha256": "e34dc74a951368c6a1e04eca2848284118757a7e50749da5fe3db6293621bbf9",
+    "bytes": 18603,
+    "lines": 569,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b84012 1-320",
+      "9b1c54 321-569"
+    ],
+    "finding": "全文读6个现有fixture测试：canonical input reorder不改变输出/所有selected都有完整segment；final spans连续性/duplicate-selected/byteidentity检查；typed admission successor拒绝reset/撤销复活；exact final provider/model/tokenizer identity durable roundtrip+terminal receipt记录一致性；Unicode/control与2MiBpayload计量、单字节变更identity。ByteTokenizer按byte计数、AdmissionVerifier仅shape、terminal evidence为fixture digest，均不代表真实模型tokenizer/provider执行或安全真实性证明；未执行。本文件未覆盖canonical输入realization duplicate在map normalization前必须被拒绝的契约，准备窄修复与未执行的normal-validation regression proposal。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/requirements.rs",
+    "git_blob": "33f723317f83feec2b6e8be8c45d058f58288a7e",
+    "sha256": "9cccc601e9784306c62632fd7f3f0c5f9d067839051cf04e97df81bd9ca9d743",
+    "bytes": 4807,
+    "lines": 121,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f0d327"
+    ],
+    "finding": "真实mandatory provenance/contradiction groups，≤4096groups/refs、nonempty uniquegroup/member、exact item role/source/content/cost与snapshot/objective匹配；重叠集合token只算一次，先保留floor再optionalpacking，不做语义发现或对抗矛盾推理。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/v2.rs",
+    "git_blob": "e47d9c98df94b05ca1fd179a019cc420774ac961",
+    "sha256": "82bd688b028210fc38159ae0f1c744fe05e1ecd4a6047bc84716bde10c545535",
+    "bytes": 91591,
+    "lines": 2497,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "3668e7 1-520",
+      "d4921b 521-1040",
+      "bae6d3 1041-1560",
+      "a4e5aa 1561-2080",
+      "de7cd7 2081-2497"
+    ],
+    "finding": "真实normative context路径：≤4096 candidates、256mandatorygroups/4096refs、item≤1MiB/aggregate+serialization≤16MiB、token≤1e6。TokenizationReceipt由实际bytes+注入tokenizer产生；VerifiedAdmission私有构造且verifier验证record/snapshot，frontier同域同verifier、时间/epoch单调、撤销只增不复活。compile先reserve全部TrustedInstruction/Schema+mandatory，再按expected_value/token贪心装optional(数值来自caller，非全局knapsack最优解)，完整候选/mandatory/provenance绑定。record_serialization重查exact selected item角色/bytes并对最终framing全部tokenize，超budget失败无自动再优化；serializer/tokenizer真实性由host资格负责。build_attachment与prepare_delivery重验current admission，provider delivery必须validated ProviderInvocationReceipt精确input+provider/model和独立verifier对应preparation才映射Delivered/Rejected/NotDispatched/Indeterminate；没有任何network/model effect或latent encoder/训练。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/v2/delivery_evidence.rs",
+    "git_blob": "7cf3082733e0ad363fe9d6469d8372c81268433d",
+    "sha256": "2af6757062eba37a55e56663a8a7110488e81f89e53d441a79bd83f7a3936d50",
+    "bytes": 3816,
+    "lines": 81,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1bf058"
+    ],
+    "finding": "construction-closed ContextDeliveryReceiptV2 canonical JSON evidence仅含identity/digests/currentadmission/time/providerrequest/attempt/terminal/disposition，无rawprompt，无能凭decoder制造有效新receipt的入口。持久编码不等同新增effect权限。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/v2/preparation_archive.rs",
+    "git_blob": "1f170462bf065a1f11c73589418ee65e86910388",
+    "sha256": "680f4ddd12ddeb2937bbdd6e935c2adcbab9fe250c6f8c978c0df2971ec27a53",
+    "bytes": 2272,
+    "lines": 51,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1bf058"
+    ],
+    "finding": "ContextDeliveryPreparationV2 canonical archive输出全部attachment/serialization/payload/model/provider/admission snapshot与代次时间摘要，无rawcontext；用于crash reconciliation而非dispatchauthority。只实现serialize不从archive重新铸造token。"
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/src/wire.rs",
+    "git_blob": "d31253432fd7f378d8015651d73a2d82c547291e",
+    "sha256": "7c198392d6cad5ee7b3082a8a4c7077a089347cb9692d6524a431677ab1d0791",
+    "bytes": 8665,
+    "lines": 262,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1bf058"
+    ],
+    "finding": "legacy compile receipt跨module V2 DTO≤256KiB、总IDs≤4096且跨三列表unique、usedtoken≥选中数且≤1e6、非零contextdigest，producer必须context.compiler。compile_to_wire实际调用legacycompile再encode，decoder只返回DTO不恢复V2 admission/tokenizer/delivery能力。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+    "git_blob": "6dc9fe64b5d76c262cc7d56299238f7d7e1b4406",
+    "sha256": "bdb89220426ea9a1dfa0db39708b469ef339bbab49e6dca637c3131f395169f4",
+    "bytes": 9728,
+    "lines": 249,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "d9b765"
+    ],
+    "finding": "真实immutable借用payload(1..16MiB)计算identity并把candidate/baseline有序字节、代次、runtime与adapter语义绑定进frozen product estimand；原fenced holdout owner消费后交trusted provider实际推理，返回identity再次精确匹配。Rust borrow防安全替换字节；runtime/adapter digest仍host声明，接口不能证明推理执行。后消费失败保留CAS锚且不发receipt；exact-plan replay可再次调用provider，未承诺exactly-once或独立新观测。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs",
+    "git_blob": "13dfd487db95f0599f787974d17f19b2352d4929",
+    "sha256": "6c1ff5d2256a25eea3f94beda9b676725a247fa4d8f7adaac12f0d74da8dada7",
+    "bytes": 14974,
+    "lines": 475,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7eb7aa"
+    ],
+    "finding": "测试源码覆盖exact payload preflight变更bytes/generation/runtime/adapter/order零消费，错误provider身份后持久消费并恢复拒绝重绑定，exact plan replay第二次provider调用，空/超16MiB/零语义拒绝和signed qualification持久sink。使用synthetic OPE fixture与字符串model bytes，并非模型推理或实测收益；本次只读未执行。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/metric_roles.rs",
+    "git_blob": "06eaddfeee7e46dd4e983a0d37cbf469e43c76b5",
+    "sha256": "0301dd3e015dc5e4ab7b111c31827ffdc2f98ce5f118e56b0625cb7c3c05062b",
+    "bytes": 6885,
+    "lines": 156,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2940e2:1-156"
+    ],
+    "finding": "Preregisters exactly one role per metric, requiring >=1 primary. Actual evaluator requires every primary direction-adjusted candidate lower vs baseline upper improvement strictly exceed nonnegative margin; noninferiority allows equality at negative regression margin; absolute constraints use mandatory safety bound. Widens Q32 endpoints to i128 before subtraction and binds roles/directions/margins into plan. Local seals commit supplied evidence but do not prove temporal preregistration/independence/authentication or produce CIs."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ndu_convergence.rs",
+    "git_blob": "c5023f93dab8e088f7bf2e538a6871beeb364044",
+    "sha256": "5a5e4737553e48ae3a17db38d665147d1f15ce2f3eccac27705fa28180662c4d",
+    "bytes": 12235,
+    "lines": 357,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2bda93:1-357"
+    ],
+    "finding": "Signed separate-producer/evaluator decision checks supplied iterations<=64, residual raw Q32<=4096(2^-20), supplied spectral-radius upper95 raw<Q32(0.95), absolute conservation residual<=1 raw unit; missing support or unresolved multiple solution yields Unavailable. Binds subject/objective/solver/initialization and DENY_ALL. No numerical iteration, Jacobian/eigenvalue/confidence-interval estimation, perturbation evaluation or nearest-predecessor proof performed; externally computed metrics remain required."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ndu_convergence_tests.rs",
+    "git_blob": "6b355640ef7f5c74a4062f9c3b30f11f7cfaefa2",
+    "sha256": "af293eb084713668cd24f46e7293712d64172b037e6ffe5319dc3cdebe6fe5b5",
+    "bytes": 6784,
+    "lines": 192,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2940e2:1-192"
+    ],
+    "finding": "Fixture metrics and standard signed-evidence integration test accepted deny-all receipt, spectral threshold/missing-support and payload identity rejection. Does not execute iterative solver, estimate spectral radius/confidence or prove NDU global optimum. Static read only."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ndu_well_posedness.rs",
+    "git_blob": "3ef3912f90219066605405e8fa0b1da69166755c",
+    "sha256": "3c9cd4c3b8a410f226921bae763276c162aa8620eea8108a8879a7870fded5e5",
+    "bytes": 11281,
+    "lines": 330,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2bda93:1-330"
+    ],
+    "finding": "Independent existing Generator/Evaluator verification and role separation produce DENY_ALL certificate for supplied evidence. Actual decision tests nonzero support digests, six externally supplied satisfied booleans (square integrability/bounded coefficients/Lipschitz/generator monotonicity/terminal Lipschitz/solver stability), standardized absolute conditional mean>=0 and <floor(0.02*2^32), exact objective/domain/artifact context and unexpired timestamp. It does not derive assumptions, compute mean from observations, solve FBSDE/HJB or prove model well-posedness; certificate authenticates a thresholded evidence assertion."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ndu_well_posedness_tests.rs",
+    "git_blob": "d2d64dd82528d6ec76dc9ae42b4c9e9398d0a06d",
+    "sha256": "ecbcad1c697663c83bff390f4a59764ee82acccb0cfa9a197769c6c06f369bd0",
+    "bytes": 7492,
+    "lines": 212,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2940e2:1-212"
+    ],
+    "finding": "Fixture-authenticated evidence tests check supplied boolean assumptions/digest completeness, conditional-mean threshold and expiry/role-bound Accepted/Rejected/Unavailable behavior. No FBSDE/PDE model, derived Lipschitz certificate, observation-based mean estimator or numerical solver exercised. Static read only."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ope.rs",
+    "git_blob": "52fb8b882012f2561c65a95639a63da8e2c12ff4",
+    "sha256": "3976536d9059563ca9b5c36db8f128dddcbc0f5bf574ed664299138cc892cf0d",
+    "bytes": 13021,
+    "lines": 356,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f8f0a4",
+      "0981f1"
+    ],
+    "finding": "真实有界定点 IPS/SNIPS/DR/ESS 估计器：最多 1000000 行、128 动作，结果与预测归一到[0,1]，所有候选分布和支持检查，实际选中动作 importance ratio 先精确比较权重上限(≤50)再ties-even Q32，ESS 保持 Q64 平方且用精确floor检查最小支持。拒绝pending outcome、水位之后观测、零 evidence、重复 decision/action；完整候选和 propensity/outcome model/receipt真实性仍由调用方提供，不做 policy selection 或 efficacy/promotion。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs",
+    "git_blob": "1a6467723a7f1060178869f915b08286bcaeb502",
+    "sha256": "82c5611ce3f2ea92b564e132a4326f1dd0d9a7de6bc9ca81a39c9dad27df1222",
+    "bytes": 12344,
+    "lines": 321,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f8f0a4",
+      "0981f1"
+    ],
+    "finding": "真实计算预注册单次holdout cluster Hoeffding置信界：每decision唯一cluster，至少2 clusters，family alpha≤100000ppm、比较≤1024；所有动作(包括未选)检查计划权重包络。半径用预先给定权重、sum cluster_size²、log2上界及向外整数平方根+8 Q32 raw units；SNIPS分母下界≤0返回[0,1]。不学习聚类/propensities，不认证cluster独立、固定policy、独立outcome-model训练或future-state权重上界，也不提供sequential stopping有效性；sealed结果仅绑定已计算数字。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/risk_budget.rs",
+    "git_blob": "f8be31ea10b24157906813165bc0ca5f0ee86336",
+    "sha256": "46637264098ffc174e7cc68783d3e434826bb0b1b58e747e5f0c9e515094c009",
+    "bytes": 6821,
+    "lines": 181,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "2940e2:1-181"
+    ],
+    "finding": "Actual CAS adapter sums family_alpha_ppm from validated original holdout journal against one campaign's global1..100000ppm cap. Appends only exact one additional plan, no-op CAS rejected to prevent revealing same plan again; newer fence takeover with identical history allowed. Underlying store retains authority/indeterminate handling; caller still must establish conditionally valid plans, independent data and one authoritative campaign scope. Evidence accounting not automatic guarantee of statistical assumptions."
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+    "git_blob": "e2c1e434b0a68973056d1fc34f20af23354c0aa0",
+    "sha256": "32a262cc8578f2cd1e0c1535e666386437d28aa22844d2124e383c86a34f0410",
+    "bytes": 22718,
+    "lines": 606,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "d9b765"
+    ],
+    "finding": "真实独立选择准入：dataset receipt在权威ledger成员校验、最小记录/未来窗口、signed longitudinal evaluation Eligible、Generator/Evaluator/Observer两两角色分离，随后Selector签精确候选/前驱/数据/信任/方案。opaque selection token重新使用需当前trust与时间；candidate generation必须predecessor+1且artifact变化；rollback新Evaluator证据、历史源角色排除且代次candidate+1。不执行梯度/模型加载、不自行测量回归；DENY_ALL不授权外部副作用。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/sequential.rs",
+    "git_blob": "72d41fe1fd6c2710ba7873778d5b74140c89faa4",
+    "sha256": "d297d12a6b82cf57cc1e41733c1a83b0cdceb67facb8dc5b1752d9fa0c81eec1",
+    "bytes": 10613,
+    "lines": 266,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "844d9d"
+    ],
+    "finding": "真实有限H轨迹PDIS与反向DR计算：H1..128、轨迹≤4096、总步≤65536，逐历史链/terminal边界/observation generation校验，拒绝删失与缺失结果；Q(H,a)由外部提供，V(H)=当前评价分布加权Q。每深度累计重要性权重≤50与精确floor ESS；SystemLongitudinal数值下限max(请求,400,ceil(n/10))，未认证纵向能力/heldout、未拟合nuisance模型、不产生CI。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/sequential_model.rs",
+    "git_blob": "b048d3d6d993053c24cc4b0c07091085794b204e",
+    "sha256": "660000e0c91fba18b798749cd989998095491eacec9f2b3797eb75c7a1c720de",
+    "bytes": 4424,
+    "lines": 152,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "844d9d"
+    ],
+    "finding": "单步OPE与完整有限H estimand分型；终端值是否已计入末reward明确分支，history/policy/observer generation、水位、complete-actions、pending outcome、prediction/outcome evidence显式。cluster_count仅外部标签计数；Qualification/SystemLongitudinal只选择支持下限，DENY_ALL receipt不授权上线。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/src/sequential_step.rs",
+    "git_blob": "d233e88e01d5d290468f86853cc742a9e26bff06",
+    "sha256": "0529a7fad4dd234ab2203449daf4474bcfbe342e48895c7144aa936e42da5c23",
+    "bytes": 4990,
+    "lines": 120,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "844d9d"
+    ],
+    "finding": "实际逐步完整候选≤128、分布精确Q32和为1、reward∈[-1,1]、predicted return∈[-129,129]及所有动作importance ratio包络。ties-even计算ρ、V；非零概率或正累计因子下溢到0显式NumericResolution，不静默丢样本。heldout预测与观测认证仍在上游。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "git_blob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa",
+    "sha256": "aa094bf710f9ab2e882dc2db8765faa05a255351c3a77154807dcfc310f8e577",
+    "bytes": 21833,
+    "lines": 529,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b78cf9 visible1-405",
+      "17e0b1 full381-529"
+    ],
+    "finding": "真实evaluated-shadow准入+第8口durable Decision append：先检查已publication product qualification、dataset manifest/objective/snapshot-ID/trust一致、精确≤16MiB candidate bytes与currentEvaluator签名/代次，再构造完整≤126候选+abstain+slowpath与正所选propensity、验证Generator decision签名。前7个port由host提供，intuition output/disposition需parity；record_learning实际LedgerWriter.append_decision(expectedhead)。未训练/激活模型或dispatch，sync ports与ledger无法在时限瞬间安全中断。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+    "git_blob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47",
+    "sha256": "884ddf64fc4770130072d1f449e45b10a997d4daba265876f3ac1a702e533cde",
+    "bytes": 13515,
+    "lines": 338,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7d8d95"
+    ],
+    "finding": "消费者V1/V2真实使用host信任快照验证Generator/Evaluator(以及V2Observer)精确canonical证据后调用pure V3。V1每request qualification，V2长效profile+逐decisionruntime。兼容qualified shadow wrapper仅允许HighOnlySlowPath，校验legacy决策parity并重绑定run digest再调用shadow ports；更严risk profile需native后继，不静默降级。旧V2 evaluator/observer走metadata独立性检查，V3后继明确检查controller分离。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+    "git_blob": "40161e3c560b02d61da60c4de1725db6b4178359",
+    "sha256": "320157ed6445b1a348025d16cae53eb2aabbb89791eedaa4a7a1ef05f03a38b2",
+    "bytes": 9219,
+    "lines": 241,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7d8d95"
+    ],
+    "finding": "当前consumer真实只接Scoring/Assignment V2，构造不可直接篡改proof保留3角色signed原bytes，verify_at重新验当前trust/now与所有角色分离，尤其Evaluator/Observer controller分离，然后decide_calibrated_v4。提供prepare和final-use重验材料，不自行加载feature/model、生成utility或随机draw，也不执行外部动作。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+    "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f",
+    "sha256": "decffe3e26007f4813e15aa00e2571912c6a7976de9a27662f4430ab55ae7349",
+    "bytes": 24177,
+    "lines": 652,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "ce0769"
+    ],
+    "finding": "真实执行后Outcome/Credit持久闭合：先证明run/episode仍对应active durable Decision，LedgerWriter.append_outcome；Terminal+同episode/outcome/value+finalized信用做预检查，再用outcome chain作为predecessor append_credit_batch。第二写失败返回已提交outcome receipt，exact request reconciliation不重dispatch；内嵌durable文件测试覆盖correction、idempotent重放、partialcommit和run mismatch，但本轮未执行。观测值/信用分配仍外部Observer/CreditAllocator生产。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "git_blob": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8",
+    "sha256": "5c1c101ecf9d0edac6323ede9bff25b9e3a6ac38dc5ab3554cb5a4503ed00b3f",
+    "bytes": 12287,
+    "lines": 306,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c6d166"
+    ],
+    "finding": "真实durable prompt-registry消费：selected portfolio/exercise与当前registry model tuple/time绑定，所有selected realization组成mandatory group，精确dereference实际stored payload按compiled选中顺序序列化role/identity/bytes，经prepare_delivery和当前compatibility读回。validate核delivery名单/serialization/context/model/attachment/digest，最后给Agentd exact sourcebundle；不授予provider/model effect。与用户output portfolio不同，这里管理prompt/context输入组合。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "git_blob": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+    "sha256": "9dc729603eb22a59537b62fd1c8966194c1926e64b45c005526e856b2056c90d",
+    "bytes": 28220,
+    "lines": 707,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b75aa5",
+      "dfbb32"
+    ],
+    "finding": "真实portfolio→context与交付准备：当前durable registry exercise+dereference实际payload，exact tokenizer测每个candidate并要求registry token_cost一致；拒绝base_candidates，admission来源于已验证registry view；每个选中项必须保留。交付前再次exercise/materialize并要求bytes相同，检查serialization按选中顺序包含全部payload且全framing重计token、当前admission successor再build attachment。substring occurrence proof只是字节包含/次序，provider语义要后继结构化request桥；observe_prompt_delivery始终ProviderEvidenceRequired不能凭caller布尔声称已送达。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+    "git_blob": "52148b2b9968759782e76963eb16acc0b2e7c34d",
+    "sha256": "78eb04393667679f938f2c3cbd599a6f6ec4cf61f077d303d07aea4a307501fb",
+    "bytes": 6206,
+    "lines": 157,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7d8d95"
+    ],
+    "finding": "host boundary给结构canary每个sequence、health/evidence、regression count、安全/lineage/rollback布尔字段连同实际controller plan绑定Observer签名并用当前verifier验证，成功才转controller.observe；改字段测试内嵌未执行。它认证观测来源但不实际测量/应用拓扑/执行rollback，也不证明观察独立于trainer，后者需上层角色契约。"
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/vertical.rs",
+    "git_blob": "eb89f2f5324d861b7bab680c4c99b03a370402e6",
+    "sha256": "173074e66983c9e60835238e90099206fbdb0a25cf10833c3c92f2ae0124f5c0",
+    "bytes": 20199,
+    "lines": 567,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b78cf9 visible78-567",
+      "17e0b1 full1-110"
+    ],
+    "finding": "真实只读组合objective admission/compile→cognitive snapshot/read→context compile→NDU有限候选聚合→advisoryplan。强制read receipt以无secret的UntrustedEvidence保留在context；soft dimensions与objective匹配、contribution action必须legal、支持链内部派生；utility/risk/resource Sum、uncertainty Max、Pareto tolerance0，weights来自soft preferences。NDU贡献数字仍调用方输入，不编码raw modalities、不生成latent或解动态控制，不调用provider/模型/工具。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/calibrated.rs",
+    "git_blob": "77d55b75eadf1de48c48e80ca43ba2c0e452fa12",
+    "sha256": "2065453e6679df731b3e3620338c42c7d3858331153909c23a9123932f6a5594",
+    "bytes": 23066,
+    "lines": 660,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7186cc"
+    ],
+    "finding": "真实资格过滤与有限action分配kernel：1..128 canonical候选，legal/veto→OOD→confidence过滤；artifact policy/objective/generation/window和外部measuredECE/OODFA门。Deterministic选最大utility/confidence/ID；CounterBased消费host给的draw∈[0,1)与精确归一Q32分布，禁止不合格候选非零mass；High/强制risk产生slowpath1。不计算utility、校准测量、OOD detector或随机源，所有结果advisory DENY_ALL。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/calibrated_binding.rs",
+    "git_blob": "0e1c701bcc49c68098a5e8fb583e3a4af331f880",
+    "sha256": "da2416e004d124c0bb0675d53fbb6d76de9d112ac0331cdb1c5fa722179ef379",
+    "bytes": 5305,
+    "lines": 122,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7186cc"
+    ],
+    "finding": "逐字段绑定请求、候选、外部artifact metadata、assignment mode/randomstream/exactdraw；V2要求omitted_count_bound=0再调用legacy kernel并重绑receipt。提供重放一致性，未证明artifact metadata来自真实bytes或generator没有遗漏。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/lib.rs",
+    "git_blob": "0a2932f23db60a6bbe03114c289f839cbb292c5f",
+    "sha256": "13dbc11a85728b50f66c8293ea2dc596bf34c1d36c247eb6c49c7eb17723ac15",
+    "bytes": 9502,
+    "lines": 268,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b4872b"
+    ],
+    "finding": "crate公开legacy advisory decide与V3/V4 qualified入口；纯旧decide≤128候选按utility、confidence、ID确定性择优，再对最佳候选做confidence门，生成one-hot或abstain1，不执行learned scorer/模型/工具。显式hard veto与DENY_ALL；旧calibrated v1/v2 root exports受legacy feature限制，但legacy decide本身仍公开，生产default是否调用须沿intelligence入口核对。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/production.rs",
+    "git_blob": "a7d41b3e7f21e49b530d6c541dc53f7d715825ba",
+    "sha256": "79ef0919947c8cd21ba3fd8c91a6919d64081a7188a4b875d78203da92f23b1e",
+    "bytes": 25307,
+    "lines": 700,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "adab2a"
+    ],
+    "finding": "V4 production纯policy边界验证PPM≤1000000和非零代次，保留原risk并区分RequestHighRisk/ProfileRiskRule。candidate identity(法律候选)与scorer outputs(utility/confidence/OOD)与assignment分布/RNG承诺分开；runtime payload再精确绑定整request、profile、model/schema/scorer、feature snapshot、counter=sequence与draw。所有score与分布仍是外部产出；返回DENY_ALL advisory未做模型执行。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/production_native.rs",
+    "git_blob": "c2c5102141e5009552bcfe5300f7be82f5b439da",
+    "sha256": "0a99700fd68634822a4fa7e3769625b92abf2d29458a1961a8324d529081960e",
+    "bytes": 2886,
+    "lines": 65,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "adab2a"
+    ],
+    "finding": "V4真实调用native kernel保持request不变，profile只给独立routing选项，拒绝omitted_count_bound≠0；历史V1/V2/V3 digest兼容是输出后的只读encoding，不通过改risk字段改变候选/分布来驱动旧入口。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/qualified.rs",
+    "git_blob": "8474ec5a00ef2bbcc9b80a7d4782f7b450c60f6e",
+    "sha256": "879cd08994edacad0ec81f0d30a3304425557915e23078f764bdd9b29ced8a53",
+    "bytes": 13761,
+    "lines": 329,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b4872b"
+    ],
+    "finding": "V3 canonical policy profile冻结model/feature/output/score/scorer lineage、calibration/OOD dataset/artifacts、代次、序列有效期、置信/误差阈值与risk routing。逐字段拒绝request偏离，风险规则可加强为High slow path再走V2；payload为法律候选生成者与资格评估者分责。该纯kernel不认证签名/不计算校准或scorer，trusted key consumer在intelligence。"
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/runtime_commitment.rs",
+    "git_blob": "f3abac8f94338da4e434be67104fd599f3eae051",
+    "sha256": "477b2f1f218290c7e322ae5ab24ad236acb43d5e8f1488a7c2a6f73c4fcf5c55",
+    "bytes": 23456,
+    "lines": 574,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "9e6f68"
+    ],
+    "finding": "V1 runtime commitment绑定selected model/schema/scorer与feature snapshot、完整候选/scored output、policy代次、RNG owner/stream/counter=sequence/draw；长效profile qualification另行冻结dataset/artifacts，避免每请求重新资格签名。本文件只准备payload/一致性检查，不自行运行model或RNG也不验证外部身份。内嵌测试覆盖score/counter/stream/draw偏离，均未执行；V2 owner分离改进在production.rs。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+    "git_blob": "2bd6de5896b2cf1db2a65d82aeb3046dfa1a36af",
+    "sha256": "5ce584b61e976a8d3bb5f96a612531f367d1d14fb8f704233c87bb5451297f36",
+    "bytes": 19100,
+    "lines": 531,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "26e386"
+    ],
+    "finding": "真实legacy causal结构与算术约束：Principal仅字段/时间校验，外部真实性必须LearningEvidenceVerifier；Pending/Censored/Terminal区分延迟水位与值存在。candidate completeness为提供generator/grammar/filter/truncation/count的相对声明而非全空间枚举证明。Credit≤256 unique targets，i128精确sum(allocations)+residual=terminal reward，不自动估计因果归因；dataset≤1000000 nonzero canonical source digests+correction/revocation cuts。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs",
+    "git_blob": "342c645e29b6b525df447c8971a24f4fcd69e5c2",
+    "sha256": "534799c43eb6cab7ede909139338efdd38fc024611284160b2959f9342980c78",
+    "bytes": 12303,
+    "lines": 345,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "dcc629"
+    ],
+    "finding": "V3 receipt保留V2 dataset identity所有语义原像，producer/时间、DENY_ALL、nonzero frontier、1..1000000 canonical unique source digests及correction/revocation/inclusion cuts可重算。against_ledger入口以权威head重新freeze全部derived fields并逐项/整体精确比较，区别于仅self-consistent digest校验；不加载原数据内容/训练权重。内嵌3tests只读未执行。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+    "git_blob": "52d16861093cf7bd55e5afb7a681d194cc54e858",
+    "sha256": "50c1dcadc52e4345197225ce26dcce88d865acd48433d3e7589639e19c366b41",
+    "bytes": 8050,
+    "lines": 215,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7eb7aa"
+    ],
+    "finding": "真实retrieval observation→LedgerEvent桥：验证原观测，≤512候选规范化exact identity digest与index，delivered⊆selected⊆原枚举，context_exposed须有非空delivered且published digest存在，delivery propensity>0；保留assignment/delivery两种propensity和下游policy。入口默认无delivery曝光，不自行append、不产生观测或授权。"
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/shadow.rs",
+    "git_blob": "5f5df19651726f62d8a3a778285fcc3375383061",
+    "sha256": "8341d31cb49cc96ef626f58d0c2536952f8ca33c19aaa302c1eada57b83c62bb",
+    "bytes": 10638,
+    "lines": 292,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "dcc629"
+    ],
+    "finding": "真实legacy shadow adapter重算候选集合(含utility/confidence/legal/veto/support)，调用intuition::decide取得真实所选propensity，另加reserved abstain使候选≤128，拒绝0选中概率与授权；准备artifact后可实际LearningLedger.append Decision。Complete标记相对于传入枚举，未证明生成器找全全动作，也不写outcome。"
+  }
+]

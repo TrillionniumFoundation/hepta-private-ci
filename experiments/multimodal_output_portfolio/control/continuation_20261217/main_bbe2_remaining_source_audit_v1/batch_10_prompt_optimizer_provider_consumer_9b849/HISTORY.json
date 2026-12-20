@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.audit.static-read-history.v1",
+  "events": [
+    {
+      "event": "Combined binding remainder/lifecycle read aborted before dispatch by incoming parent clarification",
+      "action": "No source-read credit; reissue exact read"
+    },
+    {
+      "kind": "output_context_truncation",
+      "scope": "app-server/src/lib.rs 501-1000",
+      "read_credit": false,
+      "resolution": "Fully reread 501-750 c24091, 751-1000 4fa9c8; continued 1001-1907 in252b2d/5b08b9/04779b. Entire1907 lines credited only after completion."
+    },
+    {
+      "kind": "local_read_path_typo",
+      "chunk_id": "dd43e4",
+      "exit_code": 2,
+      "path_component": "source",
+      "correct_path_component": "sources",
+      "read_credit": false,
+      "resolution": "Correct sources path confirmed by6f552b listing; exact desired501-750 readc24091 exit0."
+    },
+    {
+      "kind": "orchestration_syntax_error",
+      "message": "Missing initializer in destructuring declaration",
+      "dispatch_occurred": false,
+      "scope": "line lookup and history update wrapper",
+      "resolution": "Reissued corrected for-of wrapper; no source execution or source edits occurred."
+    }
+    ,{
+      "kind": "output_context_truncation",
+      "scope": "REPORT.md initial 1-105 line read",
+      "read_credit": false,
+      "resolution": "Fully reread 1-45 in 19b8c7, 46-90 in dc87c6, 91-135 in 895384, and 136-EOF in f5b545. Report credited only after bounded complete read."
+    }
+  ],
+  "source_fetch_errors": 0,
+  "repository_code_executed": false,
+  "tests_executed": false,
+  "science_jobs_executed": false,
+  "h_or_cloud_operations": false,
+  "refs_updated": false,
+  "metadata_only_helper_status": {
+    "normal_terminal": "exit0",
+    "chunk_id": "7c30b8",
+    "all_checks_passed": true,
+    "checks": 858,
+    "helper_full_read": "759d48",
+    "scope": "stdlib saved-file byte/diff/coverage verification only"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.static-proposal.acceptance.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "path": "qualification/memory-cell-v6/train_router.py",
+  "original_git_blob": "f3d971516a966c0edd5c3870353d83f01e52b793",
+  "proposed_git_blob": "895ae627793dbcc18644fd9a83367f46987c4efe",
+  "patch_git_blob": "3a2d954c3478fbb1090e9dc058fc2ec2cfbeabec",
+  "claim": "Only finite selection-set release eligibility; no population calibration or generalization claim.",
+  "changes": [
+    "Persist every candidate record before release gate.",
+    "Filter by measured OOD acceptance <=0.05 and known wrong acceptance <=0.02.",
+    "If no eligible candidate, persist SELECTION_FAILED with declared finite-sample limits, raise before selected copy and SELECTED publication.",
+    "Within eligible set retain original ranking and save/load decision parity check."
+  ],
+  "acceptance_cases_not_executed": [
+    "All candidates ineligible: no selected directory and no SELECTED.json; all candidate directories, CANDIDATES.json and SELECTION_FAILED.json retained.",
+    "At least one eligible candidate: same winner as old lexicographic feasibility-first ranking for well-formed current keys, then exact restored metrics parity.",
+    "Boundary rates exactly0.05 and0.02 accepted; a rate above its bound excluded.",
+    "Saved winner and source receipts preserve complete candidate provenance; failure does not claim training completion."
+  ],
+  "limits": [
+    "No fsync durability added for CANDIDATES or failure receipt.",
+    "Direct Router.calibrate/save research API remains able to store an infeasible candidate for inspection; this proposal gates the train_router selected release only.",
+    "Other scientific scripts and frozen Torch package unchanged."
+  ],
+  "repository_imported": false,
+  "ast_used": false,
+  "tests_executed": false,
+  "merged": false,
+  "ref_updated": false
+}
+

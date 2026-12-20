@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.audit.batch09.history.v1",
+  "scope": "static source read and metadata only",
+  "frozen_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_fetch": {
+    "error": {
+      "index": 24,
+      "reason": "Error: fetch codex-rs/hepta-codex-adapter/src/hmi.rs"
+    },
+    "error_response_retained": false,
+    "read_only_retry": "normal hmi.rs fetch; all48 identity verified by8bc0c2 exit0"
+  },
+  "interrupted_outputs": [
+    {
+      "event": "OPE combined source read output truncated in model context",
+      "resolution": "bounded complete reread f8f0a4 and0981f1; only complete union credited"
+    },
+    {
+      "event": "functions invocation adding sequential notes and fetching selection aborted before dispatch",
+      "resolution": "notes count8 rechecked; already read notes re-added; normal d9b765 source read"
+    },
+    {
+      "event": "b78cf9 outer functions output truncation evaluated_shadow/vertical",
+      "resolution": "17e0b1 reread evaluated_shadow381-529 and vertical1-110; only full union credited"
+    }
+  ],
+  "metadata_helper_read": "ab1c81 entire",
+  "metadata_run": {
+    "chunk_id": "3809ea",
+    "wall_time_seconds": 0.086741771,
+    "exit_code": 0,
+    "original_token_count": 120,
+    "output": "{\"all_checks_passed\": true, \"checks\": 766, \"new_source_files\": 48, \"new_source_lines\": 19073, \"new_source_bytes\": 706046, \"inherited\": 398, \"total_coverage\": 446, \"remaining_hepta\": {\"build_configuration_or_interface_definition\": 96, \"implementation_candidate\": 538, \"test_or_test_support_source\": 583, \"documentation_or_license\": 50, \"example_source\": 24, \"other_data_or_unclassified\": 75, \"data_fixture_or_saved_output\": 43, \"path_marked_generated\": 3}, \"proposal_files\": 3}\n"
+  },
+  "proposal_diff_read": "41f82c entire3hunks",
+  "progress_blobs": [
+    "e1d368fad637a5726d12c05e8379c52a4d7582fd",
+    "85699e398f7dc150c6395fbb3f8327cfeef0a794"
+  ],
+  "source_code_executed": false,
+  "tests_executed": false,
+  "science_executed": false,
+  "h_or_cloud_dispatched": false,
+  "ref_updated": false
+}

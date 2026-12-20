@@ -1,0 +1,370 @@
+{
+  "codex-rs/ext/hepta-prompt/src/lib.rs": {
+    "lines": 867,
+    "read_chunks": [
+      "706496 1-460",
+      "cb3c0b 461-867"
+    ],
+    "note": "真实可安装扩展同时注册ContextContributor+ModelProviderPolicyContributor。host提供exercise-bound只含DeveloperInstruction attachment(≤128片段、各≤64KiB、总≤1MiB)；每turn OnceCell固定prepared/none/failure，contribute标injected并生成developer_policy fragments。物理Turn+generate begin核注入标志、thread/turn store、model精确一致和deadline，先await host durable dispatch再返回lease；终态由Core lease映射并await host.record。实际绑定字段是input.wire_semantic_sha256，不是新ProviderFinalRequestProofV2 final bytes/segment/tokenizer receipt；此模块无该API、无final wire token计算、observed_token_positions=None/truncation_observed=false。无host不安装，host返回None/非Turn或非generate允许noop。真实host边界与文字prompt注入成立，但不产生NDU/encoder/decoder、无自动registry selection。"
+  },
+  "codex-rs/core/src/model_provider_policy/mod.rs": {
+    "lines": 49,
+    "read_chunks": [
+      "597d53"
+    ],
+    "note": "实际注册binding/lifecycle/memory/ephemeral_input/attempt_owner/response_terminal/transport，部分allow(dead_code)注释是staged review历史不能单独推断当前未集成，需完整client调用确认。"
+  },
+  "codex-rs/core/src/model_provider_policy/attempt_owner.rs": {
+    "lines": 106,
+    "read_chunks": [
+      "597d53"
+    ],
+    "note": "真实cancellation-safe tokio detached supervisor持有一次lease；正常finish用oneshot等host持久化ACK。handle丢弃导致channel关闭，按RequestDispatchMetadata.transport_invoked选择NotDispatched或Indeterminate，finish失败只记录warning；不是exactly-once provider执行或独立终态认证。"
+  },
+  "codex-rs/core/src/model_provider_policy/response_terminal.rs": {
+    "lines": 158,
+    "read_chunks": [
+      "597d53"
+    ],
+    "note": "真实pending/inactive/committed/commitfailed终态状态机：完成绑定实际responseid/items/tokenusage摘要，取消时partialitems；一次owner.finish返回才Committed，写回失败保留CommitFailed防再次finish。哈希为正常身份/一致性用途，未做密码学研究。"
+  },
+  "codex-rs/core/src/model_provider_policy/memory.rs": {
+    "lines": 132,
+    "read_chunks": [
+      "597d53"
+    ],
+    "note": "实际Core Memory请求opaque capability只由精确admitted Started turn生成，绑定原session/parentturn/extensionstores且固定requestkind Memory；Steered不再次给Memory启动能力，NotSubmitted无capability。无memory embedding/training producer。"
+  },
+  "codex-rs/core/src/client_common.rs": {
+    "lines": 128,
+    "read_chunks": [
+      "597d53"
+    ],
+    "note": "实际Prompt包含ResponseItem上下文/tools/baseinstructions/outputschema；ResponsesLite仅移除message及tooloutput内InputImage.detail，保留imagecontent用于外部provider。ResponseStream drop触发consumer cancellation。此处无视觉encoder或Hepta Q24模型，图像传输类型不等于全模态模型训练。"
+  },
+  "codex-rs/core/src/model_provider_policy/binding.rs": {
+    "lines": 702,
+    "read_chunks": [
+      "4f6f3e 1-380",
+      "59280e 381-702"
+    ],
+    "note": "实际host构造每物理attempt UUID+retry-stable requestbinding，绑定thread/turn/providerselector/model、base/effective logical请求与wire-semantic canonical JSON摘要；ephemeral存在必须与logical改变一致，额外witness绑定owner/authority/input。冷恢复另绑定secret-free部署selector、header、兼容projection和routinghint；未知query/header拒绝冷恢复、凭据仅presence，HTTP/WS同部署归一化。正常标准库SHA仅身份/一致性。不构造final-request exact-byte tokenizer/segment证明，也无prompt source realization的额外对应检查；真实integration仍看client。"
+  },
+  "codex-rs/core/src/model_provider_policy/lifecycle.rs": {
+    "lines": 320,
+    "read_chunks": [
+      "59280e"
+    ],
+    "note": "实际冻结active policies并按注册序逐个begin；Block/Err前关闭已有lease为NotDispatched，错误聚合并返回；NoPolicy与Allow分开。tokio supervisor持有lease，caller取消后channel闭合执行cleanup；每lease终态调用一次并await，发生host错误不静默宣称成功。这是普通外部effect owner协议，无NDU数值/训练。"
+  },
+  "codex-rs/core/src/model_provider_policy/ephemeral_input.rs": {
+    "lines": 652,
+    "read_chunks": [
+      "9d6e45 entire"
+    ],
+    "note": "真实每physical生成Turn且active governance+本地绝对cwd时解析一次attempt-local proposal；仅允许一个active claimant，精确attempt/base logical/thread/turn/source allowlist，内容bytes实际核对digest，claimed_token_count非零/上限/窗口门。输出一个escaped user-role quoted_untrusted_reference、authority+input绑定和可选final-use guard；无Clone/Debug避免raw传播。此层token值是host提交claimed值，未在最终包含wrapper的请求上执行ExactProviderRequestTokenizerV2。内嵌测试是正常shape/转义/绑定fixture，全文只读，未运行。"
+  },
+  "codex-rs/core/src/model_provider_policy/transport.rs": {
+    "lines": 514,
+    "read_chunks": [
+      "7d8335 entire"
+    ],
+    "note": "实际ProviderWireSemantic绑定typed routing hint、ResponsesLite与语义payload；HTTP从真实header取值、WS从metadata取值，拒绝非canonical开关。WS projection显式删除trace、request timing、opaque turn state并结构化turnmetadata；logical request又单独删除cache/clientmetadata以稳定retry身份。设计是语义身份，不是未改动final-wire逐字证明；无ExactProviderRequestTokenizer/segment验证。内嵌测试完整读仅正常interop/identity契约，未执行。"
+  },
+  "codex-rs/core/src/client.rs": {
+    "lines": 3979,
+    "read_chunks": [
+      "7a5c4c 1-500",
+      "99c577 501-1000",
+      "82c5aa 1001-1500",
+      "ecf98f 1501-2000",
+      "5159ef 2001-2500",
+      "86706a 2501-3000",
+      "758661 3001-3500",
+      "10ce48 3501-3979"
+    ],
+    "note": "完整实际Core physical HTTP/WS请求client而非trait-only：normalResponses prompt/model/tools/reasoning构造；active policies先固定，真实ephemeral按attempt解析+bound effective logical/wiresemantic，最后final-use guard重验、禁止redirect governed路径、single-attempt send，重试每次新lease；实际response事件先等provider终态持久化再发Completed，cancel/streamdrop→Indeterminate/Abandoned。包含独立Realtime SDP/sideband和memory summarize外部API transport，不是本地全模态encoder训练。encoded_request_body_observer默认new_session=None，publicsetter提供真实可选hook并强制HTTP/禁WS prewarm，若无admittedpolicy则Fatal；observer通过ApiResponsesOptions交实际API边界，Core也回调真实stream终态。文件未构造/消费ContextCompiler的ProviderFinalRequestProofV2/ExactProviderRequestTokenizerV2，未自动tokenize最终wirebytes；需继续trace setter的实际安装者以及API实现，不能因hook存在就称默认proof闭合。"
+  },
+  "codex-rs/core/src/client_provider_policy_tests.rs": {
+    "lines": 343,
+    "read_chunks": [
+      "b178ad entire"
+    ],
+    "note": "真实async控制流单元测试源码以gatedlease+oneshot检验Completed/lastresponse需先等终态ACK、终态失败不报完成、consumerdrop/EOF含partialdigest的Indeterminate、401先持久化Rejected，再放出错误。均用合成stream/fixtureprovider，encodedobserver=None；未覆盖安装exact-byte proof，未执行真实网络/模型，也未运行测试。"
+  },
+  "codex-rs/core/src/model_provider_policy/binding_tests.rs": {
+    "lines": 641,
+    "read_chunks": [
+      "900d2f entire"
+    ],
+    "note": "现有功能/interop测试完整读：canonical JSON顺序无关、retry稳定logicalID但fresh physicalattempt、routing只影响wire、endpoint排除credential并绑定deployment变化、冷恢复HTTP/WS同部署稳定、ephemeral有效input与binding成对且witness逐字段对应。固定摘要oracle是正常功能正确性，不是密码学强度测试；合成JSON无实际provider，未执行。"
+  },
+  "codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs": {
+    "lines": 357,
+    "read_chunks": [
+      "d8a0c4"
+    ],
+    "note": "完整resolver测试源码：active localTurn确切一次call、inactive/prewarm/nongenerate/nonlocal零call、zero claimant None、context drift在invoke前拒绝、异步期间改变另一个is_active仍使用冻结claimant集合并拒绝双claim。固定proposal claimedtokens3、synthetic source，无真实encoder/registry/sourcegrant；只读未运行。"
+  },
+  "codex-rs/ext/hepta-prompt/src/lib_tests.rs": {
+    "lines": 457,
+    "read_chunks": [
+      "d8a0c4"
+    ],
+    "note": "完整扩展fixture测试：人工构造context+begin+terminal串到host内存Vec，验证语义digest绑定与NotDispatched无deliverycredit；OnceCell并发只prepare一次、错误按turn缓存、取消初始化后可重试、None缓存。测试名physical_provider_terminal但调用者直接提供ModelProviderInvocationInput和Completed，无实际Core transport或final-byte tokenizer/segment API；读源码不当端到端执行证据。"
+  },
+  "codex-rs/app-server/src/extensions.rs": {
+    "lines": 828,
+    "read_chunks": [
+      "30b09d 1-450",
+      "fb4554 451-828"
+    ],
+    "note": "真实AppServer composition：HeptaExtensionBindings::absent所有host None/CognitiveAbsent；仅Some(prompt_runtime_host)时install_prompt_runtime，governance activation按feature，memory生产mutation/qualification host各显式参数且qualification gate需全部条件。安装的是V1 PromptRuntime extension，不安装encoded-request-body observer或newContextCompilerProviderFinalRequestProof。其余是queue/goal/warning listenerFIFO和subscriber范围/UTF8 bounded警告、guardian/internalspawner；内嵌fixture测试只读未执行。"
+  },
+  "codex-rs/app-server/src/lib.rs": {
+    "lines": 1907,
+    "read_chunks": [
+      "91dde3 1-500",
+      "c24091 501-750",
+      "4fa9c8 751-1000",
+      "252b2d 1001-1300",
+      "5b08b9 1301-1600",
+      "04779b 1601-1907"
+    ],
+    "note": "run_main使用AppServerRuntimeOptions::default；默认CognitiveRuntime::Absent、无production mutation、无qualification writer、hepta_prompt_runtime_host=None、无required feature。显式嵌入输入可把PromptRuntimeHost及能力原样传入MessageProcessor/HeptaExtensionBindings；不是环境自动发现。实际初始化配置/SQLite/auth/transport，真实请求处理与两阶段关闭RPC gate再drain。local_turn_lifecycle_enabled即使给qualification policy也拒绝自动注册；测试仅fixture门槛未运行。此文件不安装encoded_request_body_observer、不创建FinalRequestProofV2/ExactTokenizer，也不运行encoder/optimizer/训练；默认产品链能外发普通provider请求但不自动启用Hepta prompt portfolio。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/lib.rs": {
+    "lines": 323,
+    "read_chunks": [
+      "a88df4 1-323"
+    ],
+    "note": "公开optimize是真实有限候选贪心：按expected_gain降序、cost升序、ID排序，最多4096候选/128选项/1e6预算，逐项admitted/legal/positive/budget/graph冲突与替代过滤并Q32累加。收益和准入由调用者给定，objective_digest仅绑定标识；未枚举组合、不证明预算下全局最优，也无时间状态、encoder或训练。返回authority DENY_ALL的只读proposal，不授予activation/dispatch/promotion。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/canonical.rs": {
+    "lines": 1391,
+    "read_chunks": [
+      "4f414a 1-400",
+      "41a591 401-800",
+      "7ced0b 801-1150",
+      "deeae5 1151-1391"
+    ],
+    "note": "规范管线真实读取registry snapshot/compatible realizations，每factor择最低token实现，最多128候选；验证外部generator完整性与evaluator定价/交互证据，Q32净效用扣token/延时/干扰/下行/拥挤/隐私/不稳定/未来上下文成本。KG要求/冲突和数字互补/替代证据进入prerequisite bundle marginal-gain greedy，最多16选项，明确HeuristicNoCertificate。收益/CI/wait value仍外部输入；exercise仅重读相同realization绑定、时间/state/generation/model，比较已选组合utility与给定wait value，非Bellman最优停时或动态NDU求解。不dispatch/训练/写库，所有输出DENY_ALL。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/graph.rs": {
+    "lines": 180,
+    "read_chunks": [
+      "68ea90 1-180"
+    ],
+    "note": "真实KG投影consumer核registry snapshot、完整node/edge无截断；conflicts/substitutes作为基础贪心互斥约束，complements只计数绑定因无校准边际量而不造数值收益。绑定query/result/generation及DENY_ALL，不产生嵌入/收益估计/训练。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs": {
+    "lines": 403,
+    "read_chunks": [
+      "81718b 1-403"
+    ],
+    "note": "调用者给定收益/准入/支持/成本/图的本地有限计算器，≤127factor+独立local-no-intervention基线、≤16选择、≤512成对边。多选要求每无序pair显式边，单个正marginal贪心、requires先选prerequisite；不进行负收益前置bundle或全局搜索，明确SuppliedCandidatesOnly/HeuristicNoCertificate/DENY_ALL。没有ledger canonical abstain映射或owner真实性证明。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs": {
+    "lines": 151,
+    "read_chunks": [
+      "08e517 1-151"
+    ],
+    "note": "以既定Digest32库绑定本地候选/交互/硬约束和proposal语义（含启发式、无权力标记）；只实现确定性序列化身份，不认证owner、候选完备性或数值正确性。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs": {
+    "lines": 273,
+    "read_chunks": [
+      "56a873 1-273"
+    ],
+    "note": "对本地input做数量/预算/ID/非零支持/准入legal/同snapshot/排序唯一性及端点检查，多选所有pair须有边（512边使candidate≤32）；不校准caller收益、不保证requires有可行正增益路径，不产出科学证据。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified.rs": {
+    "lines": 55,
+    "read_chunks": [
+      "95d8d1 1-55"
+    ],
+    "note": "生产admission入口组织private-field verified wrappers和pipeline/validation/digest四include；canonical公开transport值不能直接当verified。入口本身不dispatch或训练，需沿具体pipeline验证真实性。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified_types.rs": {
+    "lines": 232,
+    "read_chunks": [
+      "ad0ee4 1-232"
+    ],
+    "note": "Bound evidence固定candidate/registry/generation/realization/policy/graph；三个verified wrappers及context字段私有，仅只读accessor，记录trust epoch/expiry/controller lineage。类型身份和生命周期封装，不含数值训练器或NDU求解器。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified_pipeline.rs": {
+    "lines": 333,
+    "read_chunks": [
+      "8e370a 1-333"
+    ],
+    "note": "真实验证流程重算enumeration；generator与evaluator签名角色/控制者分离、objective/scope/trust epoch/expiry及exact realization/pricing binding核验；select调用同canonical greedy再封装private context。exercise重核trust/graph/registry/state/expiry；证据验真不等于外部定价/CI数值真值或NDU收敛证明。只读proposal/decision，不执行模型。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified_validation.rs": {
+    "lines": 253,
+    "read_chunks": [
+      "14c8f4 1-253"
+    ],
+    "note": "枚举/定价/选中值排序唯一、exact binding、semantic receipt、token sum、context和DENY_ALL逐项重算；选中方法强制GreedyPrerequisiteBundleV1与HeuristicNoCertificate。验证已给receipt一致性而不再次求全局极值/产生evaluation样本。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified_digest.rs": {
+    "lines": 145,
+    "read_chunks": [
+      "631124 1-145"
+    ],
+    "note": "evidence scope/lineage/context确定性身份辅助；graph有效期取所有support最早valid_to并拒tombstone。用既有Digest32实现功能身份；不含NDU/数值训练和provider dispatch。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs": {
+    "lines": 792,
+    "read_chunks": [
+      "d17227 1-400",
+      "4b4e37 401-792"
+    ],
+    "note": "真实shadow NDU/Merton adapter≤32动作，6维token/latency/CPU/GPU/memory/IO预算、完整pair covariance、同objective/state/model/candidate/pricing绑定，validate_priced后按单体net=priced_expected_utility-downside_weight*downside-risk_aversion*variance降序一次贪心，增量再扣2γΣcov。返回选中ID/Σvar+2Σcov/utility且DENY_ALL。是离散静态子集选择，无连续weights/dynamics/NDU recursion/HJB/训练/dispatch；不提供最优证书。profile只核variance≥0、|cov|上界/完整性，不核整体PSD，所以任意给定profile不能自动解释为合法随机过程协方差。canonical price已可扣downside，此adapter再扣downside需显式定义增量风险预算避免重复收费；IncrementalOnly仅说明token/latency成本。inline fixture tests已全文读未执行。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy.rs": {
+    "lines": 450,
+    "read_chunks": [
+      "b0b6f0 1-450"
+    ],
+    "note": "另一套registered V1 receipt/audit policy组织6个include并含inline fixtures；真实实现见子文件，但同固定commit的crate lib.rs没有mod policy/pub mod policy/include该入口，本批已读公共编译树也无引用；仓库symbol搜索PromptCausalEstimateV1仅此7文件家族的3处，作为发现线索。故不能把此家族或其inline tests计作默认编译/调用链已接通。仍全文审阅，未编译/测试。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs": {
+    "lines": 487,
+    "read_chunks": [
+      "44804e 1-487"
+    ],
+    "note": "V1公开receipt仅注册字段，扩展diagnostics在companion audit；定义外部递归utility causal estimate、8项cost、confidence、missing interaction策略、bounded greedy/HeuristicNoCertificate、registered boundary。字段名不是NDU估计/训练producer；归属未在lib入口声明的policy家族。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs": {
+    "lines": 526,
+    "read_chunks": [
+      "ff5e80 1-526"
+    ],
+    "note": "从caller snapshot排序过滤admitted/legal/scope/model，≤4096input截128并完整eligible digest/omitted count；定价读取给定incremental_recursive_utility，扣8类成本并把CI两端同步扣同一cost。audited模式保留缺少证据/上下文漂移/token超限unavailable，无authenticated owner/实际OPE估计器，归属未接lib的policy家族。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_portfolio.rs": {
+    "lines": 151,
+    "read_chunks": [
+      "f13afa 1-151"
+    ],
+    "note": "bounded prerequisite closure bundle greedy，≤128步/16factor，按新增bundle净效用、token和ID择优，正bundle可含负前置，sparse pair按显式AssumeZero/RejectMissing。输出complete-set/omitted/unavailable/rejection audit和HeuristicNoCertificate；非动态NDU或全局最优，policy家族无已读lib入口。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_exercise_helpers.rs": {
+    "lines": 78,
+    "read_chunks": [
+      "f60ee8 1-78"
+    ],
+    "note": "registered boundary与portfolio/candidate/state/registry/model/expiry核对后比较给定utility与给定wait，empty→NoChange；只决策不激活。过期使用observed_at>valid_until，与canonical>=边界语义不同，需接口文档统一，未把该差异当已发生runtime defect。policy家族未接lib。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_portfolio_helpers.rs": {
+    "lines": 531,
+    "read_chunks": [
+      "90647b 1-300",
+      "d2ec3c 301-531"
+    ],
+    "note": "校验budget/cardinality/sorted IDs、图pair/constraint唯一及requires无环/closure无conflict；构造前置顺序bundle、累加8类定价后utility与每个新增pair marginal，缺失边显式0或拒绝，分类不可选原因。无需localencoder/training，policy家族未接lib。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/policy_digest.rs": {
+    "lines": 438,
+    "read_chunks": [
+      "50042d 1-438"
+    ],
+    "note": "既有Digest32身份与V1receipt/audit/price decomposition/graph/exercise序列化辅助，所有policy家族值依caller提供；非owner authentication或收益/CI生成过程。policy家族未接lib。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/canonical_tests.rs": {
+    "lines": 649,
+    "read_chunks": [
+      "da484a 1-350",
+      "695e17 351-649"
+    ],
+    "note": "fixture覆盖负前置正bundle、hard conflict、incomplete completeness拒绝、最低token realization、durable registry正常授权写入与撤销后exercise失效。真实调用库边界但用toy payload/model/gain与临时authority；没有运行、provider/evaluator数据或非零成本pricing CI平移断言。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/verified_tests.rs": {
+    "lines": 304,
+    "read_chunks": [
+      "62e422 1-304"
+    ],
+    "note": "toy transport/receipt/context构造和身份/排序/定价/portfolio drift断言，validate_priced/helper供resource fixtures使用；检查wrapper功能一致性而非全套签名pricing pipeline/科学分布/最优性。全文已读未运行。"
+  },
+  "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs": {
+    "lines": 631,
+    "read_chunks": [
+      "4a127b 1-340",
+      "6eb763 341-631"
+    ],
+    "note": "fixtures区分legacy选取17和local≤16，local基线不等ledgerabstain、完整pair/边与token独立预算、requires/conflict/overflow/支持/唯一序。明确负收益前置会使local高收益dependent无选中，与canonicalbundle不同，符合公开heuristic范围。只静态读未执行。"
+  },
+  "codex-rs/hepta-prompt-registry/src/lib.rs": {
+    "lines": 1063,
+    "read_chunks": [
+      "ad27c3 1-380",
+      "f8f55f 381-740",
+      "5e567b 741-1063"
+    ],
+    "note": "真实有界factor/realization/relation/payload/supersession/lifecycle存储，public mutation大多经Durable wrapper而内存方法pub(crate)，简单admit/retire/revoke/legacy realization仅cfg(test)。admission private VerifiedAdmission、governed internal、自审分离；退役/撤销关闭realizations，frontier/revision和KG source随变更。元数据/字节store，不是学习权重store或收益训练器。"
+  },
+  "codex-rs/hepta-prompt-registry/src/admission.rs": {
+    "lines": 560,
+    "read_chunks": [
+      "89aad6 1-300",
+      "2d93e6 301-560"
+    ],
+    "note": "使用既有ed25519_dalek verify_strict与独立配置authority，grant精确factor/content/reviewer/scope/evidence/time≤300s；FinalUse path claim+with_verified_use消费一次性授权并在consumer期间约束执行；只审功能接线，不分析密码算法。realization/retire/revoke有专用semantic绑定与当前lifecycle约束。审阅者合法身份不证明prompt收益/因果效果。"
+  },
+  "codex-rs/hepta-prompt-registry/src/delivery.rs": {
+    "lines": 256,
+    "read_chunks": [
+      "b28e6a 1-256"
+    ],
+    "note": "真实≤64KiB非空payload登记/精确digest、admitted internal factor/同profile唯一active与显式supersession；dereference再核当前snapshot、完整model+tokenizer+template+tools+context+locale、factor/realization live/expiry与payload。交付exactbytes供consumer，DENY_ALL；不tokenize或模型生成，也不提供encoderlatent。"
+  },
+  "codex-rs/hepta-prompt-registry/src/v2.rs": {
+    "lines": 564,
+    "read_chunks": [
+      "ab74ae 1-300",
+      "6830d7 301-564"
+    ],
+    "note": "完整model tuple/role/token cost/expiry binding与snapshot/frontier validation；read_compatible核live snapshot后精确model兼容、已admitted/active/unexpired，最多128，required factors先各保留一个再剩余alternatives，输出omitted count。token_cost是已登记正数，不由此tokenizer计算；仅只读候选视图，无output策略/训练。"
+  },
+  "codex-rs/hepta-prompt-registry/src/protocol.rs": {
+    "lines": 428,
+    "read_chunks": [
+      "f667ab 1-428"
+    ],
+    "note": "V1factor/realization规范JSON codec，严格已注册字段/大小/role/dim排序；要求authoritative lineage，legacy unresolved只可迁移不冒充完整新协议。模型ID/版本/token上界是元数据和功能互通，不等实际调用provider、计算tokens或训练；inline tests仅读未运行。"
+  },
+  "codex-rs/hepta-prompt-registry/src/durable.rs": {
+    "lines": 2867,
+    "read_chunks": [
+      "6d2dd6 1-400",
+      "0b07d3 401-800",
+      "29a4c8 801-1200",
+      "028121 1201-1600",
+      "788fcf 1601-2050",
+      "184300 2051-2470",
+      "a6daf0 2471-2867"
+    ],
+    "note": "真实独占owner+clone/mutate/persist/commit内存，payload先耐久再metadata rename/fsync，post-rename不确定则poison拒读写直到重开；final-use authorization包住实际commit。V1缺payload迁移inactive，V3仅恢复已选extent并重放lifecycle/撤销/supersession，32MiB metadata上限。恢复active-profile唯一key缺model_id和model_version，而登记same_profile包含两项：不同ID或版本、相同其它profile的合法并存登记会与reopen validator不一致；静态窄修复提案将补齐key，并加正常roundtrip控制测试，尚未执行。inline持久化/迁移/失败隔离fixture全读不运行。"
+  },
+  "codex-rs/hepta-prompt-registry/src/durable_payloads.rs": {
+    "lines": 263,
+    "read_chunks": [
+      "13cf30 1-263"
+    ],
+    "note": "StorageV3连续extent/reference和MAGIC，metadata选定前缀；hydrate先capacity/header/config再读取每项≤64KiB与总≤32MiB字节并验证身份，成功完整语义恢复后才裁orphan tail；stage只追加新extent、先file/directory sync再metadata publish。降低payload重写，不消除全热内存/metadata增长；不是训练checkpoint写回。"
+  },
+  "codex-rs/hepta-prompt-registry/src/durable_windows.rs": {
+    "lines": 95,
+    "read_chunks": [
+      "a695a1 1-95"
+    ],
+    "note": "Windows私有state句柄适配委派codex_utils_path，映射access/entry/replace/error；cfgwindows inline tests正常reopen和文件别名拒绝，仅静态读未在Windows执行。没有模型或optimizer逻辑。"
+  },
+  "codex-rs/hepta-prompt-registry/src/v2_tests.rs": {
+    "lines": 393,
+    "read_chunks": [
+      "046cc0 1-393"
+    ],
+    "note": "fixture覆盖幂等revision、exacttuple/snapshot、revoke/expiry、required factors不被同factor多role挤掉、排序identity、同profile显式supersession、payload字节与上限原子拒绝。没有不同model_id/version且同其它profile的durable reopen用例。全文读未运行。"
+  }
+}

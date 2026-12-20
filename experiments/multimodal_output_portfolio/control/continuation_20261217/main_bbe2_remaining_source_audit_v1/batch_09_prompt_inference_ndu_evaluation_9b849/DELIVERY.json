@@ -1,0 +1,320 @@
+{
+  "schema": "hepta.source-audit.batch09.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_09_prompt_inference_ndu_evaluation_9b849",
+  "baseline": {
+    "delivery_git_blob": "96066288aabc89f5bbd7a9f185afe9c88241d848",
+    "coverage_git_blob": "8b5f28c66c9b21cb83168f010d86c6982f08a7cc",
+    "reviewed_paths": 398,
+    "complete_tree_git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a"
+  },
+  "successor": {
+    "new_full_sources": 48,
+    "new_full_source_lines": 19073,
+    "new_full_source_bytes": 706046,
+    "new_impl": 44,
+    "new_tests": 4,
+    "total_same_tree_full_coverage": 446,
+    "unread_hepta_impl": 538,
+    "unread_hepta_tests": 583,
+    "full_impl_directories": {
+      "intelligence": "23/23",
+      "context_compiler": "8/8",
+      "codex_adapter": "6/6"
+    },
+    "other_relevant_impl": {
+      "intuition": "7/8",
+      "intelligence_eval": "11/29",
+      "learning_ledger": "6/25"
+    }
+  },
+  "primary_report": {
+    "path": "REPORT.md",
+    "git_blob": "57cac1f1b57b437f2c5ce11bab4432158d3ee935",
+    "sha256": "99584997fba8259cb1c5b7efa04c2a239b32c25ca5636ec4cfa8102c51f5d258",
+    "bytes": 23294
+  },
+  "primary_coverage": {
+    "path": "CURRENT_COVERAGE.json",
+    "git_blob": "72eab2669141e290c5bb7193d085d4a2e6a2058b",
+    "sha256": "3f5ec2354e71d6d1d4210717ffea6aea7c4d37bda30b19ebf407ee0ec1026c1f",
+    "bytes": 298109
+  },
+  "source_identity_manifest": {
+    "path": "SOURCE_IDENTITIES.json",
+    "git_blob": "9e6f7c62152546c3171e748827f0bfdbeb8ec2f0",
+    "sha256": "7d4c91fbb50ef90c26e2ff1ecd3f1e89b4e70538168f755db34c4f7fb6c84d35",
+    "bytes": 42190
+  },
+  "source_read_notes": {
+    "path": "READ_NOTES.json",
+    "git_blob": "773d66ddb65b1c4accc112af029b61fff3e11cf4",
+    "sha256": "6be56b94b07deff8bf5319d59fef520d3b7aff3b64112563df2d0754f5e8001e",
+    "bytes": 29107
+  },
+  "pure_metadata_validation": {
+    "normal_terminal": {
+      "chunk_id": "3809ea",
+      "exit_code": 0,
+      "checks": 766
+    },
+    "reader_full_read": "ab1c81",
+    "reader": {
+      "path": "validate_saved_metadata.py",
+      "git_blob": "7e7891b6cdfd2a48ecf78d674ddecc781df8b402",
+      "sha256": "0a6a4e24640a0bcd4b5e25433cb218df6259f8f7b8fd83d7fa0324db886fd6db",
+      "bytes": 8978
+    },
+    "checks": {
+      "path": "IDENTITY_CHECKS.json",
+      "git_blob": "2f905ca2f7d68d9fbdc3d9959b5d48d90f287d2f",
+      "sha256": "be15ac48d9e1051e3c3118f55db761f97ae135415d0a4e0f5d42327444b2cffb",
+      "bytes": 102868
+    },
+    "repository_code_executed": false
+  },
+  "findings": [
+    "NDU well-posedness and convergence consume externally supplied assumptions/numeric evidence; no coefficient proof or solver/CI producer in those files.",
+    "Real deterministic Q32 IPS/SNIPS/DR/ESS, finite-horizon PDIS/backwardDR and fixed-plan cluster confidence intervals; external propensity/outcome-model/independence premises remain explicit.",
+    "Finite candidate Intuition decisions and genuine ledger outcome/credit writes; caller scoring/RNG does not itself establish a learned NDU policy.",
+    "Prompt portfolio actually selects input context; V2 optional expected-value/token greedy packing is not globally optimal output-process portfolio control.",
+    "Exact provider bytes/tokenizer/segment/current-admission records and actual text App Server observations exist; Core/Agentd final consumer identity/budget/evidence bindings remain explicit next tracing targets.",
+    "One narrow canonical-serializer validation-order correction proposed statically, retaining normal input semantics and reusing the normative realization validator."
+  ],
+  "static_product_changes": {
+    "applied_count": 0,
+    "proposal_count": 1,
+    "proposal_file_count": 3,
+    "proposal": {
+      "path": "CANONICAL_REALIZATION_VALIDATION_PROPOSAL.patch",
+      "git_blob": "a472a2f74a9e06cf5fd8cf6dd7f387b50ec1ff74",
+      "sha256": "05b78ce571420ac1027c2a5e15c22d7effca8d8a6efdd99deba305badf296556",
+      "bytes": 3203
+    },
+    "proposal_source_identities": {
+      "path": "PROPOSAL_SOURCE_IDENTITIES.json",
+      "git_blob": "eb6d83fb1c440cdb737b2a2365905f6f371852a7",
+      "sha256": "3ed42fe2f16d1348d826fb8818fe0df3a6cdddf42fa96f93508e02086cd0974c",
+      "bytes": 1290
+    },
+    "tests_executed": false,
+    "scientific_package_modified": false,
+    "error_surface_note": "Normative Context-wrapped realization errors replace some local SelectedSetMismatch outcomes; ROOT should assess compatibility before applying."
+  },
+  "payload_files": [
+    {
+      "path": "CURRENT_COVERAGE.json",
+      "git_blob": "72eab2669141e290c5bb7193d085d4a2e6a2058b",
+      "sha256": "3f5ec2354e71d6d1d4210717ffea6aea7c4d37bda30b19ebf407ee0ec1026c1f",
+      "bytes": 298109,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "ba01fd"
+    },
+    {
+      "path": "IDENTITY_CHECKS.json",
+      "git_blob": "2f905ca2f7d68d9fbdc3d9959b5d48d90f287d2f",
+      "sha256": "be15ac48d9e1051e3c3118f55db761f97ae135415d0a4e0f5d42327444b2cffb",
+      "bytes": 102868,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "254170"
+    },
+    {
+      "path": "SOURCE_IDENTITIES.json",
+      "git_blob": "9e6f7c62152546c3171e748827f0bfdbeb8ec2f0",
+      "sha256": "7d4c91fbb50ef90c26e2ff1ecd3f1e89b4e70538168f755db34c4f7fb6c84d35",
+      "bytes": 42190,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "254170"
+    },
+    {
+      "path": "READ_NOTES.json",
+      "git_blob": "773d66ddb65b1c4accc112af029b61fff3e11cf4",
+      "sha256": "6be56b94b07deff8bf5319d59fef520d3b7aff3b64112563df2d0754f5e8001e",
+      "bytes": 29107,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "254170"
+    },
+    {
+      "path": "REPORT.md",
+      "git_blob": "57cac1f1b57b437f2c5ce11bab4432158d3ee935",
+      "sha256": "99584997fba8259cb1c5b7efa04c2a239b32c25ca5636ec4cfa8102c51f5d258",
+      "bytes": 23294,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "254170"
+    },
+    {
+      "path": "ORIGINAL_SOURCE_IDENTITIES.json",
+      "git_blob": "f690961f212ee7388866576f9df1ac402fc229bb",
+      "sha256": "fbb91d0754d3a9ba842e9c85353ad0f30fa4156520170c810f7ff7151c7e1503",
+      "bytes": 12237,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "SOURCE_FETCH_PINS.json",
+      "git_blob": "ac41a456c3ce8bc1901415a8b1ea3a6afcbd589f",
+      "sha256": "e6d15b65f1927f173b802de8f83f69e86e0e780e930795f3d4914d2909eb37cc",
+      "bytes": 12715,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "SELECTION.json",
+      "git_blob": "3b51ec80b416778d43e82838634d18d8e5c5e35d",
+      "sha256": "806e91808341189fdef30fdc1408d5be190aea3ab7c4b08e661ee5cb5a0310b5",
+      "bytes": 13262,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "PROGRESS_18_READS.json",
+      "git_blob": "e1d368fad637a5726d12c05e8379c52a4d7582fd",
+      "sha256": "55ab9c3f9e579b9a890b265fb11b2832e53462f912b096976adec7a857f551fc",
+      "bytes": 11804,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "PROGRESS_39_READS.json",
+      "git_blob": "85699e398f7dc150c6395fbb3f8327cfeef0a794",
+      "sha256": "64fcf672ac60f657903b6b281c4f51948e5f3958b2f9106d409a5b01b866026d",
+      "bytes": 23900,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "validate_saved_metadata.py",
+      "git_blob": "7e7891b6cdfd2a48ecf78d674ddecc781df8b402",
+      "sha256": "0a6a4e24640a0bcd4b5e25433cb218df6259f8f7b8fd83d7fa0324db886fd6db",
+      "bytes": 8978,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "EXECUTION_HISTORY.json",
+      "git_blob": "a9a378870f0e9f0efde297ce2bb63549040766d0",
+      "sha256": "7d4e6c1e3000326d0964821c202fd1431ed4ab4e37aee0b599c2aa0cce839e92",
+      "bytes": 2093,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "PROPOSAL_SOURCE_IDENTITIES.json",
+      "git_blob": "eb6d83fb1c440cdb737b2a2365905f6f371852a7",
+      "sha256": "3ed42fe2f16d1348d826fb8818fe0df3a6cdddf42fa96f93508e02086cd0974c",
+      "bytes": 1290,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "CANONICAL_REALIZATION_VALIDATION_PROPOSAL.patch",
+      "git_blob": "a472a2f74a9e06cf5fd8cf6dd7f387b50ec1ff74",
+      "sha256": "05b78ce571420ac1027c2a5e15c22d7effca8d8a6efdd99deba305badf296556",
+      "bytes": 3203,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "READ_REVIEW_LOG.json",
+      "git_blob": "e98554eaa786a3a8fd0953dae9b84c7208d0daf2",
+      "sha256": "2bd37bebdb144f77b27db296d8f2b6b9502d8d33dce0a271d9c5b0885774bc9e",
+      "bytes": 1353,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "5e5ac1"
+    },
+    {
+      "path": "proposal/codex-rs/hepta-context-compiler/src/provider_request.rs",
+      "git_blob": "838ed4614035ce167271350601ce5869f7ef1f10",
+      "sha256": "9c333435c63e2741660b5fa9016a91e9a9428b8267900ccbfe117c8b221150e2",
+      "bytes": 53599,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "f8ac5a"
+    },
+    {
+      "path": "proposal/codex-rs/hepta-context-compiler/src/v2.rs",
+      "git_blob": "ccb6381a5aee9030f599863903f640379a37f5ee",
+      "sha256": "15503a41aeaaeda0f76dbaa50340d667825d5162d355819b8b2ca343bc41eefe",
+      "bytes": 91602,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "f8ac5a"
+    },
+    {
+      "path": "proposal/codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+      "git_blob": "b7462c7443a8fd9d8c49ad13c92f6993e4bfbb4b",
+      "sha256": "0bcfa5dd1584ff2afe919bb26e21aae2b3e39430603c8de258c2dd94b64e01fa",
+      "bytes": 19856,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "f8ac5a"
+    }
+  ],
+  "payload_count": 18,
+  "payload_total_bytes": 751460,
+  "raw_source_files": "sources/ contains48 exact fixed-commit originals; each original Git blob already exists in repository and is pinned by SOURCE_IDENTITIES. Originals are not duplicated in new payload_count.",
+  "history": {
+    "execution": {
+      "path": "EXECUTION_HISTORY.json",
+      "git_blob": "a9a378870f0e9f0efde297ce2bb63549040766d0",
+      "sha256": "7d4e6c1e3000326d0964821c202fd1431ed4ab4e37aee0b599c2aa0cce839e92",
+      "bytes": 2093
+    },
+    "review": {
+      "path": "READ_REVIEW_LOG.json",
+      "git_blob": "e98554eaa786a3a8fd0953dae9b84c7208d0daf2",
+      "sha256": "2bd37bebdb144f77b27db296d8f2b6b9502d8d33dce0a271d9c5b0885774bc9e",
+      "bytes": 1353
+    },
+    "progress18": {
+      "path": "PROGRESS_18_READS.json",
+      "git_blob": "e1d368fad637a5726d12c05e8379c52a4d7582fd",
+      "sha256": "55ab9c3f9e579b9a890b265fb11b2832e53462f912b096976adec7a857f551fc",
+      "bytes": 11804
+    },
+    "progress39": {
+      "path": "PROGRESS_39_READS.json",
+      "git_blob": "85699e398f7dc150c6395fbb3f8327cfeef0a794",
+      "sha256": "64fcf672ac60f657903b6b281c4f51948e5f3958b2f9106d409a5b01b866026d",
+      "bytes": 23900
+    },
+    "failed_read_or_metadata_history_preserved": true
+  },
+  "scope": "Full static semantic audit and separate corrective proposal only. No H/cloud/science/AST/Rust/Python project tests, no repository imports, no refs. Immutable blob create/full readback authorized; ROOT alone publishes refs. No global NDU optimum, full multimodal model, default integration or whole-repository audit completion claimed.",
+  "independent_successor": true
+}

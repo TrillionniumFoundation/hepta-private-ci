@@ -1,0 +1,331 @@
+{
+  "schema": "hepta.static-semantic-audit.progress.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "selection_git_blob": "f223fc81ab8c8e67b894d9f4ee03606a77e2ed56",
+  "reviewed_full_files": 39,
+  "notes": {
+    "codex-rs/ext/hepta-prompt/src/lib.rs": {
+      "lines": 867,
+      "read_chunks": [
+        "706496 1-460",
+        "cb3c0b 461-867"
+      ],
+      "note": "真实可安装扩展同时注册ContextContributor+ModelProviderPolicyContributor。host提供exercise-bound只含DeveloperInstruction attachment(≤128片段、各≤64KiB、总≤1MiB)；每turn OnceCell固定prepared/none/failure，contribute标injected并生成developer_policy fragments。物理Turn+generate begin核注入标志、thread/turn store、model精确一致和deadline，先await host durable dispatch再返回lease；终态由Core lease映射并await host.record。实际绑定字段是input.wire_semantic_sha256，不是新ProviderFinalRequestProofV2 final bytes/segment/tokenizer receipt；此模块无该API、无final wire token计算、observed_token_positions=None/truncation_observed=false。无host不安装，host返回None/非Turn或非generate允许noop。真实host边界与文字prompt注入成立，但不产生NDU/encoder/decoder、无自动registry selection。"
+    },
+    "codex-rs/core/src/model_provider_policy/mod.rs": {
+      "lines": 49,
+      "read_chunks": [
+        "597d53"
+      ],
+      "note": "实际注册binding/lifecycle/memory/ephemeral_input/attempt_owner/response_terminal/transport，部分allow(dead_code)注释是staged review历史不能单独推断当前未集成，需完整client调用确认。"
+    },
+    "codex-rs/core/src/model_provider_policy/attempt_owner.rs": {
+      "lines": 106,
+      "read_chunks": [
+        "597d53"
+      ],
+      "note": "真实cancellation-safe tokio detached supervisor持有一次lease；正常finish用oneshot等host持久化ACK。handle丢弃导致channel关闭，按RequestDispatchMetadata.transport_invoked选择NotDispatched或Indeterminate，finish失败只记录warning；不是exactly-once provider执行或独立终态认证。"
+    },
+    "codex-rs/core/src/model_provider_policy/response_terminal.rs": {
+      "lines": 158,
+      "read_chunks": [
+        "597d53"
+      ],
+      "note": "真实pending/inactive/committed/commitfailed终态状态机：完成绑定实际responseid/items/tokenusage摘要，取消时partialitems；一次owner.finish返回才Committed，写回失败保留CommitFailed防再次finish。哈希为正常身份/一致性用途，未做密码学研究。"
+    },
+    "codex-rs/core/src/model_provider_policy/memory.rs": {
+      "lines": 132,
+      "read_chunks": [
+        "597d53"
+      ],
+      "note": "实际Core Memory请求opaque capability只由精确admitted Started turn生成，绑定原session/parentturn/extensionstores且固定requestkind Memory；Steered不再次给Memory启动能力，NotSubmitted无capability。无memory embedding/training producer。"
+    },
+    "codex-rs/core/src/client_common.rs": {
+      "lines": 128,
+      "read_chunks": [
+        "597d53"
+      ],
+      "note": "实际Prompt包含ResponseItem上下文/tools/baseinstructions/outputschema；ResponsesLite仅移除message及tooloutput内InputImage.detail，保留imagecontent用于外部provider。ResponseStream drop触发consumer cancellation。此处无视觉encoder或Hepta Q24模型，图像传输类型不等于全模态模型训练。"
+    },
+    "codex-rs/core/src/model_provider_policy/binding.rs": {
+      "lines": 702,
+      "read_chunks": [
+        "4f6f3e 1-380",
+        "59280e 381-702"
+      ],
+      "note": "实际host构造每物理attempt UUID+retry-stable requestbinding，绑定thread/turn/providerselector/model、base/effective logical请求与wire-semantic canonical JSON摘要；ephemeral存在必须与logical改变一致，额外witness绑定owner/authority/input。冷恢复另绑定secret-free部署selector、header、兼容projection和routinghint；未知query/header拒绝冷恢复、凭据仅presence，HTTP/WS同部署归一化。正常标准库SHA仅身份/一致性。不构造final-request exact-byte tokenizer/segment证明，也无prompt source realization的额外对应检查；真实integration仍看client。"
+    },
+    "codex-rs/core/src/model_provider_policy/lifecycle.rs": {
+      "lines": 320,
+      "read_chunks": [
+        "59280e"
+      ],
+      "note": "实际冻结active policies并按注册序逐个begin；Block/Err前关闭已有lease为NotDispatched，错误聚合并返回；NoPolicy与Allow分开。tokio supervisor持有lease，caller取消后channel闭合执行cleanup；每lease终态调用一次并await，发生host错误不静默宣称成功。这是普通外部effect owner协议，无NDU数值/训练。"
+    },
+    "codex-rs/core/src/model_provider_policy/ephemeral_input.rs": {
+      "lines": 652,
+      "read_chunks": [
+        "9d6e45 entire"
+      ],
+      "note": "真实每physical生成Turn且active governance+本地绝对cwd时解析一次attempt-local proposal；仅允许一个active claimant，精确attempt/base logical/thread/turn/source allowlist，内容bytes实际核对digest，claimed_token_count非零/上限/窗口门。输出一个escaped user-role quoted_untrusted_reference、authority+input绑定和可选final-use guard；无Clone/Debug避免raw传播。此层token值是host提交claimed值，未在最终包含wrapper的请求上执行ExactProviderRequestTokenizerV2。内嵌测试是正常shape/转义/绑定fixture，全文只读，未运行。"
+    },
+    "codex-rs/core/src/model_provider_policy/transport.rs": {
+      "lines": 514,
+      "read_chunks": [
+        "7d8335 entire"
+      ],
+      "note": "实际ProviderWireSemantic绑定typed routing hint、ResponsesLite与语义payload；HTTP从真实header取值、WS从metadata取值，拒绝非canonical开关。WS projection显式删除trace、request timing、opaque turn state并结构化turnmetadata；logical request又单独删除cache/clientmetadata以稳定retry身份。设计是语义身份，不是未改动final-wire逐字证明；无ExactProviderRequestTokenizer/segment验证。内嵌测试完整读仅正常interop/identity契约，未执行。"
+    },
+    "codex-rs/core/src/client.rs": {
+      "lines": 3979,
+      "read_chunks": [
+        "7a5c4c 1-500",
+        "99c577 501-1000",
+        "82c5aa 1001-1500",
+        "ecf98f 1501-2000",
+        "5159ef 2001-2500",
+        "86706a 2501-3000",
+        "758661 3001-3500",
+        "10ce48 3501-3979"
+      ],
+      "note": "完整实际Core physical HTTP/WS请求client而非trait-only：normalResponses prompt/model/tools/reasoning构造；active policies先固定，真实ephemeral按attempt解析+bound effective logical/wiresemantic，最后final-use guard重验、禁止redirect governed路径、single-attempt send，重试每次新lease；实际response事件先等provider终态持久化再发Completed，cancel/streamdrop→Indeterminate/Abandoned。包含独立Realtime SDP/sideband和memory summarize外部API transport，不是本地全模态encoder训练。encoded_request_body_observer默认new_session=None，publicsetter提供真实可选hook并强制HTTP/禁WS prewarm，若无admittedpolicy则Fatal；observer通过ApiResponsesOptions交实际API边界，Core也回调真实stream终态。文件未构造/消费ContextCompiler的ProviderFinalRequestProofV2/ExactProviderRequestTokenizerV2，未自动tokenize最终wirebytes；需继续trace setter的实际安装者以及API实现，不能因hook存在就称默认proof闭合。"
+    },
+    "codex-rs/core/src/client_provider_policy_tests.rs": {
+      "lines": 343,
+      "read_chunks": [
+        "b178ad entire"
+      ],
+      "note": "真实async控制流单元测试源码以gatedlease+oneshot检验Completed/lastresponse需先等终态ACK、终态失败不报完成、consumerdrop/EOF含partialdigest的Indeterminate、401先持久化Rejected，再放出错误。均用合成stream/fixtureprovider，encodedobserver=None；未覆盖安装exact-byte proof，未执行真实网络/模型，也未运行测试。"
+    },
+    "codex-rs/core/src/model_provider_policy/binding_tests.rs": {
+      "lines": 641,
+      "read_chunks": [
+        "900d2f entire"
+      ],
+      "note": "现有功能/interop测试完整读：canonical JSON顺序无关、retry稳定logicalID但fresh physicalattempt、routing只影响wire、endpoint排除credential并绑定deployment变化、冷恢复HTTP/WS同部署稳定、ephemeral有效input与binding成对且witness逐字段对应。固定摘要oracle是正常功能正确性，不是密码学强度测试；合成JSON无实际provider，未执行。"
+    },
+    "codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs": {
+      "lines": 357,
+      "read_chunks": [
+        "d8a0c4"
+      ],
+      "note": "完整resolver测试源码：active localTurn确切一次call、inactive/prewarm/nongenerate/nonlocal零call、zero claimant None、context drift在invoke前拒绝、异步期间改变另一个is_active仍使用冻结claimant集合并拒绝双claim。固定proposal claimedtokens3、synthetic source，无真实encoder/registry/sourcegrant；只读未运行。"
+    },
+    "codex-rs/ext/hepta-prompt/src/lib_tests.rs": {
+      "lines": 457,
+      "read_chunks": [
+        "d8a0c4"
+      ],
+      "note": "完整扩展fixture测试：人工构造context+begin+terminal串到host内存Vec，验证语义digest绑定与NotDispatched无deliverycredit；OnceCell并发只prepare一次、错误按turn缓存、取消初始化后可重试、None缓存。测试名physical_provider_terminal但调用者直接提供ModelProviderInvocationInput和Completed，无实际Core transport或final-byte tokenizer/segment API；读源码不当端到端执行证据。"
+    },
+    "codex-rs/app-server/src/extensions.rs": {
+      "lines": 828,
+      "read_chunks": [
+        "30b09d 1-450",
+        "fb4554 451-828"
+      ],
+      "note": "真实AppServer composition：HeptaExtensionBindings::absent所有host None/CognitiveAbsent；仅Some(prompt_runtime_host)时install_prompt_runtime，governance activation按feature，memory生产mutation/qualification host各显式参数且qualification gate需全部条件。安装的是V1 PromptRuntime extension，不安装encoded-request-body observer或newContextCompilerProviderFinalRequestProof。其余是queue/goal/warning listenerFIFO和subscriber范围/UTF8 bounded警告、guardian/internalspawner；内嵌fixture测试只读未执行。"
+    },
+    "codex-rs/app-server/src/lib.rs": {
+      "lines": 1907,
+      "read_chunks": [
+        "91dde3 1-500",
+        "c24091 501-750",
+        "4fa9c8 751-1000",
+        "252b2d 1001-1300",
+        "5b08b9 1301-1600",
+        "04779b 1601-1907"
+      ],
+      "note": "run_main使用AppServerRuntimeOptions::default；默认CognitiveRuntime::Absent、无production mutation、无qualification writer、hepta_prompt_runtime_host=None、无required feature。显式嵌入输入可把PromptRuntimeHost及能力原样传入MessageProcessor/HeptaExtensionBindings；不是环境自动发现。实际初始化配置/SQLite/auth/transport，真实请求处理与两阶段关闭RPC gate再drain。local_turn_lifecycle_enabled即使给qualification policy也拒绝自动注册；测试仅fixture门槛未运行。此文件不安装encoded_request_body_observer、不创建FinalRequestProofV2/ExactTokenizer，也不运行encoder/optimizer/训练；默认产品链能外发普通provider请求但不自动启用Hepta prompt portfolio。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/lib.rs": {
+      "lines": 323,
+      "read_chunks": [
+        "a88df4 1-323"
+      ],
+      "note": "公开optimize是真实有限候选贪心：按expected_gain降序、cost升序、ID排序，最多4096候选/128选项/1e6预算，逐项admitted/legal/positive/budget/graph冲突与替代过滤并Q32累加。收益和准入由调用者给定，objective_digest仅绑定标识；未枚举组合、不证明预算下全局最优，也无时间状态、encoder或训练。返回authority DENY_ALL的只读proposal，不授予activation/dispatch/promotion。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/canonical.rs": {
+      "lines": 1391,
+      "read_chunks": [
+        "4f414a 1-400",
+        "41a591 401-800",
+        "7ced0b 801-1150",
+        "deeae5 1151-1391"
+      ],
+      "note": "规范管线真实读取registry snapshot/compatible realizations，每factor择最低token实现，最多128候选；验证外部generator完整性与evaluator定价/交互证据，Q32净效用扣token/延时/干扰/下行/拥挤/隐私/不稳定/未来上下文成本。KG要求/冲突和数字互补/替代证据进入prerequisite bundle marginal-gain greedy，最多16选项，明确HeuristicNoCertificate。收益/CI/wait value仍外部输入；exercise仅重读相同realization绑定、时间/state/generation/model，比较已选组合utility与给定wait value，非Bellman最优停时或动态NDU求解。不dispatch/训练/写库，所有输出DENY_ALL。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/graph.rs": {
+      "lines": 180,
+      "read_chunks": [
+        "68ea90 1-180"
+      ],
+      "note": "真实KG投影consumer核registry snapshot、完整node/edge无截断；conflicts/substitutes作为基础贪心互斥约束，complements只计数绑定因无校准边际量而不造数值收益。绑定query/result/generation及DENY_ALL，不产生嵌入/收益估计/训练。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs": {
+      "lines": 403,
+      "read_chunks": [
+        "81718b 1-403"
+      ],
+      "note": "调用者给定收益/准入/支持/成本/图的本地有限计算器，≤127factor+独立local-no-intervention基线、≤16选择、≤512成对边。多选要求每无序pair显式边，单个正marginal贪心、requires先选prerequisite；不进行负收益前置bundle或全局搜索，明确SuppliedCandidatesOnly/HeuristicNoCertificate/DENY_ALL。没有ledger canonical abstain映射或owner真实性证明。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs": {
+      "lines": 151,
+      "read_chunks": [
+        "08e517 1-151"
+      ],
+      "note": "以既定Digest32库绑定本地候选/交互/硬约束和proposal语义（含启发式、无权力标记）；只实现确定性序列化身份，不认证owner、候选完备性或数值正确性。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs": {
+      "lines": 273,
+      "read_chunks": [
+        "56a873 1-273"
+      ],
+      "note": "对本地input做数量/预算/ID/非零支持/准入legal/同snapshot/排序唯一性及端点检查，多选所有pair须有边（512边使candidate≤32）；不校准caller收益、不保证requires有可行正增益路径，不产出科学证据。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified.rs": {
+      "lines": 55,
+      "read_chunks": [
+        "95d8d1 1-55"
+      ],
+      "note": "生产admission入口组织private-field verified wrappers和pipeline/validation/digest四include；canonical公开transport值不能直接当verified。入口本身不dispatch或训练，需沿具体pipeline验证真实性。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified_types.rs": {
+      "lines": 232,
+      "read_chunks": [
+        "ad0ee4 1-232"
+      ],
+      "note": "Bound evidence固定candidate/registry/generation/realization/policy/graph；三个verified wrappers及context字段私有，仅只读accessor，记录trust epoch/expiry/controller lineage。类型身份和生命周期封装，不含数值训练器或NDU求解器。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified_pipeline.rs": {
+      "lines": 333,
+      "read_chunks": [
+        "8e370a 1-333"
+      ],
+      "note": "真实验证流程重算enumeration；generator与evaluator签名角色/控制者分离、objective/scope/trust epoch/expiry及exact realization/pricing binding核验；select调用同canonical greedy再封装private context。exercise重核trust/graph/registry/state/expiry；证据验真不等于外部定价/CI数值真值或NDU收敛证明。只读proposal/decision，不执行模型。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified_validation.rs": {
+      "lines": 253,
+      "read_chunks": [
+        "14c8f4 1-253"
+      ],
+      "note": "枚举/定价/选中值排序唯一、exact binding、semantic receipt、token sum、context和DENY_ALL逐项重算；选中方法强制GreedyPrerequisiteBundleV1与HeuristicNoCertificate。验证已给receipt一致性而不再次求全局极值/产生evaluation样本。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified_digest.rs": {
+      "lines": 145,
+      "read_chunks": [
+        "631124 1-145"
+      ],
+      "note": "evidence scope/lineage/context确定性身份辅助；graph有效期取所有support最早valid_to并拒tombstone。用既有Digest32实现功能身份；不含NDU/数值训练和provider dispatch。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs": {
+      "lines": 792,
+      "read_chunks": [
+        "d17227 1-400",
+        "4b4e37 401-792"
+      ],
+      "note": "真实shadow NDU/Merton adapter≤32动作，6维token/latency/CPU/GPU/memory/IO预算、完整pair covariance、同objective/state/model/candidate/pricing绑定，validate_priced后按单体net=priced_expected_utility-downside_weight*downside-risk_aversion*variance降序一次贪心，增量再扣2γΣcov。返回选中ID/Σvar+2Σcov/utility且DENY_ALL。是离散静态子集选择，无连续weights/dynamics/NDU recursion/HJB/训练/dispatch；不提供最优证书。profile只核variance≥0、|cov|上界/完整性，不核整体PSD，所以任意给定profile不能自动解释为合法随机过程协方差。canonical price已可扣downside，此adapter再扣downside需显式定义增量风险预算避免重复收费；IncrementalOnly仅说明token/latency成本。inline fixture tests已全文读未执行。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy.rs": {
+      "lines": 450,
+      "read_chunks": [
+        "b0b6f0 1-450"
+      ],
+      "note": "另一套registered V1 receipt/audit policy组织6个include并含inline fixtures；真实实现见子文件，但同固定commit的crate lib.rs没有mod policy/pub mod policy/include该入口，本批已读公共编译树也无引用；仓库symbol搜索PromptCausalEstimateV1仅此7文件家族的3处，作为发现线索。故不能把此家族或其inline tests计作默认编译/调用链已接通。仍全文审阅，未编译/测试。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs": {
+      "lines": 487,
+      "read_chunks": [
+        "44804e 1-487"
+      ],
+      "note": "V1公开receipt仅注册字段，扩展diagnostics在companion audit；定义外部递归utility causal estimate、8项cost、confidence、missing interaction策略、bounded greedy/HeuristicNoCertificate、registered boundary。字段名不是NDU估计/训练producer；归属未在lib入口声明的policy家族。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs": {
+      "lines": 526,
+      "read_chunks": [
+        "ff5e80 1-526"
+      ],
+      "note": "从caller snapshot排序过滤admitted/legal/scope/model，≤4096input截128并完整eligible digest/omitted count；定价读取给定incremental_recursive_utility，扣8类成本并把CI两端同步扣同一cost。audited模式保留缺少证据/上下文漂移/token超限unavailable，无authenticated owner/实际OPE估计器，归属未接lib的policy家族。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_portfolio.rs": {
+      "lines": 151,
+      "read_chunks": [
+        "f13afa 1-151"
+      ],
+      "note": "bounded prerequisite closure bundle greedy，≤128步/16factor，按新增bundle净效用、token和ID择优，正bundle可含负前置，sparse pair按显式AssumeZero/RejectMissing。输出complete-set/omitted/unavailable/rejection audit和HeuristicNoCertificate；非动态NDU或全局最优，policy家族无已读lib入口。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_exercise_helpers.rs": {
+      "lines": 78,
+      "read_chunks": [
+        "f60ee8 1-78"
+      ],
+      "note": "registered boundary与portfolio/candidate/state/registry/model/expiry核对后比较给定utility与给定wait，empty→NoChange；只决策不激活。过期使用observed_at>valid_until，与canonical>=边界语义不同，需接口文档统一，未把该差异当已发生runtime defect。policy家族未接lib。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_portfolio_helpers.rs": {
+      "lines": 531,
+      "read_chunks": [
+        "90647b 1-300",
+        "d2ec3c 301-531"
+      ],
+      "note": "校验budget/cardinality/sorted IDs、图pair/constraint唯一及requires无环/closure无conflict；构造前置顺序bundle、累加8类定价后utility与每个新增pair marginal，缺失边显式0或拒绝，分类不可选原因。无需localencoder/training，policy家族未接lib。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/policy_digest.rs": {
+      "lines": 438,
+      "read_chunks": [
+        "50042d 1-438"
+      ],
+      "note": "既有Digest32身份与V1receipt/audit/price decomposition/graph/exercise序列化辅助，所有policy家族值依caller提供；非owner authentication或收益/CI生成过程。policy家族未接lib。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/canonical_tests.rs": {
+      "lines": 649,
+      "read_chunks": [
+        "da484a 1-350",
+        "695e17 351-649"
+      ],
+      "note": "fixture覆盖负前置正bundle、hard conflict、incomplete completeness拒绝、最低token realization、durable registry正常授权写入与撤销后exercise失效。真实调用库边界但用toy payload/model/gain与临时authority；没有运行、provider/evaluator数据或非零成本pricing CI平移断言。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/verified_tests.rs": {
+      "lines": 304,
+      "read_chunks": [
+        "62e422 1-304"
+      ],
+      "note": "toy transport/receipt/context构造和身份/排序/定价/portfolio drift断言，validate_priced/helper供resource fixtures使用；检查wrapper功能一致性而非全套签名pricing pipeline/科学分布/最优性。全文已读未运行。"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs": {
+      "lines": 631,
+      "read_chunks": [
+        "4a127b 1-340",
+        "6eb763 341-631"
+      ],
+      "note": "fixtures区分legacy选取17和local≤16，local基线不等ledgerabstain、完整pair/边与token独立预算、requires/conflict/overflow/支持/唯一序。明确负收益前置会使local高收益dependent无选中，与canonicalbundle不同，符合公开heuristic范围。只静态读未执行。"
+    }
+  },
+  "source_identity_observation": {
+    "chunk_id": "3ba527",
+    "wall_time_seconds": 0.020074989,
+    "exit_code": 0,
+    "original_token_count": 2738,
+    "output": "[{\"path\": \"codex-rs/hepta-prompt-optimizer/src/canonical.rs\", \"git_blob\": \"f991888583c9fd8ed780eac189bb97365996eb06\", \"bytes\": 51145, \"sha256\": \"9518a9a00c1c8c7cd035171845dc3588155b2fc25c809b2f7d31474a39482d45\", \"lines\": 1391}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/graph.rs\", \"git_blob\": \"384b82903fd4eff9b052f91baca2a85023374924\", \"bytes\": 7418, \"sha256\": \"f89dba0a1b00626c900e21fec66340064c4058dc785313e38f1a6727722346cf\", \"lines\": 180}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/lib.rs\", \"git_blob\": \"3b97c8d141246be91fbf2c45c8843b4728bd9024\", \"bytes\": 11030, \"sha256\": \"9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95\", \"lines\": 323}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/local_shadow.rs\", \"git_blob\": \"0f75e0589c066df5287465ab38868db63d97e3c7\", \"bytes\": 14728, \"sha256\": \"3d0581aa77b6d41598ab50cca385de0d4cbc8f3fb8c4898b58a55cebd5f87eb8\", \"lines\": 403}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs\", \"git_blob\": \"449223590ded07d2f9ced6e7962b6be2e1a13173\", \"bytes\": 6199, \"sha256\": \"f270e16c658be985416d4d20908561744cd050f1825a06c87e86fca41280e753\", \"lines\": 151}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs\", \"git_blob\": \"52154aca63828c5aec7879cc056beae77914762e\", \"bytes\": 10253, \"sha256\": \"c36f33459f7403fb97617ca876900b9cdbcbcacc0ee775ea6312d42e1d257bff\", \"lines\": 273}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy.rs\", \"git_blob\": \"e46e77ba482f1846c3d780e263e3e608db305054\", \"bytes\": 18885, \"sha256\": \"4fb8a93c0789e048aee55be7668c1c00c3c9343430d3ebbc1ae0197b04d0914f\", \"lines\": 450}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs\", \"git_blob\": \"44f1dd5ace1a7c45dc0cac6b180be79d22ec2437\", \"bytes\": 14956, \"sha256\": \"a08f57d68f00b6e2f2f7a6fd0e0049b1bb7046dbd5b6815808587d4021f8b003\", \"lines\": 487}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_digest.rs\", \"git_blob\": \"612c424fdd92a613dbafe85d24234511121489e2\", \"bytes\": 16035, \"sha256\": \"84b6a39bd4dba8ac82ae378807cd6344d13ade8a627c030e97e7a9b0eba3b10c\", \"lines\": 438}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs\", \"git_blob\": \"3f2f416c2eb20c283ccb23aead1ef9c7c2101144\", \"bytes\": 20299, \"sha256\": \"7535f9c9af62464ad7ffeac113bf243f8bc4a9be6fd5dab9bb7d9291d934d927\", \"lines\": 526}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_exercise_helpers.rs\", \"git_blob\": \"b9adc95254725cdc2f5581d2b731c1c566eadeb9\", \"bytes\": 3516, \"sha256\": \"16d66b0462934bb095a6d8c6197798360474433175397bf9799bdc34995c2413\", \"lines\": 78}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_portfolio.rs\", \"git_blob\": \"dceb1c25325b9c75e4eeb0ffe76ccd950471c32e\", \"bytes\": 6082, \"sha256\": \"870f0577397d128ecee133b16e50d7692b833e14dbfa4ba3d311971b514e8ed4\", \"lines\": 151}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/policy_portfolio_helpers.rs\", \"git_blob\": \"3b940be370731ce411145f4781c676a55e20647a\", \"bytes\": 17960, \"sha256\": \"900ccef730eea84390398a9e1c48103aa69df1c6ee6954a7445501a7619c1e5d\", \"lines\": 531}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs\", \"git_blob\": \"d8d20302d898556f8088bc42ece1ed754761c4c3\", \"bytes\": 30359, \"sha256\": \"d958d6ae23f5c273e06e1fe56defa7017fc71eca020860395e80e72bf0368656\", \"lines\": 792}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified.rs\", \"git_blob\": \"46589449d72ff72773e35188461f40747396392d\", \"bytes\": 2507, \"sha256\": \"f7b30beffd3cd12e57aa7f0ba986deb210b943ca9046003149ddca99d4c96116\", \"lines\": 55}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified_digest.rs\", \"git_blob\": \"ff462dc173c6a594b58fbb197179693b4ce8029a\", \"bytes\": 4658, \"sha256\": \"248ec41f3c4766b1567e36cf50fb2823e841fe820810bd897d0dc934ab2be712\", \"lines\": 145}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified_pipeline.rs\", \"git_blob\": \"3f4813fb8d043db17b2e242f041d49698acb73c1\", \"bytes\": 14256, \"sha256\": \"88e292e074e89f2f1e1e39f1ed78c509bb870d7070793888cf5d4494e9133900\", \"lines\": 333}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified_types.rs\", \"git_blob\": \"e4b7059b8de59a5881e6fb895d338299945c6b4d\", \"bytes\": 6379, \"sha256\": \"c82eca6cc62a48d818f9e4ff0f7af0e8b5bfd7db82c5e52e0d596a03558926de\", \"lines\": 232}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified_validation.rs\", \"git_blob\": \"747d0e7989019683871838b3dd56f750fdd7c84e\", \"bytes\": 10134, \"sha256\": \"cfc0703b48d639ee7f70a96b2a50e3bb85e2a26014227eda24ee128cd66e4af8\", \"lines\": 253}, {\"path\": \"codex-rs/hepta-prompt-registry/src/admission.rs\", \"git_blob\": \"b4c7de1148fae9d86d5f109e1a81bb218de283cd\", \"bytes\": 19613, \"sha256\": \"8fae24921538d25b5aebd04b41c8f8c489840b63d2ab1b09c46bb93fd05703f7\", \"lines\": 560}, {\"path\": \"codex-rs/hepta-prompt-registry/src/delivery.rs\", \"git_blob\": \"81d584fd042e4a3cd5a2839303ef012c38548133\", \"bytes\": 10412, \"sha256\": \"14237d986069a7b3c32ee3981bc839c6c0910ff7db2443de9113f18bcc0d53ef\", \"lines\": 256}, {\"path\": \"codex-rs/hepta-prompt-registry/src/durable.rs\", \"git_blob\": \"a7cae3ecdab8cc78032e20401f57fbf02a02a9f5\", \"bytes\": 109383, \"sha256\": \"2b87596d88fc478c824f4c42ced22e09d08e56bf49e6056b3efbf788a7303194\", \"lines\": 2867}, {\"path\": \"codex-rs/hepta-prompt-registry/src/durable_payloads.rs\", \"git_blob\": \"d42af55409062dc683ee7e9240d2dd52b31954f0\", \"bytes\": 10339, \"sha256\": \"7c7b772026d67c83aeb5bd780834c68b6b3f9f9e16e72d3ddc7c7441e51252a0\", \"lines\": 263}, {\"path\": \"codex-rs/hepta-prompt-registry/src/durable_windows.rs\", \"git_blob\": \"8353dc3edc7145df5a67c095647aa3d6ba7b967a\", \"bytes\": 3519, \"sha256\": \"148f23c38ddd62889091750f4bc42ef66c48fb8c68ad1a3c56664f508cbfbc01\", \"lines\": 95}, {\"path\": \"codex-rs/hepta-prompt-registry/src/lib.rs\", \"git_blob\": \"7bc4b136d70a1c0757e1998e0c8f62d0ea40e054\", \"bytes\": 36250, \"sha256\": \"0fb1d27852e5cb88514bfb2d814098b19d69dd1efd9497fe00281bbef6b15e9c\", \"lines\": 1063}, {\"path\": \"codex-rs/hepta-prompt-registry/src/protocol.rs\", \"git_blob\": \"fd961aee93f67b4309e1592909c7613f34dfdfb3\", \"bytes\": 15249, \"sha256\": \"2cd4b31011d9a10153baabe2373eb2c226772361571310e142ccad5a6159f397\", \"lines\": 428}, {\"path\": \"codex-rs/hepta-prompt-registry/src/v2.rs\", \"git_blob\": \"975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2\", \"bytes\": 20565, \"sha256\": \"5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139\", \"lines\": 564}, {\"path\": \"codex-rs/ext/hepta-prompt/src/lib.rs\", \"git_blob\": \"798fb1c705e20545b35e0276839483da2f857c05\", \"bytes\": 32593, \"sha256\": \"3a2aaf1775b799112006a573b7e392d5d42f48b5befd3a550ae7a9c9c0477fa4\", \"lines\": 867}, {\"path\": \"codex-rs/app-server/src/lib.rs\", \"git_blob\": \"fd5689c81aab05c32f747d0cb2e5c0c19d111b43\", \"bytes\": 79865, \"sha256\": \"926fa22c6b73883b7fc2c50a6b1f9b3a4c3b2fffb2df2234b6601b22d5424ff4\", \"lines\": 1907}, {\"path\": \"codex-rs/app-server/src/extensions.rs\", \"git_blob\": \"d73bb73e20da7fb2303811c72d7702985ccd8a3c\", \"bytes\": 33229, \"sha256\": \"8a3ba0ccd3a91a2f3bb62264546fc58a04d0268775197d39bfab9e3b2e64ddf0\", \"lines\": 828}, {\"path\": \"codex-rs/core/src/model_provider_policy/attempt_owner.rs\", \"git_blob\": \"83ac3aec20489560216fa7843a91437fa552ff79\", \"bytes\": 3641, \"sha256\": \"02966f749ac947ea93d998d206d345cbf71ff05bb1858e162df2afa7caee9a02\", \"lines\": 106}, {\"path\": \"codex-rs/core/src/model_provider_policy/binding.rs\", \"git_blob\": \"11b4045e18090900814070e63fefbd6caeda5be3\", \"bytes\": 25380, \"sha256\": \"1418225e3428d924c4212b4ccf15c8d7483834dc959add52c6c4aca4a6fe2d13\", \"lines\": 702}, {\"path\": \"codex-rs/core/src/model_provider_policy/ephemeral_input.rs\", \"git_blob\": \"c2feab165c0e095d78d0276c2c141c5bb141a473\", \"bytes\": 23826, \"sha256\": \"b2502fa19ac755496caa41819f1a29f7610a4072a8d55a3c39a8d4f50bc1e9df\", \"lines\": 652}, {\"path\": \"codex-rs/core/src/model_provider_policy/lifecycle.rs\", \"git_blob\": \"5f51397d223b097fb6909988bf02200deebb0c24\", \"bytes\": 11166, \"sha256\": \"fd1215934b5c7cec7a370bf8d71d5f8238c8c462050d919570f172cef088a435\", \"lines\": 320}, {\"path\": \"codex-rs/core/src/model_provider_policy/memory.rs\", \"git_blob\": \"79092990f78cc1c33d89f316023f06eddc7e4888\", \"bytes\": 5141, \"sha256\": \"6f21de2dd7b869574eb0242e6809abeb5ddb100e4b4b56c3efe5f49ba60b7033\", \"lines\": 132}, {\"path\": \"codex-rs/core/src/model_provider_policy/mod.rs\", \"git_blob\": \"74feb9c7fe9d50b493bb350ff472ddc164e7af6b\", \"bytes\": 1884, \"sha256\": \"3999032da8144096e903421d8d6eeac4ccc94edb78d000cd109b330fa45664da\", \"lines\": 49}, {\"path\": \"codex-rs/core/src/model_provider_policy/response_terminal.rs\", \"git_blob\": \"63cfd67252eda8f0ede1ad91ebac53ae0d642983\", \"bytes\": 4942, \"sha256\": \"2e5c414f552fa97eaf46ab4ceb312b1fcd8941a78fcd59672637953b2e98e439\", \"lines\": 158}, {\"path\": \"codex-rs/core/src/model_provider_policy/transport.rs\", \"git_blob\": \"e55af9f325548540aa5623a195b3b3a9d85e2dce\", \"bytes\": 19231, \"sha256\": \"19c4a5493f71e23c4f4aa80ce06691025c8c627e4612b587303231295e115659\", \"lines\": 514}, {\"path\": \"codex-rs/core/src/client.rs\", \"git_blob\": \"9589153ebe0e289f109b78e8b7dac82f0adbfafe\", \"bytes\": 162431, \"sha256\": \"f7545ae17cd8493938f05588ecd61d53ba557d736ec5d8d2683ac35db0072210\", \"lines\": 3979}, {\"path\": \"codex-rs/core/src/client_common.rs\", \"git_blob\": \"1e98b25d11d12790f1dd29f1b338848a7bf48642\", \"bytes\": 4056, \"sha256\": \"149c5cad087f5dbf4370d0019c62071fa8fd2afb75ca41eac5cc39d93c2674e7\", \"lines\": 128}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/canonical_tests.rs\", \"git_blob\": \"100a37fd11a9d73285423e9954d9cbdd02afa280\", \"bytes\": 23639, \"sha256\": \"8292a5492a517fc6f7e2b7a8db2c3b403398947d16166503ea66f629732290a8\", \"lines\": 649}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs\", \"git_blob\": \"9ff91efc880f331648c0363d605c41e92e8fd532\", \"bytes\": 21503, \"sha256\": \"aac0dca3e3537a77e75571da5d696d0fd58cc6174019d93045ea482c45154bba\", \"lines\": 631}, {\"path\": \"codex-rs/hepta-prompt-optimizer/src/verified_tests.rs\", \"git_blob\": \"48e0431e1667b03c3300188a9a532558ae788a2e\", \"bytes\": 11378, \"sha256\": \"297f5a346562663f52d7893442190af034484f80d49a550a6f544ae723514e5b\", \"lines\": 304}, {\"path\": \"codex-rs/hepta-prompt-registry/src/v2_tests.rs\", \"git_blob\": \"4e78cd11b200971314fcb8634d1540d6ca79f91e\", \"bytes\": 13618, \"sha256\": \"0013d5bd14833299f7dcfe2839c612de9c03c174ebfe41931fe5392d76263d1b\", \"lines\": 393}, {\"path\": \"codex-rs/core/src/client_provider_policy_tests.rs\", \"git_blob\": \"2d9ff04719564e2a20020c5ed7b390263bde15e7\", \"bytes\": 11703, \"sha256\": \"cb9a2437a968bba7183161b47a9a1866425c5204d2cdfb32c2aa7344bee4441c\", \"lines\": 343}, {\"path\": \"codex-rs/core/src/model_provider_policy/binding_tests.rs\", \"git_blob\": \"18015c43f50c17b30e6ccf87b271f3ec9dcbec4e\", \"bytes\": 20135, \"sha256\": \"5997a64167474358e0c1cd8649d2e611e7f00b38b604f79d557136b2bdc7d283\", \"lines\": 641}, {\"path\": \"codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs\", \"git_blob\": \"eccab787925e9a14ac2574062cb6ef129c9fde18\", \"bytes\": 12283, \"sha256\": \"95b3974152f98b3acaf6bdff55c1a310d604da52e882da764976ad77a8a195ab\", \"lines\": 357}, {\"path\": \"codex-rs/ext/hepta-prompt/src/lib_tests.rs\", \"git_blob\": \"eeb16c634624f159521991d485e38122ac11d02f\", \"bytes\": 16829, \"sha256\": \"5d3382b781614c6d0a30140c207f3fd6d0b8da81b801a7c5a3bba86aef26e38a\", \"lines\": 457}]\n"
+  },
+  "history": [
+    {
+      "event": "Combined binding remainder/lifecycle read aborted before dispatch by incoming parent clarification",
+      "action": "No source-read credit; reissue exact read"
+    },
+    {
+      "kind": "output_context_truncation",
+      "scope": "app-server/src/lib.rs 501-1000",
+      "read_credit": false,
+      "resolution": "Bounded reread 501-750 and subsequent chunks required."
+    },
+    {
+      "kind": "local_read_path_typo",
+      "chunk_id": "dd43e4",
+      "exit_code": 2,
+      "path_component": "source",
+      "correct_path_component": "sources",
+      "read_credit": false
+    }
+  ],
+  "scope": "Static full-source reading and byte identities only; no code/tests/science/H/cloud execution; no ref mutation."
+}

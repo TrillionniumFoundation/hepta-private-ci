@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.audit.static-reading-execution-log.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "prior_delivery_git_blob": "f6f64d0aa5cf68710193a81233a2a25881dd8783",
+  "events": [
+    {
+      "kind": "selection",
+      "chunk": "b1d933",
+      "result": "48 immutable paths;0 overlap with350;587223 bytes"
+    },
+    {
+      "kind": "source_fetch",
+      "result": "All48 normal GitHub fetch_blob responses saved;complete content. No source imports or execution."
+    },
+    {
+      "kind": "source_identity",
+      "chunk": "9147c1",
+      "exit_code": 0,
+      "result": "All48 saved bytes match exact Git blob and declared length"
+    },
+    {
+      "kind": "truncated_full_read",
+      "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+      "observed": "Output exceeded available model context and was truncated",
+      "disposition": "No whole-file credit from truncated output; entire541 lines reread in e4e5eb and5ef8e8"
+    },
+    {
+      "kind": "complete_full_reads",
+      "files": 48,
+      "lines": 16334,
+      "bytes": 587223,
+      "evidence": "READ_NOTES.json maps each full source to visible bounded read chunks"
+    },
+    {
+      "kind": "pre_execution_metadata_reader_review",
+      "chunk": "9492dc",
+      "finding": "Adaptation from batch07 replaced count labels but first-occurrence replacement left two old assertion constants; caught by entire helper read before execution",
+      "resolution": "Exact three-line metadata-only patch aligned pins label and16334/587223 assertions; no science/source edits"
+    },
+    {
+      "kind": "metadata_reader",
+      "chunk": "68c64b",
+      "exit_code": 0,
+      "checks": 657,
+      "result": "All byte pins/full line counts/nonoverlap/inherited350/current398/class deltas pass"
+    },
+    {
+      "kind": "bounded_metadata_summary",
+      "chunk": "94174e",
+      "exit_code": 0,
+      "result": "Objective16/16;artifacts37/37;plasticity18/18;Agentd58/83 implementations read"
+    },
+    {
+      "kind": "failed_path_lookup",
+      "chunk": "851a3a",
+      "exit_code": 2,
+      "result": "rg supplied absent batch06 Agentd subdirectory; no writes or claim",
+      "resolution": "rg --files7946ea located inherited sources under source/; targeted rgfabd5b then pinned caller reread58a2b9"
+    },
+    {
+      "kind": "inherited_caller_reread",
+      "chunk": "58a2b9",
+      "exit_code": 0,
+      "result": "Reverified Git identity before bounded prior host/runtime rereads; no new coverage counted; topology writer poison confirmed"
+    }
+  ],
+  "not_executed": [
+    "repository imports",
+    "AST",
+    "Rust compiler or tests",
+    "Python repository tests",
+    "scientific computation",
+    "H calls",
+    "cloud jobs",
+    "ref updates"
+  ],
+  "new_product_source_changes": 0
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.audit.environment-recovery.v1",
+  "observed": "Tool environment changed after original68c64b exit0 metadata pass; default cwd disappeared and earlier local source/metadata files were missing. Fresh report/log writes remained.",
+  "failed_reads": [
+    {
+      "result": "default cwd exec-server -32603 No such file or directory"
+    },
+    {
+      "result": "first payload capture failed, initial response not stored; retry9293ac exit1 identified missing SELECTION.json"
+    },
+    {
+      "chunk": "238db5",
+      "exit_code": 1,
+      "result": "recovery metadata reader used item.name but prior DELIVERY uses item.path; corrected only metadata reader; no outputs written by that failed run"
+    }
+  ],
+  "read_observations": [
+    {
+      "chunk": "d0312e",
+      "result": "explicit workdir / usable"
+    },
+    {
+      "chunk": "c68a40",
+      "result": "new report exists; initial inference that all artifacts remained was corrected by9293ac andbd30ed"
+    },
+    {
+      "chunk": "bd30ed",
+      "result": "only fresh report andlogs visible in batch08 directory"
+    }
+  ],
+  "recoveries": {
+    "source_48": "Restored exact retained fetch_blob content; Git/SHA256/length/lines all checked against original9147c1 metadata and fixed source tree",
+    "notes_48": "Retained exact final note object with original read chunks",
+    "progress_28": "Reconstructed first28 original note entries with explicit recovered label; original intermediate-file byte identity not claimed",
+    "tree": {
+      "git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a",
+      "bytes": 2271779,
+      "origin": "new normal GitHub fetch_blob full response, local restored exact Git pin"
+    },
+    "prior_coverage": {
+      "git_blob": "6599a82bf3c8744f25e175a97d35d7161118260f",
+      "bytes": 214407,
+      "origin": "retained batch07 payload, previously normal full Git readback; restored exact Git pin"
+    },
+    "batch07": "Restored16 verified payloads and DELIVERY exact Git/sha256/byte pins plus all48 retained full source texts"
+  },
+  "metadata_pass": {
+    "chunk": "e1e350",
+    "exit_code": 0,
+    "checks": 727,
+    "restored_source_files": 48,
+    "restored_source_bytes": 587223,
+    "total_coverage": 398,
+    "hepta_unread_impl": 582,
+    "hepta_unread_tests": 587
+  },
+  "scope": "No repository imports/AST/tests/science/H/cloud/ref writes; source text restoration and byte/JSON metadata only.",
+  "original_pass": {
+    "chunk": "68c64b",
+    "exit_code": 0,
+    "checks": 657,
+    "preserved": true
+  },
+  "recovery_helper_review": {
+    "chunk": "70f426",
+    "full_lines": 112,
+    "post_read_exact_diffs": [
+      "payloads→payload_files before execution",
+      "name→path after238db5 metadata failure"
+    ]
+  }
+}

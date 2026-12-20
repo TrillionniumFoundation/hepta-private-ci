@@ -1,0 +1,344 @@
+{
+  "schema": "hepta.source-audit.batch10.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_10_prompt_optimizer_provider_consumer_9b849",
+  "baseline": {
+    "delivery_git_blob": "78f47682e322620ea8423901f34e6c16487534dd",
+    "coverage_git_blob": "72eab2669141e290c5bb7193d085d4a2e6a2058b",
+    "reviewed_paths": 446,
+    "complete_tree_git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a"
+  },
+  "successor": {
+    "new_full_sources": 48,
+    "new_full_source_lines": 27405,
+    "new_full_source_bytes": 1030602,
+    "new_impl": 40,
+    "new_tests": 8,
+    "new_hepta_impl": 27,
+    "new_hepta_tests": 4,
+    "total_same_tree_full_coverage": 494,
+    "unread_repository_impl": 3884,
+    "unread_repository_tests": 2026,
+    "unread_hepta_impl": 511,
+    "unread_hepta_tests": 579,
+    "full_impl_directories": {
+      "hepta-prompt-optimizer": "19/19, including 7 policy family sources not declared by current lib.rs",
+      "hepta-prompt-registry": "8/8"
+    },
+    "classification_note": "Incremental inheritance from immutable prior coverage on the same full tree; original inventory local copy was lost in an earlier host transition. No original inventory rerun claimed."
+  },
+  "primary_report": {
+    "path": "REPORT.md",
+    "git_blob": "7a77b53eb73038d079d06b96ee6547d1e985e564",
+    "sha256": "0d0cd08b700bf1fc55561220f85477dd91825385e2e8e9da87fb0a1659a54740",
+    "bytes": 36776
+  },
+  "primary_coverage": {
+    "path": "CURRENT_COVERAGE.json",
+    "git_blob": "bd6081138f0cd4701a3bb442f033d672e40d23a4",
+    "sha256": "1f90ac682378545cfea4415a3f82e83d6211cd42c133de2de21532c9021fbe62",
+    "bytes": 337828
+  },
+  "source_identity_manifest": {
+    "path": "SOURCE_IDENTITIES.json",
+    "git_blob": "19b777b0e3055f58d923fad9dda9e62a34b7e0b5",
+    "sha256": "3347d5a921bdae05fcb05679fcc345370665f667cea5e610fd18b6a419f8544f",
+    "bytes": 40111
+  },
+  "source_read_notes": {
+    "path": "READ_NOTES.json",
+    "git_blob": "abb79b0174e81fc36b0bb72a8d2e5c3d4c72bfc8",
+    "sha256": "58787643f4df8ca8e7fde53f73cb3599eb678c058f4e7a5f5d4c2869cf5dd075",
+    "bytes": 27018
+  },
+  "pure_metadata_validation": {
+    "normal_terminal": {
+      "chunk_id": "7c30b8",
+      "exit_code": 0,
+      "checks": 858
+    },
+    "reader_full_read": "759d48",
+    "reader": {
+      "path": "verify_saved_bytes_and_coverage.py",
+      "git_blob": "f45f82a3023bf9df59eb7bc92a1ce3f951f4749e",
+      "sha256": "24833f219626b36222680bab4d1571e52fd9fb6c736ee879af7459e4ee2b569f",
+      "bytes": 10002
+    },
+    "checks": {
+      "path": "IDENTITY_CHECKS.json",
+      "git_blob": "c6e4a785bac66519321fb9672bf5ccb321c7f86f",
+      "sha256": "295ac810c9f3d76d093b82c92acb19d1a8d2a286f53f83114b449bf81dedc6de",
+      "bytes": 114426
+    },
+    "repository_code_executed": false,
+    "scope": "Python stdlib saved bytes, JSON, fixed-tree equality, coverage and exact textual diff checks only."
+  },
+  "findings": [
+    "Ordinary App Server defaults to no Hepta prompt host. Explicit host injection installs ContextContributor and ModelProviderPolicyContributor; actual Core physical requests and terminal acknowledgments have lease control.",
+    "Core has an encoded-body observer setter, default None, and requires governed admitted HTTP requests when installed. The fully read default extension chain does not install it or construct ProviderFinalRequestProofV2; actual codex-api observer and session owner remain the next tracing target.",
+    "Public optimize/local-shadow/canonical/verified/resource-portfolio paths are bounded greedy methods using externally supplied valuations and evidence. The NDU/Merton resource adapter is a static discrete action-subset objective with real variance/covariance terms and six resource budgets, not a dynamic output-generation NDU solver.",
+    "Seven policy-family source files are not declared by current optimizer lib.rs. Their alternate pricing/exercise contract cannot be counted as default public crate integration.",
+    "Reachable canonical pricing deducts deterministic costs from expected utility but copies gross confidence bounds; the undeclared policy family shifts both. Gross versus net CI semantics require owner decision before a scientific definition change.",
+    "Durable registry has real payload persistence, reopen recovery, exact profile/snapshot dereference, and lifecycle control. A narrow restore profile-key omission can reject profiles that ordinary registration correctly distinguishes by model ID/version.",
+    "Raw multimodal encoders, controlled generation rollouts, continuation-value/CI producers, gradients and model checkpoint reload remain separate proof/implementation requirements; registry artifact persistence is not neural training weight writeback."
+  ],
+  "static_product_changes": {
+    "applied_count": 0,
+    "proposal_count": 1,
+    "proposal_file_count": 1,
+    "proposal": {
+      "path": "PROFILE_REOPEN_CONSISTENCY_PROPOSAL.patch",
+      "git_blob": "45afbded0226e20dc2ffb2afe2eff03c65a0a70a",
+      "sha256": "a88dae4952cb7db63c1a335832f35097656eaa492f0a53b2d26de090f22b228e",
+      "bytes": 5733
+    },
+    "proposal_description": {
+      "path": "PROFILE_REOPEN_PROPOSAL.md",
+      "git_blob": "3325019aa332faf378364f7a29317cf89ff428f6",
+      "sha256": "7ac402265f34dddbd594e684bb9654574bdd5c84721235b68147c7e5188b7b0d",
+      "bytes": 1668
+    },
+    "proposal_source_identities": {
+      "path": "PROPOSAL_SOURCE_IDENTITIES.json",
+      "git_blob": "fb4cba1b892c66c2d06a08340ccef71bd9762ba6",
+      "sha256": "ca296ee1fe2ef3400596a1f5d49ae4af673024900a39fc7abf16eb624cd4db6a",
+      "bytes": 426
+    },
+    "full_proposed_source": {
+      "path": "proposal/codex-rs/hepta-prompt-registry/src/durable.rs",
+      "git_blob": "73b095175177695c17facdeef74bb628e1af954b",
+      "sha256": "a7c3128cf3deb0fc3bf4843a3612361309b5fc68072c036c97fd8fd96040e2b1",
+      "bytes": 114412
+    },
+    "preimage_git_blob": "a7cae3ecdab8cc78032e20401f57fbf02a02a9f5",
+    "production_change": "Add model_id and model_version to restore active-profile uniqueness key to match normal registration same_profile.",
+    "regression": "Three distinct model identity profiles persist and reopen with exact tuple/payload lookups; identical complete profile remains rejected.",
+    "tests_compiled": false,
+    "tests_executed": false,
+    "scientific_package_modified": false
+  },
+  "payload_files": [
+    {
+      "path": "CURRENT_COVERAGE.json",
+      "git_blob": "bd6081138f0cd4701a3bb442f033d672e40d23a4",
+      "sha256": "1f90ac682378545cfea4415a3f82e83d6211cd42c133de2de21532c9021fbe62",
+      "bytes": 337828,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "de6cd7"
+    },
+    {
+      "path": "IDENTITY_CHECKS.json",
+      "git_blob": "c6e4a785bac66519321fb9672bf5ccb321c7f86f",
+      "sha256": "295ac810c9f3d76d093b82c92acb19d1a8d2a286f53f83114b449bf81dedc6de",
+      "bytes": 114426,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "dc83e6"
+    },
+    {
+      "path": "proposal/codex-rs/hepta-prompt-registry/src/durable.rs",
+      "git_blob": "73b095175177695c17facdeef74bb628e1af954b",
+      "sha256": "a7c3128cf3deb0fc3bf4843a3612361309b5fc68072c036c97fd8fd96040e2b1",
+      "bytes": 114412,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "582c62"
+    },
+    {
+      "path": "SELECTION.json",
+      "git_blob": "f223fc81ab8c8e67b894d9f4ee03606a77e2ed56",
+      "sha256": "087171b10274a9e7c775e9960cc3af220e6bdf0054f4b0737ccc50e553dfa9b8",
+      "bytes": 16576,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "ORIGINAL_SOURCE_IDENTITIES.json",
+      "git_blob": "2721be0796f4cbe8de2f9521b4df615fb4a8754c",
+      "sha256": "51b980315e2556de30a19fa57a319207cdcaf85e2d9db78b3f7701ace4275b4c",
+      "bytes": 12201,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "SYMBOL_DISCOVERY.json",
+      "git_blob": "d0cd44bbecdb1725283c099ddee4781020a6cd82",
+      "sha256": "00c4b1a4eae4f7ff3c0f6cf1090438caaa52a5555f1ab08783833751edf7082d",
+      "bytes": 19751,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "SYMBOL_DISCOVERY_SUPPLEMENT.json",
+      "git_blob": "45d9b28fbec558d2dbd1544606fecf1558dde47f",
+      "sha256": "4af934b0930aaf7aef1d6ed7947d1159e3a5955f3bbc57b56c40ef8fe8a91549",
+      "bytes": 6218,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "READ_PROGRESS_18.json",
+      "git_blob": "625aef403395b326a141021e925d1680e661968a",
+      "sha256": "fc2853ba17854c973062669ac5e4553e0b37fd0cfd8baadc5ac11f372e423240",
+      "bytes": 24830,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "READ_PROGRESS_39.json",
+      "git_blob": "ea19255e5a16294c812f8d4355931f2fdf5ecb52",
+      "sha256": "094e0f8686b53c0e0803c6077927da239cd6d8af9a2a69a06e5290d1383115a4",
+      "bytes": 35590,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "READ_NOTES.json",
+      "git_blob": "abb79b0174e81fc36b0bb72a8d2e5c3d4c72bfc8",
+      "sha256": "58787643f4df8ca8e7fde53f73cb3599eb678c058f4e7a5f5d4c2869cf5dd075",
+      "bytes": 27018,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "SOURCE_FETCH_PINS.json",
+      "git_blob": "0a5c449e407c6318c4c56f24bf92063d477bceb5",
+      "sha256": "fc713ef8884eed1afc2c9c8446d1dac14b367717ceb8db0dec9ffb470d15a069",
+      "bytes": 15905,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "HISTORY.json",
+      "git_blob": "2403ff3fea5e7775a83ebc1b7c51105239587599",
+      "sha256": "bc6b8a0dc0c75f489ca8da42c321612edc293ce69b18a9a1b3070ff4cd2f696a",
+      "bytes": 1923,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "verify_saved_bytes_and_coverage.py",
+      "git_blob": "f45f82a3023bf9df59eb7bc92a1ce3f951f4749e",
+      "sha256": "24833f219626b36222680bab4d1571e52fd9fb6c736ee879af7459e4ee2b569f",
+      "bytes": 10002,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "SOURCE_IDENTITIES.json",
+      "git_blob": "19b777b0e3055f58d923fad9dda9e62a34b7e0b5",
+      "sha256": "3347d5a921bdae05fcb05679fcc345370665f667cea5e610fd18b6a419f8544f",
+      "bytes": 40111,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "PROFILE_REOPEN_PROPOSAL.md",
+      "git_blob": "3325019aa332faf378364f7a29317cf89ff428f6",
+      "sha256": "7ac402265f34dddbd594e684bb9654574bdd5c84721235b68147c7e5188b7b0d",
+      "bytes": 1668,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "PROFILE_REOPEN_CONSISTENCY_PROPOSAL.patch",
+      "git_blob": "45afbded0226e20dc2ffb2afe2eff03c65a0a70a",
+      "sha256": "a88dae4952cb7db63c1a335832f35097656eaa492f0a53b2d26de090f22b228e",
+      "bytes": 5733,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "PROPOSAL_SOURCE_IDENTITIES.json",
+      "git_blob": "fb4cba1b892c66c2d06a08340ccef71bd9762ba6",
+      "sha256": "ca296ee1fe2ef3400596a1f5d49ae4af673024900a39fc7abf16eb624cd4db6a",
+      "bytes": 426,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    },
+    {
+      "path": "REPORT.md",
+      "git_blob": "7a77b53eb73038d079d06b96ee6547d1e985e564",
+      "sha256": "0d0cd08b700bf1fc55561220f85477dd91825385e2e8e9da87fb0a1659a54740",
+      "bytes": 36776,
+      "normal_complete_readback": true,
+      "exact_content_equal": true,
+      "normal_create": true,
+      "local_full_read_chunk": "8a39b7"
+    }
+  ],
+  "payload_count": 18,
+  "payload_total_bytes": 821394,
+  "raw_source_files": "sources/ contains 48 exact fixed-commit originals; their immutable repository blobs are pinned by SOURCE_IDENTITIES. Original source bytes and the already immutable predecessor coverage are not duplicated in payload_count.",
+  "history": {
+    "execution": {
+      "path": "HISTORY.json",
+      "git_blob": "2403ff3fea5e7775a83ebc1b7c51105239587599",
+      "sha256": "bc6b8a0dc0c75f489ca8da42c321612edc293ce69b18a9a1b3070ff4cd2f696a",
+      "bytes": 1923
+    },
+    "progress18": {
+      "path": "READ_PROGRESS_18.json",
+      "git_blob": "625aef403395b326a141021e925d1680e661968a",
+      "sha256": "fc2853ba17854c973062669ac5e4553e0b37fd0cfd8baadc5ac11f372e423240",
+      "bytes": 24830
+    },
+    "progress39": {
+      "path": "READ_PROGRESS_39.json",
+      "git_blob": "ea19255e5a16294c812f8d4355931f2fdf5ecb52",
+      "sha256": "094e0f8686b53c0e0803c6077927da239cd6d8af9a2a69a06e5290d1383115a4",
+      "bytes": 35590
+    },
+    "failed_read_or_metadata_history_preserved": true,
+    "report_full_read_chunks": [
+      "19b8c7 1-45",
+      "dc87c6 46-90",
+      "895384 91-135",
+      "f5b545 136-EOF"
+    ],
+    "final_report_history_sentence_read_via_exact_patch": true,
+    "delivery_initial_read": {
+      "chunk_id": "1a51e8",
+      "exit_code": 0,
+      "exact_wrapper_check": "Failed because apply_patch preserved one additional trailing newline; JSON content unchanged.",
+      "resolution": "Extra trailing newline explicitly retained in final exact-content contract; no payload mutation or repository code execution."
+    }
+  },
+  "scope": "Full static semantic audit and isolated corrective proposal only. No H/cloud/science/AST/Rust/Python project tests, no repository imports, no refs. Immutable blob create and complete content-equal fetch only; ROOT alone publishes refs. No global NDU optimum, whole-repository audit completion, default integration or full multimodal training completion claimed.",
+  "independent_successor": true
+}
+

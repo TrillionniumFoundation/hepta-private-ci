@@ -1,0 +1,639 @@
+[
+  {
+    "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+    "git_blob": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+    "sha256": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+    "bytes": 45847,
+    "lines": 1176,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "cc88b9:1-400",
+      "90276a:401-800",
+      "8a7b52:801-1176"
+    ],
+    "finding": "Actual Agentd policy prepare/commit boundary, not stub: current product constructor pins full policy profile/generation/objective/model/scorer/calibration/OOD/risk/RNG and requires exact same immutable trust as sole mutex LedgerWriter; historical constructor is not product-ready. Prepare authenticates qualified policy, freezes exact production Decision; commit revalidates owner/profile/expiry under writer clock/lock and requires exact signed generator evidence for selected append. Known durable append receipt retained across indeterminate reconciliation. Candidate set gains explicitly reserved abstain at policy-to-ledger boundary with exact completeness digest. No dispatch authority, neural training, latest artifact selection, or encoder ingestion is created here. Embedded identity/clock/pin/receipt tests read only."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+    "git_blob": "062af7b134955bd2cb8386f61f4471ffe40e6f7b",
+    "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+    "bytes": 6857,
+    "lines": 173,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7e5816"
+    ],
+    "finding": "Final canonical admission preserves the already committed authenticated policy receipt when later run/context admission fails. Ready outcome requires exact selected candidate and nonzero unique propensity plus durable learning record; binds full run snapshot/context/revision/dispatch proposal and verifies ContextAttached generation/fence/deadline/cancel state. Abstain/slow path forbid selected learning record. Envelope is evidence, not independent admission authority; missing receipt allowed only caller-enforced explicit development compatibility."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/intuition_policy_service.rs",
+    "git_blob": "5295c23a179b55a4e997640cc5e2d82abb7e4e86",
+    "sha256": "f58f21f753d2ba916f45d9a41d59e4b125a15032770da6e333d906597db817a2",
+    "bytes": 7513,
+    "lines": 211,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7e5816"
+    ],
+    "finding": "Real AgentdState prepare/commit call seams: automation admission and generation configuration checked before both phases, final owner clock acquired inside sole writer, postcommit readiness rejection or I/O error preserves receipt in GenerationChangedAfterCommit. NotConfigured/NotReady remain distinct; receipts are recovery evidence only. Embedded receipt-preservation tests read, not run."
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+    "git_blob": "ccc085b5a70f22a9e13b47d6866ad88135c13583",
+    "sha256": "048dcca9a968ad63643306def95ad1fc6ddfe991e149d18dd92388402f7bcf80",
+    "bytes": 19953,
+    "lines": 565,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "3f6d25:1-340",
+      "ac3785:341-565"
+    ],
+    "finding": "Canonical serving gate defaults to Production with absent environment in both test/product builds, parsed once at AgentdState construction. Production requires product-ready host; omission is not silent legacy bypass. Explicit development or test-build-only test profile permits compatibility. Actual request authenticates prepared V3 policy, requires canonical selected candidate/unique nonzero propensity or nonselected disposition parity, durably commits, rechecks parity and preserves receipts after failure. Low-cardinality telemetry and profile/parity tests are present. This establishes a default fail-closed admission seam, not evidence that a deployed default host is configured or that raw multimodal encoders/training producers are installed."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
+    "git_blob": "b051815e3f38374fd4a3261d5e977de0a897e47c",
+    "sha256": "56ea8013cb669221199a215f124ae72937bc7fa20eda187d65a660fbee4dd1c4",
+    "bytes": 5600,
+    "lines": 168,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1f9d14"
+    ],
+    "finding": "V2 uses established learning-ledger verifier for generator/evaluator attestations of exact structural admission digest; checks evaluator principal+credential identity and role separation, returns DENY_ALL. Authentication is provenance of evaluator statements, not independent computation of ellipticity, Holder constants or model fit."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+    "git_blob": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615",
+    "sha256": "65787aebb4dd38b059814b014b290afd42544e4619f34b2124bb658a2bd9df13",
+    "bytes": 5509,
+    "lines": 160,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1f9d14"
+    ],
+    "finding": "Opaque verified plans require <=100k rows, valid DatasetSnapshotReceiptV3, matching objective/dataset for operator, and exact cardinality+unique membership of source-record evidence digests. Fits still delegates tabular means/world frequencies. Evidence-membership binding does not itself recompute a numerical target/transition from source bytes; compatibility numeric inputs remain externally supplied. No live selection/writeback."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+    "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+    "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+    "bytes": 19055,
+    "lines": 547,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "76875c"
+    ],
+    "finding": "Real deterministic tabular fitting: each frozen sensor/action cell receives mean/min/max of supplied Q32 target samples, nearest-ties-even mean; missing cells, repeated sample/evidence, invalid identity fail closed. Limits4096sensors/128actions/262144cells; compatibility100k samples, controlled1m. Logical checkpoint each1024 samples/256cells and final, but sorting/allocation/hash work not separately charged. Prediction is supported-cell lookup synthetic DENY_ALL, no raw encoder/neural weights/online policy. Structural reload validation checks canonical full grid, attainable extrema/mean, nonzero bindings and boundedtotal; explicitly not reauthentication of training evidence."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+    "git_blob": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf",
+    "sha256": "ba817b71e97b1bebe98908031c90107c0e12c0cbafc666eb183a929f70e931c6",
+    "bytes": 6609,
+    "lines": 195,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "76875c"
+    ],
+    "finding": "Strict wrapper rejects repeated evidence, invokes real tabular fit, indexed prediction still runs full structural validation before binary search. Additive API; embedded tests read not run. Narrow resource-order concern: reject_duplicate_evidence allocates/sorts the entire supplied samples vector before underlying sample ceiling/cancellation/deadline checks. This does not disprove numerical mean fit, but strict wrapper budget is not an exact front-door work bound."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/learned_tests.rs",
+    "git_blob": "3170f2bd7bf90344acfdbe94c48ab2b517384bc6",
+    "sha256": "22f67f0c035f615fd9419835bd786e782b6b1495962052803a81b71d2d5d4b8c",
+    "bytes": 9636,
+    "lines": 254,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "22cd6d"
+    ],
+    "finding": "Read-only test specification: deterministic complete-grid averages and permutation invariance; missing/underfilled cells and duplicate evidence rejected; bounded synthetic DENY_ALL prediction; malformed/impossible statistics fail both predictors and serializer; full integer range/ties-even means retained; artifact identity binds executed minimum-sample threshold even if numerical cells equal. Does not test neural fitting, operator convergence or NDU portfolio global optimality. Not executed."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+    "git_blob": "84a4e816121e2534a000906ba3a2c56993284bf1",
+    "sha256": "4e692ca113c9afd0a320b96cccbd101d8502f9ca2d746dff7f7add9a5e6d5671",
+    "bytes": 12153,
+    "lines": 324,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "4d7771"
+    ],
+    "finding": "Crate declares qualification-only numerical candidates and separates target builder from fitted operator. build_targets validates 1..16384 rows, unique sample ids, nonzero source/objective/support, gamma in [0,1], computes Q32 r+gamma*caller-supplied-next_value with nearest ties even and terminal zero continuation. train is exact compatibility alias, not learning, PDE solve or online activation. Artifact v2 identifies rounded arithmetic. Digest uses standard library; no cryptanalytic assessment."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+    "git_blob": "5897971b93e1769c56cad9a6c6226465c159ec6d",
+    "sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+    "bytes": 9072,
+    "lines": 255,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f76fe3"
+    ],
+    "finding": "Real HEPTTB01 binary encoder/decoder and immutable loaded lookup, <=64MiB/262144cells, independent supplied payload+objective/dataset/sensor/profile/generation pin, validates shape once then binary search. No storage side effects or selection/live lineage validation; owner must provide current independently selected pin. Preserves training digest rather than pretending sufficient statistics rederive training evidence."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+    "git_blob": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4",
+    "sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000",
+    "bytes": 8500,
+    "lines": 222,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "30604d"
+    ],
+    "finding": "Genuine narrow training producer derives labels and selected action from current authenticated owner ledger records; <=4096source records, homogeneous constant-state objective/run/actionset, terminal nonfuture outcomes with same unit, complete episode decision/outcome match; revalidates dataset beforefit against corrections/withdrawals. Fits per-action terminal means using same tabularlearner. No arbitrary trainer-supplied target, but constant-state observational baseline is not causal policy improvement/full Bellman or multimodal model."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/reference.rs",
+    "git_blob": "4c3d6b80134a1e2487734268278b5fb9fd571b3b",
+    "sha256": "3f53773db07d97e626e73b535c7d856a37aebc5d0fa6a0e272ea3c6431b1b73a",
+    "bytes": 28441,
+    "lines": 792,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "1f9d14:1-400",
+      "f76fe3:401-792"
+    ],
+    "finding": "Actual farthest-point sensor selection over finite supplied [0,1]^d candidate coordinates (d<=32,N<=16384,k<=4096); deterministic initial lexicographic point, supplied seed bound but not used as RNG. Coverage distance rounded up, separation down, mesh<=4, explicitly finite-design coverage not continuous-domain certificate. Full grid <=262144 Q32 r+gammaV and greedy argmax+gap, at least2actions, no iteration/PDE/HJB. Applicability accepts external positive ellipticity and profile digests; regularity checks supplied rank<=64,gain<=~1.02,residuals<=.05,OOD<.005,error sum<=.05 and dominant waiver. Does not derive any smoothness/ellipticity from a neural model; authenticated wrappers bind statement provenance."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+    "git_blob": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+    "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d",
+    "bytes": 3472,
+    "lines": 122,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "4d7771"
+    ],
+    "finding": "Monotonic host cancellation, Instant deadline created at capability creation, duration <=24h and max2e9 logical operations, checkpoint rejects cancellation/deadline/completed>cap. Does not itself meter CPU/memory/network or force walltime preemption; numerical loops must call checkpoints. Embedded tests read only."
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+    "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+    "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac",
+    "bytes": 17221,
+    "lines": 515,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "30604d"
+    ],
+    "finding": "Actual tabular action-conditioned fit: Q32 outcome mean in[-1,1], empirical next-state probabilities via largest-remainder allocation summing exactly2^32. Limitscompat16384/controlled65536samples,16384state-actionpairs,1024branches; repeated evidence rejected, unsupportedpair OOD. Private integrity binds public prediction surface; fullvalidation/hash beforeeachbinary lookup. Synthetic model-output only, not factual outcome, causal evaluator, neural dynamics or policy activation."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+    "git_blob": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+    "sha256": "f95feff64ed2268cc91bd37728d6af465bbb5917854232acdc94c994299dc165",
+    "bytes": 86959,
+    "lines": 2306,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fa5f2d:1-340",
+      "27eccc:341-760",
+      "4d3255:761-1180",
+      "002d5d:1181-1600",
+      "8f0fa5:1601-2020",
+      "de8dc1:2021-2306"
+    ],
+    "finding": "Actual owner publication durability and recovery: signed immutable writer lease plus OS-exclusive writer file fence, immutable trust and independently retained current-head floor; PayloadDurable/RegistryDurable/WitnessDurable/Acknowledged checkpoints, create-only-or-exact retry, file+Unix directory fsync, exact snapshot resumption and startup reconciliation fences. Reopens signed current-head and witness before acknowledgment and exposes opaque authenticated registry view; exact full candidate payload survives process reopen. Standard ed25519_dalek verification used as an established library, not cryptanalysis. No trainer, objective optimizer, automatic candidate activation, or bridge to qualification Python Cell owner. Embedded tests specify eight process-kill side-effect/checkpoint windows and signature/key-rotation/current-head floor regressions; read only, not run. Windows directory sync primitive explicitly absent, so durability claim is platform-qualified. One attempted 761-1180 output was context-truncated and uncredited, then fully reread as chunk 4d3255."
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+    "git_blob": "9966dcdf6e8281921a519f18c6db47b1f7919be0",
+    "sha256": "e0aac76fa84abaf85688247b7bcc6cb36bd0ddd10f77037ef3b5f54bf615f71a",
+    "bytes": 11287,
+    "lines": 323,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "fa5f2d"
+    ],
+    "finding": "Real fullpayload loader fromhost-openedsnapshot/payloadfile requires exactmanifest+snapshotreceipt; staticpinnotselection/latestrevocation. Opaquecurrentview issuedonlyownerverifier; RevalidatingCandidate requiresnewverifiedview peruse, samebinding+nonrollback+exactpreviouschainprefix+manifest+eligibility, anyrefresherror permanentlycloses untilreload, panicremainsclosed. Existingpayloaddecoding canbecached; hoststillserializesviewpublication/effectboundary. Completesrealimmutableweightreadpathwithoutinventingtraineroractivation."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/compiler.rs",
+    "git_blob": "24c56904504effc64cc7964149a3a845ec83217c",
+    "sha256": "833a43c5c4100a0c6fa356aa7dfccfeb28424f078844581c85b429729ed3f42c",
+    "bytes": 15739,
+    "lines": 468,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "3d237c"
+    ],
+    "finding": "Deterministic scalar IR compilation caps256constraints/128predicates/128actions/64softdimensions. Intrinsic confirmation-free abstain reserved, caller cannot forbid/requireconfirmation; hard conflicts preserve fullinputs and publish inclusion-minimal core rather than droppingconstraints. Canonical actions/predicates/softpreferences and native digests; legacyreplay can reproduce older all-overlap receipt from exactadmittedsource. Does not solve numerical expectedutility, choosebestaction, authorizeeffects, trainCell or decode modalities."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/compiler_tests.rs",
+    "git_blob": "7dc29fa41d0846adc337580197e93602b25bf1f0",
+    "sha256": "140fc6504993ff88025cf542b498408be7dac349fa9d9f180231ac0b2ae39315",
+    "bytes": 10461,
+    "lines": 343,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "22cd6d"
+    ],
+    "finding": "Read-only compiler test specification: canonical permutation invariance; minimal action/scalar conflicts; hard-digest independence from soft weights; intrinsic unconfirmed abstain cannot be forbidden and consumes reserved action slot (127 caller +1 abstain); untrusted evidence cannot grant authority; full256constraint extreme-range deterministic conflict; semantic-byte digest reproduction. Test presence is not a test pass or utility-optimality proof. Not executed."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/feasibility.rs",
+    "git_blob": "c540d050dfdc59688d3ef5406537b1a3c32471db",
+    "sha256": "72de8b5c7ea1b827b23082ae0b57c796d310567d55ce6e5cdc83d9b6386c4814",
+    "bytes": 11725,
+    "lines": 326,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "3d237c"
+    ],
+    "finding": "Real bounded finite conjunction solver, <=256atoms/axes/evidenceproviders,128actions/enumvalues,256KiBallowance; scalarinterval intersections/enumeration restrictions/immutableidentity and positiveHorn actionclosure incl reverseforbiddenpropagation. Softatoms excluded from hard satisfiability but preservedinreceipt; deletionoracle gives inclusion-minimal not minimum-cardinality conflict core <=n+1calls, explicit timeoutExhausted/no partialcore. General nonlinear/budgetsum/controlfeasibility not supported."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/feasibility_model.rs",
+    "git_blob": "d688ef2ef88787f6105fde8895859c69fac49a05",
+    "sha256": "2cb6eb3776a718ef9e87f70ab44e04a4b344fd3ee39a4b30203867d2e8ae3e29",
+    "bytes": 2964,
+    "lines": 107,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c21d96"
+    ],
+    "finding": "Finite registered grammar supports scalar intervals, enumerated inclusion/exclusion, positive action implications, fixed scope/generation equalities; feasibility witness grants no effects. Receipt preserves originalhard/softconstraints; explicit Unsupported/Exhausted. No nonlinear/coupled continuous stochastic optimalcontrol grammar."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/lib.rs",
+    "git_blob": "b781503adfa14b081edb9843edf41a622ae93406",
+    "sha256": "47ae279b3f9f953b988be30f31611f3695b1555ca2dd64ebc64660614a24f8bf",
+    "bytes": 5406,
+    "lines": 118,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c21d96"
+    ],
+    "finding": "Product exports typed admission/compile APIs and ObjectiveFunctionV1 artifact; unadmitted legacy compile exists only behind qualification-legacy-compile feature, offdefault. No raw free-text interpretation or numerical utility optimization at crate entry. Objective program schema versus neural model capability must stay separate."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/model.rs",
+    "git_blob": "9a32e109815e0f53b61349bae1834d1eb183e6f1",
+    "sha256": "df18c9213d2b035c898c64cd7ce8f27398ce5aa76784bd5b694461ad2f3bab3e",
+    "bytes": 5047,
+    "lines": 196,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c21d96"
+    ],
+    "finding": "Defines structured hard constraint precedence, FixedQ32 scalar comparisons, terminal/advisory predicates, action confirmation, signed soft preferences, receipts and source/native digests. ObjectiveFunction is structured IR, not callable differentiable f/NN loss or Merton utility."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+    "git_blob": "427e6c01db0629c2b1609509bfca972ec6470f4c",
+    "sha256": "cd7ada361f66eac7e3340984cca50b2af82ca3de75bfa4e7fd1d3aa2dadeefad",
+    "bytes": 61106,
+    "lines": 1657,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7396c0:1-420",
+      "aa90cb:421-840",
+      "23f560:841-1260",
+      "771c36:1261-1657"
+    ],
+    "finding": "Real typed profile-bound lowering verifies independently supplied source-authentication context labels/digests, exact schema/normalization/principal/locale, canonical intent, observation freshness/deadline. 6resource axes become AtMost constraints with positive explicit Q32per-source-unit scaling; risk/rollback/compensation/abstention become exact profile-mapped scalar constraints. Baseline softweights from frozenprofile only, comparator/unit/terminal mismatch rejected. Profile caps/mappingcanonicalization/digest/timeparser implemented; admission does not authenticate transport onitsown, evaluate actual resourceuse, optimize dynamic portfolio, or infer numericalunits from rawencoder. Native compile afteradmission handles intrinsicabstain/fullcount caps incl10generatedconstraints."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+    "git_blob": "9a04b17f4b18ed352bdb285f0334b00755e6866e",
+    "sha256": "62c7ddf4f526f21f72992b3fcf59b352191e3ec41299d067b948a49090470501",
+    "bytes": 18026,
+    "lines": 506,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "e46e8f"
+    ],
+    "finding": "Canonical JSON projection separates protocol digest from owner-native semantic digest, enforces256KiB and known fields, binds source/profile/admission/native identity, maps terminal/evidence/resource attributes and precision-safe deadline. Decoder returns canonical bytes+digest only, not an admitted executable objective. Structuralwirevalidation alone is not semanticcompiler admission (e.g.no constrainedactionchoice or numericalutility eval); product must retain typedadmission path."
+  },
+  {
+    "path": "codex-rs/hepta-objective/src/scalar_adapter.rs",
+    "git_blob": "66f8cf83e5b60ae8aa21c01b0c3b293fc1f38171",
+    "sha256": "2c9093e73352aad87f09d9d49c7e47b49da99785982b5436d370f0e04496fe4d",
+    "bytes": 3542,
+    "lines": 86,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c21d96"
+    ],
+    "finding": "Legacy scalar adapter explicitly labels unit legacy-fixed-q32-v1, converts comparisons to bounded intervals and registered grammar. Exact max257 feasibility calls; Duration::MAX avoids host scheduling nondeterminism for pure legacycompile. Does not infer physical units/normalize model outputs; typed callers need independent unit/domain registration."
+  },
+  {
+    "path": "qualification/memory-cell-v6/download_encoder.py",
+    "git_blob": "670701119c1473c68ebc042e3be5e3a9679f2258",
+    "sha256": "ebfb24bd70140f76f640fff5bc6142983d0a76cc80f32b27aa2b76b73b329a92",
+    "bytes": 2102,
+    "lines": 50,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7464be"
+    ],
+    "finding": "ExplicitdownloadCLI only exactEnglishfrommemory-cell-v2 pin orfixedmultilingualsource; sourceidentity/symlinkguards andperfileexactbytes/hash beforedurablewrite. DownloadnotautomaticCLIreading/training fallback; noencoder downloador runwasperformed."
+  },
+  {
+    "path": "qualification/memory-cell-v6/memory_cli.py",
+    "git_blob": "144b92814f1d9bb370d4e5dcd5ef5b8077c38fc3",
+    "sha256": "c9b21b2e1304f09a885926748886f911b69a3b57a683070e81a5e294a5b971af",
+    "bytes": 10468,
+    "lines": 240,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7464be"
+    ],
+    "finding": "Real opt-inqualificationCLI write/train/read/revoke/inspect. Readsuserprovidedtypedrecords, eachSQLiteappend owntransaction; traincleanlyfits2cells withexplicitselectedroutermanifestdigest, readnormalizestextslots->actualrouter->selectedoperation->currentbundleMemoryRuntime andexactrouter/scopebinding. No modeldownload, no embeddingthroughCellinitialstate, no defaultagentd integration. Loadedselectedmanifestidentity islocalfiles selectedbycaller, not claimedindependentoptimalityapproval."
+  },
+  {
+    "path": "qualification/memory-cell-v6/native/make_fixture.py",
+    "git_blob": "fea1f695fd97b466e8459970c76b71e3596fbb39",
+    "sha256": "c5c97f72327e1fea46ef768eb00b1c8087f44ffbdaaac08211c5a9a3c6b2e905",
+    "bytes": 5508,
+    "lines": 132,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "e6b897"
+    ],
+    "finding": "Native bridge fixtureproducer performsactualPythonrouter+2Cellfits+3cellapply wouldexpect290, serializesrequest/readout/ownerfixture/revocationstate, thenprobesstale. Explicit publicsyntheticcross-languageboundaryfixture, notliveRustsource-owner adapter norlanguagequalitybenchmark; JSONhandoff alone doesnotintegrateencodernumericsinRustdefault runtime. No fixtureexecutionhere."
+  },
+  {
+    "path": "qualification/memory-cell-v6/prepare_run.py",
+    "git_blob": "a7845bc9d414e313c3e554af8bfd3f91c762b1e1",
+    "sha256": "226ece97158c499169d10c1783211ed3b92cf684ee2bc392270f792926ea6f63",
+    "bytes": 12533,
+    "lines": 342,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "e6b897"
+    ],
+    "finding": "Concrete preparation+freeze entry validates exactcommittedPROTOCOL, preparessyntheticSQLite/Celltrainedcases beforeheldread, carriesselectedroutermanifestpins andtwoencoders, seal binds entireexecutioninventory+GitHEAD+dependencyversions+expectedheldhashes. verify_run revalidatespreparedfiles/sourcecommit/runtimeversions. Seal metadata isnotrunresult; scriptnotexecuted. Claimednoheldreadbeforefreeze supportedbyits own codepath, historicalexternaloutputs notverifiedthisbatch."
+  },
+  {
+    "path": "qualification/memory-cell-v6/run_language.py",
+    "git_blob": "270793e1bf5def276f182bdbfa2171d5e2eeffe2",
+    "sha256": "f65aa01387674774494cecebe7bed5f3ba73c74795667fc41cae89438701732d",
+    "bytes": 20592,
+    "lines": 492,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "69a8db"
+    ],
+    "finding": "Complete frozen6-arm evaluator source: validatesfreeze/source/runtime beforeheldopen, enforcesheldseal+queryhash/count, freezesrouter+memorycases, pairedexact deployments omitparameterobjects, rotatesarmorder, realloopbackreads+sourcechecks andablation/shuffle/oraclearms, rawJSONLfsync preserved. Encoderfeaturescached/sharedacrossarms; latencymeasuresnetworkread+validation, adds separatelybatchamortizedrouting. NodeRSSsamplesnotcontinuouspeak; JSONbodybytesnotpacketbytes; third-partyindependence explicitlydenied. No experimentwasrun or archivedscoreassertedbythisaudit."
+  },
+  {
+    "path": "qualification/memory-cell-v6/tests/test_network.py",
+    "git_blob": "8df210ae06a7b6ef17e2aca62abe92661686af48",
+    "sha256": "77abb854180f52bb87408cae3b469ce126e74a96fcb7950288c3f27a17408c83",
+    "bytes": 14976,
+    "lines": 382,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "34719f"
+    ],
+    "finding": "Read-only loopback qualification test specification: canonical host/redirect/response contracts and bounded body, child readiness cleanup, actual tiny train_snapshot then three independent file copies and OS processes, budget stop/no partial answer, killed/restarted node, generation mismatch then coordinated full-copy migration, final local-source revocation check. This would verify independent local replicas, not independent machines, network partition consensus or globally propagated revocation. External exploitation not attempted; tests not executed."
+  },
+  {
+    "path": "qualification/memory-cell-v6/train_router.py",
+    "git_blob": "f3d971516a966c0edd5c3870353d83f01e52b793",
+    "sha256": "a866d93dcbf655d29df6fa330c59eb3fa8ed8603588962ba70faf4539007f71d",
+    "bytes": 9757,
+    "lines": 204,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "7464be"
+    ],
+    "finding": "Concrete finiteheadtrainingentry: authoredtrain/selectionliteraldisjoint, precomputesfrozenencoderfeatures,5headkindsx3C eachbase(lexicalnotduplicated), eachseed savesallcandidates+selected andchecks save/reloadselectionmetrics. Explicitseeds deterministicreplication notindependentlinguistic samples/basefinetuning. Important riskboundary: feasibility Boolean fromcalibration is rankingprefix only; max(candidates) still selects/saveswinner whenallfeasibleflagsfalse, no failclosedpublicationgate forobservedOOD/wrongrates. Shouldnotpresent <=.05/.02 as hardacceptedriskbound."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/artifacts.py",
+    "git_blob": "497e3b9435a1fb47c60ef109b932a868cb168f67",
+    "sha256": "209c8d8581b02217cc4705111f7a060c78845ea804fb46364d4456d651882fbd",
+    "bytes": 7451,
+    "lines": 178,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c191e0"
+    ],
+    "finding": "Real persistedresearchartifactowner: fullbytefiles via tempfile+fsync+replace+directoryfsync, SQLiteFULL transactions andCASactivegeneration exposingcoherentbundle after everychildparameter/provenance/receiptvalidation. Bundle twolearnedcells semantic/procedure + explicit routerpin/sourcefrontier. DoesnotdeployRustowner; noatomicmultifilescience/claim acrossprocesses beyondactivepointer. Getbounded32MB permodel; currentmanifestread validatescanonicaldigest andscope. Staticread only."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/cells.py",
+    "git_blob": "5acdc666304d42aedaca3018f4e0c5f81017a589",
+    "sha256": "e0b2f7dbf3f280ebf6618c68c60b7799bb945eaf76cc603b6bfcfc3d33de2024",
+    "bytes": 16224,
+    "lines": 354,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "0753ed"
+    ],
+    "finding": "Actual NumPy tanhMLP+Adam cross-entropy for key->explicitcatalogclass, analyticgradient/globalnormclip5,float64train->f32arrays, inheritanceofparenthidden/outputparameters. <=4096keys/catalog, hidden1..256,randomaddressdim8..1024,steps1..5000. Addressfeatures fromstandardSHAKE digest are explicitly nonsemantic; MiniLMnotinputhere. Closedwritten-support gate, softmaxconfidence uncalibrated, empiricalthresholdselection no populationriskguarantee. Full f32 tensors/catalog/support/lineage serialized+reloaded, explicitvaluescharged; notlanguagecompression/openendedgeneration orbaseLMfinetune."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/contracts.py",
+    "git_blob": "a31b08fe03a9b8fae849be2955dbc7a6be4441e4",
+    "sha256": "42be7b9d9f0e3afe86c5ad52c58d8d4b8a5ba8972846c0702fc1e42c3b62834f",
+    "bytes": 5785,
+    "lines": 184,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "0753ed"
+    ],
+    "finding": "Typedrequest6operations(current/history/semantic/procedure/change/apply), scope/entity/time and maxhops/maxcells<=8. Boundedreadout separates sourceevidence/modelprediction/mixed, enforcesdependencies/generation/snapshot and rejects partialfailedanswers. Wire/requestcontract notmodeltrainingor rawmultimodaldecoder."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/encoder.py",
+    "git_blob": "19eae50278ddc53009b3a42c0bdf48af599d401e",
+    "sha256": "5660dc13f9ee7f1b7239e61edae9b51eee6a8870f0b4ef351d5d0f35e87d18ab",
+    "bytes": 6724,
+    "lines": 144,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "0753ed"
+    ],
+    "finding": "Real inference-only MiniLM encoder: pinned English source frommemory-cell-v2 or exactmultilingualrevision, verifiesartifactbytes, ONNX CPU inference batch1,tokenizermax128,NFKCcasefold/requestslotnormalization, attention-maskmean+L2 384dims float64output. Base frozen, <=16384texts/call, CPUthreads1..16. Not audio/image/video adapter, token sequence persistence, Q24 consumer or endtoendencodertraining. Localcopiedscientificsource readonly; no ONNXimport/run/download."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/evolution.py",
+    "git_blob": "f34ea0bd61fdc8b2d83a4c55608c36d59bc7500c",
+    "sha256": "c60be48c2713fc97cea803894fc0df6e9b0a6655edbdcd0d35f2e97a753e939d",
+    "bytes": 23036,
+    "lines": 470,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "48ab1e"
+    ],
+    "finding": "Actual finite competition over refit/fixed2/fixed4/parent split/merge/keep. Target-independent address-feature kmeans max8cells; realeachCellAdamfit, inheritedparentoverlap, fullcandidateartifacts/rejectedsearchcharged. Selection objective = allsearch storage/work upfront + forecastqueries*(observederror+inferenceworkproxy), compare strongestoptimisticfixed baseline withsearchwaived, approve onlynet>0 otherwisefixedfallback. Retentionseparatefromselection, bothwrittensupport; laterheldtestnotusedforselection. Equalparameter-byteceiling optional integerwidthslack, not equalparametercount. Whole-searchbudget checked afterallfits andexplicitlynot preemption. Dormantsleep dropsarrays but keepsserializedbytes; noRSSreleaseproof/live topology mutation or globalNDU/Merton optimum."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/learning.py",
+    "git_blob": "9c2c0457a618cb16f935f8d7d640eae136f9f901",
+    "sha256": "602e4976ba819a102271b669ff9c1972a07054e832051a560c49ef068c18d470",
+    "bytes": 20809,
+    "lines": 434,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "c191e0"
+    ],
+    "finding": "Actual researchlearningorchestrator writesimmutableexamples, blocksoldmodelonupdate/revocation, cleanorparent-inheritedreplayfits, savesallversions and sourceledger, refusesrevokedparameterancestry. Syntheticstudy explicitlyrandomopaqueentities/assignments, measuresreplayinterference/correction/deletion/typedprogramcomposition/structuresearch; equaloptimizersteps but not equalexamplesseen recorded. Selection/retention/test split is of writtenaddresses already in trainingfrontier, appropriate memoryrecall/splitselection not unseenlanguagegeneralization. Explicitno statisticalunlearningproof/fullRSS/measuredfullcostbenefit/general-memory claim. ROOT didnotrunthisstudy."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/lifecycle.py",
+    "git_blob": "eb46380712ba857ef1bef0556ca7d14eaa26092b",
+    "sha256": "dc5ea910465ba2aa1139764dac104c924786c16d2e7231999429e5f1b177f548",
+    "bytes": 22775,
+    "lines": 493,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "165961"
+    ],
+    "finding": "Actualqualificationdriver wouldtrain2Cell snapshots(4fits), publishCAS withprecommitexception, reopenruntime, copyfullbundle toindependentfiles/3loopbacksubprocesses, kill/restart/migrate, replaycorrection/newrecords explicitly, invalidateoldpins, distributecomplete successor andre-read. Persists failures/costs andcleanschildren. Cruciallimits explicit: no automaticrevocationpropagation, canserveoldvaluebeforewriterchange isdelivered, no multiwriterconsensus/physical-hostseparation/powerlossclaim. Controlledoperation bypasseslanguagerouter. Sourceauditedonly, noneoftheseoperations executed."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/network.py",
+    "git_blob": "c53c09d03c61b470057c408986f0caff5d2e6c6e",
+    "sha256": "af3a667031fe9e185aa59ff2fa9cd01ee763107ab3bdee67ddb1e7094cfaa6d6",
+    "bytes": 24129,
+    "lines": 586,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "bb552b"
+    ],
+    "finding": "Concrete qualification loopbackHTTP subprocess nodes, not neural network layers. MetaNetwork composes event/current/history, semantic+procedure and boundedtinyprogram apply, predispatchhops/cells budgets, frozenbundle/generation and separatefinalsourcevalidationpernode. Distinguishes JSONbodybytes frompacketmeasurement; 256readcache, finalvalidation nevercached. Local independentdiskcopies only, explicitlynot multiwriterlinearizability or externaldistributedtraining. No server/client/process executed duringaudit."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/router.py",
+    "git_blob": "c29103b3c3897c8f1e80b4d63dad48f1b04f862d",
+    "sha256": "369c86fc1e6cb6d64823f6602c535d36cc292de4f6c834dff15d617fa24e35f0",
+    "bytes": 16676,
+    "lines": 352,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "68e846"
+    ],
+    "finding": "Actual frozen MiniLM384 plus optionalchar2..5TFIDF<=6000features -> balancedmultinomialLogisticRegression L-BFGS(max2000iterations,1BLASthread). Chooses6discreteoperations+reject, splitnegativeclasses aggregatedlogsumexp. No memoryvalues/goldheldlabelsinput. Selectsconfidence/margin gridsandoptionalEnglish/Chinese heuristicpolicies; observedood/wrongratecriteria not populationriskguarantee. Saves f64coefficients/IDF/vocab manifestNPZ and reloadidentity/shape/bounds; base_updatedfalse. MiniLM routesoperation, notinitialstatefeeding semanticmemoryCell; outputsclosed operationidnotopen generation."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/runtime.py",
+    "git_blob": "380e9ae718eff784f353b7eb7ad40d8327d085b7",
+    "sha256": "f4ceaa5b80b372385f902d63afb1151aada0d2c79eae786747a668f13dc8801a",
+    "bytes": 9891,
+    "lines": 211,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "68e846"
+    ],
+    "finding": "Concrete researchtrain_snapshot fitssemantic/procedure NumPyCells fromcurrentSQLite sourcerows, storesrealweightbytes and publishesCASwholebundle onlyifsourcecutunchanged. MemoryRuntime laterreloadsselectedparameters/catalog, validatesexactsourcecut/frontier/lineage/currentgeneration eachhop andfinaluse, evictsoldarraycache. Eventcurrent/history exactsource reads; semantic/procedure aremodelclasspredictions, applyusesexplicittypedtinyprogram. Sixfixedoperations, no audio/image/videoor globalNDUdynamiccontroller. router_digest parameterdefaultallzero acceptedasformatonly; hostCLI mustbindactualrouterpin. DoesnotcallRustlearningartifactowner."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/store.py",
+    "git_blob": "531f0af7d2c9c99e4ffea7513f4d39ee94799a35",
+    "sha256": "81d8917a49a9a2ed79cb8ae9f52f843123fb304e7addcada80b561e88c4a41a1",
+    "bytes": 8880,
+    "lines": 202,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f8130f"
+    ],
+    "finding": "ActualsinglewriterSQLite WAL+FULL sourceowner immutableversioned event/semantic/procedure rows, transactionalsequence andrecorddigests; correctionsretain entity/scope/kind/time, revocationcurrentchecks rejectoldselectedrecord withoutfallback. Parameterread validatesmetadata/lineage withoutreadingtargetpayload, exactreaderdoesreadpayload. Globalcut andrevocations conservativelyinvalidatecoherentbundles; not autonomousexternalfactualingestion/productionauthhost."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/study_data.py",
+    "git_blob": "7e027ad216bf3472350527b959d9234d947fd3d0",
+    "sha256": "882f4e38eb90a11fa6cea582f60efea961037656ed5b3b2e48ac6863f08ec4b8",
+    "bytes": 3846,
+    "lines": 96,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f8130f"
+    ],
+    "finding": "Freshdeterministicrandom sourcefixtures across named domains, 3eventtimes andexplicitfactor/label/5-opcodeprocedurevalues. Grader arithmetic isseparatefromexecutor implementation but synthetic authored fixture remains notindependentrealworld or multimodalbenchmark."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/training_language.py",
+    "git_blob": "afa3b69258f0d3f2710c04774569659df18939be",
+    "sha256": "18c5d7254c99b1f39f3f426e0f1cda389670cf35c19aaebf4c44ec0eaef9a668",
+    "bytes": 25133,
+    "lines": 185,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "d5969e"
+    ],
+    "finding": "FullauthoredEnglish/Chinesetrain+selectiontemplatesfor6operations/reject andsyntheticcompositionalnegatives. Negativekeywords assigntraininglabels only, not servingrule. corpus assertsdeduplicatednormalizedtexts; no heldfile access. Thisauthoreddomain corpus supportsdiscreteintentexperiment, notrawmultimodalpretraining nor independentnaturaluser population claims."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/transfer.py",
+    "git_blob": "a72f3fe78eda2eaf977f78c0ba3688e041117dd8",
+    "sha256": "389e5a684af86b211830232ac37cc061b99f06c6a1bcc0608b2f0466d78b9692",
+    "bytes": 28290,
+    "lines": 638,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "ac23a3:1-340",
+      "87ee04:341-638"
+    ],
+    "finding": "Real structuredtypedtaskDAGcompiler(depth8,max24nodes) and4predeclaredmemoryexperts withactualCellweights, pre-executionpernode read/workproxychecks,currentcut/lineagevalidation. FeedbackRouter fits11featurex4expert ridge expected(loss=incorrect+workprice*workproxy) fromall-expertfeedback; choicesargmin, no entity/answerfeatures. Saves/reloadsrouter+experts, freezesrouter beforenewdomainwrites, thenrebuildsexperts onnewassociations andcomparesgeneral/constant/family/capabilitybaselines. This is useful finiteallocationbaseline, not rawlanguageintentdiscovery,newmodaldecoder,unseen-memoryvalues, continuouscontrol/globalNDUproof. Fullcostnetgain/hardwareFLOPs/RSS explicitlynotclaimed."
+  },
+  {
+    "path": "qualification/memory-cell-v6/v6/values.py",
+    "git_blob": "ea4e6d0f5756d5c7cf34b2b365745e634e6062bc",
+    "sha256": "5b3d658ce921ec7e91778fa58507091257bba151eb773f515fdf0ad6097dedfb",
+    "bytes": 1789,
+    "lines": 49,
+    "scope": "new_entire_file_static_semantics_no_execution",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "f8130f"
+    ],
+    "finding": "Frozen typed-arithmetic-v1 schema accepts boundedintegerevent,factor+labelsemantic, registeredidentity/add_bias/multiply/affine/clamp programs. Learnedmodel selects explicitcatalogprogram; executionarithmeticfixed andvalidated. No genericcodegeneration,newproceduretypeinventionor multimodaldecoder."
+  }
+]

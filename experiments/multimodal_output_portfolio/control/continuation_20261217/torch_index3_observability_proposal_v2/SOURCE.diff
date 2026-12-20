@@ -1,0 +1,143 @@
+--- original/validate_index3.py
++++ proposal-v2/validate_index3.py
+@@ -69,6 +69,8 @@
+ READS = {}
+ RUNTIME = {}
+ SPEC = None
++TRACE_SEQUENCE = 0
++TRACE_BYTES = 0
+ 
+ 
+ class Limited(RuntimeError):
+@@ -146,6 +148,24 @@
+ 
+ def alarm(signum, frame):
+     raise Limited("self_alarm85_not_outer_watchdog")
++
++
++def trace_stage(label):
++    global TRACE_SEQUENCE, TRACE_BYTES
++    sequence = TRACE_SEQUENCE + 1
++    record = {"schema": "hepta.two-stage-index3.observability.v2",
++              "sequence": sequence, "stage": label,
++              "whole_wall_seconds": elapsed(), "process_cpu_seconds": time.process_time(),
++              "checks": COUNTERS["checks"],
++              "policy_entered": COUNTERS["policy_entered"],
++              "policy_returned": COUNTERS["policy_returned"]}
++    raw = b"HEPTA_STAGE " + canonical(record)
++    if sequence > 32 or len(raw) > 1024 or TRACE_BYTES + len(raw) > 16384:
++        raise Limited("bounded_stage_stdout")
++    if os.write(1, raw) != len(raw):
++        raise OSError("short_bounded_stage_stdout_write")
++    TRACE_SEQUENCE = sequence
++    TRACE_BYTES += len(raw)
+ 
+ 
+ def physical(path):
+@@ -708,6 +728,7 @@
+ def main():
+     global SPEC, OUT, RUNTIME
+     signal.signal(signal.SIGALRM,alarm); signal.alarm(85)
++    trace_stage("SOURCE_ENTERED")
+     need(len(sys.argv) == 5, "source_sha_input_path_input_sha_output")
+     own = read_raw(Path(__file__).absolute(), 65536)
+     need(sha(own) == sys.argv[1], "frozen_caller_source")
+@@ -720,6 +741,7 @@
+     READS["caller_source"] = {"pin":{"path":str(Path(__file__).absolute()),"bytes":len(own),"sha256":sha(own)},"raw":own}
+     READS["caller_input"] = {"pin":{"path":str(physical(sys.argv[2])),"bytes":len(spec_raw),"sha256":sha(spec_raw)},"raw":spec_raw}
+     RUNTIME = admit_runtime(SPEC["runtime_profile"])
++    trace_stage("RUNTIME_ADMITTED")
+     need(set(SPEC["inputs"]) == set(MODULES)|set(FIXED_ORIGINALS)
+          |{"checkpoint","training_bundle"}|set(CANDIDATE_ROLES), "closed_index3_input_roles")
+     caps = {**{r:65536 for r in MODULES},"checkpoint":4<<20,"training_bundle":4<<20,
+@@ -735,22 +757,32 @@
+          and checkpoint[57088:57548] == members["policy_original.f32le"], "whole_677d_input_checkpoint")
+     candidate = admit_index3(SPEC["candidate_origin"],bodies,SPEC["runtime_profile"])
+     problems = admit_catalog(members)
++    trace_stage("INPUTS_AND_CATALOG_ADMITTED")
+     path = physical(sys.argv[4]); need(not path.exists(), "fresh_output_directory")
++    trace_stage("BEFORE_OUTPUT_MKDIR")
+     path.mkdir(mode=0o700); OUT=path
++    trace_stage("AFTER_OUTPUT_MKDIR")
+     budget()
++    trace_stage("BEFORE_TORCH_IMPORT")
+     import torch
++    trace_stage("AFTER_TORCH_IMPORT")
+     need(torch.__version__ == SPEC["runtime_profile"]["torch_version"], "exact_Torch_version")
+     torch.set_num_threads(1); torch.set_num_interop_threads(1); torch.use_deterministic_algorithms(True)
++    trace_stage("TORCH_CONFIGURED_BEFORE_FIXED_MODULES")
+     C = load_module("codec",bodies["codec"],SPEC["inputs"]["codec"]["path"])
+     M = load_module("model",bodies["model"],SPEC["inputs"]["model"]["path"])
+     T = load_module("tree",bodies["tree"],SPEC["inputs"]["tree"]["path"])
+     A = load_module("adjoint",bodies["adjoint"],SPEC["inputs"]["adjoint"]["path"])
++    trace_stage("FIXED_MODULES_LOADED")
+     RUNTIME["torch_before_queries"] = torch_snapshot(torch)
+     before_import = resource_snapshot()
+     need(before_import["cgroup_path"] == RUNTIME["before"]["cgroup_path"]
+          and before_import["limits"] == RUNTIME["before"]["limits"], "same_cgroup_after_Torch_import")
++    trace_stage("BEFORE_CHECKPOINT_BUILD")
+     model = M.from_checkpoint(checkpoint,parse(members["checkpoint.layout.json"]))
++    trace_stage("AFTER_CHECKPOINT_BUILD")
+     baseline_parameters = full_parameter_check(model,M,checkpoint,members["policy_original.f32le"])
++    trace_stage("CHECKPOINT_VERIFIED_BEFORE_ADMISSION_SAVE")
+     save("ADMISSION.json",{"schema":SCHEMA+".admission","complete":True,"origin":candidate["origin"],
+          "input_pins":{r:v["pin"] for r,v in READS.items()},"runtime":RUNTIME,
+          "checkpoint":CHECKPOINT,"floor_checkpoint":FLOOR,
+@@ -759,22 +791,28 @@
+          "full_tree_or_generator_forward_claimed":False,"policy_only_call_cap":144,
+          "action_laws":list(LAW_KINDS),"fine64_N":str(FINE_N),
+          "fine64_denominator":str(FINE_DENOMINATOR)})
++    trace_stage("ADMISSION_SAVED")
+     baseline_ref={"words":[[n["policy_f32_hex"] for n in p["nodes"]] for p in problems],
+                   "counts":[p["saved_counts"] for p in problems]}
++    trace_stage("BEFORE_BASELINE_POLICY_QUERIES")
+     baseline = query_law(model,M,T,torch,problems,LABELS[0],reference=baseline_ref)
++    trace_stage("AFTER_BASELINE_POLICY_QUERIES")
+     need(baseline_parameters == full_parameter_check(model,M,checkpoint,members["policy_original.f32le"]),
+          "baseline_model_after_queries")
+     if baseline["mismatches"]:
+         save("POLICY_WORDS.json",{"schema":SCHEMA+".policy-prefix","complete":False,"laws":[baseline]})
+         raise BaselineMismatch("incumbent_72_policy_words_or_counts_not_equal_no_candidate_queries")
+     raw = candidate["raw"]
++    trace_stage("BEFORE_CANDIDATE_WORD_INSTALL")
+     with torch.no_grad():
+         model.weights["policy_w"].copy_(torch.tensor(struct.unpack("<110f",raw[:440]),
+             dtype=torch.float32,device="cpu").reshape(5,22))
+         model.weights["policy_b"].copy_(torch.tensor(struct.unpack("<5f",raw[440:]),
+             dtype=torch.float32,device="cpu"))
+     candidate_parameters = full_parameter_check(model,M,checkpoint,raw)
++    trace_stage("BEFORE_CANDIDATE_POLICY_QUERIES")
+     actual_candidate = query_law(model,M,T,torch,problems,LABELS[1],target=candidate)
++    trace_stage("AFTER_CANDIDATE_POLICY_QUERIES")
+     need(candidate_parameters == full_parameter_check(model,M,checkpoint,raw),
+          "candidate_model_after_queries")
+     outputs = [baseline,actual_candidate]
+@@ -790,10 +828,12 @@
+              for c in range(8) for n in range(9) if baseline["counts"][c][n] != actual_candidate["counts"][c][n]],
+          "baseline_exact_match":True,"candidate_compared_with_selected_exact_q":True,
+          "fine64_rounds_N_times_p_not_2p64_times_q":True})
++    trace_stage("BEFORE_QUALITY_NDU_ASSESSMENT")
+     assessments = []
+     for output in outputs:
+         for kind in LAW_KINDS:
+             assessments.append(assess(problems,output["action_probabilities"][kind],output["label"],kind,A))
++    trace_stage("AFTER_QUALITY_NDU_ASSESSMENT")
+     baseline_assessments = {a["law_kind"]:a for a in assessments if a["label"] == LABELS[0]}
+     candidate_assessments = {a["law_kind"]:a for a in assessments if a["label"] == LABELS[1]}
+     differences = {kind:{p:candidate_assessments[kind]["three_profile_binary64_means"][p]
+@@ -807,6 +847,7 @@
+          "fine64_requires_fresh_independent_uniform_hidden_u64_per_decision":True,
+          "fine64_random_source_cost_observed":None,"fine64_actual_sampling_executed":False,
+          "reported_values_use_original_leaf_costs_only_not_unknown_new_source_cost":True})
++    trace_stage("BEFORE_FINAL_INPUT_REREAD_AND_PUBLICATION")
+     input_after=reread_inputs()
+     RUNTIME["torch_after_queries"]=torch_snapshot(torch); RUNTIME["after"]=resource_snapshot()
+     need(RUNTIME["before"]["cgroup_path"] == RUNTIME["after"]["cgroup_path"]
+@@ -837,6 +878,7 @@
+          "total_before_manifest":sum(v["bytes"] for v in WRITTEN.values())})
+     need(set(WRITTEN)==set(OUTPUT_CAPS) and set(x.name for x in OUT.iterdir())==set(WRITTEN),
+          "complete_seven_output_namespace")
++    trace_stage("SEVEN_OUTPUTS_VERIFIED_BEFORE_FINAL_BUDGET")
+     budget(publication=True); signal.alarm(0)
+     print(json.dumps({"complete":True,"status":"COMPLETE_INDEX3_SAVED_NODE_TORCH_DIAGNOSTIC_NO_ADOPTION",
+                       "files":len(WRITTEN),"bytes":sum(v["bytes"] for v in WRITTEN.values()),

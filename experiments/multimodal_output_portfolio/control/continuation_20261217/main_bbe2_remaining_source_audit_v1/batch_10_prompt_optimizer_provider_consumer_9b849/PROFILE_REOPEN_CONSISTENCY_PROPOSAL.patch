@@ -1,0 +1,127 @@
+--- a/codex-rs/hepta-prompt-registry/src/durable.rs
++++ b/codex-rs/hepta-prompt-registry/src/durable.rs
+@@ -1023,6 +1023,8 @@
+                 || factor.lifecycle != Lifecycle::Admitted
+                 || !active_profiles.insert((
+                     binding.factor_id.clone(),
++                    binding.model_id.clone(),
++                    binding.model_version.clone(),
+                     binding.model_digest,
+                     binding.tokenizer_digest,
+                     binding.template_digest,
+@@ -1846,6 +1848,115 @@
+             )
+             .must("payload remains dereferenceable after reopen");
+         assert_eq!(delivery.payload, payload);
++    }
++
++    #[test]
++    fn restart_preserves_distinct_model_identity_profiles() {
++        let temporary = tempfile::tempdir().must("tempdir");
++        let root = temporary.path().join("registry-model-identities");
++        let factor = PromptFactor {
++            factor_id: id("factor:model-identities"),
++            proposer_id: id("proposer:model-identities"),
++            semantic_version: id("v1"),
++            semantic_purpose: "retain exact model identity profiles".to_owned(),
++            authority_class: "registered_prompt_factor".to_owned(),
++            eligible_objective_dimensions: vec![id("dimension:truth")],
++            content_digest: digest("factor:model-identities"),
++            source: FactorSource::GovernedInternal,
++            lifecycle: Lifecycle::Draft,
++        };
++        let payload = b"one payload shared across distinct model identities".to_vec();
++        let base = PromptRealizationBindingV2 {
++            realization_id: id("realization:base-profile"),
++            factor_id: factor.factor_id.clone(),
++            model_id: id("model:base"),
++            model_version: "v1".to_owned(),
++            model_digest: digest("shared-model-content"),
++            tokenizer_digest: digest("shared-tokenizer"),
++            template_digest: digest("shared-template"),
++            tool_schema_digest: digest("shared-tools"),
++            context_profile_digest: digest("shared-context"),
++            locale_id: id("locale:en-US"),
++            role: PromptRoleV2::DeveloperInstruction,
++            payload_digest: Digest32::of_bytes(&payload),
++            token_cost: 8,
++            expires_unix_ms: None,
++        };
++        let mut different_model = base.clone();
++        different_model.realization_id = id("realization:different-model");
++        different_model.model_id = id("model:other");
++        let mut different_version = base.clone();
++        different_version.realization_id = id("realization:different-version");
++        different_version.model_version = "v2".to_owned();
++        let bindings = [base.clone(), different_model, different_version];
++
++        {
++            let mut durable =
++                DurablePromptRegistry::open_state_dir(&root, 64).must("open registry");
++            durable
++                .register_factor(factor.clone())
++                .must("register factor");
++            durable
++                .registry
++                .admit_factor(
++                    &factor.factor_id,
++                    &id("reviewer:model-identities"),
++                    digest("evidence:model-identities"),
++                )
++                .must("test admission");
++            for binding in &bindings {
++                durable
++                    .register_realization_payload_v2(binding.clone(), payload.clone(), None)
++                    .must("register distinct model identity");
++            }
++
++            // Identical complete profiles still require explicit supersession.
++            let mut competing = base;
++            competing.realization_id = id("realization:same-profile");
++            assert!(matches!(
++                durable.register_realization_payload_v2(competing, payload.clone(), None),
++                Err(DurableRegistryError::Core(Error::RealizationProfileConflict(_)))
++            ));
++        }
++
++        let reopened =
++            DurablePromptRegistry::open_state_dir(&root, 64).must("reopen distinct profiles");
++        let vector = digest("generation-vector:model-identities");
++        for binding in bindings {
++            let tuple = PromptModelTupleV2 {
++                model_id: binding.model_id.clone(),
++                model_version: binding.model_version.clone(),
++                model_digest: binding.model_digest,
++                tokenizer_digest: binding.tokenizer_digest,
++                template_digest: binding.template_digest,
++                tool_schema_digest: binding.tool_schema_digest,
++                context_profile_digest: binding.context_profile_digest,
++                locale_id: binding.locale_id.clone(),
++            };
++            let snapshot = reopened.snapshot_v2(vector, &tuple).must("snapshot");
++            let compatible = reopened
++                .read_compatible_v2(
++                    &snapshot,
++                    vector,
++                    &tuple,
++                    10,
++                    vec![factor.factor_id.clone()],
++                    8,
++                )
++                .must("read exact profile after reopen");
++            assert_eq!(compatible.bindings, vec![binding.clone()]);
++            let delivery = reopened
++                .dereference_realization_v2(
++                    &binding.realization_id,
++                    &snapshot,
++                    vector,
++                    &tuple,
++                    10,
++                )
++                .must("dereference exact profile after reopen");
++            assert_eq!(delivery.binding, binding);
++            assert_eq!(delivery.payload, payload);
++        }
+     }
+ 
+     #[test]

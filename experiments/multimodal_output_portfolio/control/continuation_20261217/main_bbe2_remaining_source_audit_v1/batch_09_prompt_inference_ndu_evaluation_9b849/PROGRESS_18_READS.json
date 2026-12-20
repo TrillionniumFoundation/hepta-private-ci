@@ -1,0 +1,154 @@
+{
+  "frozen_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "selection_blob": "3b51ec80b416778d43e82838634d18d8e5c5e35d",
+  "credited_full_reads": 18,
+  "coverage_claim": "Interim only; prior 398 unchanged until complete batch.",
+  "notes": {
+    "codex-rs/hepta-intelligence-eval/src/ndu_well_posedness.rs": {
+      "lines": 330,
+      "read_chunks": [
+        "2bda93:1-330"
+      ],
+      "note": "Independent existing Generator/Evaluator verification and role separation produce DENY_ALL certificate for supplied evidence. Actual decision tests nonzero support digests, six externally supplied satisfied booleans (square integrability/bounded coefficients/Lipschitz/generator monotonicity/terminal Lipschitz/solver stability), standardized absolute conditional mean>=0 and <floor(0.02*2^32), exact objective/domain/artifact context and unexpired timestamp. It does not derive assumptions, compute mean from observations, solve FBSDE/HJB or prove model well-posedness; certificate authenticates a thresholded evidence assertion."
+    },
+    "codex-rs/hepta-intelligence-eval/src/ndu_convergence.rs": {
+      "lines": 357,
+      "read_chunks": [
+        "2bda93:1-357"
+      ],
+      "note": "Signed separate-producer/evaluator decision checks supplied iterations<=64, residual raw Q32<=4096(2^-20), supplied spectral-radius upper95 raw<Q32(0.95), absolute conservation residual<=1 raw unit; missing support or unresolved multiple solution yields Unavailable. Binds subject/objective/solver/initialization and DENY_ALL. No numerical iteration, Jacobian/eigenvalue/confidence-interval estimation, perturbation evaluation or nearest-predecessor proof performed; externally computed metrics remain required."
+    },
+    "codex-rs/hepta-intelligence-eval/src/ndu_well_posedness_tests.rs": {
+      "lines": 212,
+      "read_chunks": [
+        "2940e2:1-212"
+      ],
+      "note": "Fixture-authenticated evidence tests check supplied boolean assumptions/digest completeness, conditional-mean threshold and expiry/role-bound Accepted/Rejected/Unavailable behavior. No FBSDE/PDE model, derived Lipschitz certificate, observation-based mean estimator or numerical solver exercised. Static read only."
+    },
+    "codex-rs/hepta-intelligence-eval/src/ndu_convergence_tests.rs": {
+      "lines": 192,
+      "read_chunks": [
+        "2940e2:1-192"
+      ],
+      "note": "Fixture metrics and standard signed-evidence integration test accepted deny-all receipt, spectral threshold/missing-support and payload identity rejection. Does not execute iterative solver, estimate spectral radius/confidence or prove NDU global optimum. Static read only."
+    },
+    "codex-rs/hepta-intelligence-eval/src/risk_budget.rs": {
+      "lines": 181,
+      "read_chunks": [
+        "2940e2:1-181"
+      ],
+      "note": "Actual CAS adapter sums family_alpha_ppm from validated original holdout journal against one campaign's global1..100000ppm cap. Appends only exact one additional plan, no-op CAS rejected to prevent revealing same plan again; newer fence takeover with identical history allowed. Underlying store retains authority/indeterminate handling; caller still must establish conditionally valid plans, independent data and one authoritative campaign scope. Evidence accounting not automatic guarantee of statistical assumptions."
+    },
+    "codex-rs/hepta-intelligence-eval/src/metric_roles.rs": {
+      "lines": 156,
+      "read_chunks": [
+        "2940e2:1-156"
+      ],
+      "note": "Preregisters exactly one role per metric, requiring >=1 primary. Actual evaluator requires every primary direction-adjusted candidate lower vs baseline upper improvement strictly exceed nonnegative margin; noninferiority allows equality at negative regression margin; absolute constraints use mandatory safety bound. Widens Q32 endpoints to i128 before subtraction and binds roles/directions/margins into plan. Local seals commit supplied evidence but do not prove temporal preregistration/independence/authentication or produce CIs."
+    },
+    "codex-rs/hepta-intelligence-eval/src/ope.rs": {
+      "lines": 356,
+      "read_chunks": [
+        "f8f0a4",
+        "0981f1"
+      ],
+      "note": "真实有界定点 IPS/SNIPS/DR/ESS 估计器：最多 1000000 行、128 动作，结果与预测归一到[0,1]，所有候选分布和支持检查，实际选中动作 importance ratio 先精确比较权重上限(≤50)再ties-even Q32，ESS 保持 Q64 平方且用精确floor检查最小支持。拒绝pending outcome、水位之后观测、零 evidence、重复 decision/action；完整候选和 propensity/outcome model/receipt真实性仍由调用方提供，不做 policy selection 或 efficacy/promotion。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/ope_confidence.rs": {
+      "lines": 321,
+      "read_chunks": [
+        "f8f0a4",
+        "0981f1"
+      ],
+      "note": "真实计算预注册单次holdout cluster Hoeffding置信界：每decision唯一cluster，至少2 clusters，family alpha≤100000ppm、比较≤1024；所有动作(包括未选)检查计划权重包络。半径用预先给定权重、sum cluster_size²、log2上界及向外整数平方根+8 Q32 raw units；SNIPS分母下界≤0返回[0,1]。不学习聚类/propensities，不认证cluster独立、固定policy、独立outcome-model训练或future-state权重上界，也不提供sequential stopping有效性；sealed结果仅绑定已计算数字。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/sequential.rs": {
+      "lines": 266,
+      "read_chunks": [
+        "844d9d"
+      ],
+      "note": "真实有限H轨迹PDIS与反向DR计算：H1..128、轨迹≤4096、总步≤65536，逐历史链/terminal边界/observation generation校验，拒绝删失与缺失结果；Q(H,a)由外部提供，V(H)=当前评价分布加权Q。每深度累计重要性权重≤50与精确floor ESS；SystemLongitudinal数值下限max(请求,400,ceil(n/10))，未认证纵向能力/heldout、未拟合nuisance模型、不产生CI。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/sequential_model.rs": {
+      "lines": 152,
+      "read_chunks": [
+        "844d9d"
+      ],
+      "note": "单步OPE与完整有限H estimand分型；终端值是否已计入末reward明确分支，history/policy/observer generation、水位、complete-actions、pending outcome、prediction/outcome evidence显式。cluster_count仅外部标签计数；Qualification/SystemLongitudinal只选择支持下限，DENY_ALL receipt不授权上线。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/sequential_step.rs": {
+      "lines": 120,
+      "read_chunks": [
+        "844d9d"
+      ],
+      "note": "实际逐步完整候选≤128、分布精确Q32和为1、reward∈[-1,1]、predicted return∈[-129,129]及所有动作importance ratio包络。ties-even计算ρ、V；非零概率或正累计因子下溢到0显式NumericResolution，不静默丢样本。heldout预测与观测认证仍在上游。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs": {
+      "lines": 606,
+      "read_chunks": [
+        "d9b765"
+      ],
+      "note": "真实独立选择准入：dataset receipt在权威ledger成员校验、最小记录/未来窗口、signed longitudinal evaluation Eligible、Generator/Evaluator/Observer两两角色分离，随后Selector签精确候选/前驱/数据/信任/方案。opaque selection token重新使用需当前trust与时间；candidate generation必须predecessor+1且artifact变化；rollback新Evaluator证据、历史源角色排除且代次candidate+1。不执行梯度/模型加载、不自行测量回归；DENY_ALL不授权外部副作用。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs": {
+      "lines": 249,
+      "read_chunks": [
+        "d9b765"
+      ],
+      "note": "真实immutable借用payload(1..16MiB)计算identity并把candidate/baseline有序字节、代次、runtime与adapter语义绑定进frozen product estimand；原fenced holdout owner消费后交trusted provider实际推理，返回identity再次精确匹配。Rust borrow防安全替换字节；runtime/adapter digest仍host声明，接口不能证明推理执行。后消费失败保留CAS锚且不发receipt；exact-plan replay可再次调用provider，未承诺exactly-once或独立新观测。"
+    },
+    "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs": {
+      "lines": 475,
+      "read_chunks": [
+        "7eb7aa"
+      ],
+      "note": "测试源码覆盖exact payload preflight变更bytes/generation/runtime/adapter/order零消费，错误provider身份后持久消费并恢复拒绝重绑定，exact plan replay第二次provider调用，空/超16MiB/零语义拒绝和signed qualification持久sink。使用synthetic OPE fixture与字符串model bytes，并非模型推理或实测收益；本次只读未执行。"
+    },
+    "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs": {
+      "lines": 215,
+      "read_chunks": [
+        "7eb7aa"
+      ],
+      "note": "真实retrieval observation→LedgerEvent桥：验证原观测，≤512候选规范化exact identity digest与index，delivered⊆selected⊆原枚举，context_exposed须有非空delivered且published digest存在，delivery propensity>0；保留assignment/delivery两种propensity和下游policy。入口默认无delivery曝光，不自行append、不产生观测或授权。"
+    },
+    "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs": {
+      "lines": 345,
+      "read_chunks": [
+        "dcc629"
+      ],
+      "note": "V3 receipt保留V2 dataset identity所有语义原像，producer/时间、DENY_ALL、nonzero frontier、1..1000000 canonical unique source digests及correction/revocation/inclusion cuts可重算。against_ledger入口以权威head重新freeze全部derived fields并逐项/整体精确比较，区别于仅self-consistent digest校验；不加载原数据内容/训练权重。内嵌3tests只读未执行。"
+    },
+    "codex-rs/hepta-learning-ledger/src/shadow.rs": {
+      "lines": 292,
+      "read_chunks": [
+        "dcc629"
+      ],
+      "note": "真实legacy shadow adapter重算候选集合(含utility/confidence/legal/veto/support)，调用intuition::decide取得真实所选propensity，另加reserved abstain使候选≤128，拒绝0选中概率与授权；准备artifact后可实际LearningLedger.append Decision。Complete标记相对于传入枚举，未证明生成器找全全动作，也不写outcome。"
+    },
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs": {
+      "lines": 531,
+      "read_chunks": [
+        "26e386"
+      ],
+      "note": "真实legacy causal结构与算术约束：Principal仅字段/时间校验，外部真实性必须LearningEvidenceVerifier；Pending/Censored/Terminal区分延迟水位与值存在。candidate completeness为提供generator/grammar/filter/truncation/count的相对声明而非全空间枚举证明。Credit≤256 unique targets，i128精确sum(allocations)+residual=terminal reward，不自动估计因果归因；dataset≤1000000 nonzero canonical source digests+correction/revocation cuts。"
+    }
+  },
+  "history": [
+    {
+      "kind": "source_fetch_transient",
+      "detail": {
+        "index": 24,
+        "reason": "Error: fetch codex-rs/hepta-codex-adapter/src/hmi.rs"
+      },
+      "recovery": "direct read-only retry normal, all48 source identities verified8bc0c2"
+    },
+    {
+      "kind": "read_output_truncation",
+      "detail": "InitialcombinedOPEreadoutputexceededcontext;zero credit until boundedfullreread f8f0a4+0981f1"
+    },
+    {
+      "kind": "dispatch_aborted",
+      "detail": "Combinednotes/read invocation aborted before dispatch; notes8 verified and three sequential notes re-added after normal full read844d9d. No source execution."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+HEPTA_PHASE {"phase":"PYTHON_SOURCE_STARTED","schema":"hepta.torch-import-only.profile.v1"}
+HEPTA_PHASE {"interpreter":{"bytes":8014048,"sha256":"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"},"model_weight_candidate_dataset_reads":0,"native_current_stack_signals_cap":3,"ordinary_package_stdout_stderr_suppressed":true,"phase":"BEFORE_IMPORT_TORCH","phase_records_cap_bytes":16384,"process_cpu_seconds":0.095561251,"python_alarm_callbacks":0,"runtime":{"affinity":[0],"cgroup_path":"/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-torch-import-only-profile-v1.service","limits_and_usage":{"cpu.max":"100000 100000","cpu.stat":"usage_usec 87472\nuser_usec 66645\nsystem_usec 20826\nnice_usec 64000\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0","memory.current":"14102528","memory.events":"low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0","memory.max":"1073741824","memory.peak":"22118400","memory.swap.max":"0"},"nice":15,"rlimits":{"AS":[-1,-1],"CORE":[0,0],"CPU":[10,11],"NOFILE":[128,128]}},"schema":"hepta.torch-import-only.profile.v1","systemd_run":{"bytes":68392,"sha256":"de28cc5757d3789efa5f6fed5659893410469f68b42175d4531f5b34d3a09e16"},"timer_arms":0,"whole_process_wall_seconds":0.14465567283332348}
+Stack (most recent call first):
+  File "<frozen importlib._bootstrap_external>", line 1187 in get_data
+  File "<frozen importlib._bootstrap_external>", line 1128 in get_code
+  File "<frozen importlib._bootstrap_external>", line 991 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/_higher_order_ops/__init__.py", line 1 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/_export/wrappers.py", line 12 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/_export/__init__.py", line 49 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/export/decomp_utils.py", line 5 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/export/__init__.py", line 42 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/lib/python3.12/site-packages/torch/__init__.py", line 3312 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<string>", line 178 in main
+  File "<string>", line 197 in <module>
+HEPTA_PHASE {"import_still_active":true,"native_dump_precedes_python_callback":true,"phase":"NATIVE_STACK_SIGNAL_CALLBACK","process_cpu_seconds":3.593966795,"python_alarm_callbacks":1,"receiving_thread_not_claimed_to_be_main":true,"schema":"hepta.torch-import-only.profile.v1","timer_arms":1,"whole_process_wall_seconds":5.146476094145328}
+HEPTA_PHASE {"model_calls":0,"phase":"TORCH_IMPORT_RETURNED","process_cpu_seconds":4.89135914,"python_alarm_callbacks":1,"schema":"hepta.torch-import-only.profile.v1","scientific_queries":0,"tensor_creation_calls":0,"timer_arms":2,"torch_version":"2.14.1+cpu","whole_process_wall_seconds":6.562245143111795}
+HEPTA_PHASE {"AS_limit_changed":false,"HOME_home_CODEX_HOME_reassigned":false,"complete":true,"diagnostic_source_child_processes":0,"diagnostic_source_created_files":0,"original_c1b8_cause_identified":false,"original_scientific_task_retried":false,"phase":"COMPLETE_IMPORT_ONLY_DIAGNOSIS","process_cpu_seconds":4.89135914,"python_alarm_callbacks":1,"runtime":{"affinity":[0],"cgroup_path":"/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-torch-import-only-profile-v1.service","limits_and_usage":{"cpu.max":"100000 100000","cpu.stat":"usage_usec 4883270\nuser_usec 4549499\nsystem_usec 333770\nnice_usec 4539000\ncore_sched.force_idle_usec 0\nnr_periods 65\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0","memory.current":"267468800","memory.events":"low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0","memory.max":"1073741824","memory.peak":"267468800","memory.swap.max":"0"},"nice":15,"rlimits":{"AS":[-1,-1],"CORE":[0,0],"CPU":[10,11],"NOFILE":[128,128]}},"schema":"hepta.torch-import-only.profile.v1","timer_arms":2,"whole_process_wall_seconds":6.562711027916521}

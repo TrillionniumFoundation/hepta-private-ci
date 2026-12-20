@@ -1,0 +1,94 @@
+--- a/codex-rs/hepta-context-compiler/src/provider_request.rs
++++ b/codex-rs/hepta-context-compiler/src/provider_request.rs
+@@ -362,24 +362,11 @@
+     realizations: Vec<ContextRealizedItemV2>,
+     tokenizer: &impl ExactTokenizerV2,
+ ) -> Result<CanonicalSerializedContextV2, ProviderRequestProofErrorV2> {
+-    let by_id = realizations
+-        .into_iter()
+-        .map(|item| (item.item_id.clone(), item))
+-        .collect::<BTreeMap<_, _>>();
+-    if by_id.len() != compiled.receipt().selected_item_ids().len() {
+-        return Err(ProviderRequestProofErrorV2::SelectedSetMismatch);
+-    }
+-    let ordered_realizations = compiled
+-        .receipt()
+-        .selected_item_ids()
+-        .iter()
+-        .map(|item_id| {
+-            by_id
+-                .get(item_id)
+-                .cloned()
+-                .ok_or(ProviderRequestProofErrorV2::SelectedSetMismatch)
+-        })
+-        .collect::<Result<Vec<_>, _>>()?;
++    compiled
++        .validate()
++        .map_err(ProviderRequestProofErrorV2::Context)?;
++    let ordered_realizations = crate::v2::validate_realizations(compiled, realizations)
++        .map_err(ProviderRequestProofErrorV2::Context)?;
+     let (payload, segments) = build_canonical_context_bundle(&ordered_realizations)?;
+     let serializer = CanonicalContextSerializerV2 {
+         serializer_digest: profile.serializer_digest,
+--- a/codex-rs/hepta-context-compiler/src/v2.rs
++++ b/codex-rs/hepta-context-compiler/src/v2.rs
+@@ -2199,7 +2199,7 @@
+     Ok(receipt)
+ }
+ 
+-fn validate_realizations(
++pub(crate) fn validate_realizations(
+     compiled: &CompiledContextV2,
+     realizations: Vec<ContextRealizedItemV2>,
+ ) -> Result<Vec<ContextRealizedItemV2>, ContextCompilerV2Error> {
+--- a/codex-rs/hepta-context-compiler/src/provider_request_tests.rs
++++ b/codex-rs/hepta-context-compiler/src/provider_request_tests.rs
+@@ -567,3 +567,48 @@
+         );
+     }
+ }
++
++#[test]
++fn canonical_serializer_checks_the_original_realization_set_before_tokenization() {
++    use std::cell::Cell;
++
++    struct ObservedTokenizer {
++        calls: Cell<usize>,
++    }
++
++    impl ExactTokenizerV2 for ObservedTokenizer {
++        fn tokenizer_digest(&self) -> Digest32 {
++            digest("context-tokenizer")
++        }
++
++        fn count_tokens(&self, bytes: &[u8]) -> Result<u64, ContextCompilerV2Error> {
++            self.calls.set(self.calls.get() + 1);
++            Ok(u64::try_from(bytes.len()).unwrap_or(u64::MAX))
++        }
++    }
++
++    let fixture = fixture();
++    let realization = ContextRealizedItemV2 {
++        item_id: id("item:developer"),
++        role: ContextRoleV2::TrustedInstruction,
++        content: b"alpha".to_vec(),
++    };
++    let tokenizer = ObservedTokenizer {
++        calls: Cell::new(0),
++    };
++    let result = record_canonical_serialization_v2(
++        &fixture.compiled,
++        &profile(),
++        id("serialization:original-set"),
++        vec![realization.clone(), realization],
++        &tokenizer,
++    );
++
++    assert_eq!(
++        result,
++        Err(ProviderRequestProofErrorV2::Context(
++            ContextCompilerV2Error::RealizationSetMismatch
++        ))
++    );
++    assert_eq!(tokenizer.calls.get(), 0);
++}

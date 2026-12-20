@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.audit.symbol-discovery-supplement.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "observer_setter_query": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/core/src/client.rs",
+            "path": "codex-rs/core/src/client.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/core/src/client.rs",
+            "display_title": "codex-rs/core/src/client.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    /// before the transport boundary. Installing it also disables WebSocket\n    /// request sends for this turn because the WebSocket path has a different\n    /// encoding boundary.\n    pub fn set_encoded_request_body_observer(\n        &mut self,\n        observer: Arc<dyn codex_api::EncodedRequestBodyObserver>,\n    ) {",
+                "matches": [
+                  {
+                    "text": "set_encoded_request_body_observer",
+                    "indices": [
+                      194,
+                      227
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  "policy_symbol_query": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "results": [
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy.rs",
+          "path": "codex-rs/hepta-prompt-optimizer/src/policy.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy.rs",
+          "display_title": "codex-rs/hepta-prompt-optimizer/src/policy.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "        let candidate_set_digest = digest_candidate_set_receipt(&candidates);\n        let estimates = vec![PromptCausalEstimateV1 {\n            factor_id: id(\"factor:000\"),",
+              "matches": [
+                {
+                  "text": "PromptCausalEstimateV1",
+                  "indices": [
+                    107,
+                    129
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "            .unwrap_or_else(|error| panic!(\"enumeration failed: {error}\"));\n        let estimates = vec![PromptCausalEstimateV1 {\n            factor_id: id(\"factor:000\"),",
+              "matches": [
+                {
+                  "text": "PromptCausalEstimateV1",
+                  "indices": [
+                    105,
+                    127
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs",
+          "path": "codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs",
+          "display_title": "codex-rs/hepta-prompt-optimizer/src/policy_enumeration_pricing.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "    candidates: &PromptCandidateSetReceiptV1,\n    causal_estimates: &[PromptCausalEstimateV1],\n    costs: &[PromptFactorCostV1],",
+              "matches": [
+                {
+                  "text": "PromptCausalEstimateV1",
+                  "indices": [
+                    70,
+                    92
+                  ]
+                }
+              ]
+            },
+            {
+              "property": "content",
+              "fragment": "    candidates: &PromptCandidateSetBundleV1,\n    causal_estimates: &[PromptCausalEstimateV1],\n    costs: &[PromptFactorCostV1],",
+              "matches": [
+                {
+                  "text": "PromptCausalEstimateV1",
+                  "indices": [
+                    69,
+                    91
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs",
+          "path": "codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs",
+          "display_title": "codex-rs/hepta-prompt-optimizer/src/policy_contracts.rs",
+          "text_matches": [
+            {
+              "property": "content",
+              "fragment": "// ---------------------------------------------------------------------------\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct PromptCausalEstimateV1 {\n    pub factor_id: StableId,\n    pub candidate_set_digest: Digest32,\n    pub registry_digest: Digest32,",
+              "matches": [
+                {
+                  "text": "PromptCausalEstimateV1",
+                  "indices": [
+                    130,
+                    152
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "isError": false
+  },
+  "qualification": "Search is discovery, not global absence proof. Full source and fixed-tree identity determine claims."
+}

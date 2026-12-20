@@ -1,0 +1,137 @@
+{
+  "schema": "hepta_full_read_progress_v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "complete_file_count": 18,
+  "read_notes": {
+    "codex-rs/hepta-bellman-operator/src/lib.rs": {
+      "lines": 324,
+      "read_chunks": [
+        "4d7771"
+      ],
+      "note": "Crate declares qualification-only numerical candidates and separates target builder from fitted operator. build_targets validates 1..16384 rows, unique sample ids, nonzero source/objective/support, gamma in [0,1], computes Q32 r+gamma*caller-supplied-next_value with nearest ties even and terminal zero continuation. train is exact compatibility alias, not learning, PDE solve or online activation. Artifact v2 identifies rounded arithmetic. Digest uses standard library; no cryptanalytic assessment."
+    },
+    "codex-rs/hepta-bellman-operator/src/work_control.rs": {
+      "lines": 122,
+      "read_chunks": [
+        "4d7771"
+      ],
+      "note": "Monotonic host cancellation, Instant deadline created at capability creation, duration <=24h and max2e9 logical operations, checkpoint rejects cancellation/deadline/completed>cap. Does not itself meter CPU/memory/network or force walltime preemption; numerical loops must call checkpoints. Embedded tests read only."
+    },
+    "codex-rs/hepta-bellman-operator/src/learned.rs": {
+      "lines": 547,
+      "read_chunks": [
+        "76875c"
+      ],
+      "note": "Real deterministic tabular fitting: each frozen sensor/action cell receives mean/min/max of supplied Q32 target samples, nearest-ties-even mean; missing cells, repeated sample/evidence, invalid identity fail closed. Limits4096sensors/128actions/262144cells; compatibility100k samples, controlled1m. Logical checkpoint each1024 samples/256cells and final, but sorting/allocation/hash work not separately charged. Prediction is supported-cell lookup synthetic DENY_ALL, no raw encoder/neural weights/online policy. Structural reload validation checks canonical full grid, attainable extrema/mean, nonzero bindings and boundedtotal; explicitly not reauthentication of training evidence."
+    },
+    "codex-rs/hepta-bellman-operator/src/learned_strict.rs": {
+      "lines": 195,
+      "read_chunks": [
+        "76875c"
+      ],
+      "note": "Strict wrapper rejects repeated evidence, invokes real tabular fit, indexed prediction still runs full structural validation before binary search. Additive API; embedded tests read not run. Narrow resource-order concern: reject_duplicate_evidence allocates/sorts the entire supplied samples vector before underlying sample ceiling/cancellation/deadline checks. This does not disprove numerical mean fit, but strict wrapper budget is not an exact front-door work bound."
+    },
+    "codex-rs/hepta-bellman-operator/src/authenticated.rs": {
+      "lines": 168,
+      "read_chunks": [
+        "1f9d14"
+      ],
+      "note": "V2 uses established learning-ledger verifier for generator/evaluator attestations of exact structural admission digest; checks evaluator principal+credential identity and role separation, returns DENY_ALL. Authentication is provenance of evaluator statements, not independent computation of ellipticity, Holder constants or model fit."
+    },
+    "codex-rs/hepta-bellman-operator/src/dataset_bound.rs": {
+      "lines": 160,
+      "read_chunks": [
+        "1f9d14"
+      ],
+      "note": "Opaque verified plans require <=100k rows, valid DatasetSnapshotReceiptV3, matching objective/dataset for operator, and exact cardinality+unique membership of source-record evidence digests. Fits still delegates tabular means/world frequencies. Evidence-membership binding does not itself recompute a numerical target/transition from source bytes; compatibility numeric inputs remain externally supplied. No live selection/writeback."
+    },
+    "codex-rs/hepta-bellman-operator/src/reference.rs": {
+      "lines": 792,
+      "read_chunks": [
+        "1f9d14:1-400",
+        "f76fe3:401-792"
+      ],
+      "note": "Actual farthest-point sensor selection over finite supplied [0,1]^d candidate coordinates (d<=32,N<=16384,k<=4096); deterministic initial lexicographic point, supplied seed bound but not used as RNG. Coverage distance rounded up, separation down, mesh<=4, explicitly finite-design coverage not continuous-domain certificate. Full grid <=262144 Q32 r+gammaV and greedy argmax+gap, at least2actions, no iteration/PDE/HJB. Applicability accepts external positive ellipticity and profile digests; regularity checks supplied rank<=64,gain<=~1.02,residuals<=.05,OOD<.005,error sum<=.05 and dominant waiver. Does not derive any smoothness/ellipticity from a neural model; authenticated wrappers bind statement provenance."
+    },
+    "codex-rs/hepta-bellman-operator/src/loaded.rs": {
+      "lines": 255,
+      "read_chunks": [
+        "f76fe3"
+      ],
+      "note": "Real HEPTTB01 binary encoder/decoder and immutable loaded lookup, <=64MiB/262144cells, independent supplied payload+objective/dataset/sensor/profile/generation pin, validates shape once then binary search. No storage side effects or selection/live lineage validation; owner must provide current independently selected pin. Preserves training digest rather than pretending sufficient statistics rederive training evidence."
+    },
+    "codex-rs/hepta-bellman-operator/src/world_model.rs": {
+      "lines": 515,
+      "read_chunks": [
+        "30604d"
+      ],
+      "note": "Actual tabular action-conditioned fit: Q32 outcome mean in[-1,1], empirical next-state probabilities via largest-remainder allocation summing exactly2^32. Limitscompat16384/controlled65536samples,16384state-actionpairs,1024branches; repeated evidence rejected, unsupportedpair OOD. Private integrity binds public prediction surface; fullvalidation/hash beforeeachbinary lookup. Synthetic model-output only, not factual outcome, causal evaluator, neural dynamics or policy activation."
+    },
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": {
+      "lines": 222,
+      "read_chunks": [
+        "30604d"
+      ],
+      "note": "Genuine narrow training producer derives labels and selected action from current authenticated owner ledger records; <=4096source records, homogeneous constant-state objective/run/actionset, terminal nonfuture outcomes with same unit, complete episode decision/outcome match; revalidates dataset beforefit against corrections/withdrawals. Fits per-action terminal means using same tabularlearner. No arbitrary trainer-supplied target, but constant-state observational baseline is not causal policy improvement/full Bellman or multimodal model."
+    },
+    "codex-rs/hepta-objective/src/lib.rs": {
+      "lines": 118,
+      "read_chunks": [
+        "c21d96"
+      ],
+      "note": "Product exports typed admission/compile APIs and ObjectiveFunctionV1 artifact; unadmitted legacy compile exists only behind qualification-legacy-compile feature, offdefault. No raw free-text interpretation or numerical utility optimization at crate entry. Objective program schema versus neural model capability must stay separate."
+    },
+    "codex-rs/hepta-objective/src/model.rs": {
+      "lines": 196,
+      "read_chunks": [
+        "c21d96"
+      ],
+      "note": "Defines structured hard constraint precedence, FixedQ32 scalar comparisons, terminal/advisory predicates, action confirmation, signed soft preferences, receipts and source/native digests. ObjectiveFunction is structured IR, not callable differentiable f/NN loss or Merton utility."
+    },
+    "codex-rs/hepta-objective/src/scalar_adapter.rs": {
+      "lines": 86,
+      "read_chunks": [
+        "c21d96"
+      ],
+      "note": "Legacy scalar adapter explicitly labels unit legacy-fixed-q32-v1, converts comparisons to bounded intervals and registered grammar. Exact max257 feasibility calls; Duration::MAX avoids host scheduling nondeterminism for pure legacycompile. Does not infer physical units/normalize model outputs; typed callers need independent unit/domain registration."
+    },
+    "codex-rs/hepta-objective/src/feasibility_model.rs": {
+      "lines": 107,
+      "read_chunks": [
+        "c21d96"
+      ],
+      "note": "Finite registered grammar supports scalar intervals, enumerated inclusion/exclusion, positive action implications, fixed scope/generation equalities; feasibility witness grants no effects. Receipt preserves originalhard/softconstraints; explicit Unsupported/Exhausted. No nonlinear/coupled continuous stochastic optimalcontrol grammar."
+    },
+    "codex-rs/hepta-objective/src/compiler.rs": {
+      "lines": 468,
+      "read_chunks": [
+        "3d237c"
+      ],
+      "note": "Deterministic scalar IR compilation caps256constraints/128predicates/128actions/64softdimensions. Intrinsic confirmation-free abstain reserved, caller cannot forbid/requireconfirmation; hard conflicts preserve fullinputs and publish inclusion-minimal core rather than droppingconstraints. Canonical actions/predicates/softpreferences and native digests; legacyreplay can reproduce older all-overlap receipt from exactadmittedsource. Does not solve numerical expectedutility, choosebestaction, authorizeeffects, trainCell or decode modalities."
+    },
+    "codex-rs/hepta-objective/src/feasibility.rs": {
+      "lines": 326,
+      "read_chunks": [
+        "3d237c"
+      ],
+      "note": "Real bounded finite conjunction solver, <=256atoms/axes/evidenceproviders,128actions/enumvalues,256KiBallowance; scalarinterval intersections/enumeration restrictions/immutableidentity and positiveHorn actionclosure incl reverseforbiddenpropagation. Softatoms excluded from hard satisfiability but preservedinreceipt; deletionoracle gives inclusion-minimal not minimum-cardinality conflict core <=n+1calls, explicit timeoutExhausted/no partialcore. General nonlinear/budgetsum/controlfeasibility not supported."
+    },
+    "codex-rs/hepta-objective/src/objective_function_v1.rs": {
+      "lines": 506,
+      "read_chunks": [
+        "e46e8f"
+      ],
+      "note": "Canonical JSON projection separates protocol digest from owner-native semantic digest, enforces256KiB and known fields, binds source/profile/admission/native identity, maps terminal/evidence/resource attributes and precision-safe deadline. Decoder returns canonical bytes+digest only, not an admitted executable objective. Structuralwirevalidation alone is not semanticcompiler admission (e.g.no constrainedactionchoice or numericalutility eval); product must retain typedadmission path."
+    },
+    "codex-rs/hepta-objective/src/objective_admission.rs": {
+      "lines": 1657,
+      "read_chunks": [
+        "7396c0:1-420",
+        "aa90cb:421-840",
+        "23f560:841-1260",
+        "771c36:1261-1657"
+      ],
+      "note": "Real typed profile-bound lowering verifies independently supplied source-authentication context labels/digests, exact schema/normalization/principal/locale, canonical intent, observation freshness/deadline. 6resource axes become AtMost constraints with positive explicit Q32per-source-unit scaling; risk/rollback/compensation/abstention become exact profile-mapped scalar constraints. Baseline softweights from frozenprofile only, comparator/unit/terminal mismatch rejected. Profile caps/mappingcanonicalization/digest/timeparser implemented; admission does not authenticate transport onitsown, evaluate actual resourceuse, optimize dynamic portfolio, or infer numericalunits from rawencoder. Native compile afteradmission handles intrinsicabstain/fullcount caps incl10generatedconstraints."
+    }
+  }
+}

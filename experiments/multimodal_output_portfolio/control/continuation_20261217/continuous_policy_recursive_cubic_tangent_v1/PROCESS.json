@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.fixed-catalog-recursive-cubic-tangent-upper.process-preparation.v1",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_v1/certify_tangent_upper.py",
+    "bytes": 42810,
+    "sha256": "0044dd0444474db20ad14360197f779b0a308be9b05c9bb05c9bcc2a865eb0d8"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_v1/INPUT.json",
+    "bytes": 4887,
+    "sha256": "dfdf4bac3160cae66e56dc6b9bb6042e9758f93f6ae8a6c6460f4b89d12f669f"
+  },
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_v1/certify_tangent_upper.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_v1/INPUT.json'",
+    "login": false,
+    "shell": "/bin/bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "max_output_tokens": 4000,
+    "yield_time_ms": 1000
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "scope": "fixed original catalog and public groups; original32 kappa; box4 exact-real continuous shared-head class; no Hamilton16 execution-class or F32 deployment claim",
+  "no_automatic_retry": true,
+  "required_normal_status": "COMPLETE_ONE_TANGENT_LP_AND_EXACT_GLOBAL_GAPS",
+  "source_reconstructed_with_new_identity_after_environment_reset": true
+}

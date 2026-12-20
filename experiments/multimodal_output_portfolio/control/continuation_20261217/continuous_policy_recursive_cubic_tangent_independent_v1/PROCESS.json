@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.independent-cubic-tangent-certificate.process-preparation.v1",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_only_launcher": true,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_independent_v1/check_tangent.py",
+    "bytes": 39997,
+    "sha256": "add46efa3ddf9c4ad45364a6ed80650eb35c73fa94bb4092eb8a50c0c2383d2d"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_independent_v1/INPUT.json",
+    "bytes": 7981,
+    "sha256": "14ed38261544e1fea8f8cf9a4702b737751219aa9c36b8b9284f1567160ccfdf"
+  },
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -S -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_independent_v1/check_tangent.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_recursive_cubic_tangent_independent_v1/INPUT.json'",
+    "login": false,
+    "shell": "/bin/bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "required_normal_status": "COMPLETE_INDEPENDENT_RATIONAL_TANGENT_CERTIFICATE",
+  "required_complete_outputs": 8,
+  "no_solver_R_inverse_model_project_imports": true,
+  "no_automatic_retry": true
+}

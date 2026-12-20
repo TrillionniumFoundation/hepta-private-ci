@@ -1,0 +1,392 @@
+{
+  "schema": "hepta.source-audit.batch10.symbol-discovery.v1",
+  "queries": [
+    "prepare_provider_bound_delivery_v2",
+    "ExactProviderRequestTokenizerV2",
+    "PromptRuntimeHost"
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "}\n\n#[allow(clippy::too_many_arguments)]\npub fn prepare_provider_bound_delivery_v2(\n    compiled: &CompiledContextV2,\n    serialization: &SerializedContextV2,\n    attachment: &ContextAttachmentV2,",
+                  "matches": [
+                    {
+                      "text": "prepare_provider_bound_delivery_v2",
+                      "indices": [
+                        47,
+                        81
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/lib.rs",
+              "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/lib.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use provider_request::ProviderRequestSegmentMapV2;\npub use provider_request::ProviderRequestSegmentV2;\npub use provider_request::VerifiedAdmissionSnapshotSuccessorV2;\npub use provider_request::prepare_provider_bound_delivery_v2;\npub use provider_request::record_canonical_serialization_v2;\npub use provider_request::verify_typed_admission_snapshot_successor_v2;\npub use requirements::CompilationRequirementsV1;",
+                  "matches": [
+                    {
+                      "text": "prepare_provider_bound_delivery_v2",
+                      "indices": [
+                        197,
+                        231
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "path": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "        .validate_for(&fixture.predecessor)\n        .expect(\"typed successor witness\");\n    let proof = exact_request_proof(&fixture);\n    let preparation = prepare_provider_bound_delivery_v2(\n        &fixture.compiled,\n        fixture.canonical.serialized_context(),\n        &fixture.attachment,",
+                  "matches": [
+                    {
+                      "text": "prepare_provider_bound_delivery_v2",
+                      "indices": [
+                        157,
+                        191
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/lib.rs",
+              "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/lib.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use provider_request::CanonicalContextSegmentKindV2;\npub use provider_request::CanonicalContextSegmentV2;\npub use provider_request::CanonicalSerializedContextV2;\npub use provider_request::ExactProviderRequestTokenizerV2;\npub use provider_request::ExactTokenizerIdentityV2;\npub use provider_request::MAX_CANONICAL_CONTEXT_SEGMENTS_V2;\npub use provider_request::MAX_PROVIDER_FINAL_REQUEST_BYTES_V2;",
+                  "matches": [
+                    {
+                      "text": "ExactProviderRequestTokenizerV2",
+                      "indices": [
+                        192,
+                        223
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\npub trait ExactProviderRequestTokenizerV2: Send + Sync {\n    fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2>;",
+                  "matches": [
+                    {
+                      "text": "ExactProviderRequestTokenizerV2",
+                      "indices": [
+                        11,
+                        42
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "        final_request: &[u8],\n        tokenizer: &impl ExactProviderRequestTokenizerV2,\n    ) -> Result<Self, ProviderRequestProofErrorV2> {",
+                  "matches": [
+                    {
+                      "text": "ExactProviderRequestTokenizerV2",
+                      "indices": [
+                        55,
+                        86
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "path": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "display_title": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "    model: String,\n}\n\nimpl ExactProviderRequestTokenizerV2 for FinalByteTokenizer {\n    fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {\n        ExactTokenizerIdentityV2::new(\n            self.provider.clone(),",
+                  "matches": [
+                    {
+                      "text": "ExactProviderRequestTokenizerV2",
+                      "indices": [
+                        27,
+                        58
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/ext/hepta-prompt/src/lib.rs",
+              "path": "codex-rs/ext/hepta-prompt/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/ext/hepta-prompt/src/lib.rs",
+              "display_title": "codex-rs/ext/hepta-prompt/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "\nimpl PromptRuntimeHost {\n    pub fn new<P, D, R>(",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        6,
+                        23
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "    builder: &mut ExtensionRegistryBuilder<C>,\n    host: PromptRuntimeHost,\n) {",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        57,
+                        74
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-agentd/src/prompt_runtime.rs",
+              "path": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-agentd/src/prompt_runtime.rs",
+              "display_title": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "use codex_hepta_codex_adapter::PromptRuntimeDispatchRecordV1;\nuse codex_hepta_codex_adapter::PromptRuntimeHost;\nuse codex_hepta_codex_adapter::PromptRuntimeHostError;",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        93,
+                        110
+                      ]
+                    },
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        143,
+                        160
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "property": "content",
+                  "fragment": "\n    pub fn host(self: &Arc<Self>) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError> {\n        let prepare_owner = Arc::clone(self);",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        45,
+                        62
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/lib.rs",
+              "path": "codex-rs/app-server/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/lib.rs",
+              "display_title": "codex-rs/app-server/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "    /// Optional source-bound prompt runtime capability. Ordinary Codex keeps\n    /// this absent; only an embedding that already owns an exercise-bound\n    /// attachment may install the runtime.codex delivery bridge.\n    pub hepta_prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,\n    /// Embedding-owned feature states applied after ordinary config layers\n    /// and per-request overrides. Empty for ordinary Codex runtimes; a local\n    /// embedding can use this to keep a capability boundary fail-closed.",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        291,
+                        308
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-agentd/src/app_runtime.rs",
+              "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-agentd/src/app_runtime.rs",
+              "display_title": "codex-rs/hepta-agentd/src/app_runtime.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "    cognitive_runtime: CognitiveRuntime,\n    production_cognitive_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,\n    qualification_turn_writer: Option<codex_hepta_memory_extension::QualificationTurnWriterHost>,\n    prompt_runtime_host: Option<codex_hepta_codex_adapter::PromptRuntimeHost>,\n    graceful_drain: Option<codex_app_server::AppServerDrainHandle>,\n) -> std::io::Result<AppServerRuntimeOptions> {\n    let cognitive_write_enabled =",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        299,
+                        316
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-codex-adapter/src/lib.rs",
+              "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/hepta-codex-adapter/src/lib.rs",
+              "display_title": "codex-rs/hepta-codex-adapter/src/lib.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "pub use runtime_prompt::PromptRuntimeDispatchFuture;\npub use runtime_prompt::PromptRuntimeDispatchRecordV1;\npub use runtime_prompt::PromptRuntimeError;\npub use runtime_prompt::PromptRuntimeHost;\npub use runtime_prompt::PromptRuntimeHostError;\npub use runtime_prompt::PromptRuntimePrepareFuture;\npub use runtime_prompt::PromptRuntimePrepareRequest;",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        176,
+                        193
+                      ]
+                    },
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        219,
+                        236
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/extensions.rs",
+              "path": "codex-rs/app-server/src/extensions.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/app-server/src/extensions.rs",
+              "display_title": "codex-rs/app-server/src/extensions.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "    pub(crate) qualification_turn_writer_enabled: bool,\n    pub(crate) qualification_turn_writer:\n        Option<codex_hepta_memory_extension::QualificationTurnWriterHost>,\n    pub(crate) prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,\n}\n\nimpl HeptaExtensionBindings {",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        246,
+                        263
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/ext/hepta-prompt/src/lib_tests.rs",
+              "path": "codex-rs/ext/hepta-prompt/src/lib_tests.rs",
+              "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9b849ab60cb26677831b3fcac409317093e9585e/codex-rs/ext/hepta-prompt/src/lib_tests.rs",
+              "display_title": "codex-rs/ext/hepta-prompt/src/lib_tests.rs",
+              "text_matches": [
+                {
+                  "property": "content",
+                  "fragment": "fn host(\n    dispatch_records: Arc<StdMutex<Vec<PromptRuntimeDispatchRecordV1>>>,\n    terminal_records: Arc<StdMutex<Vec<PromptRuntimeTerminalRecordV1>>>,\n) -> PromptRuntimeHost {\n    PromptRuntimeHost::new(\n        \"prompt-runtime-test\",\n        |_request| {",
+                  "matches": [
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        160,
+                        177
+                      ]
+                    },
+                    {
+                      "text": "PromptRuntimeHost",
+                      "indices": [
+                        184,
+                        201
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  ],
+  "scope": "Index results are discovery only; full source assertions use exact frozen commit blobs."
+}
