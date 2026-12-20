@@ -45,7 +45,8 @@ async fn receive_summary(
 }
 
 #[tokio::test]
-async fn host_callback_routes_all_publication_modes_and_raw_input_stays_compatible() -> anyhow::Result<()> {
+async fn host_callback_routes_all_publication_modes_and_raw_input_stays_compatible()
+-> anyhow::Result<()> {
     let codex_home = tempfile::tempdir()?;
     let (raw_sender, raw_events) = async_channel::bounded(/*cap*/ 1);
     let (host_sender, host_events) = async_channel::bounded(/*cap*/ 1);

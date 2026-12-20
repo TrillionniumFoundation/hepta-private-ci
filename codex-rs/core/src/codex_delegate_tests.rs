@@ -351,10 +351,13 @@ async fn forward_events_preserves_terminal_owner_completion() {
         })
         .await
         .unwrap();
-    let delivered = timeout(std::time::Duration::from_secs(2), output_delivery.next_with_completion(&rx_out, &output_publications))
-        .await
-        .expect("forwarding must not wait for terminalization")
-        .unwrap();
+    let delivered = timeout(
+        std::time::Duration::from_secs(2),
+        output_delivery.next_with_completion(&rx_out, &output_publications),
+    )
+    .await
+    .expect("forwarding must not wait for terminalization")
+    .unwrap();
     assert!(futures::poll!(Box::pin(delivered.terminalization.wait())).is_pending());
     completion.complete();
     assert!(futures::poll!(Box::pin(delivered.terminalization.wait())).is_ready());

@@ -42,9 +42,18 @@ fn procedure_writer(fixture: &Fixture) -> (LedgerWriter, Arc<TestClock>) {
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
-    let trust = must(activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 30));
-    let ledger = must(DurableLedger::create(fixture.file("ledger"), binding(), /*max_records*/ 64));
-    let witness = must(LedgerWitnessStore::create(fixture.file("witness"), binding()));
+    let trust = must(activate_learning_trust(
+        &root, signed, /*previous*/ None, /*now*/ 30,
+    ));
+    let ledger = must(DurableLedger::create(
+        fixture.file("ledger"),
+        binding(),
+        /*max_records*/ 64,
+    ));
+    let witness = must(LedgerWitnessStore::create(
+        fixture.file("witness"),
+        binding(),
+    ));
     let ledger_directory = fixture.directory();
     let witness_directory = fixture.directory();
     let mut writer = must(LedgerWriter::from_durable(
@@ -498,7 +507,9 @@ fn self_observation_and_unbounded_contracts_cannot_be_admitted() {
             .is_err()
     );
     let mut oversized = evidence.clone();
-    oversized.steps.resize(/*new_len*/ 33, evidence.steps[0].clone());
+    oversized
+        .steps
+        .resize(/*new_len*/ 33, evidence.steps[0].clone());
     assert!(oversized.canonical_bytes().is_err());
     let mut oversized = evidence;
     oversized.success_criteria[0].predicate = "x".repeat(/*n*/ 1025);

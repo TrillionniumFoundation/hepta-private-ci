@@ -183,11 +183,20 @@ pub(super) fn published_fixture(manifest: LearningArtifactManifestV2) -> Publish
         signature: [0; 64],
     };
     lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
-    let admission =
-        admit_manifest_at_withdrawal_head_v3(&withdrawals, withdrawals.head_digest(), manifest, /*now*/ 20)
-            .expect("real-payload admission");
-    let host = LearningArtifactOwnerHost::open(&directory.0, trust.clone(), lease.clone(), /*now*/ 20)
-        .expect("fixture preview owner");
+    let admission = admit_manifest_at_withdrawal_head_v3(
+        &withdrawals,
+        withdrawals.head_digest(),
+        manifest,
+        /*now*/ 20,
+    )
+    .expect("real-payload admission");
+    let host = LearningArtifactOwnerHost::open(
+        &directory.0,
+        trust.clone(),
+        lease.clone(),
+        /*now*/ 20,
+    )
+    .expect("fixture preview owner");
     let mut registry = ArtifactRegistry::new();
     let predecessor = registry.snapshot().head_digest;
     let preview = ArtifactPublicationTransactionV1::begin(

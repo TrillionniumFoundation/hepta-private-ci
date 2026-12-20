@@ -83,20 +83,37 @@ pub struct EventSender {
 }
 
 impl EventSender {
-    pub(crate) fn new(sender: async_channel::Sender<Event>, publications: TerminalPublications) -> Self {
-        Self { sender, publications }
+    pub(crate) fn new(
+        sender: async_channel::Sender<Event>,
+        publications: TerminalPublications,
+    ) -> Self {
+        Self {
+            sender,
+            publications,
+        }
     }
 
     pub async fn send(&self, event: Event) -> Result<(), SendError<Event>> {
         self.publications.deliver(&self.sender, event, None).await
     }
 
-    pub(crate) async fn send_delivery(&self, delivery: EventDelivery) -> Result<(), SendError<EventDelivery>> {
-        let EventDelivery { event, terminalization } = delivery;
+    pub(crate) async fn send_delivery(
+        &self,
+        delivery: EventDelivery,
+    ) -> Result<(), SendError<EventDelivery>> {
+        let EventDelivery {
+            event,
+            terminalization,
+        } = delivery;
         self.publications
             .deliver(&self.sender, event, terminalization.0.clone())
             .await
-            .map_err(|error| SendError(EventDelivery { event: error.0, terminalization }))
+            .map_err(|error| {
+                SendError(EventDelivery {
+                    event: error.0,
+                    terminalization,
+                })
+            })
     }
 }
 

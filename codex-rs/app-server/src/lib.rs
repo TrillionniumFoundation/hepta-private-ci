@@ -879,7 +879,8 @@ async fn run_main_with_transport_options_inner(
         _ => None,
     };
     startup_phase("state-init-begin");
-    let state_db_init = match init_sqlite_state_db_with_fresh_start_on_corruption(&mut config).await {
+    let state_db_init = match init_sqlite_state_db_with_fresh_start_on_corruption(&mut config).await
+    {
         Ok(state_db_init) => state_db_init,
         Err(err) => {
             return Err(std::io::Error::other(format!(

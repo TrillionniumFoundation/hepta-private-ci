@@ -36,8 +36,12 @@ async fn kernel_probe_and_advertised_capability_support_the_real_bounded_read() 
         PermissionProfile::read_only(),
         PathUri::from_host_native_path(directory.path())?,
     );
-    let bytes =
-        read_bounded_authorized(&PathUri::from_host_native_path(&path)?, &sandbox, /*max_bytes*/ 10).await?;
+    let bytes = read_bounded_authorized(
+        &PathUri::from_host_native_path(&path)?,
+        &sandbox,
+        /*max_bytes*/ 10,
+    )
+    .await?;
     assert_eq!(
         (
             crate::local_environment_info()

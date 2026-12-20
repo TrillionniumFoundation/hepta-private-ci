@@ -155,8 +155,9 @@ fn real_persisted_weights_bind_to_a_successor_without_modifying_current_memory()
     let (request, verifier) = request(context(&fixture), /*same_controller*/ false);
     drop(fixture.service);
     let service = LearningArtifactOwnerService::open(fixture.config).expect("reopen owner");
-    let receipt = prepare_memory_head_candidate_v1(&service, &manifest, &request, &verifier, /*now*/ 21)
-        .expect("persisted head composition");
+    let receipt =
+        prepare_memory_head_candidate_v1(&service, &manifest, &request, &verifier, /*now*/ 21)
+            .expect("persisted head composition");
     assert_eq!(receipt.candidate(), &request.context.candidate);
     assert_eq!(receipt.head().weights_npz(), WEIGHTS);
     assert_eq!(receipt.head().identity().feature.generation, 1);
@@ -188,7 +189,13 @@ fn valid_bytes_cannot_be_relabelled_as_another_encoder_source_or_head() {
         }
         let (request, verifier) = request(changed, /*same_controller*/ false);
         assert!(matches!(
-            prepare_memory_head_candidate_v1(&fixture.service, &manifest, &request, &verifier, /*now*/ 21),
+            prepare_memory_head_candidate_v1(
+                &fixture.service,
+                &manifest,
+                &request,
+                &verifier,
+                /*now*/ 21
+            ),
             Err(MemoryHeadCandidateErrorV1::Binding(_))
         ));
     }
@@ -201,12 +208,24 @@ fn altered_evaluation_and_colliding_controllers_cannot_sign_themselves_in() {
     let (mut changed, verifier) = request(context(&fixture), /*same_controller*/ false);
     changed.context.candidate.independent_evaluation_digest = contract(hash("replaced evaluation"));
     assert!(matches!(
-        prepare_memory_head_candidate_v1(&fixture.service, &manifest, &changed, &verifier, /*now*/ 21),
+        prepare_memory_head_candidate_v1(
+            &fixture.service,
+            &manifest,
+            &changed,
+            &verifier,
+            /*now*/ 21
+        ),
         Err(MemoryHeadCandidateErrorV1::Evidence(_))
     ));
     let (colliding, verifier) = request(context(&fixture), /*same_controller*/ true);
     assert!(matches!(
-        prepare_memory_head_candidate_v1(&fixture.service, &manifest, &colliding, &verifier, /*now*/ 21),
+        prepare_memory_head_candidate_v1(
+            &fixture.service,
+            &manifest,
+            &colliding,
+            &verifier,
+            /*now*/ 21
+        ),
         Err(MemoryHeadCandidateErrorV1::Evidence(
             SignedEvidenceError::ControllerCollision
         ))
@@ -229,8 +248,14 @@ fn proposal_refuses_wrong_role_new_adapter_and_stale_withdrawal_pins() {
         }
         let (request, verifier) = request(changed, /*same_controller*/ false);
         assert!(
-            prepare_memory_head_candidate_v1(&fixture.service, &manifest, &request, &verifier, /*now*/ 21)
-                .is_err()
+            prepare_memory_head_candidate_v1(
+                &fixture.service,
+                &manifest,
+                &request,
+                &verifier,
+                /*now*/ 21
+            )
+            .is_err()
         );
     }
 }

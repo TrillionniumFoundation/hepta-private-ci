@@ -35,11 +35,11 @@ mod unix {
     use crate::ThreadSortKey;
     use crate::state_db::get_state_db_bound as get_state_db;
     use crate::state_db::list_threads_db;
-    use codex_utils_time::Timestamp;
     use codex_protocol::ThreadId;
     use codex_protocol::protocol::SessionSource;
     use codex_state::StateRuntime;
     use codex_state::ThreadMetadataBuilder;
+    use codex_utils_time::Timestamp;
     use pretty_assertions::assert_eq;
     use std::os::unix::fs::symlink;
 
@@ -82,9 +82,13 @@ mod unix {
         let rollout_path = root.path().join("thread.jsonl");
         std::fs::write(&rollout_path, "")?;
         let thread_id = ThreadId::new();
-        let mut original_metadata =
-            ThreadMetadataBuilder::new(thread_id, rollout_path, Timestamp::now(), SessionSource::Cli)
-                .build("test-provider");
+        let mut original_metadata = ThreadMetadataBuilder::new(
+            thread_id,
+            rollout_path,
+            Timestamp::now(),
+            SessionSource::Cli,
+        )
+        .build("test-provider");
         original_metadata.first_user_message = Some("original pool thread".to_string());
         original_metadata.preview = original_metadata.first_user_message.clone();
         runtime.upsert_thread(&original_metadata).await?;

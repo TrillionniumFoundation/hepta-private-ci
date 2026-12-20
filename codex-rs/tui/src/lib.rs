@@ -311,14 +311,19 @@ async fn init_state_db_for_app_server_target(
     app_server_target: &AppServerTarget,
 ) -> std::io::Result<Option<StateDbHandle>> {
     match app_server_target {
-        AppServerTarget::Embedded => state_db::try_init_bound(config).await.map(Some).map_err(|err| {
-            let database_path = codex_state::runtime_db_path_for_corruption_error(&err)
-                .unwrap_or_else(|| config.sqlite_config().state_db_path());
-            std::io::Error::other(LocalStateDbStartupError::new(
-                database_path,
-                format!("{err:#}"),
-            ))
-        }),
+        AppServerTarget::Embedded => {
+            state_db::try_init_bound(config)
+                .await
+                .map(Some)
+                .map_err(|err| {
+                    let database_path = codex_state::runtime_db_path_for_corruption_error(&err)
+                        .unwrap_or_else(|| config.sqlite_config().state_db_path());
+                    std::io::Error::other(LocalStateDbStartupError::new(
+                        database_path,
+                        format!("{err:#}"),
+                    ))
+                })
+        }
         AppServerTarget::LocalDaemon { .. } | AppServerTarget::Remote { .. } => {
             Ok(state_db::get_state_db_bound(config).await)
         }
@@ -3257,11 +3262,12 @@ mod tests {
         std::fs::write(&logs_db_path, corrupt_database)?;
         config.sqlite = sqlite;
 
-        let err =
-            match init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded).await {
-                Ok(_) => panic!("embedded startup should surface state db init failures"),
-                Err(err) => err,
-            };
+        let err = match init_state_db_for_app_server_target(&mut config, &AppServerTarget::Embedded)
+            .await
+        {
+            Ok(_) => panic!("embedded startup should surface state db init failures"),
+            Err(err) => err,
+        };
         let startup_error = err
             .get_ref()
             .and_then(|err| err.downcast_ref::<LocalStateDbStartupError>())

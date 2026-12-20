@@ -20,10 +20,9 @@ use tokio_util::sync::CancellationToken;
 
 use crate::config::Config;
 use crate::config::Constrained;
+use crate::environment_selection::TurnEnvironmentSnapshot;
 use crate::event_delivery::EventDelivery;
 use crate::event_delivery::EventSender;
-use crate::session::terminal_events::TerminalPublications;
-use crate::environment_selection::TurnEnvironmentSnapshot;
 use crate::session::ForkPersistence;
 use crate::session::GitEnrichmentPolicy;
 use crate::session::SUBMISSION_CHANNEL_CAPACITY;
@@ -31,6 +30,7 @@ use crate::session::SessionIo;
 use crate::session::SessionSpawnArgs;
 use crate::session::emit_subagent_session_started;
 use crate::session::session::Session;
+use crate::session::terminal_events::TerminalPublications;
 use crate::session::turn_context::TurnContext;
 use codex_history::InitialHistory;
 use codex_login::AuthManager;
@@ -256,7 +256,11 @@ pub(crate) async fn run_codex_thread_one_shot(
             if should_shutdown {
                 // The caller may release terminal request waiters now, while
                 // one-shot shutdown retains the current actual-owner fence.
-                if terminalization.wait_or_terminated(io_for_bridge.session_loop_termination.clone()).await.is_err() {
+                if terminalization
+                    .wait_or_terminated(io_for_bridge.session_loop_termination.clone())
+                    .await
+                    .is_err()
+                {
                     break;
                 }
                 let _ = ops_tx
@@ -293,11 +297,7 @@ pub(crate) async fn run_codex_thread_one_shot(
     ))
 }
 
-async fn forward_events(
-    io: Arc<SessionIo>,
-    tx_sub: EventSender,
-    cancel_token: CancellationToken,
-) {
+async fn forward_events(io: Arc<SessionIo>, tx_sub: EventSender, cancel_token: CancellationToken) {
     let cancelled = cancel_token.cancelled();
     tokio::pin!(cancelled);
 

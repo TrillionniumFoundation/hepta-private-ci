@@ -9,13 +9,19 @@ impl ActivatedLearningTrustV1 {
         self.revalidate_at(now).map_err(|error| match error {
             LearningTrustDistributionError::InvalidRoot => SignedEvidenceError::Revoked,
             LearningTrustDistributionError::ClockRegression
-            | LearningTrustDistributionError::DistributionWindow => SignedEvidenceError::ValidityWindow,
+            | LearningTrustDistributionError::DistributionWindow => {
+                SignedEvidenceError::ValidityWindow
+            }
             LearningTrustDistributionError::Evidence(error) => error,
-            LearningTrustDistributionError::InvalidSignature => SignedEvidenceError::InvalidSignature,
+            LearningTrustDistributionError::InvalidSignature => {
+                SignedEvidenceError::InvalidSignature
+            }
             LearningTrustDistributionError::RootMismatch
             | LearningTrustDistributionError::RootRotationRequiresCeremony
             | LearningTrustDistributionError::InvalidGeneration
-            | LearningTrustDistributionError::NonMonotonicRotation => SignedEvidenceError::InvalidTrust,
+            | LearningTrustDistributionError::NonMonotonicRotation => {
+                SignedEvidenceError::InvalidTrust
+            }
         })?;
         // Activation bounds this distribution by the root window. Revalidation
         // preserves activation/issuance/effectivity floors and exclusive expiry.

@@ -19,11 +19,8 @@ async fn admission_recheck_preserves_interruption_and_dispatches_the_durable_hea
         .enqueue(thread_id, user_input("durable rechecked input"))
         .await?;
     let events = Arc::new(RecordingEventSink::default());
-    let service = QueuedItemService::new(
-        store,
-        Arc::downgrade(&test.thread_manager),
-        events.clone(),
-    );
+    let service =
+        QueuedItemService::new(store, Arc::downgrade(&test.thread_manager), events.clone());
     let session_store = ExtensionData::new("queue-recheck-test");
     let thread_store = ExtensionData::new(thread_id.to_string());
     tokio::time::timeout(Duration::from_secs(/*secs*/ 10), async {
@@ -48,7 +45,9 @@ async fn admission_recheck_preserves_interruption_and_dispatches_the_durable_hea
             },
         )
         .await;
-        events.wait_for_queue_empty(&service, thread_id, cursor).await?;
+        events
+            .wait_for_queue_empty(&service, thread_id, cursor)
+            .await?;
         let completed = wait_for_event_match(test.codex.as_ref(), |event| match event {
             EventMsg::TurnComplete(completed) => Some(completed.clone()),
             _ => None,

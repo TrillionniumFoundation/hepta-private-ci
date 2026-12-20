@@ -181,7 +181,10 @@ impl PublicEventDelivery {
         let pending = if let Some(pending) = retained {
             pending
         } else {
-            let event = receiver.recv().await.map_err(|_| CodexErr::InternalAgentDied)?;
+            let event = receiver
+                .recv()
+                .await
+                .map_err(|_| CodexErr::InternalAgentDied)?;
             let completion = publications.take(&event);
             PendingEvent { event, completion }
         };
@@ -189,7 +192,10 @@ impl PublicEventDelivery {
         // channel item. Only the caller chooses when to observe its owner.
         Ok(EventDelivery {
             event: pending.event,
-            terminalization: pending.completion.map(TerminalEventCompletion::owned).unwrap_or_default(),
+            terminalization: pending
+                .completion
+                .map(TerminalEventCompletion::owned)
+                .unwrap_or_default(),
         })
     }
 

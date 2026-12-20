@@ -79,10 +79,7 @@ impl QueuedItemService {
         let completion = thread.pending_admission_fence_completion();
         // Rechecks use the current bounded scheduler even after the owner
         // clears, so they retain registration order with queued idle work.
-        if matches!(wake, IdleWake::AdmissionRecheck)
-            || cleanup.is_some()
-            || completion.is_some()
-        {
+        if matches!(wake, IdleWake::AdmissionRecheck) || cleanup.is_some() || completion.is_some() {
             let generation = cleanup.as_ref().map(|(generation, _)| *generation);
             let weak_thread = Arc::downgrade(&thread);
             let mut pending = self
@@ -96,9 +93,9 @@ impl QueuedItemService {
             });
             let waits = pending.entry(thread_id).or_default();
             if generation.is_some_and(|generation| {
-                waits.iter().any(|wait| {
-                    wait.generation == generation && wait.thread.ptr_eq(&weak_thread)
-                })
+                waits
+                    .iter()
+                    .any(|wait| wait.generation == generation && wait.thread.ptr_eq(&weak_thread))
             }) {
                 return;
             }

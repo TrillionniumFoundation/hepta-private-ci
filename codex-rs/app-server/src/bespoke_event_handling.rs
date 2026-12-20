@@ -141,14 +141,21 @@ pub(crate) async fn prepare_bespoke_event_delivery(
     thread_state: &Arc<tokio::sync::Mutex<ThreadState>>,
     listener_cancel: &mut oneshot::Receiver<()>,
 ) -> ControlFlow<(), Event> {
-    if matches!(&delivery.event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_)) {
+    if matches!(
+        &delivery.event.msg,
+        EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_)
+    ) {
         outgoing.abort_pending_server_requests().await;
         respond_to_pending_interrupts(thread_state, outgoing).await;
         match wait_for_terminalization_or_listener_cancel(
-            delivery.terminalization.wait_or_terminated(conversation.wait_until_terminated()),
+            delivery
+                .terminalization
+                .wait_or_terminated(conversation.wait_until_terminated()),
             listener_cancel,
-        ).await {
-            ControlFlow::Continue(Ok(())) => {},
+        )
+        .await
+        {
+            ControlFlow::Continue(Ok(())) => {}
             ControlFlow::Continue(Err(_)) | ControlFlow::Break(()) => return ControlFlow::Break(()),
         }
     }
@@ -3404,12 +3411,14 @@ mod tests {
                     Event {
                         id: "retired-listener-turn".to_string(),
                         msg,
-                    }.into(),
+                    }
+                    .into(),
                     &conversation,
                     &outgoing,
                     &thread_state,
                     &mut cancel_rx,
-                ).await?;
+                )
+                .await?;
                 apply_bespoke_event_handling(
                     event,
                     conversation_id,
@@ -3420,9 +3429,11 @@ mod tests {
                     thread_watch_manager.clone(),
                     Arc::new(tokio::sync::Semaphore::new(/*permits*/ 1)),
                     "test-provider".to_string(),
-                ).await;
+                )
+                .await;
                 ControlFlow::Continue(())
-            }.await;
+            }
+            .await;
 
             assert_eq!(handling, ControlFlow::Break(()));
             let interrupt_response = recv_broadcast_message(&mut rx).await?;

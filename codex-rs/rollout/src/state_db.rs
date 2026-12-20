@@ -73,9 +73,7 @@ pub async fn init_bound(config: &mut impl RolloutConfigMut) -> Option<StateDbHan
 }
 
 /// Fallible initialization that binds configuration only after all startup checks.
-pub async fn try_init_bound(
-    config: &mut impl RolloutConfigMut,
-) -> anyhow::Result<StateDbHandle> {
+pub async fn try_init_bound(config: &mut impl RolloutConfigMut) -> anyhow::Result<StateDbHandle> {
     let runtime = try_init(&*config).await?;
     config.set_sqlite_config(runtime.sqlite().clone());
     Ok(runtime)

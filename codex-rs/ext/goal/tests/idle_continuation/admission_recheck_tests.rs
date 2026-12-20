@@ -25,8 +25,7 @@ async fn seed_active_goal_without_notification(
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn interrupted_idle_and_recheck_do_not_reserve_continuation_capacity()
--> anyhow::Result<()> {
+async fn interrupted_idle_and_recheck_do_not_reserve_continuation_capacity() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("interrupted-hint")).await;
@@ -121,8 +120,8 @@ async fn interrupted_idle_and_recheck_do_not_reserve_continuation_capacity()
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn admission_recheck_keeps_queued_priority_after_the_owner_is_released()
--> anyhow::Result<()> {
+async fn admission_recheck_keeps_queued_priority_after_the_owner_is_released() -> anyhow::Result<()>
+{
     use core_test_support::streaming_sse::StreamingSseChunk;
     use core_test_support::streaming_sse::start_streaming_sse_server;
 
@@ -205,7 +204,9 @@ async fn admission_recheck_keeps_queued_priority_after_the_owner_is_released()
                 let _ = automatic_tx.send(());
             },
         )?;
-        release_queue.send(()).expect("queued callback remains live");
+        release_queue
+            .send(())
+            .expect("queued callback remains live");
         let submission = submitted_rx.await??;
         assert!(matches!(submission, StartIfIdleSubmission::Started { .. }));
         automatic_rx.await?;

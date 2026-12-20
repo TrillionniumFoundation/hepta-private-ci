@@ -49,10 +49,7 @@ impl GoalRuntimeHandle {
         let completion = thread.pending_admission_fence_completion();
         // A recheck can arrive after the fence has cleared while queued work
         // still owns an ordering slot. It must join the same bounded queue.
-        if matches!(wake, IdleWake::AdmissionRecheck)
-            || cleanup.is_some()
-            || completion.is_some()
-        {
+        if matches!(wake, IdleWake::AdmissionRecheck) || cleanup.is_some() || completion.is_some() {
             let generation = cleanup.as_ref().map(|(generation, _)| *generation);
             let weak_thread = Arc::downgrade(&thread);
             let mut pending = self

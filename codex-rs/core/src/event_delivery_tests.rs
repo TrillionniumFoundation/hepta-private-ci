@@ -15,7 +15,9 @@ struct ReceiverFixture {
 
 impl ReceiverFixture {
     async fn recv_delivery(&self) -> CodexResult<EventDelivery> {
-        self.delivery.next_with_completion(&self.receiver, &self.publications).await
+        self.delivery
+            .next_with_completion(&self.receiver, &self.publications)
+            .await
     }
 
     async fn recv(&self) -> CodexResult<Event> {
@@ -26,11 +28,14 @@ impl ReceiverFixture {
 fn unbounded() -> (EventSender, ReceiverFixture) {
     let (sender, receiver) = async_channel::unbounded();
     let publications = TerminalPublications::default();
-    (EventSender::new(sender, publications.clone()), ReceiverFixture {
-        receiver,
-        publications,
-        delivery: Default::default(),
-    })
+    (
+        EventSender::new(sender, publications.clone()),
+        ReceiverFixture {
+            receiver,
+            publications,
+            delivery: Default::default(),
+        },
+    )
 }
 
 fn aborted_event() -> Event {
@@ -162,13 +167,19 @@ async fn mcp_events_and_terminal_witness_use_one_ordered_queue() {
 async fn explicit_receive_keeps_a_terminal_retained_by_cancelled_ordinary_receive() {
     let (sender, receiver) = unbounded();
     let completion = StartTransitionCompletion::new();
-    sender.send_delivery(EventDelivery {
-        event: aborted_event(),
-        terminalization: TerminalEventCompletion::owned(Arc::clone(&completion)),
-    }).await.expect("terminal event");
+    sender
+        .send_delivery(EventDelivery {
+            event: aborted_event(),
+            terminalization: TerminalEventCompletion::owned(Arc::clone(&completion)),
+        })
+        .await
+        .expect("terminal event");
     {
-        let stopped = futures::FutureExt::shared(futures::FutureExt::boxed(std::future::pending::<()>()));
-        let wait = receiver.delivery.next(&receiver.receiver, &receiver.publications, stopped);
+        let stopped =
+            futures::FutureExt::shared(futures::FutureExt::boxed(std::future::pending::<()>()));
+        let wait = receiver
+            .delivery
+            .next(&receiver.receiver, &receiver.publications, stopped);
         tokio::pin!(wait);
         assert!(poll!(wait.as_mut()).is_pending());
     }
@@ -183,9 +194,16 @@ async fn explicit_receive_keeps_a_terminal_retained_by_cancelled_ordinary_receiv
 async fn dead_loop_does_not_certify_an_explicit_terminal_witness() {
     let completion = StartTransitionCompletion::new();
     let witness = TerminalEventCompletion::owned(Arc::clone(&completion));
-    assert!(matches!(witness.wait_or_terminated(std::future::ready(())).await,
-        Err(error) if matches!(error.details(), codex_protocol::error::CodexErrorDetails::InternalAgentDied)));
+    assert!(
+        matches!(witness.wait_or_terminated(std::future::ready(())).await,
+        Err(error) if matches!(error.details(), codex_protocol::error::CodexErrorDetails::InternalAgentDied))
+    );
     assert!(poll!(Box::pin(witness.wait())).is_pending());
     completion.complete();
-    assert!(witness.wait_or_terminated(std::future::ready(())).await.is_ok());
+    assert!(
+        witness
+            .wait_or_terminated(std::future::ready(()))
+            .await
+            .is_ok()
+    );
 }

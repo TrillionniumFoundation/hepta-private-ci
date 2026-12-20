@@ -125,7 +125,12 @@ fn current_outcome_comes_from_durable_owner_and_survives_exact_reopen() {
     let fixture = Fixture::new();
     let (mut writer, clock) = current_writer(&fixture);
     append_decision(&mut writer);
-    append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+    append_observed(
+        &mut writer,
+        outcome(
+            "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+        ),
+    );
     let token = resolve(&writer, "observed").unwrap();
     let before = (
         token.outcome().clone(),
@@ -189,7 +194,12 @@ fn current_outcome_rejects_corrected_and_unlearned_sources() {
         let fixture = Fixture::new();
         let (mut writer, _) = current_writer(&fixture);
         append_decision(&mut writer);
-        append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+        append_observed(
+            &mut writer,
+            outcome(
+                "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+            ),
+        );
         resolve(&writer, "observed")
             .unwrap()
             .ensure_current()
@@ -214,7 +224,12 @@ fn current_outcome_rechecks_installed_actor_roles_credentials_and_controllers() 
         let fixture = Fixture::new();
         let (mut writer, _) = current_writer(&fixture);
         append_decision(&mut writer);
-        append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+        append_observed(
+            &mut writer,
+            outcome(
+                "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+            ),
+        );
         resolve(&writer, "observed")
             .unwrap()
             .ensure_current()
@@ -246,7 +261,12 @@ fn owner_clock_rechecks_expiry_and_rejects_time_regression() {
     let fixture = Fixture::new();
     let (mut writer, clock) = current_writer(&fixture);
     append_decision(&mut writer);
-    append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+    append_observed(
+        &mut writer,
+        outcome(
+            "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+        ),
+    );
     let token = resolve(&writer, "observed").unwrap();
     assert_eq!(token.valid_until_unix_seconds(), 89);
     clock.0.store(/*val*/ 89, Ordering::SeqCst);
@@ -266,7 +286,9 @@ fn unacknowledged_tail_cannot_supply_current_evidence_before_exact_retry() {
     let (mut writer, clock) = current_writer(&fixture);
     let decision = append_decision(&mut writer);
     let witnessed_length = fixture.file("witness").metadata().unwrap().len();
-    let request = outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1);
+    let request = outcome(
+        "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+    );
     let evidence = sign(
         writer.verifier(),
         "observer",
@@ -274,7 +296,12 @@ fn unacknowledged_tail_cannot_supply_current_evidence_before_exact_retry() {
         &outcome_signing_payload_v2(&request),
     );
     writer
-        .append_outcome(decision.chain_digest, request.clone(), &evidence, /*now*/ 50)
+        .append_outcome(
+            decision.chain_digest,
+            request.clone(),
+            &evidence,
+            /*now*/ 50,
+        )
         .unwrap();
     drop(writer);
     let witness_file = fixture.file("witness");
@@ -329,12 +356,19 @@ fn current_outcome_requires_the_exact_activation_floor_without_writes() {
     let fixture = Fixture::new();
     let (mut writer, clock) = current_writer(&fixture);
     append_decision(&mut writer);
-    append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+    append_observed(
+        &mut writer,
+        outcome(
+            "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+        ),
+    );
     let before = current_writer_state(&mut writer);
     clock.0.store(/*val*/ 49, Ordering::SeqCst);
     assert!(matches!(
         resolve(&writer, "observed"),
-        Err(ProductionLedgerError::Evidence(SignedEvidenceError::ValidityWindow))
+        Err(ProductionLedgerError::Evidence(
+            SignedEvidenceError::ValidityWindow
+        ))
     ));
     clock.0.store(/*val*/ 50, Ordering::SeqCst);
     let token = resolve(&writer, "observed").unwrap();
@@ -349,7 +383,12 @@ fn current_outcome_rejects_the_exact_distribution_expiry_without_writes() {
     let fixture = Fixture::new();
     let (mut writer, clock) = current_writer(&fixture);
     append_decision(&mut writer);
-    append_observed(&mut writer, outcome("observed", "outcome", /*predecessor*/ None, /*value*/ 1));
+    append_observed(
+        &mut writer,
+        outcome(
+            "observed", "outcome", /*predecessor*/ None, /*value*/ 1,
+        ),
+    );
     let before = current_writer_state(&mut writer);
     clock.0.store(/*val*/ 89, Ordering::SeqCst);
     let token = resolve(&writer, "observed").unwrap();
@@ -358,7 +397,9 @@ fn current_outcome_rejects_the_exact_distribution_expiry_without_writes() {
     clock.0.store(/*val*/ 90, Ordering::SeqCst);
     assert!(matches!(
         token.ensure_current(),
-        Err(ProductionLedgerError::Evidence(SignedEvidenceError::ValidityWindow))
+        Err(ProductionLedgerError::Evidence(
+            SignedEvidenceError::ValidityWindow
+        ))
     ));
     drop(token);
     assert_eq!(current_writer_state(&mut writer), before);

@@ -1,10 +1,10 @@
 use super::*;
 use crate::bespoke_event_handling::prepare_bespoke_event_delivery;
-use std::ops::ControlFlow;
 use crate::extensions::send_thread_warning;
 use codex_app_server_protocol::ThreadQueueChangedNotification;
 use codex_extension_api::ThreadIdleCause;
 use codex_protocol::config_types::MultiAgentMode;
+use std::ops::ControlFlow;
 
 pub(super) const THREAD_UNLOADING_DELAY: Duration = Duration::from_secs(30 * 60);
 
