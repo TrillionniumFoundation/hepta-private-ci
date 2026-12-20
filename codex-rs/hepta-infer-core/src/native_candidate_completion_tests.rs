@@ -136,11 +136,12 @@ fn exact_source_and_unknown_usage_survive_prepare_commit_and_reopen() {
     assert_eq!(checked(fs::read(&fixture.0)), journal);
     drop(control);
     let mut control = fixture.open();
-    assert_eq!(control.native_candidate("fixture-candidate"), Some(&prepared));
-    let committed = checked(control.commit_native_candidate(
-        "fixture-candidate",
-        &prepared.preparation_digest,
-    ));
+    assert_eq!(
+        control.native_candidate("fixture-candidate"),
+        Some(&prepared)
+    );
+    let committed =
+        checked(control.commit_native_candidate("fixture-candidate", &prepared.preparation_digest));
     let mut expected = prepared;
     expected.phase = NativeCandidatePhaseV1::Committed;
     assert_eq!(committed, expected);
@@ -151,10 +152,9 @@ fn exact_source_and_unknown_usage_survive_prepare_commit_and_reopen() {
     let mut control = fixture.open();
     let journal = checked(fs::read(&fixture.0));
     assert_eq!(
-        checked(control.commit_native_candidate(
-            "fixture-candidate",
-            &committed.preparation_digest,
-        )),
+        checked(
+            control.commit_native_candidate("fixture-candidate", &committed.preparation_digest,)
+        ),
         committed
     );
     assert_eq!(checked(fs::read(&fixture.0)), journal);
@@ -224,10 +224,8 @@ fn source_refinement_fences_prepared_commit_and_replay() {
     let mut control = fixture.open();
     start(&mut control, "source");
     let source = checked(control.settle_native("source", output()));
-    let prepared = checked(control.prepare_native_candidate(
-        binding(&source),
-        output().output.into_bytes(),
-    ));
+    let prepared =
+        checked(control.prepare_native_candidate(binding(&source), output().output.into_bytes()));
     let mut refined = output();
     refined.observed_output_tokens = Some(9);
     checked(control.settle_native("source", refined));
@@ -237,7 +235,10 @@ fn source_refinement_fences_prepared_commit_and_replay() {
         Err(Error::StaleRevision)
     );
     assert_eq!(checked(fs::read(&fixture.0)), journal);
-    assert_eq!(control.native_candidate("fixture-candidate"), Some(&prepared));
+    assert_eq!(
+        control.native_candidate("fixture-candidate"),
+        Some(&prepared)
+    );
     assert!(control.native_candidate.pending_commit_bytes() > 0);
     drop(control);
     let mut control = fixture.open();

@@ -52,10 +52,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 2 => OutputGenerationProfile::V2(NativeGenerationProfileV2::from_json(&bytes)?),
                 _ => return Err("unsupported generation profile schema_version".into()),
             };
-            Ok::<_, Box<dyn std::error::Error + Send + Sync>>((
-                generation.session_id,
-                profile,
-            ))
+            Ok::<_, Box<dyn std::error::Error + Send + Sync>>((generation.session_id, profile))
         })
         .transpose()?;
     let intelligence = options

@@ -295,9 +295,13 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
                     "version": report["steps"][1]["version"],
                 })
             );
-            assert!(observed.requests()[2].body_json().to_string().contains(
-                report["profile_digest"].as_str().ok_or("missing V2 digest")?
-            ));
+            assert!(
+                observed.requests()[2].body_json().to_string().contains(
+                    report["profile_digest"]
+                        .as_str()
+                        .ok_or("missing V2 digest")?
+                )
+            );
         }
         if let Some(first) = original.get(request_id) {
             if index == 4 {

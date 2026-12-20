@@ -138,7 +138,7 @@ impl AppServerModelDriver {
                         || durable.native_record(&latest.request.request_id) != Some(latest)
                     {
                         return Err(
-                            "local completion no longer matches the evaluated candidate".into(),
+                            "local completion no longer matches the evaluated candidate".into()
                         );
                     }
                     let existing = durable.native_candidate(&step.request_id).cloned();
@@ -156,12 +156,13 @@ impl AppServerModelDriver {
                         || source.request.worker_generation != self.config.generation
                         || source.request.model != self.config.model
                         || source.state != NativeReservationState::Released
-                        || !source.observation.as_ref().is_some_and(|output| {
-                            output.succeeded() && output.output == previous
-                        })
+                        || !source
+                            .observation
+                            .as_ref()
+                            .is_some_and(|output| output.succeeded() && output.output == previous)
                     {
                         return Err(
-                            "local completion source identity or observation changed".into(),
+                            "local completion source identity or observation changed".into()
                         );
                     }
                     let decision_bytes = serde_json::to_vec(&json!({
@@ -202,10 +203,11 @@ impl AppServerModelDriver {
                     };
                     completion = Some(prepared.clone());
                     commit_attempted = true;
-                    completion = Some(durable.commit_native_candidate(
-                        &step.request_id,
-                        &prepared.preparation_digest,
-                    )?);
+                    completion =
+                        Some(durable.commit_native_candidate(
+                            &step.request_id,
+                            &prepared.preparation_digest,
+                        )?);
                     control.observe_emission(GenerationCompletionEvidenceV1 {
                         session_id: config.session_id,
                         version: decision.version,
@@ -221,8 +223,7 @@ impl AppServerModelDriver {
                         || matches!(
                             error.downcast_ref::<OwnerError>(),
                             Some(OwnerError::Io(_) | OwnerError::WriterUnavailable)
-                        )
-                    {
+                        ) {
                         GenerationExecutionStopV1::Indeterminate
                     } else {
                         GenerationExecutionStopV1::Rejected
