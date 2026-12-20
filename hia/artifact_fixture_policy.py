@@ -24,7 +24,7 @@ STAGES = (
 )
 # Updated only after reviewing and executing the exact parent/recorder sources.
 SOURCE_SHA256 = {
-    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": "637123e86774fc49cd2753e9b8b3b00a2170c4c38804fa5e17ac3caede7e0cc2",
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": "9a1a3db133f94735c4b1435d866fb574c648278b01e27f5675081de1f60a5e8b",
     "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs": "582f87b1e2c4e35e0bc6d3b9cc12478d5d3e28345c0e904a6018880cb5fe26fe",
     "codex-rs/hepta-learning-artifacts/src/artifact_fixture_evidence.rs": "558d56b7aeceab88c555cd256f9d843030fa0e89dd4b657eefc2ada90be88769",
 }
