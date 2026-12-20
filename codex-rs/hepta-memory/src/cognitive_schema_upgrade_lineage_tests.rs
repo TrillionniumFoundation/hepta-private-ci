@@ -21,31 +21,57 @@ async fn historical_0017_and_current_0021_preserve_every_prior_ledger_column() {
         let transition = prepared.transition().clone();
         assert_eq!(transition.old_anchor(), &f.old);
         assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
-        let store = prepared.activate(&f.host, &f.authority, &f.verifier).await.unwrap();
+        let store = prepared
+            .activate(&f.host, &f.authority, &f.verifier)
+            .await
+            .unwrap();
         let actual = ledger(&store.pool).await;
-        assert_eq!(actual.iter().map(|row| row.0).collect::<Vec<_>>(), (1..=23).collect::<Vec<_>>());
+        assert_eq!(
+            actual.iter().map(|row| row.0).collect::<Vec<_>>(),
+            (1..=23).collect::<Vec<_>>()
+        );
         for old in &old_ledger {
             let mut expected = old.clone();
             if version == 17 && old.0 >= 16 {
                 expected.0 += 6;
             }
-            let row = actual.iter().find(|row| row.0 == expected.0).expect("retained migration row");
-            assert_eq!(row, &expected, "only the explicitly approved fork version may relocate");
+            let row = actual
+                .iter()
+                .find(|row| row.0 == expected.0)
+                .expect("retained migration row");
+            assert_eq!(
+                row, &expected,
+                "only the explicitly approved fork version may relocate"
+            );
         }
-        assert_eq!(store.recovery_anchor().await.unwrap(), *transition.new_anchor());
+        assert_eq!(
+            store.recovery_anchor().await.unwrap(),
+            *transition.new_anchor()
+        );
         let source: Vec<u8> = sqlx::query_scalar("SELECT content FROM source_ledger")
-            .fetch_one(&store.pool).await.unwrap();
+            .fetch_one(&store.pool)
+            .await
+            .unwrap();
         assert_eq!(source, b"retained old bytes\0including a NUL");
-        assert_eq!(f.host.current_witness(&f.owner).unwrap(),
-            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(transition.clone()));
+        assert_eq!(
+            f.host.current_witness(&f.owner).unwrap(),
+            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(transition.clone())
+        );
         store.close().await;
         assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
         let reopened = CognitiveStore::open_with_recovery(
-            &f.layout, CognitiveRecoveryRequirement::ExactCurrentCut(transition.new_anchor()),
-            &f.authority, &f.verifier,
-        ).await.unwrap();
+            &f.layout,
+            CognitiveRecoveryRequirement::ExactCurrentCut(transition.new_anchor()),
+            &f.authority,
+            &f.verifier,
+        )
+        .await
+        .unwrap();
         assert_eq!(ledger(&reopened.pool).await, actual);
-        assert_eq!(reopened.recovery_anchor().await.unwrap(), *transition.new_anchor());
+        assert_eq!(
+            reopened.recovery_anchor().await.unwrap(),
+            *transition.new_anchor()
+        );
         reopened.close().await;
     }
 }
@@ -64,16 +90,27 @@ async fn independently_retained_cut_cannot_waive_exact_historical_ledger_identit
         let old_profile = profile::historical(&f.old).unwrap();
         let mut transaction = pool.begin().await.unwrap();
         let changed = super::super::super::capture_profile(
-            &mut transaction, &f.owner, &old_profile.objects, old_profile.oracle,
-        ).await.unwrap();
+            &mut transaction,
+            &f.owner,
+            &old_profile.objects,
+            old_profile.oracle,
+        )
+        .await
+        .unwrap();
         transaction.rollback().await.unwrap();
         pool.close().await;
-        f.host.write(&CognitiveSchemaUpgradeWitnessV1::CurrentAnchor(changed));
+        f.host
+            .write(&CognitiveSchemaUpgradeWitnessV1::CurrentAnchor(changed));
         let before = std::fs::read(&f.source_path).unwrap();
-        assert!(CognitiveStore::prepare_schema_upgrade(
-            &f.layout, &f.host, &f.authority, &f.verifier,
-        ).await.is_err());
+        assert!(
+            CognitiveStore::prepare_schema_upgrade(&f.layout, &f.host, &f.authority, &f.verifier,)
+                .await
+                .is_err()
+        );
         assert_eq!(std::fs::read(&f.source_path).unwrap(), before);
-        assert_eq!(resolve_active_database_path(f.layout.cognitive_root()).unwrap(), f.source_path);
+        assert_eq!(
+            resolve_active_database_path(f.layout.cognitive_root()).unwrap(),
+            f.source_path
+        );
     }
 }

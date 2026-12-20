@@ -243,13 +243,20 @@ impl<C: AnchorWitnessStore, S: AnchorWitnessStore>
         let (observation, source_publication) = match wire::mode(&self.context)? {
             wire::Mode::Selection => (selection.clone(), None),
             wire::Mode::NextUse => {
-                let before = crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.source, &self.identity, &self.cell.task.source().scope.run_id)?;
+                let before = crate::CircuitTaskSourceReadbackV1::read_run_publication(
+                    &self.source,
+                    &self.identity,
+                    &self.cell.task.source().scope.run_id,
+                )?;
                 let prefix =
                     LearningIterationCoordinatorV1::from_snapshot(self.context.prefix.clone())?;
                 let observed =
                     cell.read_learning_next_use(&prefix, &self.source, &self.identity)?;
-                if crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.source, &self.identity, &self.cell.task.source().scope.run_id)?
-                    != before
+                if crate::CircuitTaskSourceReadbackV1::read_run_publication(
+                    &self.source,
+                    &self.identity,
+                    &self.cell.task.source().scope.run_id,
+                )? != before
                 {
                     return Err(Error::Binding("original C source changed during read"));
                 }

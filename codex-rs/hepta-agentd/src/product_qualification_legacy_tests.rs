@@ -22,7 +22,10 @@ fn historical_publication_reopens_original_bytes_without_current_cohort_authorit
     assert_eq!(first.decision(), &fixture.decision);
     assert_eq!(first.temporal_execution_digest(), fixture.execution_digest);
     assert_eq!(first.original_record(), fixture.record);
-    assert_eq!(first.publication_digest(), Digest32::of_bytes(&fixture.record));
+    assert_eq!(
+        first.publication_digest(),
+        Digest32::of_bytes(&fixture.record)
+    );
     assert!(!first.authority().grants_any());
     assert_eq!(fixture.current.provider_calls, (1, 1));
     // The old key/signatures cannot be admitted through the current API.
@@ -58,7 +61,10 @@ fn historical_reader_revalidates_trust_and_never_falls_back_across_versions() {
     fixture.current.verifier = checked(LearningEvidenceVerifierV1::new(revoked));
     assert!(fixture.readback(&mut owner).is_err());
     fixture.current.verifier = original_verifier;
-    assert_eq!(checked(fixture.readback(&mut owner)).original_record(), fixture.record);
+    assert_eq!(
+        checked(fixture.readback(&mut owner)).original_record(),
+        fixture.record
+    );
     drop(owner);
     assert_eq!(publication_bytes(&path), before);
     let (_fixture, source_after) = fixture.snapshot_sources();
@@ -69,8 +75,11 @@ fn historical_reader_revalidates_trust_and_never_falls_back_across_versions() {
     let (mut fixture, source_before) = fixture.snapshot_sources();
     let owner = recover_publication(&path);
     let (mut owner, before) = snapshot_publication(owner, &path);
-    assert!(matches!(fixture.readback(&mut owner),
-        Err(OriginalProductQualificationErrorV1::Binding("legacy qualification record format"))
+    assert!(matches!(
+        fixture.readback(&mut owner),
+        Err(OriginalProductQualificationErrorV1::Binding(
+            "legacy qualification record format"
+        ))
     ));
     drop(owner);
     assert_eq!(publication_bytes(&path), before);
@@ -96,8 +105,11 @@ fn historical_execution_signature_and_current_cohort_bytes_remain_mandatory() {
     let (mut fixture, source_before) = fixture.snapshot_sources();
     let owner = recover_publication(&path);
     let (mut owner, before) = snapshot_publication(owner, &path);
-    assert!(matches!(fixture.current.readback(&mut owner),
-        Err(OriginalProductQualificationErrorV1::Binding("conflicting complete qualification material"))
+    assert!(matches!(
+        fixture.current.readback(&mut owner),
+        Err(OriginalProductQualificationErrorV1::Binding(
+            "conflicting complete qualification material"
+        ))
     ));
     assert!(fixture.readback(&mut owner).is_err());
     drop(owner);

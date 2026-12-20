@@ -20,9 +20,9 @@ use ed25519_dalek::SigningKey;
 
 use super::*;
 use crate::CellQ24TrainingOutcomeV1;
+use crate::OriginalCellQ24TrainingStageV1 as Stage;
 use crate::ProfiledCellQ24TrainingSourceV1 as OriginalCellQ24TrainingSourceV1;
 use crate::ProfiledCellQ24TrainingStageErrorV1 as StageError;
-use crate::OriginalCellQ24TrainingStageV1 as Stage;
 
 #[path = "cell_q24_dataset_training_ingress_support_tests.rs"]
 mod fixtures;

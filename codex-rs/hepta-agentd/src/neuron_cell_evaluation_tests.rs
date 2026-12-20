@@ -14,10 +14,10 @@ use support::*;
 pub(crate) mod learning;
 #[path = "neuron_cell_evaluation_owner_tests.rs"]
 mod original_owner;
-#[path = "neuron_cell_evaluation_readback_tests.rs"]
-mod readback;
 #[path = "product_qualification_owner_tests.rs"]
 mod original_qualification;
+#[path = "neuron_cell_evaluation_readback_tests.rs"]
+mod readback;
 
 struct FileSink {
     file: std::fs::File,

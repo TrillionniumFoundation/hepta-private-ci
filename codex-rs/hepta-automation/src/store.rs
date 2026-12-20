@@ -1419,9 +1419,11 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
             // Independent Circuit V2 and native cursor histories used v20.
             // The canonical provider identity migration still runs at version 20.
             20 if MIGRATOR.iter().any(|migration| {
-                migration.version == 27
-                    && migration.checksum.as_ref() == checksum.as_slice()
-            }) => 27,
+                migration.version == 27 && migration.checksum.as_ref() == checksum.as_slice()
+            }) =>
+            {
+                27
+            }
             20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };

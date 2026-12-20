@@ -140,7 +140,9 @@ async fn effect_clock_absence_requeues_only_after_other_fresh_admission_is_refus
                 "record-absence",
             ),
             async {
-                second_start.await.expect("absence attempt already admitted");
+                second_start
+                    .await
+                    .expect("absence attempt already admitted");
                 let result = claim
                     .execute_authorized_effect_async(
                         &mut entered_driver,
@@ -366,7 +368,10 @@ async fn effect_clock_absence_requeues_only_after_other_fresh_admission_is_refus
             .expect("refused attempt was never dispatched")
             .is_none()
     );
-    assert_eq!(std::fs::read(witness).expect("one physical effect"), EFFECT_PAYLOAD);
+    assert_eq!(
+        std::fs::read(witness).expect("one physical effect"),
+        EFFECT_PAYLOAD
+    );
     assert_eq!(calls.load(Ordering::SeqCst), 1);
     assert_eq!(
         authority

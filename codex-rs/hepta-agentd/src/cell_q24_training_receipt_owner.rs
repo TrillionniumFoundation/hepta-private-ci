@@ -54,12 +54,12 @@ mod stage;
 pub use stage::OriginalCellQ24TrainingCompletionV1;
 pub use stage::OriginalCellQ24TrainingStageErrorV1;
 pub use stage::OriginalCellQ24TrainingStageV1;
-pub use stage::ProfiledCellQ24TrainingSourceV1;
-pub use stage::ProfiledCellQ24TrainingStageErrorV1;
 #[cfg(target_os = "linux")]
 pub(crate) use stage::OriginalQ24TrainingOperationEvidenceV1;
 #[cfg(target_os = "linux")]
 pub(crate) use stage::OriginalQ24TrainingOperationV1;
+pub use stage::ProfiledCellQ24TrainingSourceV1;
+pub use stage::ProfiledCellQ24TrainingStageErrorV1;
 #[cfg(target_os = "linux")]
 pub use stage::SourceBoundCellQ24TrainingStageV1;
 

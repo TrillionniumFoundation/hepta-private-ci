@@ -1,5 +1,6 @@
 use crate::RolloutItem;
 use crate::config::RolloutConfig;
+use crate::config::RolloutConfigMut;
 use crate::config::RolloutConfigView;
 use crate::list::Cursor;
 use crate::list::SortDirection;
@@ -59,6 +60,25 @@ pub async fn init(config: &impl RolloutConfigView) -> Option<StateDbHandle> {
 pub async fn try_init(config: &impl RolloutConfigView) -> anyhow::Result<StateDbHandle> {
     let config = RolloutConfig::from_view(config);
     try_init_with_roots(config.codex_home, config.sqlite, config.model_provider_id).await
+}
+
+/// Initialize local state and bind the caller's configuration to the opened runtime.
+///
+/// On success, only the SQLite configuration is replaced with the identity of
+/// that same runtime. On failure, the requested configuration is unchanged.
+pub async fn init_bound(config: &mut impl RolloutConfigMut) -> Option<StateDbHandle> {
+    let runtime = init(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Some(runtime)
+}
+
+/// Fallible initialization that binds configuration only after all startup checks.
+pub async fn try_init_bound(
+    config: &mut impl RolloutConfigMut,
+) -> anyhow::Result<StateDbHandle> {
+    let runtime = try_init(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Ok(runtime)
 }
 
 async fn try_init_with_roots(
@@ -231,6 +251,16 @@ pub async fn get_state_db(config: &impl RolloutConfigView) -> Option<StateDbHand
         }
     };
     require_backfill_complete(runtime, config.sqlite_config().home()).await
+}
+
+/// Open a ready database and bind configuration to its frozen runtime identity.
+///
+/// Missing databases, failed opens, and incomplete backfills leave the caller's
+/// requested configuration unchanged. This does not perform rollout backfill.
+pub async fn get_state_db_bound(config: &mut impl RolloutConfigMut) -> Option<StateDbHandle> {
+    let runtime = get_state_db(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Some(runtime)
 }
 
 /// Build a SQLite telemetry recorder backed by an OTEL metrics client.
@@ -758,3 +788,7 @@ pub async fn touch_thread_updated_at(
 #[cfg(test)]
 #[path = "state_db_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "state_db_config_binding_tests.rs"]
+mod config_binding_tests;

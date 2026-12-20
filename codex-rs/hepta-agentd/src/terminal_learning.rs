@@ -371,7 +371,7 @@ fn fit_native(
         &request.dataset_evidence,
         projected_now(now, started),
     )
-        .map_err(owner_error)?;
+    .map_err(owner_error)?;
     if dataset.snapshot.dataset_digest != request.expected_dataset_digest {
         return Err(TerminalLearningErrorV1::Conflict);
     }

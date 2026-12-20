@@ -78,34 +78,40 @@ impl<W: AnchorWitnessStore> ProfiledCellQ24TrainingSourceV1<W> {
             || profile.cell_id != request.cell_id
             || profile.objective_digest != request.envelope.objective_digest
             || profile.selected_bundle
-                != request
-                    .selected_bundle
-                    .digest()
-                    .map_err(|_| OriginalCellQ24TrainingStageErrorV1::Binding("original selected bundle"))?
+                != request.selected_bundle.digest().map_err(|_| {
+                    OriginalCellQ24TrainingStageErrorV1::Binding("original selected bundle")
+                })?
         {
             return Err(OriginalCellQ24TrainingStageErrorV1::Binding(
                 "original Dataset and training request",
-            ).into());
+            )
+            .into());
         }
         self.material
             .require_request_source(&request.source_run_id, request.completed_task_receipt)?;
-        let mut ledger = self.ledger.try_lock()
+        let mut ledger = self
+            .ledger
+            .try_lock()
             .map_err(|_| OriginalCellQ24TrainingStageErrorV1::CommitUncertain)?;
         // The compatibility material's logical snapshot is not physical CURRENT.
         // Use the same held durable Ledger and independent witness on both sides
         // of the complete profile/source read. Segmented custody is rejected by
         // the existing concrete API until it has an equivalent CURRENT protocol.
-        let before = ledger.read_current_durable_snapshot()
+        let before = ledger
+            .read_current_durable_snapshot()
             .map_err(ProfiledCellQ24DatasetErrorV1::from)?;
-        self.material.revalidate(&ledger, &self.source, &self.identity)?;
-        let after = ledger.read_current_durable_snapshot()
+        self.material
+            .revalidate(&ledger, &self.source, &self.identity)?;
+        let after = ledger
+            .read_current_durable_snapshot()
             .map_err(ProfiledCellQ24DatasetErrorV1::from)?;
         if before.head_digest != after.head_digest
             || before.records().len() != after.records().len()
         {
             return Err(ProfiledCellQ24DatasetErrorV1::Binding(
                 "original durable ledger changed across source read",
-            ).into());
+            )
+            .into());
         }
         Ok(())
     }
@@ -140,19 +146,13 @@ impl<TW: AnchorWitnessStore + Send + 'static, RW: AnchorWitnessStore + Send + 's
         // on that owner's actual capture; this legacy profile creates no proof.
         let (completed, new_work_started_at) = self
             .in_lane(move |owners, _source| {
-                Ok(owners.execute_profiled_training(
-                    &source,
-                    &cancellation,
-                    operation_started_at,
-                ))
+                Ok(owners.execute_profiled_training(&source, &cancellation, operation_started_at))
             })
             .await??;
         if let Some(started_at) = new_work_started_at {
             let fresh_now = super::super::now()
                 .map_err(|_| OriginalCellQ24TrainingStageErrorV1::CommitUncertain)?;
-            if fresh_now < started_at
-                || fresh_now >= dataset.request.envelope.expiry_unix_seconds
-            {
+            if fresh_now < started_at || fresh_now >= dataset.request.envelope.expiry_unix_seconds {
                 return Err(OriginalCellQ24TrainingStageErrorV1::CommitUncertain.into());
             }
         }
@@ -167,9 +167,8 @@ impl<TW: AnchorWitnessStore + Send + 'static, RW: AnchorWitnessStore + Send + 's
         source: ProfiledCellQ24TrainingSourceV1<W>,
     ) -> Result<OriginalCellQ24TrainingCompletionV1, Error> {
         self.require_dataset(dataset)?;
-        self.in_lane(move |owners, _source| {
-            Ok(owners.read_profiled_completion(&source))
-        }).await?
+        self.in_lane(move |owners, _source| Ok(owners.read_profiled_completion(&source)))
+            .await?
     }
 
     pub async fn receipt_attestation_from_original_dataset<
@@ -184,7 +183,8 @@ impl<TW: AnchorWitnessStore + Send + 'static, RW: AnchorWitnessStore + Send + 's
         if &completed.receipt != expected {
             return Err(OriginalCellQ24TrainingStageErrorV1::Binding(
                 "exact original Training receipt",
-            ).into());
+            )
+            .into());
         }
         Ok(completed.attestation)
     }
@@ -198,7 +198,8 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         operation_started_at: u64,
     ) -> Result<(OriginalCellQ24TrainingCompletionV1, Option<u64>), Error> {
         source.require_current(&self.receipts.config.dataset)?;
-        self.training.require_profiled_batch(source.material.batch())?;
+        self.training
+            .require_profiled_batch(source.material.batch())?;
         let prepared = self.prepare_profiled_training(cancellation, operation_started_at)?;
         // A completed native fit is not permission to sign withdrawn material.
         source.require_current(&self.receipts.config.dataset)?;
@@ -216,7 +217,8 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         source: &ProfiledCellQ24TrainingSourceV1<SW>,
     ) -> Result<OriginalCellQ24TrainingCompletionV1, Error> {
         source.require_current(&self.receipts.config.dataset)?;
-        self.training.require_profiled_batch(source.material.batch())?;
+        self.training
+            .require_profiled_batch(source.material.batch())?;
         self.read_original_completion()?;
         source.require_current(&self.receipts.config.dataset)?;
         Ok(self.read_original_completion()?)
@@ -228,28 +230,35 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         operation_started_at: u64,
     ) -> Result<ProfiledTrainingPreparation, OriginalCellQ24TrainingStageErrorV1> {
         match self.receipts.journal.read(&self.receipts.saved) {
-            Ok(_) => self.read_original_completion()
+            Ok(_) => self
+                .read_original_completion()
                 .map(ProfiledTrainingPreparation::Completed),
             Err(LearningOriginalOwnerErrorV1::Store(
                 ProductEvaluationExecutionStoreErrorV1::Missing,
             )) => {
                 let training: &mut CellQ24TrainingOwnerV1<TW> = &mut self.training;
                 let receipts: &mut OriginalCellQ24TrainingReceiptOwnerV1<RW> = &mut self.receipts;
-                let retained_outcome =
-                    match CellQ24TrainingOwnerV1::readback_with_source(training, &OriginalQ24OwnerReadV1) {
-                        Ok(outcome) => Some(outcome),
-                        Err(CellQ24TrainingOwnerErrorV1::Store(
-                            ProductEvaluationExecutionStoreErrorV1::Missing,
-                        )) => None,
-                        Err(error) => return Err(error.into()),
-                    };
-                let now = super::super::now()
+                let retained_outcome = match CellQ24TrainingOwnerV1::readback_with_source(
+                    training,
+                    &OriginalQ24OwnerReadV1,
+                ) {
+                    Ok(outcome) => Some(outcome),
+                    Err(CellQ24TrainingOwnerErrorV1::Store(
+                        ProductEvaluationExecutionStoreErrorV1::Missing,
+                    )) => None,
+                    Err(error) => return Err(error.into()),
+                };
+                let now =
+                    super::super::now().map_err(OriginalCellQ24TrainingReceiptErrorV1::from)?;
+                receipts
+                    .config
+                    .verifier
+                    .require_signer_binding(
+                        LearningEvidenceRoleV1::Generator,
+                        &receipts.config.signer,
+                        now,
+                    )
                     .map_err(OriginalCellQ24TrainingReceiptErrorV1::from)?;
-                receipts.config.verifier.require_signer_binding(
-                    LearningEvidenceRoleV1::Generator,
-                    &receipts.config.signer,
-                    now,
-                ).map_err(OriginalCellQ24TrainingReceiptErrorV1::from)?;
                 if now >= receipts.config.dataset.request.envelope.expiry_unix_seconds
                     || now < operation_started_at
                 {
@@ -257,7 +266,8 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
                 }
                 let outcome = match retained_outcome {
                     Some(outcome) => outcome,
-                    None => training.fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?,
+                    None => training
+                        .fit_or_readback_with_source(cancellation, &OriginalQ24OwnerReadV1)?,
                 };
                 #[cfg(target_os = "linux")]
                 training.require_live_source_if_captured()?;
@@ -274,23 +284,41 @@ impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
         &mut self,
         prepared: ProfiledTrainingPreparation,
         operation_started_at: u64,
-    ) -> Result<(OriginalCellQ24TrainingCompletionV1, Option<u64>), OriginalCellQ24TrainingStageErrorV1> {
+    ) -> Result<
+        (OriginalCellQ24TrainingCompletionV1, Option<u64>),
+        OriginalCellQ24TrainingStageErrorV1,
+    > {
         match prepared {
             ProfiledTrainingPreparation::Completed(completed) => Ok((completed, None)),
-            ProfiledTrainingPreparation::Unattested { outcome, checked_at } => {
-                let fresh_now = super::super::now()
-                    .map_err(OriginalCellQ24TrainingReceiptErrorV1::from)?;
+            ProfiledTrainingPreparation::Unattested {
+                outcome,
+                checked_at,
+            } => {
+                let fresh_now =
+                    super::super::now().map_err(OriginalCellQ24TrainingReceiptErrorV1::from)?;
                 if fresh_now < checked_at
-                    || fresh_now >= self.receipts.config.dataset.request.envelope.expiry_unix_seconds
+                    || fresh_now
+                        >= self
+                            .receipts
+                            .config
+                            .dataset
+                            .request
+                            .envelope
+                            .expiry_unix_seconds
                 {
                     return Err(OriginalCellQ24TrainingStageErrorV1::DeadlineExceeded);
                 }
-                let (receipt, attestation) = self.receipts.attest_completion_with_source(
-                    &mut self.training,
-                    &OriginalQ24OwnerReadV1,
-                )?;
-                Ok((OriginalCellQ24TrainingCompletionV1 { outcome, receipt, attestation },
-                    Some(operation_started_at)))
+                let (receipt, attestation) = self
+                    .receipts
+                    .attest_completion_with_source(&mut self.training, &OriginalQ24OwnerReadV1)?;
+                Ok((
+                    OriginalCellQ24TrainingCompletionV1 {
+                        outcome,
+                        receipt,
+                        attestation,
+                    },
+                    Some(operation_started_at),
+                ))
             }
         }
     }

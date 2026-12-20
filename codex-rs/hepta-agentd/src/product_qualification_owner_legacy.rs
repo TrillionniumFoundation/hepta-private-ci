@@ -86,10 +86,8 @@ impl<W: AnchorWitnessStore> OriginalProductQualificationOwnerV1<W> {
         if source.plan.frozen_plan.claim_scope != EvaluationClaimScopeV1::Qualification {
             return Err(Error::Binding("Qualification/v2 scope"));
         }
-        let material = runner.readback_legacy_temporal_comparison_material(
-            &source.execution(),
-            executions,
-        )?;
+        let material =
+            runner.readback_legacy_temporal_comparison_material(&source.execution(), executions)?;
         let key = publication_key(self.binding, material.key());
         let bytes = self.journal.read(&key)?;
         let saved = codec::decode(&bytes)?;
@@ -111,8 +109,8 @@ impl<W: AnchorWitnessStore> OriginalProductQualificationOwnerV1<W> {
             source.verifier,
             current_time,
         )?;
-        let full_material = material.qualification_record_bytes(
-            &ProductQualificationPublicationMaterialV1 {
+        let full_material =
+            material.qualification_record_bytes(&ProductQualificationPublicationMaterialV1 {
                 candidate_plan: source.candidate_plan,
                 baseline_plan: source.baseline_plan,
                 bundle: &bundle,
@@ -120,8 +118,7 @@ impl<W: AnchorWitnessStore> OriginalProductQualificationOwnerV1<W> {
                 decision: &expected,
                 publication_binding: self.binding,
                 recorded_at: saved.recorded_at,
-            },
-        )?;
+            })?;
         let reconstructed = codec::encode(
             saved.recorded_at,
             self.binding,
@@ -132,10 +129,8 @@ impl<W: AnchorWitnessStore> OriginalProductQualificationOwnerV1<W> {
         if reconstructed != bytes {
             return Err(Error::Binding("conflicting complete legacy material"));
         }
-        let after = runner.readback_legacy_temporal_comparison_material(
-            &source.execution(),
-            executions,
-        )?;
+        let after =
+            runner.readback_legacy_temporal_comparison_material(&source.execution(), executions)?;
         if after != material {
             return Err(Error::Binding("source changed during legacy readback"));
         }

@@ -206,7 +206,12 @@ impl Fixture {
 
 pub(crate) fn request(request_id: &str) -> ModelRequest {
     let fixture = Fixture::new();
-    prepare_native_context_v2(id(request_id), /*maximum_provider_input_tokens*/ 20, /*maximum_output_tokens*/ 8, fixture.input())
-        .unwrap_or_else(|error| panic!("V2 fixture preparation: {error}"))
-        .request
+    prepare_native_context_v2(
+        id(request_id),
+        /*maximum_provider_input_tokens*/ 20,
+        /*maximum_output_tokens*/ 8,
+        fixture.input(),
+    )
+    .unwrap_or_else(|error| panic!("V2 fixture preparation: {error}"))
+    .request
 }

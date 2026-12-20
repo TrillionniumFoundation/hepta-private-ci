@@ -286,20 +286,30 @@ async fn captured_policy_failure_keeps_classification_and_redacts_provider_messa
         let response = StreamResponse {
             status: StatusCode::OK,
             headers: metadata_headers(),
-            bytes: Box::pin(stream::iter(vec![Ok::<Bytes, TransportError>(Bytes::from(
-                format!("data: {event}\n\n"),
-            ))])),
+            bytes: Box::pin(stream::iter(vec![Ok::<Bytes, TransportError>(
+                Bytes::from(format!("data: {event}\n\n")),
+            )])),
         };
         let events = if captured {
             spawn_response_stream_with_capture(
-                response, Duration::from_secs(60), None, None, false,
+                response,
+                Duration::from_secs(60),
+                None,
+                None,
+                false,
                 Some(Arc::new(ResponseCapture::new(4, 8192))),
             )
         } else {
             spawn_response_stream(response, Duration::from_secs(60), None, None, false)
         };
         let failure = metadata_then_failure(events).await;
-        let expected = if captured { "provider request rejected by policy" } else { private_message };
-        assert!(matches!(failure, ApiError::MisalignmentPolicyViolation { message } if message == expected));
+        let expected = if captured {
+            "provider request rejected by policy"
+        } else {
+            private_message
+        };
+        assert!(
+            matches!(failure, ApiError::MisalignmentPolicyViolation { message } if message == expected)
+        );
     }
 }

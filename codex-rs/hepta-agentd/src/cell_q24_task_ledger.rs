@@ -460,8 +460,12 @@ impl OriginalCellQ24TaskLedgerProducerV1 {
             return Err(Error::Binding("original task capture was not retained"));
         };
         let run = published.source().scope.run_id.clone();
-        let publication = crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source.as_ref(), &self.identity, &run)
-            .map_err(|_| Error::Binding("original task is not committed or was withdrawn"))?;
+        let publication = crate::CircuitTaskSourceReadbackV1::read_run_publication(
+            self.source.as_ref(),
+            &self.identity,
+            &run,
+        )
+        .map_err(|_| Error::Binding("original task is not committed or was withdrawn"))?;
         let cell: &PublishedCircuitCellOwnerV1<FileAnchorWitnessStore> = cell;
         let decision = cell
             .committed(&publication)
@@ -483,8 +487,12 @@ impl OriginalCellQ24TaskLedgerProducerV1 {
     }
 
     fn require_source(&self, captured: &Captured) -> Result<(), Error> {
-        if crate::CircuitTaskSourceReadbackV1::read_run_publication(self.source.as_ref(), &self.identity, &captured.decision.record_id)
-            .map_err(|_| Error::Binding("original source is unavailable"))?
+        if crate::CircuitTaskSourceReadbackV1::read_run_publication(
+            self.source.as_ref(),
+            &self.identity,
+            &captured.decision.record_id,
+        )
+        .map_err(|_| Error::Binding("original source is unavailable"))?
             != captured.publication
         {
             return Err(Error::Binding("original source changed or was withdrawn"));

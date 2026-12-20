@@ -144,7 +144,12 @@ impl Fixture {
             .await
             .expect("create fixture run");
         store
-            .claim_taskflow_run("native-run", &fence, now, /*lease_duration_ms*/ 600_000)
+            .claim_taskflow_run(
+                "native-run",
+                &fence,
+                now,
+                /*lease_duration_ms*/ 600_000,
+            )
             .await
             .expect("claim fixture run");
         transition(&store, &fence, TaskFlowTransition::Start).await;

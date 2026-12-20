@@ -231,7 +231,7 @@ mod rollout_reconstruction;
 #[allow(clippy::module_inception)]
 pub(crate) mod session;
 pub(crate) mod step_context;
-mod terminal_events;
+pub(crate) mod terminal_events;
 mod thread_settings;
 pub(crate) mod time_reminder;
 mod token_budget;
@@ -948,6 +948,12 @@ impl SessionIo {
                 &self.terminal_publications,
                 self.session_loop_termination.clone(),
             )
+            .await
+    }
+
+    pub(crate) async fn next_event_with_completion(&self) -> CodexResult<crate::EventDelivery> {
+        self.event_delivery
+            .next_with_completion(&self.rx_event, &self.terminal_publications)
             .await
     }
 

@@ -53,12 +53,17 @@ impl ModelProviderAttemptLease for ObservedLease {
         })
     }
 
-    fn finish(self: Box<Self>, terminal: ModelProviderTerminal) -> ModelProviderPolicyFuture<'static, ()> {
+    fn finish(
+        self: Box<Self>,
+        terminal: ModelProviderTerminal,
+    ) -> ModelProviderPolicyFuture<'static, ()> {
         Box::pin(async move {
             self.state
                 .policy
                 .lock()
-                .map_err(|_| ModelProviderPolicyError::new("fixture_lock", "terminal lock poisoned"))?
+                .map_err(|_| {
+                    ModelProviderPolicyError::new("fixture_lock", "terminal lock poisoned")
+                })?
                 .push(terminal);
             Ok(())
         })
@@ -79,7 +84,9 @@ fn completed_stream() -> String {
         },
     });
     let item = serde_json::json!({"type": "response.output_item.done", "item": item});
-    format!("event: response.output_item.done\ndata: {item}\n\nevent: response.completed\ndata: {completed}\n\n")
+    format!(
+        "event: response.output_item.done\ndata: {item}\n\nevent: response.completed\ndata: {completed}\n\n"
+    )
 }
 
 async fn run(
@@ -88,7 +95,10 @@ async fn run(
     binding: TurnBinding,
     request: ModelRequest,
     api_request: ResponsesApiRequest,
-) -> (Result<ManagedResponsesObservation>, Vec<Result<crate::ModelEvent>>) {
+) -> (
+    Result<ManagedResponsesObservation>,
+    Vec<Result<crate::ModelEvent>>,
+) {
     let state = Arc::clone(&lease.state);
     let dispatch = lease.dispatch.clone();
     let (events, mut received) = mpsc::channel(/*buffer*/ 4);
@@ -157,7 +167,9 @@ async fn observe(required: bool, reject: bool, conflict: bool) -> Result<Observa
         gates: None,
     };
     let (client, requests, stop_server, server_task) =
-        Server::start(/*status*/ 200, completed_stream(), "text/event-stream").await.parts();
+        Server::start(/*status*/ 200, completed_stream(), "text/event-stream")
+            .await
+            .parts();
     let (result, events) = run(client, lease, binding, request, api_request).await;
     stop_server.cancel();
     server_task
@@ -188,42 +200,77 @@ fn assert_not_dispatched(observed: &Observation) -> Result<()> {
     assert!(!observed.dispatch.transport_invoked());
     assert!(observed.events.is_empty());
     assert_eq!(observed.state.continuations.load(Ordering::SeqCst), 0);
-    let policy = observed.state.policy.lock()
+    let policy = observed
+        .state
+        .policy
+        .lock()
         .map_err(|_| Error::Owner("controlled policy lock poisoned".into()))?;
     assert_eq!(policy.len(), 1);
-    assert!(matches!(&policy[0], ModelProviderTerminal::NotDispatched { .. }));
-    let encoded = observed.state.encoded.lock()
+    assert!(matches!(
+        &policy[0],
+        ModelProviderTerminal::NotDispatched { .. }
+    ));
+    let encoded = observed
+        .state
+        .encoded
+        .lock()
         .map_err(|_| Error::Owner("controlled encoded lock poisoned".into()))?;
     assert_eq!(encoded.len(), 1);
-    assert!(matches!(&encoded[0], EncodedRequestTerminal::Abandoned { .. }));
+    assert!(matches!(
+        &encoded[0],
+        EncodedRequestTerminal::Abandoned { .. }
+    ));
     Ok(())
 }
 
 #[tokio::test]
-async fn same_required_lease_observes_exact_body_before_one_send_and_both_terminals() -> Result<()> {
-    let observed = observe(/*required*/ true, /*reject*/ false, /*conflict*/ false).await?;
+async fn same_required_lease_observes_exact_body_before_one_send_and_both_terminals() -> Result<()>
+{
+    let observed = observe(
+        /*required*/ true, /*reject*/ false, /*conflict*/ false,
+    )
+    .await?;
     assert_eq!(observed.observations, 1);
     assert_eq!(observed.requests, vec![true]);
     assert!(observed.dispatch.transport_invoked());
     assert_eq!(observed.state.bodies.load(Ordering::SeqCst), 1);
     assert_eq!(observed.state.continuations.load(Ordering::SeqCst), 1);
     assert!(observed.result.is_ok());
-    assert!(observed.events.iter().any(|event| matches!(event, Ok(crate::ModelEvent::Completed { .. }))));
-    let policy = observed.state.policy.lock()
+    assert!(
+        observed
+            .events
+            .iter()
+            .any(|event| matches!(event, Ok(crate::ModelEvent::Completed { .. })))
+    );
+    let policy = observed
+        .state
+        .policy
+        .lock()
         .map_err(|_| Error::Owner("controlled policy lock poisoned".into()))?;
     assert_eq!(policy.len(), 1);
-    assert!(matches!(&policy[0], ModelProviderTerminal::Completed { .. }));
-    let encoded = observed.state.encoded.lock()
+    assert!(matches!(
+        &policy[0],
+        ModelProviderTerminal::Completed { .. }
+    ));
+    let encoded = observed
+        .state
+        .encoded
+        .lock()
         .map_err(|_| Error::Owner("controlled encoded lock poisoned".into()))?;
     assert_eq!(encoded.len(), 1);
-    assert!(matches!(&encoded[0], EncodedRequestTerminal::Completed { response_id }
-        if response_id == "response:observation"));
+    assert!(
+        matches!(&encoded[0], EncodedRequestTerminal::Completed { response_id }
+        if response_id == "response:observation")
+    );
     Ok(())
 }
 
 #[tokio::test]
 async fn lease_without_requirement_keeps_the_existing_payload_blind_path() -> Result<()> {
-    let observed = observe(/*required*/ false, /*reject*/ true, /*conflict*/ false).await?;
+    let observed = observe(
+        /*required*/ false, /*reject*/ true, /*conflict*/ false,
+    )
+    .await?;
     assert_eq!(observed.observations, 0);
     assert_eq!(observed.state.bodies.load(Ordering::SeqCst), 1);
     assert_eq!(observed.requests, vec![true]);
@@ -234,13 +281,20 @@ async fn lease_without_requirement_keeps_the_existing_payload_blind_path() -> Re
 
 #[tokio::test]
 async fn required_lease_rejection_settles_both_owners_without_transport() -> Result<()> {
-    let observed = observe(/*required*/ true, /*reject*/ true, /*conflict*/ false).await?;
+    let observed = observe(
+        /*required*/ true, /*reject*/ true, /*conflict*/ false,
+    )
+    .await?;
     assert_not_dispatched(&observed)?;
     assert_eq!(observed.observations, 1);
     assert_eq!(observed.state.bodies.load(Ordering::SeqCst), 1);
     let diagnostic = match &observed.result {
         Err(error) => format!("{error} {error:?}"),
-        Ok(_) => return Err(Error::Contract("controlled observation unexpectedly accepted")),
+        Ok(_) => {
+            return Err(Error::Contract(
+                "controlled observation unexpectedly accepted",
+            ));
+        }
     };
     assert!(!diagnostic.contains("PRIVATE_LEASE_ERROR_SENTINEL"));
     Ok(())
@@ -248,7 +302,10 @@ async fn required_lease_rejection_settles_both_owners_without_transport() -> Res
 
 #[tokio::test]
 async fn conflicting_observer_rejects_before_the_required_lease_or_transport() -> Result<()> {
-    let observed = observe(/*required*/ true, /*reject*/ false, /*conflict*/ true).await?;
+    let observed = observe(
+        /*required*/ true, /*reject*/ false, /*conflict*/ true,
+    )
+    .await?;
     assert_not_dispatched(&observed)?;
     assert_eq!(observed.observations, 0);
     assert_eq!(observed.state.bodies.load(Ordering::SeqCst), 1);
@@ -275,7 +332,9 @@ async fn aborting_final_observation_returns_the_same_lease_to_terminal_supervisi
         gates: Some((Arc::clone(&started), proceed)),
     };
     let (client, requests, stop_server, server_task) =
-        Server::start(/*status*/ 200, completed_stream(), "text/event-stream").await.parts();
+        Server::start(/*status*/ 200, completed_stream(), "text/event-stream")
+            .await
+            .parts();
     let waiter = tokio::spawn(run(client, lease, binding, request, api_request));
     let started = timeout(Duration::from_secs(2), started.notified()).await;
     waiter.abort();
@@ -287,7 +346,9 @@ async fn aborting_final_observation_returns_the_same_lease_to_terminal_supervisi
     server_stopped.map_err(|_| Error::Owner("controlled server join failed".into()))?;
     timeout(Duration::from_secs(2), async {
         loop {
-            let settled = !state.encoded.lock()
+            let settled = !state
+                .encoded
+                .lock()
                 .map_err(|_| Error::Owner("controlled encoded lock poisoned".into()))?
                 .is_empty();
             if settled {
@@ -295,20 +356,35 @@ async fn aborting_final_observation_returns_the_same_lease_to_terminal_supervisi
             }
             tokio::task::yield_now().await;
         }
-    }).await.map_err(|_| Error::Owner("controlled terminal deadline".into()))??;
+    })
+    .await
+    .map_err(|_| Error::Owner("controlled terminal deadline".into()))??;
     assert_eq!(observations.load(Ordering::SeqCst), 1);
     assert!(!dispatch.transport_invoked());
-    assert!(requests.lock()
-        .map_err(|_| Error::Owner("controlled request lock poisoned".into()))?
-        .is_empty());
+    assert!(
+        requests
+            .lock()
+            .map_err(|_| Error::Owner("controlled request lock poisoned".into()))?
+            .is_empty()
+    );
     assert_eq!(state.continuations.load(Ordering::SeqCst), 0);
-    let policy = state.policy.lock()
+    let policy = state
+        .policy
+        .lock()
         .map_err(|_| Error::Owner("controlled policy lock poisoned".into()))?;
     assert_eq!(policy.len(), 1);
-    assert!(matches!(&policy[0], ModelProviderTerminal::NotDispatched { .. }));
-    let encoded = state.encoded.lock()
+    assert!(matches!(
+        &policy[0],
+        ModelProviderTerminal::NotDispatched { .. }
+    ));
+    let encoded = state
+        .encoded
+        .lock()
         .map_err(|_| Error::Owner("controlled encoded lock poisoned".into()))?;
     assert_eq!(encoded.len(), 1);
-    assert!(matches!(&encoded[0], EncodedRequestTerminal::Abandoned { .. }));
+    assert!(matches!(
+        &encoded[0],
+        EncodedRequestTerminal::Abandoned { .. }
+    ));
     Ok(())
 }

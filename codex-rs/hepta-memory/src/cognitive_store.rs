@@ -84,9 +84,9 @@ pub use recovery::CognitiveRecoveryRequirement;
 pub use recovery::CognitiveSchemaUpgradeHostV1;
 pub use recovery::CognitiveSchemaUpgradeTransitionV1;
 pub use recovery::CognitiveSchemaUpgradeWitnessV1;
-pub use recovery::PreparedCognitiveSchemaUpgradeV1;
 #[cfg(target_os = "linux")]
 pub use recovery::InstalledRootCheckpointImage;
+pub use recovery::PreparedCognitiveSchemaUpgradeV1;
 pub use recovery::RecoveredCognitiveReadOnly;
 pub(crate) use recovery::capture as capture_recovery_anchor;
 

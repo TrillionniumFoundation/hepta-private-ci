@@ -41,20 +41,44 @@ impl Codec for ContradictionPolarityV1 {
         match u8::read(reader)? {
             1 => Ok(Self::Supports),
             2 => Ok(Self::Opposes),
-            _ => Err(MemoryCheckpointCodecErrorV1::InvalidValue("contradiction polarity")),
+            _ => Err(MemoryCheckpointCodecErrorV1::InvalidValue(
+                "contradiction polarity",
+            )),
         }
     }
 }
 
-fields!(ContradictionEvidenceV1 { proposition_digest, polarity });
+fields!(ContradictionEvidenceV1 {
+    proposition_digest,
+    polarity
+});
 fields!(RecallSelectionV1 {
-    record_id, record_revision, record_digest, weighted_score, maximum_ood,
-    channels, support_digests, contradiction_evidence,
+    record_id,
+    record_revision,
+    record_digest,
+    weighted_score,
+    maximum_ood,
+    channels,
+    support_digests,
+    contradiction_evidence,
 });
 fields!(RecallPacketV1 {
-    cue_digest, policy_digest, candidate_union_digest, generation_vector_digest,
-    disposition, selections, omitted_count, distinct_channels, engram, packet_digest, authority,
+    cue_digest,
+    policy_digest,
+    candidate_union_digest,
+    generation_vector_digest,
+    disposition,
+    selections,
+    omitted_count,
+    distinct_channels,
+    engram,
+    packet_digest,
+    authority,
 });
 fields!(GeneratedRecallV1 {
-    packet, generator_receipts, source_completeness_digest, receipt_digest, authority,
+    packet,
+    generator_receipts,
+    source_completeness_digest,
+    receipt_digest,
+    authority,
 });

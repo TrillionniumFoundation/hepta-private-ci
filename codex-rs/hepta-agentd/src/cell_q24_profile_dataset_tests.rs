@@ -125,10 +125,9 @@ async fn wrong_frozen_identities_and_duplicate_or_overlapping_splits_reject() ->
         |p| p.principal_digest = d("other-principal"),
         |p| p.cell_id = id("other-cell"),
         |p| {
-            p.agent_id =
-                crate::circuit_cell::tests::support::checked(AgentId::parse(
-                    "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13",
-                ))
+            p.agent_id = crate::circuit_cell::tests::support::checked(AgentId::parse(
+                "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13",
+            ))
         },
         |p| p.ledger_binding = d("other-ledger"),
         |p| p.evidence_trust_digest = d("other-trust"),

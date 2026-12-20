@@ -266,8 +266,6 @@ pub use timer_lifecycle::TimerPhase;
 
 pub const AUTOMATION_SCHEMA_VERSION: u32 = 28;
 
-pub use taskflow_cursor::MAX_TASKFLOW_CURSOR_PAYLOAD_BYTES;
-pub use taskflow_cursor::TaskFlowCursor;
 pub use circuit_admission::CircuitComputationAdmissionV2;
 pub use circuit_admission::CircuitComputationClaimV2;
 pub use circuit_budget::CircuitBudgetV2;
@@ -296,6 +294,8 @@ pub use circuit_state::CircuitDispatchV2;
 pub use circuit_state::CircuitEventV2;
 pub use circuit_state::CircuitStartV2;
 pub use circuit_state::CircuitStopReasonV2;
+pub use taskflow_cursor::MAX_TASKFLOW_CURSOR_PAYLOAD_BYTES;
+pub use taskflow_cursor::TaskFlowCursor;
 
 /// Types for the bounded-circuit reducer, distinct from the existing Circuit V2 API.
 pub mod bounded_circuit {

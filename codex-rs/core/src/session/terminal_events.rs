@@ -12,6 +12,8 @@ use codex_protocol::protocol::Event;
 use codex_protocol::protocol::EventMsg;
 
 use super::SessionLoopTermination;
+use crate::event_delivery::EventDelivery;
+use crate::event_delivery::TerminalEventCompletion;
 use crate::state::StartTransitionCompletion;
 use codex_protocol::error::CodexErr;
 use codex_protocol::error::Result as CodexResult;
@@ -162,6 +164,35 @@ pub(crate) struct PublicEventDelivery {
 }
 
 impl PublicEventDelivery {
+    /// Take an event and its exact witness without awaiting cleanup. Sharing
+    /// the ordinary receiver's permit and pending slot preserves FIFO order
+    /// and an event retained by a cancelled ordinary next_event call.
+    pub(crate) async fn next_with_completion(
+        &self,
+        receiver: &Receiver<Event>,
+        publications: &TerminalPublications,
+    ) -> CodexResult<EventDelivery> {
+        let _order = self.order.acquire().await;
+        let retained = self
+            .pending
+            .lock()
+            .unwrap_or_else(|error| panic!("terminal pending event poisoned: {error:?}"))
+            .take();
+        let pending = if let Some(pending) = retained {
+            pending
+        } else {
+            let event = receiver.recv().await.map_err(|_| CodexErr::InternalAgentDied)?;
+            let completion = publications.take(&event);
+            PendingEvent { event, completion }
+        };
+        // There is no await after taking either a retained event or a raw
+        // channel item. Only the caller chooses when to observe its owner.
+        Ok(EventDelivery {
+            event: pending.event,
+            terminalization: pending.completion.map(TerminalEventCompletion::owned).unwrap_or_default(),
+        })
+    }
+
     pub(crate) async fn next(
         &self,
         receiver: &Receiver<Event>,

@@ -320,7 +320,21 @@ impl Session {
 
     #[inline(never)]
     fn replace_mcp_runtime_future(&self, input: McpRuntimeInput) -> BoxFuture<'_, ()> {
-        self.services.mcp_runtime.replace(input).boxed()
+        self.services
+            .mcp_runtime
+            .replace_with_event_sender(input, self.mcp_event_sender())
+            .boxed()
+    }
+
+    pub(super) fn mcp_event_sender(&self) -> codex_mcp::McpEventSender {
+        let sender = crate::event_delivery::EventSender::new(
+            self.tx_event.clone(),
+            self.terminal_publications.clone(),
+        );
+        codex_mcp::McpEventSender::new(move |event| {
+            let sender = sender.clone();
+            async move { sender.send(event).await }
+        })
     }
 
     pub(super) fn build_mcp_runtime_input(

@@ -31,8 +31,13 @@ async fn inspection_original_owner_accepts_fresh_cache_without_catalog_fetch_or_
         std::fs::read(temp.path().join("models_cache.json")).expect("cache after"),
         before_file
     );
-    let report =
-        snapshot::build(&settings(/*configured_catalog*/ false), &observed, /*auth_before*/ None, /*auth_after*/ None).expect("whitelisted snapshot");
+    let report = snapshot::build(
+        &settings(/*configured_catalog*/ false),
+        &observed,
+        /*auth_before*/ None,
+        /*auth_after*/ None,
+    )
+    .expect("whitelisted snapshot");
     assert_eq!(report["catalog"]["source"], "provider_owner_offline");
     assert!(
         report["catalog"]["cache_hit"].is_null(),
@@ -76,8 +81,13 @@ async fn inspection_original_owner_rejects_stale_or_wrong_version_cache_without_
         assert!(observed.model.used_fallback_model_metadata);
         assert_eq!(observed.before, observed.active);
         assert_eq!(endpoint.calls.load(Ordering::SeqCst), 0);
-        let report =
-            snapshot::build(&settings(/*configured_catalog*/ false), &observed, /*auth_before*/ None, /*auth_after*/ None).expect("fallback snapshot");
+        let report = snapshot::build(
+            &settings(/*configured_catalog*/ false),
+            &observed,
+            /*auth_before*/ None,
+            /*auth_after*/ None,
+        )
+        .expect("fallback snapshot");
         assert_eq!(
             report["model_metadata"]["used_fallback_model_metadata"],
             true
@@ -106,7 +116,13 @@ async fn inspection_static_owner_and_equivalent_cache_do_not_claim_cache_miss() 
         Some(128),
         "original model override method is used"
     );
-    let report = snapshot::build(&settings(/*configured_catalog*/ true), &observed, /*auth_before*/ None, /*auth_after*/ None).expect("static snapshot");
+    let report = snapshot::build(
+        &settings(/*configured_catalog*/ true),
+        &observed,
+        /*auth_before*/ None,
+        /*auth_after*/ None,
+    )
+    .expect("static snapshot");
     assert_eq!(report["catalog"]["source"], "configured_static");
     assert_eq!(report["catalog"]["cache_may_apply"], false);
     assert_eq!(report["catalog"]["values_changed_from_initial"], false);
@@ -129,8 +145,13 @@ async fn inspection_static_owner_and_equivalent_cache_do_not_claim_cache_miss() 
     assert!(!equivalent.model.used_fallback_model_metadata);
     let mut selected_settings = settings(/*configured_catalog*/ false);
     selected_settings.model = selected;
-    let report =
-        snapshot::build(&selected_settings, &equivalent, /*auth_before*/ None, /*auth_after*/ None).expect("equivalent snapshot");
+    let report = snapshot::build(
+        &selected_settings,
+        &equivalent,
+        /*auth_before*/ None,
+        /*auth_after*/ None,
+    )
+    .expect("equivalent snapshot");
     assert!(report["catalog"]["cache_hit"].is_null());
     assert_eq!(endpoint.calls.load(Ordering::SeqCst), 0);
 }
@@ -147,7 +168,12 @@ async fn inspection_snapshot_refuses_resolved_model_identity_drift() {
     .await;
     observed.model.slug = "different-model".into();
     assert_eq!(
-        snapshot::build(&settings(/*configured_catalog*/ true), &observed, /*auth_before*/ None, /*auth_after*/ None),
+        snapshot::build(
+            &settings(/*configured_catalog*/ true),
+            &observed,
+            /*auth_before*/ None,
+            /*auth_after*/ None
+        ),
         Err(InspectionFailure::ModelMismatch)
     );
 }

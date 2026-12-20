@@ -158,7 +158,10 @@ impl<W: AnchorWitnessStore> OriginalProductQualificationOwnerV1<W> {
             Err(error) => return Err(error.into()),
         };
         let saved = retained.as_deref().map(codec::decode).transpose()?;
-        if saved.as_ref().is_some_and(|saved| saved.version != codec::MaterialVersion::CohortV2) {
+        if saved
+            .as_ref()
+            .is_some_and(|saved| saved.version != codec::MaterialVersion::CohortV2)
+        {
             return Err(Error::Binding("current qualification record format"));
         }
         if saved

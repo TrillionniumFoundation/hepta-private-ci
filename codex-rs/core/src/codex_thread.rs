@@ -911,6 +911,12 @@ impl CodexThread {
         self.io.next_event().await
     }
 
+    /// Receive the next event without waiting for its exact terminal owner.
+    /// Consumers must observe the returned witness before publishing completion.
+    pub async fn next_event_with_completion(&self) -> CodexResult<crate::EventDelivery> {
+        self.io.next_event_with_completion().await
+    }
+
     pub async fn agent_status(&self) -> AgentStatus {
         self.io.agent_status().await
     }

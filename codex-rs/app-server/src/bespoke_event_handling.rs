@@ -118,12 +118,42 @@ use codex_shell_command::parse_command::shlex_join;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_path_uri::LegacyAppPathString;
 use std::collections::HashMap;
+use std::ops::ControlFlow;
 use std::sync::Arc;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 use tokio::sync::Mutex;
 use tokio::sync::oneshot;
 use tracing::error;
+
+#[path = "listener_terminal_wait.rs"]
+mod listener_terminal_wait;
+
+use listener_terminal_wait::wait_for_terminalization_or_listener_cancel;
+
+/// Release old per-turn request waiters before observing the exact terminal
+/// owner. No thread-state lock spans the owner wait. Nonterminal events keep
+/// their existing path, and retirement never completes the Core witness.
+pub(crate) async fn prepare_bespoke_event_delivery(
+    delivery: codex_core::EventDelivery,
+    conversation: &CodexThread,
+    outgoing: &ThreadScopedOutgoingMessageSender,
+    thread_state: &Arc<tokio::sync::Mutex<ThreadState>>,
+    listener_cancel: &mut oneshot::Receiver<()>,
+) -> ControlFlow<(), Event> {
+    if matches!(&delivery.event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_)) {
+        outgoing.abort_pending_server_requests().await;
+        respond_to_pending_interrupts(thread_state, outgoing).await;
+        match wait_for_terminalization_or_listener_cancel(
+            delivery.terminalization.wait_or_terminated(conversation.wait_until_terminated()),
+            listener_cancel,
+        ).await {
+            ControlFlow::Continue(Ok(())) => {},
+            ControlFlow::Continue(Err(_)) | ControlFlow::Break(()) => return ControlFlow::Break(()),
+        }
+    }
+    ControlFlow::Continue(delivery.event)
+}
 
 enum CommandExecutionApprovalPresentation {
     Network(V2NetworkApprovalContext),
@@ -187,22 +217,8 @@ pub(crate) async fn apply_bespoke_event_handling(
                 .await;
         }
         EventMsg::TurnComplete(turn_complete_event) => {
-            // All per-thread requests are bound to a turn, so abort them.
-            outgoing.abort_pending_server_requests().await;
-            respond_to_pending_interrupts(&thread_state, &outgoing).await;
-            // Core publishes this event before its finish owner releases the
-            // admission fence. Publish the external completion only after that
-            // same normal turn finishes; a delayed event must ignore later
-            // turns, and interrupt RPCs must remain immediately responsive.
-            if let Some(completion) =
-                conversation.pending_normal_turn_finish_completion(&turn_complete_event.turn_id)
-            {
-                tokio::select! {
-                    biased;
-                    () = conversation.wait_until_terminated() => return,
-                    () = completion => {}
-                }
-            }
+            // The listener prepared this terminal event before tracking it:
+            // old requests are released and its exact owner has completed.
             let turn_failed = thread_state.lock().await.turn_summary.last_error.is_some();
             thread_watch_manager
                 .note_turn_completed(&conversation_id.to_string(), turn_failed)
@@ -1126,9 +1142,8 @@ pub(crate) async fn apply_bespoke_event_handling(
         }
         // If this is a TurnAborted, reply to any pending interrupt requests.
         EventMsg::TurnAborted(turn_aborted_event) => {
-            // All per-thread requests are bound to a turn, so abort them.
-            outgoing.abort_pending_server_requests().await;
-            respond_to_pending_interrupts(&thread_state, &outgoing).await;
+            // Request release and the exact owner wait precede state tracking
+            // in prepare_bespoke_event_delivery.
 
             thread_watch_manager
                 .note_turn_interrupted(&conversation_id.to_string())
@@ -3330,6 +3345,113 @@ mod tests {
                 additional_details: None,
             })
         );
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn cancelled_listener_does_not_publish_terminal_completion_or_idle() -> Result<()> {
+        let codex_home = TempDir::new()?;
+        let config = load_default_config_for_test(&codex_home).await;
+        let thread_manager = Arc::new(
+            codex_core::test_support::thread_manager_with_models_provider_and_home(
+                CodexAuth::create_dummy_chatgpt_auth_for_testing(),
+                config.model_provider.clone(),
+                config.codex_home.to_path_buf(),
+                Arc::new(codex_exec_server::EnvironmentManager::default_for_tests()),
+            ),
+        );
+        let codex_core::NewThread {
+            thread_id: conversation_id,
+            thread: conversation,
+            ..
+        } = thread_manager
+            .start_thread(codex_core::StartThreadOptions::new(config))
+            .await?;
+
+        for msg in [
+            EventMsg::TurnComplete(turn_complete_event("retired-listener-turn")),
+            EventMsg::TurnAborted(turn_aborted_event("retired-listener-turn")),
+        ] {
+            let thread_state = new_thread_state();
+            {
+                let mut state = thread_state.lock().await;
+                state.turn_summary.started_at = Some(42);
+                state
+                    .pending_interrupts
+                    .push(crate::outgoing_message::ConnectionRequestId {
+                        connection_id: ConnectionId(1),
+                        request_id: RequestId::Integer(77),
+                    });
+            }
+            let thread_watch_manager = ThreadWatchManager::new();
+            thread_watch_manager
+                .note_turn_started(&conversation_id.to_string())
+                .await;
+            let (tx, mut rx) = mpsc::channel(CHANNEL_CAPACITY);
+            let outgoing = ThreadScopedOutgoingMessageSender::new(
+                Arc::new(OutgoingMessageSender::new(
+                    tx,
+                    codex_analytics::AnalyticsEventsClient::disabled(),
+                )),
+                vec![ConnectionId(1)],
+                conversation_id,
+            );
+            let (cancel_tx, mut cancel_rx) = oneshot::channel();
+            cancel_tx.send(()).expect("listener receiver");
+
+            let handling = async {
+                let event = prepare_bespoke_event_delivery(
+                    Event {
+                        id: "retired-listener-turn".to_string(),
+                        msg,
+                    }.into(),
+                    &conversation,
+                    &outgoing,
+                    &thread_state,
+                    &mut cancel_rx,
+                ).await?;
+                apply_bespoke_event_handling(
+                    event,
+                    conversation_id,
+                    conversation.clone(),
+                    thread_manager.clone(),
+                    outgoing,
+                    thread_state.clone(),
+                    thread_watch_manager.clone(),
+                    Arc::new(tokio::sync::Semaphore::new(/*permits*/ 1)),
+                    "test-provider".to_string(),
+                ).await;
+                ControlFlow::Continue(())
+            }.await;
+
+            assert_eq!(handling, ControlFlow::Break(()));
+            let interrupt_response = recv_broadcast_message(&mut rx).await?;
+            assert_eq!(
+                serde_json::to_value(interrupt_response)?,
+                json!({"id": 77, "result": {}})
+            );
+            assert!(
+                rx.try_recv().is_err(),
+                "retired listener must not emit terminal completion"
+            );
+            {
+                let state = thread_state.lock().await;
+                assert!(
+                    state.pending_interrupts.is_empty(),
+                    "release interrupt waiters before teardown"
+                );
+                assert_eq!(state.turn_summary.started_at, Some(42));
+            }
+            assert_eq!(
+                thread_watch_manager
+                    .loaded_status_for_thread(&conversation_id.to_string())
+                    .await,
+                ThreadStatus::Active {
+                    active_flags: vec![]
+                },
+            );
+            assert_eq!(thread_watch_manager.running_turn_count().await, 1);
+        }
         Ok(())
     }
 

@@ -32,10 +32,6 @@ pub fn prepare_prompt_delivery_with_tokenizer_v1(
     tokenizer: &impl ExactTokenizerV2,
 ) -> Result<PreparedPromptDeliveryV1, PromptPipelineErrorV1> {
     crate::prompt_pipeline::prepare_prompt_delivery_v1(
-        registry,
-        portfolio,
-        prepared,
-        request,
-        tokenizer,
+        registry, portfolio, prepared, request, tokenizer,
     )
 }

@@ -57,7 +57,11 @@ impl OriginalCircuitRetainedTaskInputsV1 {
     ) -> Result<(), Error> {
         let expected = completed.source_publication();
         let run = &expected.input().scope.run_id;
-        let before = crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.original_a, &self.original_a_identity, run)?;
+        let before = crate::CircuitTaskSourceReadbackV1::read_run_publication(
+            &self.original_a,
+            &self.original_a_identity,
+            run,
+        )?;
         let c = self.config.identity();
         let a = &self.original_a_identity;
         if &before != expected
@@ -66,7 +70,8 @@ impl OriginalCircuitRetainedTaskInputsV1 {
             || c.fleet_root == a.fleet_root && c.spawn_generation <= a.spawn_generation
             || c.fleet_root != a.fleet_root
                 && (c.run_root == a.run_root || c.home_root == a.home_root)
-            || crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.original_a, a, run)? != before
+            || crate::CircuitTaskSourceReadbackV1::read_run_publication(&self.original_a, a, run)?
+                != before
         {
             return Err(Error::Binding(
                 "actual completed A and a separate original C session",
@@ -120,7 +125,8 @@ impl OriginalCircuitRetainedTaskInputsV1 {
             intent,
         };
         installed.observe(cut)?;
-        if crate::CircuitTaskSourceReadbackV1::read_run_publication(&original_a,
+        if crate::CircuitTaskSourceReadbackV1::read_run_publication(
+            &original_a,
             &original_a_identity,
             &original_a_publication.input().scope.run_id,
         )? != original_a_publication

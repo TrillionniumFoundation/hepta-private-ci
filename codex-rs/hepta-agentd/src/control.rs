@@ -609,13 +609,29 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
                 ),
             )));
         }
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
-        Err(error) if error.kind() == ErrorKind::ConnectionRefused => {}
+        Err(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::NotFound | ErrorKind::ConnectionRefused
+            ) => {}
         Err(error) => {
             return Err(io_context(
                 /* operation */ "probe existing agentd control socket",
                 /* path */ socket_path,
                 /* source */ error,
+            ));
+        }
+    }
+    // Inspect the entry again after the connection probe. A missing target
+    // behind an existing link is not an absent rendezvous entry.
+    match tokio::fs::symlink_metadata(socket_path).await {
+        Ok(_) => {}
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(error) => {
+            return Err(io_context(
+                "inspect agentd control socket entry",
+                socket_path,
+                error,
             ));
         }
     }
@@ -663,6 +679,10 @@ async fn set_owner_only(_path: &Path) -> Result<(), AgentdError> {
 fn ensure_control_peer(stream: &UnixStream) -> Result<(), AgentdError> {
     stream.ensure_current_user_peer().map_err(AgentdError::Io)
 }
+
+#[cfg(all(test, not(windows)))]
+#[path = "control_socket_tests.rs"]
+mod socket_tests;
 
 #[cfg(test)]
 #[path = "control_native_tests.rs"]

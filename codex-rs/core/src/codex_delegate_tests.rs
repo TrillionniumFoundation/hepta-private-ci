@@ -65,7 +65,7 @@ async fn forward_events_filters_private_events_before_blocked_send_is_cancelled(
     let cancel = CancellationToken::new();
     let forward = tokio::spawn(forward_events(
         Arc::clone(&io),
-        tx_out.clone(),
+        EventSender::new(tx_out.clone(), Default::default()),
         cancel.clone(),
     ));
 
@@ -310,4 +310,57 @@ async fn run_codex_thread_interactive_rejects_approval_policy_that_can_prompt() 
                     if message == "Codex delegates require approval policy `never`"
             )
     ));
+}
+
+#[tokio::test]
+async fn forward_events_preserves_terminal_owner_completion() {
+    let (tx_events, rx_events) = bounded(SUBMISSION_CHANNEL_CAPACITY);
+    let input_publications = TerminalPublications::default();
+    let tx_events = EventSender::new(tx_events, input_publications.clone());
+    let (tx_sub, _rx_sub) = bounded(SUBMISSION_CHANNEL_CAPACITY);
+    let (_status_tx, agent_status) = watch::channel(AgentStatus::PendingInit);
+    let io = Arc::new(SessionIo {
+        terminal_publications: input_publications,
+        event_delivery: Default::default(),
+        tx_sub,
+        rx_event: rx_events,
+        agent_status,
+        session_loop_termination: completed_session_loop_termination(),
+    });
+    let (tx_out, rx_out) = bounded(1);
+    let output_publications = TerminalPublications::default();
+    let tx_out = EventSender::new(tx_out, output_publications.clone());
+    let output_delivery = crate::session::terminal_events::PublicEventDelivery::default();
+    let forward = tokio::spawn(forward_events(io, tx_out, CancellationToken::new()));
+    let completion = crate::state::StartTransitionCompletion::new();
+    tx_events
+        .send_delivery(crate::EventDelivery {
+            event: Event {
+                id: "turn-1".into(),
+                msg: EventMsg::TurnAborted(TurnAbortedEvent {
+                    turn_id: Some("turn-1".into()),
+                    reason: TurnAbortReason::Interrupted,
+                    started_at: None,
+                    completed_at: None,
+                    duration_ms: None,
+                }),
+            },
+            terminalization: crate::event_delivery::TerminalEventCompletion::owned(Arc::clone(
+                &completion,
+            )),
+        })
+        .await
+        .unwrap();
+    let delivered = timeout(std::time::Duration::from_secs(2), output_delivery.next_with_completion(&rx_out, &output_publications))
+        .await
+        .expect("forwarding must not wait for terminalization")
+        .unwrap();
+    assert!(futures::poll!(Box::pin(delivered.terminalization.wait())).is_pending());
+    completion.complete();
+    assert!(futures::poll!(Box::pin(delivered.terminalization.wait())).is_ready());
+    drop(tx_events);
+    timeout(std::time::Duration::from_secs(2), forward)
+        .await
+        .expect("forwarder should stop when its source closes")
+        .unwrap();
 }

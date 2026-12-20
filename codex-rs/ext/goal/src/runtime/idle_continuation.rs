@@ -19,8 +19,21 @@ struct DeferredContinuation {
 #[derive(Default)]
 pub(super) struct IdleContinuations(Mutex<Vec<DeferredContinuation>>);
 
+enum IdleWake {
+    Notification,
+    AdmissionRecheck,
+}
+
 impl GoalRuntimeHandle {
     pub(crate) async fn continue_if_idle(&self) -> Result<(), String> {
+        self.continue_idle(IdleWake::Notification).await
+    }
+
+    pub(crate) async fn continue_after_admission_recheck(&self) -> Result<(), String> {
+        self.continue_idle(IdleWake::AdmissionRecheck).await
+    }
+
+    async fn continue_idle(&self, wake: IdleWake) -> Result<(), String> {
         if !self.tools_visible() {
             self.inner.accounting_state.clear_active_goal();
             return Ok(());
@@ -34,7 +47,12 @@ impl GoalRuntimeHandle {
 
         let cleanup = thread.pending_turn_cleanup();
         let completion = thread.pending_admission_fence_completion();
-        if cleanup.is_some() || completion.is_some() {
+        // A recheck can arrive after the fence has cleared while queued work
+        // still owns an ordering slot. It must join the same bounded queue.
+        if matches!(wake, IdleWake::AdmissionRecheck)
+            || cleanup.is_some()
+            || completion.is_some()
+        {
             let generation = cleanup.as_ref().map(|(generation, _)| *generation);
             let weak_thread = Arc::downgrade(&thread);
             let mut pending = self

@@ -511,9 +511,14 @@ fn supplied_tokenizer_counts_the_complete_serialization_and_preserves_compatibil
     let payload = b"provider-prefix|payload:a|provider-suffix";
     let tokenizer = tokenizer_fixture(&prepared, payload, 41);
     let request = tokenizer_request(exercise, payload);
-    let compatibility =
-        prepare_prompt_delivery_v1(&registry, &portfolio, &prepared, request.clone(), &tokenizer)
-            .expect("compatibility delivery");
+    let compatibility = prepare_prompt_delivery_v1(
+        &registry,
+        &portfolio,
+        &prepared,
+        request.clone(),
+        &tokenizer,
+    )
+    .expect("compatibility delivery");
     let exact = crate::prepare_prompt_delivery_with_tokenizer_v1(
         &registry, &portfolio, &prepared, request, &tokenizer,
     )
@@ -535,18 +540,17 @@ fn supplied_tokenizer_rejects_framing_overflow_even_when_registered_fragments_fi
     let (_temp, registry, portfolio, exercise) = fixture();
     let mut compilation = compile_request(exercise.clone());
     compilation.token_budget = 16;
-    let prepared = compile_exercised_prompt_context_v1(&registry, &portfolio, compilation, &ByteTokenizer)
-        .expect("selected fragments fit");
+    let prepared =
+        compile_exercised_prompt_context_v1(&registry, &portfolio, compilation, &ByteTokenizer)
+            .expect("selected fragments fit");
     let payload = b"provider-prefix|payload:a|provider-suffix";
     let tokenizer = tokenizer_fixture(&prepared, payload, 17);
     let request = tokenizer_request(exercise, payload);
-    assert!(
-        matches!(
-            prepare_prompt_delivery_v1(&registry, &portfolio, &prepared, request.clone(), &tokenizer),
-            Err(PromptPipelineErrorV1::ContextCompiler(error))
-                if error.contains("SerializedTokenBudgetExceeded")
-        )
-    );
+    assert!(matches!(
+        prepare_prompt_delivery_v1(&registry, &portfolio, &prepared, request.clone(), &tokenizer),
+        Err(PromptPipelineErrorV1::ContextCompiler(error))
+            if error.contains("SerializedTokenBudgetExceeded")
+    ));
     let result = crate::prepare_prompt_delivery_with_tokenizer_v1(
         &registry, &portfolio, &prepared, request, &tokenizer,
     );

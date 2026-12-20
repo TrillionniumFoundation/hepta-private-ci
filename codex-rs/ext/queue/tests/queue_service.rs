@@ -180,6 +180,18 @@ impl ThreadLifecycleContributor<codex_core::config::Config> for InstalledQueue {
             None => Box::pin(async {}),
         }
     }
+
+    fn on_thread_admission_recheck<'a>(
+        &'a self,
+        input: ThreadIdleInput<'a>,
+    ) -> ExtensionFuture<'a, ()> {
+        match self.service.get() {
+            Some(service) => <QueuedItemService as ThreadLifecycleContributor<
+                codex_core::config::Config,
+            >>::on_thread_admission_recheck(service.as_ref(), input),
+            None => Box::pin(async {}),
+        }
+    }
 }
 
 fn registered_queue_extensions() -> (
@@ -235,7 +247,17 @@ fn write_queue_hook(home: &Path, command: String) {
         .unwrap_or_else(|error| panic!("write queue hook configuration: {error}"));
 }
 
+#[cfg(unix)]
+fn make_hook_home_private(home: &Path) {
+    use std::os::unix::fs::PermissionsExt;
+
+    std::fs::set_permissions(home, std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .unwrap_or_else(|error| panic!("make queue hook home private: {error}"));
+}
+
 fn write_rejecting_prompt_hook(home: &Path) {
+    #[cfg(unix)]
+    make_hook_home_private(home);
     let log_path = home.join("queue_prompt_hook.log");
     let script_path = home.join("queue_prompt_hook.py");
     let script = format!(
@@ -257,6 +279,8 @@ if payload["prompt"] == "blocked":
 }
 
 fn write_blocking_prompt_hook(home: &Path) {
+    #[cfg(unix)]
+    make_hook_home_private(home);
     let entered_path = home.join("queue_blocking_prompt_hook.entered");
     let release_path = home.join("queue_blocking_prompt_hook.release");
     let script_path = home.join("queue_blocking_prompt_hook.py");
@@ -3330,3 +3354,6 @@ async fn queue_empty_observer_waits_for_owned_database_ack_after_turn_complete()
     .await??;
     Ok(())
 }
+
+#[path = "queue_service/admission_recheck_tests.rs"]
+mod admission_recheck_tests;

@@ -28,8 +28,7 @@ pub(crate) async fn guard_run_transition(
 ) -> Result<(), TaskFlowError> {
     if matches!(
         transition,
-        TaskFlowTransition::Indeterminate { .. }
-            | TaskFlowTransition::CancelPendingEffect { .. }
+        TaskFlowTransition::Indeterminate { .. } | TaskFlowTransition::CancelPendingEffect { .. }
     ) {
         // Quarantine retains the exact owner tuple and accepts later evidence.
         return Ok(());

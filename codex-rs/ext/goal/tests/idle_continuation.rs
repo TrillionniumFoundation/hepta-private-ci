@@ -442,3 +442,6 @@ async fn deferred_goal_does_not_submit_after_loaded_thread_replacement() -> anyh
     .await??;
     Ok(())
 }
+
+#[path = "idle_continuation/admission_recheck_tests.rs"]
+mod admission_recheck_tests;

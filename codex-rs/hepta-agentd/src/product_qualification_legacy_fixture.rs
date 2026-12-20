@@ -66,15 +66,18 @@ impl LegacyFixture {
         payload.extend_from_slice(Digest32::of_bytes(&body).as_array());
         signed.payload_digest = Digest32::of_bytes(&payload);
         signed.signature = SigningKey::from_bytes(&[42; 32])
-            .sign(&signed.signing_bytes()).to_bytes();
+            .sign(&signed.signing_bytes())
+            .to_bytes();
         if flavor == Flavor::LegacyBadSignature {
             signed.signature[0] ^= 1;
         }
         let old_envelope = checked(encode_original_envelope(&signed, &body));
-        let bundle = checked(current.runner.product.qualification_bundle(
-            material.execution(),
-            &current.context,
-        ));
+        let bundle = checked(
+            current
+                .runner
+                .product
+                .qualification_bundle(material.execution(), &current.context),
+        );
         let decision = checked(current.runner.product.original_qualification_decision(
             &material,
             &current.context,
@@ -114,19 +117,28 @@ impl LegacyFixture {
                 if flavor == Flavor::LegacyWrongVersion {
                     old[..8].copy_from_slice(b"HPQPUB02");
                 }
-                let mut legacy_executions = checked(
-                    LockedFileProductEvaluationExecutionStoreV1::create(
+                let mut legacy_executions =
+                    checked(LockedFileProductEvaluationExecutionStoreV1::create(
                         file(&current.directory.path().join("legacy-executions")),
                         digest("execution-file"),
-                    ),
+                    ));
+                assert_eq!(
+                    checked(legacy_executions.claim(&old_key)),
+                    ProductEvaluationExecutionClaimV1::Claimed
                 );
-                assert_eq!(checked(legacy_executions.claim(&old_key)), ProductEvaluationExecutionClaimV1::Claimed);
                 checked(legacy_executions.complete(&old_key, &old_envelope));
-                drop(std::mem::replace(&mut current.executions, legacy_executions));
+                drop(std::mem::replace(
+                    &mut current.executions,
+                    legacy_executions,
+                ));
                 (old_key, old, "legacy-executions")
             };
         let record = checked(encode_original_outer(
-            recorded_at, binding, &current.context, &current.evidence, &full_material,
+            recorded_at,
+            binding,
+            &current.context,
+            &current.evidence,
+            &full_material,
         ));
         let key = original_publication_key(binding, &execution_key);
         let path = current.directory.path();
@@ -135,7 +147,10 @@ impl LegacyFixture {
             witness(file(&path.join("publication-witness"))),
             binding,
         ));
-        assert_eq!(checked(journal.commit_once(&key, || Ok(record.clone()))), record);
+        assert_eq!(
+            checked(journal.commit_once(&key, || Ok(record.clone()))),
+            record
+        );
         drop(journal);
         Self {
             current,
@@ -179,26 +194,37 @@ fn reopen_sources(
     drop(original.runner);
     drop(original.executions);
     let bytes = [
-        "holdout", execution_file, "original-evaluator", "original-evaluator-witness",
-    ].into_iter().map(|name| checked(std::fs::read(original.directory.path().join(name)))).collect();
+        "holdout",
+        execution_file,
+        "original-evaluator",
+        "original-evaluator-witness",
+    ]
+    .into_iter()
+    .map(|name| checked(std::fs::read(original.directory.path().join(name))))
+    .collect();
     let holdout = checked(LockedFileFinalHoldoutCasStoreV1::recover(
         existing(&original.directory.path().join("holdout")),
         digest("binding"),
         Some(holdout_anchor),
     ));
     let product = ProductEvaluationRunnerV1::new(checked(FencedFinalHoldoutOwnerV1::recover(
-        holdout, digest("binding"), fence(),
+        holdout,
+        digest("binding"),
+        fence(),
     )));
     let executions = checked(LockedFileProductEvaluationExecutionStoreV1::recover(
         existing(&original.directory.path().join(execution_file)),
         digest("execution-file"),
         execution_anchor,
     ));
-    (OriginalQualificationFixture {
-        runner: CellEvaluationRunnerV1::new(product),
-        executions,
-        ..original
-    }, bytes)
+    (
+        OriginalQualificationFixture {
+            runner: CellEvaluationRunnerV1::new(product),
+            executions,
+            ..original
+        },
+        bytes,
+    )
 }
 
 fn original_owner_binding() -> Digest32 {
@@ -229,10 +255,18 @@ fn original_key(
     bytes.extend_from_slice(digest("binding").as_array());
     bytes.extend_from_slice(seal.as_array());
     push_id(&mut bytes, &evaluator.principal_id);
-    for value in [evaluator.credential_chain_digest, evaluator.signing_key_digest, evaluator.scope_digest] {
+    for value in [
+        evaluator.credential_chain_digest,
+        evaluator.signing_key_digest,
+        evaluator.scope_digest,
+    ] {
         bytes.extend_from_slice(value.as_array());
     }
-    for value in [evaluator.authority_epoch, evaluator.authenticated_at, evaluator.expires_at] {
+    for value in [
+        evaluator.authority_epoch,
+        evaluator.authenticated_at,
+        evaluator.expires_at,
+    ] {
         bytes.extend_from_slice(&value.to_be_bytes());
     }
     ProductEvaluationExecutionKeyV1 {
@@ -291,7 +325,9 @@ fn current_layout(bytes: &[u8]) -> CurrentLayout {
     for _ in 0..roles {
         input.blob32();
         match input.take(1)[0] {
-            0 | 1 => { input.take(8); }
+            0 | 1 => {
+                input.take(8);
+            }
             2 => {}
             _ => panic!("original metric role"),
         }
@@ -302,7 +338,9 @@ fn current_layout(bytes: &[u8]) -> CurrentLayout {
         input.take(1);
         match input.take(1)[0] {
             0 => {}
-            1 => { input.take(8); }
+            1 => {
+                input.take(8);
+            }
             _ => panic!("original optional metric floor"),
         }
     }
@@ -316,7 +354,11 @@ fn current_layout(bytes: &[u8]) -> CurrentLayout {
     input.take(3 * 32);
     assert_eq!(input.take(1), &[0]);
     CurrentLayout {
-        key_start, key_end, envelope_start, envelope_end, cohort_start,
+        key_start,
+        key_end,
+        envelope_start,
+        envelope_end,
+        cohort_start,
         comparison_end: input.offset,
     }
 }
@@ -328,7 +370,11 @@ struct FixtureReader<'a> {
 
 impl<'a> FixtureReader<'a> {
     fn take(&mut self, count: usize) -> &'a [u8] {
-        let (head, tail) = checked(self.bytes.split_at_checked(count).ok_or("complete fixture span"));
+        let (head, tail) = checked(
+            self.bytes
+                .split_at_checked(count)
+                .ok_or("complete fixture span"),
+        );
         self.bytes = tail;
         self.offset += count;
         head
@@ -344,7 +390,9 @@ impl<'a> FixtureReader<'a> {
     }
     fn id16(&mut self) -> StableId {
         let count = u16::from_be_bytes(checked(self.take(2).try_into())) as usize;
-        checked(StableId::new(checked(std::str::from_utf8(self.take(count)))))
+        checked(StableId::new(checked(std::str::from_utf8(
+            self.take(count),
+        ))))
     }
     fn blob32(&mut self) {
         let count = self.u32() as usize;
@@ -539,4 +587,3 @@ impl Writer {
         self.raw(id.as_str().as_bytes())
     }
 }
-

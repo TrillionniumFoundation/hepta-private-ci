@@ -1,6 +1,9 @@
 name: Bazel stable lock proposal
 
 on:
+  push:
+    branches:
+      - "integration/rust-reviewed102-full-ci-22661"
   pull_request:
     paths:
       - ".bazelversion"
@@ -10,12 +13,14 @@ on:
       - "MODULE.bazel"
       - "MODULE.bazel.lock"
       - ".github/workflows/hepta-bazel-stable-lock-proposal.yml"
+      - ".github/scripts/verify_hepta_lock_proposal.py"
+      - ".github/hepta-lock-proposal-policy.json"
 
 permissions:
   contents: read
 
 concurrency:
-  group: bazel-stable-lock-proposal-${{ github.event.pull_request.head.ref }}
+  group: bazel-stable-lock-proposal-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -23,10 +28,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       GIT_NO_REPLACE_OBJECTS: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
     steps:
       - name: Check out exact candidate
+        id: checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.CANDIDATE_SHA }}
@@ -39,6 +46,11 @@ jobs:
           target: x86_64-unknown-linux-gnu
           cache-scope: stable-lock-proposal
 
+      - name: Install the existing pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: 1.96.0
+
       - name: Freeze source and the actual selected Bazel version
         shell: bash
         run: |
@@ -49,11 +61,71 @@ jobs:
           mkdir -p "$evidence"
           cp .bazelversion "$evidence/bazelversion"
           cp MODULE.bazel.lock "$evidence/MODULE.bazel.lock.before"
+          cp codex-rs/Cargo.lock "$evidence/Cargo.lock.before"
+          git merge-base --is-ancestor 65d0f185b39c700981f8288d3990c43be621e773 "$CANDIDATE_SHA"
+          git show 65d0f185b39c700981f8288d3990c43be621e773:codex-rs/Cargo.lock > "$evidence/Cargo.lock.reviewed-before"
+          test "$(git hash-object "$evidence/Cargo.lock.reviewed-before")" = 6fbb0f259f88561dcbd4d8800760a3eb4bb0ed77
+          printf '%s  %s\n' 40d958761bb6574b008a804ff4c025fbfa498ac16c7a276ea0545c8e52b0f3d4 "$evidence/Cargo.lock.reviewed-before" | sha256sum --check
+          cp .github/hepta-lock-proposal-policy.json "$evidence/reviewed-policy.json"
+          rustc +1.96.0 --version --verbose > "$evidence/rustc-version.log"
+          cargo +1.96.0 --version --verbose > "$evidence/cargo-version.log"
+          just --version > "$evidence/just-version.log"
+          printf '%s\n' 'Generated lock proposal only. Requires independent review and source integration before native qualification. No refs are written.' > "$evidence/SCOPE.txt"
           git rev-parse 'HEAD^{tree}' > "$evidence/source-tree.txt"
           git rev-parse HEAD > "$evidence/source-head.txt"
           bazel version --gnu_format 2>&1 | tee "$evidence/bazel-version.log"
           expected_version="$(tr -d '\r\n' < .bazelversion)"
           grep -Fx "bazel $expected_version" "$evidence/bazel-version.log"
+
+      - name: Resolve the reviewed Cargo lock with the original commands
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/bazel-stable-lock"
+          state="$(python3 - "$evidence/Cargo.lock.before" <<'PY'
+          import pathlib
+          import sys
+          import tomllib
+
+          document = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
+          packages = [row for row in document["package"] if row["name"] == "pastey"]
+          if len(packages) != 1:
+              raise SystemExit("expected exactly one reviewed pastey package")
+          package = packages[0]
+          if package.get("source") != "registry+https://github.com/rust-lang/crates.io-index":
+              raise SystemExit("unexpected pastey source")
+          expected = {
+              "0.2.1": "b867cad97c0791bbd3aaa6472142568c6c9e8f71937e98379f584cfb0cf35bec",
+              "0.2.3": "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4",
+          }
+          version = package["version"]
+          if version not in expected or package.get("checksum") != expected[version]:
+              raise SystemExit("unexpected pastey version or checksum")
+          print("update" if version == "0.2.1" else "locked")
+          PY
+          )"
+          printf '%s\n' "$state" > "$evidence/cargo-resolution-mode.txt"
+          if test "$state" = update; then
+            cargo +1.96.0 update -p pastey@0.2.1 --precise 0.2.3 2>&1 | tee "$evidence/cargo-update.log"
+          elif test "$state" = locked; then
+            printf '%s\n' 'Reviewed pastey 0.2.3 is already present; retaining the current lock.' > "$evidence/cargo-update.log"
+          else
+            echo "unexpected Cargo resolution mode" >&2
+            exit 1
+          fi
+          python3 ../scripts/verify_cargo_lock.py 2>&1 | tee "$evidence/cargo-verify.log"
+          cp Cargo.lock "$evidence/Cargo.lock"
+          cargo +1.96.0 metadata --locked --format-version 1 > "$evidence/cargo-metadata.json" 2> "$evidence/cargo-metadata.stderr"
+          cmp Cargo.lock "$evidence/Cargo.lock"
+          python3 ../.github/scripts/verify_hepta_lock_proposal.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --policy "$GITHUB_WORKSPACE/.github/hepta-lock-proposal-policy.json" \
+            --before "$evidence/Cargo.lock.reviewed-before" \
+            --after "$GITHUB_WORKSPACE/codex-rs/Cargo.lock" \
+            --metadata "$evidence/cargo-metadata.json" \
+            --output "$evidence/cargo-validation.json" 2>&1 | tee "$evidence/cargo-validation.log"
+          cmp Cargo.lock "$evidence/Cargo.lock"
 
       - name: Generate the complete lock with the original project command
         shell: bash
@@ -66,14 +138,18 @@ jobs:
           set -e
           printf '%s\n' "$before_status" > "$evidence/lock-before.exit"
           just bazel-lock-update 2>&1 | tee "$evidence/lock-update.log"
+          cmp codex-rs/Cargo.lock "$evidence/Cargo.lock"
           cp MODULE.bazel.lock "$evidence/MODULE.bazel.lock"
           ./scripts/check-module-bazel-lock.sh 2>&1 | tee "$evidence/lock-after.log"
+          cmp codex-rs/Cargo.lock "$evidence/Cargo.lock"
           just bazel-lock-update 2>&1 | tee "$evidence/lock-repeat.log"
           cmp MODULE.bazel.lock "$evidence/MODULE.bazel.lock"
+          cmp codex-rs/Cargo.lock "$evidence/Cargo.lock"
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
           git diff --cached --exit-code --quiet
           git diff --check HEAD --
           git diff --binary -- MODULE.bazel.lock > "$evidence/MODULE.bazel.lock.patch"
+          git diff --binary -- codex-rs/Cargo.lock > "$evidence/Cargo.lock.patch"
           python3 - <<'PY'
           import hashlib
           import json
@@ -86,7 +162,7 @@ jobs:
               ["git", "diff", "--name-only", "-z", "HEAD", "--"], text=True
           ).split("\0")
           changed = [path for path in changed if path]
-          if changed not in ([], ["MODULE.bazel.lock"]):
+          if set(changed) - {"MODULE.bazel.lock", "codex-rs/Cargo.lock"}:
               raise SystemExit(f"unexpected source changes: {changed!r}")
           files = {}
           for path in sorted(root.iterdir()):
@@ -107,10 +183,53 @@ jobs:
               "changed_files": changed,
               "second_generation_identical": True,
               "original_lock_check_passed": True,
+              "full_locked_cargo_metadata_passed": True,
+              "reviewed_cargo_delta_passed": True,
+              "cargo_lock_unchanged_after_generation": True,
+              "proposal_only": True,
               "full_platform_qualification": False,
               "files": files,
           }
           (root / "verification.json").write_text(json.dumps(result, indent=2) + "\n")
+          PY
+
+      - name: Preserve final or partial lock evidence
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/bazel-stable-lock"
+          mkdir -p "$evidence"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          cp codex-rs/Cargo.lock "$evidence/Cargo.lock.observed"
+          cp MODULE.bazel.lock "$evidence/MODULE.bazel.lock.observed"
+          git rev-parse HEAD > "$evidence/observed-source-head.txt"
+          git rev-parse 'HEAD^{tree}' > "$evidence/observed-source-tree.txt"
+          git diff --no-ext-diff --binary HEAD -- > "$evidence/observed-worktree.patch"
+          git diff --cached --no-ext-diff --binary > "$evidence/observed-index.patch"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "bazel-stable-lock"
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD", "--"], text=True
+          ).split("\0")
+          changed = [path for path in changed if path]
+          allowed = {"codex-rs/Cargo.lock", "MODULE.bazel.lock"}
+          report = {
+              "source_head": os.environ["CANDIDATE_SHA"],
+              "changed_files": changed,
+              "only_allowed_lock_changes": not (set(changed) - allowed),
+              "index_clean": subprocess.run(["git", "diff", "--cached", "--exit-code", "--quiet"]).returncode == 0,
+              "proposal_only": True,
+              "full_platform_qualification": False,
+          }
+          (root / "source-observation.json").write_text(json.dumps(report, indent=2) + "\n")
+          if not report["only_allowed_lock_changes"] or not report["index_clean"]:
+              raise SystemExit("unexpected source or index changes")
           PY
 
       - name: Retain the exact lock candidate and original command logs
@@ -119,5 +238,168 @@ jobs:
         with:
           name: bazel-stable-lock-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/bazel-stable-lock/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Propose formatting on another runner; never mix it with generated lock changes.
+  # This does not replace the original required cargo-fmt check.
+  format-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      GIT_NO_REPLACE_OBJECTS: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+    steps:
+      - name: Check out the same exact candidate
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install the original Rust formatter
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: 1.96.0
+          components: rustfmt
+
+      - name: Freeze the independent formatting source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          evidence="$RUNNER_TEMP/rust-format-candidate"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/source-head.txt"
+          git rev-parse 'HEAD^{tree}' > "$evidence/source-tree.txt"
+          cp codex-rs/rust-toolchain.toml "$evidence/rust-toolchain.toml"
+          rustc +1.96.0 --version --verbose > "$evidence/rustc-version.log"
+          cargo +1.96.0 --version --verbose > "$evidence/cargo-version.log"
+          rustfmt +1.96.0 --version > "$evidence/rustfmt-version.log"
+          printf '%s\n' 'Formatting proposal only. This separate checkout never receives the generated lock candidate. The original required format check is unchanged; no refs are written.' > "$evidence/SCOPE.txt"
+
+      - name: Produce and check the original Rust formatting candidate
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/rust-format-candidate"
+          set +e
+          cargo +1.96.0 fmt -- --config imports_granularity=Item > "$evidence/format-fix.log" 2>&1
+          fix_status=$?
+          cargo +1.96.0 fmt -- --config imports_granularity=Item --check > "$evidence/format-check.log" 2>&1
+          check_status=$?
+          set -e
+          printf '%s\n' "$fix_status" > "$evidence/format-fix.exit"
+          printf '%s\n' "$check_status" > "$evidence/format-check.exit"
+          cat "$evidence/format-fix.log"
+          cat "$evidence/format-check.log"
+          test "$fix_status" -eq 0
+          test "$check_status" -eq 0
+
+      - name: Preserve the complete formatting candidate and actual statuses
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/rust-format-candidate"
+          mkdir -p "$evidence"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git diff --no-ext-diff --binary HEAD -- > "$evidence/format.patch"
+          git diff --cached --no-ext-diff --binary > "$evidence/observed-index.patch"
+          python3 - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import stat
+          import subprocess
+          import tarfile
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rust-format-candidate"
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          def pin(data):
+              return {
+                  "bytes": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "gitBlob": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest(),
+              }
+          def exit_code(name):
+              path = root / name
+              return int(path.read_text()) if path.exists() else None
+
+          paths = [value.decode() for value in git("diff", "--name-only", "--no-renames", "-z", "HEAD", "--").split(b"\0") if value]
+          unexpected = [path for path in paths if not path.endswith(".rs")]
+          files = []
+          with tarfile.open(root / "formatted-rust-files.tar.gz", "w:gz") as archive:
+              for relative in paths:
+                  if relative in unexpected:
+                      continue
+                  path = pathlib.Path(relative)
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit("invalid source path")
+                  entry = git("ls-tree", "-z", "HEAD", "--", relative).rstrip(b"\0")
+                  header, recorded_path = entry.split(b"\t", 1)
+                  old_mode, kind, old_oid = header.decode().split()
+                  if kind != "blob" or recorded_path.decode() != relative:
+                      raise SystemExit("expected one original tracked Rust file")
+                  info = path.lstat()
+                  if not stat.S_ISREG(info.st_mode):
+                      raise SystemExit("formatted Rust file is not regular")
+                  new_mode = "100755" if info.st_mode & stat.S_IXUSR else "100644"
+                  if old_mode != new_mode:
+                      raise SystemExit("formatter changed a source file mode")
+                  before = git("show", "HEAD:" + relative)
+                  after = path.read_bytes()
+                  before_pin = pin(before)
+                  if before_pin["gitBlob"] != old_oid:
+                      raise SystemExit("original Rust file identity mismatch")
+                  files.append({"path": relative, "mode": old_mode, "before": before_pin, "after": pin(after)})
+                  member = tarfile.TarInfo(relative)
+                  member.size = len(after)
+                  member.mode = int(new_mode, 8) & 0o777
+                  member.mtime = 0
+                  archive.addfile(member, io.BytesIO(after))
+          untracked = [value.decode() for value in git("ls-files", "--others", "--exclude-standard", "-z").split(b"\0") if value]
+          index_clean = subprocess.run(["git", "diff", "--cached", "--exit-code", "--quiet"]).returncode == 0
+          result = {
+              "schema": "hepta-original-rust-format-candidate-v1",
+              "source_head": git("rev-parse", "HEAD").decode().strip(),
+              "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+              "toolchain": "1.96.0",
+              "fix_exit": exit_code("format-fix.exit"),
+              "check_exit": exit_code("format-check.exit"),
+              "changed_files": paths,
+              "unexpected_non_rust_changes": unexpected,
+              "untracked_files": untracked,
+              "index_clean": index_clean,
+              "files": files,
+              "proposal_only": True,
+              "original_required_check_replaced": False,
+              "native_qualification": False,
+          }
+          (root / "verification.json").write_text(json.dumps(result, indent=2) + "\n")
+          checksums = {
+              path.name: pin(path.read_bytes())
+              for path in sorted(root.iterdir()) if path.is_file()
+          }
+          (root / "files.json").write_text(json.dumps(checksums, indent=2) + "\n")
+          if unexpected or untracked or not index_clean:
+              raise SystemExit("unexpected non-format source changes")
+          if result["fix_exit"] != 0 or result["check_exit"] != 0:
+              raise SystemExit("original formatting command failed; partial evidence retained")
+          PY
+
+      - name: Retain independent original-format evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: rust-format-candidate-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-format-candidate/
           if-no-files-found: error
           retention-days: 7

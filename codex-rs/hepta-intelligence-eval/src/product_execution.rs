@@ -38,11 +38,11 @@ use crate::ProductEvaluationExecutionStoreV1;
 
 #[path = "product_qualification_material.rs"]
 mod qualification_material;
-pub use qualification_material::ProductQualificationPublicationMaterialV1;
 pub use super::execution_codec::legacy::LegacyProductEvaluationExecutionMaterialV1;
 pub use super::execution_codec::legacy::LegacyProductEvaluationExecutionRequestV1;
 pub use super::execution_codec::legacy::LegacyProductEvaluationPlanV1;
 pub use super::execution_codec::legacy::legacy_product_evaluation_execution_key_v1;
+pub use qualification_material::ProductQualificationPublicationMaterialV1;
 
 /// Host-pinned original evaluator, current trust and clock; never read these from
 /// the execution blob. Restoring a signed execution is not a new validity window.

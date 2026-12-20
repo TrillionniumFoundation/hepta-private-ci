@@ -8,6 +8,9 @@ use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
 use super::Codec;
+use super::LegacyGeneratedRecallV1 as GeneratedRecallV1;
+use super::LegacyRecallPacketV1 as RecallPacketV1;
+use super::LegacyRecallSelectionV1 as RecallSelectionV1;
 use super::MemoryCheckpointCodecErrorV1;
 use super::Reader;
 use super::Result;
@@ -21,11 +24,8 @@ use crate::EngramRecallReceiptV1;
 use crate::EngramResourceReceiptV1;
 use crate::EngramSnapshotV1;
 use crate::EngramSupportV1;
-use super::LegacyGeneratedRecallV1 as GeneratedRecallV1;
 use crate::RecallAbstentionReasonV1;
 use crate::RecallDispositionV1;
-use super::LegacyRecallPacketV1 as RecallPacketV1;
-use super::LegacyRecallSelectionV1 as RecallSelectionV1;
 use crate::RetrievalChannelV1;
 use crate::RetrievalGeneratorOwnerV1;
 use crate::RetrievalGeneratorReceiptV1;
@@ -188,37 +188,105 @@ fields!(EngramSupportV1 {
     record_revision
 });
 fields!(EngramNodeV1 {
-    node_id, population, support, threshold, confidence, generation_vector_digest,
+    node_id,
+    population,
+    support,
+    threshold,
+    confidence,
+    generation_vector_digest,
 });
 fields!(SynapseV1 {
-    source_node_id, target_node_id, relation, weight, support_digest, generation_vector_digest,
+    source_node_id,
+    target_node_id,
+    relation,
+    weight,
+    support_digest,
+    generation_vector_digest,
 });
 fields!(EngramSnapshotV1 {
-    generation_vector_digest, engram_generation_digest, nodes, synapses, snapshot_digest, authority,
+    generation_vector_digest,
+    engram_generation_digest,
+    nodes,
+    synapses,
+    snapshot_digest,
+    authority,
 });
-fields!(ActiveEngramNodeV1 { node_id, population, activation, confidence, support });
-fields!(EngramActivationPathV1 { source_node_id, target_node_id, relation, contribution });
-fields!(EngramContradictionV1 { left_node_id, right_node_id });
+fields!(ActiveEngramNodeV1 {
+    node_id,
+    population,
+    activation,
+    confidence,
+    support
+});
+fields!(EngramActivationPathV1 {
+    source_node_id,
+    target_node_id,
+    relation,
+    contribution
+});
+fields!(EngramContradictionV1 {
+    left_node_id,
+    right_node_id
+});
 fields!(EngramResourceReceiptV1 {
-    candidate_records, expanded_nodes, traversed_synapses, active_nodes, settling_steps, receipt_digest,
+    candidate_records,
+    expanded_nodes,
+    traversed_synapses,
+    active_nodes,
+    settling_steps,
+    receipt_digest,
 });
 fields!(EngramRecallReceiptV1 {
-    generation_vector_digest, engram_snapshot_digest, dynamics_policy_digest,
-    active_nodes, activation_paths, contradictions, selected_support, coverage,
-    confidence, settling_steps, resources, receipt_digest, authority,
+    generation_vector_digest,
+    engram_snapshot_digest,
+    dynamics_policy_digest,
+    active_nodes,
+    activation_paths,
+    contradictions,
+    selected_support,
+    coverage,
+    confidence,
+    settling_steps,
+    resources,
+    receipt_digest,
+    authority,
 });
 fields!(RecallSelectionV1 {
-    record_id, record_revision, record_digest, weighted_score, maximum_ood,
-    channels, support_digests, contradiction_group_digests,
+    record_id,
+    record_revision,
+    record_digest,
+    weighted_score,
+    maximum_ood,
+    channels,
+    support_digests,
+    contradiction_group_digests,
 });
 fields!(RecallPacketV1 {
-    cue_digest, policy_digest, candidate_union_digest, generation_vector_digest,
-    disposition, selections, omitted_count, distinct_channels, engram, packet_digest, authority,
+    cue_digest,
+    policy_digest,
+    candidate_union_digest,
+    generation_vector_digest,
+    disposition,
+    selections,
+    omitted_count,
+    distinct_channels,
+    engram,
+    packet_digest,
+    authority,
 });
 fields!(RetrievalGeneratorReceiptV1 {
-    generator, generation_vector_digest, owner_generation_digest,
-    candidate_count, completeness, receipt_digest, authority,
+    generator,
+    generation_vector_digest,
+    owner_generation_digest,
+    candidate_count,
+    completeness,
+    receipt_digest,
+    authority,
 });
 fields!(GeneratedRecallV1 {
-    packet, generator_receipts, source_completeness_digest, receipt_digest, authority,
+    packet,
+    generator_receipts,
+    source_completeness_digest,
+    receipt_digest,
+    authority,
 });

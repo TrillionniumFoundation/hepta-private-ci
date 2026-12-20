@@ -26,8 +26,8 @@ pub(crate) use super::source_test_support::identity;
 pub(crate) use super::source_test_support::opened;
 pub(crate) use super::source_test_support::record;
 pub(crate) use super::source_test_support::source;
-pub(crate) use super::source_test_support::witness;
 use super::source_test_support::time;
+pub(crate) use super::source_test_support::witness;
 
 type Source = DurableCircuitTaskSourceV1<FileAnchorWitnessStore>;
 

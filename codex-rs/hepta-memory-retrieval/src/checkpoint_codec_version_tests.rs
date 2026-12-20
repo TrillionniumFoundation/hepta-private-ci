@@ -100,9 +100,10 @@ fn original_archive() -> LegacyGeneratedRecallV1 {
     let mut value = LegacyGeneratedRecallV1 {
         packet,
         generator_receipts: vec![generator],
-        source_completeness_digest: "8f3c2b1a160ea3c10157e9a16ba3c0e0042bf29e0337106c8982cf9f48eac6ce"
-            .parse()
-            .unwrap_or_else(|error| panic!("original completeness: {error:?}")),
+        source_completeness_digest:
+            "8f3c2b1a160ea3c10157e9a16ba3c0e0042bf29e0337106c8982cf9f48eac6ce"
+                .parse()
+                .unwrap_or_else(|error| panic!("original completeness: {error:?}")),
         receipt_digest: Digest32::ZERO,
         authority: AuthorityPosture::DENY_ALL,
     };
@@ -116,11 +117,9 @@ fn original_v1_archive_roundtrips_exact_bytes_without_typed_upgrade() {
     let encoded = encode_recall_checkpoint_v1(&original)
         .unwrap_or_else(|error| panic!("encode original: {error:?}"));
     assert_eq!(encoded, ORIGINAL_RECALL_V1);
-    let recovered = decode_recall_checkpoint_v1(
-        ORIGINAL_RECALL_V1,
-        Digest32::of_bytes(ORIGINAL_RECALL_V1),
-    )
-    .unwrap_or_else(|error| panic!("decode original: {error:?}"));
+    let recovered =
+        decode_recall_checkpoint_v1(ORIGINAL_RECALL_V1, Digest32::of_bytes(ORIGINAL_RECALL_V1))
+            .unwrap_or_else(|error| panic!("decode original: {error:?}"));
     assert_eq!(recovered, original);
     assert_eq!(
         recovered.packet.selections[0].contradiction_group_digests,
@@ -145,16 +144,24 @@ fn original_v1_archive_roundtrips_exact_bytes_without_typed_upgrade() {
 fn current_v2_preserves_both_polarities_from_actual_tick_without_v1_fallback() {
     let proposition = Digest32::of_bytes(b"checkpoint-typed-proposition");
     let mut encodings = Vec::new();
-    for polarity in [ContradictionPolarityV1::Supports, ContradictionPolarityV1::Opposes] {
+    for polarity in [
+        ContradictionPolarityV1::Supports,
+        ContradictionPolarityV1::Opposes,
+    ] {
         let mut fixture = super::shadow_fixture(/*with_candidate*/ true);
-        let evidence = ContradictionEvidenceV1 { proposition_digest: proposition, polarity };
+        let evidence = ContradictionEvidenceV1 {
+            proposition_digest: proposition,
+            polarity,
+        };
         let mut batches = fixture.generated.batches.clone();
         batches[0].candidates[0].contradiction_evidence = Some(evidence);
         fixture.generated = GeneratedCandidateInputV1::new(batches)
             .unwrap_or_else(|error| panic!("typed generated input: {error:?}"));
-        let tick = super::execute(&fixture)
-            .unwrap_or_else(|error| panic!("typed tick: {error:?}"));
-        assert_eq!(tick.recall.packet.selections[0].contradiction_evidence, vec![evidence]);
+        let tick = super::execute(&fixture).unwrap_or_else(|error| panic!("typed tick: {error:?}"));
+        assert_eq!(
+            tick.recall.packet.selections[0].contradiction_evidence,
+            vec![evidence]
+        );
         let bytes = encode_recall_checkpoint_v2(&tick.recall)
             .unwrap_or_else(|error| panic!("encode current: {error:?}"));
         let recovered = decode_recall_checkpoint_v2(&bytes, Digest32::of_bytes(&bytes))
@@ -177,9 +184,13 @@ fn current_v2_preserves_both_polarities_from_actual_tick_without_v1_fallback() {
 #[test]
 fn legacy_archive_validation_does_not_replace_current_engram_rules() {
     let fixture = super::shadow_fixture(/*with_candidate*/ true);
-    let mut tick = super::execute(&fixture)
-        .unwrap_or_else(|error| panic!("current tick: {error:?}"));
-    let engram = tick.recall.packet.engram.as_mut()
+    let mut tick =
+        super::execute(&fixture).unwrap_or_else(|error| panic!("current tick: {error:?}"));
+    let engram = tick
+        .recall
+        .packet
+        .engram
+        .as_mut()
         .unwrap_or_else(|| panic!("actual fixture engram"));
     engram.active_nodes[0].activation = FixedQ32::ZERO;
     engram.receipt_digest = engram.compute_receipt_digest();
@@ -195,16 +206,22 @@ fn legacy_archive_validation_does_not_replace_current_engram_rules() {
         candidate_union_digest: tick.recall.packet.candidate_union_digest,
         generation_vector_digest: tick.recall.packet.generation_vector_digest,
         disposition: tick.recall.packet.disposition,
-        selections: tick.recall.packet.selections.iter().map(|selection| LegacyRecallSelectionV1 {
-            record_id: selection.record_id.clone(),
-            record_revision: selection.record_revision,
-            record_digest: selection.record_digest,
-            weighted_score: selection.weighted_score,
-            maximum_ood: selection.maximum_ood,
-            channels: selection.channels.clone(),
-            support_digests: selection.support_digests.clone(),
-            contradiction_group_digests: Vec::new(),
-        }).collect(),
+        selections: tick
+            .recall
+            .packet
+            .selections
+            .iter()
+            .map(|selection| LegacyRecallSelectionV1 {
+                record_id: selection.record_id.clone(),
+                record_revision: selection.record_revision,
+                record_digest: selection.record_digest,
+                weighted_score: selection.weighted_score,
+                maximum_ood: selection.maximum_ood,
+                channels: selection.channels.clone(),
+                support_digests: selection.support_digests.clone(),
+                contradiction_group_digests: Vec::new(),
+            })
+            .collect(),
         omitted_count: tick.recall.packet.omitted_count,
         distinct_channels: tick.recall.packet.distinct_channels,
         engram: tick.recall.packet.engram,
@@ -226,7 +243,13 @@ fn legacy_archive_validation_does_not_replace_current_engram_rules() {
         .unwrap_or_else(|error| panic!("original archive recovery: {error:?}"));
     assert_eq!(recovered, archive);
     assert_eq!(recovered.authority, AuthorityPosture::DENY_ALL);
-    assert!(recovered.packet.engram.as_ref()
-        .unwrap_or_else(|| panic!("archived engram"))
-        .validate().is_err());
+    assert!(
+        recovered
+            .packet
+            .engram
+            .as_ref()
+            .unwrap_or_else(|| panic!("archived engram"))
+            .validate()
+            .is_err()
+    );
 }

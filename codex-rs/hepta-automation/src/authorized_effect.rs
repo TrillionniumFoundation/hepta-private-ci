@@ -835,7 +835,10 @@ impl AutomationStore {
         .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
     pub(crate) async fn execute_authorized_taskflow_effect_with_time<D: AuthorizedEffectDriver>(
         &self,
         authority: &FinalUseAuthority,
@@ -863,8 +866,13 @@ impl AutomationStore {
         .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
-    async fn execute_authorized_taskflow_effect_with_time_and_retention<D: AuthorizedEffectDriver>(
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
+    async fn execute_authorized_taskflow_effect_with_time_and_retention<
+        D: AuthorizedEffectDriver,
+    >(
         &self,
         authority: &FinalUseAuthority,
         driver: &mut D,
@@ -1159,7 +1167,10 @@ impl AutomationStore {
         .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
     pub(crate) async fn execute_authorized_taskflow_effect_async_with_time<
         D: AsyncAuthorizedEffectDriver,
     >(

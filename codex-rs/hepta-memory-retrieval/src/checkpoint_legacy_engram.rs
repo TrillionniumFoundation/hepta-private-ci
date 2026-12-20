@@ -83,8 +83,7 @@ pub(super) fn validate_legacy_receipt(value: &EngramRecallReceiptV1) -> Result<(
         {
             return Err(EngramErrorV1::MissingSynapseEndpoint);
         }
-        if path.contribution == FixedQ32::ZERO || abs_fixed(path.contribution)? > FixedQ32::ONE
-        {
+        if path.contribution == FixedQ32::ZERO || abs_fixed(path.contribution)? > FixedQ32::ONE {
             return Err(EngramErrorV1::ScoreOutOfRange(
                 "activation_path_contribution",
             ));

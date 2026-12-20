@@ -117,7 +117,10 @@ impl AutomationStore {
         .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
     pub(crate) async fn begin_effect_dispatch_attempt_with_time(
         &self,
         run_id: &str,

@@ -184,11 +184,20 @@ fn published_fixture(manifest: LearningArtifactManifestV2) -> PublishedFixture {
         signature: [0; 64],
     };
     lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
-    let admission =
-        admit_manifest_at_withdrawal_head_v3(&withdrawals, withdrawals.head_digest(), manifest, /*now*/ 20)
-            .fixture("real-payload admission");
-    let host = LearningArtifactOwnerHost::open(&directory.0, trust.clone(), lease.clone(), /*now*/ 20)
-        .fixture("fixture preview owner");
+    let admission = admit_manifest_at_withdrawal_head_v3(
+        &withdrawals,
+        withdrawals.head_digest(),
+        manifest,
+        /*now*/ 20,
+    )
+    .fixture("real-payload admission");
+    let host = LearningArtifactOwnerHost::open(
+        &directory.0,
+        trust.clone(),
+        lease.clone(),
+        /*now*/ 20,
+    )
+    .fixture("fixture preview owner");
     let mut registry = ArtifactRegistry::new();
     let predecessor = registry.snapshot().head_digest;
     let preview = ArtifactPublicationTransactionV1::begin(
@@ -299,7 +308,12 @@ fn wrong_identity_and_old_frontiers_cannot_reuse_a_publication() {
     ] {
         let mut pins = fixture.pins.clone();
         mutate(&mut pins);
-        assert!(fixture.service.read_current_artifact(&pins, /*now*/ 21).is_err());
+        assert!(
+            fixture
+                .service
+                .read_current_artifact(&pins, /*now*/ 21)
+                .is_err()
+        );
     }
     for mutate in [
         |expected: &mut CellHeadBundleIdentityV1| {
@@ -339,7 +353,9 @@ fn extended_real_owner_history_rejects_the_old_current_and_predecessor() {
         /*now*/ 21,
     )
     .fixture("successor preview owner");
-    let mut registry = host.recover_current_registry(/*now*/ 21).fixture("first registry");
+    let mut registry = host
+        .recover_current_registry(/*now*/ 21)
+        .fixture("first registry");
     let predecessor = registry.snapshot().head_digest;
     let mut manifest = head_manifest();
     // Re-publication tests custody history only; it does not claim new training.
@@ -429,7 +445,9 @@ fn persisted_payload_tampering_fails_even_with_an_acknowledged_receipt() {
     *corrupted.last_mut().fixture("nonempty bundle") ^= 1;
     fs::write(path, corrupted).fixture("inject disk corruption");
     assert!(matches!(
-        fixture.service.read_current_artifact(&fixture.pins, /*now*/ 21),
+        fixture
+            .service
+            .read_current_artifact(&fixture.pins, /*now*/ 21),
         Err(ArtifactReadErrorV1::Host(_))
     ));
 }
@@ -455,12 +473,16 @@ fn current_dataset_withdrawal_blocks_previously_published_real_weights() {
         .install_withdrawal_frontier(withdrawals)
         .fixture("current withdrawal frontier");
     assert!(matches!(
-        fixture.service.read_current_artifact(&fixture.pins, /*now*/ 21),
+        fixture
+            .service
+            .read_current_artifact(&fixture.pins, /*now*/ 21),
         Err(ArtifactReadErrorV1::PinMismatch)
     ));
     fixture.pins.current_withdrawal_head = fixture.service.withdrawal_registry().head_digest();
     assert!(matches!(
-        fixture.service.read_current_artifact(&fixture.pins, /*now*/ 21),
+        fixture
+            .service
+            .read_current_artifact(&fixture.pins, /*now*/ 21),
         Err(ArtifactReadErrorV1::Withdrawal(_))
     ));
 }

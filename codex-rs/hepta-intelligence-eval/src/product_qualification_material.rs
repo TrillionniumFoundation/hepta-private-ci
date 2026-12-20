@@ -49,7 +49,10 @@ impl ProductEvaluationExecutionMaterialV1 {
             || input.recorded_at == 0
             || bundle.claim_scope != EvaluationClaimScopeV1::Qualification
             || plan.frozen_plan.claim_scope != EvaluationClaimScopeV1::Qualification
-            || !matches!(plan.comparison_mode(), ProductComparisonModeV1::SharedBehavior)
+            || !matches!(
+                plan.comparison_mode(),
+                ProductComparisonModeV1::SharedBehavior
+            )
             || bundle.frozen_plan != plan.frozen_plan
             || bundle.holdout_use != self.execution.holdout.use_receipt
             || input.decision.decision.authority.grants_any()

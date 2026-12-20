@@ -70,10 +70,10 @@ mod preparation;
 pub use preparation::OriginalArtifactPreparationErrorV1;
 pub use preparation::OriginalArtifactPreparedPublicationV1;
 pub use preparation::OriginalArtifactPublicationContextV1;
-#[path = "owner_service_readback.rs"]
-mod readback;
 #[path = "owner_read.rs"]
 mod owner_read;
+#[path = "owner_service_readback.rs"]
+mod readback;
 pub use owner_read::ArtifactReadErrorV1;
 pub use owner_read::ArtifactReadPinsV1;
 pub use owner_read::VerifiedArtifactReadV1;

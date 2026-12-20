@@ -459,7 +459,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
          INSERT INTO authbus_outbox
          SELECT randomblob(32), 'issuer:synthetic:' || ((x - 1) / ?),
                 key_epoch, 'fixture:' || x, subject_id, scope_digest,
-                payload_digest, sequence, expires_at_ms, signature, payload,
+                payload_digest, sequence, expires_at_ms, auth_version, signature, payload,
                 state, fence, attempts, worker_id, lease_until_ms, available_at_ms,
                 created_at_ms, updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n WHERE delivery_id = ?",
@@ -679,7 +679,7 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
          SELECT randomblob(32), issuer_id,
                 randomblob(8),
                 'issuer-cap:' || x, subject_id, scope_digest, payload_digest,
-                sequence, expires_at_ms, signature, payload, state, fence, attempts,
+                sequence, expires_at_ms, auth_version, signature, payload, state, fence, attempts,
                 worker_id, lease_until_ms, available_at_ms, created_at_ms,
                 updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n
@@ -819,10 +819,10 @@ async fn retained_lookup_rejects_missing_or_corrupt_original_data_without_repair
         sqlx::query(
             "INSERT INTO authbus_outbox
              (delivery_id, issuer_id, key_epoch, message_id, subject_id, scope_digest,
-              payload_digest, sequence, expires_at_ms, signature, payload, state, fence,
+              payload_digest, sequence, expires_at_ms, auth_version, signature, payload, state, fence,
               attempts, available_at_ms, created_at_ms, updated_at_ms)
              SELECT ?, issuer_id, key_epoch, ?, subject_id, scope_digest,
-                    payload_digest, sequence, expires_at_ms, signature, ?, 'queued', 0,
+                    payload_digest, sequence, expires_at_ms, auth_version, signature, ?, 'queued', 0,
                     0, available_at_ms, created_at_ms, updated_at_ms
              FROM authbus_outbox WHERE delivery_id = ?",
         )

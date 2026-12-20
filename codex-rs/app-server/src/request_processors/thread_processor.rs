@@ -4104,13 +4104,21 @@ impl ThreadRequestProcessor {
             )
             .await;
 
+        // Load cwd-dependent configuration for the selected persisted environment so
+        // Core's fallback cwd agrees with the environment restored below.
+        let resume_cwd = persisted_runtime_environment
+            .as_ref()
+            .and_then(|environment| environment.cwd.as_ref())
+            .map(codex_utils_absolute_path::AbsolutePathBuf::to_path_buf)
+            .or(history_cwd);
+
         // Resolve current policy before letting an earlier turn contribute workspace roots.
         let mut config = match self
             .config_manager
             .load_for_cwd(
                 request_overrides.clone(),
                 typesafe_overrides.clone(),
-                history_cwd.clone(),
+                resume_cwd.clone(),
             )
             .await
         {
@@ -4129,7 +4137,7 @@ impl ThreadRequestProcessor {
             typesafe_overrides.workspace_roots = Some(persisted.workspace_roots.clone());
             match self
                 .config_manager
-                .load_for_cwd(request_overrides, typesafe_overrides, history_cwd)
+                .load_for_cwd(request_overrides, typesafe_overrides, resume_cwd)
                 .await
             {
                 Ok(with_environment)

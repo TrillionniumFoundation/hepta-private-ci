@@ -6,8 +6,8 @@ use sha2::Digest;
 use sha2::Sha256;
 use sqlx::Row;
 use sqlx::SqliteConnection;
-use sqlx::migrate::Migration;
 use sqlx::SqlitePool;
+use sqlx::migrate::Migration;
 
 use super::super::CognitiveRecoveryAnchor;
 use super::super::CognitiveRecoveryError;
@@ -230,11 +230,17 @@ const OBJECTS_21: &[(&str, &str)] = &[
     ("kg_revision_relations_citation_lookup", "index"),
     ("kg_projection_generation_receipts", "table"),
     ("kg_projection_generation_receipts_scope_match", "trigger"),
-    ("kg_projection_generation_receipts_fact_counts_match", "trigger"),
+    (
+        "kg_projection_generation_receipts_fact_counts_match",
+        "trigger",
+    ),
     ("kg_projection_generation_receipts_no_update", "trigger"),
     ("kg_projection_generation_receipts_no_delete", "trigger"),
     ("kg_projection_generation_receipts_trigger_lookup", "index"),
-    ("kg_projection_generation_receipts_scope_memory_generation", "index"),
+    (
+        "kg_projection_generation_receipts_scope_memory_generation",
+        "index",
+    ),
     ("kg_projection_generation_semantics", "table"),
     ("kg_projection_generation_semantics_no_update", "trigger"),
     ("kg_projection_generation_semantics_no_delete", "trigger"),
@@ -282,7 +288,10 @@ const OBJECTS_21: &[(&str, &str)] = &[
     ("cognitive_h7_trajectory_events", "table"),
     ("cognitive_h7_trajectory_events_no_update", "trigger"),
     ("cognitive_h7_trajectory_events_no_delete", "trigger"),
-    ("cognitive_h7_trajectory_events_observation_guard", "trigger"),
+    (
+        "cognitive_h7_trajectory_events_observation_guard",
+        "trigger",
+    ),
     ("cognitive_h7_trajectory_events_trajectory_lookup", "index"),
     ("cognitive_h7_trajectory_events_turn_lookup", "index"),
     ("cognitive_h7_trajectory_events_lease_binding", "index"),
@@ -313,12 +322,27 @@ const OBJECTS_21: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_active_lookup", "index"),
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
     ("cognitive_operation_destination_terminal", "table"),
-    ("cognitive_operation_destination_terminal_no_update", "trigger"),
-    ("cognitive_operation_destination_terminal_no_delete", "trigger"),
-    ("cognitive_operation_destination_terminal_disposition_lookup", "index"),
+    (
+        "cognitive_operation_destination_terminal_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_no_delete",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_destination_terminal_disposition_lookup",
+        "index",
+    ),
     ("cognitive_operation_pre_boundary_rejections", "table"),
-    ("cognitive_operation_pre_boundary_rejections_no_update", "trigger"),
-    ("cognitive_operation_pre_boundary_rejections_no_delete", "trigger"),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_delete",
+        "trigger",
+    ),
     ("cognitive_local_outbox_hos2_delivery", "index"),
 ];
 
@@ -361,7 +385,12 @@ pub(super) fn historical(
             ));
         }
     };
-    Ok(SchemaProfile { version, oracle, objects, legacy_fork })
+    Ok(SchemaProfile {
+        version,
+        oracle,
+        objects,
+        legacy_fork,
+    })
 }
 
 pub(super) fn current() -> Result<SchemaProfile, CognitiveRecoveryError> {
@@ -380,25 +409,38 @@ pub(super) fn current() -> Result<SchemaProfile, CognitiveRecoveryError> {
 }
 
 fn ledger_entries(profile: &SchemaProfile) -> Result<Vec<Migration>, CognitiveRecoveryError> {
-    let prefix = if profile.legacy_fork { 15 } else { profile.version };
-    let mut entries: Vec<Migration> = MIGRATOR.iter()
+    let prefix = if profile.legacy_fork {
+        15
+    } else {
+        profile.version
+    };
+    let mut entries: Vec<Migration> = MIGRATOR
+        .iter()
         .filter(|migration| migration.version <= prefix)
-        .cloned().collect();
+        .cloned()
+        .collect();
     if profile.legacy_fork {
         for (historical, current) in [(16, 22), (17, 23)] {
             if historical <= profile.version {
-                let mut migration = MIGRATOR.iter()
+                let mut migration = MIGRATOR
+                    .iter()
                     .find(|migration| migration.version == current)
-                    .cloned().ok_or_else(|| CognitiveRecoveryError::Invalid(
-                        "compiled historical migration bytes are absent".into()
-                    ))?;
+                    .cloned()
+                    .ok_or_else(|| {
+                        CognitiveRecoveryError::Invalid(
+                            "compiled historical migration bytes are absent".into(),
+                        )
+                    })?;
                 migration.version = historical;
                 entries.push(migration);
             }
         }
     }
     if entries.len() != profile.version as usize
-        || entries.iter().enumerate().any(|(index, migration)| migration.version != index as i64 + 1)
+        || entries
+            .iter()
+            .enumerate()
+            .any(|(index, migration)| migration.version != index as i64 + 1)
     {
         return Err(CognitiveRecoveryError::Invalid(
             "compiled upgrade lineage is not exact".into(),
@@ -459,10 +501,15 @@ async fn verify_ledger(
     }
     for (row, migration) in rows.iter().zip(compiled) {
         if row.try_get::<i64, _>("version").map_err(indeterminate)? != migration.version
-            || row.try_get::<String, _>("description").map_err(indeterminate)?
+            || row
+                .try_get::<String, _>("description")
+                .map_err(indeterminate)?
                 != migration.description.as_ref()
             || !row.try_get::<bool, _>("success").map_err(indeterminate)?
-            || row.try_get::<Vec<u8>, _>("checksum").map_err(indeterminate)?.as_slice()
+            || row
+                .try_get::<Vec<u8>, _>("checksum")
+                .map_err(indeterminate)?
+                .as_slice()
                 != migration.checksum.as_ref()
         {
             return Err(CognitiveRecoveryError::Indeterminate(
@@ -475,7 +522,9 @@ async fn verify_ledger(
 
 async fn integrity(connection: &mut SqliteConnection) -> Result<(), CognitiveRecoveryError> {
     let integrity: Vec<String> = sqlx::query_scalar("PRAGMA integrity_check(1)")
-        .fetch_all(&mut *connection).await.map_err(indeterminate)?;
+        .fetch_all(&mut *connection)
+        .await
+        .map_err(indeterminate)?;
     if integrity != ["ok"] {
         return Err(CognitiveRecoveryError::Indeterminate(
             "schema upgrade image failed SQLite integrity_check".into(),
@@ -493,7 +542,8 @@ pub(super) async fn capture_verified(
     // The unchanged bounded capture binds every table, all six ledger columns,
     // complete logical schema, current tombstones, quick_check and foreign keys.
     let anchor = capture_profile(&mut tx, owner, &profile.objects, profile.oracle)
-        .await.map_err(indeterminate)?;
+        .await
+        .map_err(indeterminate)?;
     verify_ledger(&mut tx, profile).await?;
     integrity(&mut tx).await?;
     tx.rollback().await.map_err(indeterminate)?;
@@ -507,10 +557,14 @@ pub(super) async fn migrate_verified(
     new: &SchemaProfile,
     expected: &CognitiveRecoveryAnchor,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveRecoveryError> {
-    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await.map_err(indeterminate)?;
+    let mut tx = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(indeterminate)?;
     verify_ledger(&mut tx, old).await?;
     let observed = capture_profile(&mut tx, owner, &old.objects, old.oracle)
-        .await.map_err(indeterminate)?;
+        .await
+        .map_err(indeterminate)?;
     if observed != *expected {
         return Err(CognitiveRecoveryError::AccessDenied(
             "historical owner changed before the explicit upgrade".into(),
@@ -521,11 +575,14 @@ pub(super) async fn migrate_verified(
         // installed_on, success, checksum and execution_time byte-for-byte.
         for (historical, current) in [(16, 22), (17, 23)] {
             if historical <= old.version {
-                let migration = MIGRATOR.iter()
+                let migration = MIGRATOR
+                    .iter()
                     .find(|migration| migration.version == current)
-                    .ok_or_else(|| CognitiveRecoveryError::Invalid(
-                        "compiled historical migration bytes are absent".into()
-                    ))?;
+                    .ok_or_else(|| {
+                        CognitiveRecoveryError::Invalid(
+                            "compiled historical migration bytes are absent".into(),
+                        )
+                    })?;
                 let result = sqlx::query(
                     "UPDATE _sqlx_migrations SET version = ? WHERE version = ? AND description = ? AND success = 1 AND checksum = ?"
                 ).bind(current).bind(historical).bind(migration.description.as_ref())
@@ -541,10 +598,14 @@ pub(super) async fn migrate_verified(
     }
     // SQLx validates every known applied checksum and applies each missing
     // version, including 16..21 below the relocated 22/23. No skip/ignore flag.
-    MIGRATOR.run_direct(/*target*/ None, &mut *tx, /*skip*/ false).await.map_err(indeterminate)?;
+    MIGRATOR
+        .run_direct(/*target*/ None, &mut *tx, /*skip*/ false)
+        .await
+        .map_err(indeterminate)?;
     verify_ledger(&mut tx, new).await?;
     let anchor = capture_profile(&mut tx, owner, &new.objects, new.oracle)
-        .await.map_err(indeterminate)?;
+        .await
+        .map_err(indeterminate)?;
     integrity(&mut tx).await?;
     tx.commit().await.map_err(indeterminate)?;
     Ok(anchor)

@@ -168,9 +168,16 @@ async fn native_cursor_history() -> CursorHistory {
 
 async fn persist_cut(pool: &SqlitePool) -> (TempDir, PathBuf) {
     let destination = tempfile::tempdir().expect("independent reopen directory");
-    let root = destination.path().canonicalize().expect("canonical reopen root");
+    let root = destination
+        .path()
+        .canonicalize()
+        .expect("canonical reopen root");
     sqlx::query("VACUUM INTO ?")
-        .bind(root.join(AUTOMATION_DB_FILENAME).to_str().expect("database path"))
+        .bind(
+            root.join(AUTOMATION_DB_FILENAME)
+                .to_str()
+                .expect("database path"),
+        )
         .execute(pool)
         .await
         .expect("persist the exact historical cut");
@@ -193,7 +200,10 @@ async fn reopen_cursor_history(after_rebind: bool) {
     let history = native_cursor_history().await;
     let before = migration_rows(&history.pool).await;
     let data = cursor_rows(&history.pool).await;
-    assert_eq!(before.iter().map(|row| row.0).collect::<Vec<_>>(), (1..=20).collect::<Vec<_>>());
+    assert_eq!(
+        before.iter().map(|row| row.0).collect::<Vec<_>>(),
+        (1..=20).collect::<Vec<_>>()
+    );
     assert_eq!(data.len(), 2);
     let relocated = relocated_cursor_rows(&before);
     if after_rebind {
@@ -214,7 +224,10 @@ async fn reopen_cursor_history(after_rebind: bool) {
         let after = migration_rows(&store.pool).await;
         assert_eq!(
             after.iter().map(|row| row.0).collect::<Vec<_>>(),
-            MIGRATOR.iter().map(|migration| migration.version).collect::<Vec<_>>()
+            MIGRATOR
+                .iter()
+                .map(|migration| migration.version)
+                .collect::<Vec<_>>()
         );
         for original in &relocated {
             assert_eq!(after.iter().find(|row| row.0 == original.0), Some(original));
@@ -308,13 +321,19 @@ async fn reopen_current_v26(after_cursor_sql: bool) {
         let after = migration_rows(&reopened.pool).await;
         assert_eq!(
             after.iter().map(|row| row.0).collect::<Vec<_>>(),
-            MIGRATOR.iter().map(|migration| migration.version).collect::<Vec<_>>()
+            MIGRATOR
+                .iter()
+                .map(|migration| migration.version)
+                .collect::<Vec<_>>()
         );
         for original in &before {
             assert_eq!(after.iter().find(|row| row.0 == original.0), Some(original));
         }
         assert_eq!(
-            reopened.taskflow_run("cursor-history-run").await.expect("retained run"),
+            reopened
+                .taskflow_run("cursor-history-run")
+                .await
+                .expect("retained run"),
             original_run
         );
         let schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
@@ -335,7 +354,10 @@ async fn reopen_current_v26(after_cursor_sql: bool) {
             .expect("new cursor or exact replay after restart");
         assert_eq!(first.revision, 1);
         assert_eq!(
-            reopened.taskflow_cursor("cursor-history-run", "turn:1", &fence).await.expect("new table readback"),
+            reopened
+                .taskflow_cursor("cursor-history-run", "turn:1", &fence)
+                .await
+                .expect("new table readback"),
             Some(first)
         );
         reopened.close().await;

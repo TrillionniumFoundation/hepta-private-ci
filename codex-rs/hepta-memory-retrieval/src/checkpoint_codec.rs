@@ -8,12 +8,12 @@ use codex_hepta_types::Digest32;
 
 use crate::EngramSnapshotV1;
 
-#[path = "checkpoint_codec_values.rs"]
-mod values;
 #[path = "checkpoint_codec_current.rs"]
 mod current;
 #[path = "checkpoint_legacy_recall.rs"]
 mod legacy_recall;
+#[path = "checkpoint_codec_values.rs"]
+mod values;
 
 pub use legacy_recall::GeneratedRecallV1 as LegacyGeneratedRecallV1;
 pub use legacy_recall::RecallPacketV1 as LegacyRecallPacketV1;

@@ -49,7 +49,10 @@ impl ProductionDurableWriter {
 
 impl ProductionMemoryCellStateCapability {
     fn verify_live(&self) -> Result<(), ProductionWriterError> {
-        self.writer.store.commit_gate.require_open()
+        self.writer
+            .store
+            .commit_gate
+            .require_open()
             .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         self.writer
             .authority
@@ -60,7 +63,10 @@ impl ProductionMemoryCellStateCapability {
             .ok_or(ProductionWriterError::LiveVerifierRequired)?
             .verify(&self.writer.authority, self.writer.owner_agent_id())
             .map_err(ProductionWriterError::AuthorityRejected)?;
-        self.writer.store.commit_gate.require_open()
+        self.writer
+            .store
+            .commit_gate
+            .require_open()
             .map_err(|_| ProductionWriterError::CheckpointFenced)
     }
 
@@ -106,7 +112,8 @@ impl ProductionMemoryCellStateCapability {
         let digest = checkpoint_digest(&header)?;
         self.writer.verify_current_authority().await?;
         let mut write = CognitiveSourceWriteTransaction::begin(&self.writer.store)
-            .await.map_err(unavailable)?;
+            .await
+            .map_err(unavailable)?;
         let result = async {
             let transaction = &mut write.transaction;
             let (cut, lease) = self
@@ -212,9 +219,15 @@ impl ProductionMemoryCellStateCapability {
             })
         }.await;
         let commit = result.is_ok();
-        write.settle(commit).await.map_err(|error| MemoryCellStateErrorV1::TransactionSettlementUnknown {
-            operation: if commit { "checkpoint commit" } else { "checkpoint rollback" },
-            source: unavailable(error),
+        write.settle(commit).await.map_err(|error| {
+            MemoryCellStateErrorV1::TransactionSettlementUnknown {
+                operation: if commit {
+                    "checkpoint commit"
+                } else {
+                    "checkpoint rollback"
+                },
+                source: unavailable(error),
+            }
         })?;
         result
     }
@@ -232,7 +245,13 @@ impl ProductionMemoryCellStateCapability {
             .validate()
             .map_err(|error| MemoryCellStateErrorV1::Invalid(error.to_string()))?;
         self.writer.verify_current_authority().await?;
-        let mut transaction = self.writer.store.observer_pool().begin().await.map_err(unavailable)?;
+        let mut transaction = self
+            .writer
+            .store
+            .observer_pool()
+            .begin()
+            .await
+            .map_err(unavailable)?;
         let (cut, _) = self
             .current_cut(
                 &mut transaction,

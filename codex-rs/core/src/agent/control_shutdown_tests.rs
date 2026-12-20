@@ -51,7 +51,7 @@ async fn delayed_shutdown_preserves_replacement_runtime_and_ownership() -> anyho
     let mut extensions = ExtensionRegistryBuilder::new();
     extensions.thread_lifecycle_contributor(stop.clone());
     let auth = AuthManager::from_auth_for_testing(CodexAuth::from_api_key("dummy"));
-    let state_db = init_state_db(&config).await;
+    let state_db = init_state_db_bound(&mut config).await;
     let store = Arc::new(LocalThreadStore::new(
         LocalThreadStoreConfig::from_config(&config),
         state_db,

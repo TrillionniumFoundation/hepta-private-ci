@@ -7,7 +7,6 @@
 
 use codex_hepta_cognitive_types::CognitiveSnapshot;
 use codex_hepta_cognitive_types::MemoryRecord;
-use codex_hepta_memory_retrieval::MemoryCueV1;
 use codex_hepta_cognitive_types::lane_c::CognitiveSnapshotKeyV1;
 use codex_hepta_cognitive_types::lane_c::LaneCGenerationVectorV1;
 use codex_hepta_contracts::Sha256Digest;
@@ -17,6 +16,7 @@ use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
 use codex_hepta_memory_retrieval::EngramSnapshotV1;
 use codex_hepta_memory_retrieval::GeneratedCandidateInputV1;
 use codex_hepta_memory_retrieval::GeneratedRecallV1;
+use codex_hepta_memory_retrieval::MemoryCueV1;
 use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_memory_retrieval::RetrievalChannelCandidateV1;
 use codex_hepta_memory_retrieval::RetrievalChannelV1;
@@ -127,7 +127,12 @@ pub fn execute_owner_observation(
     lease_expires_unix_ms: u64,
 ) -> Result<OwnerRetrievalExecutionV1, CognitiveStoreError> {
     let (cue, generated) = prepare_owner_observation(
-        observation, cut, context, request_digest, acquired_at_unix_ms, lease_expires_unix_ms,
+        observation,
+        cut,
+        context,
+        request_digest,
+        acquired_at_unix_ms,
+        lease_expires_unix_ms,
     )?;
     let recall = recall_generated_with_engram(
         &cue,

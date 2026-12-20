@@ -245,8 +245,38 @@ impl McpRuntime {
         runtime
     }
 
+    /// Creates a runtime using the host's event delivery callback.
+    ///
+    /// The supplied callback replaces `input.tx_event`; existing raw-input APIs remain available.
+    pub async fn new_with_event_sender(
+        input: McpRuntimeInput,
+        event_sender: crate::McpEventSender,
+    ) -> Self {
+        let runtime = Self::empty(input.config.prefix_mcp_tool_names);
+        runtime.replace_with_event_sender(input, event_sender).await;
+        runtime
+    }
+
     /// Reconciles configured servers and publishes their immutable runtime snapshot.
     pub async fn replace(&self, input: McpRuntimeInput) {
+        self.replace_inner(input, /*event_sender*/ None).await;
+    }
+
+    /// Reconciles servers using the host callback instead of `input.tx_event`.
+    /// Reused connections retain their original delivery endpoint, as with raw inputs.
+    pub async fn replace_with_event_sender(
+        &self,
+        input: McpRuntimeInput,
+        event_sender: crate::McpEventSender,
+    ) {
+        self.replace_inner(input, Some(event_sender)).await;
+    }
+
+    async fn replace_inner(
+        &self,
+        input: McpRuntimeInput,
+        event_sender: Option<crate::McpEventSender>,
+    ) {
         let current = self.current.load_full();
         let mut reconnect = McpReconnectGuard {
             pending: &self.reconnect_pending,
@@ -255,6 +285,7 @@ impl McpRuntime {
         self.publish(
             input,
             (!reconnect.claimed).then_some(current.connections.as_ref()),
+            event_sender,
         )
         .await;
         reconnect.claimed = false;
@@ -262,11 +293,28 @@ impl McpRuntime {
 
     /// Starts fresh connections and returns their complete, refreshed Apps catalog.
     pub async fn replace_fresh(&self, input: McpRuntimeInput) -> anyhow::Result<Vec<ToolInfo>> {
-        self.publish(input, /*previous*/ None).await;
+        self.publish(input, /*previous*/ None, /*event_sender*/ None)
+            .await;
         self.latest_hard_refresh_codex_apps_tools_cache().await
     }
 
-    async fn publish(&self, input: McpRuntimeInput, previous: Option<&McpConnectionSet>) {
+    /// Starts fresh connections using the host callback instead of `input.tx_event`.
+    pub async fn replace_fresh_with_event_sender(
+        &self,
+        input: McpRuntimeInput,
+        event_sender: crate::McpEventSender,
+    ) -> anyhow::Result<Vec<ToolInfo>> {
+        self.publish(input, /*previous*/ None, Some(event_sender))
+            .await;
+        self.latest_hard_refresh_codex_apps_tools_cache().await
+    }
+
+    async fn publish(
+        &self,
+        input: McpRuntimeInput,
+        previous: Option<&McpConnectionSet>,
+        event_sender: Option<crate::McpEventSender>,
+    ) {
         let (publish, publication_gate) = McpPublicationGate::pending();
         let config = Arc::clone(&input.config);
         let auth = input.auth.clone();
@@ -274,15 +322,27 @@ impl McpRuntime {
         let plugins_available = input.plugins_available;
         let selected_plugins = Arc::clone(&input.selected_plugins);
         let ready_selected_capability_roots = input.ready_selected_capability_roots.clone();
-        let connections = Arc::new(
-            McpConnectionSet::new(
-                previous,
-                publication_gate,
-                input,
-                self.elicitation_router.clone(),
-            )
-            .await,
-        );
+        let connections = Arc::new(match event_sender {
+            Some(event_sender) => {
+                McpConnectionSet::new_with_event_sender(
+                    previous,
+                    publication_gate,
+                    input,
+                    self.elicitation_router.clone(),
+                    Some(event_sender),
+                )
+                .await
+            }
+            None => {
+                McpConnectionSet::new(
+                    previous,
+                    publication_gate,
+                    input,
+                    self.elicitation_router.clone(),
+                )
+                .await
+            }
+        });
         let hosted_event_server_retained = connections.contains_server(CODEX_APPS_MCP_SERVER_NAME)
             && config
                 .mcp_server_catalog
@@ -729,6 +789,10 @@ pub(crate) fn emit_duration(metric: &str, duration: Duration, tags: &[(&str, &st
         let _ = metrics.record_duration(metric, duration, tags);
     }
 }
+
+#[cfg(test)]
+#[path = "runtime_event_sender_tests.rs"]
+mod event_sender_tests;
 
 #[cfg(test)]
 mod tests {

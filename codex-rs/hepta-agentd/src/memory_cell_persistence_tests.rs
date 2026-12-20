@@ -419,11 +419,7 @@ async fn actual_agentd_tick_restores_graph_packet_and_advances_after_exact_resta
         .await
         .unwrap();
     let session = host
-        .prepare(
-            &cut,
-            &context,
-            super::super::super::now_seconds().unwrap(),
-        )
+        .prepare(&cut, &context, super::super::super::now_seconds().unwrap())
         .await
         .unwrap();
     assert_eq!(session.prepared.restored_recall(), Some(&recall));
@@ -691,9 +687,7 @@ async fn current_body_identity_is_distinct_from_persistent_lease_generation() {
     let (writer, _) = writer_at_lease_generation(store.clone(), &owner, 7).await;
     assert_eq!(writer.generation(), 7);
     let current: Arc<dyn CurrentMemoryRetrievalContext> = registry.clone();
-    let host = Arc::new(
-        AgentdMemoryCellPersistenceHostV1::new(writer, current, 1).unwrap(),
-    );
+    let host = Arc::new(AgentdMemoryCellPersistenceHostV1::new(writer, current, 1).unwrap());
     let response = read(&store, &registry, &host).await.unwrap();
     assert_eq!(response.items.len(), 1);
     let retained: Retained =
@@ -720,9 +714,7 @@ async fn legacy_schema_marker_cannot_admit_a_current_typed_checkpoint() {
     let (writer, _) = writer(store.clone(), &owner).await;
     let before = writer.recovery_anchor().await.unwrap();
     let current: Arc<dyn CurrentMemoryRetrievalContext> = registry.clone();
-    assert!(
-        AgentdMemoryCellPersistenceHostV1::new(Arc::clone(&writer), current, 1).is_err()
-    );
+    assert!(AgentdMemoryCellPersistenceHostV1::new(Arc::clone(&writer), current, 1).is_err());
     assert_eq!(writer.recovery_anchor().await.unwrap(), before);
     assert!(!registry.witness.exists());
 }
@@ -747,9 +739,8 @@ async fn cancelled_control_awaiter_keeps_the_accepted_writer_until_retention_fin
     let (writer, verifier) = writer(store.clone(), &owner).await;
     let authority = writer.authority().clone();
     let current: Arc<dyn CurrentMemoryRetrievalContext> = registry.clone();
-    let host = Arc::new(
-        AgentdMemoryCellPersistenceHostV1::new(Arc::clone(&writer), current, 1).unwrap(),
-    );
+    let host =
+        Arc::new(AgentdMemoryCellPersistenceHostV1::new(Arc::clone(&writer), current, 1).unwrap());
     let host_lifetime = Arc::downgrade(&host);
     let writer_lifetime = Arc::downgrade(&writer);
     let reading = {

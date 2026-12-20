@@ -16,8 +16,8 @@ use crate::CognitiveAccess;
 use crate::CognitiveRecoveryRequirement;
 use crate::CognitiveScope;
 use crate::ProductionAuthorityToken;
-use crate::cognitive_store::create_private_directory;
 use crate::cognitive_store::MIGRATOR;
+use crate::cognitive_store::create_private_directory;
 use crate::cognitive_store::protect_database_file;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
@@ -122,14 +122,19 @@ struct Fixture {
 fn fixture_migrator(version: i64) -> sqlx::migrate::Migrator {
     assert!(matches!(version, 15 | 16 | 17 | 21));
     let prefix = if version <= 17 { 15 } else { version };
-    let mut migrations: Vec<_> = MIGRATOR.iter()
-        .filter(|migration| migration.version <= prefix).cloned().collect();
+    let mut migrations: Vec<_> = MIGRATOR
+        .iter()
+        .filter(|migration| migration.version <= prefix)
+        .cloned()
+        .collect();
     if version <= 17 {
         for (historical, current) in [(16, 22), (17, 23)] {
             if historical <= version {
-                let mut migration = MIGRATOR.iter()
+                let mut migration = MIGRATOR
+                    .iter()
                     .find(|migration| migration.version == current)
-                    .expect("exact historical migration bytes").clone();
+                    .expect("exact historical migration bytes")
+                    .clone();
                 migration.version = historical;
                 migrations.push(migration);
             }

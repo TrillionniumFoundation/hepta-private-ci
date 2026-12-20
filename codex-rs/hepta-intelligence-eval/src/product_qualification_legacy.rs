@@ -13,12 +13,6 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-use super::Reader;
-use super::decode_envelope;
-use super::decode_temporal;
-use super::encode_temporal;
-use super::invalid;
-use super::put_id;
 use super::super::comparison_digests;
 use super::super::execution::signing_payload;
 use super::super::push_id;
@@ -26,9 +20,16 @@ use super::super::push_ids;
 use super::super::push_metric;
 use super::super::push_principal;
 use super::super::select_interval;
+use super::Reader;
+use super::decode_envelope;
+use super::decode_temporal;
+use super::encode_temporal;
+use super::invalid;
+use super::put_id;
 use crate::ClusterOpeEstimate;
 use crate::CrossFoldPlanReceiptV1;
 use crate::EvaluationClaimScopeV1;
+use crate::EvaluationDirectionV1;
 use crate::EvaluationIntervalV1;
 use crate::FinalHoldoutCasAnchorV1;
 use crate::FinalHoldoutJournalReceiptV1;
@@ -41,7 +42,6 @@ use crate::MetricContractV1;
 use crate::MetricGateV1;
 use crate::MetricRoleContractV2;
 use crate::MetricRoleV2;
-use crate::EvaluationDirectionV1;
 use crate::ProductEvaluationError;
 use crate::ProductEvaluationExecutionErrorV1;
 use crate::ProductEvaluationExecutionKeyV1;
@@ -74,7 +74,6 @@ pub struct LegacyProductEvaluationPlanV1 {
 }
 
 impl LegacyProductEvaluationPlanV1 {
-
     /// Restore the exact old field contract for readback only. This is a binding
     /// calculation, not authentication and not a current evaluation plan.
     /// Authentication still requires the original completed execution signature.
@@ -180,7 +179,6 @@ impl LegacyTemporalEvaluationReceiptV1 {
     }
 }
 
-
 pub struct LegacyProductEvaluationExecutionRequestV1<'a> {
     pub plan: &'a LegacyProductEvaluationPlanV1,
     pub candidate_plan: &'a TemporalEvaluationPlan,
@@ -234,7 +232,9 @@ pub fn legacy_product_evaluation_execution_key_v1(
 ) -> Result<ProductEvaluationExecutionKeyV1, ProductEvaluationError> {
     plan.validate_integrity()?;
     if namespace.is_zero() {
-        return Err(ProductEvaluationError::Binding("original execution namespace"));
+        return Err(ProductEvaluationError::Binding(
+            "original execution namespace",
+        ));
     }
     evaluator
         .validate(evaluator.authenticated_at)
@@ -259,27 +259,45 @@ impl ProductEvaluationRunnerV1<LockedFileFinalHoldoutCasStoreV1> {
     ) -> Result<LegacyProductEvaluationExecutionMaterialV1, ProductEvaluationExecutionErrorV1> {
         request.plan.validate_integrity()?;
         for (actual, expected) in [
-            (request.candidate_plan, request.plan.candidate_temporal_plan_digest),
-            (request.baseline_plan, request.plan.baseline_temporal_plan_digest),
+            (
+                request.candidate_plan,
+                request.plan.candidate_temporal_plan_digest,
+            ),
+            (
+                request.baseline_plan,
+                request.plan.baseline_temporal_plan_digest,
+            ),
         ] {
             if actual.plan_digest != expected
-                || actual.plan_digest != actual.canonical_digest().map_err(ProductEvaluationError::from)?
+                || actual.plan_digest
+                    != actual
+                        .canonical_digest()
+                        .map_err(ProductEvaluationError::from)?
                 || actual.objective_digest != request.plan.frozen_plan.objective_digest
             {
                 return Err(ProductEvaluationError::Binding("temporal execution plan").into());
             }
         }
-        let (namespace, before) = self.holdout
+        let (namespace, before) = self
+            .holdout
             .read_consumption_for_execution(&request.plan.frozen_plan)
             .map_err(ProductEvaluationError::from)?;
         let consumed = before.ok_or(ProductEvaluationExecutionErrorV1::MissingExecution)?;
-        let key = legacy_product_evaluation_execution_key_v1(request.plan, namespace, request.evaluator)?;
+        let key =
+            legacy_product_evaluation_execution_key_v1(request.plan, namespace, request.evaluator)?;
         let envelope = match executions.readback(&key)? {
-            ProductEvaluationExecutionStateV1::Pending => return Err(ProductEvaluationExecutionErrorV1::Pending),
+            ProductEvaluationExecutionStateV1::Pending => {
+                return Err(ProductEvaluationExecutionErrorV1::Pending);
+            }
             ProductEvaluationExecutionStateV1::Completed(bytes) => bytes,
         };
         let (signed, body) = decode_envelope(&envelope)?;
-        authenticate_legacy(request, &signed, &signing_payload(&key, body), legacy_time()?)?;
+        authenticate_legacy(
+            request,
+            &signed,
+            &signing_payload(&key, body),
+            legacy_time()?,
+        )?;
         // Only authenticated original bytes can construct the private estimates.
         let mut execution = decode_execution(body, request.plan, &consumed)?;
         if execution.candidate.plan_digest != request.candidate_plan.plan_digest
@@ -291,17 +309,27 @@ impl ProductEvaluationRunnerV1<LockedFileFinalHoldoutCasStoreV1> {
         }
         match executions.readback(&key)? {
             ProductEvaluationExecutionStateV1::Completed(bytes) if bytes == envelope => {}
-            ProductEvaluationExecutionStateV1::Pending => return Err(ProductEvaluationExecutionErrorV1::Pending),
-            ProductEvaluationExecutionStateV1::Completed(_) => return Err(ProductEvaluationExecutionStoreErrorV1::Corrupt.into()),
+            ProductEvaluationExecutionStateV1::Pending => {
+                return Err(ProductEvaluationExecutionErrorV1::Pending);
+            }
+            ProductEvaluationExecutionStateV1::Completed(_) => {
+                return Err(ProductEvaluationExecutionStoreErrorV1::Corrupt.into());
+            }
         }
-        let (_, after) = self.holdout
+        let (_, after) = self
+            .holdout
             .read_consumption_for_execution(&request.plan.frozen_plan)
             .map_err(ProductEvaluationError::from)?;
         if after.as_ref() != Some(&consumed) {
             return Err(ProductEvaluationError::Binding("current holdout consumption").into());
         }
         // No physical I/O follows the unchanged original signature's last check.
-        authenticate_legacy(request, &signed, &signing_payload(&key, body), legacy_time()?)?;
+        authenticate_legacy(
+            request,
+            &signed,
+            &signing_payload(&key, body),
+            legacy_time()?,
+        )?;
         execution.execution_evaluator = Some(request.evaluator.clone());
         Ok(LegacyProductEvaluationExecutionMaterialV1 {
             key,
@@ -323,21 +351,29 @@ impl ProductEvaluationRunnerV1<LockedFileFinalHoldoutCasStoreV1> {
     ) -> Result<SignedEvaluationDecisionV1, ProductEvaluationError> {
         if self.holdout.is_poisoned()
             || material.anchor != self.holdout.anchor()
-            || material.execution.product_plan.frozen_plan.claim_scope != EvaluationClaimScopeV1::Qualification
+            || material.execution.product_plan.frozen_plan.claim_scope
+                != EvaluationClaimScopeV1::Qualification
         {
-            return Err(ProductEvaluationError::Binding("original qualification source"));
+            return Err(ProductEvaluationError::Binding(
+                "original qualification source",
+            ));
         }
         let (signed, body) = decode_envelope(&material.envelope)?;
-        let verified = verifier.verify(
-            LearningEvidenceRoleV1::Evaluator,
-            &signed,
-            &signing_payload(&material.key, body),
-            now,
-        ).map_err(SignedEvaluationError::from)?;
+        let verified = verifier
+            .verify(
+                LearningEvidenceRoleV1::Evaluator,
+                &signed,
+                &signing_payload(&material.key, body),
+                now,
+            )
+            .map_err(SignedEvaluationError::from)?;
         if verified.principal() != &context.evaluator
-            || verified.objective_digest() != material.execution.product_plan.frozen_plan.objective_digest
+            || verified.objective_digest()
+                != material.execution.product_plan.frozen_plan.objective_digest
         {
-            return Err(ProductEvaluationError::Binding("original qualification evaluator"));
+            return Err(ProductEvaluationError::Binding(
+                "original qualification evaluator",
+            ));
         }
         Ok(crate::decide_with_signed_evidence_v2(
             qualification_bundle(&material.execution, context)?,
@@ -355,13 +391,16 @@ fn authenticate_legacy(
     payload: &[u8],
     now: u64,
 ) -> Result<(), ProductEvaluationError> {
-    let verified = request.verifier
+    let verified = request
+        .verifier
         .verify(LearningEvidenceRoleV1::Evaluator, signed, payload, now)
         .map_err(SignedEvaluationError::from)?;
     if verified.principal() != request.evaluator
         || verified.objective_digest() != request.plan.frozen_plan.objective_digest
     {
-        return Err(ProductEvaluationError::Binding("original execution evaluator"));
+        return Err(ProductEvaluationError::Binding(
+            "original execution evaluator",
+        ));
     }
     Ok(())
 }
@@ -369,7 +408,7 @@ fn authenticate_legacy(
 fn qualification_bundle(
     temporal: &LegacyTemporalEvaluationReceiptV1,
     context: &ProductQualificationContextV1,
-    ) -> Result<IndependentEvaluationBundleV1, ProductEvaluationError> {
+) -> Result<IndependentEvaluationBundleV1, ProductEvaluationError> {
     if temporal
         .execution_evaluator
         .as_ref()
@@ -402,7 +441,7 @@ fn qualification_bundle(
         simultaneous_comparisons: frozen.simultaneous_comparisons,
         metrics: temporal.metrics.clone(),
     })
-    }
+}
 
 fn product_plan_seal(
     plan: &LegacyProductEvaluationPlanV1,

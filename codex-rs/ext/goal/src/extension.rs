@@ -8,6 +8,7 @@ use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionEventSink;
 use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionRegistryBuilder;
+use codex_extension_api::ThreadIdleCause;
 use codex_extension_api::ThreadIdleInput;
 use codex_extension_api::ThreadLifecycleContributor;
 use codex_extension_api::ThreadResumeInput;
@@ -147,6 +148,9 @@ where
 
     fn on_thread_idle<'a>(&'a self, input: ThreadIdleInput<'a>) -> ExtensionFuture<'a, ()> {
         Box::pin(async move {
+            if input.cause == ThreadIdleCause::Interrupted {
+                return;
+            }
             let Some(runtime) = goal_runtime_handle(input.thread_store) else {
                 return;
             };
@@ -154,6 +158,26 @@ where
             if let Err(err) = runtime.continue_if_idle().await {
                 tracing::warn!(
                     "failed to continue active goal for idle thread {}: {err}",
+                    runtime.thread_id()
+                );
+            }
+        })
+    }
+
+    fn on_thread_admission_recheck<'a>(
+        &'a self,
+        input: ThreadIdleInput<'a>,
+    ) -> ExtensionFuture<'a, ()> {
+        Box::pin(async move {
+            if input.cause == ThreadIdleCause::Interrupted {
+                return;
+            }
+            let Some(runtime) = goal_runtime_handle(input.thread_store) else {
+                return;
+            };
+            if let Err(err) = runtime.continue_after_admission_recheck().await {
+                tracing::warn!(
+                    "failed to recheck active goal for idle thread {}: {err}",
                     runtime.thread_id()
                 );
             }

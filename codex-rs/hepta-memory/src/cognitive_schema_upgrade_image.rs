@@ -55,7 +55,10 @@ pub(super) async fn copy_verified(
         .map_err(recovery_error)?;
     let commit_gate = CognitiveCommitGate::default();
     let pool_gate = commit_gate.clone();
-    let pool = match config.open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed()).await {
+    let pool = match config
+        .open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed())
+        .await
+    {
         Ok(pool) => pool,
         Err(error) => {
             cleanup_recovery_candidate(&path);
@@ -64,7 +67,11 @@ pub(super) async fn copy_verified(
     };
     let result = profile::capture_verified(&pool, &expected.owner_agent_id, schema).await;
     match result {
-        Ok(observed) if observed == *expected => Ok(UpgradeImage { path, pool, commit_gate }),
+        Ok(observed) if observed == *expected => Ok(UpgradeImage {
+            path,
+            pool,
+            commit_gate,
+        }),
         result => {
             pool.close().await;
             cleanup_recovery_candidate(&path);

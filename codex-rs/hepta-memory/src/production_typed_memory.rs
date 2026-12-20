@@ -19,8 +19,8 @@ use crate::CognitiveAccess;
 use crate::CognitiveScope;
 use crate::CognitiveStoreError;
 use crate::DurableCognitiveSnapshot;
-use crate::cognitive_store::unavailable;
 use crate::cognitive_intelligence_writer::CorrectionTarget;
+use crate::cognitive_store::unavailable;
 use crate::production_cognitive_source_target::CognitiveSourceWriteTransaction;
 use crate::typed_memory_admission::TYPED_MEMORY_ADMISSION_PURPOSE_V1;
 use crate::typed_memory_admission::TypedMemoryChangeV1;
@@ -131,7 +131,10 @@ impl ProductionTypedMemoryCapabilityV1 {
 
     fn verify_host(&self, proposal: &TypedMemoryProposalV1) -> Result<(), ProductionWriterError> {
         let writer = &self.mutation.writer;
-        writer.store.commit_gate.require_open()
+        writer
+            .store
+            .commit_gate
+            .require_open()
             .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         writer
             .authority
@@ -145,7 +148,10 @@ impl ProductionTypedMemoryCapabilityV1 {
         self.evidence
             .verify(writer.owner_agent_id(), proposal)
             .map_err(ProductionWriterError::AuthorityRejected)?;
-        writer.store.commit_gate.require_open()
+        writer
+            .store
+            .commit_gate
+            .require_open()
             .map_err(|_| ProductionWriterError::CheckpointFenced)
     }
 
@@ -163,7 +169,8 @@ impl ProductionTypedMemoryCapabilityV1 {
         writer.verify_current_authority().await?;
         self.verify_host(proposal)?;
         let mut write = CognitiveSourceWriteTransaction::begin(writer.store())
-            .await.map_err(unavailable)?;
+            .await
+            .map_err(unavailable)?;
         let checked = async {
             writer
                 .lease
@@ -209,12 +216,16 @@ impl ProductionTypedMemoryCapabilityV1 {
                 .map_err(CognitiveStoreError::Corrupt)?,
             })?;
             Ok::<_, ProductionCognitiveMutationError>((token, admission))
-        }.await;
+        }
+        .await;
         let (token, admission) = match checked {
             Ok(value) => value,
             Err(error) => {
-                write.settle(false).await.map_err(|source| ProductionCognitiveMutationError::TransactionSettlementUnknown {
-                    operation: "typed pre-entry rollback", source: unavailable(source),
+                write.settle(false).await.map_err(|source| {
+                    ProductionCognitiveMutationError::TransactionSettlementUnknown {
+                        operation: "typed pre-entry rollback",
+                        source: unavailable(source),
+                    }
                 })?;
                 return Err(error);
             }
@@ -223,84 +234,105 @@ impl ProductionTypedMemoryCapabilityV1 {
         // acknowledged rollback. Cancellation instead drops its current fence.
         let mut pending = Some(write);
         let pending_transaction = &mut pending;
-        let settled = self.final_use.with_verified_use_async(token, &binding, move || async move {
-            let mut write = pending_transaction.take().ok_or_else(||
-                CognitiveStoreError::Corrupt("typed transaction already consumed".into())
-            )?;
-            let result = async {
-                let queued = self
-                    .mutation
-                    .admit_prepared_mutation(&mut write.transaction, &prepared)
-                    .await?;
-                let mutation_write = match &proposal.change {
-                    TypedMemoryChangeV1::Create { draft } => {
-                        writer
-                            .store()
-                            .remember_admitted_with_kg_tx(
-                                &mut write.transaction,
-                                access,
-                                &proposal.source,
-                                draft,
-                                &proposal.facts,
-                                &admission,
-                            )
-                            .await?
-                    }
-                    TypedMemoryChangeV1::Correct {
-                        memory_id,
-                        expected_revision,
-                        draft,
-                    } => {
-                        writer
-                            .store()
-                            .correct_admitted_with_kg_tx(
-                                &mut write.transaction,
-                                access,
-                                CorrectionTarget { memory_id, expected_revision: *expected_revision },
-                                &proposal.source,
-                                draft,
-                                &proposal.facts,
-                                Some(&admission),
-                            )
-                            .await?
-                    }
-                };
-                let receipt = self
-                    .mutation
-                    .finish_prepared_mutation(&mut write.transaction, prepared, queued, mutation_write)
-                    .await?;
-                self.verify_host(proposal)?;
-                writer
-                    .lease
-                    .verify_current_in_transaction(&mut write.transaction)
-                    .await
-                    .map_err(ProductionWriterError::from)?;
+        let settled = self
+            .final_use
+            .with_verified_use_async(token, &binding, move || async move {
+                let mut write = pending_transaction.take().ok_or_else(|| {
+                    CognitiveStoreError::Corrupt("typed transaction already consumed".into())
+                })?;
+                let result = async {
+                    let queued = self
+                        .mutation
+                        .admit_prepared_mutation(&mut write.transaction, &prepared)
+                        .await?;
+                    let mutation_write = match &proposal.change {
+                        TypedMemoryChangeV1::Create { draft } => {
+                            writer
+                                .store()
+                                .remember_admitted_with_kg_tx(
+                                    &mut write.transaction,
+                                    access,
+                                    &proposal.source,
+                                    draft,
+                                    &proposal.facts,
+                                    &admission,
+                                )
+                                .await?
+                        }
+                        TypedMemoryChangeV1::Correct {
+                            memory_id,
+                            expected_revision,
+                            draft,
+                        } => {
+                            writer
+                                .store()
+                                .correct_admitted_with_kg_tx(
+                                    &mut write.transaction,
+                                    access,
+                                    CorrectionTarget {
+                                        memory_id,
+                                        expected_revision: *expected_revision,
+                                    },
+                                    &proposal.source,
+                                    draft,
+                                    &proposal.facts,
+                                    Some(&admission),
+                                )
+                                .await?
+                        }
+                    };
+                    let receipt = self
+                        .mutation
+                        .finish_prepared_mutation(
+                            &mut write.transaction,
+                            prepared,
+                            queued,
+                            mutation_write,
+                        )
+                        .await?;
+                    self.verify_host(proposal)?;
+                    writer
+                        .lease
+                        .verify_current_in_transaction(&mut write.transaction)
+                        .await
+                        .map_err(ProductionWriterError::from)?;
 
-                Ok::<_, ProductionCognitiveMutationError>(receipt)
-            }.await;
-            let commit = result.is_ok();
-            write.settle(commit).await.map_err(|source| ProductionCognitiveMutationError::TransactionSettlementUnknown {
-                operation: if commit { "typed commit" } else { "typed rollback" },
-                source: unavailable(source),
-            })?;
-            let receipt = result?;
-            receipt.validate()?;
-            Ok::<_, ProductionCognitiveMutationError>(TypedMemoryAdmissionReceiptV1 {
-                kind: proposal.kind,
-                admission_sha256: admission.sha256.ok_or_else(|| {
-                    CognitiveStoreError::Corrupt("missing typed admission digest".into())
-                })?,
-                mutation: receipt,
+                    Ok::<_, ProductionCognitiveMutationError>(receipt)
+                }
+                .await;
+                let commit = result.is_ok();
+                write.settle(commit).await.map_err(|source| {
+                    ProductionCognitiveMutationError::TransactionSettlementUnknown {
+                        operation: if commit {
+                            "typed commit"
+                        } else {
+                            "typed rollback"
+                        },
+                        source: unavailable(source),
+                    }
+                })?;
+                let receipt = result?;
+                receipt.validate()?;
+                Ok::<_, ProductionCognitiveMutationError>(TypedMemoryAdmissionReceiptV1 {
+                    kind: proposal.kind,
+                    admission_sha256: admission.sha256.ok_or_else(|| {
+                        CognitiveStoreError::Corrupt("missing typed admission digest".into())
+                    })?,
+                    mutation: receipt,
+                })
             })
-        }).await;
+            .await;
         match settled {
             Ok(result) => result,
             Err(error) => {
-                let write = pending.take().ok_or_else(||
+                let write = pending.take().ok_or_else(|| {
                     CognitiveStoreError::Corrupt("rejected typed entry lost its transaction".into())
-                )?;
-                write.settle(false).await.map_err(|source| ProductionCognitiveMutationError::TransactionSettlementUnknown {
-                    operation: "typed rejected-entry rollback", source: unavailable(source),
+                })?;
+                write.settle(false).await.map_err(|source| {
+                    ProductionCognitiveMutationError::TransactionSettlementUnknown {
+                        operation: "typed rejected-entry rollback",
+                        source: unavailable(source),
+                    }
                 })?;
                 Err(ProductionWriterError::from(error).into())
             }

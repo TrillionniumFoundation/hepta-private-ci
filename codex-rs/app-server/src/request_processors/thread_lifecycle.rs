@@ -1,4 +1,6 @@
 use super::*;
+use crate::bespoke_event_handling::prepare_bespoke_event_delivery;
+use std::ops::ControlFlow;
 use crate::extensions::send_thread_warning;
 use codex_app_server_protocol::ThreadQueueChangedNotification;
 use codex_extension_api::ThreadIdleCause;
@@ -304,13 +306,33 @@ pub(super) async fn ensure_listener_task_running(
                     )
                     .await;
                 }
-                event = conversation.next_event() => {
-                    let event = match event {
-                        Ok(event) => event,
+                delivery = conversation.next_event_with_completion() => {
+                    let delivery = match delivery {
+                        Ok(delivery) => delivery,
                         Err(err) => {
                             tracing::warn!("thread.next_event() failed with: {err}");
                             break;
                         }
+                    };
+                    // This sender is used only to release requests by thread
+                    // and request identity. Subscribers are resolved afresh
+                    // below, after the same terminal owner has completed.
+                    let request_outgoing = ThreadScopedOutgoingMessageSender::new(
+                        outgoing_for_task.clone(),
+                        Vec::new(),
+                        conversation_id,
+                    );
+                    let event = match prepare_bespoke_event_delivery(
+                        delivery,
+                        &conversation,
+                        &request_outgoing,
+                        &thread_state,
+                        &mut cancel_rx,
+                    ).await {
+                        ControlFlow::Continue(event) => event,
+                        // Do not repoll a consumed cancellation receiver or
+                        // publish state for an unfinished terminal owner.
+                        ControlFlow::Break(()) => break,
                     };
 
                     if let Some(worker) = &turn_cost_worker {
