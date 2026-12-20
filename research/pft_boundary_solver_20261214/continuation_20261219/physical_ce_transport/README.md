@@ -1,12 +1,14 @@
-# Physical CE transport v3：固定实际启动链
+# Physical CE transport v4：固定数值修复与已知失败准入
 
-本目录只实现调度与证据留痕。科学六源保持原固定身份，Colab 仍使用已有 provision key。v3 尚未执行远端；它不是对未知云任务的重试。
+v4 尚未执行远端。注册 science v2，保留原 Colab provision 和实际 wrapper/interpreter/dispatcher/release 的来源门。原 science v1 与 transport v3 各 14 文件分别原样保存在各自 version_history/v1、version_history/v3。
 
-## 为什么需要 v3
+## 为什么需要 v4
 
-v2 首次真实启动停止于 installed_dispatcher_differs_from_reviewed_contract，发生在任何子命令之前。原 STOPPED 和三事件 LEDGER 记录 local_commands=0、original_keys=[]、original_identity={}。实际 CLI 是固定的 17 行 shell bootstrap，而 v2 预期 CLI 解析到 dispatcher Python 文件。v2 十文件原样保存在 version_history/v2，旧 v1 也保留。
+v3 的唯一 preparation 以 returncode=1 结束且组已停止，发生在任何 owner/cloud key/job 之前。原因是原 Q 直接解 F64 残差略高于原门。已注册只读诊断支持同一 Q 的 LU/longdouble 残差改进。Science v2 只增加固定最多五步、首个原门通过即停的数值修复；rho、beta、子集、完整词表、控制器与 owner 科学计算不变。
 
-v3 在 prepare 的任何命令之前检查原 STOPPED 和 LEDGER 的固定 SHA、完整哈希链、运行身份、停止原因和零命令事实，并把原证据复制进新输出。只允许新目录首次运行；旧目录不恢复、不覆盖。此门只证明所列原 v2 运行没有派发任务，不能为以后未知的 v3 运行提供重试授权。
+任何新命令之前必须核固定 STOPPED、精确九事件 LEDGER、原 stderr 的 SHA、规范编码与完整链。要求恰一 preparation intent/PID/result，原 argv 和科学/transport 身份，failed/return1、无信号、已停已回收组、原 Q residual 异常，1 local command、0 cloud jobs、空 keys/identity。旧零命令前驱准入仍绑定在该 v3 链内。拒绝 unknown、额外执行、旧输出和旧 run ID。旧成本单列。
+
+首个 v4 本地候选回归发现 verified_entry 仍固定旧 science SHA，已改为仅固定新 SHA，失败源码/清单/日志保留 validation_history/v4_candidate_1。最终 28 项通过；该修复没有远端执行或放宽准入。
 
 ## 实际入口与来源
 
@@ -20,9 +22,9 @@ supervisor 仅为只读 admission 从已核字节编译 dispatcher 并调用 mak
 
 colab_bounded 是独立小问题：64 训练行、32 protected training 行、16 可写类别、128 维 hidden、完整 50,304 类归一化。它不继承原 2048 / 256 / 846 问题的最优性和质量结论。唯一实际输入为固定 TRAINING_OBSERVATIONS.npz，SHA ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4。
 
-准备阶段生成该问题 Q 方向与 even/odd packets，不先求 alpha，不读取旧解。Owner 0 在 ROG 使用固定 /usr/bin/python3.14 的 fresh 有界子进程；owner 1 仅用本轮已有 key pft-ce-ray-53fa14228509-cloud-v1，alias qiqian。后续 alpha 只由冻结 controller 接受本轮两份 fresh owner 回执后产生。
+准备阶段生成该问题 Q 方向（仅原门失败时使用固定数值改进）与 even/odd packets，不先求 alpha，不读取旧解。Owner 0 在 ROG 使用固定 /usr/bin/python3.14 的 fresh 有界子进程；owner 1 仅用本轮已有 key pft-ce-ray-53fa14228509-cloud-v1，alias qiqian。后续 alpha 只由冻结 controller 接受本轮两份 fresh owner 回执后产生。
 
-科学 SOURCE_FREEZE 为 2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4。verified_entry 在 import 前核 SHA，从已核字节编译，不读旧 pycache，结束后复核。
+科学 SOURCE_FREEZE 为 e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd。verified_entry 在 import 前核 SHA，从已核字节编译，不读旧 pycache，结束后复核。
 
 ## 单次调用与停止
 
@@ -36,7 +38,7 @@ colab_bounded 是独立小问题：64 训练行、32 protected training 行、16
 
 CLI 自身 2 GiB，metadata 60 / run 180 wall seconds。整体 1,800 seconds，清理保留 6 seconds。v2 生命周期修复保持：waitid WNOWAIT 保留 leader 至所有组观察/清理完成，最后 wait4；信号只置 pending flag，不能异常打断 cleanup/receipt fsync；丢失 leader reservation 后停止对数字 PGID 的操作。
 
-LEDGER / events 是 fsync 哈希链，保留意图、PID、原 argv、计划 argv、源码、raw stdout/stderr、SHA/bytes、returncode、wait4 CPU/RSS、wall。成本包括原 wrapper 哈希/dispatch、准备、controller、source/packet、全部 CLI、失败。旧停止和初始部署单列。远端完整 CPU 未提供，保持缺失，不用 owner CPU 冒充。application bytes 不是 TCP bytes，重叠 wall 不可相加，没有加速比结论。
+LEDGER / events 是 fsync 哈希链，保留意图、PID、原 argv、计划 argv、源码、raw stdout/stderr、SHA/bytes、returncode、wait4 CPU/RSS、wall。成本包括原 wrapper 哈希/dispatch、准备、controller、source/packet、全部 CLI、失败。旧停止、失败 preparation、只读诊断和初始部署单列。Q/g/逐步方向与修正、残差和成本另存，PREPARATION 绑定其回执 SHA。远端完整 CPU 未提供，保持缺失，不用 owner CPU 冒充。application bytes 不是 TCP bytes，重叠 wall 不可相加，没有加速比结论。
 
 ## 复核与首次部署
 
@@ -44,11 +46,11 @@ LEDGER / events 是 fsync 哈希链，保留意图、PID、原 argv、计划 arg
 
 本地回归：
 
-    python -B -m unittest -v test_transport.py
+    python -B -m unittest -v test_transport.py test_v4_predecessor.py
 
-25 项实跑通过，包含原 18 项生命周期/动态反馈/未知停止及新增 bootstrap 三身份漂移、symlink、release/依赖、private 分支、执行后漂移、原零命令链的拒绝。
+最终 28 项实跑通过：原 25 项及新增真实固定九事件失败回执准入、重新绑定测试 SHA 后仍拒绝 unknown/额外执行、精确链/原错误/字节身份检查。该回执测试不读取真实 TRAIN 或执行 CLI。
 
-实际源码离线兼容检查（新输出路径）：
+v3 实际源码离线兼容检查的原结果保留，契约未改，本次未重复运行。可重建命令（新输出路径）：
 
     python -B validate_observed_contract.py \
       --source-root /workspace/scratch/53fa14228509/audit/actual_colab_bootstrap_v1 \

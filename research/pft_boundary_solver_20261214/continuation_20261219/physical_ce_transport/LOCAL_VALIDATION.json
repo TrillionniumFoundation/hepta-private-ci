@@ -1,1 +1,24 @@
-{"observed_installed_contract_checks":{"checks":7,"passed":true,"real_ledger_read":false,"real_provider_execution":false,"sha256":"58d6f0e2c1d4c8442b6e9f2659d3879564c9048041c2d93dcb5817b382f0a984"},"old_v2_history_preserved":true,"predecessor_local_commands":0,"predecessor_stop_locally_verified":true,"revision":"v3","scientific_freeze_sha256":"2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4","source_files":{"PROTOCOL.json":"17bd87926c51c811bf14c157f6af3337776de593746be11eb9cda52245c3b310","supervise.py":"ac31344f71e1df82aa8c2568d79cdb7e550f4f8c7e9e0f23ae4ddbd53cb52857","verified_entry.py":"c13b1ae812e79a2056175389a3020f565dbc173ead711f733dd5034bddc9d9bb"},"transport_freeze_sha256":"1e52423959fb605a44be305dddef285961a6907a1b941304f99fbb8776ea1ca5","unit_tests":{"command":"python -B -m unittest -v test_transport.py","exec_wall_seconds":8.556209105,"failed":0,"passed":25,"real_model_loaded":false,"remote_executed":false,"tests":25,"unittest_reported_seconds":7.132},"v3_remote_executed":false}
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_transport.py",
+    "test_v4_predecessor.py"
+  ],
+  "log_sha256": "bf34770035534b3cbcff438256166ff93176cad029389af7e9516ec50da4e92c",
+  "prior_local_failure": "The guard still pinned the v1 science manifest; the fixed v4 guard pins only science v2 without weakening source admission.",
+  "prior_local_failure_preserved_at": "validation_history/v4_candidate_1",
+  "real_cache_loaded": false,
+  "real_provider_CLI_executed": false,
+  "remote_execution": false,
+  "returncode": 0,
+  "schema": "pft.physical.local-validation.v2-v4",
+  "scope": "Synthetic transport tests and immutable recorded v3 preparation receipts only; no true TRAIN/model/cloud execution",
+  "source_freeze_sha256": "ed18c73007be54b45d1eaa15dffadf09ac49c19cfef0d0dc499d154272144e62",
+  "source_unchanged_during_tests": true,
+  "test_count": 28,
+  "wall_seconds": 4.432999960001325
+}
