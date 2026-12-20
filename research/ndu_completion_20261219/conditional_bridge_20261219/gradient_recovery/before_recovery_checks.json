@@ -1,0 +1,147 @@
+{
+  "scope": "Eight finite joint context/path atoms; exact finite-sum expectation, no neural model, data labels or optimizer training.",
+  "source_sha256": "620349c5f7e87923a58fc1a285ffdf41813ef2b37c1ec1ff0f3384eca5553289",
+  "model": {
+    "context_probabilities": [
+      0.5,
+      0.5
+    ],
+    "bit_success_probabilities": [
+      0.25,
+      0.75
+    ],
+    "path_length": 2,
+    "reward": "number of one bits / 2",
+    "paths_per_context": 4,
+    "shared_parameter": "adds theta to both context Bernoulli logits",
+    "path_score": "number of one bits - 2*p_context",
+    "path_score_absolute_bound": 1.5
+  },
+  "rho": 2.0,
+  "population_moment": 0.49274706645073235,
+  "true_gradient": -0.1645110092292607,
+  "central_difference_gradient": -0.1645110092346469,
+  "gradient_absolute_error": 5.386191492817716e-12,
+  "group_moments": {
+    "var_A": 0.08645125694831304,
+    "var_B_minus_rA": 0.03792080682546676,
+    "var_mean_score": 0.1875,
+    "between_context_weight_variance": 0.04672781702596931,
+    "within_context_weight_variance": 0.07944687984468746,
+    "identity": "Var(A_group)=between+within/2"
+  },
+  "enumerated_batches": [
+    {
+      "groups": 1,
+      "paths_per_group": 2,
+      "paths_per_batch": 2,
+      "aggregated_batch_outcomes_enumerated": 12,
+      "expectation": -0.08092914891172726,
+      "true_gradient": -0.1645110092292607,
+      "bias": 0.08358186031753345,
+      "mean_squared_error": 0.016888577830142942,
+      "maximum_absolute_estimator": 0.3807970779778824,
+      "proved_bias_bound": 0.42929849037461587,
+      "proved_mse_bound": 1.128952950217357
+    },
+    {
+      "groups": 2,
+      "paths_per_group": 2,
+      "paths_per_batch": 4,
+      "aggregated_batch_outcomes_enumerated": 66,
+      "expectation": -0.1256811941579844,
+      "true_gradient": -0.1645110092292607,
+      "bias": 0.03882981507127631,
+      "mean_squared_error": 0.00969211206022747,
+      "maximum_absolute_estimator": 0.614979458970125,
+      "proved_bias_bound": 0.21464924518730794,
+      "proved_mse_bound": 0.5644764751086785
+    },
+    {
+      "groups": 4,
+      "paths_per_group": 2,
+      "paths_per_batch": 8,
+      "aggregated_batch_outcomes_enumerated": 651,
+      "expectation": -0.14735445691447277,
+      "true_gradient": -0.1645110092292607,
+      "bias": 0.017156552314787937,
+      "mean_squared_error": 0.004493873033211609,
+      "maximum_absolute_estimator": 0.6918518913413907,
+      "proved_bias_bound": 0.10732462259365397,
+      "proved_mse_bound": 0.28223823755433924
+    },
+    {
+      "groups": 8,
+      "paths_per_group": 2,
+      "paths_per_batch": 16,
+      "aggregated_batch_outcomes_enumerated": 10197,
+      "expectation": -0.1566701676028453,
+      "true_gradient": -0.1645110092292607,
+      "bias": 0.007840841626415407,
+      "mean_squared_error": 0.0020175149538436787,
+      "maximum_absolute_estimator": 0.6918518913413907,
+      "proved_bias_bound": 0.053662311296826984,
+      "proved_mse_bound": 0.14111911877716962
+    },
+    {
+      "groups": 16,
+      "paths_per_group": 2,
+      "paths_per_batch": 32,
+      "aggregated_batch_outcomes_enumerated": 218025,
+      "expectation": -0.1607737826255326,
+      "true_gradient": -0.1645110092292607,
+      "bias": 0.0037372266037281054,
+      "mean_squared_error": 0.000952045032437159,
+      "maximum_absolute_estimator": 0.6918518913413907,
+      "proved_bias_bound": 0.026831155648413492,
+      "proved_mse_bound": 0.07055955938858481
+    }
+  ],
+  "exact_rational_nonzero_bias": [
+    {
+      "groups": 1,
+      "paths_per_group": 2,
+      "rho": "log(4)",
+      "rho_times_true_gradient": "-9/37",
+      "rho_times_expected_estimator": "-77/640",
+      "rho_times_bias": "2911/23680",
+      "bias": 0.08867578682491074
+    },
+    {
+      "groups": 4,
+      "paths_per_group": 2,
+      "rho": "log(4)",
+      "rho_times_true_gradient": "-9/37",
+      "rho_times_expected_estimator": "-22453276376483127493/104201703142509772800",
+      "rho_times_bias": "107044102352712237959/3855463016272861593600",
+      "bias": 0.02002768473836386
+    }
+  ],
+  "constant_reward_check": {
+    "groups": 4,
+    "paths_per_group": 2,
+    "paths_per_batch": 8,
+    "aggregated_batch_outcomes_enumerated": 651,
+    "expectation": -1.0108265358964432e-18,
+    "true_gradient": 0.0,
+    "bias": -1.0108265358964432e-18,
+    "mean_squared_error": 5.839758603892164e-35,
+    "maximum_absolute_estimator": 1.1102230246251565e-16
+  },
+  "zero_risk_limit": {
+    "groups": 4,
+    "paths_per_group": 2,
+    "paths_per_batch": 8,
+    "aggregated_batch_outcomes_enumerated": 651,
+    "expectation": -0.1640625,
+    "true_gradient": -0.1875,
+    "bias": 0.0234375,
+    "mean_squared_error": 0.00547027587890625,
+    "maximum_absolute_estimator": 0.75
+  },
+  "fixed_four_groups_infinite_paths_per_context": {
+    "expected_gradient_limit": -0.16879841509990345,
+    "bias_limit": -0.0042874058706427465
+  },
+  "elapsed_seconds": 0.13632496100035496
+}
