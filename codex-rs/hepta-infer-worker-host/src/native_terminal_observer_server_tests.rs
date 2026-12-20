@@ -127,7 +127,8 @@ fn fixture() -> Fixture {
         owner_authority: NativeOwnerAuthority::ObservedReady,
         codex_terminal_correlation_digest: None,
     };
-    assert!(observe_event(&mut output, &event, &binding).unwrap());
+    let mut agent_output = agent_output::AgentOutput::default();
+    assert!(observe_event(&mut output, &mut agent_output, &event, &binding).unwrap());
     owner
         .publish(
             &native,

@@ -27,12 +27,7 @@ path = "src/bin/hepta-granite-v3-shadow.rs"
 workspace = true
 
 [dependencies]
-codex-arg0 = { workspace = true }
 codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
-codex-hepta-authbus = { path = "../hepta-authbus" }
-codex-hepta-operations = { workspace = true }
-codex-utils-home-dir = { workspace = true }
-sqlx = { workspace = true }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
@@ -55,8 +50,9 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
 codex-hepta-fleet = { workspace = true }
-codex-state = { workspace = true }
 pretty_assertions = { workspace = true }
 codex-hepta-paths = { path = "../hepta-paths" }
 codex-utils-cargo-bin = { workspace = true }

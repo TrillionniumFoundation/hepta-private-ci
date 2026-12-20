@@ -30,3 +30,6 @@ fn host_material_requires_original_digest_and_protected_unaliased_file()
     assert!(read_pinned_file(&path, digest, MAX_HOST_FILE_BYTES).is_err());
     Ok(())
 }
+
+#[path = "smollm_runtime_host_input_tests.rs"]
+mod runtime_inputs;

@@ -245,20 +245,23 @@ fn original_control_and_final_use_bind_resource_epoch_owner_and_body_on_reopen()
     assert_eq!(reopened.get(&fourth.request_id), Some(&fourth_before));
 }
 
-#[test]
-fn original_final_use_denial_prevents_even_starting_the_model_process() {
-    let directory = tempfile::tempdir().unwrap();
-    let root = directory.path();
-    let runtime = runtime();
-    let issuer = Arc::new(TestIssuer::open(&root.join("authority")));
-    issuer.denied.store(true, Ordering::SeqCst);
+fn controlled_start_inputs(
+    root: &Path,
+) -> (SmolLmNeuralReadConfigV1, NeuralCognitivePinV1, Vec<u8>) {
     let source_pins = [
+        "contract_wire.py",
+        "devnet-v1.json",
+        "ledger-v1.json",
         "llm_adapter_contract.py",
+        "llm_base_material.py",
         "llm_inherited_runtime.py",
         "llm_neural_read_worker.py",
         "llm_parent_material.py",
+        "llm_python_runtime_contract.py",
         "llm_runtime_pilot.py",
         "model-family-smollm2-135m-v1.json",
+        "model-family-v1.json",
+        "work-profile-v1.json",
     ]
     .into_iter()
     .map(|name| {
@@ -274,6 +277,8 @@ fn original_final_use_denial_prevents_even_starting_the_model_process() {
         materials: root.join("absent-model"),
         run_directory: root.join("must-not-create-model-session"),
         source_pins,
+        runtime_snapshot: b"explicit unexecuted runtime snapshot fixture; not model evidence"
+            .to_vec(),
         target_contract: b"controlled sidecar fixture".to_vec(),
         wrapped_adapter: b"controlled wrapper fixture".to_vec(),
         contract_digest: Digest32::of_bytes(b"contract"),
@@ -291,6 +296,30 @@ fn original_final_use_denial_prevents_even_starting_the_model_process() {
         family_digest: Digest32::of_bytes(b"family"),
         execution_profile_digest: config.execution_profile_digest().unwrap(),
     };
+    (config, pin, parameters)
+}
+
+#[test]
+fn execution_profile_requires_and_binds_independent_runtime_snapshot_bytes() {
+    let directory = tempfile::tempdir().unwrap();
+    let (mut config, pin, _) = controlled_start_inputs(directory.path());
+    config.runtime_snapshot = b"another explicit non-model runtime contract fixture".to_vec();
+    assert_ne!(
+        config.execution_profile_digest().unwrap(),
+        pin.execution_profile_digest
+    );
+    config.runtime_snapshot.clear();
+    assert!(config.execution_profile_digest().is_err());
+}
+
+#[test]
+fn original_final_use_denial_prevents_even_starting_the_model_process() {
+    let directory = tempfile::tempdir().unwrap();
+    let root = directory.path();
+    let runtime = runtime();
+    let issuer = Arc::new(TestIssuer::open(&root.join("authority")));
+    issuer.denied.store(true, Ordering::SeqCst);
+    let (config, pin, parameters) = controlled_start_inputs(root);
     let control = Arc::new(Mutex::new(
         DurableInferenceControl::open(root.join("inference.control"), 8).unwrap(),
     ));
@@ -574,6 +603,7 @@ fn passive_failure_snapshot_survives_closed_admission_but_refuses_busy_and_poiso
         materials: PathBuf::new(),
         run_directory: PathBuf::new(),
         source_pins: BTreeMap::new(),
+        runtime_snapshot: Vec::new(),
         target_contract: vec![],
         wrapped_adapter: vec![],
         contract_digest: digest,

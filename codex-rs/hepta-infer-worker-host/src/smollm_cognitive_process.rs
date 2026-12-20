@@ -50,6 +50,7 @@ struct WorkerFile {
     materials: PathBuf,
     run_directory: PathBuf,
     source_pins: BTreeMap<PathBuf, String>,
+    runtime_snapshot: PinnedFile,
     target_contract: PinnedFile,
     wrapped_adapter: PinnedFile,
     contract_digest: String,
@@ -74,13 +75,13 @@ struct HostFile {
 
 /// Decode the exact independently authorized host file. No journal is opened,
 /// grant issued, qualification accepted or model loaded during this operation.
-pub fn load_smollm_cognitive_host_inputs_v1(
+pub fn load_smollm_cognitive_host_inputs_v2(
     path: &Path,
     expected: Digest32,
 ) -> Result<SmolLmCognitiveHostInputsV1, String> {
     let bytes = read_pinned_file(path, expected, MAX_HOST_FILE_BYTES)?;
     let file: HostFile = serde_json::from_slice(&bytes).map_err(|error| error.to_string())?;
-    if file.schema != "hepta-smollm-cognitive-host-v1" {
+    if file.schema != "hepta-smollm-cognitive-host-v2" {
         return Err("unsupported neural cognitive host schema".to_owned());
     }
     let raw = file.worker;
@@ -136,6 +137,14 @@ pub fn load_smollm_cognitive_host_inputs_v1(
             materials: raw.materials,
             run_directory: raw.run_directory,
             source_pins,
+            runtime_snapshot: read_pinned_file(
+                &raw.runtime_snapshot.path,
+                raw.runtime_snapshot
+                    .sha256
+                    .parse::<Digest32>()
+                    .map_err(|e| e.to_string())?,
+                /*limit*/ 16 * 1024 * 1024,
+            )?,
             target_contract,
             wrapped_adapter,
             contract_digest: raw
