@@ -1043,6 +1043,7 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity() -> Res
                  nested_tool_name={unrelated_nested_tool_name}"
                 );
             }
+            test.shutdown_and_wait().await?;
         }
     }
 
@@ -1197,6 +1198,7 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure() -> 
                      namespace={namespace}, output={output:?}"
                 );
             }
+            test.shutdown_and_wait().await?;
         }
     }
 
