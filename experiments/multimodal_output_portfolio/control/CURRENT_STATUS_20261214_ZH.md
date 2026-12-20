@@ -19,8 +19,9 @@
 | K16 切线上界 | 0.6442542103922975 | producer/独立 checker 均正常 |
 | P21 方差扣减上界 | 0.644242546748229 | 1920 个精确案例及解析联接正常 |
 | 完整对偶搬运上界 | 0.6442419571181491 | 全424列、3624非负乘子核验正常 |
+| 根层风险加强上界 | 0.6437827347073094 | 全240顶点、3600有理cell正常 |
 
-当前最优性差距区间为 `[0, 0.017310809323673976…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
+当前最优性差距区间为 `[0, 0.016851586912834303…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
 
 mean/MV 的原上界 0.7577288734572907 及三 profile 各候选的区间分别保留。全局界针对上述固定精确实数类，不自动覆盖 Hamilton16、实际 F32/fine64、新 encoder/decoder 或完整大模型类。v3 的 64 步精确前缀二分只给出参数边界精度，不能充当 NDU 最优性误差。此前 v2/v3、独立 checker、Jensen 推导和所有负排序原件均保留。[前批结果](continuation_20261217/publication_ndu_phase2_v1/PROGRESS_ZH.md)、[Jensen 联接](continuation_20261217/publication_gap_link_v1/PROGRESS_ZH.md)。
 
@@ -55,3 +56,9 @@ T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完�
 ## Batch11 已全文审阅
 
 新增50个源码文件、18015行、653560B，累计544条路径。默认turn/prewarm调用了policy-aware streaming，但已审调用链仍未安装SharedEncoderOwner/NDU训练。真实tabular TrainBound→持久化Publish→Load/Predict链和研究Torch训练器确有代码；其输入与目标尚未接成原始四模态主链。已有三项prompt_factor测试未接owning module的窄修复提案保留，未应用或运行。[报告](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_11_request_boundary_eval_training_9b849/REPORT_ZH.md)。
+
+## 根层风险加强已完成
+
+原1920案例给56个真实child NDU区间；原P21根概率的30顶点与每顶点15cell完整枚举，8个context的统一根方差下界均严格正。Droot=(2/75)Σρ=0.00045922241083967143，从已覆盖sup Vν的对偶界扣除，得到上界0.6437827347073094，当前可行下界不变，最优性差距区间[0,0.016851586912834303…]。原32κ、232E/2112F、三个profile全部保留，不重复扣inner风险。286e7b→90156→c291cb exit0，15件2489093B全部完整接收核验。[本批结果](continuation_20261217/publication_root_variance_v1/PROGRESS_ZH.md)。
+
+旧F32 stage c40f通过正式process_retire_unobserved取得future_original_launch_fenced=true、retirement_publication_confirmed=true。历史执行仍unknown、current_process_quiescence_verified=false；原请求不可重放。已准备在独立namespace恢复纯字节staging，科学版本尚未启动，原科学源和预算不变。[完整原生回执](continuation_20261217/continuous_policy_two_stage_torch_observable_v2/ROOT_STAGE_RECONCILE_AND_FENCE.json)。
