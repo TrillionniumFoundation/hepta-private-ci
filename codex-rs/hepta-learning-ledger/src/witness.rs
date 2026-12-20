@@ -55,6 +55,7 @@ pub struct LedgerWitnessStore {
     frontier: LedgerWitnessFrontier,
     acknowledged_history: Vec<LedgerWitnessFrontier>,
     length: u64,
+    history_digest: Digest32,
     poisoned: bool,
     #[cfg(any(test, feature = "qualification-legacy-write"))]
     qualification_append_file: Option<File>,
@@ -81,6 +82,7 @@ impl LedgerWitnessStore {
             frontier: LedgerWitnessFrontier::empty(),
             acknowledged_history: vec![LedgerWitnessFrontier::empty()],
             length: HEADER as u64,
+            history_digest: Digest32::of_bytes(&header),
             poisoned: false,
             #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
@@ -118,6 +120,7 @@ impl LedgerWitnessStore {
         let mut cursor = HEADER as u64;
         let mut frontier = LedgerWitnessFrontier::empty();
         let mut acknowledged_history = vec![frontier];
+        let mut history_digest = Digest32::of_bytes(&header);
         while length - cursor >= FRAME as u64 {
             let mut frame = [0_u8; FRAME];
             file.read_exact(&mut frame)?;
@@ -128,6 +131,7 @@ impl LedgerWitnessStore {
             validate_advance(frontier, next)?;
             frontier = next;
             retain_frontier(&mut acknowledged_history, next);
+            history_digest = extend_history_digest(history_digest, &frame);
             cursor += FRAME as u64;
         }
         if cursor != length {
@@ -142,6 +146,7 @@ impl LedgerWitnessStore {
             frontier,
             acknowledged_history,
             length: cursor,
+            history_digest,
             poisoned: false,
             #[cfg(any(test, feature = "qualification-legacy-write"))]
             qualification_append_file: None,
@@ -207,11 +212,20 @@ impl LedgerWitnessStore {
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
+        self.history_digest = extend_history_digest(self.history_digest, &frame);
         self.frontier = next;
         retain_frontier(&mut self.acknowledged_history, next);
         self.poisoned = false;
         Ok(next)
     }
+}
+
+fn extend_history_digest(previous: Digest32, frame: &[u8]) -> Digest32 {
+    Digest32::of_parts(&[
+        b"hepta.learning-witness.original-history.v1\0",
+        previous.as_array(),
+        frame,
+    ])
 }
 
 fn retain_frontier(history: &mut Vec<LedgerWitnessFrontier>, frontier: LedgerWitnessFrontier) {
@@ -334,3 +348,10 @@ mod tests;
 #[cfg(feature = "qualification-legacy-write")]
 #[path = "witness_qualification.rs"]
 mod qualification;
+
+#[path = "witness_current.rs"]
+mod current;
+
+#[cfg(test)]
+#[path = "witness_current_tests.rs"]
+mod current_tests;

@@ -457,3 +457,10 @@ mod tests;
 #[cfg(test)]
 #[path = "inspection_tests.rs"]
 mod inspection_tests;
+
+#[path = "durable_current.rs"]
+mod current;
+
+#[cfg(test)]
+#[path = "durable_current_tests.rs"]
+mod current_tests;
