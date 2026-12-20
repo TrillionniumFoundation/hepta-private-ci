@@ -7,6 +7,7 @@
 | 层次 | 当前正常结果 | 精确范围 |
 |---|---|---|
 | 递归梯度 | 固定可微DAG伴随已实现；修后12案例×2步长，最大差2.98e−11；独立peer完成 | 包含law/归一化/profile导数；真实整数策略与模型Jacobian另需接入 |
+| 连续策略执行接口 | 16票随机舍入的分布证明与一次有限整数检查完成；585权重/68400输入字 | 单64位字条件均匀独立为前提；实际源/HIA/模型执行仍待验证 |
 | 递归目标 | 288 条实际评价；独立保存数据复核 296727 项 | mean、逐层 mean−Var/4、隐式三次目标；明确 hidden-J / revealed-J |
 | 近似与约束理论 | 已推导law-TV/critic/可行集误差、physical promise余量及质量扩状态HJB | 8/9仅用于继续效用；law系数10/9、质量系数1；实测误差仍未知 |
 | 组合最优性 | 16 根、6 个双列根、56312 项实际检查；独立 reader 64350 项 | 冻结一列/两列策略族内；质量可行区间 [L,1]，当前 dyadic64 是最小可行格点 |
@@ -24,7 +25,9 @@
 
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
 
-[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。
+[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。共享115参数参考训练程序现已接好完整事件梯度，准备在正常Colab私有输入通路执行；尚无该训练的实际结果。
+
+[16票接口的细概率执行候选](continuation_20261217/unbiased_action_ticket_v1/ROOT_REPORT_ZH.md)已完成证明和唯一正常整数检查：一个均匀64位字的60/4位字段产生随机票数组和动作，边际概率精确为(N+11w_i)/2^64，N=2^60。与连续q的TV上界为33/(40N)；量化目标仍是分段常数，未声称连续梯度等于实际梯度。新独立字、公开filtration及物理kernel必须保持，实际源成本/分布尚未验证。
 
 [近似误差与可行余量](continuation_20261217/recursive_ndu_approximation_margins_v1/THEORY_ZH.md)和[质量promise/HJB](continuation_20261217/quality_promise_hjb_v1/THEORY_ZH.md)已补齐条件推导。质量乘子不能直接塞进非线性终值；增广promise扩散通常使Merton局部式多出线性项。
 
