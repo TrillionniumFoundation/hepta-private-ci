@@ -1984,152 +1984,154 @@ impl LocalLeaseOutbox {
                 "inherited queued payload digest mismatch".to_string(),
             ));
         }
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
-        ensure_current_active(&lease, self)?;
-        let admission = find_admission(
-            &mut transaction,
-            &self.lease_id,
-            occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("inherited dispatch admission is missing".to_string())
-        })?;
-        let outbox = find_outbox(
-            &mut transaction,
-            &self.lease_id,
-            occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("inherited dispatch outbox is missing".to_string())
-        })?;
-        verify_occurrence_pair_incremental(
-            &self.lease_id,
-            &self.owner_agent_id,
-            &admission,
-            &outbox,
-        )?;
-        if admission.event_id != event_id
-            || outbox.outbox_id != outbox_id
-            || admission.event_id != outbox.event_id
-            || admission.generation != source_generation
-            || outbox.generation != source_generation
-            || admission.fencing_token != outbox.fencing_token
-            || source_generation >= self.generation
-            || outbox.topic != topic
-            || outbox.payload_json != payload_json
-            || outbox.payload_sha256 != *payload_sha256
-            || !lease_fence_is_terminal(
-                &mut transaction,
+        let mut transaction = self.store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let lease = self.current_lease(transaction.transaction()).await?;
+            ensure_current_active(&lease, self)?;
+            let admission = find_admission(
+                transaction.transaction(),
                 &self.lease_id,
-                source_generation,
-                &admission.fencing_token,
+                occurrence_key,
+                &self.owner_agent_id,
             )
-            .await?
-        {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "inherited queued receipt does not match a terminal predecessor fence".to_string(),
-            ));
-        }
-        let state = current_outcome(
-            &mut transaction,
-            &self.lease_id,
-            occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?;
-        if state != LocalOutcomeState::Queued {
-            return Err(LocalLeaseOutboxError::IllegalTransition(format!(
-                "inherited occurrence is already in {} state",
-                state.as_str()
-            )));
-        }
-        let operation = find_operation(&mut transaction, occurrence_key)
             .await?
             .ok_or_else(|| {
                 LocalLeaseOutboxError::StaleFence(
-                    "dispatch claim requires a durable operation ledger row".to_string(),
+                    "inherited dispatch admission is missing".to_string(),
                 )
             })?;
-        let intent = verify_operation_row_incremental(
-            &operation,
-            &self.lease_id,
-            &self.owner_agent_id,
-            &admission,
-            &outbox,
-        )?;
-        let operation_semantic_sha256 =
-            Sha256Digest::parse(intent.semantic_digest().to_string())
-                .map_err(|_| corrupt("dispatch claim operation semantic digest is invalid"))?;
-        let expected_predecessor_sha256 = intent
-            .expected_predecessor()
-            .map(|digest| Sha256Digest::parse(digest.to_string()))
-            .transpose()
-            .map_err(|_| corrupt("dispatch claim predecessor digest is invalid"))?;
-        let expected = dispatch_operation_digest(
-            grant_digest,
-            &self.lease_id,
-            occurrence_key,
-            &outbox.topic,
-            &outbox.payload_sha256,
-            &operation_semantic_sha256,
-            expected_predecessor_sha256.as_ref(),
-        );
-        if expected != *operation_digest {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                "inherited dispatch operation digest is not bound to immutable outbox".to_string(),
-            ));
-        }
-
-        let kind = "indeterminate";
-        let payload = format!("dispatch_started_pending_ack:{}", operation_digest.as_str());
-        let payload_digest = Sha256Digest::for_bytes(payload.as_bytes());
-        let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
-        let previous = event_head(&mut transaction, &self.lease_id).await?;
-        let new_event_id = journal_row_id("event", &self.lease_id, sequence);
-        let digest = event_digest(
-            &self.lease_id,
-            sequence,
-            &new_event_id,
-            occurrence_key,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            kind,
-            &payload_digest,
-            &previous,
-        );
-        insert_event(
-            &mut transaction,
-            EventInsert {
-                lease_id: &self.lease_id,
-                sequence,
-                event_id: &new_event_id,
+            let outbox = find_outbox(
+                transaction.transaction(),
+                &self.lease_id,
                 occurrence_key,
-                owner: &self.owner_agent_id,
-                generation: self.generation,
-                fencing_token: &self.fencing_token,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| {
+                LocalLeaseOutboxError::StaleFence(
+                    "inherited dispatch outbox is missing".to_string(),
+                )
+            })?;
+            verify_occurrence_pair_incremental(
+                &self.lease_id,
+                &self.owner_agent_id,
+                &admission,
+                &outbox,
+            )?;
+            if admission.event_id != event_id
+                || outbox.outbox_id != outbox_id
+                || admission.event_id != outbox.event_id
+                || admission.generation != source_generation
+                || outbox.generation != source_generation
+                || admission.fencing_token != outbox.fencing_token
+                || source_generation >= self.generation
+                || outbox.topic != topic
+                || outbox.payload_json != payload_json
+                || outbox.payload_sha256 != *payload_sha256
+                || !lease_fence_is_terminal(
+                    transaction.transaction(),
+                    &self.lease_id,
+                    source_generation,
+                    &admission.fencing_token,
+                )
+                .await?
+            {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "inherited queued receipt does not match a terminal predecessor fence"
+                        .to_string(),
+                ));
+            }
+            let state = current_outcome(
+                transaction.transaction(),
+                &self.lease_id,
+                occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?;
+            if state != LocalOutcomeState::Queued {
+                return Err(LocalLeaseOutboxError::IllegalTransition(format!(
+                    "inherited occurrence is already in {} state",
+                    state.as_str()
+                )));
+            }
+            let operation = find_operation(transaction.transaction(), occurrence_key)
+                .await?
+                .ok_or_else(|| {
+                    LocalLeaseOutboxError::StaleFence(
+                        "dispatch claim requires a durable operation ledger row".to_string(),
+                    )
+                })?;
+            let intent = verify_operation_row_incremental(
+                &operation,
+                &self.lease_id,
+                &self.owner_agent_id,
+                &admission,
+                &outbox,
+            )?;
+            let operation_semantic_sha256 =
+                Sha256Digest::parse(intent.semantic_digest().to_string())
+                    .map_err(|_| corrupt("dispatch claim operation semantic digest is invalid"))?;
+            let expected_predecessor_sha256 = intent
+                .expected_predecessor()
+                .map(|digest| Sha256Digest::parse(digest.to_string()))
+                .transpose()
+                .map_err(|_| corrupt("dispatch claim predecessor digest is invalid"))?;
+            let expected = dispatch_operation_digest(
+                grant_digest,
+                &self.lease_id,
+                occurrence_key,
+                &outbox.topic,
+                &outbox.payload_sha256,
+                &operation_semantic_sha256,
+                expected_predecessor_sha256.as_ref(),
+            );
+            if expected != *operation_digest {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                    "inherited dispatch operation digest is not bound to immutable outbox"
+                        .to_string(),
+                ));
+            }
+
+            let kind = "indeterminate";
+            let payload = format!("dispatch_started_pending_ack:{}", operation_digest.as_str());
+            let payload_digest = Sha256Digest::for_bytes(payload.as_bytes());
+            let sequence = next_event_sequence(transaction.transaction(), &self.lease_id).await?;
+            let previous = event_head(transaction.transaction(), &self.lease_id).await?;
+            let new_event_id = journal_row_id("event", &self.lease_id, sequence);
+            let digest = event_digest(
+                &self.lease_id,
+                sequence,
+                &new_event_id,
+                occurrence_key,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
                 kind,
-                payload_json: &payload,
-                payload_sha256: &payload_digest,
-                previous_sha256: &previous,
-                event_sha256: &digest,
-            },
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+                &payload_digest,
+                &previous,
+            );
+            insert_event(
+                transaction.transaction(),
+                EventInsert {
+                    lease_id: &self.lease_id,
+                    sequence,
+                    event_id: &new_event_id,
+                    occurrence_key,
+                    owner: &self.owner_agent_id,
+                    generation: self.generation,
+                    fencing_token: &self.fencing_token,
+                    kind,
+                    payload_json: &payload,
+                    payload_sha256: &payload_digest,
+                    previous_sha256: &previous,
+                    event_sha256: &digest,
+                },
+            )
+            .await?;
+            Ok(new_event_id)
+        }
+        .await;
+        let new_event_id = transaction.finish(result).await?;
         Ok(LocalOutcomeReceipt {
             lease_id: self.lease_id.clone(),
             occurrence_key: occurrence_key.to_string(),

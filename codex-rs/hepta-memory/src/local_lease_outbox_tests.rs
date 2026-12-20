@@ -2960,3 +2960,6 @@ mod terminal_settlement_tests;
 
 #[path = "local_outbox_settlement_tests.rs"]
 mod outbox_settlement_tests;
+
+#[path = "local_inherited_claim_settlement_tests.rs"]
+mod inherited_claim_settlement_tests;
