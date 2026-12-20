@@ -1,0 +1,47 @@
+{
+  "fixed_point_analysis_sha256": "268dc9baff930eaa2c34a9888cc3d22c5c67b5e8ee7a5455d82d0b9c0b1ef20c",
+  "fixed_point_review": "Half-open condition,existence threshold and boundary classification independently hand-checked by cell-audit and neuroscience; finite two-step infinity-norm descent proposed by root and independently checked by both. No native/model invocation.",
+  "open_blockers": [],
+  "pins": {
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-256.csv": "5878a8c618ac127c16b9081eb40cc87146de1c479c582b3b6887c163568c2961",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-512.csv": "ac8c7389e91a59221d7bcf2860a04e16ae8deaeebc839fa37827939f45bcfb07",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_time_contract_v1/RETAINED_COMPARISON.json": "7d9c6442ecd48f0c9712db411a006c66d15f134e1b6742ff98126345eb6012b1",
+    "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/memory_resolution_evidence/FIXED_POINT_ANALYSIS_ZH.md": "268dc9baff930eaa2c34a9888cc3d22c5c67b5e8ee7a5455d82d0b9c0b1ef20c",
+    "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/memory_resolution_evidence/TIME_CONTRACT_ZH.md": "1aae4ce7d1e07d04deead7882861cda14e68a9b6cd7b9a24133fd00f8575ddd7"
+  },
+  "retained_comparison_sha256": "7d9c6442ecd48f0c9712db411a006c66d15f134e1b6742ff98126345eb6012b1",
+  "retained_row_readback": {
+    "actual_difference": "-932067/16777216",
+    "extra_rounding_difference": "5/150994944",
+    "new_labels_or_samples": 0,
+    "new_native_calls": 0,
+    "new_trajectories": 0,
+    "rounding_bound": "1/12582912",
+    "rows_matched": 2,
+    "scope": "posthoc explanation of two previously independently verified rows, not another confirmation cohort",
+    "unquantized_difference": "-1/18"
+  },
+  "schema": "hepta.memory-math.independent-review.v1",
+  "source_and_retained_inputs_unchanged": true,
+  "status": "PASS_MATHEMATICAL_DERIVATION_AND_RETAINED_ROW_READBACK",
+  "time_contract_review": [
+    {
+      "finding": "For physical nonnegative a,b, common denominator yields -ab F^2 Ra Rb R(a+b); the scaled-rotation norm identity and constant-drive equilibrium shift are exact.",
+      "lines": "7-23"
+    },
+    {
+      "finding": "The resolvent exponential integral converges for lambda>0. Taylor remainder around s=1 is bounded by d^2 kappa^2(s-1)^2/2; first central exponential moment cancels and second equals1.",
+      "lines": "38-44"
+    },
+    {
+      "finding": "Error recursion along R acting on prior error plus local consistency on exact continuous state and rounding gives both fixed-step and nonuniform-step bounds. Constant drive uses h-h_star. Exact initial state/input convention must be retained.",
+      "lines": "46-56"
+    },
+    {
+      "finding": "Schedule/hold/integrator/quantization/reset/epoch belong to reproducible behavior; current fixed ABI and observed T are already bound. Document correctly avoids alleging an existing missing-T defect.",
+      "lines": "60-70"
+    }
+  ],
+  "time_contract_sha256": "1aae4ce7d1e07d04deead7882861cda14e68a9b6cd7b9a24133fd00f8575ddd7",
+  "utc": "2026-12-20T18:28:03.402451+00:00"
+}
