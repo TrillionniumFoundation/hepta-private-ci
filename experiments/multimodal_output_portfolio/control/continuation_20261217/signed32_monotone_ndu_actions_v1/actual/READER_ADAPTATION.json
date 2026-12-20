@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.saved-gate-reader.fixed-run-adaptation.v1",
+  "previous_sha256": "aa14803e3d283c13a6f139ff41313bb4761f66158448845a90930dc61cc4f514",
+  "new_sha256": "ac2b08333e16a9f41716aecaba8566b217a8e1803567ddcf243a975aa76bdac1",
+  "replacements": [
+    {
+      "before": "3691a6f3d3257eeccc303f905ddeb04e17ba7be1bd4c1fe5ab46aa2d1f8a1db0",
+      "after": "e352baeb56933f87eb70ced7ba7816db034324456fae7125cd3e5215da5c7626",
+      "occurrences": 1
+    },
+    {
+      "before": "f7d7d2317c8745c24d57e3c294e0e71ae20f0935",
+      "after": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+      "occurrences": 1
+    },
+    {
+      "before": "37c88bda64ea5dc626319b04a66fd0c7a13462fb",
+      "after": "77696042899cf0fdbc6d043714536d7ee03b38ce",
+      "occurrences": 1
+    },
+    {
+      "before": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+      "after": "6c7b8adfd8470c8162ac7da665708b3c2ba331b0",
+      "occurrences": 1
+    },
+    {
+      "before": "len(packed) == 2286377",
+      "after": "len(packed) == 2324497",
+      "occurrences": 1
+    },
+    {
+      "before": "'633 unique regular members', len(infos) == 633",
+      "after": "'645 unique regular members', len(infos) == 645",
+      "occurrences": 1
+    },
+    {
+      "before": "sum(i.file_size for i in infos) == 8951673",
+      "after": "sum(i.file_size for i in infos) == 9116822",
+      "occurrences": 1
+    },
+    {
+      "before": "'manifest 626', len(manifest) == 626",
+      "after": "'manifest 638', len(manifest) == 638",
+      "occurrences": 1
+    },
+    {
+      "before": "50550082816",
+      "after": "50556593614",
+      "occurrences": 2
+    },
+    {
+      "before": "155977007081",
+      "after": "155997288084",
+      "occurrences": 1
+    },
+    {
+      "before": "'78 verified identities with 76 source', len(pins) == 78 and sum(x['scope'] == 'source' for x in pins) == 76",
+      "after": "'80 verified identities with 78 source', len(pins) == 80 and sum(x['scope'] == 'source' for x in pins) == 78",
+      "occurrences": 1
+    },
+    {
+      "before": "expected_changed = ['codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs', 'codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs']",
+      "after": "expected_changed = ['codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs']",
+      "occurrences": 1
+    },
+    {
+      "before": "'76 snapshot paths '",
+      "after": "'78 snapshot paths '",
+      "occurrences": 1
+    },
+    {
+      "before": "'two patch sections', len(sections) == 2",
+      "after": "'one patch section', len(sections) == 1",
+      "occurrences": 1
+    },
+    {
+      "before": "'exact eight hunks', total_hunks == 8",
+      "after": "'exact nine hunks', total_hunks == 9",
+      "occurrences": 1
+    },
+    {
+      "before": "'186 unique passing JUnit cases', len(cases) == 186 and len({(c.get('classname'), c.get('name')) for c in cases}) == 186",
+      "after": "'194 unique passing JUnit cases', len(cases) == 194 and len({(c.get('classname'), c.get('name')) for c in cases}) == 194",
+      "occurrences": 1
+    },
+    {
+      "before": "'47 required including nine monotone tests', len(required) == 47 and sum('monotone_yz_step_shadow::tests::' in n for n in required) == 9",
+      "after": "'55 required with old nine monotone and eight signed32 tests', len(required) == 55 and sum('monotone_yz_step_shadow::tests::' in n for n in required) == 9 and sum('signed32_monotone_step_shadow::tests::' in n for n in required) == 8",
+      "occurrences": 1
+    },
+    {
+      "before": "hepta.ndu-monotone-saved-gate-local-audit.v1",
+      "after": "hepta.ndu-signed32-monotone-saved-gate-local-audit.v1",
+      "occurrences": 1
+    },
+    {
+      "before": "'source_paths_per_snapshot': 76",
+      "after": "'source_paths_per_snapshot': 78",
+      "occurrences": 1
+    },
+    {
+      "before": "'new_monotone_passed': 9",
+      "after": "'old_monotone_passed': 9, 'new_signed32_passed': 8",
+      "occurrences": 1
+    }
+  ],
+  "extra_check": "JUnit root metadata agrees with all194 actual leaf records",
+  "source_or_tests_executed": false
+}
