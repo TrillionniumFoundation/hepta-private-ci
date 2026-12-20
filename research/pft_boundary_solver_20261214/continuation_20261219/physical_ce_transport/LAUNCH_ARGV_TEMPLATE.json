@@ -10,18 +10,20 @@
     "-c",
     "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
     "__TRANSPORT_DIRECTORY__/supervise.py",
-    "4728e82f5180a55ea49a445232bba28ae1ba1d7f2eb8b46dd01a7efcc34fa6d9",
+    "8752688a5269c59f7090816f6dac2e07cb5912524f79f41727a80cac7b61e406",
     "--science-root",
     "__SCIENTIFIC_SOURCE_DIRECTORY__",
     "--out",
-    "__ABSENT_OUTPUT_UNDER_PRIVATE_TASK_ROOT__",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v5",
     "--run-id",
-    "__NEW_RUN_ID__",
+    "pft-phys-twoowners-53fa-v5",
     "--transport-freeze-sha256",
-    "ed18c73007be54b45d1eaa15dffadf09ac49c19cfef0d0dc499d154272144e62"
+    "93e35a9be12e6f20f5149ff41be69a6602153908896dedb92e3d7e317d21b7fe"
   ],
   "shell": false,
   "replace_markers_only_after_confirming_real_deployment_and_output_absence": true,
-  "transport_revision": "v4",
-  "science_revision": "v2"
+  "transport_revision": "v5",
+  "science_revision": "v2",
+  "registered_run_id": "pft-phys-twoowners-53fa-v5",
+  "registered_output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v5"
 }
