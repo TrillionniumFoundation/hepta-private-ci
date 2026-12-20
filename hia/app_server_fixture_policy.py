@@ -29,6 +29,10 @@ NATIVE_KERNEL_TESTS = (
     "native_frame_rejections_preserve_output_and_input",
 )
 
+COMMON_LIFECYCLE_TESTS = (
+    "otel_reloader::tests::shutdown_waits_for_retired_provider_after_current_provider_finishes",
+)
+
 
 def require(condition, message):
     if not condition:
@@ -50,7 +54,8 @@ def command_arguments():
 
 def new_ids(native):
     names = COMMON_KERNEL_TESTS + (NATIVE_KERNEL_TESTS if native else ())
-    return sorted([PACKAGE, "thread_status::kernel::tests::" + name] for name in names)
+    identities = [[PACKAGE, "thread_status::kernel::tests::" + name] for name in names]
+    return sorted(identities + [[PACKAGE, name] for name in COMMON_LIFECYCLE_TESTS])
 
 
 def identities_sha256(identities):
@@ -62,10 +67,10 @@ def validate_selected(selected, native):
     additions = new_ids(native)
     require(selected == sorted(selected) and len({tuple(key) for key in selected}) == len(selected),
             "App selection contains duplicate or unsorted identities")
-    require(all(key in selected for key in additions), "new App reducer regression is missing")
+    require(all(key in selected for key in additions), "new App regression is missing")
     baseline = [key for key in selected if key not in additions]
     require(len(baseline) == BASELINE_COUNT and identities_sha256(baseline) == BASELINE_IDS_SHA256,
-            "App identities differ from the complete f46 baseline plus reviewed reducer tests")
+            "App identities differ from the complete f46 baseline plus reviewed regressions")
     require([BINARY, PARENT] in selected, "real isolated App parent is missing")
     return additions
 
