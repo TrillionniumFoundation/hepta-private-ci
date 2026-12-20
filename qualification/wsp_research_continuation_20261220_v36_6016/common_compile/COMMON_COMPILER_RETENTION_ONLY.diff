@@ -1,0 +1,29 @@
+--- reviewed_ebfa4bf3
++++ retained_parent_trust_centers
+@@ -178,7 +178,7 @@
+         inner_lo.append(lo); inner_hi.append(hi)
+         add(count, "saved_domain_coordinate_checks")
+     db = [base[j] - reference[j] for j in range(147, 196)]
+-    old_cache, trust_min = [], F(1)
++    old_cache, old_trust_d, trust_min = [], [], F(1)
+     for gi, center in enumerate(centers):
+         if gi % 32 == 0:
+             budget("fixed_belief_exact_cache", gi)
+@@ -195,6 +195,7 @@
+         err = iv["eps0"] + RHO * iv["eps1"] + CURVATURE * d * d
+         need(err >= 0, "nonnegative inherited interval error")
+         old_cache.append((mid, err))
++        old_trust_d.append(d)
+     need(trust_min == F(prior["old"]["fixed_Belief_minimum_trust_slack_exact"]),
+          "same complete fixed B trust summary")
+     Aold = np.empty((19959, 147), dtype="<f8")
+@@ -409,6 +410,8 @@
+             "identities": identities, "report": report, "model": model, "theta0": theta0,
+             "parent_exact": parent, "reference_exact": reference, "H": H,
+             "old_rows": old_rows, "old_original_rhs": old_original_rhs,
+-            "old_fixed_cache": old_cache, "new_rows": new_rows, "groups": groups,
++            "old_fixed_cache": old_cache, "old_trust_d_exact": old_trust_d,
++            "old_centers": centers, "parent_words": parent_a,
++            "new_rows": new_rows, "groups": groups,
+             "delta_exact": delta, "inner_lower_exact": inner_lo, "inner_upper_exact": inner_hi,
+             "halfside": half, "fixed_B_trust_already_verified": True}

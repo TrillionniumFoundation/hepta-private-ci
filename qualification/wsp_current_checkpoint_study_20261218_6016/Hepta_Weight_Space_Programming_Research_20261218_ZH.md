@@ -4,7 +4,9 @@
 
 ## 一、当前结论
 
-**V35最新增量（12月20日）：** 原生双坐标器一次32例全部通过并推送runtime；root独立核对138件原输出、全部32结果与3条实际前驱边。B49逐状态容量实算四种阈值均只得k_min=1，没有证明某状态必错或根NDU损失。实际939b合同已拆清，13165条Q可变比较与全部固定门共同保留，新同题Adam／原生L2输入正在绑定。最新MSP源码和最新main的Cell版本采用边界已审。Colab新分块release已正常注册实读，真实首PUT却连接失败，同身份远端效果未知，正常inspect另有ABI兼容缺口。Pocket4纽约17:15窗口后仍0训练，阻塞转为无成熟标签；17:25真实collector为84次连接失败、0有效报价。各项实际结果、方法与剩余条件见本版新增小节及独立完整报告。
+**V36最新增量（12月20日）：** Pocket4已完整读取47,519条OMS原记录，定位检查点后唯一已接受订单缺少成交／有效撤单终结证据，与实际执行服务拒绝分支一致。这个外部数据缺口不能由权重编辑填补。Colab只读ABI兼容修复通过5项实际资格，完成正常CAS发布、17源完整回读和注册核验；原失败probe仍为unknown，普通调和报告runtime已不存在。Q147共同编译的13输入实际8,011,250字节，46,685条比较／信任条件及原头范数门完整保留，唯一compiler-only执行已完成源码与输入准入，具体执行结果仍待实际回收。新推导将原生对偶下界、完整可行性、投影距离界、唯一量化和根价值门分开连接；固定合同内最小参数改动不等于全局NDU最优。
+
+**V35增量（12月20日）：** 原生双坐标器一次32例全部通过并推送runtime；root独立核对138件原输出、全部32结果与3条实际前驱边。B49逐状态容量实算四种阈值均只得k_min=1，没有证明某状态必错或根NDU损失。实际939b合同已拆清，13165条Q可变比较与全部固定门共同保留，新同题Adam／原生L2输入正在绑定。最新MSP源码和最新main的Cell版本采用边界已审。Colab新分块release已正常注册实读，真实首PUT却连接失败，同身份远端效果未知。Pocket4纽约17:15窗口后仍0训练，阻塞转为无成熟标签；17:25真实collector为84次连接失败、0有效报价。
 
 直接编辑适合已经定位、参数作用域明确的缺陷。Hepta 的解析结构能把一部分修复变成可检验的有限维问题，但局部算子正确、最小参数改动、全局价值提高是不同命题。
 
@@ -199,6 +201,14 @@ CPU 对历史 ROCm 的 raw PRICE、校准 PRICE、ACT 最大绝对误差分别�
 纽约17:15:46的完整控制状态为WAITING_FOR_NEW_MATURE_LABELS，114 completed、2 failed、0 running、0 admitted；资源阻塞为空，MemAvailable=10685206528B，memory PSI avg10/avg60均0。24小时、300秒成熟训练池中136821个anchor过期、可选anchor为0，最新权威报价仍为纽约11月3日23:59:12.990。17:21健康记录24窗口均INPUT_UNAVAILABLE；17:25的collector本段84次SOCKET_CONNECT_FAILED、0条QUOTE。EUR/USD驱动独立记录PNL_READ_STREAM_CLOSED；execution为auto-restart/exit6，具体失败原因尚待原日志确定。
 
 实际adapter元数据仍9,988B/94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0。无新候选或future observations，未改参数、重启服务或下单。一次只读unit路径查询为launch_unknown，后续同身份status缺job目录；原未知和symlink拒绝保留。完整26成员私包139137B/b62ac8b9efca5cef08d9f4731d3f79858df4c0333fd6ab2210e5973c730f7979，Library libfile_fde3_f-6c178550621c8191932a812a3d6e97b5_8da960a3c0b48191a74898256d846263。20份完整远端文件逐原SHA核对。详见Hepta_Pocket4_Training_Input_Gap_20261220_ZH.md。
+
+### 2.12 实际执行拒绝已定位到未终结订单证据
+
+纽约18:02一次正常有界只读任务成功，完整OMS为53,092,563字节／47,519条，原文SHA为`1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80`。gzip全量48个原生分块逐字校验，并在root从完整保存原文独立重建检查点后子集。工作进程CPU0.342468475秒，root保存数据复核CPU0.979476995秒；0模型前向、0券商调用、0运行状态写入。
+
+检查点后12条事件，Agent来源过滤后5条：一笔提交／接受的9项提交和14项接受条件全部成立，接受早于发送1ms；唯一后续状态为PreSubmitted，报告成交量与价格0、剩余量等于原提交量，没有成交或有效零成交撤单记录。安装payload二进制SHA与清单匹配，源码提交9682ccade08f936c1ffe48952e3036d06244a684；该数据落在原catch-up函数的accepted且未completed、无zeroFillCancellation分支，与17:45—17:48实际服务日志中的IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID一致。该核对是保存数据与固定源码谓词验证，没有重新执行已安装C++交易运行时。
+
+检查点为11月3日17:11，最后订单状态为同日17:32，OMS最后事件为11月4日00:00；当前失败日志与快照观测日期为12月20日。券商端真实终态仍未知，需要权威证据和正式恢复流程。不能从本地缺记录推出未成交或已撤单；该原因诊断也没有证明全部断流只有一个来源。完整报告与私有原件分别在Library `libfile_fde3_f-40a86b28b840819184969b4800543c40_8da960a3c0b48191a74898256d846263`、`libfile_fde3_f-65d30f3624508191be361bcb35f4fa68_8da960a3c0b48191a74898256d846263`，公开Git子集排除账户与原订单身份。
 
 ## 三、截至 12 月 20 日已核对的主要公开成果
 
@@ -1515,6 +1525,14 @@ ELF75352B/47f4415cf7a44cf34f2a255f756f1c805c3f281c76178e453983f5ff9d950f28；wai
 
 两个完整原包已恢复，最初10件无损数据共7960605B、最大3031945B；原H/C_Q147/参数/witness/界的身份不变。完整共同编译器、worker和最终输入仍在冻结，当前0新Adam／实际Q原生／候选／Actor／DP。方法、训练内核和接口静审已保存，详见本版q147_matched与native_interface目录。
 
+### 9.16 同题共同编译与原生最小改动后验
+
+独立全源审阅和字节复核已通过新compiler-only入口：13个原输入合计8,011,250字节，协议SHA为aec32c81a007527c84c1f239de873da597aa5032d743207ecadbbfca3aaa0cab。13165条Q比较、11094条旧常量、6022条新常量、16404条固定B信任条件共46685条完整保留，另保留原头范数门（合计46686项）。相对已审共同编译器，仅保存此前已计算的trust d、父参数原数组和group中心引用，数值逻辑未变。此次准入只允许一次共同编译，0训练、0求解器、0候选、0Actor／DP，并继续保持Fresh6未曝光；准备与root复核完整Library为libfile_fde3_f-9055259065408191954b0e6f06d9561f_8da960a3c0b48191a74898256d846263。
+
+共同输出保留7份完整稠密矩阵块和8份无损共享输入。共享数据以原H、行身份、RHS和686个原参数字重建同一个A，逐行包括有号零并核完整SHA，另承接38483个原始有理数；基础7文件5512723字节。是否满足后继完整8MiB输入上限，须由实际输出及最终程序／协议字节数判定。
+
+新数学推导对Aq≤b、原R3起点v和非负乘子给出d(λ)=λᵀ(Av−b)−½‖Aᵀλ‖²；对完整可行q，gap=½‖q−v+Aᵀλ‖²+λᵀ(b−Aq)，且距同一内域唯一最小改动点的平方不超过2gap。固定二进制原字可转为分母2^1074的整数，严格检查全部松弛和gap恒等式，不要求浮点状态恰好满足驻点等式。完整推导经另一个agent独立数学审阅，数值执行仍以实际结果为准。历史LP、原生L2投影和Adam softplus目标不同，须分别报告质量、首次构造／共享编译及实际数值成本；未取得完整Agent计费记录时不能宣称总经济成本优势。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1652,6 +1670,14 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 
 纽约17:37:48单次正常Kaggle evaluate完成，原controller succeeded／exit0、durable complete；458B stdout SHA bd463ce576605587a80473ccfdbb3c0826f73d5b78bbe50ba506b6dd3380b112。当前ready=false、authenticated=false、blockers=[HTTP_ERROR]，wall1.607秒，0分配／提交；不能由此确定凭据失效或共同网络根因。该当前证据独立于Colab PUT失败，完整包Library libfile_fde3_f-b93c12ae6fe88191ab370021ce06a34b_8da960a3c0b48191a74898256d846263。
 
+### 10.13 只读ABI兼容已正常发布，旧未知任务仍按原证据保留
+
+生产源仅向显式READONLY_ADAPTER_ABI集合加入已核验chunk adapter的完整SHA，另外16源保持。5项新离线功能全部实际通过，child CPU1.324224秒、wall1.366130050秒；未重复旧资格。正常发布准备的17源354076字节全部逐字回读，唯一native CAS成功，19465字节registry完整回读与冻结候选一致。随后正常verify-registered成功，实际RESULT为3606字节、SHA5fcb03c6d0bb281d276fd205c62e5a9b6a645afec4050e33857e3fb56411c288，原dispatcher闭包验证及17源身份通过；10个科学job描述符和current保持原值。
+
+原失败probe现在能经正常stage-inspect退出0读取，四个阶段对象均为ABSENT_THIS_READ；正常router inspect仍为RECONCILIATION_REQUIRED／unknown，submit_attempts=1。普通manager reconcile退出2、FIXED_RUNTIME_NOT_FOUND。当前缺对象不能证明过去未发生部分上传，尚不满足collect／release条件；0旧execute重放、0强制账本转换。关闭的是已定位ABI兼容缺口，真实大输入云计算与旧未知任务的完整调和仍未完成。
+
+完整私有发布／观察原件Library为libfile_fde3_f-2812ecbe12308191b20bb54e43ed9141_8da960a3c0b48191a74898256d846263；公开源码与实际结果包为libfile_fde3_f-31c153afa010819190dd0343d8f9b5b8_8da960a3c0b48191a74898256d846263。所有原授权、所有者、版本、文件／字节限制和来源验证保持；这些工程结果不计为新的模型质量实验。
+
 ## 十一、交付及尚未闭合的目标
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定 B 权重求解与拒绝、同 BP4 起点的直接/训练完整 161 世界验证、一次五端点新 128 检验、其中四世界的保存值因果归因和全部 17 缺口世界的逐状态包络、精确 KKT 同字节与独立复核、Belief49/ACT64 修复边界、4,080 条曝光账本、Pocket 历史 62 行和 ACT394 谱系检查及六次实际模型前向、固定校准与真实 ACT 保存激活分析、原生支持/argmax/浮点头阶段 1 及全 71,433 状态阶段 2、D/T 精确稳定筛查及未决行 HIA 重放、MCP 回滚验证。
@@ -1675,9 +1701,9 @@ collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a56
 | 独立F64参数ABI | 27/27原生head／typed patch资格通过 | 实际F64 MCP所有者接入及完整恢复 |
 | 量化稳健Q147点 | 原生13,452动作全同；新五臂Fresh16相对旧LP全同、相对R3全部根增量0 | 完整状态表示数值路径和新候选的独立根收益 |
 | 局部改善不变成根增益 | 64组增量验证通过；939b对R3/576在49世界统一theta连续区间全状态不降，4/3根严格正，parent负值保留 | 矩形law、未见世界、实际NDU完整合同及原生增量验证 |
-| 与训练比较 | 161设计与新128正负结果保持；旧不可行B49训练0；同939b Q147目标和无损输入已具体化 | 共同矩阵／worker、一次Adam及原接受门质量，保留历史预算差异 |
-| Colab可观测性 | 小输入、分块12项、runner8项通过；新release已正常注册实读；真实首PUT连接失败已定位 | 新ABI只读inspect、同身份远端对账、真实多块云及新科学合同 |
-| Pocket4当前收益 | 17:15窗口后0 running、无成熟anchor；17:25 collector连接失败、0报价，adapter未变 | 正常数据入口、新鲜成熟数据、完整未来窗口和独立质量 |
+| 与训练比较 | 161设计与新128正负结果保持；旧不可行B49训练0；同939b共同编译13输入8.01MB与完整原门已核验 | 共同矩阵实际输出、一次Adam／原生点及原接受门质量，保留历史预算差异 |
+| Colab可观测性 | 新ABI5项通过、正常CAS与17源注册核验完成，同原job正常inspect可用 | 原unknown证据调和、真实多块云及新科学合同；runtime缺失不能伪造释放 |
+| Pocket4当前收益 | 0 running／无成熟anchor／0有效报价；完整OMS定位已接受订单缺终结证据导致拒绝 | 权威券商终态与正式恢复、实时数据、未来独立质量 |
 
 这些条件按各自证据判断。50状态局部成功、完整设计的策略相同与未见环境根收益是不同实验对象，不能相互代替。失败、不可行与未知终态完整保留。
 
@@ -1782,3 +1808,5 @@ V32新增入口：
 - hepta-runtime experiments/weight/hia_b49_quality_failure_rollback_20261220_v1：保留第一次校验失败、修订续验和真实质量失败条件触发恢复。
 
 V35新增入口：qualification/wsp_research_continuation_20261220_v35_6016，保存实际状态容量、原生32 root回读、939b同题准备、最新MSP／Cell来源、正常云注册与Pocket4数据阻塞。完整原件与未完成状态按各自Library回执保留。
+
+V36新增入口：qualification/wsp_research_continuation_20261220_v36_6016，保存Pocket4完整OMS来源诊断的公开子集、实际ABI兼容发布与正常观察、Q147共同编译冻结源码及root核验、原生投影后验与成本推导、REA snapshot到WSP的接口映射。原历史负结果、完整敏感原件与未执行步骤继续按原身份保全。
