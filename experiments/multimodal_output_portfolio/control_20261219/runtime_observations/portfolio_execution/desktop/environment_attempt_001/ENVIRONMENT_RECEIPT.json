@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.portfolio.private-environment-preparation.v1",
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1",
+  "resource_limits": {
+    "memory.max": "2147483648",
+    "cpu.max": "100000 100000"
+  },
+  "bootstrap_python": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "status": "failed",
+  "scientific_execution": false,
+  "shared_torch_venv_modified": false,
+  "commands": [
+    {
+      "label": "create_venv",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "--copies",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv"
+      ],
+      "timeout_seconds": 60,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "install",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "install",
+        "--no-input",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--require-hashes",
+        "--no-deps",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--requirement",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/requirements.txt",
+        "--report",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/PIP_REPORT.json"
+      ],
+      "timeout_seconds": 180,
+      "returncode": -9,
+      "timed_out": true,
+      "stdout_sha256": "9904b393f643c82f05fd072fed6a87b0abbaee0465b7c64863092cceda543baa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment.py\", line 83, in main\n    command(\"install\", [python, \"-I\", \"-B\", \"-m\", \"pip\", \"--isolated\",\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/prepare_portfolio_environment.py\", line 73, in command\n    raise RuntimeError(label + \" returned \" + str(process.returncode) + \"; timed_out=\" + str(timed_out))\nRuntimeError: install returned -9; timed_out=True\n",
+  "wall_seconds": 185.43082860810682
+}

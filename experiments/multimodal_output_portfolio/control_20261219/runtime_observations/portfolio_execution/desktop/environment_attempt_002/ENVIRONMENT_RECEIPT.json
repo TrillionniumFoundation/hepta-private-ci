@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.portfolio.private-environment-preparation.v2",
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2",
+  "resource_limits": {
+    "memory.max": "2147483648",
+    "cpu.max": "100000 100000"
+  },
+  "bootstrap_python": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+  "status": "ready",
+  "scientific_execution": false,
+  "shared_torch_venv_modified": false,
+  "commands": [
+    {
+      "label": "create_venv",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "--copies",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv"
+      ],
+      "timeout_seconds": 30,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "download_wheels",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib,json,os,sys,time,urllib.request\nfrom pathlib import Path\nwheelhouse=Path(sys.argv[1])\nspecs=json.loads(sys.argv[2])\nwheelhouse.mkdir(mode=0o700)\nfinished=[]\nfor spec in specs:\n    start=time.monotonic()\n    target=wheelhouse/spec[\"filename\"]\n    partial=target.with_name(target.name+\".part\")\n    digest=hashlib.sha256()\n    count=0\n    request=urllib.request.Request(spec[\"url\"],headers={\"User-Agent\":\"HeptaRuntimeEnvironmentPreparation/2\"})\n    with urllib.request.urlopen(request,timeout=15) as response, partial.open(\"xb\") as stream:\n        if response.status != 200 or int(response.headers[\"Content-Length\"]) != spec[\"bytes\"]:\n            raise ValueError(\"unexpected complete-wheel HTTP identity\")\n        while True:\n            block=response.read(65536)\n            if not block:\n                break\n            count+=len(block)\n            if count>spec[\"bytes\"]:\n                raise ValueError(\"wheel exceeded registered byte length\")\n            stream.write(block)\n            digest.update(block)\n            if count%4194304==0:\n                print(json.dumps({\"project\":spec[\"project\"],\"downloaded_bytes\":count,\"complete\":False}),flush=True)\n        stream.flush()\n        os.fsync(stream.fileno())\n    if count!=spec[\"bytes\"] or digest.hexdigest()!=spec[\"sha256\"]:\n        raise ValueError(\"complete-wheel byte or SHA256 mismatch\")\n    partial.rename(target)\n    finished.append({**spec,\"downloaded_bytes\":count,\"observed_sha256\":digest.hexdigest(),\"wall_seconds\":time.monotonic()-start})\n    print(json.dumps({\"project\":spec[\"project\"],\"downloaded_bytes\":count,\"complete\":True,\"sha256\":digest.hexdigest()}),flush=True)\nwith (wheelhouse.parent/\"WHEEL_DOWNLOADS.json\").open(\"x\") as stream:\n    json.dump(finished,stream,indent=2)\n    stream.write(\"\\n\")\n",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels",
+        "[{\"project\": \"numpy\", \"version\": \"2.3.5\", \"sha256\": \"0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28\", \"url\": \"https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\", \"filename\": \"numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\", \"bytes\": 16606086}, {\"project\": \"scipy\", \"version\": \"1.16.3\", \"sha256\": \"72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1\", \"url\": \"https://files.pythonhosted.org/packages/79/2e/415119c9ab3e62249e18c2b082c07aff907a273741b3f8160414b0e9193c/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\", \"filename\": \"scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\", \"bytes\": 35676692}]"
+      ],
+      "timeout_seconds": 180,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "066d80db7b1042023253a356cbdfcda7b6a0e9fbaa36684aa28cd8c0fc0c4140",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "install",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "install",
+        "--no-input",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--require-hashes",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels",
+        "--requirement",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/requirements.txt",
+        "--report",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/PIP_REPORT.json"
+      ],
+      "timeout_seconds": 60,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "d1f673ea89b027ceb633830dea2801aeb7448e56a7ace2a36b13ad28796b2160",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "pip_check",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "check"
+      ],
+      "timeout_seconds": 10,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "import_probe",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib,json,platform,sys\nfrom pathlib import Path\nimport numpy,scipy\nfrom scipy.optimize import linprog\nfrom scipy.sparse import coo_matrix,csr_matrix\nassert callable(linprog) and callable(coo_matrix) and callable(csr_matrix)\np=Path(sys.executable).resolve()\nprint(json.dumps({'python':platform.python_version(),'executable':sys.executable,'executable_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'numpy':numpy.__version__,'scipy':scipy.__version__,'native_threads':len(list(Path('/proc/self/task').iterdir())),'solver_calls':0,'model_forwards':0}))\n"
+      ],
+      "timeout_seconds": 15,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout_sha256": "e12c3c2c2711c7d41e15bc80f9236828f50cfb3cf1cc25a6eca3e5f2a9f4def2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "transport": "verified complete official wheels then offline pip",
+  "prior_failed_environment_preserved": true,
+  "downloads": [
+    {
+      "project": "numpy",
+      "version": "2.3.5",
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "filename": "numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 16606086,
+      "downloaded_bytes": 16606086,
+      "observed_sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "wall_seconds": 66.99334707297385
+    },
+    {
+      "project": "scipy",
+      "version": "1.16.3",
+      "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+      "url": "https://files.pythonhosted.org/packages/79/2e/415119c9ab3e62249e18c2b082c07aff907a273741b3f8160414b0e9193c/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "filename": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 35676692,
+      "downloaded_bytes": 35676692,
+      "observed_sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+      "wall_seconds": 110.3034509960562
+    }
+  ],
+  "pip_version": "24.0",
+  "wheels": {
+    "numpy": {
+      "version": "2.3.5",
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "url": "file:///home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "scipy": {
+      "version": "1.16.3",
+      "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+      "url": "file:///home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    }
+  },
+  "pip_report_sha256": "2da609a9b13be65e966df97047ea31324399bb07275ba9c88f14188d12600287",
+  "pip_report_bytes": 113003,
+  "pip_report_gzip_bytes": 35624,
+  "pip_report_gzip_sha256": "530204c491a483c079ca2462df242c6187217cc50916d04da9af9b85d2337508",
+  "runtime": {
+    "python": "3.12.3",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv/bin/python",
+    "executable_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "native_threads": 1,
+    "solver_calls": 0,
+    "model_forwards": 0
+  },
+  "wall_seconds": 202.50664182705805,
+  "downloaded_file_observations": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 16606086,
+      "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+      "partial_filename": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/wheels/scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 35676692,
+      "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+      "partial_filename": false
+    }
+  ]
+}

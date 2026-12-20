@@ -1,0 +1,23 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-direct-7ea0c36b-20261219-v2/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-desktop-ops-d85e1ddd-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/run_frozen_scientific_bounded.py",
+    "{\"root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-execution-7ea0c36b-20261219-desktop-v1\",\"freeze_commit\":\"7ea0c36bad9d9b03d8369236a8f0a104df85f22c\",\"script\":\"experiments/multimodal_output_portfolio/control_20261219/portfolio_execution/verify_execution.py\",\"args\":[\"--freeze-commit\",\"7ea0c36bad9d9b03d8369236a8f0a104df85f22c\"]}"
+  ],
+  "idempotency_key": "ndu-3179-portfolio-desktop-science-7ea0c36b-20261219-v1",
+  "timeout_seconds": 330,
+  "memory_max_bytes": 2147483648,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  }
+}
