@@ -669,5 +669,50 @@ class MatrixTests(unittest.TestCase):
             self.assertEqual(summary["plan"]["reports"]["native-elf-shared-budget"], "native_calls")
             self.assertEqual(summary["native_elf_shared_selection"]["sha256"], matrix.digest(selection))
 
+class NduSharedReferencePlanTests(unittest.TestCase):
+    def test_shared_reference_is_planned_once_for_either_or_both_modules(self):
+        base = {"lock": {}, "domain_abi_modules": [], "platform_components": [], "owners": []}
+        original = matrix.plan(base, "default", True)
+        for modules in (["ndu_aggregation"], ["ndu_preference"], ["ndu_aggregation", "ndu_preference"]):
+            data = {**base, "domain_abi_modules": modules}
+            plan = matrix.plan(data, "default", True)
+            expected = {"ndu-original-candidate", "ndu-original-dependencies", "ndu-original-reference"}
+            expected.update(name + "-abi" for name in modules)
+            self.assertEqual(set(plan["stages"]) - set(original["stages"]), expected)
+            self.assertEqual(len(plan["stages"]), len(set(plan["stages"])))
+            self.assertEqual(plan["reports"]["ndu-original-dependencies"], "checks")
+            self.assertEqual(plan["reports"]["ndu-original-reference"], "checks")
+
+    def test_shared_plan_rejects_missing_reference_or_deadline_evidence(self):
+        data = {"lock": {}, "domain_abi_modules": ["ndu_aggregation", "ndu_preference"],
+                "platform_components": [], "owners": []}
+        plan = matrix.plan(data, "default", True)
+        # Orchestration-only data: this cannot pass the independent evidence reader.
+        rows = {name: {"name": name, "status": "passed", "result": {}} for name in plan["stages"]}
+        for name, key in plan["reports"].items():
+            rows[name]["result"] = {key: 1}
+        rows["inputs-unchanged"]["result"] = {"unchanged": True}
+        for name, deadline in (("ndu-original-dependencies", 130), ("ndu-original-reference", 610),
+                               ("ndu_aggregation-abi", 60), ("ndu_preference-abi", 60)):
+            rows[name].update(wall_seconds=deadline, timeout=False, outer_group_absent=True,
+                              outer_group_kill_attempts=0, outer_reap_attempts=0,
+                              primary_error=None, cleanup_error=None, reap_error=None)
+        summary = {"plan": plan, "stages": list(rows.values())}
+        self.assertEqual(matrix.coverage(summary, plan)["stages"], len(plan["stages"]))
+        for name in ("ndu-original-candidate", "ndu-original-dependencies", "ndu-original-reference"):
+            changed = copy.deepcopy(summary)
+            changed["stages"] = [row for row in changed["stages"] if row["name"] != name]
+            with self.assertRaises(ValueError):
+                matrix.coverage(changed, plan)
+        for field, value in (("wall_seconds", 611), ("timeout", True), ("outer_group_absent", False),
+                             ("outer_group_kill_attempts", 1), ("outer_reap_attempts", False),
+                             ("primary_error", "failure"), ("reap_error", "failure")):
+            changed = copy.deepcopy(summary)
+            row = next(item for item in changed["stages"] if item["name"] == "ndu-original-reference")
+            row[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                matrix.coverage(changed, plan)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,82 @@
+//! Transport only: no solver or aggregation arithmetic.
+use std::io::Read;
+use std::io::Write;
+
+pub(crate) struct FrameOutput {
+    pub(crate) raw: Vec<u8>,
+    pub(crate) witness: Vec<u8>,
+}
+
+pub(crate) fn require(condition: bool, message: &str) -> Result<(), String> {
+    if condition { Ok(()) } else { Err(message.to_owned()) }
+}
+
+pub(crate) fn word(input: &[u8], offset: usize) -> Result<u64, String> {
+    let end = offset.checked_add(8).ok_or("word offset overflow")?;
+    let bytes: [u8; 8] = input.get(offset..end).ok_or("truncated input word")?
+        .try_into().map_err(|_| "input word width differs")?;
+    Ok(u64::from_le_bytes(bytes))
+}
+
+pub(crate) fn signed(input: &[u8], offset: usize) -> Result<i64, String> {
+    let end = offset.checked_add(8).ok_or("signed offset overflow")?;
+    let bytes: [u8; 8] = input.get(offset..end).ok_or("truncated signed word")?
+        .try_into().map_err(|_| "signed word width differs")?;
+    Ok(i64::from_le_bytes(bytes))
+}
+
+pub(crate) fn count(input: &[u8], offset: usize, maximum: usize) -> Result<usize, String> {
+    let value = usize::try_from(word(input, offset)?).map_err(|_| "count exceeds usize")?;
+    require(value <= maximum, "count exceeds raw frame bound")?;
+    Ok(value)
+}
+
+pub(crate) fn words(values: &[u64]) -> Vec<u8> {
+    let mut output = Vec::with_capacity(values.len() * 8);
+    for value in values { output.extend_from_slice(&value.to_le_bytes()); }
+    output
+}
+
+pub(crate) fn nonnegative(value: i64) -> Result<u64, String> {
+    u64::try_from(value).map_err(|_| "negative original residual".to_owned())
+}
+
+fn read_frame(
+    source: &mut impl Read,
+    maximum: usize,
+) -> Result<Option<Vec<u8>>, Box<dyn std::error::Error>> {
+    let mut prefix = [0_u8; 8];
+    // A truncated length is an error; only EOF before its first byte is clean.
+    if source.read(&mut prefix[..1])? == 0 { return Ok(None); }
+    source.read_exact(&mut prefix[1..])?;
+    let length = usize::try_from(u64::from_le_bytes(prefix))?;
+    if length > maximum { return Err("input frame exceeds transport bound".into()); }
+    let mut frame = vec![0_u8; length];
+    source.read_exact(&mut frame)?;
+    Ok(Some(frame))
+}
+
+pub(crate) fn run_stream(
+    maximum: usize,
+    invoke: fn(&[u8]) -> Result<FrameOutput, String>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let stdin = std::io::stdin();
+    let stdout = std::io::stdout();
+    let mut source = stdin.lock();
+    let mut target = std::io::BufWriter::new(stdout.lock());
+    let mut frames = 0_u64;
+    while let Some(frame) = read_frame(&mut source, maximum)? {
+        let result = invoke(&frame)?;
+        if result.raw.len() > 1_048_576 || result.witness.len() > 1_048_576 {
+            return Err("oracle record exceeds output extent".into());
+        }
+        target.write_all(&u64::try_from(result.raw.len())?.to_le_bytes())?;
+        target.write_all(&result.raw)?;
+        target.write_all(&u64::try_from(result.witness.len())?.to_le_bytes())?;
+        target.write_all(&result.witness)?;
+        frames = frames.checked_add(1).ok_or("transport frame counter overflow")?;
+    }
+    if frames == 0 { return Err("empty oracle corpus".into()); }
+    target.flush()?;
+    Ok(())
+}

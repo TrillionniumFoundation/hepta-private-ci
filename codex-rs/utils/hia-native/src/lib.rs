@@ -73,6 +73,7 @@ impl Error for NativeAbiError {}
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
+    feature = "agent-run-context",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -92,6 +93,8 @@ impl Error for NativeAbiError {}
     feature = "cognitive-context-lease",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
+    feature = "ndu-preference",
+    feature = "ndu-aggregation",
     feature = "ndu-recursive",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
@@ -281,6 +284,11 @@ mod agent_run_transition;
 #[cfg(feature = "agent-run-transition")]
 pub use agent_run_transition::agent_run_transition;
 
+#[cfg(feature = "agent-run-context")]
+mod agent_run_context;
+#[cfg(feature = "agent-run-context")]
+pub use agent_run_context::agent_run_context;
+
 #[cfg(feature = "learning-ledger-retrieval")]
 mod learning_ledger_retrieval;
 #[cfg(feature = "learning-ledger-retrieval")]
@@ -420,3 +428,13 @@ pub use learned_order::cognitive_learned_order;
 mod tabular_grid_lookup;
 #[cfg(feature = "tabular-grid-lookup")]
 pub use tabular_grid_lookup::tabular_grid_lookup;
+
+#[cfg(feature = "ndu-preference")]
+mod ndu_preference;
+#[cfg(feature = "ndu-preference")]
+pub use ndu_preference::ndu_preference;
+
+#[cfg(feature = "ndu-aggregation")]
+mod ndu_aggregation;
+#[cfg(feature = "ndu-aggregation")]
+pub use ndu_aggregation::ndu_aggregation;

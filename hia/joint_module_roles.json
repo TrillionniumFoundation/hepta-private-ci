@@ -2904,6 +2904,147 @@
       "source_sha256": "759985d4848a71cb45c75065406cedef71103444b0580a9c496034e7be45cf84",
       "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
       "abi_contract": "hia/tabular_grid_lookup.buffer_contract.json"
+    },
+    {
+      "module": "ndu_preference",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_preference.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing solve_preference_target after original normalization, uniqueness, binding and damping checks. HIA performs the complete bounded preference loop including Q32 nearest-even damping, projection, residuals, revision overflow ordering, convergence and exhaustion. Typed Rust preserves normalized axis identities, state/revision/digest/receipt construction and original error authority.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        }
+      ],
+      "raw_abi_gate": "test_ndu_preference_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
+      "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5",
+      "integration_parent": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+      "abi_contract": "hia/ndu_preference.buffer_contract.json",
+      "consumer_route_scope": "Only the NDU domain implementation and typed tests are declared consumers. The three api_link_only_packages prove Cargo reachability only and are excluded from consumer selection for this module. A real external production solver caller and runtime trace remain unproven; no new caller is invented.",
+      "api_link_only_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "product_runtime_caller_evidence": {
+        "status": "OPEN",
+        "observed_external_production_runtime_traces": 0,
+        "protocol_test_helper_is_product_call": false
+      }
+    },
+    {
+      "module": "ndu_aggregation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_aggregation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_aggregation_abi.py",
+      "source_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+      "source_git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+      "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+      "integration_parent": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+      "abi_contract": "hia/ndu_aggregation.buffer_contract.json"
+    },
+    {
+      "module": "agent_run_context",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_context.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentRunCoordinator::attach_context is called by state::start_canonical_intelligence Ready and state_control RunAttachContext. Original attachment validation and run-map lookup precede HIA; the original owner applies the checked context/phase/revision reply, including partial overflow writes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_context_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA source; exact current3f original Rust method, helpers and types retained separately",
+      "source_git_blob": "fa33e5fcc48ab84e227a4d062ce14134ff9cf99e",
+      "source_sha256": "d98d6efc1e9fa4000bf0f45fb75e5ca76bcd44276a58e0c497fd90c2836a4b2d",
+      "authored_from_revision": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+      "abi_contract": "hia/agent_run_context.buffer_contract.json"
     }
   ],
   "platform_components": [

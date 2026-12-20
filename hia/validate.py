@@ -21,12 +21,15 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+
+from agent_run_context_report import admit_report as admit_agent_run_context_report
 
 import agentd_fixture_policy
 import agentd_test_support
@@ -190,8 +193,38 @@ def admit_git_oracles(repo):
     return rows
 
 
+def ndu_report(path, count, *, live, library_dir=None):
+    # The general driver and matrix remain importable without POSIX resource.
+    require(sys.platform == "linux" and platform.machine() == "x86_64",
+            "NDU original/native evidence requires Linux x86-64")
+    import ndu_reference_report
+    schema = json.loads(path.read_text()).get("schema")
+    if schema == ndu_reference_report.DEPENDENCY_SCHEMA:
+        require(count == "checks", "NDU dependency report counter differs")
+        info, value = ndu_reference_report.admit_dependencies(
+            path, actual_output=None if live else path.parent.parent / "ndu-original-dependencies", live=live)
+        return {"report": str(path), "sha256": info["sha256"], "checks": value["checks"]}
+    if schema == ndu_reference_report.REFERENCE_SCHEMA:
+        require(count == "checks", "NDU original report counter differs")
+        value = ndu_reference_report.admit_reference(
+            path, artifact_root=None if live else path.parent.parent, live=live)
+        return {"report": str(path), "sha256": value["report"]["sha256"],
+                "checks": value["report_value"]["checks"]}
+    require(count == "native_calls" and schema in (
+        "codex.hia.ndu-aggregation-abi.v2", "codex.hia.ndu-preference-abi.v2"),
+        "NDU ABI report requires the current complete original-Rust schema")
+    import ndu_abi_report
+    return ndu_abi_report.admit_report(path, library_dir=library_dir, live=live)
+
+
 def positive_report(path, count):
     value = json.loads(path.read_text())
+    if (path.name in ("ndu-original-dependencies.json", "ndu-original-reference.json",
+                      "ndu_aggregation-abi.json", "ndu_preference-abi.json")
+            or value.get("module") in ("ndu_aggregation", "ndu_preference")
+            or str(value.get("schema", "")).startswith(("codex.hia.ndu-original-",
+                "codex.hia.ndu-aggregation-abi.", "codex.hia.ndu-preference-abi."))):
+        return ndu_report(path, count, live=False)
     passed = value.get("passed") is True or value.get("status") == "passed"
     require(passed and value.get("passed", True) is True
             and value.get("status", "passed") == "passed", f"report did not pass: {path}")
@@ -279,7 +312,7 @@ class Run:
         temporary.write_text(json.dumps(self.summary, indent=2) + "\n")
         temporary.replace(self.output / "summary.json")
 
-    def stage(self, name, command=None, *, cwd=None, env=None, check=None, depends=()):
+    def stage(self, name, command=None, *, cwd=None, env=None, check=None, depends=(), wall_seconds=None):
         item = {"name": name, "status": "running"}
         self.summary["stages"].append(item)
         missing = [d["name"] for d in depends if d["status"] != "passed"]
@@ -299,8 +332,116 @@ class Run:
         try:
             if command:
                 with Path(item["stdout"]).open("xb") as out, Path(item["stderr"]).open("xb") as err:
-                    process = subprocess.run(item["command"], cwd=cwd, env=env, stdout=out, stderr=err)
-                item["returncode"] = process.returncode
+                    if wall_seconds is None:
+                        process = subprocess.run(item["command"], cwd=cwd, env=env, stdout=out, stderr=err)
+                        item["returncode"] = process.returncode
+                    else:
+                        require(sys.platform == "linux" and platform.machine() == "x86_64"
+                                and type(wall_seconds) is int and wall_seconds in (60, 130, 610),
+                                "NDU outer deadline/platform differs")
+                        item.update(wall_seconds=wall_seconds, timeout=False,
+                                    outer_group_kill_attempts=0, outer_reap_attempts=0,
+                                    primary_error=None, cleanup_error=None, reap_error=None,
+                                    mask_restore_error=None)
+                        process = None
+                        primary = None
+                        cleanup = False
+                        controller = wall_seconds in (130, 610)
+                        original_mask = None
+                        mask_restore_required = False
+                        cancellation_signals = {number for number in (signal.SIGINT, signal.SIGTERM)
+                                                if callable(signal.getsignal(number))}
+
+                        def restore_child_mask():
+                            signal.pthread_sigmask(signal.SIG_SETMASK, original_mask)
+
+                        try:
+                            # Establish cleanup ownership before changing a mask
+                            # or spawning. Only already-catchable cancellation
+                            # signals are deferred; no handler is replaced.
+                            original_mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
+                            mask_restore_required = True
+                            signal.pthread_sigmask(signal.SIG_BLOCK, cancellation_signals)
+                            process = subprocess.Popen(item["command"], cwd=cwd, env=env,
+                                                       stdout=out, stderr=err, start_new_session=True,
+                                                       preexec_fn=restore_child_mask)
+                            item["outer_owned_pid"] = process.pid
+                            # A pending KeyboardInterrupt can now be delivered:
+                            # the handle and the enclosing finally both exist.
+                            signal.pthread_sigmask(signal.SIG_SETMASK, original_mask)
+                            mask_restore_required = False
+                            # Original controllers own separate command groups.
+                            # Reserve their final five seconds for cancellation
+                            # and reaping inside the 130/610 outer deadline.
+                            item["returncode"] = process.wait(timeout=wall_seconds - 5 if controller else wall_seconds)
+                            try:
+                                os.killpg(process.pid, 0)
+                            except ProcessLookupError:
+                                item["outer_group_absent"] = True
+                            else:
+                                cleanup = True
+                                raise ValueError("NDU stage retained a live outer process group")
+                        except BaseException as error:
+                            primary, cleanup = error, process is not None
+                            item["timeout"] = isinstance(error, subprocess.TimeoutExpired)
+                            item["primary_error"] = f"{type(error).__name__}: {error}"
+                        finally:
+                            try:
+                                if cleanup:
+                                    if controller:
+                                        item["outer_cancel_attempts"] = 1
+                                        try:
+                                            os.killpg(process.pid, signal.SIGTERM)
+                                        except ProcessLookupError:
+                                            pass
+                                        except BaseException as error:
+                                            item["cleanup_error"] = f"{type(error).__name__}: {error}"
+                                        item["outer_reap_attempts"] = 1
+                                        try:
+                                            item["returncode"] = process.wait(timeout=5)
+                                        except BaseException as error:
+                                            item["reap_error"] = f"{type(error).__name__}: {error}"
+                                        # No second blocking wait or extra execution
+                                        # window after the one cancellation interval.
+                                        if process.poll() is None:
+                                            item["outer_group_kill_attempts"] = 1
+                                            try:
+                                                os.killpg(process.pid, signal.SIGKILL)
+                                            except ProcessLookupError:
+                                                pass
+                                            except BaseException as error:
+                                                item["cleanup_error"] = f"{type(error).__name__}: {error}"
+                                        cleanup = False
+                                if cleanup:
+                                    item["outer_group_kill_attempts"] = 1
+                                    try:
+                                        os.killpg(process.pid, signal.SIGKILL)
+                                    except ProcessLookupError:
+                                        pass
+                                    except BaseException as error:
+                                        item["cleanup_error"] = f"{type(error).__name__}: {error}"
+                                    item["outer_reap_attempts"] = 1
+                                    try:
+                                        item["returncode"] = process.wait(timeout=5)
+                                    except BaseException as error:
+                                        item["reap_error"] = f"{type(error).__name__}: {error}"
+                            except BaseException as error:
+                                # Preserve the primary cancellation even if a
+                                # nonblocking poll or cleanup bookkeeping fails.
+                                item["cleanup_secondary_error"] = f"{type(error).__name__}: {error}"
+                            finally:
+                                if mask_restore_required:
+                                    try:
+                                        signal.pthread_sigmask(signal.SIG_SETMASK, original_mask)
+                                        mask_restore_required = False
+                                    except BaseException as error:
+                                        item["mask_restore_error"] = f"{type(error).__name__}: {error}"
+                                        if primary is None:
+                                            primary = error
+                                            item["primary_error"] = f"{type(error).__name__}: {error}"
+                        if primary is not None:
+                            item.update(status="failed", error=item["primary_error"])
+                            raise primary
             if check:
                 item["result"] = check(item)
             if command:
@@ -320,6 +461,45 @@ class Run:
         self.summary["status"] = "passed" if passed else "failed"
         self.save()
         return 0 if passed else 1
+
+
+def ndu_original_stages(run, repo, output, base, bound, rust):
+    """Write one current-candidate reference; neither ABI gate writes it."""
+    identity_path = output / "reports/ndu-original-candidate.json"
+
+    def save_candidate(_):
+        require(sys.platform == "linux" and platform.machine() == "x86_64",
+                "NDU original/native execution requires Linux x86-64")
+        import ndu_reference_report
+        return ndu_reference_report.runtime.write_json(identity_path, bound["result"])
+
+    candidate = run.stage("ndu-original-candidate", depends=(bound, rust), check=save_candidate)
+    candidate_sha = candidate.get("result", {}).get("sha256", "unavailable")
+    common = ["--candidate-identity", identity_path, "--candidate-identity-sha256", candidate_sha]
+    actual_rust = rust.get("result", {})
+    cargo_home = Path(base.get("CARGO_HOME", str(Path.home() / ".cargo")))
+    archive_cache = cargo_home / "registry/cache/index.crates.io-1949cf8c6b5b557f"
+    dependency_path = output / "reports/ndu-original-dependencies.json"
+    dependency = run.stage("ndu-original-dependencies",
+        [sys.executable, "-B", repo / "hia/tests/ndu_original_dependencies.py",
+         "--rustc", actual_rust.get("path", "unavailable"),
+         "--rustc-observation", json.dumps(actual_rust, sort_keys=True),
+         "--archive-cache", archive_cache, *common,
+         "--output", output / "ndu-original-dependencies", "--report", dependency_path],
+        cwd=repo, env=base, depends=(bound, rust, candidate), wall_seconds=130,
+        check=lambda _: ndu_report(dependency_path, "checks", live=True))
+    reference_path = output / "reports/ndu-original-reference.json"
+    reference = run.stage("ndu-original-reference",
+        [sys.executable, "-B", repo / "hia/tests/ndu_original_reference.py",
+         "--rustc", actual_rust.get("path", "unavailable"),
+         "--dependency-report", dependency_path,
+         "--dependency-report-sha256", dependency.get("result", {}).get("sha256", "unavailable"),
+         *common, "--output", output / "ndu-original-reference", "--report", reference_path],
+        cwd=repo, env=base, depends=(bound, rust, candidate, dependency), wall_seconds=610,
+        check=lambda _: ndu_report(reference_path, "checks", live=True))
+    arguments = ["--original-report", reference_path,
+                 "--original-report-sha256", reference.get("result", {}).get("sha256", "unavailable"), *common]
+    return reference, arguments
 
 
 def owner_command(package, native, config, agentd_selection=None):
@@ -675,6 +855,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             checks.append(("objective-timestamp-receipt", "test_build_receipt.py",
                            ["--artifacts", native, "--mutation-module", "objective_timestamp"],
                            "checks"))
+        shared_ndu = None
+        shared_ndu_arguments = []
+        if set(domain_modules) & {"ndu_aggregation", "ndu_preference"}:
+            shared_ndu, shared_ndu_arguments = ndu_original_stages(run, repo, output, base, bound, rust)
         checked_gates = {}
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
@@ -703,6 +887,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_intuition_distribution_abi.py",
                           "test_intuition_request_admission_abi.py",
                           "test_agent_run_transition_abi.py",
+                          "test_agent_run_context_abi.py",
                           "test_cognitive_context_lease_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_ndu_recursive_abi.py",
@@ -718,6 +903,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     else (build, rust))
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
+            ndu_gate = script in ("test_ndu_aggregation_abi.py", "test_ndu_preference_abi.py")
+            if ndu_gate:
+                require(shared_ndu is not None, "missing shared NDU original stage")
+                command.extend(shared_ndu_arguments)
+                deps += (shared_ndu,)
             gate_environment = native_env
             if script in ("test_tabular_statistics_abi.py",
                           "test_tabular_cell_bounds_abi.py",
@@ -735,8 +925,16 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     "removed_current_override_keys": removed_profiles,
                     "historical_profiles_overridden": False,
                 }
+            report_check = (
+                (lambda _, p=report, c=base.get("RUSTC"), d=native:
+                    admit_agent_run_context_report(p, rustc=c, library_dir=d))
+                if script == "test_agent_run_context_abi.py"
+                else (lambda _, p=report, key=count: positive_report(p, key))
+            )
+            if ndu_gate:
+                report_check = lambda _, p=report, d=native: ndu_report(p, "native_calls", live=True, library_dir=d)
             checked = run.stage(name, command, cwd=repo, env=gate_environment, depends=deps,
-                                check=lambda _, p=report, key=count: positive_report(p, key))
+                                check=report_check, wall_seconds=60 if ndu_gate else None)
             checked_gates[name] = checked
             if name == "ndu_fixed-abi":
                 # Retain the complete original 32-byte ABI gate. Its actual Rust

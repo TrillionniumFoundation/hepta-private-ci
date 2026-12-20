@@ -83,6 +83,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
         link_native("agent_run_transition");
     }
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_CONTEXT").is_some() {
+        link_native("agent_run_context");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
         link_native("agent_run_deadline");
     }
@@ -142,6 +145,12 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_NDU_SCALARIZATION").is_some() {
         link_native("ndu_scalarization");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_PREFERENCE").is_some() {
+        link_native("ndu_preference");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_AGGREGATION").is_some() {
+        link_native("ndu_aggregation");
     }
     if std::env::var_os("CARGO_FEATURE_NDU_RECURSIVE").is_some() {
         link_native("ndu_recursive");

@@ -11,6 +11,10 @@ mod deadline_native;
 #[path = "lane_b_transition_native.rs"]
 mod transition_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_context_native.rs"]
+mod context_native;
+
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
 const MAX_CANCEL_REASON_BYTES: usize = 512;
@@ -283,34 +287,43 @@ impl AgentRunCoordinator {
             .runs
             .get_mut(&attachment.run_id)
             .ok_or(AgentRunError::RunNotFound)?;
-        if attachment.request_digest != record.snapshot.request_digest
-            || attachment.objective_digest != record.snapshot.objective_digest
-            || attachment.body_digest != record.snapshot.body_digest
-            || attachment.artifact_set_digest != record.snapshot.artifact_set_digest
-            || attachment.authority_epoch != record.snapshot.authority_epoch
-            || attachment.generation != record.snapshot.generation
-            || attachment.fence_digest != record.snapshot.fence_digest
-            || attachment.deadline_ms != record.snapshot.deadline_ms
+        #[cfg(feature = "hia-native")]
         {
-            return Err(AgentRunError::MixedSnapshot);
+            let idempotent =
+                context_native::attach_context(record, now_ms, expected_revision, attachment)?;
+            Ok(receipt(record, idempotent))
         }
-        if record.phase == RunPhase::ContextAttached
-            && record.context_digest.as_deref() == Some(attachment.context_digest.as_str())
-            && record.compilation_receipt_digest.as_deref()
-                == Some(attachment.compilation_receipt_digest.as_str())
+        #[cfg(not(feature = "hia-native"))]
         {
-            return Ok(receipt(record, /*idempotent*/ true));
+            if attachment.request_digest != record.snapshot.request_digest
+                || attachment.objective_digest != record.snapshot.objective_digest
+                || attachment.body_digest != record.snapshot.body_digest
+                || attachment.artifact_set_digest != record.snapshot.artifact_set_digest
+                || attachment.authority_epoch != record.snapshot.authority_epoch
+                || attachment.generation != record.snapshot.generation
+                || attachment.fence_digest != record.snapshot.fence_digest
+                || attachment.deadline_ms != record.snapshot.deadline_ms
+            {
+                return Err(AgentRunError::MixedSnapshot);
+            }
+            if record.phase == RunPhase::ContextAttached
+                && record.context_digest.as_deref() == Some(attachment.context_digest.as_str())
+                && record.compilation_receipt_digest.as_deref()
+                    == Some(attachment.compilation_receipt_digest.as_str())
+            {
+                return Ok(receipt(record, /*idempotent*/ true));
+            }
+            require_revision(record, expected_revision)?;
+            require_live_deadline(record, now_ms)?;
+            if record.phase != RunPhase::Admitted {
+                return Err(AgentRunError::InvalidTransition);
+            }
+            record.context_digest = Some(attachment.context_digest);
+            record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);
+            record.phase = RunPhase::ContextAttached;
+            advance_revision(record)?;
+            Ok(receipt(record, /*idempotent*/ false))
         }
-        require_revision(record, expected_revision)?;
-        require_live_deadline(record, now_ms)?;
-        if record.phase != RunPhase::Admitted {
-            return Err(AgentRunError::InvalidTransition);
-        }
-        record.context_digest = Some(attachment.context_digest);
-        record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);
-        record.phase = RunPhase::ContextAttached;
-        advance_revision(record)?;
-        Ok(receipt(record, /*idempotent*/ false))
     }
 
     pub fn mark_dispatched(

@@ -76,6 +76,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
     if "objective_timestamp" in data["domain_abi_modules"]:
         reports["objective-timestamp-receipt"] = "checks"
+    if set(data["domain_abi_modules"]) & {"ndu_aggregation", "ndu_preference"}:
+        names.append("ndu-original-candidate")
+        reports.update({"ndu-original-dependencies": "checks", "ndu-original-reference": "checks"})
     if "ndu_fixed" in data["domain_abi_modules"]:
         reports["ndu-fixed-convergence-abi"] = "native_calls"
     packages = [owner["package"] for owner in data["owners"]]
@@ -144,6 +147,17 @@ def coverage(summary, expected, *, finishing=False):
         status = "running" if finishing and name == "plan-coverage" else "passed"
         require(row.get("status") == status, "unsuccessful stage: " + name)
         require(row.get("returncode", 0) == 0, "nonzero stage: " + name)
+    for name, deadline in (("ndu-original-dependencies", 130), ("ndu-original-reference", 610),
+                           ("ndu_aggregation-abi", 60), ("ndu_preference-abi", 60)):
+        if name in expected["reports"]:
+            row = stages[name]
+            require(row.get("wall_seconds") == deadline and row.get("timeout") is False
+                    and row.get("outer_group_absent") is True
+                    and type(row.get("outer_group_kill_attempts")) is int and row["outer_group_kill_attempts"] == 0
+                    and type(row.get("outer_reap_attempts")) is int and row["outer_reap_attempts"] == 0
+                    and all(key in row and row[key] is None
+                            for key in ("primary_error", "cleanup_error", "reap_error")),
+                    "NDU stage deadline/outer cleanup evidence differs: " + name)
     for name in expected["junit"]:
         count = stages[name].get("result", {}).get("tests")
         require(type(count) is int and count > 0, "zero or missing executed owner cases: " + name)

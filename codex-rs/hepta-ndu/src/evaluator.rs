@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
+#[cfg(any(not(feature = "hia-native"), test))]
 use std::collections::btree_map::Entry;
 
 use codex_hepta_types::Digest32;
@@ -34,6 +35,10 @@ use crate::scalarization_native::score_frontier;
 use crate::scoring::pareto_frontier;
 #[cfg(not(feature = "hia-native"))]
 use crate::scoring::score_frontier;
+
+#[cfg(feature = "hia-native")]
+#[path = "aggregation_native.rs"]
+mod aggregation_native;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
 const MAX_CANDIDATES: usize = 128;
@@ -96,10 +101,11 @@ pub fn evaluate_candidates_with_policy(
     let evaluation_policy_digest = digest_evaluation_policy(&policy);
     let utility_profile_digest = digest_profile(&profile);
 
-    let mut grouped: BTreeMap<StableId, CandidateAccumulator> = BTreeMap::new();
-    for contribution in set.contributions {
-        accumulate(&mut grouped, contribution, &profile, &validated_policy)?;
-    }
+    #[cfg(not(feature = "hia-native"))]
+    let grouped = group_contributions(set.contributions, &profile, &validated_policy)?;
+    #[cfg(feature = "hia-native")]
+    let grouped =
+        aggregation_native::group_contributions(set.contributions, &profile, &validated_policy)?;
     if grouped.len() > MAX_CANDIDATES {
         return Err(NduError::CandidateLimitExceeded);
     }
@@ -465,12 +471,10 @@ fn reject_duplicate_ids<'a>(values: impl Iterator<Item = &'a StableId>) -> Resul
     Ok(())
 }
 
-fn accumulate(
-    grouped: &mut BTreeMap<StableId, CandidateAccumulator>,
+fn prepare_contribution(
     mut contribution: UtilityContribution,
     profile: &UtilityProfile,
-    policy: &ValidatedEvaluationPolicy,
-) -> Result<(), NduError> {
+) -> Result<(UtilityContribution, Digest32), NduError> {
     if contribution.support_digest.is_zero() {
         return Err(NduError::EmptySupportDigest {
             candidate: contribution.candidate_id.to_string(),
@@ -484,6 +488,30 @@ fn accumulate(
     normalize_axis_values(&mut contribution.uncertainty)?;
     validate_known_axes(&contribution, profile)?;
     let contribution_digest = digest_contribution(&contribution);
+    Ok((contribution, contribution_digest))
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn group_contributions(
+    contributions: Vec<UtilityContribution>,
+    profile: &UtilityProfile,
+    policy: &ValidatedEvaluationPolicy,
+) -> Result<BTreeMap<StableId, CandidateAccumulator>, NduError> {
+    let mut grouped = BTreeMap::new();
+    for contribution in contributions {
+        accumulate(&mut grouped, contribution, profile, policy)?;
+    }
+    Ok(grouped)
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn accumulate(
+    grouped: &mut BTreeMap<StableId, CandidateAccumulator>,
+    contribution: UtilityContribution,
+    profile: &UtilityProfile,
+    policy: &ValidatedEvaluationPolicy,
+) -> Result<(), NduError> {
+    let (contribution, contribution_digest) = prepare_contribution(contribution, profile)?;
     let candidate_id = contribution.candidate_id.clone();
     let accumulator = grouped.entry(candidate_id.clone()).or_default();
     if !accumulator.organs.insert(contribution.organ_id.clone()) {
@@ -514,6 +542,7 @@ fn accumulate(
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn aggregate_values(
     target: &mut BTreeMap<StableId, FixedQ32>,
     values: Vec<AxisValue>,

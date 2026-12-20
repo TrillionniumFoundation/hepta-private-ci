@@ -757,5 +757,11 @@ class NduValidationTests(unittest.TestCase):
                     gate.assert_not_called()
 
 
+# These additional classes are pure data readers. They never start a compiler,
+# original oracle, native library or product consumer.
+from test_ndu_original_evidence import NduOriginalEvidenceTests
+from test_ndu_abi_report import NduExecutionRecordTests
+
+
 if __name__ == "__main__":
     unittest.main()
