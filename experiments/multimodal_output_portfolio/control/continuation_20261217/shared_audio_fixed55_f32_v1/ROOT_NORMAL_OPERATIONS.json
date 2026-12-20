@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.fixed55.root-normal-operations.v1",
+  "host": "desktop",
+  "source_creation_request_blob": "9e1d6509e2fcf053915a576742b05560807627e3",
+  "stage_request_blob": "e6250e855fd7aa53ec01b059257168da389b25a5",
+  "science_request_blob": "ea0fed63c879aa12784d9f104cb3443177451937",
+  "science_actual_request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/launch.py",
+      "--source-sha256",
+      "eedf8f9ad2121b4f7b4a18d616fa7c89d653ac6f3b8b7c11bc1241b173653720",
+      "--input-sha256",
+      "9fbade226524f5777ca85036426a67fc882dd660ba1414bd0ecba1f8671f465d"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "host": "desktop",
+    "idempotency_key": "ndu-shared-audio-fixed55-f32-desktop-science-20261218-v1",
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "stdin": "{\n  \"carrier_caps\": {\n    \"COLLECTION.json\": 262144,\n    \"RECEIPT.json\": 131072,\n    \"ctl_version.stderr\": 32768,\n    \"ctl_version.stdout\": 32768,\n    \"input.original.json\": 32768,\n    \"run_version.stderr\": 32768,\n    \"run_version.stdout\": 32768,\n    \"science.stderr\": 2097152,\n    \"science.stdout\": 2097152,\n    \"source.original.py\": 65536,\n    \"unit_cleanup_final.stderr\": 32768,\n    \"unit_cleanup_final.stdout\": 32768,\n    \"unit_cleanup_probe.stderr\": 32768,\n    \"unit_cleanup_probe.stdout\": 32768,\n    \"unit_final.stderr\": 32768,\n    \"unit_final.stdout\": 32768,\n    \"unit_initial_0.stderr\": 32768,\n    \"unit_initial_0.stdout\": 32768,\n    \"unit_initial_1.stderr\": 32768,\n    \"unit_initial_1.stdout\": 32768,\n    \"unit_initial_2.stderr\": 32768,\n    \"unit_initial_2.stdout\": 32768,\n    \"unit_initial_3.stderr\": 32768,\n    \"unit_initial_3.stdout\": 32768,\n    \"unit_initial_4.stderr\": 32768,\n    \"unit_initial_4.stdout\": 32768,\n    \"unit_preflight.stderr\": 32768,\n    \"unit_preflight.stdout\": 32768,\n    \"unit_stop.stderr\": 32768,\n    \"unit_stop.stdout\": 32768\n  },\n  \"execute_now\": false,\n  \"launcher\": {\n    \"bytes\": 22327,\n    \"git_blob\": \"f81365d0c62b07cefb77cc7641f4c6893510f0b7\",\n    \"sha256\": \"eedf8f9ad2121b4f7b4a18d616fa7c89d653ac6f3b8b7c11bc1241b173653720\"\n  },\n  \"new_runtime_full_law_not_presumed\": true,\n  \"old_GHA_failure_preserved\": true,\n  \"old_exact64_desktop_UNKNOWN_HOLD_preserved\": true,\n  \"outer_h_timeout_seconds\": 660,\n  \"prior_query_heads_are_saved_evidence_not_new_calls\": 5320,\n  \"properties\": [\n    \"Restart=no\",\n    \"MemoryAccounting=yes\",\n    \"CPUAccounting=yes\",\n    \"MemoryMax=1073741824\",\n    \"MemorySwapMax=0\",\n    \"CPUQuota=100%\",\n    \"CPUQuotaPeriodSec=100ms\",\n    \"RuntimeMaxSec=595s\",\n    \"TimeoutStartSec=10s\",\n    \"TimeoutStopSec=5s\",\n    \"KillMode=control-group\",\n    \"SendSIGKILL=yes\",\n    \"NoNewPrivileges=yes\",\n    \"Nice=15\"\n  ],\n  \"runner\": {\n    \"bytes\": 75661,\n    \"git_blob\": \"028e475f9d86bdd0b599f75844976b6f055e0b6a\",\n    \"sha256\": \"c2680d7dadce1d75813d95b160e0aa3c9b35e9d477c9f01d03c7b5a566c43147\"\n  },\n  \"saved_word_installation_is_not_full_PCM_realization\": true,\n  \"schema\": \"hepta.shared-audio-fixed55-desktop-carrier-run.v1\",\n  \"science_evaluation_schedule\": {\n    \"advance_calls\": 192,\n    \"combined_head_calls_max\": 1824,\n    \"exact_query_head_calls_max\": 0,\n    \"fresh_baseline_trees\": 8,\n    \"fresh_candidate_trees\": 8,\n    \"fresh_head_calls\": 1824,\n    \"initial_calls\": 24,\n    \"policy_calls\": 216,\n    \"postdecision_dev_trees\": 8\n  },\n  \"science_input\": {\n    \"bytes\": 54397,\n    \"git_blob\": \"7d78589323d8667c5e4879b1f91a420da5d3168f\",\n    \"sha256\": \"d84eb4c2fc9f1ef8e99e3ec7a2747f241f7ba7ab106e7b60a3a09eadcb6089fc\"\n  },\n  \"science_resources\": {\n    \"cpu_hard_seconds\": 481,\n    \"cpu_quota_percent\": 100,\n    \"cpu_soft_seconds\": 480,\n    \"fixed_bias_word_count\": 110,\n    \"memory_bytes\": 1073741824,\n    \"new_inverse_head_call_cap\": 0,\n    \"nice\": 15,\n    \"output_bytes\": 100663296,\n    \"per_file_bytes\": 4194304,\n    \"reserve_bytes\": 524288,\n    \"whole_seconds\": 600,\n    \"work_wall_seconds\": 576\n  },\n  \"task_root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1\",\n  \"unit\": \"hepta-shared-audio-fixed55-f32-desktop-20261218-v1.service\",\n  \"unset_environment\": [\n    \"ATEN_CPU_CAPABILITY\",\n    \"DNNL_DEFAULT_FPMATH_MODE\",\n    \"MKL_CBWR\",\n    \"MKL_DEBUG_CPU_TYPE\",\n    \"MKL_NUM_THREADS\",\n    \"OMP_NUM_THREADS\",\n    \"ONEDNN_DEFAULT_FPMATH_MODE\",\n    \"OPENBLAS_NUM_THREADS\",\n    \"LD_LIBRARY_PATH\",\n    \"LD_PRELOAD\",\n    \"PYTHONPATH\",\n    \"PYTHONHOME\"\n  ]\n}\n",
+    "timeout_seconds": 660
+  },
+  "stage_job": "1a291c2e864-774e-b2b4",
+  "science_job": "1a291c5a0fa-774e-b2e1",
+  "science_start_attempts": 1,
+  "actual_science_responses_complete": true,
+  "records": {
+    "fixed55_create_stage_actual_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"0c47025d03e7be10ab7db87d187a94764d76ebf1ebe61dd11109e5c93c17a4f1\",\"size\":13058,\"version\":\"2050:56758025:13058:1797741788485020305:1797741788489903468\",\"written\":13058}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_stage_actual_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1-stage.py\",\n      \"--source-sha256\",\n      \"0c47025d03e7be10ab7db87d187a94764d76ebf1ebe61dd11109e5c93c17a4f1\",\n      \"--input-sha256\",\n      \"fc7169bac8ec30083a9e122c586ce1ef4bbdcc53c9c48dbf14b33cab042b1239\"\n    ],\n    \"created_unix_ms\": 1797741799524,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a291c2e864-774e-b2b4\",\n    \"idempotency_key\": \"ndu-shared-audio-fixed55-f32-desktop-stage-20261218-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291c2e864-774e-b2b4\",\n    \"request_digest\": \"c0063ed169f0082d950814c623363f3b1c395a58289bd570a321ae0f30103c29\",\n    \"request_fingerprint\": 13836815974288853037,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291c2e864-774e-b2b4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a291c2e864-774e-b2b4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_stage_actual_status_latest": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797741808850,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a291c2e864-774e-b2b4\",\n  \"launch_nonce\": \"0d9f942d26b0169db060bf61b8014f09\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 111,\n      \"stored\": 111\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_stage_actual_read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a291c2e864-774e-b2b4\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c657465223a20747275652c2022657869745f636f6465223a20302c20226661696c757265223a206e756c6c2c2022736368656d61223a202268657074612e7368617265642d617564696f2d666978656435352d6465736b746f702d73746167696e672e7631227d0a\",\n    \"eof\": true,\n    \"next_offset\": 111,\n    \"offset\": 0,\n    \"size\": 111,\n    \"text\": \"{\\\"complete\\\": true, \\\"exit_code\\\": 0, \\\"failure\\\": null, \\\"schema\\\": \\\"hepta.shared-audio-fixed55-desktop-staging.v1\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_stage_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/STAGING.json\",\"sha256\":\"d3819c843e9ac41081ed619e9448ba13466caf59ff76dfee548074dc4d82d6bb\",\"size\":145938,\"version\":\"2050:57149062:145938:1797741808792518936:1797741808792518936\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_science_actual_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/launch.py\",\n      \"--source-sha256\",\n      \"eedf8f9ad2121b4f7b4a18d616fa7c89d653ac6f3b8b7c11bc1241b173653720\",\n      \"--input-sha256\",\n      \"9fbade226524f5777ca85036426a67fc882dd660ba1414bd0ecba1f8671f465d\"\n    ],\n    \"created_unix_ms\": 1797741977850,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a291c5a0fa-774e-b2e1\",\n    \"idempotency_key\": \"ndu-shared-audio-fixed55-f32-desktop-science-20261218-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291c5a0fa-774e-b2e1\",\n    \"request_digest\": \"d652935995269e771b23186925637dc89b24b919e9decbcfd93e82be9ef279aa\",\n    \"request_fingerprint\": 15443568085170560631,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291c5a0fa-774e-b2e1\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a291c5a0fa-774e-b2e1\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_science_actual_status_later": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797742030683,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a291c5a0fa-774e-b2e1\",\n  \"launch_nonce\": \"4da48249f6407eb4e5a74d1769536860\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 157,\n      \"stored\": 157\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_science_actual_read_final": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a291c5a0fa-774e-b2e1\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c657465223a20747275652c2022657869745f636f6465223a20302c2022736368656d61223a202268657074612e7368617265642d617564696f2d666978656435352d6465736b746f702d636172726965722e7631222c2022736369656e74696669635f73746172745f617474656d707473223a20312c2022756e69745f73746f707065645f6f62736572766564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 157,\n    \"offset\": 0,\n    \"size\": 157,\n    \"text\": \"{\\\"complete\\\": true, \\\"exit_code\\\": 0, \\\"schema\\\": \\\"hepta.shared-audio-fixed55-desktop-carrier.v1\\\", \\\"scientific_start_attempts\\\": 1, \\\"unit_stopped_observed\\\": true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "fixed55_root_carrier_static_normal": {
+      "chunk_id": "5d1809",
+      "wall_time_seconds": 0.24482124,
+      "exit_code": 0,
+      "original_token_count": 511,
+      "output": "{\"schema\": \"hepta.fixed55.root-carrier-static.v1\", \"full_lines_read\": {\"science\": 1212, \"launch\": 397, \"stage\": 243}, \"stage_sha256\": \"0c47025d03e7be10ab7db87d187a94764d76ebf1ebe61dd11109e5c93c17a4f1\", \"stage_input_sha256\": \"fc7169bac8ec30083a9e122c586ce1ef4bbdcc53c9c48dbf14b33cab042b1239\", \"launcher_sha256\": \"eedf8f9ad2121b4f7b4a18d616fa7c89d653ac6f3b8b7c11bc1241b173653720\", \"run_sha256\": \"9fbade226524f5777ca85036426a67fc882dd660ba1414bd0ecba1f8671f465d\", \"all23_inline_bodies_sha_verified\": true, \"inline_bytes\": 586098, \"inline_namespace\": [\"BANK_FILES.json\", \"INPUT.json\", \"RUN.json\", \"evidence/RESIDUAL.i16le\", \"evidence/fixed55_words.original.json\", \"evidence/prior_exact64_manifest.original.json\", \"evidence/prior_exact64_queries.original.json\", \"evidence/prior_exact64_verification.original.json\", \"evidence/recovery_decision.original.json\", \"evidence/recovery_functional.original.json\", \"evidence/recovery_manifest.original.json\", \"evidence/recovery_quality.original.json\", \"evidence/recovery_terminal.original.json\", \"evidence/run_bound.original.json\", \"evidence/runtime_lock.original.json\", \"evidence/shared_admission.original.json\", \"evidence/shared_baseline.original.json\", \"evidence/shared_candidate.original.json\", \"evidence/shared_coefficients.original.json\", \"evidence/shared_result.original.json\", \"launch.py\", \"runner.py\", \"sources/audio_bias_exact.py\"], \"normal_create_decodes_exact_stage\": true, \"normal_stage_process_stdin_exact\": true, \"normal_science_process_stdin_exact\": true, \"stage_timeout_seconds\": 120, \"outer_science_timeout_seconds\": 660, \"science_unit_runtime_seconds\": 595, \"science_memory_bytes\": 1073741824, \"science_swap_bytes\": 0, \"science_initialization_and_inverse_search_calls\": 0, \"stage_bytes_before_environment_and_report\": 34424926, \"total_with_two_publication_caps\": 34752606, \"staged_files_before_report_including_environment\": 232, \"staged_files_after_report\": 233, \"AST_parse_only\": true, \"prepared_carriers_or_scientific_candidate_executed\": false, \"source_create_not_yet_called\": true}\n"
+    },
+    "fixed55_root_stage_actual_review_normal": {
+      "chunk_id": "c4668e",
+      "wall_time_seconds": 0.054438534,
+      "exit_code": 0,
+      "original_token_count": 215,
+      "output": "{\"schema\": \"hepta.fixed55.root-normal-staging-review.v1\", \"normal_job\": \"1a291c2e864-774e-b2b4\", \"normal_terminal_success_exit0_complete_durable\": true, \"STAGING_bytes\": 145938, \"STAGING_sha256\": \"d3819c843e9ac41081ed619e9448ba13466caf59ff76dfee548074dc4d82d6bb\", \"all3_chunk_hashes_and_one_version_verified\": true, \"complete_expected232_file_pins_match\": true, \"staged_bytes_before_report\": 34426053, \"actual_total_with_staging_report\": 34571991, \"normal_INPUT_and_RUN_full_readback_exact\": true, \"normal_environment_full_readback_exact\": true, \"stage_wall_seconds\": 7.034948976244777, \"stage_cpu_seconds\": 2.557035907, \"stage_peak_rss_bytes\": 87461888, \"science_started\": false, \"one_read_chunk_SSH255_preserved\": true, \"same_chunk_read_retry_only\": true, \"stage_process_not_repeated\": true, \"scientific_source_approved_for_one_frozen_normal_request\": true}\n"
+    },
+    "fixed55_primary_materialize_normal": {
+      "chunk_id": "1417c8",
+      "wall_time_seconds": 0.066668282,
+      "exit_code": 0,
+      "original_token_count": 44,
+      "output": "{\"complete\": true, \"count\": 9, \"bytes\": 162473, \"receipt\": \"/workspace/scratch/722d298732ac/.audit_tmp/shared_audio_fixed55_f32_v1/actual_primary_root/MATERIALIZATION.json\"}\n"
+    }
+  },
+  "primary_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/decision.json",
+      "size": 9042,
+      "sha256": "855f2c99b211e9924a89e22aeecc5cf2ba285a89a376e64fa1d1a39a77ada7a2",
+      "version": "2050:57149194:9042:1797742018754792042:1797742018754792042"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/verification.json",
+      "size": 45696,
+      "sha256": "122b3cf4a3a8cac77a82be8e417d1c87b0efdc5ee4f0701307b9f63843a6e0e1",
+      "version": "2050:57149255:45696:1797742029098375012:1797742029098375012"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/ARTIFACT_MANIFEST.json",
+      "size": 11575,
+      "sha256": "f8d1aeb16c4053aba9a825ddb1088a2967258fc84d3b6bbd586a506b726dceb2",
+      "version": "2050:57149257:11575:1797742029147704368:1797742029147704368"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/carrier/RECEIPT.json",
+      "size": 9614,
+      "sha256": "d9689f1ddd4dcfa2136fb75c6c365c4a26f657ab36bf58edc0c7f8002f118a8e",
+      "version": "2050:57149261:9614:1797742030631686619:1797742030631686619"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/carrier/COLLECTION.json",
+      "size": 11067,
+      "sha256": "2a5adeb245fff2fb14195d456e5891a8ce10aca5a3d94adf551b441707d8eb05",
+      "version": "2050:57149260:11067:1797742030588096802:1797742030588096802"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/development_observation.json",
+      "size": 20808,
+      "sha256": "3fe19abac5448068ba03cae5fe4b1cffb7e73717889ddceace9715ada1b56693",
+      "version": "2050:57149253:20808:1797742028408063525:1797742028408063525"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/quality_measures.json",
+      "size": 31968,
+      "sha256": "7750b7b4ea3a8771f64f77d1d305c940c0834523c8ce42892aa8203c1eb0cd65",
+      "version": "2050:57149193:31968:1797742018550632672:1797742018550632672"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/head2_bias_changes.json",
+      "size": 10966,
+      "sha256": "86f7b93371b7efb41acd6e29a019982d5c5147f92eaaae2149fea6df1b6dcd2a",
+      "version": "2050:57149167:10966:1797742009020578759:1797742009020578759"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/process_receipt.json",
+      "size": 11737,
+      "sha256": "c319a5c2619122de7963b0c940fe185a8ea6de6402a945b9f63570051f9176b5",
+      "version": "2050:57149256:11737:1797742029141607412:1797742029141607412"
+    }
+  ],
+  "primary_bytes": 162473,
+  "complete_new_scientific_binary_reception": false,
+  "external_normal_terminal_observed": true,
+  "scientific_COMMIT_is_not_deployment": true
+}
