@@ -6,6 +6,34 @@ const HEADER_BYTES: usize = 16;
 const WORD_BYTES: usize = 8;
 
 pub(super) fn order(scored: &[(usize, i64)]) -> Result<Vec<usize>, String> {
+    order_with(scored, codex_utils_hia_native::cognitive_learned_order)
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+pub(super) type TestOrderingInvoker = std::sync::Arc<
+    dyn Fn(&[u8], &mut [u8], &mut [u8]) -> Result<u32, codex_utils_hia_native::NativeAbiError>
+        + Send
+        + Sync,
+>;
+
+#[cfg(all(test, feature = "hia-native"))]
+pub(super) fn order_with_test_invoker(
+    scored: &[(usize, i64)],
+    invoke: &TestOrderingInvoker,
+) -> Result<Vec<usize>, String> {
+    order_with(scored, |source, output, workspace| {
+        invoke(source, output, workspace)
+    })
+}
+
+fn order_with(
+    scored: &[(usize, i64)],
+    invoke: impl FnOnce(
+        &[u8],
+        &mut [u8],
+        &mut [u8],
+    ) -> Result<u32, codex_utils_hia_native::NativeAbiError>,
+) -> Result<Vec<usize>, String> {
     if scored.len() > MAX_CANDIDATES {
         return Err("native learned ordering exceeds the cognitive read bound".to_string());
     }
@@ -22,9 +50,8 @@ pub(super) fn order(scored: &[(usize, i64)]) -> Result<Vec<usize>, String> {
     }
     let mut output = vec![0xa5; frame_bytes];
     let mut workspace = vec![0; count * WORD_BYTES];
-    let written =
-        codex_utils_hia_native::cognitive_learned_order(&source, &mut output, &mut workspace)
-            .map_err(|error| format!("native learned ordering failed: {error}"))?;
+    let written = invoke(&source, &mut output, &mut workspace)
+        .map_err(|error| format!("native learned ordering failed: {error}"))?;
     if written as usize != frame_bytes {
         return Err("native learned ordering returned an invalid reply length".to_string());
     }

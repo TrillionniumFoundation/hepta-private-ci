@@ -72,6 +72,16 @@ impl Default for ContextPlanningHostV1 {
     }
 }
 
+#[cfg(all(test, feature = "hia-native"))]
+impl ContextPlanningHostV1 {
+    pub(crate) fn test_registered_lease_count(&self) -> Result<usize, CognitiveContextError> {
+        self.leases
+            .lock()
+            .map(|leases| leases.len())
+            .map_err(|_| conflict("context plan lease registry lock poisoned"))
+    }
+}
+
 #[cfg(test)]
 pub(crate) fn test_context_plans() -> &'static ContextPlanningHostV1 {
     static TEST_PLANS: OnceLock<ContextPlanningHostV1> = OnceLock::new();

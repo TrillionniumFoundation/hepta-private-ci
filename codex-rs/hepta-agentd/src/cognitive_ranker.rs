@@ -169,6 +169,8 @@ pub struct PinnedCognitiveRanker {
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
     metrics: CognitiveRankerCountersV1,
+    #[cfg(all(test, feature = "hia-native"))]
+    ordering_test_invoke: Option<learned_order_native::TestOrderingInvoker>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -235,6 +237,8 @@ impl PinnedCognitiveRanker {
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             metrics: CognitiveRankerCountersV1::default(),
+            #[cfg(all(test, feature = "hia-native"))]
+            ordering_test_invoke: None,
         };
         value.revalidate()?;
         Ok(value)
@@ -441,7 +445,14 @@ impl PinnedCognitiveRanker {
             }
             #[cfg(feature = "hia-native")]
             {
-                let order = learned_order_native::order(&scored).inspect_err(|_| {
+                #[cfg(not(test))]
+                let order = learned_order_native::order(&scored);
+                #[cfg(all(test, feature = "hia-native"))]
+                let order = match &self.ordering_test_invoke {
+                    Some(invoke) => learned_order_native::order_with_test_invoker(&scored, invoke),
+                    None => learned_order_native::order(&scored),
+                };
+                let order = order.inspect_err(|_| {
                     self.metrics
                         .ranker_unavailable
                         .fetch_add(1, Ordering::Relaxed);
