@@ -393,7 +393,9 @@ class WorkflowCommandBindingTests(GitExecutionFixture):
         )
         self.assertEqual(test["before"], lint["before"])
         self.assertEqual(test["before"]["commit"], self.source)
-        self.assertEqual(test["working_directory"], str(self.repo / "codex-rs"))
+        self.assertEqual(
+            test["working_directory"], str((self.repo / "codex-rs").resolve())
+        )
 
     def test_shell_test_failure_has_no_lint_pass_receipt(self):
         result = subprocess.run(
