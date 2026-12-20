@@ -443,3 +443,6 @@ fn signed_grant_retains_preflight_rejections_before_intent() -> Result<(), Super
     }
     Ok(())
 }
+
+#[path = "supervisor_signed_grant_outcome_tests.rs"]
+mod outcome;
