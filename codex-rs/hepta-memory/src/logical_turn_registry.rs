@@ -592,6 +592,19 @@ impl CognitiveStore {
                 )
                 .await;
             }
+            // A takeover appends both the Superseded witness and its new
+            // Active winner. Reject before either physical lease is changed.
+            if rows
+                .len()
+                .checked_add(/*rhs*/ 2)
+                .is_none_or(|count| count > MAX_REGISTRY_ROWS)
+            {
+                return Err(LocalLeaseOutboxError::CapacityExceeded {
+                    resource: "logical-turn registry",
+                    maximum: MAX_REGISTRY_ROWS,
+                }
+                .into());
+            }
             let _lease = ensure_requested_lease(&mut transaction, self, &attempt).await?;
             let superseded = append_attempt(
                 &mut transaction,
@@ -1921,3 +1934,7 @@ pub(crate) async fn verify_logical_turn_registry(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "logical_turn_capacity_tests.rs"]
+mod capacity_tests;
