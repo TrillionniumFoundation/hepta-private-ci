@@ -1,0 +1,29 @@
+{
+  "actual_cpu_merge_preflight": "pending: positive-control merge and explicit isolation added to mandatory runtime preflight; no model construction",
+  "actual_fixed_tokenizer_admission": "pending",
+  "gpu_calls": 0,
+  "model_calls": 0,
+  "prior_pure_boundary_tests": {
+    "command": "python -m unittest test_transformers_adapter -v",
+    "failed": 0,
+    "not_repeated": true,
+    "passed": 4,
+    "source_manifest_sha256": "b5c966e131d938ce2e32098489c7758fc486af3e42652d5911c053a89407587f",
+    "tested_boundary_functions_unchanged": true,
+    "tests": 4
+  },
+  "remote_tasks": 0,
+  "revision_checks": {
+    "reviewed_upstream_prepare_generation_config_sha256": "dc9044d10c00abe7d341f2e777fb623925ff59dda2c1d814ecc7d6a685ad2ee1",
+    "single_actual_generate_call_explicitly_disables_model_defaults": true,
+    "syntax_compilation": true
+  },
+  "schema": "hepta.ndu.ascii-mask-adapter-local-tests.v2",
+  "source_sha256": {
+    "README.md": "8fa6fdfddf4ccb98f48fedc4bfa288f142fc0a0390c7cf912aa386f545722bfa",
+    "processor_preflight.py": "3273d2b07f500a4b6a3e65153ecaf5b9e623c982349e619e5efdd69249ef41cd",
+    "test_transformers_adapter.py": "bfb47b8885a531a75ceb2db0d8147c66e11f5e742680274a31eb9550e607c47b",
+    "transformers_adapter.py": "f088ac48557c04dbfa8d10adc9b40712b748f44d412ad30cb469f8c51ed6ab0d",
+    "validate_tokenizer.py": "1d785a7c049ddb7f7e34e276078ba973da7cce0258c1377796f3ea2e11f4c7ed"
+  }
+}
