@@ -1,0 +1,86 @@
+{
+  "schema": "hia_q16_exact_compare_static_review_v1_delivery",
+  "state": "STATIC_MATHEMATICAL_REVIEW_AND_FIXED_MENU_FROZEN_NO_NATIVE_EXECUTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1",
+  "files": [
+    {
+      "name": "THEORY_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/THEORY_ZH.md",
+      "bytes": 5729,
+      "sha256": "99566d65a1fc383118eb313bd19e885e133666570e10e6259dc3754bfa619436",
+      "git_blob": "9445ccb92316e95c8470fbd9e8e460682df7838c",
+      "immutable_blob_created": true,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "OLD_SEPARATE_ROUNDING_COUNTEREXAMPLE_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/OLD_SEPARATE_ROUNDING_COUNTEREXAMPLE_ZH.md",
+      "bytes": 1526,
+      "sha256": "56ad7dba91baac32069a630a5233305f09da692ea13bbd267f544dbfda685bd9",
+      "git_blob": "bfb27bcc17c1cc596f41b6b4e6871f9d5646a5a7",
+      "immutable_blob_created": true,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "FIXED_MENU.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/FIXED_MENU.json",
+      "bytes": 4139,
+      "sha256": "059f3c17613389706b94e5a969f62b21b47036023e9436c31e994bd1a148b0b2",
+      "git_blob": "5ea057186c844b6672d70ce05b6fad418dcd83ef",
+      "immutable_blob_created": true,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "MENU_AND_RECEPTION_ZH.md",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/MENU_AND_RECEPTION_ZH.md",
+      "bytes": 2448,
+      "sha256": "b7be01fc0957fad320d648a86e5164476d9f7e0c8e4ab1b26cc6297c21c553ce",
+      "git_blob": "e5eecce5ecf4514e503526e2afd1366cde999dba",
+      "immutable_blob_created": true,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "SCOPE.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/SCOPE.json",
+      "bytes": 1810,
+      "sha256": "5e5de7ad97b0b69d5b046c1323daaa92160bcfc5e084ed0dad34786ee2af129d",
+      "git_blob": "202c7cde81d751054adc37f8a9f8a5459698a6c4",
+      "immutable_blob_created": true,
+      "full_text_readback_equal": true
+    }
+  ],
+  "payload_count": 5,
+  "payload_bytes": 15652,
+  "scientific_execution_count": 0,
+  "H_call_count": 0,
+  "candidate_import_compile_AST_count": 0,
+  "git_ref_mutations": 0,
+  "new_mathematical_result": {
+    "exact_identity": "Q*C=C_floor+C_rem/2^50, canonical quotient/remainder",
+    "exact_trial": "Q*F(k/Q)=F_floor+F_rem/2^50; exact lexicographic <= comparison",
+    "output": "k=floor(Q*U), Q=65536, F(U)=C, F(u)=9*u/8+u^3/32",
+    "absolute_error": "0<=U-k/Q<1/Q for exact encoded inputs",
+    "payoff_monotonicity": "nondecreasing in each payoff at fixed encoded probability",
+    "integer_safety": "all specified expression-order intermediates fit u64 on 0<=p,a,b<=Q",
+    "old_counterexample": "p=32768,b=0,a=1024->1025: old k454->453, new exact k454->454",
+    "equality_fixture": "a=b=37120 gives C=145/256=F(1/2); exact result k32768"
+  },
+  "fixed_menu": {
+    "cases": 14,
+    "bits_per_case": 16,
+    "greedy_comparisons": 224,
+    "actual_results": null
+  },
+  "evidence_separation": {
+    "theorem": "static mathematical proof on exact integer operations",
+    "finite_native_execution": "not performed by this agent",
+    "actual_native_source_or_lowering_review": "not performed; not supplied in this package",
+    "native_tool_full_domain_lowering_refinement": "not claimed; reported <=64 ops profile does not cover complete kernel",
+    "original_implicit_profile": "not same; here eta=1/32, original eta=1/64",
+    "original_model_bounds_and_thresholds": "unchanged"
+  },
+  "next_owner": "ROOT alone freezes actual source/ABI/profile/resource/launch bindings, executes native experiment once, and independently verifies exact inequalities from observed scalar outputs",
+  "expected_results_are": "analytic assertions in fixed menu, never substituted for observed native outputs",
+  "metadata_only_preparation": true
+}

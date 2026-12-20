@@ -1,0 +1,1290 @@
+[
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+    "git_blob": "4398a145cda18266840a4045c3f70f7292217db5",
+    "semantic_read_complete": true,
+    "scope": "Full research Q24 worker tests; no execution.",
+    "finding": "Two tests ingest archived fixed ModernBERT/PCA32 Q24 feature vectors, not fresh encoder calls or pretrained-weight loading. The first executes two fixture heads from one Arc-shared 32-vector and checks integer golden ±1702365, bounded cache and no authority. The second registers four fixed transferred linear-head tensors (4*(32+1) trainable coefficients; 392 stored i64 values including gates/readouts), then checks exact Q24 logits on one fitting and one unlabelled heldout feature. Comments describe external AdamW/96-vector parity history; this Rust test only verifies the two embedded cases, and neither training nor those archived artifact claims were run/revalidated here. Model/runtime/device identities are explicit fixtures. Useful real arithmetic consumer contract, not end-to-end raw modality encoding or NDU training.",
+    "references": [
+      {
+        "start": 1,
+        "end": 6
+      },
+      {
+        "start": 22,
+        "end": 173
+      },
+      {
+        "start": 175,
+        "end": 239
+      },
+      {
+        "start": 251,
+        "end": 310
+      },
+      {
+        "start": 311,
+        "end": 394
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+    "git_blob": "b774de47bfc38520b82f67f36c3250936dd87683",
+    "semantic_read_complete": true,
+    "scope": "Complete sequence V3 numeric and ordinary contract tests, not executed.",
+    "finding": "Fixture 2-wide immutable sequences feed independent 9-parameter Cell heads without re-encoding. Tests assert causal order changes numeric golden scores, masked zero padding preserves score and pair count, and image x/audio time coordinates alter relational scores. They cover fixed budget admission, bounded saturation, immutable Arc use, identity/head compatibility and expiry-bound result receipt identity. Input values, encoder digest and modality labels are constructed; no text/audio/image/video encoder or training/gradient runs. A meaningful feature-level arithmetic contract exists, but coordinate sensitivity alone is not raw modality comprehension or learned multimodal quality.",
+    "references": [
+      {
+        "start": 7,
+        "end": 97
+      },
+      {
+        "start": 99,
+        "end": 232
+      },
+      {
+        "start": 234,
+        "end": 351
+      },
+      {
+        "start": 353,
+        "end": 402
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+    "git_blob": "475848c3d045dd7513901098a1d8aed20a80409c",
+    "semantic_read_complete": true,
+    "scope": "Full projection stem V4 functional test source; not executed.",
+    "finding": "Unlike cached-vector tests, these tests call FrozenQ24ProjectionStemV4 encode/encode_and_read and assert an actual fresh integer linear projection (8 MACs for two 2-wide rows) before independent Cell readers. Repeated calls increment forward counters; order and audio coordinates change numeric readout; ties-even and saturation have explicit CPU arithmetic golden outputs. Source bytes and numeric Q24 rows are separately supplied then jointly identity-bound; the fixture does not derive those rows from raw text/audio or load a pretrained encoder. Frozen weights are constructed directly; no optimizer, NDU loss, gradient or checkpoint persistence roundtrip. Admission/head/work-budget failures are required to consume zero forward/MAC counters. This supplies a real projection-level forward contract, not evidence that the tests ran or an end-to-end raw-modality encoder is integrated.",
+    "references": [
+      {
+        "start": 14,
+        "end": 61
+      },
+      {
+        "start": 98,
+        "end": 149
+      },
+      {
+        "start": 151,
+        "end": 259
+      },
+      {
+        "start": 261,
+        "end": 338
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+    "git_blob": "44392f752d160c322bd9d637776571e5e3899847",
+    "semantic_read_complete": true,
+    "scope": "Full ModelDriver fixture worker resource/lifecycle tests, not executed.",
+    "finding": "The in-file Driver fabricates handles, fixed 1024-byte memory observations, token counts and constant feature logits; load_model here tests ownership/tuple bookkeeping, not real weight deserialization. Tests preserve poison on unknown load/run/unload or post-dispatch invalid observations, even after in-memory request slots are emptied, and distinguish known admission rejection/terminal failure from UNKNOWN. Aggregate resident plus retained-input/output/transient budgets have exact boundary cases; these are reported/counter contracts, not OS resource enforcement or actual measured allocations. Typed receipt projection is exercised without authority. The changed_tokenizer_model_or_payload test only mutates payload/reservation-model fields, so its title alone does not establish tokenizer-mutation coverage. No optimizer, gradient, fresh modality encoder, or model checkpoint reload.",
+    "references": [
+      {
+        "start": 3,
+        "end": 180
+      },
+      {
+        "start": 184,
+        "end": 311
+      },
+      {
+        "start": 313,
+        "end": 581
+      },
+      {
+        "start": 598,
+        "end": 718
+      },
+      {
+        "start": 721,
+        "end": 854
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715",
+    "semantic_read_complete": true,
+    "scope": "Full native App Server test source including conditional Unix integration, not executed.",
+    "finding": "Unit fixtures exercise bounded UTF-8 output/reasons, monotonic actual usage, exact turn correlation and irreversible cancellation/timeout/owner-loss boundaries; later provider Completed does not restore authority. The include_str position-order test is a textual structural assertion, not runtime proof. A separate cfg(unix) integration requires a real source-built Codex CLI and Agentd/App Server Unix sockets but deliberately uses a mock Responses SSE model; it checks exact verified context reaching the model request, durable replay, final revalidation and capture provenance. This is genuine plumbing test code, not pretrained model quality/training. Observation-cache capacity refusal intentionally does not block an otherwise authorized turn, and journal replay must not synthesize missing capture provenance. Nothing here was run; no physical remote stop or current provider health inferred.",
+    "references": [
+      {
+        "start": 69,
+        "end": 279
+      },
+      {
+        "start": 281,
+        "end": 479
+      },
+      {
+        "start": 481,
+        "end": 510
+      },
+      {
+        "start": 512,
+        "end": 684
+      },
+      {
+        "start": 721,
+        "end": 879
+      },
+      {
+        "start": 882,
+        "end": 995
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+    "git_blob": "8bd1782065593dc04e8b333d932257cc587feaaa",
+    "semantic_read_complete": true,
+    "scope": "Complete native CLI parsing tests; no external I/O or test execution.",
+    "finding": "CLI requires explicit profile/agent/generation/model/journal/request/in-flight/final-use config and parses before external I/O. All 14 partial intelligence-argument subsets reject; independent context_query combined with intelligence is explicitly unavailable until a combined owner final-use port exists. Absolute journal path handles Windows drive semantics. This is command admission syntax coverage, not parsing proof of digest authenticity, raw sample encoding, trained model loading or runtime execution.",
+    "references": [
+      {
+        "start": 7,
+        "end": 79
+      },
+      {
+        "start": 82,
+        "end": 135
+      },
+      {
+        "start": 137,
+        "end": 169
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+    "git_blob": "c3ef8bf87075cf072660074fe8e91aedb75d5f5e",
+    "semantic_read_complete": true,
+    "scope": "Full native durable run-control ordinary recovery tests; not executed.",
+    "finding": "Tests create a local journal and a deliberately nonexistent provider socket to assert that reopened dispatched UNKNOWN, settled duplicate and explicit pre-start rejection return original facts without redispatch. Pre-dispatch cancellation/connection failure remain released with no usage observation; changed prompt rejects same identity. Terminal failure is a fixture supplied to settle_native, not independently observed remote completion. Intelligence run/revision/context/envelope are committed into native admission identity while legacy no-intelligence digest remains byte-compatible. No encoder, provider inference or training runs in these tests as read.",
+    "references": [
+      {
+        "start": 10,
+        "end": 157
+      },
+      {
+        "start": 159,
+        "end": 272
+      },
+      {
+        "start": 274,
+        "end": 313
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+    "git_blob": "64f1b8f71cfde816360f57077425281cd83ef297",
+    "semantic_read_complete": true,
+    "scope": "Full native-turn sample capture tests; not executed.",
+    "finding": "A fully bound successful native turn can publish exact request/terminal/output bytes into a bounded observation owner with DENY_ALL authority. Tests reject mismatched correlation, suppress unsuccessful/cancelled/owner-lost/settlement-rejected samples, and count capacity refusal rather than fabricate provenance. take removes the captured sample and frees capacity for a later publication. Fixtures explicitly construct output and terminal events; this is sample provenance/admission logic, not evidence of provider quality, a training reader consuming the sample, or NDU reward generation.",
+    "references": [
+      {
+        "start": 3,
+        "end": 60
+      },
+      {
+        "start": 62,
+        "end": 102
+      },
+      {
+        "start": 104,
+        "end": 151
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+    "git_blob": "aacc2875c967f9d808cf1ca1dee8eaa42ef22b60",
+    "semantic_read_complete": true,
+    "scope": "Full feature-control recovery/failure functional tests; not executed or reproduced.",
+    "finding": "Recovery requires both matching durable control receipt and matching terminal worker metric. Missing metric tail, differing execution digest, runtime/numeric mismatch and late journal failure remain unresolved/reconcile-only after reopen and forbid an extra backend call. Legacy grant/current revocation and changed source/cancelled owner are expected to fail before metrics intent/computation. These tests positively preserve UNKNOWN and admission boundaries; names describing actual output refer to the in-repository MatrixBackend fixture, not current external scientific results. No source mutation, fault exercise or live permissions operation was performed by this audit.",
+    "references": [
+      {
+        "start": 3,
+        "end": 121
+      },
+      {
+        "start": 123,
+        "end": 235
+      },
+      {
+        "start": 237,
+        "end": 310
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+    "git_blob": "48bcff908ced989ab29e875470db44ac20b8bcad",
+    "semantic_read_complete": true,
+    "scope": "Full feature V2 fixture/dual-journal numeric recovery source; not executed.",
+    "finding": "The fixture supplies a frozen two-value Q24 feature and a direct 2x2 integer matrix backend; execute_feature genuinely multiplies supplied numbers when the test runs and expects ±3Q/4. Latency is measured around that toy multiplication, but memory fields are fixed 32-byte fixture reports and host resource sample is default. No raw encoder, trained model loader or gradient exists here. A normal test requires matching control+metric completion to recover exactly without re-execution, consuming no additional authority claim and leaving original control request/budget unchanged; subsequent run stays reconcile-only. Final-use uses standard-library/test-key integration only. All failure injection is existing test source, not exercised in this audit.",
+    "references": [
+      {
+        "start": 23,
+        "end": 104
+      },
+      {
+        "start": 108,
+        "end": 228
+      },
+      {
+        "start": 241,
+        "end": 302
+      },
+      {
+        "start": 304,
+        "end": 355
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs",
+    "git_blob": "5f4d67f031aeb98c233f6bfa364589d5150c9ab9",
+    "semantic_read_complete": true,
+    "scope": "Complete Unix issuer/worker/CPU Reader integration test source; not executed.",
+    "finding": "Two integration tests acquire a final-use grant through an existing Unix fixture endpoint and hand it to the same worker/authority store. The positive case reads a fixed Q24 sequence with expected numeric score 10485760 once; cold recovery returns the same receipt without reacquisition/re-execution or journal change. The second requires a revocation learned during acquisition to reach an already-constructed worker before backend entry. Source explicitly limits owner/issuer fixtures: no deployed policy or ordinary admission is established. This is wired local protocol plus CPU-reader test code, not actual current runtime success or raw encoder/training integration.",
+    "references": [
+      {
+        "start": 1,
+        "end": 24
+      },
+      {
+        "start": 26,
+        "end": 76
+      },
+      {
+        "start": 78,
+        "end": 107
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2_tests.rs",
+    "git_blob": "160c8bf7a876560523af0842cb7c6db080da558d",
+    "semantic_read_complete": true,
+    "scope": "Full feature-plan V2 serialization/functional identity tests; not executed.",
+    "finding": "Tests retain fixed legacy canonical binding bytes while V2 gets a distinct destination/scope and binds input plus all seven runtime tuple components. Invalid source/request/runtime combinations refuse a complete plan. The final test's real_numerical_receipt is built locally from feature/2 and fixed resource/latency fields; it does not invoke a backend or load weights. This is valuable deterministic tuple compatibility and receipt agreement, not a measurement of deployed execution or training. Uses standard digest APIs solely for existing representation correctness.",
+    "references": [
+      {
+        "start": 19,
+        "end": 79
+      },
+      {
+        "start": 81,
+        "end": 163
+      },
+      {
+        "start": 165,
+        "end": 234
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+    "git_blob": "62ec5d8d3ed993e7ed97acb69a1693fd491b6938",
+    "semantic_read_complete": true,
+    "scope": "Full reference/authorized microbatch functional tests; not executed.",
+    "finding": "Frozen fixture [11,22,33] and four heads exercise one-batch result/metric ownership, generation/deadline/duplicate checks, Q24 bounds and exact binding of the NDU snapshot identity. Authorized path persists dispatch intent, consumes a single standard final-use claim and keeps failed/unknown dispatch reconcile-only after reopen, while a known full metrics WAL refuses before backend and does not poison/consume the plan. Distinguish reference path: after a reference output failure without a metric, its reopen test intentionally permits the reference backend; do not generalize authorized no-redispatch semantics to every helper. NDU here is a digest binding, not a recursive utility evaluation or optimizer. Resource samples are default/fixture and the capacity test source was not run.",
+    "references": [
+      {
+        "start": 59,
+        "end": 201
+      },
+      {
+        "start": 203,
+        "end": 269
+      },
+      {
+        "start": 271,
+        "end": 555
+      },
+      {
+        "start": 557,
+        "end": 730
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+    "git_blob": "3cd807bbde4ab8ed20a1077b9b24b4a4461dc7be",
+    "semantic_read_complete": true,
+    "scope": "Full sequence head artifact loader tests; not executed.",
+    "finding": "Tests call a real bounded JSON head loader from a file handle and distinguish selected artifact-byte identity from semantic parameter identity: pretty-printing changes bytes but not head, changing coefficients changes the head. Loaded parameter Arc remains immutable after the underlying fixture file changes, while a new load detects changed bytes. Strict schema/range and exact byte-limit/regular-file constraints are covered. This is actual small numeric head-deserialization test code, stronger than digest-only metadata, but inputs are constructed JSON and it is not trained checkpoint save/reload, pretrained encoder loading or an executed acceptance result.",
+    "references": [
+      {
+        "start": 5,
+        "end": 58
+      },
+      {
+        "start": 60,
+        "end": 107
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+    "git_blob": "6082e934ac4377773f6ad574ce5b0797493bf358",
+    "semantic_read_complete": true,
+    "scope": "Full host-selected SequenceReader provider tests; not executed.",
+    "finding": "Host tests independently select the actual process-image digest using Linux /proc and sha256sum, distinguish source fingerprint from executable identity, load fixed JSON numeric heads and bind the original mask/coordinates/expiry/work cap into source/request/final-use plan identities. They enforce the 512-value wire boundary without truncation, causal pair budget 32896 for 256 rows, and expiry before arithmetic. Input is constructed immutable Q24 data with fixture model/encoder identities; process-image selection authenticates selected implementation bytes rather than making raw encoder/training provenance claims. No utility, gradient or training run is performed here. The tests themselves were not executed by the audit.",
+    "references": [
+      {
+        "start": 20,
+        "end": 45
+      },
+      {
+        "start": 47,
+        "end": 138
+      },
+      {
+        "start": 140,
+        "end": 219
+      },
+      {
+        "start": 221,
+        "end": 311
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+    "git_blob": "ebb897f3b0978a78aff5044370b5a28a9bbae01a",
+    "semantic_read_complete": true,
+    "scope": "Complete provider test module/platform gate.",
+    "finding": "Linux-only module includes host process-image/provider tests. Non-Linux test requires UnsupportedPlatform and explicitly forbids falling back from actual executable selection to a source fingerprint. This is a declared platform support boundary, not current execution evidence.",
+    "references": [
+      {
+        "start": 1,
+        "end": 14
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/compaction_schema.sql",
+    "git_blob": "36567c7c79a2882b79533fc5d2f9afecff16420b",
+    "semantic_read_complete": true,
+    "scope": "Complete Compact SQL schema read as data; no SQL execution.",
+    "finding": "Payloads are immutable owner-scoped rows with PRIMARY KEY(owner_id,payload_digest) WITHOUT ROWID, per-blob/encoded limits 64MiB and token_count <=8M; no aggregate payload history/workspace bound appears. Candidate/evaluation/proof/checkpoint chains use restrictive foreign keys and immutable triggers, active checkpoint CAS enforces exactly next generation/predecessor, trust permits only one-way revocation, and outbox has append-only identity with monotone attempt count. This strengthens F17-01 and gives a stable key for bounded keyset/stream verification under one coherent read snapshot; preserve all required byte checks, FK/history and current-admission rechecks. It is not an implemented repair or measured memory result. Source has a historical monotonic trigger replacement on reopen; retain its declared schema lifecycle rather than modifying old SQL here.",
+    "references": [
+      {
+        "start": 1,
+        "end": 38
+      },
+      {
+        "start": 39,
+        "end": 142
+      },
+      {
+        "start": 144,
+        "end": 181
+      },
+      {
+        "start": 183,
+        "end": 280
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/durable_tests.rs",
+    "git_blob": "275648f2d3c76a437682d851d934fd451dd951eb",
+    "semantic_read_complete": true,
+    "scope": "Full Compact durable storage functional tests; not executed.",
+    "finding": "Tests cover empty exact-schema open/reopen/integrity, claimed outbox reconciliation with original event identity and incremented attempt count, one-way epoch-scoped trust revocation and immutable candidate rows. Outbox completion is explicitly invoked in the fixture and is not an observed external delivery. Artifact test allocates/checks one 64MiB image and one over-limit image in source; it does not exercise multiple historical payloads or bound recovery's aggregate workspace. Thus no test here closes F17-01, although per-artifact ceiling and ordinary persisted-state behavior have concrete regression contracts.",
+    "references": [
+      {
+        "start": 13,
+        "end": 118
+      },
+      {
+        "start": 120,
+        "end": 216
+      },
+      {
+        "start": 218,
+        "end": 234
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_tests.rs",
+    "git_blob": "25a1590eaf6e6a9664b7b7c23288fe519d6a2b66",
+    "semantic_read_complete": true,
+    "scope": "Full fenced coordinator ordinary transaction/ownership regression source; no execution/reproduction.",
+    "finding": "Test matrix covers eight normal operations against lease/manifest changes and requires no stale durable mutation; recovery therefore needs to preserve current-fence checks when changing payload iteration. Additional tests require cancellation/commit-failure rollback before pool reuse, latest manifest-chain reopen after a committed rotation, no lease/manifests/nonces consumed by rejected opening/publication, and expired epochs remaining expired while a new epoch can take over. These are functional regression contracts with small fixture payloads, not a historical-payload workspace bound or physical crash benchmark. Audit only reads existing assertions and does not exercise timing races or mutate any database.",
+    "references": [
+      {
+        "start": 14,
+        "end": 98
+      },
+      {
+        "start": 100,
+        "end": 336
+      },
+      {
+        "start": 338,
+        "end": 460
+      },
+      {
+        "start": 462,
+        "end": 714
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+    "git_blob": "68dd62b588c25a5f0bfc1eb126e5b57d5561b701",
+    "semantic_read_complete": true,
+    "scope": "Full public Compact E2E fixture and optional profile source; not executed.",
+    "finding": "The public V2 test really serializes/persists/reopens/reconstructs a semantic payload and advances a predecessor-linked checkpoint when run. Its generator payload is a formatted checkpoint string, tokenization is supplied fixture counts, and evaluation booleans are set true then signed by fixture roles; no model/tokenizer/evaluator is executed. The ignored 16-sample profile times publish plus actual reopen/recover and samples process VmHWM, but each sample uses a fresh owner/database with one tiny payload, not growing historical payloads. VmHWM is cumulative process high-water and same-process reopen is not a new-process/OS-cache cold measurement. These concrete tests support semantic archive persistence while leaving F17-01 aggregate-workspace and real neural training/reload boundaries open.",
+    "references": [
+      {
+        "start": 39,
+        "end": 168
+      },
+      {
+        "start": 204,
+        "end": 346
+      },
+      {
+        "start": 347,
+        "end": 444
+      },
+      {
+        "start": 450,
+        "end": 562
+      },
+      {
+        "start": 564,
+        "end": 658
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+    "git_blob": "a0fe6fdeb69190013763611330a54dc9fa6ef835",
+    "semantic_read_complete": true,
+    "scope": "Full internal durable qualified-kernel tests; no execution or cryptanalytic objective.",
+    "finding": "Tests use supplied token counts, a constant 256-byte semantic payload and signed fixture qualification booleans. They cover protected-first priority selection, tombstone non-resurrection, input-order independence, greedy fitting of byte/token budgets, exact source-head coverage and normal signature-library/identity validation. This is a qualified retention kernel, not a trained semantic generator, tokenizer/evaluator execution, or globally optimal NDU portfolio. Ordinary large-input test is 1024 source/512 retained; 65536 ceiling is delegated to an opt-in capacity test. Neither test size addresses many archived payloads during durable recovery.",
+    "references": [
+      {
+        "start": 50,
+        "end": 226
+      },
+      {
+        "start": 228,
+        "end": 403
+      },
+      {
+        "start": 405,
+        "end": 511
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/trust_tests.rs",
+    "git_blob": "ddda218a1c504d0f3bf6ded93276357891981626",
+    "semantic_read_complete": true,
+    "scope": "Full trusted Compact wrapper tests; existing-library integration only, not executed.",
+    "finding": "The public wrapper tests require selector/generator/tokenizer/evaluator roles and bind supplied selection, semantic payload, tokenization and qualification receipts before entering the pure kernel. Current revocation rejects use while explicitly earlier historical acceptance remains verifiable; rotation requires monotone epoch and predecessor identity. Reversed input order yields identical candidate. All payloads, token counts and evaluation booleans are fixture-authored; signatures establish the specified identity chain, not independent empirical evaluation, semantic model quality or NDU learning.",
+    "references": [
+      {
+        "start": 40,
+        "end": 367
+      },
+      {
+        "start": 370,
+        "end": 448
+      },
+      {
+        "start": 450,
+        "end": 521
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/lib_tests.rs",
+    "git_blob": "fc15d131682be78a4e28664ae5cc2f21f3d0aea1",
+    "semantic_read_complete": true,
+    "scope": "Complete basic compact revision tests; not executed.",
+    "finding": "Basic compact keeps the latest revision including a tombstone, with DENY_ALL authority, and rejects broken predecessor linkage or a history lacking revision1. It verifies logical record-head compaction rather than physical erasure, semantic regeneration or parameter forgetting. Distinct from qualified retained-live-reference selection.",
+    "references": [
+      {
+        "start": 27,
+        "end": 75
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+    "git_blob": "e1b717e15db5b4683fa6cb60a88d47a4181b6b0c",
+    "semantic_read_complete": true,
+    "scope": "Full loss-accounting integer correctness/compatibility tests; not executed.",
+    "finding": "Checked count-accounting rejects inconsistent source/retained/protected totals even after recomputing the ordinary record digest, and exact maximum-valid u64 cases retain prior canonical digest vectors. This is benign integer representation and functional validation coverage, not cryptanalytic work. Count conservation and DENY_ALL are record invariants, not semantic quality or NDU objective evidence.",
+    "references": [
+      {
+        "start": 3,
+        "end": 55
+      },
+      {
+        "start": 58,
+        "end": 83
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+    "git_blob": "ebd4becccf7c363cd7ebbb728443423bab0728cc",
+    "scope": "Full file, lines 1–231; the earlier truncated b18r050 receives zero credit and is replaced by b18r051–052.",
+    "finding": "Qualified compaction functional tests enforce protected-first retention, tombstone exclusion/no resurrection, input-order independence and capacity rejection. The proof consumes caller-supplied qualification booleans; this fixture does not evaluate retained queries/reconstruction/model quality. Tests are source only, not executed.",
+    "references": [
+      {
+        "start": 80,
+        "end": 179,
+        "detail": "Protected/live/tombstone/order cases."
+      },
+      {
+        "start": 181,
+        "end": 215,
+        "detail": "All qualification booleans are set true by fixture; deleting one obligation makes proof fail; DENY_ALL retained."
+      },
+      {
+        "start": 217,
+        "end": 231,
+        "detail": "Protected references above checkpoint capacity rejected."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/tests/capacity_profile.rs",
+    "git_blob": "f7636f724daf20e05cb0025644ebf662c06dd698",
+    "scope": "Full file, lines 1–357; static optional benchmark source, not executed.",
+    "finding": "Ignored production-ceiling profile builds 65,536 revisions across 16,384 current heads and one 64 MiB repeated-byte semantic payload with supplied 8,000,000-token receipt; retains 1,024 records. It measures fixture preparation plus candidate construction, not durable publication/reopen or multi-checkpoint history growth. Metrics are process-cumulative VmHWM and CPU ticks with unavailable reads falling back to zero; no result is asserted by this audit.",
+    "references": [
+      {
+        "start": 34,
+        "end": 48,
+        "detail": "Fixed menu and opt-in #[ignore]."
+      },
+      {
+        "start": 75,
+        "end": 106,
+        "detail": "Four revisions per head, independent head/payload limits."
+      },
+      {
+        "start": 126,
+        "end": 185,
+        "detail": "Repeated-byte payload and typed build request; no database/reopen call."
+      },
+      {
+        "start": 187,
+        "end": 212,
+        "detail": "Size/count assertions and printed timing/RSS metadata only."
+      },
+      {
+        "start": 280,
+        "end": 340,
+        "detail": "Fixture token counts and process metrics."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/protocol_tests.rs",
+    "git_blob": "c8329feabf126ea1f50441cb3d8809df2eb28ee5",
+    "scope": "Full file, lines 1–205; source-only protocol compatibility tests.",
+    "finding": "Canonical registered wire adapters preserve decision/outcome/credit/episode and dataset-v3-to-v1 compatibility with unknown fields rejected. Fixture appends three typed authenticated events and supplies identity/authentication digests; this validates serialization and snapshot linkage, not issuance, inference, an optimizer or sample batching.",
+    "references": [
+      {
+        "start": 27,
+        "end": 108,
+        "detail": "Synthetic decision/outcome/credit; allocations 60+50 plus residual10 equal terminal120."
+      },
+      {
+        "start": 111,
+        "end": 168,
+        "detail": "Round trips, unknown field rejection and ordered three-event episode."
+      },
+      {
+        "start": 170,
+        "end": 205,
+        "detail": "V3 freeze with supplied two source digests; V1 row_count=2."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+    "git_blob": "b508226284f1dab1e6a7eb57153de5cdea91bc9e",
+    "scope": "Full file, lines 1–561; ordinary durability/current-admission regression source, not executed.",
+    "finding": "Historical receipt lookup preserves exact prior commitments after expiry/reopen while fresh append still requires current authority. A committed ledger row without witness acknowledgement remains explicitly LedgerCommittedUnacknowledged after reopen; poisoned live writer refuses reads. Source withdrawal and later signer revocation preserve historical facts but keep current dataset reads and fresh append rejected. This is an existing positive regression boundary, not a new permission bypass or a proven deployed recovery result.",
+    "references": [
+      {
+        "start": 49,
+        "end": 109,
+        "detail": "Durable ledger and witness recovery plus persistent byte/snapshot observations."
+      },
+      {
+        "start": 111,
+        "end": 200,
+        "detail": "Expired current append rejected; exact history remains readable without writes."
+      },
+      {
+        "start": 202,
+        "end": 358,
+        "detail": "Historical identity binds canonical request, original predecessor/event type and exact evidence."
+      },
+      {
+        "start": 360,
+        "end": 440,
+        "detail": "Explicit committed/unacknowledged vs witness-acknowledged recovery, no automatic acknowledgement."
+      },
+      {
+        "start": 442,
+        "end": 561,
+        "detail": "Withdrawal/revocation do not authorize current use or replace original historical identity."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/segments_tests.rs",
+    "git_blob": "a69e412b95582003344c5e28f3bf8dfa51ef7424",
+    "scope": "Full file, lines 1–594; static durable-segment and process-exit regression source, not executed.",
+    "finding": "Segmented ledger tests preserve causality/current revocations and historical idempotency across rotation, reject capacity before owner mutation, require independent minimum checkpoints before tail repair, and retain acknowledged seal/successor state. Existing 8,200-event case exceeds V1 record capacity using bounded segments; recover_with opens predecessors sequentially while holding the owner and only active segment locks. Sequential descriptor release does not assert an aggregate in-memory history bound. Process-exit fixtures are existing test code; no subprocess/fault experiment was run.",
+    "references": [
+      {
+        "start": 148,
+        "end": 238,
+        "detail": "Cross-segment replay, sealed-prefix reader, missing acknowledged successor/seal rejection."
+      },
+      {
+        "start": 240,
+        "end": 388,
+        "detail": "Known capacity/no-mutation, exact minimum-anchor repair and real V1/V2 durable ports."
+      },
+      {
+        "start": 390,
+        "end": 431,
+        "detail": "8,200 records with per-segment 32 rows/64 KiB and full snapshot recovery."
+      },
+      {
+        "start": 433,
+        "end": 494,
+        "detail": "Existing two rotation-boundary process-exit regression, exact idempotent outcome."
+      },
+      {
+        "start": 496,
+        "end": 594,
+        "detail": "Sequential predecessor unlock and owner/active lock lifetime; open error leaves file bytes unchanged."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+    "git_blob": "df04fee5daa91f7d03648422b058a94b4661b3d7",
+    "scope": "Full file, lines 1–136; source-only witness functional tests.",
+    "finding": "Witness test covers exact monotonic frontier across reopen, initialization from an empty file whose cursor is already at offset 4096, refusal of sequence skips and binding mismatch. This is a local durability primitive; it does not assert a model checkpoint or external execution termination.",
+    "references": [
+      {
+        "start": 61,
+        "end": 89,
+        "detail": "Advance empty→1, recover exact1, advance1→2."
+      },
+      {
+        "start": 91,
+        "end": 113,
+        "detail": "Positioned empty-file regression."
+      },
+      {
+        "start": 115,
+        "end": 136,
+        "detail": "Skip and independent owner-binding rejection."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/lib.rs",
+    "git_blob": "0b75f03ab43616282ad46e0cc84432f102543e9d",
+    "scope": "Full file, lines 1–213; crate entry and export wiring.",
+    "finding": "Supervisor is explicitly process-lifecycle control, not a turn/model/token executor. Default module declarations expose daemon/control/runtime/restart/deadline/fence/handoff machinery; qualification crash helpers are feature-gated and Unix driver is platform-gated. Export presence is not proof of production caller use or encoder execution.",
+    "references": [
+      {
+        "start": 1,
+        "end": 47,
+        "detail": "Lifecycle-only purpose; real module declarations and qualification/Unix gates."
+      },
+      {
+        "start": 62,
+        "end": 120,
+        "detail": "Daemon/runtime module supervisor/deadline public APIs."
+      },
+      {
+        "start": 138,
+        "end": 208,
+        "detail": "Result fencing, signed mutation/recovery and separate shadow qualification surfaces."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/main.rs",
+    "git_blob": "a16bec358f8ef84fc06366f060261d74b68dc5a8",
+    "scope": "Full file, lines 1–231; daemon CLI wiring.",
+    "finding": "CLI constructs the fleet daemon and optional production verifier, enforcing exclusive pinned bundle vs complete legacy grant+H7 tuples; partial tuple options reject. It loads verifier public keys and passes SIGTERM/SIGINT cancellation into run_supervisord. This executable configures lifecycle authority, not model weights, encoder input preparation, or training.",
+    "references": [
+      {
+        "start": 9,
+        "end": 25,
+        "detail": "Actual daemon entry with or without supplied verifier."
+      },
+      {
+        "start": 69,
+        "end": 142,
+        "detail": "Bundle/legacy exclusivity and complete tuple admission."
+      },
+      {
+        "start": 149,
+        "end": 205,
+        "detail": "Public-key decoding and epoch parsing; ordinary library integration."
+      },
+      {
+        "start": 207,
+        "end": 231,
+        "detail": "Signal-driven CancellationToken."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/model.rs",
+    "git_blob": "95bcf504d39e37b86e263940213477446e4bff3a",
+    "scope": "Full file, lines 1–351; lifecycle data and bounds.",
+    "finding": "Release commands resolve catalog identity; AgentCommand constructor enforces absolute normalized path and bounded arguments. Config supplies finite nonzero timing, bounded buffers/poll batch and restart budget. Process identity separates system ID from incarnation; public snapshots retain runtime/spawn/registry generations, release change and matrix state. These are lifecycle/resource metadata rather than model activation or reward/training state.",
+    "references": [
+      {
+        "start": 21,
+        "end": 124,
+        "detail": "Catalog release conversion and command constructor limits."
+      },
+      {
+        "start": 126,
+        "end": 180,
+        "detail": "Default 60s health/30s drain/5s stop; bounded rings/polls/restarts."
+      },
+      {
+        "start": 182,
+        "end": 215,
+        "detail": "Nonzero system ID and bounded ASCII incarnation."
+      },
+      {
+        "start": 235,
+        "end": 351,
+        "detail": "Events and snapshots explicitly separate restart, kill, actual exit and matrix health."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/runtime.rs",
+    "git_blob": "041be7a8c0606a826ea8b633975b9fa9a25993c5",
+    "scope": "Full file, lines 1–245; lifecycle runtime state.",
+    "finding": "AgentSlot retains exact observed process exit and pending lease-removal/restart fault until cleanup finishes, alongside current runtime and durable release/signed-intent witnesses. Matrix companion has separate health/restart state. In-memory logs/events use bounded drop-oldest queues; deadline addition checks overflow and fault messages truncate at UTF-8 boundary. These structures do not certify completion by an empty slot alone.",
+    "references": [
+      {
+        "start": 26,
+        "end": 109,
+        "detail": "Independent agent/matrix lifecycle phases and retry state."
+      },
+      {
+        "start": 126,
+        "end": 209,
+        "detail": "Bounded queue plus retained exact exit/cleanup and durable transition fields."
+      },
+      {
+        "start": 217,
+        "end": 245,
+        "detail": "Live lifecycle classifier, overflow-safe deadline and bounded messages."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+    "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+    "scope": "Full file, lines 1–1280; actual lifecycle controller and production grant/recovery functions.",
+    "finding": "F18-01 confirmed static functional blocker: apply_production_grant runs inside with_slot, which removes the agent from self.slots before invoking the closure; its preflight_upgrade call queries that same map and must return UnknownAgent for a request that reaches it. This occurs after verifier acceptance but before writing Prepared intent/control revision. Preserve all preflight rules by extracting a helper taking the already-borrowed AgentSlot; external wrapper may retain map lookup. No runtime reproduction, patch or tests performed. Independent positive recovery contracts retain ambiguous intent as RecoveryRequired, require exact durable transaction/release bindings and explicit signed recovery, and do not infer exit from a kill request or lease removal.",
+    "references": [
+      {
+        "start": 61,
+        "end": 117,
+        "detail": "Hydrate durable fences even if per-agent process adoption fails; clean lease cut is observed before recovery."
+      },
+      {
+        "start": 397,
+        "end": 445,
+        "detail": "preflight_upgrade refreshes target and then self.slots.get(agent_id) at406–409."
+      },
+      {
+        "start": 546,
+        "end": 660,
+        "detail": "with_slot closure556, internal preflight call593, Prepared write630 before effect start; blocked path cannot queue."
+      },
+      {
+        "start": 711,
+        "end": 906,
+        "detail": "Exact terminal transaction vs explicit clean-cut abort; otherwise retain recovery-required and fenced runtime."
+      },
+      {
+        "start": 988,
+        "end": 1204,
+        "detail": "Current release binding and exact signed decision before terminal publication; no ordinary replay."
+      },
+      {
+        "start": 1221,
+        "end": 1233,
+        "detail": "with_slot removes slot1226–1229, invokes operation1230 and reinserts1231; deterministic cause of F18-01."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/tick.rs",
+    "git_blob": "39983cb9cf42d76e277986eb16da656aedb0b1bb",
+    "scope": "Full file, lines 1–365; poll/deadline/exit/restart implementation.",
+    "finding": "tick retains exact terminal observation until durable lease and lifecycle cleanup succeeds, retrying only cleanup after that observation. ExitedPendingLogs remains active. Generation mismatch fences and requests termination without claiming exit; automatic restart claim is persisted before exit finalization. Health is cleared before fallible work; log batch/byte/ring limits are enforced. Running-but-unhealthy only changes readiness here; this is not model quality or NDU scheduling.",
+    "references": [
+      {
+        "start": 31,
+        "end": 138,
+        "detail": "Pending restart backoff and persisted bounded attempt."
+      },
+      {
+        "start": 140,
+        "end": 203,
+        "detail": "Retained observation, generation fence, pending-log exit and terminal observation."
+      },
+      {
+        "start": 204,
+        "end": 298,
+        "detail": "Health/start/drain/stop escalation and release recovery."
+      },
+      {
+        "start": 300,
+        "end": 359,
+        "detail": "Exact lease removal and registry transition before clearing observation; bounded logs."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/driver.rs",
+    "git_blob": "dc6257b501e9e652971c3b4444734247e1e16949",
+    "scope": "Full file, lines 1–139; process-driver interface.",
+    "finding": "ProcessDriver separates exact spawn/adopt agent and matrix identity from per-child ManagedProcess methods. ExitedPendingLogs explicitly means OS exit is already observed and must receive no further signal. Prompt return/bounded operation is a trait contract, not a timeout implementation; concrete driver and deadline callers must supply that behavior. Matrix operations default to unsupported, not synthetic success.",
+    "references": [
+      {
+        "start": 13,
+        "end": 67,
+        "detail": "Agent/matrix generation, executable-release and process incarnation bindings."
+      },
+      {
+        "start": 69,
+        "end": 95,
+        "detail": "Terminal-vs-pending-log states and prompt-control trait."
+      },
+      {
+        "start": 108,
+        "end": 139,
+        "detail": "Bounded per-child contract and unsupported matrix defaults."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/control.rs",
+    "git_blob": "0a35de0e7e322e6b95550d4c81492fa4594511ea",
+    "scope": "Full file, lines 1–240; lifecycle control helpers.",
+    "finding": "Control operations use the provided slot directly, unlike F18-01's nested map lookup. Drain/stop defer until matrix handling, check terminal observation and current generation, publish lifecycle transition then request process control. Restart claims durable budget/backoff before scheduling or draining. Kill/stop are requests; neither marks an observed process exit. Durable cancellation/restart reconciliation depends on restart/recovery modules and is not inferred from clearing in-memory restart_pending.",
+    "references": [
+      {
+        "start": 21,
+        "end": 119,
+        "detail": "Drain/stop/kill ordering and current terminal observation guard."
+      },
+      {
+        "start": 121,
+        "end": 169,
+        "detail": "Durable restart claim/backoff before queue; no synthetic success/exit."
+      },
+      {
+        "start": 171,
+        "end": 240,
+        "detail": "Generation check against registry and direct borrowed-slot runtime access."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/control_admission.rs",
+    "git_blob": "07f5154a3f2cb04678f3cffb134aca01915bcfae",
+    "scope": "Full file, lines 1–18.",
+    "finding": "Shared admission helper rejects ordinary controls while an exact observed main exit awaits durable cleanup. This preserves terminal-owner cleanup rather than allowing a new control to supersede it; it does not itself poll, signal, or mutate process state.",
+    "references": [
+      {
+        "start": 8,
+        "end": 18,
+        "detail": "Pure observed_exit precondition."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/module_runtime.rs",
+    "git_blob": "e7174771aaaea76c795ebb844f09b1f2eb3f4c78",
+    "scope": "Full file, lines 1–1060, including embedded test and external test module declaration.",
+    "finding": "RuntimeModuleSupervisor orchestrates verified-selection shadow/canary/topology promotion and per-domain writer handoff. Multi-module publication uses a private staged registry and exact current-topology baseline, requires all successor witnesses/retirements, and revalidates dependency graph; no partial serving publication on an ordering failure. Pending topology work is capped128, including retire-only candidates; lifecycle metadata is pruned. Discard explicitly does not stop worker effects. This generic ABI neither computes selection quality nor trains/loads an encoder: it consumes caller/verified witness objects and manages topology metadata. Embedded handoff test advances synthetic evidence through real journal source; no test was run.",
+    "references": [
+      {
+        "start": 28,
+        "end": 167,
+        "detail": "Bound128 and independent verified selection admission."
+      },
+      {
+        "start": 169,
+        "end": 363,
+        "detail": "Exact current graph, candidate generation/content, complete ABI set, dependency check, staged shadow/canary."
+      },
+      {
+        "start": 365,
+        "end": 515,
+        "detail": "Atomic finalization and bounded dependency/writer ordering retries; discard is not worker stop."
+      },
+      {
+        "start": 560,
+        "end": 735,
+        "detail": "Initialization witness, full domain handoff with unknown_effect_count=0, retirement reconciliation."
+      },
+      {
+        "start": 738,
+        "end": 855,
+        "detail": "Verified rollback/current dependency graph, staged promotion and host-working-set pruning."
+      },
+      {
+        "start": 862,
+        "end": 945,
+        "detail": "Projected graph requires existing providers and no cycles."
+      },
+      {
+        "start": 947,
+        "end": 1060,
+        "detail": "Embedded source-only journal/handoff fixture and safety_tests declaration."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+    "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+    "scope": "Full file, lines 1–1757; actual Unix daemon, RPC consumers and embedded ordinary tests.",
+    "finding": "Daemon is lifecycle-only with one fleet instance lock, current-user Unix peer, bounded 64 concurrent connections/frame/2s transport and25ms skip-missed ticker. Signed RPC is compile-gated by production-authority or tests and requires externally pinned verifier; default build cannot enable it by input. SignedUpgrade/Rollback dispatch to F18-01's broken apply_production_grant, confirming real consumer wiring. Ordinary mutations distinguish preflight rejection from post-revision indeterminacy. Additional latent F18-02 review item: signed handler passes mutation_started=false for all apply errors; after F18-01 is repaired, a Queued-intent persistence error after successful upgrade_slot is Invalid and maps invalid_transition, although lifecycle work may already be queued. The existing SignedMutationIndeterminate mapping alone does not prove those persistence errors are wrapped. Preserve this as a conditional static failure-semantics gap, not an observed run. Embedded recovery test keeps daemon reachable/not-ready and current restart blocked; no tests run.",
+    "references": [
+      {
+        "start": 123,
+        "end": 237,
+        "detail": "Compile gate, actual Unix recovery and ticker; no model/execution queue."
+      },
+      {
+        "start": 252,
+        "end": 380,
+        "detail": "Connection/frame/IO limits and same-user UDS."
+      },
+      {
+        "start": 563,
+        "end": 748,
+        "detail": "Signed dispatch, pinned verifier, exact fence, recovery guard and actual apply call712; uniform error false722–727."
+      },
+      {
+        "start": 759,
+        "end": 897,
+        "detail": "Ordinary preflight before control revision; all later mutation failures return operation_indeterminate."
+      },
+      {
+        "start": 952,
+        "end": 1132,
+        "detail": "Status and CAS material includes registry/runtime/release/matrix state, not only visible lifecycle."
+      },
+      {
+        "start": 1134,
+        "end": 1249,
+        "detail": "Invalid with false becomes invalid_transition; SignedMutationIndeterminate explicitly maps unknown."
+      },
+      {
+        "start": 1324,
+        "end": 1368,
+        "detail": "Single-instance OS lock lifetime."
+      },
+      {
+        "start": 1370,
+        "end": 1757,
+        "detail": "Embedded serialization/state identity/error/recovery functional tests, all source-only."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+    "git_blob": "8985041285d49dc3b53f312914309f6d1138c2d7",
+    "scope": "Full file, lines 1–318; actual supervisor client.",
+    "finding": "Client exposes exact status/release/mutation/recovery calls over one bounded newline JSON request. Connect, write and read each have separate2s timeout, not one2s whole-call budget; no automatic resend. It checks response schema/request identity and bounds. It flattens remote Error payload (discarding actual status) and local IO timeout diagnostics into SupervisorError::Invalid; callers must not infer no effect from that generic variant after a write. A successful mutation receipt is only accepted/queued lifecycle state, not process completion or model success.",
+    "references": [
+      {
+        "start": 38,
+        "end": 111,
+        "detail": "Absolute socket and distinct health/status/recovery views."
+      },
+      {
+        "start": 113,
+        "end": 222,
+        "detail": "Lifecycle and signed request adapters; accepted receipt structure."
+      },
+      {
+        "start": 224,
+        "end": 311,
+        "detail": "Per-phase timeout, bounded frame/identity, no resubmit and remote error flattening."
+      },
+      {
+        "start": 314,
+        "end": 318,
+        "detail": "Unexpected payload treated as error, not synthesized success."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/daemon_protocol.rs",
+    "git_blob": "8745d6640b0e2d8e8b758a230ccd8c9f5317f8e2",
+    "scope": "Full file, lines 1–696; registered schema, typed identities and embedded serialization tests.",
+    "finding": "V2 control schema caps64KiB frames and roster256, requires coherent lifecycle/spawn/runtime fence and exact typed IDs, and separates queued mutation receipt from durable production status. F18-03 confirmed static functional mismatch: a legal256-entry roster cannot fit the response bound. The complete status+fence+matrix fixed field names, quotes/colons/commas/braces alone consume556 bytes per entry;256*556=142336>65536 while values/envelope/list separators are all omitted. Daemon takes up to requested256 statuses then rejects the oversized serialized response, so legitimate maximum roster is not deliverable as one frame. Do not raise limits/remove fields blindly; design bounded pagination preserving exact per-agent fences and compatibility. Existing frozen-wire tests cover single statuses, not maximum roster response. No service/test/request executed.",
+    "references": [
+      {
+        "start": 19,
+        "end": 70,
+        "detail": "65536 frame,256 roster and request validation."
+      },
+      {
+        "start": 79,
+        "end": 144,
+        "detail": "Explicit owner-local admin vs read-only projection and out-of-band authority."
+      },
+      {
+        "start": 286,
+        "end": 432,
+        "detail": "All status/fence/matrix fields present; no skip attributes for their null options."
+      },
+      {
+        "start": 463,
+        "end": 594,
+        "detail": "Frozen single-status/error and signed receipt wire fixtures."
+      },
+      {
+        "start": 595,
+        "end": 696,
+        "detail": "Typed identity/coherence tests and one status fixture."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/process_deadline.rs",
+    "git_blob": "d5f11d742a8e9ff3d64090070e93c602ea387d37",
+    "scope": "Full file, lines 1–261, including embedded fake-child regression tests.",
+    "finding": "Deadline helper explicitly applies only to work already isolated in a ManagedProcess whose poll/kill return promptly. The basic helper returns KillRequestedAtDeadline without proof of exit; stricter helper adds finite confirmation grace and returns KillUnconfirmed unless an exited state is observed. ExitedPendingLogs is treated as already OS-exited, so no further signal. Tests use an in-memory HangingChild whose kill flag controls a synthetic next poll; they are not actual OS-kill/ROG/cloud evidence and were not run.",
+    "references": [
+      {
+        "start": 1,
+        "end": 7,
+        "detail": "Synchronous callback cannot be safely preempted; process isolation required first."
+      },
+      {
+        "start": 19,
+        "end": 109,
+        "detail": "Policy validation and basic request-only outcome."
+      },
+      {
+        "start": 111,
+        "end": 145,
+        "detail": "Bounded post-kill confirmation and explicit KillUnconfirmed."
+      },
+      {
+        "start": 147,
+        "end": 261,
+        "detail": "Fake child tests and separate exit_tests declaration."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+    "git_blob": "84970b5800a14142aa6a78bf04406d8aa8a6b864",
+    "scope": "Full file, lines 1–246; durable restart claims and embedded regression source.",
+    "finding": "Main restart budget persists attempts/pending/next-eligible time, reuses a pending claim without another attempt within the current window, and rejects clock rollback at new claim. Budget completion clears pending without resetting consumed attempts; recovery exposes both consumed count and unfinished claim. Backoff is checked exponential growth with shift capped16. The state is an operational restart witness, not a completed model/process result or a compute-quality portfolio allocator.",
+    "references": [
+      {
+        "start": 42,
+        "end": 103,
+        "detail": "Durable claim bounds/window/replay and checked backoff timestamp."
+      },
+      {
+        "start": 105,
+        "end": 170,
+        "detail": "Completion, preflight availability and restart recovery."
+      },
+      {
+        "start": 172,
+        "end": 204,
+        "detail": "Checked duration arithmetic and canonical restart journal delegation."
+      },
+      {
+        "start": 206,
+        "end": 246,
+        "detail": "Pending idempotency fixture and recovery test module declaration; not executed."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+    "git_blob": "bf4ecea5c76ebc5949b0354bb02ae13da5d20a0c",
+    "scope": "Full file, lines 1–540; bounded canonical restart codec/persistence and embedded tests.",
+    "finding": "A single schema2 record owns independent main pending budget and release-bound matrix window, preserving either on writes and migrating acknowledged legacy attempts. Read is bounded4096 bytes with descriptor identity; unchanged identical600-mode publication still syncs file and parent rather than treating visibility as durable acknowledgement. Main/companion stale projections cannot overwrite a different current main state. Recovery conservatively exhausts companion budget on missing/rolled-back wall-clock origin. No new cryptographic algorithm or analysis: standard digests are only existing serialization/identity checks.",
+    "references": [
+      {
+        "start": 25,
+        "end": 194,
+        "detail": "Legacy/main/companion state and canonical validation."
+      },
+      {
+        "start": 195,
+        "end": 298,
+        "detail": "Bounded descriptor read and legacy migration retaining attempts."
+      },
+      {
+        "start": 300,
+        "end": 426,
+        "detail": "Atomic publication, unchanged-path durability reconfirmation, independent domains."
+      },
+      {
+        "start": 428,
+        "end": 480,
+        "detail": "Conservative monotonic-window reconstruction."
+      },
+      {
+        "start": 482,
+        "end": 540,
+        "detail": "Static roundtrip/clock-rollback fixtures and persistence module."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/restart_policy.rs",
+    "git_blob": "8d3782fee7ee572cf51c9ef55bdb56440cd4e14f",
+    "scope": "Full file, lines 1–112; bounded companion restart scheduling.",
+    "finding": "Fixed operational policy allows3 attempts per300s recovery window, nominal250ms/500ms/1s backoff with30s ceiling, then explicit exhaustion. Reset is by window expiry or explicit clear, not by objective improvement. It is separate from configurable main durable restart claims; tests only assert deterministic schedules and were not run.",
+    "references": [
+      {
+        "start": 4,
+        "end": 51,
+        "detail": "Fixed budget/window/backoff and reset algorithm."
+      },
+      {
+        "start": 53,
+        "end": 112,
+        "detail": "Static three-attempt/exhaustion and expiry fixtures."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/restart_state.rs",
+    "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106",
+    "scope": "Full file, lines 1–166; release-bound companion restart working state.",
+    "finding": "Release-specific restart projection restores/normalizes the companion fault window and resets in-memory fields on release changes. Its physical write explicitly supplies an empty main window, preserving the canonical main pending-budget owner through restart_journal. Clearing an in-memory restart_pending here or in control.rs must not be described as durable cancellation of the canonical main claim; the separate recover_restart_budget caller needs complete chain review before any stronger conclusion.",
+    "references": [
+      {
+        "start": 19,
+        "end": 62,
+        "detail": "Persist/reset companion release projection."
+      },
+      {
+        "start": 64,
+        "end": 123,
+        "detail": "Agent/release matching and conservative window restoration."
+      },
+      {
+        "start": 125,
+        "end": 166,
+        "detail": "Main-domain ownership comment and no canonical main completion write in this helper."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/result_fence.rs",
+    "git_blob": "036da3383694c68dfc22a5f4593bd01ae01b4f30",
+    "scope": "Full file, lines 1–205; final result fence API and embedded unit source.",
+    "finding": "Result admission deliberately differs from process completion: old admitted work may commit only through Prepared/AdmissionStopped, never after durable Drained; successor results require RoutePublished/Retired and exact domain, writer generation, authority epoch. API existence alone does not prove every product writer invokes it immediately before commit; caller linkage remains a separate coverage requirement. Embedded fixtures construct checkpoints directly, not actual process/handoff evidence.",
+    "references": [
+      {
+        "start": 1,
+        "end": 112,
+        "detail": "Issue/validate fences with explicit old/new commit phases."
+      },
+      {
+        "start": 114,
+        "end": 205,
+        "detail": "Direct checkpoint fixtures assert stale/generation/phase handling; not executed."
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/src/unix_process.rs",
+    "git_blob": "08bd574d700bbceda5c9625ded35604572a0f2b7",
+    "scope": "Full file, lines 1–116; concrete Unix managed-process polling/control.",
+    "finding": "Concrete Unix poll uses child.try_wait or adopted-process observation, retains reaped exit, stops health probing and allows at most1s bounded output drain before terminal lifecycle publication. Pending logs never cause more signals to the already-exited child; stop/kill become no-op after retained exit, and drain cannot be acknowledged by an exited process. This is genuine OS-process lifecycle code, not a model encoder or cloud-job confirmation. Adopted process identity/poll and drain query implementation reside in other files and require their own coverage.",
+    "references": [
+      {
+        "start": 16,
+        "end": 62,
+        "detail": "OS exit observation and bounded1s output drain, kept distinct states."
+      },
+      {
+        "start": 64,
+        "end": 100,
+        "detail": "Actual Agentd drain query and request identity sequencing."
+      },
+      {
+        "start": 103,
+        "end": 116,
+        "detail": "Signal only while no retained exit; no synthetic terminal state."
+      }
+    ],
+    "semantic_read_complete": true
+  }
+]

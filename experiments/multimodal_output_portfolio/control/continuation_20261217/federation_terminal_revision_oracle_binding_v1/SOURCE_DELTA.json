@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.federation-terminal.final-source-delta.v1",
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "changes": [
+    {
+      "path": "codex-rs/hepta-memory/migrations/0017_federation_terminal_revision.sql",
+      "preimage": {
+        "state": "ABSENT_AT_FIXED_REF"
+      },
+      "postimage": {
+        "bytes": 4267,
+        "sha256": "902ca9977885f7b8cf8232476c8b909c0ab658dc818e1515b680082a669017b6",
+        "git_blob": "6dd942d008953ecf4735b2f48278c72322aa7912"
+      },
+      "change": "Exact inherited proposal; the migration test uses the separately frozen build-followup version."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "preimage": {
+        "bytes": 44558,
+        "sha256": "fb272150996effa2f7374a0f90f814fd445859fae368c3735c55e62068440b5f",
+        "git_blob": "d0206ac0170cb3a17fd769f5e734983d596c5788"
+      },
+      "postimage": {
+        "bytes": 44848,
+        "sha256": "eaf924bc606b26665abd81ebfaf23f549d5b7cfc448e137c81c9cff61f6e7315",
+        "git_blob": "d99a75711d30751bbab3da7543659c1f6614329b"
+      },
+      "change": "Exact inherited proposal; the migration test uses the separately frozen build-followup version."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_federation_migration_tests.rs",
+      "preimage": {
+        "state": "ABSENT_AT_FIXED_REF"
+      },
+      "postimage": {
+        "bytes": 13560,
+        "sha256": "45c5d8bd111014efd10818bfd9bf04c24ce02b7d0826215f440bb2110a86c638",
+        "git_blob": "888f549021b72b7d8c1694a8f25f9585cfc807fd"
+      },
+      "change": "Exact inherited proposal; the migration test uses the separately frozen build-followup version."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "preimage": {
+        "bytes": 6590,
+        "sha256": "9d682b69bba3ecd0127446e308c1e89cfffd65a81d58f96704227ac83992be60",
+        "git_blob": "589f322fb9e85ece7898fbc9fd1d77d6c4fa0f9d"
+      },
+      "postimage": {
+        "bytes": 6674,
+        "sha256": "cc8cda670544e061ef790cfc6107562f08bb3f9f2b91d9b8a7a12fc07b5fa8a7",
+        "git_blob": "5576a8cb580c331e734b35ba30cf353d195c6030"
+      },
+      "change": "Exact inherited proposal; the migration test uses the separately frozen build-followup version."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "preimage": {
+        "bytes": 72763,
+        "sha256": "0634ee931e0fa6d61d5ff55be9cd3dc5ba22b3f419583df4a8a9cc68d77651a1",
+        "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836"
+      },
+      "postimage": {
+        "bytes": 72763,
+        "sha256": "491b47d9e5cfae3629c705a2c744fc7b476457b0c6d2bd08779c1678aad2deeb",
+        "git_blob": "ca7d29e35dd7faa44334e3cab33de160e7e12812"
+      },
+      "change": "Replace only the required schema oracle literal with the normally observed migration-17 candidate."
+    }
+  ],
+  "old_oracle": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+  "new_oracle": "1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14",
+  "oracle_changed_occurrences": 1,
+  "other_cognitive_store_bytes_unchanged": true,
+  "complete_patch": {
+    "bytes": 21861,
+    "sha256": "8102761a8c2553ce8e7b1c4b45a6daa293812dd0cbb2dc6ca1d1ff1d708016c4",
+    "git_blob": "2ca9e29ba64236e4ec4e8f5a16f9878d733f0644"
+  },
+  "previous_complete_patch": {
+    "bytes": 21405,
+    "sha256": "617e96601692f3b19f49f3b4fff1ca087cc61e367c091100d5f2b771079181c2",
+    "git_blob": "0c4b7361363964df492cdd0a134c5ca601442c22"
+  },
+  "original_0002": {
+    "bytes": 2020,
+    "sha256": "f66233bd93449442a484b0a64b85755b80b9a6dfbaf6382bbca615d48ca6d325",
+    "git_blob": "6d1ea6616147946a906ff99ce7a15ea311ab9d49"
+  },
+  "production_grant_limit": 1024,
+  "reserved_revoke_revision": 1025,
+  "original_16_migration_bytes_unchanged": true
+}

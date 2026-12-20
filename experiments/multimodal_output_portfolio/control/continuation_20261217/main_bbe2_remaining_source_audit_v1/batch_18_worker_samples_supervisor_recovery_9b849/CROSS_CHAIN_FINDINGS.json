@@ -1,0 +1,423 @@
+{
+  "schema": "hepta-batch18-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "root_accepted_prior": 843,
+  "candidate_coverage": 893,
+  "root_review_pending": true,
+  "findings": [
+    {
+      "id": "F18-01",
+      "status": "confirmed_static_functional_blocker",
+      "title": "生产 grant 借出 slot 后再次从 map 查找，合法请求也被拒绝",
+      "relation_to_prior": "New ordinary production lifecycle wiring defect; not F16-01 federation revision, F16-02 journal capacity, or F17-01 payload working set.",
+      "proof": "with_slot removes the agent from self.slots, calls the closure, then reinserts. apply_production_grant enters this closure and calls preflight_upgrade, whose self.slots.get for the same ID necessarily fails. Verification may pass, but Prepared intent/control revision/effect queue are not reached. Daemon SignedUpgrade/Rollback consumes this API only after compile-time production-authority/test gate and pinned verifier.",
+      "repair_direction": "Extract private preflight_upgrade_for_slot(&self,...,&AgentSlot,...), keeping every target-refresh/current-release/pending/lifecycle/generation rule; existing external wrapper obtains map slot, grant closure passes its borrowed slot. ROOT delegated concrete patch to sibling; no patch applied here.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+          "ranges": [
+            [
+              397,
+              445
+            ],
+            [
+              546,
+              660
+            ],
+            [
+              1221,
+              1233
+            ]
+          ],
+          "detail": "Exact remove→nested lookup→reinsert chain."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+          "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+          "ranges": [
+            [
+              134,
+              179
+            ],
+            [
+              563,
+              590
+            ],
+            [
+              654,
+              748
+            ]
+          ],
+          "detail": "Actual gated daemon consumer."
+        }
+      ],
+      "executed": false
+    },
+    {
+      "id": "F18-02",
+      "status": "conditional_static_post_admission_error_semantics_gap",
+      "title": "修通 grant 后的持久化失败仍须保留不确定状态",
+      "relation_to_prior": "Separate latent failure-classification issue, currently masked by F18-01. Not an observed runtime failure or an exploit.",
+      "proof": "After successful upgrade_slot, writing Queued intent maps a persistence error to SupervisorError::Invalid. Signed daemon handler passes mutation_started=false for any apply error; safe_rejection maps Invalid to invalid_transition. Successful lifecycle queueing may already have occurred, so the reply cannot establish clean pre-admission failure. Client also flattens remote error and write/read timeouts to Invalid; callers cannot infer no effect from the enum alone.",
+      "repair_direction": "Make the durable-intent/effect boundary explicit in typed errors; once admission/effect may have begun, preserve original operation identity and return indeterminate/recovery-required, retaining current qualification fences. Test ordinary post-admission persistence failure separately; do not automatically resend.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+          "ranges": [
+            [
+              617,
+              655
+            ]
+          ],
+          "detail": "Prepared and Queued persistence around upgrade_slot."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+          "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+          "ranges": [
+            [
+              712,
+              748
+            ],
+            [
+              1134,
+              1249
+            ]
+          ],
+          "detail": "Signed error mapping and existing indeterminate variant."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+          "git_blob": "8985041285d49dc3b53f312914309f6d1138c2d7",
+          "ranges": [
+            [
+              224,
+              311
+            ]
+          ],
+          "detail": "No retry but generic client errors."
+        }
+      ],
+      "executed": false
+    },
+    {
+      "id": "F18-03",
+      "status": "confirmed_static_response_capacity_mismatch",
+      "title": "合法 256-agent roster 无法装入 64 KiB 响应",
+      "relation_to_prior": "New response-size/collection contract mismatch; unrelated to F16-02 durable journal append/reader capacity.",
+      "proof": "Schema permits roster256 and frame65536. Every status serializes13 outer fields+10 fence fields+9 matrix fields, with no omission of optional fields. Fixed keys/quotes/colons/commas/braces alone are219+193+144=556 bytes.256*556=142336>65536, excluding all values/envelope/separators. Daemon collects up to the requested limit and then write_response rejects oversize, so the maximum permitted roster is undeliverable.",
+      "repair_direction": "Specify byte-bounded pagination/continuation and coherent per-agent fences, preserving current frame/roster bounds and version compatibility. A lower static page cap alone needs continuation to avoid silently hiding later agents. Add normal serialization/collection boundary regression; no remote reproduction.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon_protocol.rs",
+          "git_blob": "8745d6640b0e2d8e8b758a230ccd8c9f5317f8e2",
+          "ranges": [
+            [
+              19,
+              70
+            ],
+            [
+              286,
+              432
+            ]
+          ],
+          "detail": "Bounds and all serialized fields."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+          "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+          "ranges": [
+            [
+              364,
+              380
+            ],
+            [
+              422,
+              461
+            ]
+          ],
+          "detail": "Collection then response-size rejection."
+        }
+      ],
+      "proof_file": "ROSTER_FRAME_LOWER_BOUND.json",
+      "executed": false
+    },
+    {
+      "id": "F18-04",
+      "status": "capability_scope_clarification",
+      "title": "固定 feature、fresh projection forward、数值 head 加载与全模态训练分别有何证据",
+      "relation_to_prior": "Extends F16/F17 actual weight/sample-consumer mapping; does not erase positive loader/forward code or claim global end-to-end training.",
+      "proof": "Archived publicQ24 uses provided ModernBERT/PCA vectors; V3 uses provided sequence features. V4 genuinely invokes fresh fixed Q24 projection and counts forward/MAC, but caller independently provides numerical source rows and raw bytes. Sequence-head JSON loader consumes numeric parameters. Native AppServer test is real CLI/UDS plumbing with a mock model response; capture-capacity refusal permits turn completion without an extra sample. None of these files executes NDU loss, optimizer, raw modality preprocessing, or trained encoder checkpoint roundtrip.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+          "git_blob": "4398a145cda18266840a4045c3f70f7292217db5",
+          "ranges": [
+            [
+              1,
+              6
+            ],
+            [
+              22,
+              173
+            ],
+            [
+              175,
+              239
+            ],
+            [
+              251,
+              394
+            ]
+          ],
+          "detail": "Archived feature arithmetic and limited embedded parity cases."
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+          "git_blob": "b774de47bfc38520b82f67f36c3250936dd87683",
+          "ranges": [
+            [
+              1,
+              97
+            ],
+            [
+              99,
+              232
+            ]
+          ],
+          "detail": "Caller-supplied sequence feature semantics."
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+          "git_blob": "475848c3d045dd7513901098a1d8aed20a80409c",
+          "ranges": [
+            [
+              14,
+              61
+            ],
+            [
+              98,
+              149
+            ],
+            [
+              198,
+              216
+            ],
+            [
+              261,
+              338
+            ]
+          ],
+          "detail": "Fresh fixed projection forward, exact arithmetic and admission."
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+          "git_blob": "3cd807bbde4ab8ed20a1077b9b24b4a4461dc7be",
+          "ranges": [
+            [
+              24,
+              107
+            ]
+          ],
+          "detail": "Actual numeric head file load and artifact identity."
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715",
+          "ranges": [
+            [
+              512,
+              683
+            ],
+            [
+              845,
+              879
+            ]
+          ],
+          "detail": "Real process plumbing with mocked model and bounded capture."
+        }
+      ],
+      "executed": false
+    },
+    {
+      "id": "F18-05",
+      "status": "additional_evidence_for_existing_F17_01",
+      "title": "Compact schema 与测试未关闭全历史 payload 恢复工作集",
+      "relation_to_prior": "Evidence supplement only; do not count a new copy of F17-01. Does not change F16-02 terminal reserve work.",
+      "proof": "Schema bounds each payload and keys it by(owner,payload_digest), but has no aggregate historical payload quota. Public E2E creates record-ID text bytes and fixture qualification booleans; optional reopen profile creates a fresh database per small sample. Capacity profile constructs65,536 revisions/16,384 heads and one64MiB repeated-byte payload, not history-growing durable reopen. Bounded recovery design must retain one coherent current lease/manifest snapshot and all identity/integrity/revocation obligations.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/compaction_schema.sql",
+          "git_blob": "36567c7c79a2882b79533fc5d2f9afecff16420b",
+          "ranges": [
+            [
+              24,
+              37
+            ],
+            [
+              39,
+              142
+            ],
+            [
+              183,
+              190
+            ],
+            [
+              235,
+              280
+            ]
+          ],
+          "detail": "Per-item bounds, key, immutable/FK/current-state rules."
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+          "git_blob": "68dd62b588c25a5f0bfc1eb126e5b57d5561b701",
+          "ranges": [
+            [
+              270,
+              367
+            ],
+            [
+              450,
+              562
+            ],
+            [
+              564,
+              658
+            ]
+          ],
+          "detail": "Synthetic payload/evaluation inputs, fresh DB profile and semantic byte recovery."
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/tests/capacity_profile.rs",
+          "git_blob": "f7636f724daf20e05cb0025644ebf662c06dd698",
+          "ranges": [
+            [
+              34,
+              106
+            ],
+            [
+              126,
+              212
+            ],
+            [
+              315,
+              340
+            ]
+          ],
+          "detail": "Single candidate capacity workload and cumulative metrics."
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_tests.rs",
+          "git_blob": "25a1590eaf6e6a9664b7b7c23288fe519d6a2b66",
+          "ranges": [
+            [
+              1,
+              714
+            ]
+          ],
+          "detail": "Existing current lease/manifest and rollback source contracts."
+        }
+      ],
+      "executed": false
+    },
+    {
+      "id": "F18-06",
+      "status": "positive_functional_contracts_and_remaining_callsite_scope",
+      "title": "历史回执、终止确认、writer 交接与当前资格的边界保持独立",
+      "relation_to_prior": "Supports earlier lease/UNKNOWN boundaries; static API tests are not actual remote job observations.",
+      "proof": "Ledger historical receipt can survive expiry while current append/data use remains rejected. Witness absence leaves committed-unacknowledged state. Supervisor retains exact exit through durable cleanup; kill request and confirmed exit differ. Generic topology promotion consumes verified selection and complete domain handoff, and result fences require caller-side final-use checks. These generic facilities are not themselves NDU/encoder training execution. Canonical main pending-restart completion must be checked in its recovery caller before treating memory-only clears as durable cancellation.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+          "git_blob": "b508226284f1dab1e6a7eb57153de5cdea91bc9e",
+          "ranges": [
+            [
+              111,
+              200
+            ],
+            [
+              360,
+              440
+            ],
+            [
+              442,
+              561
+            ]
+          ],
+          "detail": "Historical facts vs current use and acknowledgement."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "git_blob": "39983cb9cf42d76e277986eb16da656aedb0b1bb",
+          "ranges": [
+            [
+              140,
+              203
+            ],
+            [
+              300,
+              359
+            ]
+          ],
+          "detail": "Exact process-exit cleanup."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_deadline.rs",
+          "git_blob": "d5f11d742a8e9ff3d64090070e93c602ea387d37",
+          "ranges": [
+            [
+              82,
+              145
+            ]
+          ],
+          "detail": "Request vs confirmed kill, bounded unconfirmed outcome."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/module_runtime.rs",
+          "git_blob": "e7174771aaaea76c795ebb844f09b1f2eb3f4c78",
+          "ranges": [
+            [
+              365,
+              515
+            ],
+            [
+              615,
+              735
+            ],
+            [
+              767,
+              855
+            ]
+          ],
+          "detail": "Atomic topology/writer handoff and explicit discard scope."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/result_fence.rs",
+          "git_blob": "036da3383694c68dfc22a5f4593bd01ae01b4f30",
+          "ranges": [
+            [
+              1,
+              112
+            ]
+          ],
+          "detail": "Result fence requires commit-time consumer."
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_state.rs",
+          "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106",
+          "ranges": [
+            [
+              125,
+              166
+            ]
+          ],
+          "detail": "Companion metadata cannot certify durable main pending cancellation."
+        }
+      ],
+      "executed": false
+    }
+  ]
+}

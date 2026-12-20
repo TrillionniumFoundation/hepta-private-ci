@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.federation-terminal.sqlx-run-to-interface.v1",
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "lockfile_dependency": {
+    "name": "sqlx-core",
+    "version": "0.9.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "05b44e85bf579a8eeb4ceaa77a3a523baf2bf0e9bac7e40f405d537b5d2d5ccb",
+    "observation_chunk": "22d6b6",
+    "full_lockfile_semantic_read": false
+  },
+  "vendor_correction": "sqlx-core is a registry dependency, not vendored. The repository vendors sqlx-sqlite-0.9.0, whose migrate module imports the core interface.",
+  "exact_primary_definition": {
+    "repository": "transact-rs/sqlx",
+    "ref": "v0.9.0",
+    "path": "sqlx-core/src/migrate/migrator.rs",
+    "url": "https://github.com/transact-rs/sqlx/blob/v0.9.0/sqlx-core/src/migrate/migrator.rs",
+    "bytes": 13529,
+    "sha256": "fcd6701394aa58b895237fa2b8cae89d754bdde10b5a6037a8ae796f5bf377c2",
+    "git_blob": "c64b0f211bb687f838b0e7cb8948daa7025b646f",
+    "normal_github_fetch": true,
+    "semantic_read_ranges": [
+      [
+        185,
+        295
+      ],
+      [
+        363,
+        380
+      ]
+    ]
+  },
+  "method": "run_to",
+  "arguments_in_order": [
+    "&self",
+    "target: i64",
+    "migrator: A"
+  ],
+  "bounds": [
+    "A: Acquire<'a>",
+    "<A::Connection as Deref>::Target: Migrate"
+  ],
+  "return_type": "Result<(), MigrateError>",
+  "dispatch": "Acquire the connection and invoke run_direct with Some(target) and skip false.",
+  "target_behavior": "Versions greater than target stop the migration loop. Already applied versions compare checksums; unapplied up migrations use the backend apply method.",
+  "existing_repository_call": {
+    "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+    "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836",
+    "lines": [
+      523,
+      526
+    ],
+    "call": "MIGRATOR.run_to(2, &pool)"
+  },
+  "proposed_call": "MIGRATOR.run_to(last_legacy_migration, &pool)",
+  "exact_public_source_build_identity_caveat": "The exact v0.9.0 upstream source establishes the declared API. It does not replace fetching and building the locked registry crate in the repository's Rust/SQLx CI.",
+  "rust_compile_or_tests_executed_by_child": false
+}

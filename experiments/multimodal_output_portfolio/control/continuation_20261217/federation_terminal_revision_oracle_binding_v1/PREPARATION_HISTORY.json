@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.federation-terminal.oracle-binding-preparation.v1",
+  "preserved_events": [
+    {
+      "event": "metadata_read_before_dispatch",
+      "status": "ABORTED_BEFORE_DISPATCH",
+      "reexecuted_side_effect": false
+    },
+    {
+      "event": "initial_RESULT_blob_fetch",
+      "git_blob": "5a2d1ae2b1dd799a010d1cab769a20c647fa2326",
+      "status": "GITHUB_NOT_FOUND_404",
+      "interpretation": "Object lookup failed at this observation; it is not evidence of an incorrect result or absent local source."
+    },
+    {
+      "event": "local_RESULT_exact_read",
+      "chunk": "414591",
+      "exit_code": 0,
+      "bytes": 1100,
+      "sha256": "17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419",
+      "git_blob": "5a2d1ae2b1dd799a010d1cab769a20c647fa2326"
+    },
+    {
+      "event": "RESULT_materialize_immutable_blob",
+      "normal_create": true,
+      "normal_full_fetch": true,
+      "bytes_equal_to_local_and_ROOT_pin": true,
+      "bytes": 1100,
+      "sha256": "17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419",
+      "git_blob": "5a2d1ae2b1dd799a010d1cab769a20c647fa2326"
+    },
+    {
+      "event": "ROOT_NORMAL_full_fetch",
+      "normal": true,
+      "bytes": 3167,
+      "sha256": "de7db61d134cfa79e27785fdf649ab9688cb21bbd2f9b0c28990dd6f97dfdfdc",
+      "git_blob": "dec099472c73b03a293c18ff5f00da5c669bce4f"
+    },
+    {
+      "event": "initial_batched_static_write",
+      "status": "CREATEPROCESS_REJECTED_ARGUMENT_LIST_TOO_LONG",
+      "executed": false,
+      "followup": "Split static file writes into bounded requests; do not change source bytes."
+    }
+  ],
+  "frozen_parent_and_build_followup_modified": false,
+  "original_result_and_root_normal_modified": false,
+  "no_runtime_project_execution": true
+}

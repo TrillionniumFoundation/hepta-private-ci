@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.static_source_identity.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "baseline_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "production_paths": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "package_path": "postimages/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "postimage": {
+        "bytes": 55763,
+        "sha256": "1b755f85e9180237ce9692f2723296a8b2a72d2a9a83b68faaccd0eea9f61b79",
+        "git_blob": "a6abd840d58e0988e0fa0d9c9e5dedcda4a8728c"
+      },
+      "preimage": {
+        "bytes": 55024,
+        "sha256": "d98e0ec7f581af19f0fadd1c61c90ef078ace12f70f09c575fc628be40df3565",
+        "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef"
+      },
+      "operation": "modify"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+      "package_path": "postimages/codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+      "postimage": {
+        "bytes": 81351,
+        "sha256": "37ec2c144d0ef80afef4e45c7b3016036e1cdfd64905719f7102baeccec7767f",
+        "git_blob": "c24507c4cc5dc76e0c5b22f2f7823d1837e08aa8"
+      },
+      "preimage": {
+        "bytes": 81287,
+        "sha256": "c443f9c4e7aa8b54376b8459b8181a23f39e2f3cac05af8f519b7d0d61d1b0c5",
+        "git_blob": "6481483e862819f576c7d59e59d64ecc01d46b9c"
+      },
+      "operation": "modify"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "package_path": "postimages/codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "postimage": {
+        "bytes": 17196,
+        "sha256": "b0678c81cb06690c156dc6d3dcc803f732b5801723f3ba806821c078c6d01a17",
+        "git_blob": "4d4876829b164c7650734aebb4cedaa1cd39a5eb"
+      },
+      "preimage": null,
+      "operation": "add"
+    }
+  ],
+  "reviewed_source_identities": {
+    "codex-rs/hepta-supervisor/src/supervisor.rs": {
+      "bytes": 55024,
+      "sha256": "d98e0ec7f581af19f0fadd1c61c90ef078ace12f70f09c575fc628be40df3565",
+      "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+      "lines": 1280
+    },
+    "codex-rs/hepta-supervisor/src/supervisor_tests.rs": {
+      "bytes": 81287,
+      "sha256": "c443f9c4e7aa8b54376b8459b8181a23f39e2f3cac05af8f519b7d0d61d1b0c5",
+      "git_blob": "6481483e862819f576c7d59e59d64ecc01d46b9c",
+      "lines": 2364
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "bytes": 3039,
+      "sha256": "1d092aa83cadee2da904c9676213af4965762d7f4ecca9a83ff98d0e74ea3035",
+      "git_blob": "e160afcff0b63cf67d977c0149bacb58ac295855",
+      "lines": 110
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "bytes": 854,
+      "sha256": "4e2d56de7527405211ec90ca968325833d129f5ee2c142b7810de9a413440a8f",
+      "git_blob": "b91b470dfccb9a3b608c88b156782bc5b26404a6",
+      "lines": 25
+    },
+    "codex-rs/hepta-supervisor/src/runtime.rs": {
+      "bytes": 7449,
+      "sha256": "671b3bb123ac3278279bc892a75c99051b510ba21284ad0de6ba5277d9c6601f",
+      "git_blob": "041be7a8c0606a826ea8b633975b9fa9a25993c5",
+      "lines": 245
+    },
+    "codex-rs/hepta-supervisor/src/release.rs": {
+      "bytes": 28052,
+      "sha256": "e76b825e5fea8bc6f1f30b15cec1c74f199ae1afbf378cfd822fab571f464a3f",
+      "git_blob": "394464915486a2e5e1db97bdd66d5c11a2a2bf31",
+      "lines": 698
+    },
+    "codex-rs/hepta-supervisor/src/signed_authority.rs": {
+      "bytes": 41386,
+      "sha256": "8489929f8a87a2fdf099da0cb30e82ce12072b68209acfa739356e33b8c60f87",
+      "git_blob": "eaa8e2442e25fda6d85307042e0577b39acfb44b",
+      "lines": 1131
+    },
+    "codex-rs/hepta-supervisor/src/release_transaction.rs": {
+      "bytes": 14089,
+      "sha256": "6f843f2eeb78e767dfc360492511e67527abe90001e95b2d12933e55bc326dbc",
+      "git_blob": "6279e88abfe61e8ba1203814a557b5ea29ae099c",
+      "lines": 395
+    },
+    "codex-rs/hepta-memory/src/h7_runtime.rs": {
+      "bytes": 40682,
+      "sha256": "15c80194435c4a5423cd5f4a6f51aa5a53e0fb8d4752cb5965af6ab937e141c2",
+      "git_blob": "89731f31ffb7556f920dbe31c169d13608e3a734",
+      "lines": 1073
+    },
+    "codex-rs/hepta-memory/src/h7_signed_artifact.rs": {
+      "bytes": 30451,
+      "sha256": "9aff2c0cf3f9ee2dc215834e860539bccd2636f0b69627747dbb1fb34a941ffc",
+      "git_blob": "f847e1f8b7bf943a890de140587b93e120bb99ce",
+      "lines": 832
+    },
+    "codex-rs/hepta-supervisor/src/control_admission.rs": {
+      "bytes": 514,
+      "sha256": "5ef0813fc7248dac56ccd85a1942d83c1284ffb81a9a17f4e279f9dbfe7982ed",
+      "git_blob": "07f5154a3f2cb04678f3cffb134aca01915bcfae",
+      "lines": 18
+    },
+    "codex-rs/hepta-supervisor/src/daemon.rs": {
+      "bytes": 62705,
+      "sha256": "aaf780f945bf45b9a0e6442c22fdee06f2c953efcc968d61141efe61b25bce16",
+      "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "lines": 1757
+    }
+  },
+  "root_agents": {
+    "path": "AGENTS.md",
+    "bytes": 22519,
+    "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+  },
+  "new_test_path_absence_basis": "Normal fixed-ref src directory listing stored by this review; final integration must also require absence at its own chosen base."
+}

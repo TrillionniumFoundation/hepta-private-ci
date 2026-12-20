@@ -1,0 +1,324 @@
+{
+  "schema": "hepta-batch18-fixed-next-scope-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "identity preparation only; unread; no project execution",
+  "previous_paths_after_batch17_candidate": 843,
+  "previous_paths_formally_root_accepted": 793,
+  "batch17_root_review_pending": true,
+  "file_count": 50,
+  "total_bytes": 712143,
+  "priorities": [
+    "worker/model/stem/sequence and real sample consumer regression contracts",
+    "Compact schema, durable/fenced/public recovery and capacity boundaries",
+    "supervisor normal process/timeout/restart resource and output lifecycle",
+    "ledger protocol, segment and original-operation witness consumers"
+  ],
+  "source_semantics_unread": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/lib.rs",
+      "git_blob": "0b75f03ab43616282ad46e0cc84432f102543e9d",
+      "bytes": 9010,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/main.rs",
+      "git_blob": "a16bec358f8ef84fc06366f060261d74b68dc5a8",
+      "bytes": 8650,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/model.rs",
+      "git_blob": "95bcf504d39e37b86e263940213477446e4bff3a",
+      "bytes": 10556,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/runtime.rs",
+      "git_blob": "041be7a8c0606a826ea8b633975b9fa9a25993c5",
+      "bytes": 7449,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+      "bytes": 55024,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "git_blob": "39983cb9cf42d76e277986eb16da656aedb0b1bb",
+      "bytes": 15114,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/driver.rs",
+      "git_blob": "dc6257b501e9e652971c3b4444734247e1e16949",
+      "bytes": 3958,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/control.rs",
+      "git_blob": "0a35de0e7e322e6b95550d4c81492fa4594511ea",
+      "bytes": 8472,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/control_admission.rs",
+      "git_blob": "07f5154a3f2cb04678f3cffb134aca01915bcfae",
+      "bytes": 514,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/module_runtime.rs",
+      "git_blob": "e7174771aaaea76c795ebb844f09b1f2eb3f4c78",
+      "bytes": 43862,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "bytes": 62705,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+      "git_blob": "8985041285d49dc3b53f312914309f6d1138c2d7",
+      "bytes": 11706,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon_protocol.rs",
+      "git_blob": "8745d6640b0e2d8e8b758a230ccd8c9f5317f8e2",
+      "bytes": 25659,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_deadline.rs",
+      "git_blob": "d5f11d742a8e9ff3d64090070e93c602ea387d37",
+      "bytes": 8747,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+      "git_blob": "84970b5800a14142aa6a78bf04406d8aa8a6b864",
+      "bytes": 7876,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+      "git_blob": "bf4ecea5c76ebc5949b0354bb02ae13da5d20a0c",
+      "bytes": 18337,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_policy.rs",
+      "git_blob": "8d3782fee7ee572cf51c9ef55bdb56440cd4e14f",
+      "bytes": 3497,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_state.rs",
+      "git_blob": "1970b9551635ed8079bf852edf4822e06f55c106",
+      "bytes": 6100,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/result_fence.rs",
+      "git_blob": "036da3383694c68dfc22a5f4593bd01ae01b4f30",
+      "bytes": 7715,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_process.rs",
+      "git_blob": "08bd574d700bbceda5c9625ded35604572a0f2b7",
+      "bytes": 4135,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+      "git_blob": "4398a145cda18266840a4045c3f70f7292217db5",
+      "bytes": 18533,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+      "git_blob": "b774de47bfc38520b82f67f36c3250936dd87683",
+      "bytes": 14007,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+      "git_blob": "475848c3d045dd7513901098a1d8aed20a80409c",
+      "bytes": 13919,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "git_blob": "44392f752d160c322bd9d637776571e5e3899847",
+      "bytes": 29466,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715",
+      "bytes": 35200,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+      "git_blob": "8bd1782065593dc04e8b333d932257cc587feaaa",
+      "bytes": 5144,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "git_blob": "c3ef8bf87075cf072660074fe8e91aedb75d5f5e",
+      "bytes": 10554,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "git_blob": "64f1b8f71cfde816360f57077425281cd83ef297",
+      "bytes": 5173,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_failure_tests.rs",
+      "git_blob": "aacc2875c967f9d808cf1ca1dee8eaa42ef22b60",
+      "bytes": 10636,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "git_blob": "48bcff908ced989ab29e875470db44ac20b8bcad",
+      "bytes": 11893,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_issuer_integration_tests.rs",
+      "git_blob": "5f4d67f031aeb98c233f6bfa364589d5150c9ab9",
+      "bytes": 4454,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2_tests.rs",
+      "git_blob": "160c8bf7a876560523af0842cb7c6db080da558d",
+      "bytes": 7686,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+      "git_blob": "62ec5d8d3ed993e7ed97acb69a1693fd491b6938",
+      "bytes": 23438,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_artifact_v1_tests.rs",
+      "git_blob": "3cd807bbde4ab8ed20a1077b9b24b4a4461dc7be",
+      "bytes": 4248,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_host_tests.rs",
+      "git_blob": "6082e934ac4377773f6ad574ce5b0797493bf358",
+      "bytes": 10653,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1_tests.rs",
+      "git_blob": "ebb897f3b0978a78aff5044370b5a28a9bbae01a",
+      "bytes": 391,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/compaction_schema.sql",
+      "git_blob": "36567c7c79a2882b79533fc5d2f9afecff16420b",
+      "bytes": 15537,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/durable_tests.rs",
+      "git_blob": "275648f2d3c76a437682d851d934fd451dd951eb",
+      "bytes": 8085,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_tests.rs",
+      "git_blob": "25a1590eaf6e6a9664b7b7c23288fe519d6a2b66",
+      "bytes": 26433,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+      "git_blob": "68dd62b588c25a5f0bfc1eb126e5b57d5561b701",
+      "bytes": 25455,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+      "git_blob": "a0fe6fdeb69190013763611330a54dc9fa6ef835",
+      "bytes": 18122,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/trust_tests.rs",
+      "git_blob": "ddda218a1c504d0f3bf6ded93276357891981626",
+      "bytes": 18765,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/lib_tests.rs",
+      "git_blob": "fc15d131682be78a4e28664ae5cc2f21f3d0aea1",
+      "bytes": 2186,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+      "git_blob": "e1b717e15db5b4683fa6cb60a88d47a4181b6b0c",
+      "bytes": 2727,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+      "git_blob": "ebd4becccf7c363cd7ebbb728443423bab0728cc",
+      "bytes": 7858,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/tests/capacity_profile.rs",
+      "git_blob": "f7636f724daf20e05cb0025644ebf662c06dd698",
+      "bytes": 13915,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/protocol_tests.rs",
+      "git_blob": "c8329feabf126ea1f50441cb3d8809df2eb28ee5",
+      "bytes": 7491,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "git_blob": "b508226284f1dab1e6a7eb57153de5cdea91bc9e",
+      "bytes": 18519,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/segments_tests.rs",
+      "git_blob": "a69e412b95582003344c5e28f3bf8dfa51ef7424",
+      "bytes": 18908,
+      "read_credit": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+      "git_blob": "df04fee5daa91f7d03648422b058a94b4661b3d7",
+      "bytes": 3661,
+      "read_credit": 0
+    }
+  ],
+  "execution_forbidden": [
+    "project/tests/science/models/H/ref changes",
+    "cryptanalysis or offensive reproduction"
+  ]
+}

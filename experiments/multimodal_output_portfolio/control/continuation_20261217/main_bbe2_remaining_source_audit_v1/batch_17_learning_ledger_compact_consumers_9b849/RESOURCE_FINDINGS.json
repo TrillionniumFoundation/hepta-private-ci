@@ -1,0 +1,57 @@
+[
+  {
+    "id": "F17-RESOURCE-01",
+    "status": "confirmed static query/workspace scaling; no benchmark or reproduction",
+    "claim": "Compact open/recovery verifies all owner payload rows with fetch_all; per-artifact size caps do not give a selected-checkpoint-only working-set bound.",
+    "references": [
+      {
+        "path": "codex-rs/hepta-compact-engine/src/durable_v2/durable.rs",
+        "git_blob": "445ccc7430c37c0d92ac2dd5dc0f9cc153867c36",
+        "ranges": [
+          [
+            367,
+            382
+          ],
+          [
+            724,
+            763
+          ],
+          [
+            1267,
+            1294
+          ]
+        ]
+      },
+      {
+        "path": "codex-rs/hepta-compact-engine/src/durable_v2/coordinator.rs",
+        "git_blob": "2e445f9550e3928c69c36380ca38b982931aa2ec",
+        "ranges": [
+          [
+            353,
+            368
+          ]
+        ]
+      },
+      {
+        "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator.rs",
+        "git_blob": "126119afd54a340cc487168078ff55191461c35a",
+        "ranges": [
+          [
+            174,
+            182
+          ],
+          [
+            375,
+            390
+          ],
+          [
+            497,
+            503
+          ]
+        ]
+      }
+    ],
+    "repair_boundary": "Preserve verification of every required immutable byte and current/retained evidence while streaming or bounded paging against a coherent database snapshot. Do not skip integrity, silently drop history, or claim fixed memory from per-blob limits. Confirm public fenced call chain and schema/test coverage before final report.",
+    "public_fenced_call_chain_confirmed": true
+  }
+]

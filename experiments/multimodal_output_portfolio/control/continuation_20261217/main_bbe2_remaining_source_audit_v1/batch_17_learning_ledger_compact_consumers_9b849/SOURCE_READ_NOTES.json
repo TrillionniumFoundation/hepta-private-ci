@@ -1,0 +1,934 @@
+[
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+    "scope": "full ordinary production writer semantic read; no execution or cryptographic weakness analysis",
+    "finding": "LedgerWriter owns the durable/segmented backend plus separately durable witness and activated trust. It admits typed decision/outcome/credit/unlearning facts, binds active decision to run/episode, keeps witness lag at at most one and allows only exact retry when late; witness failure after durable commit remains Indeterminate. Dataset freeze derives active authenticated Decision/Outcome/Credit sources and correction/revocation cuts from a snapshot; read_dataset_records revalidates current activity and materializes at most4096 borrowed ledger records in sequence order. This is an actual bounded record-consumer interface, but no encoder, tensor/model loading, optimizer, gradient or training invocation appears. Candidate order is explicitly canonical sorted-ID order rather than original presentation order. Unlearning records cross-owner lineage; artifact authority is explicitly elsewhere, not parameter erasure. Directory fsync is required for supplied handles, and segment topology/witness failures remain explicit.",
+    "references": [
+      "1–7 product versus compatibility scope",
+      "173–322 construction/trust/checkpoints/segment topology",
+      "324–583 typed facts and retrieval assignment",
+      "585–657 current dataset revalidation/materialization/freeze",
+      "659–725 commit/witness indeterminate and directory durability",
+      "727–898 canonical candidate identity and completeness",
+      "964–1072 exact derived dataset event selection",
+      "1103–1150 witness frontier contract"
+    ],
+    "dataset_retrieval_exclusion_resolution": "dataset_ledger_binding_tests.rs166–183 and214–241 explicitly require omission of RetrievalAssignment digests from the authenticated training-source set while retaining the full ledger frontier; intentional contract, not a demonstrated defect."
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+    "scope": "full ordinary ledger core read; functional serialization and state semantics only",
+    "finding": "Deterministic append-only indexed core, capacity1,000,000 with preflight before new append and idempotent exact retries allowed first. Canonical runtime prompt-delivery observations become ledger lineage without invoking the provider. Retrieval identities are canonically reordered with all legal/selected/delivered indices remapped together, bounds512/16/16, positive supplied propensities, selected⊆legal and delivered⊆selected; these are data assertions, not random-source validation. Active projections remove revoked/corrected decision/outcome-dependent evidence. V2 credit enforces independent allocator and exact FixedQ32 conservation; it does not optimize an NDU objective or update weights. Unlearning revokes a source fact and records dataset/artifact lineage, not learned parameters. Snapshot recovery replays all event semantics. Binary event codes0..8 retained and retrieval9 added; reviewed only for functional interoperability, no cryptographic weakness work.",
+    "references": [
+      "32–38 finite core/candidate/credit bounds",
+      "95–215 prepare/apply and exact retry/capacity order",
+      "222–333 indexed active reads and full snapshot replay",
+      "391–487 retrieval/decision admission",
+      "502–748 outcome lineage/credit conservation/unlearning",
+      "783–938 indexes and active projection",
+      "942–985 pending/censored/terminal state semantics",
+      "1161–1258 canonicalization and index remapping",
+      "1261–1593 functional encoding format"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+    "scope": "full checkpoint implementation read; no execution",
+    "finding": "LedgerIndexCheckpointV1 is explicitly a rebuildable read index, never authoritative state. It contains ledger anchor, record IDs/sequences/kinds/activity, V2 outcome heads and revocation frontier, with no tensor/model/optimizer state. Construction fully replays the anchored snapshot, builds active projection and sorted lookup indexes; verification rebuilds the whole checkpoint and compares every field. lookup is a binary search on that index and presumes verification by the consumer. This supports replay/read acceleration after validation, not trained-model loading or constant-time checkpoint admission.",
+    "references": [
+      "1–6 explicit non-authoritative acceleration contract",
+      "21–55 index types and lookup",
+      "57–155 full replay/index derivation",
+      "157–165 rebuild and complete comparison",
+      "168–227 functional format identity"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+    "scope": "full run-start journal implementation read; host-authenticated metadata and functional persistence only",
+    "finding": "Separate bounded durable journal stores actual objective semantic/protocol bytes plus model-tuple/artifact/profile digests and admitted source/deadline identity, not model parameters. Host performs authentication/authorization and supplies file/directory durability; journal grants no execution authority and rejects authority flags that grant any. Max4096 records,64MiB file, bounded objective payloads are checked on both write/replay. New writes use predecessor CAS, complete exact run retries remain idempotent after head advances, and hard conflicts consume the same durable run identity. Writes poison before IO and retain Indeterminate on failure; recovery checks any acknowledged anchor before truncating an incomplete unacknowledged tail. V1 records remain decodable with absent protocol fields; new append requires separate semantic and canonical protocol identities. No model/tool/provider/optimizer launch or tensor restore appears.",
+    "references": [
+      "1–6 explicit host ownership/no authority",
+      "24–36 size/count bounds",
+      "38–119 snapshot/admission/objective/conflict record types",
+      "245–313 create/recovery and anchor-before-tail-truncation",
+      "315–413 append exact retry/CAS/capacity/poison",
+      "495–547 sealed destination publication port",
+      "549–680 structural/objective checks",
+      "762–904 old/new format decode compatibility",
+      "906–1057 frame bounds/replay/anchor verification"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/protocol.rs",
+    "scope": "full canonical protocol adapter read; no execution",
+    "finding": "Bounded256KiB serde JSON compatibility views reject unknown fields, but decode is structural and does not re-run durable product admission. Terminal outcomes export a one-element utility_vector containing raw FixedQ32, not a multimodal utility vector or NDU computation. Positive Q32 selected propensity is floored to ppm; a sub-ppm positive value can become0, so this compatibility projection cannot replace original exact propensity in importance weights or sampling verification. random_seed_digest remainsNone. Episode export requires active authenticated decision and finalized Terminal/Censored outcome, preserving Pending as not representable. ordered_event_digests is assembled in two passes: all episode Decision/Outcome/Credit, then associated Revocation/Unlearning; this is not necessarily global ledger sequence order and needs the downstream contract before any defect claim. Dataset adapter row_count counts source event digests, not media/training samples.",
+    "references": [
+      "1–6 compatibility scope",
+      "34–59 decision conversion and absent seed",
+      "79–105 scalar raw-Q32 outcome vector",
+      "128–163 credit snapshot lookup",
+      "178–201 dataset event-count adapter",
+      "244–356 episode active/finalized gate and two-pass list",
+      "417–435 bounded serde and floor-to-ppm conversion"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/src/lib.rs",
+    "scope": "full crate module/export read",
+    "finding": "Default crate surface exposes canonical V2 federation authority/transport, cancellation observation and execute_once. All V1 exports require explicit legacy-v1 feature and are deprecated compatibility-only; no silent V1 admission on the default surface. This is a scoped remote read contract crate, not an encoder or training implementation. Whether its exports are exercised by product code must be tied to actual callers and v2 behavior.",
+    "references": [
+      "1–19 no unsafe/default V2/explicit legacy module",
+      "21–46 V2 exports",
+      "48–68 conditional deprecated V1 exports"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+    "scope": "full normal single-attempt federation implementation read; no transport execution",
+    "finding": "One-attempt read-only engine validates query/lease, observes current authority before dispatch and after terminal IO, and races both authority and transport futures against host cancellation/deadline without blind retry. Nonterminal transport maps to Indeterminate with zero admissible items; stale/revoked post-IO observations remove evidence and preserve Partial, including Partial+empty. Resource cap512 and explicit failure coverage remain; result grants no authority. Actual transport/enrollment/time source are host-supplied traits; drop-to-stop-IO is a transport obligation, not demonstrated physical cancellation. observe_cancellation only records a host-supplied terminal_observed boolean and does not cancel or prove stop itself. The prose describes exact top-K ceiling as partial; execute_once downgrades for explicit Partial or actual truncation, otherwise preserves peer Complete even at equality. Check corresponding tests/owner contract before assigning defect credit. No model/encoder/optimizer implementation here.",
+    "references": [
+      "1–9 host/ownership/retry boundary",
+      "24–155 query/lease bounds and identity",
+      "177–184 completeness definition",
+      "216–326 response and enrolled transport contract",
+      "395–421 authority/control traits",
+      "475–565 result invariants",
+      "614–791 one attempt/pre/post observation and result projection",
+      "794–890 control races and expiry horizons",
+      "919–943 observation-only cancellation receipt"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/lane_c.rs",
+    "scope": "full Lane-C contract implementation read; established-library integration and functional correctness only",
+    "finding": "Coherent generation vector binds memory/graph/tombstone/registry frontiers plus encoder_preprocessor/model/tokenizer/template/tool-schema digests; it carries no client, runtime handle or weights and does not call an encoder. Candidate/support and write intent/receipt validation is structural and authority-free; Verified enum does not itself establish external factual truth. CompactCheckpoint stores payload identity, support/algorithm/omission/compatibility and predecessor metadata, not model checkpoint tensors. Compaction V2 proof additionally binds evaluator/tokenizer qualification; public witness replays the established ed25519-dalek strict verification and fixed-field receipt identity, while current host enrollment remains expressly external. Context delivery Delivered requires terminal_observed, but this module records/validates supplied observation data rather than dispatching a provider. No cryptographic weakness analysis or attack behavior was performed.",
+    "references": [
+      "1–7 intentional authority-free scope",
+      "40–135 complete generation vector/snapshot key",
+      "153–298 candidate/evidence/write contracts",
+      "300–491 legacy Lane-C federation data types",
+      "493–581 graph publication chain",
+      "583–651 CompactCheckpoint fields",
+      "653–889 compaction proof and standard-library verification witness",
+      "892–1019 registry/context delivery observation contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+    "scope": "full bounded compaction builder/module read",
+    "finding": "Actual compaction operates on up to65536 supplied MemoryRecord values. It sorts by record ID/revision, validates each revision and predecessor chain from revision1, and retains latest record per ID in a checkpoint with DENY_ALL. It does not summarize via an encoder/model, learn parameters or remove the need for source lineage. This module's checkpoint is a memory-record projection; qualified/durable modules are separate exported surfaces. No execution or benchmark performed.",
+    "references": [
+      "5–28 modules/qualified exports",
+      "30–48 input/checkpoint/error types",
+      "58–108 deterministic latest-revision compaction"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs",
+    "scope": "full normal contract test source read; tests not executed",
+    "finding": "Fixture generation vector uses authored string digests for encoder/model/tokenizer. Tests sample identity drift, duplicate support, coverage binding, projection predecessor, non-authorizing Compact proof and context Delivered requiring terminal observation. The named every-generation test changes only authority epoch, tombstone frontier and tokenizer, so the name is broader than exhaustive field coverage. Proof witness fixture uses ordinary established-library signing/verification and receipt consistency; evaluator/model quality is not measured. No encoder invocation, model load, training step or real provider delivery occurs in this test source.",
+    "references": [
+      "21–65 synthetic profile vector and three field changes",
+      "68–179 snapshot/support/federation/projection cases",
+      "182–308 authored Compact qualification and functional witness test",
+      "310–354 authored context delivery observation"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/archive_codec.rs",
+    "scope": "full bounded archive codec read, including inline functional tests; none executed",
+    "finding": "Encoder/Decoder here are deterministic byte serialization utilities, not neural media encoders. Fixed-width integers, strict tags, bounded strings/collections/total archive and exact end-of-input checks encode data-only metadata; authority is reconstructed DENY_ALL. Cognitive snapshots/keys undergo their functional integrity checks. CompactionSemanticPayload metadata decoding intentionally sets payload to an empty Vec because actual semantic bytes live in a separate immutable blob; correct recovery therefore depends on the durable loader attaching and checking that blob before qualification. Signed receipts are serialized as supplied data, not newly trusted by deserialization. Inline tests cover ordinary round-trip and rejected malformed/truncated inputs but were not run.",
+    "references": [
+      "1–7 codec-only/non-authority/separate-payload contract",
+      "33–200 limits and primitive/vector codec",
+      "202–384 IDs/snapshots/keys",
+      "386–504 policies/receipts and detached semantic payload",
+      "506–538 inline codec test contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/checkpoint.rs",
+    "scope": "full historical durable checkpoint format read",
+    "finding": "Historic durable CompactCheckpointV1 explicitly differs from the public Lane-C checkpoint by carrying source_memory_snapshot_digest in its fields and serialized identity. Validation binds exact source snapshot, memory snapshot, support, payload, omission/compatibility and predecessor-generation shape, with DENY_ALL. The format contains identities only and no model parameter tensors. Interoperability must use the designated conversion/publication path rather than assuming the two same-named Rust structs are interchangeable; this is a functional format boundary, no cryptographic analysis.",
+    "references": [
+      "1–27 distinct historical format and fields",
+      "29–61 validation",
+      "63–85 exact historical serialization"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/coordinator.rs",
+    "scope": "full production Compact coordinator read; no IO executed",
+    "finding": "Public coordinator publishes only sealed VerifiedCompactionPublication and opens a supplied signed manifest chain, preserving historical manifests and current final-use re-admission. It actually reads detached semantic payload bytes on recovery, checks their identity, reconstructs the publication and compares every durable checkpoint/source/candidate/proof field. This is real semantic-payload restoration code but not a tensor/model loader. recover_current_checkpoint first verify_integrity and reconcile_claims, so it is a recovery operation with claim-state effects rather than a pure inspection API. Metrics explicitly label observed_clone_bytes/content_hashes as modeled counts; publish timing excludes preparation and reopen timing excludes durable selection. Outbox claim/complete/reconcile are separate and publication alone is not downstream delivery. No runtime behavior or performance was measured here.",
+    "references": [
+      "1–7 public sealed publication scope",
+      "53–88 modeled versus timed metrics",
+      "164–235 manifest chain/open/successor",
+      "238–351 current admission and durable publish",
+      "353–418 actual detached payload recovery/current readmission",
+      "420–475 revocation/outbox/claim methods",
+      "538–607 archive compaction/expansion/identity checks"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/durable.rs",
+    "scope": "full ordinary durable Compact owner implementation read; no database/IO execution",
+    "finding": "SQLite owner atomically persists payload/candidate/evaluation/proof/checkpoint, advances exact predecessor/generation CAS and appends a local outbox under an owner publication fence. Revoke appends durable revocation/outbox; selection falls back to highest non-revoked generation without rewriting source facts. Claim completion is fenced; reconcile_claims resets all owner claimed notifications to pending, so consumers need their normal idempotency contract and must not equate notification retry with model/job rerun. Semantic payload bytes are actually stored and verified on load. Per-artifact64MiB/outbox1MiB bounds exist, but verify_payload_rows fetch_all materializes all owner payload blobs and hashes them; open and coordinator recovery call verify_integrity, so working memory/time grows with historical payload bytes, not only the selected checkpoint. No measurement or remote impact claimed. Included compaction_schema.sql dependency is outside this fixed50 selection; no schema-complete credit or database constraints inferred beyond visible statements.",
+    "references": [
+      "1–6 owner/source boundary",
+      "21–24 artifact/outbox byte limits",
+      "127–265 verified bundle and actual payload bytes",
+      "334–469 fenced atomic publication",
+      "471–593 non-revoked selection and durable revocation",
+      "595–696 outbox claim/complete/reconcile semantics",
+      "724–763 integrity routine call graph",
+      "855–1068 artifact persistence",
+      "1070–1151 exact active checkpoint CAS",
+      "1204–1321 load verification and fetch_all historical payload working set"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator.rs",
+    "scope": "full fenced production coordinator and embedded SQL read; no DB or project execution",
+    "finding": "Public fenced owner persists monotonically expiring owner lease, manifest history, request-bound admission and nonce reservation before inner publication; incomplete reserved/committed publication state is reconciled against actual selected durable checkpoint rather than relabeled blindly. Current lease/manifest is checked within mutations. Source-retention release requires committed publication, elapsed deadline, checkpoint revocation, settled local outbox and no unrevoked direct child; it only marks release and does not delete source facts. Recovery performs claim/admission reconciliation (not read-only inspection). Public open and recover both reach the core whole-owner fetch_all payload verification, confirming F17-RESOURCE-01 applies to this actual exported path. This file contains no model/encoder/optimizer execution. Full embedded fence schema read; separate compaction_schema.sql remains outside selection.",
+    "references": [
+      "26–128 full embedded fence/admission/nonce SQL",
+      "130–227 public open through core and durable fence",
+      "240–321 lease renewal/manifest installation",
+      "323–404 reservation→atomic publish→finalize and recovery",
+      "423–495 retention/outbox operations",
+      "497–537 integrity/fence checks",
+      "546–799 monotone manifest/lease history",
+      "801–1035 durable admission and exact recovery",
+      "1037–1132 retention release conditions"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_final.rs",
+    "git_blob": "9981d19782637df0a6d5902b228c821dfc64e726",
+    "semantic_read_complete": true,
+    "scope": "Complete public final coordinator facade, manifest-chain preflight, delegation and durable metadata check.",
+    "finding": "The outer facade verifies the supplied owner/root/successor chain and current validity before calling the guarded lease-opening layer; it compares durable active manifest/root when present and then verifies the opened active digest. Checkpoint recovery and outbox methods delegate without loading neural weights or executing an encoder. Preflight is an ordinary trust/identity integration boundary, not a proof of physical runtime activity.",
+    "references": [
+      {
+        "start": 58,
+        "end": 100
+      },
+      {
+        "start": 149,
+        "end": 213
+      },
+      {
+        "start": 216,
+        "end": 301
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_guarded.rs",
+    "git_blob": "b5c2f15b449d4600dca8385c56f9bebea035c529",
+    "semantic_read_complete": true,
+    "scope": "Complete guarded coordinator facade and durable active-manifest readback.",
+    "finding": "Each product operation checks active durable manifest/root; recover_current_checkpoint and verify_integrity also check again after the inner operation. Successor installation updates the in-memory clone only after the new durable digest is verified. Lease/admission/retention behavior remains owned by the fenced implementation, and no model/encoder inference is introduced.",
+    "references": [
+      {
+        "start": 39,
+        "end": 70
+      },
+      {
+        "start": 95,
+        "end": 143
+      },
+      {
+        "start": 159,
+        "end": 243
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/mod.rs",
+    "git_blob": "d4c536d5017331bc6236e6ab80ec8be2965f3b49",
+    "semantic_read_complete": true,
+    "scope": "Full durable_v2 module inclusion and public API surface.",
+    "finding": "The exported MemoryCheckpointCoordinatorV2 resolves through #[path=fenced_coordinator_final.rs], then guarded and original fenced layers. Raw SQLite store/bundle and unverified construction stay private. TrustedSemanticGenerator/Tokenizer/Evaluator are exported enrollment/verification data structs, as confirmed by trust.rs; the module does not supply concrete neural execution. product_e2e_tests is separately included but outside this fixed source batch.",
+    "references": [
+      {
+        "start": 8,
+        "end": 20
+      },
+      {
+        "start": 22,
+        "end": 81
+      },
+      {
+        "start": 83,
+        "end": 84
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/operational_error.rs",
+    "git_blob": "bd3bba5fdef523378c1eed752d2353614dd97409",
+    "semantic_read_complete": true,
+    "scope": "Full durable error classes, recovery directives and inline regression.",
+    "finding": "SQL errors conservatively map to CommitOutcomeUnknown, conflicts and unknown outcomes direct the caller to query the original operation, and capacity requests backpressure/generation handoff. The trait is advice only and does not retry, alter trust, or establish job completion. The inline test covers conflict and PoolClosed classification; it has not been executed.",
+    "references": [
+      {
+        "start": 28,
+        "end": 76
+      },
+      {
+        "start": 79,
+        "end": 95
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/publication.rs",
+    "git_blob": "64cdaae0edc8e24ee6e992f136a6f69df32d67d3",
+    "semantic_read_complete": true,
+    "scope": "Full publication request canonicalization, sealed verification, archive reconstruction and current-trust readmission.",
+    "finding": "Publication consumes externally supplied semantic bytes and signed selector/generator/tokenizer/evaluator receipts, then reconstructs candidate/proof locally; the trusted structs here hold enrollment identity rather than performing model inference. Reopen injects the separately stored semantic payload into the decoded request, reruns original-acceptance checks, verifies exact canonical archive and cross-object identities, then the coordinator readmits current trust. This is real semantic-payload recovery, not fresh encoder work or neural checkpoint loading. Payload/request copies and hashing are part of the work cost, separate from modeled metrics.",
+    "references": [
+      {
+        "start": 173,
+        "end": 229
+      },
+      {
+        "start": 258,
+        "end": 356
+      },
+      {
+        "start": 387,
+        "end": 477
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+    "git_blob": "258a4a0abeacb7db23ff54b0be3c390878032ea9",
+    "semantic_read_complete": true,
+    "scope": "Full loss-bounded compaction pure kernel, accounting, candidate construction, proof integration and lineage validation.",
+    "finding": "The source explicitly states that semantic bytes are generated outside this kernel (281–286). Selection sorts protected records first, then supplied retention priority and stable identity, and greedily admits rows within record/byte/token budgets (848–889); it is not a global NDU optimizer. Token costs are supplied signed receipts, and semantic evaluation is represented by separately signed boolean qualification outcomes, not executed here. Full source/head coverage, lineage, tombstones, protected references and accounting identities are checked. No neural encoder, model-weight reload, optimizer or adjoint is called.",
+    "references": [
+      {
+        "start": 229,
+        "end": 379
+      },
+      {
+        "start": 750,
+        "end": 889
+      },
+      {
+        "start": 929,
+        "end": 1074
+      },
+      {
+        "start": 1077,
+        "end": 1112
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/trust.rs",
+    "git_blob": "c4240757118456d4f7711b29f316960913be8430",
+    "semantic_read_complete": true,
+    "scope": "Full enrolled identity structs, signed receipt adapters, current/historical verification and public pure-kernel construction.",
+    "finding": "TrustedSemanticGeneratorV1 is an enrollment-data struct (242–250), not an inference provider. build_qualified_candidate verifies externally produced selection/generation receipts then calls deterministic qualification; prove_compaction verifies an evaluation receipt then constructs its proof. Current receipt validity and historical acceptance validity are explicit, and durable nonce use is enforced elsewhere. This layer provides ordinary established-library signature integration and identity/format validation; no neural model, tokenizer token generation, training loop or numerical NDU solver executes.",
+    "references": [
+      {
+        "start": 134,
+        "end": 226
+      },
+      {
+        "start": 229,
+        "end": 305
+      },
+      {
+        "start": 736,
+        "end": 816
+      },
+      {
+        "start": 880,
+        "end": 920
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/durable_v2/trust_registry.rs",
+    "git_blob": "13b21550c653e72fecd5aeda2009893e944b3ce8",
+    "semantic_read_complete": true,
+    "scope": "Full immutable trust-manifest encoding, version succession, current-principal readmission and inline functional tests.",
+    "finding": "Registry entries are bounded to1024 and encoded manifests to1MiB. Full-history successor validation preserves prior fields and allows adding revocation once; historical validity is separate from current readmission. The pinned root is supplied by the embedding owner, with provenance explicitly outside this constructor. These are ordinary validation/compatibility contracts, not evidence of model execution or of actual deployed trust enrollment. Inline rejection and revocation tests were read, not run.",
+    "references": [
+      {
+        "start": 25,
+        "end": 28
+      },
+      {
+        "start": 112,
+        "end": 215
+      },
+      {
+        "start": 218,
+        "end": 255
+      },
+      {
+        "start": 282,
+        "end": 376
+      },
+      {
+        "start": 380,
+        "end": 477
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/operational_contract.rs",
+    "git_blob": "062a307e439f69f0fca88e943687c35d224e6d83",
+    "semantic_read_complete": true,
+    "scope": "Complete operational type contracts, separate capacity validators, phase/resource measurements and source-use host trait.",
+    "finding": "Six capacity domains include a448MiB transient-memory declaration, with per-domain boundary tests, but this validator's only occurrences in the fixed50-file set are its definition and inline test. Thus the type does not itself bound durable verify_payload_rows historical fetch_all or demonstrate measured RSS. Phase/resource fields are plain supplied values; the source-use validator is a host-supplied asynchronous interface and supplies no default permissive implementation. Wider-owner wiring must be established from its actual consumer, not inferred from this declaration.",
+    "references": [
+      {
+        "start": 98,
+        "end": 185
+      },
+      {
+        "start": 194,
+        "end": 247
+      },
+      {
+        "start": 249,
+        "end": 317
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+    "git_blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+    "semantic_read_complete": true,
+    "scope": "Full top-level legacy/pure qualification API, retained-reference construction and structural V1 proof.",
+    "finding": "Top-level exports in lib.rs refer to this distinct qualification API; durable_v2 uses its own sealed types. This version selects a fixed count of sorted references, derives a payload digest from retained records, and accepts externally supplied qualification booleans to construct CompactionProofV1. It neither creates semantic media bytes nor executes holdout evaluation, and cannot stand in for the durable publication/receipt path. Both kinds of checkpoint are memory-record artifacts, not model parameter checkpoints.",
+    "references": [
+      {
+        "start": 217,
+        "end": 383
+      },
+      {
+        "start": 386,
+        "end": 434
+      },
+      {
+        "start": 437,
+        "end": 471
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/ack_only_nonce.rs",
+    "git_blob": "129e0251829c4d1b627217d51c43ab530c480622",
+    "semantic_read_complete": true,
+    "scope": "Full feature-gated ACK-only local reservation journal and ordinary durability/error semantics.",
+    "finding": "The journal is explicitly qualification/test-only and requires a preexisting product-pinned private owner directory. It durably reserves the original target first and the grant nonce second, before witness ACK. Partial reservations remain permanent HOLD; errors never delete/reissue them. These local file operations do not supply a global owner, recovery authority, clock, remote cancellation or model training, and no test/fault hook was executed.",
+    "references": [
+      {
+        "start": 1,
+        "end": 7
+      },
+      {
+        "start": 28,
+        "end": 96
+      },
+      {
+        "start": 217,
+        "end": 301
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/ack_only_recovery.rs",
+    "git_blob": "403c90983550ced68ba7812c30574502e2810c51",
+    "semantic_read_complete": true,
+    "scope": "Full feature-gated one-event ACK qualification, bound proof structs and exact existing-event reconciliation.",
+    "finding": "The module declares nondefault qualification-only scope and host obligations for the original root, latest revocation cut, trusted time and independently durable escrow. Its only successful mutation reserves the target/nonce then advances a local witness for exactly one already durable authenticated decision/outcome; it does not append a ledger event or rerun prior work. The returned synced flag is explicitly limited to local WitnessStore durability. These APIs cannot establish production recovery deployment or clear unrelated runtime UNKNOWN jobs.",
+    "references": [
+      {
+        "start": 1,
+        "end": 15
+      },
+      {
+        "start": 126,
+        "end": 155
+      },
+      {
+        "start": 443,
+        "end": 585
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/checkpoint_tests.rs",
+    "git_blob": "25d5c9dfe53127fd6be104198d8b505a5197eeb2",
+    "semantic_read_complete": true,
+    "scope": "Complete index-checkpoint tests and recovery-work fixture.",
+    "finding": "Tests construct4096/8192 in-memory authenticated decision records, verify index rebuild/lookup and accounting, and check unlearning changes the active projection without rewriting history. Digests of fixture labels stand in for artifact identities; there is no encoder, dataset optimizer or loaded model. Tests were not run, and these fixtures do not cover full1million-row ledger or measured production recovery RSS.",
+    "references": [
+      {
+        "start": 21,
+        "end": 40
+      },
+      {
+        "start": 43,
+        "end": 125
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+    "git_blob": "b4f8322c75647c338f56a56746bb4e4cf0f87893",
+    "semantic_read_complete": true,
+    "scope": "Complete product dataset-to-ledger identity, objective and source-set regression tests.",
+    "finding": "The retrieval-assignment exclusion is intentional in this contract: tests166–183 keep the three-record ledger frontier while the dataset contains only the two authenticated decision/outcome sources, and214–241 reject adding the retrieval digest. Objective rotation isolates each objective; cuts, watermark, outcome counts and complete frontier are independently rebound. This resolves the earlier source-set question without treating exclusion as a defect. Tests operate on event records and attestations, not model tensors or multimodal training batches; none were run.",
+    "references": [
+      {
+        "start": 149,
+        "end": 243
+      },
+      {
+        "start": 245,
+        "end": 302
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/durable.rs",
+    "git_blob": "5341095ea62c2738bec3ddacdf7974daa8698a53",
+    "semantic_read_complete": true,
+    "scope": "Full bounded single-file durable ledger, append, replay, inspection and acknowledgement boundary.",
+    "finding": "Single-file durable storage admits at most8192 records and8MiB; append validates and checks limits before I/O, poisons the handle around uncertain writes, and only publishes the in-memory event after sync. Recovery validates the external anchor before truncating an incomplete tail. inspect_ledger is a distinct shared-lock read-only full-witness check and never repairs. active_records explicitly means causal exclusion, not physical erasure or model unlearning. No model-parameter checkpoint is loaded.",
+    "references": [
+      {
+        "start": 28,
+        "end": 35
+      },
+      {
+        "start": 98,
+        "end": 209
+      },
+      {
+        "start": 236,
+        "end": 299
+      },
+      {
+        "start": 312,
+        "end": 414
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/durable_codec.rs",
+    "git_blob": "29773833806142d8c6967cd2ac94d48958d90b2e",
+    "semantic_read_complete": true,
+    "scope": "Complete private event codec and bounded reader for all10 ledger event tags.",
+    "finding": "The journal serializes exact fixed-point probabilities/outcomes, event identities and bounded candidate/allocation collections into a64KiB-event frame with112-byte overhead. It also roundtrips prompt-delivery and retrieval metadata; these encoded facts are not tensors or proof a provider performed generation. Reader shape checks, canonical re-encoding in the owner and full-tail consumption preserve the ordinary storage contract. This private codec is explicitly not the platform wire protocol.",
+    "references": [
+      {
+        "start": 1,
+        "end": 45
+      },
+      {
+        "start": 48,
+        "end": 294
+      },
+      {
+        "start": 297,
+        "end": 368
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/durable_lock.rs",
+    "git_blob": "d49514ddd59c89694dc9104c2ed5d81e3dfb1f08",
+    "semantic_read_complete": true,
+    "scope": "Complete RAII exclusive regular-file lock wrapper.",
+    "finding": "Only a successfully acquired regular-file lock creates the guard; Drop best-effort unlocks without claiming durability. The test helper reads the owner's existing file handle and restores its cursor. This controls cooperating local file ownership, not remote job lifecycle or independently inherited application handles, which the source explicitly excludes.",
+    "references": [
+      {
+        "start": 1,
+        "end": 24
+      },
+      {
+        "start": 26,
+        "end": 62
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/durable_tests.rs",
+    "git_blob": "8ebf64632db0897c7c192dea2236491cce867a96",
+    "semantic_read_complete": true,
+    "scope": "Complete durable-ledger functional regression fixtures and assertions.",
+    "finding": "Tests cover causal replay, logical revocation, exact retry under quota, pre-I/O rejection, acknowledged-tail preservation, incomplete unacknowledged-tail recovery, locks, I/O poisoning and codec consistency. Ordinary fixture records contain labels/digests and no model work. The retrieval roundtrip test is named tag_four (667), while the actual codec uses event tag9; its behavior assertion is a roundtrip and does not assert tag4. Tests were read only, not executed; no production crash/power-failure claim is made.",
+    "references": [
+      {
+        "start": 193,
+        "end": 345
+      },
+      {
+        "start": 398,
+        "end": 550
+      },
+      {
+        "start": 552,
+        "end": 696
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/error.rs",
+    "git_blob": "42162b7b81c0d8c8bbb321863a59bfa4e2465919",
+    "semantic_read_complete": true,
+    "scope": "Full stable error enumeration,12-code mapping and display implementation.",
+    "finding": "Error variants distinguish active/corrected/revoked causal state, exact positive propensity, independent observers/allocators, conservation and identity conflicts. Several distinct states share public LRN codes, so callers needing exact recovery semantics should retain the enum/context. This module performs no state transition, retry or policy/encoder execution.",
+    "references": [
+      {
+        "start": 4,
+        "end": 128
+      },
+      {
+        "start": 130,
+        "end": 292
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+    "git_blob": "727f5a23efb460922b399294bf5972b2603cc94f",
+    "semantic_read_complete": true,
+    "scope": "Full read-only exact historical Decision/Outcome reconciliation on LedgerWriter.",
+    "finding": "Historical queries compare the original request/evidence commitment and full stored canonical event through the pure prepare/idempotent branch. They return WitnessAcknowledged or LedgerCommittedUnacknowledged; the latter never becomes ACK merely by querying. Expiry/revocation does not erase admitted history, while current training/use eligibility remains a separate owner check. No append, witness advance, credential refresh, runtime retry or model execution occurs.",
+    "references": [
+      {
+        "start": 1,
+        "end": 5
+      },
+      {
+        "start": 47,
+        "end": 160
+      },
+      {
+        "start": 163,
+        "end": 209
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/journal.rs",
+    "git_blob": "8883b0ab6990257fabd86550958d70cbed5e87e3",
+    "semantic_read_complete": true,
+    "scope": "Complete sealed DurableLearningJournal port and its two concrete implementations.",
+    "finding": "The port is sealed to DurableLedger and SegmentedLedger; default product builds expose snapshot/anchor only. Arbitrary old Decision appends are feature-gated qualification compatibility. DurableLedger anchor constructs a full snapshot before extracting its last identity, so the port name alone should not imply an O(1) lookup or an external durable witness. No neural training or provider calls are present.",
+    "references": [
+      {
+        "start": 1,
+        "end": 40
+      },
+      {
+        "start": 42,
+        "end": 83
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
+    "git_blob": "b8382d432d2aeec3644498a19c86156f887dfb3b",
+    "semantic_read_complete": true,
+    "scope": "Complete pure-ledger causal, correction, conservation, runtime-observation and indexed-replay tests.",
+    "finding": "Coverage includes idempotency, abstain/nonzero propensity, revocation exclusion, one correction head, exact scalar FixedQ32 credit conservation, unlearning lineage, runtime prompt-observation conversion and4096/1024-row index consistency. Runtime delivery is a constructed observation fixture, not an actual provider forward pass. Authentication fields in pure-core fixtures are digests, with product evidence admission elsewhere. No gradient update, modality loss or end-to-end model restoration is tested; none of these tests were run.",
+    "references": [
+      {
+        "start": 87,
+        "end": 220
+      },
+      {
+        "start": 303,
+        "end": 552
+      },
+      {
+        "start": 554,
+        "end": 775
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production_growth_tests.rs",
+    "git_blob": "c2389252d758ed80d3606dbc6ca92f17e266175e",
+    "semantic_read_complete": true,
+    "scope": "Complete opt-in signed-writer growth measurement test.",
+    "finding": "The ignored test declares64/256/1024/4096-record windows and actual append/lookup/retry/reopen clocks plus optional Linux RSS/CPU observations. Signature creation is excluded from individual append samples but part of the enclosing CPU window. The test checks exact witness/replay identity without treating timing as acceptance. Presence of this ignored source provides no measured results in this audit; it exercises ledger growth, not model training or compaction-history payload growth.",
+    "references": [
+      {
+        "start": 1,
+        "end": 48
+      },
+      {
+        "start": 77,
+        "end": 160
+      },
+      {
+        "start": 161,
+        "end": 186
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+    "git_blob": "db99394dce5e97d1e229b0824374ecc9e083a407",
+    "semantic_read_complete": true,
+    "scope": "Complete signed product-writer tests, fixtures, dataset correction/unlearning and ledger/witness lifecycle.",
+    "finding": "The main chain appends externally signed decision/outcome/correction/credit, freezes the exact active event dataset and revalidates rejection after unlearning. Lost-ACK tests reconcile an already durable event under the original test evidence and preserve one-record witness lag; the subprocess fixture tests local process death, not hardware-power persistence or remote runtime completion. Root-trust rotation and256-row replay are covered. All roles, clocks, selected actions and scalar outcomes are deterministic fixtures; no encoder weights, training optimizer or provider calls are exercised. Tests were not run.",
+    "references": [
+      {
+        "start": 51,
+        "end": 190
+      },
+      {
+        "start": 260,
+        "end": 492
+      },
+      {
+        "start": 608,
+        "end": 830
+      },
+      {
+        "start": 843,
+        "end": 975
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
+    "git_blob": "17605c9a41c57aaacc843b4069c2a1733ed673af",
+    "semantic_read_complete": true,
+    "scope": "Full deterministic recovery-work accounting helper.",
+    "finding": "measure_ledger_recovery_work clones and replays the entire snapshot, encodes each event and reports exact canonical byte counts and active rows. Its comment explicitly excludes target-host latency; work_digest is an identity of accounting, not measured CPU/RSS or model compute. This is neither a model checkpoint loader nor a substitute for the ignored actual-host growth measurement.",
+    "references": [
+      {
+        "start": 18,
+        "end": 55
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+    "git_blob": "c0044565e497eb0343d7927c3eb1412d5ddd1e18",
+    "semantic_read_complete": true,
+    "scope": "Complete retrieval assignment-to-ledger bridge regression suite.",
+    "finding": "Tests preserve incomplete observations, separate selected from finally delivered subsets and assignment from delivery propensity, remap canonical identities, bound512 candidates/16 selections, and assert exact codec tag9. The tag9 assertion resolves the stale tag_four name in durable_tests.rs as test-name drift rather than a demonstrated codec mismatch. The learned-ranker-policy field is a fixture digest; no ranker training, random source validation or encoder execution occurs. Tests were not run.",
+    "references": [
+      {
+        "start": 70,
+        "end": 223
+      },
+      {
+        "start": 225,
+        "end": 336
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+    "git_blob": "2d45cdb87dbee3d10858f7ea6d61ac91b1efbd4c",
+    "semantic_read_complete": true,
+    "scope": "Complete run-start journal objective/protocol persistence and replay tests.",
+    "finding": "Roundtrips preserve actual objective-semantic and objective-protocol bytes, conflicts, original identities and acknowledged history. Model_tuple/artifact_set are fixture digests; authentication uses a structural[7;64] fixture and is host-verified elsewhere. The tests confirm journal semantics, not invocation of a model, authentication deployment or loaded checkpoint parameters. They contain no encoder/gradient work and were not executed.",
+    "references": [
+      {
+        "start": 33,
+        "end": 103
+      },
+      {
+        "start": 168,
+        "end": 430
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/segment_codec.rs",
+    "git_blob": "942273bdfb06759eb9a6903a292003793383e42a",
+    "semantic_read_complete": true,
+    "scope": "Complete V2 segment header/footer framing, replay and shared-file inspection lock.",
+    "finding": "Segment headers bind limits, index and prior ledger anchor while reusing V1 event identities. Replay reserves footer space for every accepted event, rejects incomplete/nonfinal sealed chains at its owner layer, and validates external anchors against the full core. Limits are bounded; replay still materializes complete causal history in LearningLedger. This is journal serialization rather than neural encoding or model checkpoint restoration.",
+    "references": [
+      {
+        "start": 24,
+        "end": 78
+      },
+      {
+        "start": 81,
+        "end": 195
+      },
+      {
+        "start": 198,
+        "end": 215
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
+    "git_blob": "f58f0b2bb557e15dcbb1eb692822933c159b4411",
+    "semantic_read_complete": true,
+    "scope": "Complete segmented-ledger lifecycle, bounded file opener, rotation and historical inspection.",
+    "finding": "recover_with releases each sealed predecessor before opening the next, so it avoids opening every file simultaneously; it still retains all bounded causal history in memory as explicitly stated. Append reserves footer space, sealing is durable before successor initialization, and failed rotation requires recovery. Independent inspection requires a fully sealed exact witnessed history and current-use revocation is separately owned. Segment checkpoint is only index/anchor/sealed state, not model weights.",
+    "references": [
+      {
+        "start": 1,
+        "end": 9
+      },
+      {
+        "start": 31,
+        "end": 55
+      },
+      {
+        "start": 100,
+        "end": 194
+      },
+      {
+        "start": 196,
+        "end": 303
+      },
+      {
+        "start": 354,
+        "end": 405
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+    "git_blob": "979019c0a447e0c7e61a730024d31e4e0873524b",
+    "semantic_read_complete": true,
+    "scope": "Full learning-evidence host trust snapshot, verified opaque records and ordinary role/current-validity integration.",
+    "finding": "The module explicitly limits a valid signature to authenticating an attestation, not scientific truth, institutional independence or promotion authority. Verification binds payload/scope/objective/epoch and current validity; revalidate_current requires the same host-owned trust snapshot. Pairwise role helpers inspect already verified snapshots and do not themselves fetch a newer trust registry; current-owner revalidation is separate. No inference, data acquisition, scientific evaluation or training is executed.",
+    "references": [
+      {
+        "start": 1,
+        "end": 4
+      },
+      {
+        "start": 99,
+        "end": 178
+      },
+      {
+        "start": 191,
+        "end": 344
+      },
+      {
+        "start": 348,
+        "end": 423
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
+    "git_blob": "4a077f8f9601b0ca1dc5973c044da2201b8c6686",
+    "semantic_read_complete": true,
+    "scope": "Complete root-signed immutable learning-trust activation and rotation integration.",
+    "finding": "Activation verifies a host-supplied root/signed distribution and constructs the opaque verifier accepted by LedgerWriter; when previous is supplied, generation must increment exactly and effective time/authority epoch cannot regress. Root provenance, persisted current distribution and rotation ceremony remain owner responsibilities. This module creates an in-memory trust identity, not a deployed signer service, training authority by itself or any numerical model result.",
+    "references": [
+      {
+        "start": 1,
+        "end": 7
+      },
+      {
+        "start": 107,
+        "end": 180
+      },
+      {
+        "start": 183,
+        "end": 258
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+    "git_blob": "af0c935c3a3a0a7641e2e2d1a8c079811679a662",
+    "semantic_read_complete": true,
+    "scope": "Complete independent append-only local witness file, recovery, frontier transitions and codec.",
+    "finding": "The witness owns a separately authorized locked file and syncs each frontier before moving its in-memory value. Recovery streams fixed-size88-byte frames and can truncate only an incomplete final frame; it does not derive its state from ledger bytes. Its frontier/segment metadata certifies the local acknowledgement boundary, not model state, remote task cessation or physical deletion. Actual owner binding and file independence remain embedding responsibilities.",
+    "references": [
+      {
+        "start": 1,
+        "end": 6
+      },
+      {
+        "start": 55,
+        "end": 124
+      },
+      {
+        "start": 144,
+        "end": 226
+      },
+      {
+        "start": 229,
+        "end": 281
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/src/legacy_v1.rs",
+    "git_blob": "920aaf8da472afecc41bc1bed04d736c808940db",
+    "semantic_read_complete": true,
+    "scope": "Complete feature-only legacy V1 federation observation receipt.",
+    "finding": "The deprecated compatibility module is excluded from default product builds. observe accepts supplied request/lease/observation and produces Succeeded only for a nonzero response digest with terminal_observed; absent/nonterminal observation remains Indeterminate. It does not call a transport, execute a task, validate fresh current-source use, or infer completion from a timeout. This old receipt cannot be substituted for default V2 execution semantics.",
+    "references": [
+      {
+        "start": 1,
+        "end": 5
+      },
+      {
+        "start": 85,
+        "end": 160
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/src/lib_tests.rs",
+    "git_blob": "05e3926532164cccb18f218faba35164e0e2fdb1",
+    "semantic_read_complete": true,
+    "scope": "Complete legacy V1 federation receipt tests.",
+    "finding": "Four deterministic tests cover missing terminal observation, revoked lease, snapshot drift and a supplied terminal digest. They perform no remote I/O, cancellation, neural encoding or training, and apply only to the explicit legacy feature. None were executed.",
+    "references": [
+      {
+        "start": 14,
+        "end": 79
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+    "git_blob": "58a6b45bc4608a02aca28fb90f5539658b124cbf",
+    "semantic_read_complete": true,
+    "scope": "Complete V2 single-attempt federation tests including bounded completeness, authority changes, cancellation races and Future drop.",
+    "finding": "Tests use in-memory fixture transports/authority/control. They cover actual result truncation, Partial+empty preservation, lease/query horizons, pre/post-I/O authority, explicit nonterminal Indeterminate, stop winning over ready polls and exactly-once dropping of a pending Future. Drop count proves fixture lifecycle, not physical remote cancellation. No exact-maximum Complete response test resolves the doc/code top-K wording discrepancy identified in v2.rs; retain it as a contract clarification/regression gap, not a proven transport failure. No live I/O/model/training tests were executed.",
+    "references": [
+      {
+        "start": 70,
+        "end": 251
+      },
+      {
+        "start": 253,
+        "end": 338
+      },
+      {
+        "start": 398,
+        "end": 733
+      },
+      {
+        "start": 835,
+        "end": 1109
+      }
+    ]
+  }
+]

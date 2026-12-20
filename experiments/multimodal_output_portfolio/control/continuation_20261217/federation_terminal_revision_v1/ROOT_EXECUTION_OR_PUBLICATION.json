@@ -1,0 +1,266 @@
+{
+  "commit": {
+    "sha": "2cb1c649daca80cd039375803b9ba4c066eb5b90",
+    "node_id": "C_kwDOTrgxoNoAKDJjYjFjNjQ5ZGFjYTgwY2QwMzkzNzU4MDNiOWJhNGMwNjZlYjViOTA",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-20T16:20:59Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-20T16:20:59Z"
+      },
+      "message": "fix(memory): reserve a terminal federation revision\n\nKeep the ordinary grant limit at 1024 and reserve 1025 for revoke only. Preserve applied migrations with a transactional forward migration, retain extension safeguards, and bind the schema oracle to the independently checked SQLite result. Add lifecycle, migration, rollback and reopen regression coverage; Rust/SQLx CI remains pending.",
+      "tree": {
+        "sha": "e0031010d042a050fded2533295d2d105a8b9544",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e0031010d042a050fded2533295d2d105a8b9544"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/2cb1c649daca80cd039375803b9ba4c066eb5b90",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/2cb1c649daca80cd039375803b9ba4c066eb5b90",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2cb1c649daca80cd039375803b9ba4c066eb5b90",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/2cb1c649daca80cd039375803b9ba4c066eb5b90/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "9b849ab60cb26677831b3fcac409317093e9585e",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/9b849ab60cb26677831b3fcac409317093e9585e",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9b849ab60cb26677831b3fcac409317093e9585e"
+      }
+    ],
+    "stats": {
+      "total": 467,
+      "additions": 462,
+      "deletions": 5
+    },
+    "files": [
+      {
+        "sha": "6dd942d008953ecf4735b2f48278c72322aa7912",
+        "filename": "codex-rs/hepta-memory/migrations/0017_federation_terminal_revision.sql",
+        "status": "added",
+        "additions": 92,
+        "deletions": 0,
+        "changes": 92,
+        "blob_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fmigrations%2F0017_federation_terminal_revision.sql",
+        "raw_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/raw/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fmigrations%2F0017_federation_terminal_revision.sql",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs%2Fhepta-memory%2Fmigrations%2F0017_federation_terminal_revision.sql?ref=2cb1c649daca80cd039375803b9ba4c066eb5b90",
+        "patch": "@@ -0,0 +1,92 @@\n+-- Reserve revision 1025 only for terminating a revision-1024 federation grant.\n+-- Applied migration 0002 and every existing event remain unchanged.\n+-- The migrator owns the transaction; keep foreign-key enforcement enabled.\n+--\n+-- Rebuilding either table would discard extension indexes/triggers attached to\n+-- it. Refuse that upgrade before changing owner data rather than silently drop\n+-- extensions. The compiled migration-16 schema needs no such reconciliation.\n+CREATE TEMP TABLE federation_0017_schema_guard (\n+    compatible INTEGER NOT NULL CHECK (compatible = 1)\n+);\n+INSERT INTO federation_0017_schema_guard (compatible)\n+SELECT NOT EXISTS (\n+    SELECT 1 FROM main.sqlite_schema\n+    WHERE tbl_name IN ('memory_federation_events', 'memory_federation_heads')\n+      AND type IN ('index', 'trigger') AND sql IS NOT NULL\n+      AND NOT (\n+          (type = 'trigger' AND name IN (\n+              'memory_federation_events_no_update',\n+              'memory_federation_events_no_delete'\n+          )) OR\n+          (type = 'index' AND name = 'memory_federation_consumer_heads')\n+      )\n+);\n+DROP TABLE temp.federation_0017_schema_guard;\n+\n+CREATE TABLE memory_federation_events_v17 (\n+    capability_id TEXT NOT NULL,\n+    revision INTEGER NOT NULL CHECK (revision > 0 AND revision <= 1025),\n+    generation INTEGER NOT NULL CHECK (generation > 0),\n+    owner_agent_id TEXT NOT NULL CHECK (length(owner_agent_id) = 36),\n+    consumer_agent_id TEXT NOT NULL CHECK (length(consumer_agent_id) = 36),\n+    scope_kind TEXT NOT NULL CHECK (scope_kind IN ('agent_private', 'workspace_private')),\n+    owner_workspace_sha256 TEXT,\n+    consumer_workspace_sha256 TEXT NOT NULL CHECK (\n+        length(consumer_workspace_sha256) = 64 AND\n+        consumer_workspace_sha256 NOT GLOB '*[^0-9a-f]*'\n+    ),\n+    action TEXT NOT NULL CHECK (action IN ('grant', 'revoke')),\n+    effective_at_unix_seconds INTEGER NOT NULL,\n+    expires_at_unix_seconds INTEGER NOT NULL,\n+    recorded_at_unix_seconds INTEGER NOT NULL,\n+    PRIMARY KEY (capability_id, revision),\n+    CHECK (owner_agent_id != consumer_agent_id),\n+    CHECK (\n+        (scope_kind = 'agent_private' AND owner_workspace_sha256 IS NULL) OR\n+        (scope_kind = 'workspace_private' AND length(owner_workspace_sha256) = 64 AND\n+         owner_workspace_sha256 NOT GLOB '*[^0-9a-f]*')\n+    ),\n+    CHECK (revision <= 1024 OR action = 'revoke'),\n+    CHECK (action = 'revoke' OR expires_at_unix_seconds > effective_at_unix_seconds)\n+) STRICT;\n+\n+CREATE TABLE memory_federation_heads_v17 (\n+    capability_id TEXT PRIMARY KEY,\n+    revision INTEGER NOT NULL CHECK (revision > 0 AND revision <= 1025),\n+    FOREIGN KEY (capability_id, revision)\n+        REFERENCES memory_federation_events_v17(capability_id, revision) ON DELETE RESTRICT\n+) STRICT;\n+\n+INSERT INTO memory_federation_events_v17 (\n+    capability_id, revision, generation, owner_agent_id, consumer_agent_id,\n+    scope_kind, owner_workspace_sha256, consumer_workspace_sha256, action,\n+    effective_at_unix_seconds, expires_at_unix_seconds, recorded_at_unix_seconds\n+)\n+SELECT\n+    capability_id, revision, generation, owner_agent_id, consumer_agent_id,\n+    scope_kind, owner_workspace_sha256, consumer_workspace_sha256, action,\n+    effective_at_unix_seconds, expires_at_unix_seconds, recorded_at_unix_seconds\n+FROM memory_federation_events;\n+\n+INSERT INTO memory_federation_heads_v17 (capability_id, revision)\n+SELECT capability_id, revision FROM memory_federation_heads;\n+\n+-- The old head table is the only compiled foreign-key child of old events.\n+-- Drop the child first; new heads already reference the copied event table.\n+DROP TABLE memory_federation_heads;\n+DROP TABLE memory_federation_events;\n+ALTER TABLE memory_federation_events_v17 RENAME TO memory_federation_events;\n+ALTER TABLE memory_federation_heads_v17 RENAME TO memory_federation_heads;\n+\n+CREATE TRIGGER memory_federation_events_no_update\n+BEFORE UPDATE ON memory_federation_events BEGIN\n+    SELECT RAISE(ABORT, 'memory federation events are immutable');\n+END;\n+\n+CREATE TRIGGER memory_federation_events_no_delete\n+BEFORE DELETE ON memory_federation_events BEGIN\n+    SELECT RAISE(ABORT, 'memory federation events are immutable');\n+END;\n+\n+CREATE INDEX memory_federation_consumer_heads\n+ON memory_federation_events(consumer_agent_id, capability_id, revision);"
+      },
+      {
+        "sha": "d99a75711d30751bbab3da7543659c1f6614329b",
+        "filename": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 3,
+        "changes": 11,
+        "blob_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation.rs",
+        "raw_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/raw/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation.rs",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation.rs?ref=2cb1c649daca80cd039375803b9ba4c066eb5b90",
+        "patch": "@@ -32,6 +32,8 @@ pub const MAX_FEDERATION_CAPABILITIES_PER_STORE: u64 = 128;\n pub const MAX_FEDERATION_CAPABILITY_REVISIONS: u64 = 1024;\n pub const MAX_FEDERATION_GRANT_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;\n pub const MAX_FEDERATION_SOURCES_PER_AGENT: usize = 16;\n+// Reserve one successor only for terminating the last ordinary grant.\n+const MAX_FEDERATION_TERMINAL_REVISION: u64 = MAX_FEDERATION_CAPABILITY_REVISIONS + 1;\n const MAX_FEDERATION_OWNER_LAYOUTS_PER_AGENT: usize = 128;\n const FEDERATION_REFRESH_TIMEOUT: Duration = Duration::from_secs(2);\n \n@@ -434,7 +436,7 @@ impl CognitiveStore {\n         let next_revision = capability.revision.checked_add(1).ok_or_else(|| {\n             CognitiveStoreError::Conflict(\"memory federation revision overflow\".to_string())\n         })?;\n-        if next_revision > MAX_FEDERATION_CAPABILITY_REVISIONS {\n+        if next_revision > MAX_FEDERATION_TERMINAL_REVISION {\n             return Err(CognitiveStoreError::Conflict(\n                 \"memory federation capability exhausted its revision bound\".to_string(),\n             ));\n@@ -1038,6 +1040,7 @@ fn decode_event(\n             .map_err(unavailable)?,\n     )\n     .map_err(CognitiveStoreError::Corrupt)?;\n+    let action = FederationAction::parse(row.try_get(\"action\").map_err(unavailable)?)?;\n     let revision = from_i64(row.try_get(\"revision\").map_err(unavailable)?, \"revision\")?;\n     let generation = from_i64(\n         row.try_get(\"generation\").map_err(unavailable)?,\n@@ -1064,7 +1067,9 @@ fn decode_event(\n     );\n     if capability.id != expected_id\n         || capability.revision == 0\n-        || capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS\n+        || capability.revision > MAX_FEDERATION_TERMINAL_REVISION\n+        || (capability.revision > MAX_FEDERATION_CAPABILITY_REVISIONS\n+            && action != FederationAction::Revoke)\n         || capability.generation == 0\n     {\n         return Err(CognitiveStoreError::Corrupt(\n@@ -1073,7 +1078,7 @@ fn decode_event(\n     }\n     Ok(StoredCapabilityEvent {\n         capability,\n-        action: FederationAction::parse(row.try_get(\"action\").map_err(unavailable)?)?,\n+        action,\n     })\n }\n "
+      },
+      {
+        "sha": "888f549021b72b7d8c1694a8f25f9585cfc807fd",
+        "filename": "codex-rs/hepta-memory/src/cognitive_federation_migration_tests.rs",
+        "status": "added",
+        "additions": 357,
+        "deletions": 0,
+        "changes": 357,
+        "blob_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation_migration_tests.rs",
+        "raw_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/raw/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation_migration_tests.rs",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_federation_migration_tests.rs?ref=2cb1c649daca80cd039375803b9ba4c066eb5b90",
+        "patch": "@@ -0,0 +1,357 @@\n+//! Normal lifecycle and migration regression coverage for the reserved terminal slot.\n+use pretty_assertions::assert_eq;\n+\n+use super::*;\n+use crate::FederatedMemoryReader;\n+use crate::FederationCapabilityState;\n+use crate::FederationConsumerAccess;\n+use crate::FederationGrantRequest;\n+use crate::FederationGrantScope;\n+use crate::MAX_FEDERATION_CAPABILITY_REVISIONS;\n+use crate::RetrievalRequest;\n+use crate::cognitive_test_support::agent_id;\n+use crate::cognitive_test_support::layout;\n+use crate::cognitive_test_support::workspace;\n+\n+const TERMINAL_MIGRATION: &str =\n+    include_str!(\"../migrations/0017_federation_terminal_revision.sql\");\n+\n+type EventRow = (\n+    String,\n+    i64,\n+    i64,\n+    String,\n+    String,\n+    String,\n+    Option<String>,\n+    String,\n+    String,\n+    i64,\n+    i64,\n+    i64,\n+);\n+\n+#[derive(Debug, PartialEq)]\n+struct FederationImage {\n+    events: Vec<EventRow>,\n+    heads: Vec<(String, i64)>,\n+}\n+\n+async fn federation_image(pool: &SqlitePool) -> FederationImage {\n+    let events = sqlx::query_as(\n+        \"SELECT capability_id, revision, generation, owner_agent_id, consumer_agent_id,\n+                scope_kind, owner_workspace_sha256, consumer_workspace_sha256, action,\n+                effective_at_unix_seconds, expires_at_unix_seconds, recorded_at_unix_seconds\n+         FROM memory_federation_events ORDER BY capability_id, revision\",\n+    )\n+    .fetch_all(pool)\n+    .await\n+    .expect(\"all immutable federation fields\");\n+    let heads = sqlx::query_as(\n+        \"SELECT capability_id, revision FROM memory_federation_heads ORDER BY capability_id\",\n+    )\n+    .fetch_all(pool)\n+    .await\n+    .expect(\"all federation heads\");\n+    FederationImage { events, heads }\n+}\n+\n+async fn schema_image(pool: &SqlitePool) -> Vec<(String, String, String, Option<String>)> {\n+    sqlx::query_as(\n+        \"SELECT type, name, tbl_name, sql FROM sqlite_schema ORDER BY type, name, tbl_name\",\n+    )\n+    .fetch_all(pool)\n+    .await\n+    .expect(\"complete logical schema\")\n+}\n+\n+async fn ledger_image(pool: &SqlitePool) -> Vec<(i64, String, String, bool, Vec<u8>, i64)> {\n+    sqlx::query_as(\n+        \"SELECT version, description, CAST(installed_on AS TEXT), success, checksum, execution_time\n+         FROM _sqlx_migrations ORDER BY version\",\n+    )\n+    .fetch_all(pool)\n+    .await\n+    .expect(\"complete migration ledger\")\n+}\n+\n+async fn migration_16_owner(\n+    temp: &tempfile::TempDir,\n+    owner: &AgentId,\n+) -> (CognitiveStore, HeptaAgentLayout) {\n+    let owner_layout = layout(temp, owner);\n+    let pool = open_v2_test_pool(&owner_layout)\n+        .await\n+        .expect(\"original migration-2 fixture\");\n+    let last_legacy_migration = 16;\n+    MIGRATOR\n+        .run_to(last_legacy_migration, &pool)\n+        .await\n+        .expect(\"unchanged migration-16 lineage\");\n+    // This is a private fixture before the latest migration, not a public\n+    // read-only handle or a bypass in ordinary store opening.\n+    let store = CognitiveStore {\n+        pool,\n+        owner_agent_id: owner.clone(),\n+        path: owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME),\n+        _open_guard: None,\n+    };\n+    (store, owner_layout)\n+}\n+\n+fn request(consumer: &AgentId, revision: u64) -> FederationGrantRequest {\n+    let effective = i64::try_from(revision).expect(\"bounded revision\") * 10;\n+    FederationGrantRequest {\n+        consumer_agent_id: consumer.clone(),\n+        scope: FederationGrantScope::new(\n+            CognitiveScope::WorkspacePrivate {\n+                workspace_sha256: workspace(\"terminal.owner\"),\n+            },\n+            workspace(\"terminal.consumer\"),\n+        ),\n+        effective_at_unix_seconds: effective,\n+        expires_at_unix_seconds: effective + 10,\n+    }\n+}\n+\n+#[tokio::test]\n+async fn federation_last_active_revision_survives_migration_and_can_terminate() {\n+    let temp = tempfile::tempdir().expect(\"fixture\");\n+    let owner_id = agent_id(/*suffix*/ 71);\n+    let consumer_id = agent_id(/*suffix*/ 72);\n+    let (legacy, owner_layout) = migration_16_owner(&temp, &owner_id).await;\n+    let access =\n+        CognitiveAccess::workspace_private(owner_id.clone(), workspace(\"terminal.owner\"));\n+    let first = legacy\n+        .grant_federated_recall(&access, &request(&consumer_id, /*revision*/ 1))\n+        .await\n+        .expect(\"initial owner grant\");\n+    let mut last = first.clone();\n+    // Exercise real authorized renewals. Adjacent validity windows never overlap.\n+    for revision in 2..=MAX_FEDERATION_CAPABILITY_REVISIONS {\n+        last = legacy\n+            .grant_federated_recall(&access, &request(&consumer_id, revision))\n+            .await\n+            .expect(\"bounded ordinary renewal\");\n+        assert_eq!(last.revision(), revision);\n+        assert_eq!(last.generation(), revision);\n+    }\n+    let next = request(&consumer_id, MAX_FEDERATION_CAPABILITY_REVISIONS + 1);\n+    assert!(matches!(\n+        legacy.grant_federated_recall(&access, &next).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    sqlx::query(\"CREATE INDEX federation_unrelated_index ON memory_heads(revision)\")\n+        .execute(&legacy.pool)\n+        .await\n+        .expect(\"unrelated legal schema extension\");\n+    let before = federation_image(&legacy.pool).await;\n+    let old_ledger = ledger_image(&legacy.pool).await;\n+    assert_eq!(\n+        before.events.len(),\n+        MAX_FEDERATION_CAPABILITY_REVISIONS as usize\n+    );\n+    legacy.close().await;\n+\n+    let store = CognitiveStore::open(&owner_layout)\n+        .await\n+        .expect(\"ordinary open applies forward migration and exact schema oracle\");\n+    assert_eq!(federation_image(&store.pool).await, before);\n+    let ledger = ledger_image(&store.pool).await;\n+    assert_eq!(&ledger[..old_ledger.len()], old_ledger.as_slice());\n+    assert_eq!(ledger.last().expect(\"migration-17 ledger\").0, 17);\n+    let extension: i64 = sqlx::query_scalar(\n+        \"SELECT COUNT(*) FROM sqlite_schema WHERE name = 'federation_unrelated_index'\",\n+    )\n+    .fetch_one(&store.pool)\n+    .await\n+    .expect(\"unrelated index retained\");\n+    assert_eq!(extension, 1);\n+    assert!(matches!(\n+        store.grant_federated_recall(&access, &next).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    let now = i64::try_from(MAX_FEDERATION_CAPABILITY_REVISIONS).expect(\"bounded\") * 10 + 1;\n+    let reader = FederatedMemoryReader::discover(&owner_layout, &consumer_id, now)\n+        .await\n+        .expect(\"last active grant decodes\")\n+        .pop()\n+        .expect(\"one current reader\");\n+    let consumer =\n+        FederationConsumerAccess::new(consumer_id.clone(), workspace(\"terminal.consumer\"));\n+    reader\n+        .retrieve(&consumer, &RetrievalRequest::new(\"capacity\", now))\n+        .await\n+        .expect(\"active reader remains usable\");\n+    assert!(matches!(\n+        store\n+            .revoke_federated_recall(\n+                &CognitiveAccess::workspace_private(owner_id.clone(), workspace(\"other.owner\")),\n+                &last,\n+                now,\n+            )\n+            .await,\n+        Err(CognitiveStoreError::AccessDenied(_))\n+    ));\n+    assert!(matches!(\n+        store\n+            .revoke_federated_recall(\n+                &CognitiveAccess::agent_private(consumer_id.clone()),\n+                &last,\n+                now,\n+            )\n+            .await,\n+        Err(CognitiveStoreError::AccessDenied(_))\n+    ));\n+    assert!(matches!(\n+        store.revoke_federated_recall(&access, &first, now).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    // SQLite independently reserves the extra slot for a terminal event.\n+    let mut transaction = store.pool.begin().await.expect(\"constraint transaction\");\n+    let ordinary_overflow = sqlx::query(\n+        \"INSERT INTO memory_federation_events\n+         SELECT capability_id, revision + 1, generation + 1, owner_agent_id, consumer_agent_id,\n+                scope_kind, owner_workspace_sha256, consumer_workspace_sha256, action,\n+                effective_at_unix_seconds, expires_at_unix_seconds, recorded_at_unix_seconds\n+         FROM memory_federation_events WHERE capability_id = ? AND revision = ?\",\n+    )\n+    .bind(last.id().as_str())\n+    .bind(i64::try_from(last.revision()).expect(\"bounded\"))\n+    .execute(&mut *transaction)\n+    .await;\n+    assert!(ordinary_overflow.is_err());\n+    transaction.rollback().await.expect(\"constraint rollback\");\n+    assert_eq!(federation_image(&store.pool).await, before);\n+\n+    let terminal = store\n+        .revoke_federated_recall_by_id(&access, last.id(), now)\n+        .await\n+        .expect(\"last grant has a reserved terminal successor\");\n+    assert_eq!(terminal.capability_id, *last.id());\n+    assert_eq!(terminal.generation, last.generation());\n+    assert_eq!(terminal.revision, MAX_FEDERATION_CAPABILITY_REVISIONS + 1);\n+    let status = store\n+        .federation_capability_status(last.id())\n+        .await\n+        .expect(\"terminal decode\")\n+        .expect(\"terminal head\");\n+    assert_eq!(status.state, FederationCapabilityState::Revoked);\n+    assert_eq!(status.capability.revision(), terminal.revision);\n+    assert_eq!(status.capability.generation(), last.generation());\n+    assert!(matches!(\n+        reader\n+            .retrieve(&consumer, &RetrievalRequest::new(\"capacity\", now))\n+            .await,\n+        Err(CognitiveStoreError::AccessDenied(_))\n+    ));\n+    assert!(\n+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, now)\n+            .await\n+            .expect(\"revoked discover\")\n+            .is_empty()\n+    );\n+    assert!(matches!(\n+        store.revoke_federated_recall(&access, &last, now).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    assert!(matches!(\n+        store\n+            .revoke_federated_recall_by_id(&access, last.id(), now)\n+            .await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    assert!(matches!(\n+        store.grant_federated_recall(&access, &next).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    let after = federation_image(&store.pool).await;\n+    assert_eq!(&after.events[..before.events.len()], before.events.as_slice());\n+    assert_eq!(after.events.len(), before.events.len() + 1);\n+    assert_eq!(after.events.last().expect(\"terminal row\").8, \"revoke\");\n+    assert_eq!(after.heads, vec![(last.id().as_str().to_string(), 1025)]);\n+    drop(reader);\n+    store.close().await;\n+\n+    let reopened = CognitiveStore::open(&owner_layout)\n+        .await\n+        .expect(\"terminal survives ordinary reopen\");\n+    assert_eq!(federation_image(&reopened.pool).await, after);\n+    assert_eq!(\n+        reopened\n+            .federation_capability_status(last.id())\n+            .await\n+            .expect(\"reopened status\")\n+            .expect(\"retained identity\")\n+            .state,\n+        FederationCapabilityState::Revoked\n+    );\n+    assert!(matches!(\n+        reopened.grant_federated_recall(&access, &next).await,\n+        Err(CognitiveStoreError::Conflict(_))\n+    ));\n+    let anchor = reopened\n+        .recovery_anchor()\n+        .await\n+        .expect(\"new current schema witness\");\n+    assert_eq!(anchor.schema_digest.as_str(), REQUIRED_SCHEMA_ORACLE_SHA256);\n+    reopened.close().await;\n+}\n+\n+#[tokio::test]\n+async fn federation_forward_rebuild_rolls_back_without_changing_history_or_ledger() {\n+    let temp = tempfile::tempdir().expect(\"fixture\");\n+    let owner = agent_id(/*suffix*/ 73);\n+    let consumer = agent_id(/*suffix*/ 74);\n+    let (store, _) = migration_16_owner(&temp, &owner).await;\n+    let access = CognitiveAccess::workspace_private(owner, workspace(\"terminal.owner\"));\n+    let initial = store\n+        .grant_federated_recall(&access, &request(&consumer, /*revision*/ 1))\n+        .await\n+        .expect(\"initial grant\");\n+    store\n+        .revoke_federated_recall(&access, &initial, /*revoked_at_unix_seconds*/ 11)\n+        .await\n+        .expect(\"ordinary revoke\");\n+    let renewed = store\n+        .grant_federated_recall(&access, &request(&consumer, /*revision*/ 3))\n+        .await\n+        .expect(\"ordinary post-revoke grant remains eligible\");\n+    assert_eq!((renewed.revision(), renewed.generation()), (3, 2));\n+    let before = federation_image(&store.pool).await;\n+    let schema = schema_image(&store.pool).await;\n+    let ledger = ledger_image(&store.pool).await;\n+    let mut tx = store.pool.begin().await.expect(\"migration transaction\");\n+    sqlx::raw_sql(TERMINAL_MIGRATION)\n+        .execute(&mut *tx)\n+        .await\n+        .expect(\"normal forward SQL\");\n+    tx.rollback().await.expect(\"explicit migration rollback\");\n+    assert_eq!(federation_image(&store.pool).await, before);\n+    assert_eq!(schema_image(&store.pool).await, schema);\n+    assert_eq!(ledger_image(&store.pool).await, ledger);\n+    store.close().await;\n+}\n+\n+#[tokio::test]\n+async fn federation_extension_guard_preserves_custom_objects_and_prior_migration_state() {\n+    let temp = tempfile::tempdir().expect(\"fixture\");\n+    let owner = agent_id(/*suffix*/ 75);\n+    let (store, _) = migration_16_owner(&temp, &owner).await;\n+    sqlx::raw_sql(\n+        \"CREATE INDEX federation_local_extension ON memory_federation_events(generation);\n+         CREATE TRIGGER federation_local_observation AFTER INSERT ON memory_federation_heads\n+         BEGIN SELECT 1; END;\",\n+    )\n+    .execute(&store.pool)\n+    .await\n+    .expect(\"legal local extensions\");\n+    let schema = schema_image(&store.pool).await;\n+    let ledger = ledger_image(&store.pool).await;\n+    let before = federation_image(&store.pool).await;\n+    assert!(MIGRATOR.run(&store.pool).await.is_err());\n+    assert_eq!(schema_image(&store.pool).await, schema);\n+    assert_eq!(ledger_image(&store.pool).await, ledger);\n+    assert_eq!(federation_image(&store.pool).await, before);\n+    store.close().await;\n+}"
+      },
+      {
+        "sha": "5576a8cb580c331e734b35ba30cf353d195c6030",
+        "filename": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 1,
+        "changes": 5,
+        "blob_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_schema_tests.rs",
+        "raw_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/raw/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_schema_tests.rs",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_schema_tests.rs?ref=2cb1c649daca80cd039375803b9ba4c066eb5b90",
+        "patch": "@@ -52,7 +52,7 @@ async fn assert_original_schema_selection(pool: &SqlitePool) {\n     let batched = read_required_schema_objects(pool)\n         .await\n         .expect(\"bounded schema batch\");\n-    assert_eq!(batched.len(), 131, \"the migration-16 schema inventory\");\n+    assert_eq!(batched.len(), 131, \"the unchanged required schema inventory\");\n     for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {\n         // This is the original production statement, including its unordered\n         // first-row selection when a table and trigger share a name.\n@@ -148,3 +148,6 @@ async fn batched_schema_lookup_preserves_extra_same_name_missing_and_wrong_class\n     ));\n     pool.close().await;\n }\n+\n+#[path = \"cognitive_federation_migration_tests.rs\"]\n+mod federation_terminal;"
+      },
+      {
+        "sha": "ca7d29e35dd7faa44334e3cab33de160e7e12812",
+        "filename": "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "blob_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_store.rs",
+        "raw_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/raw/2cb1c649daca80cd039375803b9ba4c066eb5b90/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_store.rs",
+        "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs%2Fhepta-memory%2Fsrc%2Fcognitive_store.rs?ref=2cb1c649daca80cd039375803b9ba4c066eb5b90",
+        "patch": "@@ -203,7 +203,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[\n     (\"cognitive_operation_dispatch_claims_expiry_lookup\", \"index\"),\n ];\n const REQUIRED_SCHEMA_ORACLE_SHA256: &str =\n-    \"8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8\";\n+    \"1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14\";\n \n #[derive(Debug, thiserror::Error)]\n pub enum CognitiveStoreError {"
+      }
+    ]
+  },
+  "branch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"ref\":\"refs/heads/fix/federation-terminal-revision-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoANHJlZnMvaGVhZHMvZml4L2ZlZGVyYXRpb24tdGVybWluYWwtcmV2aXNpb24tNzIyZDI5ODc\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/federation-terminal-revision-722d2987\",\"object\":{\"sha\":\"2cb1c649daca80cd039375803b9ba4c066eb5b90\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/2cb1c649daca80cd039375803b9ba4c066eb5b90\"}}",
+      "title": "federation-terminal-revision-722d2987",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/federation-terminal-revision-722d2987",
+      "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/federation-terminal-revision-722d2987",
+      "display_title": "federation-terminal-revision-722d2987",
+      "structuredContent": {
+        "title": "federation-terminal-revision-722d2987",
+        "content": "{\"ref\":\"refs/heads/fix/federation-terminal-revision-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoANHJlZnMvaGVhZHMvZml4L2ZlZGVyYXRpb24tdGVybWluYWwtcmV2aXNpb24tNzIyZDI5ODc\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/federation-terminal-revision-722d2987\",\"object\":{\"sha\":\"2cb1c649daca80cd039375803b9ba4c066eb5b90\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/2cb1c649daca80cd039375803b9ba4c066eb5b90\"}}",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/federation-terminal-revision-722d2987"
+      }
+    },
+    "isError": false
+  },
+  "pr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8692",
+      "number": 8692,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": true,
+      "body": "An active federation grant at revision 1024 currently has no valid successor slot for revocation. This leaves the normal grant lifecycle unable to terminate at its supported limit.\n\nThis change keeps ordinary grants capped at 1024 and reserves revision 1025 exclusively for revoke. It updates the decoder, adds transactional forward migration 0017 without editing any applied migration, preserves existing event fields and heads, and binds the required-schema oracle to the actual migrated schema. Same-table extension indexes or triggers cause a rollback before the rebuild, so they are not silently discarded.\n\nRegression coverage exercises the actual owner API lifecycle, the final active grant, terminal-only behavior, stale/incorrect access rejection, reopen, migration ledger retention, explicit rollback, and extension protection.\n\nValidation completed: one isolated SQLite 3.55.0 execution reproduced the original 16-migration oracle, checked 1024 retained events and the revoke-only successor, and passed 1797 checks. An independent receiver passed 1970 checks and recomputed both 131-object schema identities. Full five-file patch/postimage verification passed against main 9b849ab60cb26677831b3fcac409317093e9585e.\n\nValidation pending: repository just fmt, just test -p codex-hepta-memory, and the original Rust/SQLx/build/lint CI. This PR remains a draft until those gates finish. The Python SQLite checks do not substitute for Rust API or bundled-SQLite validation. Upgraded databases require the new schema identity and a fresh current recovery witness; this change does not rewrite old recovery evidence.",
+      "title": "fix(memory): reserve a revoke-only terminal federation revision",
+      "base": "main",
+      "base_sha": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "head": "fix/federation-terminal-revision-722d2987",
+      "head_sha": "2cb1c649daca80cd039375803b9ba4c066eb5b90",
+      "head_repo_id": 1320694176,
+      "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "ProfHepta",
+        "name": "ProfHepta",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "id": 102159240
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-20T16:22:24Z",
+      "updated_at": "2026-12-20T16:22:24Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 1,
+      "changed_files": 5,
+      "additions": 462,
+      "deletions": 5,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8692",
+      "display_title": "fix(memory): reserve a revoke-only terminal federation revision"
+    },
+    "isError": false
+  },
+  "ci": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 50649734088,
+            "name": "blocking-ci",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 44495,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649734088/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649734088/logs",
+            "workflow_id": 336746106
+          },
+          {
+            "id": 50649733971,
+            "name": "v8-canary",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 44172,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649733971/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649733971/logs",
+            "workflow_id": 336746138
+          },
+          {
+            "id": 50649734028,
+            "name": "Hepta architecture convergence",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 31172,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649734028/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50649734028/logs",
+            "workflow_id": 344551465
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+}

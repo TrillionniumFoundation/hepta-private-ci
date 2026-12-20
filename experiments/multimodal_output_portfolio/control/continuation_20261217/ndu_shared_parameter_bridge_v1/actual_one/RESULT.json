@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.ndu.shared-parameter-bridge.functional-result.v1",
+  "input": {
+    "bytes": 1270,
+    "sha256": "695f6a982194dbda58c036e415c7d3010c9519bc14a3243c4cdb6aed571082d8",
+    "git_blob": "d5900ecd7ece1ec083678bab0c30af95446f2976"
+  },
+  "sources": [
+    {
+      "path": "neural_ndu_bridge.py",
+      "bytes": 8779,
+      "sha256": "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6",
+      "git_blob": "9ec11c09d1b2016801296f6d8518a77df92aaa7b"
+    },
+    {
+      "path": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f"
+    },
+    {
+      "path": "test_neural_ndu_bridge.py",
+      "bytes": 10023,
+      "sha256": "8eebb408f0423399e48582d224abd9f19eca3e04e1f5d14d6cd2321e318342ad",
+      "git_blob": "396b5fc4ca0fba43a0fbe9205c4a69dcd4b47529"
+    },
+    {
+      "path": "run_functional.py",
+      "bytes": 3780,
+      "sha256": "9bb8d33d4162e30063cb795d24dc5b7b1bd34921ccc971f5c4c3d5ada24aab49",
+      "git_blob": "31265d4459c62271b5794cb41c73f77c541b3bcb"
+    }
+  ],
+  "tests_run": 8,
+  "passed": 6,
+  "failures": [],
+  "errors": [],
+  "skipped": [
+    [
+      "test_optional_torch_first_order_bridge (test_neural_ndu_bridge.SharedBridgeTests.test_optional_torch_first_order_bridge)",
+      "PyTorch is not installed in this runtime"
+    ],
+    [
+      "test_optional_torch_unrepresentable_float32_vjp_is_rejected (test_neural_ndu_bridge.SharedBridgeTests.test_optional_torch_unrepresentable_float32_vjp_is_rejected)",
+      "PyTorch is not installed in this runtime"
+    ]
+  ],
+  "successful_available_checks": true,
+  "torch_installed": false,
+  "torch_execution_complete": false,
+  "metrics": {
+    "shared_gradient_cases": [
+      {
+        "seed": 7,
+        "parameters": 24,
+        "maximum_absolute_gradient_error": 1.5266862047561697e-11,
+        "maximum_implicit_residual": 1.1102230246251565e-16,
+        "value_before": 0.784474651826904,
+        "value_after_single_small_gradient_step": 0.784474840278099,
+        "gradient_norms_encoder_flow_decoder_policy": [
+          0.0013560858376957217,
+          0.0018256012226509992,
+          0.013536900367030175,
+          0.00018277016095171706
+        ],
+        "scope": "synthetic numeric Jacobian fixture; not trained media-model quality"
+      },
+      {
+        "seed": 23,
+        "parameters": 24,
+        "maximum_absolute_gradient_error": 1.200897541131507e-11,
+        "maximum_implicit_residual": 1.1102230246251565e-16,
+        "value_before": 0.7828630176046583,
+        "value_after_single_small_gradient_step": 0.7828634446654376,
+        "gradient_norms_encoder_flow_decoder_policy": [
+          0.0017820812244238825,
+          0.004627333809721242,
+          0.02002112821759056,
+          0.0012787923367085538
+        ],
+        "scope": "synthetic numeric Jacobian fixture; not trained media-model quality"
+      },
+      {
+        "seed": 101,
+        "parameters": 24,
+        "maximum_absolute_gradient_error": 1.0800325911386466e-11,
+        "maximum_implicit_residual": 0.0,
+        "value_before": 0.7754168217367786,
+        "value_after_single_small_gradient_step": 0.7754194187081438,
+        "gradient_norms_encoder_flow_decoder_policy": [
+          0.020868634906929678,
+          0.037812137066030496,
+          0.02674543499160565,
+          0.004060751392774571
+        ],
+        "scope": "synthetic numeric Jacobian fixture; not trained media-model quality"
+      }
+    ],
+    "floor_mixture": {
+      "maximum_absolute_gradient_error": 6.8723846058382776e-12,
+      "incorrect_softmax_chain_error_norm": 0.03107757165465414
+    }
+  },
+  "actual_media_model_trained": false,
+  "native_hia_executed": false,
+  "cpu_seconds": 0.850169475,
+  "wall_seconds": 1.992321196001285
+}

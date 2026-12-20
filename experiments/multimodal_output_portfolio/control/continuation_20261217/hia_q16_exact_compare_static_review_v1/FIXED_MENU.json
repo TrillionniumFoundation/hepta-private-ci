@@ -1,0 +1,171 @@
+{
+  "schema": "hia_q16_exact_compare_static_review_v1_fixed_menu",
+  "state": "STATIC_NOT_EXECUTED_NO_NATIVE_CODE_SUPPLIED",
+  "Q": 65536,
+  "alpha": "1/4",
+  "F_linear": "9/8",
+  "F_cubic": "1/32",
+  "input_domain": "integer 0<=p,a,b<=65536; all arithmetic operands u64",
+  "cases": [
+    {
+      "id": "Z_all_zero",
+      "p": 0,
+      "a": 0,
+      "b": 0,
+      "expected_k": 0,
+      "exact_C": "0/1"
+    },
+    {
+      "id": "O_left_deterministic_one",
+      "p": 65536,
+      "a": 65536,
+      "b": 0,
+      "exact_C": "1/1"
+    },
+    {
+      "id": "O_right_deterministic_one",
+      "p": 0,
+      "a": 0,
+      "b": 65536,
+      "exact_C": "1/1"
+    },
+    {
+      "id": "V_max_variance",
+      "p": 32768,
+      "a": 0,
+      "b": 65536,
+      "exact_C": "7/16"
+    },
+    {
+      "id": "V_max_variance_swapped",
+      "p": 32768,
+      "a": 65536,
+      "b": 0,
+      "exact_C": "7/16"
+    },
+    {
+      "id": "R_rare_unit",
+      "p": 1,
+      "a": 65536,
+      "b": 0,
+      "expected_k": 0,
+      "true_U_strictly_positive": true
+    },
+    {
+      "id": "R_rare_tiny",
+      "p": 1,
+      "a": 1,
+      "b": 0,
+      "expected_k": 0,
+      "true_U_strictly_positive": true
+    },
+    {
+      "id": "E_equal_payoffs_exact_root",
+      "p": 21845,
+      "a": 37120,
+      "b": 37120,
+      "exact_C": "145/256",
+      "exact_U": "1/2",
+      "expected_k": 32768
+    },
+    {
+      "id": "D_both_remainders",
+      "p": 32769,
+      "a": 65536,
+      "b": 1
+    },
+    {
+      "id": "D_both_remainders_swapped",
+      "p": 32767,
+      "a": 1,
+      "b": 65536
+    },
+    {
+      "id": "M_moderate_exact_C",
+      "p": 16384,
+      "a": 16384,
+      "b": 49152,
+      "exact_C": "157/256"
+    },
+    {
+      "id": "Z_unused_high_payoff",
+      "p": 0,
+      "a": 65536,
+      "b": 0,
+      "exact_C": "0/1",
+      "expected_k": 0
+    },
+    {
+      "id": "MONO_a1024",
+      "p": 32768,
+      "a": 1024,
+      "b": 0,
+      "C_times_Q": "511/1",
+      "expected_k": 454,
+      "old_separate_rounding_k": 454
+    },
+    {
+      "id": "MONO_a1025",
+      "p": 32768,
+      "a": 1025,
+      "b": 0,
+      "C_times_Q_integer_part": 511,
+      "C_times_Q_fractional_part": "522239/1048576",
+      "expected_k": 454,
+      "old_separate_rounding_k": 453
+    }
+  ],
+  "case_count": 14,
+  "greedy_comparisons_per_case": 16,
+  "greedy_comparisons_total": 224,
+  "required_pairs": [
+    {
+      "ids": [
+        "O_left_deterministic_one",
+        "O_right_deterministic_one"
+      ],
+      "relation": "same exact U and same k"
+    },
+    {
+      "ids": [
+        "V_max_variance",
+        "V_max_variance_swapped"
+      ],
+      "relation": "same exact U and same k"
+    },
+    {
+      "ids": [
+        "D_both_remainders",
+        "D_both_remainders_swapped"
+      ],
+      "relation": "same exact U and same k"
+    },
+    {
+      "ids": [
+        "MONO_a1024",
+        "MONO_a1025"
+      ],
+      "relation": "true U strictly increases; new k=454 in both; old k decreased"
+    }
+  ],
+  "checker_requirements": [
+    "Read actual native scalar result, no prefilled expected result substituted",
+    "Reconstruct exact encoded-input C with independent integer/Fraction arithmetic",
+    "Verify canonical C quotient/remainder and bounds from the static proof",
+    "Verify 0<=k<Q and F(k/Q)<=C<F((k+1)/Q) exactly; no inverse or floating solver required",
+    "Preserve positive-real-U cases whose grid lower is zero",
+    "Record exact-root equality acceptance and payoff-monotonicity regression pair",
+    "Whole source/compiled artifact/profile/input/output pins and normal native terminal required"
+  ],
+  "scope_limits": {
+    "actual_native_execution": false,
+    "full_domain_lowering_refinement_tool_claim": false,
+    "complete_kernel_exceeds_reported_64_ops_scope": true,
+    "original_eta_one_over_64_profile": false,
+    "original_model_optimality_gap_changed": false,
+    "multiple_branch_pair_folding": false,
+    "native_HIA_self_hosting_claim": false
+  },
+  "budget_status": "ROOT must freeze actual resource and launch contract with the source/ABI; this file is a static fixed menu only.",
+  "observed_results": null
+}

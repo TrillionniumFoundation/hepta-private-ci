@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.federation-terminal.schema-probe.process.v1",
+  "tool": "exec_command",
+  "arguments": {
+    "cmd": "python -I '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/derive_schema_oracle.py' --input '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/SCHEMA_PROBE_INPUT.json'",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2000
+  },
+  "source_pin": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/derive_schema_oracle.py",
+    "bytes": 16559,
+    "sha256": "cbd84b6a0044fdb6d3960e446d6e7c58dfd762cc8cf8484d392676c8df19d6f9",
+    "git_blob": "24dbd9ac9d12347bded88eb09c0181b288cdd0f0"
+  },
+  "input_pin": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/SCHEMA_PROBE_INPUT.json",
+    "bytes": 7911,
+    "sha256": "71eb9a0a4cd4abb0a33952920b703a2b7b4455905ec1e89ea3f7e6ee752d5bba",
+    "git_blob": "af5380666ad1dcf54883aacd24b0e0c1e418360b"
+  },
+  "required_before_dispatch": [
+    "ROOT full source/delta/input review",
+    "All source and old migration pins verified",
+    "Output actual_schema_one absent",
+    "No mutation of production database or repository refs"
+  ],
+  "root_only": true,
+  "child_executions": 0
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hepta-batch19-preparation-history-v1",
+  "root_accepted_at_start": 843,
+  "batch18_candidate_at_start": 893,
+  "root_accepted_after_normal_review": 893,
+  "root_review_git_blob": "40cd08357ed70fc4eea229e0a6977d70aaac77d0",
+  "original_selection_unchanged": true,
+  "source_fetch_errors": [],
+  "known_aborted_before_dispatch": [
+    {
+      "event": "An earlier source-read orchestration call was interrupted by a new message before dispatch and repeated once normally.",
+      "credit": 0,
+      "tool_effect": false
+    },
+    {
+      "event": "First post-compaction state-read call aborted before dispatch; second completed normally.",
+      "credit": 0,
+      "tool_effect": false
+    }
+  ],
+  "truncation": {
+    "rejected_id": "b19r055",
+    "range": [
+      1501,
+      1800
+    ],
+    "replacement_ids": [
+      "b19r056",
+      "b19r057"
+    ],
+    "credit": 0,
+    "reason": "Output exceeded available model context."
+  },
+  "early_progress_checkpoint": {
+    "file": "READ_PROGRESS_026.json",
+    "bytes": 62771,
+    "sha256": "39e9bd344a6ee1bcbd00f6a62e2ceb0c5adb4ac5d0b724dd115385283a739f3c",
+    "scope": "Historical metadata only; superseded by final complete ledger; not additional source credit."
+  },
+  "science_executed": false,
+  "project_tests_executed": false,
+  "H_called": false,
+  "ref_changed": false
+}

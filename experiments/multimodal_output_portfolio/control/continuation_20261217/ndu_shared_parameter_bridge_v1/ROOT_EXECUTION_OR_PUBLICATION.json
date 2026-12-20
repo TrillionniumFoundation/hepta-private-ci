@@ -1,0 +1,23 @@
+{
+  "original_request": {
+    "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -I '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_shared_parameter_bridge_v1/run_functional.py' --input '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_shared_parameter_bridge_v1/INPUT.json'",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "original_launch": {
+    "chunk_id": "52d895",
+    "wall_time_seconds": 1.001126143,
+    "session_id": 32026,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "original_terminal": {
+    "chunk_id": "40ba43",
+    "wall_time_seconds": 0.000019289,
+    "exit_code": 0,
+    "original_token_count": 156,
+    "output": "{\"result\": {\"bytes\": 3854, \"sha256\": \"0567b0bf592f174aec60ebee37ee04bead1082b8b148708608d70c418bf6115a\", \"git_blob\": \"f0410067a2c35e3d4ed4927e650552e8c97e4ffa\"}, \"tests_run\": 8, \"passed\": 6, \"skipped\": [[\"test_optional_torch_first_order_bridge (test_neural_ndu_bridge.SharedBridgeTests.test_optional_torch_first_order_bridge)\", \"PyTorch is not installed in this runtime\"], [\"test_optional_torch_unrepresentable_float32_vjp_is_rejected (test_neural_ndu_bridge.SharedBridgeTests.test_optional_torch_unrepresentable_float32_vjp_is_rejected)\", \"PyTorch is not installed in this runtime\"]], \"successful_available_checks\": true}\n"
+  }
+}

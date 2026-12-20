@@ -1,0 +1,70 @@
+{
+  "schema": "batch18-roster-fixed-key-size-lower-bound-v1",
+  "source_protocol_git_blob": "8745d6640b0e2d8e8b758a230ccd8c9f5317f8e2",
+  "source_daemon_git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+  "field_names": {
+    "status": [
+      "agent_id",
+      "lifecycle",
+      "lifecycle_generation",
+      "active",
+      "healthy",
+      "process_id",
+      "spawn_generation",
+      "runtime_generation",
+      "current_release",
+      "previous_release",
+      "release_change_pending",
+      "control_fence",
+      "matrix"
+    ],
+    "fence": [
+      "agent_id",
+      "supervisor_epoch",
+      "lifecycle",
+      "lifecycle_generation",
+      "spawn_generation",
+      "runtime_generation",
+      "current_release",
+      "previous_release",
+      "release_change_pending",
+      "state_digest"
+    ],
+    "matrix": [
+      "configured",
+      "active",
+      "healthy",
+      "degraded",
+      "process_id",
+      "attached_agent_generation",
+      "binding_revision",
+      "restart_attempt",
+      "last_error"
+    ]
+  },
+  "parts": {
+    "status": {
+      "fields": 13,
+      "key_characters": 166,
+      "fixed_key_syntax_bytes": 219
+    },
+    "fence": {
+      "fields": 10,
+      "key_characters": 152,
+      "fixed_key_syntax_bytes": 193
+    },
+    "matrix": {
+      "fields": 9,
+      "key_characters": 107,
+      "fixed_key_syntax_bytes": 144
+    }
+  },
+  "per_status_fixed_key_syntax_bytes": 556,
+  "legal_max_roster": 256,
+  "lower_bound_for_256_statuses": 142336,
+  "frame_bound": 65536,
+  "values_envelope_list_commas_newline_all_omitted_for_conservative_bound": true,
+  "source_execution": false,
+  "network_requests": false,
+  "meaning": "Pure ASCII key-length arithmetic on explicitly present serde fields, not serialization/execution or a remote reproduction. Even ignoring all values and outer envelope, 256 complete status objects cannot fit the declared response frame."
+}

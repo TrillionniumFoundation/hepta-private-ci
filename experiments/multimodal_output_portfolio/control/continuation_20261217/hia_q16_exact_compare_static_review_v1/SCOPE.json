@@ -1,0 +1,38 @@
+{
+  "schema": "hia_q16_exact_compare_static_review_v1_scope",
+  "status": "STATIC_MATHEMATICAL_REVIEW_AND_FIXED_MENU_COMPLETE",
+  "original_proposal": "Separate floor(mean) and ceil(risk); valid lower bound but payoff nonmonotone; retained as a static counterexample, never executed here",
+  "replacement": "Exact CE*Q canonical quotient/remainder and exact polynomial lexicographic comparison; 16 bits returns floor(Q*U)",
+  "proved_domain": "All integers 0<=p,a,b<=65536 under exact u64 semantics and the specified expression ordering",
+  "proved_error": "0<=U-k/Q<1/Q",
+  "monotonicity": "Nondecreasing in each encoded payoff for fixed p",
+  "profile": {
+    "alpha": "1/4",
+    "F_linear": "9/8",
+    "F_cubic": "1/32",
+    "same_as_original_eta_one_over_64": false
+  },
+  "peer_review": {
+    "reviewer": "promise_finalize_v3",
+    "scope": "Message-level independent static checks of quotient/remainder identity, borrow subtraction safety, common denominator, greedy correctness and monotonicity; no source/lowering read or execution",
+    "original_and_revised_formulas_checked": true
+  },
+  "native_capability": {
+    "root_reported_full_domain_profile_max_ops": 64,
+    "complete_kernel_exceeds_scope": true,
+    "actual_profile_manifest_read_by_this_reviewer": false,
+    "tool_full_domain_lowering_refinement_claim": false
+  },
+  "scientific_execution": 0,
+  "H_calls": 0,
+  "AST_compile_candidate_import": 0,
+  "native_source_supplied": false,
+  "actual_outputs": null,
+  "original_model_bound_or_threshold_changes": false,
+  "remaining_bindings": [
+    "Actual HIA source and supported typed-operation profile",
+    "Compiler/IR/native artifact/ABI/encoding evidence",
+    "Frozen resource/input/unique ROOT launch contract",
+    "All original native outputs and independent exact receiver"
+  ]
+}

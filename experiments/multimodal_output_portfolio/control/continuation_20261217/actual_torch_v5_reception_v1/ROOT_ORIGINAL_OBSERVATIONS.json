@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.root.actual-torch-v5.original-observations.v1",
+  "science_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5/launch.py\",\n      \"--source-sha256\",\n      \"0bb0e8746577ceddbe07e59bd285f94f7ef153b0abab4f0133675d251ac47481\",\n      \"--input-sha256\",\n      \"9546b901a9dee59873abdc38fdae4a162d68af8c43109ad2974439cb34ce7fb7\"\n    ],\n    \"created_unix_ms\": 1797785772332,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a29461e12c-d253-17a\",\n    \"idempotency_key\": \"ndu-two-stage-index3-torch-observable-science-v5\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29461e12c-d253-17a\",\n    \"request_digest\": \"12b18eb12048c452066672201b9ed28d57d98d622da879dc1e2ce41b641c0987\",\n    \"request_fingerprint\": 1347014654962484306,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29461e12c-d253-17a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29461e12c-d253-17a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "science_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797785787048,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29461e12c-d253-17a\",\n  \"launch_nonce\": \"d7cd5d91be06ce0c20acc9be9407019f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 159,\n      \"stored\": 159\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "science_original_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29461e12c-d253-17a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c657465223a20747275652c2022657869745f636f6465223a20302c2022736368656d61223a202268657074612e74776f2d73746167652d696e646578332e746f7263682d6465736b746f702d636172726965722e7631222c2022736369656e74696669635f73746172745f617474656d707473223a20312c2022756e69745f73746f707065645f6f62736572766564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 159,\n    \"offset\": 0,\n    \"size\": 159,\n    \"text\": \"{\\\"complete\\\": true, \\\"exit_code\\\": 0, \\\"schema\\\": \\\"hepta.two-stage-index3.torch-desktop-carrier.v1\\\", \\\"scientific_start_attempts\\\": 1, \\\"unit_stopped_observed\\\": true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "receiver_request": {
+    "cmd": "python .audit_tmp/actual_torch_v5_reception_v1/ROOT_RECEIVE.py",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "login": false,
+    "max_output_tokens": 6500,
+    "yield_time_ms": 1000
+  },
+  "receiver_launch": {
+    "chunk_id": "a2e8ac",
+    "wall_time_seconds": 1.001313264,
+    "session_id": 27728,
+    "original_token_count": 1158,
+    "output": "{\"schema\": \"hepta.root.actual-torch-v5.independent-reception.v1\", \"normal\": true, \"checks\": 51520, \"original_job\": \"1a29461e12c-d253-17a\", \"scientific_start_attempts\": 1, \"original_normal_exit\": 0, \"scientific_files\": 7, \"scientific_bytes\": 597743, \"actual_policy_calls\": 144, \"independently_checked_quality_rows\": 192, \"independently_checked_recursive_roots\": 144, \"decimal_working_precision\": 80, \"maximum_recursive_binary64_difference\": \"1.510164869695075705954181528533998521716662100522523002979558191E-16\", \"scope\": \"Actual fixed index3 Torch policy forward on saved states; exact received-law reconstruction and independent higher-precision NDU check.\", \"summaries\": [{\"label\": \"incumbent_677d\", \"law\": \"continuous_q\", \"means\": {\"mean\": 0.7213413620417234, \"recursive_mean_variance\": 0.7203900411652043, \"implicit_cubic_q8over9\": 0.5922500557259268}, \"failed_floors\": [{\"context\": 0, \"mode\": \"image\", \"margin\": \"-2.1485970300764155e-07\"}, {\"context\": 0, \"mode\": \"audio\", \"margin\": \"-8.22106338514986e-08\"}, {\"context\": 1, \"mode\": \"image\", \"margin\": \"-8.988675322960071e-07\"}, {\"context\": 1, \"mode\": \"audio\", \"margin\": \"-6.639173798706448e-08\"}, {\"context\": 1, \"mode\": \"video\", \"margin\": \"-2.196115265269966e-08\"}, {\"context\": 2, \"mode\": \"image\", \"margin\": \"-4.3954498210178874e-07\"}, {\"context\": 2, \"mode\": \"audio\", \"margin\": \"-7.256265300646455e-08\"}, {\"context\": 2, \"mode\": \"video\", \"margin\": \"-3.721231963085773e-07\"}, {\"context\": 3, \"mode\": \"video\", \"margin\": \"-2.487762913951941e-07\"}, {\"context\": 4, \"mode\": \"image\", \"margin\": \"-1.0328160441967902e-06\"}, {\"context\": 4, \"mode\": \"audio\", \"margin\": \"-3.649525994993554e-08\"}, {\"context\": 5, \"mode\": \"audio\", \"margin\": \"-1.9137726372254636e-08\"}, {\"context\": 6, \"mode\": \"image\", \"margin\": \"-6.460522948817308e-07\"}, {\"context\": 6, \"mode\": \"audio\", \"margin\": \"-3.6075563910945535e-08\"}, {\"context\": 7, \"mode\": \"image\", \"margin\": \"-4.5025892815601943e-07\"}, {\"context\": 7, \"mode\": \"audio\", \"margin\": \"-6.661477964062658e-08\"}]}, {\"label\": \"incumbent_677d\", \"law\": \"fine64_q\", \"means\": {\"mean\": 0.7213413620417234, \"recursive_mean_variance\": 0.7203900411652043, \"implicit_cubic_q8over9\": 0.5922500557259268}, \"failed_floors\": [{\"context\": 0, \"mode\": \"image\", \"margin\": \"-2.1485970300764155e-07\"}, {\"context\": 0, \"mode\": \"audio\", \"margin\": \"-8.22106338514986e-08\"}, {\"context\": 1, \"mode\": \"image\", \"margin\": \"-8.988675322960071e-07\"}, {\"context\": 1, \"mode\": \"audio\", \"margin\": \"-6.639173798706448e-08\"}, {\"context\": 1, \"mode\": \"video\", \"margin\": \"-2.196115265269966e-08\"}, {\"context\": 2, \"mode\": \"image\", \"margin\": \"-4.3954498210178874e-07\"}, {\"context\": 2, \"mode\": \"audio\", \"margin\": \"-7.256265300646455e-08\"}, {\"context\": 2, \"mode\": \"video\", \"margin\": \"-3.721231963085773e-07\"}, {\"context\": 3, \"mode\": \"video\", \"margin\": \"-2.487762913951941e-07\"}, {\"context\": 4, \"mode\": \"image\", \"margin\": \"-1.0328160441967902e-06\"}, {\"context\": 4, \"mode\": \"audio\", \"margin\": \"-3.649525994993554e-08\"}, {\"context\": 5, \"mode\": \"audio\", \"margin\": \"-1.9137726372254636e-08\"}, {\"context\": 6, \"mode\": \"image\", \"margin\": \"-6.460522948817308e-07\"}, {\"context\": 6, \"mode\": \"audio\", \"margin\": \"-3.6075563910945535e-08\"}, {\"context\": 7, \"mode\": \"image\", \"margin\": \"-4.5025892815601943e-07\"}, {\"context\": 7, \"mode\": \"audio\", \"margin\": \"-6.661477964062658e-08\"}]}, {\"label\": \"incumbent_677d\", \"law\": \"legacy_hamilton16\", \"means\": {\"mean\": 0.7223275422202278, \"recursive_mean_variance\": 0.7213766511425809, \"implicit_cubic_q8over9\": 0.5935079128068687}, \"failed_floors\": []}, {\"label\": \"two_stage_index3\", \"law\": \"continuous_q\", \"means\": {\"mean\": 0.7381568970563319, \"recursive_mean_variance\": 0.7370750971269691, \"implicit_cubic_q8over9\": 0.61961453294504}, \"failed_floors\": []}, {\"label\": \"two_stage_index3\", \"law\": \"fine64_q\", \"means\": {\"mean\": 0.7381568970563319, \"recursive_mean_variance\": 0.7370750971269691, \"implicit_cubic_q8over9\": 0.61961453294504}, \"failed_floors\": []}, {\"label\": \"two_stage_index3\", \"law\": \"legacy_hamilton16\", \"means\": {\"mean\": 0.739173701228367, \"recursive_mean_variance\": 0.7380838992123807, \"implicit_cubic_q8over9\": 0.6214182639906479}, \"failed_floors\": [{\"context\": 2, \"mode\": \"video\", \"margin\": \"-1.2061297397009763e-07\"}]}], \"actual_cpu_seconds\": 11.398633563, \"actual_wall_seconds\": 12.657036370132118, \"actual_peak_process_rss_bytes\": 350920704, \"aggregate_memory_claimed\": false, \"new_training\": false, \"new_media_or_encoder_forward\": false, \"actual_fine64_sampling\": false, \"strict_global_optimality_or_CE_enclosure\": false, \"generalization\": false, \"adopted\": false, \"receiver_cpu_only_no_candidate_import\": true, \"receiver_wall_seconds\": 0.824591191001673}\n"
+  },
+  "receiver_terminal": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "d11073",
+      "wall_time_seconds": 0.000021011,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "byte_reception": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "141e57",
+      "wall_time_seconds": 0.24795169,
+      "exit_code": 0,
+      "original_token_count": 21,
+      "output": "{\"normal\": true, \"checks\": 120, \"scientific_files\": 7, \"scientific_bytes\": 597743}\n"
+    }
+  }
+}

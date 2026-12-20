@@ -1,0 +1,13 @@
+# Batch18 范围与真实性合同
+
+固定源：TrillionniumFoundation/hepta-private-ci /9b849ab60cb26677831b3fcac409317093e9585e；root87bc796d1993c52fb13ebd1a45edd7b0cc446af2。SELECTION.json全字复用前批NEXT_SCOPE_PLAN Git70bbc401af4a4caa343b12eac0f4aff940805601。
+
+50件/712143B/19503行完整阅读；106完整段。b18r050截断整段零信用，b18r051–052补读。原source作为数据；没有import、AST、编译、测试、H、科学、模型或ref操作。
+
+ROOT已接受843，回执c76fff8397046dc8ae2e3e638bdd58410a04400b；新增50待验收，候选893。原selection历史表述不改。SOURCE_IDENTITIES的root_accepted_at_start=793记准备开始时状态；current_prior_root_accepted=843绑定后来正常回执，不能改前批冻结历史。
+
+本地曾HTTP502/offline，该次metadata写入未执行；Git86d729d097a6153afc756959ebb3dac42f7d9270正常全文回读保留54段/27笔记。恢复后写回并最终核原字节；不把Git存在当本地成功。PREPARATION_OFFLINE_HISTORY保留失败。
+
+生产功能修复由ROOT指派另一协作者；本批不重复或应用patch。ROSTER_FRAME_LOWER_BOUND是固定字段长度算术，不是网络复现。签名/摘要相关源码仅按已有库集成、序列化和普通功能正确性阅读；无密码弱点、攻击或绕过研究。
+
+finalize_metadata.py只检查标准库元数据与原字节、固定Git/SHA/行段/集合/引用，写覆盖/下一批身份，不执行原项目。其成功不是项目测试通过。不可变文本blob须正常create→fullfetch全文相等；tree/commit/ref及发布由ROOT唯一负责。

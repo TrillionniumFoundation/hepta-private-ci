@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.normal_lifecycle_static_patch.v1",
+  "baseline_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "scope": "F18-01 apply_production_grant owned-slot preflight",
+  "supervisor_exact_replacements": {
+    "tail": {
+      "start": 17312,
+      "end": 18792,
+      "original": "        if slot.release_change.is_some()\n            || slot.restart_pending\n            || slot\n                .release_transaction\n                .as_ref()\n                .is_some_and(|transaction| !transaction.phase.terminal())\n        {\n            return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));\n        }\n        let current = slot.active_release.as_ref().ok_or_else(|| {\n            SupervisorError::Invalid(format!(\n                \"agent {agent_id} has no explicit active release identity\"\n            ))\n        })?;\n        if current.identity() == target.identity() || current.command() == target.command() {\n            return Err(SupervisorError::TargetReleaseUnchanged(agent_id.clone()));\n        }\n        if record.lifecycle.lifecycle != AgentLifecycle::Running {\n            return Err(SupervisorError::Invalid(format!(\n                \"agent {agent_id} cannot change release from {:?}\",\n                record.lifecycle.lifecycle\n            )));\n        }\n        let runtime = slot\n            .runtime\n            .as_ref()\n            .ok_or_else(|| SupervisorError::Invalid(format!(\"agent {agent_id} is not active\")))?;\n        if runtime.generation != record.lifecycle.generation {\n            return Err(SupervisorError::GenerationFence {\n                agent_id: agent_id.clone(),\n                runtime: runtime.generation,\n                registry: record.lifecycle.generation,\n            });\n        }\n        Ok(())\n    }\n",
+      "replacement": "        Self::preflight_upgrade_for_slot(agent_id, slot, &target, &record)\n    }\n\n    // Both callers refresh the release and registry record before this check.\n    // A with_slot callback must use its temporarily removed slot directly.\n    fn preflight_upgrade_for_slot(\n        agent_id: &AgentId,\n        slot: &AgentSlot<D::Process>,\n        target: &AgentRelease,\n        record: &AgentRecord,\n    ) -> Result<(), SupervisorError> {\n        if slot.release_change.is_some()\n            || slot.restart_pending\n            || slot\n                .release_transaction\n                .as_ref()\n                .is_some_and(|transaction| !transaction.phase.terminal())\n        {\n            return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));\n        }\n        let current = slot.active_release.as_ref().ok_or_else(|| {\n            SupervisorError::Invalid(format!(\n                \"agent {agent_id} has no explicit active release identity\"\n            ))\n        })?;\n        if current.identity() == target.identity() || current.command() == target.command() {\n            return Err(SupervisorError::TargetReleaseUnchanged(agent_id.clone()));\n        }\n        if record.lifecycle.lifecycle != AgentLifecycle::Running {\n            return Err(SupervisorError::Invalid(format!(\n                \"agent {agent_id} cannot change release from {:?}\",\n                record.lifecycle.lifecycle\n            )));\n        }\n        let runtime = slot\n            .runtime\n            .as_ref()\n            .ok_or_else(|| SupervisorError::Invalid(format!(\"agent {agent_id} is not active\")))?;\n        if runtime.generation != record.lifecycle.generation {\n            return Err(SupervisorError::GenerationFence {\n                agent_id: agent_id.clone(),\n                runtime: runtime.generation,\n                registry: record.lifecycle.generation,\n            });\n        }\n        Ok(())\n    }\n"
+    },
+    "call": {
+      "original": "            supervisor.preflight_upgrade(agent_id, &target)?;",
+      "replacement": "            let transition_target =\n                supervisor.refresh_release_for_transition(agent_id, &target)?;\n            let transition_record = supervisor.record(agent_id)?;\n            Self::preflight_upgrade_for_slot(\n                agent_id,\n                slot,\n                &transition_target,\n                &transition_record,\n            )?;"
+    }
+  },
+  "existing_test_file_append": "\n#[path = \"supervisor_signed_grant_tests.rs\"]\nmod signed_grant;\n",
+  "semantic_checks": {
+    "source_inverse_exact": true,
+    "original_predicate_tail_exact": true,
+    "new_helper_has_two_callers": true,
+    "original_gate_order_preserved": true,
+    "test_source_full_read_ranges": [
+      [
+        1,
+        235
+      ],
+      [
+        236,
+        445
+      ]
+    ],
+    "new_test_count": 2,
+    "normal_transitions": 2,
+    "retained_preflight_cases": 6,
+    "no_test_or_project_or_ast_or_science_or_h_execution": true
+  },
+  "not_run": [
+    "Rust compiler",
+    "rustfmt",
+    "Clippy",
+    "argument-comment lint",
+    "unit tests",
+    "project code",
+    "H/cloud/scientific jobs"
+  ],
+  "unchanged_boundaries": [
+    "grant and H7 signature verification",
+    "independent pinned verifiers",
+    "authority/control/lifecycle epochs",
+    "observed-exit guard",
+    "rollback previous-release check",
+    "release catalog refresh and admission",
+    "all original preflight predicates and order",
+    "aborted-grant and unresolved-intent gates",
+    "Prepared intent before control revision and upgrade_slot",
+    "upgrade_slot lease/generation and durable journal logic",
+    "with_slot reinsertion",
+    "daemon production-authority feature gate"
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "schema": "hepta-batch17-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F17-01",
+      "title": "Compact recovery materializes all owner payload rows",
+      "status": "confirmed_static_resource_scaling_gap",
+      "new_vs_previous": "New location and mechanism. F16-02 concerns local Compact/lease/turn-registry journal write admission versus row caps; this concerns hepta-compact-engine all-history payload BLOB materialization during normal open/recovery. Do not merge or count the prior three journal findings again.",
+      "claim": "The public final -> guarded -> fenced -> core recovery path reaches verify_integrity/verify_payload_rows, whose owner-scoped payload SELECT uses fetch_all. Per-artifact limits do not bound aggregate historical payload workspace.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/mod.rs",
+          "git_blob": "d4c536d5017331bc6236e6ab80ec8be2965f3b49",
+          "ranges": [
+            [
+              13,
+              14
+            ],
+            [
+              36,
+              37
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_final.rs",
+          "git_blob": "9981d19782637df0a6d5902b228c821dfc64e726",
+          "ranges": [
+            [
+              58,
+              100
+            ],
+            [
+              149,
+              157
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator_guarded.rs",
+          "git_blob": "b5c2f15b449d4600dca8385c56f9bebea035c529",
+          "ranges": [
+            [
+              130,
+              143
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/fenced_coordinator.rs",
+          "git_blob": "126119afd54a340cc487168078ff55191461c35a",
+          "ranges": [
+            [
+              174,
+              182
+            ],
+            [
+              375,
+              390
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/coordinator.rs",
+          "git_blob": "2e445f9550e3928c69c36380ca38b982931aa2ec",
+          "ranges": [
+            [
+              353,
+              368
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/durable.rs",
+          "git_blob": "445ccc7430c37c0d92ac2dd5dc0f9cc153867c36",
+          "ranges": [
+            [
+              367,
+              382
+            ],
+            [
+              724,
+              763
+            ],
+            [
+              1267,
+              1294
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/operational_contract.rs",
+          "git_blob": "062a307e439f69f0fca88e943687c35d224e6d83",
+          "ranges": [
+            [
+              98,
+              155
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "No runtime benchmark, OOM claim, exploit or reproduction.",
+        "CompactionCapacityUsageV2 was found only at its declaration and inline tests within this fixed 50-file source set; no repository-wide non-use claim.",
+        "No final implementation patch before compaction_schema.sql and the relevant public recovery tests are read."
+      ],
+      "repair": "Use a bounded stream/page of required immutable bytes over a coherent database snapshot, preserving all integrity/trust/current-admission checks and retained history. Do not skip verification, delete history, relax access/lease rules or raise budgets."
+    },
+    {
+      "id": "F17-02",
+      "title": "Actual ledger/payload consumption and the limit of checkpoint/model terminology",
+      "status": "confirmed_implementation_scope_boundary",
+      "new_vs_previous": "Extends F16 H7/artifact/context boundaries and F15 feedback findings with newly read production consumers. It is not a second independent report of the same missing training integration.",
+      "claim": "Production reads bounded authenticated dataset records and Compact restores semantic payload bytes. Ledger index checkpoints, semantic archive checkpoints, run-start digest bindings and an enrolled TrustedSemanticGenerator do not themselves load neural weights or execute an encoder/optimizer. Archive codec Encoder/Decoder are binary serializers.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "ranges": [
+            [
+              261,
+              287
+            ],
+            [
+              585,
+              657
+            ],
+            [
+              964,
+              1072
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+          "git_blob": "14c908e13440b340095aaeaed10080ed15acf9e7",
+          "ranges": [
+            [
+              57,
+              165
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+          "git_blob": "850b31715a08f8221c5aab91686a5e44e5e17cd8",
+          "ranges": [
+            [
+              1,
+              1144
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/coordinator.rs",
+          "git_blob": "2e445f9550e3928c69c36380ca38b982931aa2ec",
+          "ranges": [
+            [
+              353,
+              418
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/publication.rs",
+          "git_blob": "64cdaae0edc8e24ee6e992f136a6f69df32d67d3",
+          "ranges": [
+            [
+              422,
+              477
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+          "git_blob": "258a4a0abeacb7db23ff54b0be3c390878032ea9",
+          "ranges": [
+            [
+              281,
+              299
+            ],
+            [
+              848,
+              889
+            ],
+            [
+              996,
+              1074
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/trust.rs",
+          "git_blob": "c4240757118456d4f7711b29f316960913be8430",
+          "ranges": [
+            [
+              242,
+              250
+            ],
+            [
+              736,
+              769
+            ],
+            [
+              790,
+              816
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/archive_codec.rs",
+          "git_blob": "56d6b83315925fdb7d8131bdb21c8a38eb919cae",
+          "ranges": [
+            [
+              1,
+              538
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+          "git_blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+          "ranges": [
+            [
+              330,
+              335
+            ],
+            [
+              386,
+              434
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "Only these 50 new files plus explicit inherited evidence are in scope; no assertion that the whole repository lacks model execution.",
+        "No new model, training, inference, F32, numerical NDU or quality experiment occurred.",
+        "Signed supplied evaluation receipts are checked as established-library integration; no cryptanalytic work was performed."
+      ]
+    },
+    {
+      "id": "F17-03",
+      "title": "Exact top-K Complete wording needs a contract decision",
+      "status": "unresolved_documentation_code_contract_ambiguity",
+      "new_vs_previous": "New ambiguity in hepta-memory-federation V2. It is separate from F16 local retrieval admission/saturation semantics and is not a confirmed production defect.",
+      "claim": "The completeness documentation names an exact top-K ceiling as Partial, while the result conversion keeps a peer Complete response if no truncation or other omission flag occurs, including an exact maximum count. The fully read V2 tests exercise actual truncation but do not resolve this exact-maximum case.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2.rs",
+          "git_blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f",
+          "ranges": [
+            [
+              177,
+              184
+            ],
+            [
+              719,
+              747
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+          "git_blob": "58a6b45bc4608a02aca28fb90f5539658b124cbf",
+          "ranges": [
+            [
+              70,
+              275
+            ],
+            [
+              398,
+              429
+            ],
+            [
+              716,
+              733
+            ],
+            [
+              835,
+              1109
+            ]
+          ]
+        }
+      ],
+      "required_resolution": "Specify whether a terminal peer proof of exact exhaustion may justify Complete at maximum. Add one ordinary deterministic contract test after the decision; do not silently change remote-state semantics or treat a cancelled local Future as a physically stopped remote process.",
+      "limits": [
+        "No live peer, network or source execution.",
+        "No claim that an observed deployed response was wrong."
+      ]
+    },
+    {
+      "id": "F17-04",
+      "title": "Retrieval assignments intentionally stay outside the current frozen training source set",
+      "status": "resolved_as_intended_contract_not_a_defect",
+      "new_vs_previous": "Resolves the local question raised while tracing production dataset derivation. It does not re-report F16 retrieval graph/ranking bounds.",
+      "claim": "The dataset binding test keeps a retrieval assignment in the complete ledger/frontier while requiring only Decision/Outcome source digests; adding a retrieval digest or omitting an authenticated source is rejected. A future retrieval-propensity training join requires its own contract.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+          "git_blob": "b4f8322c75647c338f56a56746bb4e4cf0f87893",
+          "ranges": [
+            [
+              166,
+              183
+            ],
+            [
+              214,
+              241
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "ranges": [
+            [
+              608,
+              657
+            ],
+            [
+              964,
+              1072
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
+          "git_blob": "c0044565e497eb0343d7927c3eb1412d5ddd1e18",
+          "ranges": [
+            [
+              181,
+              289
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "Tests were read, not executed.",
+        "Current protocol propensity conversion is a lossy Q32-to-ppm compatibility projection, not evidence of a lossless importance-weight training interface."
+      ],
+      "related_projection_references": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/protocol.rs",
+          "git_blob": "19c1c8804bf05a0b8eba70f0e930995d4b9cecd8",
+          "ranges": [
+            [
+              79,
+              105
+            ],
+            [
+              307,
+              334
+            ],
+            [
+              432,
+              435
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "repository_code_executed": false,
+  "tests_executed": false,
+  "production_patch_applied": false
+}

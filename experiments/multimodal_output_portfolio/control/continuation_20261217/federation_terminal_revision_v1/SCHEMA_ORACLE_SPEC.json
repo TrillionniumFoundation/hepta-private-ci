@@ -1,0 +1,573 @@
+{
+  "schema": "hepta.federation-terminal.schema-oracle.v1",
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "old_oracle_sha256": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+  "required_objects_in_validation_order": [
+    {
+      "name": "cognitive_atomic_semantic_commits",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_atomic_semantic_commits_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_atomic_semantic_commits_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "shared_experience_use_events",
+      "type": "table"
+    },
+    {
+      "name": "shared_experience_use_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "shared_experience_use_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "shared_experience_use_consumer_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_meta",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_meta_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_meta_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "source_ledger",
+      "type": "table"
+    },
+    {
+      "name": "source_ledger_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "source_ledger_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_revisions",
+      "type": "table"
+    },
+    {
+      "name": "memory_revisions_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_revisions_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_citations",
+      "type": "table"
+    },
+    {
+      "name": "memory_citations_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_citations_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_heads",
+      "type": "table"
+    },
+    {
+      "name": "memory_fts",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection",
+      "type": "table"
+    },
+    {
+      "name": "kg_nodes",
+      "type": "table"
+    },
+    {
+      "name": "kg_edges",
+      "type": "table"
+    },
+    {
+      "name": "kg_entity_fts",
+      "type": "table"
+    },
+    {
+      "name": "memory_federation_events",
+      "type": "table"
+    },
+    {
+      "name": "memory_federation_events_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_federation_events_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "memory_federation_heads",
+      "type": "table"
+    },
+    {
+      "name": "memory_federation_consumer_heads",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_fact_sets",
+      "type": "table"
+    },
+    {
+      "name": "kg_revision_fact_sets_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_fact_sets_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_entities",
+      "type": "table"
+    },
+    {
+      "name": "kg_revision_entities_declared_count",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_entities_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_entities_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_entities_canonical_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_entities_citation_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_relations",
+      "type": "table"
+    },
+    {
+      "name": "kg_revision_relations_declared_count",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_relations_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_relations_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_relations_from_entity_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_relations_to_entity_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_relations_canonical_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_revision_relations_citation_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_projection_generation_receipts",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection_generation_receipts_scope_match",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_receipts_fact_counts_match",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_receipts_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_receipts_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_receipts_trigger_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_projection_generation_receipts_scope_memory_generation",
+      "type": "index"
+    },
+    {
+      "name": "kg_projection_generation_semantics",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection_generation_semantics_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_semantics_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_semantics_digest_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_projection_current_semantics_on_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_storage",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection_generation_storage_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_storage_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_storage_counts_match",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_revision_entity_fts",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection_node_entities",
+      "type": "table"
+    },
+    {
+      "name": "kg_projection_node_entities_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_node_entities_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_node_entities_canonical_lookup",
+      "type": "index"
+    },
+    {
+      "name": "kg_nodes_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_nodes_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_edges_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_edges_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_scope_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_generation_monotonic",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_current_receipt_on_insert",
+      "type": "trigger"
+    },
+    {
+      "name": "kg_projection_current_receipt_on_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_compact_events",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_compact_events_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_compact_events_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_compact_events_owner_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_compact_events_lease_binding",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_leases",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_local_leases_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_leases_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_leases_one_active",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_leases_owner_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_events",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_local_events_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_events_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_events_admission_occurrence",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_events_transition_kind",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_events_owner_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_outbox",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_local_outbox_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_outbox_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_local_outbox_owner_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_local_outbox_occurrence_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_observation_guard",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_trajectory_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_turn_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_lease_binding",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_causal_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_occurrence_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_receipt_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_h7_trajectory_events_kind_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turns",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_logical_turns_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_logical_turns_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_record_digest",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_attempt_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_lease_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_journal_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_logical_turn_attempts_trajectory_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_operation_ledger",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_operation_ledger_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_operation_ledger_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_operation_ledger_destination_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_operation_ledger_lease_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_operation_dispatch_claims",
+      "type": "table"
+    },
+    {
+      "name": "cognitive_operation_dispatch_claims_no_update",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_operation_dispatch_claims_no_delete",
+      "type": "trigger"
+    },
+    {
+      "name": "cognitive_operation_dispatch_claims_active_lookup",
+      "type": "index"
+    },
+    {
+      "name": "cognitive_operation_dispatch_claims_expiry_lookup",
+      "type": "index"
+    }
+  ],
+  "algorithm": {
+    "selection": "For each name, select the unordered first matching sqlite_schema row; require expected type and a nonempty SQL string.",
+    "ordering": "Sort validated (name, type, raw sql) triples by name; names are ASCII in this inventory.",
+    "frame": "u64 big-endian byte length, followed by the exact byte sequence",
+    "input": "frame(UTF-8 prefix); frame(u64 big-endian count); for each triple frame(name UTF-8), frame(type UTF-8), frame(sql UTF-8)",
+    "prefix": "hepta:cognitive:required-schema-oracle:v1",
+    "count": 131,
+    "final": "Single SHA-256 over the framed bytes; lower-case hex output. No whitespace or SQL normalization."
+  },
+  "official_source_pins": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 72763,
+      "sha256": "0634ee931e0fa6d61d5ff55be9cd3dc5ba22b3f419583df4a8a9cc68d77651a1",
+      "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "bytes": 26555,
+      "sha256": "2e67b829daa050c0f8d0594290380a95d0b12495c44124e4a2a8e3f56355e60d",
+      "git_blob": "f246bcc9df6cf2beeeace5f0f332d68018e75c71"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/framing.rs",
+      "bytes": 1280,
+      "sha256": "95af3ea198d77dfd1012d43d65159ccfedd1d4c668aec738772c4044c3d14483",
+      "git_blob": "cab115c3246c0dfc2f0f262e0cf536c38b0f9878"
+    },
+    {
+      "path": "codex-rs/third_party/sqlx-sqlite-0.9.0/src/migrate.rs",
+      "bytes": 9247,
+      "sha256": "b9c6b95b03a7929479719f752c0eda8b33fe549d1b0c37e06734b69d473e4a6d",
+      "git_blob": "54c229e2a59d6cf1f2a7cf1473a86784b70c5f33"
+    },
+    {
+      "path": "codex-rs/state/src/sqlite.rs",
+      "bytes": 16455,
+      "sha256": "4ff52d83222048daac4ec9257f579a3f8fa9571a365c010611c045a5b001740e",
+      "git_blob": "5c879dc660f2470c0dd6d0e24bc38ebde4e2e6aa"
+    }
+  ],
+  "scope": "Oracle derivation only. Raw SQLite cannot replace Rust SQLx migration-ledger, API, pool, recovery, and CI gates."
+}

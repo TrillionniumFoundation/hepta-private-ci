@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.federation-terminal.oracle-binding.delivery.v1",
+  "status": "FROZEN_FULL_CANDIDATE_RUST_SQLX_CI_PENDING",
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_oracle_binding_v1",
+  "payload_files": 20,
+  "payload_bytes": 321326,
+  "all_payloads_normal_git_full_fetch_byte_equal": true,
+  "normal_static_file_check": {
+    "chunk_id": "d5734f",
+    "exit_code": 0,
+    "files": 18,
+    "bytes": 311889
+  },
+  "manifest": {
+    "bytes": 4971,
+    "sha256": "c766811e2e889096ac3ad77b398c5b5da3ca35cf66480565ab3fec9b9c990dc1",
+    "git_blob": "7f64dc55a00821ebcbd55f67c9b38367467cf06f"
+  },
+  "complete_source_patch": {
+    "bytes": 21861,
+    "sha256": "8102761a8c2553ce8e7b1c4b45a6daa293812dd0cbb2dc6ca1d1ff1d708016c4",
+    "git_blob": "2ca9e29ba64236e4ec4e8f5a16f9878d733f0644"
+  },
+  "oracle_only_patch": {
+    "bytes": 456,
+    "sha256": "7f98f1ba4e3698ab49058cf014a4ce1e4cf6c33450d33d52b77217661d95abf0",
+    "git_blob": "9763ba3cd9f3fd4da6f1fe51ced2b88b628a8742"
+  },
+  "report": {
+    "bytes": 5300,
+    "sha256": "c9d304cd0dae1938a754c470525efec67e491e0d11ed1d216cdc93e6030d2d51",
+    "git_blob": "d5d3d9e4703560bbab68036ea8d6604ce0ef81a6"
+  },
+  "source_postimages": [
+    {
+      "path": "proposed/codex-rs/hepta-memory/migrations/0017_federation_terminal_revision.sql",
+      "bytes": 4267,
+      "sha256": "902ca9977885f7b8cf8232476c8b909c0ab658dc818e1515b680082a669017b6",
+      "git_blob": "6dd942d008953ecf4735b2f48278c72322aa7912"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "bytes": 44848,
+      "sha256": "eaf924bc606b26665abd81ebfaf23f549d5b7cfc448e137c81c9cff61f6e7315",
+      "git_blob": "d99a75711d30751bbab3da7543659c1f6614329b"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_federation_migration_tests.rs",
+      "bytes": 13560,
+      "sha256": "45c5d8bd111014efd10818bfd9bf04c24ce02b7d0826215f440bb2110a86c638",
+      "git_blob": "888f549021b72b7d8c1694a8f25f9585cfc807fd"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "bytes": 6674,
+      "sha256": "cc8cda670544e061ef790cfc6107562f08bb3f9f2b91d9b8a7a12fc07b5fa8a7",
+      "git_blob": "5576a8cb580c331e734b35ba30cf353d195c6030"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 72763,
+      "sha256": "491b47d9e5cfae3629c705a2c744fc7b476457b0c6d2bd08779c1678aad2deeb",
+      "git_blob": "ca7d29e35dd7faa44334e3cab33de160e7e12812"
+    }
+  ],
+  "root_normal": {
+    "bytes": 3167,
+    "sha256": "de7db61d134cfa79e27785fdf649ab9688cb21bbd2f9b0c28990dd6f97dfdfdc",
+    "git_blob": "dec099472c73b03a293c18ff5f00da5c669bce4f"
+  },
+  "actual_result": {
+    "bytes": 1100,
+    "sha256": "17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419",
+    "git_blob": "5a2d1ae2b1dd799a010d1cab769a20c647fa2326"
+  },
+  "exact_sqlx_interface_evidence": {
+    "bytes": 2247,
+    "sha256": "a370aac8d881397fc206498c8729d9f7c688be4e16d48774ff283b6647e650d1",
+    "git_blob": "14500d15e03ab875e0296a83456610f0903b4f15"
+  },
+  "old_oracle": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+  "new_oracle": "1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14",
+  "required_objects": 131,
+  "changed_required_objects": [
+    "memory_federation_events",
+    "memory_federation_heads"
+  ],
+  "retained": {
+    "grant_upper_bound": 1024,
+    "terminal_revoke_upper_bound": 1025,
+    "original_16_migrations_unchanged": true,
+    "original_parent_packages_unchanged": true,
+    "full_grant_function_unchanged": true,
+    "owner_scope_generation_cas_checks_unchanged": true
+  },
+  "root_actual_validation": {
+    "probe_checks": 1797,
+    "receiver_checks": 1970,
+    "sqlite_version": "3.55.0",
+    "rust_sqlx_executed": false
+  },
+  "remaining_gate": "Original repository Rust/SQLx CI, formatter and lints. SQLite functional verification does not certify Rust API or production readiness.",
+  "downstream_instruction": "Review the complete five-file patch and postimage pins, integrate on a separate repair branch, then use original CI. No old applied migration edits and no ref writes by this child.",
+  "root_result_initial_git_fetch_404": "Preserved in PREPARATION_HISTORY; exact local result matched SHA and Git identity, then normal immutable create/full-fetch succeeded.",
+  "child_execution_counts": {
+    "sqlite": 0,
+    "rust": 0,
+    "science": 0,
+    "h": 0,
+    "project_code": 0,
+    "ref_mutations": 0
+  },
+  "f16_02": "Separate active-obligation/projected-capacity followup; not closed here.",
+  "all_files": [
+    {
+      "path": "proposed/codex-rs/hepta-memory/migrations/0017_federation_terminal_revision.sql",
+      "bytes": 4267,
+      "sha256": "902ca9977885f7b8cf8232476c8b909c0ab658dc818e1515b680082a669017b6",
+      "git_blob": "6dd942d008953ecf4735b2f48278c72322aa7912"
+    },
+    {
+      "path": "preimages/codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "bytes": 44558,
+      "sha256": "fb272150996effa2f7374a0f90f814fd445859fae368c3735c55e62068440b5f",
+      "git_blob": "d0206ac0170cb3a17fd769f5e734983d596c5788"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "bytes": 44848,
+      "sha256": "eaf924bc606b26665abd81ebfaf23f549d5b7cfc448e137c81c9cff61f6e7315",
+      "git_blob": "d99a75711d30751bbab3da7543659c1f6614329b"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_federation_migration_tests.rs",
+      "bytes": 13560,
+      "sha256": "45c5d8bd111014efd10818bfd9bf04c24ce02b7d0826215f440bb2110a86c638",
+      "git_blob": "888f549021b72b7d8c1694a8f25f9585cfc807fd"
+    },
+    {
+      "path": "preimages/codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "bytes": 6590,
+      "sha256": "9d682b69bba3ecd0127446e308c1e89cfffd65a81d58f96704227ac83992be60",
+      "git_blob": "589f322fb9e85ece7898fbc9fd1d77d6c4fa0f9d"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "bytes": 6674,
+      "sha256": "cc8cda670544e061ef790cfc6107562f08bb3f9f2b91d9b8a7a12fc07b5fa8a7",
+      "git_blob": "5576a8cb580c331e734b35ba30cf353d195c6030"
+    },
+    {
+      "path": "preimages/codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 72763,
+      "sha256": "0634ee931e0fa6d61d5ff55be9cd3dc5ba22b3f419583df4a8a9cc68d77651a1",
+      "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836"
+    },
+    {
+      "path": "proposed/codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 72763,
+      "sha256": "491b47d9e5cfae3629c705a2c744fc7b476457b0c6d2bd08779c1678aad2deeb",
+      "git_blob": "ca7d29e35dd7faa44334e3cab33de160e7e12812"
+    },
+    {
+      "path": "ACTUAL_RESULT.json",
+      "bytes": 1100,
+      "sha256": "17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419",
+      "git_blob": "5a2d1ae2b1dd799a010d1cab769a20c647fa2326"
+    },
+    {
+      "path": "ROOT_NORMAL.json",
+      "bytes": 3167,
+      "sha256": "de7db61d134cfa79e27785fdf649ab9688cb21bbd2f9b0c28990dd6f97dfdfdc",
+      "git_blob": "dec099472c73b03a293c18ff5f00da5c669bce4f"
+    },
+    {
+      "path": "ORACLE_ONLY.patch",
+      "bytes": 456,
+      "sha256": "7f98f1ba4e3698ab49058cf014a4ce1e4cf6c33450d33d52b77217661d95abf0",
+      "git_blob": "9763ba3cd9f3fd4da6f1fe51ced2b88b628a8742"
+    },
+    {
+      "path": "COMPLETE_SOURCE.patch",
+      "bytes": 21861,
+      "sha256": "8102761a8c2553ce8e7b1c4b45a6daa293812dd0cbb2dc6ca1d1ff1d708016c4",
+      "git_blob": "2ca9e29ba64236e4ec4e8f5a16f9878d733f0644"
+    },
+    {
+      "path": "SQLX_RUN_TO_INTERFACE.json",
+      "bytes": 2247,
+      "sha256": "a370aac8d881397fc206498c8729d9f7c688be4e16d48774ff283b6647e650d1",
+      "git_blob": "14500d15e03ab875e0296a83456610f0903b4f15"
+    },
+    {
+      "path": "SOURCE_DELTA.json",
+      "bytes": 3848,
+      "sha256": "caef93af7fd61b8d12a495c6927f0b68afcc36cd5aece1012763563b25fc0ad0",
+      "git_blob": "ef1950f4271e18e6a895dbcd0d7783c51be0f7db"
+    },
+    {
+      "path": "EVIDENCE_BINDING.json",
+      "bytes": 4609,
+      "sha256": "6b1f1ab99d6089a16b2dff8f0dae15307f0398108c05e903de03495bd86e0ee8",
+      "git_blob": "8992d13d3abedf6a31ea06948f115330ae317c89"
+    },
+    {
+      "path": "VALIDATION_GATE.json",
+      "bytes": 1496,
+      "sha256": "2b2821dcd3c07c2ffc0f7690396c66408a3e9b3a3de2ce57c6d674108e78aad5",
+      "git_blob": "7b9fbd0ca2702000080c195f278599ce95b8ccb1"
+    },
+    {
+      "path": "PREPARATION_HISTORY.json",
+      "bytes": 1782,
+      "sha256": "eb7c26eee18cfc99226435837c7a3714455b89171118c8c61069ba4d57747cc7",
+      "git_blob": "92253bff4c09e338b1cc180ebacc27b97a5954f5"
+    },
+    {
+      "path": "REVIEW_ZH.md",
+      "bytes": 5300,
+      "sha256": "c9d304cd0dae1938a754c470525efec67e491e0d11ed1d216cdc93e6030d2d51",
+      "git_blob": "d5d3d9e4703560bbab68036ea8d6604ce0ef81a6"
+    },
+    {
+      "path": "STATIC_BYTE_VERIFICATION.json",
+      "bytes": 4466,
+      "sha256": "1e69728c837bebbf18316782d9fc2d7923ba64d5f25af9f77d4735c2099d1561",
+      "git_blob": "0c9e110762508135a93e31c2950bc953ddb2fb7d"
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "bytes": 4971,
+      "sha256": "c766811e2e889096ac3ad77b398c5b5da3ca35cf66480565ab3fec9b9c990dc1",
+      "git_blob": "7f64dc55a00821ebcbd55f67c9b38367467cf06f"
+    }
+  ]
+}

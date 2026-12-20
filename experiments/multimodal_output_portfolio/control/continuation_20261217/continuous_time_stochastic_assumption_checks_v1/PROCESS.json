@@ -1,0 +1,98 @@
+{
+  "schema": "continuous_time_stochastic_assumption_checks_v1_process",
+  "state": "ROOT_ONLY_SINGLE_FUTURE_LAUNCH",
+  "no_execution_performed_by_preparer": true,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/verify_assumptions.py",
+    "bytes": 20596,
+    "sha256": "a4c961178a26bdb96193f51c5c5a093c4732aa621a08866be0ac5eae4e48f912"
+  },
+  "input": {
+    "name": "INPUT.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/INPUT.json",
+    "bytes": 3237,
+    "sha256": "33bb6344ce216b9e21c2e91e99c796b404c0e6e779170aca6b2d84fed3fb3681",
+    "git_blob": "4fc49801c7dcb69691b86e3f512fce741ba51416"
+  },
+  "runtime": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "exec_command": {
+    "cmd": "exec '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' -I -S -B '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/verify_assumptions.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/INPUT.json'",
+    "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 6000
+  },
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/actual_one",
+  "budget": {
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 20,
+    "sealing_CPU_seconds": 12,
+    "sealing_wall_seconds": 24,
+    "alarm_seconds": 25,
+    "RLIMIT_CPU": [
+      15,
+      16
+    ],
+    "RLIMIT_AS": 134217728,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "maximum_total_output_bytes": 2097152,
+    "maximum_single_output_bytes": 1048576,
+    "new_model_LP_research_R_random_calls": 0,
+    "shared_budget_for_all_panels_and_h": true
+  },
+  "expected_menu": {
+    "dyadic_grid_points": 4,
+    "primary_laws": 28,
+    "conditional_laws": 8,
+    "completed_laws": 36,
+    "atom_slots": 88,
+    "normalization_terms": 88,
+    "raw_moment_terms": 352,
+    "absolute_third_terms": 88,
+    "central_variance_terms": 88,
+    "pair_variance_terms": 72,
+    "variance_identity_checks": 72,
+    "paired_moment_cases": 8,
+    "reset_cases": 4,
+    "scale_cases": 12,
+    "monotonicity_pairs": 4,
+    "case_records": 36,
+    "model_calls": 0,
+    "LP_calls": 0,
+    "inverse_calls": 0,
+    "random_calls": 0,
+    "project_scientific_imports": 0
+  },
+  "normal_status": "COMPLETE_EXACT_STOCHASTIC_ASSUMPTION_COUNTEREXAMPLES",
+  "normal_conditions": [
+    "ROOT full source/contract review and whole pinned-file preflight",
+    "One concrete launch; do not run compile/AST/import as a preliminary scientific attempt",
+    "Observe the original process terminal exit 0",
+    "stdout status complete and publication_complete true",
+    "Read all eight original output byte sequences and verify all manifest entries; manifest excludes itself",
+    "All 36 laws, 88 atom slots and 36 case records retained; fixed counters exactly equal CAPS",
+    "Exact formulas verified from rational vector data, not solely a boolean field"
+  ],
+  "output_files": [
+    "ADMISSION.json",
+    "VECTORS.json",
+    "CASE_CHECKS.json",
+    "SCALE_CHECKS.json",
+    "PROOF_MAP.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "uncertain_launch": "Resume/read the original session. Never infer success from preparation or start another attempt under this identity.",
+  "failure_policy": "Preserve real terminal and available prefix. No automatic rerun, budget increase or menu reduction; source repair requires a new identity.",
+  "scope": "Finite exact assumption checks only. No actual learned kernel, encoder, quality constraints, stochastic viscosity convergence or shared theta global optimum."
+}

@@ -1,0 +1,461 @@
+{
+  "schema": "hepta-batch19-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F19-01",
+      "kind": "ordinary_functional_defect_static",
+      "title": "显式 stop/kill 的内存取消未同步至 canonical restart claim",
+      "status": "SOURCE_CONFIRMED_NOT_EXECUTED",
+      "new_vs_prior": "Batch18仅保留疑点；本批补齐 recovery consumer、cold-recovery tests 和完整当前测试后确认持久边界。不同于F18-01 with_slot/preflight问题，也不重复F16 capacity/revocation问题。",
+      "claim": "stop_slot/kill_slot只清slot.restart_pending；canonical main restart state的pending保持不变。退出finalization不完成该claim；冷恢复在没有runtime时将仍pending的claim重新投影为restart_pending。当前paired stop/kill regression只覆盖同一Supervisor实例。",
+      "limits": "这是持久取消语义的静态缺口；未运行复现。固定基准的F18-01另可能阻止之后实际replacement启动，因此不能声称已观察无授权进程启动。新的restart仍须保留所有现行admission/lease/generation/签名恢复门。",
+      "minimal_remedy": "在经过现行控制准入的显式取消路径持久完成/取消canonical claim，保留attempts/window；把内部restart为旧进程请求stop与外部用户取消明确区分，不能在stop_slot无条件complete_restart而取消restart_slot刚创建的claim。持久化失败不得汇报取消完成。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/control.rs",
+          "git_blob": "0a35de0e7e322e6b95550d4c81492fa4594511ea",
+          "ranges": [
+            [
+              70,
+              119
+            ],
+            [
+              121,
+              168
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+          "git_blob": "84970b5800a14142aa6a78bf04406d8aa8a6b864",
+          "ranges": [
+            [
+              105,
+              112
+            ],
+            [
+              139,
+              169
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+          "git_blob": "039992f36735a70d88f76937ec4152ec69e2d187",
+          "ranges": [
+            [
+              69,
+              92
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "git_blob": "0dfc5b92661dda4cae7b93da34614e66f3b867ef",
+          "ranges": [
+            [
+              82,
+              105
+            ],
+            [
+              492,
+              507
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "git_blob": "39983cb9cf42d76e277986eb16da656aedb0b1bb",
+          "ranges": [
+            [
+              54,
+              77
+            ],
+            [
+              300,
+              352
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+          "git_blob": "6481483e862819f576c7d59e59d64ecc01d46b9c",
+          "ranges": [
+            [
+              1738,
+              1830
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-02",
+      "kind": "ordinary_resource_cleanup_gap_static",
+      "title": "spawn成功、lease落盘失败时缺少保留到精确退出的所有权",
+      "status": "SOURCE_CONFIRMED_NOT_EXECUTED",
+      "claim": "start_release_slot在write_lease失败时忽略kill返回，先转换Failed再返回；该process尚未安装slot.runtime。实际Unix kill只发送signal，不观察exit；生产UnixManagedProcess没有本批所见的Drop等待清理。已观察exit后的重入清理测试解决的是另一个阶段。",
+      "limits": "不推断任何历史任务因此泄漏、OOM或失败。generic Adoption::Adopted中Failed/Stopped的fallible signal也发生在安装slot前，是需覆盖的API错误分支；Unix真实adoption仍要求精确健康/身份，不能从generic分支直接声称实际可达。",
+      "minimal_remedy": "建立明确的spawn后、lease发布前owned-cleanup状态，保留identity/handle、bounded retry和退出观测；未发布lease不得套用只有已持久lease才成立的删除证明，也不得因kill请求成功就宣告已停止。adopt后fallible步骤同样先保证owner保留。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+          "git_blob": "039992f36735a70d88f76937ec4152ec69e2d187",
+          "ranges": [
+            [
+              148,
+              190
+            ],
+            [
+              236,
+              282
+            ],
+            [
+              290,
+              322
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/unix.rs",
+          "git_blob": "3e20677cb1644c17d0a42af9d1e4e99bf70abccc",
+          "ranges": [
+            [
+              75,
+              88
+            ],
+            [
+              118,
+              157
+            ],
+            [
+              214,
+              257
+            ],
+            [
+              315,
+              327
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/unix_process.rs",
+          "git_blob": "08bd574d700bbceda5c9625ded35604572a0f2b7",
+          "ranges": [
+            [
+              25,
+              62
+            ],
+            [
+              103,
+              116
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
+          "git_blob": "65bfca10d48e95f9550b87e7efc9294467a7b263",
+          "ranges": [
+            [
+              107,
+              275
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-03",
+      "kind": "positive_numeric_chain_and_product_scope",
+      "title": "memory_cell_lab有实际小型训练/权重序列化/独立推理链，范围为qualification",
+      "status": "STATIC_IMPLEMENTATION_AND_TEST_DEFINITIONS_ONLY",
+      "claim": "hashed-words-32固定特征经小型f64低秩tanh模型训练两个4类head，SGD更新并序列化f64 bits；导出bundle后独立infer解码、校当前revocation并处理clean query。主lab自身明确资格实验，非生产授权。",
+      "limits": "不是可训练文字/声/图/视频encoder，也不是NDU训练；本批没有实际运行/新benchmark，不能将生成编译题语料说成真实线上学习历史。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab.rs",
+          "git_blob": "d916063a39a3443ce62313d0f7b3e371ce0f9a6f",
+          "ranges": [
+            [
+              1,
+              15
+            ],
+            [
+              37,
+              113
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/data.rs",
+          "git_blob": "c6ef666a1d54d737c959d99f4f07e9267703763a",
+          "ranges": [
+            [
+              1,
+              204
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/model.rs",
+          "git_blob": "2f45f6a9305da9a6e349ae603200012ac213134e",
+          "ranges": [
+            [
+              1,
+              270
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/transfer.rs",
+          "git_blob": "c6b64f923d94cbbc6846e36d2a20684a2962d669",
+          "ranges": [
+            [
+              1,
+              98
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence-eval/tests/memory_cell_transfer.rs",
+          "git_blob": "0104043f02dee5635c5e8ac3b6ec9d9fc5cd6bfa",
+          "ranges": [
+            [
+              1,
+              97
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-04",
+      "kind": "test_evidence_boundary",
+      "title": "candidate/learning iteration成功receipt不等价于数值训练和下一次真实使用",
+      "status": "FIXTURE_SCOPE_CONFIRMED",
+      "claim": "hcsn candidate测试使用synthetic tensor checkpoint/task BP fixture；learning_iteration_test_support人工构造各阶段receipt。它们验证owner/quality/no-update/retained-model/frozen scope合同，不执行trainer或eval模型。NduCredit/EligibilityModulation不会被接收为TaskLossBackprop。",
+      "limits": "不因此否定数值loader的其他独立实现；只拒绝把这些fixture当跨owner训练闭环已运行的证据。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate_tests.rs",
+          "git_blob": "ff9d82996e14c9938f33d37516bd0af8392d4ab2",
+          "ranges": [
+            [
+              1,
+              408
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_test_support.rs",
+          "git_blob": "2a38cfaabf88ecd02eae25e8286f8b4e1277a822",
+          "ranges": [
+            [
+              1,
+              186
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_retained_tests.rs",
+          "git_blob": "b9e097d48460c483eec2567f7ad5b5b88cb0fd87",
+          "ranges": [
+            [
+              1,
+              199
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope_tests.rs",
+          "git_blob": "2b7fc7b652d8eae3bdefb1c82a318a1e71c56f38",
+          "ranges": [
+            [
+              1,
+              164
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-05",
+      "kind": "negative_result_preservation",
+      "title": "frozen shadow readout测试保存了劣于baseline的MSE",
+      "status": "SOURCE_EXPECTATION_NOT_NEW_MEASUREMENT",
+      "claim": "48条冻结shadow readout样本的测试期望head MSE 0.043619512098774745高于baseline MSE 0.026641954926823152；原生计算与PyTorch保存参考的一致性不能改写为模型提升。",
+      "limits": "本批没有重新计算指标；该小型冻结评估不代表全部模型质量，也不替代NDU候选真实评估。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+          "git_blob": "339a4a4c95e07a7a42c2645ed3ef00539ee94097",
+          "ranges": [
+            [
+              1,
+              295
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-06",
+      "kind": "positive_numeric_loader_scope",
+      "title": "native head和pen模型有真实张量加载/forward测试，runtime恢复与训练checkpoint仍不同",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "MemoryCellArtifact Q12和native LE-f32 task head具有真实数值解析/forward断言；memory runtime冷恢复后重新从同一bundle构造port。pen phase是固定16维笔状态及2664个f32参数的小模型。不能以runtime journal/witness替代训练权重加载，也不能把这些受限head扩称全模态encoder。",
+      "limits": "shadow-only/zero-state/deny-all资格保持；保存的Torch参考不是本批Torch执行；已有旧checkpoint的ROOT字节接收不是新训练。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+          "git_blob": "ca3056722c8187c5bd785c713b6af4db364a66a0",
+          "ranges": [
+            [
+              1,
+              333
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/task_head_native_tests.rs",
+          "git_blob": "6d244ef0d48c2c3278aa93e6af63625fa8060346",
+          "ranges": [
+            [
+              1,
+              348
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+          "git_blob": "783fb4da180b4edf500898da86efbf7a3264af6d",
+          "ranges": [
+            [
+              1,
+              153
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/tests/hcsn_qvi_trained_predictions.rs",
+          "git_blob": "1b8f871eac84a8ade1ae92b2dd031d3599d22671",
+          "ranges": [
+            [
+              1,
+              147
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-07",
+      "kind": "resource_and_terminal_evidence_boundary",
+      "title": "请求排空、合成大shard与尾日志完成分别证明不同层次",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "cell_worker的activations_committed测试计数是request drain；大parameter shard测试使用GeneratedReader零流证明分块校验/内存读取界，非Pythia真实权重forward。native control保持UNKNOWN占位和late usage；ExitedPendingLogs是执行已退出而诊断未齐，不应重判timeout。",
+      "limits": "读取上限不等于全系统RSS上限；receipt/queue计数不等于训练或推理吞吐；本批无实际资源实验。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-infer-core/src/cell_worker_tests.rs",
+          "git_blob": "cbc6ef3a61f805011f9ef74c669603df46b8013f",
+          "ranges": [
+            [
+              1,
+              628
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_tests.rs",
+          "git_blob": "6fa58ad741b86fd45cdea0e972576f7b7b3cef0e",
+          "ranges": [
+            [
+              1,
+              278
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+          "git_blob": "dd6b0558909c9e773f4c708897cccb9eb20040b2",
+          "ranges": [
+            [
+              1,
+              702
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_deadline_exit_tests.rs",
+          "git_blob": "b4472d5ba937534fafb7f1e73c01254035d464f2",
+          "ranges": [
+            [
+              16,
+              64
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/unix_exit_log_tests.rs",
+          "git_blob": "6e2a8a4cffbca4cf8b46272c631f78f068c6d72d",
+          "ranges": [
+            [
+              21,
+              211
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19-08",
+      "kind": "reviewed_non_finding",
+      "title": "release-state写入后terminal transaction未写的健康重试已有对应分支",
+      "status": "CONCERN_CLOSED_BY_STATIC_CALL_CHAIN",
+      "claim": "初读release恢复的AutomaticRollbackStarting/Running窗口时存在疑问；已在旧批tick.rs269–283核到fresh exact healthy observation再次调用release_became_healthy，覆盖TargetStarting与AutomaticRollbackStarting，因此不把该特定窗口登记为新缺陷。",
+      "limits": "这里只撤销特定静态疑问，不声称完整崩溃空间已验证；签名恢复仍要求完整authority/transaction而非target巧合。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "git_blob": "39983cb9cf42d76e277986eb16da656aedb0b1bb",
+          "ranges": [
+            [
+              269,
+              290
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/release.rs",
+          "git_blob": "394464915486a2e5e1db97bdd66d5c11a2a2bf31",
+          "ranges": [
+            [
+              328,
+              378
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+          "git_blob": "6481483e862819f576c7d59e59d64ecc01d46b9c",
+          "ranges": [
+            [
+              1951,
+              2021
+            ],
+            [
+              2226,
+              2323
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "project_executed": false,
+  "attack_reproduction": false,
+  "crypto_analysis": false
+}

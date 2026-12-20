@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.ndu.shared-parameter-bridge.functional-process.v1",
+  "arguments": {
+    "cmd": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -I '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_shared_parameter_bridge_v1/run_functional.py' --input '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_shared_parameter_bridge_v1/INPUT.json'",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "source_pins": [
+    {
+      "path": "neural_ndu_bridge.py",
+      "bytes": 8779,
+      "sha256": "d4afc85ea18350bbc712fe5e8224efa8369e6b99da2a29a084f77c4a9262e9e6",
+      "git_blob": "9ec11c09d1b2016801296f6d8518a77df92aaa7b"
+    },
+    {
+      "path": "recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f"
+    },
+    {
+      "path": "test_neural_ndu_bridge.py",
+      "bytes": 10023,
+      "sha256": "8eebb408f0423399e48582d224abd9f19eca3e04e1f5d14d6cd2321e318342ad",
+      "git_blob": "396b5fc4ca0fba43a0fbe9205c4a69dcd4b47529"
+    },
+    {
+      "path": "run_functional.py",
+      "bytes": 3780,
+      "sha256": "9bb8d33d4162e30063cb795d24dc5b7b1bd34921ccc971f5c4c3d5ada24aab49",
+      "git_blob": "31265d4459c62271b5794cb41c73f77c541b3bcb"
+    }
+  ],
+  "root_only": true,
+  "executed": false
+}

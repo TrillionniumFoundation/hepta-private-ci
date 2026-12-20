@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.v5-stage-recovery.single-field-delta.v1",
+  "original_request": {
+    "bytes": 11999,
+    "sha256": "d5d02964f1a286e7f397fd0704f62c33f80fe8872a8ec9bf25d8a817e70b2056",
+    "git_blob": "4ae7335fb7e731ebd7ff97b9ef5b422bc3f5e3c3"
+  },
+  "recovery_request": {
+    "bytes": 12009,
+    "sha256": "8964c4688c7a22961dc3b23dd912cff24249b55a41d90222a94e68faf278b76c",
+    "git_blob": "3f67b9cb9446c3dbe4abaa3edb421ad5cf343c25"
+  },
+  "changed_field": "idempotency_key",
+  "original_key": "ndu-two-stage-index3-torch-observable-stage-v5",
+  "new_key": "ndu-two-stage-index3-torch-observable-stage-v5-recovery1",
+  "original_request_recovered_exactly_by_reverse_single_replacement": true,
+  "stage_inline_source": {
+    "bytes": 11248,
+    "sha256": "502546694a4296caafd05583e8a1f1e5d83457eb3a1f32b90b0a413fd137ca00",
+    "git_blob": "c39d05cdf1f52f6398eae7da592355f76d352db5"
+  },
+  "full_inline_source_equals_fully_read_stage_py": true,
+  "unchanged_fields": [
+    "args",
+    "cpu_quota_percent",
+    "cwd",
+    "executable",
+    "host",
+    "memory_max_bytes",
+    "nice",
+    "stdin",
+    "timeout_seconds"
+  ],
+  "all_preserved_frozen_sources": [
+    {
+      "name": "stage.py",
+      "bytes": 11248,
+      "sha256": "502546694a4296caafd05583e8a1f1e5d83457eb3a1f32b90b0a413fd137ca00",
+      "git_blob": "c39d05cdf1f52f6398eae7da592355f76d352db5"
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "bytes": 12828,
+      "sha256": "6ed1a0baa03aa2d9df8a1850eaf0479baf8c77fde2062e709918b6fc004298c3",
+      "git_blob": "4b153cfd0972d5828772022be84b15ad9cc59c40"
+    },
+    {
+      "name": "VERSION_SCOPE.json",
+      "bytes": 2165,
+      "sha256": "5af0f42c7986f64d902d42d0539acb7288ade33cffdc8c0f49dbcfd91f6feda7",
+      "git_blob": "ddcf7ef9a5725340e1d829ed90c096ce8adb844c"
+    },
+    {
+      "name": "SCIENCE_PROCESS.json",
+      "bytes": 4409,
+      "sha256": "75b1def039945e53a07eda8a18814f6321c498098ee09c874e0a22aa1f13db21",
+      "git_blob": "452448cc81e5cb083c6ab8e8bbbc7f7280b21aef"
+    },
+    {
+      "name": "launch.py",
+      "bytes": 22561,
+      "sha256": "0bb0e8746577ceddbe07e59bd285f94f7ef153b0abab4f0133675d251ac47481",
+      "git_blob": "826ac6ead7aa722e1ac403136b2479f98d2048cc"
+    },
+    {
+      "name": "ROOT_SCIENCE_CALL.js",
+      "bytes": 1697,
+      "sha256": "4c571eb5836526c684f809e4e119c2f543bff4b3c586fd424dd4a02489139644",
+      "git_blob": "02aea586461b69c197902938e70db3bbb3e0f174"
+    },
+    {
+      "name": "ROOT_STAGE_CALL.js",
+      "bytes": 2099,
+      "sha256": "6093557d1ddb6ef1a9198970ef0fd69b86a23a447d2e43a75d33371a3cd0f289",
+      "git_blob": "1d21a900dbe9591eb1e7d8d2ec7e7113fd41ca0b"
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 8783,
+      "sha256": "8f2244169db82d25ba5b1926f2fe907ff6b6f9b5da4cc04f4b643c9c74d2f470",
+      "git_blob": "507045dc8552da01219aa8b1b0439d837e9ccbe6"
+    }
+  ],
+  "no_source_ast_import_or_execution": true
+}

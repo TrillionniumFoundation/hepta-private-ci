@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.federation-terminal.final-candidate-gates.v1",
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "static_source_review": "COMPLETE",
+  "root_sqlite_schema_and_lifecycle_probe": "NORMAL_EXIT_0",
+  "root_independent_reception": "NORMAL_EXIT_0",
+  "oracle_old_exact_reproduction": true,
+  "oracle_candidate_source_binding": "PREPARED_FROM_ROOT_NORMAL",
+  "sqlite_required_object_count": 131,
+  "sqlite_changed_required_object_count": 2,
+  "sqlx_0_9_0_run_to_interface": "CONFIRMED_FROM_EXACT_VERSION_PRIMARY_SOURCE",
+  "rust_sqlx_compile_and_tests": "PENDING_ORIGINAL_CI",
+  "repository_formatter_and_lints": "PENDING_ORIGINAL_CI",
+  "deployment_ready": false,
+  "merged": false,
+  "child_execution_counts": {
+    "sqlite": 0,
+    "rust": 0,
+    "project_code": 0,
+    "science": 0,
+    "h": 0,
+    "refs": 0
+  },
+  "grant_limit_unchanged": 1024,
+  "terminal_limit": 1025,
+  "extra_same_table_index_or_trigger": "GUARDED_FAILURE_WITH_LOGICAL_ROLLBACK",
+  "rollback": "Old binary/schema is not a supported downgrade after migration 17. Do not remove history or edit applied migrations.",
+  "f16_02_capacity_reservation": "SEPARATE_FOLLOWUP",
+  "test_entrypoints": {
+    "workdir": "codex-rs",
+    "format": "just fmt",
+    "tests": "just test -p codex-hepta-memory",
+    "target": "cognitive_store::schema_tests::federation_terminal"
+  },
+  "build_wiring": "Existing migrations/** compile_data and src/**/*.rs source globs cover additions; no BUILD edit proposed."
+}

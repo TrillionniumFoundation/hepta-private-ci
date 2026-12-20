@@ -1,0 +1,123 @@
+{
+  "schema": "continuous_time_stochastic_assumption_checks_v1_preparation",
+  "state": "PREPARED_STATIC_NOT_EXECUTED",
+  "source": {
+    "name": "verify_assumptions.py",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/verify_assumptions.py",
+    "bytes": 20596,
+    "sha256": "a4c961178a26bdb96193f51c5c5a093c4732aa621a08866be0ac5eae4e48f912",
+    "git_blob": "aab014a65115abe89a2f4d107f72dae299733796",
+    "lines": 324
+  },
+  "input": {
+    "name": "INPUT.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/INPUT.json",
+    "bytes": 3237,
+    "sha256": "33bb6344ce216b9e21c2e91e99c796b404c0e6e779170aca6b2d84fed3fb3681",
+    "git_blob": "4fc49801c7dcb69691b86e3f512fce741ba51416"
+  },
+  "frozen_menu": {
+    "grid": [
+      [
+        2,
+        "1/16",
+        "1/4"
+      ],
+      [
+        3,
+        "1/64",
+        "1/8"
+      ],
+      [
+        4,
+        "1/256",
+        "1/16"
+      ],
+      [
+        5,
+        "1/1024",
+        "1/32"
+      ]
+    ],
+    "alpha0": "1/4",
+    "panels": [
+      "same_moments_quartic",
+      "signed_third_cubic",
+      "random_reset_variance",
+      "coefficient_scaling",
+      "outside_domain_monotonicity"
+    ],
+    "proof_arithmetic": "Fraction_only",
+    "primary_laws": 28,
+    "conditional_laws": 8,
+    "primary_case_records": 36,
+    "new_inverse_solver_random_model_calls": 0
+  },
+  "exact_caps": {
+    "dyadic_grid_points": 4,
+    "primary_laws": 28,
+    "conditional_laws": 8,
+    "completed_laws": 36,
+    "atom_slots": 88,
+    "normalization_terms": 88,
+    "raw_moment_terms": 352,
+    "absolute_third_terms": 88,
+    "central_variance_terms": 88,
+    "pair_variance_terms": 72,
+    "variance_identity_checks": 72,
+    "paired_moment_cases": 8,
+    "reset_cases": 4,
+    "scale_cases": 12,
+    "monotonicity_pairs": 4,
+    "case_records": 36,
+    "model_calls": 0,
+    "LP_calls": 0,
+    "inverse_calls": 0,
+    "random_calls": 0,
+    "project_scientific_imports": 0
+  },
+  "budget": {
+    "work_CPU_seconds": 10,
+    "work_wall_seconds": 20,
+    "sealing_CPU_seconds": 12,
+    "sealing_wall_seconds": 24,
+    "alarm_seconds": 25,
+    "RLIMIT_CPU": [
+      15,
+      16
+    ],
+    "RLIMIT_AS": 134217728,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "maximum_total_output_bytes": 2097152,
+    "maximum_single_output_bytes": 1048576,
+    "new_model_LP_research_R_random_calls": 0,
+    "shared_budget_for_all_panels_and_h": true
+  },
+  "metadata_only_preflight": {
+    "call": "fd2590",
+    "exit_code": 0,
+    "input": {
+      "name": "INPUT.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_stochastic_assumption_checks_v1/INPUT.json",
+      "bytes": 3237,
+      "sha256": "33bb6344ce216b9e21c2e91e99c796b404c0e6e779170aca6b2d84fed3fb3681",
+      "git_blob": "4fc49801c7dcb69691b86e3f512fce741ba51416"
+    },
+    "all_pins_verified": 8,
+    "pinned_bytes": 13430306,
+    "output_absent": true
+  },
+  "method": "Direct finite probability sums, raw/central/pair variance, and comparison with separately stated symbolic polynomial formulas",
+  "runtime_io_scaffolding_provenance": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/verify_scaling.py",
+    "git_blob": "13c2acbc08c883d9dc8690d14ee3310277e2261d",
+    "scope": "Static reuse/adaptation of bounded IO and runtime/failure-sealing conventions; no old source import or scientific rerun"
+  },
+  "source_review": "Text-only full read and independent symbolic tally in STATIC_REVIEW_ZH.md; no AST, compile or execution",
+  "prior_scientific_cases_replayed": 0,
+  "actual_result": null
+}

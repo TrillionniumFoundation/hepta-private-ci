@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.federation-terminal.schema-probe.result.v1",
+  "schema_probe_complete": true,
+  "old_oracle_reproduced": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+  "candidate_oracle_sha256": "1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14",
+  "changed_required_objects": [
+    "memory_federation_events",
+    "memory_federation_heads"
+  ],
+  "original_event_count": 1024,
+  "terminal_event_count": 1025,
+  "rejected_grant": "CHECK constraint failed: revision <= 1024 OR action = 'revoke'",
+  "extension_guard_error": "CHECK constraint failed: compatible = 1",
+  "migration_records_preserved": true,
+  "rollback_schema_and_records_preserved": true,
+  "extension_schema_and_records_preserved": true,
+  "sqlite_reopen_verified": true,
+  "input_postimages_verified": true,
+  "sqlite_version": "3.55.0",
+  "checks": 1797,
+  "cpu_seconds": 1.224970465,
+  "wall_seconds": 3.3654249139981403,
+  "production_gate": "PENDING_ORACLE_INTEGRATION_AND_RUST_SQLX_CI",
+  "rust_sqlx_test_executed": false,
+  "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e"
+}

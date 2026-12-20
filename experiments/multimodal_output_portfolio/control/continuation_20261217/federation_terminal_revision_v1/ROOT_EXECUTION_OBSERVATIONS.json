@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.root.federation-terminal.original-schema-execution.v1",
+  "preflight": {
+    "chunk_id": "854e5f",
+    "wall_time_seconds": 1.199019277,
+    "exit_code": 0,
+    "original_token_count": 30,
+    "output": "{\"normal\": true, \"checks\": 84, \"inputs\": 20, \"output_absent\": true, \"all_pins_match\": true, \"project_execution\": false}\n"
+  },
+  "request": {
+    "cmd": "python -I '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/derive_schema_oracle.py' --input '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/federation_terminal_revision_v1/SCHEMA_PROBE_INPUT.json'",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2000
+  },
+  "launch": {
+    "chunk_id": "5ff6dc",
+    "wall_time_seconds": 1.001400821,
+    "session_id": 15648,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "cc0914",
+    "wall_time_seconds": 0.000025548,
+    "exit_code": 0,
+    "original_token_count": 72,
+    "output": "{\"candidate_oracle_sha256\": \"1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14\", \"result\": {\"bytes\": 1100, \"git_blob\": \"5a2d1ae2b1dd799a010d1cab769a20c647fa2326\", \"sha256\": \"17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419\"}, \"schema_probe_complete\": true}\n"
+  },
+  "actual_output_read": {
+    "chunk_id": "d6e238",
+    "wall_time_seconds": 0.655751434,
+    "exit_code": 0,
+    "original_token_count": 566,
+    "output": "{\n  \"schema\": \"hepta.federation-terminal.schema-probe.result.v1\",\n  \"schema_probe_complete\": true,\n  \"old_oracle_reproduced\": \"8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8\",\n  \"candidate_oracle_sha256\": \"1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14\",\n  \"changed_required_objects\": [\n    \"memory_federation_events\",\n    \"memory_federation_heads\"\n  ],\n  \"original_event_count\": 1024,\n  \"terminal_event_count\": 1025,\n  \"rejected_grant\": \"CHECK constraint failed: revision <= 1024 OR action = 'revoke'\",\n  \"extension_guard_error\": \"CHECK constraint failed: compatible = 1\",\n  \"migration_records_preserved\": true,\n  \"rollback_schema_and_records_preserved\": true,\n  \"extension_schema_and_records_preserved\": true,\n  \"sqlite_reopen_verified\": true,\n  \"input_postimages_verified\": true,\n  \"sqlite_version\": \"3.55.0\",\n  \"checks\": 1797,\n  \"cpu_seconds\": 1.224970465,\n  \"wall_seconds\": 3.3654249139981403,\n  \"production_gate\": \"PENDING_ORACLE_INTEGRATION_AND_RUST_SQLX_CI\",\n  \"rust_sqlx_test_executed\": false,\n  \"source_ref\": \"9b849ab60cb26677831b3fcac409317093e9585e\"\n}\n\n{\"files\": [{\"path\": \"CANDIDATE_SCHEMA.json\", \"bytes\": 76374, \"sha256\": \"e50d67061093f48dfae6fec48327f94c71c70aa6a6963d737541dde5d24f2268\"}, {\"path\": \"INPUT_OBSERVATION.json\", \"bytes\": 7698, \"sha256\": \"8d6514bfe61cf0d5cfabce4fe3776bb397a19acbbba50b0ab484432111082a6f\"}, {\"path\": \"NORMAL_HISTORY.json\", \"bytes\": 956594, \"sha256\": \"71b72ebf4b2b44952d6780e42a67cd703cf7cec5ad49d072a752ac36af3fbd22\"}, {\"path\": \"ORIGINAL_SCHEMA.json\", \"bytes\": 76310, \"sha256\": \"afd8d8ee3af40695598c85ed53565ff08c5d9d0fde9448a2a7b7f74303207d2f\"}, {\"path\": \"RESULT.json\", \"bytes\": 1100, \"sha256\": \"17ee0a17b5c5ea593d917afc7a728c60f5cab3cfa33a853d003f65fe8ee37419\"}, {\"path\": \"extension_16.sqlite3\", \"bytes\": 1228800, \"sha256\": \"248c4e4d0e08c1c37d9ce33545dbb30b76674c7b906f389307ef0f521457e65a\"}, {\"path\": \"original_16.sqlite3\", \"bytes\": 1212416, \"sha256\": \"6e5ebf5ed74ba63518da15633382ca50e3f864c91dcb46a3f51ee3e5e6653b6a\"}, {\"path\": \"rollback_16.sqlite3\", \"bytes\": 1212416, \"sha256\": \"6e5ebf5ed74ba63518da15633382ca50e3f864c91dcb46a3f51ee3e5e6653b6a\"}, {\"path\": \"upgrade_17.sqlite3\", \"bytes\": 1687552, \"sha256\": \"b8b9ec5f49e6d598e9de406222b37bb10d0d3a7a855532190b20a9952c6d6656\"}]}\n"
+  },
+  "execution_count": 1,
+  "rust_sqlx_execution": false
+}

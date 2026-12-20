@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.federation-terminal.dependencies.v1",
+  "cargo": {
+    "path": "codex-rs/hepta-memory/Cargo.toml",
+    "bytes": 1399,
+    "sha256": "5ec9e7bd2a5757cc6241351e65d93cb35812d960ba4516343b4cd66dbbeb016c",
+    "git_blob": "6ba04f39f78e7d6295c9922d279e37e0492180f2",
+    "source_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "body": "[package]\nedition.workspace = true\nlicense.workspace = true\nname = \"codex-hepta-memory\"\nversion.workspace = true\n\n[lib]\nname = \"codex_hepta_memory\"\npath = \"src/lib.rs\"\ndoctest = false\n\n[lints]\nworkspace = true\n\n[dependencies]\nbase64 = { workspace = true }\ncodex-hepta-cognitive-read = { path = \"../hepta-cognitive-read\" }\ncodex-hepta-cognitive-types = { path = \"../hepta-cognitive-types\" }\ncodex-hepta-memory-retrieval = { path = \"../hepta-memory-retrieval\" }\ncodex-hepta-contracts = { workspace = true }\ncodex-hepta-memory-federation = { path = \"../hepta-memory-federation\" }\ncodex-hepta-kg = { path = \"../hepta-kg\" }\ncodex-hepta-paths = { workspace = true }\ncodex-hepta-operations = { path = \"../hepta-operations\" }\ncodex-hepta-types = { path = \"../hepta-types\" }\ncodex-state = { workspace = true }\ncodex-utils-absolute-path = { workspace = true }\ned25519-dalek = { workspace = true }\nlibc = { workspace = true }\nfutures = { workspace = true, features = [\"std\"] }\nserde = { workspace = true, features = [\"derive\"] }\nserde_json = { workspace = true }\nsha2 = { workspace = true }\nsqlx = { workspace = true }\nthiserror = { workspace = true }\ntokio = { workspace = true, features = [\"time\"] }\nunicode-segmentation = { workspace = true }\n\n[dev-dependencies]\npretty_assertions = { workspace = true }\ntempfile = { workspace = true }\ntokio = { workspace = true, features = [\"macros\", \"rt-multi-thread\"] }\n",
+    "scope": "test package declaration and dependencies"
+  },
+  "lock_excerpt": {
+    "sqlx": "0.9.0",
+    "vendored_sqlite": "codex-rs/third_party/sqlx-sqlite-0.9.0",
+    "libsqlite3_sys": "0.39.1",
+    "chunks": [
+      "a75bc6",
+      "2cc729"
+    ],
+    "qualifier": "static excerpts of original B14 prerequisite; not independent full Cargo.lock semantic review"
+  },
+  "note": "Cargo package source fully fetched at fixed ref. Cargo.lock was inspected only for version/vendor metadata, not counted as a full-file semantic review."
+}
