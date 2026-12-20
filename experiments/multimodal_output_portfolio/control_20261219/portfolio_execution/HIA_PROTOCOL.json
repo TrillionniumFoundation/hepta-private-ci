@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.ndu.integer-root-lottery.hia-protocol.v1",
+  "scope": "Pure integer selection kernel only; no model training, inference speedup or automatic deployment",
+  "denominator": 1099511627776,
+  "valid_candidate_ids": [
+    0,
+    1,
+    2
+  ],
+  "invalid_result": 4294967295,
+  "source": "root_lottery.hia",
+  "source_sha256": "c3d4fa23b82b739e0800268d31c256a1b332eb9650852f3a3c4a1819ec35b1f2",
+  "fixed_cases": 60,
+  "workload_sha256": "1761da15ac3ce184d7c16164e4628562eb06317d97676c179673542ca7a8c109",
+  "case_design": "Both sides of 0/1/2^32/2^39/2^40 boundaries, swapped candidate IDs, u64 and u32 maxima, invalid domains",
+  "native_objective": "Same image in both evaluation arms; correctness and scoped supplied-ELF refinement, not performance superiority",
+  "budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 1000000,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 1200000
+  },
+  "freeze": "Publish source and all four policy/workload files before import/native build. Retain failures and exact request keys; observe original unknown jobs.",
+  "source_identity": "Current discovered HIA catalog 61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8; explicit v6 scalar program",
+  "assembly_preparation": "Corrected whole-function SSA names after reading installed grammar; no compiler/native attempt made before freeze",
+  "interpretation": "Core admission, same-implementation encoding check, independent supplied-ELF model refinement, and observed native calls are distinct results."
+}
