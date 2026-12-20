@@ -365,6 +365,12 @@ fn write_record_with_io(
     }
     let mut file = options.open(&temp_path)?;
     let result = (|| {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::durability::check("restart_journal", "file_write")?;
+            codex_utils_hia_native::fd_transfer::write_all(&mut file, &bytes)?;
+        }
+        #[cfg(not(feature = "hia-native"))]
         crate::durability::write_all(&mut file, &bytes, "restart_journal")?;
         crate::durability::sync_all(&file, "restart_journal")?;
         drop(file);

@@ -2945,11 +2945,16 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; Supervisor bounded restart-journal staging write after the existing file_write fault point. HIA owns transfer progress and syscall outcomes; descriptor lifetime, serialization, fsync, publication and recovery remain with the existing Rust owners.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
           "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
           "link_feature": "fd-transfer"
         }
       ],
