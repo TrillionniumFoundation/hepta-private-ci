@@ -473,6 +473,32 @@ impl AgentdConfig {
         Ok(self)
     }
 
+    /// Attach an explicit async composition of the supplied authenticated
+    /// external provider and an already-open Compact host. The old synchronous
+    /// configuration method and the ordinary CLI remain unchanged.
+    pub async fn with_compact_cognitive_retrieval_context(
+        mut self,
+        external: std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        compact: std::sync::Arc<
+            crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1,
+        >,
+    ) -> Result<Self, AgentdError> {
+        if self.cognitive_retrieval_context.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive retrieval context already configured".to_string(),
+            ));
+        }
+        let current = crate::OwnerCompactRetrievalContext::new(
+            external,
+            compact,
+            &self.identity.agent_id,
+            self.identity.spawn_generation,
+        )
+        .await?;
+        self.cognitive_retrieval_context = Some(std::sync::Arc::new(current));
+        Ok(self)
+    }
+
     pub(crate) fn cognitive_retrieval_context(
         &self,
     ) -> Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>> {

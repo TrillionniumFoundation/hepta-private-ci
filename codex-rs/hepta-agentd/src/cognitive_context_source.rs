@@ -67,6 +67,7 @@ pub(super) fn revalidate_owner_binding(
 pub(super) struct LoadedContext {
     pub(super) context: RetrievalExecutionContextV1,
     pub(super) source: MemoryRetrievalEngramSource,
+    provider_binding_digest: Digest32,
 }
 
 pub(super) struct BoundContext {
@@ -99,7 +100,7 @@ impl OwnerCut {
         loaded: LoadedContext,
         now_unix_seconds: i64,
     ) -> Result<BoundContext, CognitiveContextError> {
-        let original_digest = loaded.context.binding_digest();
+        let original_digest = loaded.provider_binding_digest;
         let mut context = loaded.context;
         let binding = match (self, loaded.source) {
             (Self::Existing(_), MemoryRetrievalEngramSource::Provider) => RetrievalBinding {
@@ -177,7 +178,9 @@ pub(super) async fn load(
     body_generation: u64,
 ) -> Result<LoadedContext, CognitiveContextError> {
     let source = current.engram_source();
+    let compact = current.compact_source();
     let current = Arc::clone(current);
+    let compact_owner = owner.clone();
     let owner = owner.clone();
     let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
         .await
@@ -186,7 +189,23 @@ pub(super) async fn load(
     context
         .validate()
         .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    Ok(LoadedContext { context, source })
+    let provider_binding_digest = if let Some(compact) = compact {
+        crate::cognitive_compact_context::bind_current_compact(
+            &compact,
+            &context,
+            &compact_owner,
+            body_generation,
+        )
+        .await
+        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
+    } else {
+        context.binding_digest()
+    };
+    Ok(LoadedContext {
+        context,
+        source,
+        provider_binding_digest,
+    })
 }
 
 pub(super) async fn current_binding(
@@ -201,7 +220,7 @@ pub(super) async fn current_binding(
     let loaded = load(current, owner, body_generation).await?;
     if loaded.source == MemoryRetrievalEngramSource::Provider {
         return Ok(RetrievalBinding {
-            digest: Some(loaded.context.binding_digest()),
+            digest: Some(loaded.provider_binding_digest),
             owner_engram: None,
         });
     }
