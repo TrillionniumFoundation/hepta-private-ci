@@ -37,6 +37,7 @@
 | [17949d41](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17949d41a1f1fe599bc1b4571c43574309f7a50a) | 根据 054cc 实际失败补齐混合 journal fixture 的五个 native 来源字段，保留生产校验与全部组合断言 |
 | [59395d72](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/59395d7289d05f54dd4830a0a5c2d1843af79cd3) | 同步 signed fixture 的 legal/intuition 候选顺序，并保留后继断言失败的实际错误详情；未改生产选择或目标断言 |
 | [930bc64f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/930bc64fd0802318c3f744ffb446591d106fbd99) | 将 evidence 的 66 项 required-schema 读取合为一次有界查询，保留原校验与首行语义，新增对原 SQL oracle 的完整有序结果回归；原生资格尚待结果 |
+| [02c7e2fe](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/02c7e2fe83a216ab91c56d611085fcaac5a30b32) | 在普通 signed objective 入口传递同次认证的原始 envelope、profile、context 和实际持久发布回执；opaque 借用对象与完整输入校验已通过独立静态审阅，原生整包验证另记 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -53,6 +54,8 @@
 本轮继续审阅了数值决策与普通产品入口，新增三项功能修复。SNGR 在完整图结构预检之后只对正概率后继求值，零质量不再触发无关决策失败，最小正 subnormal 仍必须有合法后继。通用 evaluator 在聚合前拒绝负的 risk、resource、uncertainty，保留有号 utility 和注册单位，不额外施加数值 1 上界。canonical runner 在任何 owner 工作前核对 ContributionSet 的 generation 与当前 body generation，以及贡献覆盖与合法候选集合；保留原 intuition 顺序要求和同一候选多个 organ 的贡献。九个新回归函数均已在固定 331 的原五包运行中逐项 PASS；完整 suite 仍有 1 FAIL 和 2 TIMEOUT，这些通过结果也不覆盖后继 native V2 或排序修复。
 
 随后确认并修复 utility 回执只传摘要、硬可行性未约束后续选择的问题。Agentd 现在保留同次真实 NDU receipt；全部非 abstain 候选不可行时在 utility 阶段拒绝准备；部分候选被排除时，实际 intuition 选择必须属于本次可行集合。可行但不同于 NDU advisory 的选择仍按原 policy 执行。固定 331 的实际运行中，全部非 abstain 不可行和可行非 advisory 两项新 signed 回归通过；拒绝 NDU 已排除候选的回归则在目标决策之前因测试输入的 `NonCanonicalCandidateOrder` 失败。后继 48964 只补候选排序，保留原约束和断言，运行验证须另记。普通入口、真实 encoder、异步 Cell 适配与完成同一候选的具体装配位置见[产品调用链审阅](main_integration_20261220/PRODUCT_CALL_CHAIN_AUDIT_ZH.md)；数值审阅和两项数值修复见[数值链审阅](main_integration_20261220/NUMERIC_AUDIT_AND_FIXES_ZH.md)。
+
+原始 objective 材料的实际传递缺口也已修复：普通入口以前只向 canonical provider 传编译后的 RunStart，认证阶段持有的原 envelope/profile/context 无法沿同一路径抵达 provider。02c7 的 `AgentdAuthenticatedObjectiveHandoffV1` 在认证、准入、编译、持久发布与回读、currentness 核对之后构造，字段和父模块构造器均受限；生产入口必须先比较完整 owner、envelope、profile、context，再执行原 RunStart/generation/fence 校验。合法重试保留原 durable record/publication，同时传入本次准入的实际时钟。公开 in-process provider trait 的参数发生变化，仓库外实现需要适配；wire、CLI 与 journal 格式未变。新增回归使用真实 signed ingress、SQLite/Fleet，但 observer 在取得材料后明确返回错误，不把其他 owner 证据补成 Ready。七文件经过两份独立静态审阅，尚待原生 `codex-hepta-agentd` 整包结果。
 
 继续完成了 native 原候选的 core 与宿主适配：显式 V2 对 Refine 使用既有真实执行路径，对 Emit 只 prepare/commit 同一候选的原字节，完整保留 native 来源与可选 usage。固定 054cc 的实际 gate 已通过三个新增 core 用例及真实 CLI 子进程的组合用例，包括重开、历史回读、模式/任务/utility 冲突与 Emit 无新执行。整个两包 gate 为 325 PASS、2 FAIL、2 TIMEOUT，不能标为通过；两项四类 journal 组合测试在共同 fixture 的来源前置条件失败，17949 已补齐五个字段，修复后验证另记。实际接线和权限、来源、费用边界见[Native exact-candidate 集成](main_integration_20261220/NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md)。
 
@@ -443,7 +446,15 @@ HEAD/tree、482 项输入、Cargo.lock、观察器及 codex helper 在原 gate �
 
 两个新增 TIMEOUT 分别是 core 的 pending neuron receipt 预算用例（60.009 秒）和 host 的满 metrics WAL 前置拒绝用例（60.019 秒），与旧 331 的两个 objective-input TIMEOUT 不同。当前失败块没有内部阶段或进度，不能据此判断具体瓶颈。旧两例 objective 插桩诊断、修复后 signed 单例、17949 的组合验证，以及这两个新增超时的定位分别保留源码身份与运行范围。
 
-固定 054cc 的 signed 单例随后实际运行 **1 项 FAIL，334 skipped**；nextest 0.074 秒、单例 0.040 秒，整个 just 428.648 秒，均为实际不同包含范围。它已经越过原 `NonCanonicalCandidateOrder` 前置错误，但 `IntuitionDecided / Rejected` 断言未满足；日志没有打印 result 的实际变体。静态展开同一固定源码可确定：fixture 的 legal 序列仍为 `[abstain, action.read, action.other]`，intuition 已排序为 `[abstain, action.other, action.read]`，runner 在任何 owner 工作前严格比较两个 Vec 并拒绝。59395 同步排序 legal 输入，并让保留原条件的断言在未来失败时输出 Debug 详情。原失败与该源码推论分别保留，见[signed 单例完整结果](main_integration_20261220/native_gate_20261220/native_v2_signed_20261220/REPORT_ZH.md)；修后固定源的三项精确回归尚未在本文预填结果。
+固定 054cc 的 signed 单例随后实际运行 **1 项 FAIL，334 skipped**；nextest 0.074 秒、单例 0.040 秒，整个 just 428.648 秒，均为实际不同包含范围。它已经越过原 `NonCanonicalCandidateOrder` 前置错误，但 `IntuitionDecided / Rejected` 断言未满足；日志没有打印 result 的实际变体。静态展开同一固定源码可确定：fixture 的 legal 序列仍为 `[abstain, action.read, action.other]`，intuition 已排序为 `[abstain, action.other, action.read]`，runner 在任何 owner 工作前严格比较两个 Vec 并拒绝。59395 同步排序 legal 输入，并让保留原条件的断言在未来失败时输出 Debug 详情。原失败与该源码推论分别保留，见[signed 单例完整结果](main_integration_20261220/native_gate_20261220/native_v2_signed_20261220/REPORT_ZH.md)；修后固定源的实际结果见下节。
+
+### 固定 59395 的三个 fixture 回归已通过
+
+在三个旧门均已终态且原件完整回收之后，固定 `59395d7289d05f54dd4830a0a5c2d1843af79cd3` / tree `ebb3f3afdb65f217a43c0dbf047c202583f60734` 完成原 `just fmt`、两个修改包的 `just fix` 与最终格式检查，均返回 0，实际 patch 为 0 字节，493 项输入前后逐字节一致。该准备过程没有执行测试；随后正常 helper 构建一次成功，原 Cargo 调用 457.668953 秒。见[准备原件](main_integration_20261220/native_gate_20261220/fixture_repair_preparation_59395_20261220/REPORT_ZH.md)与[实际 helper 回执](main_integration_20261220/native_gate_20261220/reservation_metrics_phase_20261220/execution_59395_20261220/HELPER_RESULT.json)。
+
+未插桩固定源的三个精确回归实际 **3 run、3 PASS、0 FAIL、0 TIMEOUT，453 skipped**：signed 的 NDU 不可行候选拒绝 0.172 秒，四类 journal 各自重放/释放 5.287 秒，混合预留下全部四类终态写入 7.106 秒。nextest 总计 13.787 秒，包含编译的 just 为 744.500797 秒；nextest、just 和外层任务均返回 0。原单线程、零重试、watchdog 和目标断言均保留，493 项源码、Cargo.lock、helper、observer 在 gate 前后保持一致。完整两条日志、逐例计数、exit/witness 和派生关系见[三项回归原件](main_integration_20261220/native_gate_20261220/fixture_regressions_59395_20261220/REPORT_ZH.md)。
+
+这次关闭两类 fixture 的三个已知断言失败，不重分类旧 331/054cc 的完整 suite，也不代表四个不同的超时用例通过。容量阶段诊断、930 evidence 改动以及 02c7 普通入口接线各自绑定后续独立结果。
 
 ### 两个旧 objective-input 超时的阶段观察
 
@@ -485,7 +496,7 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 12:44 的单次只读 provider 查询已明确当前原 endpoint 匹配数 0；历史效果、checkpoint、费用和释放仍未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | native 同候选完成的 core/显式 V2 已写入；普通 canonical provider 的真实七 owner 输入、每步绑定与资源结算未装配 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 包含两类 fixture 修复，三项后继验证仍待结果。旧两项超时已有初始化阶段原件，四个不同超时均尚未取得修后通过。main a7c6c378 的异步增量已正常合并 | 新修复的实际回归、超时的可复核阶段与必要运行资格分别闭合；保护主线的 required checks 另行取得成功终态 |
+| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 的两类 fixture 修复已有三项精确回归 3 PASS。旧两项超时已有初始化阶段原件，四个不同超时均尚未取得修后通过。930 evidence 查询批处理与 02c7 objective 原件接线已发布，原生验证另记。main a7c6c378 的异步增量已正常合并 | 四个超时、后继源码的必要运行资格、其余真实 owner 输入和主线 required checks 分别取得实际结果 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 

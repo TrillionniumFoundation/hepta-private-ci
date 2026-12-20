@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Prepare the two-file fixture repair after all fixed-054cc jobs finish.
+
+This is scoped formatting/lint preparation, not test execution. Prior artifacts
+and the separate phase checkout are retained. No background work is started.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+
+BASE = "054cc78a4c32295b627f464f465b5c44ebefd54d"
+BASE_TREE = "f060280a92bba94f7b4be2ef5ddb76e6cba2e198"
+COMMIT = "59395d7289d05f54dd4830a0a5c2d1843af79cd3"
+TREE = "ebb3f3afdb65f217a43c0dbf047c202583f60734"
+PACK_SHA = "7681ed9177abad070081b196e17cac47fd4efb38336c4c3a89bed5fe02a9b156"
+MANIFEST_SHA = "640908a848a6d68f6238a00f7c29fc7a347016216c63686381e2f95ee65f7d7d"
+LOCK_SHA = "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997"
+FIXTURE = "codex-rs/hepta-infer-core/src/journal_reservation_merge_tests.rs"
+FIXTURE_SHA = "a3d1ec72f545a58a29fb44976f9eb756635899a65834047f94d811f8e52ad611"
+SIGNED_FIXTURE = "codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs"
+SIGNED_FIXTURE_SHA = "fa161ee828060aa8b5b02229f7f4be5496f3a4937fb98c459e54e0b3a7b2ff9f"
+
+
+def identity(path):
+    with path.open("rb") as stream:
+        before = os.fstat(stream.fileno())
+        digest = hashlib.sha256()
+        while chunk := stream.read(1048576):
+            digest.update(chunk)
+        after = os.fstat(stream.fileno())
+    assert (before.st_ino, before.st_size, before.st_mtime_ns) == (after.st_ino, after.st_size, after.st_mtime_ns)
+    return {"bytes": after.st_size, "sha256": digest.hexdigest()}
+
+
+def git(where, *args):
+    return subprocess.check_output(["git", *args], cwd=where, text=True).strip()
+
+
+def save(path, data):
+    raw = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
+    with path.open("xb") as stream:
+        stream.write(raw)
+    path.chmod(0o600)
+    return identity(path)
+
+
+def source_identity(work, file_paths):
+    return {
+        "source_commit": git(work, "rev-parse", "HEAD"),
+        "source_tree": git(work, "rev-parse", "HEAD^{tree}"),
+        "git_status": git(work, "status", "--porcelain=v1", "--untracked-files=normal"),
+        "files": [{"path": path, **identity(work / path)} for path in file_paths],
+    }
+
+
+def main():
+    os.umask(0o077)
+    work, original_artifacts, artifacts, target, pack, signed_pack = (Path(value) for value in sys.argv[1:7])
+    assert work == original_artifacts / "worktree"
+    assert artifacts.parent == original_artifacts and artifacts.name == "reservation_and_signed_59395"
+    assert not artifacts.exists()
+    assert Path(os.environ["CARGO_TARGET_DIR"]) == target
+    assert identity(pack) == {"bytes": 159851, "sha256": PACK_SHA}
+    assert identity(signed_pack) == {"bytes": 14331, "sha256": "7e6ed0f0af8e7719036aab8783da81964bc21188b2dd59dfba509b80972bf189"}
+    manifest_path = original_artifacts / "PUBLISHED_SOURCE_MANIFEST.json"
+    assert identity(manifest_path) == {"bytes": 92581, "sha256": MANIFEST_SHA}
+    base_manifest = json.loads(manifest_path.read_bytes())
+    assert base_manifest["source_commit"] == BASE and base_manifest["source_tree"] == BASE_TREE
+    paths = [item["path"] for item in base_manifest["files"]]
+    assert len(paths) == 493 and len(set(paths)) == 493
+    before = source_identity(work, paths)
+    assert before["source_commit"] == BASE and before["source_tree"] == BASE_TREE and before["git_status"] == ""
+    assert before["files"] == base_manifest["files"]
+    prior_gates = {}
+    for name in ("INFER_PAIR", "SIGNED_REGRESSION"):
+        path = original_artifacts / (name + "_RESULT.json")
+        prior = json.loads(path.read_bytes())
+        assert prior["source_commit"] == BASE and prior["source_tree"] == BASE_TREE
+        assert prior["source_and_helper_identity_unchanged"] and isinstance(prior["step"]["raw_just_returncode"], int)
+        prior_gates[name] = {"file": identity(path), "raw_just_returncode": prior["step"]["raw_just_returncode"]}
+    phase_path = original_artifacts / "objective_phase_diagnostic_054cc" / "PHASE_DIAGNOSTIC_RESULT.json"
+    phase = json.loads(phase_path.read_bytes())
+    assert phase["base_source_commit"] == BASE and phase["base_source_tree"] == BASE_TREE
+    assert phase["tests_started"] and phase["instrumented_source_and_helper_unchanged"]
+    assert phase["original_uninstrumented_source_unchanged"] and isinstance(phase["raw_just_returncode"], int)
+    prior_gates["OBJECTIVE_PHASE_DIAGNOSTIC"] = {"file": identity(phase_path), "raw_just_returncode": phase["raw_just_returncode"]}
+    binary_before = identity(target / "debug/codex")
+    artifacts.mkdir(mode=0o700)
+    result = {"schema": "hepta.ndu.reservation-fixture-preparation.v1", "source_commit": COMMIT, "source_tree": TREE, "previous_source_commit": BASE, "prior_gates": prior_gates, "driver": identity(Path(__file__)), "pack": identity(pack), "signed_fix_pack": identity(signed_pack), "steps": [], "tests_executed": False, "helper_build_executed": False, "same_checkout_after_prior_jobs_terminal": True, "helper_binary_before": binary_before}
+    save(artifacts / "PREVIOUS_054CC_SOURCE.json", before)
+    save(artifacts / "PREPARATION_PREFLIGHT.json", result)
+    code = 1
+    switched = False
+
+    def step(name, argv, cwd, stdin=None):
+        record = {"name": name, "argv": list(argv), "cwd": str(cwd), "started_unix_ns": time.time_ns()}
+        print(json.dumps({"step_start": record}, sort_keys=True), flush=True)
+        start = time.monotonic()
+        try:
+            record["returncode"] = subprocess.call(argv, cwd=cwd, stdin=stdin)
+        finally:
+            record["elapsed_seconds"] = time.monotonic() - start
+            result["steps"].append(record)
+            print(json.dumps({"step_end": record}, sort_keys=True), flush=True)
+        if record["returncode"] != 0:
+            raise subprocess.CalledProcessError(record["returncode"], argv)
+
+    try:
+        with pack.open("rb") as stream:
+            step("strict_exact_pack_import", ["git", "index-pack", "--strict", "--stdin"], work, stream)
+        with signed_pack.open("rb") as stream:
+            step("strict_exact_signed_fix_pack_import", ["git", "index-pack", "--strict", "--stdin"], work, stream)
+        assert git(work, "rev-parse", COMMIT + "^{tree}") == TREE
+        changed = git(work, "diff", "--name-only", BASE, COMMIT).splitlines()
+        functional = [path for path in changed if path in paths or path.startswith("codex-rs/") or path in ("AGENTS.md", "justfile") or path.startswith("scripts/")]
+        assert set(functional) == {FIXTURE, SIGNED_FIXTURE} and len(functional) == 2
+        step("clean_fixed_source_checkout", ["git", "checkout", "--detach", COMMIT], work)
+        switched = True
+        prepared = source_identity(work, paths)
+        assert prepared["source_commit"] == COMMIT and prepared["source_tree"] == TREE and prepared["git_status"] == ""
+        changes = [item["path"] for item, old in zip(prepared["files"], before["files"], strict=True) if item != old]
+        assert set(changes) == {FIXTURE, SIGNED_FIXTURE} and len(changes) == 2
+        assert identity(work / FIXTURE) == {"bytes": 19515, "sha256": FIXTURE_SHA}
+        assert identity(work / SIGNED_FIXTURE) == {"bytes": 18594, "sha256": SIGNED_FIXTURE_SHA}
+        assert identity(work / "codex-rs/Cargo.lock")["sha256"] == LOCK_SHA
+        result["source_before"] = save(artifacts / "PREPARATION_SOURCE_BEFORE.json", prepared)
+        just = shutil.which("just")
+        assert just is not None
+        step("initial_scoped_just_fmt", [just, "fmt", "--base", BASE], work / "codex-rs")
+        step("two_package_scoped_just_fix", [just, "fix", "-p", "codex-hepta-infer-core", "-p", "codex-hepta-agentd"], work / "codex-rs")
+        step("final_scoped_just_fmt", [just, "fmt", "--base", BASE], work / "codex-rs")
+        step("patch_whitespace_check", ["git", "diff", "--check", COMMIT], work)
+        assert set(git(work, "diff", "--name-only", COMMIT).splitlines()) <= {FIXTURE, SIGNED_FIXTURE}
+        assert identity(work / "codex-rs/Cargo.lock")["sha256"] == LOCK_SHA
+        code = 0
+    except subprocess.CalledProcessError as exc:
+        result["preparation_failure"] = {"kind": type(exc).__name__, "returncode": exc.returncode, "argv": exc.cmd}
+        code = exc.returncode if exc.returncode > 0 else 1
+        traceback.print_exc()
+    except Exception as exc:
+        result["preparation_failure"] = {"kind": type(exc).__name__, "message": str(exc)}
+        traceback.print_exc()
+    finally:
+        if switched:
+            patch = subprocess.check_output(["git", "diff", "--binary", COMMIT], cwd=work)
+            patch_path = artifacts / "PREPARATION_FIX_FMT.patch"
+            with patch_path.open("xb") as stream:
+                stream.write(patch)
+            patch_path.chmod(0o600)
+            result["patch"] = identity(patch_path)
+            result["source_after"] = save(artifacts / "PREPARATION_SOURCE_AFTER.json", source_identity(work, paths))
+            result["changed_paths"] = git(work, "diff", "--name-only", COMMIT).splitlines()
+        result["helper_binary_after"] = identity(target / "debug/codex")
+        result["helper_binary_unchanged"] = result["helper_binary_after"] == binary_before
+        if not result["helper_binary_unchanged"]:
+            code = 3
+        result["driver_requested_exit_code"] = code
+        save(artifacts / "PREPARATION_RESULT.json", result)
+        print(json.dumps(result, sort_keys=True), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

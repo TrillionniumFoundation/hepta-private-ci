@@ -1,0 +1,150 @@
+{
+  "private_bundle": {
+    "bytes": 343366,
+    "sha256": "464d1c246d404507a2225b97d2e58e1498c37170760250af18316c455a6c478b"
+  },
+  "records": [
+    {
+      "derived_value": {
+        "args": [
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/prepare_59395_d49a3e39.py",
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_and_signed_59395",
+          "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/054cc_to_17949_exact_7681ed91.pack",
+          "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/17949_to_59395_exact_7e6ed0f0.pack"
+        ],
+        "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_PROFILE_DEV_DEBUG": "0",
+          "CARGO_TARGET_DIR": "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+          "GCM_INTERACTIVE": "Never",
+          "GIT_TERMINAL_PROMPT": "0",
+          "PATH": "<DESKTOP_HOME>/.local/bin:<DESKTOP_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+          "RUSTUP_TOOLCHAIN": "1.96.0"
+        },
+        "executable": "/usr/bin/python3",
+        "host": "desktop",
+        "idempotency_key": "hepta-42f4deba94c4-fixture-repair-preparation-59395d72-20261220-v1",
+        "timeout_seconds": 3600
+      },
+      "original_key": "main_v2_59395_preparation_request"
+    },
+    {
+      "derived_value": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/prepare_59395_d49a3e39.py",
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_and_signed_59395",
+            "<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/054cc_to_17949_exact_7681ed91.pack",
+            "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964/17949_to_59395_exact_7e6ed0f0.pack"
+          ],
+          "created_unix_ms": 1797770313953,
+          "cwd": "<DESKTOP_HOME>/hepta-main-v2-42f4-20261220-48964",
+          "env_keys": [
+            "CARGO_BUILD_JOBS",
+            "CARGO_PROFILE_DEV_DEBUG",
+            "CARGO_TARGET_DIR",
+            "GCM_INTERACTIVE",
+            "GIT_TERMINAL_PROMPT",
+            "PATH",
+            "RUSTUP_TOOLCHAIN"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "desktop",
+          "id": "1a2937600e1-774e-c4ba",
+          "idempotency_key": "hepta-42f4deba94c4-fixture-repair-preparation-59395d72-20261220-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a2937600e1-774e-c4ba",
+          "request_digest": "1f10b4f2f6961781e9d5dcfb589566ede0b35a26859d854b1264a41487b8b732",
+          "request_fingerprint": 2238487970415253377,
+          "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2937600e1-774e-c4ba"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2937600e1-774e-c4ba"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "original_key": "main_v2_59395_preparation_start"
+    },
+    {
+      "derived_value": {
+        "at_unix_ms": 1797770633280,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2937600e1-774e-c4ba",
+        "launch_nonce": "<LAUNCH_NONCE>",
+        "log_bytes": {
+          "stderr": {
+            "seen": 58094,
+            "stored": 58094
+          },
+          "stdout": {
+            "seen": 7845,
+            "stored": 7845
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_key": "main_v2_59395_preparation_terminal_status"
+    },
+    {
+      "derived_value": {
+        "error_text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+      },
+      "original_key": "main_v2_59395_published_manifest_upload_commit"
+    },
+    {
+      "derived_value": {
+        "error_text": "remote helper on <CONFIGURED_DESKTOP_TARGET> failed with 255\nstdout:\n\nstderr:\nConnection closed by <PRIVATE_TRANSPORT_ADDRESS> port 2230"
+      },
+      "original_key": "main_v2_59395_published_manifest_after_commit_info"
+    },
+    {
+      "derived_value": {
+        "committed": true,
+        "mode": 384,
+        "reused": false,
+        "sha256": "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+        "size": 92145,
+        "version": "2050:52710219:92145:1797771000599481298:1797771124167888931"
+      },
+      "original_key": "main_v2_59395_published_manifest_commit_reconciliation_1"
+    }
+  ],
+  "representation": "derived from complete private tool originals; JSON numeric values decoded in Python, private paths/target/nonce replaced",
+  "schema": "hepta.ndu.59395-preparation-public-receipts.v1"
+}
