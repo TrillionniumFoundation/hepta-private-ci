@@ -1,0 +1,91 @@
+{
+  "schema": "pft.target-gram-independent-registration.v1",
+  "passed": true,
+  "records": [
+    {
+      "case": "valid_empty_synthetic_control",
+      "complete": true,
+      "error": null,
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 1,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "missing_comparator",
+      "complete": false,
+      "error": "freeze files must bind comparator, numerical core and protocol",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "missing_core",
+      "complete": false,
+      "error": "freeze files must bind comparator, numerical core and protocol",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "missing_protocol",
+      "complete": false,
+      "error": "freeze files must bind comparator, numerical core and protocol",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "missing_checkpoint",
+      "complete": false,
+      "error": "freeze model must bind the registered model.safetensors identity",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "different_checkpoint_identity",
+      "complete": false,
+      "error": "freeze model must bind the registered model.safetensors identity",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "different_solver_identity",
+      "complete": false,
+      "error": "frozen solver identity differs from the registered protocol",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "changed_checkpoint_bytes",
+      "complete": false,
+      "error": "model artifact differs: model.safetensors",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    },
+    {
+      "case": "missing_candidate_npz",
+      "complete": false,
+      "error": "freeze must bind every saved candidate and terminal receipt",
+      "head_reader_is_synthetic_callback": true,
+      "head_callback_attempts": 0,
+      "candidate_npz_read_attempts": 0
+    }
+  ],
+  "record_count": 9,
+  "source_sha256": {
+    "compare_actual_matrices.py": "1229f2fa9a20b8d2d948acffbceaa8c1766b5cc0b6e485a0e98cd9e3080f9e9f",
+    "target_gram_margin.py": "75e8bf7a8b8d1a2b87d8aa223afcf8cd7fea82c00e969309056a87a43754495a",
+    "PROTOCOL.json": "de8d43f26264e9890588e964b3151314093a057d83a98882ac76f50c482bc58d",
+    "test_comparison_finalization.py": "0a82ef312d443177dac4107ac82fa54a3ab78b7ac8c6a40bac898cdcd9112ab0",
+    "check_registration_independent.py": "43c95a882d61606920e63a8a5b7fc336d3e0244ddf35544f128988c378a70113"
+  },
+  "actual_checkpoint_head_reads": 0,
+  "actual_saved_candidate_npz_reads": 0,
+  "actual_model_forwards": 0,
+  "core_synthetic_suite_repeated": false,
+  "scope": "Tiny synthetic bytes and a fake empty head callback only; every invalid registration rejected before head or candidate loading."
+}
