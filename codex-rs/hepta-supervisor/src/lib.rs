@@ -5,6 +5,7 @@
 mod authority_bundle;
 mod authority_signer;
 mod control;
+mod control_admission;
 mod daemon;
 mod daemon_client;
 mod daemon_protocol;
