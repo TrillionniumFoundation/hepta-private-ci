@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.finite-improvement-study.v1",
+  "meta_training_seeds": [375801, 375802, 375803],
+  "meta_validation_seeds": [375811, 375812],
+  "confirmation_seeds": [375821, 375822, 375823, 375824, 375825, 375826, 375827, 375828],
+  "confirmation_families": ["correlated_gaussian", "student_t5", "rademacher"],
+  "meta_residuals": [0.0, 0.35, 1.0],
+  "confirmation_residuals": [0.0, 0.35, 0.7, 1.0],
+  "width": 24,
+  "old_rows": 64,
+  "new_rows": 16,
+  "development_rows": 128,
+  "fitness_rows": 128,
+  "noise": 0.05,
+  "inner_mac_cap": 2000000,
+  "parameter_price": 0.001,
+  "mean_noninferiority": 0.02,
+  "case_noninferiority": 0.05
+}
