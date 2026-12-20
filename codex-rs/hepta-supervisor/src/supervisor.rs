@@ -407,6 +407,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        Self::preflight_upgrade_for_slot(agent_id, slot, &target, &record)
+    }
+
+    // Both callers refresh the release and registry record before this check.
+    // A with_slot callback must use its temporarily removed slot directly.
+    fn preflight_upgrade_for_slot(
+        agent_id: &AgentId,
+        slot: &AgentSlot<D::Process>,
+        target: &AgentRelease,
+        record: &AgentRecord,
+    ) -> Result<(), SupervisorError> {
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -590,7 +601,15 @@ impl<D: ProcessDriver> Supervisor<D> {
                     now_unix_seconds,
                 )
                 .map_err(|error| SupervisorError::ProductionAuthority(error.to_string()))?;
-            supervisor.preflight_upgrade(agent_id, &target)?;
+            let transition_target =
+                supervisor.refresh_release_for_transition(agent_id, &target)?;
+            let transition_record = supervisor.record(agent_id)?;
+            Self::preflight_upgrade_for_slot(
+                agent_id,
+                slot,
+                &transition_target,
+                &transition_record,
+            )?;
             // The operator's abort is terminal for exactly this signed grant.
             // Never let the same digest re-enter the effect boundary even if
             // a pre-crash control revision was not durably advanced.
