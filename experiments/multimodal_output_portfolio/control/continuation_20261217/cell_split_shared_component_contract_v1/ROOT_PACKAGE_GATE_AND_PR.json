@@ -1,0 +1,93 @@
+{
+  "source_head": "3617c62a8ef674f8225667a02cc6648abbbee611",
+  "base_head": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "same_published_worktree_delta": true,
+  "fmt_pass": true,
+  "clippy_pass": true,
+  "tests": {
+    "job_id": "1a295321c8a-d253-c0f",
+    "passed": 90,
+    "skipped": 0,
+    "exit_code": 0,
+    "complete_untruncated_logs": true
+  },
+  "post_test_file_info": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split.rs\",\"sha256\":\"3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a\",\"size\":30984,\"version\":\"2050:58625862:30984:1797798834571743596:1797798834571743596\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split_tests.rs\",\"sha256\":\"9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab\",\"size\":13251,\"version\":\"2050:58625865:13251:1797798834591531852:1797798834591531852\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "pr_request": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "head": "fix/cell-shared-components-722d2987",
+    "base": "main",
+    "draft": false,
+    "title": "fix(hepta-types): validate shared cell adapters and heads consistently",
+    "body": "## Problem\n\n`CellSplitDelta::validate` checked sibling digest equality for shared base and organ components, but omitted the same `SharedImmutable` contract for cell adapters and heads. A split could therefore declare either component shared while providing different child artifacts.\n\n## Change\n\nApply the existing shared-component validator to cell adapters and heads. Preserve distinct component digests for non-shared modes. Add regression cases for matching shared values, mismatched adapters, mismatched heads, non-shared values, and the existing organ contract.\n\nPreviously accepted records that declare `SharedImmutable` with inconsistent child digests now fail validation; this change does not rewrite stored history.\n\n## Validation\n\nValidated the exact two published source files from commit `3617c62a8ef674f8225667a02cc6648abbbee611` in an isolated worktree based on `dd25ea192c1be82044066706d38d894f74865ee6`:\n\n- `just fmt`: passed, source bytes unchanged.\n- `just fix -p codex-hepta-types`: passed, source bytes unchanged.\n- `just test -p codex-hepta-types --test-threads 4`: 90 passed, 0 skipped; original nextest profile and timeouts retained.\n- Durable test job `1a295321c8a-d253-c0f`: exit 0, complete untruncated logs; both file hashes checked after the run.\n\nRepository-wide CI is separate from these package results."
+  },
+  "pr_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8748",
+      "number": 8748,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": false,
+      "body": "## Problem\n\n`CellSplitDelta::validate` checked sibling digest equality for shared base and organ components, but omitted the same `SharedImmutable` contract for cell adapters and heads. A split could therefore declare either component shared while providing different child artifacts.\n\n## Change\n\nApply the existing shared-component validator to cell adapters and heads. Preserve distinct component digests for non-shared modes. Add regression cases for matching shared values, mismatched adapters, mismatched heads, non-shared values, and the existing organ contract.\n\nPreviously accepted records that declare `SharedImmutable` with inconsistent child digests now fail validation; this change does not rewrite stored history.\n\n## Validation\n\nValidated the exact two published source files from commit `3617c62a8ef674f8225667a02cc6648abbbee611` in an isolated worktree based on `dd25ea192c1be82044066706d38d894f74865ee6`:\n\n- `just fmt`: passed, source bytes unchanged.\n- `just fix -p codex-hepta-types`: passed, source bytes unchanged.\n- `just test -p codex-hepta-types --test-threads 4`: 90 passed, 0 skipped; original nextest profile and timeouts retained.\n- Durable test job `1a295321c8a-d253-c0f`: exit 0, complete untruncated logs; both file hashes checked after the run.\n\nRepository-wide CI is separate from these package results.",
+      "title": "fix(hepta-types): validate shared cell adapters and heads consistently",
+      "base": "main",
+      "base_sha": "dd25ea192c1be82044066706d38d894f74865ee6",
+      "head": "fix/cell-shared-components-722d2987",
+      "head_sha": "3617c62a8ef674f8225667a02cc6648abbbee611",
+      "head_repo_id": 1320694176,
+      "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "ProfHepta",
+        "name": "ProfHepta",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "id": 102159240
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-20T20:55:35Z",
+      "updated_at": "2026-12-20T20:55:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 101,
+      "deletions": 0,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8748",
+      "display_title": "fix(hepta-types): validate shared cell adapters and heads consistently"
+    },
+    "isError": false
+  },
+  "repository_wide_ci_pass_claim": false,
+  "merged": false
+}

@@ -1,0 +1,47 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8717",
+    "number": 8717,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Problem\n\nCognitiveTestHost previously created its task owner only after readiness. An early error or cancellation could drop the local task handles before the host Drop path owned them.\n\n## Change\n\nConstruct the same host before the first spawn and immediately retain both task handles. On an ordinary startup error, request both stops first and observe their joins within one shared cleanup budget. Keep the original typed error as the source; distinguish an observed cancellation, worker/join errors, and a cleanup deadline with no observed termination. Retain unobserved handles for Drop. Preserve the existing readiness deadlines and authority/configuration paths.\n\nAdd five ordinary regressions using controlled in-process Tokio tasks for error cleanup, constructor cancellation, successful ownership transfer, elapsed observation, and a join error.\n\n## Validation\n\nROOT reviewed the production delta and complete new tests; 46 independent byte and exact patch roundtrip checks passed. The target main preimage is unchanged at dd25ea192c1be82044066706d38d894f74865ee6. Native formatter, scoped Clippy, crate tests, and GitHub CI remain pending; draft status reflects that. No externally running Agentd/provider or process-failure reproduction is part of the new unit fixtures.",
+    "title": "fix(agentd): own startup tasks before readiness awaits",
+    "base": "main",
+    "base_sha": "dd25ea192c1be82044066706d38d894f74865ee6",
+    "head": "fix/agentd-startup-owner-722d2987",
+    "head_sha": "ddba7faeeb747d6cc4483787eaefa03758c7400b",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": "a3201f95dbe7ba73cc41a90e048d821b3dcf669e",
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-20T18:58:03Z",
+    "updated_at": "2026-12-20T19:33:43Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 3,
+    "changed_files": 3,
+    "additions": 465,
+    "deletions": 63,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8717",
+    "display_title": "fix(agentd): own startup tasks before readiness awaits"
+  },
+  "isError": false
+}

@@ -1,0 +1,29 @@
+{
+  "job_id": "1a2948b4485-d253-393",
+  "host": "x230",
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2948b4485-d253-393'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nControlSocket /Users/qianqi/.ssh/hr7248-x230-ts-6ef2ea5c37641aa81c88e21cfe58150472a7e66e already exists, disabling multiplexing\r\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2948b4485-d253-393'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "conclusion": "Original Q16 job remains unobserved: both normal original-identity reads failed with FileNotFoundError. No execution, retirement, parameter change or replay was requested."
+}

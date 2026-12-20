@@ -1,0 +1,129 @@
+{
+  "schema": "hepta-f25-shared-component-contract-static-delivery-v1",
+  "root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/cell_split_shared_component_contract_v1",
+  "frozen": true,
+  "finding": "F25-01",
+  "fixed_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "scope": "ordinary typed-contract consistency; static candidate and regression source only",
+  "originals_unchanged": true,
+  "source_preimage_postimage": "PREIMAGE_POSTIMAGE.json",
+  "patch": "PATCH.diff",
+  "report": "REVIEW_ZH.md",
+  "review_scope": "two previously B25 full-read sources plus exact delta and three ancillary normal build-contract inputs; no new source coverage",
+  "payload_count": 9,
+  "payload_bytes": 67457,
+  "payload": [
+    {
+      "file": "PREIMAGE_POSTIMAGE.json",
+      "bytes": 2627,
+      "sha256": "20d8c147081ccb1dd2f4161e259837951cb04d01ba5e272fa9032b838779d0ee",
+      "git_blob": "77a785d0b0fdfdb4c317cd5dafb7df6e39379deb",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "REVIEW_ZH.md",
+      "bytes": 4562,
+      "sha256": "c1212615c9f05a952af95b25888f179d01d9fd9b30f8b08a4e94db50ff487ee1",
+      "git_blob": "05085bdb96f1bda556bda7b03ce85876c97d4e49",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "VALIDATION_PLAN_ZH.md",
+      "bytes": 2442,
+      "sha256": "73ad24ad5b0f1f8be34fba0029cdf468d6ee9da0e02fb2965424c8c9fddf1d56",
+      "git_blob": "addacbca786b7995562651befcb22a6ee61dd87e",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "SOURCE_READS.json",
+      "bytes": 1840,
+      "sha256": "47e7eb8c605083c6fbf37ca2a6db9060f5661d11b2c637ef56f378263f178dc2",
+      "git_blob": "bbbbed9b1b90e6250cabd35ca8219128cdeefabc",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "proposed/codex-rs/hepta-types/src/cell_split.rs",
+      "bytes": 30984,
+      "sha256": "3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a",
+      "git_blob": "5a941404e8d5a42121c8b45611861c96ca02e774",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "proposed/codex-rs/hepta-types/src/cell_split_tests.rs",
+      "bytes": 13251,
+      "sha256": "9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab",
+      "git_blob": "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "PATCH.diff",
+      "bytes": 3638,
+      "sha256": "51c98efd462aefaf572ea038157a487c089dc438682b21e9a802622b42e129bf",
+      "git_blob": "1cc053ffd06e02123307ba0c4f21d58319cb58ea",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "METADATA_VALIDATION.json",
+      "bytes": 1921,
+      "sha256": "32d6fb26facc9badf22f108ab54fb32e736f6c77154f1318b7c7a08fb0eef6b0",
+      "git_blob": "25d8dd25a9baaabe285d8835d7569f6951e45de0",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    },
+    {
+      "file": "METADATA_EXECUTION.json",
+      "bytes": 6192,
+      "sha256": "97f01cb3130f84ab79ef5bd7a5737bda4a8f00e41a35d2bba1d01c92259a1bcf",
+      "git_blob": "949a672edead8fb52d5f96c43a527b405a647bd6",
+      "normal_create_blob": true,
+      "normal_full_fetch": true,
+      "full_content_equal": true
+    }
+  ],
+  "metadata_validation": {
+    "chunk_id": "9416ce",
+    "exit_code": 0,
+    "production_added_lines": 12,
+    "test_added_lines": 89,
+    "tests_before": 9,
+    "tests_after": 14
+  },
+  "actual_project_validation": {
+    "fmt": "NOT_RUN",
+    "clippy": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "compile": "NOT_RUN"
+  },
+  "all_mutations": "new local artifacts and immutable text Git blobs only",
+  "prohibited_actions_performed": {
+    "H": 0,
+    "model": 0,
+    "science": 0,
+    "native": 0,
+    "project_execution": 0,
+    "AST": 0,
+    "source_import": 0,
+    "git_ref_tree_commit": 0
+  },
+  "remaining": [
+    "ROOT exact preimage check in isolated current checkout",
+    "ROOT normal just fmt/clippy/just test and actual observed test count",
+    "Persisted previously accepted inconsistent sharing records require explicit compatibility decision; no automatic rewriting"
+  ],
+  "frozen_batch25_untouched": true
+}

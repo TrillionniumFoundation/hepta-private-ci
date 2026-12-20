@@ -1,0 +1,57 @@
+{
+  "request": {
+    "section": "manifest",
+    "max_bytes": 8192
+  },
+  "describe": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OBSERVATION_UNAVAILABLE\",\"details_artifact\":null,\"message\":\"Complete terminal output could not be authenticated. stage=initial_publication cause=publication_invalid elapsed_us=121105 initial_us=121105 read_us=0 final_us=0 page_reads=0 validated_pages=0 windows=0 prefix_stdout=0 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a1be0a6eb4-138b0-7f7\",\"report_artifact\":null,\"request_sha256\":\"288457d6c23f4c0e6679a7d67014a8f92c05fc3a62a0d8a5eef20c8862ab75c4\"},\"request_id\":\"hia_288457d6c23f4c0e6679a7d67014a8f92c05fc3a62a0d8a5eef20c8862ab75c4\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OBSERVATION_UNAVAILABLE",
+        "details_artifact": null,
+        "message": "Complete terminal output could not be authenticated. stage=initial_publication cause=publication_invalid elapsed_us=121105 initial_us=121105 read_us=0 final_us=0 page_reads=0 validated_pages=0 windows=0 prefix_stdout=0 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a1be0a6eb4-138b0-7f7",
+        "report_artifact": null,
+        "request_sha256": "288457d6c23f4c0e6679a7d67014a8f92c05fc3a62a0d8a5eef20c8862ab75c4"
+      },
+      "request_id": "hia_288457d6c23f4c0e6679a7d67014a8f92c05fc3a62a0d8a5eef20c8862ab75c4",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_original_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1794189718554,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 127,\n  \"job_id\": \"1a1be0a6eb4-138b0-7f7\",\n  \"launch_error\": \"[Errno 2] No such file or directory: '/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python'\",\n  \"launch_nonce\": \"d2f62673985c2b619fee01f3be2ebba6\",\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "same_original_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a1be0a6eb4-138b0-7f7\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "conclusion": "Describe surface returned UNKNOWN. The original durable process independently reports normal terminal exit 127 with missing configured interpreter; empty logs do not supply a language manifest. No native program execution or retry was performed.",
+  "original_job_id": "1a1be0a6eb4-138b0-7f7",
+  "original_request_sha256": "288457d6c23f4c0e6679a7d67014a8f92c05fc3a62a0d8a5eef20c8862ab75c4"
+}

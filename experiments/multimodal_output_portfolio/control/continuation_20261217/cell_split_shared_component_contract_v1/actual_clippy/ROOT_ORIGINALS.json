@@ -1,0 +1,84 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/.cargo/bin/just",
+    "args": [
+      "fix",
+      "-p",
+      "codex-hepta-types"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs",
+    "env": {
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs/target"
+    },
+    "idempotency_key": "ndu-cell-shared-components-original-clippy-v1",
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 12884901888,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"fix\",\n      \"-p\",\n      \"codex-hepta-types\"\n    ],\n    \"created_unix_ms\": 1797799018305,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_TARGET_DIR\"\n    ],\n    \"executable\": \"/home/qian-qi/.cargo/bin/just\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2952bff41-d253-bd4\",\n    \"idempotency_key\": \"ndu-cell-shared-components-original-clippy-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2952bff41-d253-bd4\",\n    \"request_digest\": \"e0689ba9cbba792765b1f917eb606b489f3888b60a2254749b7db099c3b391d0\",\n    \"request_fingerprint\": 16170345615643539751,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2952bff41-d253-bd4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2952bff41-d253-bd4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797799315515,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2952bff41-d253-bd4\",\n  \"launch_nonce\": \"0acf41ec8a8a1c05c7274641d1a32906\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 1021,\n      \"stored\": 1021\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "reads": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2952bff41-d253-bd4\",\n  \"stderr\": {\n    \"bytes_hex\": \"636172676f20636c69707079202d2d666978202d2d7465737473202d2d616c6c6f772d6469727479207b617267737d0a7761726e696e673a2070617463682060696d626c2076362e312e3020282f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d73757065727669736f722d67617465732d37323264323938372d76312f63656c6c2d7368617265642d636f6d706f6e656e74732f636f6465782d72732f74686972645f70617274792f696d626c2d362e312e30296020776173206e6f74207573656420696e207468652063726174652067726170680a68656c703a20436865636b2074686174207468652070617463686564207061636b6167652076657273696f6e20616e6420617661696c61626c652066656174757265732061726520636f6d70617469626c650a202020202020776974682074686520646570656e64656e637920726571756972656d656e74732e2049662074686520706174636820686173206120646966666572656e742076657273696f6e2066726f6d0a20202020202077686174206973206c6f636b656420696e2074686520436172676f2e6c6f636b2066696c652c2072756e2060636172676f207570646174656020746f2075736520746865206e65770a20202020202076657273696f6e2e2054686973206d617920616c736f206f63637572207769746820616e206f7074696f6e616c20646570656e64656e63792074686174206973206e6f7420656e61626c65642e0a20202020426c6f636b696e672077616974696e6720666f722066696c65206c6f636b206f6e206275696c64206469726563746f72790a\",\n    \"eof\": true,\n    \"next_offset\": 613,\n    \"offset\": 0,\n    \"size\": 613,\n    \"text\": \"cargo clippy --fix --tests --allow-dirty {args}\\nwarning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph\\nhelp: Check that the patched package version and available features are compatible\\n      with the dependency requirements. If the patch has a different version from\\n      what is locked in the Cargo.lock file, run `cargo update` to use the new\\n      version. This may also occur with an optional dependency that is not enabled.\\n    Blocking waiting for file lock on build directory\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2952bff41-d253-bd4\",\n  \"stderr\": {\n    \"bytes_hex\": \"20202020436865636b696e6720747970656e756d2076312e32302e300a20202020436865636b696e672067656e657269632d61727261792076302e31342e370a20202020436865636b696e6720626c6f636b2d6275666665722076302e31302e340a20202020436865636b696e672063727970746f2d636f6d6d6f6e2076302e312e370a20202020436865636b696e67206469676573742076302e31302e370a20202020436865636b696e6720736861322076302e31302e390a20202020436865636b696e6720636f6465782d68657074612d74797065732076302e302e3020282f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d73757065727669736f722d67617465732d37323264323938372d76312f63656c6c2d7368617265642d636f6d706f6e656e74732f636f6465782d72732f68657074612d7479706573290a2020202046696e69736865642060646576602070726f66696c65205b756e6f7074696d697a6564202b206465627567696e666f5d2074617267657428732920696e20346d203535730a\",\n    \"eof\": true,\n    \"next_offset\": 1021,\n    \"offset\": 613,\n    \"size\": 1021,\n    \"text\": \"    Checking typenum v1.20.0\\n    Checking generic-array v0.14.7\\n    Checking block-buffer v0.10.4\\n    Checking crypto-common v0.1.7\\n    Checking digest v0.10.7\\n    Checking sha2 v0.10.9\\n    Checking codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 55s\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "postfile_info": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split.rs\",\"sha256\":\"3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a\",\"size\":30984,\"version\":\"2050:58625862:30984:1797798834571743596:1797798834571743596\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split_tests.rs\",\"sha256\":\"9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab\",\"size\":13251,\"version\":\"2050:58625865:13251:1797798834591531852:1797798834591531852\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ]
+}

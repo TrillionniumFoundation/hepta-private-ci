@@ -1,0 +1,13 @@
+{
+  "stage": "metadata_only",
+  "reason": "B26 SOURCE_FETCH_PROOF has the documented compact normal_full_git_fetch schema; copied B25 verifier expected nonexistent fields.",
+  "execution": {
+    "chunk_id": "9a914a",
+    "wall_time_seconds": 0.021892383,
+    "exit_code": 1,
+    "original_token_count": 121,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_26_numeric_checkpoint_automation_consumers_9b849/ROOT_RECEIVE.py\", line 89, in <module>\n    check(row['normal_tool_return'] and not row['isError'] and row['full_content_received'] and row['full_content_equal_materialized_source'], 'normal complete original fetch')\n          ~~~^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'normal_tool_return'\n"
+  },
+  "source_or_science_executed": false,
+  "accepted_paths_increment": 0
+}

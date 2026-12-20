@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.f25-root-static-review.v1",
+  "finding": "F25-01",
+  "main_observed": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "delivery": "436f1311ebee412d7246bf2aad2814a57b083b77",
+  "metadata": {
+    "chunk_id": "1ea363",
+    "wall_time_seconds": 0.000038769,
+    "exit_code": 0,
+    "original_token_count": 19,
+    "output": "{\"normal\": true, \"payload_count\": 9, \"payload_bytes\": 67457, \"checks\": 27}\n"
+  },
+  "root_complete_relevant_reads": {
+    "production_ranges": [
+      [
+        1,
+        49
+      ],
+      [
+        170,
+        205
+      ],
+      [
+        344,
+        500
+      ],
+      [
+        637,
+        722
+      ]
+    ],
+    "tests_ranges": [
+      [
+        1,
+        146
+      ],
+      [
+        238,
+        342
+      ]
+    ],
+    "source_read_chunk": "2d8d9d",
+    "diff_and_delivery_chunk": "695362",
+    "report_preimages_plan_chunk": "72eb7f"
+  },
+  "preimage_current_git": [
+    "2dd4a5c45ac755824b0b8cc07d00269d13c2c53c",
+    "bbb589cf33c70a48bc26d2d995a05dbd81956e3d"
+  ],
+  "candidate_git": [
+    "5a941404e8d5a42121c8b45611861c96ca02e774",
+    "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9"
+  ],
+  "root_agents": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+  "large_module_reason": "12 lines complete the two missing calls to an existing private validator. Extracting the validator would introduce unrelated module/API churn; no new semantic subsystem or dependency.",
+  "compatibility": "Existing valid shared records retain encoding and digest. Previously accepted inconsistent cell/head sharing records will fail new validation. No stored record or digest is rewritten; branch remains a reviewable patch until native gates and compatibility review.",
+  "native_validation": "pending",
+  "source_imports_or_tests_during_static_review": 0,
+  "invalid_fetch_blob_attempts": "Two calls failed argument binding because sha rather than blob_sha was supplied. Preserved in stores; subsequent normal immutable API full-fetch succeeded.",
+  "crypto_or_security_changes": false
+}

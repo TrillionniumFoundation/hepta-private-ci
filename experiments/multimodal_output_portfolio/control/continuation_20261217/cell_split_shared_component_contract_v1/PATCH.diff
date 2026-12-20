@@ -1,0 +1,119 @@
+--- a/codex-rs/hepta-types/src/cell_split.rs
++++ b/codex-rs/hepta-types/src/cell_split.rs
+@@ -679,6 +679,18 @@
+                 .map(|binding| binding.organ_adapter_digest),
+             "organ adapter",
+         )?;
++        validate_shared_mode(
++            self.cell_adapter_mode,
++            self.children
++                .iter()
++                .map(|binding| binding.cell_adapter_digest),
++            "cell adapter",
++        )?;
++        validate_shared_mode(
++            self.head_mode,
++            self.children.iter().map(|binding| binding.head_digest),
++            "head",
++        )?;
+         Ok(())
+     }
+ }
+--- a/codex-rs/hepta-types/src/cell_split_tests.rs
++++ b/codex-rs/hepta-types/src/cell_split_tests.rs
+@@ -252,6 +252,95 @@
+ }
+ 
+ #[test]
++fn shared_cell_adapter_and_head_validate_when_siblings_match() {
++    let mut value = split();
++    value.inheritance.cell_adapter_mode = CellBundleModeV1::SharedImmutable;
++    value.inheritance.head_mode = CellBundleModeV1::SharedImmutable;
++    value.inheritance.children[1].cell_adapter_digest =
++        value.inheritance.children[0].cell_adapter_digest;
++    value.inheritance.children[1].head_digest = value.inheritance.children[0].head_digest;
++
++    value.validate_plan().expect("valid shared plan");
++    value.validate().expect("valid shared split");
++}
++
++#[test]
++fn shared_cell_adapter_requires_one_child_digest() {
++    let mut value = split();
++    value.inheritance.cell_adapter_mode = CellBundleModeV1::SharedImmutable;
++
++    assert_eq!(
++        value.validate_plan(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
++            "cell adapter"
++        ))
++    );
++    assert_eq!(
++        value.validate(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
++            "cell adapter"
++        ))
++    );
++}
++
++#[test]
++fn shared_head_requires_one_child_digest() {
++    let mut value = split();
++    value.inheritance.head_mode = CellBundleModeV1::SharedImmutable;
++
++    assert_eq!(
++        value.validate_plan(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch("head"))
++    );
++    assert_eq!(
++        value.validate(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch("head"))
++    );
++}
++
++#[test]
++fn shared_organ_adapter_requires_one_child_digest() {
++    let mut value = split();
++    value.inheritance.children[1].organ_adapter_digest = digest(/*seed*/ 41);
++
++    assert_eq!(
++        value.validate_plan(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
++            "organ adapter"
++        ))
++    );
++    assert_eq!(
++        value.validate(),
++        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
++            "organ adapter"
++        ))
++    );
++}
++
++#[test]
++fn non_shared_cell_adapter_and_head_keep_distinct_digests() {
++    for mode in [
++        CellBundleModeV1::CloneMutable,
++        CellBundleModeV1::Reset,
++        CellBundleModeV1::Distill,
++    ] {
++        let mut value = split();
++        value.inheritance.cell_adapter_mode = mode;
++        value.inheritance.head_mode = mode;
++        assert_ne!(
++            value.inheritance.children[0].cell_adapter_digest,
++            value.inheritance.children[1].cell_adapter_digest
++        );
++        assert_ne!(
++            value.inheritance.children[0].head_digest,
++            value.inheritance.children[1].head_digest
++        );
++        value.validate_plan().expect("valid non-shared plan");
++        value.validate().expect("valid non-shared split");
++    }
++}
++
++#[test]
+ fn typed_split_binds_to_generic_runtime_delta() {
+     let value = split();
+     let deltas = value

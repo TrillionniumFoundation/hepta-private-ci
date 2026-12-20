@@ -1,0 +1,112 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Blocking waiting for file lock on package cache
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Blocking waiting for file lock on build directory
+   Compiling typenum v1.20.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 30s
+────────────
+ Nextest run ID 145beebd-ac74-41c0-83ea-97cd3b2fbfa3 with nextest profile: local
+    Starting 90 tests across 2 binaries
+        PASS [   0.007s] ( 1/90) codex-hepta-types bounded::tests::empty_nul_and_zero_maximum_fail_closed
+        PASS [   0.007s] ( 2/90) codex-hepta-types bounded::tests::borrowed_constructors_validate_before_copy_and_count_utf8_bytes
+        PASS [   0.008s] ( 3/90) codex-hepta-types canonical_digest::tests::canonical_byte_validator_accepts_frozen_bytes_and_returns_same_digest
+        PASS [   0.011s] ( 4/90) codex-hepta-types bounded::tests::text_and_bytes_enforce_exact_bound
+        PASS [   0.007s] ( 5/90) codex-hepta-types canonical_digest::tests::canonical_byte_validator_rejects_truncation_and_trailing_bytes
+        PASS [   0.008s] ( 6/90) codex-hepta-types canonical_digest::tests::canonical_byte_validator_rejects_invalid_bool_and_unknown_tag
+        PASS [   0.008s] ( 7/90) codex-hepta-types canonical_digest::tests::canonical_container_depth_is_exactly_bounded
+        PASS [   0.008s] ( 8/90) codex-hepta-types canonical_digest::tests::canonical_v1_does_not_apply_unicode_normalization
+        PASS [   0.007s] ( 9/90) codex-hepta-types canonical_digest::tests::field_and_map_order_are_canonical_but_array_order_is_semantic
+        PASS [   0.007s] (10/90) codex-hepta-types canonical_digest::tests::integer_boundaries_unicode_and_empty_containers_are_frozen
+        PASS [   0.010s] (11/90) codex-hepta-types canonical_digest::tests::frozen_cross_language_vector_matches_exact_bytes_and_digest
+        PASS [   0.008s] (12/90) codex-hepta-types canonical_digest::tests::malformed_canonical_inputs_fail_closed
+        PASS [   0.007s] (13/90) codex-hepta-types cell_role::tests::definition_rejects_role_or_owner_drift
+        PASS [   0.007s] (14/90) codex-hepta-types cell_role::tests::fallback_cannot_be_same_role
+        PASS [   0.007s] (15/90) codex-hepta-types cell_role::tests::receipt_rejects_invalid_confidence_bounds_and_zero_digest
+        PASS [   0.006s] (16/90) codex-hepta-types cell_role::tests::role_profile_and_definition_have_stable_digests
+        PASS [   0.008s] (17/90) codex-hepta-types cell_role_gates::tests::cross_role_transition_requires_explicit_mode
+        PASS [   0.008s] (18/90) codex-hepta-types cell_role_gates::tests::metric_units_and_signed_values_are_explicit
+        PASS [   0.007s] (19/90) codex-hepta-types cell_role_gates::tests::receipt_rejects_missing_metric_and_nonzero_digest_is_required
+        PASS [   0.007s] (20/90) codex-hepta-types cell_role_gates::tests::same_role_transition_cannot_claim_cross_role
+        PASS [   0.007s] (21/90) codex-hepta-types cell_role_gates::tests::standard_profile_requires_all_role_metrics
+        PASS [   0.007s] (22/90) codex-hepta-types cell_role_metric_policy::tests::minimum_and_maximum_thresholds_share_the_receipt_validation_path
+        PASS [   0.009s] (23/90) codex-hepta-types cell_role_metric_policy::tests::executable_policy_rejects_threshold_and_low_support
+        PASS [   0.008s] (24/90) codex-hepta-types cell_role_metric_policy::tests::replay_rejects_forged_pass_disposition_and_metric_lists
+        PASS [   0.008s] (25/90) codex-hepta-types cell_role_split_admission::tests::admission_binds_candidate_artifact_and_role_metrics_without_activation
+        PASS [   0.008s] (26/90) codex-hepta-types cell_role_split_admission::tests::admission_rejects_candidate_parent_reuse
+        PASS [   0.007s] (27/90) codex-hepta-types cell_role_split_admission::tests::admission_rejects_future_window_mismatch
+        PASS [   0.009s] (28/90) codex-hepta-types cell_role_split_admission::tests::replay_rejects_incomplete_final_evaluation
+        PASS [   0.008s] (29/90) codex-hepta-types cell_role_split_metrics::tests::admission_replays_only_complete_evaluation_with_matching_metric_scope
+        PASS [   0.007s] (30/90) codex-hepta-types cell_role_split_metrics::tests::generic_binding_covers_all_communication_metrics
+        PASS [   0.008s] (31/90) codex-hepta-types cell_split_proposal::tests::evaluation_references_do_not_replace_the_bound_template_subject
+        PASS [   0.006s] (32/90) codex-hepta-types cell_split_proposal::tests::governance_keeps_proposer_and_evaluator_separate
+        PASS [   0.006s] (33/90) codex-hepta-types cell_split_proposal::tests::signal_digest_changes_when_validated_telemetry_changes
+        PASS [   0.007s] (34/90) codex-hepta-types cell_split_tests::child_generation_and_lineage_are_required
+        PASS [   0.007s] (35/90) codex-hepta-types cell_split_tests::complete_split_validates_and_has_stable_digest
+        PASS [   0.007s] (36/90) codex-hepta-types cell_split_tests::non_shared_cell_adapter_and_head_keep_distinct_digests
+        PASS [   0.009s] (37/90) codex-hepta-types cell_split_tests::evaluation_subject_excludes_final_receipts
+        PASS [   0.007s] (38/90) codex-hepta-types cell_split_tests::proposer_and_evaluator_must_be_distinct
+        PASS [   0.008s] (39/90) codex-hepta-types cell_split_tests::shared_cell_adapter_and_head_validate_when_siblings_match
+        PASS [   0.006s] (40/90) codex-hepta-types cell_split_tests::shared_cell_adapter_requires_one_child_digest
+        PASS [   0.006s] (41/90) codex-hepta-types cell_split_tests::shared_components_must_have_one_digest_and_partitions_must_be_unique
+        PASS [   0.007s] (42/90) codex-hepta-types cell_split_tests::shared_head_requires_one_child_digest
+        PASS [   0.007s] (43/90) codex-hepta-types cell_split_tests::shared_organ_adapter_requires_one_child_digest
+        PASS [   0.006s] (44/90) codex-hepta-types cell_split_tests::split_rejects_unbound_state_mapping_and_overlapping_routes
+        PASS [   0.009s] (45/90) codex-hepta-types cell_split_tests::split_digest_binds_child_bundle_and_route_semantics
+        PASS [   0.007s] (46/90) codex-hepta-types cell_split_tests::split_requires_two_children_and_exact_successor
+        PASS [   0.010s] (47/90) codex-hepta-types cell_split_tests::typed_split_binds_to_generic_runtime_delta
+        PASS [   0.008s] (48/90) codex-hepta-types digest::stream_tests::stream_error_never_returns_a_partial_digest
+        PASS [   0.011s] (49/90) codex-hepta-types digest::tests::digest_parser_deterministic_fuzz_corpus_is_total_and_strict
+        PASS [   0.015s] (50/90) codex-hepta-types digest::stream_tests::unbounded_reader_stops_after_one_overflow_byte
+        PASS [   0.007s] (51/90) codex-hepta-types digest::tests::multipart_hash_matches_exact_concatenation
+        PASS [   0.007s] (52/90) codex-hepta-types digest::tests::sha256_round_trip_is_canonical
+        PASS [   0.039s] (53/90) codex-hepta-types digest::stream_tests::bounded_stream_digest_matches_bytes_at_buffer_boundaries
+        PASS [   0.010s] (54/90) codex-hepta-types fixed::tests::arithmetic_boundaries_reject_overflow_and_division_by_zero
+        PASS [   0.011s] (55/90) codex-hepta-types digest::tests::uppercase_and_wrong_length_fail_closed
+        PASS [   0.006s] (56/90) codex-hepta-types fixed::tests::checked_arithmetic_rejects_overflow_and_zero_division
+        PASS [   0.007s] (57/90) codex-hepta-types fixed::tests::explicit_toward_zero_methods_match_legacy_compatibility_methods
+        PASS [   0.007s] (58/90) codex-hepta-types fixed::tests::multiplication_and_division_are_deterministic
+        PASS [   0.007s] (59/90) codex-hepta-types fixed::tests::probability_and_clamp_fail_closed
+        PASS [   0.007s] (60/90) codex-hepta-types identity::tests::authority_posture_rejects_grants_at_raw_wire_ingress
+        PASS [   0.008s] (61/90) codex-hepta-types identity::tests::authority_flags_round_trip_only_as_untrusted_wire_bits
+        PASS [   0.008s] (62/90) codex-hepta-types identity::tests::id_profiles_and_namespaces_are_explicit_and_canonical
+        PASS [   0.007s] (63/90) codex-hepta-types identity::tests::identity_bounds_and_monotonic_overflow_fail_closed
+        PASS [   0.006s] (64/90) codex-hepta-types identity::tests::non_authorizing_posture_is_structurally_deny_only
+        PASS [   0.007s] (65/90) codex-hepta-types identity::tests::stable_id_and_generation_are_strict
+        PASS [   0.007s] (66/90) codex-hepta-types identity::tests::stable_profile_exhaustively_matches_the_v1_ascii_alphabet
+        PASS [   0.007s] (67/90) codex-hepta-types numeric_conversion::tests::checked_scaling_rejects_overflow_without_mutating_input
+        PASS [   0.009s] (68/90) codex-hepta-types numeric_conversion::tests::digest_binds_numerical_profile_shape_range_units_and_normalization
+        PASS [   0.007s] (69/90) codex-hepta-types numeric_conversion::tests::incompatible_units_normalization_shape_and_ranges_reject
+        PASS [   0.006s] (70/90) codex-hepta-types numeric_conversion::tests::malformed_shape_and_unknown_profile_cannot_enter_conversion
+        PASS [   0.024s] (71/90) codex-hepta-types identity::tests::stable_profile_deterministic_fuzz_corpus_matches_borrowed_validation
+        PASS [   0.007s] (72/90) codex-hepta-types numeric_conversion::tests::ppm_q24_roundtrip_reports_exact_error_instead_of_byte_equality
+        PASS [   0.008s] (73/90) codex-hepta-types numeric_conversion::tests::q24_to_q32_is_exact_and_legacy_multiply_keeps_toward_zero
+        PASS [   0.007s] (74/90) codex-hepta-types numeric_conversion::tests::registered_conversion_requires_normalization_and_both_profile_definitions
+        PASS [   0.007s] (75/90) codex-hepta-types numeric_conversion::tests::signed_half_ties_round_to_even_target_bins
+        PASS [   0.006s] (76/90) codex-hepta-types numeric_profile::tests::profile_definition_binds_identity_version_scale_and_rounding
+        PASS [   0.007s] (77/90) codex-hepta-types numeric_profile::tests::q32_raw_scale_compatibility_does_not_imply_arithmetic_compatibility
+        PASS [   0.007s] (78/90) codex-hepta-types prompt_delivery::tests::delivered_and_rejected_are_mutually_exclusive
+        PASS [   0.008s] (79/90) codex-hepta-types prompt_delivery::tests::rejection_reason_is_open_but_bounded
+        PASS [   0.007s] (80/90) codex-hepta-types prompt_delivery::tests::semantic_digest_is_deterministic_and_field_complete
+        PASS [   0.007s] (81/90) codex-hepta-types prompt_delivery::tests::token_positions_are_optional_bounded_and_canonical
+        PASS [   0.007s] (82/90) codex-hepta-types registry::tests::exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting
+        PASS [   0.010s] (83/90) codex-hepta-types registry::tests::definition_kind_is_bound_to_identifier_namespace
+        PASS [   0.007s] (84/90) codex-hepta-types registry::tests::immutable_registry_resolves_exact_definition_and_numeric_profile
+        PASS [   0.008s] (85/90) codex-hepta-types registry::tests::registry_digest_is_insertion_order_independent_and_definition_sensitive
+        PASS [   0.007s] (86/90) codex-hepta-types topology::tests::related_module_bounds_are_checked_before_digest_allocation
+        PASS [   0.007s] (87/90) codex-hepta-types topology::tests::selected_digest_cannot_hide_substituted_delta_content
+        PASS [   0.007s] (88/90) codex-hepta-types topology::tests::split_requires_individually_bound_add_participants
+        PASS [   0.030s] (89/90) codex-hepta-types registry::tests::registry_rejects_duplicate_identity_profile_version_capacity_and_aggregate_bytes
+        PASS [   0.182s] (90/90) codex-hepta-types digest::stream_tests::incremental_digest_preserves_exact_stream_across_chunk_boundaries
+────────────
+     Summary [   0.272s] 90 tests run: 90 passed, 0 skipped

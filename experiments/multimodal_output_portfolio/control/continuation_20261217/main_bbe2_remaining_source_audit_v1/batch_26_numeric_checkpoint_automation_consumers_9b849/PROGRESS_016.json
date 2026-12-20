@@ -1,0 +1,645 @@
+{
+  "schema": "hepta-b26-progress-ordinary-full-source-review-v1",
+  "formal_prior": {
+    "fixed": 1243,
+    "dd25": 1245,
+    "root_review": "e414a5f34520e7f8700cd40f30e42d28ffc3c84c",
+    "root_dd25_review": "7878c398ef3622fdaea97c879093e6e87fa9bade"
+  },
+  "scope_plan_git": "cea60e0b1c3cc26ed2a66b0b3710d7a04ac25c20",
+  "source_files_fetched": 50,
+  "source_bytes": 597992,
+  "full_read_file_count": 17,
+  "full_read_notes": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+      "git_blob": "c01a9bb3b001f17d5d657004c5e3baf96da703d0",
+      "bytes": 5822,
+      "lines": 179,
+      "read_segments": [
+        "b26r001"
+      ],
+      "role": "Q24 sparse checkpoint state projection regression",
+      "semantics": "Builds an actual sparse_tick fixture with six Q24 coordinates, then projects temporal/activation/eligibility vectors through exact disjoint partitions into two children, binding parent checkpoint and exact successor generation.",
+      "limits": "Static test source only; no observed execution, model weight artifact load, optimizer tensor migration or encoder inference. Typed bundle SharedImmutable behavior belongs to F25-01 and is not tested here.",
+      "line_refs": [
+        "33–45 sparse_tick fixture",
+        "69–95 state projection",
+        "97–159 partition/generation contracts",
+        "162–179 ordinary integrity contract"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/deletion_tests.rs",
+      "git_blob": "e2c5d133a305a6c29fa1aa3d020606600d1ede76",
+      "bytes": 1862,
+      "lines": 52,
+      "read_segments": [
+        "b26r002"
+      ],
+      "role": "Deletion rebuild typed lifecycle regression",
+      "semantics": "Validates fresh exact successor receipt with state_reused=false and no granted authority; rejects skipped generation/no deleted events.",
+      "limits": "Only plan validation, not numerical checkpoint rebuilding or re-training; static tests unexecuted.",
+      "line_refs": [
+        "13–25 fixed fixture",
+        "28–52 validation contracts"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib_tests.rs",
+      "git_blob": "4465317bc7d681527759d8f3af648ad9cd613e79",
+      "bytes": 1975,
+      "lines": 70,
+      "read_segments": [
+        "b26r004"
+      ],
+      "role": "Q32 deterministic neuron-step functional regression",
+      "semantics": "Exercises two-coordinate fixed-feature step determinism and authority-free receipt; rejects changed model identity, non-advancing generation and width drift.",
+      "limits": "Actual fixed-point step function is called in test source; no model tensor deserialization, learned encoder or observed test run.",
+      "line_refs": [
+        "14–25 fixed StepRequest",
+        "28–70 four regressions"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+      "git_blob": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65",
+      "bytes": 11998,
+      "lines": 368,
+      "read_segments": [
+        "b26r003",
+        "b26r005"
+      ],
+      "role": "Durable sparse-state journal anchored recovery regressions",
+      "semantics": "Tests exact receipt preservation, trusted acknowledged anchors, incomplete-tail repair limited to unacknowledged active data, and multi-segment exact-chain recovery with predecessor bytes preserved.",
+      "limits": "All source is ordinary durability/integrity verification, not analysis of digest foundations. Sparse Q24 fixture state is reconstructed from recorded tick vectors; no tensor model load or test execution is evidenced.",
+      "line_refs": [
+        "21–109 fixed config/ticks and two-frame file fixture",
+        "118–209 anchored reopen/repair boundary",
+        "211–269 identity/integrity rejection",
+        "271–368 exact segment-chain tests"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "git_blob": "7fc94260ea822ad2d46335da958f24552ccb069f",
+      "bytes": 5313,
+      "lines": 181,
+      "read_segments": [
+        "b26r006"
+      ],
+      "role": "Execution-metric durable completion identity regression",
+      "semantics": "Distinguishes legacy completion from after-dispatch-intent completion through cold replay; request-count mismatch remains pending, and uncertain file write poisons readback until reopen.",
+      "limits": "Hard-coded metric fields including observed CPU/RSS zero and measurements_mask=0 are fixtures, not real measured inference performance; no actual tests run.",
+      "line_refs": [
+        "47–59 fixed metric",
+        "62–116 legacy/intent exact completion",
+        "118–181 pending and poisoned lifecycle"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+      "git_blob": "889bb72e88c90e4da0b00c8030f9ae980964f5f2",
+      "bytes": 8944,
+      "lines": 277,
+      "read_segments": [
+        "b26r007",
+        "b26r009"
+      ],
+      "role": "Finite sparse journal segment rollover and recovery regressions",
+      "semantics": "At exact segment capacity, start_successor carries checkpoint state and permits exact retry. Reopen requires predecessor seed/configuration and acknowledged suffix. Plasticity anchor queries preserve global sequence across rollover.",
+      "limits": "All use small deterministic SparseTick fixtures; tests are unexecuted and do not reconstruct learned model tensor parameters.",
+      "line_refs": [
+        "116–142 capacity and retry",
+        "144–237 exact predecessor/ack suffix",
+        "239–277 global anchor continuity"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "git_blob": "27505d9fcde1b3ec444e15996c19bece6821fa3e",
+      "bytes": 6800,
+      "lines": 217,
+      "read_segments": [
+        "b26r008",
+        "b26r010"
+      ],
+      "role": "Group-commit metric ledger regression",
+      "semantics": "Checks one data sync for a two-event group, positioned-empty-file recovery, partial-tail vs full corruption behavior, scope and single writer binding, durable dispatch intent with exactly one matching completion.",
+      "limits": "Metrics are static fixture constants with explicit measurements mask; passing source assertions are not actual CPU/latency observations or scientific run completion.",
+      "line_refs": [
+        "49–61 hard-coded events",
+        "64–108 persistence initialization",
+        "110–166 tail/scope/writer handling",
+        "168–217 intent/terminal accounting"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+      "git_blob": "3ca0f21747eb4bcea83cbc3d54f8d008b60a831d",
+      "bytes": 3818,
+      "lines": 130,
+      "read_segments": [
+        "b26r011"
+      ],
+      "role": "Body-scoped sparse checkpoint continuity regression",
+      "semantics": "A changed body digest rejects next sparse tick, both directly and after journal reopen, before journal bytes/current checkpoint change.",
+      "limits": "This establishes intended state scope binding in test source, not new encoder invocation or parameter loading. No test execution.",
+      "line_refs": [
+        "22–59 fixed configuration and input",
+        "97–130 direct and cold-reopen scope continuity"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
+      "git_blob": "fbcdc46522e47b55476786ca09b88cc8c262c1ed",
+      "bytes": 5700,
+      "lines": 169,
+      "read_segments": [
+        "b26r013"
+      ],
+      "role": "Resource qualification and sparse mechanism ablation regressions",
+      "semantics": "Computes deterministic p95/p99 from explicitly supplied 100 fixed samples, checks tied-sample permutation invariance and host identity; sparse ablations remove named config/eligibility/modulator components while NoReplay stays external.",
+      "limits": "The names and authority-free assertions expressly limit qualification to supplied samples. No live resource measurement, quality experiment, benchmark execution, or actual learning/adoption shown.",
+      "line_refs": [
+        "17–42 fixture envelope and samples",
+        "67–112 supplied-sample summaries",
+        "114–169 exact ablation contracts"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+      "git_blob": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+      "bytes": 15094,
+      "lines": 459,
+      "read_segments": [
+        "b26r012",
+        "b26r014"
+      ],
+      "role": "Sparse checkpoint journal durability regression suite",
+      "semantics": "Actual sparse_tick expected state feeds committed-frame/reopen, exact retry/CAS, recovered full unacknowledged frame, bounded capacity, scope and generation, lock release and write-indeterminate→poisoned→cold recovery contracts. Process-exit and lock-cleanup scenarios exist as unexecuted test source.",
+      "limits": "Saved state is temporal/activation/eligibility mechanism checkpoint, with fixed model identity strings; numeric model tensor loading is absent from this file. No cryptographic weakness analysis, process launch or failure reproduction performed.",
+      "line_refs": [
+        "73–112 constant config/ticks",
+        "114–207 persistence/idempotency/writer",
+        "209–358 recovery boundaries",
+        "360–459 process/lock regression source only"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+      "git_blob": "3929ffb851bae4aae25afd3d094aab642e911cbe",
+      "bytes": 4789,
+      "lines": 180,
+      "read_segments": [
+        "b26r015"
+      ],
+      "role": "Durable external checkpoint anchor witness regression",
+      "semantics": "Checks persisted anchor CAS, cold replay, scope/generation identity, finite capacity and single writer; history remains unchanged on rejected open.",
+      "limits": "Witness stores checkpoint identities, not model weights; anchor fixtures are manually formed. Static source review only.",
+      "line_refs": [
+        "55–70 anchor fixture",
+        "73–99 CAS/reopen",
+        "101–180 context/capacity/owner"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "git_blob": "5960103375642bda383ab7ee2033a92722cc861d",
+      "bytes": 9975,
+      "lines": 323,
+      "read_segments": [
+        "b26r017",
+        "b26r019"
+      ],
+      "role": "Population sparse Q24 forward and checkpoint partition regression",
+      "semantics": "Two temporal coordinates map through six explicit numeric projection weights, per-population competition then global top-k. Recurrent successors preserve configuration identity; projection/inhibition roles are distinct, edge reordering is stable, old unframed configuration requires explicit migration; state split has independent temporal vs activation partitions.",
+      "limits": "This file demonstrates real numeric kernel calls in unexecuted tests with hand-built weights, not production learned head loading or new training evidence.",
+      "line_refs": [
+        "15–90 explicit numeric config/input",
+        "93–140 forward/recurrent tests",
+        "143–287 parameter/config compatibility",
+        "289–323 state split"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+      "bytes": 17882,
+      "lines": 584,
+      "read_segments": [
+        "b26r016",
+        "b26r018",
+        "b26r020"
+      ],
+      "role": "Sparse Q24 forward mechanism numeric and lifecycle regressions",
+      "semantics": "Asserts exact tie resolution, homeostasis, eligibility, lateral inhibition, clipping/L1 projection counts and signed ties-to-even arithmetic; recurrent ticks keep artifact generation while advancing sequence. Inputs, configuration, source scopes and supplied numeric values bind state; 2048-step bounded fixture and split-state projection cases exist.",
+      "limits": "No learned encoder, parameter tensor loader or production gradient optimizer is invoked; digest names frozen-head/ndu are identities. The 2048-step loop is test code, not an experiment run by this audit.",
+      "line_refs": [
+        "12–150 numeric config/forward/rounding",
+        "152–381 ordinary admission/context contracts",
+        "383–406 finite replay source",
+        "408–584 exact state projection"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+      "git_blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+      "bytes": 12135,
+      "lines": 328,
+      "read_segments": [
+        "b26r021",
+        "b26r022"
+      ],
+      "role": "Canonical neuron protocol and runtime identity regression",
+      "semantics": "Creates actual sparse state then exports canonical checkpoint/tick/runtime DTOs; checks summaries and committed runtime binding, registered resource projection and strict unknown-field rejection.",
+      "limits": "encoder_digest, weights_digest, calibration/OOD/resource values are manually supplied fixture metadata. Canonical checkpoint projection/roundtrip does not deserialize numeric model weights or invoke encoder, and tests have not been run.",
+      "line_refs": [
+        "31–95 native/runtime metadata fixture",
+        "97–147 sparse committed state plus manual tick summary",
+        "150–231 signal/checkpoint contracts",
+        "233–328 tick/config resource wire contracts"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split_candidate_tests.rs",
+      "git_blob": "40afabb9585755baaf5174a43796077b9eaef552",
+      "bytes": 4828,
+      "lines": 141,
+      "read_segments": [
+        "b26r023"
+      ],
+      "role": "Cell split proposal-only contract regression",
+      "semantics": "Fixed Q24 utility and evidence fixture produces deterministic independent-acceptance proposal; validates proposer/evaluator separation, generation, child/mapping identity, optional-slot encoding, and typed topology projection.",
+      "limits": "Utilities/optimizer state identities are supplied fixture data. Candidate proposal does not run independent evaluation, split numerical tensors or commit/adopt topology; source tests only.",
+      "line_refs": [
+        "13–50 synthetic request/evidence",
+        "53–117 proposal and ordinary validation",
+        "119–141 option semantics and topology projection"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+      "git_blob": "3fdc9ff18c0b75f83bdf15f460580fa2b3a071d1",
+      "bytes": 8725,
+      "lines": 219,
+      "read_segments": [
+        "b26r024"
+      ],
+      "role": "Typed split to generic topology candidate regression",
+      "semantics": "Complete typed split fixture uses shared base/organ and clone-mutable cell/head, Partition recurrent/eligibility and Reset optimizer, then emits Split plus child Add deltas and candidate validation; zero topology predecessor is rejected.",
+      "limits": "Fixed digests and resource counts do not install weight tensors or execute independent evaluation. Complements F25-01 but does not itself exercise shared cell/head mismatch; proposal tests unexecuted.",
+      "line_refs": [
+        "32–158 typed fixture",
+        "160–201 proposal/runtime candidate translation",
+        "203–219 contract rejection"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib_tests.rs",
+      "git_blob": "1fc3f93f91b30cdc19526c03535b5195fdb51ed6",
+      "bytes": 2098,
+      "lines": 80,
+      "read_segments": [
+        "b26r025"
+      ],
+      "role": "Inference request ledger lifecycle regression",
+      "semantics": "Small in-memory ledger submit/reserve/complete with exact request identity and authority-free completion; conflicting prompt, stale reservation identity and completion without reservation reject.",
+      "limits": "Completion receipt is caller-supplied digest; no backend forward, token generation, encoder, numerical output or actual run is exercised here.",
+      "line_refs": [
+        "10–25 request/ledger fixture",
+        "27–80 lifecycle assertions"
+      ]
+    }
+  ],
+  "accepted_segments": [
+    {
+      "id": "b26r001",
+      "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+      "git_blob": "c01a9bb3b001f17d5d657004c5e3baf96da703d0",
+      "start_line": 1,
+      "end_line": 179,
+      "line_count": 179,
+      "segment_bytes": 5822,
+      "segment_sha256": "8311cf22e4ea34cdbd640c93f768f7a8e4ea2bceddcb224f9edb1b091d0f3537",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r002",
+      "path": "codex-rs/hepta-neuron/src/deletion_tests.rs",
+      "git_blob": "e2c5d133a305a6c29fa1aa3d020606600d1ede76",
+      "start_line": 1,
+      "end_line": 52,
+      "line_count": 52,
+      "segment_bytes": 1862,
+      "segment_sha256": "60d6f67a442f74d510472cd7acc9460827cdd0fcf8fd166d008bf49a8c0abcd7",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r003",
+      "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+      "git_blob": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65",
+      "start_line": 1,
+      "end_line": 185,
+      "line_count": 185,
+      "segment_bytes": 5609,
+      "segment_sha256": "8e060c5801d1ddbe0f8c0377867dd6175b331bd3c137dac50a6bad9b921b7e00",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r004",
+      "path": "codex-rs/hepta-neuron/src/lib_tests.rs",
+      "git_blob": "4465317bc7d681527759d8f3af648ad9cd613e79",
+      "start_line": 1,
+      "end_line": 70,
+      "line_count": 70,
+      "segment_bytes": 1975,
+      "segment_sha256": "add9642dfff13e663d4127d9d119ad6ff7dd19f0e3c8935b9de19f2b0c9a962e",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r005",
+      "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+      "git_blob": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65",
+      "start_line": 186,
+      "end_line": 368,
+      "line_count": 183,
+      "segment_bytes": 6389,
+      "segment_sha256": "8ddad5b061c2263724049d05e8062608eecb8fcf0fa87f4ffcfdb734ef87055b",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r006",
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "git_blob": "7fc94260ea822ad2d46335da958f24552ccb069f",
+      "start_line": 1,
+      "end_line": 181,
+      "line_count": 181,
+      "segment_bytes": 5313,
+      "segment_sha256": "4b54d296065a7190964e2fecbace01a945dd173c357b915abfccc7bd0852f247",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r007",
+      "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+      "git_blob": "889bb72e88c90e4da0b00c8030f9ae980964f5f2",
+      "start_line": 1,
+      "end_line": 160,
+      "line_count": 160,
+      "segment_bytes": 4944,
+      "segment_sha256": "980b2ebf9bdb7e5c91e8cfd95a4ee109d11a91bbc23d12176792eaca38413e3e",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r008",
+      "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "git_blob": "27505d9fcde1b3ec444e15996c19bece6821fa3e",
+      "start_line": 1,
+      "end_line": 140,
+      "line_count": 140,
+      "segment_bytes": 4177,
+      "segment_sha256": "f3e338dd8d8ead1937415db29574d5d3f1e33e6fec9a5790293eb1a24d12cf54",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r009",
+      "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+      "git_blob": "889bb72e88c90e4da0b00c8030f9ae980964f5f2",
+      "start_line": 161,
+      "end_line": 277,
+      "line_count": 117,
+      "segment_bytes": 4000,
+      "segment_sha256": "d7082f72005ca3852551b744158a3fe8f343bf27cd59962f0091ec6590610b97",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r010",
+      "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "git_blob": "27505d9fcde1b3ec444e15996c19bece6821fa3e",
+      "start_line": 141,
+      "end_line": 217,
+      "line_count": 77,
+      "segment_bytes": 2623,
+      "segment_sha256": "b4e7849b428640503633274b180301b5e244f51175989f31c7813419be18d447",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r011",
+      "path": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+      "git_blob": "3ca0f21747eb4bcea83cbc3d54f8d008b60a831d",
+      "start_line": 1,
+      "end_line": 130,
+      "line_count": 130,
+      "segment_bytes": 3818,
+      "segment_sha256": "3872f5ca873e2e00e895337f22de2cc42dce37ef6b8e49ac01ff97393141b3f8",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r012",
+      "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+      "git_blob": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+      "start_line": 1,
+      "end_line": 220,
+      "line_count": 220,
+      "segment_bytes": 7022,
+      "segment_sha256": "1e19ff6b803017efba02110553bc3da2ba0d08cd6890ef9215b07952e3b7f455",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r013",
+      "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
+      "git_blob": "fbcdc46522e47b55476786ca09b88cc8c262c1ed",
+      "start_line": 1,
+      "end_line": 169,
+      "line_count": 169,
+      "segment_bytes": 5700,
+      "segment_sha256": "1fb064a9ae67cd158bdc47e1fa4d718ee258c0726cf09e2d5401c3f7fe9f1a13",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r014",
+      "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+      "git_blob": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+      "start_line": 221,
+      "end_line": 459,
+      "line_count": 239,
+      "segment_bytes": 8072,
+      "segment_sha256": "ab6f224978f82f538b0b79055c455023b715dfa0cd7fae6a0613fd08fd563558",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r015",
+      "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+      "git_blob": "3929ffb851bae4aae25afd3d094aab642e911cbe",
+      "start_line": 1,
+      "end_line": 180,
+      "line_count": 180,
+      "segment_bytes": 4789,
+      "segment_sha256": "44a706ea03dfa28db804c696aeeb2ba5baaddefc2e3d60d24977e5a7001ed4fe",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r016",
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+      "start_line": 1,
+      "end_line": 200,
+      "line_count": 200,
+      "segment_bytes": 6158,
+      "segment_sha256": "25a586b71e62b4aa2475470fa702a0195f94ee4f8da217ffd37e518cdd058a10",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r017",
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "git_blob": "5960103375642bda383ab7ee2033a92722cc861d",
+      "start_line": 1,
+      "end_line": 140,
+      "line_count": 140,
+      "segment_bytes": 4284,
+      "segment_sha256": "90926461087c6bb50bff10cc6497fd277f94d49dac210bc298673cd8453bfb55",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r018",
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+      "start_line": 201,
+      "end_line": 400,
+      "line_count": 200,
+      "segment_bytes": 5130,
+      "segment_sha256": "b94100df9069e30381dc7d6b30d5d1d227a2ac368277781ae52956df927aa67e",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r019",
+      "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+      "git_blob": "5960103375642bda383ab7ee2033a92722cc861d",
+      "start_line": 141,
+      "end_line": 323,
+      "line_count": 183,
+      "segment_bytes": 5691,
+      "segment_sha256": "9b46db1114b9bc7b3c435ea88ba9607e7901f7f1596606b5f5c8b7b5bbf368cd",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r020",
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+      "start_line": 401,
+      "end_line": 584,
+      "line_count": 184,
+      "segment_bytes": 6594,
+      "segment_sha256": "f2af2d5dc14c686c84f8cb96d524786eea455de1833cadacf08b185d4cac37be",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r021",
+      "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+      "git_blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+      "start_line": 1,
+      "end_line": 170,
+      "line_count": 170,
+      "segment_bytes": 6181,
+      "segment_sha256": "f8e3cbe73a005c054ee55c562c99022b848a8cd1fe5d602ba9f78f8aab2c96b3",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r022",
+      "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+      "git_blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+      "start_line": 171,
+      "end_line": 328,
+      "line_count": 158,
+      "segment_bytes": 5954,
+      "segment_sha256": "5e31ada00398670bdda944e7c8810e254f357d6522fd4a0f01af73c1c532bab3",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r023",
+      "path": "codex-rs/hepta-plasticity/src/cell_split_candidate_tests.rs",
+      "git_blob": "40afabb9585755baaf5174a43796077b9eaef552",
+      "start_line": 1,
+      "end_line": 141,
+      "line_count": 141,
+      "segment_bytes": 4828,
+      "segment_sha256": "ef1492c73e8fde448d6da5caa8c5bfa48754193df6e10e9a61012fa23b8620f8",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r024",
+      "path": "codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+      "git_blob": "3fdc9ff18c0b75f83bdf15f460580fa2b3a071d1",
+      "start_line": 1,
+      "end_line": 219,
+      "line_count": 219,
+      "segment_bytes": 8725,
+      "segment_sha256": "8bbbd6ff16007eca4129634e949d0addc42884c5db8df9926ef2cd4f70be772b",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    },
+    {
+      "id": "b26r025",
+      "path": "codex-rs/hepta-infer-core/src/lib_tests.rs",
+      "git_blob": "1fc3f93f91b30cdc19526c03535b5195fdb51ed6",
+      "start_line": 1,
+      "end_line": 80,
+      "line_count": 80,
+      "segment_bytes": 2098,
+      "segment_sha256": "706c64c84039d9a043b4d3735403787400525575e16bc840c5f65e04a2b70dc8",
+      "display_complete": true,
+      "model_read_complete": true,
+      "read_credit": 1
+    }
+  ],
+  "rejected_segments": [],
+  "pending_segments": [],
+  "tests_run": false
+}

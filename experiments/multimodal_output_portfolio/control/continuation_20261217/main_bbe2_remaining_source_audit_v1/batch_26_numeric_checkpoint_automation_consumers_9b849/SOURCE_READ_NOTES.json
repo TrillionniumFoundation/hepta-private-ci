@@ -1,0 +1,1016 @@
+[
+  {
+    "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+    "git_blob": "c01a9bb3b001f17d5d657004c5e3baf96da703d0",
+    "bytes": 5822,
+    "lines": 179,
+    "read_segments": [
+      "b26r001"
+    ],
+    "role": "Q24 sparse checkpoint state projection regression",
+    "semantics": "Builds an actual sparse_tick fixture with six Q24 coordinates, then projects temporal/activation/eligibility vectors through exact disjoint partitions into two children, binding parent checkpoint and exact successor generation.",
+    "limits": "Static test source only; no observed execution, model weight artifact load, optimizer tensor migration or encoder inference. Typed bundle SharedImmutable behavior belongs to F25-01 and is not tested here.",
+    "line_refs": [
+      "33–45 sparse_tick fixture",
+      "69–95 state projection",
+      "97–159 partition/generation contracts",
+      "162–179 ordinary integrity contract"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/deletion_tests.rs",
+    "git_blob": "e2c5d133a305a6c29fa1aa3d020606600d1ede76",
+    "bytes": 1862,
+    "lines": 52,
+    "read_segments": [
+      "b26r002"
+    ],
+    "role": "Deletion rebuild typed lifecycle regression",
+    "semantics": "Validates fresh exact successor receipt with state_reused=false and no granted authority; rejects skipped generation/no deleted events.",
+    "limits": "Only plan validation, not numerical checkpoint rebuilding or re-training; static tests unexecuted.",
+    "line_refs": [
+      "13–25 fixed fixture",
+      "28–52 validation contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/lib_tests.rs",
+    "git_blob": "4465317bc7d681527759d8f3af648ad9cd613e79",
+    "bytes": 1975,
+    "lines": 70,
+    "read_segments": [
+      "b26r004"
+    ],
+    "role": "Q32 deterministic neuron-step functional regression",
+    "semantics": "Exercises two-coordinate fixed-feature step determinism and authority-free receipt; rejects changed model identity, non-advancing generation and width drift.",
+    "limits": "Actual fixed-point step function is called in test source; no model tensor deserialization, learned encoder or observed test run.",
+    "line_refs": [
+      "14–25 fixed StepRequest",
+      "28–70 four regressions"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+    "git_blob": "d7d78af7b43adff2c4a52c6b49dd9150cda5af65",
+    "bytes": 11998,
+    "lines": 368,
+    "read_segments": [
+      "b26r003",
+      "b26r005"
+    ],
+    "role": "Durable sparse-state journal anchored recovery regressions",
+    "semantics": "Tests exact receipt preservation, trusted acknowledged anchors, incomplete-tail repair limited to unacknowledged active data, and multi-segment exact-chain recovery with predecessor bytes preserved.",
+    "limits": "All source is ordinary durability/integrity verification, not analysis of digest foundations. Sparse Q24 fixture state is reconstructed from recorded tick vectors; no tensor model load or test execution is evidenced.",
+    "line_refs": [
+      "21–109 fixed config/ticks and two-frame file fixture",
+      "118–209 anchored reopen/repair boundary",
+      "211–269 identity/integrity rejection",
+      "271–368 exact segment-chain tests"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+    "git_blob": "7fc94260ea822ad2d46335da958f24552ccb069f",
+    "bytes": 5313,
+    "lines": 181,
+    "read_segments": [
+      "b26r006"
+    ],
+    "role": "Execution-metric durable completion identity regression",
+    "semantics": "Distinguishes legacy completion from after-dispatch-intent completion through cold replay; request-count mismatch remains pending, and uncertain file write poisons readback until reopen.",
+    "limits": "Hard-coded metric fields including observed CPU/RSS zero and measurements_mask=0 are fixtures, not real measured inference performance; no actual tests run.",
+    "line_refs": [
+      "47–59 fixed metric",
+      "62–116 legacy/intent exact completion",
+      "118–181 pending and poisoned lifecycle"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+    "git_blob": "889bb72e88c90e4da0b00c8030f9ae980964f5f2",
+    "bytes": 8944,
+    "lines": 277,
+    "read_segments": [
+      "b26r007",
+      "b26r009"
+    ],
+    "role": "Finite sparse journal segment rollover and recovery regressions",
+    "semantics": "At exact segment capacity, start_successor carries checkpoint state and permits exact retry. Reopen requires predecessor seed/configuration and acknowledged suffix. Plasticity anchor queries preserve global sequence across rollover.",
+    "limits": "All use small deterministic SparseTick fixtures; tests are unexecuted and do not reconstruct learned model tensor parameters.",
+    "line_refs": [
+      "116–142 capacity and retry",
+      "144–237 exact predecessor/ack suffix",
+      "239–277 global anchor continuity"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+    "git_blob": "27505d9fcde1b3ec444e15996c19bece6821fa3e",
+    "bytes": 6800,
+    "lines": 217,
+    "read_segments": [
+      "b26r008",
+      "b26r010"
+    ],
+    "role": "Group-commit metric ledger regression",
+    "semantics": "Checks one data sync for a two-event group, positioned-empty-file recovery, partial-tail vs full corruption behavior, scope and single writer binding, durable dispatch intent with exactly one matching completion.",
+    "limits": "Metrics are static fixture constants with explicit measurements mask; passing source assertions are not actual CPU/latency observations or scientific run completion.",
+    "line_refs": [
+      "49–61 hard-coded events",
+      "64–108 persistence initialization",
+      "110–166 tail/scope/writer handling",
+      "168–217 intent/terminal accounting"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+    "git_blob": "3ca0f21747eb4bcea83cbc3d54f8d008b60a831d",
+    "bytes": 3818,
+    "lines": 130,
+    "read_segments": [
+      "b26r011"
+    ],
+    "role": "Body-scoped sparse checkpoint continuity regression",
+    "semantics": "A changed body digest rejects next sparse tick, both directly and after journal reopen, before journal bytes/current checkpoint change.",
+    "limits": "This establishes intended state scope binding in test source, not new encoder invocation or parameter loading. No test execution.",
+    "line_refs": [
+      "22–59 fixed configuration and input",
+      "97–130 direct and cold-reopen scope continuity"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
+    "git_blob": "fbcdc46522e47b55476786ca09b88cc8c262c1ed",
+    "bytes": 5700,
+    "lines": 169,
+    "read_segments": [
+      "b26r013"
+    ],
+    "role": "Resource qualification and sparse mechanism ablation regressions",
+    "semantics": "Computes deterministic p95/p99 from explicitly supplied 100 fixed samples, checks tied-sample permutation invariance and host identity; sparse ablations remove named config/eligibility/modulator components while NoReplay stays external.",
+    "limits": "The names and authority-free assertions expressly limit qualification to supplied samples. No live resource measurement, quality experiment, benchmark execution, or actual learning/adoption shown.",
+    "line_refs": [
+      "17–42 fixture envelope and samples",
+      "67–112 supplied-sample summaries",
+      "114–169 exact ablation contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+    "git_blob": "3cecd1ccfc52d7f498b3d84897678f0791b3b387",
+    "bytes": 15094,
+    "lines": 459,
+    "read_segments": [
+      "b26r012",
+      "b26r014"
+    ],
+    "role": "Sparse checkpoint journal durability regression suite",
+    "semantics": "Actual sparse_tick expected state feeds committed-frame/reopen, exact retry/CAS, recovered full unacknowledged frame, bounded capacity, scope and generation, lock release and write-indeterminate→poisoned→cold recovery contracts. Process-exit and lock-cleanup scenarios exist as unexecuted test source.",
+    "limits": "Saved state is temporal/activation/eligibility mechanism checkpoint, with fixed model identity strings; numeric model tensor loading is absent from this file. No cryptographic weakness analysis, process launch or failure reproduction performed.",
+    "line_refs": [
+      "73–112 constant config/ticks",
+      "114–207 persistence/idempotency/writer",
+      "209–358 recovery boundaries",
+      "360–459 process/lock regression source only"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+    "git_blob": "3929ffb851bae4aae25afd3d094aab642e911cbe",
+    "bytes": 4789,
+    "lines": 180,
+    "read_segments": [
+      "b26r015"
+    ],
+    "role": "Durable external checkpoint anchor witness regression",
+    "semantics": "Checks persisted anchor CAS, cold replay, scope/generation identity, finite capacity and single writer; history remains unchanged on rejected open.",
+    "limits": "Witness stores checkpoint identities, not model weights; anchor fixtures are manually formed. Static source review only.",
+    "line_refs": [
+      "55–70 anchor fixture",
+      "73–99 CAS/reopen",
+      "101–180 context/capacity/owner"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+    "git_blob": "5960103375642bda383ab7ee2033a92722cc861d",
+    "bytes": 9975,
+    "lines": 323,
+    "read_segments": [
+      "b26r017",
+      "b26r019"
+    ],
+    "role": "Population sparse Q24 forward and checkpoint partition regression",
+    "semantics": "Two temporal coordinates map through six explicit numeric projection weights, per-population competition then global top-k. Recurrent successors preserve configuration identity; projection/inhibition roles are distinct, edge reordering is stable, old unframed configuration requires explicit migration; state split has independent temporal vs activation partitions.",
+    "limits": "This file demonstrates real numeric kernel calls in unexecuted tests with hand-built weights, not production learned head loading or new training evidence.",
+    "line_refs": [
+      "15–90 explicit numeric config/input",
+      "93–140 forward/recurrent tests",
+      "143–287 parameter/config compatibility",
+      "289–323 state split"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+    "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+    "bytes": 17882,
+    "lines": 584,
+    "read_segments": [
+      "b26r016",
+      "b26r018",
+      "b26r020"
+    ],
+    "role": "Sparse Q24 forward mechanism numeric and lifecycle regressions",
+    "semantics": "Asserts exact tie resolution, homeostasis, eligibility, lateral inhibition, clipping/L1 projection counts and signed ties-to-even arithmetic; recurrent ticks keep artifact generation while advancing sequence. Inputs, configuration, source scopes and supplied numeric values bind state; 2048-step bounded fixture and split-state projection cases exist.",
+    "limits": "No learned encoder, parameter tensor loader or production gradient optimizer is invoked; digest names frozen-head/ndu are identities. The 2048-step loop is test code, not an experiment run by this audit.",
+    "line_refs": [
+      "12–150 numeric config/forward/rounding",
+      "152–381 ordinary admission/context contracts",
+      "383–406 finite replay source",
+      "408–584 exact state projection"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+    "git_blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+    "bytes": 12135,
+    "lines": 328,
+    "read_segments": [
+      "b26r021",
+      "b26r022"
+    ],
+    "role": "Canonical neuron protocol and runtime identity regression",
+    "semantics": "Creates actual sparse state then exports canonical checkpoint/tick/runtime DTOs; checks summaries and committed runtime binding, registered resource projection and strict unknown-field rejection.",
+    "limits": "encoder_digest, weights_digest, calibration/OOD/resource values are manually supplied fixture metadata. Canonical checkpoint projection/roundtrip does not deserialize numeric model weights or invoke encoder, and tests have not been run.",
+    "line_refs": [
+      "31–95 native/runtime metadata fixture",
+      "97–147 sparse committed state plus manual tick summary",
+      "150–231 signal/checkpoint contracts",
+      "233–328 tick/config resource wire contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-plasticity/src/cell_split_candidate_tests.rs",
+    "git_blob": "40afabb9585755baaf5174a43796077b9eaef552",
+    "bytes": 4828,
+    "lines": 141,
+    "read_segments": [
+      "b26r023"
+    ],
+    "role": "Cell split proposal-only contract regression",
+    "semantics": "Fixed Q24 utility and evidence fixture produces deterministic independent-acceptance proposal; validates proposer/evaluator separation, generation, child/mapping identity, optional-slot encoding, and typed topology projection.",
+    "limits": "Utilities/optimizer state identities are supplied fixture data. Candidate proposal does not run independent evaluation, split numerical tensors or commit/adopt topology; source tests only.",
+    "line_refs": [
+      "13–50 synthetic request/evidence",
+      "53–117 proposal and ordinary validation",
+      "119–141 option semantics and topology projection"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-plasticity/src/cell_split_topology_tests.rs",
+    "git_blob": "3fdc9ff18c0b75f83bdf15f460580fa2b3a071d1",
+    "bytes": 8725,
+    "lines": 219,
+    "read_segments": [
+      "b26r024"
+    ],
+    "role": "Typed split to generic topology candidate regression",
+    "semantics": "Complete typed split fixture uses shared base/organ and clone-mutable cell/head, Partition recurrent/eligibility and Reset optimizer, then emits Split plus child Add deltas and candidate validation; zero topology predecessor is rejected.",
+    "limits": "Fixed digests and resource counts do not install weight tensors or execute independent evaluation. Complements F25-01 but does not itself exercise shared cell/head mismatch; proposal tests unexecuted.",
+    "line_refs": [
+      "32–158 typed fixture",
+      "160–201 proposal/runtime candidate translation",
+      "203–219 contract rejection"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/lib_tests.rs",
+    "git_blob": "1fc3f93f91b30cdc19526c03535b5195fdb51ed6",
+    "bytes": 2098,
+    "lines": 80,
+    "read_segments": [
+      "b26r025"
+    ],
+    "role": "Inference request ledger lifecycle regression",
+    "semantics": "Small in-memory ledger submit/reserve/complete with exact request identity and authority-free completion; conflicting prompt, stale reservation identity and completion without reservation reject.",
+    "limits": "Completion receipt is caller-supplied digest; no backend forward, token generation, encoder, numerical output or actual run is exercised here.",
+    "line_refs": [
+      "10–25 request/ledger fixture",
+      "27–80 lifecycle assertions"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-plasticity/src/durable_registry_tests.rs",
+    "git_blob": "4e7db94da274ccb1b73bddec399c96485f2df58e",
+    "bytes": 14708,
+    "lines": 401,
+    "read_segments": [
+      "b26r026",
+      "b26r028"
+    ],
+    "role": "Durable parameter proposal registry recovery regression",
+    "semantics": "Records Q32 delta/no-change proposal fixtures under exact scope/generation anchors; preserves exact records/retry capacity, bootstrap emptiness vs complete unacknowledged history, stale CAS/slot conflict, finite capacity and correct tail repair ordering.",
+    "limits": "Registry persists proposal metadata/deltas; no actual parameter tensor installation, independent evaluation, acceptance or test run. Unlike neural journal, this is proposal storage.",
+    "line_refs": [
+      "65–110 supplied proposal fixture",
+      "112–204 append/reopen/bootstrap/retry",
+      "206–263 context and identity",
+      "265–401 recovery/writer/full-capacity behavior"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-plasticity/src/lib_tests.rs",
+    "git_blob": "ebd586ef84b079237fbd0527abfb4680e98c465a",
+    "bytes": 24854,
+    "lines": 712,
+    "read_segments": [
+      "b26r027",
+      "b26r029",
+      "b26r030",
+      "b26r031"
+    ],
+    "role": "Parameter proposal trust-region, versioning and registry functional suite",
+    "semantics": "Legacy V1 stays read-only and reports unverifiable missing legacy field, without auto-upconversion. V2 checks exact no-change baseline, supplied Q32 parameter deltas and per-layer/global squared norm gates, canonical order, required identities, bounded counts and registry slot uniqueness; caller asserted datasets/evaluators remain non-authoritative.",
+    "limits": "Tests consume hand-specified deltas and norm denominators, not a gradient producer or numerical parameter installer. No runtime evidence for acceptance/quality; no cryptanalysis conducted.",
+    "line_refs": [
+      "29–175 explicit legacy/V2 fixture construction",
+      "178–336 version and authority semantics",
+      "338–515 ordinary shape/norm validation",
+      "517–633 trust-region/read correctness",
+      "635–712 in-memory registry"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+    "git_blob": "2a20ecb668f7bfb71488ae78b7a8bf10e305b532",
+    "bytes": 30813,
+    "lines": 921,
+    "read_segments": [
+      "b26r032",
+      "b26r034",
+      "b26r036",
+      "b26r038"
+    ],
+    "role": "Runtime split migration owner and persistence functional regressions",
+    "semantics": "Fixture callbacks transform opaque byte state while retaining selected weight identity. Suite checks snapshot/migrate/rollback/quarantine, committed reopen, exact journal plan/handoff binding, stale and concurrent writers, generation bounds and path durability.",
+    "limits": "selected_weights/candidate_weights are digest labels; fixture state is literal byte strings, not real numerical weights or encoder state. Four Linux directory-fsync qualification tests are explicitly ignored and require an external interposer; ordinary test source presence is not executed evidence. No interposer/process/failure reproduction run.",
+    "line_refs": [
+      "7–97 byte-copy callback and parent fixture",
+      "103–287 migration/reopen",
+      "289–615 filesystem/journal identity",
+      "617–692 generation/nested path",
+      "694–921 ignored fsync qualification tests"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-runtime/src/organs_tests.rs",
+    "git_blob": "8655e4d653a91fbbd7420e1312d9ec0d5b9b7f9b",
+    "bytes": 30605,
+    "lines": 759,
+    "read_segments": [
+      "b26r033",
+      "b26r035",
+      "b26r037",
+      "b26r039",
+      "b26r040"
+    ],
+    "role": "Live runtime graph routing and governed topology functional regression",
+    "semantics": "Status traverses initialized hierarchy to a counted adapter; busy/stopped/mismatched routes do not fall back directly. Governed generation handoff uses exact migration owner and normal final-use library contracts. Canary test performs fixture host stop, authorized generation2→3 recovery and only then records authenticated telemetry.",
+    "limits": "Adapter/status and migration callbacks are fixtures; no encoder/weight load or trained policy execution. Standard signing/verifying helpers support normal interoperability tests only; no cryptanalytic analysis or test execution was performed.",
+    "line_refs": [
+      "21–117 counted status adapter",
+      "119–278 proposal and migration fixtures",
+      "280–422 normal test authority/observer helpers",
+      "424–587 apply/revocation contracts",
+      "589–759 live host canary test source"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/lib_tests.rs",
+    "git_blob": "73c585fe48709c170fc992fbcd5124c5260a1343",
+    "bytes": 3430,
+    "lines": 114,
+    "read_segments": [
+      "b26r041"
+    ],
+    "role": "Inference worker terminal observation adapter regression",
+    "semantics": "Execution success requires exact request/lease/reservation binding and an explicit terminal_observed output; unobserved terminal drops provisional output and returns Indeterminate. Expiry/revocation/token limits retain rejection semantics.",
+    "limits": "ExecutionObservation is manually supplied, so success here does not call a model or establish real forward completion; all tests unexecuted.",
+    "line_refs": [
+      "14–39 request bindings",
+      "42–114 terminal/limits semantics"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-inferd/src/lib_tests.rs",
+    "git_blob": "4ce416112deb403e13945e1e1c69edf6c7d4d8bf",
+    "bytes": 1633,
+    "lines": 72,
+    "read_segments": [
+      "b26r042"
+    ],
+    "role": "Dispatch plan exact binding regression",
+    "semantics": "Matches request/reservation/lease/model digest and unexpired deadline; resulting plan has no provider dispatch authority.",
+    "limits": "Plan-only fixture has no worker process or model execution.",
+    "line_refs": [
+      "14–25 fixed request",
+      "27–72 three plan cases"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-inferd/src/deadline_digest_tests.rs",
+    "git_blob": "0205d078f09f66ddd8d25caa34dd84b0b7c62192",
+    "bytes": 1431,
+    "lines": 56,
+    "read_segments": [
+      "b26r043"
+    ],
+    "role": "Dispatch deadline identity regression",
+    "semantics": "Distinct deadlines change dispatch plan identity, identical complete requests preserve exact plan.",
+    "limits": "Ordinary functional identity check, no provider dispatch or new source foundation analysis.",
+    "line_refs": [
+      "14–40 plan fixture",
+      "42–56 deadline/retry assertions"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_issuer_test_support.rs",
+    "git_blob": "74fb085f3df4d9741f4fb217a98ef8fb48d69a87",
+    "bytes": 3930,
+    "lines": 97,
+    "read_segments": [
+      "b26r044"
+    ],
+    "role": "Explicitly test-only feature grant issuer transport helper",
+    "semantics": "Creates private Unix endpoint and bounded request framing, validates feature proposal, and returns normal library-signed grant with matching plan/binding/revocation metadata.",
+    "limits": "Header explicitly says no deployed issuer. Fixture keys/nonces/config do not constitute production availability, resource ownership or encoder evaluation. Reviewed only functional use of established libraries.",
+    "line_refs": [
+      "1 explicit test-only scope",
+      "24–47 endpoint config",
+      "48–97 response and one-connection helper"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/final_use_issuer_test_support.rs",
+    "git_blob": "9abfcc019ab9db7a3fbc7c8f37ace41f0f8a8110",
+    "bytes": 3394,
+    "lines": 96,
+    "read_segments": [
+      "b26r045"
+    ],
+    "role": "Shared final-use protocol fixture",
+    "semantics": "Strict typed request and bounded frame support ordinary signed/denied test responses with normal library calls and exact operation/schema.",
+    "limits": "No production issuer or live authority operation; no algorithm or protection weakness research; no execution.",
+    "line_refs": [
+      "20–39 fixture wire types",
+      "41–96 normal frame exchange"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer.rs",
+    "git_blob": "d8427673b0d4191018032cee19192cd5a543beeb",
+    "bytes": 2130,
+    "lines": 65,
+    "read_segments": [
+      "b26r046"
+    ],
+    "role": "Linux process-identity test transport binary source",
+    "semantics": "Relays a bounded single frame between Unix peer and test parent stdio; publishes ready and remains alive until parent closes input so client can finish post-exchange process identity checks.",
+    "limits": "No signing/model/backend in relay; not launched, not production resource availability.",
+    "line_refs": [
+      "1–25 fixture and frame bounds",
+      "27–65 process fixture lifecycle"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs",
+    "git_blob": "6c8d12e6e0477da4ec117434b17d2832e5ebb641",
+    "bytes": 8766,
+    "lines": 253,
+    "read_segments": [
+      "b26r047"
+    ],
+    "role": "Normal final-use authorizer interoperability and owner-binding regressions",
+    "semantics": "Real Unix fixture protocol produces an exactly-bound single-entry token; denial advances revocation view, old view remains rejected, owner UID/process identity and legacy config contracts are tested. Bounded independent test authorizer isolates key ownership.",
+    "limits": "Uses established signing library solely for functional verification, not cryptanalysis; no production issuer/resource availability and no endpoint invoked during audit.",
+    "line_refs": [
+      "11–63 fixture setup",
+      "65–160 normal grant and denial lifecycle",
+      "162–225 owner/process/config checks",
+      "228–253 bounded test helper"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2_tests.rs",
+    "git_blob": "9a57cd0b32b948a35db3635de526d72f77faddce",
+    "bytes": 7559,
+    "lines": 190,
+    "read_segments": [
+      "b26r048"
+    ],
+    "role": "Frozen feature plan to grant-acquisition contract regression",
+    "semantics": "Constructs frozen two-value Q24 feature plan and model runtime identity tuple, roundtrips exact proposal, confirms acquisition does not claim nonce, and preserves explicit Unsupported/Denied/old-schema/mismatch outcomes before claim.",
+    "limits": "Input vector and encoder/head/weights identifiers are supplied fixtures. Grant acquisition does not call an encoder/head or measure trained model quality; no run performed.",
+    "line_refs": [
+      "11–63 frozen fixture",
+      "65–98 full proposal identity",
+      "100–190 acquisition/rejection without claim"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/tests/final_use_process.rs",
+    "git_blob": "923993aade52bb01c597c3a624e3283546a1896d",
+    "bytes": 4999,
+    "lines": 120,
+    "read_segments": [
+      "b26r049"
+    ],
+    "role": "Linux process-bound authority integration test source",
+    "semantics": "Test harness launches relay fixture with kill_on_drop and bounded readiness/wait; computes actual fixture process identity metadata and verifies same peer before/after ordinary grant exchange.",
+    "limits": "This would exercise real IPC if run, but audit did not launch it. It does not invoke inference or prove resource/model availability; no credentials/protection weakening analysis.",
+    "line_refs": [
+      "29–70 process setup/readiness/identity",
+      "71–120 exact authority exchange and cleanup"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/tests/runtime_codex_crash_matrix.rs",
+    "git_blob": "c4908c68330d66c4ef645450dc33f11f5f9c3648",
+    "bytes": 15662,
+    "lines": 504,
+    "read_segments": [
+      "b26r050",
+      "b26r051"
+    ],
+    "role": "Closed-world recovery state-machine model tests",
+    "semantics": "Enumerates 22 documented persistence/owner/effect windows and a local toy Machine with once-only send, exact revision/identity abort and unresolved capacity retention. Tests check consistency of this model.",
+    "limits": "File explicitly disclaims replacement of process fault injection. It imports no production owner/runtime and contains no actual persistence/IPC/model execution; source/model assertions are not integration evidence.",
+    "line_refs": [
+      "1–5 explicit limited scope",
+      "7–282 scenario table",
+      "284–395 local transition model",
+      "397–504 model invariants"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
+    "git_blob": "65d710ee1dbecd7bdda6de8e05a5bbda36014dfb",
+    "bytes": 3844,
+    "lines": 124,
+    "read_segments": [
+      "b26r053"
+    ],
+    "role": "Planning candidate ranking contract regression",
+    "semantics": "Chooses maximal manually supplied FixedQ32 score among legal non-vetoed candidates; abstains or rejects duplicates/oversized menu, canonicalizes128-entry ordering and includes all support identities.",
+    "limits": "This is bounded ranking of supplied scores, not recursive NDU generation, stochastic control optimization or encoder-produced scores; no run.",
+    "line_refs": [
+      "10–28 supplied candidate/request",
+      "30–77 selection and abstention",
+      "79–124 bounded canonical receipt"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+    "git_blob": "932472a3e8b1de936280c788134917f4104d2d8b",
+    "bytes": 11924,
+    "lines": 372,
+    "read_segments": [
+      "b26r054",
+      "b26r056"
+    ],
+    "role": "Seven-owner canonical orchestration and freshness regression",
+    "semantics": "Orders objective→utility→neural→prompt→intuition→context→evaluation; tests pre/post owner freshness, key epoch/producer identity, legal selection/propensity and early abstention.",
+    "limits": "Ports::receipt creates output digest from owner/stage strings; utility and neural ports only return fixture receipts. Presence of utility.ndu owner and seven stages does not run NDU arithmetic, encoder, trained head or gradient.",
+    "line_refs": [
+      "21–131 owner/snapshot/oracle fixtures",
+      "133–235 synthetic ports",
+      "237–369 orchestration/freshness assertions",
+      "371–372 continuation module wiring"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+    "git_blob": "7e50d914aa43eb3e366276166f30375a8aa37e5b",
+    "bytes": 2758,
+    "lines": 97,
+    "read_segments": [
+      "b26r052"
+    ],
+    "role": "Suspended canonical prefix continuation regression",
+    "semantics": "Using canonical_tests Oracle/Ports, resume preserves seven output receipts and does not repeat objective/utility prefix; original neural deadline continues across pause and abstention fails at same stage.",
+    "limits": "Fake port receipts establish intended state-machine behavior only. The test sleep and resume were not executed; no actual NDU/encoder forward.",
+    "line_refs": [
+      "5–36 bounded request and equivalence",
+      "38–70 original deadline",
+      "72–97 abstention boundary"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/capability_snapshot_tests.rs",
+    "git_blob": "3e3dd0cc9d8fc15056b5ec638573c92c4576af58",
+    "bytes": 7265,
+    "lines": 202,
+    "read_segments": [
+      "b26r055",
+      "b26r057"
+    ],
+    "role": "Optional and required capability declaration regression",
+    "semantics": "Explicit absent optional neural hint permits existing composer; missing required capability rejects. Exact owner/contract/implementation/generation/revocation identities bind snapshot and preserve original hard-veto ranking.",
+    "limits": "Optional absence is intentionally supported; composing successfully without neural capability is not evidence of an implemented multimodal encoder/model. Tests use supplied score/config identifiers and no effect authority.",
+    "line_refs": [
+      "9–39 requirements/bindings fixture",
+      "41–117 optional/required semantics",
+      "119–202 uniqueness/freshness/capacity"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/lib_tests.rs",
+    "git_blob": "ba471d63ba24229fe49e11aae6d7d992582fb208",
+    "bytes": 5285,
+    "lines": 154,
+    "read_segments": [
+      "b26r058"
+    ],
+    "role": "Simple intuition ranking/abstention regression",
+    "semantics": "Ranks supplied Q32 utility among eligible candidates, maintains hard veto/confidence abstention, canonical ties, bounded 128-action menu and exact normalized propensities including abstain.",
+    "limits": "No learned scoring/uncertainty source; supplied confidence and utility are fixtures, with no recursive objective solving or actual test run.",
+    "line_refs": [
+      "21–40 fixtures",
+      "42–105 decision/ceiling",
+      "107–154 canonical probability/receipt"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/qualified_tests.rs",
+    "git_blob": "10618ad21532fc7f74932c3d63e6e1626410ccc4",
+    "bytes": 7011,
+    "lines": 186,
+    "read_segments": [
+      "b26r059"
+    ],
+    "role": "Canonical policy profile qualification regression",
+    "semantics": "Fixed calibration/OOD/profile thresholds enforce complete candidate coverage and exact request/profile agreement; authenticated risk rule can tighten slow-path routing, evidence changes with profile/candidates, and separate scorer/model identities remain bound.",
+    "limits": "A LearnedScorerContract is identity metadata here, not a numerical learned scorer; confidence, utility and measured error values are fixed fixtures. No training, calibration fitting or model load occurs.",
+    "line_refs": [
+      "28–116 typed fixture",
+      "118–150 completeness/threshold/risk",
+      "152–186 evidence/model identity"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/calibrated_tests.rs",
+    "git_blob": "25c48ed3255aeaf4bb1194913dfecf7b3c1ad6a2",
+    "bytes": 13229,
+    "lines": 407,
+    "read_segments": [
+      "b26r060",
+      "b26r061"
+    ],
+    "role": "Calibration/OOD/assignment decision contract regressions",
+    "semantics": "V2 receipt binds actual supplied request metadata and draw even when selected outcome matches legacy receipt. Deterministic and counter-based assignment obey exact logged probability, candidate completeness, calibration window/quality, canonical order and risk/OOD slow path.",
+    "limits": "All confidence/OOD/calibration metrics and random draw/stream identity are supplied. No calibration fitting, randomness-source validation, learned score forward, or actual tests run.",
+    "line_refs": [
+      "3–99 V1/V2 receipt binding",
+      "101–187 fixture",
+      "189–300 deterministic/slow-path/expiry",
+      "302–407 assignment/completeness"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/src/production_tests.rs",
+    "git_blob": "0820fec747298d160ca781b0aa6ec283d3abc8b0",
+    "bytes": 20986,
+    "lines": 501,
+    "read_segments": [
+      "b26r062",
+      "b26r063",
+      "b26r065"
+    ],
+    "role": "Production policy commitment separation and V3/V4 compatibility regression",
+    "semantics": "Separates generator identity, scored outputs and assignment distribution; checks typed bounds/cardinality before encoders, exact scorer/assignment commitments and profile risk reasons. Finite matrix compares native routing to historical V3 receipts across risk/rule/mask/assignment.",
+    "limits": "Scores/features/artifacts are fixture values and digest labels. The named cross-language test compares fixed expected values and included vector strings, not a newly executed independent language implementation. No learned forward or calibration training.",
+    "line_refs": [
+      "19–128 fixture/commitments",
+      "131–274 typed bounds and commitment properties",
+      "276–350 golden constants/production routing",
+      "352–435 preflight and maximum menu",
+      "437–501 finite compatibility matrix source"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/vertical_tests.rs",
+    "git_blob": "1bc3d8b8bb9dedde1ab1fbc3af5d29cd70c9c1b9",
+    "bytes": 20041,
+    "lines": 501,
+    "read_segments": [
+      "b26r064",
+      "b26r066",
+      "b26r067"
+    ],
+    "role": "Read-only objective→memory read→context→NDU→planning integration test source",
+    "semantics": "Admits a structured objective under selected profile, reads a built memory snapshot, binds read receipt into compiled context, and evaluates supplied quality-axis contributions via actual read-only vertical facade before selecting legal read action. Canonical reordering and objective/evidence mismatch cases are tested.",
+    "limits": "More than the seven-port stub: this test calls real vertical components, but NDU contribution values are manually assigned 0 and1. No encoder, generator law, learned parameter update or physical execution result; no actual test run.",
+    "line_refs": [
+      "88–280 objective fixture/admission",
+      "282–316 memory and utility fixtures",
+      "318–391 composed request",
+      "393–501 real facade contract tests"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/tests/intuition_frozen_qualification.rs",
+    "git_blob": "12d47cfd5fb1f62e6163770e344e20fa703ecf6e",
+    "bytes": 23378,
+    "lines": 598,
+    "read_segments": [
+      "b26r068",
+      "b26r069",
+      "b26r071",
+      "b26r073"
+    ],
+    "role": "Frozen small numeric model/data to authenticated policy integration fixture",
+    "semantics": "Unlike the generic port stubs, this source parses six integer parameters from an included linear scorer artifact, evaluates actual two-coordinate Q16 inputs, computes calibration-bin error and OOD false-acceptance counts from fixed CSVs, binds resulting model/data/output identities and feeds authenticated policy decision. Three named test roles use normal library-signed evidence; validity/role/revocation cases retain rejection.",
+    "limits": "Model and scorer implementation live in the test fixture, with10 calibration rows and8 OOD rows read as supplemental data. No parameter fitting, fresh multimodal encoding, production shared head installation, recursive NDU objective or observed execution. All role keys are owned by this test, so no claim of real independently operated evaluation. Original thresholds preserved; no metrics computed by this audit.",
+    "line_refs": [
+      "40–112 included model parse/score",
+      "114–169 CSV metric calculation",
+      "197–341 fixture scores/profile",
+      "343–448 fixture roles/commitments",
+      "450–598 normal validation and policy result"
+    ],
+    "supplemental_data": [
+      {
+        "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/frozen-calibration-v1.csv",
+        "git_blob": "29a02f6289f939d1a417c9b206be67775ef95135",
+        "bytes": 205,
+        "prior_accepted": false,
+        "source_credit_added": 0
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/frozen-ood-v1.csv",
+        "git_blob": "dfc2567298c529d6c185f3cb0f142d3645a797bc",
+        "bytes": 180,
+        "prior_accepted": false,
+        "source_credit_added": 0
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/linear-scorer-v1.model",
+        "git_blob": "1ac1c64287df27347b3f126224e5d30872f19aab",
+        "bytes": 408,
+        "prior_accepted": false,
+        "source_credit_added": 0
+      }
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+    "git_blob": "9654be61d6b50157405efcb029459cb6080dc102",
+    "bytes": 23357,
+    "lines": 607,
+    "read_segments": [
+      "b26r070",
+      "b26r072",
+      "b26r074",
+      "b26r075"
+    ],
+    "role": "Objective admission to durable run-start publication regression",
+    "semantics": "Compiles authenticated structured objective, stores semantic and registered protocol bytes before publishing receipt, then cold-replays exact same run. Handles idempotent retries, semantic conflicts and legacy/minimal conflict formats without altering retained records.",
+    "limits": "Run-start model tuple/artifact/checkpoint-like identities and fixed authentication fields are fixtures, not numeric model weights. No model forward/update/reload or proof of actual external authentication execution.",
+    "line_refs": [
+      "68–269 complete objective/admission and run bindings",
+      "271–378 durable publication and exact protocol bytes",
+      "380–488 retry/conflict publication",
+      "490–607 cold legacy/minimal replay"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/automation.rs",
+    "git_blob": "3ad02059094137917a6e32eafbd2598a242ef3d7",
+    "bytes": 18063,
+    "lines": 482,
+    "read_segments": [
+      "b26r078",
+      "b26r079",
+      "b26r080",
+      "b26r081"
+    ],
+    "role": "production automation scheduler and App Server queue adapter",
+    "semantics": [
+      "Checks owning agent, current generation readiness and exact App Server home before dispatch; stable client id and input digest bind ThreadQueueReconcile AllowIfAbsent.",
+      "After admission seam, transport/identity/generation ambiguity becomes DispatchUnknown, not a retry authorization; persisted/cancelled receipts are distinguished.",
+      "Scheduler reconciles one historical occurrence before new tick; admitted tick is not cancelled before recording outcome; three consecutive proven pre-admission retry results stop new automation."
+    ],
+    "limits": [
+      "Routes prompt text into App Server; no numeric model/encoder/NDU computation or checkpoint weights loading here.",
+      "Static source review and embedded tests only; no queue/service execution in this audit."
+    ],
+    "line_refs": [
+      "58-182",
+      "185-209",
+      "212-305",
+      "307-395",
+      "398-482"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/error.rs",
+    "git_blob": "74d6047cb5b782f300cf0dfc053dbe1c3738011e",
+    "bytes": 5331,
+    "lines": 155,
+    "read_segments": [
+      "b26r082"
+    ],
+    "role": "typed Agentd error and I/O context preservation",
+    "semantics": [
+      "Keeps intuition and compaction typed errors rather than flattening recovery receipts; transparent conversions preserve source classes.",
+      "I/O context stores operation/path/source while retaining ErrorKind, enabling ordinary startup-boundary diagnosis."
+    ],
+    "limits": [
+      "No live error occurrence or historical root cause proved by these definitions.",
+      "Error display and typed conversion tests are source-only."
+    ],
+    "line_refs": [
+      "13-52",
+      "54-108",
+      "110-155"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/automation_service.rs",
+    "git_blob": "2232cca24396190e924e73e032b713bcbfd49ddd",
+    "bytes": 6546,
+    "lines": 145,
+    "read_segments": [
+      "b26r083"
+    ],
+    "role": "optional TaskFlow service lifecycle admission",
+    "semantics": [
+      "Verifies host/store ownership, refreshes generation and treats absent optional configuration as absence rather than an idle success.",
+      "Reads durable Retired phase before starting recovery and requires zero leases/uncertain dispatches.",
+      "After service cancellation, the worker quiesces actual store and can acknowledge retirement only when can_handoff is true; process shutdown and quarantine do not manufacture drain evidence."
+    ],
+    "limits": [
+      "Lifecycle wiring does not migrate state, select a replacement, authorize external effects or load neural weights.",
+      "No service execution in this static review."
+    ],
+    "line_refs": [
+      "25-71",
+      "72-101",
+      "102-145"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+    "git_blob": "fdea3a28f6c97ea94085ff24bf81dd27aed3e36f",
+    "bytes": 6460,
+    "lines": 183,
+    "read_segments": [
+      "b26r084"
+    ],
+    "role": "explicit one-shot product caller of private browser.servo module port",
+    "semantics": [
+      "Reads bounded strict config/call, opens persistent final-use authority and pins selected service/worker artifacts.",
+      "NavigateOrAct alone requires signed grant and exact binding; read methods reject attached effect authority.",
+      "One-shot process composition has no Browser listener; source explicitly defers daemon activation until live revocation-owner composition."
+    ],
+    "limits": [
+      "This is a real caller implementation, not evidence of its invocation in the audit or general daemon activation.",
+      "No encoder, numeric weights, training or NDU recurrence."
+    ],
+    "line_refs": [
+      "1-8",
+      "27-83",
+      "85-146",
+      "149-183"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+    "git_blob": "55a41cff8221130d917681ad85380fc37abda0f2",
+    "bytes": 55882,
+    "lines": 1472,
+    "read_segments": [
+      "b26r085",
+      "b26r086",
+      "b26r087",
+      "b26r088",
+      "b26r089",
+      "b26r090",
+      "b26r091",
+      "b26r092"
+    ],
+    "role": "host-owned final-use provider-effect composition and reconciliation",
+    "semantics": [
+      "Strict bounded host config binds provider/destination/scope and signed contract; current revocation head is refreshed through durable authority before execute.",
+      "Exact settled receipts may be read without manufacturing a new lease or provider contact; new execution/reconciliation uses current TaskFlow fence and exact pending identity.",
+      "Provider Accepted/Unknown/NotFound stay Indeterminate; only completed/rejected acknowledgements are terminal. Historical proven absence is a distinct owner-local fact.",
+      "Synchronous driver separates pre-contact failure from uncertain worker result; bounded protected-file reads validate unchanged actual bytes and file identity."
+    ],
+    "limits": [
+      "Embedded Wiremock tests are source-only. No network effects, authority updates or provider calls were executed by this audit.",
+      "Provider wire dispatch is not a neural numeric forward, optimizer or multimodal encoder.",
+      "No cryptographic scheme strength assessment; signature and digest library calls are reviewed solely for existing interface bindings."
+    ],
+    "line_refs": [
+      "121-226",
+      "228-382",
+      "384-499",
+      "501-615",
+      "617-784",
+      "786-1472"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/automation_recovery.rs",
+    "git_blob": "5aae848e0e2121f11254a27c47082415c785d541",
+    "bytes": 21386,
+    "lines": 593,
+    "read_segments": [
+      "b26r093",
+      "b26r094",
+      "b26r095"
+    ],
+    "role": "exact-identity automation occurrence recovery and terminal observation",
+    "semantics": [
+      "Unknown dispatch queries the original client id with ReconcileOnly; verified Missing on unknown differs from Missing after known admission.",
+      "Known turn lookup persists pagination progress and marks exhausted history indeterminate, rather than claiming completion or safe redispatch.",
+      "A terminal turn maps to TaskFlow terminal reconciliation before occurrence completion; generation and App Server home are rechecked.",
+      "Turn observation uses at most 16 pages of 100 records and one five-second deadline for the page loop; request timeout remains uncertain."
+    ],
+    "limits": [
+      "Connection establishment and store operations are separate from the explicit page-loop bound; do not claim a global five-second wall budget for all reconciliation code.",
+      "No restart, queue call, fixture execution, numeric checkpoint restore or neural training occurred in this audit."
+    ],
+    "line_refs": [
+      "40-80",
+      "82-214",
+      "216-388",
+      "390-490",
+      "492-589",
+      "591-593"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
+    "git_blob": "ddbe16856acb1aedc3f533cd080dae392d6e47a2",
+    "bytes": 40684,
+    "lines": 1142,
+    "read_segments": [
+      "b26r096",
+      "b26r097",
+      "b26r098",
+      "b26r099",
+      "b26r100",
+      "b26r101"
+    ],
+    "role": "private browser.servo caller, final-use local dispatch and child transport",
+    "semantics": [
+      "Effect calls claim exact grant and hold live authority fence only across local dispatch acknowledgement; eventual response/terminal reconciliation occurs outside that authority closure.",
+      "Strict framed canonical JSON bounds and fixed response/request sequence bind port interoperability; read methods do not claim effect authority.",
+      "Selected service/worker artifacts are byte-pinned before spawning; private child I/O uses a reader thread and capacity-one result channel.",
+      "Existing three protocol tests use ChannelTransport, not ChildBrowserTransport."
+    ],
+    "limits": [
+      "F26-01 static lifecycle gap: child creation precedes reader-thread construction and owning Self; thread-construction error returns without explicit child cleanup. Drop joins reader while its receiver field remains live, so a reader waiting in channel send is not released by receiver disconnection before join.",
+      "No child, browser, provider or failure reproduction executed. Cleanup outcome cannot be claimed from static code.",
+      "Not a numeric neural forward, model checkpoint reader or training consumer."
+    ],
+    "line_refs": [
+      "158-313",
+      "322-611",
+      "613-724",
+      "726-825",
+      "845-1142"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+    "git_blob": "990e07d87d1cd5c67ee18250bfcd58f2c0e6b040",
+    "bytes": 22890,
+    "lines": 597,
+    "read_segments": [
+      "b26r102",
+      "b26r103",
+      "b26r104",
+      "b26r105"
+    ],
+    "role": "intentionally closed loopback read-only live shell",
+    "semantics": [
+      "Advertises exact three-route immutable status contract and rejects effect-enabling environment flags.",
+      "Opens existing HeptaRuntime, exposes health/shell/JSON-or-wire status with bounded header read and response timeouts; no model invocation route.",
+      "Embedded tests include actual loopback socket code with FixtureAdapter, plus contract checks; only source reviewed."
+    ],
+    "limits": [
+      "The gateway's closed authority/model flags are intentional scope, not an incomplete implementation to enable by default.",
+      "Status and health responses do not prove model forward, optimizer updates, weight checkpoint loading or new resource availability.",
+      "No socket listener, tests or runtime executed in this audit."
+    ],
+    "line_refs": [
+      "1-49",
+      "51-168",
+      "170-351",
+      "354-365",
+      "367-597"
+    ]
+  }
+]

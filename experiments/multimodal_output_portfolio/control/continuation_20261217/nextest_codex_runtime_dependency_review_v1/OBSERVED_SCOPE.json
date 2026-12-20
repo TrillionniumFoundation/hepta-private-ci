@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-nextest-codex-static-scope-v1",
+  "parent_reported_job": "1a295034f19-d253-9ff",
+  "parent_reported_observation": "ROOT reported 44m31s build followed by 327 test cases and integration failures near case302 because CARGO_BIN_EXE_codex was absent and sibling target/debug/codex did not exist.",
+  "native_log_received_here": false,
+  "native_terminal_status_inferred": false,
+  "actual_failed_job_head_independently_identified": false,
+  "static_current_source_head": "ddba7faeeb747d6cc4483787eaefa03758c7400b",
+  "source_head_from_normal_Git": true,
+  "operations_performed": [
+    "normal read-only Git PR metadata and full UTF-8 source fetch",
+    "complete visible static source reading",
+    "local metadata text/hash/range verification",
+    "immutable text blob create/fullfetch"
+  ],
+  "operations_not_performed": [
+    "H/native/process launch",
+    "cargo/just/test execution",
+    "repository source import/AST",
+    "source or ref modification",
+    "failure reproduction"
+  ],
+  "discovery_history": [
+    {
+      "path": "codex-rs/justfile",
+      "result": "not a known repository file; initial fetch did not return a verified source; zero reading credit"
+    },
+    {
+      "path": "justfile",
+      "result": "resolved from complete fixed tree and normally fetched at pinned current head"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schema": "hepta-batch26-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_functional_gaps": 1,
+  "functional_gap_runtime_verifications": 0,
+  "repository_source_modified": false,
+  "tests_executed": false,
+  "findings": [
+    {
+      "id": "F26-01",
+      "new_functional_gap": true,
+      "classification": "ordinary child-process ownership and shutdown ordering; static functional review only",
+      "title": "Browser child lifetime is not fully owned across construction failure and reader shutdown",
+      "evidence": [
+        "Child starts at lines 690-692; stdin/stdout extraction and reader-thread creation may return before the owning ChildBrowserTransport value is assembled at 717-722.",
+        "Reader sends through capacity-one channel at 699-710. Drop kills/waits child then joins reader at 758-764 while the frames receiver field has not been disconnected.",
+        "Existing tests at 845-1142 instantiate ChannelTransport; they do not cover concrete child/thread ownership."
+      ],
+      "conclusion": "No explicit child cleanup on pre-Self construction failure; shutdown ordering does not release a reader blocked in send before joining it. This is a conditional lifecycle defect established from source structure, not an observed hang or runtime incident.",
+      "duplicate_relation": "Same general ownership class as F21-01, but different production type, operating-system child and std::thread path; F21 Tokio test-host patch does not modify this file. F25-01 typed bundle repair is separate.",
+      "minimal_design": "Establish a child owner immediately after spawn, retain it through all fallible setup, and disconnect receiver before joining reader. Keep cleanup request distinct from observed completion; preserve indeterminate effect semantics.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/browser_servo.rs",
+          "git_blob": "ddbe16856acb1aedc3f533cd080dae392d6e47a2",
+          "ranges": [
+            [
+              653,
+              723
+            ],
+            [
+              726,
+              790
+            ],
+            [
+              845,
+              1142
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-01",
+      "new_functional_gap": false,
+      "title": "Frozen numeric model is actually parsed and consumed inside a qualification test",
+      "conclusion": "The small fixture model supplies six numeric parameters to fixed-point linear utility/confidence/OOD scoring and frozen CSV metrics before a policy call. This is real numeric code in unexecuted tests, without fitting parameters or invoking a multimodal encoder.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence/tests/intuition_frozen_qualification.rs",
+          "git_blob": "12d47cfd5fb1f62e6163770e344e20fa703ecf6e",
+          "ranges": [
+            [
+              40,
+              169
+            ],
+            [
+              197,
+              341
+            ],
+            [
+              450,
+              598
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-02",
+      "new_functional_gap": false,
+      "title": "Neuron checkpoint/state projection and plasticity proposal are distinct from learned model weight loading",
+      "conclusion": "Q24 sparse state, Q32 step and state partition tests call numeric kernels. Typed artifacts, durable proposal metadata and state vectors do not prove learned multimodal head weights are installed or optimized.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+          "git_blob": "c01a9bb3b001f17d5d657004c5e3baf96da703d0",
+          "ranges": [
+            [
+              33,
+              95
+            ],
+            [
+              97,
+              179
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+          "git_blob": "5960103375642bda383ab7ee2033a92722cc861d",
+          "ranges": [
+            [
+              1,
+              323
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-plasticity/src/durable_registry_tests.rs",
+          "git_blob": "4e7db94da274ccb1b73bddec399c96485f2df58e",
+          "ranges": [
+            [
+              1,
+              401
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-03",
+      "new_functional_gap": false,
+      "title": "Automation recovery retains exact identity and uncertainty",
+      "conclusion": "BeforeAdmission is distinguished from OutcomeUnknown; ReconcileOnly does not invent a new queue identity. Terminal turn and TaskFlow evidence precede occurrence completion; provider Accepted/NotFound remain indeterminate.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/automation.rs",
+          "git_blob": "3ad02059094137917a6e32eafbd2598a242ef3d7",
+          "ranges": [
+            [
+              44,
+              50
+            ],
+            [
+              58,
+              209
+            ],
+            [
+              245,
+              348
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/automation_recovery.rs",
+          "git_blob": "5aae848e0e2121f11254a27c47082415c785d541",
+          "ranges": [
+            [
+              62,
+              214
+            ],
+            [
+              216,
+              423
+            ],
+            [
+              464,
+              548
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+          "git_blob": "55a41cff8221130d917681ad85380fc37abda0f2",
+          "ranges": [
+            [
+              228,
+              382
+            ],
+            [
+              384,
+              473
+            ],
+            [
+              572,
+              605
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-04",
+      "new_functional_gap": false,
+      "title": "Native gateway is intentionally a read-only status surface",
+      "conclusion": "Exact closed contract and only three GET routes expose runtime metadata. Model invocation is deliberately absent; enabling it is not a routine missing-wire repair.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+          "git_blob": "990e07d87d1cd5c67ee18250bfcd58f2c0e6b040",
+          "ranges": [
+            [
+              1,
+              49
+            ],
+            [
+              105,
+              168
+            ],
+            [
+              266,
+              365
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-05",
+      "new_functional_gap": false,
+      "title": "Crash matrix and process helper tests have different evidence strength",
+      "conclusion": "The runtime_codex crash matrix is a closed-world Machine model and does not execute actual processes. The separate final-use process test contains a real child fixture path but was not run by this audit.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/tests/runtime_codex_crash_matrix.rs",
+          "git_blob": "c4908c68330d66c4ef645450dc33f11f5f9c3648",
+          "ranges": [
+            [
+              1,
+              504
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/tests/final_use_process.rs",
+          "git_blob": "923993aade52bb01c597c3a624e3283546a1896d",
+          "ranges": [
+            [
+              1,
+              120
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N26-06",
+      "new_functional_gap": false,
+      "title": "Objective and canonical route integration do not establish encoder-to-train closure",
+      "conclusion": "Objective compilation/durable protocol payload tests are concrete integration code; run-start/model tuple bindings remain metadata. CanonicalPorts fixture receipts and supplied evaluation contributions do not compute a new learned NDU forward.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+          "git_blob": "9654be61d6b50157405efcb029459cb6080dc102",
+          "ranges": [
+            [
+              1,
+              607
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+          "git_blob": "932472a3e8b1de936280c788134917f4104d2d8b",
+          "ranges": [
+            [
+              153,
+              205
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/vertical_tests.rs",
+          "git_blob": "1bc3d8b8bb9dedde1ab1fbc3af5d29cd70c9c1b9",
+          "ranges": [
+            [
+              300,
+              315
+            ],
+            [
+              385,
+              389
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_not_counted_as_defects": [
+    {
+      "id": "G26-production-training-closure",
+      "new_functional_gap": false,
+      "title": "No new proof of a complete multimodal encoder→learned forward→recursive NDU→weight update→checkpoint reload chain",
+      "conclusion": "This batch strengthens exact component/test boundaries. It neither negates previously observed numerical training in other artifacts nor replaces ROOT's separate experimental receipts. No new defect is counted merely because a test is fixture-based.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-intelligence/tests/intuition_frozen_qualification.rs",
+          "git_blob": "12d47cfd5fb1f62e6163770e344e20fa703ecf6e",
+          "ranges": [
+            [
+              40,
+              169
+            ],
+            [
+              450,
+              598
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/protocol_tests.rs",
+          "git_blob": "d962e83b1ed3581145533cb0d03ce30c5bebcc31",
+          "ranges": [
+            [
+              1,
+              328
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

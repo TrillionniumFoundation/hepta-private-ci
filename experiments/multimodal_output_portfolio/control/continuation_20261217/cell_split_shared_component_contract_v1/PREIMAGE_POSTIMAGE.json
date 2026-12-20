@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-cell-split-shared-component-contract-proposal-v1",
+  "status": "static proposal only; no implementation/tests executed; no project/ref changed",
+  "fixed_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "fixed_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "finding": "F25-01",
+  "batch25_delivery": "7bf6d48b70401755494fcaadf7192e50c5a743f2",
+  "root_accepted_fixed_paths": 1243,
+  "root_review": "e414a5f34520e7f8700cd40f30e42d28ffc3c84c",
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-types/src/cell_split.rs",
+      "preimage": {
+        "bytes": 30608,
+        "sha256": "cd3ad93702aa225aaca6d28fbcb53dfe950dfd0284fc8c7e1d260be289fec9b6",
+        "git_blob": "2dd4a5c45ac755824b0b8cc07d00269d13c2c53c"
+      },
+      "proposed_postimage": {
+        "bytes": 30984,
+        "sha256": "3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a",
+        "git_blob": "5a941404e8d5a42121c8b45611861c96ca02e774"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "preimage": {
+        "bytes": 10571,
+        "sha256": "26322f1e585eaaeafbd30bdc2f4b8153b00dccdf0138d227c71d9471895b380c",
+        "git_blob": "bbb589cf33c70a48bc26d2d995a05dbd81956e3d"
+      },
+      "proposed_postimage": {
+        "bytes": 13251,
+        "sha256": "9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab",
+        "git_blob": "1b3a9a99f9b0962f30fabdbb8145c9366e4c4be9"
+      }
+    }
+  ],
+  "additional_read_only_inputs": [
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "normal_full_git_fetch": true
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+      "git_blob": "753e54835f933be4bf647417b2fb4c90a5e55181",
+      "normal_full_git_fetch": true
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "normal_full_git_fetch": true
+    }
+  ],
+  "dependencies_changed": [],
+  "cargo_lock_package_delta": [],
+  "bazel_lock_delta": [],
+  "wire_tags_changed": false,
+  "crypto_algorithms_changed": false,
+  "prohibited_actions_performed": {
+    "project_execution": 0,
+    "tests": 0,
+    "compile": 0,
+    "AST": 0,
+    "source_import": 0,
+    "H": 0,
+    "science": 0,
+    "ref_tree_commit": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "hepta-f25-static-read-ledger-v1",
+  "full_sources_previously_root_accepted": {
+    "batch": 25,
+    "delivery": "7bf6d48b70401755494fcaadf7192e50c5a743f2",
+    "root_review": "e414a5f34520e7f8700cd40f30e42d28ffc3c84c",
+    "files": [
+      "codex-rs/hepta-types/src/cell_split.rs",
+      "codex-rs/hepta-types/src/cell_split_tests.rs"
+    ]
+  },
+  "context_redisplays": [
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "ranges": [
+        [
+          1,
+          100
+        ],
+        [
+          101,
+          200
+        ],
+        [
+          201,
+          290
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_split.rs",
+      "ranges": [
+        [
+          15,
+          42
+        ],
+        [
+          377,
+          450
+        ],
+        [
+          630,
+          705
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "path": "justfile",
+      "ranges": [
+        [
+          1,
+          120
+        ],
+        [
+          121,
+          214
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "ranges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "ranges": [
+        [
+          1,
+          125
+        ],
+        [
+          126,
+          276
+        ]
+      ],
+      "complete": true
+    }
+  ],
+  "rejected_displays": [
+    {
+      "path": "codex-rs/hepta-types/src/cell_split_tests.rs",
+      "requested": [
+        1,
+        160
+      ],
+      "reason": "preceding context display truncated; zero redisplay credit; then complete replacement1-100+101-200",
+      "credit": 0
+    }
+  ],
+  "new_global_source_credit": 0,
+  "proposed_delta_read_complete": true
+}

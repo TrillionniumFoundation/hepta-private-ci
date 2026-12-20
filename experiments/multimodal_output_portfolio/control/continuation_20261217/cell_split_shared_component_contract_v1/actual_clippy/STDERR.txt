@@ -1,0 +1,15 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Blocking waiting for file lock on build directory
+    Checking typenum v1.20.0
+    Checking generic-array v0.14.7
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 55s

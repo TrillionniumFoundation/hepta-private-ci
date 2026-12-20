@@ -1,0 +1,52 @@
+{
+  "schema": "full-theta-media-receiver-preparation.v1",
+  "normal_static_sources": {
+    "original_codec": {
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "complete_text_reread": true
+    },
+    "upstream_cpython": {
+      "repository": "python/cpython",
+      "ref": "v3.12.3",
+      "path": "Python/bltinmodule.c",
+      "upstream_git_blob": "84fbc33a48ca61043f111f62946dea956b22c616",
+      "bytes": 93177,
+      "sha256": "e1acb65d489050a47681a932fd53ead498a7966c1e672605b64fc030d740c9a2",
+      "reviewed_function_lines": [
+        2492,
+        2685
+      ],
+      "finite_float_branch_lines": [
+        2588,
+        2621
+      ],
+      "url": "https://github.com/python/cpython/blob/v3.12.3/Python/bltinmodule.c",
+      "method": "explicit finite-float Neumaier operation order; no host builtins.sum dependence",
+      "scope": "Bit equality to saved feedback tests consistency with this reviewed upstream algorithm; not independent proof of the binary's entire compilation provenance."
+    }
+  },
+  "normal_metadata_reads": [
+    {
+      "chunk": "de4d3e",
+      "exit_code": 0,
+      "scope": "bank transport receipt schema and full pin"
+    },
+    {
+      "chunk": "7e90da",
+      "exit_code": 0,
+      "scope": "full 631-byte transport receipt read"
+    },
+    {
+      "chunk": "cebcfc",
+      "exit_code": 0,
+      "scope": "local Python version/float_info only; no arithmetic experiment"
+    }
+  ],
+  "local_python_observed": "CPython3.12.16, radix2/mant_dig53/rounds1",
+  "source_imported_AST_compiled_or_executed": false,
+  "decoder_or_quality_calls_during_preparation": 0,
+  "original_scientific_inputs_outputs_unchanged": true,
+  "aborted_before_dispatch_source_append": 1
+}

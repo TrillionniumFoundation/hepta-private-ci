@@ -1,0 +1,44 @@
+{
+  "schema": "hepta-b26-supplemental-fixture-read-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "global_source_coverage_added": 0,
+  "reason": "Read actual include_bytes/include_str dependencies as data to limit the frozen model integration claim",
+  "files": [
+    {
+      "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/frozen-calibration-v1.csv",
+      "bytes": 205,
+      "sha256": "cdf773f12e9b53a1b9cd932dc38afb68670f2ee6758107675efa2e58785b7c97",
+      "git_blob": "29a02f6289f939d1a417c9b206be67775ef95135",
+      "content": "id,x_q16,y_q16,label\ncal-01,65536,0,1\ncal-02,49152,0,1\ncal-03,32768,0,1\ncal-04,16384,0,1\ncal-05,-16384,0,0\ncal-06,-32768,0,0\ncal-07,-49152,0,0\ncal-08,-65536,0,0\ncal-09,65536,32768,1\ncal-10,-65536,-32768,0\n",
+      "normal_full_git_fetch": true,
+      "prior_accepted": false,
+      "source_coverage_added": 0,
+      "full_visible_read": true,
+      "line_count": 11
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/frozen-ood-v1.csv",
+      "bytes": 180,
+      "sha256": "7bf61609e180162efeaab4aa41180cfc823617c5f359fdbf69560b5fb513c9c9",
+      "git_blob": "dfc2567298c529d6c185f3cb0f142d3645a797bc",
+      "content": "id,x_q16,y_q16,in_domain\nin-01,32768,16384,1\nin-02,65536,32768,1\nin-03,-65536,32768,1\nin-04,98304,0,1\nout-01,229376,0,0\nout-02,-229376,0,0\nout-03,0,262144,0\nout-04,262144,262144,0\n",
+      "normal_full_git_fetch": true,
+      "prior_accepted": false,
+      "source_coverage_added": 0,
+      "full_visible_read": true,
+      "line_count": 9
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/fixtures/intuition-policy/linear-scorer-v1.model",
+      "bytes": 408,
+      "sha256": "129fba21ffaea4670a85ceda002ae85b12dc6acb6633178427f6e27f7127a83c",
+      "git_blob": "1ac1c64287df27347b3f126224e5d30872f19aab",
+      "content": "format=hepta.intuition.linear-scorer.v1\nfeature_schema=x_q16,y_q16\noutput_schema=utility_q32,confidence_ppm,ood_score_ppm\nscore_semantics=utility=maximize;confidence=probability-of-correct-choice;ood=higher-is-farther-from-qualified-support\nbias_confidence_ppm=500000\nx_confidence_ppm_per_q16=220000\ny_confidence_ppm_per_q16=-80000\nutility_x_weight_q16=65536\nutility_y_weight_q16=-32768\nood_scale_q16=196608\n",
+      "normal_full_git_fetch": true,
+      "prior_accepted": false,
+      "source_coverage_added": 0,
+      "full_visible_read": true,
+      "line_count": 10
+    }
+  ]
+}

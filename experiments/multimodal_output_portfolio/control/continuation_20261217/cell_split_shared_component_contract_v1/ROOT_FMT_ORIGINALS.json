@@ -1,0 +1,66 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/.cargo/bin/just",
+    "args": [
+      "fmt"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs",
+    "idempotency_key": "ndu-cell-shared-components-original-fmt-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"fmt\"\n    ],\n    \"created_unix_ms\": 1797798878556,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.cargo/bin/just\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a29529dd5c-d253-bbb\",\n    \"idempotency_key\": \"ndu-cell-shared-components-original-fmt-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29529dd5c-d253-bbb\",\n    \"request_digest\": \"f3dfa0f174b0c0cda220e85947c7b1a96b147714493d94e505a1576e8178dbe1\",\n    \"request_fingerprint\": 17572941229928267981,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29529dd5c-d253-bbb\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29529dd5c-d253-bbb\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797798888293,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29529dd5c-d253-bbb\",\n  \"launch_nonce\": \"1ceab74902b3e7c12f2f52b4adf3f8f9\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29529dd5c-d253-bbb\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "postfile_info": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split.rs\",\"sha256\":\"3a9b70731ea081168612ff40eba32a9eb9e3255fbfd6b256d46af6e39f2b644a\",\"size\":30984,\"version\":\"2050:58625862:30984:1797798834571743596:1797798834571743596\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/cell-shared-components/codex-rs/hepta-types/src/cell_split_tests.rs\",\"sha256\":\"9337307cb6eb05a36d8104587031872825fd0b9d6b53722332df1812f83edeab\",\"size\":13251,\"version\":\"2050:58625865:13251:1797798834591531852:1797798834591531852\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-nextest-codex-normal-build-plan-v1",
+  "status": "static plan only; ROOT sole native executor",
+  "source_snapshot_ref": "ddba7faeeb747d6cc4483787eaefa03758c7400b",
+  "root_must_match_actual_gate_checkout": true,
+  "current_observed_workload": {
+    "package": "codex-hepta-agentd",
+    "missing_runtime_binary": {
+      "package": "codex-cli",
+      "binary": "codex"
+    }
+  },
+  "native_debug_default_plan": [
+    {
+      "cwd": "same admitted isolated checkout/codex-rs used by original gate",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "environment": "inherit original Cargo target-dir/toolchain/resource budget; do not repurpose HOME or CODEX_HOME",
+      "success_evidence": "normal exit and actual same-source artifact path/identity"
+    },
+    {
+      "cwd": "same admitted isolated checkout/codex-rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "additional_arguments": "preserve every original gate argument; this record does not silently replace it",
+      "success_evidence": "actual original tests and complete gate terminal receipt"
+    }
+  ],
+  "alternate_profile_or_target": "Build exact same executable target/profile as the test artifacts; derive returned artifact path, do not infer from NEXTEST_PROFILE.",
+  "existing_explicit_path_inputs": [
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+    "CARGO_BIN_EXE_codex"
+  ],
+  "guards": [
+    "Existing original failure retained.",
+    "No ignored/skip downgrade.",
+    "No test assertion, threshold, admission or authority change.",
+    "No arbitrary PATH binary fallback or stale artifact substitution.",
+    "No direct cargo test.",
+    "No Cargo dependency changes proposed."
+  ],
+  "executed": false,
+  "H_called": false,
+  "source_modified": false,
+  "refs_changed": false
+}
