@@ -450,3 +450,7 @@ mod gate_interleaving_tests;
 
 #[path = "cognitive_checkpoint_binding_tests.rs"]
 mod binding_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_effect_entry_tests.rs"]
+mod effect_entry_tests;

@@ -83,6 +83,9 @@ pub(crate) use objective_sender::verify_sender_store;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
+#[path = "production_effect_entry.rs"]
+mod effect_entry;
+
 #[path = "production_retained_operation.rs"]
 mod retained_operation;
 pub use retained_operation::ProductionRetainedOperation;
@@ -1813,6 +1816,10 @@ impl ProductionDurableWriter {
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         }
 
+        let mut bound_entry = self
+            .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
+            .await?;
+
         // Then consume the single-use grant and revalidate it immediately at
         // target entry. If either check fails before the adapter is entered we
         // know no external effect happened. HOS2 retains an internal proof
@@ -1821,6 +1828,9 @@ impl ProductionDurableWriter {
         let token = match final_use.claim(signed, expected) {
             Ok(token) => token,
             Err(error) => {
+                if let Some(entry) = bound_entry.take() {
+                    entry.release().await?;
+                }
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
                 {
@@ -1864,22 +1874,38 @@ impl ProductionDurableWriter {
         };
         // Keep the existing effect fence alive while the selected target future runs.
         // This covers targets whose durable write begins only when polled.
+        let retained_entry = &mut bound_entry;
+        let current_claim = &entered_claim;
+        let current_request = &request;
         let outcome = match final_use
-            .with_verified_use_async(token, expected, || {
-                // Admission runs synchronously after active-guard acquisition.
-                // Keep that same guard through the actual selected future.
-                let entered = target.enter(request.clone());
+            .with_verified_use_async(token, expected, move || {
+                // FinalUse claim/entry can consume real time. Recheck the retained
+                // owner claim while its exact SQLite cut is still held.
+                let current = if retained_entry.is_some() {
+                    self.effect_entry_live_check(current_claim)
+                } else {
+                    Ok(())
+                };
+                let entered = current.map(|()| target.enter((*current_request).clone()));
                 async move {
-                    match entered {
+                    // Owner/TTL failure leaves the guard retained so Drop fences
+                    // the publisher. It is not a proof of FinalUse non-entry.
+                    let entered = entered?;
+                    if let Some(entry) = retained_entry.take() {
+                        // The synchronous entry result is known. Release SQLite
+                        // before awaiting its returned future or running settlement.
+                        entry.release().await?;
+                    }
+                    Ok::<_, ProductionWriterError>(match entered {
                         Ok(future) => Ok(future.await),
                         Err(reason) => Err(reason),
-                    }
+                    })
                 }
             })
             .await
         {
-            Ok(Ok(outcome)) => outcome,
-            Ok(Err(reason)) => {
+            Ok(Ok(Ok(outcome))) => outcome,
+            Ok(Ok(Err(reason))) => {
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
                 {
@@ -1911,7 +1937,12 @@ impl ProductionDurableWriter {
                 }
                 return Err(ProductionWriterError::ConsumerEntryRejected(reason));
             }
+            // Original owner/TTL failure is not a FinalUse rejection proof.
+            Ok(Err(error)) => return Err(error),
             Err(error) => {
+                if let Some(entry) = bound_entry.take() {
+                    entry.release().await?;
+                }
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
                 {
