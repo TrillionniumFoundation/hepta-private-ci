@@ -29,6 +29,12 @@ def main():
     assert torch.count_nonzero(g0[:8]) == 0 and torch.count_nonzero(g0[8:]) > 0
     with torch.no_grad():
         head.b.copy_(torch.randn(head.b.shape, generator=generator) / 10)
+    normal_law = head.log_distribution(hidden, [0, 2, 4], .7)
+    with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+        positive_control = torch.nn.functional.linear(hidden, weight[[0, 2, 4]])
+        isolated_law = head.log_distribution(hidden, [0, 2, 4], .7)
+    assert positive_control.dtype == torch.bfloat16
+    assert isolated_law.dtype == torch.float32 and torch.equal(normal_law, isolated_law)
     observations = []
     for support, token in (([0, 2, 4], 2), ([1, 3], 1), ([0, 5, 6], 6)):
         vector = torch.randn((4,), generator=generator)
@@ -90,6 +96,7 @@ def main():
         "torch_version": torch.__version__, "device": "cpu", "foundation_models_loaded": 0,
         "real_labels_read": False, "all_tensors_artificial": True, "base_unchanged": True,
         "zero_b_preserves_base_and_has_gradient": True, "same_head_logp_replay_exact": True,
+        "ambient_cpu_autocast_positive_control": "bfloat16", "isolated_head_law_bitwise_unchanged": True,
         "finite_difference_coordinates": len(numerical), "finite_difference_step": step,
         "maximum_absolute_head_gradient_difference": fd_error, "finite_paths": 4, "independent_pairs": 16,
         "maximum_absolute_paired_gradient_difference": pair_error, "rejected": rejected,

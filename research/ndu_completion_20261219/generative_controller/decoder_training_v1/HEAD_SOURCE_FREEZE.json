@@ -1,44 +1,44 @@
 {
   "artifacts": [
-    "ndu_head_tensor_v1/SOURCE_ORIGINALS.json",
-    "ndu_head_tensor_v1/SOURCE_MANIFEST.json",
-    "ndu_head_tensor_v1/HEAD_CHECK_RESULT.json",
-    "ndu_head_tensor_v1/RUN_MANIFEST.json",
-    "ndu_head_tensor_v1/stdout.log",
-    "ndu_head_tensor_v1/stderr.log"
+    "ndu_head_tensor_v2/SOURCE_ORIGINALS.json",
+    "ndu_head_tensor_v2/SOURCE_MANIFEST.json",
+    "ndu_head_tensor_v2/HEAD_CHECK_RESULT.json",
+    "ndu_head_tensor_v2/RUN_MANIFEST.json",
+    "ndu_head_tensor_v2/stdout.log",
+    "ndu_head_tensor_v2/stderr.log"
   ],
   "executed": false,
   "files": [
     {
-      "bytes": 7195,
+      "bytes": 7468,
       "name": "head_objective.py",
-      "sha256": "aa3c590d74ba829f21d226a470160fd615b4e213b972e81f2a574c4abf8a5319"
+      "sha256": "acd07fc68a0e90df0546cfa69c4e9cd0d2c18ab3db29acd4dc6ee9173a00ae45"
     },
     {
-      "bytes": 5307,
+      "bytes": 5831,
       "name": "verify_head.py",
-      "sha256": "31656b91f1e9720de2bb80fe24a8a9cc3e5bc8fbc03b5aafc57aaa5e54b8106e"
+      "sha256": "93e192007de43d60fdf0dad6895e922e9113000934b319d1dc61c0a47dfef511"
     },
     {
       "bytes": 2913,
       "name": "run_cloud_check.py",
-      "sha256": "aa932e09a74b1d52f911e0339c7a33a7da5e46f3d225f71b76735687d51d74dc"
+      "sha256": "45d6be99d6cff68e1d9b8f81a9c2acdc465c5236cf5011e45664a6e3071d7af2"
     },
     {
       "bytes": 1881,
       "name": "build_check_bundle.py",
-      "sha256": "efd35e519ccaa1a3e36d417df5600ab316e5f9138541ebd57df2d31401351f6f"
+      "sha256": "713ae1d15d7b9bba6c5b2145a26ce89c141a72570d25fa11a11017b142934202"
     },
     {
-      "bytes": 16232,
+      "bytes": 17039,
       "name": "cloud_check_bundle.py",
-      "sha256": "91ab6311297632990fb821e4cdbe11e45f7ebe6751e9820eebc2aa8275973b07"
+      "sha256": "e6e9c1ad589ae0b8b42849bb6ec3c0ef94e794834fe94f7b3eb6060af6f5f0cf"
     }
   ],
   "foundation_models_loaded": 0,
   "real_labels_read": false,
   "requested_accelerator": "cpu",
-  "schema": "hepta.ndu.head-check-source-freeze.v1",
+  "schema": "hepta.ndu.head-check-source-freeze.v2",
   "verification_thresholds": {
     "head_central_difference_absolute": 0.002,
     "paired_autograd_absolute": 3e-06

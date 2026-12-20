@@ -10,7 +10,7 @@ import sys
 import time
 import traceback
 
-root = Path("ndu_head_tensor_v1")
+root = Path("ndu_head_tensor_v2")
 root.mkdir(exist_ok=False)
 work = root / "work"
 work.mkdir()

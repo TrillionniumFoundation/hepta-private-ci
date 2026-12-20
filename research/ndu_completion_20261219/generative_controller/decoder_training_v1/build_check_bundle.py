@@ -14,10 +14,10 @@ bundle += "\nassert hashlib.sha256(RUNNER_SOURCE.encode()).hexdigest()==" + repr
 bundle += "\nexec(compile(RUNNER_SOURCE,'frozen_ndu_head_cpu_check.py','exec'))\n"
 (root/"cloud_check_bundle.py").write_text(bundle)
 names = ("head_objective.py", "verify_head.py", "run_cloud_check.py", "build_check_bundle.py", "cloud_check_bundle.py")
-manifest = {"schema": "hepta.ndu.head-check-source-freeze.v1", "executed": False,
+manifest = {"schema": "hepta.ndu.head-check-source-freeze.v2", "executed": False,
     "foundation_models_loaded": 0, "real_labels_read": False, "requested_accelerator": "cpu",
     "verification_thresholds": {"head_central_difference_absolute": 2e-3, "paired_autograd_absolute": 3e-6},
-    "artifacts": ["ndu_head_tensor_v1/"+name for name in ("SOURCE_ORIGINALS.json", "SOURCE_MANIFEST.json",
+    "artifacts": ["ndu_head_tensor_v2/"+name for name in ("SOURCE_ORIGINALS.json", "SOURCE_MANIFEST.json",
         "HEAD_CHECK_RESULT.json", "RUN_MANIFEST.json", "stdout.log", "stderr.log")],
     "files": [{"name": name, "bytes": (root/name).stat().st_size,
                "sha256": hashlib.sha256((root/name).read_bytes()).hexdigest()} for name in names]}

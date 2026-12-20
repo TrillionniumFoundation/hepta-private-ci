@@ -46,19 +46,22 @@ class FrozenBaseHead(nn.Module):
                 and list(legal_ids) == sorted(set(legal_ids)), "sorted unique in-range legal token IDs")
         require(torch.isfinite(hidden).all().item(), "finite frozen hidden values")
         ids = torch.tensor(legal_ids, dtype=torch.long, device=hidden.device)
-        vector = hidden.to(dtype=torch.float32)
-        base = functional.linear(vector, self.base_weight.index_select(0, ids).to(dtype=torch.float32))
-        increment = functional.linear(functional.linear(vector, self.a), self.b.index_select(0, ids))
-        logits = base + (self.alpha / self.rank) * increment
+        with torch.autocast(device_type=hidden.device.type, enabled=False):
+            vector = hidden.to(dtype=torch.float32)
+            base = functional.linear(vector, self.base_weight.index_select(0, ids).to(dtype=torch.float32))
+            increment = functional.linear(functional.linear(vector, self.a), self.b.index_select(0, ids))
+            logits = base + (self.alpha / self.rank) * increment
         require(torch.isfinite(logits).all().item(), "finite legal logits")
         return logits
 
     def log_distribution(self, hidden, legal_ids, temperature):
         require(type(temperature) in (int, float) and math.isfinite(temperature) and temperature > 0,
                 "positive finite fixed temperature")
-        logits = self.legal_logits(hidden, legal_ids) / float(temperature)
-        values = torch.log_softmax(logits, dim=0)
-        probabilities = values.exp()
+        with torch.autocast(device_type=hidden.device.type, enabled=False):
+            logits = self.legal_logits(hidden, legal_ids) / float(temperature)
+            values = torch.log_softmax(logits, dim=0)
+            probabilities = values.exp()
+        require(values.dtype == probabilities.dtype == torch.float32, "FP32 normalized law")
         require(torch.isfinite(values).all().item() and torch.isfinite(probabilities).all().item(), "finite normalized law")
         require((probabilities > 0).all().item(), "full legal support has floating-point underflow")
         return values
