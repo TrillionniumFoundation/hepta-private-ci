@@ -1,0 +1,42 @@
+{
+  "status": "NO_ARITHMETIC_OR_AGGREGATION_BLOCKER_IN_OBSERVED_ATTEMPT_3",
+  "archive_sha256": "84d497177826b413df048ed407c5e022d93bffb7bae16ca1b1e1362f35ba3928",
+  "result_sha256": "34fece46a14b853250cf437c2c34ad1094b067fddf95e5107c7cd1f58bb8bb4c",
+  "payload_files_sha_verified": 54,
+  "paired_rows_recomputed": 256,
+  "paired_coordinates": 1536,
+  "direction_counts": {
+    "equal": 556,
+    "q24_lower": 980,
+    "q24_higher": 0
+  },
+  "maximum_absolute_error_q12_approx": 0.0005580409601884465,
+  "maximum_absolute_error_q24_approx": 1.342064948480344e-7,
+  "native_trace_inventory": {
+    "check-v3/NATIVE_Q24_CALLS.jsonl": {
+      "calls": 925,
+      "rejections": 70,
+      "coordinates": 16080
+    },
+    "check-v3/NATIVE_G_Q12_CALLS.jsonl": {
+      "calls": 256,
+      "rejections": 0,
+      "coordinates": 1536
+    },
+    "check-v3/fresh-process-suffix/NATIVE_Q24_CALLS.jsonl": {
+      "calls": 192,
+      "rejections": 0,
+      "coordinates": 1152
+    }
+  },
+  "parent_pid": 130872,
+  "child_pid": 130877,
+  "new_native_calls_during_review": 0,
+  "candidate_imported": false,
+  "scope": [
+    "Exact Fraction recomputation of saved paired rows and direct integer oracle, not a new kernel run.",
+    "All 1373 logged before/after pairs and 70 rejection buffers reconciled.",
+    "Earlier two launch_unknown attempts remain historically unknown and future-fenced; this review does not turn observed-attempt counts into lifetime totals.",
+    "No per-input universal Q24 dominance, speedup, GRU learning, owner adoption or task-performance conclusion."
+  ]
+}
