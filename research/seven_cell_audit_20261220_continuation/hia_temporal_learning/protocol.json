@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.temporal-learning-jacobian-fixture.v1",
+  "status_before_publication": "planned_not_executed",
+  "purpose": "Check smooth unrounded BE derivatives and discrete adjoints; no optimizer or native rounding gradient",
+  "parameter_order": ["lambda", "omega", "drive_x", "drive_y"],
+  "stable_box_lower": [0.25, -3.0, -1.0, -1.0],
+  "stable_box_upper": [2.0, 3.0, 1.0, 1.0],
+  "single_step": {
+    "states": [[0.0, 0.0], [1.25, -0.75], [5.0, -3.0]],
+    "parameters": [[0.5, 0.0, 0.0, 0.0], [1.25, -0.75, 0.25, -0.5], [0.75, 1.5, -0.625, 0.375]],
+    "deltas": [0.0, 0.00390625, 0.125, 1.0, 2.0],
+    "cartesian_product_points": 45,
+    "differentiated_coordinates": ["h_x", "h_y", "lambda", "omega", "drive_x", "drive_y"]
+  },
+  "trajectory": {
+    "initial_state": [1.5, -0.75],
+    "ticks": [0, 1, 8, 32, 64, 128, 256, 16, 0, 192, 64, 512],
+    "tick_denominator": 256,
+    "loss_centers": [[-0.125, -0.125], [0.0, 0.125], [0.125, 0.0], [-0.125, -0.125], [0.0, 0.125], [0.125, 0.0], [-0.125, -0.125], [0.0, 0.125], [0.125, 0.0], [-0.125, -0.125], [0.0, 0.125], [0.125, 0.0], [-0.125, -0.125]],
+    "loss": "sum_i ||h_i-center_i||^2 / (2*(N+1)); includes h0; no direct parameter term",
+    "untied_parameter_formula": {
+      "lambda": "0.75 + 0.125*(i mod 3)",
+      "omega": "0.25 if i even else -0.25",
+      "drive_x": "0.125*((i mod 5)-2)",
+      "drive_y": "0.125*(((3*i) mod 5)-2)"
+    },
+    "untied_differentiated_dimensions": 50,
+    "shared_raw_parameters": [0.25, -0.125, 0.375, -0.25],
+    "shared_map": ["0.25+1.75*sigmoid(raw0)", "3*tanh(raw1)", "tanh(raw2)", "tanh(raw3)"],
+    "shared_differentiated_dimensions_including_h0": 6
+  },
+  "finite_difference": {
+    "method": "two-sided centered difference; unrounded float64 BE only",
+    "relative_steps": [0.000244140625, 0.0000152587890625, 0.00000095367431640625],
+    "coordinate_step": "relative_step * max(1, abs(coordinate))",
+    "primary_relative_step": 0.0000152587890625,
+    "primary_absolute_tolerance": 0.000001,
+    "primary_relative_tolerance": 0.000001,
+    "selection": "All three step sizes retained; only the fixed primary step determines derivative acceptance; no best-step selection",
+    "exact_structure_absolute_tolerance": 0.0000000001
+  },
+  "expected_function_call_counts_if_completed": {
+    "double_be_forward_calls": 5721,
+    "resolvent_constructions": 5745,
+    "analytic_linearizations": 45,
+    "parameter_map_calls": 37,
+    "rollout_calls": 338,
+    "adjoint_steps": 24,
+    "adjoint_calls": 2,
+    "objective_evaluations": 338,
+    "state_loss_gradient_evaluations": 2
+  },
+  "count_derivation": {
+    "single_step_forward": "45*(1+6*2*3)=1665",
+    "untied_trajectory_forward": "12*(1+50*2*3)=3612",
+    "shared_mapped_trajectory_forward": "12*(1+6*2*3)=444",
+    "resolvents": "5721 forward plus 2*12 reverse constructions",
+    "scope": "Actual successful reference function calls; no claim of hardware instruction or dense-MAC counting"
+  },
+  "hia_native_kernel_calls": 0,
+  "optimizer_updates": 0,
+  "formal_training_or_confirmation_samples": 0,
+  "execution_gate": "Root publishes all five files, independently records a source manifest with publication_commit, then supplies its external SHA to the checker",
+  "limits": [
+    "Finite differences validate the continuous shadow model at interior parameter points, not grid conversion or Q24 rounding.",
+    "The scalar loss centers are fixed mathematical fixture constants, not generated training observations.",
+    "Zero-time steps have identity state Jacobian and zero parameter Jacobian; state-loss adjoints still pass through.",
+    "Drives are exogenous for these partial derivatives; feedback drives require additional chain-rule terms.",
+    "No learned competence, identification, retention, native gradient update, or RSI result is asserted."
+  ]
+}
