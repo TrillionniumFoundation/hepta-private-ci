@@ -390,3 +390,119 @@ def finish_owned_child(proc, leader_held):
     return result
 
 
+class CommandRunner:
+    def __init__(self, root, ledger, bounds, deadline):
+        self.root, self.ledger, self.bounds, self.deadline = root, ledger, bounds, deadline
+        self.receipts = []
+        self.last_receipt = None
+        (root / "commands").mkdir(mode=0o700)
+
+    def run(self, stage, argv, context, wall, memory, cpu):
+        require_running()
+        need(time.monotonic() + self.bounds["cleanup_reserve_seconds"] < self.deadline,
+             "overall_deadline_before_next_command")
+        need(argv and Path(argv[0]).is_absolute() and all(isinstance(x, str) for x in argv),
+             "absolute_argv_required")
+        call_id = "%04d_%s" % (len(self.receipts), stage)
+        folder = self.root / "commands" / call_id
+        folder.mkdir(mode=0o700)
+        limits = {"wall_seconds": wall, "address_space_bytes": memory, "cpu_seconds": cpu,
+                  "threads": 1, "file_bytes": self.bounds["local_command_file_bytes"]}
+        intent = {"call_id": call_id, "stage": stage, "argv": argv, "shell": False,
+                  "cwd": str(folder), "context": context, "limits": limits}
+        write_new(folder / "INTENT.json", canonical(intent))
+        self.ledger.event("command_intent", intent)
+        started = time.monotonic()
+        deadline = min(started + wall, self.deadline - self.bounds["cleanup_reserve_seconds"])
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "DYLD_"))
+               and k not in {"LD_PRELOAD", "LD_AUDIT", "LD_LIBRARY_PATH", "__PYVENV_LAUNCHER__"}}
+        env.update(THREADS)
+
+        def child_limits():
+            os.umask(0o077)
+            resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+            resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
+            extent = self.bounds["local_command_file_bytes"]
+            resource.setrlimit(resource.RLIMIT_FSIZE, (extent, extent))
+            resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+        proc, usage, returncode, reason, leader_held = None, None, None, None, False
+        cleanup = {"leader_reaped": False, "signals_sent": [], "errors": [],
+                   "group_before_reap": None, "local_process_group_stopped": True}
+        stdout_path, stderr_path = folder / "stdout.bin", folder / "stderr.bin"
+        with stdout_path.open("xb", buffering=0) as stdout, stderr_path.open("xb", buffering=0) as stderr:
+            try:
+                require_running()
+                proc = subprocess.Popen(argv, cwd=folder, env=env, stdin=subprocess.DEVNULL,
+                    stdout=stdout, stderr=stderr, shell=False, start_new_session=True, preexec_fn=child_limits)
+                leader_held = True
+                self.ledger.event("command_pid", {"call_id": call_id, "pid": proc.pid,
+                    "process_group": proc.pid, "argv": argv, "context": context})
+                while True:
+                    try:
+                        exited = peek_child_exit(proc.pid)
+                    except ChildProcessError:
+                        leader_held = False
+                        raise
+                    if exited:
+                        group = group_observation_while_leader_held(proc.pid)
+                        if group["running"] is not False:
+                            reason = "descendant_group_live_or_unobserved"
+                        break
+                    if PENDING_SIGNAL is not None:
+                        reason = "supervisor_signal_" + str(PENDING_SIGNAL)
+                        break
+                    if time.monotonic() >= deadline:
+                        reason = "timeout"
+                        break
+                    if max(os.fstat(stdout.fileno()).st_size, os.fstat(stderr.fileno()).st_size) > self.bounds["local_command_output_bytes"]:
+                        reason = "output_limit"
+                        break
+                    time.sleep(0.03)
+            except BaseException as exc:
+                reason = str(exc) if isinstance(exc, Stopped) else "launch_or_wait_" + type(exc).__name__
+            finally:
+                if proc is not None:
+                    cleanup = finish_owned_child(proc, leader_held)
+                    usage, returncode = cleanup["usage"], cleanup["returncode"]
+                # Signal handlers only set flags, so repeated signals cannot
+                # unwind this cleanup, these fsyncs, or the receipt below.
+                stdout.flush()
+                stderr.flush()
+                os.fsync(stdout.fileno())
+                os.fsync(stderr.fileno())
+        stopped = cleanup["local_process_group_stopped"]
+        if cleanup["errors"]:
+            reason = reason or "child_cleanup_observation_error"
+        if max(stdout_path.stat().st_size, stderr_path.stat().st_size) > self.bounds["local_command_output_bytes"]:
+            reason = reason or "output_limit"
+        state = ("succeeded" if reason is None and returncode == 0 and stopped
+                 else "unknown" if not stopped else "failed")
+        cost = {"wall_seconds": time.monotonic() - started,
+                "cpu_user_seconds": usage.ru_utime if usage else None,
+                "cpu_system_seconds": usage.ru_stime if usage else None,
+                "peak_rss_bytes": usage.ru_maxrss * 1024 if usage else None,
+                "scope": "fresh local process, including interpreter/import/CLI and its reaped descendants"}
+        receipt = {**intent, "pid": proc.pid if proc else None, "returncode": returncode,
+            "state": state, "reason": reason, "local_process_group_stopped": stopped, "cost": cost,
+            "lifecycle": {k: v for k, v in cleanup.items() if k != "usage"},
+            "pending_signal": PENDING_SIGNAL, "signal_handler_observations": PENDING_SIGNAL_COUNT,
+            "stdout": file_record(stdout_path, self.bounds["local_command_file_bytes"]),
+            "stderr": file_record(stderr_path, self.bounds["local_command_file_bytes"])}
+        write_new(folder / "RECEIPT.json", canonical(receipt))
+        self.receipts.append(receipt)
+        self.last_receipt = receipt
+        self.ledger.event("command_result", receipt)
+        if PENDING_SIGNAL is not None:
+            self.ledger.event("stop_signal_observed", {"call_id": call_id, "pending_signal": PENDING_SIGNAL,
+                              "signal_handler_observations": PENDING_SIGNAL_COUNT,
+                              "command_receipt_already_persisted": True})
+        need(state == "succeeded", "command_" + state)
+        require_running()
+        value = parse_json(regular_bytes(stdout_path, self.bounds["local_command_output_bytes"]))
+        write_new(folder / "PARSED_STDOUT.json", canonical(value))
+        self.ledger.event("command_json", {"call_id": call_id, "value": value})
+        require_running()
+        return value, receipt
+
+
