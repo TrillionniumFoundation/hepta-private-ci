@@ -1,0 +1,60 @@
+{
+  "files": {
+    "scripts/hepta_cells/lifecycle.py": {
+      "bytes": 30498,
+      "sha256": "6ccb2030ebcb76095ee2a70f32db28d4abdeb7d08e65f69e420958d0cb3e5247"
+    },
+    "scripts/hepta_cells/native_parameter_observations.py": {
+      "bytes": 10103,
+      "sha256": "6c6c3f3f503e2bb902021442950b7ebbfdc4ec824bd0c76c4b254aeedca8434c"
+    },
+    "scripts/hepta_cells/native_temporal_component.py": {
+      "bytes": 7219,
+      "sha256": "478a3e4375516666f8731d1cb44b3b1b07c0e7254d8f4419549b2d4482144ca9"
+    },
+    "scripts/hepta_cells/native_temporal_parameters.py": {
+      "bytes": 8782,
+      "sha256": "0bdb5b56615e5de0b9f372e800625074c8c621cb876546f51d1440d71a7e5773"
+    },
+    "scripts/hepta_cells/parameterized_native_temporal.py": {
+      "bytes": 3040,
+      "sha256": "7875ee973909dd2818bea28aefd2739dfd856497518775e687ac5ad64a3938bc"
+    },
+    "scripts/hepta_cells/population.py": {
+      "bytes": 9350,
+      "sha256": "15bc2a353638992e43542e1908a7c2792184ae7d3652a8af30b88d157d00724a"
+    },
+    "scripts/hepta_cells/population_owner.py": {
+      "bytes": 15422,
+      "sha256": "cd58331a6679ece7f15f8781d3fd42a0cfbd186cc42dc0259a48e5d83e370e35"
+    },
+    "scripts/hepta_cells/population_timed.py": {
+      "bytes": 5796,
+      "sha256": "81215aadb925e4b2874d1980227c906a912a9807f2629ef497acac160af7dae3"
+    },
+    "scripts/hepta_cells/test_native_parameter_population.py": {
+      "bytes": 10934,
+      "sha256": "3be9e56b8313ccce2a3434f7d58efe85556552c14878ded110fd3587cdc0d461"
+    }
+  },
+  "findings": [
+    "CellSpec admits coefficients_q8 only for distinct PRED hia_rot2_be_parameters. Existing hia_rot2_be remains frozen.",
+    "PopulationPolicy retains actual tagged NativeTemporalParameters and checks its digest against identity; request loading needs no fake Bundle or training manifest.",
+    "Adoption accepts exact NativeParameterCandidate, validates update lineage and manifest, then consumes the exact unused committed set in the original owner transaction.",
+    "Manifest binds population/cell/epoch, source artifact and identity, dataset, sorted unique partition/request pairs and canonical original payload/receipt bytes. Subsets, changed receipts, another frontier or new observations fail before consumption.",
+    "CellOwner.adopt still requires original trusted Qualification. Its transaction verifies current identity and rolls back consumption if later state/checkpoint work fails.",
+    "Typed source and candidate reuse actual forward identity and time binding. Saved typed schema is checked on restoration; original request pinning and exact replay remain."
+  ],
+  "limits": [
+    "Source review only; six new tests not executed by reviewer.",
+    "Dataset hash binds supplied dataset, not authenticity of external state targets or fitting benefit. Stage C requires separately pinned evaluation and actual adopt/HOLD/cold evidence.",
+    "Normal transitions reset hidden state, not live-stream migration; next old-run event must still satisfy reset gap bounds.",
+    "Host callbacks/components remain trusted under existing lifecycle contract."
+  ],
+  "new_labels": 0,
+  "new_native_calls": 0,
+  "new_tests": 0,
+  "scope": "Stage B five final source files and original transaction/typed artifact dependencies; no fixture execution",
+  "source_receipt_sha256": "ec1a1f2fed0773963d09b1c7d2633eb4a59831be27014843879f302836b334e4",
+  "status": "PASS_READ_ONLY_SOURCE_REVIEW"
+}
