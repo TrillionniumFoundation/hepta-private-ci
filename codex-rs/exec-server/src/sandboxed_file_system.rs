@@ -24,6 +24,7 @@ use crate::RemoveOptions;
 use crate::WalkOptions;
 use crate::WalkOutcome;
 use crate::WriteFileOptions;
+use crate::fs_helper::FILE_SYSTEM_UNSUPPORTED_CODE;
 use crate::fs_helper::FsHelperPayload;
 use crate::fs_helper::FsHelperRequest;
 use crate::fs_sandbox::FileSystemSandboxRunner;
@@ -457,6 +458,7 @@ fn map_sandbox_error(error: JSONRPCErrorError) -> io::Error {
     match error.code {
         -32004 => io::Error::new(io::ErrorKind::NotFound, error.message),
         -32600 => io::Error::new(io::ErrorKind::InvalidInput, error.message),
+        FILE_SYSTEM_UNSUPPORTED_CODE => io::Error::new(io::ErrorKind::Unsupported, error.message),
         _ => io::Error::other(error.message),
     }
 }
