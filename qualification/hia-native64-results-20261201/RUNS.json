@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.research.native64-retained-executions.v1",
+  "research_commit": "278043effcdef6e38662b4fe0669f82350910c64",
+  "compiler_stage_commit": "cbbf9240cdbc42386fbe1e32feb94a626d52dc17",
+  "subject_commit": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+  "reference_caller_commit": "115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "protocol_sha256": "a6f821583b261e6fe0cb37b19e4de2c29f42a7c43f3e7b6d354fc46a1bdb62d9",
+  "runs": [
+    {
+      "label": "ci",
+      "workflow_run_id": 46542842215,
+      "job_id": 142285745630,
+      "artifact_id": 15438915592,
+      "conclusion": "success",
+      "created_at": "2026-12-01T00:09:35Z",
+      "started_at": "2026-12-01T00:25:23Z",
+      "completed_at": "2026-12-01T00:26:38Z",
+      "queue_seconds": 948,
+      "job_elapsed_seconds": 75,
+      "manifest_sha256": "1a4e3945164cc436e25240dade9a204d7e8e7108af6b5a5ec182f39e669fe639",
+      "result_sha256": "d0f8a6b5af406f6259e36bb6b1b3bd64cda7e7bebedb6834581d2282488a4225",
+      "gates_sha256": "032e46b25e5a543f76386f43d7d961f9f9a81b18f818869059195a1eb9aaa69d"
+    },
+    {
+      "label": "local",
+      "host": "ai395",
+      "job_id": "1a22efcfd10-4d5a-252",
+      "idempotency_key": "hepta-hia64-frozen-native-local-execution-20261201-d965-ai395-v1",
+      "terminal_state": "succeeded",
+      "exit_code": 0,
+      "preparation_failed_job_id": "1a22ef95dc3-4d5a-248",
+      "preparation_successful_job_id": "1a22efaaf4a-4d5a-24c",
+      "manifest_sha256": "63117f5c2afd31032c407c9fe5513fea0d2d8efabb29eed5aeadf756e7b403c5",
+      "result_sha256": "a525b5fd23a2903f824b39a89c231082f095f331edd8bcee8e03cfbbfe6ac783",
+      "gates_sha256": "e7351decc7478e2fae5f0eb7b927e6a79c26aa90ef79f9709518917b72f57e44",
+      "wrapper": {
+        "exit_code": 0,
+        "wall_seconds": 43.76814959011972,
+        "child_cpu_seconds": 55.092066,
+        "source": "278043effcdef6e38662b4fe0669f82350910c64",
+        "directory": "/tmp/hepta-hia64-local-run-v2-d965/execution",
+        "training": false,
+        "uci_read_or_scored": false
+      }
+    }
+  ],
+  "readback": {
+    "archive_verification_job_id": "1a22f022021-4d5a-25a",
+    "offline_verifier_job_id": "1a22f079699-4d5a-25d",
+    "native_execution": false
+  },
+  "boundaries": {
+    "production_authority": "DENY_ALL",
+    "training": false,
+    "uci_read_or_scored": false,
+    "statistical_speedup": false,
+    "whole_model_equivalence": false,
+    "runtime_adoption": false,
+    "independent_timing_trials_per_host": 1,
+    "unique_training_rows": 64,
+    "heldout_task_evaluation": false
+  }
+}
