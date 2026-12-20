@@ -77,7 +77,7 @@ fn word(bytes: &[u8], index: usize) -> u64 {
     u64::from_le_bytes(
         bytes[index * 8..index * 8 + 8]
             .try_into()
-            .expect("fixed HIA intuition word"),
+            .unwrap_or_else(|error| panic!("fixed HIA intuition word: {error:?}")),
     )
 }
 
@@ -103,7 +103,8 @@ fn decode(
     let index = word(reply, 4);
     match word(reply, 2) {
         0 => {
-            let index = usize::try_from(index).expect("HIA selected index fits usize");
+            let index = usize::try_from(index)
+                .unwrap_or_else(|error| panic!("HIA selected index fits usize: {error:?}"));
             assert!(
                 index < request.candidates.len(),
                 "HIA selected index is out of range"

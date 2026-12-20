@@ -75,7 +75,7 @@ fn word(bytes: &[u8], index: usize) -> u64 {
     u64::from_le_bytes(
         bytes[index * 8..index * 8 + 8]
             .try_into()
-            .expect("fixed HIA intuition assignment word"),
+            .unwrap_or_else(|error| panic!("fixed HIA intuition assignment word: {error:?}")),
     )
 }
 
@@ -105,7 +105,8 @@ fn decode(
         "HIA intuition assignment status is not valid for this mode"
     );
     if status == 3 {
-        let index = usize::try_from(index).expect("HIA assignment index fits usize");
+        let index = usize::try_from(index)
+            .unwrap_or_else(|error| panic!("HIA assignment index fits usize: {error:?}"));
         assert!(
             index < request.candidates.len(),
             "HIA assignment index is out of range"

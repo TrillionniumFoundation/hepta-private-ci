@@ -28,12 +28,14 @@ fn encode(request: &OptimizationRequest) -> [u8; SOURCE_BYTES] {
     put(
         &mut source,
         /* index */ 2,
-        u64::try_from(request.candidates.len()).expect("usize fits the native u64 profile"),
+        u64::try_from(request.candidates.len())
+            .unwrap_or_else(|error| panic!("usize fits the native u64 profile: {error:?}")),
     );
     put(
         &mut source,
         /* index */ 3,
-        u64::try_from(request.maximum_selected).expect("usize fits the native u64 profile"),
+        u64::try_from(request.maximum_selected)
+            .unwrap_or_else(|error| panic!("usize fits the native u64 profile: {error:?}")),
     );
     put(&mut source, /* index */ 4, request.budget);
     source[48..80].copy_from_slice(request.objective_digest.as_array());
@@ -49,7 +51,7 @@ fn word(bytes: &[u8], index: usize) -> u64 {
     u64::from_le_bytes(
         bytes[index * 8..index * 8 + 8]
             .try_into()
-            .expect("fixed HIA word"),
+            .unwrap_or_else(|error| panic!("fixed HIA word: {error:?}")),
     )
 }
 
