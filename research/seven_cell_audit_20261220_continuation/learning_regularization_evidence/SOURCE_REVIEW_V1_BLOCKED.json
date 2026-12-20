@@ -1,0 +1,200 @@
+{
+  "clarifications": [
+    {
+      "files": [
+        "MATH_PROTOCOL_ZH.md",
+        "regularized_fit.py",
+        "fixture.py"
+      ],
+      "finding": "gamma=0 skips the additional training penalty gradient, so model and Adam arrays can be compared byte-for-byte with the original learner. The new terminal diagnostic still computes a 302-parameter squared norm and adds 302 dense MAC; complete receipts or costs are not byte-identical.",
+      "id": "LR-V1-C1"
+    },
+    {
+      "files": [
+        "MATH_PROTOCOL_ZH.md",
+        "regularized_fit.py",
+        "reg_study.py"
+      ],
+      "finding": "Several actual full-model array copies, cloning/serialization operations, and identity hashes are not separately metered by the scalar ledger. Whole-process CPU includes their time, but the contract should not call the copy/hash operation counters complete unless it instruments those operations.",
+      "id": "LR-V1-C2"
+    },
+    {
+      "files": [
+        "regularized_fit.py"
+      ],
+      "finding": "composed_loss_before is weighted prediction CE; MEM block penalty is a separate field. The GRU block objective omits the constant MEM penalty, which is mathematically valid. Only the terminal full objective includes both parameter blocks. Do not infer monotone full-objective descent from these different block trace fields.",
+      "id": "LR-V1-C3"
+    },
+    {
+      "files": [
+        "reg_confirm.py",
+        "reg_report.py"
+      ],
+      "finding": "ordinary_source is retained as an additional old-task raw diagnostic, not one of the seven calibrated arms nor a member of the main all-panel aggregation. Any narrative saying every stored model has both raw/calibrated panel summaries should be limited accordingly.",
+      "id": "LR-V1-C4"
+    }
+  ],
+  "cost_assessment": {
+    "completed_dense_mac": {
+      "ordinary_new": 1212074,
+      "ordinary_warm": 444314,
+      "reg_gauss_seidel": 50828806,
+      "reg_jacobi": 50580998,
+      "reg_warm": 18443886,
+      "six_neural_fits_per_case": 239610740,
+      "zero_gauss_seidel": 50790150,
+      "zero_jacobi": 50542342,
+      "zero_warm": 18424558
+    },
+    "neural_per_cycle_dense_mac": {
+      "gauss_seidel": "4496*n + 278 + 302*int(gamma>0)",
+      "jacobi": "4474*n + 278 + 302*int(gamma>0)"
+    },
+    "neural_terminal_dense_mac": "1265*n + 302",
+    "ordinary_formula": "n*27 + steps*(n*53+52) + n*27+26",
+    "row_budget": "Each neural or ordinary path has 8192 warm and 22528 replay gradient-loss row visits. Equal row visits do not imply equal compute.",
+    "scope": "The formulas independently match the completed operator paths, including terminal observations. They do not repair enclosing failure/prefix ledger omissions and are not total phase FLOP, hash, allocation or wall-time estimates."
+  },
+  "findings": [
+    {
+      "disposition": "execution_blocker",
+      "files": [
+        "reg_study.py:seal_fits",
+        "reg_study.py:load_fits",
+        "run.py:main"
+      ],
+      "finding": "Fit sealing binds case INDEX/RECORD but not the original successful PHASE_RUNS fit INTENT and RESULT. Case output can survive a later phase source-postcheck failure or missing terminal phase receipt and still enter a new seal.",
+      "id": "LR-V1-01",
+      "required_change": "Bind every case to a completed original fit phase; require successful source postcheck, exact source/protocol/index/record identities, original intended indices, and exact unique coverage of the 24 cases. Failed or unterminated original phases must not be accepted merely because a case INDEX exists."
+    },
+    {
+      "disposition": "execution_blocker",
+      "files": [
+        "reg_io.py:imported_sources",
+        "run.py:preflight"
+      ],
+      "finding": "The module-origin inventory first filters to files already inside the source tree, so an imported same-named project module from outside is silently omitted. Bootstrap does not reject pre-existing project modules or source pyc/__pycache__.",
+      "id": "LR-V1-02",
+      "required_change": "Validate against the complete expected project module-to-file mapping; explicitly reject unknown/foreign hepta and helper origins. Before project import reject previously loaded project modules and cache files, and use fresh python -B. Record completion of the actual source/origin postcheck rather than interpreting a filtered inventory as proof."
+    },
+    {
+      "disposition": "execution_blocker",
+      "files": [
+        "reg_calibrate.py:calibrate",
+        "reg_calibrate.py:load_profiles",
+        "reg_confirm.py:confirm",
+        "run.py:main"
+      ],
+      "finding": "Calibrate/confirm restore the upstream sealed inputs on entry but do not recheck all those files on successful or failed exit. Scientific functions write final CALIBRATION_SEAL/RESULT before the outer source/import postcheck; failure of the latter leaves seemingly final artifacts. Consumers do not require successful original phase RESULT binding those seals.",
+      "id": "LR-V1-03",
+      "required_change": "Write provisional artifacts within each scientific phase. Verify source origins and the complete upstream input manifests on success and failure, preserving both scientific and postcheck failures. Only after successful checks publish the formal seal/result, and require its original successful phase receipt at the next barrier."
+    },
+    {
+      "disposition": "execution_blocker",
+      "files": [
+        "reg_study.py:fit_case",
+        "reg_calibrate.py:calibrate",
+        "reg_confirm.py:confirm"
+      ],
+      "finding": "fit_case saves CandidateFailure.receipt but does not merge its completed-prefix/incomplete-call cost into the phase total. Old and new generation are accounted together only after both succeed, so a failure after the first panel loses already completed generation cost; similar aggregate-after-completion accounting must be inspected for preprocessing.",
+      "id": "LR-V1-04",
+      "required_change": "Meter each successful panel/preparation incrementally. Merge the active failed operator receipt exactly once into the enclosing case/phase ledger and retain the nested receipt with an explicit already-included designation. Distinguish completed costs from bounded incomplete call costs and do not turn absent measurements into zero."
+    },
+    {
+      "disposition": "execution_blocker",
+      "files": [
+        "fixture.py:run_fixture",
+        "run.py:main"
+      ],
+      "finding": "The declared failure-cost verification is absent. Fixture output directory and receipts are created after all fits and finite differences, so an early error loses completed fixture operator records even though the outer phase records wall/CPU failure.",
+      "id": "LR-V1-05",
+      "required_change": "Retain fixture intent and per-operation receipts incrementally; add a targeted deterministic failure after actual MEM work and before the GRU call, and verify retained completed MEM cost and the incomplete GRU bound. Preserve all earlier fixture work on failure. This is a functional accounting fixture, not a new scientific sample."
+    }
+  ],
+  "limitations": [
+    "A static review is not a runtime result.",
+    "No claim of experimental advantage, task retention, general agent capability, production integration or RSI follows.",
+    "The full duration/CPU of interactive review has not been measured; no total review-compute claim is made."
+  ],
+  "mathematical_assessment": {
+    "execution_status": "Static source review only. No gradient fixture, finite difference, calibration, confirmation, model import, or new generator execution was performed by this review.",
+    "full_objective": "F_gamma = weighted CE(MEM+GRU) + gamma/2*(||MEM||^2+||GRU||^2). MEM has 24 parameters and GRU 278; optimizer moments are not penalized.",
+    "parameter_pairing": "The two gammas start from the same full initialization; within each gamma the Jacobi/GS branches clone the same warm parameters and Adam state. Gamma-dependent warm states are intentional and do not establish same warm states across the gamma contrast.",
+    "penalty_injection": "PenalizedModel.loss_and_grads adds gamma*params to all GRU weight and bias gradients before the inherited fit_step computes gradient norm, clips, and performs Adam. This is coupled L2 regularization, not AdamW.",
+    "prior_limitation": "Two-logit ridge reduces to gamma/4*||margin_beta||^2 at the minimum common-mode norm. The 26-parameter ordinary baseline has a different family and prior and is explicitly not a matched-capacity causal control.",
+    "regularity": "For gamma>0, continuity and coercivity establish existence of a global minimizer and the reference-value bound on a true global minimizer. They do not prove finite Adam convergence, monotone updates, generalization, or RSI.",
+    "seed_contrasts": "The declared regularization, order and interaction contrasts are the correct 2x2 within-seed contrasts. Means first span the three rho values and two families, then use eight independent seed units; there are no additional independent samples from those within-seed cells.",
+    "update_order": "Jacobi uses the pre-MEM-update peer for GRU. Gauss-Seidel recomputes the actual updated MEM peer for GRU. Source code implements this distinction.",
+    "weights": "Warm task0 uses 64 rows at 1/64 each. Replay uses 64 old rows at 1/128 and 24 new rows at 1/48, giving each task one half of the total mass."
+  },
+  "method": "Full read-only review of twelve fixed snapshot files, comparison with inherited Model.fit_step and base weighted linear/neural contracts; independent symbolic and integer cost arithmetic. No project modules executed.",
+  "no_execution": {
+    "calibration_calls": 0,
+    "confirmation_calls": 0,
+    "fit_calls": 0,
+    "fixture_executions": 0,
+    "native_calls": 0,
+    "new_scientific_samples": 0,
+    "project_imports": 0
+  },
+  "required_next_step": "Root prepares a separately pinned V2 preserving V1, with the above stage gates and incremental accounting fixed, followed by independent review before execution.",
+  "reviewed_publication": "d6cf3c6c7dacbea5e5388afbfece892912e6de2d",
+  "reviewer": "/root/hia_audit",
+  "schema": "hepta.learning-regularization.hia-static-review.v1",
+  "source_files": {
+    "DERIVATION.json": {
+      "bytes": 717,
+      "sha256": "33e4e3c6ef11187cd155d1bc51cd7ce9a10f54308f4a21bfaa2a39c753279ee1"
+    },
+    "MATH_PROTOCOL_ZH.md": {
+      "bytes": 6852,
+      "sha256": "38ab9a17c08b6080b0ae8f25644c21f558e14b5bc62ac3db559c1bce28b8acd8"
+    },
+    "fixture.py": {
+      "bytes": 6119,
+      "sha256": "7fb41ddd3b11f3c095ccde1991a62a8ec427d6b6d50cc60886f24a26b44dca99"
+    },
+    "penalty_model.py": {
+      "bytes": 1108,
+      "sha256": "664c7b5b39376f4ed327e98a13d7c11c9c8512f9cbc1e633847bcf1b1278290e"
+    },
+    "protocol.json": {
+      "bytes": 1572,
+      "sha256": "2d2447c9458ea9ddaa9debe36eb9cb3c79f21338fef143a1a3ec4930d0566ed1"
+    },
+    "reg_calibrate.py": {
+      "bytes": 4460,
+      "sha256": "d309ff7519129ba540c645613feb894e00009ac0edb645419da576c60e0cd8fc"
+    },
+    "reg_confirm.py": {
+      "bytes": 5998,
+      "sha256": "da4702798bc497472831aad2898212addb2fe45a7813b672a52a0c24509f8eae"
+    },
+    "reg_io.py": {
+      "bytes": 7007,
+      "sha256": "acdd14ce19e607d050e4e50e35f81f46634b2949794652a53607abaae56b2f29"
+    },
+    "reg_report.py": {
+      "bytes": 3446,
+      "sha256": "7744d790222d9d44fc2c3d982b2048b13f0e5a687c67501e136c2c45952cb961"
+    },
+    "reg_study.py": {
+      "bytes": 11556,
+      "sha256": "fe99a78ee40873568502eb2350d37f4aa4e32bb48c8bd6b742b5b4920ec7fd78"
+    },
+    "regularized_fit.py": {
+      "bytes": 14720,
+      "sha256": "c9f0e0f059dcc3eac62d5fbc1af07e937bab1e32c390c2eef7ff7a9322532c79"
+    },
+    "run.py": {
+      "bytes": 5730,
+      "sha256": "10d75e456dcd7f9c849ed740ea50b181549d2d65527f7f8b56892ef8eba49455"
+    }
+  },
+  "source_files_count": 12,
+  "source_ready_sha256": "5ccfa24e9faf7fd3db8711374987d58f3dc5f9dffd9e73c80372821c602bab01",
+  "source_snapshot": "/workspace/scratch/1d6dbe589671/continuation_20261220/learning_regularization/source-static-v1/source",
+  "source_unchanged": true,
+  "status": "BLOCKED_FOR_EXECUTION_PENDING_V2",
+  "utc": "2026-12-20T19:10:24.446715+00:00"
+}
