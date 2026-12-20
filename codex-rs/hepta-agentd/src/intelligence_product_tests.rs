@@ -379,6 +379,28 @@ fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
 
+// Test-only input construction for the real signed-ingress handoff guard.
+// Reuse the established owner fixture without creating an authority file or
+// evaluator evidence. The ingress test intentionally stops before owner use.
+pub(crate) fn objective_handoff_invocation_fixture() -> (
+    crate::AgentdIntelligenceInvocationV1,
+    Vec<OwnerBindingV1>,
+) {
+    let Fixture {
+        request,
+        inputs,
+        owners,
+    } = fixture();
+    (
+        crate::AgentdIntelligenceInvocationV1 {
+            request,
+            inputs,
+            intuition_product: None,
+        },
+        owners,
+    )
+}
+
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();

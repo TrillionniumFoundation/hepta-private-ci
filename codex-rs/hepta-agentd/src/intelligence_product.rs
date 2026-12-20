@@ -779,5 +779,8 @@ impl StdError for AgentdIntelligenceLedgerError {}
 mod tests;
 
 #[cfg(test)]
+pub(crate) use tests::objective_handoff_invocation_fixture;
+
+#[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
 mod evaluation_tests;
