@@ -60,7 +60,17 @@ fn hia_fd_members(data: &[u8]) -> (&[u8], &[u8]) {
     (members[0], members[1])
 }
 
-fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
+fn hia_fd_adapter_text<'a>(data: &'a [u8], module: &str) -> &'a [u8] {
+    let (size, call, public, policy) = match module {
+        "fd_transfer" => (
+            307,
+            0x8b,
+            "codex_hia_fd_transfer",
+            "codex_hia_fd_transfer_policy_v1",
+        ),
+        "fd_sync" => (87, 0x30, "codex_hia_fd_sync", "codex_hia_fd_sync_policy_v1"),
+        _ => panic!("unknown FD adapter profile"),
+    };
     assert_eq!(
         data.get(..16),
         Some((b"\x7fELF\x02\x01\x01\0\0\0\0\0\0\0\0\0").as_slice())
@@ -149,7 +159,7 @@ fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
         );
         let _ = payload(row);
     };
-    profile(rows[1], [1, 6, 307, 0, 0, 16, 0]);
+    profile(rows[1], [1, 6, size, 0, 0, 16, 0]);
     profile(rows[2], [4, 64, 24, 6, 1, 8, 24]);
     profile(rows[3], [1, 3, 0, 0, 0, 1, 0]);
     profile(rows[4], [8, 3, 0, 0, 0, 1, 0]);
@@ -166,15 +176,8 @@ fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
     let strings = payload(rows[7]);
     assert_eq!(&symbols[..24], &[0; 24], "FD null symbol");
     for (entry, symbol, info, visibility, section, length) in [
-        (&symbols[24..48], "codex_hia_fd_transfer", 18, 0, 1, 307),
-        (
-            &symbols[48..72],
-            "codex_hia_fd_transfer_policy_v1",
-            16,
-            2,
-            0,
-            0,
-        ),
+        (&symbols[24..48], public, 18, 0, 1, size),
+        (&symbols[48..72], policy, 16, 2, 0, 0),
     ] {
         name(strings, hia_word(entry, 0, 4), symbol);
         assert_eq!(
@@ -189,7 +192,7 @@ fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
     let relocation = payload(rows[2]);
     assert_eq!(
         hia_word(relocation, 0, 8),
-        0x8b,
+        call,
         "FD call relocation offset"
     );
     assert_eq!(
@@ -204,7 +207,7 @@ fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
     );
     let text = payload(rows[1]);
     assert_eq!(
-        &text[0x8a..0x8f],
+        &text[call - 1..call + 4],
         b"\xe8\0\0\0\0",
         "FD policy call instruction"
     );

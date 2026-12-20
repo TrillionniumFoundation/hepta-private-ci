@@ -287,7 +287,7 @@ def main():
     }
     record["platform_components"] = {}
     record.update({key: hashlib.sha256(platform_inputs[ROOT / name]).hexdigest()
-                   for key, name in fd_build.INPUTS.items() if ROOT / name in platform_inputs})
+                   for key, name in fd_build.record_inputs(lock).items() if ROOT / name in platform_inputs})
     report = output / "build.json"
     report.write_text(json.dumps(record, indent=2) + "\n")
     try:
@@ -493,7 +493,7 @@ def main():
             record["platform_components"][name] = fd_build.build(
                 ROOT, output, compiler, source, checked, component_compile, inspect_selfhost_object,
                 inspect_object_symbols, selfhost_object_source, text_section, archive_builder=archive_engine,
-                naming_builder=naming_engine)
+                naming_builder=naming_engine, module=name)
         if archive_engine is not None:
             record["native_archive_receipt_sha256"] = archive_engine.finish(
                 [*lock["modules"], *lock.get("platform_components", [])])

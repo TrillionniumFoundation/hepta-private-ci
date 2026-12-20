@@ -43,21 +43,24 @@ const HIA_FD_FIELDS: &[&str] = &[
     "build_report_sha256",
 ];
 
-fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
-    let raw = hia_read(&dir.join("fd_transfer.link"));
+fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path, module: &str) {
+    let raw = hia_read(&dir.join(format!("{module}.link")));
     let link = hia_parse_link(&raw, "codex.hia.fd-static-link", HIA_FD_FIELDS);
     let mode = link.mode;
     let get = |key| link.value(key);
+    let symbol = format!("codex_hia_{module}");
+    let policy = format!("{symbol}_policy_v1");
+    let profile = format!("inherited-{}-v1", module.replace('_', "-"));
     for (key, expected) in [
-        ("module", "fd_transfer"),
+        ("module", module),
         ("target", "x86_64-unknown-linux-gnu"),
         ("mode", mode),
-        ("profile", "inherited-fd-transfer-v1"),
-        ("symbol", "codex_hia_fd_transfer"),
-        ("policy_symbol", "codex_hia_fd_transfer_policy_v1"),
-        ("policy_object", "fd_transfer.namespaced.o"),
-        ("adapter_object", "fd_transfer.adapter.o"),
-        ("archive", "libcodex_hia_fd_transfer.a"),
+        ("profile", profile.as_str()),
+        ("symbol", symbol.as_str()),
+        ("policy_symbol", policy.as_str()),
+        ("policy_object", &format!("{module}.namespaced.o")),
+        ("adapter_object", &format!("{module}.adapter.o")),
+        ("archive", &format!("lib{symbol}.a")),
         ("policy_member", "policy.o"),
         ("adapter_member", "adapter.o"),
     ] {
@@ -69,7 +72,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         ("revision", get("revision")),
         ("target", get("target")),
         ("bootstrap_sha256", get("compiler_sha256")),
-        ("fd_transfer_profile", get("profile")),
+        (format!("{module}_profile").as_str(), get("profile")),
     ] {
         assert_eq!(
             hia_json_field(lock, key),
@@ -77,11 +80,11 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
             "FD locked field {key}"
         );
     }
-    hia_checked(&root.join("fd_transfer.hepta"), get("source_sha256"));
+    hia_checked(&root.join(format!("{module}.hepta")), get("source_sha256"));
     hia_checked(&root.join("build.py"), get("build_driver_sha256"));
     hia_checked(&root.join("cargo_build.rs"), get("cargo_helper_sha256"));
     for (key, file) in HIA_FD_INPUTS {
-        hia_checked(&root.join(file), get(key));
+        hia_checked(&root.join(file.replace("fd_transfer", module)), get(key));
     }
     let report = hia_checked(&dir.join("build.json"), get("build_report_sha256"));
     let report = std::str::from_utf8(&report).unwrap_or_else(|_| panic!("FD build JSON"));
@@ -108,9 +111,14 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
             "FD build identity"
         );
     }
-    for (key, _) in HIA_FD_INPUTS {
+    for (key, file) in HIA_FD_INPUTS {
+        let report_key = if module == "fd_sync" && file.starts_with("fd_transfer") {
+            key.replacen("fd_", "fd_sync_", 1)
+        } else {
+            (*key).to_owned()
+        };
         assert_eq!(
-            hia_json_field(report, key),
+            hia_json_field(report, &report_key),
             format!("\"{}\"", get(key)),
             "FD profile identity"
         );
@@ -132,7 +140,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         get("adapter_object_sha256"),
     );
     assert_eq!(
-        hia_sha256(hia_fd_adapter_text(&adapter)),
+        hia_sha256(hia_fd_adapter_text(&adapter, module)),
         get("adapter_text_sha256")
     );
     let archive = hia_checked(&dir.join(get("archive")), get("archive_sha256"));
@@ -163,7 +171,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         archive
     );
     println!("cargo:rustc-link-search=native={}", out.display());
-    println!("cargo:rustc-link-lib=static=codex_hia_fd_transfer");
+    println!("cargo:rustc-link-lib=static={symbol}");
 }
 
 /// Link the separately inventoried inherited-descriptor platform component.
@@ -171,9 +179,13 @@ pub fn link_native_fd(module: &str) {
     if std::env::var_os("CARGO_FEATURE_HIA_NATIVE").is_none() {
         return;
     }
-    assert_eq!(module, "fd_transfer", "unknown FD platform component");
+    let feature = match module {
+        "fd_transfer" => "CARGO_FEATURE_FD_TRANSFER",
+        "fd_sync" => "CARGO_FEATURE_FD_SYNC",
+        _ => panic!("unknown FD platform component"),
+    };
     assert!(
-        std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some(),
+        std::env::var_os(feature).is_some(),
         "FD linking requires its explicit module feature"
     );
     for (key, value) in [
@@ -203,5 +215,5 @@ pub fn link_native_fd(module: &str) {
         .find(|path| path.join("hia/toolchain.json").is_file())
         .unwrap_or_else(|| panic!("FD source root"))
         .join("hia");
-    hia_link_fd(&root, &dir);
+    hia_link_fd(&root, &dir, module);
 }
