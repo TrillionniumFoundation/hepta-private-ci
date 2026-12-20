@@ -45,7 +45,7 @@
 
 | 项目 | 七类 Python shared semantic | HMCELL3/Q12 |
 | --- | --- | --- |
-| 计算 | [semantic.py][semantic] 的 float64 linear/tanh local head | int16 weights、整数 dot、hard-tanh clipping、i64 logits |
+| 计算 | [semantic.py][semantic] 的 float64 linear / low-rank affine head | int16 weights、整数 dot、hard-tanh clipping、i64 logits |
 | 输入 | provider/encoder 绑定的 feature 数组 | 有界规范 Q12 feature；model port 从有界 Q24 转换 |
 | 模型范围 | 原 head/objective shape 合同 | 输入 n 为 1–512；hidden h 为 1–1024；output bits b 为 1–32 |
 | 输出 | task objective 对应 float logits | b 个 Q24 raw logits 与 little-bit-order u32 prediction |

@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import sys
 
-from .component_types import CellError, _bounded_json
+from .component_types import CellError, _bounded_json, _token
 from .lifecycle import CellOwner
 
 
@@ -40,6 +40,9 @@ class PopulationRequestPort:
         }
         if type(operation) is not str or operation not in extra or set(request) != common | extra[operation]:
             raise CellError("population request fields differ from the operation")
+        if operation in ("step", "reconcile"):
+            _token(request["cell_id"])
+            _token(request["step_id"])
         if operation == "open":
             session = self.sessions.open(
                 request["request_id"],

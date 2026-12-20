@@ -23,7 +23,7 @@ def command(operation, request_id="request:one", **fields):
     return dict(schema=REQUEST_SCHEMA, operation=operation, request_id=request_id, **fields)
 
 
-def cli(root, commands):
+def cli(root, commands, allow_errors=False):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(filter(None, (
         str(Path(__file__).resolve().parents[1]), os.environ.get("PYTHONPATH", ""),
     ))))
@@ -44,9 +44,9 @@ def cli(root, commands):
     if process.returncode:
         raise AssertionError((process.returncode, out, err))
     replies = [json.loads(line) for line in out.splitlines()]
-    if len(replies) != len(commands) or not all(item["ok"] for item in replies):
+    if len(replies) != len(commands) or (not allow_errors and not all(item["ok"] for item in replies)):
         raise AssertionError((replies, err))
-    return process.pid, [item["result"] for item in replies]
+    return process.pid, replies if allow_errors else [item["result"] for item in replies]
 
 
 class PopulationRequestTests(unittest.TestCase):
@@ -115,11 +115,18 @@ class PopulationRequestTests(unittest.TestCase):
             verify_part, act_part = partition("verify", run_id), partition("act", run_id)
             act = command("step", cell_id="act", step_id="act:one", payload=dict(
                 action=action, verify_partition=verify_part.digest, verify_request="verify:one"))
-            pid3, third = cli(root, [
+            invalid = [command("step", cell_id=value, step_id="invalid", payload={})
+                       for value in ([], 0, None, True)]
+            invalid.append(command("reconcile", cell_id="act", step_id=[]))
+            pid3, raw_third = cli(root, [*invalid,
                 command("step", cell_id="ctrl", step_id="sum", payload=dict(left=values, right=[1.0, 1.0])),
                 command("step", cell_id="verify", step_id="verify:one", payload=dict(
                     action=action, action_partition=act_part.digest, action_request="act:one")), act,
-            ])
+            ], allow_errors=True)
+            self.assertTrue(all(not item["ok"] and item["error"]["type"] == "CellError"
+                                for item in raw_third[:len(invalid)]))
+            self.assertTrue(all(item["ok"] for item in raw_third[len(invalid):]))
+            third = [item["result"] for item in raw_third[len(invalid):]]
             self.assertEqual(third[0]["receipt"]["output"]["value"], sum(values))
             self.assertTrue(third[1]["receipt"]["output"]["passed"])
             self.assertEqual(third[2]["receipt"]["output"]["recorded_local_action"], action)

@@ -184,12 +184,14 @@ class PopulationSession:
         return self.snapshot["payload"]
 
     def partition(self, cell_id):
+        _token(cell_id)
         try:
             return Partition(**self.snapshot["bindings"][cell_id]["partition"])
         except KeyError as error:
             raise CellError("cell is absent from the request population") from error
 
     def _bound(self, cell_id):
+        _token(cell_id)
         record = self.snapshot
         if cell_id not in record["bindings"]:
             raise CellError("cell is absent from the request population")
