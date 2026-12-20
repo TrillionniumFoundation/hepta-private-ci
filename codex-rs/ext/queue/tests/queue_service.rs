@@ -223,11 +223,6 @@ fn queue_python_hook_command(script_path: &Path) -> String {
     format!("python3 \"{}\"", script_path.display())
 }
 
-#[cfg(windows)]
-fn powershell_path(path: &Path) -> String {
-    format!("'{}'", path.to_string_lossy().replace('\'', "''"))
-}
-
 fn write_queue_hook(home: &Path, command: String) {
     let hooks = serde_json::json!({
         "hooks": {
@@ -242,23 +237,6 @@ fn write_queue_hook(home: &Path, command: String) {
 
 fn write_rejecting_prompt_hook(home: &Path) {
     let log_path = home.join("queue_prompt_hook.log");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let log = powershell_path(&log_path);
-        // Exercise the actual command hook even when the child PATH differs.
-        // Do not introduce a second interpreter beneath the Windows shell.
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-[IO.File]::AppendAllText({log}, [string]$payload.prompt + [char]10)
-if ($payload.prompt -ceq 'blocked') {{
-    @{{ decision = 'block'; reason = 'blocked by queue hook' }} | ConvertTo-Json -Compress
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -281,31 +259,6 @@ if payload["prompt"] == "blocked":
 fn write_blocking_prompt_hook(home: &Path) {
     let entered_path = home.join("queue_blocking_prompt_hook.entered");
     let release_path = home.join("queue_blocking_prompt_hook.release");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let entered = powershell_path(&entered_path);
-        let release = powershell_path(&release_path);
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-if (@('delay exact persistence', 'delay exact rejection') -ccontains $payload.prompt) {{
-    [IO.File]::WriteAllText({entered}, 'entered')
-    $clock = [Diagnostics.Stopwatch]::StartNew()
-    while (![IO.File]::Exists({release})) {{
-        if ($clock.Elapsed.TotalSeconds -ge 20) {{
-            throw 'timed out waiting to release queue persistence hook'
-        }}
-        [Threading.Thread]::Sleep(10)
-    }}
-    if ($payload.prompt -ceq 'delay exact rejection') {{
-        @{{ decision = 'block'; reason = 'delayed queue rejection' }} | ConvertTo-Json -Compress
-    }}
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_blocking_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -345,6 +298,11 @@ fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()
         .and_then(serde_json::Value::as_str)
         .context("generated UserPromptSubmit command should exist")?;
 
+    // Use the same test-support shell selection, including Core's cmd.exe
+    // fallback when the Windows test environment does not expose PATHEXT.
+    #[cfg(windows)]
+    let shell = codex_core::shell::get_shell_by_model_provided_path(&"cmd.exe".into());
+    #[cfg(not(windows))]
     let shell = codex_core::shell::default_user_shell();
     let mut argv = shell.derive_exec_args("", /*use_login_shell*/ false);
     let program = argv.remove(0);
@@ -1011,6 +969,7 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
     let test = test_codex()
+        .with_windows_cmd_shell()
         .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -1152,6 +1111,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
     let test = test_codex()
+        .with_windows_cmd_shell()
         .with_host_command_hook_cwd()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -2592,6 +2552,7 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
     let test = test_codex()
+        .with_windows_cmd_shell()
         .with_host_command_hook_cwd()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
@@ -2668,6 +2629,7 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
     let test = test_codex()
+        .with_windows_cmd_shell()
         .with_host_command_hook_cwd()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
