@@ -150,6 +150,9 @@ async fn intuition_cannot_select_an_ndu_rejected_candidate() {
     other.utility = FixedQ32::ZERO;
     other.support_digest = digest("other-action-support");
     intuition.candidates.push(other);
+    intuition
+        .candidates
+        .sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
     intuition.completeness.candidate_set_digest =
         canonical_candidate_set_digest_v1(&intuition.candidates).expect("candidate set");
     intuition.completeness.canonical_order_digest =
