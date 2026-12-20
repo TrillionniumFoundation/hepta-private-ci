@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.ndu.merton-resource-control-independent-review.v1",
+  "conditional_mathematical_review_passed": true,
+  "document_sha256": "5b239c409fc66e7158d7c413808c65262f52346ea9477445146802dcd2d63769",
+  "formula_checks": {
+    "M1_exponential_transform_and_inf_to_sup": "pass",
+    "M2_linear_simplex_maximum_and_tie_face": "pass",
+    "M3_true_value_hessian_and_risk_curvature": "pass",
+    "M4_spd_metric_projection": "pass",
+    "M5_constraint_kkt_signs": "pass",
+    "M6_backward_barrier_signs_and_regret_coefficient": "pass"
+  },
+  "required_scope_revisions": [
+    {
+      "issue": "finite positive exponential value and terminal boundary",
+      "status": "adopted"
+    },
+    {
+      "issue": "actual action set exactly simplex or optimize over true restricted set",
+      "status": "adopted"
+    },
+    {
+      "issue": "switching cost does not guarantee smooth interior allocation",
+      "status": "adopted"
+    },
+    {
+      "issue": "both optimal and fixed-policy comparisons plus growth/boundary/state-constraint conditions",
+      "status": "adopted"
+    }
+  ],
+  "remaining_blocking_document_corrections": [],
+  "conditional_model_error_extension_in_review": {
+    "bound": "2 epsilon + (2 estimated_delta + estimated_zeta + 2 beta) (T-t)",
+    "requires_same_true_feasible_actions": true,
+    "requires_uniform_hamiltonian_model_error": true,
+    "empirically_certified_for_decoder": false
+  },
+  "existing_qp_evidence_read_only": {
+    "source_freeze_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+    "source_sha256": "afb9d1240d62fb3384115ecf55173e2f7e8fce4376dba46b1581ec16ee108759",
+    "result_sha256": "7338ff240c7146f70650d61786a82ab37d741e91c081d7870d7c2238e82e38ce",
+    "reported_cases": 33,
+    "reported_exact_gap_checks": 2112,
+    "reported_maximum_slsqp_coordinate_error": 1.8761119380261704e-07,
+    "reported_script_wall_seconds": 1.040965533000417,
+    "recorded_exit_code": 0,
+    "identity_binding_verified": true,
+    "rerun_performed": false,
+    "raw_stdout_archive": false
+  },
+  "review_model_calls": 0,
+  "review_remote_compute_jobs": 0,
+  "sealed_targets_read": false,
+  "real_decoder_global_residual_bound_proved": false
+}
