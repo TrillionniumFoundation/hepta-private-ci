@@ -1,0 +1,703 @@
+{
+  "schema": "hepta.three-source.producer-read-coverage.v1",
+  "fixed_refs": {
+    "research": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+    "main": "47601b765ac1f6831bb0403a64cb42200729850b",
+    "integration": "3377c65d771bacc304499ae422c1574b91d3f985"
+  },
+  "scope": "Selected exact paths and complete relevant blocks; no whole-repository semantic-completion claim.",
+  "source_records": 33,
+  "unique_git_blobs": 29,
+  "raw_source_bytes": 567113,
+  "full_semantic_file_records": 15,
+  "partial_semantic_file_records": 17,
+  "identity_locator_only_records": 1,
+  "semantic_lines_counted_per_ref": 5707,
+  "semantic_lines_deduplicated_by_blob": 5054,
+  "note": "Same byte-identical source at multiple refs is recorded per-ref, not new independent reading. Restoring bytes after reset adds no semantic coverage.",
+  "files": [
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/intelligence_ingress_authoritative.rs",
+      "git_blob": "780793e6ade2cb1ab247f265069e0198a9210d50",
+      "sha256": "1ce221c502cb91c5a30ca89626ff91fb88eda495ff117a151ab18e2692d8fcbf",
+      "bytes": 11474,
+      "lf_lines": 294,
+      "semantic_read_ranges": [
+        [
+          1,
+          294
+        ]
+      ],
+      "semantic_read_lines": 294,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/initial_neural_cognitive.rs",
+      "git_blob": "ff103572384aaf4285a08874a0cd6c12f9fcbef1",
+      "sha256": "0c5a2d2c312b762a0dfa23a8e483b8c13809eaaf23e522317d5184ccc3528b21",
+      "bytes": 6310,
+      "lf_lines": 165,
+      "semantic_read_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "semantic_read_lines": 165,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_initial_agentd.rs",
+      "git_blob": "b5dbc6f929e956d2f38b4156c628681cf0af86ac",
+      "sha256": "634664d2bbe9c9873c82fea551d50dd2481d8d7410289b23043fa0c14e24b6c3",
+      "bytes": 6086,
+      "lf_lines": 153,
+      "semantic_read_ranges": [
+        [
+          1,
+          153
+        ]
+      ],
+      "semantic_read_lines": 153,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_initial_query.rs",
+      "git_blob": "467394f5b3ffd26b4e58075bc642e829440e1a99",
+      "sha256": "39550eaa1dbaa823bd90245219158feb673ef52bc0535a5c7fac5bdedc2e5a43",
+      "bytes": 5198,
+      "lf_lines": 133,
+      "semantic_read_ranges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "semantic_read_lines": 133,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_neural_measurement.rs",
+      "git_blob": "5022b905bc6abc08243126e48166377c20f89521",
+      "sha256": "99a8e39f134ad3f57ff31cb312eec46df81d0f26dd6e15260d48340f32621f57",
+      "bytes": 10667,
+      "lf_lines": 305,
+      "semantic_read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          246,
+          305
+        ]
+      ],
+      "semantic_read_lines": 210,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_neural_read.rs",
+      "git_blob": "a1c8a7d57a35d1cae5fa304285cf23f7047700c3",
+      "sha256": "41582b76c460093c76219f42d835eca8834efeb712c7b23bcace29317e563f0a",
+      "bytes": 27982,
+      "lf_lines": 756,
+      "semantic_read_ranges": [
+        [
+          596,
+          742
+        ]
+      ],
+      "semantic_read_lines": 147,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "git_blob": "09e24c4b11405e2a6511ae30770205f3122e9978",
+      "sha256": "8f3245a9f74cc395d5a9cccff3da91b9e8745f18bc276ee25e02151d15954e51",
+      "bytes": 33613,
+      "lf_lines": 858,
+      "semantic_read_ranges": [
+        [
+          686,
+          804
+        ]
+      ],
+      "semantic_read_lines": 119,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "git_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+      "bytes": 12845,
+      "lf_lines": 377,
+      "semantic_read_ranges": [
+        [
+          109,
+          270
+        ]
+      ],
+      "semantic_read_lines": 162,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "git_blob": "3ceebe718ff8cf43e5868fd44f773bf20c545f58",
+      "sha256": "77df635b7fcd7424a6d23476510a12efa357583f83c3a99fc4b9b7d46c88e703",
+      "bytes": 28531,
+      "lf_lines": 744,
+      "semantic_read_ranges": [
+        [
+          212,
+          278
+        ],
+        [
+          380,
+          440
+        ]
+      ],
+      "semantic_read_lines": 128,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "9bab5dfc1bda0741a9eeddd200176bdf7de7c6e5",
+      "sha256": "6f7cc8980c8afc5ebf8414d47796920d043d3d4feb41c1c2e90e2adbad1a11a5",
+      "bytes": 42938,
+      "lf_lines": 1102,
+      "semantic_read_ranges": [
+        [
+          270,
+          320
+        ],
+        [
+          430,
+          487
+        ],
+        [
+          810,
+          870
+        ]
+      ],
+      "semantic_read_lines": 170,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/circuit_cell_ports.rs",
+      "git_blob": "e92a3672af94d8953e1820138aebb647be9173a6",
+      "sha256": "66d599c0e3c6be3d3d1a27685a6c86b03c2cd271217d32f5fe8ff32d893647f5",
+      "bytes": 7273,
+      "lf_lines": 208,
+      "semantic_read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "semantic_read_lines": 208,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/circuit_cell_representation_encoder.rs",
+      "git_blob": "75cf47f97c14b77dc44725d259beaafac2d8d4e9",
+      "sha256": "9a78e6c88cdf2ca6c1051bd051c8a70c42565115ae06c37d06035a144d9d8131",
+      "bytes": 3328,
+      "lf_lines": 85,
+      "semantic_read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "semantic_read_lines": 85,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "git_blob": "5297152542df570a018154ab223a12daa592df19",
+      "sha256": "04adece4477fa1b94f9916c8762afbdceb1a2be36459c3c5651bdfa4e846b907",
+      "bytes": 29089,
+      "lf_lines": 758,
+      "semantic_read_ranges": [
+        [
+          211,
+          458
+        ]
+      ],
+      "semantic_read_lines": 248,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "main",
+      "ref": "47601b765ac1f6831bb0403a64cb42200729850b",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af",
+      "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae",
+      "bytes": 28456,
+      "lf_lines": 743,
+      "semantic_read_ranges": [
+        [
+          379,
+          438
+        ]
+      ],
+      "semantic_read_lines": 60,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "git_blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+      "sha256": "591fffc141af50e5a4e7a184484603545c0208f2f075277b5ce204244f333cd8",
+      "bytes": 5862,
+      "lf_lines": 201,
+      "semantic_read_ranges": [
+        [
+          1,
+          201
+        ]
+      ],
+      "semantic_read_lines": 201,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "main",
+      "ref": "47601b765ac1f6831bb0403a64cb42200729850b",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "bytes": 9303,
+      "lf_lines": 203,
+      "semantic_read_ranges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "semantic_read_lines": 203,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "main",
+      "ref": "47601b765ac1f6831bb0403a64cb42200729850b",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "bytes": 24990,
+      "lf_lines": 643,
+      "semantic_read_ranges": [
+        [
+          195,
+          230
+        ],
+        [
+          530,
+          580
+        ]
+      ],
+      "semantic_read_lines": 87,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "main",
+      "ref": "47601b765ac1f6831bb0403a64cb42200729850b",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+      "bytes": 38461,
+      "lf_lines": 932,
+      "semantic_read_ranges": [
+        [
+          620,
+          745
+        ]
+      ],
+      "semantic_read_lines": 126,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "main",
+      "ref": "47601b765ac1f6831bb0403a64cb42200729850b",
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "git_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+      "bytes": 12845,
+      "lf_lines": 377,
+      "semantic_read_ranges": [
+        [
+          109,
+          270
+        ]
+      ],
+      "semantic_read_lines": 162,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "bytes": 9303,
+      "lf_lines": 203,
+      "semantic_read_ranges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "semantic_read_lines": 203,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "eecb1e566db9695d64d5d38e05e608ef5218dd2d",
+      "sha256": "6ae283ae1798620053b20f116e947471a0ef8cda7cec7c262de9a47c57a64f81",
+      "bytes": 25149,
+      "lf_lines": 647,
+      "semantic_read_ranges": [
+        [
+          70,
+          245
+        ],
+        [
+          530,
+          580
+        ]
+      ],
+      "semantic_read_lines": 227,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+      "bytes": 38461,
+      "lf_lines": 932,
+      "semantic_read_ranges": [
+        [
+          620,
+          745
+        ]
+      ],
+      "semantic_read_lines": 126,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "research",
+      "ref": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "git_blob": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f",
+      "sha256": "8ede8d5378c1b6ee333ae46402a97035bacb6daabb1b016c9cfd1a6e3f210898",
+      "bytes": 12845,
+      "lf_lines": 377,
+      "semantic_read_ranges": [
+        [
+          109,
+          270
+        ]
+      ],
+      "semantic_read_lines": 162,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "fe9cf1951c3dae5432fe13d1985dfadad35358c6",
+      "sha256": "d86716b1d94fef98daa04b812ce1cb14cc1e3726c3e9a94316eb8eb8671d91dd",
+      "bytes": 10620,
+      "lf_lines": 233,
+      "semantic_read_ranges": [
+        [
+          1,
+          233
+        ]
+      ],
+      "semantic_read_lines": 233,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "16eab96ece23398f78460df24ecdb41f8f52d663",
+      "sha256": "d456819700ea0ca8ed33065919b3e743e3f9283bd3d1536366fa709eb09e2d22",
+      "bytes": 35301,
+      "lf_lines": 894,
+      "semantic_read_ranges": [
+        [
+          125,
+          225
+        ]
+      ],
+      "semantic_read_lines": 101,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/config_circuit_task.rs",
+      "git_blob": "35d097f9b368cd509c10c228221e89a90f8ac3ed",
+      "sha256": "ee9968f20e090cc46199f6d31d9fd83d4be3c74fb309a025199155ef472b3a90",
+      "bytes": 3418,
+      "lf_lines": 90,
+      "semantic_read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "semantic_read_lines": 90,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_public_initial_loop_tests.rs",
+      "git_blob": "c0eac0c356e52ed31363d4035daf774b475c51e4",
+      "sha256": "fb723dc563c5e129a67413a46a5919886e3a5adcafd5334cffee41e0eb2b6b38",
+      "bytes": 10597,
+      "lf_lines": 264,
+      "semantic_read_ranges": [
+        [
+          1,
+          264
+        ]
+      ],
+      "semantic_read_lines": 264,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_initial_agentd_tests.rs",
+      "git_blob": "9efc0a395ffea3b143604bac2505b07f4ae45a40",
+      "sha256": "45c77283adaa0c7f57dedd35138a107d3abcfc939b2c86cbe14ec29ec800d35b",
+      "bytes": 19305,
+      "lf_lines": 449,
+      "semantic_read_ranges": [
+        [
+          123,
+          164
+        ],
+        [
+          240,
+          449
+        ]
+      ],
+      "semantic_read_lines": 252,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": ".github/workflows/hepta-public-initial-v2.yml",
+      "git_blob": "fa011bd0614c046de97b488aeb80a733c6ff0f7a",
+      "sha256": "b61ef6559b594823832eefd8be5a826754cef2f321e4d49d9844cd8b5e8e92f3",
+      "bytes": 17812,
+      "lf_lines": 284,
+      "semantic_read_ranges": [
+        [
+          1,
+          224
+        ]
+      ],
+      "semantic_read_lines": 224,
+      "semantic_full_file": false,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/circuit_cell.rs",
+      "git_blob": "3b4ca45c53d2633bf96d2c1b0fca3ed1ae30c114",
+      "sha256": "c968c13d73c116175143d616cd47b6e8d1ab1030bb0192c76bfd08a5e2288339",
+      "bytes": 13379,
+      "lf_lines": 335,
+      "semantic_read_ranges": [
+        [
+          1,
+          335
+        ]
+      ],
+      "semantic_read_lines": 335,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/circuit_cell_binding.rs",
+      "git_blob": "d67f5a628c1729105205564df359ec154240747a",
+      "sha256": "2557725b0e01450791be17dd2af9dcfcacdab5bb00e88efe79343d1ab57d215f",
+      "bytes": 11831,
+      "lf_lines": 289,
+      "semantic_read_ranges": [],
+      "semantic_read_lines": 0,
+      "semantic_full_file": false,
+      "only_identity_or_locator": true,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "bytes": 12226,
+      "lf_lines": 376,
+      "semantic_read_ranges": [
+        [
+          1,
+          376
+        ]
+      ],
+      "semantic_read_lines": 376,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    },
+    {
+      "role": "integration",
+      "ref": "3377c65d771bacc304499ae422c1574b91d3f985",
+      "path": "codex-rs/hepta-agentd/src/neural_cognitive_execution.rs",
+      "git_blob": "fc03c0d66dc4ff5073c21275b1231713b52be4ad",
+      "sha256": "f93d89d7054a2148834dd48b9e1bab08180db7e20088d60537259bacdea0d800",
+      "bytes": 1615,
+      "lf_lines": 53,
+      "semantic_read_ranges": [
+        [
+          1,
+          53
+        ]
+      ],
+      "semantic_read_lines": 53,
+      "semantic_full_file": true,
+      "only_identity_or_locator": false,
+      "byte_identity_freshly_refetched_after_reset": true,
+      "semantic_reading_inherited_from_same_active_task": true
+    }
+  ]
+}

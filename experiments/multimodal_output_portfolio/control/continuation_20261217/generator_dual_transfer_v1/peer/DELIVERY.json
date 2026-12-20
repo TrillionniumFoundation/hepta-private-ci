@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.generator-dual-transfer.independent-math-peer.delivery.v1",
+  "reviewed_proof": {
+    "git_blob": "2da6dd4dcd5d55045fe9d997088ceb201f792e95",
+    "bytes": 7485,
+    "sha256": "6cc7302d170e52f734934b6546ac2fd73cd7838d77e108e7b9d8682eb5df52ac",
+    "lines": 130
+  },
+  "conclusion": "No mathematical blocking issue in the stated common-tree/old-constraint scope. No author-source change requested.",
+  "payloads": [
+    {
+      "name": "GENERATOR_DUAL_TRANSFER_PEER.md",
+      "bytes": 8742,
+      "sha256": "6a84c27af08b34b445b85e93c2d540d82e194f3875e639e26ee90b28974edab0",
+      "git_blob": "01b5abdc629a726d8674e7ad547f7822e37879a2",
+      "lf_lines": 92,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "SAVED_RATIONAL_CHECKS.json",
+      "bytes": 77682,
+      "sha256": "791895f619f59e3efc7a3b831b05e2d05ab3edb97dd3158df5484d897b2ac811",
+      "git_blob": "fc44f3a1bb586dd31ab24775d425d968c1b37ebf",
+      "lf_lines": 3841,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "check_saved_matrices.py",
+      "bytes": 11967,
+      "sha256": "1fa6e407779024c9ab1500fef6c96f3980bebb2aeb5404b420eb2de9af8ff522",
+      "git_blob": "484426e37141cfb8ccba04096d0281f9646ea9d8",
+      "lf_lines": 153,
+      "full_text_readback_equal": true
+    },
+    {
+      "name": "GENERATOR_DUAL_TRANSFER_ZH.original.md",
+      "bytes": 7485,
+      "sha256": "6cc7302d170e52f734934b6546ac2fd73cd7838d77e108e7b9d8682eb5df52ac",
+      "git_blob": "2da6dd4dcd5d55045fe9d997088ceb201f792e95",
+      "lf_lines": 130,
+      "full_text_readback_equal": true
+    }
+  ],
+  "publication_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/generator_dual_transfer_v1/peer/GENERATOR_DUAL_TRANSFER_PEER.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01b5abdc629a726d8674e7ad547f7822e37879a2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/generator_dual_transfer_v1/peer/SAVED_RATIONAL_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc44f3a1bb586dd31ab24775d425d968c1b37ebf"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/generator_dual_transfer_v1/peer/check_saved_matrices.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "484426e37141cfb8ccba04096d0281f9646ea9d8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/generator_dual_transfer_v1/peer/GENERATOR_DUAL_TRANSFER_ZH.original.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2da6dd4dcd5d55045fe9d997088ceb201f792e95"
+    }
+  ],
+  "independent_saved_data": {
+    "passed": true,
+    "assertion_groups": 426,
+    "exact_value_comparisons": 9393,
+    "domains": 2,
+    "contexts_per_domain": 8,
+    "columns_per_context": 45,
+    "E_T_k_equal_w_columns": 720,
+    "b_T_k_equal_one": 16,
+    "old_dual_column_equalities": 720,
+    "audio_lambda_zero_exact": 16,
+    "coefficient_only_change_examples": 4,
+    "proof_all_lines_read": true
+  },
+  "actual_originals": {
+    "matrix": "65a2eaf2c33de1966550cf7c0e3637001e1339d6",
+    "result": "ab3483a1c1107abb223f66c26fdd06ad0343da0f",
+    "final_certificates": "99471c2eb558cfd25eef3725c7a4e2d4f409363e",
+    "exp_intervals": "9de0a1078bb964144a2847a7a8aad533f489e164",
+    "source": "3b0171e0e2e7536327334c4da1776d69988c61f4",
+    "input": "c62fe40373b6dd983e73793d1b15dd303e6ebcc2"
+  },
+  "conditions_preserved": [
+    "Same leaf/chance mapping and new policies still satisfy old E/F.",
+    "Conditional root mass1; global context prior1/8; quality floors are conditional.",
+    "Current generator677d is distinct from original95899 kappa origin.",
+    "Common exponent center and multiplier scale; actual eta1.",
+    "72 full actor inputs and original alias assumptions remain conditions, not claimed new observations.",
+    "New candidate feasibility/complete32floor remains separate from a transported upper bound."
+  ],
+  "execution": {
+    "local_reader": "check_saved_matrices.py",
+    "reader_exit_code": 0,
+    "saved_JSON_hash_Fraction_only": true,
+    "new_model_codec_DP_solver_exp_log_calls": 0,
+    "candidate_import_or_AST": false,
+    "H_or_CI_or_ref": false,
+    "new_generator_execution_or_feasibility_claim": false
+  },
+  "notes": [
+    "Stored exp/log endpoints were reused and checked by exact arithmetic, not recomputed.",
+    "The coefficient examples are algebraic fixtures, not a generated candidate.",
+    "Original proof unchanged; publication/ref remain ROOT responsibility."
+  ]
+}

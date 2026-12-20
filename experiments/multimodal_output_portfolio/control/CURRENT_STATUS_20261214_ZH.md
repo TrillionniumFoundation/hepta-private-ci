@@ -1,8 +1,14 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [3c77b905](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3c77b905cab688c39b51418be96966e3627e845a)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [933af619](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/933af6195a7207b93ab246de3d73ff445a019b53)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
 
 ## 最新实际更新
+
+[生成器更新的对偶迁移](continuation_20261217/generator_dual_transfer_v1/GENERATOR_DUAL_TRANSFER_ZH.md)已完成130行推导及独立426组/9393项精确保存数据核：同一叶/机会/信息约束下，将全部flow乘子同时减Δ可把旧有效控制上界迁到新生成器。原16个audio乘子全零，但新F32候选的反馈、law和32floor前提仍待实际验收。另[五动作Hamilton计数界](continuation_20261217/hamilton_count_bound_v1/COUNT_BOUND_ZH.md)证明max/min<47/2时计数≤10，理想实数策略满足；实际F32须全域误差证明或明确的新guard，未把它回填旧策略类。
+
+[缓存折点与occupancy混合协议](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_ZH.md)及[独立数学审阅](continuation_20261217/same_ce_cached_breakpoint_v2/prepared/PROTOCOL_PEER_ZH.md)已完成：复用已存408个严格指数区间，限定八任务、≤264新DP、零新exp和≤5log。只有完整原矩阵可行与c^-原解/对偶精确相等才能关闭有理LP；c^+与严格log保留真目标区间。新源码正在实现，尚无本协议新运行结果。
+
+[三固定源生产调用链审计](continuation_20261217/three_source_producer_review_v1/THREE_SOURCE_CALL_CHAIN_REVIEW.md)确认整合线已有SmolLM物理forward到ranker的实际链路，并给出[下一决策producer契约](continuation_20261217/three_source_producer_review_v1/NEXT_DECISION_PRODUCER_CONTRACT.md)。同轮UtilityEvaluated早于NeuralSignalCollected；真实资源观察不能自动变成完整四模态质量、条件law及成本预测。覆盖29独有blob/5054去重语义行，不冒称全仓源码全文审完。原一句Rational32完成状态已作唯一文本更正，原稿/差分保留；新记忆模块及4e3实际consumer另续审。
 
 [已完成的Signed32整包工程验收](continuation_20261217/signed32_monotone_ndu_actions_v1/actual/REPORT_ZH.md)实际194项通过、55个必需叶全部覆盖，645成员原包与5×78源码快照均核验保存。随后[原有理底线分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)证明并复算当前16条image/video等号的Q32有损嵌入误拒；[独立Rational32实现](continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md)已随230a推送，完整保留原native优先与原32κ语义。新[whole-crate工程门](continuation_20261217/rational32_monotone_ndu_actions_v1/ROOT_REVIEW_ZH.md)完成ROOT全文及附加独立审阅，80源针/65必需叶已固定；正常run50561642895/job156013341548已排队，实际结果未知，旧194不覆盖新源码。
 
@@ -96,7 +102,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 18. [原有理32底线的精确分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)及[独立数学/保存数据审阅](continuation_20261217/rational32_denominator_bridge_v1/PEER.md)完成：每行D≤2^96、i128分子配原物理Q16，E=Σp a、N=E−65536b、分母65536D精确保留，不舍回Q32。当前两目录的实际全部suffix集合共用62位最小D，固定H2/D16加1/8初态混合有75位充分D；当前16个image/video等号的逐叶Q32误拒反例已精确复算。作者302项与独立13763项/140组全部保存，ROOT核完整账与边界；该域不覆盖任意连续策略/隐藏后验/改生成器。[Rational32新Rust局部接口](continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md)已在全文双审后应用：226行core、383行十叶测试、lib六行导出；原native先验、原receipt/四None/DENY_ALL、公共别名与原continuation、μ0/Γ0义务均保留。ROOT18项文本/整数核和peer132项核完成；[固定230a源码的全NDU工程门](continuation_20261217/rational32_monotone_ndu_actions_v1/ROOT_REVIEW_ZH.md)已完成447行helper/202行workflow的ROOT全文审阅、21/8/16处完整正逆差分及60项静态核；80源针、旧55+新10共65必需叶保持，已随ad814ad7普通push触发run50561642895/job156013341548；新增[独立工程审阅](continuation_20261217/rational32_monotone_ndu_actions_v1/INDEPENDENT_ENGINEERING_PEER_ZH.md)388项核完成。当前仍排队、无实际测试结果，旧194测试不扩大到新接口。
 
-19. [固定677d同CE公共历史组合松弛](continuation_20261217/fixed677d_same_ce_occupancy_v1/SAME_CE_OCCUPANCY_PROTOCOL.md)完成183行推导与完整固定映射：360变量、72flow+40公共别名等式、360最小概率质量+32原质量底线不等式，全部73叶/context及原Q32共同中心保留。ROOT直接原XZ八树独立5606核、作者5167核、peer2877结构核及原baseline全行验算均通过；24等号/8audio正余量不变。还发现72决策发生只有40组保存actor输入，少于64组公共history，已另行源级审阅更紧松弛；原矩阵不静默修改。当前exp/log/优化上界与新actor尚未执行，不能把已建矩阵叫全局最优解。
+19. [固定677d同CE公共历史组合松弛](continuation_20261217/fixed677d_same_ce_occupancy_v1/SAME_CE_OCCUPANCY_PROTOCOL.md)完成183行推导与完整固定映射：360变量、72flow+40公共别名等式、360最小概率质量+32原质量底线不等式，全部73叶/context及原Q32共同中心保留。ROOT直接原XZ八树独立5606核、作者5167核、peer2877结构核及原baseline全行验算均通过；24等号/8audio正余量不变。还发现72决策发生只有40组保存actor输入，少于64组公共history，已另行源级审阅更紧松弛；原矩阵不静默修改。该建模阶段尚未执行exp/log或求解；后继双域DP实际已完成并给出有效上界，结果见本页最新更新，共享NN权重仍未实现松弛策略。
 
 ## 云资源与执行事实
 

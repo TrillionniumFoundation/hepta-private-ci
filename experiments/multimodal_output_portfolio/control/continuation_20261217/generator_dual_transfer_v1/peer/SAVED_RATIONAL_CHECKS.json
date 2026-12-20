@@ -1,0 +1,3841 @@
+{
+  "schema": "hepta.generator-dual-transfer.independent-saved-rational-review.v1",
+  "passed": true,
+  "inputs": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2588,
+      "sha256": "0894f9ed69f9d054f60e2013fbaf0bcc20bcf84b15fd124bbbad312b1bfb87c5",
+      "git_blob": "f2c668326b3e9a2bfec1513f1c52133187d82e05"
+    },
+    "ADMISSION.json": {
+      "bytes": 8901,
+      "sha256": "9549d1c2a16889bcf84efc1ae1ba2f7d820e101caa33559964db56625a1342f3",
+      "git_blob": "3a7974c797d090e73d215c317732e2fca5df0606"
+    },
+    "BASELINE_REPLAY.json": {
+      "bytes": 693,
+      "sha256": "2343ba04308d5a55445b4111e3e0a06011cefd0b7b4248ddd511c7fafdfae1c1",
+      "git_blob": "954e245fe02416a7cabdf8ddd188ffc1c1654f3c"
+    },
+    "EXP_INTERVALS.json": {
+      "bytes": 79338,
+      "sha256": "d4a1d088e9751f9e53cab7303b76308c65e41ad3ebb3a58ea6b2ae8cbb99fc5c",
+      "git_blob": "9de0a1078bb964144a2847a7a8aad533f489e164"
+    },
+    "FINAL_CERTIFICATES.json": {
+      "bytes": 142928,
+      "sha256": "4391c102426bd8e2c2e7da132feef47ad58671ced9c8bb5140b5a88be0d6b8cd",
+      "git_blob": "99471c2eb558cfd25eef3725c7a4e2d4f409363e"
+    },
+    "RECEIPT.json": {
+      "bytes": 1476,
+      "sha256": "ff5833c10c382fa437015ed11c0c68777aa0e5026757add94e2a796cd5a3dfde",
+      "git_blob": "20a2dc1c611301d2b23f3fdafcee898e87df8bd2"
+    },
+    "RESULT.json": {
+      "bytes": 7542,
+      "sha256": "9500a08025d63319afc8bc051385b4c65aed9cb74e2d6e1e78e034979ea7b4e8",
+      "git_blob": "ab3483a1c1107abb223f66c26fdd06ad0343da0f"
+    },
+    "SEARCH.jsonl": {
+      "bytes": 522099,
+      "sha256": "90dbdccda6d8ba6de9de826d2585de88f50283c1ea5fccab973d4c357a780e4e",
+      "git_blob": "8d8471c47e8adaec3164ce9190f7cd3b889e5e30"
+    },
+    "ZERO_CERTIFICATES.json": {
+      "bytes": 140985,
+      "sha256": "78d9cb9896405ab5d5807df32b17f45753888dcde06f03d5e54ef3f77e5549b1",
+      "git_blob": "0142eee8a2a46ae415ae7014723ed4184d942abc"
+    },
+    "baseline_interval.original.json": {
+      "bytes": 1400,
+      "sha256": "3169ae2efc665aa76467292fe8291ed5e1195bceb935cfdf9d11cc0920555bd1",
+      "git_blob": "ea858d5db9ee87d40e69c72cdadef427bd39c784"
+    },
+    "input.original.json": {
+      "bytes": 62071,
+      "sha256": "c87f35493e7290bf148420df62aa44d9f27727ba3dad7df26a230709720ee641",
+      "git_blob": "c62fe40373b6dd983e73793d1b15dd303e6ebcc2"
+    },
+    "interval_core.original.py": {
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "mapping.original.json": {
+      "bytes": 261403,
+      "sha256": "f01eab5190e4ce0cb02c93e6f3cdd02776dae1f02f566969fc92e2e2d05067e5",
+      "git_blob": "65a2eaf2c33de1966550cf7c0e3637001e1339d6"
+    },
+    "source.original.py": {
+      "bytes": 45549,
+      "sha256": "5c45b94074d1b2373ec11c6770affab137776a301ab3c4430681c352f6e53535",
+      "git_blob": "3b0171e0e2e7536327334c4da1776d69988c61f4"
+    },
+    "proof": {
+      "bytes": 7485,
+      "sha256": "6cc7302d170e52f734934b6546ac2fd73cd7838d77e108e7b9d8682eb5df52ac",
+      "git_blob": "2da6dd4dcd5d55045fe9d997088ceb201f792e95"
+    },
+    "codec_constants": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    }
+  },
+  "assertion_groups": 426,
+  "exact_comparisons": 9393,
+  "checks": [
+    {
+      "name": "13 manifest originals plus manifest",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "identity ADMISSION.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity BASELINE_REPLAY.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity EXP_INTERVALS.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity FINAL_CERTIFICATES.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity RECEIPT.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity RESULT.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity SEARCH.jsonl",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity ZERO_CERTIFICATES.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity baseline_interval.original.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity input.original.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity interval_core.original.py",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity mapping.original.json",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "identity source.original.py",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "manifest sum",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "130-line proof identity",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "fixed source/input",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "mapping pin",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "360 variables and584 leaves",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "72 exact node coordinates",
+      "passed": true,
+      "exact_comparisons": 72
+    },
+    {
+      "name": "prior1/8 and common Q32 center",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "saved exponent scale",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "different current/floor centers",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "original32 floor dictionary",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "408 unique saved exponents",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "all584 positive chance coefficients",
+      "passed": true,
+      "exact_comparisons": 584
+    },
+    {
+      "name": "global objective exactly one prior factor",
+      "passed": true,
+      "exact_comparisons": 360
+    },
+    {
+      "name": "public eight sibling aliases",
+      "passed": true,
+      "exact_comparisons": 8
+    },
+    {
+      "name": "feature32 sibling aliases",
+      "passed": true,
+      "exact_comparisons": 32
+    },
+    {
+      "name": "public_history:0 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:0 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:0 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:0 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:0 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:0 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:0 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:0 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:0 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:0 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:0 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:1 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:1 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:1 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:1 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:1 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:1 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:1 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:1 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:1 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:1 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:2 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:2 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:2 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:2 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:2 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:2 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:2 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:2 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:2 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:2 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:3 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:3 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:3 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:3 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:3 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:3 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:3 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:3 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:3 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:3 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:4 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:4 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:4 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:4 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:4 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:4 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:4 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:4 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:4 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:4 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:5 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:5 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:5 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:5 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:5 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:5 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:5 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:5 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:5 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:5 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:6 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:6 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:6 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:6 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:6 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:6 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:6 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:6 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:6 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:6 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:7 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 14
+    },
+    {
+      "name": "public_history:7 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_history:7 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "public_history:7 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:7 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:7 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:7 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "public_history:7 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history:7 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_history:7 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:0 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:0 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:0 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:0 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:0 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:0 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:0 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:0 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:0 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:0 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:1 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:1 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:1 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:1 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:1 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:1 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:1 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:1 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:1 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:1 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:2 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:2 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:2 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:2 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:2 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:2 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:2 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:2 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:2 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:2 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:3 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:3 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:3 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:3 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:3 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:3 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:3 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:3 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:3 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:3 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:4 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:4 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:4 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:4 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:4 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:4 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:4 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:4 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:4 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:4 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:5 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:5 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:5 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:5 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:5 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:5 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:5 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:5 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:5 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:5 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:6 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:6 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:6 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:6 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:6 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:6 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:6 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:6 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:6 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:6 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:7 E^T k=w",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 b^T k=1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 w root-refine0 others1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 alias k/rhs0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 saved baseline E",
+      "passed": true,
+      "exact_comparisons": 29
+    },
+    {
+      "name": "actor_feature:7 multiplier dimensions",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actor_feature:7 nonnegative inequality multipliers",
+      "passed": true,
+      "exact_comparisons": 49
+    },
+    {
+      "name": "actor_feature:7 actual audio lambda0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 conditional Q mode0",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 original kappa mode0",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:7 quality multiplier placement0",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 conditional Q mode1",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 original kappa mode1",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:7 quality multiplier placement1",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 conditional Q mode2",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 original kappa mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:7 quality multiplier placement2",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 conditional Q mode3",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 original kappa mode3",
+      "passed": true,
+      "exact_comparisons": 2
+    },
+    {
+      "name": "actor_feature:7 quality multiplier placement3",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature:7 original dual all columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_feature:7 original dual objective",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "16 audio multipliers exactly0",
+      "passed": true,
+      "exact_comparisons": 16
+    },
+    {
+      "name": "public_history global saved lower",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history saved center-log subtraction",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_history saved two-rounding difference",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature global saved lower",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature saved center-log subtraction",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_feature saved two-rounding difference",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "0.768499552961384322 is upward18decimal",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "public_historynonzero_video_lambda coefficient-domain",
+      "passed": true,
+      "exact_comparisons": 365
+    },
+    {
+      "name": "public_historynonzero_video_lambda exact max-leafDelta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_historynonzero_video_lambda all45 transferred columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_historynonzero_video_lambda Dnew=D-Delta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_historynonzero_video_lambda root-only violates40childcolumns",
+      "passed": true,
+      "exact_comparisons": 40
+    },
+    {
+      "name": "public_historynegative_Delta coefficient-domain",
+      "passed": true,
+      "exact_comparisons": 365
+    },
+    {
+      "name": "public_historynegative_Delta exact max-leafDelta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "public_historynegative_Delta all45 transferred columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "public_historynegative_Delta Dnew=D-Delta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_featurenonzero_video_lambda coefficient-domain",
+      "passed": true,
+      "exact_comparisons": 365
+    },
+    {
+      "name": "actor_featurenonzero_video_lambda exact max-leafDelta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_featurenonzero_video_lambda all45 transferred columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_featurenonzero_video_lambda Dnew=D-Delta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_featurenonzero_video_lambda root-only violates40childcolumns",
+      "passed": true,
+      "exact_comparisons": 40
+    },
+    {
+      "name": "actor_featurenegative_Delta coefficient-domain",
+      "passed": true,
+      "exact_comparisons": 365
+    },
+    {
+      "name": "actor_featurenegative_Delta exact max-leafDelta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "actor_featurenegative_Delta all45 transferred columns",
+      "passed": true,
+      "exact_comparisons": 45
+    },
+    {
+      "name": "actor_featurenegative_Delta Dnew=D-Delta",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "audio one-sided5/8 sharp example",
+      "passed": true,
+      "exact_comparisons": 1
+    },
+    {
+      "name": "two RNE half-cell errors sharp",
+      "passed": true,
+      "exact_comparisons": 3
+    },
+    {
+      "name": "actual audio mode2",
+      "passed": true,
+      "exact_comparisons": 2
+    }
+  ],
+  "matrix_summary": [
+    {
+      "domain": "public_history",
+      "context": 0,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "5424376171837995178570303000485050795502820982158449823463977",
+        "6427752177035961102167848369364650410088811975131171341205504"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 1,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "539675752974786133703403058900615391203656536502999853922322809579",
+        "626946877967645056002696510326904589374037498024356624692831846400"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 2,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "562714887749693470759726829163234236588390725780869376817248592671",
+        "626946877967645056002696510326904589374037498024356624692831846400"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 3,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "1071632784265774243581100857969247840907272791759201727218212979457",
+        "1253893755935290112005393020653809178748074996048713249385663692800"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 4,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "2807929198108602764288466047616146494349131586849062335767925",
+        "3213876088517980551083924184682325205044405987565585670602752"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 5,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "118284976352272527419918263485613666273332410563525035049190946961",
+        "139321528437254456889488113405978797638674999560968138820629299200"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 6,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "1365874069486161163837539496638491536124632058155855817078367",
+        "1606938044258990275541962092341162602522202993782792835301376"
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 7,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 5,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "2769346441864941009564225995073312497753505447122909919236911",
+        "3213876088517980551083924184682325205044405987565585670602752"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 0,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "5424376171837995178570303000485050795502820982158449823463977",
+        "6427752177035961102167848369364650410088811975131171341205504"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 1,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "16906435220250750832274526196964840045909238479160846144059659967",
+        "19592089936488908000084265947715768417938671813261144521650995200"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 2,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "1125749161261736786145903012010308651228096517796708117418319751801",
+        "1253893755935290112005393020653809178748074996048713249385663692800"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 3,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "42906392960726942363895732528540304224357955092286363953117263647",
+        "50155750237411604480215720826152367149922999841948529975426547712"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 4,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "2807929198108602764288466047616146494349131586849062335767925",
+        "3213876088517980551083924184682325205044405987565585670602752"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 5,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "532823824875491565626929150631117757103372876444835933660511415283",
+        "626946877967645056002696510326904589374037498024356624692831846400"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 6,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "1365874069486161163837539496638491536124632058155855817078367",
+        "1606938044258990275541962092341162602522202993782792835301376"
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 7,
+      "columns": 45,
+      "flow_rows": 9,
+      "alias_rows": 20,
+      "b_dot_k": [
+        "1",
+        "1"
+      ],
+      "w": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D": [
+        "2769346441864941009564225995073312497753505447122909919236911",
+        "3213876088517980551083924184682325205044405987565585670602752"
+      ]
+    }
+  ],
+  "actual_sixteen_quality_multipliers": [
+    {
+      "domain": "public_history",
+      "context": 0,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 1,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4096",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 2,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4096",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 3,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4096",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 4,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 5,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "8192",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 6,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "public_history",
+      "context": 7,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 0,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 1,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "16384",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 2,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4096",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 3,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "4096",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 4,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 5,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "16384",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 6,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "domain": "actor_feature",
+      "context": 7,
+      "quality_lambda": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "coefficient_only_examples": [
+    {
+      "domain": "public_history",
+      "context": 1,
+      "kind": "nonzero_video_lambda",
+      "old_minus_new_e": [
+        "1",
+        "4096"
+      ],
+      "video_quality_increase": [
+        "1",
+        "1048576"
+      ],
+      "video_lambda": [
+        "4096",
+        "1"
+      ],
+      "Delta": [
+        "17",
+        "4096"
+      ],
+      "objective_difference": [
+        "-17",
+        "4096"
+      ],
+      "transferred_columns": 45,
+      "root_only_violating_columns": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "actual_generator_or_exponent_claim": false
+    },
+    {
+      "domain": "public_history",
+      "context": 1,
+      "kind": "negative_Delta",
+      "old_minus_new_e": [
+        "-1",
+        "2048"
+      ],
+      "video_quality_increase": [
+        "0",
+        "1"
+      ],
+      "video_lambda": [
+        "4096",
+        "1"
+      ],
+      "Delta": [
+        "-1",
+        "2048"
+      ],
+      "objective_difference": [
+        "1",
+        "2048"
+      ],
+      "transferred_columns": 45,
+      "root_only_violating_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual_generator_or_exponent_claim": false
+    },
+    {
+      "domain": "actor_feature",
+      "context": 1,
+      "kind": "nonzero_video_lambda",
+      "old_minus_new_e": [
+        "1",
+        "4096"
+      ],
+      "video_quality_increase": [
+        "1",
+        "1048576"
+      ],
+      "video_lambda": [
+        "16384",
+        "1"
+      ],
+      "Delta": [
+        "65",
+        "4096"
+      ],
+      "objective_difference": [
+        "-65",
+        "4096"
+      ],
+      "transferred_columns": 45,
+      "root_only_violating_columns": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "actual_generator_or_exponent_claim": false
+    },
+    {
+      "domain": "actor_feature",
+      "context": 1,
+      "kind": "negative_Delta",
+      "old_minus_new_e": [
+        "-1",
+        "2048"
+      ],
+      "video_quality_increase": [
+        "0",
+        "1"
+      ],
+      "video_lambda": [
+        "16384",
+        "1"
+      ],
+      "Delta": [
+        "-1",
+        "2048"
+      ],
+      "objective_difference": [
+        "1",
+        "2048"
+      ],
+      "transferred_columns": 45,
+      "root_only_violating_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual_generator_or_exponent_claim": false
+    }
+  ],
+  "actual_feature_CE_upper": [
+    "4823949877537793907594544195830906092649571087316052715715",
+    "6277101735386680763835789423207666416102355444464034512896"
+  ],
+  "upward18decimal": "0.768499552961384322",
+  "exponent_center": [
+    "1331226023",
+    "2147483648"
+  ],
+  "context_prior": [
+    "1",
+    "8"
+  ],
+  "rounding_example": {
+    "old_true": [
+      "5",
+      "8589934592"
+    ],
+    "new_true": [
+      "7",
+      "8589934592"
+    ],
+    "old_q32": [
+      "1",
+      "2147483648"
+    ],
+    "new_q32": [
+      "1",
+      "1073741824"
+    ],
+    "extra": [
+      "1",
+      "4294967296"
+    ]
+  },
+  "scope": {
+    "proof_full_lines": 130,
+    "saved_source_read_ranges": [
+      [
+        344,
+        550
+      ],
+      [
+        623,
+        748
+      ]
+    ],
+    "source_full_semantic_read": false,
+    "codec_read_ranges": [
+      [
+        8,
+        8
+      ],
+      [
+        277,
+        291
+      ]
+    ],
+    "saved_exponent_log_enclosures_recomputed": false,
+    "new_model_DP_solver_exp_log_calls": 0,
+    "candidate_import_AST_H_CI_ref": false
+  },
+  "reader_notes": [
+    "Initial broad JSON display was truncated; bounded reads followed.",
+    "Two guessed local directory names were absent; matrix located via actual INPUT.",
+    "Delegation unavailable due thread limit; no subagent result is claimed."
+  ]
+}
