@@ -119,6 +119,10 @@ impl AgentdState {
         // not gate core Agent readiness. The required cognitive owner is
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
+        let chain_observation_v4 = matches!(
+            &method,
+            crate::AgentdMethod::AutomationReconcileEffectV4 { .. }
+        );
         let payload = match method {
             crate::AgentdMethod::MemoryCellReadStart { request } => {
                 self.native_memory_control(NativeMemoryOperation::Start(request))
@@ -190,6 +194,14 @@ impl AgentdState {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_V4,
                             /*major*/ 1,
                             /*minor*/ 0,
                         )
@@ -757,19 +769,24 @@ impl AgentdState {
                 };
                 let wire_payload = decode_effect_wire_hex(&wire_payload_hex)?;
                 let receipt = host
-                    .execute(
+                    .execute_ordinary(
+                        self,
                         store,
                         &intent,
                         &wire_payload,
                         &signed_grant,
                         &command_id,
-                        now_ms()?,
                     )
                     .await?;
                 self.fence_after_durable_change()?;
                 AgentdPayload::AutomationEffect(effect_snapshot(receipt)?)
             }
             crate::AgentdMethod::AutomationReconcileEffect {
+                run_id,
+                step_id,
+                attempt,
+            }
+            | crate::AgentdMethod::AutomationReconcileEffectV4 {
                 run_id,
                 step_id,
                 attempt,
@@ -798,30 +815,42 @@ impl AgentdState {
                     );
                 };
                 let result = host
-                    .reconcile(store, &run_id, &step_id, attempt, now_ms()?)
+                    .reconcile_ordinary(self, store, &run_id, &step_id, attempt, now_ms()?)
                     .await?;
                 self.fence_after_durable_change()?;
-                let snapshot = match result {
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Observed(
+                let (state, effect, chain) = match result {
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Observed {
                         receipt,
-                    ) => crate::AutomationEffectReconcileSnapshot {
-                        state: crate::AutomationEffectReconcileState::Terminal,
-                        effect: Some(effect_snapshot(*receipt)?),
-                    },
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
-                        crate::AutomationEffectReconcileSnapshot {
-                            state: crate::AutomationEffectReconcileState::Indeterminate,
-                            effect: None,
-                        }
-                    }
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => {
-                        crate::AutomationEffectReconcileSnapshot {
-                            state: crate::AutomationEffectReconcileState::ProvenAbsent,
-                            effect: None,
-                        }
-                    }
+                        chain,
+                    } => (
+                        crate::AutomationEffectReconcileState::Terminal,
+                        Some(effect_snapshot(*receipt)?),
+                        chain,
+                    ),
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => (
+                        crate::AutomationEffectReconcileState::Indeterminate,
+                        None,
+                        None,
+                    ),
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => (
+                        crate::AutomationEffectReconcileState::ProvenAbsent,
+                        None,
+                        None,
+                    ),
                 };
-                AgentdPayload::AutomationEffectReconcile(snapshot)
+                if chain_observation_v4 {
+                    AgentdPayload::AutomationEffectReconcileV4(Box::new(
+                        crate::AutomationEffectReconcileSnapshotV4 {
+                            state,
+                            effect,
+                            chain,
+                        },
+                    ))
+                } else {
+                    AgentdPayload::AutomationEffectReconcile(
+                        crate::AutomationEffectReconcileSnapshot { state, effect },
+                    )
+                }
             }
             crate::AgentdMethod::AutomationListPageV1 { limit, after } => {
                 require_automation_ready(

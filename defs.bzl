@@ -208,6 +208,7 @@ def codex_rust_crate(
         integration_test_dependency_replacements = {},
         integration_test_args = [],
         unit_test_args = [],
+        unit_test_runfile_env = None,
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
@@ -267,6 +268,10 @@ def codex_rust_crate(
             replacements keyed by generated integration test target name.
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
+        unit_test_runfile_env: Optional complete runfile environment for library
+            unit tests. Omitted by default to retain generated CARGO_BIN_EXE_*
+            bindings. An explicit mapping may be platform-selectable and must
+            retain any extra binary bindings required by the unit tests.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
         integration_test_timeout: Optional default Bazel timeout for
             integration test targets generated from `tests/*.rs`.
@@ -449,7 +454,7 @@ def codex_rust_crate(
         workspace_root_test(
             name = unit_test_name,
             env = test_env,
-            runfile_env = unit_test_cargo_env_runfiles,
+            runfile_env = unit_test_cargo_env_runfiles if unit_test_runfile_env == None else unit_test_runfile_env,
             test_bin = ":" + unit_test_binary,
             windows_required_test_namespaces = windows_unit_test_namespaces,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",

@@ -14,6 +14,8 @@ pub const AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2: &str = "automation.calendar_
 pub const AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1: &str = "automation.list_page_v1";
 
 pub const AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT: &str = "automation.external_effect";
+pub const AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_V4: &str =
+    "automation.external_effect.chain_observation_v4";
 pub const AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1: &str = "intelligence.canonical_v1";
 pub const MAX_AGENTD_CAPABILITIES: usize = 64;
 pub const MAX_AGENTD_CAPABILITY_ID_BYTES: usize = 128;

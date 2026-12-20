@@ -1,7 +1,130 @@
 load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_cc//cc:defs.bzl", "cc_binary")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules/testing:foreign_platform_binary.bzl", "foreign_platform_binary")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
+
+# Linux CI runs the original C fixtures with a dynamic GNU loader. Keep that
+# ABI for musl Rust tests too, while preserving the tested target's CPU. The
+# pinned LLVM musl C toolchain otherwise forces a static executable.
+config_setting(
+    name = "pon-native-linux-x86_64",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:linux",
+    ],
+)
+
+config_setting(
+    name = "pon-native-linux-aarch64",
+    constraint_values = [
+        "@platforms//cpu:aarch64",
+        "@platforms//os:linux",
+    ],
+)
+
+_PON_NATIVE_COMPATIBILITY = select({
+    ":pon-native-linux-x86_64": [],
+    ":pon-native-linux-aarch64": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+_PON_NATIVE_GNU_PLATFORM = select({
+    ":pon-native-linux-x86_64": "@llvm//platforms:linux_x86_64_gnu.2.28",
+    ":pon-native-linux-aarch64": "@llvm//platforms:linux_aarch64_gnu.2.28",
+    "//conditions:default": "@llvm//platforms:linux_x86_64_gnu.2.28",
+})
+
+_UNIT_TEST_EXTRA_BINARIES = [
+    "//codex-rs/cli:codex",
+    "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+]
+
+_PON_NATIVE_FIXTURE_RUNFILES = {
+    ":pon-native-pipe-runfile": "HEPTA_PON_TEST_PIPE_FIXTURE",
+    ":pon-native-preload-runfile": "HEPTA_PON_TEST_PRELOAD_FIXTURE",
+}
+
+_UNIT_TEST_RUNFILE_ENV = {
+    "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+    "//codex-rs/hepta-infer-worker-host:hepta-joint-propose": "CARGO_BIN_EXE_hepta-joint-propose",
+}
+
+_PON_UNIT_TEST_RUNFILE_ENV = {
+    key: value
+    for bindings in [
+        _UNIT_TEST_RUNFILE_ENV,
+        _PON_NATIVE_FIXTURE_RUNFILES,
+    ]
+    for key, value in bindings.items()
+}
+
+_COGNITIVE_QUALIFICATION_RUNFILE_ENV = {
+    "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+}
+
+_PON_COGNITIVE_QUALIFICATION_RUNFILE_ENV = {
+    key: value
+    for bindings in [
+        _COGNITIVE_QUALIFICATION_RUNFILE_ENV,
+        _PON_NATIVE_FIXTURE_RUNFILES,
+    ]
+    for key, value in bindings.items()
+}
+
+cc_binary(
+    name = "pon-native-pipe-fixture-bin",
+    testonly = True,
+    srcs = ["tests/fixtures/pon_pipe.c"],
+    copts = [
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _PON_NATIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+)
+
+cc_binary(
+    name = "pon-native-preload-fixture.so",
+    testonly = True,
+    srcs = ["tests/fixtures/pon_preload.c"],
+    copts = [
+        "-std=c11",
+        "-fPIC",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    linkshared = True,
+    tags = ["manual"],
+    target_compatible_with = _PON_NATIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+)
+
+foreign_platform_binary(
+    name = "pon-native-pipe-runfile",
+    testonly = True,
+    binary = ":pon-native-pipe-fixture-bin",
+    platform = _PON_NATIVE_GNU_PLATFORM,
+    tags = ["manual"],
+    target_compatible_with = _PON_NATIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+)
+
+foreign_platform_binary(
+    name = "pon-native-preload-runfile",
+    testonly = True,
+    binary = ":pon-native-preload-fixture.so",
+    platform = _PON_NATIVE_GNU_PLATFORM,
+    tags = ["manual"],
+    target_compatible_with = _PON_NATIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+)
 
 _UNIT_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-test-lib",
@@ -27,6 +150,8 @@ _HOS2_NOTES_FIXTURES = [
 ]
 
 _ORIGINAL_TEST_COMPILE_INPUTS = [
+    "tests/fixtures/pon_pipe.c",
+    "tests/fixtures/pon_preload.c",
     "src/cognitive_three_generation_support.rs",
     "tests/fixtures/android-bound-text-v1.json",
     "tests/support/neuron_generation.rs",
@@ -56,10 +181,12 @@ codex_rust_crate(
         "//scripts/memory_cell_native:native_tick_interop.py",
     ],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
-    unit_test_extra_binaries = [
-        "//codex-rs/cli:codex",
-        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
-    ],
+    unit_test_extra_binaries = _UNIT_TEST_EXTRA_BINARIES,
+    unit_test_runfile_env = select({
+        ":pon-native-linux-x86_64": _PON_UNIT_TEST_RUNFILE_ENV,
+        ":pon-native-linux-aarch64": _PON_UNIT_TEST_RUNFILE_ENV,
+        "//conditions:default": _UNIT_TEST_RUNFILE_ENV,
+    }),
     windows_unit_test_namespaces = ["prompt_runtime::tests::"],
 )
 
@@ -131,9 +258,11 @@ rust_test(
 workspace_root_test(
     name = "hepta-agentd-cognitive-write-qualification-test",
     args = ["runtime::tests::qualification_"],
-    runfile_env = {
-        "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
-    },
+    runfile_env = select({
+        ":pon-native-linux-x86_64": _PON_COGNITIVE_QUALIFICATION_RUNFILE_ENV,
+        ":pon-native-linux-aarch64": _PON_COGNITIVE_QUALIFICATION_RUNFILE_ENV,
+        "//conditions:default": _COGNITIVE_QUALIFICATION_RUNFILE_ENV,
+    }),
     test_bin = ":hepta-agentd-cognitive-write-qualification-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )

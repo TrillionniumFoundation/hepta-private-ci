@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 mod authbus;
+mod automation_chain_observation;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
@@ -16,7 +17,12 @@ pub use authbus::AuthBusTextState;
 pub use authbus::AuthBusTextStatus;
 pub use authbus::ObjectiveRunAdmission;
 pub use authbus::ObjectiveStartOutcome;
+pub use automation_chain_observation::AUTOMATION_EFFECT_CHAIN_OBSERVATION_VERSION;
+pub use automation_chain_observation::AutomationEffectChainObservation;
+pub use automation_chain_observation::AutomationEffectTaskAcceptanceV1;
+pub use automation_chain_observation::ExpectedAutomationTaskAcceptanceV1;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
+pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_V4;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1;
 pub use capabilities::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
@@ -383,6 +389,25 @@ impl AgentdRequest {
         }
     }
 
+    pub fn automation_reconcile_effect_v4(
+        request_id: u64,
+        spawn_generation: u64,
+        run_id: String,
+        step_id: String,
+        attempt: u32,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::AutomationReconcileEffectV4 {
+                run_id,
+                step_id,
+                attempt,
+            },
+        }
+    }
+
     pub fn automation_list(request_id: u64, spawn_generation: u64, limit: u16) -> Self {
         Self {
             schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
@@ -709,6 +734,11 @@ pub enum AgentdMethod {
         step_id: String,
         attempt: u32,
     },
+    AutomationReconcileEffectV4 {
+        run_id: String,
+        step_id: String,
+        attempt: u32,
+    },
     AutomationListPageV1 {
         limit: u16,
         after: Option<AutomationTaskCursorV1>,
@@ -774,6 +804,16 @@ pub struct AutomationEffectReconcileSnapshot {
     pub effect: Option<AutomationEffectSnapshot>,
 }
 
+/// Explicit versioned observation wire. The original closed reconcile response
+/// remains unchanged; this snapshot grants no effect or model-install authority.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationEffectReconcileSnapshotV4 {
+    pub state: AutomationEffectReconcileState,
+    pub effect: Option<AutomationEffectSnapshot>,
+    pub chain: Option<Box<AutomationEffectChainObservation>>,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct AgentdResponse {
@@ -824,6 +864,7 @@ pub enum AgentdPayload {
     AutomationTask(AutomationTask),
     AutomationEffect(AutomationEffectSnapshot),
     AutomationEffectReconcile(AutomationEffectReconcileSnapshot),
+    AutomationEffectReconcileV4(Box<AutomationEffectReconcileSnapshotV4>),
     AutomationTasksPageV1(AutomationTaskPageV1),
     AutomationTasks {
         tasks: Vec<AutomationTask>,

@@ -637,6 +637,38 @@ impl AgentdClient {
         }
     }
 
+    pub async fn automation_reconcile_effect_v4(
+        &self,
+        run_id: String,
+        step_id: String,
+        attempt: u32,
+    ) -> Result<crate::AutomationEffectReconcileSnapshotV4, AgentdError> {
+        let capabilities = self.capabilities().await?;
+        let supported = capabilities.capabilities.iter().any(|capability| {
+            capability.id == crate::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_V4
+                && capability.major == 1
+        });
+        if !supported {
+            return Err(AgentdError::Protocol(
+                "agentd does not advertise versioned automation Chain observation".to_string(),
+            ));
+        }
+        match self
+            .send(AgentdRequest::automation_reconcile_effect_v4(
+                self.request_id(),
+                self.spawn_generation,
+                run_id,
+                step_id,
+                attempt,
+            ))
+            .await?
+            .payload
+        {
+            AgentdPayload::AutomationEffectReconcileV4(receipt) => Ok(*receipt),
+            payload => unexpected(payload),
+        }
+    }
+
     pub async fn automation_cancel(
         &self,
         task_id: AutomationTaskId,
