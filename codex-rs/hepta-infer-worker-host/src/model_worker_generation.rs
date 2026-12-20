@@ -26,6 +26,10 @@ use super::ModelDriver;
 use super::ModelManifest;
 use super::WorkerRequest;
 
+#[path = "model_worker_local_candidate.rs"]
+mod local_candidate;
+pub use local_candidate::LocalCandidateCompletionErrorV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum GenerationWorkerInterpretationV1 {
     Refined {
@@ -109,6 +113,9 @@ pub struct GenerationWorkerSessionV1 {
     worker_generation: u64,
     manifest: ModelManifest,
     used_requests: BTreeSet<String>,
+    last_candidate: Option<GenerationWorkerStepReceiptV1>,
+    local_preparation:
+        Option<codex_hepta_infer_core::durable_control::local_candidate::LocalCandidateRecordV1>,
 }
 
 impl GenerationWorkerSessionV1 {
@@ -126,6 +133,8 @@ impl GenerationWorkerSessionV1 {
             worker_generation: worker.generation,
             manifest: loaded.manifest.clone(),
             used_requests: BTreeSet::new(),
+            last_candidate: None,
+            local_preparation: None,
         })
     }
 
@@ -238,12 +247,19 @@ impl GenerationWorkerSessionV1 {
                 });
             }
         };
-        Ok(GenerationWorkerStepReceiptV1 {
+        let receipt = GenerationWorkerStepReceiptV1 {
             decision,
             execution,
             evidence,
             after: self.snapshot(),
             phase: self.phase(),
-        })
+        };
+        if matches!(
+            evidence.interpretation,
+            GenerationWorkerInterpretationV1::Refined { .. }
+        ) {
+            self.last_candidate = Some(receipt.clone());
+        }
+        Ok(receipt)
     }
 }

@@ -1,0 +1,6589 @@
+{
+  "elapsed_seconds": 1.5334371800017834,
+  "failure_examples": {
+    "nonunique": {
+      "admission_rejection": "global implicit-root uniqueness contract fails",
+      "equation": "y=2*tanh(y)",
+      "roots": [
+        -1.9150080481545375,
+        0.0,
+        1.9150080481545375
+      ]
+    },
+    "unique_but_nonmonotone": {
+      "admission_rejection": "global continuation-monotonicity contract fails",
+      "alpha": 0.25,
+      "bellman_failure": "A child choosing utility .01 rather than 0 lowers the parent's recursive utility; replacing continuation by its local maximum is invalid.",
+      "beta": 2.0,
+      "c": 0.0,
+      "h": 1.0,
+      "minus_edge_derivative_at_zero": -0.6666666666666666,
+      "p": 0.5,
+      "root_after_improving_minus_child_from_zero_to_point01": -0.006666522637574612,
+      "root_before": 0.0
+    }
+  },
+  "feasibility": {
+    "noninteger_budget_rejected": true,
+    "overspending_action_rejected_before_transition": true,
+    "unavailable_candidate_delivery_rejected": true,
+    "zero_budget_only_stop": true
+  },
+  "mixture": {
+    "action_A_outcomes": [
+      1.4,
+      -0.2
+    ],
+    "action_B_outcomes": [
+      0.1,
+      0.9
+    ],
+    "alpha": 0.25,
+    "beta": 0.1,
+    "c": 0.03,
+    "common_binary_event_probability": 0.6,
+    "difference": 0.006730019311851576,
+    "h": 0.4,
+    "mix_after_recursion": 0.6219139500207111,
+    "mix_before_recursion": 0.6286439693325627,
+    "portfolio_outcomes_before_recursion": [
+      0.6199999999999999,
+      0.46
+    ],
+    "scope": "Deterministic mixing of payouts under the SAME common binary event; not an unobserved four-outcome randomized action lottery.",
+    "weight": 0.4
+  },
+  "numpy": "2.3.5",
+  "operator_checks": [
+    {
+      "bernoulli_mean": 0.0,
+      "bernoulli_variance": 0.29999999999999993,
+      "branch_reconstruction_max_abs": 6.661338147750939e-16,
+      "central_difference": {
+        "alpha": 0.18503957668336565,
+        "beta": -0.2333327961845377,
+        "c": 0.31552571526649587,
+        "h": 0.13111107076690942,
+        "p": -1.3876388611222532,
+        "v_minus": 0.8330487742458369,
+        "v_plus": 0.21870360983888834
+      },
+      "inputs": {
+        "alpha": 0.25,
+        "beta": 0.08,
+        "c": 0.02,
+        "h": 0.3,
+        "p": 0.2,
+        "v_minus": 0.9,
+        "v_plus": -0.4
+      },
+      "max_gradient_error": 1.0056144805759004e-10,
+      "omit_probability_normalization_error": 0.020360761807112215,
+      "operator": {
+        "admission_den_margin": 0.925,
+        "admission_edge_margin": 0.1824728781598347,
+        "den": 0.950794136610744,
+        "float_residual_bound": 5.851175400051501e-16,
+        "iterations": 46,
+        "p_without_z_normalization": -1.3672780993728628,
+        "partials": {
+          "alpha": 0.1850395765828042,
+          "beta": -0.2333327962132603,
+          "c": 0.31552571523989137,
+          "h": 0.13111107078444895,
+          "p": -1.387638861179975,
+          "v_minus": 0.8330487742573054,
+          "v_plus": 0.21870360987566603
+        },
+        "residual": 5.412337245047638e-16,
+        "y": 0.6722355197524823,
+        "z": -0.949385766342288
+      }
+    },
+    {
+      "bernoulli_mean": 0.0,
+      "bernoulli_variance": 0.49999999999999994,
+      "branch_reconstruction_max_abs": 1.1657341758564144e-15,
+      "central_difference": {
+        "alpha": 0.3821346347021581,
+        "beta": 0.2630332757713738,
+        "c": 0.5246285120885652,
+        "h": 0.12068876263926497,
+        "p": 0.9645341717823274,
+        "v_minus": 0.2791499643772788,
+        "v_plus": 0.7701070599497316
+      },
+      "inputs": {
+        "alpha": 0.2,
+        "beta": -0.07,
+        "c": -0.01,
+        "h": 0.5,
+        "p": 0.75,
+        "v_minus": 0.2,
+        "v_plus": 1.1
+      },
+      "max_gradient_error": 1.4681911242320211e-10,
+      "omit_probability_normalization_error": 0.020202849963648073,
+      "operator": {
+        "admission_den_margin": 0.9,
+        "admission_edge_margin": 0.2285669647506472,
+        "den": 0.9530553304657198,
+        "float_residual_bound": 1.133352670971514e-15,
+        "iterations": 45,
+        "p_without_z_normalization": 0.9443313218343854,
+        "partials": {
+          "alpha": 0.38213463463995384,
+          "beta": 0.26303327566905316,
+          "c": 0.524628512130214,
+          "h": 0.12068876249244585,
+          "p": 0.9645341717980335,
+          "v_minus": 0.27914996436814704,
+          "v_plus": 0.770107059892281
+        },
+        "residual": 1.0200174038743626e-15,
+        "y": 0.9252911215171993,
+        "z": 0.5511351921262151
+      }
+    },
+    {
+      "bernoulli_mean": 0.0,
+      "bernoulli_variance": 0.4,
+      "branch_reconstruction_max_abs": 1.6332421526321639e-15,
+      "central_difference": {
+        "alpha": 0.0020660938625759184,
+        "beta": -6.652664530371055e-11,
+        "c": 0.4545441739880681,
+        "h": 0.012913174629591849,
+        "p": 0.0,
+        "v_minus": 0.525058370704802,
+        "v_plus": 0.6113020639085357
+      },
+      "inputs": {
+        "alpha": 0.3,
+        "beta": 0.12,
+        "c": 0.01,
+        "h": 0.4,
+        "p": 0.5,
+        "v_minus": 0,
+        "v_plus": 0
+      },
+      "max_gradient_error": 1.5072700119272975e-10,
+      "omit_probability_normalization_error": 0.0,
+      "operator": {
+        "admission_den_margin": 0.88,
+        "admission_edge_margin": 0.46205266807797946,
+        "den": 0.880002479300036,
+        "float_residual_bound": 1.855956991627459e-15,
+        "iterations": 46,
+        "p_without_z_normalization": 0.0,
+        "partials": {
+          "alpha": 0.0020660937118489172,
+          "beta": 0.0,
+          "c": 0.45454417391887875,
+          "h": 0.012913174631858655,
+          "p": 0.0,
+          "v_minus": 0.5250583707962976,
+          "v_plus": 0.6113020640008993
+        },
+        "residual": 1.6332421526321639e-15,
+        "y": 0.004545450276669612,
+        "z": 0.0
+      }
+    },
+    {
+      "bernoulli_mean": 0.0,
+      "bernoulli_variance": 0.2,
+      "branch_reconstruction_max_abs": 1.887379141862766e-15,
+      "central_difference": {
+        "alpha": 0.020345757405226816,
+        "beta": 0.15369244062979348,
+        "c": 0.192390446744628,
+        "h": 0.012419124520435252,
+        "p": 0.9648118451582864,
+        "v_minus": 0.5703082713567897,
+        "v_plus": 0.3916439620652023
+      },
+      "inputs": {
+        "alpha": -0.2,
+        "beta": 0.09,
+        "c": -0.02,
+        "h": 0.2,
+        "p": 0.4,
+        "v_minus": -0.3,
+        "v_plus": 0.7
+      },
+      "max_gradient_error": 1.160241885206359e-10,
+      "omit_probability_normalization_error": 0.0028596119360843053,
+      "operator": {
+        "admission_den_margin": 0.96,
+        "admission_edge_margin": 0.38028198792981405,
+        "den": 1.0395526569366247,
+        "float_residual_bound": 1.802486111757151e-15,
+        "iterations": 43,
+        "p_without_z_normalization": 0.961952233325843,
+        "partials": {
+          "alpha": 0.02034575736504061,
+          "beta": 0.1536924406322718,
+          "c": 0.1923904466651686,
+          "h": 0.01241912463645944,
+          "p": 0.9648118452619273,
+          "v_minus": 0.5703082713489036,
+          "v_plus": 0.39164396197693935
+        },
+        "residual": -1.730386667286865e-15,
+        "y": 0.1061493274256868,
+        "z": 1.0954451150103321
+      }
+    },
+    {
+      "bernoulli_mean": 0.0,
+      "bernoulli_variance": 0.5000000000000001,
+      "branch_reconstruction_max_abs": 2.220446049250313e-16,
+      "central_difference": {
+        "alpha": -0.2900216066525907,
+        "beta": 0.5054715407071253,
+        "c": 0.5568036684167055,
+        "h": -0.07615374877922854,
+        "p": 3.3815481681076505,
+        "v_minus": 0.9416209173107591,
+        "v_plus": 0.17198641947824275
+      },
+      "inputs": {
+        "alpha": 0.28,
+        "beta": 0.1,
+        "c": 0,
+        "h": 0.5,
+        "p": 0.15,
+        "v_minus": -1,
+        "v_plus": 2
+      },
+      "max_gradient_error": 1.666684568135679e-10,
+      "omit_probability_normalization_error": 0.040726156864457685,
+      "operator": {
+        "admission_den_margin": 0.86,
+        "admission_edge_margin": 0.1247512376540948,
+        "den": 0.8979825893308515,
+        "float_residual_bound": 1.6943810695587419e-16,
+        "iterations": 46,
+        "p_without_z_normalization": 3.3408220110765243,
+        "partials": {
+          "alpha": -0.29002160664352317,
+          "beta": 0.5054715407096008,
+          "c": 0.5568036685127541,
+          "h": -0.07615374872193381,
+          "p": 3.381548167940982,
+          "v_minus": 0.9416209174238549,
+          "v_plus": 0.1719864196016532
+        },
+        "residual": -1.457167719820518e-16,
+        "y": -0.5775311546268345,
+        "z": 1.5149257407543117
+      }
+    }
+  ],
+  "passed": true,
+  "portfolio_checks": [
+    {
+      "all_counterfactual_nodes": [
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            }
+          ],
+          "decision_gap": 0.010666485883947696,
+          "delivery_gap": null,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8901312339887548,
+                "admission_edge_margin": 0.4589929965870749,
+                "den": 0.9257658118034889,
+                "float_residual_bound": 1.824114368213265e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.632908514591391,
+                "partials": {
+                  "alpha": 0.30758669910406977,
+                  "beta": 0.21161159663854662,
+                  "c": 0.5400933947063216,
+                  "h": 0.14492207574736585,
+                  "p": 0.6338092742978079,
+                  "v_minus": 0.5453193803080851,
+                  "v_plus": 0.534867409104558
+                },
+                "residual": -1.6237011735142914e-15,
+                "y": 0.6467921469244592,
+                "z": 0.4139312605390157
+              },
+              "p": 0.478580969409232,
+              "probability_gradient": [
+                -0.027831199560132743,
+                0.0,
+                0.17434460732650248,
+                0.041288076721408364,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.4108377868512344,
+                "den": 0.9549185316954283,
+                "float_residual_bound": 1.6862913671751076e-15,
+                "iterations": 42,
+                "p_without_z_normalization": 0.12808802844189132,
+                "partials": {
+                  "alpha": 0.17663992322160202,
+                  "beta": 0.03455022893365955,
+                  "c": 0.3141629259905128,
+                  "h": 0.12946926447952598,
+                  "p": 0.12751172869260147,
+                  "v_minus": 0.43042355975476726,
+                  "v_plus": 0.6167861935469421
+                },
+                "residual": -1.5751289161869408e-15,
+                "y": 0.6361256610405115,
+                "z": 0.11042212887880115
+              },
+              "p": 0.5741433919437405,
+              "probability_gradient": [
+                0.1067287578511298,
+                0.1671467963301098,
+                0.0,
+                0.03958349992260489,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [],
+          "remaining_budget": 3,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.2368187772168166
+            }
+          ],
+          "value": 0.6467921469244592
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            }
+          ],
+          "decision_gap": 0.09657900074558057,
+          "delivery_gap": 0.4168187772168167,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8901312339887548,
+                "admission_edge_margin": 0.46393535494154375,
+                "den": 0.9260553793826931,
+                "float_residual_bound": 1.6682071572548663e-15,
+                "iterations": 46,
+                "p_without_z_normalization": 0.41036293865671536,
+                "partials": {
+                  "alpha": 0.30873733056154,
+                  "beta": 0.14161783437879377,
+                  "c": 0.5399245132977891,
+                  "h": 0.1406721466785294,
+                  "p": 0.4098691148501641,
+                  "v_minus": 0.5024358869865299,
+                  "v_plus": 0.5774131396090484
+                },
+                "residual": -1.4849232954361469e-15,
+                "y": 0.6502165551792138,
+                "z": 0.2685680647594856
+              },
+              "p": 0.5164693131881104,
+              "probability_gradient": [
+                -0.024776859392630798,
+                0.0,
+                0.17461251674730277,
+                0.1141332984202088,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.39982113413948894,
+                "den": 0.9473132884503216,
+                "float_residual_bound": 1.597148211201093e-16,
+                "iterations": 42,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.1418957651970623,
+                  "beta": 0.0,
+                  "c": 0.3166850963219993,
+                  "h": 0.10077641398168172,
+                  "p": 0.0,
+                  "v_minus": 0.42205798125511684,
+                  "v_plus": 0.6335590064848808
+                },
+                "residual": 1.491862189340054e-16,
+                "y": 0.48227760527179875,
+                "z": 0.0
+              },
+              "p": 0.5852143278111027,
+              "probability_gradient": [
+                0.10803942074596763,
+                0.16462645476528845,
+                0.0,
+                0.1076060332878623,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.5536375544336333
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.1368187772168166
+            }
+          ],
+          "value": 0.6502165551792138
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            }
+          ],
+          "decision_gap": 0.07719054515134449,
+          "delivery_gap": 0.010000000000000009,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.41639388962735363,
+                "den": 0.9426040108675338,
+                "float_residual_bound": 4.494300780356564e-16,
+                "iterations": 44,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.1144546142374961,
+                  "beta": 0.0,
+                  "c": 0.3182672644516889,
+                  "h": 0.0806611422035116,
+                  "p": 0.0,
+                  "v_minus": 0.44174848062032107,
+                  "v_plus": 0.6191424008853086
+                },
+                "residual": -4.198030811863873e-16,
+                "y": 0.37644700928228875,
+                "z": 0.0
+              },
+              "p": 0.5685628498972294,
+              "probability_gradient": [
+                0.11044007298873852,
+                0.16828447944852853,
+                0.0,
+                0.10999705559587321,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.45363755443363324
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.44363755443363323
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            }
+          ],
+          "value": 0.45363755443363324
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            },
+            {
+              "id": "text+/text+/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.3436375544336332
+            },
+            {
+              "ids": [
+                "text+/text+/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            }
+          ],
+          "value": 0.3536375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            },
+            {
+              "id": "text+/text+/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.3436375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text+/text+/text-"
+              ],
+              "value": -0.10636244556636681
+            }
+          ],
+          "value": 0.3536375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            }
+          ],
+          "decision_gap": 0.07719054515134449,
+          "delivery_gap": 0.41681877721681665,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.41639388962735363,
+                "den": 0.9426040108675338,
+                "float_residual_bound": 4.494300780356564e-16,
+                "iterations": 44,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.1144546142374961,
+                  "beta": 0.0,
+                  "c": 0.3182672644516889,
+                  "h": 0.0806611422035116,
+                  "p": 0.0,
+                  "v_minus": 0.44174848062032107,
+                  "v_plus": 0.6191424008853086
+                },
+                "residual": -4.198030811863873e-16,
+                "y": 0.37644700928228875,
+                "z": 0.0
+              },
+              "p": 0.5685628498972294,
+              "probability_gradient": [
+                0.11044007298873852,
+                0.16828447944852853,
+                0.0,
+                0.10999705559587321,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.45363755443363324
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.0263624455663668
+            }
+          ],
+          "value": 0.45363755443363324
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            },
+            {
+              "id": "text+/text-/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.020000000000000018,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "text+/text-/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.12636244556636683
+            }
+          ],
+          "value": 0.3536375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            },
+            {
+              "id": "text+/text-/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.41681877721681665,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text+/text-/text-"
+              ],
+              "value": -0.10636244556636681
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.12636244556636683
+            }
+          ],
+          "value": 0.3536375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/image+",
+              "modality": "image",
+              "quality": 1.06536506532036
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.034339732604412365,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+/image+"
+              ],
+              "value": 0.7653650653203599
+            },
+            {
+              "ids": [
+                "text+",
+                "text+/image+"
+              ],
+              "value": 0.7310253327159475
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image+"
+              ],
+              "value": 0.4967674736920803
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            }
+          ],
+          "value": 0.7653650653203599
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6536375544336332
+            },
+            {
+              "id": "text+/image-",
+              "modality": "image",
+              "quality": 0.3653650653203599
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.031708704044385305,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+",
+                "text+/image-"
+              ],
+              "value": 0.3853462584780185
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.3536375544336332
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image-"
+              ],
+              "value": 0.1802657138593282
+            },
+            {
+              "ids": [
+                "text+/image-"
+              ],
+              "value": 0.06536506532035985
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            }
+          ],
+          "value": 0.3853462584780185
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            }
+          ],
+          "decision_gap": 0.18163585994833437,
+          "delivery_gap": 0.08318122278318338,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8901312339887548,
+                "admission_edge_margin": 0.4677100810486883,
+                "den": 0.9158448811976183,
+                "float_residual_bound": 9.82215429037912e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.6388629378983018,
+                "partials": {
+                  "alpha": 0.26411483707140865,
+                  "beta": 0.21374821240074277,
+                  "c": 0.5459439805419533,
+                  "h": 0.12591141288710758,
+                  "p": 0.6394014583687143,
+                  "v_minus": 0.5416801645627084,
+                  "v_plus": 0.550207796521198
+                },
+                "residual": 8.743006318923108e-16,
+                "y": 0.5279029231317207,
+                "z": 0.4135944418732868
+              },
+              "p": 0.4873097357664481,
+              "probability_gradient": [
+                -0.02789909662123959,
+                0.0,
+                0.174769938848118,
+                0.04138880321226912,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.42764921781042975,
+                "den": 0.9413913541532235,
+                "float_residual_bound": 1.0474320826946703e-15,
+                "iterations": 44,
+                "p_without_z_normalization": 0.29395952360403876,
+                "partials": {
+                  "alpha": 0.10613890880758585,
+                  "beta": 0.0783367399158996,
+                  "c": 0.3186772415918865,
+                  "h": 0.0821015826796141,
+                  "p": 0.2929923802166334,
+                  "v_minus": 0.45524197874800837,
+                  "v_plus": 0.6070154932249466
+                },
+                "residual": 9.783840404509192e-16,
+                "y": 0.34626706318338635,
+                "z": 0.25095741156515167
+              },
+              "p": 0.5572639909856758,
+              "probability_gradient": [
+                0.10875206657349747,
+                0.17031547905198918,
+                0.0,
+                0.04033390349018842,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.1368187772168166
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": 0.05363755443363322
+            }
+          ],
+          "value": 0.5279029231317207
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            }
+          ],
+          "decision_gap": 0.07780190464866271,
+          "delivery_gap": 0.40681877721681664,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.4170644731987442,
+                "den": 0.9421699689971543,
+                "float_residual_bound": 1.0028605047076631e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.11155434348200538,
+                  "beta": 0.0,
+                  "c": 0.31841388483154476,
+                  "h": 0.07853535307422668,
+                  "p": 0.0,
+                  "v_minus": 0.4426637304547794,
+                  "v_plus": 0.6187158856503698
+                },
+                "residual": -9.367506770274758e-17,
+                "y": 0.3658356497849705,
+                "z": 0.0
+              },
+              "p": 0.5678894490471235,
+              "probability_gradient": [
+                0.11052621977858654,
+                0.16841574672582574,
+                0.0,
+                0.10839869935072466,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.44363755443363323
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.04636244556636679
+            }
+          ],
+          "value": 0.44363755443363323
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            },
+            {
+              "id": "text-/text+/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.3436375544336332
+            },
+            {
+              "ids": [
+                "text-/text+/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": 0.3436375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6436375544336332
+            },
+            {
+              "id": "text-/text+/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.40681877721681664,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.3436375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-/text+/text-"
+              ],
+              "value": -0.10636244556636681
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": 0.3436375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            }
+          ],
+          "decision_gap": 0.13008782322497414,
+          "delivery_gap": 0.06318122278318339,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.4447558360365515,
+                "den": 0.9358815874200328,
+                "float_residual_bound": 1.8200061011361294e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.4240053256210932,
+                "partials": {
+                  "alpha": 0.05301112758866114,
+                  "beta": 0.11096352862020983,
+                  "c": 0.320553373452957,
+                  "h": 0.04672917955680314,
+                  "p": 0.42309315152160665,
+                  "v_minus": 0.47716482377215125,
+                  "v_plus": 0.5913464210710387
+                },
+                "residual": -1.700029006457271e-15,
+                "y": 0.16690660044179073,
+                "z": 0.3610770896071227
+              },
+              "p": 0.540106379664616,
+              "probability_gradient": [
+                0.11027601056697117,
+                0.17270211187171094,
+                0.0,
+                0.04089910295622045,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "text",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.0263624455663668
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.04636244556636679
+            }
+          ],
+          "value": 0.16690660044179073
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            },
+            {
+              "id": "text-/text-/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.39681877721681663,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text-/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.12636244556636683
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": 0.3336375544336332
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.1736375544336332
+            },
+            {
+              "id": "text-/text-/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.04318122278318337,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-/text-/text-"
+              ],
+              "value": -0.10636244556636681
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.12636244556636683
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": -0.06318122278318344
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/image+",
+              "modality": "image",
+              "quality": 1.06536506532036
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.26859759162827956,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/image+"
+              ],
+              "value": 0.7653650653203599
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text-/image+"
+              ],
+              "value": 0.4967674736920803
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image+"
+              ],
+              "value": 0.44793895717161114
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": 0.7653650653203599
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.15363755443363322
+            },
+            {
+              "id": "text-/image-",
+              "modality": "image",
+              "quality": 0.3653650653203599
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.043005830925646193,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "text-/image-"
+              ],
+              "value": 0.1802657138593282
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image-"
+              ],
+              "value": 0.13725988293368202
+            },
+            {
+              "ids": [
+                "text-/image-"
+              ],
+              "value": 0.06536506532035985
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.14636244556636682
+            }
+          ],
+          "value": 0.1802657138593282
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.0803650653203598
+            }
+          ],
+          "decision_gap": 0.056248255927087376,
+          "delivery_gap": 0.27735166106043496,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.44962840833583084,
+                "den": 0.9643195371624745,
+                "float_residual_bound": 9.731461193829916e-16,
+                "iterations": 41,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.21070951877022506,
+                  "beta": 0.0,
+                  "c": 0.3111001990924655,
+                  "h": 0.1512352921302892,
+                  "p": 0.0,
+                  "v_minus": 0.5393166796938854,
+                  "v_plus": 0.49768398394766616
+                },
+                "residual": -9.08995101411847e-16,
+                "y": 0.8241168093932725,
+                "z": 0.0
+              },
+              "p": 0.46477739869471035,
+              "probability_gradient": [
+                0.10323748981325552,
+                0.17322766908184084,
+                0.0,
+                -0.14612555725081575,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.8803650653203599
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.6030134042599249
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            }
+          ],
+          "value": 0.8803650653203599
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.0803650653203598
+            },
+            {
+              "id": "image+/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.053342028892515714,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.7803650653203598
+            },
+            {
+              "ids": [
+                "image+/text+",
+                "image+"
+              ],
+              "value": 0.727023036427844
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.5030134042599248
+            },
+            {
+              "ids": [
+                "image+/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            }
+          ],
+          "value": 0.7803650653203598
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.0803650653203598
+            },
+            {
+              "id": "image+/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.27735166106043496,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.7803650653203598
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.5030134042599248
+            },
+            {
+              "ids": [
+                "image+/text-",
+                "image+"
+              ],
+              "value": 0.47768702594882806
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "image+/text-"
+              ],
+              "value": -0.10636244556636681
+            }
+          ],
+          "value": 0.7803650653203598
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.3503650653203599
+            }
+          ],
+          "decision_gap": 0.021492717220836843,
+          "delivery_gap": 0.12258221797112373,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9340787403932529,
+                "admission_edge_margin": 0.46907368849593667,
+                "den": 0.9394789929328191,
+                "float_residual_bound": 1.779148821314706e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.20760641046610254,
+                "partials": {
+                  "alpha": 0.09139626905303831,
+                  "beta": 0.056234757322383734,
+                  "c": 0.3193259266643896,
+                  "h": 0.06906685350265343,
+                  "p": 0.20741387996655364,
+                  "v_minus": 0.49979237579418606,
+                  "v_plus": 0.5646273797537794
+                },
+                "residual": 1.6618650899857812e-15,
+                "y": 0.29444000051232044,
+                "z": 0.17795972151757813
+              },
+              "p": 0.5157471256595544,
+              "probability_gradient": [
+                0.10408261786064109,
+                0.17464575433351742,
+                0.0,
+                -0.01983037713761421,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "text",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.2729472832914836
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.15036506532035987
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.03681877721681659
+            }
+          ],
+          "value": 0.29444000051232044
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.3503650653203599
+            },
+            {
+              "id": "image-/text+",
+              "modality": "text",
+              "quality": 0.6336375544336332
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.03435159028894186,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image-/text+",
+                "image-"
+              ],
+              "value": 0.36798914472257505
+            },
+            {
+              "ids": [
+                "image-/text+"
+              ],
+              "value": 0.3336375544336332
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.17294728329148357
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.050365065320359836
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            }
+          ],
+          "value": 0.36798914472257505
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2368187772168166
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.3503650653203599
+            },
+            {
+              "id": "image-/text-",
+              "modality": "text",
+              "quality": 0.19363755443363323
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.02217414904792453,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.17294728329148357
+            },
+            {
+              "ids": [
+                "image-/text-",
+                "image-"
+              ],
+              "value": 0.15077313424355904
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.050365065320359836
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.06318122278318344
+            },
+            {
+              "ids": [
+                "image-/text-"
+              ],
+              "value": -0.10636244556636681
+            }
+          ],
+          "value": 0.17294728329148357
+        }
+      ],
+      "central_difference_gradient": [
+        0.1015993165043305,
+        0.019753623864415815,
+        0.11050122917799497,
+        0.023925815301195637,
+        0.03435025707210215,
+        0.02286463066103472,
+        0.02121399236276744
+      ],
+      "dp_vs_full_enumeration_error": 7.771561172376096e-16,
+      "enumeration_maximum": 0.64679214692446,
+      "expected_actual_resource_units": 2.521419030590768,
+      "expected_declared_event_time": 0.6564257091772304,
+      "full_enumerated_policies": 151329,
+      "macro_enumerated_policies": 41,
+      "max_gradient_error": 1.810902885979182e-10,
+      "maximum_actual_resource_units": 3,
+      "min_decision_gap": 0.010666485883947696,
+      "min_delivery_gap": 0.010000000000000009,
+      "omit_feedback_state_chain_encoder_error": 0.0014694447359951818,
+      "omit_probability_z_normalization_max_gradient_error": 0.00015704259731079417,
+      "reverse_gradient": [
+        0.10159931648093386,
+        0.019753623889107414,
+        0.11050122904734681,
+        0.023925815274746423,
+        0.0343502571792625,
+        0.02286463084212501,
+        0.0212139923345959
+      ],
+      "selected_adjoint_visits": [
+        {
+          "adjoint": 1.0,
+          "budget": 3,
+          "history": [],
+          "probability": 1.0,
+          "selected": "image"
+        },
+        {
+          "adjoint": 0.534867409104558,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.478580969409232,
+          "selected": "stop"
+        },
+        {
+          "adjoint": 0.5453193803080851,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "probability": 0.521419030590768,
+          "selected": "text"
+        },
+        {
+          "adjoint": 0.3079022528323088,
+          "budget": 0,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "probability": 0.26892036629137983,
+          "selected": "stop"
+        },
+        {
+          "adjoint": 0.27254646865079113,
+          "budget": 0,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "probability": 0.25249866429938816,
+          "selected": "stop"
+        }
+      ],
+      "selected_leaves": [
+        {
+          "adjoint": 0.534867409104558,
+          "delivery": [
+            "image+"
+          ],
+          "elapsed": 0.5,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.478580969409232,
+          "spent": 2,
+          "utility": 0.8803650653203599
+        },
+        {
+          "adjoint": 0.3079022528323088,
+          "delivery": [
+            "image-/text+",
+            "image-"
+          ],
+          "elapsed": 0.8,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "probability": 0.26892036629137983,
+          "spent": 3,
+          "utility": 0.36798914472257505
+        },
+        {
+          "adjoint": 0.27254646865079113,
+          "delivery": [
+            "seed_text",
+            "image-"
+          ],
+          "elapsed": 0.8,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "probability": 0.25249866429938816,
+          "spent": 3,
+          "utility": 0.17294728329148357
+        }
+      ],
+      "selected_root_action": "image",
+      "theta": {
+        "alpha_raw": 0.2,
+        "beta_raw": 0.5,
+        "c_raw": -0.1,
+        "encoder_phi": 0.35,
+        "feedback_strength": 0.4,
+        "image_logit": -0.15,
+        "text_logit": 0.1
+      },
+      "value": 0.6467921469244592
+    },
+    {
+      "all_counterfactual_nodes": [
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            }
+          ],
+          "decision_gap": 0.046967537185041985,
+          "delivery_gap": null,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.9098687660112452,
+                "admission_edge_margin": 0.42385785276124177,
+                "den": 0.9353492687866481,
+                "float_residual_bound": 8.770196634483319e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.6272450987016511,
+                "partials": {
+                  "alpha": 0.28422516764731676,
+                  "beta": 0.208577378875648,
+                  "c": 0.534559673787535,
+                  "h": 0.09713421415362936,
+                  "p": 0.6294824961146626,
+                  "v_minus": 0.4882731553693263,
+                  "v_plus": 0.5808461922057436
+                },
+                "residual": 7.979727989493313e-16,
+                "y": 0.5925116462011728,
+                "z": 0.41201870819931946
+              },
+              "p": 0.5583648554645512,
+              "probability_gradient": [
+                -0.034384550537609894,
+                -0.0,
+                0.17013363378086005,
+                0.03534595433101467,
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.37911770712145937,
+                "den": 0.9592885054155285,
+                "float_residual_bound": 1.4084339642646986e-15,
+                "iterations": 41,
+                "p_without_z_normalization": 0.08709216524170907,
+                "partials": {
+                  "alpha": 0.1554818493256454,
+                  "beta": 0.023252072954210442,
+                  "c": 0.31273177809010755,
+                  "h": 0.09762844896668675,
+                  "p": 0.08656425314604708,
+                  "v_minus": 0.6471540403922766,
+                  "v_plus": 0.3952852199080819
+                },
+                "residual": -1.3322676295501878e-15,
+                "y": 0.5455441090161308,
+                "z": 0.0744889525209423
+              },
+              "p": 0.39265944929524,
+              "probability_gradient": [
+                0.10208552425854234,
+                0.15854000882056976,
+                0.0,
+                0.032937331595635035,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [],
+          "remaining_budget": 3,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.20775406687981454
+            }
+          ],
+          "value": 0.5925116462011728
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            }
+          ],
+          "decision_gap": 0.07324356131425136,
+          "delivery_gap": 0.38775406687981456,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.9098687660112452,
+                "admission_edge_margin": 0.43515770709986723,
+                "den": 0.9337220418312633,
+                "float_residual_bound": 6.863632148726075e-17,
+                "iterations": 46,
+                "p_without_z_normalization": 0.40113411519687686,
+                "partials": {
+                  "alpha": 0.275479159821457,
+                  "beta": 0.1380102240215277,
+                  "c": 0.5354912678503064,
+                  "h": 0.09835786998729913,
+                  "p": 0.4024005252815668,
+                  "v_minus": 0.5029491275865815,
+                  "v_plus": 0.5680334081140312
+                },
+                "residual": 6.245004513516506e-17,
+                "y": 0.5687516950738805,
+                "z": 0.26367148323735823
+              },
+              "p": 0.5470219644626162,
+              "probability_gradient": [
+                -0.03715268361449979,
+                -0.0,
+                0.1718413355115378,
+                0.10233291301323814,
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.34628189080226074,
+                "den": 0.9543942426156213,
+                "float_residual_bound": 2.9342374255514553e-16,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.12442232944236949,
+                  "beta": 0.0,
+                  "c": 0.3143355089588736,
+                  "h": 0.08096646109652253,
+                  "p": 0.0,
+                  "v_minus": 0.6849560485676796,
+                  "v_plus": 0.3628289812952324
+                },
+                "residual": 2.7755575615628914e-16,
+                "y": 0.4186903110542741,
+                "z": 0.0
+              },
+              "p": 0.3595889766642074,
+              "probability_gradient": [
+                0.09247836382423137,
+                0.14683534932256503,
+                0.0,
+                0.08744164484502392,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.4955081337596291
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.10775406687981454
+            }
+          ],
+          "value": 0.5687516950738805
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            }
+          ],
+          "decision_gap": 0.08179383268180535,
+          "delivery_gap": 0.010000000000000009,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.33202209275810135,
+                "den": 0.9509128326159165,
+                "float_residual_bound": 1.888915342698749e-15,
+                "iterations": 42,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.0958486447571572,
+                  "beta": 0.0,
+                  "c": 0.31548633030297224,
+                  "h": 0.06381996573442872,
+                  "p": 0.0,
+                  "v_minus": 0.7024596622640193,
+                  "v_plus": 0.3491614387458882
+                },
+                "residual": 1.7867651802561113e-15,
+                "y": 0.3137143010778237,
+                "z": 0.0
+              },
+              "p": 0.34520593105647346,
+              "probability_gradient": [
+                0.08865816313178021,
+                0.14076970888558107,
+                0.0,
+                0.08382950662833866,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.39550813375962907
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.38550813375962906
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            }
+          ],
+          "value": 0.39550813375962907
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            },
+            {
+              "id": "text+/text+/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.285508133759629
+            },
+            {
+              "ids": [
+                "text+/text+/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            }
+          ],
+          "value": 0.29550813375962903
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            },
+            {
+              "id": "text+/text+/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.285508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text+/text+/text-"
+              ],
+              "value": -0.16449186624037096
+            }
+          ],
+          "value": 0.29550813375962903
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            }
+          ],
+          "decision_gap": 0.08179383268180535,
+          "delivery_gap": 0.3877540668798145,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.33202209275810135,
+                "den": 0.9509128326159165,
+                "float_residual_bound": 1.888915342698749e-15,
+                "iterations": 42,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.0958486447571572,
+                  "beta": 0.0,
+                  "c": 0.31548633030297224,
+                  "h": 0.06381996573442872,
+                  "p": 0.0,
+                  "v_minus": 0.7024596622640193,
+                  "v_plus": 0.3491614387458882
+                },
+                "residual": 1.7867651802561113e-15,
+                "y": 0.3137143010778237,
+                "z": 0.0
+              },
+              "p": 0.34520593105647346,
+              "probability_gradient": [
+                0.08865816313178021,
+                0.14076970888558107,
+                0.0,
+                0.08382950662833866,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.39550813375962907
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.08449186624037094
+            }
+          ],
+          "value": 0.39550813375962907
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            },
+            {
+              "id": "text+/text-/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.020000000000000018,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "text+/text-/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.18449186624037098
+            }
+          ],
+          "value": 0.29550813375962903
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            },
+            {
+              "id": "text+/text-/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.3877540668798145,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text+/text-/text-"
+              ],
+              "value": -0.16449186624037096
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.18449186624037098
+            }
+          ],
+          "value": 0.29550813375962903
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/image+",
+              "modality": "image",
+              "quality": 0.995609760511555
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.028054878962439855,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+/image+"
+              ],
+              "value": 0.695609760511555
+            },
+            {
+              "ids": [
+                "text+",
+                "text+/image+"
+              ],
+              "value": 0.6675548815491151
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image+"
+              ],
+              "value": 0.45064608399628714
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            }
+          ],
+          "value": 0.695609760511555
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.5955081337596291
+            },
+            {
+              "id": "text+/image-",
+              "modality": "image",
+              "quality": 0.2956097605115549
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.025553861662120925,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+",
+                "text+/image-"
+              ],
+              "value": 0.32106199542174996
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.29550813375962903
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image-"
+              ],
+              "value": 0.13129598255050895
+            },
+            {
+              "ids": [
+                "text+/image-"
+              ],
+              "value": -0.004390239488445136
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            }
+          ],
+          "value": 0.32106199542174996
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            }
+          ],
+          "decision_gap": 0.3081253573324575,
+          "delivery_gap": 0.11224593312018546,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.9098687660112452,
+                "admission_edge_margin": 0.4154265082923071,
+                "den": 0.9281530111376397,
+                "float_residual_bound": 3.050503177211589e-17,
+                "iterations": 46,
+                "p_without_z_normalization": 0.6079964953939708,
+                "partials": {
+                  "alpha": 0.24263379184114955,
+                  "beta": 0.20257889412881694,
+                  "c": 0.5387042804366369,
+                  "h": 0.08260296418295204,
+                  "p": 0.6105171063821748,
+                  "v_minus": 0.4831057382584499,
+                  "v_plus": 0.5943028226148239
+                },
+                "residual": -2.7755575615628914e-17,
+                "y": 0.48520518204575913,
+                "z": 0.39544922015919054
+              },
+              "p": 0.5668344636214174,
+              "probability_gradient": [
+                -0.03407839619848978,
+                -0.0,
+                0.16861879210348202,
+                0.03503123981186035,
+                -0.0,
+                -0.0,
+                -0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.3636183430411287,
+                "den": 0.9475821911135786,
+                "float_residual_bound": 5.17159346253444e-16,
+                "iterations": 45,
+                "p_without_z_normalization": 0.36453187253542746,
+                "partials": {
+                  "alpha": 0.0554838952010035,
+                  "beta": 0.09386146037652121,
+                  "c": 0.31659522816426755,
+                  "h": 0.03119510715722555,
+                  "p": 0.36219301320107583,
+                  "v_minus": 0.6703380527677599,
+                  "v_plus": 0.3849793744464653
+                },
+                "residual": 4.891920202254596e-16,
+                "y": 0.17707982471330164,
+                "z": 0.3056466112394789
+              },
+              "p": 0.3770576907626392,
+              "probability_gradient": [
+                0.09878059314332477,
+                0.1534074122848359,
+                0.0,
+                0.03187101379168308,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.10775406687981454
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.004491866240370929
+            }
+          ],
+          "value": 0.48520518204575913
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            }
+          ],
+          "decision_gap": 0.08231176408011659,
+          "delivery_gap": 0.3777540668798145,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.3324408723480509,
+                "den": 0.9506030851148092,
+                "float_residual_bound": 3.851186621036285e-16,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.09285736665055194,
+                  "beta": 0.0,
+                  "c": 0.3155891293617751,
+                  "h": 0.0620246108211312,
+                  "p": 0.0,
+                  "v_minus": 0.7022480129772822,
+                  "v_plus": 0.349715751561968
+                },
+                "residual": -3.642919299551295e-16,
+                "y": 0.30319636967951247,
+                "z": 0.0
+              },
+              "p": 0.3456285202131672,
+              "probability_gradient": [
+                0.08877571266772534,
+                0.14095635175489066,
+                0.0,
+                0.08253109045757184,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.38550813375962906
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.10449186624037093
+            }
+          ],
+          "value": 0.38550813375962906
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            },
+            {
+              "id": "text-/text+/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.285508133759629
+            },
+            {
+              "ids": [
+                "text-/text+/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": 0.285508133759629
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.5855081337596291
+            },
+            {
+              "id": "text-/text+/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.3777540668798145,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.285508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-/text+/text-"
+              ],
+              "value": -0.16449186624037096
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": 0.285508133759629
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            }
+          ],
+          "decision_gap": 0.032330156371958435,
+          "delivery_gap": 0.09224593312018547,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.3486676468641412,
+                "den": 0.946008057360473,
+                "float_residual_bound": 1.461502398953383e-15,
+                "iterations": 44,
+                "p_without_z_normalization": 0.38874305986982,
+                "partials": {
+                  "alpha": 0.012704786715387276,
+                  "beta": 0.09891672335440123,
+                  "c": 0.3171220347076664,
+                  "h": 0.004994239307865221,
+                  "p": 0.38594862513690953,
+                  "v_minus": 0.6871355543438605,
+                  "v_plus": 0.36993789468169425
+                },
+                "residual": -1.3824661901362667e-15,
+                "y": 0.040084223251772966,
+                "z": 0.32267100478153915
+              },
+              "p": 0.36199406572725146,
+              "probability_gradient": [
+                0.09516473719826088,
+                0.14779194586500832,
+                0.0,
+                0.030704377805536868,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "text",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.08449186624037094
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.10449186624037093
+            }
+          ],
+          "value": 0.040084223251772966
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            },
+            {
+              "id": "text-/text-/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.3677540668798145,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text-/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.18449186624037098
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": 0.275508133759629
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.11550813375962907
+            },
+            {
+              "id": "text-/text-/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.07224593312018546,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-/text-/text-"
+              ],
+              "value": -0.16449186624037096
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.18449186624037098
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": -0.0922459331201855
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/image+",
+              "modality": "image",
+              "quality": 0.995609760511555
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.24496367651526785,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/image+"
+              ],
+              "value": 0.695609760511555
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text-/image+"
+              ],
+              "value": 0.45064608399628714
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image+"
+              ],
+              "value": 0.3850498002115189
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": 0.695609760511555
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.09550813375962908
+            },
+            {
+              "id": "text-/image-",
+              "modality": "image",
+              "quality": 0.2956097605115549
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.05773906846635535,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "text-/image-"
+              ],
+              "value": 0.13129598255050895
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image-"
+              ],
+              "value": 0.0735569140841536
+            },
+            {
+              "ids": [
+                "text-/image-"
+              ],
+              "value": -0.004390239488445136
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.20449186624037097
+            }
+          ],
+          "value": 0.13129598255050895
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.010609760511555
+            }
+          ],
+          "decision_gap": 0.0639846841397107,
+          "delivery_gap": 0.25365671005571544,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.395631284507607,
+                "den": 0.9675989996087251,
+                "float_residual_bound": 1.5111322741589995e-15,
+                "iterations": 39,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.1962996665638945,
+                  "beta": 0.0,
+                  "c": 0.3100457938891143,
+                  "h": 0.12407107997855768,
+                  "p": 0.0,
+                  "v_minus": 0.6246065939886108,
+                  "v_plus": 0.40887938564177023
+                },
+                "residual": 1.429412144204889e-15,
+                "y": 0.7466250763718443,
+                "z": 0.0
+              },
+              "p": 0.40926609820013427,
+              "probability_gradient": [
+                0.11063540468183837,
+                0.163239084377389,
+                0.0,
+                -0.13105742831561884,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.810609760511555
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.5569530504558395
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            }
+          ],
+          "value": 0.810609760511555
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.010609760511555
+            },
+            {
+              "id": "image+/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.047016484656071555,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.7106097605115549
+            },
+            {
+              "ids": [
+                "image+/text+",
+                "image+"
+              ],
+              "value": 0.6635932758554833
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.45695305045583956
+            },
+            {
+              "ids": [
+                "image+/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            }
+          ],
+          "value": 0.7106097605115549
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.010609760511555
+            },
+            {
+              "id": "image+/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.25365671005571533,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.7106097605115549
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.45695305045583956
+            },
+            {
+              "ids": [
+                "image+/text-",
+                "image+"
+              ],
+              "value": 0.4147688042783986
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "image+/text-"
+              ],
+              "value": -0.16449186624037096
+            }
+          ],
+          "value": 0.7106097605115549
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.2806097605115549
+            }
+          ],
+          "decision_gap": 0.022512237767541743,
+          "delivery_gap": 0.1433067555794017,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9459212596067471,
+                "admission_edge_margin": 0.36121585866759875,
+                "den": 0.9480569065997511,
+                "float_residual_bound": 1.3387458254078514e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.18964492243641498,
+                "partials": {
+                  "alpha": 0.06288373065795551,
+                  "beta": 0.049858626477720464,
+                  "c": 0.31643670112162736,
+                  "h": 0.03975389433831677,
+                  "p": 0.18831670880622672,
+                  "v_minus": 0.6734310129499768,
+                  "v_plus": 0.38135799078878113
+                },
+                "residual": -1.2663481374630692e-15,
+                "y": 0.20140427832341484,
+                "z": 0.15888637515986395
+              },
+              "p": 0.3746380069846221,
+              "probability_gradient": [
+                0.10339026090778114,
+                0.15254910101030333,
+                0.0,
+                -0.011114070567004072,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.22391651609095659
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.08060976051155488
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.007754066879814531
+            }
+          ],
+          "value": 0.22391651609095659
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.2806097605115549
+            },
+            {
+              "id": "image-/text+",
+              "modality": "text",
+              "quality": 0.5755081337596291
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.02820256084874484,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image-/text+",
+                "image-"
+              ],
+              "value": 0.30371069460837385
+            },
+            {
+              "ids": [
+                "image-/text+"
+              ],
+              "value": 0.275508133759629
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.12391651609095655
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": -0.01939023948844515
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            }
+          ],
+          "value": 0.30371069460837385
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.20775406687981454
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.2806097605115549
+            },
+            {
+              "id": "image-/text-",
+              "modality": "text",
+              "quality": 0.13550813375962908
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.036910293059667365,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.12391651609095655
+            },
+            {
+              "ids": [
+                "image-/text-",
+                "image-"
+              ],
+              "value": 0.08700622303128919
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": -0.01939023948844515
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.0922459331201855
+            },
+            {
+              "ids": [
+                "image-/text-"
+              ],
+              "value": -0.16449186624037096
+            }
+          ],
+          "value": 0.12391651609095655
+        }
+      ],
+      "central_difference_gradient": [
+        0.08265557702724635,
+        0.0,
+        0.1070961442861673,
+        0.02224965962582814,
+        0.027315260242577463,
+        0.02057410342093391,
+        0.015412044679363744
+      ],
+      "dp_vs_full_enumeration_error": 8.881784197001252e-16,
+      "enumeration_maximum": 0.5925116462011719,
+      "expected_actual_resource_units": 2.0,
+      "expected_declared_event_time": 0.5,
+      "full_enumerated_policies": 151329,
+      "macro_enumerated_policies": 41,
+      "max_gradient_error": 1.7926635176301886e-10,
+      "maximum_actual_resource_units": 2,
+      "min_decision_gap": 0.022512237767541743,
+      "min_delivery_gap": 0.010000000000000009,
+      "omit_feedback_state_chain_encoder_error": 0.0015100794907113024,
+      "omit_probability_z_normalization_max_gradient_error": 0.00038065655208753546,
+      "reverse_gradient": [
+        0.08265557696046555,
+        0.0,
+        0.10709614446543365,
+        0.022249659559841983,
+        0.027315260294982185,
+        0.02057410342252291,
+        0.015412044704105003
+      ],
+      "selected_adjoint_visits": [
+        {
+          "adjoint": 1.0,
+          "budget": 3,
+          "history": [],
+          "probability": 1.0,
+          "selected": "image"
+        },
+        {
+          "adjoint": 0.5808461922057436,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.5583648554645512,
+          "selected": "stop"
+        },
+        {
+          "adjoint": 0.4882731553693263,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "probability": 0.44163514453544883,
+          "selected": "stop"
+        }
+      ],
+      "selected_leaves": [
+        {
+          "adjoint": 0.5808461922057436,
+          "delivery": [
+            "image+"
+          ],
+          "elapsed": 0.5,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.5583648554645512,
+          "spent": 2,
+          "utility": 0.810609760511555
+        },
+        {
+          "adjoint": 0.4882731553693263,
+          "delivery": [
+            "seed_text",
+            "image-"
+          ],
+          "elapsed": 0.5,
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "probability": 0.44163514453544883,
+          "spent": 2,
+          "utility": 0.22391651609095659
+        }
+      ],
+      "selected_root_action": "image",
+      "theta": {
+        "alpha_raw": -0.2,
+        "beta_raw": -0.45,
+        "c_raw": 0.2,
+        "encoder_phi": -0.25,
+        "feedback_strength": -0.3,
+        "image_logit": 0.35,
+        "text_logit": -0.4
+      },
+      "value": 0.5925116462011728
+    },
+    {
+      "all_counterfactual_nodes": [
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            }
+          ],
+          "decision_gap": 0.008413750248266072,
+          "delivery_gap": null,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8810025518872387,
+                "admission_edge_margin": 0.4298227945653373,
+                "den": 0.92787875411374,
+                "float_residual_bound": 1.1971723250228376e-15,
+                "iterations": 46,
+                "p_without_z_normalization": 0.6131352497524409,
+                "partials": {
+                  "alpha": 0.33820977787158873,
+                  "beta": 0.20513467534949972,
+                  "c": 0.5388635075253697,
+                  "h": 0.16953985714568134,
+                  "p": 0.6106387740322261,
+                  "v_minus": 0.46761606035235026,
+                  "v_plus": 0.6101109546983892
+                },
+                "residual": -1.0547118733938987e-15,
+                "y": 0.7375049341094719,
+                "z": 0.40085490447335587
+              },
+              "p": 0.5421045778044078,
+              "probability_gradient": [
+                -0.01833654475792488,
+                0.0,
+                0.17246743503987508,
+                0.04315452372577992,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.30623051185227407,
+                "den": 0.956269686793515,
+                "float_residual_bound": 4.109827002433693e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.1223210115264013,
+                "partials": {
+                  "alpha": 0.19529293014439636,
+                  "beta": 0.03131783496895563,
+                  "c": 0.3137190315066196,
+                  "h": 0.14997696461921217,
+                  "p": 0.12036800249246336,
+                  "v_minus": 0.3204477866661999,
+                  "v_plus": 0.7252823183558654
+                },
+                "residual": -3.8163916471489756e-16,
+                "y": 0.7290911838612059,
+                "z": 0.10016126401515038
+              },
+              "p": 0.6732997176694703,
+              "probability_gradient": [
+                0.06141761106119112,
+                0.1320960112224027,
+                0.0,
+                0.033052851102354966,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [],
+          "remaining_budget": 3,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.2502183888558582
+            }
+          ],
+          "value": 0.7375049341094719
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            }
+          ],
+          "decision_gap": 0.1426583603520334,
+          "delivery_gap": 0.4302183888558583,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8810025518872387,
+                "admission_edge_margin": 0.37500460553181897,
+                "den": 0.9265716381933011,
+                "float_residual_bound": 8.19117906594573e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.4128613916316165,
+                "partials": {
+                  "alpha": 0.33393146139032465,
+                  "beta": 0.13990676590648585,
+                  "c": 0.5396236830375442,
+                  "h": 0.16117091477400916,
+                  "p": 0.4085535938111298,
+                  "v_minus": 0.40672744014979356,
+                  "v_plus": 0.6725199259252947
+                },
+                "residual": -7.216449660063518e-16,
+                "y": 0.7230951380637498,
+                "z": 0.26532272700126136
+              },
+              "p": 0.5973619796392677,
+              "probability_gradient": [
+                -0.013835316436045573,
+                0.0,
+                0.16145806417246114,
+                0.10986200492108099,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.28396240134297984,
+                "den": 0.9444455709472754,
+                "float_residual_bound": 7.920757495599481e-16,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.1496348779481943,
+                  "beta": 0.0,
+                  "c": 0.3176466799448285,
+                  "h": 0.10945434241286721,
+                  "p": 0.0,
+                  "v_minus": 0.3006657133858615,
+                  "v_plus": 0.7581565530969
+                },
+                "residual": 7.355227538141662e-16,
+                "y": 0.5114488783855509,
+                "z": 0.0
+              },
+              "p": 0.6959609545836923,
+              "probability_gradient": [
+                0.05833797972209128,
+                0.12014186325521153,
+                0.0,
+                0.0817489423016578,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.5804367777117164
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.15021838885585817
+            }
+          ],
+          "value": 0.7230951380637498
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            }
+          ],
+          "decision_gap": 0.07517312047620955,
+          "delivery_gap": 0.010000000000000009,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.29609085700187016,
+                "den": 0.9391540088160458,
+                "float_residual_bound": 1.968980754802324e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.12280532817635142,
+                  "beta": 0.0,
+                  "c": 0.3194364259576532,
+                  "h": 0.088117885141781,
+                  "p": 0.0,
+                  "v_minus": 0.3152740170647199,
+                  "v_plus": 0.7495140694607908
+                },
+                "residual": 1.8283985436795547e-15,
+                "y": 0.40526365723550684,
+                "z": 0.0
+              },
+              "p": 0.6836113374976518,
+              "probability_gradient": [
+                0.061589653557889645,
+                0.1268383953461763,
+                0.0,
+                0.08630550901947696,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.4804367777117164
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.4704367777117164
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            }
+          ],
+          "value": 0.4804367777117164
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            },
+            {
+              "id": "text+/text+/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.37043677771171635
+            },
+            {
+              "ids": [
+                "text+/text+/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            }
+          ],
+          "value": 0.38043677771171636
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            },
+            {
+              "id": "text+/text+/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "text+/text+"
+              ],
+              "value": 0.37043677771171635
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text+/text+/text-"
+              ],
+              "value": -0.07956322228828366
+            }
+          ],
+          "value": 0.38043677771171636
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            }
+          ],
+          "decision_gap": 0.07517312047620955,
+          "delivery_gap": 0.4302183888558582,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.29609085700187016,
+                "den": 0.9391540088160458,
+                "float_residual_bound": 1.968980754802324e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.12280532817635142,
+                  "beta": 0.0,
+                  "c": 0.3194364259576532,
+                  "h": 0.088117885141781,
+                  "p": 0.0,
+                  "v_minus": 0.3152740170647199,
+                  "v_plus": 0.7495140694607908
+                },
+                "residual": 1.8283985436795547e-15,
+                "y": 0.40526365723550684,
+                "z": 0.0
+              },
+              "p": 0.6836113374976518,
+              "probability_gradient": [
+                0.061589653557889645,
+                0.1268383953461763,
+                0.0,
+                0.08630550901947696,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.4804367777117164
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": 0.0004367777117163518
+            }
+          ],
+          "value": 0.4804367777117164
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            },
+            {
+              "id": "text+/text-/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.020000000000000018,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "text+/text-/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.09956322228828368
+            }
+          ],
+          "value": 0.38043677771171636
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            },
+            {
+              "id": "text+/text-/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.4302183888558582,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text+/text-/text-"
+              ],
+              "value": -0.07956322228828366
+            },
+            {
+              "ids": [
+                "text+/text-"
+              ],
+              "value": -0.09956322228828368
+            }
+          ],
+          "value": 0.38043677771171636
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/image+",
+              "modality": "image",
+              "quality": 1.0975241332540597
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.037241770878836844,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+/image+"
+              ],
+              "value": 0.7975241332540597
+            },
+            {
+              "ids": [
+                "text+",
+                "text+/image+"
+              ],
+              "value": 0.7602823623752228
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image+"
+              ],
+              "value": 0.5179749098304495
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            }
+          ],
+          "value": 0.7975241332540597
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text+",
+              "modality": "text",
+              "quality": 0.6804367777117164
+            },
+            {
+              "id": "text+/image-",
+              "modality": "image",
+              "quality": 0.39752413325405966
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.03454169955147035,
+          "events": {},
+          "history": [
+            [
+              "text",
+              1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text+",
+                "text+/image-"
+              ],
+              "value": 0.4149784772631867
+            },
+            {
+              "ids": [
+                "text+"
+              ],
+              "value": 0.38043677771171636
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text+/image-"
+              ],
+              "value": 0.20278631193832353
+            },
+            {
+              "ids": [
+                "text+/image-"
+              ],
+              "value": 0.09752413325405962
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            }
+          ],
+          "value": 0.4149784772631867
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            }
+          ],
+          "decision_gap": 0.1844374933743287,
+          "delivery_gap": 0.06978161114414183,
+          "events": {
+            "image": {
+              "cost": 2,
+              "h": 0.5,
+              "operator": {
+                "admission_den_margin": 0.8810025518872387,
+                "admission_edge_margin": 0.421272209597959,
+                "den": 0.9158813870191813,
+                "float_residual_bound": 7.56108836856529e-16,
+                "iterations": 46,
+                "p_without_z_normalization": 0.6493611833857266,
+                "partials": {
+                  "alpha": 0.2955581457039923,
+                  "beta": 0.21594555104605684,
+                  "c": 0.5459222199364648,
+                  "h": 0.15020336871688073,
+                  "p": 0.6462153851257788,
+                  "v_minus": 0.46475191488541684,
+                  "v_plus": 0.6270925249875129
+                },
+                "residual": 6.661338147750939e-16,
+                "y": 0.6061232626831321,
+                "z": 0.4183755300526973
+              },
+              "p": 0.550700307456294,
+              "probability_gradient": [
+                -0.01821538289441182,
+                0.0,
+                0.17132782689119608,
+                0.042869372810890455,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.31955521726328445,
+                "den": 0.9399312147033296,
+                "float_residual_bound": 1.8419497383634642e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.24805714565705098,
+                "partials": {
+                  "alpha": 0.1271421710818766,
+                  "beta": 0.06351303095906631,
+                  "c": 0.31917229187317603,
+                  "h": 0.10022553339306199,
+                  "p": 0.24455091646314187,
+                  "v_minus": 0.3408483949681073,
+                  "v_plus": 0.7230592446091461
+                },
+                "residual": -1.7104373473131318e-15,
+                "y": 0.4216857693088034,
+                "z": 0.20168374711348527
+              },
+              "p": 0.6597663453933339,
+              "probability_gradient": [
+                0.0644115406895868,
+                0.13853530697093988,
+                0.0,
+                0.03466408130992032,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 2,
+          "selected": "image",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.15021838885585817
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": 0.08043677771171634
+            }
+          ],
+          "value": 0.6061232626831321
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            }
+          ],
+          "decision_gap": 0.07582381207563743,
+          "delivery_gap": 0.4202183888558582,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.2969025181187683,
+                "den": 0.938659630309761,
+                "float_residual_bound": 1.606568737314989e-15,
+                "iterations": 45,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.11995728342595881,
+                  "beta": 0.0,
+                  "c": 0.319604668521857,
+                  "h": 0.08585358364097283,
+                  "p": 0.0,
+                  "v_minus": 0.3163047696221786,
+                  "v_plus": 0.749044125450678
+                },
+                "residual": 1.4918621893400541e-15,
+                "y": 0.39461296563607895,
+                "z": 0.0
+              },
+              "p": 0.6827854827843461,
+              "probability_gradient": [
+                0.06179955447198902,
+                0.12727066754756214,
+                0.0,
+                0.08532693624780667,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.4704367777117164
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.019563222288283666
+            }
+          ],
+          "value": 0.4704367777117164
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            },
+            {
+              "id": "text-/text+/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.010000000000000009,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.37043677771171635
+            },
+            {
+              "ids": [
+                "text-/text+/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": 0.37043677771171635
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text+",
+              "modality": "text",
+              "quality": 0.6704367777117164
+            },
+            {
+              "id": "text-/text+/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.4202183888558582,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text+"
+              ],
+              "value": 0.37043677771171635
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-/text+/text-"
+              ],
+              "value": -0.07956322228828366
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": 0.37043677771171635
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            }
+          ],
+          "decision_gap": 0.18706173462258552,
+          "delivery_gap": 0.04978161114414181,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.3335219628623504,
+                "den": 0.9324751900410693,
+                "float_residual_bound": 4.670257957311015e-16,
+                "iterations": 45,
+                "p_without_z_normalization": 0.43992418590546184,
+                "partials": {
+                  "alpha": 0.07493767390123622,
+                  "beta": 0.1105667425219569,
+                  "c": 0.3217243774462107,
+                  "h": 0.06594612093478348,
+                  "p": 0.4347699527750555,
+                  "v_minus": 0.3603180911568676,
+                  "v_plus": 0.7120965003305013
+                },
+                "residual": 4.3368086899420177e-16,
+                "y": 0.23728012347844368,
+                "z": 0.3582471553010572
+              },
+              "p": 0.6456013176746795,
+              "probability_gradient": [
+                0.06728460700375412,
+                0.1447146518448529,
+                0.0,
+                0.03621026702845554,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "text",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": 0.0004367777117163518
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.019563222288283666
+            }
+          ],
+          "value": 0.23728012347844368
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            },
+            {
+              "id": "text-/text-/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.4102183888558582,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/text-/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.09956322228828368
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": 0.36043677771171634
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/text-",
+              "modality": "text",
+              "quality": 0.20043677771171636
+            },
+            {
+              "id": "text-/text-/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.029781611144141795,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-/text-/text-"
+              ],
+              "value": -0.07956322228828366
+            },
+            {
+              "ids": [
+                "text-/text-"
+              ],
+              "value": -0.09956322228828368
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": -0.04978161114414187
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/image+",
+              "modality": "image",
+              "quality": 1.0975241332540597
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.2795492234236102,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "text-/image+"
+              ],
+              "value": 0.7975241332540597
+            },
+            {
+              "ids": [
+                "seed_text",
+                "text-/image+"
+              ],
+              "value": 0.5179749098304495
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image+"
+              ],
+              "value": 0.47692799459810564
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": 0.7975241332540597
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "text-",
+              "modality": "text",
+              "quality": 0.18043677771171635
+            },
+            {
+              "id": "text-/image-",
+              "modality": "image",
+              "quality": 0.39752413325405966
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.03616220245225399,
+          "events": {},
+          "history": [
+            [
+              "text",
+              -1
+            ],
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "text-/image-"
+              ],
+              "value": 0.20278631193832353
+            },
+            {
+              "ids": [
+                "text-",
+                "text-/image-"
+              ],
+              "value": 0.16662410948606954
+            },
+            {
+              "ids": [
+                "text-/image-"
+              ],
+              "value": 0.09752413325405962
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "text-"
+              ],
+              "value": -0.1195632222882837
+            }
+          ],
+          "value": 0.20278631193832353
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.1125241332540596
+            }
+          ],
+          "decision_gap": 0.052924825853316815,
+          "delivery_gap": 0.2883314320402077,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.44982742490866134,
+                "den": 0.9631931774452567,
+                "float_residual_bound": 1.8531583574610104e-15,
+                "iterations": 43,
+                "p_without_z_normalization": 0.0,
+                "partials": {
+                  "alpha": 0.2167948811637976,
+                  "beta": 0.0,
+                  "c": 0.31146400018707626,
+                  "h": 0.162913578324763,
+                  "p": 0.0,
+                  "v_minus": 0.46701683051967774,
+                  "v_plus": 0.5711965034372432
+                },
+                "residual": 1.7208456881689926e-15,
+                "y": 0.8595993074007429,
+                "z": 0.0
+              },
+              "p": 0.5283852942100635,
+              "probability_gradient": [
+                0.07222330293571778,
+                0.17384896438944017,
+                0.0,
+                -0.14991096065069262,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.9125241332540597
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.624192701213852
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            }
+          ],
+          "value": 0.9125241332540597
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.1125241332540596
+            },
+            {
+              "id": "image+/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.05626282662323523,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.8125241332540596
+            },
+            {
+              "ids": [
+                "image+/text+",
+                "image+"
+              ],
+              "value": 0.7562613066308244
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.524192701213852
+            },
+            {
+              "ids": [
+                "image+/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            }
+          ],
+          "value": 0.8125241332540596
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image+",
+              "modality": "image",
+              "quality": 1.1125241332540596
+            },
+            {
+              "id": "image+/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.2883314320402076,
+          "events": {},
+          "history": [
+            [
+              "image",
+              1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image+"
+              ],
+              "value": 0.8125241332540596
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image+"
+              ],
+              "value": 0.524192701213852
+            },
+            {
+              "ids": [
+                "image+/text-",
+                "image+"
+              ],
+              "value": 0.5066894629869614
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "image+/text-"
+              ],
+              "value": -0.07956322228828366
+            }
+          ],
+          "value": 0.8125241332540596
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.38252413325405965
+            }
+          ],
+          "decision_gap": 0.04811294105562719,
+          "delivery_gap": 0.11297188730086116,
+          "events": {
+            "text": {
+              "cost": 1,
+              "h": 0.3,
+              "operator": {
+                "admission_den_margin": 0.9286015311323432,
+                "admission_edge_margin": 0.3708295536286605,
+                "den": 0.9364096333861871,
+                "float_residual_bound": 3.1384133473130016e-16,
+                "iterations": 44,
+                "p_without_z_normalization": 0.21584855155706928,
+                "partials": {
+                  "alpha": 0.10594578389529045,
+                  "beta": 0.05710418350453623,
+                  "c": 0.32037261183992566,
+                  "h": 0.08246118051893647,
+                  "p": 0.2138334030842639,
+                  "v_minus": 0.39673507039522354,
+                  "v_plus": 0.671173635737862
+                },
+                "residual": -2.914335439641036e-16,
+                "y": 0.343608961610548,
+                "z": 0.18016747288811275
+              },
+              "p": 0.6078617930003312,
+              "probability_gradient": [
+                0.0657968230741583,
+                0.15837976230107673,
+                0.0,
+                -0.020954552348854162,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "remaining_budget": 1,
+          "selected": "text",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.2954960205549208
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.18252413325405964
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": 0.050218388855858165
+            }
+          ],
+          "value": 0.343608961610548
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.38252413325405965
+            },
+            {
+              "id": "image-/text+",
+              "modality": "text",
+              "quality": 0.6604367777117164
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.037181905873699184,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "image-/text+",
+                "image-"
+              ],
+              "value": 0.3976186835854155
+            },
+            {
+              "ids": [
+                "image-/text+"
+              ],
+              "value": 0.36043677771171634
+            },
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.19549602055492077
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.0825241332540596
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            }
+          ],
+          "value": 0.3976186835854155
+        },
+        {
+          "available_candidates": [
+            {
+              "id": "seed_text",
+              "modality": "text",
+              "quality": 0.2502183888558582
+            },
+            {
+              "id": "image-",
+              "modality": "image",
+              "quality": 0.38252413325405965
+            },
+            {
+              "id": "image-/text-",
+              "modality": "text",
+              "quality": 0.22043677771171638
+            }
+          ],
+          "decision_gap": null,
+          "delivery_gap": 0.015329180613368298,
+          "events": {},
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "remaining_budget": 0,
+          "selected": "stop",
+          "stopping_portfolios": [
+            {
+              "ids": [
+                "seed_text",
+                "image-"
+              ],
+              "value": 0.19549602055492077
+            },
+            {
+              "ids": [
+                "image-/text-",
+                "image-"
+              ],
+              "value": 0.18016683994155247
+            },
+            {
+              "ids": [
+                "image-"
+              ],
+              "value": 0.0825241332540596
+            },
+            {
+              "ids": [
+                "seed_text"
+              ],
+              "value": -0.04978161114414187
+            },
+            {
+              "ids": [
+                "image-/text-"
+              ],
+              "value": -0.07956322228828366
+            }
+          ],
+          "value": 0.19549602055492077
+        }
+      ],
+      "central_difference_gradient": [
+        0.07377806523489738,
+        0.015836698741278354,
+        0.10531530313939717,
+        0.024256539304934318,
+        0.03317754187492916,
+        0.015553194832040871,
+        0.0189069552070098
+      ],
+      "dp_vs_full_enumeration_error": 1.3322676295501878e-15,
+      "enumeration_maximum": 0.7375049341094733,
+      "expected_actual_resource_units": 2.457895422195592,
+      "expected_declared_event_time": 0.6373686266586777,
+      "full_enumerated_policies": 151329,
+      "macro_enumerated_policies": 41,
+      "max_gradient_error": 1.609688493608985e-10,
+      "maximum_actual_resource_units": 3,
+      "min_decision_gap": 0.008413750248266072,
+      "min_delivery_gap": 0.010000000000000009,
+      "omit_feedback_state_chain_encoder_error": 0.0017151790773527742,
+      "omit_probability_z_normalization_max_gradient_error": 0.00043056076410477595,
+      "reverse_gradient": [
+        0.07377806539586623,
+        0.015836698663239362,
+        0.10531530309323191,
+        0.02425653925640498,
+        0.033177541780200284,
+        0.015553194875504259,
+        0.01890695528907034
+      ],
+      "selected_adjoint_visits": [
+        {
+          "adjoint": 1.0,
+          "budget": 3,
+          "history": [],
+          "probability": 1.0,
+          "selected": "image"
+        },
+        {
+          "adjoint": 0.6101109546983892,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.5421045778044078,
+          "selected": "stop"
+        },
+        {
+          "adjoint": 0.46761606035235026,
+          "budget": 1,
+          "history": [
+            [
+              "image",
+              -1
+            ]
+          ],
+          "probability": 0.4578954221955922,
+          "selected": "text"
+        },
+        {
+          "adjoint": 0.3138515713561024,
+          "budget": 0,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "probability": 0.27833713234245633,
+          "selected": "stop"
+        },
+        {
+          "adjoint": 0.18551969062182677,
+          "budget": 0,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "probability": 0.1795582898531359,
+          "selected": "stop"
+        }
+      ],
+      "selected_leaves": [
+        {
+          "adjoint": 0.6101109546983892,
+          "delivery": [
+            "image+"
+          ],
+          "elapsed": 0.5,
+          "history": [
+            [
+              "image",
+              1
+            ]
+          ],
+          "probability": 0.5421045778044078,
+          "spent": 2,
+          "utility": 0.9125241332540597
+        },
+        {
+          "adjoint": 0.3138515713561024,
+          "delivery": [
+            "image-/text+",
+            "image-"
+          ],
+          "elapsed": 0.8,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              1
+            ]
+          ],
+          "probability": 0.27833713234245633,
+          "spent": 3,
+          "utility": 0.3976186835854155
+        },
+        {
+          "adjoint": 0.18551969062182677,
+          "delivery": [
+            "seed_text",
+            "image-"
+          ],
+          "elapsed": 0.8,
+          "history": [
+            [
+              "image",
+              -1
+            ],
+            [
+              "text",
+              -1
+            ]
+          ],
+          "probability": 0.1795582898531359,
+          "spent": 3,
+          "utility": 0.19549602055492077
+        }
+      ],
+      "selected_root_action": "image",
+      "theta": {
+        "alpha_raw": 0.4,
+        "beta_raw": 0.8,
+        "c_raw": -0.3,
+        "encoder_phi": 0.7,
+        "feedback_strength": 0.65,
+        "image_logit": 0.2,
+        "text_logit": 0.5
+      },
+      "value": 0.7375049341094719
+    }
+  ],
+  "python": "3.12.16",
+  "schema": "hepta.discrete_recursive.qualification.v1",
+  "scope": "Declared finite-event recursive objective and exhaustive finite policies; no cloud/model training and no continuous convergence claim.",
+  "source_files": {
+    "PROTOCOL.json": "f7a1849599eee23a7cfbf9741f956c44ae7cd2bb3a1604e68cb9fc81d1f63ddd",
+    "check_finite_ndu.py": "aa95f79eada1ea47a01f5bea2cbf1645613c26520da75ff6614f0a43761b9024",
+    "finite_ndu.py": "ffd10b2e3201f4377cf5b5244a902cb4cb77da24c7d18b5cb4bdc8c7f1951709"
+  }
+}

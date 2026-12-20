@@ -1,0 +1,29 @@
+{
+  "actual_cloud_torch_boundary_checked": false,
+  "full_guide_mask_checks": 288,
+  "maximum_log_partition_error_vs_scaled_forward_reference": 2.842170943040401e-14,
+  "model_calls": 0,
+  "numpy_version": "2.3.5",
+  "passed": true,
+  "schema": "hepta.ndu.guided288-local-guide-checks.v1",
+  "small_model_behavior_tests": 8,
+  "targets_read": false,
+  "times": [
+    {
+      "arm": "initial",
+      "guide_plus_reference_seconds": 1.6447923919986351,
+      "public_masks": 96
+    },
+    {
+      "arm": "conditional_nll",
+      "guide_plus_reference_seconds": 1.5703735289971519,
+      "public_masks": 96
+    },
+    {
+      "arm": "ndu",
+      "guide_plus_reference_seconds": 1.5744131339997693,
+      "public_masks": 96
+    }
+  ],
+  "total_wall_seconds": 4.983628056997986
+}

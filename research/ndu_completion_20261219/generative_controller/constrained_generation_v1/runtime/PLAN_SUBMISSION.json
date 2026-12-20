@@ -1,0 +1,11 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\nos.umask(0o077)\ndata=json.load(sys.stdin)\nraw=data['source'].encode()\nassert len(raw)==61913 and hashlib.sha256(raw).hexdigest()=='4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db'\nrid='ndu-constrained96-cbdf-20261219-v1'\nroot=Path('/home/qian-qi/HeptaRuntimeTasks')/rid\nroot.mkdir(parents=True,exist_ok=False)\nsource=root/'cloud_task.py'\nsource.write_bytes(raw)\n(root/'SOURCE_ADMISSION.json').write_text(json.dumps({k:v for k,v in data.items() if k!='source'},indent=2)+'\\n')\nargs=['/home/qian-qi/.local/bin/hepta-compute','plan','--request-id',rid,'--source',str(source),'--provider','colab','--account','sunfo','--accelerator','T4','--timeout','600','--json']\nfor name in ['PLAN.json','INPUTS.json','OUTPUTS.json','TOKENIZER_ADMISSION.json','ADAPTER_TENSOR_CHECKS.json','MODEL_MANIFEST.json','RUN_MANIFEST.json','PREDICTIONS_FIXED_BEFORE_SCORING.json','dependencies.log','ORIGINAL_ARTIFACT_MANIFEST.json','ORIGINAL_ARTIFACTS.tar.gz']:\n args.extend(['--artifact','ndu_constrained96/'+name])\nresult=subprocess.run(args,capture_output=True,timeout=210)\n(root/'plan.stdout').write_bytes(result.stdout)\n(root/'plan.stderr').write_bytes(result.stderr)\n(root/'PLAN_EXIT.json').write_text(json.dumps({'exit_code':result.returncode,'allocation_executed':False})+'\\n')\nsys.stdout.buffer.write(result.stdout)\nsys.stderr.buffer.write(result.stderr)\nraise SystemExit(result.returncode)\n"
+  ],
+  "stdin": "retained exact bundle: 61913 bytes; sha256 4ba58546a5939d33325890aaedccd88ea7ee7bfb460c9e81553bf34fa12958db",
+  "idempotency_key": "ndu-constrained96-cbdf-20261219-v1-plan",
+  "timeout_seconds": 240
+}

@@ -1,0 +1,174 @@
+{
+  "scope": "Artificial finite two-channel outputs with public binary outcomes; no natural media, targets, model weights or cloud execution.",
+  "source_sha256": "8049b432e034910b77ccc37b40fd94767413027e84285ddd752f980193375929",
+  "finite_joint_model": {
+    "horizon": 2,
+    "clock_deadline": 4,
+    "initial_resource_budget": 5,
+    "preference_text_weights": [
+      "1/4",
+      "3/4"
+    ],
+    "formation_action": "hold or flip before generation outcome",
+    "generator_success_probabilities": {
+      "text": "3/4",
+      "image": "1/2"
+    },
+    "duration": "success=1, failure=2, jointly drawn with outcome",
+    "resource_debit": "2 per generation plus 1 for preference flip",
+    "immediate_utility_fees": {
+      "text": "1/20",
+      "image": "1/25",
+      "flip": "1/10"
+    },
+    "discount_rate": "log(2)",
+    "all_actions_include_stop": true,
+    "stop_locks_payload_preference_and_costs": true,
+    "contingent_plans_enumerated": 27,
+    "internal_optimum": "729/6400",
+    "root_optimal_action": [
+      "image",
+      0
+    ],
+    "external_optimum": "217/3200",
+    "external_optimum_formation_frozen": "217/3200",
+    "every_plan_budget_clock_and_finite_stop_checked": true,
+    "external_policy_comparison_pairs": 729,
+    "uniform_value_calibration_bound": "1/4",
+    "actual_maximum_inside_outside_value_gap": "25/256"
+  },
+  "joint_duration_counterexample": {
+    "correct_E_beta_terminal": "1/4",
+    "incorrect_E_beta_times_E_terminal": "3/16"
+  },
+  "complete_gradient": {
+    "parameter_order": [
+      "actor_modality",
+      "actor_formation",
+      "generator_text",
+      "generator_image",
+      "shared_encoder_feature",
+      "direct_terminal_probe",
+      "discount_rate_probe"
+    ],
+    "parameters": [
+      0.23,
+      -0.31,
+      0.17,
+      -0.09,
+      0.12,
+      0.04,
+      0.03
+    ],
+    "path_count": 33,
+    "discounted_active_state_count": 9,
+    "path_value": -0.08709072579508265,
+    "Bellman_value": -0.0870907257950827,
+    "full_path_gradient": [
+      0.019410196602339072,
+      0.02009443744310884,
+      0.015725463873738358,
+      0.02164228478763422,
+      -0.0015239680001807247,
+      0.03852655003426876,
+      -0.13052134699509318
+    ],
+    "discounted_occupancy_gradient": [
+      0.01941019660233907,
+      0.02009443744310884,
+      0.015725463873738358,
+      0.021642284787634226,
+      -0.0015239680001807234,
+      0.03852655003426876,
+      -0.13052134699509318
+    ],
+    "central_difference": [
+      0.01941019660139931,
+      0.020094437442469415,
+      0.015725463874127765,
+      0.02164228478790386,
+      -0.0015239680010992183,
+      0.038526550034945206,
+      -0.13052134700680673
+    ],
+    "maximum_central_difference_error": 1.1713546799185792e-11,
+    "actor_score_component": [
+      0.019410196602339072,
+      0.02009443744310884,
+      0.0,
+      0.0,
+      -0.0013552180945182884,
+      0.0,
+      0.0
+    ],
+    "joint_kernel_score_component": [
+      0.0,
+      0.0,
+      0.015725463873738358,
+      0.02164228478763422,
+      -0.0001687499056624362,
+      0.0,
+      0.0
+    ],
+    "direct_reward_and_discount_component": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03852655003426876,
+      -0.13052134699509318
+    ],
+    "omitting_generator_maximum_error": 0.02164228478763422,
+    "omitting_generator_encoder_chain_error": 0.0001687499056624362,
+    "omitting_direct_terms_maximum_error": 0.13052134699509318,
+    "direct_utility_and_discount_parameters_are_calculus_probes_not_proposed_training_knobs": true
+  },
+  "endogenous_valuation_counterexample": {
+    "policies": [
+      {
+        "preference": 0,
+        "good_output": 0,
+        "inside": "0",
+        "outside": "0"
+      },
+      {
+        "preference": 0,
+        "good_output": 1,
+        "inside": "3/4",
+        "outside": "3/4"
+      },
+      {
+        "preference": 1,
+        "good_output": 0,
+        "inside": "9/10",
+        "outside": "-1/10"
+      },
+      {
+        "preference": 1,
+        "good_output": 1,
+        "inside": "13/20",
+        "outside": "13/20"
+      }
+    ],
+    "frozen_internal_and_external": "3/4",
+    "full_internal": "9/10",
+    "full_external": "-1/10",
+    "external_floor": "1/2",
+    "constrained_internal_optimum": "27/34",
+    "constrained_external_value": "1/2",
+    "optimal_mixture": [
+      {
+        "policy_index": 1,
+        "probability": "12/17"
+      },
+      {
+        "policy_index": 2,
+        "probability": "5/17"
+      }
+    ],
+    "dual_multiplier": "3/17",
+    "matching_dual_value": "27/34"
+  },
+  "elapsed_seconds": 0.05620124599954579
+}

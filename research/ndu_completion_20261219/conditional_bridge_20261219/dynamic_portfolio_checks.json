@@ -1,0 +1,234 @@
+{
+  "scope": "Synthetic finite Markov states and known rational transitions; no model call or natural-data access.",
+  "source_sha256": "2e432321e601a66a74fb6bcda6e79376c72ad8f82e9dc18f1e3f46e1607205c5",
+  "assumptions": {
+    "rho": 1,
+    "shared_budget": 3,
+    "per_action_cost": 0.22314355131420976,
+    "required_channels": [
+      "text",
+      "audio"
+    ],
+    "public_quality": "synthetic observable 0 or 1",
+    "terminal_reward": "log(2) times (good_channels + indicator(both_good))"
+  },
+  "exhaustive_dynamic_programming": {
+    "complete_contingent_plans": 28,
+    "distinct_plan_values": 26,
+    "reachable_states": 17,
+    "optimal_exponential_value": "5065/8192",
+    "enumeration_minimum": "5065/8192",
+    "greedy_exponential_value": "10875/16384",
+    "optimal_ce": 0.4808039305965053,
+    "greedy_ce": 0.4098386718823495,
+    "optimal_first_action": "generate_audio",
+    "greedy_first_action": "generate_text",
+    "optimal_expected_generation_actions": "13/5",
+    "greedy_expected_generation_actions": "9/4",
+    "optimal_policy": [
+      {
+        "state": [
+          3,
+          -1,
+          -1
+        ],
+        "action": "generate_audio",
+        "exponential_value": "5065/8192"
+      },
+      {
+        "state": [
+          2,
+          1,
+          -1
+        ],
+        "action": "generate_audio",
+        "exponential_value": "65/128"
+      },
+      {
+        "state": [
+          2,
+          0,
+          -1
+        ],
+        "action": "generate_audio",
+        "exponential_value": "615/1024"
+      },
+      {
+        "state": [
+          2,
+          -1,
+          1
+        ],
+        "action": "generate_text",
+        "exponential_value": "415/1024"
+      },
+      {
+        "state": [
+          2,
+          -1,
+          0
+        ],
+        "action": "generate_text",
+        "exponential_value": "45/64"
+      },
+      {
+        "state": [
+          1,
+          1,
+          1
+        ],
+        "action": "stop",
+        "exponential_value": "1/8"
+      },
+      {
+        "state": [
+          1,
+          1,
+          0
+        ],
+        "action": "stop",
+        "exponential_value": "1/2"
+      },
+      {
+        "state": [
+          1,
+          1,
+          -1
+        ],
+        "action": "generate_audio",
+        "exponential_value": "65/128"
+      },
+      {
+        "state": [
+          1,
+          0,
+          1
+        ],
+        "action": "refine_text",
+        "exponential_value": "25/64"
+      },
+      {
+        "state": [
+          1,
+          0,
+          0
+        ],
+        "action": "refine_audio",
+        "exponential_value": "3/4"
+      },
+      {
+        "state": [
+          1,
+          0,
+          -1
+        ],
+        "action": "generate_audio",
+        "exponential_value": "25/32"
+      },
+      {
+        "state": [
+          1,
+          -1,
+          1
+        ],
+        "action": "generate_text",
+        "exponential_value": "65/128"
+      },
+      {
+        "state": [
+          1,
+          -1,
+          0
+        ],
+        "action": "generate_text",
+        "exponential_value": "25/32"
+      },
+      {
+        "state": [
+          0,
+          1,
+          1
+        ],
+        "action": "stop",
+        "exponential_value": "1/8"
+      },
+      {
+        "state": [
+          0,
+          1,
+          0
+        ],
+        "action": "stop",
+        "exponential_value": "1/2"
+      },
+      {
+        "state": [
+          0,
+          0,
+          1
+        ],
+        "action": "stop",
+        "exponential_value": "1/2"
+      },
+      {
+        "state": [
+          0,
+          0,
+          0
+        ],
+        "action": "stop",
+        "exponential_value": "1"
+      }
+    ]
+  },
+  "recursion_counterexamples": {
+    "correlated_rewards": {
+      "correct_fixed_hedge_ce": -0.2,
+      "plain_ce": -0.4337808304830271,
+      "incorrect_sum_of_marginal_ce": -1.0675616609660543,
+      "adapted_policy_nested_ce": 0.2298647132219141,
+      "same_policy_path_ce": 0.2298647132219141
+    },
+    "discount_risk_clock": {
+      "discount": 0.5,
+      "time_one_correct_risk": 0.5,
+      "time_one_safe_ce": 0.6,
+      "time_one_correct_risky_ce": 0.759770986083445,
+      "time_one_reset_risky_ce": 0.5662191695169727,
+      "time_zero_risky_ce": 0.3798854930417225,
+      "correct_choice": "risky",
+      "constant_risk_replanning_choice": "safe"
+    }
+  },
+  "occupied_conditional_gradient": {
+    "theta": [
+      0.2,
+      -0.3,
+      0.4,
+      0.1
+    ],
+    "objective_ce": 0.3175745421934618,
+    "analytic_gradient": [
+      0.1458855908482439,
+      0.16829853410922296,
+      2.8909699868809587e-17,
+      -0.02700228479434277
+    ],
+    "central_difference_gradient": [
+      0.14588559086314845,
+      0.16829853409228157,
+      8.326672684688674e-12,
+      -0.027002284783139704
+    ],
+    "max_absolute_error": 1.6941392733116345e-11,
+    "omitting_local_partition_correction": [
+      -0.284492417248561,
+      -0.18664575652165477,
+      1.5539072850634366,
+      -0.02700228479434277
+    ],
+    "invalid_mass_parameter_correct_gradient": 2.8909699868809587e-17,
+    "invalid_mass_parameter_omitted_correction": 1.5539072850634366
+  },
+  "elapsed_seconds": 0.03940427099951194
+}

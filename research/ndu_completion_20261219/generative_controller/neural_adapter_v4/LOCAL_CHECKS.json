@@ -1,0 +1,60 @@
+{
+  "actual_torch_and_tiny_Qwen_gates": "required in cloud before large checkpoint download",
+  "actual_torch_gates_executed_locally": false,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_protocol"
+  ],
+  "exit_code": 0,
+  "nontrain_targets_read": false,
+  "passed": true,
+  "public_checkpoint_calls": 0,
+  "python": "3.12.16",
+  "schema": "hepta.ndu.neural-adapter-local-checks.v4",
+  "source_files": {
+    "checkpoint_bytes.py": {
+      "bytes": 2008,
+      "sha256": "d971659437a1d20722575cab138f3488bd6e8a7023f9876aabc6be0b307f3063"
+    },
+    "cloud_runtime.py": {
+      "bytes": 23058,
+      "sha256": "1a30c409dd9768dda44b7720acb5d26d13fbb8c2cec6761b9ec6387de4996d2a"
+    },
+    "cloud_support.py": {
+      "bytes": 5899,
+      "sha256": "1652363a1f1957b684296c891af802f6c32c9f05092b482d4b43929d240ed689"
+    },
+    "freeze_experiment.py": {
+      "bytes": 13194,
+      "sha256": "b5b6323a36a3e9267fd1b7be2e6297c2d661c284026fc91c884e529d294d0d98"
+    },
+    "materialize_evaluation.py": {
+      "bytes": 4646,
+      "sha256": "259cd6f22748e74d768e291ba03a8d8fda140d6539f523c700e30e4f0283e2f5"
+    },
+    "objectives.py": {
+      "bytes": 2412,
+      "sha256": "214211eab76eff00c63c0c2ff01b10391a639ae2489ef7279ee81eb456df3130"
+    },
+    "policy.py": {
+      "bytes": 16925,
+      "sha256": "8247ba75fe111c6ff5cb12a476260aa686d930e98750869bf80d9e1832dcb979"
+    },
+    "tensor_checks.py": {
+      "bytes": 4988,
+      "sha256": "adf8106840a7f9d9a84cbad34637507352ad9e7332234ad3502e8b20c15d4e9a"
+    },
+    "test_protocol.py": {
+      "bytes": 3618,
+      "sha256": "7413a88caf116d146bc498400fc9c362f8e31a4dd493617efeb7dae2de20ca38"
+    }
+  },
+  "stderr": "test_M_matches_explicit_LOO (test_protocol.ProtocolChecks.test_M_matches_explicit_LOO) ... ok\ntest_checkpoint_independent_parser (test_protocol.ProtocolChecks.test_checkpoint_independent_parser) ... ok\ntest_constant_rewards (test_protocol.ProtocolChecks.test_constant_rewards) ... ok\ntest_four_group_enumerated_unbiased_gradient (test_protocol.ProtocolChecks.test_four_group_enumerated_unbiased_gradient) ... ok\ntest_reward_uses_only_holes (test_protocol.ProtocolChecks.test_reward_uses_only_holes) ... ok\ntest_same_batch_gradient_scale (test_protocol.ProtocolChecks.test_same_batch_gradient_scale) ... ok\ntest_schedule_labels_and_counts (test_protocol.ProtocolChecks.test_schedule_labels_and_counts) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.149s\n\nOK\n",
+  "stdout": "",
+  "torch_available_locally": false,
+  "training_targets_read": "32 original train labels only",
+  "wall_seconds": 1.2328085789995384
+}

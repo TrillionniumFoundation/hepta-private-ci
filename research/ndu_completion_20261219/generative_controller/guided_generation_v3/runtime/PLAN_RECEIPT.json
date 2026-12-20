@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "result": {
+    "account": "sunfo",
+    "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "created_at": "2026-12-20T04:51:17.454029+00:00",
+    "digest": "01f1b0e4ab78bb04f57942047b59c8589e566b38a7cf08815fc511328d8d2d5c",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-20T04:51:17.449231+00:00",
+          "observed_at": "2026-12-20T04:51:04.478537+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 12.972,
+      "observed_at": "2026-12-20T04:51:17.449461+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-20T04:51:17.454042+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "ndu_guided288_v3/ADAPTER_TENSOR_CHECKS.json",
+        "ndu_guided288_v3/GUIDE_MODELS_MANIFEST.json",
+        "ndu_guided288_v3/INPUTS.json",
+        "ndu_guided288_v3/MODEL_MANIFEST.json",
+        "ndu_guided288_v3/ORIGINAL_ARTIFACTS.tar.gz",
+        "ndu_guided288_v3/ORIGINAL_ARTIFACT_MANIFEST.json",
+        "ndu_guided288_v3/OUTPUTS.json",
+        "ndu_guided288_v3/PLAN.json",
+        "ndu_guided288_v3/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "ndu_guided288_v3/RUN_MANIFEST.json",
+        "ndu_guided288_v3/TOKENIZER_ADMISSION.json",
+        "ndu_guided288_v3/dependencies.log"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "sunfo",
+      "requested_provider": "colab",
+      "source_sha256": "4d5e68da1ae3a2d70647915e61f2a1ce2f9a84ad622e78280daa47e4158b26f4",
+      "timeout": 600
+    },
+    "lease_until": 1797743177.4540403,
+    "provider": "colab",
+    "provider_request_id": "hc-634c5e3087ddaa597caa966be1f5cefad7e913ba",
+    "provision_key": "hc-634c5e3087ddaa597caa966be1f5cefad7e913ba",
+    "receipts": {},
+    "request_id": "ndu-guided288-cbdf-20261219-v3",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/634c5e3087ddaa597caa966be1f5cefad7e913ba05fa4d5e365b498cb47f5654/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-20T04:51:17.454037+00:00"
+  }
+}

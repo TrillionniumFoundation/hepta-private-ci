@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.v4.recovery_status.v1",
+  "business_request_id": "ndu-adapter-train-cbdf-20261219-v4",
+  "provider": "colab",
+  "account": "sunfo",
+  "provision_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+  "overall_status": "UNRESOLVED_INFRASTRUCTURE_AND_EFFECT_HISTORY",
+  "last_router_state": "RECONCILIATION_REQUIRED",
+  "last_router_observation_at": "2026-12-20T05:39:09.390622+00:00",
+  "original_submission_error": "DISPATCH_LEDGER_INVALID",
+  "original_submit_local_effect_status": "unknown",
+  "original_submit_lookup": {
+    "absence_verified": true,
+    "found": false,
+    "idempotency_key": "hc-3e7ddac0429a22b7d7c7ba4d19e01fbe99e0c632",
+    "ledger_present": true,
+    "profile_hash": "44e7ffb3510934fecc52a8ac19edbf9e03996c5e4cfb0d9d75ed3ad5aba2519a"
+  },
+  "provider_observation": {
+    "job_id": "1a29201670b-774e-b676",
+    "terminal_at_unix_ms": 1797745945187,
+    "exit_code": 2,
+    "output_durable": true,
+    "output_complete": true,
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "precise_semantics": "The number of assignment entries matching the original endpoint is not exactly one; this does not prove zero entries, release, never-dispatched or absence of historical effects."
+  },
+  "allocation_confirmed": true,
+  "binding_confirmed": true,
+  "release_confirmed": false,
+  "never_dispatched_confirmed": false,
+  "confirmed_successful_neural_training_runs": 0,
+  "retained_training_rollouts": 0,
+  "actual_training_rollouts_completed": null,
+  "actual_optimizer_steps_completed": null,
+  "retained_eligible_checkpoints": 0,
+  "actual_gpu_compute_seconds": null,
+  "billable_allocation_cost": null,
+  "planned_phase1": {
+    "updates": 56,
+    "teacher_feature_paths": 32,
+    "sampled_rollouts": 256,
+    "eligible_checkpoints": 4,
+    "actor_wall_bound_seconds": 600
+  },
+  "phase2_materialized": false,
+  "phase2_allocation_requested": false,
+  "checkpoint_selection_or_model_rerun_performed": false,
+  "collector_fences": [
+    {
+      "job_id": "1a291f9fe2d-774e-b616",
+      "fence_sha256": "8eeb20b01e6f32acc2a1c086feb4430aa906cd8d2709bc88f60e3344195053f7",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "current_process_quiescence_verified": false,
+      "business_effects_reverted": false,
+      "original_request_must_not_be_replayed": true
+    },
+    {
+      "job_id": "1a291fd571c-774e-b64a",
+      "fence_sha256": "844465ac1be091dd4bb392aab999b19f04e2c222fcad2d77a226bc48fb92c90e",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "current_process_quiescence_verified": false,
+      "business_effects_reverted": false,
+      "original_request_must_not_be_replayed": true
+    }
+  ],
+  "mutation_handoff": "Runtime agent paused remote mutations. Root confirmed no new collect identity while prior execution history and quiescence remain unknown."
+}

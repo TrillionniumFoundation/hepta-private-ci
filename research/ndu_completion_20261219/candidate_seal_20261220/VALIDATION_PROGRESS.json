@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.candidate-seal.validation-progress.v1",
+  "baseline_commit": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+  "toolchain": {
+    "head": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+    "lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "base_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+    "lock_unchanged": true,
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "original_v1": {
+    "exit_code": 101,
+    "e0659_diagnostics": 25,
+    "tests_executed": false
+  },
+  "original_v2": {
+    "exit_code": 100,
+    "elapsed_nextest_seconds": 121.39,
+    "tests_run": 285,
+    "passed": 281,
+    "failed": 3,
+    "timed_out": 1,
+    "skipped": 1,
+    "qualified_as_complete_suite": false
+  },
+  "new_candidate_tests": [
+    {
+      "test": "local_candidate_tests::missing_or_unpersisted_candidate_never_becomes_a_new_model_request",
+      "seconds": 0.872,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::validator_rejection_and_wrong_bytes_do_not_prepare_or_regenerate",
+      "seconds": 1.53,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::every_binding_drift_and_changed_bytes_leave_the_preparation_unchanged",
+      "seconds": 1.619,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::raw_candidate_requires_the_existing_owner_only_file_mode",
+      "seconds": 1.613,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::local_completion_seals_observed_bytes_without_another_model_call",
+      "seconds": 1.781,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::torn_commit_is_not_replayed_as_success_and_existing_owner_lock_is_preserved",
+      "seconds": 1.775,
+      "status": "PASS"
+    },
+    {
+      "test": "local_candidate_tests::prepared_and_lost_commit_reply_recover_exactly_without_a_worker",
+      "seconds": 1.845,
+      "status": "PASS"
+    }
+  ],
+  "wal_isolated_recheck": {
+    "test": "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+    "exit_code": 0,
+    "test_seconds": 50.308,
+    "profile": "local",
+    "slow_timeout_seconds": 30,
+    "terminate_after": 2,
+    "test_threads": 1,
+    "retries": 0,
+    "original_timeouts_preserved": true
+  },
+  "native_rechecks": {
+    "exit_code": 100,
+    "tests_run": 3,
+    "passed": 2,
+    "failed": 1,
+    "filtered_or_skipped": 173,
+    "nextest_elapsed_seconds": 58.992,
+    "passed_cases": [
+      {
+        "test": "native_app_server::generation::tests::real_async_worker_binds_actions_validates_output_and_replays_without_dispatch",
+        "seconds": 22.103
+      },
+      {
+        "test": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "seconds": 5.193
+      }
+    ],
+    "remaining_failure": {
+      "test": "executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_calls",
+      "seconds": 31.69,
+      "worker_timeout_ms": 15000,
+      "outer_child_timeout_seconds": 40,
+      "authority_accept_timeout_seconds": 30,
+      "observed_worker_message": "output generation ended without a completed structure contract; inspect the report and durable journal",
+      "cause": "Not established; original assertion did not print child JSON stdout or journal.",
+      "nextest_timeout_occurred": false
+    },
+    "log_sha256": "1cde4d5a424644de5f0ffd8f76bdcc0de621b7c07241adb45e360e228b18d7c9"
+  },
+  "formatting": {
+    "status": "completed",
+    "clippy_fix": {
+      "exit_code": 0,
+      "job_id": "1a29244f596-774e-ba10",
+      "cargo_elapsed": "7m 39s",
+      "stderr_bytes": 72991,
+      "stderr_sha256": "6c86a8a59ffd4de7e2d21b16cde1685cca968421d172711e6b377119080acdac",
+      "change": "One test-only redundant bytes.clone() replaced with bytes. Six other task files unchanged before formatting."
+    },
+    "fmt": {
+      "exit_code": 0,
+      "job_id": "1a2924fa408-774e-ba98",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "scope": "Repository scripts/format.py changed-files workflow; no --all."
+    },
+    "tested_source_archive": "validation/SOURCE_V2_FULL.json",
+    "post_clippy_test_archive": "validation/SOURCE_POST_CLIPPY_TEST.json",
+    "final_identity_manifest": "validation/FINAL_SOURCE_IDENTITIES.json",
+    "tested_to_final_diff": "validation/TESTED_TO_FINAL.diff",
+    "runtime_tests_reexecuted_after_fix_or_fmt": false,
+    "full_suite_status_is_not_rewritten": true
+  },
+  "log_identities": [
+    {
+      "path": "TEST_V1.stderr.log",
+      "bytes": 114258,
+      "sha256": "4024b8fead36330426b756bd3cbb534d92d545d21c3eb257a44b4cf780cc7377"
+    },
+    {
+      "path": "TEST_V2.stderr.log",
+      "bytes": 91405,
+      "sha256": "e0e5ee86359072543f0bd67b1f35f1c7325e8164c2645ef8980a9c55ad0517e9"
+    },
+    {
+      "path": "WAL_SINGLE_LOCAL60.stderr.log",
+      "bytes": 41373,
+      "sha256": "084eb999161aa70f32ab65ff498990eab10acb15d47b8166f5f21355ae51b58e"
+    },
+    {
+      "path": "CLI_PREREQUISITE.stderr.log",
+      "bytes": 56223,
+      "sha256": "3132402de82adc300ae8b2d8d3c4f798130104d5c3690a90c2d4a45116292995"
+    },
+    {
+      "path": "NATIVE3_RECHECK.stderr.log",
+      "bytes": 44521,
+      "sha256": "1cde4d5a424644de5f0ffd8f76bdcc0de621b7c07241adb45e360e228b18d7c9"
+    },
+    {
+      "path": "NATIVE_CLI_DIAGNOSTIC.stderr.log",
+      "bytes": 67381,
+      "sha256": "5db894948dcba60b981e3036f8c30d72538f4f98d4eb90b1aaa86452eccc4c62"
+    },
+    {
+      "path": "CLIPPY_FIX.stderr.log",
+      "bytes": 72991,
+      "sha256": "6c86a8a59ffd4de7e2d21b16cde1685cca968421d172711e6b377119080acdac"
+    }
+  ],
+  "cli_prerequisite": {
+    "exit_code": 0,
+    "cargo_dev_profile_elapsed": "13m 57s",
+    "job_id": "1a292290d9c-774e-b8a8",
+    "log_sha256": "3132402de82adc300ae8b2d8d3c4f798130104d5c3690a90c2d4a45116292995"
+  },
+  "native_cli_diagnostic": {
+    "status": "passed",
+    "job_id": "1a2923b41b3-774e-b9a9",
+    "test_source_sha256": "32600742ce61872acc6ea3da9a9d42335de946df15fc75ee0a459a0833ae9954",
+    "change": "Only stderr lossless diagnostic after child wait; original assertions, timeouts, request bytes, mocks, permissions and seven task source files unchanged.",
+    "exit_code": 0,
+    "test_seconds": 12.99,
+    "nextest_seconds": 12.992,
+    "test_profile_compile_elapsed": "6m 16s",
+    "assertions_and_timeouts_unchanged": true,
+    "prior_failure_reproduced": false,
+    "prior_failure_cause_established": false,
+    "original_test_source_restored": true,
+    "restored_sha256": "a52be8c3409758cf50a1a1c748295bf33856ae31a8282ee6eb1690b67db2f20a",
+    "first_and_reopen_stdout_identical": true,
+    "first_and_reopen_journal_identical": true,
+    "stdout_bytes_per_iteration": 1717,
+    "journal_bytes_per_iteration": 4420,
+    "log_sha256": "5db894948dcba60b981e3036f8c30d72538f4f98d4eb90b1aaa86452eccc4c62"
+  },
+  "final_source_audit": {
+    "exit_code": 0,
+    "job_id": "1a29250ec26-774e-baad",
+    "git_head": "aa7b639acd3b3708f004fc6ee0c9791af3797a39",
+    "git_diff_check_exit_code": 0,
+    "product_files": 7,
+    "tracked_modified": 4,
+    "new_rust_files": 3,
+    "other_untracked": "Four .hepta-lock-* write-lock artifacts excluded from publication",
+    "cargo_lock_unchanged": true,
+    "native_cli_source_restored": true,
+    "evidence": "validation/FINAL_SOURCE_AUDIT.stdout.json"
+  },
+  "qualification": {
+    "new_candidate_behavior_tests_passed": 7,
+    "single_complete_scoped_suite_pass_claimed": false,
+    "historical_failures_preserved": true,
+    "native_cli_prior_failure_root_cause_established": false,
+    "same_original_cli_assertions_later_passed_with_lossless_diagnostics": true,
+    "final_source_runtime_retested": false,
+    "source_base_is_latest_main": false,
+    "default_startup_or_cli_wired": false,
+    "native_app_server_source_supported": false,
+    "seal_io_timing_measured": false
+  }
+}

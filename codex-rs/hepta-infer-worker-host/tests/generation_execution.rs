@@ -521,3 +521,6 @@ fn driver_errors_stop_without_inventing_a_physical_observation()
     }
     Ok(())
 }
+
+#[path = "generation_execution/local_candidate_tests.rs"]
+mod local_candidate_tests;

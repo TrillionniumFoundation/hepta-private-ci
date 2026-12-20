@@ -1,0 +1,45 @@
+{
+  "scope": "Independent synthetic public-mask review; no targets, checkpoint reads, Torch, Transformers or model calls.",
+  "reviewed_module_sha256": {
+    "lookahead.py": "c261f4f154924e5ac7c1d42745dfce1600a1c6aed491477fbe53ba8e09c342ee",
+    "guided_adapter.py": "6d882f398def5f81fd473cebe223be41cdf8cf9e5f86576c0f9216480945e755"
+  },
+  "exhaustive_prefix_suffix_checks": 49,
+  "max_log_probability_error": 4.440892098500626e-16,
+  "different_candidate_lengths": [
+    1,
+    2,
+    3,
+    4,
+    2
+  ],
+  "token_segmentation_invariance": true,
+  "duplicate_payload_guidance_equal": true,
+  "terminal_eos_log_h": 0.0,
+  "rejected_prompt_or_illegal_prefixes": 3,
+  "absolute_h_counterexample": {
+    "tokens": [
+      "a",
+      "b",
+      "ba"
+    ],
+    "absolute_h": [
+      0.9,
+      0.10000000000000002,
+      1.0
+    ],
+    "correct_mixture": [
+      0.45,
+      0.05000000000000001,
+      0.5
+    ],
+    "incorrect_position_normalized_mixture": [
+      0.6,
+      0.06666666666666667,
+      0.3333333333333333
+    ]
+  },
+  "temperature_algebra_checked": true,
+  "actual_tensor_boundary_checked_here": false,
+  "implementation_review": "No mathematical blocker found in these two module identities; actual Torch boundary remains a cloud check."
+}

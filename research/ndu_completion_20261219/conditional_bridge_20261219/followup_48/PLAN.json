@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.ndu.prospective-frozen-models-plan.v1",
+  "selection": {
+    "schema": "hepta.ndu.independent-text-cohort-selection-plan.v1",
+    "date": "2026-12-19",
+    "seed": "20261219-ndu-prospective-frozen-models-cbdf",
+    "frozen_before_annotation_download_and_analysis": true,
+    "model_calls_authorized_by_this_plan": 0,
+    "intent": "Construct a new participant-disjoint text-restoration cohort; select inputs only, with targets isolated from inference.",
+    "source": {
+      "repository": "epic-kitchens/epic-kitchens-100-annotations",
+      "revision": "ea8b40457a400c3fffa1c7f406ef3dc169cc2522",
+      "files": [
+        {
+          "name": "EPIC_100_train.csv",
+          "git_blob_sha1": "a7c4d226126f60bf1a15a7524092f7c731beeea9",
+          "bytes": 8415872
+        },
+        {
+          "name": "EPIC_100_validation.csv",
+          "git_blob_sha1": "5683790a9b2e22834e3932849f9a8e40b4d273a3",
+          "bytes": 1184998
+        }
+      ],
+      "license": "CC BY-NC 4.0",
+      "original_source_split_is_not_experimental_split": true,
+      "attribution": "../../generative_controller/DATA_ATTRIBUTION.md"
+    },
+    "historical_exclusions_sha256": "12a8b2d112716c1148a8b4e569197b1352520004a130df692292a45778ad8719",
+    "canonical_caption": "NFKC, casefold, whitespace collapse, punctuation preserved",
+    "eligibility": {
+      "required_columns": [
+        "narration_id",
+        "participant_id",
+        "video_id",
+        "narration"
+      ],
+      "ascii_printable_only": true,
+      "minimum_characters": 4,
+      "maximum_characters": 63,
+      "literal_underscore_forbidden": true,
+      "minimum_missing_characters": 2,
+      "leading_or_trailing_whitespace_forbidden": true,
+      "exclude_old_participants": true,
+      "exclude_old_canonical_captions": true,
+      "exclude_old_damaged_inputs": true
+    },
+    "mask": "Keep even zero-based character positions and every whitespace character; replace every other position by underscore.",
+    "hash_rank": "SHA256 of compact UTF-8 JSON [seed, domain, *strings], ensure_ascii=false; ties broken by the full same string tuple.",
+    "row_rank_domain": "row",
+    "row_rank_fields": [
+      "source_filename",
+      "narration_id",
+      "participant_id",
+      "video_id"
+    ],
+    "global_deduplication": "Sort all eligible rows by row rank; retain a row only if neither its canonical caption nor its damaged input has already been retained.",
+    "participant_eligibility": "At least 8 rows after global deduplication.",
+    "participant_rank_domain": "participant",
+    "participant_selection": "Sort eligible participants by frozen hash; take first 6 after excluding all 28 documented previous participants.",
+    "split_order": [
+      "prospective"
+    ],
+    "participants_per_split": 6,
+    "rows_per_participant": 8,
+    "rows_within_participant": "Take the first 8 globally deduplicated rows in the frozen row rank.",
+    "expected_participants": 6,
+    "expected_rows": 48,
+    "insufficient_eligible_participants": "Fail with a retained count/identity diagnostic. Do not reduce the quota or change filters silently.",
+    "actor_inputs": "Opaque packet index, experimental split, damaged text, its byte count and its SHA256. No narration ID, participant ID, target text or per-target digest.",
+    "scoring_targets": "Separate scoring_only/TARGETS_prospective.json retains source row IDs and participant metadata. Generation reads only INPUTS.json and manifests. This is code/file-access isolation, not a separate OS mount.",
+    "manifest": "Records source file identities, aggregate exclusion counts, selected participant IDs, and whole artifact identities without printing target content.",
+    "claim_scope": "Public natural-annotation text restoration. Pretraining contamination is unknown; no independent audiovisual semantic validation is implied.",
+    "no_outcome_based_selection": true,
+    "no_semantic_model_filter": true
+  },
+  "models": {
+    "initial": {
+      "bytes": 390469,
+      "sha256": "1b6de295a7a82735fb728d80972b2671b2a6250e804107059eb38156d58477ec"
+    },
+    "conditional_nll": {
+      "bytes": 495633,
+      "sha256": "d9425601e44dfed032d50fe8e86f253f2ca3ebaf2916dfa54fd598880f96dbc8"
+    },
+    "ndu": {
+      "bytes": 497754,
+      "sha256": "f012e7c9652771d6e5df01ef1e6b8f9e906278dafd253248d70a8fa9e61b2eee"
+    }
+  },
+  "arms": [
+    "initial",
+    "conditional_nll",
+    "ndu"
+  ],
+  "generation": {
+    "modes": [
+      "local",
+      "bridge",
+      "map"
+    ],
+    "sample_seeds": [
+      101,
+      31337,
+      20261219
+    ],
+    "seed_offset": 30000,
+    "target_access": false
+  },
+  "evaluation": {
+    "splits": [
+      "prospective"
+    ],
+    "primary": "Global exact finite conditional-law entropic CE with rho=2, NDU minus conditional NLL; retain either sign.",
+    "secondary": [
+      "expected missing accuracy",
+      "whole-caption probability",
+      "actual local/bridge/MAP outcomes",
+      "per-participant differences",
+      "actual wall and CPU cost"
+    ],
+    "no_population_significance_claim": true
+  },
+  "training": {
+    "steps": 0,
+    "risk_aversion": 2.0
+  },
+  "selection_after_previous_results": true,
+  "selection_outcome_independent": true,
+  "fixed_models_before_new_data": true,
+  "model_selection": "No selection; evaluate all three previously fixed checkpoints. No tuning or retraining.",
+  "scope": "Prospective 48-context participant-disjoint finite-model follow-up; novelty is relative to the documented historical cohorts, not all external datasets or parallel work.",
+  "failure_policy": "Preserve failure and stop on quota, source, or identity mismatch; no outcome-selected replacements."
+}

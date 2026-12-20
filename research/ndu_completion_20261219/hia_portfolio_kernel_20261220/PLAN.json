@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.research.hia-portfolio-kernel.v1",
+  "scope": "Functional finite control kernel only; no adoption, deployment or performance benefit claim",
+  "core_schema": "hepta.hia.program.v8",
+  "function": "choose",
+  "abi_argument_words": 6,
+  "functions": 1,
+  "blocks": 1,
+  "operations": 52,
+  "input_layout": "u32 budget, u8 allowed mask, four u64 packed words: value_raw<<32 | deterministic_cost_upper_bound",
+  "value_format": "Unsigned Q16.16 raw u32; nonnegative values only; kernel does not perform quantization",
+  "quantization_example": {
+    "real_values": [
+      "1",
+      "1+1/131072"
+    ],
+    "floor_raw_values": [
+      65536,
+      65536
+    ],
+    "expected_index": 0
+  },
+  "cost_scope": "Known deterministic cost or conservative pre-established upper bound; no claim for unknown random costs",
+  "tie_rule": "Larger raw value, then smaller enabled affordable index",
+  "no_action_result": 4,
+  "ignored_allowed_bits": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "transport": "Exact Python integer JSON bytes retained as UTF-8 artifact text; packed integers never converted to JavaScript Number",
+  "workload_cases": 376,
+  "workload_random_seed": 20261220,
+  "evaluation_design": "Identical immutable baseline/candidate native artifact; independent expected values for all cases; no optimization comparison",
+  "optional_additional_claim": "Independent exact Core/object/shared-ELF refinement, only if admitted by discovered profile",
+  "context_budget": {
+    "max_candidates": 2,
+    "max_memory_bytes": "536870912",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 600000
+  },
+  "planned_hia_model_invocations": 0,
+  "all_authorship_external_costs_known": false,
+  "no_adoption": true,
+  "no_existing_slot_mutation": true,
+  "no_colab_kaggle_request_change": true
+}

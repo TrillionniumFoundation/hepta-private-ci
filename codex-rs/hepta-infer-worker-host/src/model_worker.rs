@@ -1038,6 +1038,7 @@ pub use generation::GenerationWorkerEvidenceV1;
 pub use generation::GenerationWorkerInterpretationV1;
 pub use generation::GenerationWorkerSessionV1;
 pub use generation::GenerationWorkerStepReceiptV1;
+pub use generation::LocalCandidateCompletionErrorV1;
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]

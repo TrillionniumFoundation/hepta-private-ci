@@ -1,0 +1,109 @@
+{
+  "scope": "Synthetic finite control kernels; not an HIA runtime or speed measurement.",
+  "source_sha256": "5745eaf972fc578dc76620ec7ce3256e585f66c40348ab76d6f9a697fb504eb9",
+  "transition_tv_checks": 18225,
+  "sup_norm_checks": 360,
+  "attaining_tv_bound_examples": [
+    {
+      "risk": 0.2,
+      "tv": 0.125,
+      "difference": 0.48910263145335553,
+      "bound": 0.48910263145335575
+    },
+    {
+      "risk": 0.2,
+      "tv": 0.5,
+      "difference": 1.7217038496297021,
+      "bound": 1.7217038496297017
+    },
+    {
+      "risk": 0.2,
+      "tv": 1.0,
+      "difference": 3.0000000000000004,
+      "bound": 3.0000000000000004
+    },
+    {
+      "risk": 1.0,
+      "tv": 0.125,
+      "difference": 1.2195583508697845,
+      "bound": 1.2195583508697845
+    },
+    {
+      "risk": 1.0,
+      "tv": 0.5,
+      "difference": 2.3554401710137967,
+      "bound": 2.3554401710137967
+    },
+    {
+      "risk": 1.0,
+      "tv": 1.0,
+      "difference": 3.0,
+      "bound": 3.0
+    },
+    {
+      "risk": 3.0,
+      "tv": 0.125,
+      "difference": 2.307140651343007,
+      "bound": 2.307140651343007
+    },
+    {
+      "risk": 3.0,
+      "tv": 0.5,
+      "difference": 2.7689920738765927,
+      "bound": 2.7689920738765927
+    },
+    {
+      "risk": 3.0,
+      "tv": 1.0,
+      "difference": 3.0,
+      "bound": 3.0
+    }
+  ],
+  "finite_clock_dp": {
+    "stages": [
+      {
+        "stage": 3,
+        "risk": 0.35840000000000005,
+        "uniform_value_error": 0.13926531797321304,
+        "certified_error_bound": 0.24265672426314536
+      },
+      {
+        "stage": 2,
+        "risk": 0.44800000000000006,
+        "uniform_value_error": 0.13063533101802094,
+        "certified_error_bound": 0.2711148321909177
+      },
+      {
+        "stage": 1,
+        "risk": 0.5599999999999999,
+        "uniform_value_error": 0.13666710187250342,
+        "certified_error_bound": 0.26588888657693327
+      },
+      {
+        "stage": 0,
+        "risk": 0.7,
+        "uniform_value_error": 0.1037224368819098,
+        "certified_error_bound": 0.2511174902864737
+      }
+    ],
+    "action_gap_certificates": 0,
+    "true_initial_values": [
+      0.3337775631180902,
+      0.4391609657339628
+    ],
+    "approximate_initial_values": [
+      0.4375,
+      0.5
+    ],
+    "executed_initial_values": [
+      0.3337775631180902,
+      0.4391609657339628
+    ],
+    "actual_policy_regret": 0.0,
+    "policy_regret_bound": 0.5022349805729474,
+    "arithmetic_ce_error_bound": 0.03125
+  },
+  "near_tie_reversal_verified": true,
+  "exact_tie_identity_can_change": true,
+  "elapsed_seconds": 0.11714006300098845
+}

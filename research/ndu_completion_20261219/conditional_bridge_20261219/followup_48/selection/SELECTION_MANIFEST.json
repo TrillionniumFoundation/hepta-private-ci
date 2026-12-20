@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.prospective-selection.v1",
+  "started_at": "2026-12-19T23:28:40.712595-05:00",
+  "finished_at": "2026-12-19T23:28:52.113726-05:00",
+  "source_freeze_commit": "f4b6c93304b363ad555e040d57d6f641de2e856a",
+  "sources": [
+    {
+      "name": "EPIC_100_train.csv",
+      "bytes": 8415872,
+      "git_blob_sha1": "a7c4d226126f60bf1a15a7524092f7c731beeea9",
+      "sha256": "a3a7ef2e397bd8af12bd0496b09d61b1f2c1f3f6e1726fa86af50a27f4855e87"
+    },
+    {
+      "name": "EPIC_100_validation.csv",
+      "bytes": 1184998,
+      "git_blob_sha1": "5683790a9b2e22834e3932849f9a8e40b4d273a3",
+      "sha256": "35f7932ba0a1127a96cac215a98d35398946f343e3cea9ad6688ed17eee9d75d"
+    }
+  ],
+  "source_manifest": {
+    "bytes": 1050,
+    "sha256": "929dd828830cfb612d6a69abd3e5e8f9121c15c55cc3b8a062b8c9d74a9bfcc1"
+  },
+  "plan": {
+    "bytes": 5683,
+    "sha256": "5ef0093bc2673c2106627f350071dd030ad57b3f36436093502de71a6725898c"
+  },
+  "exclusions": {
+    "bytes": 31543,
+    "sha256": "12a8b2d112716c1148a8b4e569197b1352520004a130df692292a45778ad8719"
+  },
+  "selection_counts": {
+    "source_rows": 76885,
+    "excluded_old_canonical_caption": 1804,
+    "excluded_old_damaged_input": 62,
+    "excluded_old_participant": 61935,
+    "excluded_character_length": 2,
+    "eligible_before_deduplication": 13082,
+    "excluded_global_canonical_duplicate": 8675,
+    "excluded_global_damaged_duplicate": 462,
+    "rows_after_global_deduplication": 3945,
+    "participants_after_global_deduplication": 6,
+    "eligible_participants": 6
+  },
+  "participants": {
+    "prospective": [
+      "P01",
+      "P13",
+      "P19",
+      "P27",
+      "P30",
+      "P31"
+    ]
+  },
+  "rows": 48,
+  "model_calls": 0,
+  "selection_wall_seconds": 11.401330489999964,
+  "artifacts": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 9409,
+      "sha256": "b93d45c042cda6fd5ae1f08541876a52fee2b0cb62ef5312947a707f9bdd4b82"
+    },
+    {
+      "path": "scoring_only/TARGETS_prospective.json",
+      "bytes": 10687,
+      "sha256": "1b5cc6a4d2985d0d59bcaebaa2ecd94f1e53da738bba0dd386c4c6f631b5a290"
+    }
+  ]
+}
