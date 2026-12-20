@@ -1,0 +1,105 @@
+{
+  "changed_files": [
+    {
+      "bytes": 3273,
+      "lines": 86,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/loop_process.py",
+      "sha256": "64d290eebfc07056d3adf50a2cd1bdacd1fe2d4e83be65234052c5ac4fb816ce",
+      "v1_sha256": null
+    },
+    {
+      "bytes": 2264,
+      "lines": 64,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/test_loop_process.py",
+      "sha256": "d498de749d113f19de7152ef445c79d04f7d0f12665b2a2dde81d54d0933db8b",
+      "v1_sha256": null
+    },
+    {
+      "bytes": 14553,
+      "lines": 384,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/loop_admit.py",
+      "sha256": "8154a871fa33b170a5f3f11faf79e87cca5dd0465ae824a49eb603a1b027385e",
+      "v1_sha256": "5df9e5f8857ab39ace5693137ed8e8ce1b0bded3bb931b57cc4ae95e80f8032c"
+    },
+    {
+      "bytes": 9612,
+      "lines": 243,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/loop_cold.py",
+      "sha256": "85224a0a12f9b869aeb0f692ed3587a75749ad28d3aa28c474a2aef3b12687f1",
+      "v1_sha256": "d018e417f60dc20ee859fdb2819e7e68975e3b735d66cfbefd357d692e157045"
+    },
+    {
+      "bytes": 12021,
+      "lines": 307,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/run_loop.py",
+      "sha256": "3d9434bbd71ee811b0dde3286bfd39bcbf377e6e78bdc95babf5a353f846c628",
+      "v1_sha256": "995b6e902485e84bb6d9a07684ca069df1a4df83ce1b7ba3ec999c85081c2114"
+    },
+    {
+      "bytes": 7744,
+      "lines": 51,
+      "path": "research/seven_cell_audit_20261220_continuation/native_parameter_owner/LOOP_CONTRACT_ZH.md",
+      "sha256": "e3882d3d6a72ced73280971af5c4b7ddc0e8f6711cfc1cf798db4425e81e2c97",
+      "v1_sha256": "de73d1b244626b08d06596d67fb8f2355eb2d2c4a1c687386a510d4cd6cfa2e8"
+    }
+  ],
+  "findings": [
+    "The full actual Linux identity includes boot UUID, namespace device/inode, field22 starttime and PID. Parsing after the final closing-parenthesis-space makes field22 index19; process-name spaces/parentheses are handled.",
+    "Exact fields, canonical nonzero UUID and bounded integer values are required; bool does not count as int. Current identity is read internally, not supplied by callers. Same complete identity, unavailable procfs and legacy missing fields are rejected.",
+    "The complete external source gate still precedes helper import and model/target work. Initial and final process identities are retained, with a separate identity postcheck even after source postcheck failure.",
+    "Admission binds stage/cases to the same actual identity. Cold verifies the externally sealed v2 schema and every case identity, then checks actual current identity before creating a cold runtime. There is no nonce or PID fabrication.",
+    "All 113 current sources match readiness; 107 unchanged sources match frozen V1 bytes. Numerical protocol, data, native fitting, quality gate, original owner transaction and full retries remain unchanged.",
+    "Four new test sources cover stable identity, actual same-process rejection, real child distinction in both directions and legacy/bool rejection. They were read but not executed by this review.",
+    "V1 records show PID2 in independent tool invocations but lack namespace/starttime. The corrected contract no longer retroactively asserts these missing values. V1 receipts retain838 forward,3 estimator,576 target calculations; cold failure adds zero calls/targets."
+  ],
+  "limitations": [
+    "Source review only: tests and V2 replay remain pending publication/freeze and execution.",
+    "This is operational evidence under trusted Linux procfs, not independent host attestation.",
+    "V2 must use a new capsule/output; V1 missing identity cannot be reconstructed. Same data replay is not a new independent cohort.",
+    "No general PRED, RSI, Agentd or seven-learning-cell completion follows."
+  ],
+  "numeric_protocol_sha256": "1692a024c6a7e5eb3863a0b30f2a471145f21f27c36642ac83d5908c40d206ac",
+  "patch_sha256": "8cf7fd2a806127faca2f4fe39c3b4852f7dabef76630783430b3d685c9176624",
+  "review_execution": {
+    "new_native_calls": 0,
+    "new_state_targets": 0,
+    "project_module_imports": 0,
+    "tests": 0
+  },
+  "schema": "hepta.native-owner-process-v2.independent-source-review.v1",
+  "source_ready_sha256": "dd2e11e65acdd1cd3dbd1e1b410275b62603d19b2df0764dc71886b600d4fa7d",
+  "status": "PASS_SOURCE_REVIEW_EXECUTION_PENDING",
+  "utc": "2026-12-20T16:28:04.051110+00:00",
+  "v1_process_receipts_read": {
+    "ADMIT": {
+      "estimator": 0,
+      "forward": 6,
+      "pid": 2,
+      "state_targets": 0,
+      "status": "PASS"
+    },
+    "COLD": {
+      "estimator": 0,
+      "forward": 0,
+      "pid": 2,
+      "state_targets": 0,
+      "status": "FAIL"
+    },
+    "EVALUATE": {
+      "estimator": 0,
+      "forward": 640,
+      "pid": 2,
+      "state_targets": 384,
+      "status": "PASS"
+    },
+    "PREPARE": {
+      "estimator": 3,
+      "forward": 192,
+      "pid": 2,
+      "state_targets": 192,
+      "status": "PASS"
+    }
+  },
+  "verified_source_closure": 113,
+  "verified_unchanged_v1_sources": 107
+}

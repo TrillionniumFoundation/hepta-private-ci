@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "adopt": {
+      "candidate_identity_v1": "3105bc2795d21cb499a83628b4238f352da6fd42fc1aaaeb51c940b72687d4fe",
+      "candidate_identity_v2": "872cae3d48029d979d2838a09ec54eff0d3c773547bda5c23420f64f8d774413",
+      "evaluation_rows_repeated": 128,
+      "identity_scope": "lineage binds real owner receipts; varying measured costs may change artifact identity without changing coefficients",
+      "native_coefficients": [
+        192,
+        128
+      ],
+      "native_prediction_rows_equal": 256,
+      "training_rows_repeated": 64
+    },
+    "hold-shift": {
+      "candidate_identity_v1": "5c5250683a0c6248e07130aed5c2905bb9bc425f8346dea684ca7ce759ed2477",
+      "candidate_identity_v2": "03d15ffe7c08dcefeaec6a7ae4d9e4e05d6c94dee660e2791308e9db467dbee1",
+      "evaluation_rows_repeated": 128,
+      "identity_scope": "lineage binds real owner receipts; varying measured costs may change artifact identity without changing coefficients",
+      "native_coefficients": [
+        512,
+        -768
+      ],
+      "native_prediction_rows_equal": 256,
+      "training_rows_repeated": 64
+    },
+    "no-information": {
+      "candidate_identity_v1": null,
+      "candidate_identity_v2": null,
+      "evaluation_rows_repeated": 128,
+      "identity_scope": "lineage binds real owner receipts; varying measured costs may change artifact identity without changing coefficients",
+      "native_coefficients": null,
+      "native_prediction_rows_equal": 128,
+      "training_rows_repeated": 64
+    }
+  },
+  "checker_sources": {
+    "owner_evidence.py": "39ce2d8656f1e6556addf4e2bc804a605b68fb358d8ba6e8d1d811e06cc489f5",
+    "owner_process_evidence.py": "2032596eef19e9249c98db09c7842f035ad4cdce0b7963b2f3f6a9ae53751b38",
+    "owner_readonly_check.py": "ca2d5171a30a59e7619c54c9be2f4994eefa5872e73a4d8e7c78fcd0a1149131",
+    "owner_replay.py": "41015f64da297e9454f29b48931340c12f886efd8850bfa6d4564d253c348d2b",
+    "owner_replay_comparison.py": "b69e15f7a1a0957132d3b4a7f2196fa766f28f675da5e10c1dd8eafd860f7967"
+  },
+  "costs": {
+    "combined": {
+      "actual_estimator_native_calls": 6,
+      "actual_estimator_native_ns": 9333584,
+      "actual_forward_native_calls": 1682,
+      "actual_forward_native_ns": 251279009,
+      "generated_state_targets": 1152,
+      "sum_stage_process_cpu_seconds": 53.377477514,
+      "sum_stage_wall_seconds": 187.3532439869996
+    },
+    "v1": {
+      "actual_estimator_native_calls": 3,
+      "actual_estimator_native_ns": 2123767,
+      "actual_forward_native_calls": 838,
+      "actual_forward_native_ns": 121379038,
+      "generated_state_targets": 576,
+      "sum_stage_process_cpu_seconds": 24.773982265,
+      "sum_stage_wall_seconds": 90.28007022599559
+    },
+    "v2": {
+      "actual_estimator_native_calls": 3,
+      "actual_estimator_native_ns": 7209817,
+      "actual_forward_native_calls": 844,
+      "actual_forward_native_ns": 129899971,
+      "generated_state_targets": 576,
+      "sum_stage_process_cpu_seconds": 28.603495248999998,
+      "sum_stage_wall_seconds": 97.073173761004
+    }
+  },
+  "distinct_target_indices": 576,
+  "implementation_imports": 0,
+  "new_model_calls": 0,
+  "new_state_targets": 0,
+  "scientific_files_unchanged": true,
+  "scope": "deterministic functional replay of one existing fixed protocol; repeated work is not a new independent confirmation",
+  "status": "PASS",
+  "v1_cold_failure_sha256": "ded31f6d6d2b8c1b34c213bc2dceadf613e8a7f0f22280532f87125884f2fc77",
+  "v1_ready_pin": "dd2e11e65acdd1cd3dbd1e1b410275b62603d19b2df0764dc71886b600d4fa7d",
+  "v2_review_pin": "81a97c1fb63320110841a0fb27e531908393b47e672a483ac86b531aab8a62cc",
+  "wall_seconds": 2.825855617000343,
+  "watched_file_count": 301
+}

@@ -1,0 +1,565 @@
+{
+  "admission_sha256": "85edb7b05b42e3d2eaa5886030c6108b43c38773138f5f414563ec214ec76197",
+  "cases": {
+    "adopt": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": [
+        192,
+        128
+      ],
+      "branch": "ADOPT",
+      "candidate_identity": "872cae3d48029d979d2838a09ec54eff0d3c773547bda5c23420f64f8d774413",
+      "consumed_training": 64,
+      "fit_status": 80,
+      "full_replays": 4,
+      "management_generation": 1,
+      "owner_training_observations": 64,
+      "retained_rejections": 2,
+      "source_identity": "dd788d1546a901f5903cf68ca9d05cda58aa9bf9e3d91936d7223af9e6f0859b",
+      "unused_candidate": 2,
+      "unused_source": 2
+    },
+    "hold-shift": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": [
+        512,
+        -768
+      ],
+      "branch": "HOLD",
+      "candidate_identity": "03d15ffe7c08dcefeaec6a7ae4d9e4e05d6c94dee660e2791308e9db467dbee1",
+      "consumed_training": 0,
+      "fit_status": 80,
+      "full_replays": 4,
+      "management_generation": 0,
+      "owner_training_observations": 64,
+      "retained_rejections": 3,
+      "source_identity": "b91bc8f6815f2f6e09e1a510b9b4eac8edee3f30006fc238ad574245c3488271",
+      "unused_candidate": 0,
+      "unused_source": 68
+    },
+    "no-information": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": null,
+      "branch": "NoUpdate",
+      "candidate_identity": null,
+      "consumed_training": 0,
+      "fit_status": 0,
+      "full_replays": 4,
+      "management_generation": 0,
+      "owner_training_observations": 64,
+      "retained_rejections": 0,
+      "source_identity": "0ba3d0a8a2ed77548092734219d1aab9d8671199c029407b639d44490b25acda",
+      "unused_candidate": 0,
+      "unused_source": 68
+    }
+  },
+  "checker_sources": {
+    "owner_evidence.py": "39ce2d8656f1e6556addf4e2bc804a605b68fb358d8ba6e8d1d811e06cc489f5",
+    "owner_process_evidence.py": "2032596eef19e9249c98db09c7842f035ad4cdce0b7963b2f3f6a9ae53751b38",
+    "owner_readonly_check.py": "ca2d5171a30a59e7619c54c9be2f4994eefa5872e73a4d8e7c78fcd0a1149131",
+    "owner_replay.py": "41015f64da297e9454f29b48931340c12f886efd8850bfa6d4564d253c348d2b",
+    "owner_replay_comparison.py": "064fd58b9dc9415754253e0ea77cff03c86b57e5b7fc627170fe2dbf5426c1c5"
+  },
+  "cold_sha256": "54bfba66119423d79ff22ff6313f5bcb1fdea5c1936226e321936c4c6a9e46d1",
+  "cost_evidence": {
+    "actual_estimator_native_calls": 3,
+    "actual_forward_native_calls": 844,
+    "full_replays": 12,
+    "native_estimator_trace_events": 6,
+    "process_evidence": {
+      "cold_and_admission_differing_kernel_fields": [
+        "pid_namespace_inode",
+        "starttime_ticks"
+      ],
+      "cold_and_admission_same_numeric_pid": true,
+      "identities": {
+        "admit": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533216,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1979268
+        },
+        "cold": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533312,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1986885
+        },
+        "evaluate": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532602,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1971858
+        },
+        "prepare": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532709,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1960750
+        }
+      },
+      "scope": "sealed trusted-procfs observations; no retroactive reading of old processes"
+    },
+    "process_pins": {
+      "admit": "f5b34a3f30f587a6f96b1a03f96212346cdd94f3c734506a8ff9b7f2d5b2ee41",
+      "cold": "886bab4ff7cc0c2b497c21cab445349b7bebc7f1603bddd36985c3c124dc645e",
+      "evaluate": "d21add8b0d7078c88bb9de9e218f79529fd7e82e8757324a4faa5e8bb7bdd408",
+      "prepare": "62a2651acc67d4a608a9be366f7fdb25904ae3a1af53b16f10bc53d162f39748"
+    },
+    "stages": {
+      "admit": {
+        "admission_pin": null,
+        "argv": [
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/source/research/seven_cell_audit_20261220_continuation/native_parameter_owner/run_loop.py",
+          "admit",
+          "--root",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v2",
+          "--source-manifest",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+          "--source-pin",
+          "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+          "--index-pin",
+          "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+          "--evaluation-pin",
+          "99c7f7e9806ad2508e94e727a90404b1dc3a55aab2f7b4043ca4ecafbb88b996"
+        ],
+        "costs": {
+          "actual_estimator_native_calls": 0,
+          "actual_estimator_native_ns": 0,
+          "actual_forward_native_calls": 6,
+          "actual_forward_native_ns": 1494442,
+          "case_finalizers": {
+            "adopt": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 1389004,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533216,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1979268
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:35:37.906495+00:00",
+                "process_cpu_seconds": 0.6604386790000003,
+                "started_utc": "2026-12-20T16:35:36.408635+00:00",
+                "wall_seconds": 1.4978631769990898
+              }
+            },
+            "hold-shift": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 66498,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533216,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1979268
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:35:40.520573+00:00",
+                "process_cpu_seconds": 0.807682067,
+                "started_utc": "2026-12-20T16:35:38.228356+00:00",
+                "wall_seconds": 2.292169639000349
+              }
+            },
+            "no-information": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 38940,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533216,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1979268
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:35:42.623249+00:00",
+                "process_cpu_seconds": 0.6988980169999999,
+                "started_utc": "2026-12-20T16:35:40.603944+00:00",
+                "wall_seconds": 2.019308432998514
+              }
+            }
+          },
+          "generated_state_targets": 0,
+          "scope": "includes a started failing case when its finalizer was retained; abrupt process loss still requires raw retained records"
+        },
+        "evaluation_pin": "99c7f7e9806ad2508e94e727a90404b1dc3a55aab2f7b4043ca4ecafbb88b996",
+        "final_process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533216,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1979268
+        },
+        "index_pin": "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+        "parent_process_id": 1,
+        "process_id": 2,
+        "process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533216,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1979268
+        },
+        "process_identity_unchanged": true,
+        "publication": "30d00ade84462b19200f2ec41bda1b98b1947355",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "source_and_external_inputs_unchanged": true,
+        "source_manifest": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+        "source_pin": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+        "stage": "admit",
+        "started_utc": "2026-12-20T16:35:33.208401+00:00",
+        "status": "PASS",
+        "timing": {
+          "ended_utc": "2026-12-20T16:35:43.837138+00:00",
+          "process_cpu_seconds": 4.333726017,
+          "started_utc": "2026-12-20T16:35:33.208401+00:00",
+          "wall_seconds": 10.628740601001482
+        }
+      },
+      "cold": {
+        "admission_pin": "85edb7b05b42e3d2eaa5886030c6108b43c38773138f5f414563ec214ec76197",
+        "argv": [
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/source/research/seven_cell_audit_20261220_continuation/native_parameter_owner/run_loop.py",
+          "cold",
+          "--root",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v2",
+          "--source-manifest",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+          "--source-pin",
+          "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+          "--index-pin",
+          "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+          "--evaluation-pin",
+          "99c7f7e9806ad2508e94e727a90404b1dc3a55aab2f7b4043ca4ecafbb88b996",
+          "--admission-pin",
+          "85edb7b05b42e3d2eaa5886030c6108b43c38773138f5f414563ec214ec76197"
+        ],
+        "costs": {
+          "actual_estimator_native_calls": 0,
+          "actual_estimator_native_ns": 0,
+          "actual_forward_native_calls": 6,
+          "actual_forward_native_ns": 221647,
+          "case_finalizers": {
+            "adopt": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 103244,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533312,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1986885
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:37:07.558265+00:00",
+                "process_cpu_seconds": 0.8756604819999998,
+                "started_utc": "2026-12-20T16:37:02.529925+00:00",
+                "wall_seconds": 5.028341303001071
+              }
+            },
+            "hold-shift": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 42087,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533312,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1986885
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:37:11.151386+00:00",
+                "process_cpu_seconds": 0.6235918469999997,
+                "started_utc": "2026-12-20T16:37:08.033500+00:00",
+                "wall_seconds": 3.116248286998598
+              }
+            },
+            "no-information": {
+              "actual_native_calls": 2,
+              "actual_native_ns": 76316,
+              "process_identity": {
+                "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+                "pid": 2,
+                "pid_namespace_device": 4,
+                "pid_namespace_inode": 4026533312,
+                "schema": "hepta.linux-process-identity.v1",
+                "starttime_ticks": 1986885
+              },
+              "timing": {
+                "ended_utc": "2026-12-20T16:37:15.000527+00:00",
+                "process_cpu_seconds": 0.7467178319999999,
+                "started_utc": "2026-12-20T16:37:11.382521+00:00",
+                "wall_seconds": 3.618079140000191
+              }
+            }
+          },
+          "generated_state_targets": 0,
+          "scope": "includes a started failing case when its finalizer was retained; abrupt process loss still requires raw retained records"
+        },
+        "evaluation_pin": "99c7f7e9806ad2508e94e727a90404b1dc3a55aab2f7b4043ca4ecafbb88b996",
+        "final_process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533312,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1986885
+        },
+        "index_pin": "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+        "parent_process_id": 1,
+        "process_id": 2,
+        "process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026533312,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1986885
+        },
+        "process_identity_unchanged": true,
+        "publication": "30d00ade84462b19200f2ec41bda1b98b1947355",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "source_and_external_inputs_unchanged": true,
+        "source_manifest": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+        "source_pin": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+        "stage": "cold",
+        "started_utc": "2026-12-20T16:36:50.728883+00:00",
+        "status": "PASS",
+        "timing": {
+          "ended_utc": "2026-12-20T16:37:19.117698+00:00",
+          "process_cpu_seconds": 5.619089409,
+          "started_utc": "2026-12-20T16:36:50.728883+00:00",
+          "wall_seconds": 28.388814435002132
+        }
+      },
+      "evaluate": {
+        "admission_pin": null,
+        "argv": [
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/source/research/seven_cell_audit_20261220_continuation/native_parameter_owner/run_loop.py",
+          "evaluate",
+          "--root",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v2",
+          "--source-manifest",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+          "--source-pin",
+          "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+          "--index-pin",
+          "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea"
+        ],
+        "costs": {
+          "actual_estimator_native_calls": 0,
+          "actual_estimator_native_ns": 0,
+          "actual_forward_native_calls": 640,
+          "actual_forward_native_ns": 68760594,
+          "case_finalizers": {
+            "adopt": {
+              "actual_native_calls": 256,
+              "actual_native_ns": 25561248,
+              "completed_teacher_episodes": 8,
+              "generated_state_targets": 128,
+              "timing": {
+                "ended_utc": "2026-12-20T16:34:26.956024+00:00",
+                "process_cpu_seconds": 1.2364229389999997,
+                "started_utc": "2026-12-20T16:34:23.996856+00:00",
+                "wall_seconds": 2.9591702739999164
+              }
+            },
+            "hold-shift": {
+              "actual_native_calls": 256,
+              "actual_native_ns": 22412663,
+              "completed_teacher_episodes": 8,
+              "generated_state_targets": 128,
+              "timing": {
+                "ended_utc": "2026-12-20T16:34:29.294488+00:00",
+                "process_cpu_seconds": 1.1365955839999993,
+                "started_utc": "2026-12-20T16:34:26.980468+00:00",
+                "wall_seconds": 2.314018312998087
+              }
+            },
+            "no-information": {
+              "actual_native_calls": 128,
+              "actual_native_ns": 20786683,
+              "completed_teacher_episodes": 8,
+              "generated_state_targets": 128,
+              "timing": {
+                "ended_utc": "2026-12-20T16:34:30.472464+00:00",
+                "process_cpu_seconds": 0.4261595419999997,
+                "started_utc": "2026-12-20T16:34:29.337631+00:00",
+                "wall_seconds": 1.1348269709997112
+              }
+            }
+          },
+          "generated_state_targets": 384,
+          "scope": "includes a started failing case when its finalizer was retained; abrupt process loss still requires raw retained records"
+        },
+        "evaluation_pin": null,
+        "final_process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532602,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1971858
+        },
+        "index_pin": "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+        "parent_process_id": 1,
+        "process_id": 2,
+        "process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532602,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1971858
+        },
+        "process_identity_unchanged": true,
+        "publication": "30d00ade84462b19200f2ec41bda1b98b1947355",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "source_and_external_inputs_unchanged": true,
+        "source_manifest": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+        "source_pin": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+        "stage": "evaluate",
+        "started_utc": "2026-12-20T16:34:18.823768+00:00",
+        "status": "PASS",
+        "timing": {
+          "ended_utc": "2026-12-20T16:34:31.488091+00:00",
+          "process_cpu_seconds": 5.78568038,
+          "started_utc": "2026-12-20T16:34:18.823768+00:00",
+          "wall_seconds": 12.664342386000499
+        }
+      },
+      "prepare": {
+        "admission_pin": null,
+        "argv": [
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/source/research/seven_cell_audit_20261220_continuation/native_parameter_owner/run_loop.py",
+          "prepare",
+          "--root",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v2",
+          "--source-manifest",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+          "--source-pin",
+          "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+          "--forward-library",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/hia_temporal/build-v1/libtemporal_be_q24.so",
+          "--estimator-build",
+          "/workspace/scratch/1d6dbe589671/continuation_20261220/hia_temporal_identification_native/build-v1",
+          "--estimator-build-pin",
+          "b240cfef9e8af5bcc01396734ac78e7877a9fd0f0a89845ca921fe0b5bf97a99"
+        ],
+        "costs": {
+          "actual_estimator_native_calls": 3,
+          "actual_estimator_native_ns": 7209817,
+          "actual_forward_native_calls": 192,
+          "actual_forward_native_ns": 59423288,
+          "case_finalizers": {
+            "adopt": {
+              "estimator_native_calls": 1,
+              "estimator_native_ns": 119005,
+              "forward_native_calls": 64,
+              "forward_native_ns": 30530002,
+              "generated_training_state_targets": 64,
+              "timing": {
+                "ended_utc": "2026-12-20T16:32:47.824514+00:00",
+                "process_cpu_seconds": 3.1150019540000002,
+                "started_utc": "2026-12-20T16:32:35.036024+00:00",
+                "wall_seconds": 12.795300939000299
+              }
+            },
+            "hold-shift": {
+              "estimator_native_calls": 1,
+              "estimator_native_ns": 6053669,
+              "forward_native_calls": 64,
+              "forward_native_ns": 20421385,
+              "generated_training_state_targets": 64,
+              "timing": {
+                "ended_utc": "2026-12-20T16:32:58.905200+00:00",
+                "process_cpu_seconds": 3.2115800809999993,
+                "started_utc": "2026-12-20T16:32:47.974668+00:00",
+                "wall_seconds": 10.921113661999698
+              }
+            },
+            "no-information": {
+              "estimator_native_calls": 1,
+              "estimator_native_ns": 1037143,
+              "forward_native_calls": 64,
+              "forward_native_ns": 8471901,
+              "generated_training_state_targets": 64,
+              "timing": {
+                "ended_utc": "2026-12-20T16:33:12.059609+00:00",
+                "process_cpu_seconds": 3.8224868789999995,
+                "started_utc": "2026-12-20T16:32:58.980967+00:00",
+                "wall_seconds": 13.078640346000611
+              }
+            }
+          },
+          "generated_state_targets": 192,
+          "scope": "includes a started failing case when its finalizer was retained; abrupt process loss still requires raw retained records"
+        },
+        "evaluation_pin": null,
+        "final_process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532709,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1960750
+        },
+        "index_pin": null,
+        "parent_process_id": 1,
+        "process_id": 2,
+        "process_identity": {
+          "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+          "pid": 2,
+          "pid_namespace_device": 4,
+          "pid_namespace_inode": 4026532709,
+          "schema": "hepta.linux-process-identity.v1",
+          "starttime_ticks": 1960750
+        },
+        "process_identity_unchanged": true,
+        "publication": "30d00ade84462b19200f2ec41bda1b98b1947355",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "source_and_external_inputs_unchanged": true,
+        "source_manifest": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+        "source_pin": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+        "stage": "prepare",
+        "started_utc": "2026-12-20T16:32:28.242517+00:00",
+        "status": "PASS",
+        "timing": {
+          "ended_utc": "2026-12-20T16:33:13.633793+00:00",
+          "process_cpu_seconds": 12.864999442999999,
+          "started_utc": "2026-12-20T16:32:28.242517+00:00",
+          "wall_seconds": 45.39127633899989
+        }
+      }
+    },
+    "state_targets": 576
+  },
+  "evaluation_sha256": "99c7f7e9806ad2508e94e727a90404b1dc3a55aab2f7b4043ca4ecafbb88b996",
+  "implementation_imports": 0,
+  "index_sha256": "58235c5d21e0ca2136df6ddeac65ca763ece57b9d9d81b7076a74897b80f38ea",
+  "new_model_calls": 0,
+  "new_state_targets": 0,
+  "scientific_files_unchanged": true,
+  "scope": "standalone retained-owner consistency check; numerical oracle is a separate review; no original implementation imports, no new native/model/data execution",
+  "source_manifest_sha256": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05",
+  "status": "PASS",
+  "wall_seconds": 1.5313934330006305,
+  "watched_file_count": 158
+}

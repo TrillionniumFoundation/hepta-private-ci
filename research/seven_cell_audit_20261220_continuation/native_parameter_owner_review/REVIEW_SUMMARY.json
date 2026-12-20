@@ -1,0 +1,183 @@
+{
+  "cases": {
+    "adopt": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": [
+        192,
+        128
+      ],
+      "branch": "ADOPT",
+      "candidate_identity": "872cae3d48029d979d2838a09ec54eff0d3c773547bda5c23420f64f8d774413",
+      "consumed_training": 64,
+      "fit_status": 80,
+      "full_replays": 4,
+      "management_generation": 1,
+      "owner_training_observations": 64,
+      "retained_rejections": 2,
+      "source_identity": "dd788d1546a901f5903cf68ca9d05cda58aa9bf9e3d91936d7223af9e6f0859b",
+      "unused_candidate": 2,
+      "unused_source": 2
+    },
+    "hold-shift": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": [
+        512,
+        -768
+      ],
+      "branch": "HOLD",
+      "candidate_identity": "03d15ffe7c08dcefeaec6a7ae4d9e4e05d6c94dee660e2791308e9db467dbee1",
+      "consumed_training": 0,
+      "fit_status": 80,
+      "full_replays": 4,
+      "management_generation": 0,
+      "owner_training_observations": 64,
+      "retained_rejections": 3,
+      "source_identity": "b91bc8f6815f2f6e09e1a510b9b4eac8edee3f30006fc238ad574245c3488271",
+      "unused_candidate": 0,
+      "unused_source": 68
+    },
+    "no-information": {
+      "actual_owner_step_receipts": 68,
+      "actual_parameters": null,
+      "branch": "NoUpdate",
+      "candidate_identity": null,
+      "consumed_training": 0,
+      "fit_status": 0,
+      "full_replays": 4,
+      "management_generation": 0,
+      "owner_training_observations": 64,
+      "retained_rejections": 0,
+      "source_identity": "0ba3d0a8a2ed77548092734219d1aab9d8671199c029407b639d44490b25acda",
+      "unused_candidate": 0,
+      "unused_source": 68
+    }
+  },
+  "costs": {
+    "combined": {
+      "actual_estimator_native_calls": 6,
+      "actual_estimator_native_ns": 9333584,
+      "actual_forward_native_calls": 1682,
+      "actual_forward_native_ns": 251279009,
+      "generated_state_targets": 1152,
+      "sum_stage_process_cpu_seconds": 53.377477514,
+      "sum_stage_wall_seconds": 187.3532439869996
+    },
+    "v1": {
+      "actual_estimator_native_calls": 3,
+      "actual_estimator_native_ns": 2123767,
+      "actual_forward_native_calls": 838,
+      "actual_forward_native_ns": 121379038,
+      "generated_state_targets": 576,
+      "sum_stage_process_cpu_seconds": 24.773982265,
+      "sum_stage_wall_seconds": 90.28007022599559
+    },
+    "v2": {
+      "actual_estimator_native_calls": 3,
+      "actual_estimator_native_ns": 7209817,
+      "actual_forward_native_calls": 844,
+      "actual_forward_native_ns": 129899971,
+      "generated_state_targets": 576,
+      "sum_stage_process_cpu_seconds": 28.603495248999998,
+      "sum_stage_wall_seconds": 97.073173761004
+    }
+  },
+  "distinct_target_indices": 576,
+  "inputs_unchanged": {
+    "comparison": true,
+    "comparison_artifact_count": 301,
+    "owner": true,
+    "owner_artifact_count": 158
+  },
+  "prepared_utc": "2026-12-20T16:46:29.613358+00:00",
+  "process_evidence": {
+    "cold_and_admission_differing_kernel_fields": [
+      "pid_namespace_inode",
+      "starttime_ticks"
+    ],
+    "cold_and_admission_same_numeric_pid": true,
+    "identities": {
+      "admit": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 2,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026533216,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 1979268
+      },
+      "cold": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 2,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026533312,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 1986885
+      },
+      "evaluate": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 2,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532602,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 1971858
+      },
+      "prepare": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 2,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532709,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 1960750
+      }
+    },
+    "scope": "sealed trusted-procfs observations; no retroactive reading of old processes"
+  },
+  "publication_commit": "30d00ade84462b19200f2ec41bda1b98b1947355",
+  "references": {
+    "checker_ready_v2": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/CHECKER_SOURCE_READY_V2.json",
+      "sha256": "498651f33aaa386d45543539a043eab40d6b3c9224b51489e4363932e6650561"
+    },
+    "checker_ready_v3": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/CHECKER_SOURCE_READY_V3.json",
+      "sha256": "fd43287345400df587c87002169262a72f97321032dff6d8ee03e051576982e8"
+    },
+    "comparison_launch": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/replay-comparison-v2-run2/LAUNCH.json",
+      "sha256": "521e68356d1a4bdeee0e0e3206f81dcb0631798f598d1599b3ce01541ee26f90"
+    },
+    "comparison_result": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/replay-comparison-v2-run2/result/RESULT.json",
+      "sha256": "f8b76addac6e5788e30a223b316bb192aa8a150fe9c43c3beb19f77a6f77be4c"
+    },
+    "owner_launch": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/owner-check-v2-run1/LAUNCH.json",
+      "sha256": "82f20c64b75778582777081fe7b58f4c899b7a47a6a719d884b889655245eff7"
+    },
+    "owner_result": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner_review/owner-check-v2-run1/result/RESULT.json",
+      "sha256": "81a97c1fb63320110841a0fb27e531908393b47e672a483ac86b531aab8a62cc"
+    },
+    "root_final_pins": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v2/ROOT_FINAL_PINS.json",
+      "sha256": "ea3a2c0d2e3a83d03f9d405214434460352211fbb01c4ea2ccd54426bb034e76"
+    },
+    "source_manifest_v2": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-source-v2/SOURCE_MANIFEST.json",
+      "sha256": "79e0fa0672b32dd9e943b8f21d5ed9e01c75045ab75d1df5fa8781eb78f98f05"
+    },
+    "v1_cold_failure": {
+      "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/native_parameter_owner/loop-result-v1/COLD_PROCESS.json",
+      "sha256": "ded31f6d6d2b8c1b34c213bc2dceadf613e8a7f0f22280532f87125884f2fc77"
+    }
+  },
+  "review_overhead": {
+    "child_system_cpu_seconds": 0.463847,
+    "child_user_cpu_seconds": 1.086722,
+    "failed_ENOSPC_outer_setup_cpu_seconds": null,
+    "new_native_calls": 0,
+    "new_state_targets": 0,
+    "wall_seconds": 5.217472757001815
+  },
+  "scope": "finite known-family native parameter identification and Python CellOwner functional lifecycle; not additional independent samples, Rust Agentd, seven learning roles, RSI, or live-state migration",
+  "status": "PASS"
+}
