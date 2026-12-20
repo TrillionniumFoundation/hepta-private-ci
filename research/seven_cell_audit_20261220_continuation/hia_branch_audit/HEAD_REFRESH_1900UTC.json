@@ -1,0 +1,28 @@
+{
+  "conclusion": "Both previously audited fixed commits remain heads of these named branches at observation.",
+  "method": "GitHub GET commits/{fixed_sha}/branches-where-head",
+  "native_calls": 0,
+  "observed_utc": "2026-12-20 19:00:02 UTC",
+  "product": [
+    {
+      "commit": {
+        "sha": "e20ab931d1ebe5c4facf218a1e08df998b90c58c",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/e20ab931d1ebe5c4facf218a1e08df998b90c58c"
+      },
+      "name": "source/hia-product-integration-7b2979",
+      "protected": false
+    }
+  ],
+  "rewrite": [
+    {
+      "commit": {
+        "sha": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/0f3d844e0a8caa475af0a57076681a194d5a02e7"
+      },
+      "name": "rewrite/hia-native",
+      "protected": false
+    }
+  ],
+  "schema": "hepta.hia-fixed-head-ref-refresh.v1",
+  "scope": "Two named branch identities only; no new tree audit, build, native calls or all-branch inventory"
+}

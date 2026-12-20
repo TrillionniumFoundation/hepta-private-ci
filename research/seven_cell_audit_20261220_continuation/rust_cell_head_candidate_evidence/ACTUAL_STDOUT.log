@@ -1,0 +1,15 @@
+
+running 9 tests
+test tests::actual_product_forward_preserves_readouts_and_rejects_old_generation ... ok
+test tests::forbidden_coordinates_ranges_and_profile_are_rejected ... ok
+test tests::malformed_payloads_are_rejected_without_unbounded_allocation ... ok
+test tests::maximum_profile_has_a_bounded_exact_change_set ... ok
+test tests::no_update_retains_generation_even_when_successor_would_overflow ... NO_UPDATE_ATTEMPT ConstructionAttemptV1 { requested_source_payload_pin: Digest32("e4b1e299091e0d70332c5f09d37f65c77064d0d2c885afb24540e8398fe08cef"), requested_mask_digest: Digest32("c10a9e96fbc964e2a16eaa680e6366846da3c6d5a95e48c15be5770db0bbac7e"), construction_elapsed_ns: 10600, result: Ok(NoUpdate { source_payload_digest: Digest32("e4b1e299091e0d70332c5f09d37f65c77064d0d2c885afb24540e8398fe08cef"), source_head_digest: Digest32("4305de392434dc5bf3b6605545ecd628bc987a651590374765f97b388edfa0b3"), generation: Generation(18446744073709551615) }) }
+ok
+test tests::only_actual_action_changes_survive_and_source_is_immutable ... ok
+test tests::ordered_mask_binding_is_not_silently_sorted ... ok
+test tests::payload_round_trip_uses_real_type_and_canonical_digest ... ok
+test tests::pins_and_semantic_digest_both_reject_corruption ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

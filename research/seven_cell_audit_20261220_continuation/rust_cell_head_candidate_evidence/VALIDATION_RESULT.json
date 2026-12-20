@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.rust-head-a1-validation-summary.v1",
+  "status": "PASS",
+  "publication_commit": "9f147a2346e09a6d6ffbb2d973ba412bc7438772",
+  "run": {
+    "children_system_seconds": 1.155559,
+    "children_user_seconds": 9.315157000000001,
+    "ended_utc": "2026-12-20T19:10:27.923960+00:00",
+    "executed_fixture_call_counts": {
+      "basis": "fixed nine tests all PASS",
+      "identity_encoder_driver": 2,
+      "rust_head_generation_rejection": 1,
+      "successful_rust_head_forward": 2
+    },
+    "exit_code": 0,
+    "files": {
+      "INTENT.json": {
+        "bytes": 690,
+        "sha256": "72be3338096f39ca1b25211579c12dffe8dc76638830dc00335b33fdf40eddb3"
+      },
+      "TOOLS.json": {
+        "bytes": 130,
+        "sha256": "c450cbd073c651e5ad17af13a74808870058a31475a82c7125d1bef6346640f6"
+      },
+      "stderr.log": {
+        "bytes": 2184,
+        "sha256": "7b571a02eaa341a7c5cde9fc14024e606bc4102b7e7758c76eab1bef22e2b305"
+      },
+      "stdout.log": {
+        "bytes": 1339,
+        "sha256": "9ce6ef22f831fc9dcb0ecac2706530aa5f32fdbefd6aa8ab7082b3824782ac6b"
+      }
+    },
+    "intent_sha256": "72be3338096f39ca1b25211579c12dffe8dc76638830dc00335b33fdf40eddb3",
+    "native_calls": 0,
+    "native_calls_scope": "HIA native kernels; Rust head forwards counted separately",
+    "new_scientific_labels": 0,
+    "nine_tests_passed": true,
+    "schema": "hepta.rust-head-functional-run.v1",
+    "source_after": {
+      "harness_files": 183,
+      "product_files": 174,
+      "research_files": 13
+    },
+    "source_unchanged": true,
+    "status": "PASS",
+    "test_executables": {},
+    "training_steps": 0,
+    "wall_ns": 6475802848
+  },
+  "offline_review": {
+    "schema": "hepta.rust-head-functional-offline-review.v1",
+    "status": "PASS",
+    "source_pin": "0c2704211ba1a85a3454b1acacf72ca3b49f0201d7dfe66b88805db002902116",
+    "run_pin": "a6ba062d4afd2a6ae37674071d373bfcd20b864011b4171ec0266d176a8b8a3d",
+    "tests": [
+      "actual_product_forward_preserves_readouts_and_rejects_old_generation",
+      "forbidden_coordinates_ranges_and_profile_are_rejected",
+      "malformed_payloads_are_rejected_without_unbounded_allocation",
+      "maximum_profile_has_a_bounded_exact_change_set",
+      "no_update_retains_generation_even_when_successor_would_overflow",
+      "only_actual_action_changes_survive_and_source_is_immutable",
+      "ordered_mask_binding_is_not_silently_sorted",
+      "payload_round_trip_uses_real_type_and_canonical_digest",
+      "pins_and_semantic_digest_both_reject_corruption"
+    ],
+    "source_files": 13,
+    "product_files": 174,
+    "independent_no_update_payload_pin": "e4b1e299091e0d70332c5f09d37f65c77064d0d2c885afb24540e8398fe08cef",
+    "independent_no_update_head_digest": "4305de392434dc5bf3b6605545ecd628bc987a651590374765f97b388edfa0b3",
+    "independent_mask_digest": "c10a9e96fbc964e2a16eaa680e6366846da3c6d5a95e48c15be5770db0bbac7e",
+    "no_update_construction_elapsed_ns": 10600,
+    "generation_retained": 18446744073709551615,
+    "wall_ns": 6475802848,
+    "children_cpu_seconds": 10.470716000000001,
+    "retained_fixture_calls": {
+      "basis": "fixed nine tests all PASS",
+      "identity_encoder_driver": 2,
+      "rust_head_generation_rejection": 1,
+      "successful_rust_head_forward": 2
+    },
+    "new_model_or_native_calls": 0,
+    "new_labels": 0,
+    "manifest_warning_retained": "missing lints inheritance",
+    "binary_inventory_followup": "read-only exact stderr path; original RUN empty glob retained",
+    "scope": "A1 typed constructor/codec/real-forward correctness only; no fit, native delta, CellUpdatePort or daemon adoption"
+  },
+  "source_review_sha256": "4f508fa1aef87983099e48b0a2e3ccee8b685f033029bc53ae144e658b653b8e",
+  "scientific_scope": "No fit/native-delta/CellUpdatePort/qualification/adoption/daemon integration; constructor and fixed forward correctness only"
+}
