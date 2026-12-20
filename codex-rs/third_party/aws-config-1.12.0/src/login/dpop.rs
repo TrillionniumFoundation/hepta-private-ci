@@ -109,8 +109,20 @@ fn build_message(header: &Header, payload: &Payload) -> String {
 }
 
 fn sign(message: &str, private_key: &SecretKey) -> Result<String, LoginTokenError> {
+    sign_with_rng(message, private_key, &mut rand::rngs::SysRng)
+}
+
+fn sign_with_rng<R>(
+    message: &str,
+    private_key: &SecretKey,
+    rng: &mut R,
+) -> Result<String, LoginTokenError>
+where
+    R: rand::TryCryptoRng + ?Sized,
+    R::Error: std::error::Error + Send + Sync + 'static,
+{
     let signing_key = SigningKey::from(private_key);
-    let mut rng = rand::rngs::StdRng::try_from_rng(&mut rand::rngs::SysRng)
+    let mut rng = rand::rngs::StdRng::try_from_rng(rng)
         .map_err(|err| LoginTokenError::other("DPoP random seed failed", Some(err.into())))?;
     let signature: Signature = signing_key.sign_with_rng(&mut rng, message.as_bytes());
     let signature_b64 = base64_simd::URL_SAFE_NO_PAD.encode_to_string(signature.to_bytes());
@@ -266,6 +278,9 @@ mod port_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use p256::ecdsa::signature::Verifier;
+    use rand::TryCryptoRng;
+    use rand::TryRng;
     use std::time::Duration;
 
     const TEST_KEY: &str = "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIBMB/RwQERsVoqWRQG4zK8CnaAa5dfrpbm+9tFdBh3z4oAoGCCqGSM49\nAwEHoUQDQgAEWb1VLi1EA2hJaTz4yYuxSELvY+1GAfL+8rUTCAdiFid87Bf6GY+s\n2+1RpqDv0RpZiDIMCrZrsAh+RK9S3QCaGA==\n-----END EC PRIVATE KEY-----\n";
@@ -360,5 +375,70 @@ mod tests {
             .unwrap_err()
             .to_string()
             .contains("invalid secret key"));
+    }
+
+    #[test]
+    fn test_rfc7515_appendix_a3_existing_es256_wire_signature_verifies() {
+        // Public interoperability vector, not a self-generated signature.
+        // https://www.rfc-editor.org/rfc/rfc7515#appendix-A.3
+        let x = base64_simd::URL_SAFE_NO_PAD
+            .decode_to_vec("f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU")
+            .unwrap();
+        let y = base64_simd::URL_SAFE_NO_PAD
+            .decode_to_vec("x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0")
+            .unwrap();
+        let mut point = vec![4_u8];
+        point.extend_from_slice(&x);
+        point.extend_from_slice(&y);
+        let key = p256::ecdsa::VerifyingKey::from_sec1_bytes(&point).unwrap();
+        let signature = base64_simd::URL_SAFE_NO_PAD
+            .decode_to_vec(concat!(
+                "DtEhU3ljbEg8L38VWAfUAqOyKAM6-Xx-F4GawxaepmXFCgfTjDxw5djxLa8ISlSA",
+                "pmWQxfKTUJqPP3-Kg6NU1Q"
+            ))
+            .unwrap();
+        let signature = Signature::from_slice(&signature).unwrap();
+        let message = concat!(
+            "eyJhbGciOiJFUzI1NiJ9.",
+            "eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFt",
+            "cGxlLmNvbS9pc19yb290Ijp0cnVlfQ"
+        );
+        key.verify(message.as_bytes(), &signature).unwrap();
+        assert!(key.verify(b"changed", &signature).is_err());
+    }
+
+    #[test]
+    fn test_entropy_failure_returns_login_error_without_a_proof_or_fallback() {
+        struct UnavailableRng {
+            calls: usize,
+        }
+        impl TryRng for UnavailableRng {
+            type Error = std::io::Error;
+
+            fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
+                self.calls += 1;
+                Err(std::io::Error::other("injected entropy failure"))
+            }
+
+            fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
+                self.calls += 1;
+                Err(std::io::Error::other("injected entropy failure"))
+            }
+
+            fn try_fill_bytes(&mut self, _dst: &mut [u8]) -> Result<(), Self::Error> {
+                self.calls += 1;
+                Err(std::io::Error::other("injected entropy failure"))
+            }
+        }
+        impl TryCryptoRng for UnavailableRng {}
+
+        let private_key = SecretKey::from_sec1_pem(TEST_KEY).unwrap();
+        let mut rng = UnavailableRng { calls: 0 };
+        let error = sign_with_rng("bound-message", &private_key, &mut rng).unwrap_err();
+        assert!(
+            rng.calls > 0,
+            "the real randomized signer must request entropy"
+        );
+        assert!(error.to_string().contains("DPoP random seed failed"));
     }
 }
