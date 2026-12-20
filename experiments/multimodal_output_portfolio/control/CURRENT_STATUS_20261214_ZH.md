@@ -2,7 +2,7 @@
 
 状态快照：2026-12-17，用户时区 America/New_York。沿用原入口文件名，以本文和所链原件为准。
 
-**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界、独立验证与解析方差扣减；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 494 路径。** 原始四模态联合训练、实际 F32 候选、完整原件接收及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
+**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界、独立验证与解析方差扣减；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 544 路径。** 原始四模态联合训练、实际 F32 候选、完整原件接收及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
 
 ## 当前数值结果
 
@@ -18,8 +18,9 @@
 | Jensen 上界 | 0.6452427158919136 | 前批正常验证 |
 | K16 切线上界 | 0.6442542103922975 | producer/独立 checker 均正常 |
 | P21 方差扣减上界 | 0.644242546748229 | 1920 个精确案例及解析联接正常 |
+| 完整对偶搬运上界 | 0.6442419571181491 | 全424列、3624非负乘子核验正常 |
 
-当前最优性差距区间为 `[0, 0.017311398953753953…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
+当前最优性差距区间为 `[0, 0.017310809323673976…]`；不宣称全局最优。K16 使用 1088 条新切线，原 32 κ 未放松；精确有理对偶修复后得到有效全局上界。producer 正常产生 8 件 598,164 B，独立 checker 正常产生 8 件 132,621 B、完成 263,324 项检查。ROOT 已核验完整产物字节和正常终态。[producer](continuation_20261217/continuous_policy_recursive_cubic_tangent_v1/ROOT_NORMAL.json)、[独立实现](continuation_20261217/continuous_policy_recursive_cubic_tangent_independent_v1/ROOT_NORMAL.json)。
 
 mean/MV 的原上界 0.7577288734572907 及三 profile 各候选的区间分别保留。全局界针对上述固定精确实数类，不自动覆盖 Hamilton16、实际 F32/fine64、新 encoder/decoder 或完整大模型类。v3 的 64 步精确前缀二分只给出参数边界精度，不能充当 NDU 最优性误差。此前 v2/v3、独立 checker、Jensen 推导和所有负排序原件均保留。[前批结果](continuation_20261217/publication_ndu_phase2_v1/PROGRESS_ZH.md)、[Jensen 联接](continuation_20261217/publication_gap_link_v1/PROGRESS_ZH.md)。
 
@@ -27,11 +28,11 @@ mean/MV 的原上界 0.7577288734572907 及三 profile 各候选的区间分别�
 
 T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完整收到 carrier 和五件主要科学记录：22 棵条件树、1,672 次实际生成解码、2,794 条事件，公开视图与私有承诺比较完成；CPU52.2619秒、wall54.0621秒。使用固定权重、既有 encoder embedding 与实际小型 adapter/生成 head/状态推进/codec。固定列控制器决定动作，reference 神经 policy 不等于重新优化后的在线策略；没有权重更新或随机源独立性验证。44 件科学原始产物共17,987,471B的完整回收正在进行，不能把已收摘要写成全部文件已接收。[实际结果](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/RESULT.json)、[科学运行记录](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/process_receipt.json)。
 
-原 index3 Torch `c1b8` 仍为 FAILED exit1，unit 已停止，37,590 检查、0 次 policy 查询、0 科学产物；完整失败证据保留。新的 import-only job 正常返回 Torch 2.14.1+cpu，约6.562秒，但没有确定旧失败原因。observable-v2 提案只新增22个有界阶段标记，保持原候选、科学函数和预算，完整执行包正在准备，尚未执行该新科学版本。[原失败](continuation_20261217/continuous_policy_two_stage_torch_v1/ROOT_FAILURE_RECEPTION.json)、[导入诊断](continuation_20261217/torch_import_only_profile_v1/ROOT_NORMAL.json)、[可观察性提案](continuation_20261217/torch_index3_observability_proposal_v2/REVIEW_ZH.md)。
+原 index3 Torch `c1b8` 仍为 FAILED exit1，unit 已停止，37,590 检查、0 次 policy 查询、0 科学产物；完整失败证据保留。新的 import-only job 正常返回 Torch 2.14.1+cpu，约6.562秒，但没有确定旧失败原因。observable-v2 提案只新增22个有界阶段标记，保持原候选、科学函数和预算，完整执行包已冻结审阅；唯一stage job 1a2935c966e-774e-c40f返回launch_unknown，原身份状态和文件读取报告对应job及新task目录不存在。未知终态保留，science尚未启动。[原失败](continuation_20261217/continuous_policy_two_stage_torch_v1/ROOT_FAILURE_RECEPTION.json)、[导入诊断](continuation_20261217/torch_import_only_profile_v1/ROOT_NORMAL.json)、[可观察性提案](continuation_20261217/torch_index3_observability_proposal_v2/REVIEW_ZH.md)。
 
 ## 源码审计与实际修复
 
-冻结 main `9b849ab60cb26677831b3fcac409317093e9585e` 共12,636文件。全文语义审阅从302增至494路径；原分类中Hepta实现仍余511、测试/支持仍余579。现有 Cell BP/Adam、tabular Bellman、artifact owner、prompt registry、OPE和provider生命周期均有实质代码，但它们尚未形成原始四模态的统一训练链。[最新覆盖](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_10_prompt_optimizer_provider_consumer_9b849/CURRENT_COVERAGE.json)。
+冻结 main `9b849ab60cb26677831b3fcac409317093e9585e` 共12,636文件。全文语义审阅从302增至544路径；原分类中Hepta实现仍余489、测试/支持仍余571。现有 Cell BP/Adam、tabular Bellman、artifact owner、prompt registry、OPE和provider生命周期均有实质代码，但它们尚未形成原始四模态的统一训练链。[最新覆盖](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_11_request_boundary_eval_training_9b849/CURRENT_COVERAGE.json)。
 
 现有 NDU/Merton resource adapter 实际为含方差/协方差和六维资源限制的静态0/1贪心子集选择。默认 App Server 未注入 Hepta prompt host；显式嵌入 host 的 provider policy 已接物理请求。Core 的编码请求 observer 安装点存在，已审默认链的安装缺口继续追踪。[源码报告](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_10_prompt_optimizer_provider_consumer_9b849/REPORT.md)。
 
@@ -46,3 +47,11 @@ T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完�
 ## 后续解析方差加强已完成
 
 原可行域P的64个物理child各核30个ratio21顶点，1920个精确案例全部正常；64个方差下界皆正。两层逆函数导数下界和原reach下界给出统一扣减D约0.000011663644068434716，将已证去方差K16界收紧至0.644242546748229。原32κ、费用、三个profile保持。执行d61ac8→44025→214aaa exit0，8件1088114B已全字节核验；没有新增LP或模型调用。[完整本批结果](continuation_20261217/publication_variance_floor_v1/PROGRESS_ZH.md)。
+
+## 最新完整对偶搬运
+
+上界已进一步到0.6442419571181491；固定执行和全部八件原始结果正常，差距上限0.0173108093。实际改善约5.8963e-7，下一步关注根风险及72节点共享参数。[完整进展](continuation_20261217/publication_dual_transport_v1/PROGRESS_ZH.md)。
+
+## Batch11 已全文审阅
+
+新增50个源码文件、18015行、653560B，累计544条路径。默认turn/prewarm调用了policy-aware streaming，但已审调用链仍未安装SharedEncoderOwner/NDU训练。真实tabular TrainBound→持久化Publish→Load/Predict链和研究Torch训练器确有代码；其输入与目标尚未接成原始四模态主链。已有三项prompt_factor测试未接owning module的窄修复提案保留，未应用或运行。[报告](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_11_request_boundary_eval_training_9b849/REPORT_ZH.md)。

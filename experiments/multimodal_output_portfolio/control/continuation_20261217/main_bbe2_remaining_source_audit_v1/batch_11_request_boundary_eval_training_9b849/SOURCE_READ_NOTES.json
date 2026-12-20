@@ -1,0 +1,305 @@
+{
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "notes": [
+    {
+      "path": "codex-rs/codex-api/src/lib.rs",
+      "git_blob": "29881aab8a4b83a058cdb8a98a71b51efdfb774d",
+      "whole_read": true,
+      "semantics": "Exports EncodedRequestBodyObserver and four terminal dispositions, typed Responses/Image/Realtime endpoints; exported interfaces alone install no Hepta observer, encoder, portfolio solver or training owner."
+    },
+    {
+      "path": "codex-rs/codex-api/src/encoded_body_observer.rs",
+      "git_blob": "6e42a47d32baa2c9e0df86cce7f6178d6a50cca5",
+      "whole_read": true,
+      "semantics": "Host-provided async body observer runs after canonical JSON encoding before compression/signing; terminal defaults to Ok and host owns semantic authority. No mathematical objective or default implementation."
+    },
+    {
+      "path": "codex-rs/codex-api/src/dispatch_metadata.rs",
+      "git_blob": "2d4ba14296bae3e0915c4b64332e651e627b7f90",
+      "whole_read": true,
+      "semantics": "RequestDispatchMetadata is an Arc<AtomicBool> plus in-memory expected headers. Exact single/absent header equality is checked after auth, before dispatch; true means transport invocation only, not delivery. Inline tests exercise equal/absent/overridden/duplicate headers; static read only."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/mod.rs",
+      "git_blob": "ba8ed96e6c8b9699b24b641b678729ac507dcc6c",
+      "whole_read": true,
+      "semantics": "Endpoint module exports Responses HTTP/WebSocket, Images, Realtime, compaction and others; no Hepta provider policy/encoder owner is installed here."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/session.rs",
+      "git_blob": "62aac65072777e1866cf690c1ce6a181750081e8",
+      "whole_read": true,
+      "semantics": "EndpointSession distinguishes provider-default retry from SingleTransportAttempt (max retry index 0). Auth then expected-header validation precede transport mark. Encoded stream prepares body once before retries; endpoint supplies network mechanics, not NDU."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses.rs",
+      "git_blob": "187a64676968e80ed7ff40a9b6d8b8b4ba31f232",
+      "whole_read": true,
+      "semantics": "Typed stream_request encodes once and awaits optional observer before headers/compression/transport; default ResponsesOptions observer is None. Single-attempt route consumes explicit dispatch witness. Legacy stream(Value,...) has no observer parameter. Successful transport feeds SSE with provider idle timeout; no local multimodal generation/training."
+    },
+    {
+      "path": "codex-rs/codex-api/src/common.rs",
+      "git_blob": "ef28c6ad74d9cfedf67e8d1baa457511da2e751b",
+      "whole_read": true,
+      "semantics": "Canonical request carries ResponseItem inputs/tool/raw JSON/reasoning/service tier/metadata and responses include terminal response id/token usage. WS conversion preserves request fields, starts previous_response_id/generate None. Data schema and stream wrapper do not define NDU reward, learned latent encoder or dynamic control."
+    },
+    {
+      "path": "codex-rs/codex-api/src/api_bridge.rs",
+      "git_blob": "6eac5a461b50217977fa19679ed7f763ad57d87e",
+      "whole_read": true,
+      "semantics": "Maps typed API/transport errors including overload, rate/usage limits, invalid image, request/auth/network status to CodexErr; no reward/quality label or terminal model parameter update. Error classifications affect existing retry paths only."
+    },
+    {
+      "path": "codex-rs/codex-api/src/provider.rs",
+      "git_blob": "45ee8c462c599209eb32eb1b273b2cd9fb345220",
+      "whole_read": true,
+      "semantics": "Provider builds URL/headers/compression defaults and converts retry configuration, with host-owned retry delay preserving budget/error policy. It is endpoint configuration, not learned output portfolio. Azure detection is compatibility heuristic."
+    },
+    {
+      "path": "codex-rs/codex-api/src/images.rs",
+      "git_blob": "f915a5f78d228924c0694f3e14d74b7af2f98405",
+      "whole_read": true,
+      "semantics": "Image generation/edit requests carry model/prompt/URLs/background/quality/size/n; response carries base64 image strings and presentation fields. No raw-pixel encoder features or training tensors; provider usage is not represented in this ImageResponse schema."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/images.rs",
+      "git_blob": "9f5856379427f8235f2e6865d58b1149b2500086",
+      "whole_read": true,
+      "semantics": "ImagesClient posts typed generation/edit JSON to provider, uses EndpointSession default retry and deserializes base64 responses. No EncodedRequestBodyObserver or single-attempt host admission is installed here. Inline mocked-transport tests cover paths/fields/parse failure; no real generated quality or NDU evidence."
+    },
+    {
+      "path": "codex-rs/codex-api/tests/clients.rs",
+      "git_blob": "288a8eed1e111570218d5cd0f4704b3f3e9cdd1a",
+      "whole_read": true,
+      "semantics": "Integration test source captures request bodies/headers and asserts encoded allocation reused over transport retries, single-attempt makes one send, auth build failure is not dispatched, transient auth retries, Azure fields/item ids preserved. No actual remote execution; observer remains absent in shown RequestsOptions fixtures."
+    },
+    {
+      "path": "codex-rs/codex-client/src/lib.rs",
+      "git_blob": "60b8d0006394e456754d06c214ed90a2c55ee5e9",
+      "whole_read": true,
+      "semantics": "Client crate reexports retry/SSE/telemetry and codex_http_client transport; no trained model/Hepta objective owner."
+    },
+    {
+      "path": "codex-rs/codex-client/src/retry.rs",
+      "git_blob": "f78aa2e1e3884e9118f13e025498928ae43631f3",
+      "whole_read": true,
+      "semantics": "run_with_retry loops initial plus max_attempts retries, retry condition only configured HTTP429/5xx/network/timeout/connection, excludes build errors, exponential jitter. Static mechanics do not optimize output quality."
+    },
+    {
+      "path": "codex-rs/codex-client/src/sse.rs",
+      "git_blob": "ed1591f6de4bf4c7d7cef3ecbba8e52d07d2571c",
+      "whole_read": true,
+      "semantics": "Minimal spawned SSE forwards raw event data, returns error on parse/EOF before completion/idle timeout; no modal encoding or training."
+    },
+    {
+      "path": "codex-rs/codex-client/src/telemetry.rs",
+      "git_blob": "b856414d3332b25f88982dce9c97d3f5be3caa04",
+      "whole_read": true,
+      "semantics": "RequestTelemetry only attempt/status/error/duration observer; it does not provide semantic quality or calibrated output utility."
+    },
+    {
+      "path": "codex-rs/core/src/session/turn.rs",
+      "git_blob": "cc1997a810846dd6c7607685f437e53210dc7576",
+      "whole_read": true,
+      "semantics": "run_turn reuses/prewarms ModelClientSession, materializes accepted input/world-state/skills/extensions, builds Prompt from history filtered by input_modalities, routes stream_with_policy_future with registry/session/thread/turn policy context, handles actual tool and text events, persists completed response/token usage. TurnInput contributors are iterated only if registry nonempty. It never calls set_encoded_request_body_observer or a Cell/NDU optimizer/training update. Hepta native model-only tool router is explicit early gate. Recovery is feature-gated and deliberately does not claim provider-output exactly-once; first-event revocation precedes outer product effects. AgentMessageContent here is text-only; realtime_text_for_event forwards assistant text and user-action notices, not multi-output latent process. Terminal usage accounting and contributor finalization are integration opportunities, not learned reward/training evidence."
+    },
+    {
+      "path": "codex-rs/core/src/session_startup_prewarm.rs",
+      "git_blob": "c17b1f5cf69fbf0fb5d2e0d48a0b21799711a28d",
+      "whole_read": true,
+      "semantics": "Startup prewarm constructs empty-input Prompt and provider policy context with Prewarm kind, creates model-client session and invokes prewarm_websocket_with_policy. Timeout/cancel/drop controls are explicit; no Hepta encoded-body observer installation, modality encoder or weight update. Non-WebSocket prewarm only resolves auth. Prewarmed session is reusable by turn.rs."
+    },
+    {
+      "path": "codex-rs/core/src/responses_retry.rs",
+      "git_blob": "178c13df494f0c3a73f646ef526230945c0faeb8",
+      "whole_read": true,
+      "semantics": "Response-stream retries use bounded ordinary retry budget and WS→HTTPS fallback resetting that ordinary counter; feature-enabled unbounded connection retries apply only Sampling, external non-Bedrock sessions and actual ConnectionFailed, with delay capped60s. This is transport availability policy, not NDU-dynamic compute allocation; any portfolio cost observer must account for each physical attempt and prewarm separately."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/citation_audit.rs",
+      "git_blob": "5e7c1e679d93cb46af2e6bcbe63b31aa2e09348d",
+      "whole_read": true,
+      "semantics": "Citation audit validates exact question/answer/rendered sources and UTF-8 complete claim-span/marker coverage, counts entailment and unsupported/contradicted/unreviewed, verifies generator/evaluator independence, revalidates current trust and withdrawals. Judge labels are supplied, no automatic entailment model; zero citations precision None; resulting receipt DENY_ALL."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/citation_confidence.rs",
+      "git_blob": "2e0f524149427a109980a9deafed11799cf658e3",
+      "whole_read": true,
+      "semantics": "Fixed-horizon one-sided binomial test computes log tail under family-complete success probability0.99, accepts strictly below alpha0.05 with1e-12 rejecting margin, total<=20000. This is a conditional confidence gate on coalesced families, not micro citation precision or proof of independent sampling."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "git_blob": "3856b0fbe10c4a49a4a47ee704a910d59c2f821e",
+      "whole_read": true,
+      "semantics": "Crate exports independent evaluation, NDU certificate admission, OPE/sequential, temporal product runner and selection/holdout controls. Default external entrypoint uses signed v2; trusted-inprocess comparators are feature-gated absent default build. Explicitly eligibility not promotion. Module membership confirms citation_confidence included through memory_citation_gate rather than lib directly."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+      "git_blob": "a75053280ae55e6329eab4276034cbfebb8d23b3",
+      "whole_read": true,
+      "semantics": "Longitudinal v3 requires 2–32 real observed future windows and nonzero preregistered minimum duration, binds freeze time to generator issued_at, nonoverlap/time ordering/source cuts/snapshot/window sets, observer identity separated from generator/evaluator. Host must supply actual trusted clock/observation; synthetic names/timestamps cannot close efficacy."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/memory_citation_gate.rs",
+      "git_blob": "9cadf559070996e9fa848be970a517eccda5eaa3",
+      "whole_read": true,
+      "semantics": "Memory citation gate consumes already verified selection and observer census across3–32 snapshots, exact full attempted-delivery inventory, actual timing/source cuts, complete audited factual claims. Coalesces common family/source roots, forbids cross-snapshot dependent families, requires>=200groups, nonvacuous>=99%micro precision and family binomial confidence. It owns no data collector/judge/model writer and receipt DENY_ALL; source independence remains observational premise."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_cohort.rs",
+      "git_blob": "de5e2aacc5c4d164cbdd2eec6c477bba025ff622",
+      "whole_read": true,
+      "semantics": "cohort_digest sorts/deduplicates six marginal lineage identifier sets and binds them; explicit limitation: membership commitment cannot authenticate individual row outcomes, joint relations or independence."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/signed_evaluation.rs",
+      "git_blob": "35237acc5fa429dcd0eb5e8641a2dad33fa77667",
+      "whole_read": true,
+      "semantics": "Signed v2 verifies generator frozen plan and evaluator exact bundle/metric-role payload with current host verifier, binds principals/objective and role separation, then delegates deterministic comparator. Longitudinal scope rejected without v3 timing. Signatures attest who asserted evidence, not estimator validity; no model execution/training."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
+      "git_blob": "0f9fdb396613b94ae447b7ed6624008412d5f7ab",
+      "whole_read": true,
+      "semantics": "evaluate_temporal_holdout verifies canonical complete plan and exact target/observation/cluster bijections; replaces caller predictions and model digest with actual fitted training-only means, enforces outcomes strictly after decisions and dependent lineages within one cluster, invokes cluster OPE, produces sealed DENY_ALL receipt. Pure fixed-horizon evaluator; no provider, weights writer or acceptance owner."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_fold.rs",
+      "git_blob": "90873c75e04cccc7fcd82d06432dbbe91d1e1c81",
+      "whole_read": true,
+      "semantics": "fit_temporal_fold is actual tabular per-action empirical-mean fit (Q32 tie-to-even), training-only outcomes bounded[0,1], separated decisions/principals/episodes/windows and earlier time, unsupported action/count fail closed. Held-out target contains no labels. Receipt exposes predictions and digests; does not train shared neural encoder or persist/select a model."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation_tests.rs",
+      "git_blob": "43bb96dde6d58d408938b0c800b05b2807f19826",
+      "whole_read": true,
+      "semantics": "Tests specify canonical plan binding, actual fitted predictions changing DR estimator, resistance to caller prediction overrides, exact cohort/action/time/lineage contracts and permutation invariance. Source fixtures synthetic128rows; test source read only, no current execution or real future-window evidence."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/durable_holdout.rs",
+      "git_blob": "293b8fb370c4f303e964121f7f6af81c1796f83f",
+      "whole_read": true,
+      "semantics": "Durable adapter takes authorized file and independent retained anchor, writes bounded framed plans and syncs before in-memory publication, recover never trims/recreates, witnesses minimum acknowledged sequence. Single-host cooperative lock path; fenced path reserves external monotonic anchor before local append and poisons unknown outcomes. Actual storage code, no observed deployment or outcome generation."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+      "git_blob": "9ae3af9b5a1af1e903388631a210923fc086456f",
+      "whole_read": true,
+      "semantics": "Fenced owner defines host linearizable CAS contract, validates fence generation, recovers snapshot with newer generation takeover, commits candidate state before publishing in memory, poisons conflict/indeterminate. Host must supply authoritative store and independent binding/lease authority; does not itself collect or judge held-out examples."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+      "git_blob": "4b47683c4da2ccb8274fd8758e8bc9396010cc47",
+      "whole_read": true,
+      "semantics": "Concrete locked-file CAS backend appends fence/plan transition frames, fsync before publish, exact expected-state checks, lifetime lock, optional independently retained minimum anchor on reopen. Max32MiB/frame4096, explicit uncertain-write poisoning. Cross-host property conditional on host filesystem lock/fsync contract; not an empirical efficacy or selection result."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_codec.rs",
+      "git_blob": "68a2bb6eb0e93020bc74df36a3cef0ffbd084d56",
+      "whole_read": true,
+      "semantics": "Owner-local binary encode/decode of frozen holdout-plan receipt, fixed ordered fields and tags, id bounds1–128, exact EOF, revalidates receipt integrity both ways; not cross-owner canonical interchange or a research proof."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_file_lock.rs",
+      "git_blob": "bdea9607d34363fdb3c1b72a65eeb02af1689d02",
+      "whole_read": true,
+      "semantics": "Wraps supplied File with lifetime lock; Unix lease tracks process identity and OS lock, non-Unix try_lock/unlock. Ownership adapter only; no new data sampling."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_file_lock_unix.rs",
+      "git_blob": "7b9036e41fe2755f3430eb895d128e4b334c1956",
+      "whole_read": true,
+      "semantics": "Unix process-local inode reservation avoids duplicated managed owners even across aliased handles; origin PID check rejects inherited handles before locking copied mutex, release retains reservation if owner/unlock uncertain. Contract is cooperating owners, not an external distributed service."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/holdout_journal.rs",
+      "git_blob": "046ae58ab5c55336aa2682701a024f5f59a8b17f",
+      "whole_read": true,
+      "semantics": "FinalHoldoutJournalV1 stages semantic consumption under expected-head, admits capacity before registry mutation, supports exact idempotent plan replay at full cap, snapshots replay each predecessor/sequence/receipt and final head. In-memory semantic journal with DENY_ALL, durable product adapter still necessary. Inline source tests cover reopen/stale-head/idempotency/capacity nonmutation."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/closure.rs",
+      "git_blob": "b36246205a833f33ac3dc8a2276d210391a78438",
+      "whole_read": true,
+      "semantics": "Pure composition validates independent actors, frozen objective/dataset/estimand/multiplicity/metric contract and one-use holdout receipts; interval worst-case gates produce eligibility only, DENY_ALL. CrossFold freeze binds2–32 folds with per-fold disjoint training/heldout lineage, heldout uniqueness and final window exactly once/no training reuse. Registry allows exact plan replay but blocks adaptive reuse by content or window. This is evaluation composition, not fitting global dynamic NDU or proving optimization convergence."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+      "git_blob": "dcdf44b10897ae0f35a77ba8e7185f1c896d13d8",
+      "whole_read": true,
+      "semantics": "Actual product runner composes freeze→fenced consume→provider release→training-only temporal fit+cluster OPE for candidate/baseline→derived metric intervals→signed qualification→durable sink. Frozen plan binds same final cohort marginal lineage sets and temporal plans; comparisons share observed behavior/outcomes, vary evaluation probabilities. Metric sources restricted IPS/SNIPS/DR from scalar outcome estimator. It accepts no caller final intervals, but still depends on supplied provider data/provenance/real observation/sink. It does not fit shared neural weights, generate raw modalities, or automatically promote qualified artifact."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+      "git_blob": "4aeba6a010d6b2612d9ca68990597fa3086d9145",
+      "whole_read": true,
+      "semantics": "Product-runner fixture uses128synthetic targets, memory CAS, fixture provider and in-memory sink to specify post-consumption release, derived estimator interval, signed publication seal, frozen cohort checks, permutation, row bounds and single final window. Test source acknowledges external actor/config; no current test execution and no deployed producer/evaluator independence evidence."
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/closure_tests.rs",
+      "git_blob": "4f233e860a611dae892a5ed61839c2a7160b7222",
+      "whole_read": true,
+      "semantics": "Source tests specify strict-superiority and safety bound intersection, frozen identity/holdout retry contracts, v2 primary/noninferiority/absolute roles, margins/endpoints and wide Q32 arithmetic, exact signed metric/role binding using established library fixtures. Longitudinal v2 rejects missing actual timing. Fixtures are assertions/data-contract tests; no empirical model improvement."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/lib_tests.rs",
+      "git_blob": "2af1b29303aa70b8dfe6008868cc9df9abe47709",
+      "whole_read": true,
+      "semantics": "Entire root test module contains only V1 rebuild canonicality/live-edge/dedup cases; no declaration/include of prompt_factor_tests.rs. Together with full lib/prompt_factor and generation module declarations, supports narrow proposal to attach the existing3prompt-factor tests at their owning module."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/lib.rs",
+      "git_blob": "cd8e27e3a8f09efa718d69a78348d8ac3c39c1c1",
+      "whole_read": true,
+      "semantics": "Root module exports V1 rebuild and V2 generation/prompt-factor projection. V1 uses canonical live edges and stable deduplication with DENY_ALL posture. Root declares only generation, prompt_factor and lib_tests; full lib_tests is additionally read and contains no prompt_factor_tests linkage."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/generation.rs",
+      "git_blob": "1664a8ac7460346170e895d32276df36d8219289",
+      "whole_read": true,
+      "semantics": "Complete V2 generation implementation validates generation vector/profile and source-cut relations, canonicalizes full and incremental builds, retains live evidence supports and rejects stale predecessor publication. Published receipt is semantic state, not a filesystem write or authority grant. Query uses bounded support work, returns no partial semantic answer on exhaustion, treats counters as diagnostics; externally supplied current-generation evidence remains owner responsibility. No learned generator, nonlinear portfolio solver or encoder training."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/indexed_query.rs",
+      "git_blob": "753b95805fd32c2bd6d1705d6a2d8db6e95b3053",
+      "whole_read": true,
+      "semantics": "Validated indexed generation caches endpoint positions and narrows candidate relations. Every actual support still undergoes query visibility/currentness checks inherited from generation; index is a lookup accelerator, not independent provenance or statistical evidence. Query bounds and exact generation ownership remain explicit."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+      "git_blob": "7b2b4468dc1095a257d2d910569d12c9d282d420",
+      "whole_read": true,
+      "semantics": "PromptFactorSource receives owner-validated registry generations and projects known factors plus Complements/Substitutes/Conflicts relations into canonical KG nodes/edges. Confidence ONE records supplied registry relations, not calibrated correlation/posterior. No discovery of interaction strengths, tensor encoder or portfolio optimizer. Entire owning module ends after Error impl and has no test module declaration."
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+      "git_blob": "017fe5d9983a0e7a984948d66ac2c91a16b26279",
+      "whole_read": true,
+      "semantics": "Three existing tests exercise registry relation projection and current query, revocation rebuilding, and revision lineage. They access owning-module private members and fit a child test module. At the pinned source, owning prompt_factor.rs/root modules do not attach this file; prepare a three-line cfg(test)/path/mod declaration proposal without modifying existing test bodies or production behavior. No tests run here."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "git_blob": "552ec9130c3202a8ad8b6d531449ddafbd9590f9",
+      "whole_read": true,
+      "semantics": "FakeDriver-based SharedEncoderOwner tests check one forward shared by Cells, common allocation, sequence ordering, digest/current generation and batch limits. These verify ownership/shared-feature contracts only: no actual raw text/audio/image/video driver, trained representation quality, gradient path or learned decoder is exercised."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "git_blob": "ccc56d73b7b6be7f788dab81aca225693f13f908",
+      "whole_read": true,
+      "semantics": "Synthetic identities and records use the actual typed runtime owner chain: original decision sink and Outcome, freeze, exact signed source relations, TrainBound (plain Train rejected), durable Publish, owner-pinned file Load and Predict=ONE/DENY_ALL. Cross-runtime handles reject; source revocation evicts resident model and historical ACK survives lost-reply retry. This is tabular terminal-action training/publication/invalidations, not full-modal neural weights; assertions were read, not executed."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/decision_replay_training.rs",
+      "git_blob": "f7f463118a42d44e935aaaae30ab4b2ff16a6087",
+      "whole_read": true,
+      "semantics": "Actual replay-host test with synthetic qualification signatures binds the exact full signed source relation set: changing relation expiry preserves tabular bytes but changes publication lineage digest; mismatched lineage is rejected. Published model current use/load rejects expired relation, closed handle cannot revive with an old clock, known acknowledged publication receipt remains available. No live neural improvement or experimental outcome is supplied."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/training.py",
+      "git_blob": "5efca6f99da3ebc9890d04bee82094af44c36f6a",
+      "whole_read": true,
+      "semantics": "Real Torch training source constructs synthetic train/validation sequences from true_model, one CPU thread, seeded Adam optimization, finite-loss/gradient checks, clipping and posterior-CE checkpoint selection; it serializes all selected state_dict weights plus optional HX distribution export and can load_fit them. CPU loop deadline is advisory with reported overshoot, and first serialization is within fit CPU accounting; external launcher needed for hard bounds. This establishes actual research-model gradient/weight-write code, not a raw-media multimodal product encoder/decoder integration."
+    }
+  ]
+}

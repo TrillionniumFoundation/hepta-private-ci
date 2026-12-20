@@ -1,0 +1,19 @@
+{
+  "schema": "hepta-static-audit-batch11-selection-addendum-v1",
+  "original_selection_git_blob": "8b439f3b58e7fcb95a047899e3be2b4fdf7a0f4e",
+  "original_selected_paths": 49,
+  "added_paths": [
+    {
+      "path": "codex-rs/hepta-kg/src/lib_tests.rs",
+      "git_blob": "2af1b29303aa70b8dfe6008868cc9df9abe47709",
+      "bytes": 1733,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "purpose": "Necessary whole-root test-module linkage check for prompt_factor_tests.rs"
+    }
+  ],
+  "reason": "Full owning-module and root test linkage must be reviewed before proposing attachment of existing prompt_factor_tests.rs. Additional lib_tests.rs had not been covered previously.",
+  "final_selected_paths": 50,
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "scope": "No source mutation, repository execution or scientific run."
+}

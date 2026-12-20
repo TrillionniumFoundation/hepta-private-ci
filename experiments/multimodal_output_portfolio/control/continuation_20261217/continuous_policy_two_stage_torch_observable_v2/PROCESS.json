@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.two-stage-index3.actual-torch.execution-contract.observable.v2",
+  "state": "FROZEN_PREPARED_NOT_EXECUTED",
+  "ROOT_sole_launcher_and_ref_writer": true,
+  "candidate_selection": 3,
+  "source": {
+    "bytes": 50621,
+    "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+  },
+  "input": {
+    "bytes": 5461,
+    "sha256": "b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f",
+    "git_blob": "005a9becac4f079b2be43eedad8f86a39a6cc20b"
+  },
+  "stage_source": {
+    "bytes": 10780,
+    "sha256": "3856a5bc39ccd9de670f77069108c955d24dca0acb9a1049f580156c65a9120d",
+    "git_blob": "8302f05cc86227b97fa5aba37d33fe3971c10e1c"
+  },
+  "launcher_source": {
+    "bytes": 22561,
+    "sha256": "c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717",
+    "git_blob": "cf6612e5ba50da099cbe6e022d0b7d6bda70bec6"
+  },
+  "stage_request_file": "STAGE_PROCESS.json",
+  "science_request_file": "SCIENCE_PROCESS.json",
+  "stage_request": {
+    "bytes": 1057201,
+    "sha256": "b11a7ec50ff4ae2f41a2c5622e09005c1efe5666e2dd6496de74c6dbf58489c5",
+    "git_blob": "2b49b3133faccf4de3e5624d69da43c28924e319"
+  },
+  "science_request": {
+    "bytes": 4409,
+    "sha256": "d1765395b0f0dd834f629a2e15075fba7d625d823aa40bb3519c04f5e84f83e5",
+    "git_blob": "be2525e55b13f25865183440d18b27ae9793b5e7"
+  },
+  "sequence": [
+    "ROOT reviews frozen source and inputs",
+    "ROOT issues original STAGE_PROCESS once",
+    "require normal stage exit0 and complete namespace before any science",
+    "ROOT issues original SCIENCE_PROCESS once",
+    "normal terminal plus observed stopped same unit plus all seven original files",
+    "independent saved-data readback and report; no automatic adoption"
+  ],
+  "runtime_profile": {
+    "kind": "reviewed_linux_cgroup_torch_v1",
+    "python_version": [
+      3,
+      12,
+      3
+    ],
+    "torch_version": "2.14.1+cpu",
+    "invoked_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "executable": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+      "bytes": 8014048,
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    },
+    "observed_as_required": [
+      -1,
+      -1
+    ]
+  },
+  "science_unit": {
+    "name": "hepta-two-stage-index3-torch-observable-v2.service",
+    "properties": [
+      "Restart=no",
+      "MemoryAccounting=yes",
+      "CPUAccounting=yes",
+      "MemoryMax=1073741824",
+      "MemorySwapMax=0",
+      "CPUQuota=100%",
+      "CPUQuotaPeriodSec=100ms",
+      "RuntimeMaxSec=90s",
+      "CPUAffinity=0",
+      "TimeoutStartSec=10s",
+      "TimeoutStopSec=5s",
+      "KillMode=control-group",
+      "SendSIGKILL=yes",
+      "NoNewPrivileges=yes",
+      "Nice=15"
+    ]
+  },
+  "invoked_science_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/validate_index3.py",
+    "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/INPUT.json",
+    "b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/run_01"
+  ],
+  "no_source_AST_or_scientific_execution_by_author": true,
+  "HOME_home_CODEX_HOME_not_reassigned": true,
+  "actual_execution": null,
+  "accepted_observability_proposal": {
+    "source": {
+      "bytes": 50621,
+      "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+      "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+    },
+    "version_scope": {
+      "bytes": 1384,
+      "sha256": "64f769cc7ff4bd64649b56e1eafda44a810a23cd1c1f1daa4fc448f297071280",
+      "git_blob": "cddca8411e9ba518b848e02c105e1ab3e3cfa0b4"
+    }
+  },
+  "old_failure_preserved": true,
+  "original_scientific_menu_and_budget_unchanged": true,
+  "execution_identity_is_new": true,
+  "ROOT_reported_T_normal_terminal": {
+    "operation_id": "1a293377fff-774e-c30e",
+    "report": "ROOT message: normal exit 0 and stopped; author issued no independent H observation."
+  }
+}

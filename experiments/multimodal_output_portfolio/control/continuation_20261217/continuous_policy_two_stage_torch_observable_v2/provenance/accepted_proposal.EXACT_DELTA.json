@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.index3-observability.exact-textual-proposal.v2",
+  "original": {
+    "bytes": 48773,
+    "sha256": "1654ff5427623f34ba57c5ae7fb328db41e27d0fa93cc97ceb254da8fd66d7de",
+    "git_blob": "a1d7e5802faad3a269c08f55e423866601f84155"
+  },
+  "proposed": {
+    "bytes": 50621,
+    "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+  },
+  "patch": {
+    "bytes": 7960,
+    "sha256": "79bee74d6c9d06efac216623dc63412c64bf48fda90c6e9e4d6e4cae8ea508f7",
+    "git_blob": "488c553f03f400d4a60c992300852b1f213b834d"
+  },
+  "edits": [
+    {
+      "name": "two-observability-counters",
+      "before": "SPEC = None\n",
+      "after": "SPEC = None\nTRACE_SEQUENCE = 0\nTRACE_BYTES = 0\n"
+    },
+    {
+      "name": "bounded-stdout-only-helper",
+      "before": "def physical(path):\n",
+      "after": "def trace_stage(label):\n    global TRACE_SEQUENCE, TRACE_BYTES\n    sequence = TRACE_SEQUENCE + 1\n    record = {\"schema\": \"hepta.two-stage-index3.observability.v2\",\n              \"sequence\": sequence, \"stage\": label,\n              \"whole_wall_seconds\": elapsed(), \"process_cpu_seconds\": time.process_time(),\n              \"checks\": COUNTERS[\"checks\"],\n              \"policy_entered\": COUNTERS[\"policy_entered\"],\n              \"policy_returned\": COUNTERS[\"policy_returned\"]}\n    raw = b\"HEPTA_STAGE \" + canonical(record)\n    if sequence > 32 or len(raw) > 1024 or TRACE_BYTES + len(raw) > 16384:\n        raise Limited(\"bounded_stage_stdout\")\n    if os.write(1, raw) != len(raw):\n        raise OSError(\"short_bounded_stage_stdout_write\")\n    TRACE_SEQUENCE = sequence\n    TRACE_BYTES += len(raw)\n\n\ndef physical(path):\n"
+    },
+    {
+      "name": "source-entry-after-original-alarm",
+      "before": "    signal.signal(signal.SIGALRM,alarm); signal.alarm(85)\n",
+      "after": "    signal.signal(signal.SIGALRM,alarm); signal.alarm(85)\n    trace_stage(\"SOURCE_ENTERED\")\n"
+    },
+    {
+      "name": "runtime-admitted",
+      "before": "    RUNTIME = admit_runtime(SPEC[\"runtime_profile\"])\n",
+      "after": "    RUNTIME = admit_runtime(SPEC[\"runtime_profile\"])\n    trace_stage(\"RUNTIME_ADMITTED\")\n"
+    },
+    {
+      "name": "catalog-admitted",
+      "before": "    problems = admit_catalog(members)\n",
+      "after": "    problems = admit_catalog(members)\n    trace_stage(\"INPUTS_AND_CATALOG_ADMITTED\")\n"
+    },
+    {
+      "name": "before-mkdir-after-fresh-need-return",
+      "before": "    path = physical(sys.argv[4]); need(not path.exists(), \"fresh_output_directory\")\n",
+      "after": "    path = physical(sys.argv[4]); need(not path.exists(), \"fresh_output_directory\")\n    trace_stage(\"BEFORE_OUTPUT_MKDIR\")\n"
+    },
+    {
+      "name": "after-mkdir-and-OUT-assignment",
+      "before": "    path.mkdir(mode=0o700); OUT=path\n",
+      "after": "    path.mkdir(mode=0o700); OUT=path\n    trace_stage(\"AFTER_OUTPUT_MKDIR\")\n"
+    },
+    {
+      "name": "import-return-brackets-after-original-budget",
+      "before": "    budget()\n    import torch\n",
+      "after": "    budget()\n    trace_stage(\"BEFORE_TORCH_IMPORT\")\n    import torch\n    trace_stage(\"AFTER_TORCH_IMPORT\")\n"
+    },
+    {
+      "name": "configured-runtime-before-fixed-modules",
+      "before": "    torch.set_num_threads(1); torch.set_num_interop_threads(1); torch.use_deterministic_algorithms(True)\n",
+      "after": "    torch.set_num_threads(1); torch.set_num_interop_threads(1); torch.use_deterministic_algorithms(True)\n    trace_stage(\"TORCH_CONFIGURED_BEFORE_FIXED_MODULES\")\n"
+    },
+    {
+      "name": "fixed-modules-loaded-before-runtime-snapshot",
+      "before": "    A = load_module(\"adjoint\",bodies[\"adjoint\"],SPEC[\"inputs\"][\"adjoint\"][\"path\"])\n",
+      "after": "    A = load_module(\"adjoint\",bodies[\"adjoint\"],SPEC[\"inputs\"][\"adjoint\"][\"path\"])\n    trace_stage(\"FIXED_MODULES_LOADED\")\n"
+    },
+    {
+      "name": "layout-parse-and-checkpoint-factory-brackets",
+      "before": "    model = M.from_checkpoint(checkpoint,parse(members[\"checkpoint.layout.json\"]))\n",
+      "after": "    trace_stage(\"BEFORE_CHECKPOINT_BUILD\")\n    model = M.from_checkpoint(checkpoint,parse(members[\"checkpoint.layout.json\"]))\n    trace_stage(\"AFTER_CHECKPOINT_BUILD\")\n"
+    },
+    {
+      "name": "checkpoint-verified-before-admission-save",
+      "before": "    baseline_parameters = full_parameter_check(model,M,checkpoint,members[\"policy_original.f32le\"])\n",
+      "after": "    baseline_parameters = full_parameter_check(model,M,checkpoint,members[\"policy_original.f32le\"])\n    trace_stage(\"CHECKPOINT_VERIFIED_BEFORE_ADMISSION_SAVE\")\n"
+    },
+    {
+      "name": "admission-published",
+      "before": "         \"fine64_denominator\":str(FINE_DENOMINATOR)})\n",
+      "after": "         \"fine64_denominator\":str(FINE_DENOMINATOR)})\n    trace_stage(\"ADMISSION_SAVED\")\n"
+    },
+    {
+      "name": "baseline-72-policy-query-brackets",
+      "before": "    baseline = query_law(model,M,T,torch,problems,LABELS[0],reference=baseline_ref)\n",
+      "after": "    trace_stage(\"BEFORE_BASELINE_POLICY_QUERIES\")\n    baseline = query_law(model,M,T,torch,problems,LABELS[0],reference=baseline_ref)\n    trace_stage(\"AFTER_BASELINE_POLICY_QUERIES\")\n"
+    },
+    {
+      "name": "before-original-115-word-install",
+      "before": "    raw = candidate[\"raw\"]\n    with torch.no_grad():\n",
+      "after": "    raw = candidate[\"raw\"]\n    trace_stage(\"BEFORE_CANDIDATE_WORD_INSTALL\")\n    with torch.no_grad():\n"
+    },
+    {
+      "name": "candidate-72-policy-query-brackets-after-word-check",
+      "before": "    actual_candidate = query_law(model,M,T,torch,problems,LABELS[1],target=candidate)\n",
+      "after": "    trace_stage(\"BEFORE_CANDIDATE_POLICY_QUERIES\")\n    actual_candidate = query_law(model,M,T,torch,problems,LABELS[1],target=candidate)\n    trace_stage(\"AFTER_CANDIDATE_POLICY_QUERIES\")\n"
+    },
+    {
+      "name": "before-original-six-law-assessments",
+      "before": "    assessments = []\n",
+      "after": "    trace_stage(\"BEFORE_QUALITY_NDU_ASSESSMENT\")\n    assessments = []\n"
+    },
+    {
+      "name": "after-original-six-law-assessments",
+      "before": "    baseline_assessments = {a[\"law_kind\"]:a for a in assessments if a[\"label\"] == LABELS[0]}\n",
+      "after": "    trace_stage(\"AFTER_QUALITY_NDU_ASSESSMENT\")\n    baseline_assessments = {a[\"law_kind\"]:a for a in assessments if a[\"label\"] == LABELS[0]}\n"
+    },
+    {
+      "name": "before-final-original-reread-publication",
+      "before": "    input_after=reread_inputs()\n",
+      "after": "    trace_stage(\"BEFORE_FINAL_INPUT_REREAD_AND_PUBLICATION\")\n    input_after=reread_inputs()\n"
+    },
+    {
+      "name": "all-output-namespace-verified-before-original-final-budget",
+      "before": "    budget(publication=True); signal.alarm(0)\n",
+      "after": "    trace_stage(\"SEVEN_OUTPUTS_VERIFIED_BEFORE_FINAL_BUDGET\")\n    budget(publication=True); signal.alarm(0)\n"
+    }
+  ],
+  "all_before_occurrences_exactly_one": true,
+  "inverse_replacement_recovered_original_whole_bytes": true,
+  "only_insertions_no_original_statement_removed_or_reordered": true,
+  "scientific_need_counter_increments_added": 0,
+  "new_model_calls": 0,
+  "new_source_AST_compile_import_or_execution": false,
+  "metadata_text_transform_only": true,
+  "H_calls": 0,
+  "Git_ref_calls": 0,
+  "stage_labels_in_success_order": [
+    "SOURCE_ENTERED",
+    "RUNTIME_ADMITTED",
+    "INPUTS_AND_CATALOG_ADMITTED",
+    "BEFORE_OUTPUT_MKDIR",
+    "AFTER_OUTPUT_MKDIR",
+    "BEFORE_TORCH_IMPORT",
+    "AFTER_TORCH_IMPORT",
+    "TORCH_CONFIGURED_BEFORE_FIXED_MODULES",
+    "FIXED_MODULES_LOADED",
+    "BEFORE_CHECKPOINT_BUILD",
+    "AFTER_CHECKPOINT_BUILD",
+    "CHECKPOINT_VERIFIED_BEFORE_ADMISSION_SAVE",
+    "ADMISSION_SAVED",
+    "BEFORE_BASELINE_POLICY_QUERIES",
+    "AFTER_BASELINE_POLICY_QUERIES",
+    "BEFORE_CANDIDATE_WORD_INSTALL",
+    "BEFORE_CANDIDATE_POLICY_QUERIES",
+    "AFTER_CANDIDATE_POLICY_QUERIES",
+    "BEFORE_QUALITY_NDU_ASSESSMENT",
+    "AFTER_QUALITY_NDU_ASSESSMENT",
+    "BEFORE_FINAL_INPUT_REREAD_AND_PUBLICATION",
+    "SEVEN_OUTPUTS_VERIFIED_BEFORE_FINAL_BUDGET"
+  ],
+  "maximum_stage_calls_on_success": 22,
+  "stage_records_bytes_cap": 16384,
+  "single_record_bytes_cap": 1024,
+  "original_scientific_and_carrier_output_caps_unchanged": true,
+  "existing_source_64KiB_cap_respected": true,
+  "logging_cost_counts_against_all_original_cpu_wall_limits": true
+}
