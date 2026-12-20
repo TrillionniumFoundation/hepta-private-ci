@@ -405,3 +405,7 @@ fn v2_rejects_nonzero_omitted_candidate_bound() {
         Err(CalibratedError::IncompleteCandidateSet)
     );
 }
+
+#[cfg(feature = "hia-native")]
+#[path = "calibrated_native_tests.rs"]
+mod native_tests;
