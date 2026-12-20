@@ -1,0 +1,25 @@
+{
+  "schema": "pft.physical-ce.transport-launch-template.v1",
+  "execution_performed": false,
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+    "__TRANSPORT_DIRECTORY__/supervise.py",
+    "2e128b81769410c5326591de01a169b8cd169bb29ee8ed9d8d72a993696ed018",
+    "--science-root",
+    "__SCIENTIFIC_SOURCE_DIRECTORY__",
+    "--out",
+    "__ABSENT_OUTPUT_UNDER_PRIVATE_TASK_ROOT__",
+    "--run-id",
+    "__NEW_RUN_ID__",
+    "--transport-freeze-sha256",
+    "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1"
+  ],
+  "shell": false,
+  "replace_markers_only_after_confirming_real_deployment_and_output_absence": true
+}
