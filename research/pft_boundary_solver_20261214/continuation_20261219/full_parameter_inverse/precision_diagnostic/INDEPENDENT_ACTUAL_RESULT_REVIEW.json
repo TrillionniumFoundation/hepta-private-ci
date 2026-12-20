@@ -1,0 +1,56 @@
+{
+  "all_three_zero_repeats_per_mode_equal": true,
+  "baseline_mode_offset": [
+    8.396094783869046e-07,
+    1.9913065241183858e-07
+  ],
+  "baseline_mode_offset_norm": 8.629003957161536e-07,
+  "interpretation": "Mode offsets do not explain most observed finite-step remainder. One-direction AD agreement is not a uniform derivative-error or curvature bound. No convergence claim.",
+  "jvp_attempts": 1,
+  "jvp_difference_norm": 1.8599347148045257e-05,
+  "jvp_primal_equals_inference_parent": true,
+  "model_or_remote_execution": false,
+  "old_grad_parent_exact_match": true,
+  "ordinary_forward_calls": 18,
+  "parent_state_and_outer_exit_checks_passed": true,
+  "positive_candidate_output_installation_and_Ju_exact_matches": 3,
+  "positive_points": [
+    {
+      "effective_step_norm_squared": 9.902169784326296e-12,
+      "endpoint_mode_difference_norm": 1.1320247363691235e-06,
+      "epsilon": 0.001,
+      "old_candidate_exact_match": true,
+      "same_grad_remainder_norm": 9.791717934488725e-05,
+      "same_inference_remainder_norm": 9.854696759882223e-05,
+      "target_residual_norm": 8.751724872521876e-05
+    },
+    {
+      "effective_step_norm_squared": 9.778556931769474e-10,
+      "endpoint_mode_difference_norm": 1.0662359898615799e-07,
+      "epsilon": 0.01,
+      "old_candidate_exact_match": true,
+      "same_grad_remainder_norm": 0.000418917245291863,
+      "same_inference_remainder_norm": 0.00041872181905003097,
+      "target_residual_norm": 0.000418080626722693
+    },
+    {
+      "effective_step_norm_squared": 2.4435111911460565e-08,
+      "endpoint_mode_difference_norm": 8.227680374986525e-07,
+      "epsilon": 0.05,
+      "old_candidate_exact_match": true,
+      "same_grad_remainder_norm": 0.0005980163004656681,
+      "same_inference_remainder_norm": 0.0005977211682706009,
+      "target_residual_norm": 0.0005965828688480414
+    }
+  ],
+  "read_only_existing_artifact_review": true,
+  "schema": "pft.precision-diagnostic.actual-result-independent-algebra.v1",
+  "signed_differences_installation_asymmetry_correction_exact": true,
+  "six_points_vector_norm_identities_exact": true,
+  "source_result_sha256": {
+    "FULL_PARAMETER_INVERSE_RESULT.json": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+    "PRECISION_DIAGNOSTIC_CORE_RESULT.json": "a066b10070dba494d47bf8c6a8720caac3cee13a569f8e52b0f955fe639e117d",
+    "PRECISION_DIAGNOSTIC_OUTER_RESULT.json": "a842c9cbda634907a3ea9d4eac20d7e026791d6feb0cbe0c4158d521b295ce0f",
+    "PRECISION_DIAGNOSTIC_RESULT.json": "e3e7c46a19881f66e754c01f2c4d0950d36298beaab4b0ad4bcffcfef5478cfb"
+  }
+}
