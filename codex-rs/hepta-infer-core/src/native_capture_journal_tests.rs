@@ -563,3 +563,85 @@ fn pending_neuron_receipt_keeps_capture_dispatch_headroom() -> TestResult {
     assert_eq!(fs::read(directory.path())?, bytes);
     Ok(())
 }
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen() -> TestResult {
+    use super::super::journal_budget::tests::Fault;
+    use super::super::journal_budget::tests::with_fault;
+    use pretty_assertions::assert_eq;
+    use std::panic::AssertUnwindSafe;
+    use std::panic::catch_unwind;
+
+    let directory = Directory::new()?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
+    let native = physical(&mut owner, "budget-fault")?;
+    let capture = request(&native)?;
+    let before = fs::read(directory.path())?;
+    for fault in [
+        Fault::Written,
+        Fault::Byte(0),
+        Fault::Byte(8),
+        Fault::Byte(16),
+        Fault::Byte(96),
+    ] {
+        assert!(
+            catch_unwind(AssertUnwindSafe(
+                || with_fault(fault, || owner.begin_native_capture(capture.clone()))
+            ))
+            .is_err()
+        );
+        assert_eq!(fs::read(directory.path())?, before);
+        assert_eq!(owner.native_capture_record("budget-fault")?, None);
+        assert_eq!(owner.native_record("budget-fault"), Some(&native));
+        assert!(!owner.poisoned);
+    }
+    let pending = owner.begin_native_capture(capture.clone())?;
+    let before = fs::read(directory.path())?;
+    for fault in [
+        Fault::Written,
+        Fault::Byte(0),
+        Fault::Byte(8),
+        Fault::Byte(16),
+        Fault::Byte(104),
+    ] {
+        assert!(
+            catch_unwind(AssertUnwindSafe(|| with_fault(fault, || owner
+                .record_native_capture_response(
+                    "budget-fault",
+                    &capture.attempt_id,
+                    &capture.request_digest,
+                    r#"{"result":"persisted"}"#.to_owned(),
+                ))))
+            .is_err()
+        );
+        assert_eq!(fs::read(directory.path())?, before);
+        assert_eq!(owner.native_capture_record("budget-fault")?, Some(&pending));
+        assert!(!owner.poisoned);
+    }
+    let completed = owner.record_native_capture_response(
+        "budget-fault",
+        &capture.attempt_id,
+        &capture.request_digest,
+        r#"{"result":"persisted"}"#.to_owned(),
+    )?;
+    drop(owner);
+    let before = fs::read(directory.path())?;
+    assert!(
+        catch_unwind(
+            || with_fault(Fault::Byte(16), || DurableInferenceControl::open(
+                directory.path(),
+                /*capacity*/ 2
+            ))
+        )
+        .is_err()
+    );
+    assert_eq!(fs::read(directory.path())?, before);
+    let reopened = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
+    assert_eq!(
+        reopened.native_capture_record("budget-fault")?,
+        Some(&completed)
+    );
+    assert_eq!(reopened.native_record("budget-fault"), Some(&native));
+    Ok(())
+}

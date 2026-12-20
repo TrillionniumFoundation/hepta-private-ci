@@ -55,5 +55,5 @@
   ],
   "numeric_domain": "Every quantity retains the full u64 domain. Independent test reference sums in u128.",
   "host_scope": "Fixed array framing and strict reply length/schema/status/full echo/reserved admission only; ABI failure has no Rust semantic fallback.",
-  "caller_scope": "Candidate pure budget component. The following caller change replaces existing capture preflight and append arithmetic in place; durable write/flush/sync, poisoning, recovery and ownership remain with their existing writer."
+  "caller_scope": "DurableInferenceControl begin_native_capture preflight, append_with_reserved_bytes admission and final replay budget validation. The existing Rust owner retains response-reserve counters, append byte accounting, write/flush/sync, poisoning and file ownership. No second writer or Rust semantic fallback when the HIA feature is enabled."
 }
