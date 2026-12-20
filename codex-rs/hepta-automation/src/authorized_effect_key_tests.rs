@@ -126,6 +126,10 @@ async fn recovery_uses_the_persisted_key_version_and_preserves_keyless_legacy_ro
         (Some(current.clone()), current),
     ] {
         let pending = AuthorizedEffectPending {
+            owner_agent_id: observation_fixture_owner(),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             provider_effect_key: persisted,
             run_id: intent.run_id.clone(),
             step_id: intent.step_id.clone(),
@@ -152,6 +156,7 @@ async fn recovery_uses_the_persisted_key_version_and_preserves_keyless_legacy_ro
         assert_eq!(
             driver.lookup(&pending).await,
             AuthorizedProviderEffectLookup::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: provider_ack_digest(&ack),
             })
@@ -175,4 +180,10 @@ async fn recovery_uses_the_persisted_key_version_and_preserves_keyless_legacy_ro
         );
         assert_eq!(driver.adapter().lookups.lock().expect("lookups").len(), 1);
     }
+}
+
+// Driver-only observations carry an explicit fixture identity, not authority.
+fn observation_fixture_owner() -> codex_hepta_contracts::AgentId {
+    codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+        .expect("observation fixture owner")
 }

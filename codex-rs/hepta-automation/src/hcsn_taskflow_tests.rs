@@ -92,6 +92,8 @@ fn dispatch(
     payload: &[u8],
 ) -> Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError> {
     driver.dispatch(&AuthorizedEffectRequest {
+        owner_agent_id: &observation_fixture_owner(),
+        exact_recovery: false,
         provider_effect_key: None,
         operation_intent: &intent.operation_intent_v1().expect("operation"),
         intent,
@@ -103,6 +105,10 @@ fn dispatch(
 
 fn pending(intent: &AuthorizedEffectIntent) -> AuthorizedEffectPending {
     AuthorizedEffectPending {
+        owner_agent_id: observation_fixture_owner(),
+        exact_recovery: false,
+        wire_payload: None,
+        provider_ack: None,
         provider_effect_key: None,
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
@@ -210,6 +216,8 @@ fn payload_scope_and_binding_mismatches_never_contact_supervisor() {
     binding.payload_sha256[0] ^= 1;
     assert_eq!(
         driver.dispatch(&AuthorizedEffectRequest {
+            owner_agent_id: &observation_fixture_owner(),
+            exact_recovery: false,
             provider_effect_key: None,
             operation_intent: &intent.operation_intent_v1().expect("operation"),
             intent: &intent,
@@ -269,4 +277,10 @@ fn separately_authorized_cancel_keeps_both_dispatch_identities() {
             ..
         })
     ));
+}
+
+// Driver-only observations carry an explicit fixture identity, not authority.
+fn observation_fixture_owner() -> codex_hepta_contracts::AgentId {
+    codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+        .expect("observation fixture owner")
 }

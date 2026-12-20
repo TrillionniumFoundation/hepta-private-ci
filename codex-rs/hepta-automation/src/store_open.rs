@@ -6,8 +6,8 @@ use sqlx::Row;
 use crate::AUTOMATION_SCHEMA_VERSION;
 use crate::AutomationError;
 
-use super::MIGRATOR;
-use super::reconcile_legacy_migration_ids_connection;
+use super::migration_profiles;
+use super::reconcile_legacy_migration_ids_catalog;
 use super::unavailable;
 
 /// Fence logical owner qualification and schema changes on one connection.
@@ -27,6 +27,7 @@ pub(super) async fn migrate_owner(
     .fetch_one(&mut *transaction)
     .await
     .map_err(unavailable)?;
+    let mut existing_schema = None;
     if has_meta == 0 {
         let objects: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM main.sqlite_schema")
             .fetch_one(&mut *transaction)
@@ -55,21 +56,21 @@ pub(super) async fn migrate_owner(
         let owner: String = row
             .try_get("owner_agent_id")
             .map_err(|_| AutomationError::Corrupt)?;
-        // Relocated migrations 17/18 emitted legacy metadata versions 4/5.
-        // Relocated migrations 21/24 emitted metadata version 20.
-        // These lineages never defined owner schema versions 17/18/21/24.
-        if singleton != 1
-            || !matches!(schema, 1..=16 | 19 | 20 | 22 | 23 | 25)
-            || AgentId::parse(&owner).is_err()
-        {
+        if singleton != 1 || AgentId::parse(&owner).is_err() {
             return Err(AutomationError::Corrupt);
         }
         if owner != owner_agent_id.as_str() {
             return Err(AutomationError::AccessDenied);
         }
+        existing_schema = Some(schema);
     }
-    reconcile_legacy_migration_ids_connection(&mut transaction).await?;
-    MIGRATOR
+    let catalog = migration_profiles::catalog(&mut transaction).await?;
+    if existing_schema.is_some_and(|schema| !catalog.supports_schema(schema)) {
+        return Err(AutomationError::Corrupt);
+    }
+    let migrator = catalog.migrator();
+    reconcile_legacy_migration_ids_catalog(&mut transaction, migrator).await?;
+    migrator
         .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
         .await
         .map_err(unavailable)?;

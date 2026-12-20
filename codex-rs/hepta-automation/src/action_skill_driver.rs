@@ -241,6 +241,7 @@ impl<A: ProviderEffectAdapter, O: ActionSkillObserver> GoalCheckedActionSkillDri
         };
         let outcome = verified_outcome(provider.outcome, &observation);
         AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome,
             receipt_digest,
         }
@@ -304,6 +305,7 @@ fn unresolved(
     provider_digest: &Sha256Digest,
 ) -> AuthorizedEffectProviderReceipt {
     AuthorizedEffectProviderReceipt {
+        provider_ack: None,
         outcome: AuthorizedEffectOutcome::Indeterminate,
         receipt_digest: evidence_digest(
             b"hepta.action-skill.unresolved.v1\0",

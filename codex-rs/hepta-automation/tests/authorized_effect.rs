@@ -381,6 +381,7 @@ impl AuthorizedEffectDriver for RecordingDriver {
         );
         match &self.result {
             DriverResult::Receipt(outcome, receipt_digest) => Ok(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: *outcome,
                 receipt_digest: receipt_digest.clone(),
             }),
@@ -551,6 +552,7 @@ impl AuthorizedEffectDriver for RevocationRaceDriver {
         );
         self.revoker = Some(revoker);
         Ok(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Succeeded,
             receipt_digest: Sha256Digest::for_bytes(b"revocation-race-success"),
         })
@@ -924,6 +926,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
             effect.attempt,
             &owner,
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"recovered-after-crash"),
             }),
@@ -1014,6 +1017,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
             effect.attempt,
             &owner,
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"terminal-success"),
             }),
@@ -1295,6 +1299,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
             compensation.attempt,
             &owner,
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Failed,
                 receipt_digest: Sha256Digest::for_bytes(b"compensation-terminal-failure"),
             }),

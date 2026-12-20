@@ -185,6 +185,10 @@ async fn act2_runtime_view_rejects_unavailable_or_mismatched_observer_evidence()
             .expect("wire");
         let intent = effect(&wire);
         let pending = AuthorizedEffectPending {
+            owner_agent_id: observation_fixture_owner(),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             run_id: intent.run_id.clone(),
             step_id: intent.step_id.clone(),
             attempt: intent.attempt,
@@ -275,6 +279,8 @@ async fn invoke(
         .expect("key");
     driver
         .dispatch(AuthorizedProviderEffectRequest {
+            owner_agent_id: &observation_fixture_owner(),
+            exact_recovery: false,
             operation_intent: &operation,
             intent,
             intent_digest: &digest,
@@ -383,6 +389,10 @@ async fn cancellation_and_rejection_do_not_erase_observed_effects() {
             expected
         );
         let pending = AuthorizedEffectPending {
+            owner_agent_id: observation_fixture_owner(),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             run_id: intent.run_id.clone(),
             step_id: intent.step_id.clone(),
             attempt: intent.attempt,
@@ -480,6 +490,10 @@ async fn bound_provider_observation_keeps_terminal_state_without_dispatch() {
     let key = ProviderEffectKey::for_logical_effect(&intent.destination_id, &logical_id)
         .expect("original provider identity");
     let pending = AuthorizedEffectPending {
+        owner_agent_id: observation_fixture_owner(),
+        exact_recovery: false,
+        wire_payload: None,
+        provider_ack: None,
         provider_effect_key: Some(key.clone()),
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
@@ -596,6 +610,10 @@ async fn action_skill_recovery_retains_current_legacy_and_keyless_provider_ident
         (None, legacy_key),
     ] {
         let pending = AuthorizedEffectPending {
+            owner_agent_id: observation_fixture_owner(),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             provider_effect_key: stored_key,
             run_id: intent.run_id.clone(),
             step_id: intent.step_id.clone(),
@@ -666,6 +684,10 @@ async fn action_skill_recovery_rejects_foreign_provider_identity_before_lookup()
     )
     .expect("another effect identity");
     let pending = AuthorizedEffectPending {
+        owner_agent_id: observation_fixture_owner(),
+        exact_recovery: false,
+        wire_payload: None,
+        provider_ack: None,
         provider_effect_key: Some(foreign_key),
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
@@ -706,4 +728,10 @@ async fn action_skill_recovery_rejects_foreign_provider_identity_before_lookup()
         Vec::<ProviderEffectKey>::new()
     );
     assert_eq!(calls.load(Ordering::SeqCst), 0);
+}
+
+// Driver-only observations carry an explicit fixture identity, not authority.
+fn observation_fixture_owner() -> codex_hepta_contracts::AgentId {
+    codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+        .expect("observation fixture owner")
 }

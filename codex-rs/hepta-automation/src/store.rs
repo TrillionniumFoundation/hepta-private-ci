@@ -31,6 +31,9 @@ const AUTOMATION_DB_FILENAME: &str = "automation_1.sqlite3";
 const MAX_TASK_PAGE: usize = 1_024;
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
+#[path = "store_migration_profiles.rs"]
+mod migration_profiles;
+
 #[derive(Clone)]
 pub struct AutomationStore {
     pool: SqlitePool,
@@ -40,6 +43,41 @@ pub struct AutomationStore {
 }
 
 impl AutomationStore {
+    /// Construct the real historical catalog for migration fixtures only.
+    #[cfg(test)]
+    pub(crate) async fn open_current_v25_fixture(layout: &HeptaAgentLayout) -> Self {
+        let root = layout.automation_root().to_path_buf();
+        create_private_directory(&root).expect("private original owner root");
+        let path = root.join(AUTOMATION_DB_FILENAME);
+        let pool = SqliteConfig::from_sqlite_home(
+            AbsolutePathBuf::try_from(root).expect("original owner root"),
+        )
+        .open_durable_evidence_pool(&path)
+        .await
+        .expect("original v25 database");
+        MIGRATOR
+            .run_to(/*version*/ 25, &pool)
+            .await
+            .expect("actual current v25 catalog");
+        let owner_agent_id = layout.agent_id().clone();
+        sqlx::query(
+            "INSERT INTO automation_meta (singleton,schema_version,owner_agent_id) VALUES (1,25,?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .execute(&pool)
+        .await
+        .expect("original owner metadata");
+        let timer_epoch = sqlx::query_scalar("SELECT writer_epoch FROM automation_timer_lifecycle")
+            .fetch_one(&pool)
+            .await
+            .expect("original timer epoch");
+        Self {
+            pool,
+            owner_agent_id,
+            path,
+            timer_epoch,
+        }
+    }
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, AutomationError> {
         Self::open_root(
             layout.automation_root().to_path_buf(),
@@ -1263,10 +1301,29 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
+    crate::effect_dispatch_provider_receipt::verify_provider_receipts(
+        pool,
+        owner_agent_id.as_str(),
+    )
+    .await
+    .map_err(map_taskflow_verify_error)?;
     crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
     Ok(())
+}
+
+/// Read the actually applied original SQL catalog in the caller's snapshot.
+pub(crate) async fn original_pq_catalog(
+    connection: &mut sqlx::SqliteConnection,
+) -> Result<bool, TaskFlowError> {
+    migration_profiles::catalog(connection)
+        .await
+        .map(|catalog| catalog == migration_profiles::Catalog::OriginalPq)
+        .map_err(|error| match error {
+            AutomationError::Unavailable => TaskFlowError::Unavailable,
+            _ => TaskFlowError::Corrupt("effect migration catalog".to_string()),
+        })
 }
 
 fn map_taskflow_mutation_error(error: TaskFlowError) -> AutomationError {
@@ -1419,8 +1476,16 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
     transaction.commit().await.map_err(unavailable)
 }
 
+#[cfg(test)]
 async fn reconcile_legacy_migration_ids_connection(
     connection: &mut sqlx::SqliteConnection,
+) -> Result<(), AutomationError> {
+    reconcile_legacy_migration_ids_catalog(connection, &MIGRATOR).await
+}
+
+async fn reconcile_legacy_migration_ids_catalog(
+    connection: &mut sqlx::SqliteConnection,
+    migrator: &sqlx::migrate::Migrator,
 ) -> Result<(), AutomationError> {
     let exists: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
@@ -1431,7 +1496,7 @@ async fn reconcile_legacy_migration_ids_connection(
     if exists == 0 {
         return Ok(());
     }
-    let maximum = MIGRATOR.iter().count() + 2;
+    let maximum = migrator.iter().count() + 2;
     let rows = sqlx::query(
         "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
     )
@@ -1450,7 +1515,7 @@ async fn reconcile_legacy_migration_ids_connection(
         if !success {
             return Err(AutomationError::Corrupt);
         }
-        if MIGRATOR.iter().any(|migration| {
+        if migrator.iter().any(|migration| {
             migration.version == version && migration.checksum.as_ref() == checksum.as_slice()
         }) {
             continue;
@@ -1460,7 +1525,7 @@ async fn reconcile_legacy_migration_ids_connection(
             5 => 18,
             // Three independent migrations originally used version 20.
             // The provider checksum stays at 20; only exact original SQL moves.
-            20 if MIGRATOR.iter().any(|migration| {
+            20 if migrator.iter().any(|migration| {
                 migration.version == 24 && migration.checksum.as_ref() == checksum.as_slice()
             }) =>
             {
@@ -1469,7 +1534,7 @@ async fn reconcile_legacy_migration_ids_connection(
             20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };
-        if !MIGRATOR.iter().any(|migration| {
+        if !migrator.iter().any(|migration| {
             migration.version == relocated && migration.checksum.as_ref() == checksum.as_slice()
         }) || rows
             .iter()
@@ -1519,3 +1584,7 @@ mod canonical_windows_tests {
         assert!(owner.is_dir());
     }
 }
+
+#[cfg(test)]
+#[path = "provider_append_migration_tests.rs"]
+mod provider_append_migration_tests;

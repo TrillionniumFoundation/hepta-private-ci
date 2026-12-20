@@ -179,6 +179,7 @@ async fn cancel_after_provider_barrier_survives_restart_and_reconciles_without_r
             }
         } else {
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"provider-proved-success"),
             })

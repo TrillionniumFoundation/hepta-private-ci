@@ -152,6 +152,7 @@ async fn rejected_recovery_fence_cannot_append_or_poison_provider_evidence() {
                 /*attempt*/ 1,
                 &wrong_fence,
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Succeeded,
                     receipt_digest: Sha256Digest::for_bytes(b"wrong-owner-receipt"),
                 }),
@@ -295,11 +296,24 @@ async fn only_one_unfinished_effect_crosses_the_run_dispatch_barrier() {
 async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_evidence() {
     let intent = Sha256Digest::for_bytes(b"effect-intent");
     let payload = Sha256Digest::for_bytes(b"effect-payload");
-    let (_temp, layout, store, fence) = prepared_store(&intent, &payload).await;
+    let (_temp, layout, store, fence) =
+        super::tests::prepared_current_v25_store(&intent, &payload).await;
     let second_intent = claim_second_attempt(&store, &fence).await;
-    admitted_attempt(&store, &fence).await;
-    // Model an old store that permitted a second provider barrier before this
-    // admission guard existed. Preserve the actual old immutable row shape.
+    // Seed both admitted barriers through the actual historical v25 catalog.
+    // The new writer-profile fence remains installed only by the real upgrade.
+    sqlx::query(
+        "INSERT INTO taskflow_effect_dispatch_attempts (
+            owner_agent_id,run_id,step_id,attempt,intent_digest,payload_digest,
+            binding_digest,destination_id,authority_epoch,grant_id,
+            grant_nonce_digest,record_command_id,started_at_ms,provider_effect_key
+         ) VALUES (?,'effect-run','work',1,?,?,?,'provider:test',7,'grant-1',?,'record-effect',21,NULL)",
+    )
+    .bind(store.taskflow_owner_agent_id().as_str())
+    .bind(intent.as_str())
+    .bind(payload.as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-binding").as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-nonce").as_str())
+    .execute(store.taskflow_pool()).await.expect("original first barrier");
     sqlx::query(
         "INSERT INTO taskflow_effect_dispatch_attempts (
             owner_agent_id, run_id, step_id, attempt, intent_digest, payload_digest,
@@ -317,6 +331,23 @@ async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_eviden
     .execute(store.taskflow_pool())
     .await
     .expect("legacy second barrier");
+    let history: Vec<(i64, Vec<u8>)> =
+        sqlx::query_as("SELECT version,checksum FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(store.taskflow_pool())
+            .await
+            .expect("original catalog");
+    assert_eq!(history.len(), 25);
+    store.close().await;
+    let store = AutomationStore::open(&layout)
+        .await
+        .expect("actual owner upgrade");
+    let retained: Vec<(i64, Vec<u8>)> = sqlx::query_as(
+        "SELECT version,checksum FROM _sqlx_migrations WHERE version<=25 ORDER BY version",
+    )
+    .fetch_all(store.taskflow_pool())
+    .await
+    .expect("retained original catalog");
+    assert_eq!(retained, history);
     let run = store
         .taskflow_run("effect-run")
         .await
@@ -352,6 +383,7 @@ async fn legacy_multiple_admitted_effects_retain_their_recovery_fence_and_eviden
         (
             2,
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"provider-success-2"),
             }),
@@ -422,9 +454,11 @@ async fn cancellation_waits_for_projection_of_persisted_terminal_provider_eviden
                 "effect-run",
                 "work",
                 /*attempt*/ 1,
+                &fence,
                 kind,
                 &evidence,
                 /*observed_at_ms*/ 22,
+                /*provider_ack*/ None,
             )
             .await
             .expect("provider observation before step/run projection");
@@ -474,6 +508,7 @@ async fn cancellation_waits_for_projection_of_persisted_terminal_provider_eviden
             ),
             EffectDispatchObservationKind::Succeeded => (
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Succeeded,
                     receipt_digest: evidence,
                 }),
@@ -481,6 +516,7 @@ async fn cancellation_waits_for_projection_of_persisted_terminal_provider_eviden
             ),
             EffectDispatchObservationKind::Failed => (
                 AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                    provider_ack: None,
                     outcome: AuthorizedEffectOutcome::Failed,
                     receipt_digest: evidence,
                 }),
@@ -590,6 +626,7 @@ async fn reconciled_provider_absence_allows_a_new_fenced_owner() {
     admitted_attempt(&store, &fence).await;
     for recovery in [
         AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(b"provider-unknown"),
         }),
