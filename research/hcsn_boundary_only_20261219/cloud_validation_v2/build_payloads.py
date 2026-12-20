@@ -28,6 +28,13 @@ SPECS = {
               "extra": [PREFIX + "qvi_numerics_v2/" + name for name in
                         ("enclosed_boundary.py", "qualification_oracle.py", "run_qualification.py")],
               "seconds": 600, "summary": "raw/SUMMARY.json", "passed": "overall_passed"},
+    "meanfield_replay": {"directory": "qvi_meanfield_v2", "names": ["meanfield.py", "nonlinear.py", "develop.py", "run_qualification.py", "QUALIFICATION_PROTOCOL.json"],
+                         "extra": COMMON + [PREFIX + "qvi_meanfield_v1/QUALIFICATION_PROTOCOL.json"],
+                         "runner": "develop.py", "seconds": 2400,
+                         "summary": "development_summary.json", "passed": "passed"},
+    "meanfield_new": {"directory": "qvi_meanfield_v2", "names": ["meanfield.py", "nonlinear.py", "develop.py", "run_qualification.py", "QUALIFICATION_PROTOCOL.json"],
+                      "extra": COMMON + [PREFIX + "qvi_meanfield_v1/QUALIFICATION_PROTOCOL.json"],
+                      "seconds": 2400, "summary": "summary.json", "passed": "passed"},
 }
 
 
@@ -98,7 +105,7 @@ try:
     arguments = [sys.executable, str(runner), "--output", str(output)]
     if kind in ("numerics", "slope"):
         arguments += ["--published-commit", commit]
-    else:
+    elif kind != "meanfield_replay":
         arguments += ["--source-manifest", str(manifest_path)]
     environment = os.environ.copy()
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -168,7 +175,7 @@ def build(kind, commit, destination):
     packed = git("pack-objects", "--stdout", input_data=("\n".join(sorted(objects)) + "\n").encode())
     payload = {"kind": kind, "source_commit": commit, "sources": sources, "files": identities,
                "git_object_pack": base64.b64encode(packed).decode(), "git_pack_sha256": hashlib.sha256(packed).hexdigest(),
-               "git_objects": sorted(objects), "runner": PREFIX + specification["directory"] + "/run_qualification.py",
+               "git_objects": sorted(objects), "runner": PREFIX + specification["directory"] + "/" + specification.get("runner", "run_qualification.py"),
                **{key: specification[key] for key in ("seconds", "summary", "passed")}}
     encoded = base64.b64encode(zlib.compress(json.dumps(payload).encode(), level=9)).decode()
     script = ("# Published source capsule; no qualification input generation on the builder.\nPAYLOAD = " + repr(encoded) + "\n" + BOOTSTRAP).encode()
