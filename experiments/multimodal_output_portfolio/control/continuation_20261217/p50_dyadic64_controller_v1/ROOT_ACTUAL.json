@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.dyadic64.root-actual.v1",
+  "source": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+  "input": "39a61a89bf5835be5bcf373d5c95eda8e33b10eb",
+  "preexecution_commit": "dad4a200d943ebf513322729f151fcedf269046e",
+  "normal_request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/p50_dyadic64_controller_v1/dyadic64_controller.py 3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610 1820e7c6911ae03f9df25d5d248083da807ea92128fae252e51bd297f2fc970e /workspace/scratch/722d298732ac/.audit_tmp/p50_dyadic64_controller_v1/actual_local_one",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "normal_start": {
+    "chunk_id": "1a8ed9",
+    "wall_time_seconds": 1.000933848,
+    "session_id": 3706,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "normal_completion": {
+    "chunk_id": "629778",
+    "wall_time_seconds": 0.000019019,
+    "exit_code": 0,
+    "original_token_count": 23,
+    "output": "{\"checks\": 743180, \"completed\": true, \"files\": 7, \"status\": \"VERIFIED_DYADIC64_SAVED_LAWS\"}\n"
+  },
+  "complete_originals": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/AUDIT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b460be3b18021b5272352b6216726839f1e74013"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/CONTROLLER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5134783afdd839794434024af0771bb0d59fca6b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1c0303218d4df7ef410a604268d07931506d7c6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/SYNTHETIC.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7e53b6b93969a875539a8a2fa65968790212c39"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/ARTIFACT_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44009b4519deb0b825ef6c2ffa6de0003f4877ea"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/input.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39a61a89bf5835be5bcf373d5c95eda8e33b10eb"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/p50_dyadic64_controller_v1/actual/source.original.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88071665c31c0f1c77e2c75dcc09503e9dd40dff"
+    }
+  ],
+  "actual_receipt": {
+    "AS_soft_hard_bytes": [
+      268435456,
+      268435456
+    ],
+    "CPU_soft_hard_seconds": [
+      60,
+      61
+    ],
+    "RNG_or_entropy_source_calls": 0,
+    "alarm_seconds": 110,
+    "cgroup_limit_claimed": false,
+    "checks": 743179,
+    "complete_verification_before_receipt": true,
+    "cpu_seconds_before_publication": 3.237350657,
+    "input": {
+      "bytes": 5951,
+      "git_blob": "39a61a89bf5835be5bcf373d5c95eda8e33b10eb",
+      "sha256": "1820e7c6911ae03f9df25d5d248083da807ea92128fae252e51bd297f2fc970e"
+    },
+    "new_DP_LP_exp_log_model_codec_calls": 0,
+    "prefix_is_not_complete": true,
+    "reason": null,
+    "schema": "hepta.p50.dyadic64.receipt.v1",
+    "single_process": true,
+    "source": {
+      "bytes": 52681,
+      "git_blob": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+      "sha256": "3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610"
+    },
+    "status": "VERIFIED_DYADIC64_SAVED_LAWS",
+    "wall_seconds_before_publication": 3.2425370260025375
+  },
+  "root_output_identity_read": {
+    "normal_chunk": "ba9b15",
+    "exit_code": 0,
+    "files": 7,
+    "bytes": 1862796,
+    "manifest_namespace_exact": true,
+    "all_SHA256_Git_and_bytes_equal": true
+  },
+  "controller_id": "2822b5d26937267563e28107b0663f3f173c4db52ecab4c45c39061822418214",
+  "finite_interface_counts": {
+    "action_boundaries": 1533,
+    "word_boundaries": 42,
+    "preaction_fallbacks": 208,
+    "malformed_signed_fallbacks": 64,
+    "negative_cases": 99
+  },
+  "complete_endpoint_laws": 32,
+  "endpoint_occupancy_coordinates": 1440,
+  "endpoint_leaf_probabilities": 2336,
+  "source_check_counter_at_normal_stdout": 743180,
+  "RNG_calls": 0,
+  "model_calls": 0,
+  "additional_fee": null,
+  "actual_live_T_verified": false,
+  "new_checkpoint_transferred": false
+}
