@@ -400,3 +400,7 @@ pub fn locate_crate_paths() -> Result<CratePaths, I18nConfigError> {
 #[cfg(test)]
 #[path = "parser_tests.rs"]
 mod parser_tests;
+
+#[cfg(test)]
+#[path = "toml_parser_tests.rs"]
+mod toml_parser_tests;

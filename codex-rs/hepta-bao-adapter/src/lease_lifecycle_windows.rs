@@ -110,3 +110,7 @@ impl RetainedRegistry {
             .map_err(|_| LeaseRegistryErrorV1::IndeterminateDurability)
     }
 }
+
+#[cfg(test)]
+#[path = "lease_lifecycle_windows_tests.rs"]
+mod tests;

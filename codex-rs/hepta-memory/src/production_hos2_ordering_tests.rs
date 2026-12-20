@@ -126,6 +126,13 @@ async fn public_outcome_strings_cannot_create_native_terminal_provenance_or_reti
     assert!(
         fixture
             .writer
+            .rollback_occurrence(OPERATION, "cancel unknown native effect")
+            .await
+            .is_err()
+    );
+    assert!(
+        fixture
+            .writer
             .retire_hos2_through(&fixture.target, &request.delivery)
             .await
             .is_err()
