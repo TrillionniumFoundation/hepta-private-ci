@@ -1,0 +1,37 @@
+{
+  "actual_model_calls": 0,
+  "check_count": 10,
+  "checks": [
+    "valid target-free input and gate admission",
+    "reject changed rate",
+    "reject nonfinite head",
+    "reject changed arithmetic",
+    "reject test already scored",
+    "reject changed budget",
+    "reject target-bearing packet keys",
+    "all 96 rotation slots match the predeclared order",
+    "online prompts byte-identical to frozen cohort actor",
+    "actual loop: mixed/tied gates, fresh initials, decision-before-refine and complete costs"
+  ],
+  "passed": true,
+  "real_targets_read": false,
+  "scenarios": [
+    {
+      "model_calls_simulated": 148,
+      "primary_refines": 20,
+      "scenario": "mixed"
+    },
+    {
+      "model_calls_simulated": 128,
+      "primary_refines": 0,
+      "scenario": "ties_stop"
+    }
+  ],
+  "schema": "hepta.ndu.online-local-verification.v1",
+  "source_sha256": {
+    "bundle.py": "69ec9e9c63f4065330bb49f06aad8226626d0d4b713a7d5e03526d8fd0339040",
+    "online_contract.py": "26c31b606746792a1b8fe8e0f513767fb39c9fd291a1357fc576293eda50f3b0",
+    "run_cloud.py": "c26f37b00a423a82d83bca821d01e151f02e547e923b9473cff9f82cf8137a19",
+    "verify_online.py": "5470b97d247eacb2a170f92035fb451d5bb084f4f42df20a87c8ff45aa79167c"
+  }
+}
