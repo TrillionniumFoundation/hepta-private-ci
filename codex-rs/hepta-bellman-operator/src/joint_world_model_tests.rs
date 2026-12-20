@@ -20,17 +20,11 @@ fn row(name: &str, next: &str, outcome: i64) -> WorldModelSampleV1 {
 
 fn fit(rows: Vec<WorldModelSampleV1>) -> JointWorldModelV1 {
     let (control, _) = WorkControlV1::new(
-        /*max_duration_millis*/ 10_000,
-        /*max_operations*/ 100_000,
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 100_000,
     )
     .expect("valid limits");
-    fit_joint_transition_model_v1(
-        id("model"),
-        Digest32::of_bytes(b"dataset"),
-        rows,
-        &control,
-    )
-    .expect("valid joint fit")
+    fit_joint_transition_model_v1(id("model"), Digest32::of_bytes(b"dataset"), rows, &control)
+        .expect("valid joint fit")
 }
 
 fn squared_continuation_sum(prediction: &JointWorldModelPredictionV1<'_>) -> i128 {
@@ -60,7 +54,10 @@ fn joint_law_distinguishes_equal_marginals_with_different_nonlinear_value() {
     };
     let first = marginal(correlated.clone());
     let second = marginal(anticorrelated.clone());
-    assert_eq!(first.estimates[0].mean_outcome, second.estimates[0].mean_outcome);
+    assert_eq!(
+        first.estimates[0].mean_outcome,
+        second.estimates[0].mean_outcome
+    );
     assert_eq!(first.estimates[0].branches, second.estimates[0].branches);
     // Existing digests already bind the pairing. The new numerical interface
     // makes the corresponding joint expectation available to a consumer.
@@ -71,7 +68,10 @@ fn joint_law_distinguishes_equal_marginals_with_different_nonlinear_value() {
     let p = predict_joint_transition_v1(&first, &id("state"), &id("action")).unwrap();
     let q = predict_joint_transition_v1(&second, &id("state"), &id("action")).unwrap();
     let scale = i128::from(FixedQ32::ONE.raw());
-    assert_eq!((p.probability_denominator, q.probability_denominator), (2, 2));
+    assert_eq!(
+        (p.probability_denominator, q.probability_denominator),
+        (2, 2)
+    );
     assert_eq!(squared_continuation_sum(&p), 2 * scale * scale);
     assert_eq!(squared_continuation_sum(&q), 0);
 }
@@ -94,13 +94,21 @@ fn joint_law_preserves_reward_dispersion_even_for_one_next_state() {
 
 #[test]
 fn joint_fit_is_permutation_invariant_and_keeps_exact_thirds() {
-    let rows = vec![row("c", "next", /*outcome*/ 30), row("a", "next", /*outcome*/ 10), row("b", "next", /*outcome*/ 20)];
+    let rows = vec![
+        row("c", "next", /*outcome*/ 30),
+        row("a", "next", /*outcome*/ 10),
+        row("b", "next", /*outcome*/ 20),
+    ];
     let first = fit(rows.clone());
     let mut reversed = rows;
     reversed.reverse();
     assert_eq!(first, fit(reversed));
     let p = predict_joint_transition_v1(&first, &id("state"), &id("action")).unwrap();
-    let expected = vec![row("a", "next", /*outcome*/ 10), row("b", "next", /*outcome*/ 20), row("c", "next", /*outcome*/ 30)];
+    let expected = vec![
+        row("a", "next", /*outcome*/ 10),
+        row("b", "next", /*outcome*/ 20),
+        row("c", "next", /*outcome*/ 30),
+    ];
     assert_eq!(p.samples, expected.as_slice());
     assert_eq!(p.probability_denominator, 3);
 }
@@ -122,7 +130,11 @@ fn joint_prediction_partitions_actions_and_abstains_on_unsupported_pairs() {
 
 #[test]
 fn joint_fit_extends_the_operation_budget_and_observes_cancellation() {
-    let rows = vec![row("a", "next", /*outcome*/ 10), row("b", "next", /*outcome*/ 20), row("c", "next", /*outcome*/ 30)];
+    let rows = vec![
+        row("a", "next", /*outcome*/ 10),
+        row("b", "next", /*outcome*/ 20),
+        row("c", "next", /*outcome*/ 30),
+    ];
     let run = |control: &WorkControlV1| {
         fit_joint_transition_model_v1(
             id("model"),
@@ -131,24 +143,46 @@ fn joint_fit_extends_the_operation_budget_and_observes_cancellation() {
             control,
         )
     };
-    let (short, _) = WorkControlV1::new(/*max_duration_millis*/ 10_000, /*max_operations*/ 4).unwrap();
+    let (short, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 4,
+    )
+    .unwrap();
     // Four units admit the legacy three-row/one-group fit, but not the three
     // additional retained rows. Returning a partially built model is forbidden.
-    assert_eq!(run(&short), Err(WorldModelError::WorkControl(WorkControlError::OperationBudgetExceeded)));
-    let (enough, cancel) = WorkControlV1::new(/*max_duration_millis*/ 10_000, /*max_operations*/ 7).unwrap();
+    assert_eq!(
+        run(&short),
+        Err(WorldModelError::WorkControl(
+            WorkControlError::OperationBudgetExceeded
+        ))
+    );
+    let (enough, cancel) = WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 7,
+    )
+    .unwrap();
     assert!(run(&enough).is_ok());
     cancel.cancel();
-    assert_eq!(run(&enough), Err(WorldModelError::WorkControl(WorkControlError::Cancelled)));
+    assert_eq!(
+        run(&enough),
+        Err(WorldModelError::WorkControl(WorkControlError::Cancelled))
+    );
 }
 
 #[test]
 fn joint_fit_preserves_existing_row_validation() {
-    let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 10_000, /*max_operations*/ 100).unwrap();
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 100,
+    )
+    .unwrap();
     let first = row("a", "next", /*outcome*/ 0);
     let mut second = row("b", "next", /*outcome*/ 0);
     second.evidence_digest = first.evidence_digest;
     assert_eq!(
-        fit_joint_transition_model_v1(id("model"), Digest32::of_bytes(b"dataset"), vec![first, second], &control),
+        fit_joint_transition_model_v1(
+            id("model"),
+            Digest32::of_bytes(b"dataset"),
+            vec![first, second],
+            &control
+        ),
         Err(WorldModelError::DuplicateEvidence)
     );
 }

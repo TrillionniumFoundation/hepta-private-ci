@@ -183,10 +183,13 @@ fn verified_joint_fit_preserves_the_receipt_bound_rows() {
             evidence_digest,
         })
         .collect();
-    let verified = verify_world_model_dataset_v2(id("joint-model"), rows.clone(), &receipt, /*now*/ 50)
-        .expect("bind the complete evidence set");
-    let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 10_000, /*max_operations*/ 5)
-        .expect("bounded two-row fit");
+    let verified =
+        verify_world_model_dataset_v2(id("joint-model"), rows.clone(), &receipt, /*now*/ 50)
+            .expect("bind the complete evidence set");
+    let (control, _) = WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ 5,
+    )
+    .expect("bounded two-row fit");
     let model = fit_joint_transition_model_verified_v1(verified, &control).expect("joint fit");
     let prediction = crate::predict_joint_transition_v1(&model, &id("state"), &id("action"))
         .expect("supported pair");
