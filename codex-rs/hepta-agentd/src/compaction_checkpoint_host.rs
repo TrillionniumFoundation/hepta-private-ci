@@ -137,7 +137,7 @@ impl AgentdCompactionCheckpointHostV1 {
             let timing = self
                 .timing
                 .lock()
-                .unwrap_or_else(|error| error.into_inner());
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             timing.0.clone()
         };
         summarize_timings(samples)
@@ -165,7 +165,7 @@ impl AgentdCompactionCheckpointHostV1 {
         let end_to_end = started.elapsed();
         self.timing
             .lock()
-            .unwrap_or_else(|error| error.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .record(TimingSample {
                 queue_wait: queue_wait.unwrap_or(end_to_end),
                 end_to_end,

@@ -218,7 +218,10 @@ async fn feasible_intuition_choice_need_not_match_ndu_advisory() {
     }
     let utility = bind_utility_inputs(&mut value);
     assert_eq!(
-        (utility.base.disposition, utility.base.advisory_recommendation),
+        (
+            utility.base.disposition,
+            utility.base.advisory_recommendation
+        ),
         (
             EvaluationDisposition::UniqueParetoRecommendation,
             Some(id("abstain"))
