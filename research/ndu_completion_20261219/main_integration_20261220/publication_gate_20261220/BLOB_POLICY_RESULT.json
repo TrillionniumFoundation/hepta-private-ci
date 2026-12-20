@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.ndu.publication-blob-policy.v1",
+  "source_head": "7fc137fc80b118c100da7fd0e87f6930f23cc8c1",
+  "comparison_base": "e833fb60650dc4c79dd7c9b68e11ccc27fa62494",
+  "command_argv": [
+    "python3",
+    "scripts/check_blob_size.py",
+    "--base",
+    "e833fb60650dc4c79dd7c9b68e11ccc27fa62494",
+    "--head",
+    "7fc137fc80b118c100da7fd0e87f6930f23cc8c1",
+    "--max-bytes",
+    "512000",
+    "--allowlist",
+    ".github/blob-size-allowlist.txt"
+  ],
+  "started_utc": "2026-12-20T08:21:08.424178+00:00",
+  "finished_utc": "2026-12-20T08:21:25.919567+00:00",
+  "wall_seconds": 17.478257388000202,
+  "exit_code": 0,
+  "stdout_first_line": "Checked 1652 changed file(s) against the 512000-byte limit.",
+  "stdout_tail": [
+    "- research/ndu_completion_20261219/verification.json: 118168 bytes (115.4 KiB) [non-binary, ok]",
+    "- scripts/test_hepta_cell_population.py: 7735 bytes (7.6 KiB) [non-binary, ok]"
+  ],
+  "artifacts": {
+    "stdout.log": {
+      "original_bytes": 225404,
+      "original_sha256": "adde172662cf81808137370106f9afd7e9f69b434307ddf9b655bb258e27d91d",
+      "published": "stdout.log.gz",
+      "gzip_bytes": 22612,
+      "gzip_sha256": "a525dec5fb048f46db962b6a1a0ac0156aa1bc4fd33db6a2763fb1c8b1f084ea"
+    },
+    "stderr.log": {
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "stderr.log.gz",
+      "gzip_bytes": 20,
+      "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    }
+  },
+  "allowlist_sha256": "ae7b1579e5845a3e04fbbae6fd2804a26599a8a1957b858f587b5b489a93212e",
+  "allowlist_unchanged_during_check": true,
+  "github_required_check_satisfied_by_this_local_run": false
+}

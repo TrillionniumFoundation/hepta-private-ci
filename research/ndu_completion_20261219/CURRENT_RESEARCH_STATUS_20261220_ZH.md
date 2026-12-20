@@ -20,12 +20,18 @@
 | [a0775d24](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a0775d24d484d5da9463324b5dbc9feeac4047aa) | 发布独立全树与跨分支审计、评分核对、最终研究源 285 passed / 1 skipped 的完整日志和前后身份 |
 | [284a3f3a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/284a3f3a1845e7b03062aab2bdc3801dcfb31c7e) | 在执行前冻结真实小随机 Qwen3 的 CPU 接口协议及检查源 |
 | [2b55a58b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2b55a58b305c3ade03786d8e1d0f8602ba96d284) | 正常双亲合并 main e833fb6 的 13 个提交，统一三类 journal 的恢复预留，补组合回归并修正 CLI fixture 顺序 |
+| [7fc137fc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7fc137fc80b118c100da7fd0e87f6930f23cc8c1) | 发布真实 Qwen CPU 接口通过结果、原生格式化结果、主线特性审阅及六个固定历史原件的精确路径说明 |
+| [1cf39ef5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1cf39ef572ec7566698754a333c91690277c19f4) | 正常合并 main 新增的异步 Sequence Reader host 两提交，原样保留七文件及两条提交历史 |
 
-两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
+两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
+
+本轮随后固定的源码快照 1cf39ef5 有 14,255 个 Git 文件、6,930 个 Rust 文件和 239 个 Cargo manifests，见[后续合并盘点](main_integration_20261220/publication_gate_20261220/ASYNC_MERGE_TREE_OBSERVATION.json)。报告及执行回执的后续提交不会被算作这些固定源码快照中的既有文件。
 
 成果位于[研究分支](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/ndu-completion-control-20261219-ec2b)，由既有 [PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660) 承接。研究分支推送与保护主线合并分别核对。
 
 主线新增完整 Cell 参数表固定、Sequence Reader 的 Q24 score、feature grant 与双 journal 恢复入口。它们已整合进研究分支，可以承接参数版本和执行身份；具体 encoder、联合生成与普通产品调用仍须装配。见[主线研究关联审阅](main_integration_20261220/MAIN_FEATURE_REVIEW_ZH.md)和[持久化整合](main_integration_20261220/INTEGRATION_ZH.md)。
+
+后续异步 host 将已有 Assigned control、Unix acquisition、原 provider 与 worker 串接；首次等待前持久化 acquisition 尝试，取消后保留未决状态。其实际数值仍为 score-only Q24 Reader；普通 Agentd、encoder、token settlement 和完整调用成本仍由后续宿主集成负责。七个文件的独立静态审阅及五个新测试的范围见[异步 host 增量](main_integration_20261220/ASYNC_HOST_FOLLOWUP_ZH.md)。
 
 ## 2. Encoder 应形成可更新的控制初态
 
@@ -88,6 +94,40 @@ R=G(\text{联合输出},q)-\text{资源费用}.
 
 偏好形成必须保留固定外部评价。仓库的有限反例已经说明，内部价值上升时外部任务表现仍可能下降，因此需要同时检验输出、形成费用与可观察动态。
 
+### 原始仿射 NDU 的全有限支持入口
+
+原稿的 driver 为 \(g=r-\delta y\)，其中 \(r=f-\lambda\mathcal L\) 保留净运行效用和偏好形成费用。固定动作、有限联合转移支持与当前已知的步长 \(h>0\)、折扣率 \(\delta\ge0\)，令 \(p_i\ge0,\ \sum_i p_i=1\)，后继值为 \(v_i\)。其隐式 Euler 一步为
+
+\[
+y=\sum_i p_i v_i+h(r-\delta y)
+ =\frac{\sum_i p_i v_i+hr}{1+h\delta},\qquad
+\frac{\partial y}{\partial v_i}=\frac{p_i}{1+h\delta}.
+\]
+
+因此任意有限支持规模 \(N\) 下，该 continuation 映射均单调，sup 范数 Lipschitz 常数为 \((1+h\delta)^{-1}\)。它在 \(\delta=0\) 时非扩张，在 \(h\delta>0\) 时严格压缩。固定有限动作菜单上的最大化保留单调性及相应最大 Lipschitz 常数；有限时域反向归纳本身不要求严格压缩。原 driver 的 \(f_z=0\)，所以这里无需噪声基底，也无需正的 \(p_{\min}\)，零概率结果不会破坏该值算子。
+
+这直接保留原始仿射路线。第 4 节的全 \(N\) 概率下界约束针对含 \(Z\) 的一般扩展，不能据此判断原始 NDU 在大词表上不可行。依据见[原稿固定摘录](continuation_theory/NDU_MAIN_REPAIRED_EXCERPT.tex)和既有[仿射 NDU 与联合生成连接](conditional_bridge_20261219/AFFINE_NDU_FORMATION_ZH.md)。
+
+固定参数无关的有限事件坐标与 \(h,\delta\)，令 \(\vartheta\) 汇集明确允许更新的 encoder、generator 与 actor 参数，则
+
+\[
+\nabla_\vartheta y=
+\frac{\sum_i p_i\nabla_\vartheta v_i+
+      \sum_i v_i\nabla_\vartheta p_i+
+      h\nabla_\vartheta r}{1+h\delta}.
+\]
+
+状态、偏好动力学、实际费用和后继价值的链式导数均须保留。若 \(p=\operatorname{softmax}(\ell)\)，仅改变当前转移 logits、其余量固定时，
+
+\[
+\frac{\partial y}{\partial\ell_j}
+=\frac{p_j(v_j-\sum_i p_i v_i)}{1+h\delta}.
+\]
+
+完整枚举分布已经直接微分时，不再为同一概率变化重复添加 score 项。硬动作最大值在唯一活跃分支等适当条件下使用普通梯度，动作并列时采用方向导数或明确的随机策略目标。该路线训练含前向偏好状态及形成费用的折扣期望，效用与终值仍可具有非线性曲率；它与 entropic 目标不同，也不自动产生指数权重或自归一化分母。若偏好扩散退化，直接学习标量价值及其状态梯度，避免仅由 \(Z=\Sigma^\top\nabla V\) 反推未被噪声观测到的偏好影子价格；这一选择仍须通过实际 Bellman / HJB 残差和策略收益验证。
+
+上述结论对应定义明确的有限离散问题。隐式 Euler 的折扣为 \((1+h\delta)^{-1}\)，不是连续时钟折扣 \(e^{-\delta h}\) 的精确等式；调用开始时支付的费用须放在正确时点，不能被统一延后折扣。随机耗时、费用与后继输出须按联合核积分，不能用平均耗时替代随机分母。连续极限和实际模型最优性仍依赖一致性、正确条件核、充分状态与固定评价；已有 entropic 实验不能重新解释为原始仿射 NDU 的联合训练已经完成。
+
 ## 4. Merton 类比怎样成为实际控制
 
 在适当的 Markov 性、可积性、比较性和正则性条件下，一般递归问题满足
@@ -148,15 +188,15 @@ critic 的额外损失只在判错处积分真实条件差。它区分生成器�
 \(\rho^{-1}\log[W_0/(W_0-I_{\cal G})]\)。精修不可行时需加入可测可行掩码；
 该分解不自动延伸到任意一般递归 NDU。
 
-**从二元事件扩展到全结果。** 在完整噪声基、已存在唯一隐式根及
-\(D=1-hf_y>0\) 的前提下，证明
+**从二元事件扩展到全结果。** 对 \(N\ge2\) 个正概率活动结果，固定 \(p,h\)，
+在完整噪声基、整个有关续接值域内均存在唯一隐式根且 \(D=1-hf_y>0\) 的前提下，证明
 
 \[
 \|B_i\|^2=h(1-p_i)/p_i,\qquad
 hL_z^2\le p_{\min}/(1-p_{\min})
 \]
 
-给出覆盖所有指定导数范数 driver 的单调性保证，且在这种统一意义下 sharp。固定 driver 仍应检查逐边条件，不能由该统一界失败直接判断它非单调。均匀 N 结果时阈值是 \(1/(N-1)\)，二元条件不能原样用于完整词表。
+给出覆盖所有指定导数范数 driver 的单调性保证，且在这种统一意义下 sharp。固定 driver 仍应检查逐边条件，不能由该统一界失败直接判断它非单调。均匀 N 结果时阈值是 \(1/(N-1)\)，二元条件不能原样用于完整词表。零概率结果先从活动支持中删除；单点支持单独退化处理，不使用上述含 \(p_i^{-1}\) 的公式。
 
 精确三结果反例的边权为 \((-1/15,8/15,8/15)\)：子值提高反而降低父值，破坏依赖单调比较的 Bellman 替换。另推导了递归误差放大及一种不同目标的全结果 CE 反馈算子；后者明确不冒充原 tanh 算子的等价实现。见[递归组合复核](continuation_theory/RECURSIVE_PORTFOLIO_REVIEW_20261220_ZH.md)。
 
@@ -168,7 +208,7 @@ hL_z^2\le p_{\min}/(1-p_{\min})
 
 生成参数、控制策略和递归价值分别训练并记录更新。任务完成与质量下界独立存在，不能靠少调用掩盖无法完成任务。离散 token 使用包含竞争项和 EOS 的完整路径 score；可重参数化 latent 可用相应路径导数，避免重复计算同一参数依赖。
 
-局部合法 token softmax 与基础模型在完整合法输出事件上的条件分布不同。后者若可精确计算，转移是
+局部合法 token softmax 与基础模型在完整合法输出事件上的条件分布不同。令 \(h_\theta(p,x)\) 为给定前缀后最终满足完整合法输出事件的条件概率；在 \(h_\theta(p,x)>0\) 的前缀上，若其可精确计算，转移是
 
 \[
 q_\theta(a\mid p,x)=
@@ -180,6 +220,26 @@ p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
 每次实际观测后重新规划：核对预算与动作，比较当前候选完成价值和续接价值，保存决策与执行身份，观察输出、费用和终态，再更新状态。停止应完成被评价的候选；若停止会重新生成，就必须把该随机核和费用写入模型。
 
 已有 opt-in 本地完成接口可保存并完成实际观察过的字节，不再调用 decoder。默认 CLI / Agentd / AppServer 尚未全部切换。见[核心完成记录](../../codex-rs/hepta-infer-core/src/local_candidate_completion.rs)和[worker 接口](../../codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs)。
+
+### 联合训练的具体接口
+
+生成器参数、动作分配策略和价值估计应分开保存为 \(\theta,\psi,\omega\)，encoder 参数为 \(\phi\)。一次训练样本是一条完整任务轨迹，包含原始任务与输入身份、各模态共享状态、实际动作、条件 log probability、已交付输出、费用和终态。仅收集最终输出不足以重建动态分配梯度；仅收集控制器意图也不足以证明模型实际执行。
+
+对当前 entropic 试验，固定正风险参数 \(\rho\)、任务分布及输出支持，在可交换微分与积分的离散轨迹模型下，令 \(\vartheta=(\phi,\theta,\psi)\)，可用
+
+\[
+M(\vartheta)=E_{x\sim\mu,\,\tau\sim p_\vartheta(\cdot\mid x)}[e^{-\rho R_\vartheta(\tau)}],\qquad
+\nabla M=E\!\left[e^{-\rho R_\vartheta}
+\left(\nabla\log p_\vartheta(\tau\mid x)-\rho\nabla R_\vartheta(\tau)\right)\right].
+\]
+
+这里直接收益导数按固定抽样轨迹求导，条件轨迹密度应包含所有受参数影响的随机决策；确定性内部状态的参数依赖不能遗漏。若固定轨迹坐标时整个 R（包括费用）均不直接依赖参数，则其直接导数为零。最小化 M 与最大化该 CE 具有同一优化目标；二者的梯度尺度、裁剪和 Adam 更新过程仍可能不同。连续 latent 的重参数化路径可以使用相应路径导数，但同一依赖不能同时作为 score 项和路径项重复计算。该式不直接覆盖参数改变支持或扩散路径测度的任意连续时间问题。
+
+用当前同一 batch 的指数权重和作分母，会形成有限 batch 的自归一化估计；不能称为无偏的全局 CE 梯度。本轮冻结 CPU 自动微分检查实际测到该偏差，并分别核对 M 目标、归一化估计、梯度裁剪与 optimizer 更新。一般递归 NDU 则使用其离散递归的局部伴随与概率律导数；不能把上述指数权重公式直接改名后套用。
+
+实现顺序是先建立能产生合格联合输出的监督基线，在同一生成器上训练动态分配与停止策略，再按冻结目标和费用联合更新生成器、encoder 与 controller。每轮保留基线和更新后的完整参数表，评价实际质量—费用前沿、跨模态一致性、任务完成率和新任务泛化。critic 先估计可执行动作的续接价值，再由真实结果校准；HIA 接收的是已绑定状态与参数版本的有限选择问题。
+
+若只使用缓存 encoder 表示而不重建计算图，encoder 参数 \(\phi\) 在该轮保持冻结。联合更新 encoder 时须让输入重新通过实际 encoder，并让缓存的来源版本和失效条件与新参数一致。
 
 ## 6. 实验实际说明什么
 
@@ -236,9 +296,11 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 ### 原 v4 神经训练仍需对账
 
-v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，随后进入 RECONCILIATION_REQUIRED。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
+v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，最后可引用的 router 历史观察为 RECONCILIATION_REQUIRED，更新时间为 2026-12-20 05:39:09.390622 UTC。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
 
 56 更新、256 训练采样、384 评价是协议计数，不能当实测。第二阶段未物化。原身份未决期间，不能换 key 重复提交同一业务操作。见[原请求对账](generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md)。
+
+本轮取回原 provider observer 的同一历史退出结果，另外提交了仅定位原业务单行的只读 observer。后者启动回执为 launch_unknown，同身份回读遇到目录缺失和宿主连接关闭，未取得业务行或权威终态。这些观察不能证明训练从未执行或资源已经释放，也不能把旧 router 时间改写成本轮的新状态。没有重新 provision、submit、reconcile 或 release。见[本轮只读回查](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
 
 ## 7. HIA 的作用
 
