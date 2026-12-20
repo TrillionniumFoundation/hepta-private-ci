@@ -1559,33 +1559,6 @@ fn websocket_close_error_is_already_closed(err: &TungsteniteError) -> bool {
 mod tests {
     use super::*;
 
-    #[test]
-    fn lifecycle_decode_errors_are_typed_and_do_not_echo_the_notification() {
-        for method in [
-            "turn/started",
-            "item/started",
-            "item/completed",
-            "turn/completed",
-        ] {
-            let error = app_server_event_from_notification(JSONRPCNotification {
-                method: method.into(),
-                params: None,
-            })
-            .unwrap_err();
-            assert_eq!(error.kind(), ErrorKind::InvalidData);
-            assert_eq!(
-                error.to_string(),
-                format!("malformed critical App Server lifecycle notification: {method}")
-            );
-        }
-        let extension = app_server_event_from_notification(JSONRPCNotification {
-            method: "future/extension".into(),
-            params: None,
-        })
-        .unwrap();
-        assert!(extension.is_none());
-    }
-
     #[tokio::test]
     async fn shutdown_tolerates_worker_exit_after_command_is_queued() {
         let (command_tx, mut command_rx) = mpsc::channel(1);
@@ -1609,6 +1582,10 @@ mod tests {
             .expect("shutdown should complete when worker exits first");
     }
 }
+
+#[cfg(test)]
+#[path = "remote_lifecycle_tests.rs"]
+mod lifecycle_tests;
 
 #[cfg(test)]
 #[path = "remote_process_indeterminate_tests.rs"]

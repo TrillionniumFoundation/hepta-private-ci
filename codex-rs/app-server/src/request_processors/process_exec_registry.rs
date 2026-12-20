@@ -31,7 +31,7 @@ pub(super) struct ProcessRegistration {
 
 struct ProcessEntry {
     registration: Arc<ProcessRegistration>,
-    indeterminate: bool,
+    observation: RegistrationObservation,
     cleanup_requested: bool,
 }
 
@@ -69,6 +69,14 @@ impl ProcessRegistrationGuard {
     }
 
     pub(super) fn observed_exit(&mut self) {
+        let mut state = self.registry.lock_state();
+        if let Some(entry) = state.entries.get_mut(&self.registration.key)
+            && Arc::ptr_eq(&entry.registration, &self.registration)
+        {
+            // Keep the handle reserved through terminal notification delivery, but
+            // reject controls as soon as the worker stops observing them.
+            entry.observation = RegistrationObservation::ExitObserved;
+        }
         self.observation = RegistrationObservation::ExitObserved;
     }
 
@@ -102,7 +110,9 @@ impl ProcessRegistry {
                 let mut state = poisoned.into_inner();
                 state.spawn_fenced = true;
                 for entry in state.entries.values_mut() {
-                    entry.indeterminate = true;
+                    if matches!(entry.observation, RegistrationObservation::Pending) {
+                        entry.observation = RegistrationObservation::Unknown;
+                    }
                 }
                 state
             }
@@ -133,7 +143,7 @@ impl ProcessRegistry {
                 });
                 entry.insert(ProcessEntry {
                     registration: Arc::clone(&registration),
-                    indeterminate: false,
+                    observation: RegistrationObservation::Pending,
                     cleanup_requested: false,
                 });
                 Ok(ProcessRegistrationGuard {
@@ -156,20 +166,24 @@ impl ProcessRegistry {
         }
     }
 
-    pub(super) fn observation_lost(&self, registration: &Arc<ProcessRegistration>) {
+    pub(super) fn observation_lost(
+        &self,
+        registration: &Arc<ProcessRegistration>,
+    ) -> JSONRPCErrorError {
         let request_cleanup = {
             let mut state = self.lock_state();
             if let Some(entry) = state.entries.get_mut(&registration.key)
                 && Arc::ptr_eq(&entry.registration, registration)
+                && !matches!(entry.observation, RegistrationObservation::ExitObserved)
             {
                 let request_cleanup =
                     !entry.cleanup_requested && registration.owner.get().is_some();
                 entry.cleanup_requested |= request_cleanup;
-                entry.indeterminate = true;
+                entry.observation = RegistrationObservation::Unknown;
                 state.spawn_fenced = true;
                 request_cleanup
             } else {
-                false
+                return inactive_process_error(&registration.key.process_handle);
             }
         };
         if request_cleanup && let Some(owner) = registration.owner.get() {
@@ -181,6 +195,7 @@ impl ProcessRegistry {
                 );
             }
         }
+        observation_lost_error(&registration.key.process_handle)
     }
 
     pub(super) fn active(
@@ -188,16 +203,17 @@ impl ProcessRegistry {
         key: &ConnectionProcessHandle,
     ) -> Result<Arc<ProcessRegistration>, JSONRPCErrorError> {
         let state = self.lock_state();
-        let entry = state.entries.get(key).ok_or_else(|| {
-            invalid_request(format!(
-                "no active process for process handle {:?}",
-                key.process_handle,
-            ))
-        })?;
-        if entry.indeterminate {
-            return Err(observation_lost_error(&key.process_handle));
+        let entry = state
+            .entries
+            .get(key)
+            .ok_or_else(|| inactive_process_error(&key.process_handle))?;
+        match entry.observation {
+            RegistrationObservation::Pending => Ok(Arc::clone(&entry.registration)),
+            RegistrationObservation::Unknown => Err(observation_lost_error(&key.process_handle)),
+            RegistrationObservation::ExitObserved => {
+                Err(inactive_process_error(&key.process_handle))
+            }
         }
-        Ok(Arc::clone(&entry.registration))
     }
 
     pub(super) fn connection_closed(
@@ -210,11 +226,18 @@ impl ProcessRegistry {
             .entries
             .values()
             .filter(|entry| {
-                entry.registration.key.connection_id == connection_id && !entry.indeterminate
+                entry.registration.key.connection_id == connection_id
+                    && matches!(entry.observation, RegistrationObservation::Pending)
             })
             .map(|entry| Arc::clone(&entry.registration))
             .collect()
     }
+}
+
+fn inactive_process_error(process_handle: &str) -> JSONRPCErrorError {
+    invalid_request(format!(
+        "no active process for process handle {process_handle:?}",
+    ))
 }
 
 pub(super) fn observation_lost_error(process_handle: &str) -> JSONRPCErrorError {

@@ -19,7 +19,6 @@ use tokio::sync::oneshot;
 
 use super::registry::ConnectionProcessHandle;
 use super::registry::ProcessRegistry;
-use super::registry::observation_lost_error;
 use super::runtime::RunProcessParams;
 use super::runtime::run_process;
 use super::terminal_size_from_protocol;
@@ -34,6 +33,10 @@ use crate::outgoing_message::OutgoingMessageSender;
 pub(super) struct ProcessExecManager {
     registry: Arc<ProcessRegistry>,
 }
+
+#[cfg(test)]
+#[path = "process_exec_control_tests.rs"]
+mod control_tests;
 
 pub(super) enum ProcessControl {
     Write { delta: Vec<u8>, close_stdin: bool },
@@ -265,15 +268,11 @@ impl ProcessExecManager {
             .await
             .is_err()
         {
-            self.registry.observation_lost(&registration);
-            return Err(observation_lost_error(&process_key.process_handle));
+            return Err(self.registry.observation_lost(&registration));
         }
         match response_rx.await {
             Ok(result) => result,
-            Err(_) => {
-                self.registry.observation_lost(&registration);
-                Err(observation_lost_error(&process_key.process_handle))
-            }
+            Err(_) => Err(self.registry.observation_lost(&registration)),
         }
     }
 }

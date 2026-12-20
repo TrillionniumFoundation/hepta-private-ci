@@ -13,6 +13,54 @@ use tokio::sync::oneshot;
 use super::*;
 
 #[tokio::test]
+async fn observed_exit_rejects_late_controls_without_fencing_new_processes() -> anyhow::Result<()> {
+    let registry = Arc::new(ProcessRegistry::default());
+    let key = ConnectionProcessHandle {
+        connection_id: ConnectionId(4),
+        process_handle: "draining-exit".to_string(),
+    };
+    let (control_tx, control_rx) = mpsc::channel(/*buffer*/ 1);
+    let mut guard = registry
+        .admit(key.clone(), control_tx)
+        .map_err(|error| anyhow::anyhow!(error.message))?;
+    let in_flight_registration = Arc::clone(guard.registration());
+
+    guard.observed_exit();
+    drop(control_rx);
+    let error = registry.observation_lost(&in_flight_registration);
+    assert_eq!(error, inactive_process_error(&key.process_handle));
+    assert!(registry.connection_closed(key.connection_id).is_empty());
+    assert_eq!(
+        registry.active(&key).err(),
+        Some(inactive_process_error(&key.process_handle)),
+    );
+
+    // The old terminal notification still owns this handle until its guard drops.
+    let (duplicate_tx, _duplicate_rx) = mpsc::channel(/*buffer*/ 1);
+    assert!(registry.admit(key.clone(), duplicate_tx).is_err());
+    let (new_tx, _new_rx) = mpsc::channel(/*buffer*/ 1);
+    let mut other_guard = registry
+        .admit(
+            ConnectionProcessHandle {
+                connection_id: ConnectionId(5),
+                process_handle: "next".to_string(),
+            },
+            new_tx,
+        )
+        .map_err(|error| anyhow::anyhow!(error.message))?;
+    other_guard.observed_exit();
+    drop(other_guard);
+    drop(guard);
+
+    let (replacement_tx, _replacement_rx) = mpsc::channel(/*buffer*/ 1);
+    let mut replacement = registry
+        .admit(key, replacement_tx)
+        .map_err(|error| anyhow::anyhow!(error.message))?;
+    replacement.observed_exit();
+    Ok(())
+}
+
+#[tokio::test]
 async fn first_unknown_fences_new_connections_and_retains_the_original_owner() -> anyhow::Result<()>
 {
     let registry = Arc::new(ProcessRegistry::default());
