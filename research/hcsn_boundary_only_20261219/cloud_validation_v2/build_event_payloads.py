@@ -1,4 +1,4 @@
-"""Build immutable event-ID or dynamic-edit Colab capsules without science calls.
+"""Build immutable event/meanfield Colab capsules without science calls.
 
 Inventories come from each published QUALIFICATION_READY.json, not imports of
 scientific modules. Real commit/tree/blob objects remain available to the frozen
@@ -26,6 +26,12 @@ SPECS = {
     "dynamic_edit": {"directory": "qvi_dynamic_edit_v1", "seconds": 1800,
                      "summary": "summary.json", "passed": "all_passed",
                      "ready_schema": "hcsn.dynamic-event-edit.qualification-ready.v1", "source_count": 13},
+    "meanfield_allcoords": {"directory": "qvi_meanfield_allcoords_v1", "seconds": 2400,
+                           "summary": "summary.json", "passed": "passed",
+                           "ready_schema": "hcsn.meanfield.allcoords.ready.v1", "source_count": 7},
+    "stationary_bp": {"directory": "qvi_stationary_bp_v1", "seconds": 1800,
+                      "summary": "SUMMARY.json", "passed": "passed", "runner": "run_validation.py",
+                      "ready_schema": "hcsn.stationary-bp.ready.v1", "source_count": 9},
 }
 
 
@@ -146,9 +152,11 @@ try:
     receipt["thread_settings"] = {name: environment[name] for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}
     output = record / "output"
     runner = checkout / payload["runner"]
-    if CAPSULE_KIND == "event_id":
+    if CAPSULE_KIND in ("event_id", "meanfield_allcoords", "stationary_bp"):
         arguments = [sys.executable, str(runner), "--output", str(output),
                      "--source-manifest", str(record / "published_source_manifest.json")]
+        if CAPSULE_KIND == "stationary_bp":
+            arguments += ["--mode", "qualification"]
     else:
         publication = {"authorization": "root explicitly authorizes this fresh qualification",
                        "published_commit": commit, "source_sha256": payload["files"],
@@ -222,11 +230,15 @@ def ready_inventory(kind, readiness):
     specification = SPECS[kind]
     if readiness.get("schema") != specification["ready_schema"]:
         raise ValueError("Unexpected readiness schema")
-    if kind == "event_id":
+    if kind in ("event_id", "meanfield_allcoords", "stationary_bp"):
         rows = readiness["source_inventory"]
         files = {row["path"]: row["sha256"] for row in rows}
         if len(files) != len(rows) or readiness.get("fresh_seed_generation_count") != 0:
             raise ValueError("Duplicate source path or non-fresh declaration")
+        if kind == "meanfield_allcoords" and readiness.get("scientific_model_evaluation_count") != 0:
+            raise ValueError("Meanfield readiness must precede every scientific model evaluation")
+        if kind == "stationary_bp" and readiness.get("fresh_qualification_execution_count") != 0:
+            raise ValueError("Stationary-BP readiness must precede qualification execution")
     else:
         files = readiness["source_sha256"]
         if readiness.get("qualification_run") is not False or readiness.get("fresh_seeds_generated") is not False:
@@ -256,7 +268,7 @@ def build(kind, commit, destination):
         if len(data) > 2_000_000:
             raise ValueError("Unexpectedly large scientific source")
         contents[path] = data
-    runner = directory + "run_qualification.py"
+    runner = directory + specification.get("runner", "run_qualification.py")
     if runner not in identities:
         raise ValueError("Qualification runner is absent from the frozen inventory")
     objects = {commit, git("rev-parse", commit + "^{tree}").decode().strip()}
