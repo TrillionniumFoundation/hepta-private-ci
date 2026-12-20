@@ -1,4 +1,4 @@
-//! Combined journal checks for capture, feature receipts and local completion.
+//! Combined capture, feature and ordinary/native completion journal checks.
 //! Every observation is a local fixture; no provider or native model is invoked.
 
 use std::collections::BTreeMap;
@@ -25,6 +25,7 @@ use super::TerminalObservation;
 use super::capture;
 use super::local_candidate;
 use super::native;
+use super::native_candidate;
 use crate::NeuronFeatureObservationV1;
 use crate::NeuronFeatureRequestV1;
 use crate::NeuronFeatureTerminalStatusV1;
@@ -132,16 +133,17 @@ fn native_dispatch() -> native::NativeDispatch {
         codex_connection_id: None,
         codex_session_id: None,
         codex_deadline_ms: None,
-        codex_authority_epoch: None,
-        codex_revocation_revision: None,
-        codex_revocation_head_sha256: None,
-        codex_authority_witness_sha256: None,
+        codex_authority_epoch: Some(1),
+        codex_revocation_revision: Some(1),
+        codex_revocation_head_sha256: Some(digest("fixture-frontier").to_string()),
+        codex_authority_witness_sha256: Some(digest("fixture-witness").to_string()),
     }
 }
 
 struct Mixed {
     capture: capture::NativeCaptureRequestV1,
     local: local_candidate::LocalCandidateRecordV1,
+    native_candidate: native_candidate::NativeCandidateRecordV1,
     feature: NeuronFeatureRequestV1,
     next_feature: NeuronFeatureRequestV1,
     runtime: NeuronModelRuntimeTupleV1,
@@ -267,9 +269,31 @@ impl Mixed {
             r#"{"fixture":"local-only"}"#.into(),
         ));
         checked(control.begin_native_capture(capture.clone()));
+        let native_output = physical
+            .observation
+            .as_ref()
+            .expect("native observation")
+            .output
+            .as_bytes();
+        let native_candidate = checked(control.prepare_native_candidate(
+            native_candidate::NativeCandidateBindingV1 {
+                run_id: "mixed-native-candidate".into(),
+                principal_id: physical.request.principal_id.clone(),
+                session_id: 1,
+                decision_version: 1,
+                decision_digest: digest("native-decision").to_string(),
+                task_digest: digest("native-task").to_string(),
+                profile_digest: digest("native-profile").to_string(),
+                source_request_id: physical.request.request_id.clone(),
+                source_revision: physical.revision,
+                output_digest: Digest32::of_bytes(native_output).to_string(),
+            },
+            native_output.to_vec(),
+        ));
         Self {
             capture,
             local,
+            native_candidate,
             feature,
             next_feature,
             runtime,
@@ -278,11 +302,12 @@ impl Mixed {
     }
 }
 
-fn reservations(control: &DurableInferenceControl) -> [u64; 3] {
+fn reservations(control: &DurableInferenceControl) -> [u64; 4] {
     [
         control.capture.pending_response_bytes(),
         control.local_candidate.pending_commit_bytes(),
         control.neuron.pending_receipt_bytes(),
+        control.native_candidate.pending_commit_bytes(),
     ]
 }
 
@@ -292,8 +317,9 @@ struct Snapshot {
     native: BTreeMap<String, native::NativeRunRecord>,
     capture: BTreeMap<String, capture::NativeCaptureRecordV1>,
     local: BTreeMap<String, local_candidate::LocalCandidateRecordV1>,
+    native_candidate: BTreeMap<String, native_candidate::NativeCandidateRecordV1>,
     neuron: BTreeMap<String, NeuronFeatureJournalRecordV1>,
-    reservations: [u64; 3],
+    reservations: [u64; 4],
 }
 
 fn snapshot(control: &DurableInferenceControl) -> Snapshot {
@@ -302,6 +328,7 @@ fn snapshot(control: &DurableInferenceControl) -> Snapshot {
         native: control.native.records.clone(),
         capture: control.capture.records.clone(),
         local: control.local_candidate.records.clone(),
+        native_candidate: control.native_candidate.records.clone(),
         neuron: control.neuron.records.clone(),
         reservations: reservations(control),
     }
@@ -312,6 +339,7 @@ enum Completion {
     Capture,
     Local,
     Neuron,
+    NativeCandidate,
 }
 
 fn finish(control: &mut DurableInferenceControl, mixed: &Mixed, completion: Completion) {
@@ -347,11 +375,17 @@ fn finish(control: &mut DurableInferenceControl, mixed: &Mixed, completion: Comp
                 },
             ));
         }
+        Completion::NativeCandidate => {
+            checked(control.commit_native_candidate(
+                &mixed.native_candidate.binding.run_id,
+                &mixed.native_candidate.preparation_digest,
+            ));
+        }
     }
 }
 
 #[test]
-fn three_pending_journals_replay_and_release_only_their_own_reservations() {
+fn four_pending_journals_replay_and_release_only_their_own_reservations() {
     let fixture = Fixture::new();
     let mut control = fixture.open();
     let mixed = Mixed::prepare(&mut control);
@@ -366,9 +400,14 @@ fn three_pending_journals_replay_and_release_only_their_own_reservations() {
     assert_eq!(snapshot(&control), expected);
     assert_eq!(checked(fs::read(&fixture.0)), bytes);
 
-    for (index, completion) in [Completion::Capture, Completion::Local, Completion::Neuron]
-        .into_iter()
-        .enumerate()
+    for (index, completion) in [
+        Completion::Capture,
+        Completion::Local,
+        Completion::Neuron,
+        Completion::NativeCandidate,
+    ]
+    .into_iter()
+    .enumerate()
     {
         finish(&mut control, &mixed, completion);
         pending[index] = 0;
@@ -388,20 +427,21 @@ fn three_pending_journals_replay_and_release_only_their_own_reservations() {
 }
 
 #[test]
-fn mixed_reservations_bound_admission_but_allow_all_three_terminal_writes() {
+fn mixed_reservations_bound_admission_but_allow_all_four_terminal_writes() {
     let fixture = Fixture::new();
     let mut control = fixture.open();
     let mixed = Mixed::prepare(&mut control);
-    let [capture, local, neuron] = reservations(&control);
-    assert!(capture > 0 && local > 0 && neuron > 0);
+    let [capture, local, neuron, native_candidate] = reservations(&control);
+    assert!(capture > 0 && local > 0 && neuron > 0 && native_candidate > 0);
     let expected = snapshot(&control);
     let bytes = checked(fs::read(&fixture.0));
 
     // Both feature IDs have the same length and otherwise identical fields.
     // Use the actual first Begin length, not a duplicate journal serializer.
-    // This accounting-only boundary fits the new feature if, and only if, the
-    // existing local commit reservation is incorrectly left out.
-    control.journal_bytes = MAX_JOURNAL_BYTES - capture - 2 * neuron - mixed.feature_begin_bytes;
+    // This accounting-only boundary fits the new feature if either equal-size
+    // candidate commit reservation is incorrectly left out.
+    control.journal_bytes =
+        MAX_JOURNAL_BYTES - capture - local - 2 * neuron - mixed.feature_begin_bytes;
     assert_eq!(
         control.begin_neuron_feature(
             /*now_ms*/ 10,
@@ -422,18 +462,28 @@ fn mixed_reservations_bound_admission_but_allow_all_three_terminal_writes() {
     ));
     let expected = snapshot(&control);
     let bytes = checked(fs::read(&fixture.0));
-    control.journal_bytes = MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64;
-    assert_eq!(
-        control.dispatch_native("future-native", native_dispatch()),
-        Err(Error::CapacityExceeded)
-    );
-    assert_eq!(snapshot(&control), expected);
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    for omitted in reservations(&control) {
+        control.journal_bytes = MAX_JOURNAL_BYTES
+            - 2 * MAX_JOURNAL_LINE_BYTES as u64
+            - reservations(&control).iter().sum::<u64>()
+            + omitted;
+        assert_eq!(
+            control.dispatch_native("future-native", native_dispatch()),
+            Err(Error::CapacityExceeded)
+        );
+        assert_eq!(snapshot(&control), expected);
+        assert_eq!(checked(fs::read(&fixture.0)), bytes);
+    }
 
     // Simulate earlier charged journal history without writing a 64 MiB file.
     // Each terminal event must consume its own reserve using the next state,
     // while the other outstanding categories remain fully protected.
-    for completion in [Completion::Neuron, Completion::Local, Completion::Capture] {
+    for completion in [
+        Completion::Neuron,
+        Completion::NativeCandidate,
+        Completion::Local,
+        Completion::Capture,
+    ] {
         control.journal_bytes = MAX_JOURNAL_BYTES - reservations(&control).iter().sum::<u64>();
         let expected = snapshot(&control);
         let bytes = checked(fs::read(&fixture.0));
@@ -446,5 +496,5 @@ fn mixed_reservations_bound_admission_but_allow_all_three_terminal_writes() {
         );
         assert!(!control.poisoned);
     }
-    assert_eq!(reservations(&control), [0; 3]);
+    assert_eq!(reservations(&control), [0; 4]);
 }
