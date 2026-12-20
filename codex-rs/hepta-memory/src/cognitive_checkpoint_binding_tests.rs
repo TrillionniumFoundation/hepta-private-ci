@@ -5,7 +5,9 @@ use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn refused_exclusive_bind_closes_pool_before_original_owner_reopens() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let ManagedFixture {
         _temp: temp,
         store,
@@ -55,7 +57,9 @@ async fn refused_exclusive_bind_closes_pool_before_original_owner_reopens() {
 
 #[tokio::test]
 async fn shared_bind_refusal_does_not_close_the_live_original_owner() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let receipt = fixture.peer.receipt.lock().unwrap().clone();
     assert!(
         fixture

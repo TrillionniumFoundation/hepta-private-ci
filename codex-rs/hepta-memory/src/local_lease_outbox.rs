@@ -2499,6 +2499,30 @@ impl LocalLeaseOutbox {
         .await
     }
 
+    /// Retain the destination's terminal receipt in the original outcome
+    /// event. Exact replay is permitted; conflicting evidence for an already
+    /// terminal operation is rejected inside the same fenced transaction.
+    pub(crate) async fn reconcile_with_terminal_receipt(
+        &self,
+        occurrence_key: impl Into<String>,
+        outcome: LocalReconcileOutcome,
+        receipt: impl Into<String>,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        if outcome == LocalReconcileOutcome::StillIndeterminate {
+            return Err(LocalLeaseOutboxError::Invalid(
+                "terminal receipt requires a terminal observation".to_string(),
+            ));
+        }
+        let receipt = receipt.into();
+        validate_text(&receipt, "terminal receipt", /*max_bytes*/ 65_536)?;
+        self.append_reconciliation_with_terminal_replay(
+            occurrence_key.into(),
+            ReconciliationEvidence::General(outcome, &receipt),
+            /*exact_terminal_replay*/ true,
+        )
+        .await
+    }
+
     pub(crate) async fn reconcile_notes_terminal(
         &self,
         occurrence_key: &str,
@@ -2575,6 +2599,20 @@ impl LocalLeaseOutbox {
         &self,
         occurrence_key: String,
         evidence: ReconciliationEvidence<'_>,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.append_reconciliation_with_terminal_replay(
+            occurrence_key,
+            evidence,
+            /*exact_terminal_replay*/ false,
+        )
+        .await
+    }
+
+    async fn append_reconciliation_with_terminal_replay(
+        &self,
+        occurrence_key: String,
+        evidence: ReconciliationEvidence<'_>,
+        exact_terminal_replay: bool,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         let (outcome, payload) = match evidence {
@@ -2805,7 +2843,9 @@ impl LocalLeaseOutbox {
                 &self.owner_agent_id,
             )
             .await?;
-            if current != LocalOutcomeState::Indeterminate {
+            if current != LocalOutcomeState::Indeterminate
+                && !(exact_terminal_replay && current == resulting_state)
+            {
                 return Err(LocalLeaseOutboxError::IllegalTransition(format!(
                     "occurrence is already in {} state",
                     current.as_str()
@@ -2870,7 +2910,9 @@ impl LocalLeaseOutbox {
             )
             .await?
             {
-                if existing.payload_sha256 != payload_sha256 {
+                if existing.payload_sha256 != payload_sha256
+                    || (exact_terminal_replay && existing.payload_json.as_str() != payload.as_ref())
+                {
                     return Err(LocalLeaseOutboxError::CasConflict(
                         "reconciliation replay changed its outcome payload".to_string(),
                     ));
@@ -2884,6 +2926,9 @@ impl LocalLeaseOutbox {
                 });
             }
 
+            if current != LocalOutcomeState::Indeterminate {
+                return Err(corrupt("terminal occurrence is missing its original outcome event"));
+            }
             let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
             let previous = event_head(&mut transaction, &self.lease_id).await?;
             let event_id = journal_row_id("event", &self.lease_id, sequence);
@@ -5991,3 +6036,6 @@ pub(crate) async fn verify_local_lease_outbox(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[path = "local_scope_frontier.rs"]
+mod scope_frontier;

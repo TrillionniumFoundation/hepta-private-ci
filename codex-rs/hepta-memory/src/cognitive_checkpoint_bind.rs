@@ -61,7 +61,9 @@ impl CognitiveStore {
                 .map_err(unavailable)?;
             self.commit_gate.manage_commits();
             let attempt = self.commit_gate.checkpoint_attempt();
-            if capture_recovery_anchor(&mut transaction, &self.owner_agent_id).await? != expected_cut {
+            if capture_recovery_anchor(&mut transaction, &self.owner_agent_id).await?
+                != expected_cut
+            {
                 return Err(CognitiveStoreError::Invalid(
                     "protected Current does not match the exact recovered owner cut".to_string(),
                 ));

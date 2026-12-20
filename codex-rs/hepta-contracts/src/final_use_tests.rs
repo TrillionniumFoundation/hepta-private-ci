@@ -1210,3 +1210,6 @@ fn external_frontier_change_fences_existing_claim_and_shared_owner() {
         FinalUseError::Unavailable
     );
 }
+
+#[path = "final_use_owned_effect_tests.rs"]
+mod owned_effect;

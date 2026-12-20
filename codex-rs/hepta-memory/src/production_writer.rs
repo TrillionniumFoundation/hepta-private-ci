@@ -86,6 +86,30 @@ mod owner_publication;
 #[path = "production_effect_entry.rs"]
 mod effect_entry;
 
+#[path = "production_streaming_effect_entry.rs"]
+mod streaming_effect_entry;
+pub use streaming_effect_entry::ProductionEffectCompletionFence;
+pub use streaming_effect_entry::ProductionEffectEntry;
+pub use streaming_effect_entry::ProductionEnteredEffect;
+pub use streaming_effect_entry::ProductionEntryCurrentness;
+pub use streaming_effect_entry::ProductionReadyEffectEntry;
+#[path = "production_effect_observation.rs"]
+mod effect_observation;
+pub use effect_observation::ProductionEffectObservation;
+#[path = "production_writer_lifecycle.rs"]
+mod writer_lifecycle;
+pub use writer_lifecycle::ProductionCurrentLeaseGuard;
+#[path = "production_operation_resolver.rs"]
+mod operation_resolver;
+pub use operation_resolver::ProductionTerminalReceiptProtocol;
+pub use operation_resolver::ProductionUnusedScope;
+#[path = "production_scope_frontier.rs"]
+mod scope_frontier;
+pub use scope_frontier::ProductionScopeClaim;
+pub use scope_frontier::ProductionScopeClaimState;
+pub use scope_frontier::ProductionScopeFrontier;
+pub use scope_frontier::ProductionScopeOperation;
+
 #[path = "production_retained_operation.rs"]
 mod retained_operation;
 pub use retained_operation::ProductionRetainedOperation;
@@ -568,6 +592,7 @@ pub struct ProductionDurableWriter {
     lease: LocalLeaseOutbox,
     lease_id: Arc<str>,
     live_verifier: Option<Arc<dyn ProductionAuthorityVerifier>>,
+    lifecycle: Arc<writer_lifecycle::WriterLifecycle>,
     // One admission slot, shared by every capability/clone of this writer.
     episodic_imports: Arc<tokio::sync::Semaphore>,
     // Retain the OS-level lock for the lifetime of the writer.  SQLite's
@@ -806,6 +831,7 @@ impl ProductionDurableWriter {
             lease_id: Arc::from(lease_id),
             live_verifier: None,
             episodic_imports: Arc::new(tokio::sync::Semaphore::new(/*permits*/ 1)),
+            lifecycle: Arc::new(writer_lifecycle::WriterLifecycle::default()),
             _writer_lock: writer_lock,
         })
     }
@@ -937,24 +963,51 @@ impl ProductionDurableWriter {
         topic: impl Into<String>,
         payload_json: impl Into<String>,
     ) -> Result<ProductionQueuedReceipt, ProductionWriterError> {
-        self.verify_authority().await?;
+        self.prepare_operation_checked(operation, topic, payload_json, || Ok(()))
+            .await
+    }
+
+    /// Admit through the same owner task while retaining its lifecycle permit.
+    /// The supplied callback must revalidate the original live host before admission.
+    pub async fn prepare_operation_checked<F>(
+        &self,
+        operation: OperationIntentV1,
+        topic: impl Into<String>,
+        payload_json: impl Into<String>,
+        current: F,
+    ) -> Result<ProductionQueuedReceipt, ProductionWriterError>
+    where
+        F: FnOnce() -> Result<(), ProductionWriterError> + Send + 'static,
+    {
+        let writer = self.clone();
         let topic = topic.into();
         let payload_json = payload_json.into();
-        let admission = self
-            .lease
-            .admit_operation(operation, &topic, &payload_json)
-            .await?;
-        let (receipt, replayed) = match admission {
-            LocalAdmission::Queued(receipt) => (receipt, false),
-            LocalAdmission::Replay(receipt) => (receipt, true),
-        };
-        ProductionQueuedReceipt::from_local(
-            &self.authority,
-            &topic,
-            &payload_json,
-            receipt,
-            replayed,
-        )
+        // SQL may finish after a caller drops its future. The original owner
+        // task must retain this lease until the durable operation/outbox join
+        // is known, including while a preparation-recovery fence is waiting.
+        tokio::spawn(async move {
+            let _lease = writer.acquire_owner_lease().await?;
+            current()?;
+            let admission = writer
+                .lease
+                .admit_operation(operation, &topic, &payload_json)
+                .await?;
+            let (receipt, replayed) = match admission {
+                LocalAdmission::Queued(receipt) => (receipt, false),
+                LocalAdmission::Replay(receipt) => (receipt, true),
+            };
+            ProductionQueuedReceipt::from_local(
+                &writer.authority,
+                &topic,
+                &payload_json,
+                receipt,
+                replayed,
+            )
+        })
+        .await
+        .map_err(|error| {
+            ProductionWriterError::Durability(format!("original operation admission task: {error}"))
+        })?
     }
 
     /// Derive the only FinalUseBinding accepted for this durable operation
@@ -1043,18 +1096,7 @@ impl ProductionDurableWriter {
         &self,
         occurrence_key: impl Into<String>,
     ) -> Result<ProductionRecoveryReceipt, ProductionWriterError> {
-        self.verify_authority().await?;
-        let occurrence_key = occurrence_key.into();
-        let result = self
-            .lease
-            .finalize_replayed_occurrence(&occurrence_key)
-            .await?;
-        Ok(ProductionRecoveryReceipt::from_local(
-            &self.authority,
-            self.lease_id(),
-            &occurrence_key,
-            result,
-        ))
+        self.recover_owned_lease(occurrence_key.into()).await
     }
 
     /// Recover one queued outbox row inherited from a terminal predecessor
@@ -1203,6 +1245,14 @@ impl ProductionDurableWriter {
             let request = self
                 .observation_request(&operation_id, target.destination_id())
                 .await?;
+            if target.terminal_receipt_protocol()
+                == ProductionTerminalReceiptProtocol::OriginalStreamingReceipt
+            {
+                reconciled += self
+                    .reconcile_original_streaming_observation(target, &request)
+                    .await?;
+                continue;
+            }
             if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                 && operation_claims::has_rejection_proof(
                     &self.store,
@@ -1486,23 +1536,11 @@ impl ProductionDurableWriter {
     }
 
     pub async fn release(&self) -> Result<ProductionLeaseReceipt, ProductionWriterError> {
-        self.verify_authority().await?;
-        let head = self.lease.release().await?;
-        Ok(ProductionLeaseReceipt::new(
-            &self.authority,
-            head,
-            "released",
-        ))
+        self.close_owned_lease(/*rollback*/ false).await
     }
 
     pub async fn rollback_lease(&self) -> Result<ProductionLeaseReceipt, ProductionWriterError> {
-        self.verify_authority().await?;
-        let head = self.lease.rollback_lease().await?;
-        Ok(ProductionLeaseReceipt::new(
-            &self.authority,
-            head,
-            "rolled_back",
-        ))
+        self.close_owned_lease(/*rollback*/ true).await
     }
 
     async fn verify_authority(&self) -> Result<(), ProductionWriterError> {
@@ -2948,6 +2986,12 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Encoding of terminal evidence returned by this registered target.
+    /// This choice carries no effect authority and cannot replace a specialized owner.
+    fn terminal_receipt_protocol(&self) -> ProductionTerminalReceiptProtocol {
+        ProductionTerminalReceiptProtocol::BoundEnvelope
+    }
 
     /// Perform synchronous consumer admission before returning the effect future.
     /// Err must mean no device or effect entry occurred. An error after entry

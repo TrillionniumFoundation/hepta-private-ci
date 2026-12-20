@@ -49,6 +49,7 @@ pub use model::RolloutMigrationState;
 pub use runtime::StateRuntime;
 pub use sqlite::SqliteConfig;
 pub use sqlite_read_barrier::SqliteReadBarrier;
+pub use sqlite_read_barrier::SqliteReadBarrierCompletion;
 pub use sqlite_recovery::ExistingSqliteRecoveryGuard;
 pub use sqlite_recovery::SqliteRecoveryError;
 

@@ -61,7 +61,9 @@ required_boundary_ids = [
   "automation_taskflow_provider_effect_bridge",
   "automation_provider_recovery_key",
   "final_use_guarded_effect",
-  "final_use_effect_witness"
+  "final_use_effect_witness",
+  "final_use_owned_effect",
+  "owned_sqlite_streaming_barrier"
 ]
 
 [[boundary]]
@@ -179,7 +181,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "claim_verified", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -894,3 +896,130 @@ definition_path = "codex-rs/hepta-contracts/src/final_use_control_pq.rs"
 definition_markers = ["pub fn apply_or_confirm_current", "self.profile != authority.authentication_profile()", "self.verify_signed(signed, now_unix_ms)?", "update_revocations"]
 product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs", "codex-rs/hepta-agentd/src/automation_effect_host_pq.rs"]
 caller_markers = ["apply_or_confirm_current", "FinalUseAuthenticationProfile::MlDsa65V2"]
+
+# An owned wrapper retains the same live active-effect guard across real streaming.
+[[boundary]]
+id = "final_use_owned_effect"
+symbol = "FinalUseAuthority::enter_verified_effect_guard"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
+definition_markers = ["pub fn enter_verified_effect_guard(", "self.enter_verified_effect(token, expected)", "Arc::ptr_eq", "ensure_current_effect_state", "token.validate_entry(&state.head, self.now_unix_ms()?)?", "active_dispatches.fetch_add", "struct ActiveDispatchGuard"]
+product_callers = ["codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"]
+caller_markers = ["currentness.enter", "entry.signed.take()", "enter_verified_effect_guard", "effect_entry_live_check", "entry.phase.enter()"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_streaming_effect_entry.rs"
+required = [
+  "bound: Option<StreamingBoundEffectEntry>",
+  "active: Option<FinalUseEffectGuard>",
+  "entry_attempted: bool",
+  "std::mem::replace(&mut self.entry_attempted, true)",
+  "entry.writer.lifecycle.lock_open()?",
+  "entry\n                .writer\n                .authority\n                .validate_for_agent",
+  "entry\n                .writer\n                .live_verifier\n                .as_ref()",
+  "entry.writer.effect_entry_live_check(&entry.claim)?",
+  "let final_use: &FinalUseAuthority = &entry.final_use;",
+  "final_use.claim(&signed, &entry.expected)?",
+  "final_use.enter_verified_effect_guard",
+  "entry.phase.enter()?",
+  "StreamingBoundEffectEntry::open(",
+  "pub async fn complete_entry_boundary(",
+  "bound.release_after_stream_completion().await?",
+  "tokio::spawn(async move { self.complete_entered_boundary_owned().await })",
+  "self.active.is_none() || !self.entry.phase.is_entered()",
+  "bound.refuse_completion().await?",
+  "require_original_streaming_request(&request)?",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_writer_lifecycle.rs"
+required = [
+  "pub async fn verify_current_observation_authority(",
+  "if self.live_verifier.is_none()",
+  "self.store\n            .commit_gate\n            .require_open()",
+  "self.verify_observation_authority().await?",
+  "self.lifecycle.lock_open()?",
+  ".try_read_owned()",
+  "pub(super) async fn close_owned_lease(",
+  ".write_owned().await",
+  "tokio::spawn",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_effect_observation.rs"
+required = [
+  "pub async fn settle_effect_entry_with_completion(",
+  "Arc::ptr_eq(&self._writer_lock, &completion.writer._writer_lock)",
+  "Arc::ptr_eq(&observation.phase, &completion.phase)",
+  "tokio::spawn(async move",
+  "let _completion = completion;",
+  "writer.verify_authority().await?",
+  "operation_claims::mark_settled(",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_operation_resolver.rs"
+required = [
+  "OriginalStreamingReceipt",
+  "request.topic == crate::HOS2_INSTALL_TOPIC_V1",
+  "crate::production_notes::is_notes_topic(&request.topic)",
+  "request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1",
+  "let _lease = self.acquire_current_observation_lease().await?",
+  "self.observation_request(operation_id, destination_id).await",
+  "if current != *request",
+  "LocalOutcomeState::Committed | LocalOutcomeState::Rejected => Ok(0)",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]
+
+# The raw connection remains inside the state helper through actual cleanup.
+[[boundary]]
+id = "owned_sqlite_streaming_barrier"
+symbol = "SqliteReadBarrier::with_owned_transaction"
+receiver_type = "SqliteReadBarrier"
+definition_path = "codex-rs/state/src/sqlite_read_barrier.rs"
+definition_markers = ["pub async fn with_owned_transaction", "PRAGMA query_only=ON", ".set_commit_hook(|| false)", "transaction.rollback().await", "connection.close().await"]
+product_callers = ["codex-rs/hepta-memory/src/cognitive_store_barrier.rs"]
+caller_markers = ["self.commit_gate.require_open()?", "if let Some(barrier) = &self.checkpoint_barrier", "barrier.with_owned_transaction(action).await"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_streaming_bound_entry.rs"
+required = [
+  "attempt: CheckpointAttempt",
+  "commands: mpsc::UnboundedSender<CompletionCommand>",
+  "owner: JoinHandle<Result<(), ProductionWriterError>>",
+  "operation_claims::require_entered_transaction",
+  "require_dispatch_entry_transaction",
+  "checked.effect_entry_live_check(&claim)?",
+  "acknowledge_bound_owner_transaction",
+  "prepared\n                    .send(())",
+  "match (operation, completion.rollback, completion.close)",
+  "commands.send(CompletionCommand::Complete)",
+  "attempt.acknowledge();",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all", "pub commands:"]
+
+[[protected_file]]
+path = "codex-rs/state/src/sqlite_read_barrier.rs"
+required = [
+  ".set_commit_hook(|| false)",
+  ".pragma(\"query_only\", \"ON\")",
+  "pub async fn with_owned_transaction",
+  "let rollback = transaction.rollback().await;",
+  "let close = connection.close().await;",
+  "SqliteReadBarrierCompletion {\n            operation,\n            rollback,\n            close,\n        }",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "acquire_owned_connection"]
+
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/operation_claims.rs"
+required = [
+  "pub(crate) async fn settle_reconciled(",
+  "verify_operation_fence(",
+  "latest_claim(&mut transaction, operation_id).await?",
+  "Err(original) => match transaction.rollback().await",
+  "match (result, connection.close().await)",
+]
+forbidden = ["unsafe impl Send", "unsafe impl Sync", "permit_all"]

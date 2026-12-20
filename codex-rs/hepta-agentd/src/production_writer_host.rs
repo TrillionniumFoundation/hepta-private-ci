@@ -349,7 +349,6 @@ impl AgentdProductionWriterHost {
         }
     }
 
-
     pub(crate) fn spawn_generation(&self) -> u64 {
         self.spawn_generation
     }

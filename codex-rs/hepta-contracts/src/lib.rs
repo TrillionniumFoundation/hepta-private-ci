@@ -95,6 +95,7 @@ pub use final_use::FinalUseBinding;
 pub use final_use::FinalUseCapacity;
 pub use final_use::FinalUseControlEnvelopeV1;
 pub use final_use::FinalUseControlProfileV1;
+pub use final_use::FinalUseEffectGuard;
 pub use final_use::FinalUseError;
 pub use final_use::FinalUseFrontier;
 pub use final_use::FinalUseGrant;

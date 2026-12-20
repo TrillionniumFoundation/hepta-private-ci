@@ -742,6 +742,23 @@ impl FinalUseAuthority {
         Ok(result)
     }
 
+    /// Retain the existing active-effect fence across a split transport lifecycle.
+    ///
+    /// This consumes the original opaque token after the same live owner,
+    /// protected-clock and revocation checks as `with_verified_use_async`.
+    /// The non-cloneable guard must remain owned by the request until its real
+    /// effect observation and durable settlement finish. Dropping it only
+    /// releases the FinalUse active count; it does not complete an effect,
+    /// acknowledge a storage cut or authorize another entry.
+    pub fn enter_verified_effect_guard(
+        &self,
+        token: VerifiedUseToken,
+        expected: &FinalUseBinding,
+    ) -> Result<FinalUseEffectGuard, FinalUseError> {
+        self.enter_verified_effect(token, expected)
+            .map(|guard| FinalUseEffectGuard { _guard: guard })
+    }
+
     fn enter_verified_effect(
         &self,
         token: VerifiedUseToken,
@@ -866,6 +883,16 @@ impl FinalUseAuthority {
         **state = next;
         Ok(())
     }
+}
+
+/// Opaque ownership of one existing FinalUse active-effect fence.
+///
+/// Only the original authority can construct this value. It has no Clone,
+/// serialization, signing or re-entry interface. Its original private guard
+/// releases the active count on completion, cancellation, unwinding or Drop.
+#[must_use = "retain the fence through the complete effect observation and settlement"]
+pub struct FinalUseEffectGuard {
+    _guard: ActiveDispatchGuard,
 }
 
 struct ActiveDispatchGuard {
