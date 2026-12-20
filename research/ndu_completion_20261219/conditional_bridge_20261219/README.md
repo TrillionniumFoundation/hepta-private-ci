@@ -10,6 +10,8 @@
 
 现有 completion solver 已连接 owner、同步 worker、异步 AppServer 和独立 native generation CLI。旧文档中“只有求解器测试、尚未接到 worker”的判断已经过时。但当前 native profile 用字段存在/非空得到的 `field_mask` 作为 Bellman 状态，同一组字段下不同内容仍会合并为同一控制状态。普通 intelligence/context 入口与独立 generation CLI 也尚未统一。
 
+上述调用链属于固定研究基线 `aa7b639a`。独立核对主线 `e0385bd1` 的 Git tree 后，研究分支中的 `codex-rs/hepta-infer-worker-host/src/native_generation.rs` 与 `codex-rs/hepta-ndu/src/generation_completion.rs` 两个同名路径均不存在。不能把这些研究分支接口解释为当前 main 的产品能力。另一个接入差异是该研究版 native `Emit` 仍会调用模型重新生成；未来内容 critic 的“当前候选停止价值”必须与实际封存载荷绑定，或者把最终再生成明确计入独立随机核。
+
 已训练的旧 online gate 在整个声明特征域内恒为 STOP；实数最大 refine advantage 为 −0.0052606196，整数门也保持负值。重新评分的 32 个测试上下文中，NDU 与 always-initial 的原始文本、tokens 和质量全部相同，整句正确数均为 0。与 always-refine 相比节约了 252 个输出 tokens，但没有产生额外恢复能力。提高该 gate 的定点精度不能解决这个问题。
 
 本轮因此直接更新生成器参数，并区分两件事：
@@ -107,6 +109,10 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 ## 动态组合与 HIA 的新增接口
 
+[ADAPTER_NDU_GRADIENT_ZH.md](ADAPTER_NDU_GRADIENT_ZH.md) 推导真实输出 adapter 的全路径 score、四上下文各两轨迹的分组偏差与直接优化指数矩的无偏 LOO 梯度。有限八原子例中，真实 CE 损失梯度为 −0.1645110092，4×2 自归一化估计的期望为 −0.1473544569；直接指数矩估计的期望精确匹配其自身梯度 −0.1621246344。无偏性属于裁剪前估计器，不能延伸为 clipped Adam 更新或短期训练收敛保证。
+
+[AFFINE_NDU_FORMATION_ZH.md](AFFINE_NDU_FORMATION_ZH.md) 则沿原稿的 `f−λL−δY` 路线，单独给出联合生成/耗时/费用核上的 Bellman、折扣占用梯度与外部价值约束。完整梯度包含 actor、generator、共享 encoder 及合法的直接收益/折扣项。有限模型的 27 个完整策略与 Bellman 精确一致；33 条路径、7 个参数的梯度与中央差分最大误差 1.18e−11。一个有正形成费用的反例中，内部最优从 0.75 升至 0.9，外部任务价值却从 0.75 降至 −0.1；因此偏好形成必须通过固定外部评价、可观察形成动态和费用另行检验。
+
 [DYNAMIC_PORTFOLIO_ZH.md](DYNAMIC_PORTFOLIO_ZH.md) 给出共享预算、有限时域、生成/精修/停止的 Bellman 证明与动态风险占用梯度。固定初始风险系数下的折扣总收益目标，换到局部时间单位后须使用 `κ(t)=ρ₀ exp(−δt)`；恒定 κ 的嵌套 CE 是另一种递归偏好。逐动作条件生成核的梯度都需减去该动作合法配分函数的梯度。
 
 手工定义的两输出、3 步预算模型枚举全部 28 个完整条件策略，与 Bellman 得到同一指数值 `5065/8192`。动态最优和单步贪心的 CE 分别为 0.4808039306、0.4098386719。它是有明确假设的有限控制核检验，通道标签 text/audio 不代表生成了自然音频。
@@ -135,6 +141,12 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 ![Guided Qwen quality, participant tradeoffs and observed work](../generative_controller/guided_generation_v3/plots/Guided_Qwen_Results_20261219.svg)
 
 见 [v3 执行及成本](../generative_controller/guided_generation_v3/RESULTS_ZH.md)、[完整语义评分](../generative_controller/guided_generation_v3/semantic_scores/results/RESULTS_ZH.md) 与 [最终成本对账](../generative_controller/guided_generation_v3/semantic_scores/results/COST_RECONCILIATION.json)。actor 指标在执行前冻结；独立评分细则在 dispatch 后、读取新输出之前冻结，后者明确属于 pre-read。
+
+### 已冻结的真实适配器训练方案
+
+[neural_adapter_v4/](../generative_controller/neural_adapter_v4/README.md) 已固定 rank-4 输出头的四组训练对照：共同 8 步 NLL warmup 后，分别保留 warm 参数或追加 16 步 NLL、自归一化 NDU、无偏指数矩梯度训练。共 56 更新、256 条新训练采样、32 条 teacher feature paths，随后全部四 checkpoint 各评估 96 次。只有 32 条 train 标签进入训练，评估不携带答案。源码和两阶段协议先保留于 `918a6b0d`，独立评分源码于 `be70ed42` 保留，均在训练执行请求之前。
+
+首次 Colab T4 请求完成了分配和 kernel 绑定，但提交接口返回 `DISPATCH_LEDGER_INVALID`，原请求进入 `RECONCILIATION_REQUIRED`；截至此更新尚无模型训练成功证据。正在通过原请求的受支持状态恢复和回收流程处理，不改动共享账本或将未知执行计成零成本。这个执行阻断不改变此前完成的有限模型及 v2/v3 原始结果。
 
 ## 复现与原始权重
 
