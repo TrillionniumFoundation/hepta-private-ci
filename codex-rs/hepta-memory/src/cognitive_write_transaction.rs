@@ -19,13 +19,39 @@ enum Settlement {
     Rollback,
 }
 
+enum WriteBegin {
+    Immediate,
+    Deferred,
+}
+
 impl CognitiveStore {
     pub(crate) async fn begin_write_transaction(
         &self,
     ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
+        self.begin_write_transaction_kind(WriteBegin::Immediate)
+            .await
+    }
+
+    /// Preserve deferred SQLite acquisition for federation's existing writers.
+    pub(crate) async fn begin_deferred_write_transaction(
+        &self,
+    ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
+        self.begin_write_transaction_kind(WriteBegin::Deferred)
+            .await
+    }
+
+    async fn begin_write_transaction_kind(
+        &self,
+        begin: WriteBegin,
+    ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
         self.commit_gate.require_open()?;
         let attempt = self.commit_gate.transition_attempt();
-        let mut acquisition = Box::pin(self.pool.begin_with("BEGIN IMMEDIATE"));
+        let mut acquisition = Box::pin(async {
+            match begin {
+                WriteBegin::Immediate => self.pool.begin_with("BEGIN IMMEDIATE").await,
+                WriteBegin::Deferred => self.pool.begin().await,
+            }
+        });
         // Also fence first if the acquisition future itself is cancelled.
         let acquisition_attempt = attempt;
         let transaction = acquisition.as_mut().await.map_err(unavailable)?;
