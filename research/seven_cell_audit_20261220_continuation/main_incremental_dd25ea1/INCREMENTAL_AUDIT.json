@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.main-incremental-audit.v1",
+  "base": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "head": "dd25ea192c1be82044066706d38d894f74865ee6",
+  "observed_utc": "2026-12-20T18:10:38.238615+00:00",
+  "comparison_ahead_by": 4,
+  "first_parent_is_fixed_base": true,
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "old_git_blob": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8",
+      "new_git_blob": "6669282f4122ae9cffdf23262f28ea3126dfe52e",
+      "old_bytes": 12287,
+      "new_bytes": 12781,
+      "old_lines": 306,
+      "new_lines": 318,
+      "sha256": "ff0e5e45165acd2498a332159920e26b4e88aa601844e223ce008396dd123d45"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+      "old_git_blob": "1625b6282b28a6da31a69fdf97357a1e487dcfdf",
+      "new_git_blob": "71386f3cae17d97a942a00ed44fff4e3494c6fd9",
+      "old_bytes": 18868,
+      "new_bytes": 19238,
+      "old_lines": 522,
+      "new_lines": 532,
+      "sha256": "7eb334719e051d24519712024b651e7609d9bea8d52906894442d991aeb7ab07"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "old_git_blob": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41",
+      "new_git_blob": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30",
+      "old_bytes": 28220,
+      "new_bytes": 29404,
+      "old_lines": 707,
+      "new_lines": 729,
+      "sha256": "f9c10e33c5140cb6b9070cf8922578c133b61644a31a3231506084a7b465a1de"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs",
+      "old_git_blob": "5075cdf298069971caa5dbd8001d7cd774ceae96",
+      "new_git_blob": "d5daa7abad09ed48d51edc29a9d20553cde27c06",
+      "old_bytes": 10736,
+      "new_bytes": 11981,
+      "old_lines": 326,
+      "new_lines": 365,
+      "sha256": "d8b3d1808c407876b1dd978b8f9b33b8dfd5269a5ec372ab4e38b6f946bf321a"
+    }
+  ],
+  "base_tracked_blob_count": 12636,
+  "current_tracked_blob_count_from_complete_compare": 12636,
+  "byte_delta": 3293,
+  "line_delta": 83,
+  "scope": "all changed-source bytes retained; full 91-line diff and affected enum/formatting context manually reviewed; no fresh all-tree semantic audit",
+  "outcome": "changes render stable error category names and keep typed payloads; no changes to cell learner/owner wiring or HIA numeric implementations",
+  "validation_limits": [
+    "No cargo/just/rustfmt/tree-sitter available in current PATH/runtime; no new compilation or crate test claim.",
+    "Earlier complete machine census is pinned to base, not relabelled as a new execution.",
+    "No branch inventory refresh or merge claim."
+  ],
+  "source_git_blob_ids_matched": 4,
+  "new_model_runs": 0,
+  "new_labels": 0
+}
