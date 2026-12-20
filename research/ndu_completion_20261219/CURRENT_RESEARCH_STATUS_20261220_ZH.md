@@ -23,6 +23,7 @@
 | [7fc137fc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7fc137fc80b118c100da7fd0e87f6930f23cc8c1) | 发布真实 Qwen CPU 接口通过结果、原生格式化结果、主线特性审阅及六个固定历史原件的精确路径说明 |
 | [1cf39ef5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1cf39ef572ec7566698754a333c91690277c19f4) | 正常合并 main 新增的异步 Sequence Reader host 两提交，原样保留七文件及两条提交历史 |
 | [3ccca6dd](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3ccca6ddcc52382d29dfa4d3090305cc02983a68) | 修复零概率后继求值、通用 NDU 非负贡献域及 canonical 入口的 generation / 候选覆盖一致性，新增九个回归函数 |
+| [c2cb2f3c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c2cb2f3cecef6e9ef91f349057b08fb6248559a3) | 保存同次 NDU 回执并让硬可行性约束后续 intuition 选择，新增三项 signed composition 回归，发布普通产品调用链审阅 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -132,6 +133,14 @@ y=\sum_i p_i v_i+h(r-\delta y)
 完整枚举分布已经直接微分时，不再为同一概率变化重复添加 score 项。硬动作最大值在唯一活跃分支等适当条件下使用普通梯度，动作并列时采用方向导数或明确的随机策略目标。该路线训练含前向偏好状态及形成费用的折扣期望，效用与终值仍可具有非线性曲率；它与 entropic 目标不同，也不自动产生指数权重或自归一化分母。若偏好扩散退化，直接学习标量价值及其状态梯度，避免仅由 \(Z=\Sigma^\top\nabla V\) 反推未被噪声观测到的偏好影子价格；这一选择仍须通过实际 Bellman / HJB 残差和策略收益验证。
 
 上述结论对应定义明确的有限离散问题。隐式 Euler 的折扣为 \((1+h\delta)^{-1}\)，不是连续时钟折扣 \(e^{-\delta h}\) 的精确等式；调用开始时支付的费用须放在正确时点，不能被统一延后折扣。随机耗时、费用与后继输出须按联合核积分，不能用平均耗时替代随机分母。连续极限和实际模型最优性仍依赖一致性、正确条件核、充分状态与固定评价；已有 entropic 实验不能重新解释为原始仿射 NDU 的联合训练已经完成。
+
+### 精确内层最优组合与外层参数训练
+
+在固定有限状态、合法菜单、时域和可微联合核下，各完整确定策略的原仿射评价 \(J_\pi(\theta)\) 可微，精确内层最优值为 \(J(\theta)=\max_{\pi\in\Pi}J_\pi(\theta)\)。本轮进一步补齐其自含包络证明、反向折扣占用和并列点方向导数的 Bellman 计算，见 [AFFINE_OPTIMAL_POLICY_TRAINING_ZH.md](main_integration_20261220/AFFINE_OPTIMAL_POLICY_TRAINING_ZH.md)。这是经典有限最大值结论的项目特化；既有文稿已给出唯一活动分支的局部提示，此处补齐并列、零概率和近似内层的完整边界。
+
+唯一最优分支时，可固定已选动作索引，沿真实概率、状态、收益及 encoder 路径反传。并列点的单侧方向导数是 \(J'(\theta;d)=\max_{\pi\in I(\theta)}\nabla J_\pi(\theta)^\top d\)；一个分支的梯度不能代表所有方向。任一精确活跃分支的非零精确梯度在开参数域内给出足够小步的上升方向，但零梯度、近似 critic 或任意固定学习率不继承这个保证。小型两步模型的 Fraction 核对得到分支梯度 \(19/80\)、\(-11/80\)，五个并列方向与理论完全一致；近似内层反例则实际使精确最优值下降 \(1/1000\)。
+
+零概率时可直接对有限和求导，无需除以概率；开域内的非负光滑概率在零点有零一阶导数，参数域边界则可能有非零可行单侧导数。后继值、移动菜单和 encoder 改变可实现策略类的影响必须各自有定义。该连接支持训练接口设计，实际神经 actor 尚未达到内层最优时不能省略其应有的策略导数，也不能把有限模型的最优值等同于真实媒体模型的全局最优训练。
 
 ## 4. Merton 类比怎样成为实际控制
 
