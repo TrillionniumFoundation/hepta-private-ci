@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.dyadic64.real-tree.static-interface-review.v1",
+  "scope": "Static source and saved reference schema; no imported model or controller execution",
+  "source_pins": {
+    "adapter": "6523f1269da702d8f3be54c7b53662bae7cb89f9",
+    "tree_base": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+    "tree_pre_correction": "848d3da4d58761fa5b1e37db03955b23f476a634",
+    "tree_final": "a9c4e497b6122a04097b6d2d5dee30fe85f50ab9",
+    "caller": "5e4b0b7414a66ba292151a42d2455d8d97db8117"
+  },
+  "exact_text_and_count_checks": [
+    {
+      "name": "474 original prefix exact",
+      "passed": true
+    },
+    {
+      "name": "builder before recorder unchanged from reviewed848d",
+      "passed": true
+    },
+    {
+      "name": "mask helper unchanged",
+      "passed": true
+    },
+    {
+      "name": "adapter 220 lines",
+      "passed": true
+    },
+    {
+      "name": "final tree715",
+      "passed": true
+    },
+    {
+      "name": "caller292",
+      "passed": true
+    },
+    {
+      "name": "caller final T pin",
+      "passed": true
+    },
+    {
+      "name": "caller adapter pin",
+      "passed": true
+    },
+    {
+      "name": "caller actual dyadic pin",
+      "passed": true
+    },
+    {
+      "name": "corrected markov state explicit",
+      "passed": true
+    },
+    {
+      "name": "event tree count",
+      "passed": true
+    },
+    {
+      "name": "22 complete column effort",
+      "passed": true
+    }
+  ],
+  "saved_reference_checks": {
+    "checks": [
+      {
+        "name": "59 namespace",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 0",
+        "passed": true
+      },
+      {
+        "name": "reference schema 0",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 0",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 1",
+        "passed": true
+      },
+      {
+        "name": "reference schema 1",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 1",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 2",
+        "passed": true
+      },
+      {
+        "name": "reference schema 2",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 2",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 3",
+        "passed": true
+      },
+      {
+        "name": "reference schema 3",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 3",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 4",
+        "passed": true
+      },
+      {
+        "name": "reference schema 4",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 4",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 5",
+        "passed": true
+      },
+      {
+        "name": "reference schema 5",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 5",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 6",
+        "passed": true
+      },
+      {
+        "name": "reference schema 6",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 6",
+        "passed": true
+      },
+      {
+        "name": "fixed tree SHA 7",
+        "passed": true
+      },
+      {
+        "name": "reference schema 7",
+        "passed": true
+      },
+      {
+        "name": "all actual field interfaces 7",
+        "passed": true
+      }
+    ],
+    "count": 25,
+    "XZ_sha256": "27a5632dddea320ed38e48bc64d1fa57162f48482e750319930e97e25a82b130",
+    "ZIP_sha256": "ea21a3415ab3f1cc78d07f63101a8b8bb55ff1d90848827b5dfaca737b10dc67",
+    "new_model_or_score_calls": 0
+  },
+  "semantic_negative_preserved": {
+    "preimage": "848d3da4d58761fa5b1e37db03955b23f476a634",
+    "finding": "New episode_column_tree_record inherited h-only actor markov_state from legacy recorder, although operative counts use declared observation domain and persistent J.",
+    "correction": "Final a9c4e497 adds an explicit markov_state override; old record functions and builder remain byte-identical. New explicit event graph adds 32 lines, reviewed separately."
+  },
+  "execution": {
+    "new_scientific_source_imports": 0,
+    "AST_or_compilation": 0,
+    "controller_function_calls": 0,
+    "model_or_codec_calls": 0,
+    "LP_DP_exp_log": 0,
+    "remote_processes": 0,
+    "ref_writes": 0
+  }
+}

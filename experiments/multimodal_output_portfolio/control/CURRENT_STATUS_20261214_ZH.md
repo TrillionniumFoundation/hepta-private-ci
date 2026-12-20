@@ -1,3 +1,7 @@
+## 递归 NDU 的 288 项实际评价已完成
+
+冻结源 b46b2c5f… 按原 PROCESS 唯一正常执行，exit 0；288 records、5 个原件 688032 B、stdout 230261 checks。RESULT f068e601… 保存两策略域、八输入、三 scenario、两信息变体、三 profile 的完整有理结果。public_history 在均值、递归均值−Var/4、隐式三次目标相对同目标 incumbent 的提升分别约 0.034663414、0.034904083、0.047176551；原物理质量下限保持。只有第三 profile 的算子为 q≤8/9。全部错误 A 仅是已评价端点，未声称任意错误率的新 R 界。正常原件及独立静态审阅见 continuation_20261217/recursive_event_ndu_v1；真实 T/adapter/caller 的独立窄审也已发表，外层 carrier 和实际运行仍待完成。新55开发集下降不因本结果变成通过；本评价固定旧677d law，未重优化新目标或接受部署。
+
 # NDU多模态输出组合：当前状态
 
 本页为当前结论入口。[完整旧进度账](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_P50_FACE_ZH.md)及全部原件、失败记录、源码身份与独立审阅保留。日期式目录沿用原标识，不把设备时钟称作用户当地“今天”。

@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.recursive-public-event-ndu.root-normal-execution.v1",
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/722d298732ac/.audit_tmp/recursive_event_ndu_v1/recursive_event_ndu.py f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a ab177fe7c243289bad91750eaa81debd3571f53a8ee1aa6497c7a83f7d54ccb7 /workspace/scratch/722d298732ac/.audit_tmp/recursive_event_ndu_v1/actual_local_one",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "start": {
+    "chunk_id": "23fa23",
+    "wall_time_seconds": 1.001019739,
+    "session_id": 22434,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "chunk_id": "3c38c5",
+    "wall_time_seconds": 0.000020902,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "{\"complete\": true, \"records\": 288, \"files\": 5, \"checks\": 230261}\n"
+  },
+  "normal_identity_read": {
+    "chunk_id": "986300",
+    "wall_time_seconds": 0.022666605,
+    "exit_code": 0,
+    "original_token_count": 678,
+    "output": "{\"name\": \"ARTIFACT_MANIFEST.json\", \"bytes\": 767, \"sha256\": \"b2adf851748f9e96a376c5eec05202033d9c570724751768e79d18de34d78d24\", \"git_blob\": \"e7e4227c5fd9ad9b4ecda23efb387115d85941b6\"}\n{\"name\": \"INPUT.original.json\", \"bytes\": 6289, \"sha256\": \"ab177fe7c243289bad91750eaa81debd3571f53a8ee1aa6497c7a83f7d54ccb7\", \"git_blob\": \"775fe7e788f3fc86e96b4afcb8e7d54eb3137089\"}\n{\"name\": \"RECEIPT.json\", \"bytes\": 1011, \"sha256\": \"5a5e7cefd1064e02c2677b39f2cddca32d9f7180cf226cfebb38e85beeec268c\", \"git_blob\": \"37733f9eae0b50a61326815fd6b376e67c9d6451\"}\n{\"name\": \"RESULT.json\", \"bytes\": 664665, \"sha256\": \"3306cdb3017f5c643a34c73a1f48e2bff1a02b261790ec47d5bfcca29ede6a77\", \"git_blob\": \"f068e601b347bcf7c29abb20eac1ac849c248910\"}\n{\"name\": \"SOURCE.original.py\", \"bytes\": 15300, \"sha256\": \"f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a\", \"git_blob\": \"b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf\"}\nRECEIPT.json\n{\"checks\":230249,\"complete\":true,\"cpu_seconds\":4.15295276,\"files\":{\"INPUT.original.json\":{\"bytes\":6289,\"git_blob\":\"775fe7e788f3fc86e96b4afcb8e7d54eb3137089\",\"sha256\":\"ab177fe7c243289bad91750eaa81debd3571f53a8ee1aa6497c7a83f7d54ccb7\"},\"RESULT.json\":{\"bytes\":664665,\"git_blob\":\"f068e601b347bcf7c29abb20eac1ac849c248910\",\"sha256\":\"3306cdb3017f5c643a34c73a1f48e2bff1a02b261790ec47d5bfcca29ede6a77\"},\"SOURCE.original.py\":{\"bytes\":15300,\"git_blob\":\"b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf\",\"sha256\":\"f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a\"}},\"input\":{\"bytes\":6289,\"git_blob\":\"775fe7e788f3fc86e96b4afcb8e7d54eb3137089\",\"sha256\":\"ab177fe7c243289bad91750eaa81debd3571f53a8ee1aa6497c7a83f7d54ccb7\"},\"new_model_training_solver_exp_log_random_calls\":0,\"schema\":\"hepta.recursive-public-event-ndu.receipt.v1\",\"source\":{\"bytes\":15300,\"git_blob\":\"b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf\",\"sha256\":\"f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a\"},\"wall_seconds\":4.230961427001603}\n\nARTIFACT_MANIFEST.json\n{\"complete\":true,\"files\":[{\"bytes\":6289,\"git_blob\":\"775fe7e788f3fc86e96b4afcb8e7d54eb3137089\",\"name\":\"INPUT.original.json\",\"sha256\":\"ab177fe7c243289bad91750eaa81debd3571f53a8ee1aa6497c7a83f7d54ccb7\"},{\"bytes\":1011,\"git_blob\":\"37733f9eae0b50a61326815fd6b376e67c9d6451\",\"name\":\"RECEIPT.json\",\"sha256\":\"5a5e7cefd1064e02c2677b39f2cddca32d9f7180cf226cfebb38e85beeec268c\"},{\"bytes\":664665,\"git_blob\":\"f068e601b347bcf7c29abb20eac1ac849c248910\",\"name\":\"RESULT.json\",\"sha256\":\"3306cdb3017f5c643a34c73a1f48e2bff1a02b261790ec47d5bfcca29ede6a77\"},{\"bytes\":15300,\"git_blob\":\"b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf\",\"name\":\"SOURCE.original.py\",\"sha256\":\"f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a\"}],\"schema\":\"hepta.recursive-public-event-ndu.manifest.v1\"}\n\n"
+  },
+  "numeric_read": {
+    "chunk_id": "829b3b",
+    "wall_time_seconds": 0.118785146,
+    "exit_code": 0,
+    "original_token_count": 570,
+    "output": "actor_feature implicit_cubic_q8over9 all_preaction_errors_A value 0.640515502526557 gain 0.047007589719688\nactor_feature mean all_preaction_errors_A value 0.756782635898190 gain 0.034455093677963\nactor_feature recursive_mean_variance all_preaction_errors_A value 0.756065122429082 gain 0.034688471286501\nactor_feature implicit_cubic_q8over9 incumbent value 0.593507912806869 gain -0.000000000000000\nactor_feature mean incumbent value 0.722327542220228 gain 0.000000000000000\nactor_feature recursive_mean_variance incumbent value 0.721376651142581 gain 0.000000000000000\nactor_feature implicit_cubic_q8over9 successful_uniform_word value 0.640555081900118 gain 0.047047169093249\nactor_feature mean successful_uniform_word value 0.756831442745852 gain 0.034503900525624\nactor_feature recursive_mean_variance successful_uniform_word value 0.756115590662240 gain 0.034738939519659\npublic_history implicit_cubic_q8over9 all_preaction_errors_A value 0.640528001444010 gain 0.047020088637142\npublic_history mean all_preaction_errors_A value 0.756797905070215 gain 0.034470362849987\npublic_history recursive_mean_variance all_preaction_errors_A value 0.756080992906755 gain 0.034704341764174\npublic_history implicit_cubic_q8over9 incumbent value 0.593507912806869 gain -0.000000000000000\npublic_history mean incumbent value 0.722327542220228 gain 0.000000000000000\npublic_history recursive_mean_variance incumbent value 0.721376651142581 gain 0.000000000000000\npublic_history implicit_cubic_q8over9 successful_uniform_word value 0.640684463319536 gain 0.047176550512667\npublic_history mean successful_uniform_word value 0.756990955868985 gain 0.034663413648758\npublic_history recursive_mean_variance successful_uniform_word value 0.756280734568414 gain 0.034904083425833\nvisible-minus-hidden public_history implicit_cubic_q8over9 2.0078859709607935e-08 2.0078859709607938e-08\nvisible-minus-hidden public_history mean 0.0 0.0\nvisible-minus-hidden public_history recursive_mean_variance 1.1145409376202814e-08 1.1145409376202814e-08\nvisible-minus-hidden actor_feature implicit_cubic_q8over9 1.2912076252473588e-08 1.291207625247359e-08\nvisible-minus-hidden actor_feature mean 0.0 0.0\nvisible-minus-hidden actor_feature recursive_mean_variance 7.3373346650475955e-09 7.3373346650475955e-09\n"
+  },
+  "scientific_start_attempts": 1,
+  "automatic_retry": false,
+  "files": [
+    {
+      "name": "RESULT.json",
+      "sha": "f068e601b347bcf7c29abb20eac1ac849c248910"
+    },
+    {
+      "name": "RECEIPT.json",
+      "sha": "37733f9eae0b50a61326815fd6b376e67c9d6451"
+    },
+    {
+      "name": "ARTIFACT_MANIFEST.json",
+      "sha": "e7e4227c5fd9ad9b4ecda23efb387115d85941b6"
+    },
+    {
+      "name": "SOURCE.original.py",
+      "sha": "b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf"
+    },
+    {
+      "name": "INPUT.original.json",
+      "sha": "775fe7e788f3fc86e96b4afcb8e7d54eb3137089"
+    }
+  ],
+  "actual_status": "COMPLETE_EXIT_ZERO",
+  "new_model_or_optimizer_runs": 0,
+  "live_T_caller_executed": false
+}
