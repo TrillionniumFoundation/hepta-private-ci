@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.ndu.transport-review.v1",
+  "cases": [
+    {
+      "case": "complete",
+      "passed": true,
+      "accepted": true,
+      "error_type": null,
+      "network_calls": 0
+    },
+    {
+      "case": "declared_complete",
+      "passed": true,
+      "accepted": true,
+      "error_type": null,
+      "network_calls": 0
+    },
+    {
+      "case": "truncated",
+      "passed": true,
+      "accepted": false,
+      "error_type": "AssertionError",
+      "network_calls": 0
+    },
+    {
+      "case": "corrupted",
+      "passed": true,
+      "accepted": false,
+      "error_type": "AssertionError",
+      "network_calls": 0
+    },
+    {
+      "case": "oversized",
+      "passed": true,
+      "accepted": false,
+      "error_type": "AssertionError",
+      "network_calls": 0
+    },
+    {
+      "case": "declared_wrong_size",
+      "passed": true,
+      "accepted": false,
+      "error_type": "AssertionError",
+      "network_calls": 0
+    },
+    {
+      "case": "declared_invalid_size",
+      "passed": true,
+      "accepted": false,
+      "error_type": "ValueError",
+      "network_calls": 0
+    },
+    {
+      "case": "expired",
+      "passed": true,
+      "accepted": false,
+      "error_type": "AssertionError",
+      "network_calls": 0
+    },
+    {
+      "case": "http_error",
+      "passed": true,
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "network_calls": 0
+    }
+  ],
+  "source_sha256": "d4494165279af35a40dd271b91c366155fa7dc944312fc8386aa687bef43ab12",
+  "scientific_plan_unchanged": true,
+  "inherited_limits_modified": false,
+  "model_calls": 0,
+  "claim": "Transport admission only; no GPU or model result."
+}

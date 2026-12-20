@@ -93,5 +93,19 @@
     "requested_accelerator": "T4",
     "timeout_seconds": 600
   },
-  "schema": "hepta.ndu.generative-text-cell-development-pilot.v1"
+  "schema": "hepta.ndu.generative-text-cell-development-pilot.v1",
+  "transport": {
+    "download_deadline_seconds": 180,
+    "existing_resource_limits_changed": false,
+    "minimum_address_space_bytes": 8589934592,
+    "model_weight_file_written": false,
+    "previous_trial": "v1 failed before generation, file too large; all original artifacts retained and runtime released",
+    "schema": "hepta.ndu.bounded-public-weight-memory-load.v1",
+    "scientific_model_prompt_seed_settings_changed": false,
+    "weight": {
+      "bytes": 1503300328,
+      "path": "model.safetensors",
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    }
+  }
 }

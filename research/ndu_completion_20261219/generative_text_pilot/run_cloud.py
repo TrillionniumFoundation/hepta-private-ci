@@ -1,5 +1,8 @@
 """Frozen text-cell pilot; PLAN, INPUTS and SOURCE_SHA256 supplied by bundler."""
 import hashlib
+import gc
+import io
+import resource
 import importlib.metadata as metadata
 import json
 import os
@@ -68,6 +71,30 @@ def observable_and_project(text, damaged):
                            "ascii_valid": candidate.isascii()}}
 
 
+def download_verified_bytes(url, weight, client, deadline_seconds):
+    """Bound a public response in RAM and verify its complete pinned identity."""
+    expected_bytes = weight["bytes"]
+    buffer = io.BytesIO()
+    digest = hashlib.sha256()
+    received = 0
+    deadline = time.monotonic()+deadline_seconds
+    with client.get(url, stream=True, timeout=(10, 60)) as response:
+        response.raise_for_status()
+        declared = response.headers.get("Content-Length")
+        if declared is not None:
+            assert int(declared) == expected_bytes, "Pinned model size differs"
+        for block in response.iter_content(chunk_size=4*1024*1024):
+            assert time.monotonic() <= deadline, "Bounded model download expired"
+            if not block:
+                continue
+            received += len(block)
+            assert received <= expected_bytes, "Pinned model byte bound exceeded"
+            digest.update(block)
+            buffer.write(block)
+    assert received == expected_bytes and digest.hexdigest() == weight["sha256"], "Pinned model identity differs"
+    return buffer.getvalue()
+
+
 write("OUTPUTS.json", {"schema":"hepta.ndu.generative-text-payloads.v1", "records":[], "complete":False})
 write("MODEL_MANIFEST.json", {"model":PLAN["model"], "files":[], "complete":False})
 write("PREDICTIONS_FIXED_BEFORE_SCORING.json", {"outputs_fixed":False, "model_calls":0})
@@ -92,8 +119,10 @@ try:
     import transformers
     import huggingface_hub
     import safetensors
-    from huggingface_hub import snapshot_download
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from huggingface_hub import snapshot_download, hf_hub_url
+    from safetensors.torch import load as load_safetensors_bytes
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, GenerationConfig
+    import requests
     manifest["libraries"] = {key: metadata.version(key) for key in PLAN["libraries"]}
     actual_versions = {"transformers":transformers.__version__, "huggingface-hub":huggingface_hub.__version__, "safetensors":safetensors.__version__}
     assert all(actual_versions[key] == PLAN["libraries"][key] for key in actual_versions)
@@ -105,12 +134,19 @@ try:
                           "capability": list(torch.cuda.get_device_capability(0)),
                           "total_memory_bytes": torch.cuda.get_device_properties(0).total_memory,
                           "torch_cuda": torch.version.cuda}
+    # Record inherited controls without changing them. RAM and output files are
+    # distinct resources; the public bytes API does not create a model weight file.
+    manifest["inherited_resource_limits"] = {
+        name: list(resource.getrlimit(getattr(resource, name)))
+        for name in ("RLIMIT_AS", "RLIMIT_DATA", "RLIMIT_FSIZE", "RLIMIT_CPU")
+    }
+    address_limit = resource.getrlimit(resource.RLIMIT_AS)[0]
+    assert address_limit == resource.RLIM_INFINITY or address_limit >= PLAN["transport"]["minimum_address_space_bytes"]
     checkpoint("download_pinned_public_model")
     downloaded = time.perf_counter()
     model_path = Path(snapshot_download(PLAN["model"]["id"], revision=PLAN["model"]["revision"],
                      token=False, cache_dir=str(OUT/"model_cache"),
-                     allow_patterns=["*.json", "*.safetensors", "merges.txt", "vocab.json", "LICENSE", "README.md"]))
-    manifest["download_seconds"] = time.perf_counter()-downloaded
+                     allow_patterns=["*.json", "merges.txt", "vocab.json", "LICENSE", "README.md"]))
     model_files = []
     for path in sorted(model_path.rglob("*")):
         if path.is_file():
@@ -119,12 +155,33 @@ try:
                 for block in iter(lambda: handle.read(4*1024*1024), b""): digest.update(block)
             model_files.append({"path": str(path.relative_to(model_path)), "bytes": path.stat().st_size,
                                 "sha256": digest.hexdigest()})
-    write("MODEL_MANIFEST.json", {"model": PLAN["model"], "files": model_files, "complete":True})
+    weight = PLAN["transport"]["weight"]
+    weight_url = hf_hub_url(PLAN["model"]["id"], weight["path"], revision=PLAN["model"]["revision"])
+    weight_bytes = download_verified_bytes(weight_url, weight, requests,
+                                          PLAN["transport"]["download_deadline_seconds"])
+    received = len(weight_bytes)
+    model_files.append(dict(weight, storage="bounded RAM; no weight file created"))
+    manifest["download_seconds"] = time.perf_counter()-downloaded
+    manifest["downloaded_weight_bytes"] = received
+    write("MODEL_MANIFEST.json", {"model": PLAN["model"], "files": model_files, "complete":True,
+                                  "weight_storage":"bounded RAM"})
     checkpoint("load_model")
     loading = time.perf_counter()
     tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=False, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(model_path, torch_dtype=torch.float16,
-             attn_implementation="sdpa", trust_remote_code=False, local_files_only=True).to("cuda").eval()
+    config = AutoConfig.from_pretrained(model_path, trust_remote_code=False, local_files_only=True)
+    state_dict = load_safetensors_bytes(weight_bytes)
+    del weight_bytes
+    model, loading_info = AutoModelForCausalLM.from_pretrained(None, config=config,
+             state_dict=state_dict, torch_dtype=torch.float16, output_loading_info=True,
+             low_cpu_mem_usage=False, attn_implementation="sdpa", trust_remote_code=False,
+             local_files_only=True)
+    manifest["model_loading_info"] = loading_info
+    assert all(not loading_info.get(key) for key in
+               ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")), "Incomplete model weights"
+    del state_dict
+    gc.collect()
+    model.generation_config = GenerationConfig.from_pretrained(model_path, local_files_only=True)
+    model = model.to("cuda").eval()
     torch.cuda.synchronize()
     manifest["load_seconds"] = time.perf_counter()-loading
     manifest["actual_parameter_count"] = sum(p.numel() for p in model.parameters())
@@ -201,6 +258,7 @@ except Exception as error:
                   for f in traceback.extract_tb(error.__traceback__)]}
 finally:
     manifest["wall_seconds"] = time.perf_counter()-started
+    manifest["max_rss_native_units"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     checkpoint(stage)
     print(json.dumps({"passed":manifest["passed"], "stage":stage, "output_retained_calls":len(records),
                       "wall_seconds":manifest["wall_seconds"]}), flush=True)
