@@ -175,6 +175,12 @@ pub(super) fn restart_stopped_config(
         stopped.generation,
         AgentLifecycle::Starting,
     )?;
+    let recovery_root = identity
+        .fleet_root
+        .parent()
+        .ok_or("original fixture root")?;
+    let (recovery_frontier, recovery_trust) =
+        super::evidence_recovery::existing_files(recovery_root, &identity.agent_id);
     Ok(AgentdConfig::load(
         identity.fleet_root.clone(),
         identity.agent_id.clone(),
@@ -183,7 +189,8 @@ pub(super) fn restart_stopped_config(
         identity.run_root.clone(),
         identity.home_root.clone(),
         identity.workspace.clone(),
-    )?)
+    )?
+    .with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust))
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

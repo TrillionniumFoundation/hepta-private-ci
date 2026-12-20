@@ -40,6 +40,24 @@ impl Drop for Fixture {
     }
 }
 
+// Observe the original locked file at the original assertion points. A second
+// pathname open cannot read through the live owner's mandatory Windows lock.
+fn locked_fixture_bytes(writer: &mut NeuronMetricsGroupCommitWriterV1) -> Vec<u8> {
+    let position = writer.file.stream_position().expect("fixture cursor");
+    writer.file.rewind().expect("fixture rewind");
+    let mut bytes = Vec::new();
+    (&mut writer.file)
+        .take((MAX_LEDGER_BYTES + 1) as u64)
+        .read_to_end(&mut bytes)
+        .expect("fixture bytes");
+    writer
+        .file
+        .seek(SeekFrom::Start(position))
+        .expect("restore fixture cursor");
+    assert!(bytes.len() <= MAX_LEDGER_BYTES);
+    bytes
+}
+
 fn d(name: &str) -> Digest32 {
     Digest32::of_bytes(name.as_bytes())
 }
@@ -96,9 +114,9 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
+    let bytes = locked_fixture_bytes(&mut writer);
     drop(writer);
-    let writer = fixture.open();
+    let mut writer = fixture.open();
     assert_eq!(
         writer
             .recorded_execution(legacy.plan_digest)
@@ -112,7 +130,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(locked_fixture_bytes(&mut writer), bytes);
 }
 
 #[test]

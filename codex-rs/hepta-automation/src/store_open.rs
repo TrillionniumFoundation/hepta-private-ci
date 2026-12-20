@@ -68,7 +68,7 @@ pub(super) async fn migrate_owner(
     if existing_schema.is_some_and(|schema| !catalog.supports_schema(schema)) {
         return Err(AutomationError::Corrupt);
     }
-    let migrator = catalog.migrator();
+    let migrator = catalog.migrator()?;
     reconcile_legacy_migration_ids_catalog(&mut transaction, migrator).await?;
     migrator
         .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)

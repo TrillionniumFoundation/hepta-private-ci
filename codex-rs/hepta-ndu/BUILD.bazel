@@ -3,4 +3,7 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-ndu",
     crate_name = "codex_hepta_ndu",
+    unit_test_dependency_replacements = {
+        "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
+    },
 )

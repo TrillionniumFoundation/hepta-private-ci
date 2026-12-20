@@ -70,6 +70,7 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::start_streaming_sse_server;
 use core_test_support::test_codex::TestCodex;
+use core_test_support::test_codex::TestCodexBuilder;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
@@ -386,8 +387,29 @@ async fn wait_for_path(path: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
+// These fresh CODEX/SQLite homes are storage owners, so create them with
+// the required private Unix permissions before any state or dispatch lock opens.
+fn private_queue_home() -> std::io::Result<TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir()
+    }
+    #[cfg(not(unix))]
+    {
+        tempfile::tempdir()
+    }
+}
+
+fn queue_test_codex() -> anyhow::Result<TestCodexBuilder> {
+    Ok(test_codex().with_home(Arc::new(private_queue_home()?)))
+}
+
 async fn test_queue() -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
-    let home = tempfile::tempdir()?;
+    let home = private_queue_home()?;
     let sqlite = SqliteConfig::new_for_testing(home.path().abs());
     let runtime = StateRuntime::init(sqlite.clone(), "test-provider".to_string()).await?;
     let queue: Arc<dyn QueueStore> = Arc::new(LocalQueueStore::new(runtime));
@@ -397,7 +419,7 @@ async fn test_queue() -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
 async fn test_queue_with_capacity(
     capacity: NonZeroUsize,
 ) -> anyhow::Result<(Arc<dyn QueueStore>, TempDir)> {
-    let home = tempfile::tempdir()?;
+    let home = private_queue_home()?;
     let sqlite = SqliteConfig::new_for_testing(home.path().abs());
     let runtime = StateRuntime::init(sqlite.clone(), "test-provider".to_string()).await?;
     let queue: Arc<dyn QueueStore> = Arc::new(LocalQueueStore::with_capacity(runtime, capacity));
@@ -899,7 +921,7 @@ async fn exact_reconcile_is_one_idempotent_queue_admission() -> anyhow::Result<(
 async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     let response = responses::mount_sse_once(&server, responses::sse_completed("one-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -983,7 +1005,7 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_windows_cmd_shell()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -1099,7 +1121,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_windows_cmd_shell()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -1210,7 +1232,7 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("panic-safe-owner")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1330,7 +1352,7 @@ async fn reserved_to_persisted_legacy_row_deletion_emits_queue_changed() -> anyh
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("already-persisted")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1392,7 +1414,7 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("persisted-before-crash"))
             .await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1633,7 +1655,7 @@ async fn starting_a_selected_item_preserves_the_remaining_queue() -> anyhow::Res
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("selected-turn")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     let service = QueuedItemService::new(
@@ -1680,7 +1702,7 @@ async fn persisted_admission_reconciles_compressed_rollout() -> anyhow::Result<(
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -1759,7 +1781,7 @@ async fn persisted_client_id_with_conflicting_payload_fails_closed_from_compress
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -1842,7 +1864,7 @@ async fn legacy_client_id_without_payload_digest_is_readable_but_cannot_join() -
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -1924,7 +1946,7 @@ async fn exact_and_legacy_bindings_for_the_same_turn_join_once() -> anyhow::Resu
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("durable-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2017,7 +2039,7 @@ async fn same_client_id_bound_to_two_turns_is_ambiguous_and_fails_closed() -> an
         ],
     )
     .await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2083,7 +2105,7 @@ async fn same_client_id_bound_to_two_turns_is_ambiguous_and_fails_closed() -> an
 async fn corrupt_rollout_blocks_queue_replay_and_preserves_the_item() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     let response = responses::mount_sse_once(&server, responses::sse_completed("seed-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2138,7 +2160,7 @@ async fn duplicate_queued_client_ids_dispatch_to_core_once() -> anyhow::Result<(
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("single-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_history_mode(ThreadHistoryMode::Paginated)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2190,7 +2212,7 @@ async fn conflicting_queued_client_ids_fail_closed_before_core_submission() -> a
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2249,7 +2271,9 @@ async fn starting_a_selected_item_while_active_leaves_it_queued() -> anyhow::Res
         },
     ]])
     .await;
-    let test = test_codex().build_with_streaming_server(&server).await?;
+    let test = queue_test_codex()?
+        .build_with_streaming_server(&server)
+        .await?;
     let thread_id = test.session_configured.thread_id;
     let service = QueuedItemService::new(
         loaded_thread_queue(&test)?,
@@ -2305,7 +2329,7 @@ async fn interrupted_turns_pause_queued_messages_but_failed_turns_drain_them() -
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("failed-follow-up")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     let service = QueuedItemService::new(
@@ -2349,7 +2373,7 @@ async fn registered_queue_lifecycle_starts_messages_in_fifo_order() -> anyhow::R
     )
     .await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(extensions)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2414,7 +2438,7 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
     )
     .await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(extensions)
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -2542,7 +2566,7 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_windows_cmd_shell()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
@@ -2598,7 +2622,7 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     let server = start_mock_server().await;
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_windows_cmd_shell()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -2853,7 +2877,7 @@ async fn invalid_head_is_skipped_and_a_live_user_turn_is_accepted() -> anyhow::R
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("queued-turn")).await;
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
         .await?;
@@ -2899,7 +2923,7 @@ async fn invalid_head_is_skipped_and_a_live_user_turn_is_accepted() -> anyhow::R
 async fn resumed_idle_dispatches_input_without_a_loaded_manager() -> anyhow::Result<()> {
     let server = start_mock_server().await;
     responses::mount_sse_once(&server, responses::sse_completed("resumed-turn")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = queue_test_codex()?.build_with_auto_env(&server).await?;
     let thread_id = test.session_configured.thread_id;
     let queue = loaded_thread_queue(&test)?;
     QueuedItemService::new(
@@ -2958,7 +2982,7 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         entered: Arc::clone(&entered),
         release: Arc::clone(&release),
     }));
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(Arc::new(extensions.build()))
         .with_config(|config| config.include_environment_context = false)
         .build_with_auto_env(&server)
@@ -3027,11 +3051,17 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         assert_eq!(vec![queued.clone()], queue.list(thread_id).await?);
         assert_eq!(1, responses.requests().len());
 
-        // Core publishes A's TurnComplete before entering its idle callbacks.
-        // Consume that exact completion while the gate still holds, so the
-        // next observed completion proves that the deferred B actually ran.
-        // The shared event helper also waits for the finish owner. This raw
-        // observation must return while our idle gate still holds that owner.
+        // Public TurnComplete delivery waits for its exact finish owner,
+        // including this idle callback. Capture the current fence while the
+        // gate holds it, then release the gate before awaiting that owner.
+        let initial_finish = test
+            .codex
+            .pending_admission_fence_completion()
+            .context("the held initial idle gate must retain its finish owner")?;
+        release.notify_one();
+        initial_finish.await;
+
+        // Consume A's exact completion before observing the deferred B turn.
         let initial_turn_id = loop {
             let event = test.codex.next_event().await?;
             if let EventMsg::TurnComplete(completed) = event.msg {
@@ -3044,12 +3074,6 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
                 turn_id: initial_turn_id.clone(),
             }
         );
-        let initial_finish = test
-            .codex
-            .pending_normal_turn_finish_completion(&initial_turn_id)
-            .context("the held initial idle gate must retain its finish owner")?;
-        release.notify_one();
-        initial_finish.await;
         let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
             EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
                 assert!(completed.error.is_none(), "queued turn did not succeed");
@@ -3131,7 +3155,7 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         release: Arc::clone(&release),
     }));
     extensions.thread_lifecycle_contributor(installed.clone());
-    let test = test_codex()
+    let test = queue_test_codex()?
         .with_extensions(Arc::new(extensions.build()))
         .with_config(|config| config.include_environment_context = false)
         .build_with_streaming_server(&server)
@@ -3159,24 +3183,11 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
             .await?;
         phase = "waiting for the initial idle contributor";
         entered.notified().await;
-        phase = "observing the initial completion while its idle gate is held";
-        // The shared event helper also waits for the finish owner. This raw
-        // observation must return while our idle gate still holds that owner.
-        let initial_turn_id = loop {
-            let event = test.codex.next_event().await?;
-            if let EventMsg::TurnComplete(completed) = event.msg {
-                break completed.turn_id;
-            }
-        };
-        assert_eq!(
-            initial_submission,
-            TurnInputSubmission::Started {
-                turn_id: initial_turn_id.clone(),
-            }
-        );
+        // The public terminal event also waits for this finish owner. Observe
+        // its current fence without awaiting the event inside its idle gate.
         let initial_finish = test
             .codex
-            .pending_normal_turn_finish_completion(&initial_turn_id)
+            .pending_admission_fence_completion()
             .context("the held initial idle gate must retain its finish owner")?;
         let completion = test
             .codex
@@ -3204,6 +3215,19 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         release.notify_one();
         phase = "waiting for the initial finish owner after releasing its idle gate";
         initial_finish.await;
+        phase = "observing the initial completion after releasing its idle gate";
+        let initial_turn_id = loop {
+            let event = test.codex.next_event().await?;
+            if let EventMsg::TurnComplete(completed) = event.msg {
+                break completed.turn_id;
+            }
+        };
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
         phase = "waiting for deferred automatic admission after queued input";
 
         assert_eq!(

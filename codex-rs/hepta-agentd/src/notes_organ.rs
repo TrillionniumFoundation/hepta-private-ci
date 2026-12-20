@@ -68,6 +68,25 @@ async fn run_notes_organ_inner(
         ));
     }
     config.require_finite_notes_profile()?;
+    // Finite Notes also consumes the same AuthBus evidence lineage. It must
+    // enter through the identical authenticated image and close barrier.
+    let evidence = crate::evidence_frontier_v4::load_evidence_recovery_for_config(&config)?
+        .open(config.identity())
+        .await?;
+    let result =
+        run_notes_organ_with_admitted_store(config, root, previous, root_control, evidence.clone())
+            .await;
+    evidence.close().await;
+    result
+}
+
+async fn run_notes_organ_with_admitted_store(
+    config: AgentdConfig,
+    root: Arc<AgentdRootAuthoritySession>,
+    previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
+    root_control: Option<OwnedFd>,
+    evidence: codex_hepta_evidence::HeptaEvidenceStore,
+) -> Result<(), AgentdError> {
     let host = config.production_writer_host().ok_or_else(|| {
         AgentdError::Invalid("Notes Organ requires its recovered original writer".into())
     })?;
@@ -119,7 +138,10 @@ async fn run_notes_organ_inner(
     state.attach_production_operations(Arc::clone(&host))?;
     state.check_notes_organ_authority()?;
     state.refresh_generation()?;
-    let authbus = crate::authbus_ingress::TextIngress::open(&identity, trust, checkpoint).await?;
+    let authbus = crate::authbus_ingress::TextIngress::open_with_admitted_store(
+        &identity, trust, checkpoint, evidence,
+    )
+    .await?;
     state.refresh_generation()?;
     state.check_notes_organ_authority()?;
     state.authbus.set(Arc::new(authbus)).map_err(|_| {

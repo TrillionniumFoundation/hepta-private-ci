@@ -113,7 +113,9 @@ mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
+mod evidence_frontier_v4;
 mod evidence_host;
+mod evidence_image_preparation;
 mod evidence_trust;
 #[cfg(target_os = "linux")]
 mod final_use_issuer;
@@ -543,7 +545,14 @@ pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
+pub use evidence_frontier_v4::EvidenceRecoveryFrontierV4;
+pub use evidence_frontier_v4::evidence_recovery_frontier_v4_signing_bytes;
+pub use evidence_frontier_v4::preflight_evidence_recovery;
+pub use evidence_frontier_v4::preflight_evidence_recovery_paths;
 pub use evidence_host::kernel_evidence_claims;
+pub use evidence_image_preparation::EvidenceRecoveryImageMode;
+pub use evidence_image_preparation::PreparedEvidenceRecoveryImage;
+pub use evidence_image_preparation::prepare_evidence_recovery_image;
 #[cfg(target_os = "linux")]
 pub use final_use_issuer::AgentdFinalUseIssuerError;
 #[cfg(target_os = "linux")]

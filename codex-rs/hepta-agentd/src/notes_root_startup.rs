@@ -163,6 +163,8 @@ impl AgentdNotesProductionLaunch {
     pub async fn run(self, config: AgentdConfig) -> Result<(), AgentdError> {
         config.require_unconfigured_production_hosts()?;
         remaining(self.deadline)?;
+        crate::preflight_evidence_recovery(&config).await?;
+        remaining(self.deadline)?;
         let AgentdRootProductionInputs {
             session,
             checkpoint,

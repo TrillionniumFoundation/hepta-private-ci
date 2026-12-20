@@ -43,6 +43,8 @@ pub fn retain(path: &Path, value: &impl Serialize) -> anyhow::Result<()> {
 
 pub async fn prepare(root: &Path) -> anyhow::Result<()> {
     std::fs::create_dir(root)?;
+    let canonical_root = root.canonicalize()?;
+    let root = canonical_root.as_path();
     let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet.clone())?;
     let workspace = root.join("workspace");
@@ -52,29 +54,41 @@ pub async fn prepare(root: &Path) -> anyhow::Result<()> {
         WorkspaceBinding::new(&workspace, &fleet)?,
         ResourceBudget::local_default(),
     )?)?;
-    registry.compare_and_transition(
-        &owner()?,
-        /*expected_generation*/ 0,
-        AgentLifecycle::Starting,
-    )?;
+    // Keep the actual registered owner stopped while its two database images
+    // are prepared. The operator must independently sign the unsigned Evidence
+    // facts; the run command adopts those files before opening mutable owners.
     let store = CognitiveStore::open(&record.layout).await?;
     let anchor = store.recovery_anchor().await?;
     // Complete the database handoff before publishing the retained logical cut.
     store.close().await;
     retain(&root.join("anchor.json"), &anchor)?;
+    let evidence_image = codex_hepta_agentd::prepare_evidence_recovery_image(
+        &root.join("fleet"),
+        &owner()?,
+        record.lifecycle.generation,
+        codex_hepta_agentd::EvidenceRecoveryImageMode::Initialize,
+    )
+    .await?;
+    retain(&root.join("evidence-image.json"), &evidence_image)?;
     let hash = Digest32::of_bytes(&std::fs::read(root.join("anchor.json"))?).to_string();
     retain(
         &root.join("prepare.json"),
-        &serde_json::json!({"anchor_sha256": hash, "source_owner": "actual CognitiveStore", "authority": "controlled qualification issuer", "production_qualified": false}),
+        &serde_json::json!({"anchor_sha256": hash, "source_owner": "actual CognitiveStore", "authority": "controlled qualification issuer", "production_qualified": false, "evidence_image": "evidence-image.json", "recovery_authority_supplied_externally": true}),
     )?;
     println!(
         "{}",
-        serde_json::json!({"prepared": root, "anchor_sha256": hash})
+        serde_json::json!({"prepared": root, "anchor_sha256": hash, "agent_id": record.manifest.agent_id, "registry_generation": record.lifecycle.generation, "unsigned_evidence_image": root.join("evidence-image.json")})
     );
     Ok(())
 }
 
-pub fn config(root: &Path) -> anyhow::Result<(AgentdConfig, FleetRegistry)> {
+pub fn config(
+    root: &Path,
+    recovery_frontier: &Path,
+    recovery_trust: &Path,
+) -> anyhow::Result<(AgentdConfig, FleetRegistry)> {
+    let canonical_root = root.canonicalize()?;
+    let root = canonical_root.as_path();
     let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::open_existing(fleet)?;
     let record = registry
@@ -82,6 +96,15 @@ pub fn config(root: &Path) -> anyhow::Result<(AgentdConfig, FleetRegistry)> {
         .agent(&owner()?)
         .cloned()
         .ok_or_else(|| anyhow::anyhow!("registered owner absent"))?;
+    anyhow::ensure!(
+        record.lifecycle.lifecycle == AgentLifecycle::Stopped && record.lifecycle.generation == 0,
+        "prepared original owner must still be stopped at generation zero"
+    );
+    registry.compare_and_transition(
+        &owner()?,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let config = AgentdConfig::load(
         root.join("fleet"),
         owner()?,
@@ -90,7 +113,8 @@ pub fn config(root: &Path) -> anyhow::Result<(AgentdConfig, FleetRegistry)> {
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
         root.join("workspace"),
-    )?;
+    )?
+    .with_evidence_recovery_frontier_files(recovery_frontier.to_owned(), recovery_trust.to_owned());
     Ok((config, registry))
 }
 

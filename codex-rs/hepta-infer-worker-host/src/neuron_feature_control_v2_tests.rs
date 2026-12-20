@@ -15,13 +15,44 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use std::cell::Ref;
+use std::cell::RefCell;
 use std::collections::BTreeSet;
+#[cfg(unix)]
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::sync::Arc;
 
 const Q: i64 = 1 << 24;
 const WEIGHTS: [i64; 4] = [Q, Q / 2, -Q / 4, Q];
+const MAX_FIXTURE_JOURNAL_BYTES: usize = 1024 * 1024;
+
+// Duplicate the supplied file object before the production writer takes
+// ownership. Fixture access is sequential and restores the shared cursor;
+// it never reopens the locked pathname or unlocks the owner.
+fn fixture_file_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
+    let position = file.stream_position()?;
+    let read = (|| {
+        let length = file.metadata()?.len();
+        if length > MAX_FIXTURE_JOURNAL_BYTES as u64 {
+            return Err(std::io::Error::other("fixture journal exceeds byte bound"));
+        }
+        file.rewind()?;
+        let mut bytes = vec![0; length as usize];
+        file.read_exact(&mut bytes)?;
+        let mut extra = [0];
+        if file.read(&mut extra)? != 0 || file.metadata()?.len() != length {
+            return Err(std::io::Error::other("fixture journal changed during read"));
+        }
+        Ok(bytes)
+    })();
+    file.seek(SeekFrom::Start(position))?;
+    read
+}
 
 fn id(name: &str) -> StableId {
     StableId::new(name).expect("id")
@@ -56,6 +87,7 @@ struct Fixture {
     key: SigningKey,
     now: u64,
     plan: NeuronFeaturePlanV2,
+    metrics_observation: RefCell<Option<File>>,
 }
 
 impl Fixture {
@@ -91,6 +123,7 @@ impl Fixture {
         };
         Self {
             root: tempfile::tempdir().expect("root"),
+            metrics_observation: RefCell::default(),
             key: SigningKey::from_bytes(&[23; 32]),
             now,
             plan: NeuronFeaturePlanV2::freeze(
@@ -132,7 +165,8 @@ impl Fixture {
             .truncate(false)
             .open(self.root.path().join("metrics"))
             .expect("metrics file");
-        NeuronMicrobatchWorkerV1::new_authorized(
+        let observation = file.try_clone().expect("same metrics file object");
+        let worker = NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
             d("scope"),
@@ -140,7 +174,15 @@ impl Fixture {
                 .expect("metrics"),
             authority.clone(),
         )
-        .expect("worker")
+        .expect("worker");
+        *self.metrics_observation.borrow_mut() = Some(observation);
+        worker
+    }
+
+    fn metrics_file(&self) -> Ref<'_, File> {
+        Ref::map(self.metrics_observation.borrow(), |file| {
+            file.as_ref().expect("fixture worker metrics file")
+        })
     }
 
     fn assign(&self, control: &mut DurableInferenceControl) {
@@ -233,7 +275,7 @@ enum Fault {
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -270,14 +312,18 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(file) => {
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
-                file.write_all(&[0]).expect("partial trailing frame");
-                file.sync_all().expect("sync fixture tail");
+                let mut file = file;
+                let position = file.stream_position().expect("fixture metrics cursor");
+                let append = (|| -> std::io::Result<()> {
+                    file.seek(SeekFrom::End(0))?;
+                    file.write_all(&[0])?;
+                    file.sync_all()
+                })();
+                let restore = file.seek(SeekFrom::Start(position));
+                append.expect("synced partial trailing frame");
+                restore.expect("restore fixture metrics cursor");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
@@ -321,7 +367,9 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    let bytes = control
+        .qualification_file_bytes(MAX_FIXTURE_JOURNAL_BYTES)
+        .expect("bytes");
     drop(worker);
     drop(control);
     drop(authority);
@@ -345,7 +393,9 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
         FinalUseError::AlreadyClaimed
     );
     assert_eq!(
-        fs::read(fixture.root.path().join("control")).expect("bytes"),
+        control
+            .qualification_file_bytes(MAX_FIXTURE_JOURNAL_BYTES)
+            .expect("bytes"),
         bytes
     );
 }

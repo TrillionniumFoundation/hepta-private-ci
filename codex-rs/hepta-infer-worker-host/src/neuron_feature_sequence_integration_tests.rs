@@ -216,8 +216,10 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         let authority = fixture.authority();
         let mut worker = fixture.worker(&authority);
         let mut control = fixture.control();
-        let before = fs::read(fixture.root.path().join("control")).expect("control bytes");
-        let metric_before = fs::read(fixture.root.path().join("metrics")).expect("metrics bytes");
+        let before = control
+            .qualification_file_bytes(MAX_FIXTURE_JOURNAL_BYTES)
+            .expect("control bytes");
+        let metric_before = fixture_file_bytes(&fixture.metrics_file()).expect("metrics bytes");
         assert_eq!(
             recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("joint readback"),
             Some(receipt)
@@ -228,11 +230,13 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         );
         assert_eq!(backend.calls, 1);
         assert_eq!(
-            fs::read(fixture.root.path().join("control")).expect("control bytes"),
+            control
+                .qualification_file_bytes(MAX_FIXTURE_JOURNAL_BYTES)
+                .expect("control bytes"),
             before
         );
         assert_eq!(
-            fs::read(fixture.root.path().join("metrics")).expect("metrics bytes"),
+            fixture_file_bytes(&fixture.metrics_file()).expect("metrics bytes"),
             metric_before
         );
     }

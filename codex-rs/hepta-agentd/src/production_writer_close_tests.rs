@@ -25,7 +25,8 @@ use tokio_util::sync::CancellationToken;
 
 type TestResult<T = ()> = Result<T, Box<dyn Error>>;
 const LEASE: &str = "original-close-fixture";
-const LOCAL_GENERATION: u64 = 7;
+// Each fixture opens a fresh store, so its first durable lease is generation one.
+const LOCAL_GENERATION: u64 = 1;
 const SPAWN_GENERATION: u64 = 1;
 
 struct Verifier {
@@ -97,7 +98,11 @@ impl Fixture {
             WorkspaceBinding::new(workspace.clone(), &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
-        registry.compare_and_transition(&owner, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &owner,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         let config = AgentdConfig::load(
             fleet_path,
             owner.clone(),
@@ -169,11 +174,18 @@ impl Fixture {
 }
 
 #[tokio::test]
-async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_error() -> TestResult {
+async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_error() -> TestResult
+{
     let fixture = Fixture::new().await?;
-    let host = Arc::new(fixture.open(fixture.verifier(/*reject_binding_call*/ None)).await?);
+    let host = Arc::new(
+        fixture
+            .open(fixture.verifier(/*reject_binding_call*/ None))
+            .await?,
+    );
     let writer = host.writer();
-    writer.admit("before-initialization-refusal", "test", "{}").await?;
+    writer
+        .admit("before-initialization-refusal", "test", "{}")
+        .await?;
     let cut = writer.recovery_anchor().await?;
     let options = sqlx::sqlite::SqliteConnectOptions::new()
         .filename(writer.database_path())
@@ -206,7 +218,11 @@ async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_e
             .is_err()
     );
     // The retained read-side fence remains real even after its pool is closed.
-    assert!(CognitiveStore::open(&fixture.config.identity().layout).await.is_err());
+    assert!(
+        CognitiveStore::open(&fixture.config.identity().layout)
+            .await
+            .is_err()
+    );
     let after_close: String =
         sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
             .fetch_one(&mut reader)
@@ -223,7 +239,11 @@ async fn failed_initialization_closes_the_real_pool_and_preserves_the_original_e
 #[tokio::test]
 async fn shared_failed_initialization_preserves_both_errors_and_the_live_owner() -> TestResult {
     let fixture = Fixture::new().await?;
-    let host = Arc::new(fixture.open(fixture.verifier(/*reject_binding_call*/ None)).await?);
+    let host = Arc::new(
+        fixture
+            .open(fixture.verifier(/*reject_binding_call*/ None))
+            .await?,
+    );
     let error = AgentdProductionWriterHost::close_failed_initialization(
         Arc::clone(&host),
         AgentdError::Protocol("original assembly failure".into()),
@@ -233,10 +253,7 @@ async fn shared_failed_initialization_preserves_both_errors_and_the_live_owner()
     // Exercise the actual runtime task boundary with the real shared-owner
     // refusal above, then retain both typed errors and the live original pool.
     let cancellation = CancellationToken::new();
-    let mut tasks = RuntimeTasks::new(
-        cancellation.clone(),
-        Duration::from_millis(/*millis*/ 100),
-    )?;
+    let mut tasks = RuntimeTasks::new(cancellation.clone(), Duration::from_millis(/*millis*/ 100))?;
     let quarantined = Arc::new(AtomicBool::new(/*v*/ false));
     let quarantine_observed = Arc::clone(&quarantined);
     tasks.spawn_optional(
@@ -269,7 +286,9 @@ async fn shared_failed_initialization_preserves_both_errors_and_the_live_owner()
     }
     let writer = host.writer();
     writer.verify_current_authority().await?;
-    writer.admit("after-shared-shutdown-refusal", "test", "{}").await?;
+    writer
+        .admit("after-shared-shutdown-refusal", "test", "{}")
+        .await?;
     let cut = writer.recovery_anchor().await?;
     drop(writer);
     Arc::try_unwrap(host)
@@ -283,11 +302,15 @@ async fn shared_failed_initialization_preserves_both_errors_and_the_live_owner()
 #[tokio::test]
 async fn host_close_refuses_an_outstanding_writer_without_closing_its_pool() -> TestResult {
     let fixture = Fixture::new().await?;
-    let host = fixture.open(fixture.verifier(/*reject_binding_call*/ None)).await?;
+    let host = fixture
+        .open(fixture.verifier(/*reject_binding_call*/ None))
+        .await?;
     let writer = host.writer();
     assert!(matches!(host.close().await, Err(AgentdError::Invalid(_))));
     writer.verify_current_authority().await?;
-    writer.admit("after-shared-writer-refusal", "test", "{}").await?;
+    writer
+        .admit("after-shared-writer-refusal", "test", "{}")
+        .await?;
     let cut = writer.recovery_anchor().await?;
     Arc::try_unwrap(writer)
         .expect("the original writer is now sole")
@@ -348,7 +371,11 @@ async fn writer_open_failure_closes_the_recovered_pool_before_releasing_its_fenc
     .expect_err("the original writer rejects an empty lease id");
     assert!(matches!(error, AgentdError::ProductionWriter(_)));
     assert!(retained_read_side.recovery_anchor().await.is_err());
-    assert!(CognitiveStore::open(&fixture.config.identity().layout).await.is_err());
+    assert!(
+        CognitiveStore::open(&fixture.config.identity().layout)
+            .await
+            .is_err()
+    );
     retained_read_side.close().await;
     fixture.reopen(&fixture.cut).await?;
     Ok(())

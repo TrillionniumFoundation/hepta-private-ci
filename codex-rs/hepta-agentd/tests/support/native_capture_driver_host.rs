@@ -22,6 +22,11 @@ use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
+use codex_hepta_agentd as recovery_api;
+
+#[path = "recovery.rs"]
+mod recovery;
+
 use crate::TestResult;
 use crate::effect;
 use crate::observer::Observer;
@@ -119,6 +124,8 @@ impl DriverHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        let (recovery_frontier, recovery_trust) =
+            recovery::stage_initial(&canonical, &fleet_path, &agent, record.lifecycle.generation)?;
         registry.compare_and_transition(
             &agent,
             /*expected_generation*/ 0,
@@ -132,7 +139,8 @@ impl DriverHost {
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
             workspace,
-        )?;
+        )?
+        .with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust);
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning(

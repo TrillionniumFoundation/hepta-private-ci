@@ -189,7 +189,7 @@ async fn cancellation_after_actual_request_is_durably_fenced_before_either_execu
     release_tx.send(()).map_err(|_| "release receiver")?;
     server.await??;
     assert_eq!(original_bytes(&host)?, before);
-    assert_eq!(control.neuron_feature_record(plan.request())?, None);
+    assert_eq!(control.neuron_feature_request_record(plan.request())?, None);
     drop(caller);
     drop(control);
     let authorizer = UnixFinalUseAuthorizer::from_config(issuer::config(
@@ -351,7 +351,7 @@ async fn issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without
         let fence = fs::read(host.root.path().join("acquire"))?;
         assert_eq!(fence.len(), 40);
         assert_eq!(original_bytes(&host)?, before);
-        assert_eq!(control.neuron_feature_record(plan.request())?, None);
+        assert_eq!(control.neuron_feature_request_record(plan.request())?, None);
         // No listener remains. An accidental acquire would return Transport.
         assert_eq!(
             caller

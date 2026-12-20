@@ -48,6 +48,33 @@ impl TextIngress {
         let evidence = HeptaEvidenceStore::open(&SqliteConfig::from_sqlite_home(home))
             .await
             .map_err(|error| invalid(&error.to_string()))?;
+        let result =
+            Self::open_with_admitted_store(identity, trust_file, checkpoint_file, evidence.clone())
+                .await;
+        if result.is_err() {
+            evidence.close().await;
+        }
+        result
+    }
+
+    /// Runtime callers retain the same already admitted evidence pool through
+    /// their final task-join and explicit close barrier.
+    pub(crate) async fn open_with_admitted_store(
+        identity: &AgentdIdentity,
+        trust_file: PathBuf,
+        checkpoint_file: PathBuf,
+        evidence: HeptaEvidenceStore,
+    ) -> Result<Self, AgentdError> {
+        TextTrust::load(&trust_file, identity)?;
+        if evidence.path()
+            != identity
+                .home_root
+                .join(codex_hepta_evidence::EVIDENCE_DATABASE_LINEAGE)
+        {
+            return Err(invalid(
+                "admitted evidence store belongs to another Agent home",
+            ));
+        }
         let (checkpoint, external) = ReplayCheckpointFile::open(checkpoint_file, identity)?;
         match evidence
             .authbus_restore_checkpoint()

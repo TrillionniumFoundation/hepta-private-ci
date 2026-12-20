@@ -15,6 +15,12 @@ use std::sync::Arc;
 fn main() -> anyhow::Result<()> {
     codex_arg0::dispatch_helper_mode();
     let arguments = std::env::args_os().skip(1).collect::<Vec<_>>();
+    if arguments
+        .first()
+        .is_some_and(|arg| arg == "--prepare-evidence-recovery-image")
+    {
+        return prepare_evidence_image(&arguments);
+    }
     #[cfg(target_os = "linux")]
     let (startup, arguments) = AgentdNotesProductionStartup::from_process_environment(arguments)?;
     #[cfg(not(target_os = "linux"))]
@@ -27,8 +33,6 @@ fn main() -> anyhow::Result<()> {
     codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
     codex_arg0::arg0_dispatch_or_else(move |arg0_paths| async move {
         // Helper re-execs must reach arg0 dispatch before daemon-only flags.
-        #[cfg(target_os = "linux")]
-        let (mut config, notes_launch) = startup.receive().await?;
         let mut args = arguments.into_iter();
         let mut authbus_trust = None;
         let mut dev_memory_owner_file = None;
@@ -132,6 +136,31 @@ fn main() -> anyhow::Result<()> {
                 anyhow::bail!("unknown Agentd argument {flag:?}");
             }
         }
+        // Parsing and the read-only image gate precede Root's mutable
+        // consumer recovery. Startup still owns its original descriptors and
+        // has already completed the required single-threaded credential drop.
+        let (frontier, trust) = match (
+            evidence_recovery_frontier.as_ref(),
+            evidence_recovery_frontier_trust.as_ref(),
+        ) {
+            (Some(frontier), Some(trust)) => (frontier, trust),
+            _ => anyhow::bail!(
+                "both evidence recovery frontier and signer trust are required before Agentd startup"
+            ),
+        };
+        #[cfg(target_os = "linux")]
+        let recovery_identity = startup.identity();
+        #[cfg(not(target_os = "linux"))]
+        let recovery_identity = config.identity();
+        codex_hepta_agentd::preflight_evidence_recovery_paths(
+            recovery_identity,
+            std::path::Path::new(frontier),
+            std::path::Path::new(trust),
+        )
+        .await?;
+        #[cfg(target_os = "linux")]
+        let (mut config, notes_launch) = startup.receive().await?;
+
         match (
             intelligence_authority_file,
             intelligence_authority_signer,
@@ -230,4 +259,53 @@ fn parse_verifying_key_hex(value: OsString) -> anyhow::Result<[u8; 32]> {
             .map_err(|_| anyhow::anyhow!("invalid intelligence verifying key hex"))?;
     }
     Ok(output)
+}
+
+/// Offline maintenance is selected before daemon startup adopts any Root lane.
+/// It returns unsigned facts; it cannot issue or install a recovery authority.
+fn prepare_evidence_image(arguments: &[OsString]) -> anyhow::Result<()> {
+    anyhow::ensure!(
+        arguments.len() == 8
+            && arguments[0] == "--prepare-evidence-recovery-image"
+            && arguments[2] == "--fleet-root"
+            && arguments[4] == "--agent-id"
+            && arguments[6] == "--generation",
+        "usage: --prepare-evidence-recovery-image initialize|migrate --fleet-root PATH --agent-id ID --generation N"
+    );
+    let mode = if arguments[1] == "initialize" {
+        codex_hepta_agentd::EvidenceRecoveryImageMode::Initialize
+    } else if arguments[1] == "migrate" {
+        codex_hepta_agentd::EvidenceRecoveryImageMode::Migrate
+    } else {
+        anyhow::bail!("image preparation mode must be initialize or migrate")
+    };
+    let fleet_root = PathBuf::from(&arguments[3]);
+    let agent_id = codex_hepta_contracts::AgentId::parse(
+        arguments[5]
+            .to_str()
+            .ok_or_else(|| anyhow::anyhow!("image Agent id must be UTF-8"))?,
+    )
+    .map_err(anyhow::Error::msg)?;
+    let generation = arguments[7]
+        .to_str()
+        .ok_or_else(|| anyhow::anyhow!("image generation must be UTF-8"))?
+        .parse::<u64>()?;
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()?;
+    let prepared = runtime.block_on(codex_hepta_agentd::prepare_evidence_recovery_image(
+        &fleet_root,
+        &agent_id,
+        generation,
+        mode,
+    ))?;
+    // The owner API has already closed its exact pool and rechecked Registry.
+    // No signing key or frontier is generated or installed by this command.
+    let bytes = serde_json::to_vec(&prepared)?;
+    use std::io::Write as _;
+    let mut output = std::io::stdout().lock();
+    output.write_all(&bytes)?;
+    output.write_all(b"\n")?;
+    output.flush()?;
+    Ok(())
 }

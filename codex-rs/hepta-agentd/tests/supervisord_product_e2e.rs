@@ -36,6 +36,7 @@ use core_test_support::responses;
 
 #[path = "support/supervisord_health_diagnostics.rs"]
 mod health_diagnostics;
+mod support;
 
 const CHILD_MODE_ENV: &str = "HEPTA_TEST_SUPERVISORD_CHILD";
 const CHILD_FLEET_ROOT_ENV: &str = "HEPTA_TEST_SUPERVISORD_FLEET_ROOT";
@@ -89,8 +90,8 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     let sources = root.join("release-sources");
     std::fs::create_dir(&sources)?;
     let agentd = codex_utils_cargo_bin::cargo_bin("codex-hepta-agentd")?;
-    let source_v1 = agentd_wrapper(&sources, "agentd-v1", &agentd)?;
-    let source_v2 = agentd_wrapper(&sources, "agentd-v2", &agentd)?;
+    let source_v1 = agentd_wrapper(&sources, "agentd-v1", &agentd, &agents)?;
+    let source_v2 = agentd_wrapper(&sources, "agentd-v2", &agentd, &agents)?;
     let release_v1 = ReleaseId::parse("agentd-v1")?;
     let release_v2 = ReleaseId::parse("agentd-v2")?;
     registry.install_release(release_v1.clone(), &source_v1, Vec::new())?;
@@ -417,6 +418,8 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
 struct AgentFixture {
     agent_id: AgentId,
     layout: HeptaAgentLayout,
+    recovery_frontier_file: PathBuf,
+    recovery_frontier_trust_file: PathBuf,
 }
 
 fn register_agents(
@@ -437,9 +440,18 @@ fn register_agents(
                 WorkspaceBinding::new(workspace, fleet_root)?,
                 ResourceBudget::local_default(),
             )?)?;
+            let (recovery_frontier_file, recovery_frontier_trust_file) =
+                support::recovery::stage_initial(
+                    root,
+                    fleet_root.as_path(),
+                    &agent_id,
+                    record.lifecycle.generation,
+                )?;
             Ok(AgentFixture {
                 agent_id,
                 layout: record.layout,
+                recovery_frontier_file,
+                recovery_frontier_trust_file,
             })
         })
         .collect()
@@ -474,19 +486,48 @@ fn assert_distinct_roots(agents: &[AgentFixture]) -> Result<()> {
     Ok(())
 }
 
-fn agentd_wrapper(root: &Path, name: &str, agentd: &Path) -> Result<PathBuf> {
+fn agentd_wrapper(
+    root: &Path,
+    name: &str,
+    agentd: &Path,
+    agents: &[AgentFixture],
+) -> Result<PathBuf> {
+    let agentd = agentd
+        .to_str()
+        .context("fixture binary path is not UTF-8")?;
     ensure!(
-        !agentd.to_string_lossy().contains('\''),
+        !agentd.contains('\''),
         "fixture binary path cannot contain a shell quote"
     );
+    // Both releases stay shared across the fleet. The production process
+    // driver supplies the registered identity used to select its staged image.
+    let mut script =
+        format!("#!/bin/sh\n# immutable test release: {name}\ncase \"${{HEPTA_AGENT_ID-}}\" in\n");
+    for agent in agents {
+        let frontier = agent
+            .recovery_frontier_file
+            .to_str()
+            .context("fixture frontier path is not UTF-8")?;
+        let trust = agent
+            .recovery_frontier_trust_file
+            .to_str()
+            .context("fixture trust path is not UTF-8")?;
+        ensure!(
+            !frontier.contains('\'') && !trust.contains('\''),
+            "fixture recovery path cannot contain a shell quote"
+        );
+        script.push_str(&format!(
+            "  '{}') frontier='{frontier}'; trust='{trust}' ;;\n",
+            agent.agent_id.as_str()
+        ));
+    }
+    script.push_str("  *) printf '%s\\n' 'unknown fixture Agent identity' >&2; exit 64 ;;\nesac\n");
+    script.push_str(&format!(
+        "exec '{agentd}' \"$@\" --evidence-recovery-frontier-file \"$frontier\" \
+         --evidence-recovery-frontier-trust-file \"$trust\"\n"
+    ));
     let wrapper = root.join(name);
-    std::fs::write(
-        &wrapper,
-        format!(
-            "#!/bin/sh\n# immutable test release: {name}\nexec '{}' \"$@\"\n",
-            agentd.display()
-        ),
-    )?;
+    std::fs::write(&wrapper, script)?;
     std::fs::set_permissions(&wrapper, std::fs::Permissions::from_mode(0o555))?;
     Ok(wrapper)
 }

@@ -50,6 +50,8 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+anyhow = { workspace = true }
+codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
 codex-arg0 = { workspace = true }
 codex-utils-home-dir = { workspace = true }
 codex-hepta-fleet = { workspace = true }

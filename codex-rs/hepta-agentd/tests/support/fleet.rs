@@ -36,6 +36,19 @@ pub(crate) struct AgentFixture {
     pub(crate) agent_id: AgentId,
     pub(crate) layout: HeptaAgentLayout,
     pub(crate) workspace: PathBuf,
+    recovery_frontier_file: PathBuf,
+    recovery_frontier_trust_file: PathBuf,
+}
+
+impl AgentFixture {
+    pub(crate) fn recovery_args(&self) -> Vec<std::ffi::OsString> {
+        vec![
+            "--evidence-recovery-frontier-file".into(),
+            self.recovery_frontier_file.as_os_str().to_owned(),
+            "--evidence-recovery-frontier-trust-file".into(),
+            self.recovery_frontier_trust_file.as_os_str().to_owned(),
+        ]
+    }
 }
 
 pub(crate) struct FleetHarness {
@@ -123,17 +136,66 @@ impl FleetHarness {
             recovery.faults
         );
         self.supervisor = supervisor;
+        let (recovery_frontier_file, recovery_frontier_trust_file) =
+            super::recovery::stage_initial(
+                &self.root,
+                &self.root.join("fleet"),
+                &agent_id,
+                record.lifecycle.generation,
+            )?;
         Ok(AgentFixture {
             agent_id,
             layout: record.layout,
             workspace,
+            recovery_frontier_file,
+            recovery_frontier_trust_file,
         })
+    }
+
+    /// Explicit test preparation after legitimate business advancement. Holding
+    /// this mutable harness keeps its supervisor from admitting another spawn.
+    #[allow(dead_code)]
+    pub(crate) fn checkpoint_stopped(&mut self, agent: &AgentFixture) -> Result<()> {
+        let record = self.registry.load_agent(&agent.agent_id)?;
+        ensure!(
+            self.agent_ids.contains(&agent.agent_id)
+                && record.layout == agent.layout
+                && record.lifecycle.lifecycle == AgentLifecycle::Stopped
+                && self
+                    .supervisor
+                    .snapshot(&agent.agent_id)
+                    .is_some_and(|snapshot| !snapshot.active && !snapshot.release_change_pending),
+            "checkpoint requires this harness's stopped, inactive owner"
+        );
+        ensure!(
+            super::recovery::existing_files(&self.root, &agent.agent_id)
+                == (
+                    agent.recovery_frontier_file.clone(),
+                    agent.recovery_frontier_trust_file.clone()
+                ),
+            "checkpoint paths do not belong to this registered fixture"
+        );
+        super::recovery::checkpoint_stopped(
+            &self.root,
+            &self.root.join("fleet"),
+            &agent.agent_id,
+            record.lifecycle.generation,
+        )?;
+        ensure!(
+            self.registry.load_agent(&agent.agent_id)? == record
+                && self
+                    .supervisor
+                    .snapshot(&agent.agent_id)
+                    .is_some_and(|snapshot| !snapshot.active && !snapshot.release_change_pending),
+            "owner changed during the stopped fixture checkpoint"
+        );
+        Ok(())
     }
 
     #[allow(dead_code)]
     pub(crate) fn start(&mut self, agent: &AgentFixture) -> Result<()> {
         let binary = agentd_binary()?;
-        let command = AgentCommand::new(binary, Vec::new())?;
+        let command = AgentCommand::new(binary, agent.recovery_args())?;
         self.start_command(agent, command)
     }
 
@@ -157,12 +219,16 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--authbus-trust-file".into(),
-                trust_file.as_os_str().to_owned(),
-                "--authbus-checkpoint-file".into(),
-                checkpoint_file.as_os_str().to_owned(),
-            ],
+            [
+                vec![
+                    "--authbus-trust-file".into(),
+                    trust_file.as_os_str().to_owned(),
+                    "--authbus-checkpoint-file".into(),
+                    checkpoint_file.as_os_str().to_owned(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
@@ -178,10 +244,14 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--evidence-trust-file".into(),
-                trust_file.as_os_str().to_owned(),
-            ],
+            [
+                vec![
+                    "--evidence-trust-file".into(),
+                    trust_file.as_os_str().to_owned(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
@@ -223,12 +293,16 @@ impl FleetHarness {
     ) -> Result<()> {
         let command = AgentCommand::new(
             agentd_binary()?,
-            vec![
-                "--plasticity-bootstrap-descriptor".into(),
-                descriptor.as_os_str().to_owned(),
-                "--plasticity-bootstrap-descriptor-digest".into(),
-                descriptor_digest.into(),
-            ],
+            [
+                vec![
+                    "--plasticity-bootstrap-descriptor".into(),
+                    descriptor.as_os_str().to_owned(),
+                    "--plasticity-bootstrap-descriptor-digest".into(),
+                    descriptor_digest.into(),
+                ],
+                agent.recovery_args(),
+            ]
+            .concat(),
         )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;

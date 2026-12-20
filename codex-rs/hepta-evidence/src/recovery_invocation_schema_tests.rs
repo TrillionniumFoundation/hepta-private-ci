@@ -1,7 +1,6 @@
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use sqlx::AssertSqlSafe;
-use sqlx::Connection;
 use sqlx::SqliteConnection;
 
 use crate::EvidenceError;
@@ -23,7 +22,9 @@ const TERMINAL_KEYS: &str = "CREATE TABLE provider_invocation_terminals (
 );";
 
 async fn key_connection(intents: &str, terminals: &str) -> Result<SqliteConnection> {
-    let mut connection = SqliteConnection::connect("sqlite::memory:").await?;
+    let pool = SqliteConfig::open_in_memory_test_pool().await?;
+    let mut connection = pool.acquire().await?.detach();
+    pool.close().await;
     // Audited test-only DDL: callers supply the literal key schemas above or
     // their fixed negative-case replacements below, never external input.
     sqlx::raw_sql(AssertSqlSafe(format!("{intents}\n{terminals}")))

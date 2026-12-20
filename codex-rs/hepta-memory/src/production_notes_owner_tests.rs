@@ -688,9 +688,9 @@ async fn notes_writer_clone_cannot_close_the_live_original_pool() -> TestResult 
     Ok(())
 }
 
-
 #[tokio::test]
-async fn original_writer_close_waits_for_checked_out_connection_with_live_wal_reader() -> TestResult {
+async fn original_writer_close_waits_for_checked_out_connection_with_live_wal_reader() -> TestResult
+{
     use sqlx::Connection;
     use std::future::Future;
     use std::task::Poll;
@@ -726,17 +726,21 @@ async fn original_writer_close_waits_for_checked_out_connection_with_live_wal_re
 
     // An independent physical SQLite reader pins the original WAL snapshot.
     // It is not a pool clone and must remain independently owned after close.
-    let options = sqlx::sqlite::SqliteConnectOptions::new()
-        .filename(&path)
-        .read_only(true);
-    let mut reader = sqlx::SqliteConnection::connect_with(&options).await?;
+    let sqlite = codex_state::SqliteConfig::new_for_testing(
+        codex_utils_absolute_path::AbsolutePathBuf::try_from(temp.path().to_path_buf())?,
+    );
+    let reader_pool = sqlite.open_read_only_pool(&path).await?;
+    let mut reader = reader_pool.acquire().await?.detach();
+    reader_pool.close().await;
     sqlx::query("BEGIN").execute(&mut reader).await?;
     let observed_owner: String =
         sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
             .fetch_one(&mut reader)
             .await?;
     assert_eq!(observed_owner, owner.as_str());
-    writer.admit("close-barrier-committed", "test", "{}").await?;
+    writer
+        .admit("close-barrier-committed", "test", "{}")
+        .await?;
     let current_cut = writer.recovery_anchor().await?;
     let mut wal_path = path.as_os_str().to_os_string();
     wal_path.push("-wal");
@@ -745,8 +749,7 @@ async fn original_writer_close_waits_for_checked_out_connection_with_live_wal_re
     let checked_out = pool.acquire().await?;
     let close = writer.close();
     tokio::pin!(close);
-    let first_poll =
-        std::future::poll_fn(|cx| Poll::Ready(close.as_mut().poll(cx))).await;
+    let first_poll = std::future::poll_fn(|cx| Poll::Ready(close.as_mut().poll(cx))).await;
     assert!(first_poll.is_pending());
     assert!(pool.is_closed());
     assert!(

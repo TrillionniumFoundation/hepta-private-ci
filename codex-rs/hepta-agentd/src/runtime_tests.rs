@@ -81,6 +81,12 @@ struct RuntimeFixture {
 }
 
 fn runtime_fixture() -> RuntimeFixture {
+    runtime_fixture_with_setup(|_, _, _| {})
+}
+
+fn runtime_fixture_with_setup(
+    setup: impl FnOnce(&FleetRegistry, &codex_hepta_fleet::AgentRecord, &std::path::Path),
+) -> RuntimeFixture {
     let temp = tempfile::tempdir().expect("temporary root");
     let root = temp
         .path()
@@ -97,6 +103,7 @@ fn runtime_fixture() -> RuntimeFixture {
     let manifest = AgentManifest::new(agent_id.clone(), binding, ResourceBudget::local_default())
         .expect("agent manifest");
     let record = registry.register(manifest).expect("register agent");
+    setup(&registry, &record, &root);
     registry
         .compare_and_transition(
             &agent_id,

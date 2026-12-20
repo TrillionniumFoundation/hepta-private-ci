@@ -58,6 +58,78 @@ async fn nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_co
 }
 
 #[tokio::test]
+async fn existing_request_intent_rejects_fresh_cell_pending_without_issuer_contact()
+-> issuer::Result<()> {
+    let _profile = runtime_profile();
+    let mut host = Host::new(unix_ms()? + 60_000);
+    let base = reader(host.context.deadline_unix_ms);
+    let reader = CellSequenceReaderV1::bind(
+        &base,
+        CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0)?,
+        d("source-frontier"),
+    )?;
+    let table = table(&reader);
+    let input = input(&reader, &table);
+    let mut run = open_run(&host, table)?;
+    let prepared = ready(&run, &reader, input.clone())?;
+    bind_context(&mut host, &prepared);
+    let plan = reader.freeze_cell_plan(&prepared.feature_request(), &host.context)?;
+    let (authorizer, listener) = issuer::endpoint(host.root.path()).await?;
+    let mut caller = open_host(authorizer, &host)?;
+    let mut control = host.control();
+    host.assign(&mut control, &plan);
+    control.begin_neuron_feature_request(
+        unix_ms()?,
+        plan.request().clone(),
+        plan.runtime().clone(),
+    )?;
+    let original = control
+        .neuron_feature_request_record(plan.request())?
+        .cloned()
+        .expect("persisted original request intent");
+    let before = original_bytes(&host)?;
+    let cell_before = fs::read(host.root.path().join("cell-journal"))?;
+    let attempt = attempt_file(&host)?;
+    assert_eq!(
+        caller
+            .dispatch_prepared_cell(
+                &mut run,
+                CellSequenceDispatchV1 {
+                    reader: &reader,
+                    context: &host.context,
+                    control: &mut control,
+                    attempt_file: attempt,
+                    resources: NeuronHostResourceSampleV1::default(),
+                    prepared,
+                },
+                || panic!("existing intent cannot admit fresh Cell pending")
+            )
+            .await,
+        Err(CellSequenceBridgeErrorV1::ReconcileOnly)
+    );
+    assert_eq!(
+        control.neuron_feature_request_record(plan.request())?,
+        Some(&original)
+    );
+    assert_eq!(original_bytes(&host)?, before);
+    assert_eq!(
+        fs::read(host.root.path().join("cell-journal"))?,
+        cell_before
+    );
+    assert!(fs::read(host.root.path().join("acquire"))?.is_empty());
+    assert!(matches!(
+        run.prepare_deferred_step(&reader, input, /*now_micros*/ 200)?,
+        CellDeferredPreparationV1::Ready(_)
+    ));
+    assert!(
+        tokio::time::timeout(Duration::from_millis(50), listener.accept())
+            .await
+            .is_err()
+    );
+    Ok(())
+}
+
+#[tokio::test]
 async fn cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic()
 -> issuer::Result<()> {
     let _profile = runtime_profile();
@@ -131,7 +203,7 @@ async fn cell_deadline_and_queue_are_checked_after_durable_intents_before_arithm
         server.await??;
         assert!(
             control
-                .neuron_feature_record(plan.request())?
+                .neuron_feature_request_record(plan.request())?
                 .expect("original intent")
                 .receipt
                 .is_none()
@@ -303,7 +375,7 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
     );
     server.await??;
     let original = control
-        .neuron_feature_record(plan.request())?
+        .neuron_feature_request_record(plan.request())?
         .expect("full record")
         .receipt
         .clone()

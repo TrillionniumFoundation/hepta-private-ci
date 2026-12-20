@@ -341,9 +341,9 @@ impl AgentdConfig {
         self.evidence_trust_file.as_deref()
     }
 
-    /// Optional restore/startup gate backed by a signed frontier and a signer
-    /// trust file from outside the Agent home rollback domain. Both files are
-    /// required together.
+    /// Required ordinary startup authority: a signed V4 recovery frontier and
+    /// signer trust retained outside the Agent home/run/workspace/fleet rollback
+    /// domains. Both files must independently approve the existing store image.
     pub fn with_evidence_recovery_frontier_files(
         mut self,
         frontier_file: PathBuf,
@@ -909,8 +909,8 @@ impl AgentdConfig {
             || self.production_operations.is_some()
             || self.dev_memory_owner_file.is_some()
             || self.evidence_trust_file.is_some()
-            || self.evidence_recovery_frontier_file.is_some()
-            || self.evidence_recovery_frontier_trust_file.is_some()
+            || self.evidence_recovery_frontier_file.is_none()
+            || self.evidence_recovery_frontier_trust_file.is_none()
             || self.automation_effect_host_file.is_some()
             || self.objective_input_owner.is_some()
             || self.cognitive_ranker.is_some()

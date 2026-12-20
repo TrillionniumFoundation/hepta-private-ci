@@ -18,6 +18,11 @@ use std::error::Error;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 
+use codex_hepta_agentd as recovery_api;
+
+#[path = "../../hepta-agentd/tests/support/recovery.rs"]
+mod evidence_recovery;
+
 type TestResult<T> = Result<T, Box<dyn Error>>;
 fn issuer_error(error: Box<dyn Error + Send + Sync>) -> Box<dyn Error> {
     error
@@ -344,6 +349,7 @@ impl Fixture {
     fn config(&self, name: &str) -> TestResult<AgentdConfig> {
         let root = self.root.join(name);
         fs::create_dir(&root)?;
+        let root = root.canonicalize()?;
         let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
         let registry = FleetRegistry::initialize(fleet.clone())?;
         let workspace = root.join("workspace");
@@ -354,6 +360,12 @@ impl Fixture {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        let (recovery_frontier, recovery_trust) = evidence_recovery::stage_initial_with_owner(
+            root.clone(),
+            root.join("fleet"),
+            owner.clone(),
+            record.lifecycle.generation,
+        )?;
         registry.compare_and_transition(
             &owner,
             /*expected_generation*/ 0,
@@ -369,7 +381,8 @@ impl Fixture {
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
             workspace,
-        )?)
+        )?
+        .with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust))
     }
 
     fn withdraw(&mut self) -> TestResult<()> {

@@ -193,13 +193,17 @@ async fn assert_agentd_startup_rejected(config_toml: &str, expected_error: &str)
     let stderr = tempfile::NamedTempFile::new()?;
     let command = AgentCommand::new(
         "/bin/sh",
-        vec![
-            "-c".into(),
-            "exec \"$1\" 2>\"$2\"".into(),
-            "agentd-startup-rejection".into(),
-            agentd_binary()?.into_os_string(),
-            stderr.path().as_os_str().to_owned(),
-        ],
+        [
+            vec![
+                "-c".into(),
+                "program=$1; stderr=$2; shift 2; exec \"$program\" \"$@\" 2>\"$stderr\"".into(),
+                "agentd-startup-rejection".into(),
+                agentd_binary()?.into_os_string(),
+                stderr.path().as_os_str().to_owned(),
+            ],
+            agent.recovery_args(),
+        ]
+        .concat(),
     )?;
     fleet.start_command(&agent, command)?;
 

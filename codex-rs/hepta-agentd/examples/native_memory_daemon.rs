@@ -23,7 +23,7 @@ fn main() -> anyhow::Result<()> {
     let args: Vec<String> = std::env::args().skip(/*n*/ 1).collect();
     anyhow::ensure!(
         args.len() >= 2,
-        "prepare ROOT | run ROOT MODEL_CONFIG SOURCE_DOCUMENT ANCHOR_SHA256"
+        "prepare ROOT | run ROOT MODEL_CONFIG SOURCE_DOCUMENT ANCHOR_SHA256 RECOVERY_FRONTIER RECOVERY_TRUST"
     );
     let root = std::path::absolute(&args[1])?;
     match args[0].as_str() {
@@ -32,10 +32,10 @@ fn main() -> anyhow::Result<()> {
             .enable_all()
             .build()?
             .block_on(prepare(&root)),
-        "run" if args.len() == 5 => {
+        "run" if args.len() == 7 => {
             let failure_path = root.join("failure.json");
             let result = (|| -> anyhow::Result<()> {
-                let (config, registry) = config(&root)?;
+                let (config, registry) = config(&root, Path::new(&args[5]), Path::new(&args[6]))?;
                 let home = codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(
                     &config.identity().home_root,
                 )?;
@@ -74,6 +74,9 @@ async fn probe(
     registry: codex_hepta_fleet::FleetRegistry,
     arg0_paths: codex_arg0::Arg0DispatchPaths,
 ) -> anyhow::Result<()> {
+    // The operator supplied both independently retained files after preparation.
+    // Check them before opening the mutable Memory owner; run checks again.
+    codex_hepta_agentd::preflight_evidence_recovery(&config).await?;
     let socket = config.identity().control_socket.clone();
     let (host, authority_withdrawn) = open_host(root, &config, anchor_sha256).await?;
     let access = CognitiveAccess::agent_private(owner()?);

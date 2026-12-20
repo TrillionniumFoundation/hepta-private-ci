@@ -5,6 +5,7 @@ codex_rust_crate(
     crate_name = "codex_hepta_intelligence_eval",
     integration_compile_data_extra = glob(["examples/memory_cell_lab/**/*.rs"]),
     unit_test_dependency_replacements = {
+        "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-test-lib",
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     },
     unit_test_features = ["qualification-file-observation"],

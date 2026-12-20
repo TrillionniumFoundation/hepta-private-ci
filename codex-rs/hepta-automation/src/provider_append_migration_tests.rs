@@ -85,7 +85,7 @@ async fn legacy_effect(profile: LegacyReceipt) -> LegacyEffect {
     let migrator = if current_catalog {
         &MIGRATOR
     } else {
-        migration_profiles::original_pq_migrator()
+        migration_profiles::original_pq_migrator().expect("compiled original PQ migration catalog")
     };
     migrator
         .run_to(version, &pool)

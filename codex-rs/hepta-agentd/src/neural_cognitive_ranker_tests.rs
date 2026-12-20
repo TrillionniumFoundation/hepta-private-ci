@@ -205,6 +205,10 @@ async fn ordinary_sqlite_read_uses_neural_port_before_result_limit() {
 
     let directory = tempfile::tempdir().unwrap();
     let fleet = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _private_fleet = codex_utils_path::open_private_state_directory(&fleet)
+        .expect("fresh private fixture fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir(&fleet).unwrap();
     let layout = HeptaFleetRoot::parse(fleet.canonicalize().unwrap())
         .unwrap()

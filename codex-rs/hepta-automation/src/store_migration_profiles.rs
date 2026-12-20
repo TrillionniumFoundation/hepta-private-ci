@@ -17,32 +17,33 @@ use super::unavailable;
 
 static ORIGINAL_PQ: Migrator = sqlx::migrate!("./migrations/pq_original");
 
-static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Migrator> = LazyLock::new(|| {
-    let mut migrations = MIGRATOR
-        .iter()
-        .filter(|migration| migration.version <= 19)
-        .cloned()
-        .collect::<Vec<_>>();
-    migrations.extend(ORIGINAL_PQ.iter().cloned());
-    // These versions did not exist in the original PQ catalog. Clone the exact
-    // SQL/checksum and change only the unapplied catalog version.
-    for (current, original_pq) in [(21, 23), (22, 24), (23, 25), (24, 26), (25, 27)] {
-        let mut migration = MIGRATOR
+static ORIGINAL_PQ_WITH_CURRENT: LazyLock<Result<Migrator, AutomationError>> =
+    LazyLock::new(|| {
+        let mut migrations = MIGRATOR
             .iter()
-            .find(|migration| migration.version == current)
-            .expect("compiled current migration")
-            .clone();
-        migration.version = original_pq;
-        migrations.push(migration);
-    }
-    migrations.extend(
-        MIGRATOR
-            .iter()
-            .filter(|migration| matches!(migration.version, 29 | 30))
-            .cloned(),
-    );
-    Migrator::with_migrations(migrations)
-});
+            .filter(|migration| migration.version <= 19)
+            .cloned()
+            .collect::<Vec<_>>();
+        migrations.extend(ORIGINAL_PQ.iter().cloned());
+        // These versions did not exist in the original PQ catalog. Clone the exact
+        // SQL/checksum and change only the unapplied catalog version.
+        for (current, original_pq) in [(21, 23), (22, 24), (23, 25), (24, 26), (25, 27)] {
+            let mut migration = MIGRATOR
+                .iter()
+                .find(|migration| migration.version == current)
+                .ok_or(AutomationError::Corrupt)?
+                .clone();
+            migration.version = original_pq;
+            migrations.push(migration);
+        }
+        migrations.extend(
+            MIGRATOR
+                .iter()
+                .filter(|migration| matches!(migration.version, 29 | 30))
+                .cloned(),
+        );
+        Ok(Migrator::with_migrations(migrations))
+    });
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Catalog {
@@ -51,10 +52,10 @@ pub(super) enum Catalog {
 }
 
 impl Catalog {
-    pub(super) fn migrator(self) -> &'static Migrator {
+    pub(super) fn migrator(self) -> Result<&'static Migrator, AutomationError> {
         match self {
-            Self::Current => &MIGRATOR,
-            Self::OriginalPq => &ORIGINAL_PQ_WITH_CURRENT,
+            Self::Current => Ok(&MIGRATOR),
+            Self::OriginalPq => ORIGINAL_PQ_WITH_CURRENT.as_ref().map_err(Clone::clone),
         }
     }
 
@@ -93,7 +94,7 @@ pub(super) async fn catalog(
     let original = ORIGINAL_PQ
         .iter()
         .find(|migration| migration.version == 20)
-        .expect("compiled original PQ migration");
+        .ok_or(AutomationError::Corrupt)?;
     Ok(if checksum.as_slice() == original.checksum.as_ref() {
         Catalog::OriginalPq
     } else {
@@ -104,6 +105,6 @@ pub(super) async fn catalog(
 }
 
 #[cfg(test)]
-pub(super) fn original_pq_migrator() -> &'static Migrator {
-    &ORIGINAL_PQ_WITH_CURRENT
+pub(super) fn original_pq_migrator() -> Result<&'static Migrator, AutomationError> {
+    Catalog::OriginalPq.migrator()
 }

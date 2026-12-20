@@ -4,6 +4,7 @@ load(":joint_generation.bzl", "joint_generation_binary")
 codex_rust_crate(
     name = "hepta-infer-worker-host",
     compile_data = [
+        "//codex-rs/hepta-agentd:tests/support/recovery.rs",
         "src/cell_sequence_input_v1.rs",
         "src/cell_sequence_reader_v1.rs",
         "src/model_worker_sequence_v3.rs",
@@ -16,7 +17,12 @@ codex_rust_crate(
     test_data_extra = ["//codex-rs/cli:codex"],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
+        "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
         "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-test-lib",
+        "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+        "//codex-rs/hepta-learning-artifacts": "//codex-rs/hepta-learning-artifacts:hepta-learning-artifacts-test-lib",
+        "//codex-rs/hepta-ndu": "//codex-rs/hepta-ndu:hepta-ndu-test-lib",
+        "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
     },
 )
 
