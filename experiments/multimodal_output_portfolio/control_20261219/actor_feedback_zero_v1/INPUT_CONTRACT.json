@@ -1,0 +1,95 @@
+{
+  "base_checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "base_functional": "c836a1be573d0fca8623ee02feaba025ad17cb27e0d7ecae7c19ef24e26cfca1",
+  "development_ids": [
+    "P03_26",
+    "P26_30",
+    "P28_23",
+    "P32_07",
+    "P02_13",
+    "P11_21",
+    "P04_26",
+    "P07_18"
+  ],
+  "development_is_independent_final_test": false,
+  "expected_work": {
+    "advance_calls": 128,
+    "bank_input_target_decodes": 128,
+    "candidate_proposals": 0,
+    "continuous_gradient_policy_calls": 4,
+    "full_trees": 16,
+    "head_codec_payloads": 1216,
+    "initial_calls": 16,
+    "optimizer_steps": 0,
+    "tree_policy_calls": 144
+  },
+  "feature_order": [
+    "last_action_onehot4",
+    "last_emitted_output_feedback16"
+  ],
+  "frozen_support": {
+    "bytes": 10657,
+    "name": "frozen_boundary_support.py",
+    "sha256": "b90658afb1bb3a9ebdc20727f6750d024619229b7586b15f4372a60d56f5ca5b"
+  },
+  "gradient_absolute_tolerance": 1e-06,
+  "gradient_objective": "continuous softmax output probability of action 0; not Hamilton-law gradient",
+  "gradient_probe_child_indices": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "gradient_probe_train_context_index": 0,
+  "gradient_required_max_abs": 1e-08,
+  "integer_denominator": 16,
+  "limits": {
+    "cpu_hard_seconds": 841,
+    "cpu_soft_seconds": 840,
+    "fresh_head_calls": 1216,
+    "fresh_tree_policy_calls": 144,
+    "fresh_trees": 16,
+    "gradient_policy_calls": 4,
+    "max_file_bytes": 4194304,
+    "max_output_bytes": 67108864,
+    "memory_max_bytes": 2147483648,
+    "publication_wall_seconds": 900,
+    "total_policy_calls": 148,
+    "work_wall_seconds": 840
+  },
+  "original_floor_checkpoint": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+  "original_floor_functional": "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664",
+  "parameter_updates_allowed": false,
+  "quality_floors": "all original 32 exact train floors; no tolerance or rebasing",
+  "residual_bias": false,
+  "residual_shape": [
+    5,
+    20
+  ],
+  "residual_word_hex": "00000000",
+  "root_route": "direct legacy model.policy",
+  "runtime": {
+    "python": "3.12.3",
+    "python_binary_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "threads": 1,
+    "torch": "2.14.1+cpu"
+  },
+  "schema": "hepta.public-feedback-zero-qualification.inputs.v1",
+  "source_contract": {
+    "bytes": 59139,
+    "name": "SOURCE_INPUT_CONTRACT.json",
+    "sha256": "34aa0d820be9c6f8ba677e422ab4e13e241c6f5e7cce3cb621ed00f82d28be97"
+  },
+  "source_science_git": "5e56beb48a89cdb562252139adc502dea5ba3f43",
+  "tanh_multiplier": 1.5,
+  "training_ids": [
+    "P06_02",
+    "P09_01",
+    "P14_03",
+    "P08_25",
+    "P15_11",
+    "P16_02",
+    "P12_05",
+    "P22_105"
+  ]
+}

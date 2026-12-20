@@ -1,0 +1,61 @@
+{
+  "equivalence_projection": "Only the three explicit actor-route metadata entries and bundle output path differ; all remaining record fields and all payload bytes must equal the fixed original.",
+  "explicit_new_record_metadata": [
+    "source_record_schema",
+    "actor_route",
+    "markov_state"
+  ],
+  "new_Torch_model_executed": false,
+  "new_candidate_training_executed": false,
+  "prior_science_freeze": "5e56beb48a89cdb562252139adc502dea5ba3f43",
+  "runtime_loaded_source_assets": [
+    "sources/codec.py",
+    "sources/legacy_model.py",
+    "sources/tree.py",
+    "sources/interval.py",
+    "sources/worker_helpers.py",
+    "sources/policy_coordinate_inner.py"
+  ],
+  "schema": "hepta.public-feedback-zero-source-reuse.v1",
+  "source_contract": {
+    "byte_identical": true,
+    "new_path": "SOURCE_INPUT_CONTRACT.json",
+    "original_path": "experiments/multimodal_output_portfolio/control_20261219/actor_budget_boundary_v1/INPUT_CONTRACT.json",
+    "sha256": "34aa0d820be9c6f8ba677e422ab4e13e241c6f5e7cce3cb621ed00f82d28be97"
+  },
+  "source_snapshot": "38a12d6bd2631c18ff9316236b129301fe766b10",
+  "static_only": true,
+  "support": {
+    "byte_identical": true,
+    "new_path": "frozen_boundary_support.py",
+    "original_path": "experiments/multimodal_output_portfolio/control_20261219/actor_budget_boundary_v1/boundary_support.py",
+    "sha256": "b90658afb1bb3a9ebdc20727f6750d024619229b7586b15f4372a60d56f5ca5b"
+  },
+  "tree_builder": {
+    "all_other_function_bytes_unchanged": true,
+    "exact_literal_replacements": [
+      {
+        "after": "def node(h, remaining, key, current, last_action=None, observed_feedback=None):",
+        "before": "def node(h, remaining, key, current):",
+        "occurrences": 1
+      },
+      {
+        "after": "p = model.policy(h, remaining, mask, last_action, observed_feedback)",
+        "before": "p = model.policy(h, remaining, mask)",
+        "occurrences": 1
+      },
+      {
+        "after": "ell, next_legal = node(h1, 1, key, current, a, observation)",
+        "before": "ell, next_legal = node(h1, 1, key, current)",
+        "occurrences": 1
+      }
+    ],
+    "function": "build_tree_text_memory",
+    "new_function_bytes": 5604,
+    "new_function_sha256": "9d7e48f816c8ce4035b1480e1e09a6346d6e24a979a45ef4076a079e19b80331",
+    "original_asset": "sources/tree.py",
+    "original_function_bytes": 5514,
+    "original_function_sha256": "d91c45f56abd617313416bd5811ca60e119c00a417b84eb68cde2eed52a703df",
+    "original_module_sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"
+  }
+}
