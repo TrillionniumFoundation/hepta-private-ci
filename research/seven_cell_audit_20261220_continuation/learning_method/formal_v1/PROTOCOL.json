@@ -1,0 +1,205 @@
+{
+  "baseline_commit": "8b1b030c3f6e36006630bf2e2491d58f3a5634cc",
+  "budget": {
+    "common_new_dense_mac_ceiling": 50789848,
+    "common_warmup_dense_mac_ceiling": 18424256,
+    "dense_mac_definition": "executed scalar multiply-reduce terms in matrix/vector products, weighted-loss dots, row/parameter/gradient squared norms; excludes elementwise nonlinearities, additions, scalar optimizer arithmetic and I/O",
+    "expected_executed_dense_mac": {
+      "coupled_joint_new": 50789848,
+      "ordinary_new": 1212074,
+      "ordinary_warmup": 444314,
+      "parallel_joint_new": 50542040,
+      "shared_neural_warmup": 18424256
+    },
+    "failed_operator_cost": "report known completed products plus a separately named incomplete-operator upper bound when an existing black-box operator fails; never call the bound completed work",
+    "matching_axis": "training gradient-loss-row visits, separately from actual diagnostic label visits and dense MAC",
+    "new_gradient_loss_rows_per_learning_arm": 22528,
+    "not_compute_matched": "actual MAC differs, particularly across model families. The common ceiling is a cap, not an instruction to spend the balance. No padding.",
+    "reservation": "whole-candidate preflight before any update; reserved budget is not added to completed counts",
+    "separate_work": "record source rows, released labels, gradient/diagnostic loss rows, forward rows, actual Adam updates and parameter-values updated, preprocessing products, calibration queries, file bytes and full-stage CPU/wall",
+    "shared_cost": "actual execution ledger charges the common neural warmup once; per-arm standalone-attributed cost includes that warmup in each neural arm, and these two ledgers must never be summed",
+    "terminal_diagnostic_loss_rows_per_learning_arm": {
+      "new": 88,
+      "warmup": 64
+    },
+    "total_training_dense_mac_all_24_cases": 2913900768,
+    "total_training_dense_mac_per_case_with_shared_source_once": 121412532,
+    "total_training_plus_terminal_loss_rows_per_learning_arm": 30872,
+    "updates": "neural computes two separate composed weighted losses per cycle; ordinary computes one per full-gradient step",
+    "warmup_gradient_loss_rows_per_learning_arm": 8192
+  },
+  "calibration": {
+    "admission": "standalone calibrated research profile; no inherited raw owner guard or admission qualification",
+    "algorithm_source": "unchanged calibrated_fresh/calibration_core.py scalar-alpha routine, frozen as a dependency",
+    "batch": 7,
+    "family": 0,
+    "label_release_after": "all 24 complete candidates and sources independently restored and externally pinned CANDIDATE seal verified",
+    "logical_clock": 9,
+    "no_task_specific_alpha": true,
+    "optimization": "normalized stable endpoint derivatives; at most 64 bisection iterations; stop at nonrepresentable midpoint; minimize stable BCE among 0,1 and final bracket endpoints; smaller alpha breaks exact ties",
+    "parameter": "one alpha in [0,1] per case per prediction arm; scale the final composed margin",
+    "role": "old",
+    "semantic_role": "calibration",
+    "task_rows": {
+      "0": 64,
+      "1": 64
+    },
+    "uniform_endpoint": 0.0
+  },
+  "case_count": 24,
+  "confirmation": {
+    "batch": 0,
+    "ece": "top-class confidence, ten equal-width bins, last includes 1; pool equal-sized within-seed panels for the specified group, then mean eight seed ECE values; diagnostic, not a proper score",
+    "families": [
+      0,
+      1
+    ],
+    "label_release_after": "all calibrated profiles restored and both external candidate/calibration pins verified",
+    "logical_clock": 9,
+    "metrics": [
+      "nll",
+      "brier",
+      "accuracy",
+      "ece_10bin"
+    ],
+    "no_confirmation_fallback_or_retuning": true,
+    "outputs": [
+      "raw",
+      "calibrated",
+      "uniform"
+    ],
+    "raw_source_diagnostic": "also score saved ordinary warmup source on old-task panels, solely to report raw old-task change; frozen_joint supplies the corresponding neural warmup source",
+    "role": "confirmation",
+    "rows_per_panel": 64,
+    "tasks": [
+      0,
+      1
+    ],
+    "ties": "margin>0 is class1; margin==0 is class0"
+  },
+  "correlations": [
+    -0.6,
+    0.0,
+    0.6
+  ],
+  "formal_execution": "root publishes and externally pins source/protocol before generating any formal 2091..2098 data; implementation fixtures use separately constructed deterministic inputs only",
+  "frozen_joint": {
+    "calibration": "same separate released calibration panel and scalar-alpha procedure as the learned arms",
+    "definition": "the identical common joint-objective neural warmup source used by parallel_joint and coupled_joint, retained without new-task parameter updates",
+    "history_note": "This is not relabeled as the previous standalone-CE warmup. Previous frozen raw/calibrated results remain separately reported historical evidence, never paired with these new seeds."
+  },
+  "generator": {
+    "episode_length": 6,
+    "feedback_delay_batches": 2,
+    "implementation": "scripts/hepta_cells/joint_continual_support.py:panel",
+    "model_scope": "The ordinary26 conditional linear family contains this generator. The study does not establish that recurrent models are unnecessary for other tasks.",
+    "public_input": "six frames of two numeric observations plus a time-constant public context one-hot; only contexts 0 and 1 appear",
+    "teacher_access": "no teacher angles, coefficients, latent innovations or hand-built alternating-sum feature given to learners"
+  },
+  "historical_results": "old coupled/calibrated_results remain immutable and are labeled historical, not pooled with or paired against these new seeds",
+  "hypothesis": "Joint prediction loss from warmup and equal-task historical replay may improve new-task proper scores; parallel old-peer and sequential updated-peer candidates isolate update dependency under the same neural model.",
+  "neural": {
+    "MEM": "existing 11 public features, affine two-logit head including bias; 24 trainable values",
+    "PRED": "existing full-episode GRU, input_dim=5, action_dim=1 with zero action, output_dim=2, hidden_dim=6; 278 trainable values",
+    "composition": "sum two-logit outputs; both component gradients use weighted CE of the same composed prediction",
+    "coupled_joint": "MEM uses Q_k; PRED uses the actual M_next from that same cycle; record the peer parameter identity and actual offset-array digest",
+    "gradient_clip": 5.0,
+    "initialization": "zero MEM weights and bias; existing seeded Model GRU initialization",
+    "l2": 0.0,
+    "mem_learning_rate": 0.1,
+    "new_cycles_per_arm": 128,
+    "optimizer_state": "clone and persist Adam m/v/steps; a zero gradient does not advance the underlying Adam operator",
+    "parallel_joint": "MEM uses Q_k and PRED uses M_k; both gradients refer to the same cycle source",
+    "parameterization": "preserve the existing two-logit geometry in both neural arms; do not call equal literal learning rates equivalent to single-margin SGD",
+    "pred_learning_rate": 0.01,
+    "shared_source": "train once and copy all MEM/GRU parameters, Adam m/v and steps; source checkpoint is immutable",
+    "warmup_cycles": 64,
+    "warmup_order": "parallel_joint, using the same start-of-cycle peer for both component gradients"
+  },
+  "no_causal_ablation_claim": "Replay and the composed objective are repaired together. Their separate causal contributions are not identified by this experiment.",
+  "ordinary26": {
+    "dimensions": 26,
+    "features": "two public-context blocks of [1,flatten(6x2 observed numeric history)]; no normalization or teacher features",
+    "initialization": "all zero",
+    "lambda": 0.1,
+    "new_updates": 256,
+    "objective": "weighted BCE + lambda/2 times squared Euclidean norm, including both context biases",
+    "scope": "same predictive target and information; a different fixed model prior and parameter geometry from the neural arms; no cross-model optimizer-equivalence claim",
+    "source": "retain warmup parameters, then continue from them on the macro replay objective",
+    "step_rule": "one fixed eta per phase: 1 / (0.25*sum_i normalized_weight_i*||phi_i||^2 + lambda)",
+    "warmup_updates": 128
+  },
+  "prediction_arms": [
+    "frozen_joint",
+    "ordinary26",
+    "parallel_joint",
+    "coupled_joint"
+  ],
+  "primary_aggregation": "within each seed, mean three correlations and the two task1 confirmation families; then mean all eight seeds",
+  "primary_comparison": "new_task_calibrated_coupled_joint_minus_uniform_NLL",
+  "reporting": "retain all 24 cases, 8 seed-level vectors, all old/new/family/rho groups, alpha endpoints, failures, score signs and actual costs; no significance, confidence-bound or universal-superiority claim",
+  "sampling_unit": "seed; three correlations, two tasks and two confirmation families are dependent within-seed observations",
+  "schema": "hepta.macro-replay-quality-study.v1",
+  "scope": "Fixed-endpoint learning-quality study of a shared task objective and common historical information. No owner adoption qualification, seven-competency, product-native, general neural superiority or RSI claim.",
+  "sealing": "fresh-process fit, calibration and confirmation with complete model/optimizer restoration, explicit external pins and independent UTC execution records; PID differences and cross-process monotonic clocks are not cold-start proof",
+  "secondary_comparisons": [
+    "new_task_calibrated_coupled_joint_minus_uniform_Brier",
+    "new_task_calibrated_parallel_joint_minus_uniform_NLL_and_Brier",
+    "new_task_calibrated_ordinary26_minus_uniform_NLL_and_Brier",
+    "new_task_calibrated_coupled_joint_minus_parallel_joint_NLL_and_Brier",
+    "new_task_calibrated_coupled_joint_minus_ordinary26_NLL_and_Brier",
+    "old_task_and_equal_task_macro_scores_for_every_arm",
+    "raw_and_calibrated_scores_for_every_arm_and_family",
+    "raw_old_task_change_from_the_corresponding_warmup_source"
+  ],
+  "seed_reservation": "Reserved by root; root verifies no namespace collision before formal source publication and generation.",
+  "seeds": [
+    2026122091,
+    2026122092,
+    2026122093,
+    2026122094,
+    2026122095,
+    2026122096,
+    2026122097,
+    2026122098
+  ],
+  "status": "ready_for_root_review_and_external_freeze_not_authorization_to_generate_data",
+  "training": {
+    "candidate_search": "one fixed final candidate per learning arm; no four-combination enumeration in this quality profile",
+    "failures": "retain every declared case and failed attempt; do not replace seeds, retry a failed fit with changed settings, or rank only surviving cases",
+    "new": {
+      "batch": 0,
+      "clock": 2,
+      "family": 0,
+      "role": "train",
+      "rows": 24,
+      "task": 1
+    },
+    "per_row_weight": "task_mass / number_of_released_rows_in_task; unknown rows are filtered before objective calculation; no silent renormalization of missing tasks",
+    "replay_mass": {
+      "0": 0.5,
+      "1": 0.5
+    },
+    "stopping": "fixed declared iterations; no gate, early stopping, checkpoint selection or confirmation-dependent fallback",
+    "unique_released_label_rows_per_arm": 88,
+    "warmup": {
+      "batch": 0,
+      "clock": null,
+      "family": 0,
+      "role": "warmup",
+      "rows": 64,
+      "task": 0
+    },
+    "warmup_mass": {
+      "0": 1.0
+    },
+    "zero_release_mask": "return an identical parameter and optimizer checkpoint with zero executed updates; no ridge-only update"
+  },
+  "uniform": {
+    "learned_parameters": 0,
+    "margin": 0.0,
+    "prediction_dense_mac": 0,
+    "probability_one": 0.5,
+    "tie_class": 0
+  }
+}
