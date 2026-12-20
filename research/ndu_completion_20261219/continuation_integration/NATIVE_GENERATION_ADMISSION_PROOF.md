@@ -1,7 +1,16 @@
 # Capacity admission and post-execution error review
 
-This source-level argument accompanies the independent semantic candidate. It
-does not claim that its Rust tests or the branch's original CI have passed.
+This source-level argument accompanies the independent semantic candidate as
+composed in native source manifest
+`e4c33d433ea2c46435604d28bebaa4735488d46aafae94d6527aec330055984f`,
+against base commit `3994addd91595c2f2f0b4b9498ae3e8e2d5ceb50`.
+HeptaRuntime gate job `1a290ebcafe` built the same-source codex CLI and passed
+all 166 package tests with zero skips. The exact
+[gate receipt](../continuation_runtime/native_capacity_v1/GATE_RECEIPT.json)
+has SHA-256 `ff077da6be54d8e050b0e7cf029bf1946a7b41077ed2700db90a892414366c18`.
+The later eight-file fix/format delta was independently reviewed and applied;
+tests were not repeated after those mechanical changes, as required by
+AGENTS.md. Original GitHub CI on the final published head remains pending.
 
 ## Constructible output states
 
@@ -95,13 +104,30 @@ Process crashes, allocation failure or a closed stdout can still prevent report
 delivery. Physical observations already committed by the native driver remain
 recoverable from the journal. This review makes no guaranteed-delivery claim.
 
-## Planned validation
+## Executed validation and remaining CI
 
-The candidate retains the three minimum-JSON tests. Two new profile tests
-cover the exact conservative boundary with a longer later action, escaped task,
-actual session/maximal version width, and accepted JSON with raw whitespace,
-escaped controls and Unicode. The real Agentd/App Server test adds the 24 KiB
-task / 16 KiB output-limit counterexample before its successful calls, requiring
-zero provider requests and unchanged journal bytes. The actual CLI process
-test adds the same admission failure and an inline stderr snapshot. All these
-tests still require native execution on the semantic candidate.
+All three minimum-JSON tests passed. Both profile tests passed: the exact
+conservative boundary with a longer later action, escaped task, actual session
+and maximal version width; and accepted JSON with raw whitespace, escaped
+controls and Unicode. The real Agentd/App Server test passed the 24 KiB task /
+16 KiB output-limit counterexample before its successful calls, checking zero
+provider requests and unchanged journal bytes. The actual CLI process test
+passed the same admission failure and its inline stderr snapshot. Native
+transport failure, attempted-action cost retention, and exact replay were also
+covered in the 166/166 passing package run.
+
+The same-source CLI build, scoped fix, formatting and the real Bazel lock update
+all exited 0. Cargo.lock and MODULE.bazel.lock remained byte-identical through
+the final gate. The post-format source manifest was frozen as
+`48e4304d4c772b87c01605431996eb5f368fb55879b3fd3e39cd441b322f681c`.
+[The mechanical review](NATIVE_MECHANICAL_REVIEW.json) records the eight exact
+before/after identities; no Rust tests were repeated after formatting. This
+documentation update does not change that tested source or its immutable
+snapshots.
+
+The native run used a task-owned, mode-0700 canonical short temporary directory
+to satisfy macOS socket path bounds. The earlier failed runs remain retained.
+Original GitHub CI, including the actual Bazel test launcher path, must still
+pass on the final stable published head. Native Cargo tests and Bazel lock
+resolution do not replace that gate. The process tests use mocked provider
+responses and establish wiring and structural contracts, not neural quality.
