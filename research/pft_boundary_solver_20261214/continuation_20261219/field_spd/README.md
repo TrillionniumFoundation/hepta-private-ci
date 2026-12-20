@@ -53,3 +53,20 @@ This replay covers the archive's two fields, identity observation cost and
 constant target. It does not qualify a four-field momentum controller, full
 backbone training, novel corpus generalization, physical peer communication,
 end-to-end speedup, or the retired Newton final evaluation.
+
+## Actual frozen Colab result
+
+The frozen bundle ran once through HeptaRuntime's Colab adapter on a CPU
+runtime, Python 3.13.18 and NumPy 2.4.6. All nine tests passed. All 40 stage
+solves (120 RHS) passed; maximum original relative gradient was
+6.755913835676162e-16 and the maximum absolute deviation of complete stored
+policy/value arrays was 2.6645352591003757e-15.
+
+See [aggregate results](COLAB_AGGREGATE.json), [initial execution and resource
+receipt](COLAB_RECEIPT_INITIAL.json), and [frozen protocol](PROTOCOL.md).
+Execution stopped and the complete result artifact was read back with its
+original hash. The initial whole-runtime release was refused because only
+the dedicated kernel belongs to this task; the shared runtime is preserved.
+Any subsequent kernel-only cleanup has its own receipt and does not alter
+the numerical execution evidence. Payload times omit orchestration and
+transport, and do not establish training speedup.
