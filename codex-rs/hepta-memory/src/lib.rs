@@ -43,6 +43,8 @@ mod local_policy;
 mod local_turn_binding;
 mod logical_turn_registry;
 mod memory_admission;
+mod memory_cell_owner;
+mod memory_cell_write;
 mod model_receipt;
 mod neuron_proposal;
 mod objective_sender_checkpoint;
@@ -436,6 +438,13 @@ pub use memory_admission::MemoryAdmissionReceipt;
 pub use memory_admission::MemoryCandidateDraft;
 pub use memory_admission::MemoryCandidateOrigin;
 pub use memory_admission::MemoryCandidateState;
+pub use memory_cell_owner::MAX_MEMORY_CELL_OWNER_HEADS;
+pub use memory_cell_owner::MemoryCellAddressV1;
+pub use memory_cell_owner::MemoryCellOwnerRecordV1;
+pub use memory_cell_owner::MemoryCellOwnerSnapshotV1;
+pub use memory_cell_owner::MemoryCellRecordV1;
+pub use memory_cell_owner::memory_cell_scope_id;
+pub use memory_cell_write::MemoryCellWriteModeV1;
 pub use model_receipt::MODEL_RECEIPT_EFFECT_AUTHORITY;
 pub use model_receipt::MODEL_RECEIPT_EXECUTE_ALLOWED;
 pub use model_receipt::MODEL_RECEIPT_EXTERNAL_EFFECTS;
@@ -647,3 +656,7 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(test)]
+#[path = "memory_cell_owner_tests.rs"]
+mod memory_cell_owner_tests;
