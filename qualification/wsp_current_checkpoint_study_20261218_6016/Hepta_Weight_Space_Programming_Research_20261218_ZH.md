@@ -4,7 +4,7 @@
 
 ## 一、当前结论
 
-**V31最新已执行增量（12月20日）：** 2,271状态保护集的点态Belief区间全部非空、隐藏表示无完全相同冲突，但共享B49保守内域LP数值不可行，0候选；尚未排除原二次范数域，见8.50。同一Fresh16保存策略的64组增量价值验证全部通过，28,560个完整状态值精确相等，仅重算538行，完整worker CPU1.384秒；该功能不改变相对R3的32个零根增量，见8.51。HIA完整Belief数值链14/14有限原生资格和正常Colab新release的注册／闭包核验已完成，见9.11、10.7。旧B49的5修复／86回退继续拒绝。当前推进原球QP、同合同梯度训练、失败触发所有者回滚及真实云私有输入流程；这些准备尚未写成成功结果。Pocket4最近成功完整状态仍为13:44纽约，0训练运行，见2.10。
+**V32最新已执行增量（12月20日）：** 完整2,288行质量失败已实际触发HIA所有者逆向编辑，恢复全部17,592字节BP4；原5修复／86回退和第一次校验器失败均保留，见9.12。正常Colab小私有输入的上传、运行、收取与释放通过；随后原球QP的5.76 MB归档上传发生ConnectionError，完整源码与阶段链证明尚未进入科学wrapper，业务unknown保持，见10.8–10.9。三种Belief的实际源码依赖已区分，固定law下的价值改善条件已与其绑定，见8.52。原球QP和同2271保护合同的1000步Adam源码已冻结审阅；Adam补入独审发现的392参数提升原字门与完整比较计数，见8.54；尚无本轮新数值结果。前版64组增量价值验证、完整Belief链14项有限原生资格及全部正负结果保持。Pocket4最近成功完整状态仍为13:44纽约，0训练运行，见2.10。
 
 直接编辑适合已经定位、参数作用域明确的缺陷。Hepta 的解析结构能把一部分修复变成可检验的有限维问题，但局部算子正确、最小参数改动、全局价值提高是不同命题。
 
@@ -1151,6 +1151,36 @@ parent的历史根收益由原旧LP策略继承，146个负状态-law没有消�
 
 唯一科学key保持v1，v1准备0次执行，v2仅为两个终态回执预留输出空间。RESULT38,087 B、SHAbed7e74a4aeca79a2546905ad03c903316f2e0bfdeecf441946599a281c4e5c4，root保存输出验收通过。完整89成员包8,333,785 B、SHA9fc1d8e2b43e87edbb39a086ef71efb48c5037efcaad5be92e21b586ad7796e2，含原Fresh16完整输入ZIP，Library libfile_fde3_f-093b8a96544481918d3ea288583f6c13_8da960a3c0b48191a74898256d846263；报告Library libfile_fde3_f-507ece355e3c81919071668aa35f4aee_8da960a3c0b48191a74898256d846263。该Python精确参考实现尚未等同HIA原生增量DP。
 
+### 8.52 三种Belief的源码依赖与根收益条件
+
+逐件核对实际Fresh16归档中的`joint_deploy.py`、`planning.py`、`run_audit.py`、`evaluate_fresh16.py`、原策略及有理数价值核心后，当前实现存在三个不同的Belief对象：递归状态分布mass、策略末层读出的p_theta、评估law的posterior p_L。B49只改变p_theta及两个终端动作分数，不改变当前core/confusion下的mass、forecast bank或冻结评估law。Fresh16明确以parent构造共同OwnTableLaw，再对五臂策略评价；全部合法状态枚举也独立于单个候选的采样轨迹。
+
+因此仅改B49/Q147可以复用已绑定的表示和law，但必须实际核验存储参数产生的完整新动作。改core/Reset时应区分固定parent评价标准与候选own deployment law：外部评价law可按原合同固定，候选自己的mass/bank/hidden及law依赖则不能自动沿用。
+
+在实际归一化有限DAG中，新旧价值满足`Delta V = (I-P_new)^(-1) a_old(new)`，根增量等于新策略访问质量与逐状态优势的加权和。未改动作的优势为零；所有改动状态在新策略下不可达时，根增量严格为零。全部改动优势非负且至少一处正访问、正优势足以得到正根收益；允许负优势时，仅存在一处正贡献不够。该恒等式延续已有Reset/NDU推导，本次新增的是实际依赖核对和适用合同，没有把既有结果冒充新算法。
+
+独立文档`Hepta_Belief_Semantics_and_Fixed_Law_Value_20261220_ZH.md`为10,808 B、SHAbe6242bb221e45b34f4d61de2964ebbe6cf9a3d63aff91026a2dde89afd93771，Library libfile_fde3_f-ef9e748ba648819192fdd70a851e14dc_8da960a3c0b48191a74898256d846263。其六份来源、完整公式及审阅范围均保留。新增模型、求解器和DP执行0；没有新候选收益结果。
+
+### 8.53 原球QP与可复核的距离下界
+
+原2,271保护集的线性球内界失败后，另冻结49变量原球问题：固定Q147的精确距离成本C_Q，令delta=B-BP4_B、d0=BP4_B-R_B，在原充分logit约束和delta盒内最小化`0.5 ||delta+d0||^2`。共有4,640个线性不等式；全196原R4限制通过`C_Q+||delta+d0||^2 <=16`独立后验核对，不改原半径、原保护集或RN32门。
+
+对返回的有限非负乘子，可用有理数重建对偶下界；即便数值KKT不精确，也可检查每项并形成有效弱对偶界。对带盒域C、不含前置1/2的距离平方目标，任意lambda>=0的下界为`dist(r-A^T lambda/2,C)^2 - ||A^T lambda||^2/4 + lambda^T(Ar-d)`。只有明确构造实际浮点可行域的必要外域后，其不可行下界才可排除实际候选；保留margin的充分内域无解不能承担该结论。clip饱和端点、双终端独立舍入以及原盒/球的包含方向在独立推导和静审中逐项说明。
+
+完整源码、冻结协议、root审阅和数学文档已推至[hepta-private-ci 83730d40](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/83730d409a5431d9fedfa7bf2bfb19f6ff31dc5c)，20文件175,575 B均完整回读。一次Colab正式请求随后在科学wrapper之前的归档上传失败，见10.9；没有求解器结果、候选或新不可行证明。预备本地监督器未因云业务unknown而擅自启动。
+
+### 8.54 同保护集、同修改域的固定末点Adam对照已冻结
+
+训练对照沿用原BP4、2,288行实际H、2,271保护状态、7,515竞争比较和原全196 R4/B49 eta=0.5合同。只有49个Belief权重参加1,000步全批次Adam，学习率0.001、beta=(0.9,0.999)、epsilon=1e-8，温度1，固定起点、无随机采样、无衰减、不选中间最好点。损失是六动作合法掩码交叉熵，Q0..3采用原保存分数。解析链式梯度是真实梯度训练，不以autograd调用次数0把它称为免梯度方法。
+
+每步使用盒与球交集的欧氏投影公式及64次binary64二分。原起点与几何可行性先用有理数核对；中间浮点投影不宣称精确域保证。只对第1,000步产生一个直接RN32候选，并对完整存储参数作精确原R4、盒和非B字节检查；若存储几何失败便保留失败结果，不额外缩小或挑选候选。
+
+存储几何通过后，固定最多4,576次真实末层行前向：同一当前数值profile下各评价BP4与候选2,288行，逐字检查两个新臂的Q0..3不变，分别报告新平台基线相对旧保存分数/动作的变化，核对完整保护集以及17条其余已曝光状态。没有新body、law、DP或独立样本。这与QP的目标函数不同；同数据、修改域和接受门不能被写成同目标的全局最优比较。
+
+首版核心数学和source静审后，独立审阅指出实际F32→F64转换还须核对整数式原字提升：仅FE_TONEAREST和两臂相等不能排除DAZ/FTZ等环境影响。v2在两臂head之前增加全部392个参数字的精确提升门，并单列每臂7,582次argmax、7,582次target比较；7,515条candidate保护比较保留为不同子集。v1全部冻结字节与初次审阅保留，修订没有增加训练或head预算。失败部分的阶段CPU不虚构，仍由总进程成本覆盖。
+
+v2的39份源pins、16输入1,517,575 B、原9份嵌入来源及entry双SHA绑定已核对。worker为25,914 B、SHA923d0484b2de14205d50b8d443edd3f609c42c0a18239e2df8433e931afea669；protocol为7,648 B、SHA52b11cd3c961a3da2c2acf40e666dc81b236dd4098a063a78163883f49265ac4。完整v2包1,090,600 B、SHAd975d0f78fbcaa3a2b9cf689b9cdda40d488a2bc8064f75fe5d179fc19bbe613，Library libfile_fde3_f-ef60a83f0a448191bc0a1438c97967af_8da960a3c0b48191a74898256d846263；root完整v2审阅9,704 B、SHA5cdbbba0c361cb6c3f239e3f4ffe1e713873fd0ad42c9ad9790b93640786fec9，Library libfile_fde3_f-a16cccbf823081918e4bb17819cd6174_8da960a3c0b48191a74898256d846263。科学source/entry资格完成，当前准备训练更新0、实际head0；场地及实际执行另行绑定，不能将冻结预算当成已完成训练。
+
 ## 九、HIA / HeptaRuntime 子系统
 
 目标架构如下；质量准入与事务执行各自有明确证据。
@@ -1351,6 +1381,18 @@ ELF50,912 B、SHAef57f123f94f2190f8715d7bb6b0266acb856e30a1c7d436c2d9aaaed3c0276
 
 48份UTF8源码及实际结果398,527 B已推至[hepta-runtime f78cb7e8](https://github.com/TrillionniumFoundation/hepta-runtime/commit/f78cb7e82b1fc8597b0045cd553953987740309a)，全部远端内容和Git blob身份一致。关闭的是该数值链有限合成功能；8.48的86回退仍触发质量拒绝。失败质量结果到隔离所有者逆补丁的真实条件触发流程正在准备，原先预定研究清理不改写为已实现该流程。
 
+### 9.12 真实质量失败条件触发的49字原生逆向恢复
+
+第一次真实会话已经创建b980候选并完成一次49字原生patch，但保存质量校验器错误地假设所有行身份只有四个字段，在fresh128的六字段身份处失败，因而当时没有完成质量判定，也没有触发inverse。原失败会话、候选、成本和全部产物保留。后续只作域别身份schema的最小修正，沿原候选与原restore request identity继续，不重新patch或重算模型。
+
+续验完整读取原2,288行配对Q，核对4,576个两臂目标结果后，确认2267→2186、5修复/86回退，原质量门给出拒绝。该拒绝先于MCP restore发生，随后实际调用一次`weight_cohort_restore`，经49字原生inverse生成新产物，全部17,592字节精确恢复BP4。原b980产物及65项旧输入保持不变。新增patch0、模型/DP/训练0；这是真实条件触发的失败恢复，不是无条件patch后restore的演示。
+
+续验parent CPU1.304646037秒，已回收child CPU0.28143秒，wall17.188153573秒；归档前cgroup观察CPU1.828718秒、peak239,149,056 B。不同统计窗口不求和；最终aggregate因unit已不存在而保持UNKNOWN。原第一次失败wall35.53197秒和其成本单列保留。
+
+原生研究二进制、质量门和恢复source/result已推[hepta-runtime 557e3739](https://github.com/TrillionniumFoundation/hepta-runtime/commit/557e3739fd3b4c3d2b62391dcf309e76f9d7043f)，36文件120,738 B全字节/Blob/ref回读。完整18件外包3,074,598 B、SHA989214a2b9420f5f0cbd07ac45cf9af7c57b9f9916bbc3cc85010624fc0af8a0，Library libfile_fde3_f-dc43e5232a148191ade40fe010a043fd_8da960a3c0b48191a74898256d846263。root独立复核97件内包、原小文件前缀、canonical inverse与完整BP4原字，静审回执Library libfile_fde3_f-422f208e7c588191ae0791f6ad4d34ab_8da960a3c0b48191a74898256d846263。
+
+该结果关闭这一次研究所有者的质量失败恢复环节。生产incumbent指针未切换，崩溃恢复和任意失败场景尚未因此取得资格。完整真实2,288样本的native Belief数值迁移正在另行准备，不将14项有限数值资格或这次inverse成功冒充全模型原生迁移。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -1443,6 +1485,24 @@ job身份8d17b86eaf7cbf14f950c2bef22e6e021b1ce030e79a1dce57b5942e839c2940，cont
 
 这一结果关闭正常发布及来源核验阻塞。SDK导入、账号账本读取、科学任务及旧未知任务重投均0；真实云私有输入传输、bootstrap、执行、收取和释放仍需新最小无模型流程验证。原joint／single-unit unknown任务状态未改变，当前成功安装不能倒推出它们历史成功或失败。
 
+### 10.8 正常Colab小私有输入全流程实际通过
+
+新最小无模型任务使用230 B私有输入、953 B完整SDK归档，正常分配、prepare、上传、全字节读回、科学子进程、官方输入/资源回执、收取及release均完成。原business key保持，submit_attempts始终1，最终COLLECTED、release confirmed，child stopped=true。最初一次controller误用`--json`的parser失败完整保留，纠正后的普通命令未改变科学任务身份。
+
+37行完整phase为51,739 B、SHA55ef8873680718a8d6ed95751338fdeb9bf511b7d608635e4fd08bb0621d4b03，共17个完成ENTER/RETURN、0RAISE。provider打开/断开三次来自正常submit、inspect、collect观察连接，不能当成三次科学提交。root独立核验原字节、链和来源绑定；旧离线检查器误限provider只开一次的失败保留，修正版只复核保存数据，未再跑云任务。
+
+entry内部CPU0.001965176秒、wall0.001623354秒，不含前置import或整个云控制器；全云CPU未知。完整61件包145,292 B，Library libfile_fde3_f-0f2fa91018c88191819f4ab5c53b11a0_8da960a3c0b48191a74898256d846263；新11文件公开包18,674 B、SHAdcdc14dbae7931aced21057a1ae59516c00542f9a71fac250f1e16e1129fc09c，Library libfile_fde3_f-40b74643ba2c81918591c6ca2ff47e88_8da960a3c0b48191a74898256d846263。这个小输入结果只证明已执行规模，后续大输入须单独核验。
+
+### 10.9 原球QP大输入在上传处失败，未产生数学结果
+
+原16个科学输入5,751,698 B经正常路径完整stage与plan核对，正式SDK归档5,758,424 B。唯一execute已分配、绑定并提交prepare；`archive_put`和外层`archive_upload`依次记录requests.exceptions.ConnectionError，后续状态读取报FileNotFoundError。正常execute controller虽exit0，业务为RECONCILIATION_REQUIRED/unknown；正常collect exit2并返回REMOTE_COMPLETION_UNCONFIRMED，没有科学产物。
+
+collect后的完整36行阶段原件50,148 B、SHAce97cb5c5ec189c56e5da02fbf1a561f6d2d645c7facf76e2c73e406975bc127，17个调用配对全部完成，原32行前缀保持。root独立重算全部链与源绑定，并核对178 B完整prepare IOPub，其明确记录private_inputs_claimed=true、scientific_child_started=false。原注册源码同步执行`_stage_private`，上传异常跳过紧随其后的science_wrapper_execute；该controller已经durably退出。因此可从完整源码及实际控制流推出此次科学wrapper/solver调用为0，但不伪造远端终态或将业务unknown改成已关闭。
+
+先前正常reconcile观察owned/bound；随后沿原identity的一次普通release实际exit2并返回FIXED_RUNTIME_NOT_FOUND（完整stdout 60 B、SHA6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300）。这两个分时观测均保留，release未成功，旧业务unknown与cloud stopped未确认状态不改写。没有direct unassign或账本修改。remote部分归档是否存在、ConnectionError的底层原因、整个云CPU均未知。单次大包PUT的体积是待验证假设，不能仅凭小包成功/大包失败宣称根因。当前标准Contents分块传输修订保持原总量、文件数、单文件、identity、claim和完整SHA门，尚未安装或用于重投旧请求。
+
+2026-12-20 20:37:01 UTC（纽约15:37:01）的普通Kaggle CPU evaluate对三个已配置账号均返回HTTP_ERROR/ready=false；没有allocation或science，不据此断言凭据失效。完整106件原始失败证据含16输入、entry、注册源码、全部controller原响应、阶段和readiness，为2,430,383 B、SHA1dd6ecdaf30caff39ed5fafc27d3b1d46946ab60375564c88f184d6b69e99db5，Library libfile_fde3_f-fa5a7473f99c819199cb306063059973_8da960a3c0b48191a74898256d846263。root另存2,022 B完整控制流复核，SHAc8882c2e9385e9f1fe72513b97e94449ea5c216beb410c0d3aba4206127504ae。该失败不是优化不可行或候选质量失败；任何新场地须先绑定已有未执行科学问题及单次预算。
+
 ## 十一、交付及尚未闭合的目标
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定 B 权重求解与拒绝、同 BP4 起点的直接/训练完整 161 世界验证、一次五端点新 128 检验、其中四世界的保存值因果归因和全部 17 缺口世界的逐状态包络、精确 KKT 同字节与独立复核、Belief49/ACT64 修复边界、4,080 条曝光账本、Pocket 历史 62 行和 ACT394 谱系检查及六次实际模型前向、固定校准与真实 ACT 保存激活分析、原生支持/argmax/浮点头阶段 1 及全 71,433 状态阶段 2、D/T 精确稳定筛查及未决行 HIA 重放、MCP 回滚验证。
@@ -1461,12 +1521,12 @@ job身份8d17b86eaf7cbf14f950c2bef22e6e021b1ce030e79a1dce57b5942e839c2940，cont
 | --- | --- | --- |
 | 固定H／Belief的Q-only目标 | 原2,288必要外域严格不可行，合格HIA顺序头排除保持 | 联合Belief、表示或安全动作选择的新共享解 |
 | 状态相关Belief49 | 同平台2,288候选拒绝；2,271点态区间及无alias冲突通过，保守共享LP数值不可行 | 原二次范数域的新共享解、实际保护和根NDU |
-| 候选真实参数编辑 | MCP 49字编辑／恢复全字节一致；完整Belief数值链14/14有限原生资格通过 | 真实checkpoint数值迁移、质量失败条件触发、崩溃／在线恢复 |
+| 候选真实参数编辑 | 2,288行实际质量拒绝触发49字inverse，完整BP4恢复；Belief数值链14/14有限资格通过 | 完整真实checkpoint数值迁移、崩溃／在线恢复及生产incumbent接入 |
 | 独立F64参数ABI | 27/27原生head／typed patch资格通过 | 实际F64 MCP所有者接入及完整恢复 |
 | 量化稳健Q147点 | 原生13,452动作全同；新五臂Fresh16相对旧LP全同、相对R3全部根增量0 | 完整状态表示数值路径和新候选的独立根收益 |
-| 局部改善不变成根增益 | 根不可达归因和共同算子推导完成；64组增量验证538行与28560完整值全同 | 将可达性和保护落实为新候选、独立根质量提升及原生增量验证 |
-| 与训练比较 | 既有161设计和新128完整保留正负结果 | B49同修改域、同目标、匹配成本训练对照 |
-| Colab可观测性 | 新阶段回执已正常发布、注册，34源文件及job/control闭包全部核验 | 新正常私有输入全流程真实成功、旧unknown保持原结论 |
+| 局部改善不变成根增益 | 三种Belief与固定law依赖已核对；64组增量验证538行与28560完整值全同 | 将可达性和保护落实为新候选、独立根质量提升及原生增量验证 |
+| 与训练比较 | 既有161设计和新128正负结果保持；同2271保护集的Adam1000 v2源码已冻结审阅 | 单次实际训练、存储后完整保护/价值及成本比较；区分两种优化目标 |
+| Colab可观测性 | 小私有输入完整执行/收取/释放成功；大包QP已定位到science前上传失败 | 合格分块传输、大科学输入执行收取、原unknown正常恢复 |
 | Pocket4当前收益 | 13:44当前状态与原权重元数据已核验，仍0 running | 新鲜数据、完整未来窗口和独立实际质量结果 |
 
 这些条件按各自证据判断。50状态局部成功、完整设计的策略相同与未见环境根收益是不同实验对象，不能相互代替。失败、不可行与未知终态完整保留。
@@ -1557,3 +1617,12 @@ V29新增代码／结果入口：qualification/wsp_research_continuation_2026122
 - qualification/wsp_protected2271_b49_actual_20261220_6016：原保护集保守LP唯一数值负结果、完整源码和root保存输出审阅。
 - qualification/wsp_incremental_value64_actual_20261220_6016：64组增量精确价值验证、538行复算与28560完整值相同。
 - hepta-runtime experiments/weight/hia_b49_native_belief_chain_20261220_v1：完整Belief链14项实际原生功能及全字节回读。
+
+V32新增入口：
+
+- qualification/wsp_protected_b49_original_radius_qp_preparation_20261220_6016：原球QP冻结源码、root与独立审阅、距离对偶及必要外域数学说明。
+- qualification/wsp_b49_adam_preparation_20261220_6016：固定2271保护集的Adam1000源码和完整静态审阅，科学执行数仍为0。
+- qualification/wsp_colab_private_stage_probe_actual_20261220_6016：正常小私有输入的完整阶段、收取/释放与root保存回执复核。
+- qualification/wsp_protected_b49_qp_cloud_failure_20261220_6016：大输入上传失败的原结论、完整106件保全入口和root源码/阶段链核对。
+- 本目录Hepta_Belief_Semantics_and_Fixed_Law_Value_20261220_ZH.md：实际三种Belief、固定评价law与候选own law的区别及价值依赖。
+- hepta-runtime experiments/weight/hia_b49_quality_failure_rollback_20261220_v1：保留第一次校验失败、修订续验和真实质量失败条件触发恢复。

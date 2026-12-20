@@ -1,0 +1,38 @@
+{
+  "actual_source_pins": {
+    "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "hepta_colab.py": "309b2e4011a718a5f93be648963337045bce745121c5d6ecc3227bd9923ef259",
+    "remote_runner.py": "620c79e53c8ecac05dfa544b5241b4d628ab3caa21aec042c47ca26cba38faea",
+    "stage_phase_receipts.py": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+  },
+  "all_record_hashes_and_binding_verified": true,
+  "business_state": "RECONCILIATION_REQUIRED",
+  "complete_finished_call_pairs": 17,
+  "complete_phase_pin": {
+    "bytes": 50148,
+    "rows": 36,
+    "sha256": "ce97cb5c5ec189c56e5da02fbf1a561f6d2d645c7facf76e2c73e406975bc127"
+  },
+  "controller_complete": true,
+  "controller_exit_code": 0,
+  "inference": "The exact adapter calls _stage_private synchronously before science_wrapper_execute. archive_put raises and archive_upload propagates ConnectionError; the enclosing exception path skips science_wrapper_execute and only reads remote status. The controller has durably exited; the preparation-only IOPub explicitly records scientific_child_started false. Thus this retained submission made no scientific-wrapper or solver call. This is a source-and-observed-flow inference, not a fabricated remote terminal result.",
+  "iopub_pin": {
+    "bytes": 178,
+    "sha256": "615bf9f069eb613eca6d9eda36cb41447322908c30fc3858cc0ebac2014cfd5b"
+  },
+  "new_scientific_executions_from_review": 0,
+  "new_venue_admission": false,
+  "numerical_result_or_feasibility_claim": null,
+  "original32_prefix_unchanged": true,
+  "permission_to_replay_unknown_job": false,
+  "remote_cloud_stopped_confirmed": false,
+  "remote_partial_archive_presence_or_bytes_known": false,
+  "root_cause_of_ConnectionError_proven": false,
+  "runtime_current_observation": "bound and owned, per normal reconcile",
+  "schema": "hepta.protected2271-qp-root-predispatch-review.v1",
+  "scientific_solver_calls_inferred": 0,
+  "source_control_flow_read_tools": [
+    "a064df",
+    "8765ec"
+  ]
+}
