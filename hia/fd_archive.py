@@ -3,6 +3,10 @@ import struct
 
 ENTRY = "codex_hia_fd_transfer"
 POLICY = "codex_hia_fd_transfer_policy_v1"
+PROFILES = {
+    "fd_transfer": ("inherited-fd-transfer-v1", ENTRY, POLICY, 307, 0x8b),
+    "fd_sync": ("inherited-fd-sync-v1", "codex_hia_fd_sync", "codex_hia_fd_sync_policy_v1", 87, 0x30),
+}
 
 
 def require(value, message):
@@ -37,7 +41,8 @@ def members(data):
     return result
 
 
-def adapter_text(data):
+def adapter_text(data, module="fd_transfer"):
+    _, entry, policy, size, call = PROFILES[module]
     require(len(data) >= 64, "truncated FD adapter")
     h = struct.unpack_from("<16sHHIQQQIHHHHHH", data)
     require(h[0] == b"\x7fELF\x02\x01\x01\x00" + b"\0" * 8 and
@@ -63,7 +68,7 @@ def adapter_text(data):
     require(names == expected, "FD adapter section inventory")
     text, rela, data_s, bss, stack, sym, strtab, shstr = sections[1:]
     require((text[1], text[2], text[5], text[6], text[7], text[8], text[9])
-            == (1, 6, 307, 0, 0, 16, 0), "FD adapter text profile")
+            == (1, 6, size, 0, 0, 16, 0), "FD adapter text profile")
     require((rela[1], rela[2], rela[5], rela[6], rela[7], rela[8], rela[9])
             == (4, 64, 24, 6, 1, 8, 24), "FD adapter relocation profile")
     for row, kind, flags in ((data_s, 1, 3), (bss, 8, 3), (stack, 1, 0)):
@@ -79,16 +84,16 @@ def adapter_text(data):
     symbols = list(struct.iter_unpack("<IBBHQQ", payload(sym)))
     require(not any(symbols[0]), "non-null FD symbol")
     for row, name, info, visibility, index, length in (
-        (symbols[1], ENTRY, 18, 0, 1, 307),
-        (symbols[2], POLICY, 16, 2, 0, 0),
+        (symbols[1], entry, 18, 0, 1, size),
+        (symbols[2], policy, 16, 2, 0, 0),
     ):
         end = st.find(b"\0", row[0])
         require(end >= row[0] and st[row[0]:end] == name.encode("ascii") and
                 row[1:] == (info, visibility, index, 0, length),
                 "FD adapter public/import symbol")
     relocation = struct.unpack("<QQq", payload(rela))
-    require(relocation == (0x8b, (2 << 32) | 4, -4),
+    require(relocation == (call, (2 << 32) | 4, -4),
             "FD adapter must have its one policy call relocation")
     code = payload(text)
-    require(code[0x8a:0x8f] == b"\xe8\0\0\0\0", "FD policy call encoding")
+    require(code[call - 1:call + 4] == b"\xe8\0\0\0\0", "FD policy call encoding")
     return code

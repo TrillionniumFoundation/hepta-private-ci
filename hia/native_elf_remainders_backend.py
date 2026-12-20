@@ -70,7 +70,7 @@ class NativeElfRemainders:
                 or self.selection["backend"] != MODE or self.selection["revision"] != lock["revision"]
                 or self.selection["compiler_sha256"] != lock["bootstrap_sha256"]
                 or lock["target"] != "x86_64-unknown-linux-gnu"
-                or lock.get("platform_components") != ["fd_transfer"]
+                or lock.get("platform_components") not in (["fd_transfer"], ["fd_transfer", "fd_sync"])
                 or any(auxiliary(name) in lock["modules"] for name in KERNELS)):
             raise ValueError("native ELF remainder selection or locked inventory differs")
         self.observer = self.hepta / "tools/hia_selfhost_child.py"

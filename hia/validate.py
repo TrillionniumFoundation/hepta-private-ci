@@ -96,7 +96,7 @@ def manifest(repo):
         path = repo / row["hia_source"]
         sources[row["hia_source"]] = sha(path)
         require(sources[row["hia_source"]] == row["source_sha256"], f"source hash differs: {name}")
-        profile = (lock["fd_transfer_profile"] if name in platform_names else
+        profile = (lock[name + "_profile"] if name in platform_names else
                    lock.get("entry_profiles", {}).get(name, "borrowed-buffers-u32-v1"))
         require(row["entry_profile"] == profile, f"entry profile differs: {name}")
         if "raw_abi_gate" in row:
