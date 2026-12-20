@@ -466,6 +466,44 @@
         "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs"
       ],
       "sourceSemantics": "The ordered batch API admits at most 512 actions per transport window and returns the first input-ordinal error. After the existing full payload, pin and rectangular-grid admission, the opt-in hia-native path lends an immutable sensor/action key index to HIA for complete search and row-major index computation. Rust does not search or sort as a native fallback. The typed decoder verifies complete framing, input preservation, ordinal and outcome fields, and the returned original cell identities before copying that cell's signed Q32 value, evidence digest and prediction metadata. Missing keys remain UnsupportedCell; transport or malformed native results remain NativeBoundary. The 64 MiB payload, 262144-cell, 4096-sensor, 128-action and 128-byte StableId limits remain. The original default Rust search and original validators are retained. No state owner, CURRENT authority or learning writer moves to this kernel; full integrated execution and performance qualification remain separate."
+    },
+    {
+      "operation": "predict_loaded_tabular_batch_values_v1",
+      "designOperation": "predict_loaded_tabular_batch_values_v1",
+      "nativeSymbol": "pub fn predict_batch_values(",
+      "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+        "symbol": "pub fn predict_batch_values(",
+        "buildTarget": "codex-hepta-bellman-operator"
+      },
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "find_indices"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+          "symbol": "tabular_grid_lookup"
+        },
+        {
+          "path": "hia/tabular_grid_lookup.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_batch_values_tests.rs"
+      ],
+      "sourceSemantics": "The value-only batch API returns the immutable signed Q32 values of the same admitted cells in input order, with the existing 512-action transport limit and first input-ordinal error. The default path projects the original single-cell prediction. The opt-in hia-native path uses the same fully checked key-index and result decoder, then copies each admitted cell mean_target without allocating the complete prediction metadata. The real cognitive rank batch caller uses this API over consecutive 512-action windows and preserves all input ordinals and deferred encoding-error precedence. Payload and artifact pin admission, buffer bounds, immutable input validation, cell identity checks and all existing grid limits remain unchanged. The complete predict and predict_batch APIs remain available. CURRENT, metrics, ranking order, caches, persistent state and learning writers remain with their existing owners. Actual complete product execution, performance acceptance and activation remain separate."
     }
   ],
   "repositoryControlledGaps": [

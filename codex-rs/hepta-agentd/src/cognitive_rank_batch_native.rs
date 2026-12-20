@@ -38,10 +38,10 @@ pub(super) fn score<T>(
                 }
             }
         }
-        match model.predict_batch(sensor, &actions) {
-            Ok(predictions) => {
-                for (index, prediction) in predictions.into_iter().enumerate() {
-                    scored.push((window_index * 512 + index, prediction.value.raw()));
+        match model.predict_batch_values(sensor, &actions) {
+            Ok(values) => {
+                for (index, value) in values.into_iter().enumerate() {
+                    scored.push((window_index * 512 + index, value.raw()));
                 }
             }
             Err(TabularPayloadError::UnsupportedCell) => {
@@ -55,3 +55,7 @@ pub(super) fn score<T>(
     }
     Ok(scored)
 }
+
+#[cfg(test)]
+#[path = "cognitive_rank_batch_values_tests.rs"]
+mod tests;

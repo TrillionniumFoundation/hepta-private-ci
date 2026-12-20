@@ -187,6 +187,41 @@ impl LoadedTabularOperatorV1 {
                 .collect()
         }
     }
+    /// Project the same checked batch lookup to immutable Q32 values for rank
+    /// consumers. This conveys no authority and leaves CURRENT admission,
+    /// ranking, metrics and cache ownership with the existing caller.
+    pub fn predict_batch_values(
+        &self,
+        sensor: &StableId,
+        actions: &[StableId],
+    ) -> Result<Vec<FixedQ32>, TabularPayloadError> {
+        if actions.len() > 512 {
+            return Err(TabularPayloadError::Bounds);
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            actions
+                .iter()
+                .map(|action| {
+                    self.predict(sensor, action)
+                        .map(|prediction| prediction.value)
+                })
+                .collect()
+        }
+        #[cfg(feature = "hia-native")]
+        {
+            self.key_index
+                .find_indices(
+                    &self.artifact.cells,
+                    sensor,
+                    actions,
+                    /*stop_on_error*/ true,
+                )?
+                .into_iter()
+                .map(|index| Ok(self.artifact.cells[index?].mean_target))
+                .collect()
+        }
+    }
 }
 
 /// Encode candidate bytes for the existing artifact owner's create-only store.
