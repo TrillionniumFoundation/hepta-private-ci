@@ -612,6 +612,10 @@ pub(super) struct Fixture {
 
 impl Fixture {
     pub(super) async fn new(publish: bool) -> Self {
+        Self::with_authority_epoch(publish, /*authority_epoch*/ 13).await
+    }
+
+    pub(super) async fn with_authority_epoch(publish: bool, authority_epoch: u64) -> Self {
         let temp = TempDir::new().expect("temporary real owner");
         let root = temp
             .path()
@@ -649,7 +653,7 @@ impl Fixture {
         let authority = ProductionAuthorityLease::from_verified_parts(
             owner.clone(),
             Sha256Digest::for_bytes(b"compact-current-test-authority"),
-            13,
+            authority_epoch,
             17,
             now + 300,
             ProductionAuthorityToken::from_verified_bytes(b"compact-current-test-fence".to_vec())

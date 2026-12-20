@@ -425,3 +425,6 @@ async fn prompt_and_compact_wrappers_preserve_actual_final_use_in_both_orders() 
         prompt_before
     );
 }
+
+#[path = "cognitive_context_compact_authority_tests.rs"]
+mod authority_composition_tests;
