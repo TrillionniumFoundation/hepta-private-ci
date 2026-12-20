@@ -1,0 +1,268 @@
+{
+  "schema": "hepta.shared-policy.normalized-local.normal-root.v1",
+  "entry_git": "6fb19e5de9817bc748231cc65b1fe96058d5bbcf",
+  "contract_git": "6102c0aac0797a4c75f9c1106c89c78fb089efc7",
+  "source_git": "2267e181a0b785b4f0744753f925716e16a546b9",
+  "root_static_review": {
+    "entry_full_read": true,
+    "contract_full_read": true,
+    "math_source_full_prior_read": true,
+    "mathematical_deltas": 17,
+    "entry_calls_cloud_main_or_admit_environment": false,
+    "cohort_wrapper": "hard count only; forwards unchanged original arguments",
+    "guard_before_228": true,
+    "scope": "distinct same-CPython local method comparison; not unknown cloud-job replay",
+    "new_actual": false
+  },
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -S -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/shared_policy_range_normalized_local_reference_v1/run_local_reference.py e850fb15ba959df051934b591064138b704a35e0493556b364406e6213b94bdf 11236d1d94aff5543b5524c7f36981d66e59796fee9659f0ecbb0c9d149b03d2",
+    "login": false,
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3500
+  },
+  "normal_start": {
+    "chunk_id": "e0c2ed",
+    "wall_time_seconds": 1.001368879,
+    "session_id": 59255,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "normal_terminal": {
+    "chunk_id": "8a8d37",
+    "wall_time_seconds": 0.000016365,
+    "exit_code": 0,
+    "original_token_count": 213,
+    "output": "{\"bytes\": 963031, \"checks\": 79494, \"complete\": true, \"cpu_seconds\": 6.041952521, \"files\": 5, \"local_run_id\": \"ndu-shared-policy-range-normalized-local-reference-v1\", \"pins\": {\"ADMISSION.json\": {\"bytes\": 16658, \"sha256\": \"848682fe634d0055e507c68bd76cf61747b616b986101fbd60c34f52e003119d\"}, \"CANDIDATES.json\": {\"bytes\": 75123, \"sha256\": \"22c5821e192a054fdcecaafcc12cfcca6a06735e9e2ee48270d0f1a9c630302a\"}, \"GRADIENT_CHECK.json\": {\"bytes\": 7526, \"sha256\": \"fc1b59b1e01ac968fdfaeabf27729de03a850eb0d55cec41d7acd4dd2320a62d\"}, \"RESULT.json\": {\"bytes\": 12392, \"sha256\": \"e7eb53c9d5a1cb83c9a64edc5ef1c55530d1359e170b16776195accb31bbcb1f\"}, \"TRACE.json\": {\"bytes\": 851332, \"sha256\": \"a700824c8e3a8ad7ea3a396362d11c998f9844a47ee2eca4202c83a8874d8ba3\"}}, \"process_wall_seconds\": 6.191532546999952, \"status\": \"COMPLETED_SHARED_POLICY_REFERENCE_TRAINING_LOCAL\"}\n"
+  },
+  "five_outputs": [
+    {
+      "name": "ADMISSION.json",
+      "bytes": 16658,
+      "sha256": "848682fe634d0055e507c68bd76cf61747b616b986101fbd60c34f52e003119d",
+      "git_blob": "57b135d47e79abafb894349640a761c41fb03a0a",
+      "full_git_text_readback": true
+    },
+    {
+      "name": "GRADIENT_CHECK.json",
+      "bytes": 7526,
+      "sha256": "fc1b59b1e01ac968fdfaeabf27729de03a850eb0d55cec41d7acd4dd2320a62d",
+      "git_blob": "604cd442902525a7166304dd6ca8c0b8d7ffcb92",
+      "full_git_text_readback": true
+    },
+    {
+      "name": "CANDIDATES.json",
+      "bytes": 75123,
+      "sha256": "22c5821e192a054fdcecaafcc12cfcca6a06735e9e2ee48270d0f1a9c630302a",
+      "git_blob": "6ddc620966cf8eb101db13371e2e2ba875887158",
+      "full_git_text_readback": true
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 12392,
+      "sha256": "e7eb53c9d5a1cb83c9a64edc5ef1c55530d1359e170b16776195accb31bbcb1f",
+      "git_blob": "c8ffce1034dc5c88d73249f8ef80ac9fc2dacc80",
+      "full_git_text_readback": true
+    },
+    {
+      "name": "TRACE.json",
+      "bytes": 851332,
+      "sha256": "a700824c8e3a8ad7ea3a396362d11c998f9844a47ee2eca4202c83a8874d8ba3",
+      "git_blob": "1f20a15158f811d026b6e399d08e960b997eb60a",
+      "full_git_text_readback": true
+    }
+  ],
+  "gradient_max_abs": 5.039633640957497e-12,
+  "candidate_summary": [
+    {
+      "profile": "mean",
+      "selection_status": "NO_NUMERICALLY_FEASIBLE_ITERATE_FINAL_DIAGNOSTIC",
+      "selected_iteration": 96,
+      "policy_f32_sha256": "0ebb3fd7d1145f2d53680dda2da53145161bbf461d4becd833d5afa07304726a",
+      "continuous_feasible": false,
+      "integer_failed_rows": [
+        {
+          "context": 0,
+          "mode": "video",
+          "margin": [
+            "-3067",
+            "4010803200"
+          ]
+        },
+        {
+          "context": 2,
+          "mode": "image",
+          "margin": [
+            "-1129",
+            "51137740800"
+          ]
+        },
+        {
+          "context": 3,
+          "mode": "video",
+          "margin": [
+            "-19889",
+            "5681971200"
+          ]
+        },
+        {
+          "context": 4,
+          "mode": "image",
+          "margin": [
+            "-2741",
+            "51137740800"
+          ]
+        },
+        {
+          "context": 4,
+          "mode": "video",
+          "margin": [
+            "-200861",
+            "68183654400"
+          ]
+        },
+        {
+          "context": 5,
+          "mode": "image",
+          "margin": [
+            "-3019",
+            "25568870400"
+          ]
+        },
+        {
+          "context": 5,
+          "mode": "video",
+          "margin": [
+            "-57289",
+            "136367308800"
+          ]
+        },
+        {
+          "context": 6,
+          "mode": "image",
+          "margin": [
+            "-503",
+            "6392217600"
+          ]
+        },
+        {
+          "context": 6,
+          "mode": "video",
+          "margin": [
+            "-7783",
+            "17045913600"
+          ]
+        },
+        {
+          "context": 7,
+          "mode": "image",
+          "margin": [
+            "-541",
+            "25568870400"
+          ]
+        },
+        {
+          "context": 7,
+          "mode": "video",
+          "margin": [
+            "-150551",
+            "136367308800"
+          ]
+        }
+      ],
+      "three_profile_float_means": {
+        "implicit_cubic_q8over9": 0.5935075471312572,
+        "mean": 0.7223270788746845,
+        "recursive_mean_variance": 0.7213761809228079
+      },
+      "max_saved_dual": 24.35077944264921,
+      "gradient_cap_iterations": 0,
+      "feasible_iterates": 0
+    },
+    {
+      "profile": "implicit_cubic_q8over9",
+      "selection_status": "NO_NUMERICALLY_FEASIBLE_ITERATE_FINAL_DIAGNOSTIC",
+      "selected_iteration": 96,
+      "policy_f32_sha256": "da277cdf89861f700980c11265b21622402b6dbdc3fc99d95f72c5937d396a35",
+      "continuous_feasible": false,
+      "integer_failed_rows": [
+        {
+          "context": 0,
+          "mode": "video",
+          "margin": [
+            "-52663",
+            "68183654400"
+          ]
+        },
+        {
+          "context": 3,
+          "mode": "image",
+          "margin": [
+            "-30691",
+            "25568870400"
+          ]
+        },
+        {
+          "context": 3,
+          "mode": "video",
+          "margin": [
+            "-9899",
+            "2840985600"
+          ]
+        },
+        {
+          "context": 4,
+          "mode": "video",
+          "margin": [
+            "-797",
+            "267386880"
+          ]
+        },
+        {
+          "context": 5,
+          "mode": "image",
+          "margin": [
+            "-1339",
+            "6392217600"
+          ]
+        },
+        {
+          "context": 5,
+          "mode": "video",
+          "margin": [
+            "-6383",
+            "15151923200"
+          ]
+        },
+        {
+          "context": 6,
+          "mode": "video",
+          "margin": [
+            "-30439",
+            "68183654400"
+          ]
+        },
+        {
+          "context": 7,
+          "mode": "video",
+          "margin": [
+            "-17179",
+            "15151923200"
+          ]
+        }
+      ],
+      "three_profile_float_means": {
+        "implicit_cubic_q8over9": 0.5935077344917651,
+        "mean": 0.7223273122995124,
+        "recursive_mean_variance": 0.7213764214025237
+      },
+      "max_saved_dual": 21.096165362119137,
+      "gradient_cap_iterations": 0,
+      "feasible_iterates": 0
+    }
+  ],
+  "cloud_result_claimed": false,
+  "actual_Torch_counts_or_full_checkpoint_verified": false,
+  "adopted": false,
+  "independent_saved_audit_pending": true
+}

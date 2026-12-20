@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.promise-private-fast-compression.exact-delta.v1",
+  "original_source_git": "734d9922b636c2acb68e5cb928f7480039259a04",
+  "original_source_sha256": "9bbc7bc960ed88172b38a67f1e2487eb48af83004ad594aefcef5abe36699b04",
+  "groups": [
+    {
+      "before": "\"\"\"Prepared data-only packer: exact 25 original bridge inputs, no scientific imports.\nNo cloud, network or child process. No split or profile expansion when over cap.\n\"\"\"",
+      "after": "\"\"\"Fast data-only packer: exact 25 original bridge inputs, no scientific imports.\nThe earlier 16MiB default matcher exceeded its 28s CPU work cap; preserve that result.\nThis version changes only bounded compression strategy, with the same originals,\nformat, limits and complete byte roundtrip. No cloud, network or child process.\n\"\"\""
+    },
+    {
+      "before": "filters=[{\"id\": lzma.FILTER_LZMA2, \"dict_size\": 16 << 20}])",
+      "after": "filters=[{\"id\": lzma.FILTER_LZMA2, \"dict_size\": 1 << 20,\n                                               \"mode\": lzma.MODE_FAST, \"mf\": lzma.MF_HC3,\n                                               \"nice_len\": 32}])"
+    },
+    {
+      "before": "\"compression\": \"whole ZIP_STORED then single LZMA2/16MiB/CRC64\"",
+      "after": "\"compression\": \"whole ZIP_STORED then single LZMA2/1MiB/MODE_FAST/MF_HC3/nice_len32/CRC64\""
+    }
+  ],
+  "originals_or_profile_changed": false,
+  "old_actual_exit": 2,
+  "old_reason": "bounded_pack_work_or_publication",
+  "old_cpu_seconds": 28.115233288,
+  "scientific_execution": false
+}

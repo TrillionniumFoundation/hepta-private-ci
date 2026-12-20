@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.promise-v3.local-first-actual.normal-root.v1",
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -S -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/promise_saved_driver.py 74942a4a9e5386714f34914f51d22bd879926c0b322d5c1f2988414b47982f56 fb67616abf20abb11e17446d5c9d9a94451e1e0a1a404253015bbe3ce745513d /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/actual_saved_one SAVED_ONLY_NO_MODEL",
+    "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "scope": {
+    "reason": "Original Colab normalized run remains RECONCILIATION_REQUIRED after same-identity inspect; separate already-prepared CPython3.12.16 saved-data carrier. No cloud rerun or claimed cloud receipt.",
+    "data_complete_originals": 25,
+    "data_bytes": 47311025,
+    "all_56_T_originals_independent_audit_pass": true,
+    "driver_full_prior_review": true,
+    "prepared_input_unchanged": true
+  },
+  "normal_start": {
+    "chunk_id": "fc094a",
+    "wall_time_seconds": 1.001973881,
+    "session_id": 60297,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "normal_terminal": {
+    "chunk_id": "cd3965",
+    "wall_time_seconds": 0.000022684,
+    "exit_code": 2,
+    "original_token_count": 40,
+    "output": "{\"bytes\": 179273, \"checks\": 587, \"complete\": false, \"error\": {\"message\": \"canonical_rational\", \"type\": \"ValueError\"}, \"files\": 12, \"namespace_verified\": true}\n"
+  },
+  "complete": false,
+  "first_catalog_failed": "canonical_rational",
+  "aggregate_calls": 0,
+  "replayed_events": 0,
+  "source_or_model_replayed": false,
+  "rational_diagnostic_request": {
+    "cmd": "python3 -I -S -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,math,resource,signal\nresource.setrlimit(resource.RLIMIT_CPU,(5,6));resource.setrlimit(resource.RLIMIT_AS,(256<<20,256<<20));signal.alarm(10)\nbase=Path('.audit_tmp/recursive_event_promise_bridge_v3/data-originals')\npins=[('audit.json','402c0f3e37a9d999d5d6a28957d9a1425d6e73203f31b6963978b64cc095c7b2'),('controller.json','e120d48fd227a108d1c7f597425738d80a5243380ad476ab058f268e694c91ab'),('graphs/column_00.json','00357f1330b1ab407aff3a787d94024daf1564492361e0e6ccf466f404d064b3')]\nfor name,digest in pins:\n b=(base/name).read_bytes();assert len(b)<=4<<20 and hashlib.sha256(b).hexdigest()==digest\n root=json.loads(b);stack=[((),root)];visits=0;bad=[];pairs=0\n while stack:\n  path,x=stack.pop();visits+=1;assert visits<=1000000\n  if type(x)is list and len(x)==2 and all(type(y)is str and len(y)<=2500 and (y.isdigit() or (y.startswith('-') and y[1:].isdigit())) for y in x):\n   n,d=map(int,x)\n   if d>0:\n    pairs+=1;g=math.gcd(n,d)\n    if g!=1 or str(n)!=x[0] or str(d)!=x[1]:\n     bad.append({'path':list(path),'raw':x,'canonical':[str(n//g),str(d//g)]})\n  if type(x)is dict:stack.extend((path+(k,),v) for k,v in x.items())\n  elif type(x)is list:stack.extend((path+(i,),v) for i,v in enumerate(x))\n print(json.dumps({'name':name,'sha256':digest,'pairs_examined':pairs,'noncanonical_count':len(bad),'examples':bad[:40],'visits':visits,'archived_source_executed':False}))\nPY",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "login": false,
+    "max_output_tokens": 6500
+  },
+  "rational_diagnostic_normal": {
+    "chunk_id": "19a82c",
+    "wall_time_seconds": 0.213803485,
+    "exit_code": 0,
+    "original_token_count": 1327,
+    "output": "{\"name\": \"audit.json\", \"sha256\": \"402c0f3e37a9d999d5d6a28957d9a1425d6e73203f31b6963978b64cc095c7b2\", \"pairs_examined\": 7455, \"noncanonical_count\": 0, \"examples\": [], \"visits\": 24906, \"archived_source_executed\": false}\n{\"name\": \"controller.json\", \"sha256\": \"e120d48fd227a108d1c7f597425738d80a5243380ad476ab058f268e694c91ab\", \"pairs_examined\": 40, \"noncanonical_count\": 0, \"examples\": [], \"visits\": 1729, \"archived_source_executed\": false}\n{\"name\": \"graphs/column_00.json\", \"sha256\": \"00357f1330b1ab407aff3a787d94024daf1564492361e0e6ccf466f404d064b3\", \"pairs_examined\": 596, \"noncanonical_count\": 66, \"examples\": [{\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 79, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 78, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 77, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 76, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 75, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 74, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 73, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 72, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 70, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 69, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 68, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 67, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 66, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 65, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 64, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 63, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 61, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 60, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 59, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 58, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 57, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 56, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 55, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 54, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 52, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 51, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 50, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 49, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 48, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 47, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 46, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 45, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 43, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 42, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 41, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 40, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 39, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 38, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 37, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}, {\"path\": [\"tree\", \"event_graph\", \"physical_edges\", 36, \"right_fee\"], \"raw\": [\"4\", \"64\"], \"canonical\": [\"1\", \"16\"]}], \"visits\": 10037, \"archived_source_executed\": false}\n"
+  },
+  "static_cause": "Frozen T serializes second-generation right_fee as [4,64], while the new bridge applies a canonical reduced-Fraction parser to this wire field. Original controller/audit are canonical; input bytes and fees are unchanged.",
+  "proposed_narrow_repair": "Compare this wire field against the exact original producer format (STOP [0,1]; first refine [5,64]; second refine [4,64]); keep all generic canonical rational checks."
+}

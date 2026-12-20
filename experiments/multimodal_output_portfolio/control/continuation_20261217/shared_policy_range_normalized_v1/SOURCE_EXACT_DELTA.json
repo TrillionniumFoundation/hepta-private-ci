@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.shared-policy.range-normalized.exact-source-delta.v1",
+  "offset_units": "zero-based UTF-8 byte offsets in each sequential preimage; both sources ASCII",
+  "before": {
+    "git_blob": "d4d4e146ae36ed46f63f2a5f906c1d1e66a6c19a",
+    "sha256": "9a806729d083dd515509f4477aedb7e7110fb2471f07b82e439a8be3ba0c7f95",
+    "bytes": 56473
+  },
+  "after": {
+    "git_blob": "2267e181a0b785b4f0744753f925716e16a546b9",
+    "sha256": "1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520",
+    "bytes": 59862,
+    "lines": 1122,
+    "prefix_sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71"
+  },
+  "groups": 17,
+  "changes": [
+    {
+      "label": "new_run",
+      "before": "RUN_ID = \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2\"",
+      "after": "RUN_ID = \"ndu-colab-shared-policy-range-normalized-v1\"",
+      "offset": 9418
+    },
+    {
+      "label": "method_schema",
+      "before": "SCHEMA = \"hepta.shared-policy-ndu-training.v1\"",
+      "after": "SCHEMA = \"hepta.shared-policy-ndu-training.range-normalized.v1\"",
+      "offset": 9473
+    },
+    {
+      "label": "frozen_method_spec",
+      "before": "Q32 = 1 << 32\nCOUNTERS =",
+      "after": "Q32 = 1 << 32\nMETHOD_SPEC = {\n    \"name\": \"exact-complete-support-range-normalized-constraints-v1\",\n    \"scale\": \"s_cm=max_73 Q_cm-min_73 Q_cm, computed as Fraction\",\n    \"centered_leaf\": \"Fraction(Q_i-kappa_cm)/s_cm, then one float conversion\",\n    \"normalized_residual\": \"physical expectation of centered_leaf\",\n    \"constant_rows\": \"exactly feasible constants inactive; zero quality gradient\",\n    \"lagrangian\": \"(1/8)*sum_c(U_c+sum_m(lambda_normalized_cm*C_normalized_cm))\",\n    \"dual_per_request_normalized_residual_step\": 4.0,\n    \"normalized_dual_cap\": 128.0,\n    \"raw_equivalent_dual_cap\": \"128/s_cm for positive scales\",\n    \"raw_equivalent_residual_step\": \"4/(s_cm*s_cm) for positive scales\",\n    \"raw_quality_margin_and_selection_unchanged\": True,\n    \"new_preconditioner_not_same_raw_multiplier_cap_or_trajectory\": True,\n}\nCOUNTERS =",
+      "offset": 10729
+    },
+    {
+      "label": "numeric_recipe_label",
+      "before": "\"unchanged_optimizer_recipe_v2\"",
+      "after": "\"unchanged_numeric_recipe_v2_with_explicit_new_constraint_units\"",
+      "offset": 23582
+    },
+    {
+      "label": "exact_scales_and_centering",
+      "before": "        supported = [min(q[m] for q in qualities) >= floors[c, m] for m in range(4)]\n        problems.append(",
+      "after": "        supported = [min(q[m] for q in qualities) >= floors[c, m] for m in range(4)]\n        scales = [max(q[m] for q in qualities) - min(q[m] for q in qualities) for m in range(4)]\n        require(all(scales[m] > 0 or constant[m] is not None\n                    and constant[m] >= floors[c, m] for m in range(4)),\n                \"zero_range_rows_exactly_feasible\")\n        normalized_quality = [tuple(0.0 if scales[m] == 0\n                                    else float((q[m] - floors[c, m]) / scales[m])\n                                    for m in range(4)) for q in qualities]\n        require(all(math.isfinite(v) for row in normalized_quality for v in row),\n                \"finite_fraction_centered_normalized_qualities\")\n        problems.append(",
+      "offset": 34110
+    },
+    {
+      "label": "problem_normalized_fields",
+      "before": "                         \"kappa\": [floors[c, m] for m in range(4)], \"constant\": constant,\n                         \"support_feasible\": supported,",
+      "after": "                         \"kappa\": [floors[c, m] for m in range(4)], \"constant\": constant,\n                         \"quality_range\": scales, \"normalized_quality_float\": normalized_quality,\n                         \"support_feasible\": supported,",
+      "offset": 35199
+    },
+    {
+      "label": "admitted_scale_units",
+      "before": "                      \"all_original_floors_pass\": True, \"modes\": list(MODES), \"generator_output_dims\": list(DIMS),",
+      "after": "                      \"constraint_scales\": [\n                          {\"context_for_audit_only\": c, \"mode\": MODES[m],\n                           \"range\": pair(p[\"quality_range\"][m]),\n                           \"normalized_active\": p[\"quality_range\"][m] > 0,\n                           \"raw_equivalent_dual_cap\": pair(Fraction(128) / p[\"quality_range\"][m])\n                               if p[\"quality_range\"][m] > 0 else None,\n                           \"raw_equivalent_residual_step\": pair(Fraction(4) / p[\"quality_range\"][m] ** 2)\n                               if p[\"quality_range\"][m] > 0 else None}\n                          for c, p in enumerate(problems) for m in range(4)],\n                      \"all_original_floors_pass\": True, \"modes\": list(MODES), \"generator_output_dims\": list(DIMS),",
+      "offset": 36128
+    },
+    {
+      "label": "cohort_normalized_container",
+      "before": "    gradient, records, values, lagrangians = [0.0] * 115, [], [], []\n    residual_max, mass_error_max = 0.0, 0.0",
+      "after": "    gradient, records, values, lagrangians = [0.0] * 115, [], [], []\n    normalized_rows = []\n    residual_max, mass_error_max = 0.0, 0.0",
+      "offset": 39929
+    },
+    {
+      "label": "normalized_lagrangian",
+      "before": "        values.append(utility)\n        lagrangians.append(utility + math.fsum(dual[c][m] * margins[m] for m in range(4)))",
+      "after": "        normalized = [0.0 if problem[\"quality_range\"][m] == 0\n                      else math.fsum(masses[i] * problem[\"normalized_quality_float\"][i][m]\n                                     for i in range(73)) for m in range(4)]\n        require(all(math.isfinite(v) for v in normalized), \"finite_normalized_residuals\")\n        normalized_rows.append(normalized)\n        values.append(utility)\n        lagrangians.append(utility + math.fsum(dual[c][m] * normalized[m] for m in range(4)))",
+      "offset": 41290
+    },
+    {
+      "label": "normalized_quality_adjoint",
+      "before": "            sensitivity[i] += math.fsum(dual[c][m] * problem[\"quality_float\"][i][m]\n                                       for m in range(4) if problem[\"constant\"][m] is None)",
+      "after": "            sensitivity[i] += math.fsum(dual[c][m] * problem[\"normalized_quality_float\"][i][m]\n                                       for m in range(4) if problem[\"quality_range\"][m] > 0)",
+      "offset": 42023
+    },
+    {
+      "label": "normalized_cohort_result",
+      "before": "              \"roots\": records, \"feasible\": all(all(r[\"feasible_rows\"]) for r in records),",
+      "after": "              \"roots\": records, \"normalized_constraint_residuals\": normalized_rows,\n              \"feasible\": all(all(r[\"feasible_rows\"]) for r in records),",
+      "offset": 43283
+    },
+    {
+      "label": "gradient_check_units",
+      "before": "              \"directions\": directions, \"fixed_nonzero_duals\": dual,",
+      "after": "              \"directions\": directions, \"fixed_nonzero_duals\": dual,\n              \"dual_units\": \"range-normalized quality residual\", \"method\": METHOD_SPEC,",
+      "offset": 45530
+    },
+    {
+      "label": "normalized_dual_update",
+      "before": "                # 4 is per-request residual step. Equivalently, the gradient\n                # of the globally averaged L has dual step 32, not 4.\n                dual[c][m] = min(128.0, max(0.0, dual[c][m] - 4.0 * current[\"roots\"][c][\"margins\"][m]))",
+      "after": "                # 4 multiplies the per-request normalized residual.\n                # The globally averaged normalized L has dual step 32.\n                dual[c][m] = min(128.0, max(0.0, dual[c][m]\n                    - 4.0 * current[\"normalized_constraint_residuals\"][c][m]))",
+      "offset": 48102
+    },
+    {
+      "label": "admission_method_and_units",
+      "before": "                 \"dual_step\": {\"per_request_residual_step\": 4.0,\n                               \"equivalent_globally_averaged_L_dual_gradient_step\": 32.0},",
+      "after": "                 \"method\": METHOD_SPEC,\n                 \"dual_step\": {\"per_request_normalized_residual_step\": 4.0,\n                               \"equivalent_globally_averaged_normalized_L_dual_gradient_step\": 32.0,\n                               \"raw_row_units\": \"see problem.constraint_scales\"},",
+      "offset": 53764
+    },
+    {
+      "label": "trace_method_header",
+      "before": "    save(\"TRACE.json\", {\"schema\": SCHEMA + \".trace\", \"complete\": True,\n                        \"iteration_zero_is_initial_state\": True, \"trajectories\": trajectories,",
+      "after": "    save(\"TRACE.json\", {\"schema\": SCHEMA + \".trace\", \"complete\": True,\n                        \"method\": METHOD_SPEC,\n                        \"duals_and_lagrangian_use_normalized_constraint_units\": True,\n                        \"roots_quality_margins_and_feasibility_use_original_raw_units\": True,\n                        \"iteration_zero_is_initial_state\": True, \"trajectories\": trajectories,",
+      "offset": 55038
+    },
+    {
+      "label": "candidates_method_header",
+      "before": "    save(\"CANDIDATES.json\", {\"schema\": SCHEMA + \".candidates\", \"complete\": True,\n                             \"actual_saved_D16_baseline\": actual_baseline,",
+      "after": "    save(\"CANDIDATES.json\", {\"schema\": SCHEMA + \".candidates\", \"complete\": True,\n                             \"method\": METHOD_SPEC,\n                             \"actual_saved_D16_baseline\": actual_baseline,",
+      "offset": 55708
+    },
+    {
+      "label": "result_method_units",
+      "before": "    result = {\"schema\": SCHEMA + \".result\", \"status\": \"COMPLETED_SHARED_POLICY_REFERENCE_TRAINING\",\n              \"complete\": True, \"logical_task\": TASK, \"run_id\": RUN_ID,",
+      "after": "    result = {\"schema\": SCHEMA + \".result\", \"status\": \"COMPLETED_SHARED_POLICY_RANGE_NORMALIZED_REFERENCE_TRAINING\",\n              \"complete\": True, \"logical_task\": TASK, \"run_id\": RUN_ID,\n              \"method\": METHOD_SPEC, \"constraint_scales\": admitted[\"constraint_scales\"],",
+      "offset": 56544
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "unchanged_definition_regions": [
+    {
+      "definition": "admit_environment",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "policy_forward",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "recursive_utility",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "assess_laws",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "candidate_assessment",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "hamilton",
+      "exact_text_equal": true
+    },
+    {
+      "definition": "leaf_masses",
+      "exact_text_equal": true
+    }
+  ],
+  "source_execution": false,
+  "AST": false
+}

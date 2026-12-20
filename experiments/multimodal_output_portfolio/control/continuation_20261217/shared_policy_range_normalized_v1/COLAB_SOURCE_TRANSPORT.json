@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.shared-policy-range-normalized.colab-source-transport.v1",
+  "source_git": "2267e181a0b785b4f0744753f925716e16a546b9",
+  "source_bytes": 59862,
+  "source_sha256": "1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520",
+  "upload_request": {
+    "host": "rog",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-range-normalized-v1.py",
+    "expected_version": "absent",
+    "data_base64": "omitted; pinned 59862 bytes"
+  },
+  "normal_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Broken pipe (os error 32)"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "normal_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "normal_readback_request": {
+    "host": "rog",
+    "paths": [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-range-normalized-v1.py"
+    ],
+    "max_file_bytes": 65536,
+    "max_response_bytes": 131072
+  },
+  "normal_health": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 2177.965042,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "normal_binary_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "normal_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "publication_outcome": "unknown",
+  "manifest_uploads": 0,
+  "plan_calls": 0,
+  "execute_calls": 0,
+  "scientific_calls": 0,
+  "no_unknown_write_replayed": true,
+  "local_controlled_comparison": "preparing; no execution yet"
+}

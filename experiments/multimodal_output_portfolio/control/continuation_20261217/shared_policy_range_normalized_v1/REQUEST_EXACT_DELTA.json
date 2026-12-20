@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.shared-policy.range-normalized.request-delta.v1",
+  "changes": [
+    {
+      "name": "PRIVATE_INPUT_MANIFEST.json",
+      "before_literal": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+      "after_literal": "ndu-colab-shared-policy-range-normalized-v1",
+      "occurrences": 1,
+      "before_complete": "{\n  \"schema\": \"hepta-private-input-manifest-v1\",\n  \"owning_task\": \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2\",\n  \"is_private\": true,\n  \"license_name\": \"user-authorized-private-research-inputs\",\n  \"total_bytes\": 670503,\n  \"files\": [\n    {\n      \"name\": \"original_inputs_v2.zip\",\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.input.zip\",\n      \"bytes\": 670503,\n      \"sha256\": \"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d\"\n    }\n  ]\n}\n",
+      "after_complete": "{\n  \"schema\": \"hepta-private-input-manifest-v1\",\n  \"owning_task\": \"ndu-colab-shared-policy-range-normalized-v1\",\n  \"is_private\": true,\n  \"license_name\": \"user-authorized-private-research-inputs\",\n  \"total_bytes\": 670503,\n  \"files\": [\n    {\n      \"name\": \"original_inputs_v2.zip\",\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1.input.zip\",\n      \"bytes\": 670503,\n      \"sha256\": \"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d\"\n    }\n  ]\n}\n",
+      "reverse_exact": true
+    },
+    {
+      "name": "PLAN_PROCESS.json",
+      "before_literal": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+      "after_literal": "ndu-colab-shared-policy-range-normalized-v1",
+      "occurrences": 4,
+      "before_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"plan\",\n    \"--provider\",\n    \"colab\",\n    \"--account\",\n    \"sunfo\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"60\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2\",\n    \"--source\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2.py\",\n    \"--private-input-manifest\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2.manifest.json\",\n    \"--colab-private-inputs-v1\",\n    \"--artifact\",\n    \"ADMISSION.json\",\n    \"--artifact\",\n    \"GRADIENT_CHECK.json\",\n    \"--artifact\",\n    \"TRACE.json\",\n    \"--artifact\",\n    \"CANDIDATES.json\",\n    \"--artifact\",\n    \"RESULT.json\"\n  ],\n  \"timeout_seconds\": 180,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2-plan\"\n}\n",
+      "after_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"plan\",\n    \"--provider\",\n    \"colab\",\n    \"--account\",\n    \"sunfo\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"60\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-range-normalized-v1\",\n    \"--source\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-range-normalized-v1.py\",\n    \"--private-input-manifest\",\n    \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-shared-policy-range-normalized-v1.manifest.json\",\n    \"--colab-private-inputs-v1\",\n    \"--artifact\",\n    \"ADMISSION.json\",\n    \"--artifact\",\n    \"GRADIENT_CHECK.json\",\n    \"--artifact\",\n    \"TRACE.json\",\n    \"--artifact\",\n    \"CANDIDATES.json\",\n    \"--artifact\",\n    \"RESULT.json\"\n  ],\n  \"timeout_seconds\": 180,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-range-normalized-v1-plan\"\n}\n",
+      "reverse_exact": true
+    },
+    {
+      "name": "EXECUTE_PROCESS.json",
+      "before_literal": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+      "after_literal": "ndu-colab-shared-policy-range-normalized-v1",
+      "occurrences": 2,
+      "before_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"execute\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2\"\n  ],\n  \"timeout_seconds\": 600,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2-execute\"\n}\n",
+      "after_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"execute\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-range-normalized-v1\"\n  ],\n  \"timeout_seconds\": 600,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-range-normalized-v1-execute\"\n}\n",
+      "reverse_exact": true
+    },
+    {
+      "name": "COLLECT_PROCESS.json",
+      "before_literal": "ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2",
+      "after_literal": "ndu-colab-shared-policy-range-normalized-v1",
+      "occurrences": 2,
+      "before_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"collect\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2\",\n    \"--max-bytes\",\n    \"4194304\"\n  ],\n  \"timeout_seconds\": 180,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-ndu-training-v1-observation-repair-v2-collect\"\n}\n",
+      "after_complete": "{\n  \"host\": \"rog\",\n  \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n  \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n  \"args\": [\n    \"collect\",\n    \"--request-id\",\n    \"ndu-colab-shared-policy-range-normalized-v1\",\n    \"--max-bytes\",\n    \"4194304\"\n  ],\n  \"timeout_seconds\": 180,\n  \"memory_max_bytes\": 268435456,\n  \"cpu_quota_percent\": 100,\n  \"nice\": 15,\n  \"idempotency_key\": \"ndu-colab-shared-policy-range-normalized-v1-collect\"\n}\n",
+      "reverse_exact": true
+    }
+  ],
+  "all_other_bytes_identical": true,
+  "requests_dispatched": false
+}

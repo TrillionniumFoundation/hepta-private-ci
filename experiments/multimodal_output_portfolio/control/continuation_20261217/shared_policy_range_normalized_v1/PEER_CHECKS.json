@@ -1,0 +1,321 @@
+{
+  "schema": "hepta.shared-policy.range-normalized.static-mathematical-peer.v1",
+  "source": {
+    "git_blob": "2267e181a0b785b4f0744753f925716e16a546b9",
+    "bytes": 59862,
+    "sha256": "1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520"
+  },
+  "previous_source": {
+    "git_blob": "d4d4e146ae36ed46f63f2a5f906c1d1e66a6c19a",
+    "bytes": 56473,
+    "sha256": "9a806729d083dd515509f4477aedb7e7110fb2471f07b82e439a8be3ba0c7f95"
+  },
+  "delta_git_blob": "8fedd0abe942b4abdb22838a43766b88f9d9d650",
+  "exact_replay": [
+    {
+      "i": 0,
+      "label": "new_run",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 1,
+      "label": "method_schema",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 2,
+      "label": "frozen_method_spec",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 3,
+      "label": "numeric_recipe_label",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 4,
+      "label": "exact_scales_and_centering",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 5,
+      "label": "problem_normalized_fields",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 6,
+      "label": "admitted_scale_units",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 7,
+      "label": "cohort_normalized_container",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 8,
+      "label": "normalized_lagrangian",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 9,
+      "label": "normalized_quality_adjoint",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 10,
+      "label": "normalized_cohort_result",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 11,
+      "label": "gradient_check_units",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 12,
+      "label": "normalized_dual_update",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 13,
+      "label": "admission_method_and_units",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 14,
+      "label": "trace_method_header",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 15,
+      "label": "candidates_method_header",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "i": 16,
+      "label": "result_method_units",
+      "unique": true,
+      "offset": true
+    },
+    {
+      "name": "forward_full",
+      "passed": true
+    },
+    {
+      "name": "reverse_full",
+      "passed": true
+    },
+    {
+      "name": "prefix8999",
+      "passed": true
+    }
+  ],
+  "unchanged_definition_names": [
+    "softmax",
+    "_divide_by_product",
+    "local_value",
+    "evaluate",
+    "require",
+    "sha",
+    "canonical",
+    "unique_pairs",
+    "parse",
+    "fraction",
+    "pair",
+    "exact_sign",
+    "raw_file",
+    "elapsed",
+    "budget",
+    "on_alarm",
+    "save",
+    "f32_values",
+    "hamilton",
+    "leaf_masses",
+    "admit_environment",
+    "policy_forward",
+    "recursive_utility",
+    "assess_laws",
+    "candidate_assessment"
+  ],
+  "changed_definition_names": [
+    "unpack_originals",
+    "admit_problem",
+    "cohort",
+    "verify_gradient",
+    "train_one",
+    "main"
+  ],
+  "manual_proof_checks": [
+    {
+      "name": "positive_scale_equivalence",
+      "reason": "For s>0, C_norm=(E Q-kappa)/s has the same nonnegative feasible set as the original row.",
+      "passed": true
+    },
+    {
+      "name": "exact_center_before_float",
+      "reason": "Each saved rational (Q_i-kappa)/s is formed with Fraction before one float conversion; source never subtracts two converted near-unit qualities to build this coefficient.",
+      "passed": true
+    },
+    {
+      "name": "zero_range_rows",
+      "reason": "s=0 iff all73Q equal. Admission requires that exact constant>=kappa. Its normalized residual and gradient are set to0; the already-satisfied row is inactive.",
+      "passed": true
+    },
+    {
+      "name": "mass_adjoint",
+      "reason": "With fixed exact scales, derivative of sum_i mass_i*r_i is r_i at leaf-mass level. The same r_i enters the displayed normalized L and sensitivity before original mass/q, minmass-softmax, tanh and shared115 chains.",
+      "passed": true
+    },
+    {
+      "name": "global_scale",
+      "reason": "The generator gradient divides by8 once. Per-request dual update subtracts4*C_norm, equivalently gradient descent step32 on the globally averaged L.",
+      "passed": true
+    },
+    {
+      "name": "raw_multiplier_units",
+      "reason": "For positive s, lambda_raw=lambda_norm/s; cap128 becomes128/s; update in raw units subtracts4*C_raw/s^2 followed by[0,128/s] clipping.",
+      "passed": true
+    },
+    {
+      "name": "raw_feasibility_gate",
+      "reason": "Original raw quality/support and1e-10 rule are byte-identical in cohort. Exact reference-F32 integer32-floor assessment and pre-integer candidate selection are unchanged.",
+      "passed": true
+    },
+    {
+      "name": "not_equal_trajectory",
+      "reason": "Normalized cap and step define a new optimization preconditioner; it is not an identical raw-lambda cap or an identical Adam trajectory.",
+      "passed": true
+    },
+    {
+      "name": "numerical_not_exact_gradient_certificate",
+      "reason": "float conversion/summed mass roundoff and finite differences remain numerical; no trueTorch gradient, originalCE global optimum, or feasible-candidate guarantee follows.",
+      "passed": true
+    },
+    {
+      "name": "frozen_law_features",
+      "reason": "Public frames are separately hashed and actor22F32 keys separately packed; earlier wrong cross-domain equality stays removed, and current generation/quality catalog is fixed677d with old95899floors.",
+      "passed": true
+    },
+    {
+      "name": "bounded_schedule",
+      "reason": "No extra iterations, line search or resampling were added: two96-step profiles, 16 finite-difference calls, exact144 integer allocations remain.",
+      "passed": true
+    },
+    {
+      "name": "normal_environment_separate",
+      "reason": "The unchanged current producer still requires actualCPython3.13.18/private child attestation and resources; this peer supplies no execution or collection evidence.",
+      "passed": true
+    }
+  ],
+  "scope": {
+    "source_import": false,
+    "AST": false,
+    "scientific_execution": false,
+    "optimizer_execution": false,
+    "finite_difference_execution": false,
+    "actual_candidate_feasibility": null,
+    "actual_gradient_error": null,
+    "cloud_execution": null,
+    "source_changed_by_reviewer": false
+  },
+  "conclusion": "No remaining static blocker found within the reviewed exact delta and normalized-gradient/feasibility scope.",
+  "definition_comparison_method": "Text slices begin at a top-level def and end at the next nonblank, nonindented line; not AST or execution.",
+  "output_capacity_review": {
+    "trace": {
+      "constant_rows": [
+        {
+          "context": 0,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 1,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 2,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 3,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 4,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 5,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 6,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "context": 7,
+          "mode": 0,
+          "quality": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "normalized_header_method_reserve": 4096,
+      "old_shape_upper_including_any_boolean_and_24_char_finite_float": 1028579,
+      "one_file_cap": 1048576,
+      "passed": true,
+      "scope": "pure saved structure/constant-quality byte-bound, no training/source execution",
+      "total_upper": 1032675
+    },
+    "method_and_new_header_bound": 1332,
+    "physical_joint_guard_unchanged": 3145728,
+    "per_file_guard_unchanged": 1048576,
+    "compute_schedule_unchanged": true,
+    "observed_future_run": null
+  }
+}

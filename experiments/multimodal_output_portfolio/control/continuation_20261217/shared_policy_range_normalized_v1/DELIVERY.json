@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.shared-policy.range-normalized.prepared-delivery.v1",
+  "status": "PREPARED_ONLY",
+  "logical_task": "ndu-colab-shared-policy-ndu-training-v1",
+  "run_id": "ndu-colab-shared-policy-range-normalized-v1",
+  "directory": "/workspace/scratch/722d298732ac/.audit_tmp/shared_policy_range_normalized_v1",
+  "payloads": [
+    {
+      "name": "shared_policy_range_normalized.py",
+      "git_blob": "2267e181a0b785b4f0744753f925716e16a546b9",
+      "full_git_text_readback": true,
+      "bytes": 59862,
+      "lines": 1122
+    },
+    {
+      "name": "SOURCE_EXACT_DELTA.json",
+      "git_blob": "8fedd0abe942b4abdb22838a43766b88f9d9d650",
+      "full_git_text_readback": true,
+      "bytes": 11053,
+      "lines": 155
+    },
+    {
+      "name": "METHOD_CONTRACT_ZH.md",
+      "git_blob": "ba933fd57f3610859a3fc9fbd0bd8e8fe67cdcef",
+      "full_git_text_readback": true,
+      "bytes": 6790,
+      "lines": 80
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "git_blob": "fe48ce7cee92ccc39835c02a9868ae1108dc9430",
+      "full_git_text_readback": true,
+      "bytes": 4912,
+      "lines": 152
+    },
+    {
+      "name": "INPUT_BINDING.json",
+      "git_blob": "2a2f968e8d38d41a7e50e7a3d6489932bc83608b",
+      "full_git_text_readback": true,
+      "bytes": 3835,
+      "lines": 99
+    },
+    {
+      "name": "PRIVATE_INPUT_MANIFEST.json",
+      "git_blob": "83a9d4c753e04049d98babe86f7e2adc311beeaa",
+      "full_git_text_readback": true,
+      "bytes": 497,
+      "lines": 15
+    },
+    {
+      "name": "PLAN_PROCESS.json",
+      "git_blob": "25c89d3661d671070bd8cbd50a6157f959a1f081",
+      "full_git_text_readback": true,
+      "bytes": 978,
+      "lines": 38
+    },
+    {
+      "name": "EXECUTE_PROCESS.json",
+      "git_blob": "a9952199400804d14ad41f15342a704697bb9740",
+      "full_git_text_readback": true,
+      "bytes": 401,
+      "lines": 15
+    },
+    {
+      "name": "COLLECT_PROCESS.json",
+      "git_blob": "73487e31b8b13704db7da8d6395f2896aeadda32",
+      "full_git_text_readback": true,
+      "bytes": 435,
+      "lines": 17
+    },
+    {
+      "name": "REQUEST_EXACT_DELTA.json",
+      "git_blob": "2fe0e2b116cfabd42e52b057b8bc97212163f637",
+      "full_git_text_readback": true,
+      "bytes": 6750,
+      "lines": 43
+    },
+    {
+      "name": "STATIC_READ_LEDGER.json",
+      "git_blob": "e55d0dc881e3007fc45045d3937bde520bb51cf4",
+      "full_git_text_readback": true,
+      "bytes": 1475,
+      "lines": 50
+    }
+  ],
+  "payload_count": 11,
+  "payload_bytes": 96988,
+  "source_sha256": "1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520",
+  "all_local_bytes_matched_prepared_text": true,
+  "all_normal_git_full_text_readbacks": true,
+  "source_exact_delta_groups": 17,
+  "request_literal_occurrences": 9,
+  "original_adjoint_prefix_bytes": 8999,
+  "source_ast_import_or_execution": false,
+  "model_solver_optimizer_calls": 0,
+  "remote_upload_or_plan_execute_collect_calls": 0,
+  "ref_writes": 0,
+  "independent_peer": {
+    "final_delivery": "844b47ef50b01606df94d65b24303dced81e6c63",
+    "final_peer": "de9d9acf558f0d1c38633d9b0f74d1191a425f1b",
+    "final_checks": "99e0a2803571e9f07bcdbff11b9e7e5542c8a0cc",
+    "prior_source_math_delivery": "a8a0a6f8d8a65ac7c1eba46bfd0c96660ceee804",
+    "trace_finite_output_upper_bytes": 1032675,
+    "trace_cap_bytes": 1048576,
+    "actual_run_claimed": false
+  },
+  "execution_authority": "ROOT only after its normal review and live plan gates",
+  "prior_failed_or_infeasible_results_preserved": true,
+  "new_actual": {
+    "gradient_check": null,
+    "cohort_evaluations": null,
+    "adam_updates": null,
+    "candidates": null,
+    "quality_floors_pass": null,
+    "cpu_seconds": null,
+    "wall_seconds": null
+  },
+  "limitations": [
+    "new normalized multiplier geometry, not same raw cap or trajectory",
+    "same exact feasible set for positive scales does not certify float margins",
+    "reference Hamilton is not actual Torch or deployment",
+    "normal routing availability and prior cleanup remain external; no bypass"
+  ]
+}

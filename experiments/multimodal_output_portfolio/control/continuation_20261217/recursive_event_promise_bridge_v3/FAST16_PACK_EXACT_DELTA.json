@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.promise-private-fast16-compression.exact-delta.v1",
+  "before_git": "e5a68fa12f76bf3cfa42975733d3908a5e12161f",
+  "groups": [
+    {
+      "before": "\"\"\"Fast data-only packer: exact 25 original bridge inputs, no scientific imports.\nThe earlier 16MiB default matcher exceeded its 28s CPU work cap; preserve that result.\nThis version changes only bounded compression strategy, with the same originals,\nformat, limits and complete byte roundtrip. No cloud, network or child process.\n\"\"\"",
+      "after": "\"\"\"Fast16 data-only packer: exact 25 original bridge inputs, no scientific imports.\nPreserve both observed failures: 16MiB default matcher hit CPU28s; fast 1MiB hit 4MiB output cap.\nRetain the original 16MiB match window and use the reviewed fast matcher.\nSame originals, limits, format and byte roundtrip; no cloud, network or child process.\n\"\"\""
+    },
+    {
+      "before": "\"dict_size\": 1 << 20",
+      "after": "\"dict_size\": 16 << 20"
+    },
+    {
+      "before": "single LZMA2/1MiB/MODE_FAST/MF_HC3/nice_len32/CRC64",
+      "after": "single LZMA2/16MiB/MODE_FAST/MF_HC3/nice_len32/CRC64"
+    }
+  ],
+  "intent": "Retain original match-window size to address the observed 1MiB dictionary output-cap failure; use fast matcher to address the observed default-matcher CPU failure.",
+  "unchanged_inner_bytes": 47311025,
+  "unchanged_cpu_work": 28,
+  "unchanged_address_space_bytes": 805306368,
+  "unchanged_output_cap_bytes": 4194304,
+  "scientific_calls": 0
+}

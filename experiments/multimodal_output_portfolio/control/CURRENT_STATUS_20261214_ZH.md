@@ -8,12 +8,12 @@
 |---|---|---|
 | 递归梯度 | 固定可微DAG伴随已实现；修后12案例×2步长，最大差2.98e−11；独立peer完成 | 包含law/归一化/profile导数；真实整数策略与模型Jacobian另需接入 |
 | 连续策略执行接口 | 16票随机舍入的分布证明与一次有限整数检查完成；585权重/68400输入字 | 单64位字条件均匀独立为前提；实际源/HIA/模型执行仍待验证 |
-| 共享policy | 独立本地参考训练正常完成192更新；八项梯度核最大差3.26e−12 | 两组各97迭代均不可行，参考整数候选均29/32；未采用 |
+| 共享policy | raw与range-normalized两配方各完成192更新；梯度核最大差分别3.26e−12与5.04e−12 | 两配方各目标的97迭代均未过原门；raw整数29/32，normalized为21/32、24/32；未采用 |
 | 递归目标 | 288 条实际评价；独立保存数据复核 296727 项 | mean、逐层 mean−Var/4、隐式三次目标；明确 hidden-J / revealed-J |
 | 近似与约束理论 | 已推导law-TV/critic/可行集误差、physical promise余量及质量扩状态HJB | 8/9仅用于继续效用；law系数10/9、质量系数1；实测误差仍未知 |
 | 组合最优性 | 16 根、6 个双列根、56312 项实际检查；独立 reader 64350 项 | 冻结一列/两列策略族内；质量可行区间 [L,1]，当前 dyadic64 是最小可行格点 |
 | 真实生成 | b5fc 正常 succeeded/exit0；22 条完整条件列、1672 次 head 和 decode、16 个根 law | 原677d权重与95899质量底线；未更新权重/调用实际entropy/安装一般R或promise |
-| 生成原件 | 已全收九件主原件137604 B；完整56件预期45965732 B | 19图及34小件完整原字已核；余3图49块未收 |
+| 生成原件 | 56原件45965732 B、22图已完整接收；独立保存检查53420项通过 | 原文件工作后身份全同；没有重新执行模型或重新评分媒体 |
 | 固定55权重修改 | 完整105原件35181602 B已收齐；844433项独立保存检查通过 | 110个F32词，一次共同安装；训练PCM精确实现；开发集负向结果保留 |
 | Colab私有输入通路 | 三入口切换成功；私有4096B同kernel往返COLLECTED，所属runtime释放，6原件7787B全收 | 本次CPU文件通路；Torch/GPU及扩规模尚未验证 |
 | HIA | 已有整数控制和U/Z有限原生对照证据 | 未完成全模态张量后端/联合训练；a97f原任务仍UNKNOWN |
@@ -26,7 +26,7 @@
 
 在固定 evaluator filtration、完整来源条件 law 下，任意输入条件错误率 epsilon∈[0,1] 对应 p_eff=epsilon+(1−epsilon)p64，仍在原可行区间；三种目标相对 incumbent 的保守八输入平均增益下界均为正。这个结果不覆盖额外披露票字/私有J、实际随机源费用、全部P50策略或共享NN参数空间最优性。[最新独立复核](continuation_20261217/recursive_mixture_monotonic_v1/actual_peer/PEER_ZH.md) 保留完整限定。
 
-[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。共享115参数链已接好。[首次Colab实际](continuation_20261217/shared_policy_ndu_training_v1/actual_failure/ROOT_REPORT_ZH.md)因错误要求公开历史与22F32特征相等而在准入失败，0梯度/Adam；[修后本地完整准入](continuation_20261217/shared_policy_ndu_training_observation_repair_v2/ADMISSION_ONLY_ACTUAL.json)正常exit0、45380检查、0科学计算。[随后完整本地参考训练](continuation_20261217/shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常exit0，192次Adam、227cohort，五件934508B全收；八项共享链方向导数最大差3.26e−12。两组各97个迭代均未达到原可行门，最终参考整数候选均违反三条原质量线，保持未采用。新方法将检验正范围缩放的约束预条件；旧κ与负结果保留。ROG/desktop正常连接已恢复，旧原件读取按原身份接续。
+[递归伴随实现与数值修复](continuation_20261217/recursive_ndu_adjoint_v1/ROOT_REPORT_ZH.md)已发布，首次两项数值负记录与修后11类拒绝分开保留。真实模型训练仍需完整Jacobian和离散接口处理。共享115参数链已接好。[首次Colab实际](continuation_20261217/shared_policy_ndu_training_v1/actual_failure/ROOT_REPORT_ZH.md)因错误要求公开历史与22F32特征相等而在准入失败，0梯度/Adam；[修后本地完整准入](continuation_20261217/shared_policy_ndu_training_observation_repair_v2/ADMISSION_ONLY_ACTUAL.json)正常exit0、45380检查、0科学计算。[随后完整本地参考训练](continuation_20261217/shared_policy_ndu_local_reference_v1/ROOT_REPORT_ZH.md)正常exit0，192次Adam、227cohort，五件934508B全收；八项共享链方向导数最大差3.26e−12。两组各97个迭代均未达到原可行门，最终参考整数候选均违反三条原质量线，保持未采用。[range-normalized本地对照](continuation_20261217/shared_policy_range_normalized_local_reference_v1/ROOT_REPORT_ZH.md)随后正常完成227cohort/192Adam，五件963031B，八项方向导数最大差5.04e−12。但全部97个迭代仍不可行，mean/implicit的整数候选分别21/32与24/32；dual最大24.3508/21.0962，未触128。下一步区分原κ、严格余量门与共享函数类可行性。新Colab原任务d49efbb8…仅submit一次，正常inspect后仍RECONCILIATION_REQUIRED/FileNotFoundError，保持未知且未重派。
 
 [16票接口的细概率执行候选](continuation_20261217/unbiased_action_ticket_v1/ROOT_REPORT_ZH.md)已完成证明和唯一正常整数检查：一个均匀64位字的60/4位字段产生随机票数组和动作，边际概率精确为(N+11w_i)/2^64，N=2^60。与连续q的TV上界为33/(40N)；量化目标仍是分段常数，未声称连续梯度等于实际梯度。新独立字、公开filtration及物理kernel必须保持，实际源成本/分布尚未验证。
 
@@ -40,7 +40,7 @@
 
 科学作业1a291f7459b-774e-b5fc正常终态 succeeded、exit0、stdout159 B/stderr0，日志完整持久。verification快照为CPU32.6939137 s、wall45.3281702 s、RSS361742336 B；稍后receipt的CPU32.945928135 s/wall45.641730345 s属于同次出版阶段。科学cgroup实测1 GiB、swap0，OOM0。
 
-[九主件](continuation_20261217/p50_tree_controller_adapter_v1/actual_primary) 与 [ROOT正常接收记录](continuation_20261217/p50_tree_controller_adapter_v1/PRIMARY_RECEPTION.json) 分开保存。完整科学38件45921394 B、carrier18件44338 B；19图39327724B及34小原件427280B已由ROOT核全字size/SHA/Git，合53件39755004B；余3图49块待正常desktop连接恢复。原encoder没有在这次任务重跑；输入来自固定bank。
+[九主件](continuation_20261217/p50_tree_controller_adapter_v1/actual_primary) 与 [ROOT正常接收记录](continuation_20261217/p50_tree_controller_adapter_v1/PRIMARY_RECEPTION.json) 分开保存。完整科学38件45921394 B、carrier18件44338 B现已全部接收，合56件45965732 B、22图704块。独立[保存件复核](continuation_20261217/p50_tree_controller_adapter_v1/full_reception/final/FULL56_SAVED_AUDIT.json)正常exit0，53420项检查通过，CPU1.663s，全部原件postidentity同一；803次正常接收中的74个错误原文保留。原encoder没有在这次任务重跑；输入来自固定bank。
 
 纯复制打包b658的历史launch outcome仍UNKNOWN。正常运行时已对原身份发布future-launch fence；不重放原请求、不改名重启来掩盖未知，也不把该状态算到已成功的科学任务上。后续通过正常原件读取完成接收。[原始操作记录](continuation_20261217/p50_tree_controller_adapter_v1/reception_pack_history/ROOT_NORMAL.json) 保留。
 
@@ -56,16 +56,16 @@
 
 主仓本轮固定审阅版本bbe2f802c42748a3fbc53ad04937058f0dc459d9，与本研究分支并非已合并的同一版本。NDU规范、模块技术文档、recursive.rs、modality_portfolio.rs、generation_rollout.rs、lib.rs及数值说明已新增语义审阅；全仓清单覆盖不等于每个文件全文审完。普通标量Q32递推、事后rollout评分与研究FBSDE/在线生成仍应按真实消费者区分。两个bin入口已全文核对：MP1通过#[path]显式接入研究modality模块，feedback入口调用已导出的protocol；普通lib未导出MP1不代表该研究模块不可达。
 
-[有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3完整源码/合同已准备，Python3.13及adapter缺字段已修；待全22图才打包并正常执行。
+[有限递归到连续NDU](continuation_20261217/finite_recursive_to_continuous_ndu_v1/FINITE_TO_CONTINUOUS_ZH.md)已补条件driver与STOP尺度推导：固定1/16停止底票在h趋零时导致瞬停，须另定hazard、自由停止或半Markov模型，并处理jump-risk、费用及数值精度缩放。H2结果保持原有限事件范围。事件promise桥v3已实际开始完整保存图编译，首catalog在canonical_rational处失败，0aggregate/0replay。已定位为原T第二次生成right_fee的[4,64]编码与桥的约分规范错配；保持原数据和普通有理数门，按原producer字段格式准备窄修复。25原件47311025B的私有包已在同资源限内完整生成2896152B并CRC/原字回读；此前CPU和文件尺寸失败都保留。
 
 共享policy的[结构冗余与公平对照](continuation_20261217/shared_policy_gauge_v1/THEORY_AND_FAIR_COMPARISON_ZH.md)已推导：全mask=1时每行动作最多18个有效仿射系数；原box的像要求|c|≤8、|d|≤24、|c+d|≤24。没有声称实际rank=18，也不能把原115参数Adam直接改为90维普通Adam并称同轨迹。
 
 ## 接下来闭合的具体项
 
-1. 完整真实事件图接收和独立law/状态/输出复核。
+1. 真实事件图全56件接收和独立保存复核已完成；继续修复promise消费原始fee编码的接线。
 2. 将质量promise与递归NDU安装到实际生成状态，保持明确的信息语义。
 3. A/B/C诊断已完成；按训练内约束另立条件表示/方向修改与新的独立验证。
-4. Colab私有输入通路已闭合；完整本地参考优化已运行。推进原可行集不变的质量尺度预条件和实际Torch验证，继续核对正常Colab资源。
+4. raw和normalized本地参考优化均已运行且未满足原约束。先判定严格余量与共享类可行性，再推进新的合格候选与实际Torch验证；Colab新原任务继续原身份核对。
 5. 测量真实成本、条件状态充分性、critic/转移误差；再扩大策略族和模型。
 6. 新自然任务、独立测试及同预算强基线下的encoder/共享stem/decoder联合训练。
 

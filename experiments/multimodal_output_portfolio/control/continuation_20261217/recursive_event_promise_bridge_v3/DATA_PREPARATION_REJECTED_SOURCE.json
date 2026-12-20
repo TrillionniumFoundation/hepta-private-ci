@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.promise-v3.data-materialization.first-rejected-source.v1",
+  "normal_attempt": {
+    "chunk_id": "182461",
+    "wall_time_seconds": 0.000027251,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nAssertionError\n"
+  },
+  "normal_identity_followup": {
+    "chunk_id": "477123",
+    "wall_time_seconds": 0.000028573,
+    "exit_code": 0,
+    "original_token_count": 202,
+    "output": "{\"name\": \"audit.json\", \"expected\": {\"bytes\": 189110, \"git_blob\": \"b460be3b18021b5272352b6216726839f1e74013\", \"path\": \"audit.json\", \"sha256\": \"402c0f3e37a9d999d5d6a28957d9a1425d6e73203f31b6963978b64cc095c7b2\"}, \"observed_bytes\": 53914, \"observed_sha256\": \"b95427bff1628f441cca8f0d1a8f460f153831faadc5f28a628922cb5c71a5b0\", \"observed_git\": \"774065ddba5940e3f8d9421e685e135869d20758\"}\n{\"name\": \"controller.json\", \"expected\": {\"bytes\": 1576511, \"git_blob\": \"5134783afdd839794434024af0771bb0d59fca6b\", \"path\": \"controller.json\", \"sha256\": \"e120d48fd227a108d1c7f597425738d80a5243380ad476ab058f268e694c91ab\"}, \"observed_bytes\": 1572905, \"observed_sha256\": \"52452ef5a0dedc53ebd7d7d57d9e61acdf32cf0e4e797a323d29dbe1e63c6111\", \"observed_git\": \"703268c42b2cae528abc9b04e54d344ea3ff3476\"}\n{\"data_directory_entries\": []}\n"
+  },
+  "scientific_calls": 0,
+  "package_calls": 0,
+  "data_directory_was_empty": true,
+  "repair": "Obtain exact immutable audit/controller Git blobs pinned by the already-frozen PACK_INPUT; no changed pins or fallback semantics."
+}

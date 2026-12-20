@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.shared-policy.normalized-local.budget.v1",
+  "scope": "frozen preparation; ROOT actual carrier and results recorded separately",
+  "single_process": true,
+  "child_processes": 0,
+  "cgroup_aggregate_claimed": false,
+  "external_watchdog_enforced": false,
+  "hard_profile": {
+    "CPU": [
+      45,
+      46
+    ],
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "affinity_cpus": 1,
+    "nice_minimum": 15,
+    "alarm_seconds": 58
+  },
+  "work_cpu_seconds": 32,
+  "work_wall_seconds": 45,
+  "counts": {
+    "cohort_entries_max": 227,
+    "complete_cohort_calls": 227,
+    "unchanged_math_source_guard": 240,
+    "gradient_analytic": 2,
+    "gradient_central": 16,
+    "initial_profiles": 3,
+    "two_97_iterate_trajectories": 194,
+    "candidate_postchecks": 12,
+    "adam_updates": 192,
+    "dual_row_updates": 6144,
+    "integer_node_allocations": 144
+  },
+  "original_inputs": {
+    "entry": 15074,
+    "contract": 3346,
+    "math_source": 59862,
+    "unchanged_bundle": 670503,
+    "total": 748785
+  },
+  "outputs": {
+    "files": 5,
+    "per_file_cap_bytes": 1048576,
+    "joint_cap_bytes": 3145728,
+    "names": [
+      "ADMISSION.json",
+      "GRADIENT_CHECK.json",
+      "TRACE.json",
+      "CANDIDATES.json",
+      "RESULT.json"
+    ]
+  },
+  "trace_static_bound": {
+    "bytes": 1032675,
+    "cap": 1048576,
+    "scope": "Exactly 194 trace rows over two profiles, fixed field shape, finite float repr at most24 characters, eight constant text rows, normalized header reserve4096.",
+    "peer_delivery": "844b47ef50b01606df94d65b24303dced81e6c63",
+    "not_a_completion_or_performance_guarantee": true
+  },
+  "source_AST_by_author": false,
+  "source_import_by_author": false,
+  "scientific_execution_by_author": false,
+  "normal_colab_attestation_claimed": false
+}

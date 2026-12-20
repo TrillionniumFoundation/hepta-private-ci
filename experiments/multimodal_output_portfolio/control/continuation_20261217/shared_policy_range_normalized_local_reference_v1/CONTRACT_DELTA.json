@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.shared-policy.normalized-local.contract-exact-delta.v1",
+  "before": {
+    "git_blob": "04d143196f9331e8cf2cb840d4a4c4611c42567c",
+    "bytes": 2535,
+    "sha256": "42017114634bd34849f2cbd959d3d3e00e8e187448c638699ed2fdb2567237ad"
+  },
+  "after": {
+    "bytes": 3346,
+    "sha256": "11236d1d94aff5543b5524c7f36981d66e59796fee9659f0ecbb0c9d149b03d2",
+    "git_blob": "6102c0aac0797a4c75f9c1106c89c78fb089efc7"
+  },
+  "changes": [
+    {
+      "label": "new_local_id",
+      "offset": 76,
+      "before": "\"local_run_id\": \"ndu-shared-policy-local-reference-v1\"",
+      "after": "\"local_run_id\": \"ndu-shared-policy-range-normalized-local-reference-v1\""
+    },
+    {
+      "label": "explicit_same_python_reference_reason",
+      "offset": 161,
+      "before": "\"Original Colab run failed before training. Observation-domain repair passed admission. ROG and desktop normal routes were observed unreachable; alternative normal Colab entry is checked read-only. This is a distinct local reference execution, not a replay or Colab claim.\"",
+      "after": "\"A distinct range-normalized local reference under the same declared CPython3.12.16 and bounded local recipe as the completed raw-constraint reference. It is a method comparison, not a Colab success, replay, or guarantee of complete hardware/libm equivalence. Both old source and old actual outputs remain unchanged.\""
+    },
+    {
+      "label": "source_git",
+      "offset": 482,
+      "before": "\"source_git_blob\": \"d4d4e146ae36ed46f63f2a5f906c1d1e66a6c19a\"",
+      "after": "\"source_git_blob\": \"2267e181a0b785b4f0744753f925716e16a546b9\""
+    },
+    {
+      "label": "source_size",
+      "offset": 547,
+      "before": "\"source_bytes\": 56473",
+      "after": "\"source_bytes\": 59862"
+    },
+    {
+      "label": "source_sha",
+      "offset": 572,
+      "before": "\"source_sha256\": \"9a806729d083dd515509f4477aedb7e7110fb2471f07b82e439a8be3ba0c7f95\"",
+      "after": "\"source_sha256\": \"1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520\""
+    },
+    {
+      "label": "literal_body_vs_guard",
+      "offset": 918,
+      "before": "\"mathematical_functions_modified\": false,",
+      "after": "\"mathematical_function_bodies_modified\": false,\n  \"cohort_entry_rebound_only_for_hard_count_guard\": true,\n  \"constraint_units\": \"exact-complete-support-range-normalized\",\n  \"normalization_definition\": \"s=max73Q-min73Q as exact Fraction; (Q-kappa)/s exactly centered before float; feasible constant rows inactive\",\n  \"raw_quality_gate_and_selection_unchanged\": true,\n  \"raw_equivalent_dual_cap\": \"128/s\",\n  \"raw_equivalent_residual_step\": \"4/s^2\","
+    },
+    {
+      "label": "227_hard_entry_cap",
+      "offset": 2307,
+      "before": "\"cohort_evaluation_cap\": 240,",
+      "after": "\"cohort_evaluation_cap\": 227,\n  \"cohort_evaluations_complete\": 227,\n  \"source_internal_guard_cap_unchanged\": 240,\n  \"new_entry_rejects_before_a_228th_cohort_call\": true,"
+    },
+    {
+      "label": "distinct_fresh_output",
+      "offset": 2696,
+      "before": "\"fresh_output_directory\": \"actual_local\",",
+      "after": "\"fresh_output_directory\": \"actual_local_normalized\","
+    },
+    {
+      "label": "same_input_prior_control",
+      "offset": 772,
+      "before": "\"actual_local_python_required\": \"CPython 3.12.16 Linux\",",
+      "after": "\"actual_local_python_required\": \"CPython 3.12.16 Linux\",\n  \"previous_local_entry_git_blob\": \"f885155e775ac2e338f4b4233aaec44c1981d540\",\n  \"previous_local_run_id\": \"ndu-shared-policy-local-reference-v1\",\n  \"previous_local_outputs_not_rewritten\": true,"
+    }
+  ],
+  "AST": false,
+  "execution": false,
+  "exact_replay": {
+    "steps": [
+      {
+        "stage": 1,
+        "label": "new_local_id",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 2,
+        "label": "explicit_same_python_reference_reason",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 3,
+        "label": "source_git",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 4,
+        "label": "source_size",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 5,
+        "label": "source_sha",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 6,
+        "label": "literal_body_vs_guard",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 7,
+        "label": "227_hard_entry_cap",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 8,
+        "label": "distinct_fresh_output",
+        "unique_before": true,
+        "offset_exact": true
+      },
+      {
+        "stage": 9,
+        "label": "same_input_prior_control",
+        "unique_before": true,
+        "offset_exact": true
+      }
+    ],
+    "forward_full": true,
+    "reverse_full": true
+  }
+}

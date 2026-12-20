@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.promise-v3.private-package.normal-root.v1",
+  "first_metadata_preparation_rejection": {
+    "chunk_id": "182461",
+    "wall_time_seconds": 0.000027251,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nAssertionError\n"
+  },
+  "metadata_repaired_from_original_pinned_Git": {
+    "chunk_id": "e158dd",
+    "wall_time_seconds": 0.359961697,
+    "exit_code": 0,
+    "original_token_count": 100,
+    "output": "{\"complete\": true, \"count\": 25, \"bytes\": 47311025, \"data_root\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals\", \"pack_output\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/actual_pack_v1\", \"receipt_sha256\": \"2404c65232551cc7ec987385adfe1d264850381cc9bbd9e2717abedba5a1c0f6\"}\n"
+  },
+  "attempts": [
+    {
+      "name": "original_16MiB_default_matcher",
+      "request": {
+        "cmd": "python3 -I -S -B -u .audit_tmp/recursive_event_promise_bridge_v3/pack_private_inputs.py 9bbc7bc960ed88172b38a67f1e2487eb48af83004ad594aefcef5abe36699b04 317ca674c5ccd37114574ee76ca100885c9a8cc7d087839d0c013534755e6ab2 /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/actual_pack_v1",
+        "workdir": "/workspace/scratch/722d298732ac",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 5000
+      },
+      "start": {
+        "chunk_id": "9ce2a6",
+        "wall_time_seconds": 1.001425729,
+        "session_id": 73276,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "terminal": {
+        "chunk_id": "2bf8c6",
+        "wall_time_seconds": 0.000019429,
+        "exit_code": 2,
+        "original_token_count": 15,
+        "output": "{\"complete\": false, \"files\": 4, \"namespace_verified\": true}\n"
+      },
+      "complete": false,
+      "reason": "bounded_pack_work_or_publication"
+    },
+    {
+      "name": "fast_1MiB_HC3",
+      "request": {
+        "cmd": "python3 -I -S -B -u .audit_tmp/recursive_event_promise_bridge_v3/pack_private_inputs_fast.py f58c924a32c07d24bf9c269d15334246f006841696282962ac89e3d062a70d12 317ca674c5ccd37114574ee76ca100885c9a8cc7d087839d0c013534755e6ab2 /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/actual_fast_pack_v1",
+        "workdir": "/workspace/scratch/722d298732ac",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000
+      },
+      "start": {
+        "chunk_id": "59dc39",
+        "wall_time_seconds": 1.001239518,
+        "session_id": 60644,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "terminal": {
+        "chunk_id": "54493e",
+        "wall_time_seconds": 0.00002007,
+        "exit_code": 2,
+        "original_token_count": 15,
+        "output": "{\"complete\": false, \"files\": 4, \"namespace_verified\": true}\n"
+      },
+      "complete": false,
+      "reason": "NO_PACKAGE_WITHIN_CURRENT_PRIVATE_FILE_CAP"
+    },
+    {
+      "name": "fast_16MiB_HC3",
+      "request": {
+        "cmd": "python3 -I -S -B -u .audit_tmp/recursive_event_promise_bridge_v3/pack_private_inputs_fast16.py 228d24ac973e752c0c8cfc73bce943f232440516c539e96024ffdf56df2fe7e7 317ca674c5ccd37114574ee76ca100885c9a8cc7d087839d0c013534755e6ab2 /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/actual_fast16_pack_v1",
+        "workdir": "/workspace/scratch/722d298732ac",
+        "login": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 4000
+      },
+      "start": {
+        "chunk_id": "0ddbba",
+        "wall_time_seconds": 1.001425104,
+        "session_id": 90396,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "terminal": {
+        "chunk_id": "2b9059",
+        "wall_time_seconds": 0.000018077,
+        "exit_code": 0,
+        "original_token_count": 15,
+        "output": "{\"complete\": true, \"files\": 5, \"namespace_verified\": true}\n"
+      },
+      "complete": true,
+      "xz_bytes": 2896152,
+      "xz_sha256": "688586a4ebc688df2c67329e521281e3252c6876df7ad8f837f588c6e4a0f4e4",
+      "cpu_seconds": 6.667517069,
+      "wall_seconds": 6.796124377000524
+    }
+  ],
+  "all_attempts_preserved": true,
+  "scientific_calls": 0,
+  "unchanged_25_original_bytes": 47311025,
+  "normal_Colab_upload_or_execution_of_package_claimed": false,
+  "binary_Git_publication_claimed": false
+}
