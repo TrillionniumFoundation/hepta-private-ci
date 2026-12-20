@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.fixed55.saved-data-diagnosis-delivery.v1",
+  "status": "COMPLETE_WITH_EXPLICIT_PARTIAL_ORIGINAL_RECEPTION_SCOPE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "local_root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/fixed55_saved_diagnosis_v1",
+  "payloads": [
+    {
+      "name": "read_saved_primaries.py",
+      "git_blob": "e1e5101eda5c3c6266e6e72b3a6fb920f7e61f57",
+      "passed": true,
+      "bytes": 9492,
+      "sha256": "eed6869384cec2e2bf1780e05e016a685ba4a1df6d15c7546384661909b230af"
+    },
+    {
+      "name": "PRIMARY_DATA_REVIEW.json",
+      "git_blob": "00edb32a7ddba860125306c893cf70d6c8dd27d2",
+      "passed": true,
+      "bytes": 24948,
+      "sha256": "d99cf35e60e9202b4cf2a231b65183bdb51ac903c40a6625c68f6966d2733d5e"
+    },
+    {
+      "name": "read_preflight_crosscheck.py",
+      "git_blob": "63a3666fed9c2663ce53fe37fe9f87a32b0293a0",
+      "passed": true,
+      "bytes": 8207,
+      "sha256": "5659dacba261b3ba6133fc0b7b4b328e8d25bfa6f3fd6cf31af70f321e2c50bf"
+    },
+    {
+      "name": "PREFLIGHT_ACTUAL_CROSSCHECK.json",
+      "git_blob": "3eaf7c731b82266bf2b81a15da2e14feec64b52a",
+      "passed": true,
+      "bytes": 23526,
+      "sha256": "77e847e88262a5f9014b52050704cb7cd1bd593b210c0fec092d388f2cfa6866"
+    },
+    {
+      "name": "read_preflight_crosscheck.first_reader.py",
+      "git_blob": "4a92bec415f21144a30268bbdf8e3d95f4d1687c",
+      "passed": true,
+      "bytes": 8196,
+      "sha256": "764c6d71ffe7321db26707f3812e6eb3322c4e9ae160fbdb9ba4c43b2ea07355"
+    },
+    {
+      "name": "READER_CORRECTION.json",
+      "git_blob": "209462e4d1ca64cbc5912d281c8da1d75d5cc1f8",
+      "passed": true,
+      "bytes": 1224,
+      "sha256": "607bb6c195ae143016cb37d0b513e7b032c019883453cb09b62cf918a8ba2a38"
+    },
+    {
+      "name": "DIAGNOSIS_ZH.md",
+      "git_blob": "ba2a1b951481d49bc85e6f360fd1d53afddde200",
+      "passed": true,
+      "bytes": 12619,
+      "sha256": "62f2ba1193d0f7952e2a7a4e97353550a5b71d8bfaef9d5afba83ba156cdbb5a"
+    }
+  ],
+  "total_payload_bytes": 88212,
+  "checks": {
+    "primary": 222,
+    "preflight_actual": 348,
+    "total": 570
+  },
+  "negative_reader_record": "209462e4d1ca64cbc5912d281c8da1d75d5cc1f8",
+  "findings": {
+    "train_ownlaw_audio_positive": true,
+    "development_ownlaw_audio_negative": true,
+    "development_uniform_audio_negative": true,
+    "development_negative_contexts": 7,
+    "development_positive_context": "P04_26",
+    "all_saved_counts_same": true,
+    "all_expected_fees_same": true,
+    "fixed55_negative_preflight_occurrences": 19,
+    "negative_training_context": "P06_02",
+    "original32_floors_pass": true,
+    "original_floor_center": "95899",
+    "current_comparison_center": "677d",
+    "candidate": "583913",
+    "actual_fresh_PCM_152_independently_read": false
+  },
+  "next_experiment": {
+    "kind": "Frozen saved-byte three-way comparison A=677d, B=A+fixedz55 reference, C=actual583913",
+    "candidate_search": false,
+    "parameter_fit": false,
+    "development_parameter_selection": false,
+    "scientific_execution_authorized_or_done": false,
+    "requires_full_new_train_and_development_media": true
+  },
+  "scope": {
+    "new_model_calls": 0,
+    "new_optimizer_LP_DP_exp_log_calls": 0,
+    "random_sampling": 0,
+    "remote_process": 0,
+    "ref_writes": 0,
+    "scientific_data_modified": false,
+    "complete_105_received_claimed": false,
+    "source_primary_git_fields_are_computed_not_assumed_published": true
+  },
+  "normal_git_readback": "All listed payloads were created and fetched as complete text, exactly equal to their local bytes."
+}

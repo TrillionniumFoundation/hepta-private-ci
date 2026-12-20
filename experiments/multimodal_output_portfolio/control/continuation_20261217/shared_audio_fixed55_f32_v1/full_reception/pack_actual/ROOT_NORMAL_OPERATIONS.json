@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.fixed55.missing57.root-normal-operations.v1",
+  "source_review": {
+    "full_source_lines": 357,
+    "all105_primary_manifest_bindings_equal": true,
+    "actual_original_bytes": 35181602,
+    "stdin_exact": true,
+    "no_science_execution": true,
+    "source_ready": true
+  },
+  "create_initial": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "normal_absence_after_first": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-shared-audio-fixed55-missing57-pack-20261218-v1.py'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_create_after_observed_absence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"61e037899807c43da849574f10ae47c69be6b98b8694b92e009e8bbba5744e97\",\"size\":18946,\"version\":\"2050:56758035:18946:1797743155362758674:1797743155401418504\",\"written\":18946}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_full_readback_failures": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "normal_atomic_write_SHA_confirmed": true,
+  "source_full_readback_before_dispatch_claimed": false,
+  "program_self_source_check_required": true,
+  "process_start_attempts": 1,
+  "process_request_blob": "04d920a525ce20bf3231eb7d798c628535d20b6c",
+  "normal_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-missing57-pack-20261218-v1.py\",\n      \"61e037899807c43da849574f10ae47c69be6b98b8694b92e009e8bbba5744e97\",\n      \"73bdee23f8ced9cb35d0680dda4886463b70e6bf5a0a36f74a6d4e763875fb42\"\n    ],\n    \"created_unix_ms\": 1797743215927,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a291d88537-774e-b41c\",\n    \"idempotency_key\": \"ndu-shared-audio-fixed55-missing57-preservation-20261218-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a291d88537-774e-b41c\",\n    \"request_digest\": \"4a42a919c1ef3d2150200b7f50648dd0a7db97dfbfc78f398eea1700ebc3b057\",\n    \"request_fingerprint\": 5351025235362528545,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a291d88537-774e-b41c\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a291d88537-774e-b41c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "initial_status_read_error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "direct SSH original deadline expired; no automatic retry"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "normal_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797743237992,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a291d88537-774e-b41c\",\n  \"launch_nonce\": \"3da12fd85bc496b80454451bce483c55\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 434,\n      \"stored\": 434\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "root_stdout_read_error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "normal_stdout_received_by_agent_blob": "76ef3c40b3c2323b7ade0641741e5e6ecbcbe9eb",
+  "normal_agent_read_record_blob": "138828e5b3be51fcaaa5a4b9e62f618e9e4a9cff",
+  "actual_receipt_blob": "d89cc70a9b8aefc3f762120bc413c9da394aa1a4",
+  "compressed_archive_full_reception_in_progress": true,
+  "scientific_job_not_restarted": true
+}

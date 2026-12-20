@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.p50.dyadic64.actual-independent-review-delivery.v1",
+  "scope": "Saved actual originals plus pinned prior mappings/cache; no controller/model/optimizer/exp/log/random execution.",
+  "root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/dyadic64_actual_independent_v1",
+  "payloads": [
+    {
+      "name": "read_actual.py",
+      "bytes": 15400,
+      "sha256": "ae2a77a91ab7a9fc45ce5ff59ec6ac7405dd1722367542e8b497a524770a2196",
+      "git_blob": "5529765a68d439289e5f132a2ca708b0505e926d",
+      "normal_complete_readback": true
+    },
+    {
+      "name": "REPORT.json",
+      "bytes": 309552,
+      "sha256": "4ee39d1d3e3eec7bb5d70ff6f0a0f90e2498daa4ceda4e3e73c955d3884479c3",
+      "git_blob": "567f1f18749a4a5468ba0c9e8be88d11f79e264b",
+      "normal_complete_readback": true
+    },
+    {
+      "name": "PEER_ZH.md",
+      "bytes": 5904,
+      "sha256": "6527843645375cbd3f219d434e5178980b02a848519ef361221c771d2a373db4",
+      "git_blob": "cf7cfd706b69cb5af7b2fa7d9ec4b74bdab0ca0a",
+      "normal_complete_readback": true
+    }
+  ],
+  "total_bytes": 330856,
+  "actual_originals": {
+    "controller": "5134783afdd839794434024af0771bb0d59fca6b",
+    "audit": "b460be3b18021b5272352b6216726839f1e74013",
+    "receipt": "c1c0303218d4df7ef410a604268d07931506d7c6",
+    "synthetic": "d7e53b6b93969a875539a8a2fa65968790212c39",
+    "manifest": "44009b4519deb0b825ef6c2ffa6de0003f4877ea",
+    "source": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+    "input": "39a61a89bf5835be5bcf373d5c95eda8e33b10eb"
+  },
+  "checks": 3660,
+  "law_count": 32,
+  "root_count": 16,
+  "used_columns": 22,
+  "quality_endpoint_checks": 128,
+  "functional_records": {
+    "action_boundaries": 1533,
+    "word_boundaries": 42,
+    "reported_error_or_malformed": 208,
+    "signed_malformed": 64,
+    "negative_labels": 99
+  },
+  "remarks": [
+    "Both endpoints satisfy original per-input floors; every root-dependent error rate is their convex mixture under the stated conditional action/chance kernels.",
+    "Actual source entropy, runtime fee, live T/codec execution and shared-NN realization remain unverified.",
+    "Scope remains fixed677d and original95899 floors, never the later fixed55 checkpoint.",
+    "AUDIT743178/RECEIPT743179/final stdout743180 are publication-phase counters, not conflicting test totals.",
+    "No new sampling, scientific controller execution, model, optimization, exp/log, H, CI or ref change."
+  ]
+}
