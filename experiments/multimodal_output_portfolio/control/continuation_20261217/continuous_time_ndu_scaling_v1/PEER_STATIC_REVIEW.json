@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.continuous-time-ndu-scaling.v1.peer-static-review",
+  "state": "STATIC_ONLY_NOT_EXECUTION_EVIDENCE",
+  "reviewer": "/root/ndu_phase2_v3",
+  "received_by": "/root/promise_finalize_v3",
+  "source": {
+    "bytes": 16855,
+    "lines": 288,
+    "sha256": "61d94c4e77b84eee47bdd20b7b4d43241d750bd4ce5b542daa377689243b46b8",
+    "git_blob": "6f9eb6b500a16b524012d35b7fb46f528d7d352a"
+  },
+  "verbatim_received_message": "已只读完整 verify_scaling.py 288 行 / 16855 B，SHA 61d94c4e77b84eee47bdd20b7b4d43241d750bd4ce5b542daa377689243b46b8（Git 6f9eb6b5…），无执行/AST/import。未见数学或计数错误：fixed A=72,B=64、scaled A=32N+8,B=32N与两cubic一致；Q64 64轮精确左右判据闭合；exp term65与余项ratio1/132正确；D=(137/72)exp(1/2)−1/8给参考ODE端点；ΣN=2046故4092/8184/261888/523776/16368闭合；TLFΔ/2=63705/(2097152N)与方向符合隐式Euler，低端0不作真实0。reference中间双判据未分离即拒绝，无隐形追加菜单。只是静态审，不是运行成功证据。我的 shared90 source 744行已写、正在合同freeze，ROOT将全审。",
+  "message_scope": "Agent-to-agent review received in this session; reviewer explicitly claims source text read only. This record does not convert the review into a scientific execution.",
+  "findings_reported": [],
+  "scientific_execution": false,
+  "AST_compile_import": false,
+  "actual_result_known": false
+}

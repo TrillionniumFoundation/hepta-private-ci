@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hia.recovery-support.initial-pin-errors.v1",
+  "meaning": "Initial copied source pins had 41 hex characters; normal Git rejected them. Correct 40-character pins were then obtained from fixed-ref trees. These are read errors, not H observations.",
+  "errors": [
+    {
+      "store_key": "hia_audit_fetch_observation4.original.json",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 422: {\"message\":\"The sha parameter must be exactly 40 characters and contain only [0-9a-f].\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"422\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 422: {\"message\":\"The sha parameter must be exactly 40 characters and contain only [0-9a-f].\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"422\"}",
+          "error_code": "INVALID_ARGUMENT",
+          "error_data": {
+            "message": "The sha parameter must be exactly 40 characters and contain only [0-9a-f].",
+            "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+            "status": "422"
+          }
+        },
+        "isError": true
+      }
+    },
+    {
+      "store_key": "hia_audit_fetch_recovery_contract.original.json",
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 422: {\"message\":\"The sha parameter must be exactly 40 characters and contain only [0-9a-f].\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"422\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 422: {\"message\":\"The sha parameter must be exactly 40 characters and contain only [0-9a-f].\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"422\"}",
+          "error_code": "INVALID_ARGUMENT",
+          "error_data": {
+            "message": "The sha parameter must be exactly 40 characters and contain only [0-9a-f].",
+            "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+            "status": "422"
+          }
+        },
+        "isError": true
+      }
+    }
+  ]
+}

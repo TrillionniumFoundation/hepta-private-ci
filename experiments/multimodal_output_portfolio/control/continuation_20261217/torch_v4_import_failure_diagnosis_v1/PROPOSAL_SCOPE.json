@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.torch-v4-failure-trace.static-proposal.v1",
+  "state": "STATIC_REVIEW_CANDIDATE_NOT_LAUNCH_READY",
+  "scientific_execution_performed": false,
+  "H_calls": 0,
+  "AST_compile_import_calls": 0,
+  "ref_changes": 0,
+  "reason": "Locate the already observed Limited exception without changing the successful execution prefix or replacing old evidence.",
+  "original_source": {
+    "bytes": 50621,
+    "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+  },
+  "proposed_source": {
+    "bytes": 52776,
+    "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f"
+  },
+  "diff": {
+    "bytes": 2488,
+    "sha256": "dc76f63dde21ee022fdbc590d65b3737d3e14d5ff2eae383a0daea2acf5a2084",
+    "git_blob": "459cdd7ea9aabf47b01e0bcfe9b28ce53bd93cbd"
+  },
+  "insertion_lines": 39,
+  "insertion_bytes": 2155,
+  "original_source_recovered_exact": true,
+  "success_path_and_all_existing_functions_byte_unchanged": true,
+  "unchanged": {
+    "inputs": 16,
+    "fixed_byte_payloads": 21,
+    "baseline_policy_queries": 72,
+    "candidate_policy_queries": 72,
+    "nonpolicy_word_count": 827008,
+    "policy_word_count": 115,
+    "profiles": 3,
+    "laws": 3,
+    "stage_markers": 22,
+    "work_CPU_seconds": 26,
+    "publication_CPU_seconds": 29,
+    "work_wall_seconds": 75,
+    "publication_wall_seconds": 80,
+    "alarm_seconds": 85,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "service_runtime_seconds": 90,
+    "memory_bytes": 1073741824,
+    "swap_bytes": 0,
+    "CPUQuota": "100%",
+    "CPUAffinity": 0,
+    "nice": 15,
+    "carrier_stdout_bytes": 2097152,
+    "carrier_stderr_bytes": 2097152
+  },
+  "new_failure_only_metadata": {
+    "traceback_walk_cap": 128,
+    "retained_frames_cap": 12,
+    "file_suffix_characters": 256,
+    "function_characters": 128,
+    "new_trace_cap_bytes": 8192,
+    "shared_with_existing_stage_trace_cap_bytes": 16384,
+    "native_C_stack": false,
+    "locals_read": false,
+    "argv_environment_or_weights_printed": false,
+    "new_standard_library_imports": 0,
+    "new_signals_or_timers": 0,
+    "new_subprocesses": 0
+  },
+  "launcher_package_required_before_execution": true,
+  "launcher_procedure": "ROOT review and new namespace/source pin rebinding using existing successful v4 transport; this proposal contains no executable PROCESS request and must not be submitted as one.",
+  "actual_failure_root_cause_identified": false,
+  "science_blocker_closed": false,
+  "failed_v4_preserved": true,
+  "older_unknown_and_future_fences_preserved_by_existing_v4_history": true
+}

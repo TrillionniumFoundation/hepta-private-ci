@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.torch-v4-import-failure.preparation-history.v1",
+  "source_execution": 0,
+  "H_calls": 0,
+  "refs_changed": 0,
+  "reads": [
+    {
+      "event": "prior output context truncation",
+      "files": [
+        "history/import_only.ROOT_NORMAL.json",
+        "history/import_only.STDERR.actual.txt",
+        "history/import_only.STDOUT.actual.txt",
+        "INPUT.json",
+        "RUN.json",
+        "BUDGET.json"
+      ],
+      "semantic_full_read_credit": false,
+      "repair": "bounded reread; size-only inventory first"
+    },
+    {
+      "event": "normal bounded reread",
+      "files": [
+        "history/import_only.ROOT_NORMAL.json",
+        "history/import_only.STDERR.actual.txt"
+      ],
+      "full": true
+    },
+    {
+      "event": "normal full bounded reread",
+      "file": "history/import_only.STDOUT.actual.txt",
+      "lines": [
+        1,
+        59
+      ]
+    },
+    {
+      "event": "full bounded read",
+      "files": [
+        "INPUT.json",
+        "RUN.json"
+      ]
+    },
+    {
+      "event": "full bounded read",
+      "file": "BUDGET.json"
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "validate_index3.py",
+      "lines": [
+        1,
+        180
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "validate_index3.py",
+      "lines": [
+        181,
+        360
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "validate_index3.py",
+      "lines": [
+        361,
+        540
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "validate_index3.py",
+      "lines": [
+        541,
+        720
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "validate_index3.py",
+      "lines": [
+        721,
+        908
+      ]
+    },
+    {
+      "event": "directory discovery normal result but outer display truncated",
+      "full_content_retained": true,
+      "directory_count": 447,
+      "semantic_source_credit": false,
+      "repaired_by": "target entry metadata-only print"
+    },
+    {
+      "event": "full-source bounded read",
+      "scope": "successful_import_profile",
+      "file": "profile_import.py",
+      "lines": [
+        1,
+        211
+      ]
+    },
+    {
+      "event": "full-source and contract bounded read",
+      "scope": "successful_import_profile",
+      "files": [
+        "PROCESS.json",
+        "CONTRACT_ZH.md"
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "launch.py",
+      "lines": [
+        1,
+        160
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "launch.py",
+      "lines": [
+        161,
+        320
+      ]
+    },
+    {
+      "event": "full-source chunk read",
+      "file": "launch.py",
+      "lines": [
+        321,
+        403
+      ]
+    },
+    {
+      "event": "full-contract read",
+      "scope": "import-only",
+      "files": [
+        "BUDGET.json",
+        "DELIVERY.json"
+      ]
+    },
+    {
+      "event": "full original import raw response admitted via parsed all metadata and exact duplicate content binding",
+      "raw": "ROOT_ORIGINAL_OBSERVATIONS.json",
+      "source_wire_exact": true,
+      "stdout_stderr_text_and_hex_exact": true,
+      "large_integer_raw_retained_not_reserialized": true
+    }
+  ],
+  "host_offline_prior": {
+    "status": "exec_environment_offline",
+    "attempt": "pwd read-only",
+    "error": "failed to query exec-server capabilities: exec-server websocket HTTP 502 Bad Gateway",
+    "no_project_code_executed": true
+  },
+  "host_restore_observation": {
+    "chunk_id": "325711",
+    "wall_time_seconds": 0.064757145,
+    "exit_code": 0,
+    "original_token_count": 35,
+    "output": "{'directory_exists': True, 'names': ['READ_PROGRESS_11.json', 'READ_PROGRESS_29.json', 'SELECTION.json', 'inherited_sources', 'sources']}\n"
+  },
+  "batch13_materialization_validation": {
+    "chunk_id": "811030",
+    "wall_time_seconds": 0.15834555,
+    "exit_code": 0,
+    "original_token_count": 72,
+    "output": "{\"status\": \"PASS\", \"files\": 17, \"bytes\": 1086429, \"directory\": \"/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_13_media_extensions_native_memory_9b849\", \"all_exact_to_frozen_normal_Git_blobs\": true, \"source_execution\": false}\n"
+  },
+  "batch13_frozen_content_modified": false,
+  "agent_inventory_status": "4 slots all active; no additional agent spawned",
+  "agent_list_aborted_calls": 2,
+  "directory_display_truncation_not_source_read_credit": true,
+  "large_integer_historical_fingerprint_not_reserialized": true,
+  "scientific_originals_preserved_byte_exact": true
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.rational_interval_functional.v1.process",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "root_is_sole_launcher": true,
+  "executed": false,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/check_functional.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/check_functional.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/check_functional.py",
+    "bytes": 20088,
+    "sha256": "142fb47520040c2d12eb3d42ee1b65765ce695a567cf81700a776720a5b08eed",
+    "git_blob": "4dcfa68b41e4c4bddb26de7024db69259994a4b3"
+  },
+  "kernel": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/interval_kernel.py",
+    "bytes": 22994,
+    "sha256": "4d99b028963a3be3fa3b4618c036770d6e104c338300b83607328dd631e3da02",
+    "git_blob": "23acc5a0836c30f120d49f42b137cc8a1a41783b"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/INPUT.json",
+    "bytes": 1378,
+    "sha256": "5a9bd191e5d40fef7287390d917591112d5c6e7281354a8e78181f51a1aa8b7e",
+    "git_blob": "a4d551b16e617539c9864b7f1f5938057cd38edd"
+  },
+  "runtime_versions": {
+    "python": "3.12.16"
+  },
+  "normal_success_status": "COMPLETE_FIXED_FUNCTIONAL_VERIFICATION",
+  "required_outputs": [
+    "FUNCTION_CASES.json",
+    "COUNTS.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/WORK_BUDGET.json",
+  "actual_HEADS_or_original_policy_science_case_count": 0,
+  "functional_record_menu": 45,
+  "new_solver_model_or_H_calls": 0,
+  "only_fixed_functional_computation_authorized_by_this_contract": true,
+  "unconditional_replay_authorized": false,
+  "normal_exit0_and_complete_five_file_readback_required": true,
+  "candidate_strict_lower_acceptance": false
+}

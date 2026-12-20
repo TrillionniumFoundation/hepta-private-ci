@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.merton-joint-output.independent-peer-delivery.v1",
+  "state": "FROZEN_INDEPENDENT_STATIC_MATH_REVIEW",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1",
+  "source_original": {
+    "bytes": 17331,
+    "sha256": "12f2c8aec24a01b1432fe7373c6fce0f89e377cb6d7dd3e346b4495a02d38a0e",
+    "git_blob": "e76a67d8ba7a36d7d7992caeb77faaa8e51a8671"
+  },
+  "source_lines_full_read": 246,
+  "source_modified": false,
+  "report": {
+    "file": "PEER_REVIEW_ZH.md",
+    "bytes": 16537,
+    "sha256": "74be9caad12aa903f1b62b7f0a2c3211789f50f7d773055b25ef96b12607e2a5",
+    "git_blob": "9bee91130027e0cd22e4e310fcc6c93cbbaeca5a"
+  },
+  "findings": {
+    "file": "FINDINGS.json",
+    "bytes": 4483,
+    "sha256": "e73965c6b1cfbd24c0ce462bf80b75d1af51496b94b4aa02539def1ae95f3ce1",
+    "git_blob": "49ac6fabc0039755243d7ef5b439b3cfe103261f"
+  },
+  "files": [
+    {
+      "file": "THEORY.original.md",
+      "bytes": 17331,
+      "sha256": "12f2c8aec24a01b1432fe7373c6fce0f89e377cb6d7dd3e346b4495a02d38a0e",
+      "git_blob": "e76a67d8ba7a36d7d7992caeb77faaa8e51a8671",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/THEORY.original.md",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "PEER_REVIEW_ZH.md",
+      "bytes": 16537,
+      "sha256": "74be9caad12aa903f1b62b7f0a2c3211789f50f7d773055b25ef96b12607e2a5",
+      "git_blob": "9bee91130027e0cd22e4e310fcc6c93cbbaeca5a",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/PEER_REVIEW_ZH.md",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "FINDINGS.json",
+      "bytes": 4483,
+      "sha256": "e73965c6b1cfbd24c0ce462bf80b75d1af51496b94b4aa02539def1ae95f3ce1",
+      "git_blob": "49ac6fabc0039755243d7ef5b439b3cfe103261f",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/FINDINGS.json",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "SOURCE_READ_BINDING.json",
+      "bytes": 1848,
+      "sha256": "0040fc9c4a39668d7d5d4fe4fab7fa61b0b79bd1f79bfab94935f4998fbd61d4",
+      "git_blob": "15554c41cbdefeccc7244763472190522fc8b2d5",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/SOURCE_READ_BINDING.json",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "HISTORY.json",
+      "bytes": 1016,
+      "sha256": "05c1f99f4dc3e6b54869b72a67d106620ddc602b4be3993e16bbd81447b90a1c",
+      "git_blob": "27c8550a4e59db8d4a5aa6fbb1e3fcc8f65c9f97",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/HISTORY.json",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    },
+    {
+      "file": "METADATA_VALIDATION.json",
+      "bytes": 2683,
+      "sha256": "5af83fae2e4043e4bb0fd7a48d8f9617ca0827c39ce4793f5b389bcf683cfe44",
+      "git_blob": "790f04aa5c4b817e10da5e4eef82209b8f8d9e37",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/merton_joint_output_semantics_peer_v1/METADATA_VALIDATION.json",
+      "normal_create": true,
+      "normal_full_Git_fetch": true,
+      "bytes_exact": true
+    }
+  ],
+  "payload_count": 6,
+  "payload_bytes": 43898,
+  "metadata_terminal": {
+    "chunk_id": "c7b236",
+    "wall_time_seconds": 0.000057216,
+    "exit_code": 0,
+    "original_token_count": 65,
+    "output": "{\"status\": \"PASS\", \"files\": 5, \"bytes\": 41215, \"original_unchanged\": true, \"original_sha256\": \"12f2c8aec24a01b1432fe7373c6fce0f89e377cb6d7dd3e346b4495a02d38a0e\", \"scientific_execution\": false, \"validation_type\": \"byte identity and source preservation only\"}\n"
+  },
+  "core_formulas": "categorical covariance/convexity; local monotonicity; scalar simultaneous-noise Merton QP; score/path derivative conditional on fixed coordinates are correct",
+  "required_clarifications": [
+    "explicit augmented budget generator, jump costs, exhaustion and stopping boundary",
+    "global expected quality constraints are not automatically local/rectangular; NDU(G+lambda Q) is not ordinary Lagrangian",
+    "fixed score/path base coordinates; prevent double counting of probability transport",
+    "raw leaf mass rho, group W and normalized p; centered quotient-rule chain with1/W"
+  ],
+  "new_proofs_and_checks": [
+    "finite-step mode-switch drift covariance",
+    "invariant support sufficient conditions",
+    "explicit budget-adjusted b/M",
+    "quality Lagrangian covariance/variance counteridentity",
+    "score/path shift representation cross-check",
+    "group probability mass quotient rule with ordinary mean reduction",
+    "shared90 offset interval intersection proof"
+  ],
+  "execution": {
+    "H_calls": 0,
+    "science_runs": 0,
+    "project_import_AST_compile": 0,
+    "Git_ref_writes": 0,
+    "numerical_experiment": false,
+    "metadata_bytes_only": true
+  },
+  "unresolved_proof_gaps_preserved": true,
+  "next_authorized_task": "freeze v5 failure-trace execution package after this peer delivery; batch14 belongs exclusively to promise agent"
+}

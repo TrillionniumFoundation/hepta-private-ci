@@ -1,0 +1,150 @@
+{
+  "schema": "hepta-static-audit-batch12-history-v1",
+  "scope": "Full frozen-source semantics, static notes, byte/JSON metadata and immutable Git only. ROOT remains sole H/cloud/science launcher and ref writer.",
+  "events": [
+    {
+      "event": "initial_selection48",
+      "git_blob": "e21e7c0f9d0748f5d107825c75b9d30ab749ac6c",
+      "bytes": 1178345,
+      "lines": 32177,
+      "source_identity_terminal": "4925d8 exit0"
+    },
+    {
+      "event": "explicit_auxiliary2",
+      "git_blob": "3e153b21a0511b61c0e3e28990258fd1eeda7226",
+      "paths": [
+        {
+          "path": "codex-rs/core/src/session/session.rs",
+          "git_blob": "c96cadf1d2300b2bffe807e5f4f89acece375e4e"
+        },
+        {
+          "path": "codex-rs/utils/audio/src/lib.rs",
+          "git_blob": "a2adf86f72082042fb33d8fc4e7154edd77ce610"
+        }
+      ],
+      "reason": "Read complete actual delegated Session constructor and audio preparation after main-session caller identified them.",
+      "identity_terminal": "40660f exit0"
+    },
+    {
+      "event": "truncated_displays_revoked",
+      "reads": [
+        {
+          "read_id": "b12r035",
+          "files": [
+            {
+              "path": "codex-rs/core/src/session/session.rs",
+              "start": 1451,
+              "end": 1712
+            }
+          ],
+          "complete": false,
+          "truncated_display": true,
+          "note": "Outer tool result exceeded context; bounded replacement reads required."
+        },
+        {
+          "read_id": "b12r065",
+          "files": [
+            {
+              "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods.rs",
+              "start": 2601,
+              "end": 2900
+            }
+          ],
+          "complete": false,
+          "truncated_display": true,
+          "exclusion_reason": "Tool output exceeded model context; bounded reread required"
+        }
+      ],
+      "replacement_reads": [
+        "b12r036",
+        "b12r037",
+        "b12r066",
+        "b12r067",
+        "b12r068"
+      ],
+      "provisional_complete_flags_revoked": true,
+      "coverage_credit": false
+    },
+    {
+      "event": "priority_recovery_package",
+      "description": "Audit paused under ROOT direction for recovery-v3 static execution-package preparation. The completed separate recovery-v3 DELIVERY Git d89f59b9a6ee6dbf6de9e5cece6f01f85a69b405 binds the formal v2 fence raw Git4e262bdee870c65ef2bf46e554507b8702e24ac9. No H/science action performed by this agent; historical unknown and current-quiescence-false are not converted into old-never-executed claims. Audit resumed on the same frozen50 source set."
+    },
+    {
+      "event": "partial_progress_retained",
+      "local_files": [
+        "READ_PROGRESS_10.json",
+        "READ_PROGRESS_27.json",
+        "READ_PROGRESS_30.json",
+        "READ_PROGRESS_44.json",
+        "READ_PROGRESS_49.json"
+      ],
+      "normal_immutable_pins": [
+        {
+          "file": "READ_PROGRESS_44.json",
+          "git_blob": "337aa78955ee9dc32cdc55323d8fce8056b353d0"
+        },
+        {
+          "file": "READ_PROGRESS_49.json",
+          "git_blob": "e439114eab0d7379f3773346355095922b6ff679"
+        }
+      ],
+      "scope": "Partial progress is retained as history, not extra source coverage."
+    },
+    {
+      "event": "metadata_file_listing_truncated",
+      "description": "A broad rg --files listing used a2500-token output cap and truncated. No source-reading credit or file absence claim is derived from that listing; exact selected source paths are bound by the selection/spec and byte checks."
+    },
+    {
+      "event": "final_static_scope",
+      "repository_code_executed": false,
+      "tests_compiled": false,
+      "tests_executed": false,
+      "h_or_cloud_called": false,
+      "scientific_packages_modified": false,
+      "git_ref_updated": false
+    },
+    {
+      "event": "report_write_aborted_before_dispatch",
+      "description": "First full report construction/write tool call was aborted before dispatch by ROOT's new transportation-repair instruction. No file was created and store report was absent; report was reconstructed in two stored sections and written normally. Batch12 sources, coverage and scientific packages unchanged."
+    },
+    {
+      "event": "history_patch_form_rejected",
+      "description": "Metadata HISTORY update attempted Delete+Add for the same path in one apply_patch. Tool rejected that patch before mutation. Corrected to a single Update with exact old/new JSON; report file from preceding successful patch retained."
+    },
+    {
+      "event": "report_tail_display_truncated",
+      "description": "Combined report-tail tool output exceeded available model context; both tail-read displays received no full-inspection credit. Bounded normal replacements read71-100,101-132,133-157,158-182 completely.",
+      "replacements": [
+        {
+          "lines": [
+            71,
+            100
+          ],
+          "terminal": "b12d62 exit0"
+        },
+        {
+          "lines": [
+            101,
+            132
+          ],
+          "terminal": "11ab03 exit0"
+        },
+        {
+          "lines": [
+            133,
+            157
+          ],
+          "terminal": "6684f7 exit0"
+        },
+        {
+          "lines": [
+            158,
+            182
+          ],
+          "terminal": "dcd19f exit0"
+        }
+      ],
+      "coverage_credit": false
+    }
+  ]
+}

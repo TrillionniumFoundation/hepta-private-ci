@@ -1,0 +1,449 @@
+{
+  "schema": "hepta.hia.recovery-support.read-ledger.v1",
+  "author": "/root/promise_finalize_v3",
+  "scope": "static audit only; full fetched bytes are not the same as full semantic review",
+  "files": [
+    {
+      "path": "originals/hia_action_ticket64_v1/NATIVE_ATTEMPT_OBSERVATION.json",
+      "git_blob": "06741655301ed18f0662aad066f28736680c269d",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/CORE_ORIGINAL_OBSERVATION_4.json",
+      "git_blob": "51d82835d1ec34d4f1983541bfad2e5ccf79678c",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ORIGINAL_CONTRACT_RECOVERY.json",
+      "git_blob": "f13b011388628adb51e86ae0273b379efcd007eb",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/HIA_NDU_SOURCE_SCOPE_20261218.json",
+      "git_blob": "bce3d63bc9ae2852a9b1eac2b113729a15529268",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/HIA_NDU_TRAINING_BOUNDARY_20261218_ZH.md",
+      "git_blob": "c8e1a9a89df43bde17c3850e71e083792b65cc47",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_current_main_capabilities/README_ZH.md",
+      "git_blob": "787ed4d5e14dac7d3b8bf91d5c8568cf9f06c965",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/hia_provider.rs",
+      "git_blob": "014d520054efd613d07b7a90f9bfb79c4729856f",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            795,
+            824
+          ],
+          [
+            948,
+            1013
+          ],
+          [
+            1058,
+            1345
+          ],
+          [
+            2072,
+            2087
+          ],
+          [
+            2178,
+            2442
+          ]
+        ],
+        "notes": "Original request/process binding; selected and retained observation; typed/complete-pipeline boundary. Not a full 2455-line semantic audit."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/hia_contract.rs",
+      "git_blob": "13f95763d023ce35163b8958b0b9079d53c7944a",
+      "read_scope": {
+        "kind": "selected_text_sections_and_closed_catalog_list",
+        "ranges": [
+          [
+            19,
+            55
+          ],
+          [
+            122,
+            220
+          ],
+          [
+            345,
+            346
+          ]
+        ],
+        "notes": "Both compiled catalog variants, retained catalog selection, exact-byte digest."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/hia_tool_catalog.json",
+      "git_blob": "7ddbb69a3809fcece4b32a7105d6e43c2d696fae",
+      "read_scope": {
+        "kind": "JSON_metadata_inventory_and_selected_schemas",
+        "notes": "Enumerated all tool names, read slot_status schema/semantics and original request interfaces. Did not semantically audit every schema line."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/runtime/jobs.rs",
+      "git_blob": "ea8699e69bb654988a78eb70e4a04bd4e2ac4aaa",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            242,
+            269
+          ],
+          [
+            1897,
+            2000
+          ],
+          [
+            3648,
+            3870
+          ],
+          [
+            4935,
+            5030
+          ],
+          [
+            5181,
+            5294
+          ],
+          [
+            5321,
+            5385
+          ]
+        ],
+        "notes": "Public projection, process binding, observation, retirement gates. Not a full 5700-line audit."
+      }
+    },
+    {
+      "path": "sources/hepta/docs/hia-opcode-catalog.v9.json",
+      "git_blob": "a61f1a76cf756d2d8eb03b7976fb352ea855d244",
+      "read_scope": {
+        "kind": "JSON_metadata_inventory",
+        "notes": "All types and instruction names, schema, backend scope; no opcode execution."
+      }
+    },
+    {
+      "path": "sources/hepta/hepta/hia_core_api.py",
+      "git_blob": "0687bc8780ac5fec906a12133e9ed23f44e78a0a",
+      "read_scope": {
+        "kind": "whole_text_read",
+        "notes": "Six explicit build selections; descriptors and dispatch; no import."
+      }
+    },
+    {
+      "path": "sources/hepta/hepta/hia_agent_service.py",
+      "git_blob": "d1ae04b73590ea5cc3eddbaf0d873cfea6528226",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            300,
+            355
+          ],
+          [
+            550,
+            590
+          ],
+          [
+            760,
+            805
+          ],
+          [
+            1241,
+            1290
+          ],
+          [
+            1449,
+            1530
+          ],
+          [
+            2700,
+            2730
+          ],
+          [
+            2945,
+            3042
+          ]
+        ],
+        "notes": "Profiles, artifact intake, candidate claims, selected equivalence gate, coherent slot snapshot."
+      }
+    },
+    {
+      "path": "sources/hepta/hepta/hia_program_native.py",
+      "git_blob": "21d8e71df98315ed5a9e33170db78ba23dbb6eed",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            1,
+            90
+          ],
+          [
+            680,
+            758
+          ],
+          [
+            995,
+            1025
+          ]
+        ],
+        "notes": "Closed types/opcodes/imports, external ABI and receipt claim limits."
+      }
+    },
+    {
+      "path": "sources/hepta/hepta/hia_native_byte_abi.py",
+      "git_blob": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce",
+      "read_scope": {
+        "kind": "whole_text_read"
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/hia_tool_catalog_c703_native_v1.json",
+      "git_blob": "6ddb73e18b593ecdb6b09e6c72ed2c49488f24bc",
+      "read_scope": {
+        "kind": "JSON_metadata_inventory_and_exact_raw_hash",
+        "notes": "Compile variant identity and tool-name inventory; no runtime execution."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/runtime/process_ops.py",
+      "git_blob": "815847e9aba9b1bb735a9a26b9cd9670a4dd31a2",
+      "read_scope": {
+        "kind": "whole_text_read",
+        "notes": "Read only; no process inspection or signal executed."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/runtime/hia_release_owner.rs",
+      "git_blob": "cb5defcff0933b32eeefb1d373a1c43cc4a70607",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            70,
+            200
+          ]
+        ],
+        "notes": "Retained owner structure and exact tool/body/authority."
+      }
+    },
+    {
+      "path": "sources/runtime/src/mcp/runtime/jobs_record_projection.rs",
+      "git_blob": "43b595e1cfef54c7f5aeee0ef3df7bd80944eb58",
+      "read_scope": {
+        "kind": "whole_text_read"
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/CURRENT_DISCOVERY_OBSERVATION.json",
+      "git_blob": "b9a4a9c86e7c7ff9beff330aea3a74635c80284d",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_COMPILER.json",
+      "git_blob": "3b69dfdedd56c8725b96c7cad6bb873bda36d63d",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_TARGET.json",
+      "git_blob": "98b6b9796ef7bb36df44c8dd74cd711e78659586",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "sources/ndu/optimize_two_stage_ndu.py",
+      "git_blob": "6de7d1ca8060a7a810ffe6549ec461d6d00173d9",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            1,
+            140
+          ],
+          [
+            167,
+            230
+          ],
+          [
+            406,
+            451
+          ],
+          [
+            507,
+            551
+          ]
+        ],
+        "notes": "Local binary64 utility, adjoint, grouped law derivative, shared logits, optimizer and exact acceptance; no run/import/AST."
+      }
+    },
+    {
+      "path": "sources/ndu/neural_media_model.py",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            1,
+            115
+          ],
+          [
+            155,
+            215
+          ],
+          [
+            733,
+            770
+          ]
+        ],
+        "notes": "Shapes, F32 initial/policy/head/advance, soft surrogate and autograd proposal. Not a new execution claim."
+      }
+    },
+    {
+      "path": "sources/ndu/validate_index3.original.py",
+      "git_blob": "a1d7e5802faad3a269c08f55e423866601f84155",
+      "read_scope": {
+        "kind": "selected_text_sections_and_call_site_search",
+        "ranges": [
+          [
+            582,
+            635
+          ],
+          [
+            708,
+            833
+          ]
+        ],
+        "notes": "Saved-node no_grad query and excluded training/fresh encoder calls; original version only."
+      }
+    },
+    {
+      "path": "sources/ndu/promise_cohort_caller.py",
+      "git_blob": "3f217ad2a7d42b1dd5c864eaed93c08b8f188a65",
+      "read_scope": {
+        "kind": "selected_text_sections",
+        "ranges": [
+          [
+            234,
+            388
+          ]
+        ],
+        "notes": "Real forward call chain and source-defined successful counters, no mutation."
+      }
+    },
+    {
+      "path": "originals/ACTUAL_FORWARD_SCOPE_REVIEW_ZH.md",
+      "git_blob": "7966a25164080890154d57ecb076e0732e9dc920",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_COST.json",
+      "git_blob": "93031d63a9fcf5c74c0c1f37d32907821ba71489",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_OBJECTIVE.json",
+      "git_blob": "14aa5f0a73a26341df53d547dc1b28b34680d419",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_PROOF_GUIDE.md",
+      "git_blob": "223e32efc9d0f63819a0762eb29688a3037dcc3d",
+      "read_scope": {
+        "kind": "identity_and_scope_text_search",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_action_ticket64_v1/ISSUED_SCHEMA_REGISTRY.json",
+      "git_blob": "a866f5c468bc91630d6c4d41195b451ce027ccc3",
+      "read_scope": {
+        "kind": "JSON_structure_and_identity_search",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_current_contract_20261218/DIRECT_BACKEND_PROFILE.json",
+      "git_blob": "18a4af739b79f0b30cc0fb1a58bedcda7563df02",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_current_contract_20261218/MANIFEST_WORKER_ORIGINAL.json",
+      "git_blob": "649a7b976ec3677bf237f8298f414b4b669fdd24",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_current_contract_20261218/current_recheck_v2/actual/normal/HIA_grid64_original_retirement_v1.original.json",
+      "git_blob": "d9bcf62f00b0f624ec1abe5a0fc97ccd0368c8c6",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    },
+    {
+      "path": "originals/hia_current_contract_20261218/current_recheck_v2/actual/normal/HIA_grid64_same_key_recovery_v2.original.json",
+      "git_blob": "39ca8fdabbfd87e64b5d18198eb64ea1409a00c9",
+      "read_scope": {
+        "kind": "whole_record_or_document_read",
+        "notes": "Historical input only; does not replace current source or qualify deployment."
+      }
+    }
+  ],
+  "source_AST_import_compile_or_scientific_execution": false,
+  "H_calls": false,
+  "Git_ref_writes": false,
+  "main_semantic_coverage_increment": 0
+}

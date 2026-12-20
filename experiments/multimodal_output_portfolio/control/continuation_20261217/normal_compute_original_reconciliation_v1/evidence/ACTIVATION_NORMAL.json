@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.colab.root-controlled-activation.v1",
+  "completion_job": "1a291eeff84-774e-b56d",
+  "completion_final_terminal_and_stdout_confirmed": true,
+  "renderer_git": "ee24039acbe5d55f35e18156d3d4d76635ab7cd5",
+  "binding_git": "83f5331236f0859ba4849fa6ba014175aa5b9ac2",
+  "renderer_normal": {
+    "chunk_id": "2eb480",
+    "wall_time_seconds": 0.055643568,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "{\"complete\": true, \"out\": \"/workspace/scratch/722d298732ac/.audit_tmp/colab_private_activation_v1/actual_activation/rendered_requests\", \"request_count\": 3, \"submitted\": false}\n"
+  },
+  "preimages": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":448,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":448,\"path\":\"/home/qian-qi/.local/bin/hepta-colab-account\",\"sha256\":\"86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8\",\"size\":1026,\"version\":\"66306:27710837:1026:1796121936029478246:1796121936033478232\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.config/hepta-colab/release-map.json\",\"sha256\":\"06355595dff88ab93378bdbd224bcd99494ac5a5bfa7a931c575f5ae10172f96\",\"size\":12509,\"version\":\"66306:35603264:12509:1797457497396770214:1797457497399457274\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":448,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":448,\"path\":\"/home/qian-qi/.local/bin/hepta-compute\",\"sha256\":\"9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a\",\"size\":468,\"version\":\"66306:27741440:468:1797491272618452530:1797491272619452530\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "normal_writes": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":448,\"sha256\":\"783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a\",\"size\":1025,\"version\":\"66306:27688510:1025:1797746825648293692:1797746825653869415\",\"written\":1025}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":384,\"sha256\":\"65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491\",\"size\":14565,\"version\":\"66306:35566475:14565:1797746850004553088:1797746850020650789\",\"written\":14565}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"mode\":448,\"sha256\":\"0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe\",\"size\":468,\"version\":\"66306:27688524:468:1797746872377126390:1797746872381964746\",\"written\":468}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "all_postimages": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/.local/bin/hepta-colab-account\",\"sha256\":\"783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a\",\"size\":1025,\"text\":\"#!/bin/sh\\n# Boot the stdlib-only dispatcher with the verified system interpreter.\\n# The selected account launcher uses its separately verified private SDK venv.\\nset -eu\\nhepta_dispatch_python='/usr/bin/python3.14'\\nhepta_dispatch_entry='/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py'\\nhepta_dispatch_digest=$(/usr/bin/sha256sum -- \\\"$hepta_dispatch_python\\\") || exit 2\\nif [ \\\"${hepta_dispatch_digest%% *}\\\" != '52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41' ]; then\\n  printf '%s\\\\n' '{\\\"status\\\":\\\"blocked\\\",\\\"error_code\\\":\\\"DISPATCH_BOOTSTRAP_PYTHON_HASH_MISMATCH\\\"}' >&2\\n  exit 2\\nfi\\nhepta_dispatch_digest=$(/usr/bin/sha256sum -- \\\"$hepta_dispatch_entry\\\") || exit 2\\nif [ \\\"${hepta_dispatch_digest%% *}\\\" != 'e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba' ]; then\\n  printf '%s\\\\n' '{\\\"status\\\":\\\"blocked\\\",\\\"error_code\\\":\\\"DISPATCH_ENTRY_HASH_MISMATCH\\\"}' >&2\\n  exit 2\\nfi\\nexec \\\"$hepta_dispatch_python\\\" -I -S -B -X pycache_prefix=/dev/null \\\"$hepta_dispatch_entry\\\" \\\"$@\\\"\\n\",\"version\":\"66306:27688510:1025:1797746825648293692:1797746825653869415\"},{\"eof\":true,\"path\":\"/home/qian-qi/.config/hepta-colab/release-map.json\",\"sha256\":\"65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491\",\"size\":14565,\"text\":\"{\\n  \\\"control\\\": {\\n    \\\"base_job_release\\\": \\\"private-inputs-process-v1\\\",\\n    \\\"base_job_release_sha256\\\": \\\"6237bda73ac49b9baa6c81922bb1dd9b560fc4c8fb64474671aeae1b84ee5292\\\",\\n    \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/private-inputs-process-control-v1\\\",\\n    \\\"files\\\": {\\n      \\\"account_launcher.py\\\": \\\"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b\\\",\\n      \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n      \\\"colab_private_protocol.py\\\": \\\"c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae\\\",\\n      \\\"hepta_colab.py\\\": \\\"906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594\\\",\\n      \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n      \\\"manage_colab.py\\\": \\\"02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6\\\",\\n      \\\"remote_runner.py\\\": \\\"c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0\\\",\\n      \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\",\\n      \\\"stale_bound_contract.py\\\": \\\"bd8a835d662add2459ededdcb68a8abe04390173dd16cdd06f3d142c86654f16\\\",\\n      \\\"stale_bound_current.py\\\": \\\"32b83e6386073fd75334dc3f8e4c0ccb6052f1e8b60e62d226fc0889f71566ad\\\",\\n      \\\"stale_bound_legacy.py\\\": \\\"56b681862470d62e285a7eeae31083327bd9d05359ca30767f6e5c4951614708\\\",\\n      \\\"stale_bound_v5.py\\\": \\\"cc3ae5a4ffee79ace9b0337054860b60216f0509e4a109a463d8506374ca9127\\\"\\n    },\\n    \\\"label\\\": \\\"private-inputs-process-control-v1\\\",\\n    \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n    \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n    \\\"runner_sha256\\\": \\\"c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0\\\",\\n    \\\"schema\\\": \\\"hepta-colab-control-release-v1\\\",\\n    \\\"sha256\\\": \\\"eb59390fcf87f21f75860e318c6b48a971b375f7b89cd99954c1d5f78608c94b\\\"\\n  },\\n  \\\"job_registry\\\": {\\n    \\\"current\\\": \\\"private-inputs-process-v1\\\",\\n    \\\"releases\\\": {\\n      \\\"private-inputs-process-v1\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/private-inputs-process-v1\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"colab_private_protocol.py\\\": \\\"c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae\\\",\\n          \\\"hepta_colab.py\\\": \\\"906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"release_dispatcher.py\\\": \\\"e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba\\\",\\n          \\\"remote_runner.py\\\": \\\"c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\",\\n          \\\"test_bind_ledger.py\\\": \\\"8e1462d773c3e8f011e01e307fcd3984f038fc84fb9dccef8ead0d1b508949bd\\\",\\n          \\\"test_cleanup_unstarted.py\\\": \\\"f738e170f79a658fdf794b50ba1e4ec27f9c9f3b04a600590f0a87f59bdec0b4\\\",\\n          \\\"test_release_dispatcher.py\\\": \\\"a28aa37c8fdead7c219744c41f2120b0a37d6cad2afdbc6c1c01de12026f2e2b\\\",\\n          \\\"test_remote_runner.py\\\": \\\"da7dbf8c4064f232ce69251f7ee2089c53f087e6c62be83214781922ab47e775\\\",\\n          \\\"test_resource_profiles.py\\\": \\\"ed9de661908951bd90b67289826ad88dd6b3397c3f051b1ec2bd46bca4f551a5\\\",\\n          \\\"test_scoped_profiles.py\\\": \\\"2125f9cbe0764c130ca93dec0c975dd35e5d199ec8ef4a98c8d6b4ac0833d866\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0\\\"\\n      },\\n      \\\"research-30ec7cd-20261130\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/20261130-research-resource-profiles-30ec7cd\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"55a3cc7a5dced8da73b6047b360d0aafe45b3eb4add5784b2191eb54fc6478ce\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"hepta_colab.py\\\": \\\"df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"release_dispatcher.py\\\": \\\"0eeba60aa2e67edda47cf6cf1f6645848b0d399acb70cb3b1264ab4aeb0ceb99\\\",\\n          \\\"remote_runner.py\\\": \\\"e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\",\\n          \\\"test_bind_ledger.py\\\": \\\"8e1462d773c3e8f011e01e307fcd3984f038fc84fb9dccef8ead0d1b508949bd\\\",\\n          \\\"test_cleanup_unstarted.py\\\": \\\"f738e170f79a658fdf794b50ba1e4ec27f9c9f3b04a600590f0a87f59bdec0b4\\\",\\n          \\\"test_release_dispatcher.py\\\": \\\"a28aa37c8fdead7c219744c41f2120b0a37d6cad2afdbc6c1c01de12026f2e2b\\\",\\n          \\\"test_remote_runner.py\\\": \\\"da7dbf8c4064f232ce69251f7ee2089c53f087e6c62be83214781922ab47e775\\\",\\n          \\\"test_resource_profiles.py\\\": \\\"ed9de661908951bd90b67289826ad88dd6b3397c3f051b1ec2bd46bca4f551a5\\\",\\n          \\\"test_scoped_profiles.py\\\": \\\"2125f9cbe0764c130ca93dec0c975dd35e5d199ec8ef4a98c8d6b4ac0833d866\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7\\\"\\n      },\\n      \\\"v4\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/20261109-scoped-profiles-v4\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"f4e8a546f22534c1622078b33a4b7114bd77e6a6aa4bcd703f1d0bc721ab5dff\\\",\\n          \\\"authorize_colab.py\\\": \\\"7c4a297f1c781701dd5d1ac23e63111b9f3d2976ba77cfe88ae2e9774998f40b\\\",\\n          \\\"hepta_colab.py\\\": \\\"df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d6049978a29e03596715174a66c561c5cde94d939ff39688b406aaf517a51cbb\\\",\\n          \\\"remote_runner.py\\\": \\\"56047c73774c5507ba150dca310aa87b432b344193d1c827310e56f689a43d68\\\",\\n          \\\"test_bind_ledger.py\\\": \\\"8e1462d773c3e8f011e01e307fcd3984f038fc84fb9dccef8ead0d1b508949bd\\\",\\n          \\\"test_cleanup_unstarted.py\\\": \\\"30d76a3405411ca1f566957fdfb7d5752bb89afa02f9a07fee84e316cd66dd5f\\\",\\n          \\\"test_scoped_profiles.py\\\": \\\"0eade20eafc0d2a5f6185b82c75cd026c43e6c8281d2bf80187d93133048ae8d\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"56047c73774c5507ba150dca310aa87b432b344193d1c827310e56f689a43d68\\\"\\n      },\\n      \\\"v7-live-capacity-6545\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/20261129-live-capacity-6545\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"f4e8a546f22534c1622078b33a4b7114bd77e6a6aa4bcd703f1d0bc721ab5dff\\\",\\n          \\\"authorize_colab.py\\\": \\\"7c4a297f1c781701dd5d1ac23e63111b9f3d2976ba77cfe88ae2e9774998f40b\\\",\\n          \\\"hepta_colab.py\\\": \\\"df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"18a6903c7af0c3908eee6c90912dfabea750df78c37660ab690b9f5086bcad0a\\\",\\n          \\\"remote_runner.py\\\": \\\"74be4f734c2e10d03ed76a9f5b35985b680bcbcc4e33a5dc7b78c83d75bb6d1e\\\",\\n          \\\"test_absence_reconcile.py\\\": \\\"7a179ca131935761a006f73d982bf19ee1672f68604d0e080edb835698f8c192\\\",\\n          \\\"test_bind_ledger.py\\\": \\\"8e1462d773c3e8f011e01e307fcd3984f038fc84fb9dccef8ead0d1b508949bd\\\",\\n          \\\"test_cleanup_unstarted.py\\\": \\\"30d76a3405411ca1f566957fdfb7d5752bb89afa02f9a07fee84e316cd66dd5f\\\",\\n          \\\"test_remote_runner.py\\\": \\\"da7dbf8c4064f232ce69251f7ee2089c53f087e6c62be83214781922ab47e775\\\",\\n          \\\"test_scoped_profiles.py\\\": \\\"bc24b90ca3da872f7fbed5f163c6b7d6505818dba57364fca2a9e144ae8a363c\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"74be4f734c2e10d03ed76a9f5b35985b680bcbcc4e33a5dc7b78c83d75bb6d1e\\\"\\n      },\\n      \\\"wsp-fresh32-originals64-gzip-1m-20261216-5177-v4\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/wsp-fresh32-originals64-gzip-1m-20261216-5177-v4\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"6e2ad2aa38146415ef94c8d5e96b283e79cf2888d493ff1a938e90f53c10e100\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"colab_input_adapter.py\\\": \\\"0abaa6fa45bf3b1e77a59e3107611a5fa5cac1d55f5a6796f9049dc83a4c7856\\\",\\n          \\\"colab_input_stage.py\\\": \\\"45f866184dcefa110afeafc0ee1865da78272b55debdf7431469dc789c3c8781\\\",\\n          \\\"fresh32_output_contract.py\\\": \\\"33880e1391d8b5c983125318a6b3b0e2037fa131f5a5beb7f5c3aaece7a7212d\\\",\\n          \\\"hepta_colab.py\\\": \\\"a14629f6da69ed50c10a979dce3b2312ba7056b2ab5b8c05d9835fb87b96cdf8\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"remote_runner.py\\\": \\\"8ae1ef50929291a7932902805c63be4242cc4e475c8b75957ed4bfb763da62b2\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"8ae1ef50929291a7932902805c63be4242cc4e475c8b75957ed4bfb763da62b2\\\"\\n      },\\n      \\\"wsp-fresh32-originals64-gzip-20261216-5177-v3\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/wsp-fresh32-originals64-gzip-20261216-5177-v3\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"6e2ad2aa38146415ef94c8d5e96b283e79cf2888d493ff1a938e90f53c10e100\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"colab_input_adapter.py\\\": \\\"0abaa6fa45bf3b1e77a59e3107611a5fa5cac1d55f5a6796f9049dc83a4c7856\\\",\\n          \\\"colab_input_stage.py\\\": \\\"45f866184dcefa110afeafc0ee1865da78272b55debdf7431469dc789c3c8781\\\",\\n          \\\"fresh32_output_contract.py\\\": \\\"93de4cf9b37f88367e32d699eaa74c3fbadba473c1ecb3d5116422f1bb99c783\\\",\\n          \\\"hepta_colab.py\\\": \\\"a14629f6da69ed50c10a979dce3b2312ba7056b2ab5b8c05d9835fb87b96cdf8\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"remote_runner.py\\\": \\\"4b3e815526a096aa520d237609693dc81eed05ade126a8632728bb64be2e069c\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"4b3e815526a096aa520d237609693dc81eed05ade126a8632728bb64be2e069c\\\"\\n      },\\n      \\\"wsp-private-inputs-20261215-5177-v1\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/wsp-private-inputs-20261215-5177-v1\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"6e2ad2aa38146415ef94c8d5e96b283e79cf2888d493ff1a938e90f53c10e100\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"colab_input_adapter.py\\\": \\\"0abaa6fa45bf3b1e77a59e3107611a5fa5cac1d55f5a6796f9049dc83a4c7856\\\",\\n          \\\"colab_input_stage.py\\\": \\\"0e2157d6c47e592c9e7332cce4c27b8dfe20599e6ca5c5c80861aebbe0ef7048\\\",\\n          \\\"hepta_colab.py\\\": \\\"e795a8f0c2bfd368f2647cafb82473fc25ffa44d4294f26cd5b642cac80e9e1c\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"remote_runner.py\\\": \\\"11bb806a977d4c2e8c6f3ac826a2252d6b50c612de3b122e9304f94a44e2cdac\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"11bb806a977d4c2e8c6f3ac826a2252d6b50c612de3b122e9304f94a44e2cdac\\\"\\n      },\\n      \\\"wsp-private-inputs-folded-20261215-5177-v2\\\": {\\n        \\\"directory\\\": \\\"/home/qian-qi/.hepta-colab-releases/wsp-private-inputs-folded-20261215-5177-v2\\\",\\n        \\\"files\\\": {\\n          \\\"account_launcher.py\\\": \\\"6e2ad2aa38146415ef94c8d5e96b283e79cf2888d493ff1a938e90f53c10e100\\\",\\n          \\\"authorize_colab.py\\\": \\\"2d4a8013e1645c4c46c646a5e9c941e10ecd9e00cadd265499de74ff18a878a9\\\",\\n          \\\"colab_input_adapter.py\\\": \\\"0abaa6fa45bf3b1e77a59e3107611a5fa5cac1d55f5a6796f9049dc83a4c7856\\\",\\n          \\\"colab_input_stage.py\\\": \\\"45f866184dcefa110afeafc0ee1865da78272b55debdf7431469dc789c3c8781\\\",\\n          \\\"hepta_colab.py\\\": \\\"e795a8f0c2bfd368f2647cafb82473fc25ffa44d4294f26cd5b642cac80e9e1c\\\",\\n          \\\"launch_authorization.py\\\": \\\"67141c1be3cf7bf6015def09406c5661d294338352033844ce749d093230add8\\\",\\n          \\\"manage_colab.py\\\": \\\"d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46\\\",\\n          \\\"remote_runner.py\\\": \\\"ede149403090f253db3217f34c0c694ebeb36f2e1f204b90a313adffdccd1ac3\\\",\\n          \\\"resource_profiles.py\\\": \\\"f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1\\\"\\n        },\\n        \\\"python\\\": \\\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python\\\",\\n        \\\"python_sha256\\\": \\\"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\\\",\\n        \\\"runner_sha256\\\": \\\"ede149403090f253db3217f34c0c694ebeb36f2e1f204b90a313adffdccd1ac3\\\"\\n      }\\n    },\\n    \\\"schema\\\": 1\\n  },\\n  \\\"schema\\\": 2\\n}\\n\",\"version\":\"66306:35566475:14565:1797746850004553088:1797746850020650789\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/bin/hepta-compute\",\"sha256\":\"0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe\",\"size\":468,\"text\":\"#!/bin/sh\\ncase \\\"$1\\\" in\\n diagnose-inputs) exec \\\"/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python\\\" -I -B \\\"/home/qian-qi/.hepta-kaggle-adoption-releases/v10-private-inputs-diagnose-46c1-20261204-v3/bootstrap_fixed.py\\\" compute \\\"$@\\\" ;;\\nesac\\nexec /home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python -I -B /home/qian-qi/.hepta-kaggle-adoption-releases/v14-colab-private-inputs-process-v1/bootstrap_fixed.py compute \\\"$@\\\"\\n\",\"version\":\"66306:27688524:468:1797746872377126390:1797746872381964746\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "all_three_activated_and_full_readback": true,
+  "SDK_direct_normal_source_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/pyvenv.cfg\",\"sha256\":\"21507c03572608b678e3e7a571d338eb1194537ac10b2b5895f32164569506b2\",\"size\":222,\"text\":\"home = /usr/bin\\ninclude-system-site-packages = false\\nversion = 3.14.4\\nexecutable = /usr/bin/python3.14\\ncommand = /usr/bin/python3.14 -m venv --without-pip /home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv\\n\",\"version\":\"66306:36355208:222:1794238198089879298:1794238198089879298\"},{\"eof\":true,\"path\":\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli/contents.py\",\"sha256\":\"eaf42ca4ab3acf0b3cf1b9709897278948df55f60b08e5b996178d406fc6b3b6\",\"size\":3026,\"text\":\"# Copyright 2026 Google LLC\\n#\\n# Licensed under the Apache License, Version 2.0 (the \\\"License\\\");\\n# you may not use this file except in compliance with the License.\\n# You may obtain a copy of the License at\\n#\\n#     http://www.apache.org/licenses/LICENSE-2.0\\n#\\n# Unless required by applicable law or agreed to in writing, software\\n# distributed under the License is distributed on an \\\"AS IS\\\" BASIS,\\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\\n# See the License for the specific language governing permissions and\\n# limitations under the License.\\n\\nimport base64\\nfrom urllib.parse import quote\\n\\nimport requests\\n\\nfrom colab_cli.state import SessionState\\nfrom colab_cli.utils import get_status_code\\n\\n\\nclass ContentsClient:\\n    def __init__(self, session_state: SessionState):\\n        self.base_url = session_state.url.rstrip(\\\"/\\\")\\n        self.token = session_state.token\\n\\n    def _request(\\n        self, method: str, path: str, params: dict = None, json_data: dict = None\\n    ):\\n        # Quote the path, but don't encode slashes so directory paths stay intact\\n        quoted_path = quote(path.strip(\\\"/\\\"), safe=\\\"/\\\")\\n        url = f\\\"{self.base_url}/api/contents/{quoted_path}\\\"\\n\\n        req_params = {\\\"authuser\\\": \\\"0\\\", \\\"colab-runtime-proxy-token\\\": self.token}\\n        if params:\\n            req_params.update(params)\\n\\n        response = requests.request(method, url, params=req_params, json=json_data)\\n\\n        if get_status_code(response) == 404:\\n            raise FileNotFoundError(f\\\"File or directory not found: {path}\\\")\\n\\n        response.raise_for_status()\\n\\n        # DELETE doesn't return JSON\\n        if method == \\\"DELETE\\\":\\n            return None\\n\\n        return response.json()\\n\\n    def list_dir(self, path: str):\\n        return self._request(\\\"GET\\\", path)\\n\\n    def upload(self, local_path: str, remote_path: str):\\n        with open(local_path, \\\"rb\\\") as f:\\n            content = f.read()\\n\\n        b64_content = base64.b64encode(content).decode(\\\"ascii\\\")\\n        filename = remote_path.split(\\\"/\\\")[-1]\\n\\n        payload = {\\n            \\\"name\\\": filename,\\n            \\\"path\\\": remote_path,\\n            \\\"type\\\": \\\"file\\\",\\n            \\\"format\\\": \\\"base64\\\",\\n            \\\"content\\\": b64_content,\\n            \\\"chunk\\\": 1,\\n        }\\n\\n        return self._request(\\\"PUT\\\", remote_path, json_data=payload)\\n\\n    def download(self, remote_path: str, local_path: str):\\n        data = self._request(\\\"GET\\\", remote_path, params={\\\"content\\\": \\\"1\\\"})\\n\\n        if data.get(\\\"type\\\") == \\\"directory\\\":\\n            raise IsADirectoryError(f\\\"Cannot download a directory: {remote_path}\\\")\\n\\n        content = data.get(\\\"content\\\", \\\"\\\")\\n        fmt = data.get(\\\"format\\\")\\n\\n        if fmt == \\\"base64\\\":\\n            content_bytes = base64.b64decode(content)\\n        else:\\n            # Assume text if it's not base64 explicitly encoded\\n            content_bytes = str(content).encode(\\\"utf-8\\\")\\n\\n        with open(local_path, \\\"wb\\\") as f:\\n            f.write(content_bytes)\\n\\n    def rm(self, remote_path: str):\\n        self._request(\\\"DELETE\\\", remote_path)\\n\",\"version\":\"66306:41860401:3026:1794238198452140622:1794238198452140622\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "SDK_observer_process_started": false,
+  "SDK_observer_source_write_history": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-colab-sdk-source-readiness-v1.py'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "probe_plan_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--provider\",\n      \"colab\",\n      \"--account\",\n      \"sunfo\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"60\",\n      \"--request-id\",\n      \"ndu-colab-private-roundtrip-v1\",\n      \"--source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-private-roundtrip-v1.py\",\n      \"--private-input-manifest\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-colab-private-roundtrip-v1.manifest.json\",\n      \"--colab-private-inputs-v1\",\n      \"--artifact\",\n      \"PROBE.json\",\n      \"--artifact\",\n      \"roundtrip.bin\"\n    ],\n    \"created_unix_ms\": 1797746934751,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2921143df-774e-b765\",\n    \"idempotency_key\": \"ndu-colab-private-roundtrip-v1-plan\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2921143df-774e-b765\",\n    \"request_digest\": \"d359cf4908f1fcbf5cf945e126aa36a2d1f3befb2e963a2ad04e9b8bf00544e1\",\n    \"request_fingerprint\": 15229431527519681727,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2921143df-774e-b765\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2921143df-774e-b765\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "probe_plan_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797746956604,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2921143df-774e-b765\",\n  \"launch_nonce\": \"3782fd76b3cc6bc8ea2e7ad00b9ebdd4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3034,\n      \"stored\": 3034\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "probe_plan_normal_output": {
+    "audit_recorded": true,
+    "job_id": "1a2921143df-774e-b765",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 3034,
+      "offset": 0,
+      "size": 3034,
+      "text": "{\"ok\":true,\"result\":{\"account\":\"sunfo\",\"account_identity_sha256\":\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\",\"created_at\":\"2026-12-20T06:09:16.539046+00:00\",\"digest\":\"f31846261dbd69d33664ccaa181fc09f41e3c5c046979d482baf84baaaa1cdd5\",\"effects\":{},\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"sunfo\",\"account_identity_sha256\":\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\",\"active_runtime_count\":0,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-20T06:09:16.531083+00:00\",\"observed_at\":\"2026-12-20T06:08:56.061638+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}}],\"elapsed_seconds\":20.47,\"observed_at\":\"2026-12-20T06:09:16.531319+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"},\"events\":[{\"at\":\"2026-12-20T06:09:16.539056+00:00\",\"event\":\"planned\"}],\"execution_configuration\":{\"network\":\"provider_default\",\"visibility\":\"authenticated_account_runtime\"},\"intent\":{\"accelerator\":\"cpu\",\"artifacts\":[\"PROBE.json\",\"hepta-input-attestation.json\",\"hepta-process-resources.json\",\"roundtrip.bin\"],\"colab_private_input_protocol\":{\"archive\":{\"bytes\":4692,\"sha256\":\"ebc29f1ef612a325bf4871b231242dcbeffbbd5d61a02a96115f36f3a55f1f77\"},\"process_profile\":{\"address_space_bytes\":1073741824,\"affinity_count\":1,\"aggregate_memory_or_CPU_quota_claimed\":false,\"cgroup_enforced\":false,\"core_bytes\":0,\"cpu_hard_seconds\":46,\"cpu_soft_seconds\":45,\"file_bytes\":4194304,\"name\":\"private-cpu-process-60-v1\",\"nice\":15,\"nofile\":64,\"scope\":\"scientific-child-process\",\"wall_seconds\":60},\"protocol_sha256\":\"c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae\",\"schema\":\"hepta-colab-private-inputs-v1\"},\"kaggle_internet\":false,\"kaggle_private\":true,\"private_input_files\":[{\"bytes\":4096,\"name\":\"payload.bin\",\"sha256\":\"319f1409f4c7645a2f72cde2b6c0945ef42f8fa65f201d853ef95404338d8733\"}],\"private_input_manifest_sha256\":\"745c35bb6ea93ebb08d48b9766c0279ba858515a9cb38166b1e3a7f8bda29f11\",\"private_input_total_bytes\":4096,\"requested_account\":\"sunfo\",\"requested_provider\":\"colab\",\"source_sha256\":\"bd94e335dafd132edfa9413d74714473b4ca43b602dbd5479cfa2a304acd94fb\",\"timeout\":60},\"lease_until\":1797747856.539055,\"private_input_manifest\":\"/home/qian-qi/.local/state/hepta-compute/jobs/42404d4f884d12230f146675e29f8e4688b711a619819007aad19db195db288d/private-input-manifest.json\",\"provider\":\"colab\",\"provider_request_id\":\"hc-42404d4f884d12230f146675e29f8e4688b711a6\",\"provision_key\":\"hc-42404d4f884d12230f146675e29f8e4688b711a6\",\"receipts\":{},\"request_id\":\"ndu-colab-private-roundtrip-v1\",\"router_version\":\"0.1.7-colab-private-inputs-v1-process-limits+adoption-v1\",\"schema\":\"hepta-compute-job-v1\",\"source\":\"/home/qian-qi/.local/state/hepta-compute/jobs/42404d4f884d12230f146675e29f8e4688b711a619819007aad19db195db288d/source.py\",\"state\":\"PLANNED\",\"updated_at\":\"2026-12-20T06:09:16.539052+00:00\"}}\n"
+    }
+  },
+  "probe_execute_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"execute\",\n      \"--request-id\",\n      \"ndu-colab-private-roundtrip-v1\"\n    ],\n    \"created_unix_ms\": 1797746991674,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29212223a-774e-b773\",\n    \"idempotency_key\": \"ndu-colab-private-roundtrip-v1-execute\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29212223a-774e-b773\",\n    \"request_digest\": \"d47d0187911c3a8cddf1c0acb9aa3ecb5f4794018aa709f22d9fa6608d348be0\",\n    \"request_fingerprint\": 15311395989896313484,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29212223a-774e-b773\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29212223a-774e-b773\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "probe_roundtrip_completed_at_this_record": false
+}

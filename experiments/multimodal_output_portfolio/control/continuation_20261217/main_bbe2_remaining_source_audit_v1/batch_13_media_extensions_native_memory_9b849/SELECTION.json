@@ -1,0 +1,414 @@
+{
+  "schema": "hepta-static-semantic-audit-batch13-selection-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "baseline_full_read_paths": 594,
+  "prior_delivery_git_blob": "275791445577150f691f39f4262872dbcc6ac8a4",
+  "prior_coverage_git_blob": "698e64768ddd1dca5b28822fc715d0b2bca07d48",
+  "selection_count": 50,
+  "selection_bytes": 510802,
+  "read_credit_at_selection": 0,
+  "files": [
+    {
+      "path": "codex-rs/protocol/src/local_media.rs",
+      "git_blob": "7e4cbd9dfdc90d2370569d55aa0d2131da91a0b9",
+      "bytes": 3301,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/protocol/src/local_media_tests.rs",
+      "git_blob": "3d03c32620fe53ae99c734a23fde1a1c908fa764",
+      "bytes": 4107,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/utils/image/src/lib.rs",
+      "git_blob": "603d19e6aab2f9c115035f98d8bde2b0d3df2e66",
+      "bytes": 15714,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/utils/image/src/error.rs",
+      "git_blob": "aaa3d4f2f3b0725062f96fbae09eed192b0d3124",
+      "bytes": 1780,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/utils/image/src/image_tests.rs",
+      "git_blob": "35264fba20c537086b53056e10fe364c2c4bddf1",
+      "bytes": 12682,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/utils/audio/src/audio_preparation_tests.rs",
+      "git_blob": "3a7276996b417f054de9ed5e65b370753d058fe8",
+      "bytes": 5496,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/tools/src/image_detail.rs",
+      "git_blob": "37086f691dac085ddf8e27dbff444671c086441a",
+      "bytes": 1253,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/tools/src/image_detail_tests.rs",
+      "git_blob": "0fb26c10c4807a102af3e90744ab2d64b1d9ea02",
+      "bytes": 3673,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/core/src/context/unsupported_media.rs",
+      "git_blob": "8b225649c0e993249dd5aa9af5df4ec6b6daef5d",
+      "bytes": 1052,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2_images.rs",
+      "git_blob": "d2fecb03a20afbe9ad6edc9302eaf16da9a09a02",
+      "bytes": 4108,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2_image_budget_tests.rs",
+      "git_blob": "30f44b952e8bd42d4fff1a08544d33a4fa91d537",
+      "bytes": 4916,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际媒体字节、尺寸/格式与请求边界"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/lib.rs",
+      "git_blob": "3bcd6b1df664b5b0c63d1d69e6a74fb83a4141fd",
+      "bytes": 5508,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/registry.rs",
+      "git_blob": "f92963b535671a4149450fc8f9454f047be8f699",
+      "bytes": 11906,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors.rs",
+      "git_blob": "c2c41b7812a8b20464ebacac1797d851633c9837",
+      "bytes": 19062,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+      "git_blob": "a95c3cc53da6c4e7908953b01bae70358f357300",
+      "bytes": 8334,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+      "git_blob": "3050154b20ecce89c8a0a607dfe162782baa006c",
+      "bytes": 6945,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/turn_input.rs",
+      "git_blob": "8d2411f8423100ad2701f15d8029271b3337651e",
+      "bytes": 898,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/turn_lifecycle.rs",
+      "git_blob": "21c067527e376b57fa2909f716ed291973c9961c",
+      "bytes": 5263,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/thread_lifecycle.rs",
+      "git_blob": "57163688c97aa5342b51b3e1e713b44c47c2a7f5",
+      "bytes": 3558,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "默认 Session 外部扩展边界与输入/生命周期注册"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/lib.rs",
+      "git_blob": "fd9db419309e5b06acb944a553f5ef144c8a261d",
+      "bytes": 196,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/artifact.rs",
+      "git_blob": "6c6fce0f9812d88daf5a53880a77485c6eea6cb3",
+      "bytes": 1725,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/backend.rs",
+      "git_blob": "beb8b99556bda004ce1db3be337db6ebcd50fe1b",
+      "bytes": 3576,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/extension.rs",
+      "git_blob": "38a24eed7c63ec251f6b2a50ad54577854f6ea15",
+      "bytes": 4172,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/tool.rs",
+      "git_blob": "819dbf30004388ccf3231e66cb665d229feca359",
+      "bytes": 25001,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/tests.rs",
+      "git_blob": "c7bca61e8ab25d84be9c9a951db31e1ce9badb89",
+      "bytes": 11444,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/items/src/image_generation.rs",
+      "git_blob": "b7e6f15e580ae7955578a2a8d81cfcb8dfaf28bb",
+      "bytes": 1403,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "实际图片生成扩展的安装、backend、媒体产物与调用端"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/lib.rs",
+      "git_blob": "03443fcf092a43484c437fd206a001ed42865421",
+      "bytes": 6340,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+      "git_blob": "3e887464153c5fa6140cb7b22c487ba617f3bbe4",
+      "bytes": 33200,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+      "git_blob": "1616a2cae914b1bbfe6977f39339ceb9d267b9ee",
+      "bytes": 30534,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+      "git_blob": "38f87484a8e07da934ceb429ff73f9104d9241a0",
+      "bytes": 13354,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+      "git_blob": "ebe564b361c6d7897667e3d8927fa8b415f8a268",
+      "bytes": 62115,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_identity.rs",
+      "git_blob": "876232fab16b2da8d796ad1ae58882edde3fcca6",
+      "bytes": 2337,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "git_blob": "0e60a4dcdb076e1ee11bc6da1dab575fb1e6bf7c",
+      "bytes": 18401,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/shadow_model_runtime.rs",
+      "git_blob": "b3f80d5c6c673714c71b7e4a93e77494313fd656",
+      "bytes": 28288,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/model_receipt.rs",
+      "git_blob": "17b16591b9a715f0c77c6f3d79a8d1168bc6692e",
+      "bytes": 24345,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+      "git_blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+      "bytes": 27678,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/consumer_adapters.rs",
+      "git_blob": "2a58db914c16135cf044f9b7eae31385cc034c3f",
+      "bytes": 8699,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "purpose": "Hepta memory 实际扩展、模型/learning 合同、持久化与 runtime 消费者"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/core.rs",
+      "git_blob": "fa4f421798c67b3d6ae0dc13001bf337be1e2f9d",
+      "bytes": 6082,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/lib.rs",
+      "git_blob": "90855927ca88b98859afcb4cd4025bb5cc3813ac",
+      "bytes": 2291,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/events.rs",
+      "git_blob": "401027d539f965bc1e0cc243de65490dbaf83148",
+      "bytes": 6823,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/events_main.rs",
+      "git_blob": "978d8591b13518aa169b56866da9ae406ef1b946",
+      "bytes": 7311,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/main.rs",
+      "git_blob": "6de61f47321357d5a58a8a1953611bea58e897de",
+      "bytes": 8900,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/build.py",
+      "git_blob": "bf246d1b409c526a08979cc334e545ed815f8b20",
+      "bytes": 2603,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/test_native.py",
+      "git_blob": "3b7a6160dc069ca114fa2c5109db529f46407cd2",
+      "bytes": 12348,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/numerics/stable32.py",
+      "git_blob": "3e4796991cdbd7ef24ef487e6219422b92bc6078",
+      "bytes": 6519,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/numerics/check_joins.py",
+      "git_blob": "0a1f0fb3be475d955b8ea1375b1b6f1f7bd72842",
+      "bytes": 2465,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/numerics/experiment.py",
+      "git_blob": "d5c3ba46b6c76080df5007c82df321f91d6f6105",
+      "bytes": 12975,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/mechanisms/policy_expectations.py",
+      "git_blob": "e5a2e13c77ac8032ad321b7eb47481fe8cf32992",
+      "bytes": 4955,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/mechanisms/run.py",
+      "git_blob": "00a545a0e7ca2e3114af078d9073f89fee890e11",
+      "bytes": 11581,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/run_fits.py",
+      "git_blob": "7e96a7fbcfa4b0102fddaa3d923d58eaae1608b7",
+      "bytes": 3585,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "已审研究训练后端的真实 native 数值、事件、机制与拟合入口"
+    }
+  ],
+  "scope": "Whole-source static semantics and byte metadata only; no imports, AST, compilation, H/cloud/science or ref writes. Separate from frozen transport-v4. Selection does not constitute read coverage."
+}

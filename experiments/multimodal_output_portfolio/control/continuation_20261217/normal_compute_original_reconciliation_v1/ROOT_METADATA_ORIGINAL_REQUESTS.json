@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.normal-compute.root-request-marker.v1",
+  "phase": "before-original-metadata-dispatch",
+  "payloads_verified": 25,
+  "source_report_read_by_root": true,
+  "primary_metadata_requests": [
+    {
+      "id": "original_colab_submit_key",
+      "tool": "mcp__codex_apps__h_process_start",
+      "arguments": {
+        "host": "rog",
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+        "timeout_seconds": 180,
+        "memory_max_bytes": 268435456,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "sunfo",
+          "--provision-key",
+          "hc-aa42f71f55c589f1036d031d48a9890dc35832e7",
+          "run",
+          "inspect-key",
+          "--key",
+          "hc-aa42f71f55c589f1036d031d48a9890dc35832e7"
+        ],
+        "idempotency_key": "ndu-route-audit-original-colab-key-v1"
+      },
+      "purpose": "Read the retained original submission row using the normal account/release dispatcher; no provider refresh or submission.",
+      "effects": {
+        "new_scientific_execution": false,
+        "cloud_mutation": false,
+        "provider_refresh": false,
+        "job_ledger_read_only": true,
+        "ordinary_local_lock_and_directory_housekeeping_possible": true
+      },
+      "admission": {
+        "found": true,
+        "job_id": "d49efbb8-9350-4a08-a9d5-4756bb240227",
+        "endpoint": "m-s-ase1a3-29lmcxs9xraf2",
+        "kernel_id": "78b57f64-1ae7-4e93-82d5-ff36489cb8c4",
+        "session_id": "18404cec-1097-4057-ae10-20abb7b34490",
+        "code_sha256": "1651e6f0f989c1c2706eae03915ffd8e13bd60632cdebcf98a3b6613f2f74520",
+        "payload_sha256": "e66b8e3b697423f5b3ba325a66954196dbbc0694f91c634ef80b6564c0b96f6c",
+        "runner_matches_current": true,
+        "private_input_protocol_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+      },
+      "result_scope": "Retained local state is not fresh cloud stop evidence. Missing state does not permit resubmission."
+    },
+    {
+      "id": "independent_kaggle_cpu_metadata",
+      "tool": "mcp__codex_apps__h_process_start",
+      "arguments": {
+        "host": "rog",
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+        "timeout_seconds": 180,
+        "memory_max_bytes": 268435456,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "args": [
+          "evaluate",
+          "--provider",
+          "kaggle",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "60",
+          "--json"
+        ],
+        "idempotency_key": "ndu-route-audit-kaggle-cpu-metadata-v1"
+      },
+      "purpose": "Query ordinary configured Kaggle aliases separately for authentication, quota and readiness for a 60-second CPU request; no plan or execute.",
+      "effects": {
+        "new_scientific_execution": false,
+        "cloud_allocation": false,
+        "notebook_submission": false,
+        "automatic_account_rotation": false,
+        "account_scoped_metadata_queries": true,
+        "ordinary_local_lock_and_auth_cache_housekeeping_possible": true
+      },
+      "result_scope": "Point-in-time metadata. No pooled quota, allocation guarantee, GPU/package proof, or authorization to use a registered adoption target."
+    }
+  ],
+  "no_original_scientific_replay": true
+}

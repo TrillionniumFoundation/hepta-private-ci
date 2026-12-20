@@ -1,0 +1,51 @@
+--- continuous_time_ndu_scaling_v1/verify_scaling.py
++++ continuous_time_ndu_scaling_v2/verify_scaling.py
+@@ -5,7 +5,7 @@
+ from pathlib import Path
+ from fractions import Fraction as F
+ 
+-SCHEMA="hepta.continuous-time-ndu-scaling.v1"
++SCHEMA="hepta.continuous-time-ndu-scaling.v2"
+ N_VALUES=(2,4,8,16,32,64,128,256,512,1024)
+ Q=1<<64
+ QR=1<<96
+@@ -130,22 +130,26 @@
+              N in N_VALUES and law in LAWS,"inverse fixed domain")
+  count("interval_inverse_calls");count("endpoint_roots",2)
+  A,B=(72,64) if law=="fixed_h" else (32*N+8,32*N)
+- left=[0,0];right=[Q,Q];targets=[lower,upper]
++ K=A*Q*Q;rhs0=B*lower*Q*Q;rhs1=B*upper*Q*Q
++ left0=left1=0;right0=right1=Q
++ need(COUNTS["paired_bisection_rounds"]+64<=CAPS["paired_bisection_rounds"] and
++      COUNTS["midpoint_polynomial_comparisons"]+128<=CAPS["midpoint_polynomial_comparisons"],
++      "whole fixed 64-round inverse capacity")
+  for _ in range(64):
+-  count("paired_bisection_rounds");count("midpoint_polynomial_comparisons",2)
+-  for j in range(2):
+-   middle=(left[j]+right[j])//2
+-   lhs=A*middle*Q*Q+middle*middle*middle
+-   rhs=B*targets[j]*Q*Q
+-   if lhs<=rhs:left[j]=middle
+-   else:right[j]=middle
+- for j in range(2):
+-  need(right[j]-left[j]==1,"Q64 endpoint bracket width")
+-  lhs=A*left[j]*Q*Q+left[j]**3;rhs=B*targets[j]*Q*Q
+-  high=A*right[j]*Q*Q+right[j]**3
++  COUNTS["paired_bisection_rounds"]+=1
++  COUNTS["midpoint_polynomial_comparisons"]+=2
++  middle=(left0+right0)//2
++  if middle*(K+middle*middle)<=rhs0:left0=middle
++  else:right0=middle
++  middle=(left1+right1)//2
++  if middle*(K+middle*middle)<=rhs1:left1=middle
++  else:right1=middle
++ for left,right,rhs in ((left0,right0,rhs0),(left1,right1,rhs1)):
++  need(right-left==1,"Q64 endpoint bracket width")
++  lhs=left*(K+left*left);high=right*(K+right*right)
+   count("endpoint_bracket_comparisons",2)
+   need(lhs<=rhs and high>rhs,"exact integer inverse endpoint inequalities")
+- lo,hi=left[0],right[1]
++ lo,hi=left0,right1
+  need(0<=lo<hi<=upper<=C_WORD,"monotone propagated Q64 domain")
+  return lo,hi
+ 

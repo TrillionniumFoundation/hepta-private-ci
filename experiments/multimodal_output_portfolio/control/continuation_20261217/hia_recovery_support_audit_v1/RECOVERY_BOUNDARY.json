@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.hia.recovery-support.boundary.v1",
+  "original": {
+    "request_key": "ndu-action-ticket64-512-native-core-v1",
+    "host": "x230",
+    "job_id": "1a292b85262-774e-bf84",
+    "hia_request_sha256": "b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b",
+    "process_request_digest": null,
+    "full_original_tool_and_body_recovered": false,
+    "terminal_status": "UNKNOWN",
+    "report_artifact": null,
+    "native_execution_complete": false
+  },
+  "catalogs": {
+    "original": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "current_default": "6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18",
+    "current_c703_variant": "5fa3f5dd168df0eb4c3017df5326d916da0983ccc70c9ad2f4d862bb9913ca68",
+    "default_retained": [
+      "ef8811bbcdc763c7cd8729a4429c624db92b1c04c045281fbd7955e35f76c55c",
+      "ecbaecaa9cf622ce7a0c3513a8da9861998176f55c9c45a6bb82b7ff9c22cf29",
+      "96718468897a64b9518bb886ce846f23319c9f446d4f87f97e67d57607abe771",
+      "4a5af01c70c6b7ff4161b9c359698aa60c591b4f34b0904aaffcd9528c398abf",
+      "ebe67b7bc4c853efd66c2e33a22a927ffd84b0779bc5d80fee450500fd82d106"
+    ],
+    "original_supported_by_current_snapshot": false,
+    "live_deployed_catalog_observed_here": false
+  },
+  "public_inventory_fields": [
+    "created_unix_ms",
+    "execution_mode",
+    "host",
+    "id",
+    "launch_state"
+  ],
+  "public_inventory_contains_process_digest": false,
+  "possible_future_read_observations": [
+    {
+      "tool": "process_status",
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a292b85262-774e-bf84"
+      }
+    },
+    {
+      "tool": "process_read",
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a292b85262-774e-bf84",
+        "stdout_offset": 0,
+        "stderr_offset": 0,
+        "limit": 16384
+      }
+    }
+  ],
+  "read_observations_are_proposals_only": true,
+  "no_H_calls_authorized_or_performed_by_this_package": true,
+  "same_HIA_request_conditions": [
+    "Exact original tool and full transport body",
+    "Existing durable original owner",
+    "Reviewed retained catalog or exact current contract",
+    "Original observation permissions and exact job binding"
+  ],
+  "retirement": {
+    "available_tool_description": true,
+    "called": false,
+    "required_process_digest_available": false,
+    "other_qualification_established": false,
+    "changes_historical_unknown": false
+  },
+  "slot_status": {
+    "present_in_current_default_source": true,
+    "present_in_observed_session_tool_metadata": false,
+    "job_lifecycle_status": false,
+    "adoption_or_execution_authority": false
+  },
+  "workload_inline": {
+    "original_ascii_bytes": 80713,
+    "original_limit_characters": 65536,
+    "original_rejected": true,
+    "retained_through_rejected_request": false,
+    "split_bypass_attempted": false
+  },
+  "scope": {
+    "H_calls": false,
+    "model_execution": false,
+    "AST_import_compile": false,
+    "process_launch": false,
+    "Git_ref_write": false,
+    "profile_or_access_change": false
+  }
+}

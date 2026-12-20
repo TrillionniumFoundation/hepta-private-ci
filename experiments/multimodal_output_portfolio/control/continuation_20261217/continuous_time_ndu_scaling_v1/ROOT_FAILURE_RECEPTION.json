@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.root.time-scaling.failure-reception.v1",
+  "state": "EXIT1_RESOURCE_PREFIX_EIGHT_FILES_FULLY_RECEIVED",
+  "scientific_menu_complete": false,
+  "publication_complete": true,
+  "original_launch_only": true,
+  "actual_exit": {
+    "chunk_id": "d654a1",
+    "wall_time_seconds": 1.7346e-05,
+    "exit_code": 1,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_stdout": {
+    "bytes": 392480,
+    "exit_code": 1,
+    "files": 8,
+    "primary": {
+      "counts": {
+        "LP_calls": 0,
+        "checks": 510530,
+        "complete_steps": 3667,
+        "delta_one_full_trajectory_checks": 0,
+        "endpoint_bracket_comparisons": 14668,
+        "endpoint_roots": 7334,
+        "exp_tail_terms": 1,
+        "exp_terms": 65,
+        "fixed_analytic_bounds": 0,
+        "interval_inverse_calls": 3667,
+        "menu_cases": 20,
+        "midpoint_polynomial_comparisons": 469376,
+        "model_calls": 0,
+        "paired_bisection_rounds": 234688,
+        "project_scientific_imports": 0,
+        "random_calls": 0,
+        "reference_bisection_rounds": 96,
+        "reference_endpoint_comparisons": 2,
+        "reference_midpoint_square_comparisons": 192,
+        "research_R_module_calls": 0,
+        "scaled_error_checks": 0
+      },
+      "exit_code": 1,
+      "reason": "Limited:shared_CPU_or_wall_budget",
+      "status": "UNKNOWN_RESOURCE_PREFIX"
+    },
+    "publication_complete": true,
+    "reason": "Limited:shared_CPU_or_wall_budget",
+    "status": "UNKNOWN_RESOURCE_PREFIX"
+  },
+  "artifacts": [
+    {
+      "name": "ADMISSION.json",
+      "bytes": 2590,
+      "sha256": "b3b894d120a704df871e9a104283837957ed635143cabf25614ebe1060b9b3fa",
+      "git_blob": "ddf3a84049c629ca3906d6eb29def52ff43efc6b"
+    },
+    {
+      "name": "COMPARISONS.json",
+      "bytes": 76,
+      "sha256": "8495bca115153f0eca3c3fe5067e47530942309d3870c69e64f362afd0817b41",
+      "git_blob": "6649d518006121f938bc8df307cbe1ee85e4fbb0"
+    },
+    {
+      "name": "FIXED_TRAJECTORIES.json",
+      "bytes": 179484,
+      "sha256": "159a57579c2142d84c01a64ef3f0b54c0d8bd2cd7bfb17e3627aac6ea228b7b0",
+      "git_blob": "a31837dbb09a85e70c5518e98b6038fa850c01a2"
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 1303,
+      "sha256": "5f780cff5bdb8244b1b65c278c958c70639f8287b176a89adff0b43a7548577f",
+      "git_blob": "d73549d2ccba447745284d8fe85b8ce48af42dee"
+    },
+    {
+      "name": "RECEIPT.json",
+      "bytes": 1921,
+      "sha256": "f66ab271de7e4f98d156a67704c2ff4b72218f9d40ef35034c84404151199b4b",
+      "git_blob": "bbb73e48a5b0c425e03ba8555943ed18d8ce40e3"
+    },
+    {
+      "name": "REFERENCE.json",
+      "bytes": 23982,
+      "sha256": "452e132e8f63c01b780670aeca769723a255de800aab8e9b164ed84b3c318466",
+      "git_blob": "d18007cd388b1481662484515e998ff0c6a0f96e"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 1030,
+      "sha256": "d825f103f0c059248a00be508a1b1112ecf5750358420fac146701208b8895ca",
+      "git_blob": "08b7f5268f27f27b37ea5f509030dfaa3c8987b3"
+    },
+    {
+      "name": "SCALED_TRAJECTORIES.json",
+      "bytes": 182094,
+      "sha256": "f1431da4eb29bb3dc81141ef9ac35e33ed09c48675318f5a1ca1f990fe5c9600",
+      "git_blob": "5f1f6a45d94cc4b325783785da2bfa54ddded295"
+    }
+  ],
+  "artifact_count": 8,
+  "artifact_bytes": 392480,
+  "all_manifest_bytes_verified": true,
+  "source_reported_input_postimages_verified": false,
+  "ROOT_later_input_pins_unchanged": true,
+  "resource_receipt": {
+    "CPU_seconds": 3.425389093,
+    "wall_seconds": 23.504632571000002,
+    "maxrss_bytes_linux": 27262976
+  },
+  "counts": {
+    "LP_calls": 0,
+    "checks": 510530,
+    "complete_steps": 3667,
+    "delta_one_full_trajectory_checks": 0,
+    "endpoint_bracket_comparisons": 14668,
+    "endpoint_roots": 7334,
+    "exp_tail_terms": 1,
+    "exp_terms": 65,
+    "fixed_analytic_bounds": 0,
+    "interval_inverse_calls": 3667,
+    "menu_cases": 20,
+    "midpoint_polynomial_comparisons": 469376,
+    "model_calls": 0,
+    "paired_bisection_rounds": 234688,
+    "project_scientific_imports": 0,
+    "random_calls": 0,
+    "reference_bisection_rounds": 96,
+    "reference_endpoint_comparisons": 2,
+    "reference_midpoint_square_comparisons": 192,
+    "research_R_module_calls": 0,
+    "scaled_error_checks": 0
+  },
+  "new_menu_or_larger_budget_started": false,
+  "original_files_preserved": true,
+  "failure_observations": {
+    "schema": "hepta.root.time-scaling.original-execution-observations.v1",
+    "request": {
+      "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' -I -S -B '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v1/verify_scaling.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v1/INPUT.json'",
+      "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v1",
+      "shell": "/bin/bash",
+      "login": false,
+      "yield_time_ms": 1000,
+      "max_output_tokens": 4000
+    },
+    "launch": {
+      "chunk_id": "9273c3",
+      "wall_time_seconds": 1.001262536,
+      "session_id": 4106,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "first_poll": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "068a2d",
+        "wall_time_seconds": 5.00062192,
+        "session_id": 4106,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "output_poll": {
+      "chunk_id": "5fcc12",
+      "wall_time_seconds": 5.001639391,
+      "session_id": 4106,
+      "original_token_count": 221,
+      "output": "{\"bytes\": 392480, \"exit_code\": 1, \"files\": 8, \"primary\": {\"counts\": {\"LP_calls\": 0, \"checks\": 510530, \"complete_steps\": 3667, \"delta_one_full_trajectory_checks\": 0, \"endpoint_bracket_comparisons\": 14668, \"endpoint_roots\": 7334, \"exp_tail_terms\": 1, \"exp_terms\": 65, \"fixed_analytic_bounds\": 0, \"interval_inverse_calls\": 3667, \"menu_cases\": 20, \"midpoint_polynomial_comparisons\": 469376, \"model_calls\": 0, \"paired_bisection_rounds\": 234688, \"project_scientific_imports\": 0, \"random_calls\": 0, \"reference_bisection_rounds\": 96, \"reference_endpoint_comparisons\": 2, \"reference_midpoint_square_comparisons\": 192, \"research_R_module_calls\": 0, \"scaled_error_checks\": 0}, \"exit_code\": 1, \"reason\": \"Limited:shared_CPU_or_wall_budget\", \"status\": \"UNKNOWN_RESOURCE_PREFIX\"}, \"publication_complete\": true, \"reason\": \"Limited:shared_CPU_or_wall_budget\", \"status\": \"UNKNOWN_RESOURCE_PREFIX\"}\n"
+    },
+    "final_exit": {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "d654a1",
+        "wall_time_seconds": 1.7346e-05,
+        "exit_code": 1,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    "preflight": {
+      "chunk_id": "d4ddf0",
+      "wall_time_seconds": 0.548581221,
+      "exit_code": 0,
+      "original_token_count": 91,
+      "output": "{\"preflight\": {\"bytes\": 1340, \"sha256\": \"778b59f878c0361a677f04e3b52ef02d64a2df24bfc27d2a0fa98014db5be797\", \"git_blob\": \"f6a94d615576ee520beb36e6d48e9485299d498d\"}, \"files\": 10, \"source\": {\"bytes\": 16855, \"sha256\": \"61d94c4e77b84eee47bdd20b7b4d43241d750bd4ce5b542daa377689243b46b8\", \"git_blob\": \"6f9eb6b500a16b524012d35b7fb46f528d7d352a\"}, \"output_absent\": true}\n"
+    }
+  },
+  "scope": "All eight prefix files received; no complete scaling-menu success, no model or NDU optimum claim."
+}

@@ -1,0 +1,403 @@
+{
+  "schema": "hepta-fixed-tree-semantic-audit-batch12-selection-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "prior_coverage_git_blob": "daeaf9e3db6dd1eb62f097c272800f985db3093c",
+  "prior_full_read_paths": 544,
+  "selected": 48,
+  "selected_bytes": 1178345,
+  "source_groups": {
+    "core": 20,
+    "codex_api": 14,
+    "protocol": 4,
+    "hcsn_research": 10
+  },
+  "reason": "Close the actual default multimodal input/transport/response chain rather than infer integration from Hepta interfaces. All paths are nonoverlapping with 544 reviewed fixed-blob paths. This batch deliberately follows non-Hepta product modules and concrete scientific producer dependencies; it does not decrement unread hepta-prefix counts.",
+  "scope": "Whole-source static semantic review and exact immutable metadata only. No imports, AST/compile, project/science/Rust tests, H/cloud jobs, changes to frozen scientific packages or refs.",
+  "files": [
+    {
+      "path": "codex-rs/core/src/session/mod.rs",
+      "git_blob": "5bdd0b54c0ac7c1ca98edbfaf901630df7528545",
+      "bytes": 215740,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/image_preparation.rs",
+      "git_blob": "d90106929f984bddd010337edb65544a8acc3d7f",
+      "bytes": 12649,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/image_preparation_tests.rs",
+      "git_blob": "67b1f1d4df0d0ee05095565a21f61e65f77e2801",
+      "bytes": 16738,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/original_image_detail.rs",
+      "git_blob": "47d57d9a47514bebd4d49b55891ca6ebddd05135",
+      "bytes": 123,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation.rs",
+      "git_blob": "879c2117d8c81e42c366ce8c9fad0fbac7feb1ae",
+      "bytes": 89649,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/bem.rs",
+      "git_blob": "ebe4727cc5395498739ecdd0b7b2539a584b2795",
+      "bytes": 2065,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/existing_call.rs",
+      "git_blob": "21ee18dcb37488b8bbfec3d414fc99e5e56edddd",
+      "bytes": 2950,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/sideband.rs",
+      "git_blob": "08d2aeb5a3da93e8f0e7716bd3ec653ec917c3cc",
+      "bytes": 7204,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation_tests.rs",
+      "git_blob": "70075592d166335a7d12c043f12856417b606400",
+      "bytes": 11432,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_context.rs",
+      "git_blob": "8213054c2092217a95dd37b9f0cb4ddb1aafa29c",
+      "bytes": 19482,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_context_tests.rs",
+      "git_blob": "d8d13542572930389ea6fb47476cca46a678b442",
+      "bytes": 11105,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/realtime_prompt.rs",
+      "git_blob": "689c4123875f76e783c1375b0d6ddeab86042772",
+      "bytes": 2501,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_delegation.rs",
+      "git_blob": "eba3ee70f422d6dfb769c763e48555326ed4a3ff",
+      "bytes": 3019,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_end_instructions.rs",
+      "git_blob": "b658b2a39e39be88e5e06ac8e1e0a1f719096571",
+      "bytes": 1372,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_start_instructions.rs",
+      "git_blob": "615ee95093b36b9d0f198a13cb7d24c0171190c8",
+      "bytes": 951,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_start_with_instructions.rs",
+      "git_blob": "bc411645115928d28ed178c8e5d8bcf8e5c9aaf7",
+      "bytes": 1125,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/realtime.rs",
+      "git_blob": "7911854c083676a83fdea24a85d7644fa013d055",
+      "bytes": 3151,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/context/image_resize_notice.rs",
+      "git_blob": "53f98d4a0429bef81ecf127618bc6d5e5660710b",
+      "bytes": 2196,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image.rs",
+      "git_blob": "22ed3415908aaf3bfd539055973ac34ee0881aac",
+      "bytes": 18477,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image_spec.rs",
+      "git_blob": "f28d9f8b1ab5a2f62be97e04c044699198039e95",
+      "bytes": 2705,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual default session construction, image decoding/preparation and realtime audio/video/text product path"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_call.rs",
+      "git_blob": "b43e02d9b037a1b665e058fbd804e000486ae7e8",
+      "bytes": 27511,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods.rs",
+      "git_blob": "7dd84e536613ddb00530f67d276a503c1fb1e299",
+      "bytes": 108330,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_common.rs",
+      "git_blob": "e5482e013467bafe2506cbc6ccb3af8a51d9e6dc",
+      "bytes": 7814,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_frameless_bidi.rs",
+      "git_blob": "246878febcd9efb8cb5c99c00ea39bc95c7cdefc",
+      "bytes": 3926,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_v1.rs",
+      "git_blob": "aa063d07c67f5e78a246ae5e9e6c940ca2b16904",
+      "bytes": 3046,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_v2.rs",
+      "git_blob": "ee5d5031affabcb85a1112e0efabe67edc68b90e",
+      "bytes": 8816,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/mod.rs",
+      "git_blob": "e954e489a57b2612b7c306d48307d26148560a4a",
+      "bytes": 690,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol.rs",
+      "git_blob": "b7fc073dfa2a6294c92499c9270b04e4d843dc5d",
+      "bytes": 8416,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_common.rs",
+      "git_blob": "2c96280672f0dfbc52cee93a1641801e3d955aa1",
+      "bytes": 2531,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_frameless_bidi.rs",
+      "git_blob": "bb2154023b5efe5300002a338fa97804485b4f82",
+      "bytes": 3727,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_v1.rs",
+      "git_blob": "a46485224400627b31a84f4228dd42799a8ddc85",
+      "bytes": 4314,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_v2.rs",
+      "git_blob": "ee0bba99461438b5ae24a1f3d283ab043546e1a3",
+      "bytes": 8018,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+      "git_blob": "013541c473beb98af951ed6ee852d43f8406a226",
+      "bytes": 53465,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/codex-api/src/sse/responses.rs",
+      "git_blob": "3bd82f2ab0b145e49238e67a4fc12c838bceb52f",
+      "bytes": 68819,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Actual realtime transport and response event decoding, including frame/frameless variants"
+    },
+    {
+      "path": "codex-rs/protocol/src/models.rs",
+      "git_blob": "e8bcab9c981c7e613dec75b3c42aa1ed091c9877",
+      "bytes": 150095,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Exact raw-modal inputs, conversation wire items and model response event types consumed by default product"
+    },
+    {
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "git_blob": "90b686e7752f622c9cd530a9d575495fba372479",
+      "bytes": 217604,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Exact raw-modal inputs, conversation wire items and model response event types consumed by default product"
+    },
+    {
+      "path": "codex-rs/protocol/src/turn_input.rs",
+      "git_blob": "b37de3be641aa8eaa82f09cf42facac3c42c272d",
+      "bytes": 8506,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Exact raw-modal inputs, conversation wire items and model response event types consumed by default product"
+    },
+    {
+      "path": "codex-rs/protocol/src/user_input.rs",
+      "git_blob": "c1e4f239e92c4c017224a321978f14cb10b042df",
+      "bytes": 7983,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Exact raw-modal inputs, conversation wire items and model response event types consumed by default product"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/contract.py",
+      "git_blob": "78412efdc932eb4be374de95ad847208fc166018",
+      "bytes": 5976,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/data.py",
+      "git_blob": "d0e759e8d5cdcd8ecd6029ab267ae766922ea0e5",
+      "bytes": 4234,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/models.py",
+      "git_blob": "3d5607d8754e5d35bd4153479a3c899c1c052a8d",
+      "bytes": 4040,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/inference.py",
+      "git_blob": "5b04395c19bed2c484bec2270688c49509a0f069",
+      "bytes": 2576,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/evaluation.py",
+      "git_blob": "f0e9ea7c52908abbd63de0bf527ac25b148ce29c",
+      "bytes": 12339,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/statistics.py",
+      "git_blob": "3cf5c8a060e857822ddf2bb239526e6345bceef1",
+      "bytes": 5258,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/control/controller.py",
+      "git_blob": "f4a9fa0a176c651db3555e5184bb3aaa550a00a5",
+      "bytes": 9271,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/control/test_controller.py",
+      "git_blob": "c8a0ae1d27597e97353e967733166ead1c6b622a",
+      "bytes": 6255,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/adapter.py",
+      "git_blob": "c42d880592e41ba72f5c98c6c9ddfb6ebde28d30",
+      "bytes": 2478,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/test_contract.py",
+      "git_blob": "e1f151893459728685b3868730aecb46ed8e9f26",
+      "bytes": 7673,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "purpose": "Complete scientific dependencies of prior actual Torch training producer and controlled inference/export boundary; static only"
+    }
+  ]
+}

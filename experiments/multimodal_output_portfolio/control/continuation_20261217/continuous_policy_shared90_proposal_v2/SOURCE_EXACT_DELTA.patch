@@ -1,0 +1,303 @@
+--- continuous_policy_shared90_proposal_v1/propose_shared90.py
++++ continuous_policy_shared90_proposal_v2/propose_shared90.py
+@@ -147,7 +147,7 @@
+ import resource, signal, stat, struct, sys, time, zipfile
+ from fractions import Fraction as F
+ START=time.monotonic()
+-SCHEMA="hepta.full-shared90-proposals.v1"
++SCHEMA="hepta.full-shared90-proposals.v2"
+ CHECKPOINT="677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+ FLOOR="95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2"
+ FIXED={"bundle":[670503,"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"],"seed":[209280,"44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0"],"independent_report":[22377,"160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91"],"independent_final":[471,"11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c"],"seed_constructor":[7553,"4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c"],"accepted_root_normal":[11707,"d96a969ae5b3dd7b0ea414d736585eea81fc463eebd106b64129dce96a7a78fb"],"accepted_root_result":[66602,"c253c1f6f0567befa0845d8fafd3ccd7c3b111408fc31737178945b7a8e093d5"],"shared90_theory":[9024,"6dd266c9dc721937fd7040e2db328eb1d1d26454a23fd6f58801ca3848bcaf91"]}
+@@ -163,9 +163,13 @@
+  "objective_calls":0,"constraint_calls":0,"callbacks":0,"gradient_records":0,
+  "head_forward_calls":0,"head_node_evaluations":0,"exported_heads":0,"RNE32_calls":0,
+  "exact_lift_action_checks":0,"F32_domain_checks":0,"endpoint_menu_cases":0,
++ "reference_pairs":0,"scalar_reference_cohorts":0,"scalar_local_value_elements":0,
++ "batch_local_calls":0,"batch_local_value_elements":0,"batch_bisection_sweeps":0,
++ "batch_midpoint_polynomial_elements":0,"batch_active_midpoint_tests":0,
+  "Torch_actual_forward_calls":0,"encoder_decoder_backbone_calls":0,"exact_R_calls":0,"project_imports":0}
+ READS,FILES,TRACES,CANDIDATES,NODE_RECORDS,LIFT_RECORDS,HEAD_BODIES={},[],[],[],[],[],[]
+ OBSERVED={}
++SCALAR_LOCAL_ROWS=[]
+ UNSEALED=False
+ 
+ class Invalid(Exception):pass
+@@ -180,7 +184,10 @@
+  caps={"SLSQP_entered":2,"SLSQP_returned":2,"cohorts":900,"local_float_calls":57600,"objective_calls":1200,"constraint_calls":2400,
+        "callbacks":160,"head_forward_calls":900,"head_node_evaluations":64800,
+        "exported_heads":27,"RNE32_calls":3105,"exact_lift_action_checks":135,
+-       "F32_domain_checks":3105,"endpoint_menu_cases":26,"gradient_records":8}
++       "F32_domain_checks":3105,"endpoint_menu_cases":26,"gradient_records":8,
++       "reference_pairs":6,"scalar_reference_cohorts":6,"scalar_local_value_elements":384,
++       "batch_local_calls":1800,"batch_local_value_elements":57600,"batch_bisection_sweeps":172800,
++       "batch_midpoint_polynomial_elements":5529600,"batch_active_midpoint_tests":5529600}
+  if any(COUNTS[k]>v for k,v in caps.items()):raise Limited("work_cap")
+ 
+ def bound(x):
+@@ -437,7 +444,8 @@
+  for k,g in enumerate(problem["groups"]):
+   for j,i in enumerate(g):
+    sensitivity[i]=outer.weight_gradient[k+1]+outer.child_gradient[k+1]*inner[k].weight_gradient[j]
+- COUNTS["local_float_calls"]+=8
++ SCALAR_LOCAL_ROWS.append([x.value for x in inner]+[outer.value])
++ COUNTS["scalar_local_value_elements"]+=8;COUNTS["local_float_calls"]+=8
+  return outer.value,sensitivity,max([abs(outer.implicit_residual)]+[abs(x.implicit_residual) for x in inner])
+ 
+ def hexagon_numeric(theta):
+@@ -448,7 +456,8 @@
+    values.append(float(b-cx*x-cy*y));row=[0.0]*90;row[i]=-float(cx);row[j]=-float(cy);jac.append(row)
+  return values,jac
+ 
+-def evaluate_theta(theta,name,problem,np):
++def scalar_reference(theta,name,problem,np):
++ COUNTS["scalar_reference_cohorts"]+=1;local_start=len(SCALAR_LOCAL_ROWS)
+  work();COUNTS["cohorts"]+=1;head=numeric_head(theta,problem,np)
+  gradient=np.zeros(90,dtype=np.float64);values=[];quality=[];jac=[];residual=0.0
+  for c,data in enumerate(problem["problems"]):
+@@ -473,7 +482,166 @@
+  h,hj=hexagon_numeric(theta);quality+=h;jac+=hj
+  need(len(quality)==len(jac)==54 and bool(np.isfinite(gradient).all()) and
+       all(math.isfinite(x) for x in values+quality),"finite54 constraints and gradient")
+- return {"value":math.fsum(values)/8,"gradient":gradient.tolist(),"constraints":quality,"jac":jac,"residual":residual}
++ return {"value":math.fsum(values)/8,"gradient":gradient.tolist(),"constraints":quality,"jac":jac,"residual":residual,"local_values":SCALAR_LOCAL_ROWS[local_start:]}
++
++
++def prepare_batch(problem,np):
++ # Fixed complete physical graph: row0 STOP, remaining72 leaves have two nonzero q derivatives.
++ parent=[4];node=[0];action=[4];chance=[1.0]
++ for i in range(1,73):
++  n,j=1+(i-1)//9,(i-1)%9
++  parent.append((n-1)//2);node.append(n);action.append(4 if j==0 else (j-1)//2);chance.append(.5 if j==0 else .25)
++ problem["leaf_parent"]=np.array(parent,dtype=np.int64)
++ problem["leaf_node"]=np.array(node,dtype=np.int64)
++ problem["leaf_action"]=np.array(action,dtype=np.int64)
++ problem["leaf_chance"]=np.array(chance,dtype=np.float64)
++ problem["leaf_child_column"]=5*problem["leaf_node"]+problem["leaf_action"]
++ problem["context_index"]=np.arange(8,dtype=np.int64)[:,None]
++ problem["leaf_index"]=np.arange(73,dtype=np.int64)[None,:]
++ problem["states_batch"]=np.array([p["states"] for p in problem["problems"]],dtype=np.float64)
++ problem["normalized_batch"]=np.array([p["normalized"] for p in problem["problems"]],dtype=np.float64)
++ problem["centered_quality_batch"]=np.array([[[float(q[m]-p["kappa"][m]) for m in range(4)] for q in p["quality"]]
++                                           for p in problem["problems"]],dtype=np.float64)
++ phi=np.array([p["phi_float"] for p in problem["problems"]],dtype=np.float64)
++ gather=np.zeros((56,18),dtype=np.int64);mask=np.zeros((56,18),dtype=np.float64)
++ leaf_group=np.zeros((8,72),dtype=np.int64);leaf_slot=np.zeros((8,72),dtype=np.int64)
++ for c,p in enumerate(problem["problems"]):
++  need(sorted(map(len,p["groups"]))==[9]*6+[18],"same seven original complete groups")
++  for g,group in enumerate(p["groups"]):
++   row=7*c+g
++   for j,i in enumerate(group):
++    gather[row,j]=73*c+i;mask[row,j]=1.0;leaf_group[c,i-1]=row;leaf_slot[c,i-1]=j
++ problem["group_gather"]=gather;problem["group_mask"]=mask
++ problem["group_phi"]=phi.reshape(584)[gather]*mask
++ problem["root_stop_phi"]=phi[:,0]
++ problem["leaf_group_global"]=leaf_group;problem["leaf_slot"]=leaf_slot
++ problem["leaf_root_group"]=leaf_group%7+1
++
++def batch_law_and_jacobian(q,problem,np,jacobian=True):
++ parent=problem["leaf_parent"];node=problem["leaf_node"];action=problem["leaf_action"];chance=problem["leaf_chance"]
++ root=q[:,0,parent];child=q[:,node,action].copy();child[:,0]=1.0
++ mu=root*child*chance[None,:]
++ need(bool(np.isfinite(mu).all()) and bool((mu>0).all()) and
++      float(np.max(np.abs(np.sum(mu,axis=1)-1)))<=1e-12,"all8 complete numerical physical laws")
++ if not jacobian:return mu,None
++ dr=child*chance[None,:];dc=root*chance[None,:];dc[:,0]=0.0
++ J=np.zeros((8,73,45),dtype=np.float64)
++ J[problem["context_index"],problem["leaf_index"],parent[None,:]]=dr
++ J[problem["context_index"],problem["leaf_index"],problem["leaf_child_column"][None,:]]+=dc
++ return mu,J
++
++def batch_local(children,weights,profile,np):
++ # Same real formulas and bisection as local_value; NumPy reductions have a different float order.
++ work();x=np.asarray(children,dtype=np.float64);w=np.asarray(weights,dtype=np.float64)
++ need(x.ndim==2 and x.shape==w.shape and x.shape[0] in (8,56) and x.shape[1] in (8,18),"fixed batched local shapes")
++ need(bool(np.isfinite(x).all()) and bool(np.isfinite(w).all()) and bool(((x>=0)&(x<=1)).all()) and bool((w>=0).all()),"batched local domain")
++ n=x.shape[0];COUNTS["batch_local_calls"]+=1;COUNTS["batch_local_value_elements"]+=n;COUNTS["local_float_calls"]+=n
++ total=np.sum(w,axis=1)
++ need(bool((total>0).all()) and bool(np.isfinite(total).all()),"positive batched weight totals")
++ q=w/total[:,None];mean=np.sum(q*x,axis=1);variance=np.sum(q*(x-mean[:,None])**2,axis=1)
++ rhs=mean-profile.alpha*variance
++ need(bool(np.isfinite(rhs).all()) and bool((rhs>=0).all()),"batched nonnegative rhs")
++ a,b=1+profile.dt*profile.beta,profile.dt*profile.cubic
++ if b==0:
++  y=rhs/a
++ else:
++  low=np.zeros(n,dtype=np.float64);high=rhs/a
++  need(not bool(((rhs>0)&(high==0)).any()),"batched positive root not underflowed")
++  high=np.where(high*(a+b*high*high)<rhs,np.nextafter(high,np.inf),high)
++  active=rhs>0
++  for unused in range(96):
++   if not bool(active.any()):break
++   middle=low+(high-low)/2;stopped=(middle==low)|(middle==high);take=active&~stopped
++   observed=middle*(a+b*middle*middle)
++   COUNTS["batch_bisection_sweeps"]+=1;COUNTS["batch_midpoint_polynomial_elements"]+=n
++   COUNTS["batch_active_midpoint_tests"]+=int(np.count_nonzero(take))
++   equal=observed==rhs
++   low=np.where(take&((observed<rhs)|equal),middle,low)
++   high=np.where(take&((observed>rhs)|equal),middle,high)
++   active=take&~equal
++  need(not bool(active.any()),"same96 bisection menu resolved every batched lane")
++  lp=low*(a+b*low*low);hp=high*(a+b*high*high)
++  y=np.where(np.abs(lp-rhs)<=np.abs(hp-rhs),low,high)
++ need(not bool(((rhs>0)&(y==0)).any()) and bool(np.isfinite(y).all()),"finite nonzero batched roots")
++ slope=a+3*b*y*y
++ child=q*(1-2*profile.alpha*(x-mean[:,None]))/slope[:,None]
++ influence=x-profile.alpha*x*x+2*profile.alpha*mean[:,None]*x
++ center=np.sum(q*influence,axis=1)
++ denominator=total*slope
++ need(bool((denominator>=2**-20).all()) and bool((denominator<=2).all()),"safe bounded direct derivative denominators")
++ weight=(influence-center[:,None])/denominator[:,None]
++ residual=a*y+b*y**3-rhs
++ need(bool(np.isfinite(child).all()) and bool(np.isfinite(weight).all()) and bool(np.isfinite(residual).all()),"finite batched adjoints")
++ return {"value":y,"child_gradient":child,"weight_gradient":weight,"max_residual":float(np.max(np.abs(residual))),"total":total}
++
++def batch_recursive(mu,name,problem,np):
++ grouped=mu.reshape(584)[problem["group_gather"]]*problem["group_mask"]
++ inner=batch_local(problem["group_phi"],grouped,PROFILES[name],np)
++ root_x=np.column_stack((problem["root_stop_phi"],inner["value"].reshape(8,7)))
++ root_w=np.column_stack((mu[:,0],inner["total"].reshape(8,7)))
++ outer=batch_local(root_x,root_w,PROFILES[name],np)
++ sensitivity=np.empty((8,73),dtype=np.float64);sensitivity[:,0]=outer["weight_gradient"][:,0]
++ rg=problem["leaf_root_group"];ci=problem["context_index"]
++ sensitivity[:,1:]=outer["weight_gradient"][ci,rg]+outer["child_gradient"][ci,rg]*inner["weight_gradient"][problem["leaf_group_global"],problem["leaf_slot"]]
++ return {"roots":outer["value"],"sensitivity":sensitivity,
++         "residual":max(inner["max_residual"],outer["max_residual"]),
++         "local_values":np.column_stack((inner["value"].reshape(8,7),outer["value"]))}
++
++def evaluate_theta(theta,name,problem,np):
++ work();COUNTS["cohorts"]+=1;head=numeric_head(theta,problem,np)
++ mu,J=batch_law_and_jacobian(head["q"],problem,np)
++ value=batch_recursive(mu,name,problem,np)
++ influence=np.concatenate((value["sensitivity"][:,None,:],problem["normalized_batch"].transpose(0,2,1)),axis=1)
++ G=np.matmul(influence,J).reshape(8,4,9,5)
++ p=head["p"];tt=head["tanh"]
++ D=(33/32)*(1-tt*tt)[:,None,:,:]*p[:,None,:,:]*(G-np.sum(G*p[:,None,:,:],axis=3,keepdims=True))
++ dw=np.matmul(D.transpose(0,1,3,2),problem["states_batch"][:,None,:,:])
++ rows=np.concatenate((dw,D[:,:,0,:,None],np.sum(D[:,:,1:,:],axis=2)[:,:,:,None]),axis=3).reshape(8,4,90)
++ gradient=np.sum(rows[:,0,:],axis=0)/8
++ quality=(np.sum(mu[:,:,None]*problem["normalized_batch"],axis=1)-problem["guard_offset"]).reshape(24).tolist()
++ jac=rows[:,1:,:].reshape(24,90).tolist()
++ h,hj=hexagon_numeric(theta);quality+=h;jac+=hj
++ need(len(quality)==len(jac)==54 and bool(np.isfinite(gradient).all()) and all(math.isfinite(x) for x in quality),"finite batched54 constraints and gradient")
++ return {"value":float(np.sum(value["roots"])/8),"gradient":gradient.tolist(),"constraints":quality,"jac":jac,
++         "residual":value["residual"],"local_values":value["local_values"].tolist()}
++
++def fixed_scalar_batch_reference(initial,problem,np):
++ perturb=[((7*j+3)%11-5)/4096 for j in range(90)]
++ points=(initial,[x+d for x,d in zip(initial,perturb)]);records=[]
++ for k,theta in enumerate(points):
++  need(domain_exact([F.from_float(x) for x in theta]),"fixed reference points in original parameter class")
++  for name in PROFILES:
++   old=scalar_reference(theta,name,problem,np);new=evaluate_theta(theta,name,problem,np)
++   COUNTS["reference_pairs"]+=1
++   local_old=np.array(old["local_values"]);local_new=np.array(new["local_values"])
++   go=np.array(old["gradient"]);gn=np.array(new["gradient"]);co=np.array(old["constraints"]);cn=np.array(new["constraints"])
++   jo=np.array(old["jac"]);jn=np.array(new["jac"])
++   need(bool(np.isfinite(local_new).all()) and abs(old["value"]-new["value"])<=2e-12 and
++        bool((np.abs(local_new-local_old)<=2e-12).all()),"batch scalar all64 utility values")
++   need(bool((np.abs(gn-go)<=2e-11*np.maximum(1,np.maximum(np.abs(gn),np.abs(go)))).all()),"batch scalar90 gradient")
++   need(bool((np.abs(cn-co)<=2e-12*np.maximum(1,np.maximum(np.abs(cn),np.abs(co)))).all()),"batch scalar54 constraints")
++   need(bool((np.abs(jn-jo)<=2e-11*np.maximum(1,np.maximum(np.abs(jn),np.abs(jo)))).all()),"batch scalar54x90 full Jacobian")
++   error=np.abs(jn-jo);location=np.unravel_index(int(np.argmax(error)),error.shape)
++   records.append({"point_index":k,"profile":name,"theta90_binary64_le_hex":struct.pack("<90d",*theta).hex(),
++    "scalar_value":old["value"],"batch_value":new["value"],"all64_scalar_values":old["local_values"],"all64_batch_values":new["local_values"],
++    "scalar_gradient90":old["gradient"],"batch_gradient90":new["gradient"],"all54_scalar_constraints":old["constraints"],"all54_batch_constraints":new["constraints"],
++    "jacobian54_row_max_absolute_errors":np.max(error,axis=1).tolist(),
++    "jacobian_worst_location":[int(v) for v in location],"jacobian_max_absolute_error":float(np.max(error)),
++    "all4860_jacobian_entries_checked":True,"float_reduction_order_changed":True})
++ return records
++
++def numeric_score_all(head,problem,np):
++ mu,unused=batch_law_and_jacobian(head["q"],problem,np,False)
++ values={};residuals={}
++ for name in PROFILES:
++  work();COUNTS["cohorts"]+=1;work();result=batch_recursive(mu,name,problem,np)
++  values[name]={"contexts":result["roots"].tolist(),"global_mean":float(np.sum(result["roots"])/8)};residuals[name]=result["residual"]
++ raw=np.sum(mu[:,:,None]*problem["centered_quality_batch"],axis=1)
++ guard=np.sum(mu[:,:,None]*problem["normalized_batch"],axis=1)-problem["guard_offset"]
++ need(bool((raw[:,0]==0).all()),"same constant text rows")
++ return {"profiles":values,"max_local_residuals":residuals,"all32_original_margins":raw.tolist(),"all24_guard_margins":guard.tolist(),
++         "numeric_all32_pass":bool((raw>=0).all()),"numeric_all24_guard_pass":bool((guard>=0).all()),
++         "strict_feasibility_certified":False,"actual_Torch_outputs":None}
+ 
+ def gradient_check(initial,problem,np):
+  rows=[];patterns=([(-1 if j%3==0 else 1) for j in range(90)],
+@@ -569,24 +737,6 @@
+   answer.extend(row[:16]+[S+row[16],S+(row[16]+row[17])/2])
+  return answer
+ 
+-def numeric_score_all(head,problem):
+- values={};residuals={}
+- for name,profile in PROFILES.items():
+-  work();COUNTS["cohorts"]+=1;work();roots=[];error=0.0
+-  for c,data in enumerate(problem["problems"]):
+-   mu=physical_law(head["q"][c]);y,unused,r=recursive_float(data,mu,profile);roots.append(y);error=max(error,r)
+-  values[name]={"contexts":roots,"global_mean":math.fsum(roots)/8};residuals[name]=error
+- raw=[];guard=[]
+- for c,data in enumerate(problem["problems"]):
+-  mu=physical_law(head["q"][c])
+-  margins=[math.fsum(float(v)*float(q[m]-data["kappa"][m]) for v,q in zip(mu,data["quality"])) for m in range(4)]
+-  need(margins[0]==0.0,"fixed exact text row remains numerically centered zero")
+-  raw.append(margins)
+-  guard.append([math.fsum(float(mu[i])*data["normalized"][i][m] for i in range(73))-float(problem["gamma"]+problem["delta"]/data["scales"][m+1]) for m in range(3)])
+- return {"profiles":values,"max_local_residuals":residuals,"all32_original_margins":raw,"all24_guard_margins":guard,
+-         "numeric_all32_pass":all(x>=0 for row in raw for x in row),"numeric_all24_guard_pass":all(x>=0 for row in guard for x in row),
+-         "strict_feasibility_certified":False,"actual_Torch_outputs":None}
+-
+ def export_head(label,theta,problem,np,training_profile=None,ray_index=None,lam=None):
+  work();index=len(HEAD_BODIES);original,actions=exact_lift(theta);words=[rne32(x) for x in original]
+  raw=b"".join(w.to_bytes(4,"little") for w in words);need(len(raw)==460,"full policy byte length")
+@@ -595,7 +745,7 @@
+  projected=project115(decoded);need(domain_exact(projected),"final F32 real projection in original class")
+  COUNTS["exported_heads"]+=1
+  head=numeric_head(None,problem,np,full115=[float(x) for x in decoded])
+- score=numeric_score_all(head,problem);digest=hashlib.sha256(raw).hexdigest();HEAD_BODIES.append(raw)
++ score=numeric_score_all(head,problem,np);digest=hashlib.sha256(raw).hexdigest();HEAD_BODIES.append(raw)
+  LIFT_RECORDS.append({"head_index":index,"label":label,"theta90_exact_before_lift":[pair(x) for x in theta],
+   "exact115_before_RNE":[pair(x) for x in original],"action_lift":actions,
+   "theta90_exact_from_final_F32":[pair(x) for x in projected],
+@@ -685,13 +835,18 @@
+    "primary":TRAIN[1],"control":TRAIN[0],"three_profiles_reported_separately":True,
+    "prior_accepted_root_summary":problem["accepted_root_summary"],
+    "prior_summary_is_bound_provenance_not_a_reexecution_of_ancestral_proofs":True,
+-   "runtime":runtime,"exact_real_F32_parameter_and_actual_Torch_laws_are_distinct":True})
++   "runtime":runtime,"exact_real_F32_parameter_and_actual_Torch_laws_are_distinct":True,
++   "numeric_kernel":"batch56groups8roots_original96round_inverse_and_sparse_leaf_J",
++   "six_fixed_scalar_reference_pairs_precede_same_original_gradient_check":True})
+   import numpy as np
+   from scipy.optimize import minimize
+-  prepare_numeric(problem,np)
++  prepare_numeric(problem,np);prepare_batch(problem,np)
++  references=fixed_scalar_batch_reference(problem["initial"],problem,np)
+   gradients=gradient_check(problem["initial"],problem,np)
+   publish(directory,"GRADIENT_CHECK.json",{"schema":SCHEMA+".gradient","records":gradients,"complete":len(gradients)==8,
+        "directions":2,"steps":[1e-4,2e-5],"all54_constraints_checked_in_each_record":True,
++       "fixed_scalar_batch_reference":references,"six_reference_pairs_complete":len(references)==6,
++       "float_reduction_order_changed":True,
+        "includes_outer_group_weight_and_inner_conditional_value":True})
+   proposals=optimize(problem["initial"],problem,np,minimize)
+   result_menu=endpoint_menu(proposals,problem,np)
+@@ -700,8 +855,12 @@
+   need(COUNTS["gradient_records"]==8 and COUNTS["local_float_calls"]==64*COUNTS["cohorts"] and
+        COUNTS["head_forward_calls"]==COUNTS["cohorts"]-54 and
+        COUNTS["head_node_evaluations"]==72*COUNTS["head_forward_calls"],"complete numeric evaluation accounting")
++  need(COUNTS["reference_pairs"]==COUNTS["scalar_reference_cohorts"]==6 and
++       COUNTS["scalar_local_value_elements"]==384 and
++       COUNTS["batch_local_value_elements"]+COUNTS["scalar_local_value_elements"]==COUNTS["local_float_calls"] and
++       COUNTS["batch_local_calls"]==2*(COUNTS["cohorts"]-6),"scalar batch reference and full menu accounting")
+   for entry in READS.values():need(Path(entry["pin"]["path"]).read_bytes()==entry["raw"],"all inputs after unchanged")
+-  status,exit_code="COMPLETE_FULL_SHARED90_NUMERIC_PROPOSALS_PENDING_STRICT_CERTIFICATION",0
++  status,exit_code="COMPLETE_FULL_SHARED90_BATCHED_NUMERIC_PROPOSALS_PENDING_STRICT_CERTIFICATION",0
+  except Invalid as e:status,reason="REJECTED_INPUT_OR_INVARIANT",str(e)
+  except (Limited,MemoryError,TimeoutError) as e:status,reason="UNKNOWN_RESOURCE_LIMIT",type(e).__name__+":"+str(e)
+  except OSError as e:status,reason="UNKNOWN_IO",type(e).__name__+":"+str(e)
+@@ -730,6 +889,8 @@
+     "F32_deployment_blocker_closed":False,"normal_exit0_ten_files_required":True})
+   publish(directory,"RECEIPT.json",{"schema":SCHEMA+".receipt",**primary,"runtime":runtime,"CPU_seconds":time.process_time(),
+     "wall_seconds":time.monotonic()-START,"maxrss_bytes_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
++    "local_float_calls_counts_logical_node_values_not_Python_batch_invocations":True,
++    "batch_Python_calls":COUNTS["batch_local_calls"],"scalar_reference_local_value_elements":COUNTS["scalar_local_value_elements"],
+     "new_SLSQP_calls":COUNTS["SLSQP_entered"],"shared_policy_head_numeric_calls":COUNTS["head_forward_calls"],
+     "policy_node_numeric_evaluations":COUNTS["head_node_evaluations"],
+     "new_encoder_decoder_backbone_Torch_or_sampling_calls":0,"new_exact_R_calls":0,

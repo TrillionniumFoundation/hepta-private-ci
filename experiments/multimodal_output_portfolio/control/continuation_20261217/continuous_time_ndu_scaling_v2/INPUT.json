@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.continuous-time-ndu-scaling.v2.input",
+  "state": "FROZEN_ONE_DETERMINISTIC_SCALING_MENU",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/verify_scaling.py",
+    "bytes": 17136,
+    "sha256": "2c9cb88809cdb796d45b7988eb787722b2982d4981445ee964b24b5f20c0c3ed"
+  },
+  "files": {
+    "theory": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/THEORY_ZH.md",
+      "bytes": 17707,
+      "sha256": "34a8b1aebed51a371e0fba99c086ef9506726752aaa8e7210771c4bd72399baf"
+    },
+    "budget": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/BUDGET.json",
+      "bytes": 489,
+      "sha256": "c8a288c84ee75c5be770ab4676e8a20ddcc04850cef6d00390dcd34c39043d29"
+    },
+    "contract": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/CONTRACT_ZH.md",
+      "bytes": 8960,
+      "sha256": "54c6a294dacc64fb234a486d810db041378cb4ea2ec7247df5544feafc2989ce"
+    }
+  },
+  "runtime": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "input_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/INPUT.json",
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/actual_one",
+  "menu": {
+    "T": [
+      "2",
+      "1"
+    ],
+    "c": [
+      "3",
+      "4"
+    ],
+    "delta": [
+      "1",
+      "8"
+    ],
+    "kappa": [
+      "1",
+      "64"
+    ],
+    "r": [
+      "0",
+      "1"
+    ],
+    "N_values": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "laws": [
+      "fixed_h",
+      "scaled_h"
+    ],
+    "trajectory_grid_bits": 64,
+    "inverse_rounds": 64,
+    "reference_grid_bits": 96,
+    "reference_rounds": 96,
+    "exp_last_term": 64
+  },
+  "scope": "DETERMINISTIC_SCALING_NOT_MULTIMODAL_QUALITY"
+}

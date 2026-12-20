@@ -1,0 +1,324 @@
+{
+  "schema": "hepta.torch-v4-import-failure.static-comparison.v1",
+  "source_scope": "read-only exact originals; no imports, AST, science or H execution",
+  "observed_failure": {
+    "job": "1a2939d5127-774e-c66d",
+    "request_digest": "3b58f34074508ddbda3ff39843fd7e522fb12da01ab641415ede3516c8223c83",
+    "carrier_exit": 1,
+    "unit_stopped_observed": true,
+    "unknown_lifecycle": false,
+    "science_service_result": "timeout",
+    "science_main_termination": "killed/TERM",
+    "service_runtime_seconds": 90.173,
+    "service_cpu_seconds": 2.325,
+    "service_memory_peak_text": "193.3M",
+    "last_completed_trace_sequence": 6,
+    "last_completed_trace_stage": "BEFORE_TORCH_IMPORT",
+    "last_completed_trace_wall_seconds": 2.58212898299098,
+    "last_completed_trace_cpu_seconds": 0.396608273,
+    "checks": 37590,
+    "policy_entered": 0,
+    "policy_returned": 0,
+    "scientific_artifacts": 0,
+    "python_error_type": "Limited",
+    "python_reason": "self_alarm85_not_outer_watchdog",
+    "exact_exception_site_unknown": true,
+    "python_normal_exit1_not_observed": true
+  },
+  "successful_import_only": {
+    "commit": "c25b24cba39e7d931f5129375674229971a2ab15",
+    "directory_tree": "e910328d25af0ef1705b1537ebc68b17eff1fffb",
+    "job": "1a29334e151-774e-c302",
+    "request_digest": "30c974aef86fd72ef801e23ec0fc67d8a06a36066fb5ea565c4c98c56a99b7da",
+    "normal_exit": 0,
+    "source": {
+      "bytes": 8698,
+      "sha256": "67195cc3e1f05d8e69011fd09b705c05fc83212498721e01d55a2eb04bef9600",
+      "git_blob": "616bc10683c7719fed2ad85e38ed76b6b6ea2431"
+    },
+    "actual_request_equals_frozen": true,
+    "whole_process_wall_at_return": 6.562245143111795,
+    "process_cpu_at_return": 4.89135914,
+    "service_runtime_seconds": 7.082,
+    "service_cpu_seconds": 5.394,
+    "internal_cgroup_memory_peak": 267468800,
+    "stderr_memory_peak_text": "3.4M",
+    "memory_peak_measurement_discrepancy_not_resolved": true,
+    "timers_armed": 2,
+    "python_alarm_callbacks": 1,
+    "native_dump_receiving_thread_not_assumed_main": true
+  },
+  "exact_request_options": {
+    "properties": [
+      {
+        "name": "Restart",
+        "import_only": "no",
+        "v4": "no",
+        "equal": true
+      },
+      {
+        "name": "MemoryAccounting",
+        "import_only": "yes",
+        "v4": "yes",
+        "equal": true
+      },
+      {
+        "name": "CPUAccounting",
+        "import_only": "yes",
+        "v4": "yes",
+        "equal": true
+      },
+      {
+        "name": "MemoryMax",
+        "import_only": "1073741824",
+        "v4": "1073741824",
+        "equal": true
+      },
+      {
+        "name": "MemorySwapMax",
+        "import_only": "0",
+        "v4": "0",
+        "equal": true
+      },
+      {
+        "name": "CPUQuota",
+        "import_only": "100%",
+        "v4": "100%",
+        "equal": true
+      },
+      {
+        "name": "CPUQuotaPeriodSec",
+        "import_only": "100ms",
+        "v4": "100ms",
+        "equal": true
+      },
+      {
+        "name": "CPUAffinity",
+        "import_only": "0",
+        "v4": "0",
+        "equal": true
+      },
+      {
+        "name": "Nice",
+        "import_only": "15",
+        "v4": "15",
+        "equal": true
+      },
+      {
+        "name": "LimitCPU",
+        "import_only": "10:11",
+        "v4": null,
+        "equal": false
+      },
+      {
+        "name": "LimitNOFILE",
+        "import_only": "128",
+        "v4": null,
+        "equal": false
+      },
+      {
+        "name": "LimitCORE",
+        "import_only": "0",
+        "v4": null,
+        "equal": false
+      },
+      {
+        "name": "RuntimeMaxSec",
+        "import_only": "20s",
+        "v4": "90s",
+        "equal": false
+      },
+      {
+        "name": "TimeoutStartSec",
+        "import_only": "2s",
+        "v4": "10s",
+        "equal": false
+      },
+      {
+        "name": "TimeoutStopSec",
+        "import_only": "1s",
+        "v4": "5s",
+        "equal": false
+      },
+      {
+        "name": "KillMode",
+        "import_only": "control-group",
+        "v4": "control-group",
+        "equal": true
+      },
+      {
+        "name": "KillSignal",
+        "import_only": "SIGKILL",
+        "v4": null,
+        "equal": false
+      },
+      {
+        "name": "SendSIGKILL",
+        "import_only": "yes",
+        "v4": "yes",
+        "equal": true
+      },
+      {
+        "name": "NoNewPrivileges",
+        "import_only": "yes",
+        "v4": "yes",
+        "equal": true
+      },
+      {
+        "name": "UnsetEnvironment",
+        "import_only": "ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE MKL_NUM_THREADS OMP_NUM_THREADS ONEDNN_DEFAULT_FPMATH_MODE OPENBLAS_NUM_THREADS LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME",
+        "v4": "ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE MKL_NUM_THREADS OMP_NUM_THREADS ONEDNN_DEFAULT_FPMATH_MODE OPENBLAS_NUM_THREADS LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME",
+        "equal": true
+      }
+    ],
+    "environment": [
+      {
+        "name": "TMPDIR",
+        "import_only": "/tmp",
+        "v4": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v4/tmp",
+        "equal": false
+      },
+      {
+        "name": "PATH",
+        "import_only": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin:/usr/bin:/bin",
+        "v4": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin:/usr/bin:/bin",
+        "equal": true
+      },
+      {
+        "name": "PYTHONNOUSERSITE",
+        "import_only": "1",
+        "v4": "1",
+        "equal": true
+      },
+      {
+        "name": "PYTHONDONTWRITEBYTECODE",
+        "import_only": "1",
+        "v4": "1",
+        "equal": true
+      }
+    ]
+  },
+  "known_semantic_differences": [
+    {
+      "item": "invocation",
+      "old": "python -I -B -u -c <exact profile source>",
+      "v4": "python -I -B -u <fixed validate_index3.py> <source sha> <INPUT path> <input sha> <run_01>"
+    },
+    {
+      "item": "cwd",
+      "old": "/home/qian-qi/HeptaRuntimeTasks",
+      "v4": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v4"
+    },
+    {
+      "item": "stdin",
+      "old": "PROCESS has no explicit stdin; actual descriptor type not recorded",
+      "v4": "launcher opens INPUT.json rb and passes regular descriptor as stdin to systemd-run --pipe"
+    },
+    {
+      "item": "stdout_stderr",
+      "old": "duplicates stdout to OUTPUT_FD; ordinary package fd1 and fd2 redirected to /dev/null",
+      "v4": "ordinary fd1/fd2 retained; selector-drained separate bounded pipes, 2MiB each"
+    },
+    {
+      "item": "signals",
+      "old": "native SIGALRM current-thread stack chained to non-raising Python callback; 5-second one-shots max3, actual arms2 callbacks1",
+      "v4": "Python-only SIGALRM Limited at85; no native traceback; exception caught then original failure print and SystemExit(1)"
+    },
+    {
+      "item": "pre_import_work",
+      "old": "minimal standard libraries; executable/systemd-run identity and runtime checks; no model/candidate/data reads",
+      "v4": "17 top-level imports, complete source/input+16roles+bundle/catalog admission,37590checks beforeimport; fixed modules/model factory not yet called"
+    },
+    {
+      "item": "CPU_rlimit",
+      "old": "systemd LimitCPU10:11 before interpreter",
+      "v4": "source admit_runtime sets30:31 (never raises inherited); not absent despite no service LimitCPU property"
+    },
+    {
+      "item": "NOFILE_CORE",
+      "old": "systemd128/0",
+      "v4": "source128/0 (never raises inherited)"
+    },
+    {
+      "item": "FSIZE",
+      "old": "not explicitly set in recorded PROCESS/source; inherited value not reported",
+      "v4": "source4MiB soft/hard; carrier2MiB in separate process"
+    },
+    {
+      "item": "runtime_usage",
+      "old": "before+after CPU/memory cgroup usage and events printed",
+      "v4": "before resource limits in memory, pre-import stage only time/check counters; RUNTIME product after queries never produced"
+    }
+  ],
+  "pre_import_top_level_imports": {
+    "v4": [
+      "import array",
+      "import hashlib",
+      "import importlib.util",
+      "import io",
+      "import json",
+      "import math",
+      "import os",
+      "from pathlib import Path",
+      "import platform",
+      "import resource",
+      "import signal",
+      "import stat",
+      "import struct",
+      "import sys",
+      "import time",
+      "import zipfile",
+      "from fractions import Fraction as F"
+    ],
+    "import_only": [
+      "import os",
+      "import sys",
+      "import time",
+      "import faulthandler",
+      "import hashlib",
+      "import json",
+      "import resource",
+      "import signal",
+      "import stat"
+    ]
+  },
+  "proven_failure_publication_fact": {
+    "alarm_seconds": 85,
+    "publication_wall_cap": 80,
+    "attempt": "except block invokes save RESULT; save first calls budget(publication=True)",
+    "outcome": "any failure delivered at/after original 85s alarm is beyond whole-process 80s publication gate; save raises Limited and nested except suppresses it",
+    "cause_scope": "explains absent RESULT for this branch; does not explain import interval stall"
+  },
+  "unresolved": [
+    "exact exception frame at alarm",
+    "whether import returned before missing AFTER_TORCH_IMPORT trace",
+    "thread/native wait or file IO site",
+    "cause of remaining interpreter/service lifecycle after failure JSON",
+    "current Torch package file identities and pre-import sys.modules",
+    "current host IO/scheduling/cache conditions",
+    "stdin type and full effective environment for earlier direct profile",
+    "memory peak discrepancy within earlier profile records"
+  ],
+  "causal_root_cause_identified": false,
+  "scientific_blocker_closed": false,
+  "proposed_patch": {
+    "file": "proposal/validate_index3.failure_trace.py",
+    "bytes": 52776,
+    "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f",
+    "only_failure_suffix_insertion": true,
+    "new_imports": 0,
+    "new_functions": 0,
+    "new_timers": 0,
+    "resource_caps_changed": false,
+    "science_functions_unchanged": true,
+    "source_prefix_through_original_line905_unchanged": true,
+    "additional_failure_trace_bytes_max": 8192,
+    "combined_original_stages_and_new_failure_trace_max": 16384,
+    "traceback_walk_cap": 128,
+    "retained_frames_max": 12,
+    "frame_local_values_emitted": false,
+    "native_stack_claimed": false,
+    "launch_ready": false
+  }
+}

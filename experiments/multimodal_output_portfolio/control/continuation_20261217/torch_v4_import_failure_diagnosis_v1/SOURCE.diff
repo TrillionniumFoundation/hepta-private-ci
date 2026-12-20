@@ -1,0 +1,47 @@
+--- a/validate_index3.py
++++ b/validate_index3.failure_trace.py
+@@ -903,5 +903,44 @@
+                 save("RESULT.json",failure)
+             except BaseException:
+                 pass
++        # Failure-only traceback metadata; no scientific path or timer changes.
++        # Share the existing 16 KiB trace allowance and retain no frame locals.
++        try:
++            failure_frames = []
++            failure_tb = error.__traceback__
++            failure_seen = 0
++            while failure_tb is not None and failure_seen < 128:
++                failure_code = failure_tb.tb_frame.f_code
++                failure_frames.append({
++                    "file_suffix": failure_code.co_filename[-256:],
++                    "function": failure_code.co_name[:128],
++                    "line": failure_tb.tb_lineno})
++                if len(failure_frames) > 12:
++                    del failure_frames[0]
++                failure_seen += 1
++                failure_tb = failure_tb.tb_next
++            failure_observation = {
++                "schema": "hepta.two-stage-index3.failure-trace.proposal.v1",
++                "stage_sequence_completed": TRACE_SEQUENCE,
++                "whole_wall_seconds": elapsed(),
++                "process_cpu_seconds": time.process_time(),
++                "error_type": type(error).__name__,
++                "python_traceback_not_native_stack": True,
++                "frames_order": "outer_to_inner_retained_suffix",
++                "frames_visited": failure_seen,
++                "walk_truncated": failure_tb is not None,
++                "frames_omitted": failure_seen - len(failure_frames),
++                "frames": failure_frames}
++            failure_cap = min(8192, max(0, 16384 - TRACE_BYTES))
++            failure_trace_raw = b"HEPTA_FAILURE_TRACE " + canonical(failure_observation)
++            while len(failure_trace_raw) > failure_cap and failure_frames:
++                del failure_frames[0]
++                failure_observation["frames_omitted"] = failure_seen - len(failure_frames)
++                failure_trace_raw = b"HEPTA_FAILURE_TRACE " + canonical(failure_observation)
++            if len(failure_trace_raw) <= failure_cap:
++                if os.write(1, failure_trace_raw) == len(failure_trace_raw):
++                    TRACE_BYTES += len(failure_trace_raw)
++        except BaseException:
++            pass
+         print(json.dumps(failure,sort_keys=True,allow_nan=False),flush=True)
+         raise SystemExit(1)

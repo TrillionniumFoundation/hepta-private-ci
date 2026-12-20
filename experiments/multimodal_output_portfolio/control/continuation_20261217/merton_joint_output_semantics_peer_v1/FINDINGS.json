@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.merton-joint-output.independent-peer-findings.v1",
+  "source": {
+    "bytes": 17331,
+    "sha256": "12f2c8aec24a01b1432fe7373c6fce0f89e377cb6d7dd3e346b4495a02d38a0e",
+    "git_blob": "e76a67d8ba7a36d7d7992caeb77faaa8e51a8671"
+  },
+  "status": "CORE_FORMULAS_VALID_WITH_EXPLICIT_SCOPE_AND_PROOF_GAPS",
+  "source_unchanged_required": true,
+  "confirmed": [
+    {
+      "id": "C1",
+      "section": "2.1-2.2",
+      "claim": "simultaneous conditional covariance and categorical full variance / convex pure-action optimum",
+      "condition": "conditional weights known; common joint law for simultaneous; no extra constraints for simplex vertex result"
+    },
+    {
+      "id": "C2",
+      "section": "3",
+      "claim": "mean-variance monotonicity and sup-norm nonexpansion",
+      "condition": "common bounded support and 2alpha(width)<=1"
+    },
+    {
+      "id": "C3",
+      "section": "4",
+      "claim": "b=Vz mu-ell; M=Q+(2alpha Vz^2-Vzz)Sigma; positive-definite metric projection",
+      "condition": "specified scalar simultaneous common-noise model and nonempty closed convex A"
+    },
+    {
+      "id": "C4",
+      "section": "6",
+      "claim": "value-plus-score derivative",
+      "condition": "fixed reference coordinates, fixed conditioning, legal differentiation and no omitted boundary terms"
+    },
+    {
+      "id": "C5",
+      "section": "5",
+      "claim": "shared90 offset domain and compact existence argument",
+      "condition": "fixed full masks, fixed catalog, uniform positive group probability masses and continuous feasible law"
+    }
+  ],
+  "required_clarifications": [
+    {
+      "id": "R1",
+      "priority": "required",
+      "section": "1/4",
+      "issue": "global expected quality constraints not represented automatically by local A(x,B)",
+      "correction": "state explicit local/resource subproblem or augment promised quality / equivalent constrained control; adding lambda Q inside NDU is not ordinary Lagrangian"
+    },
+    {
+      "id": "R2",
+      "priority": "required",
+      "section": "1/4",
+      "issue": "budget already in X but also separate dB; generator and boundary scope ambiguous",
+      "correction": "explicit -c dot grad_B or explicit augmented generator exactly once; discrete costs in jumps; exhaustion and stopping boundaries"
+    },
+    {
+      "id": "R3",
+      "priority": "required",
+      "section": "6",
+      "issue": "score/path coordinates implicit and can double count distribution motion",
+      "correction": "fixed base sample space vs fixed output-coordinate representation; one motion counted once"
+    },
+    {
+      "id": "R4",
+      "priority": "required",
+      "section": "6",
+      "issue": "leaf probability mu_i undefined between unconditional and conditional mass",
+      "correction": "rho,W,p notation and centered derivative (D_i-E_pD)/W plus outer group-mass chain"
+    }
+  ],
+  "recommended": [
+    {
+      "id": "R5",
+      "section": "2.3",
+      "issue": "finite-step drift-mixture covariance omitted from first-order description"
+    },
+    {
+      "id": "R6",
+      "section": "3",
+      "issue": "support invariant domain not proved for all future policies"
+    },
+    {
+      "id": "R7",
+      "section": "4",
+      "issue": "budget QP modifications and PSD/indefinite cases can be explicit"
+    },
+    {
+      "id": "R8",
+      "section": "5",
+      "issue": "group quality should mean probability mass Wg, not content quality"
+    }
+  ],
+  "proof_checks_in_report": [
+    "finite-step covariance expansion",
+    "local monotonicity and stronger inverse Lipschitz factor",
+    "time-dependent invariant support sufficient conditions",
+    "augmented budget HJB and obstacle",
+    "quality Lagrangian variance/covariance discrepancy",
+    "budget-adjusted Merton b/M",
+    "score/path shift example showing double counting",
+    "group raw-mass quotient rule and alpha0 mean-limit cancellation",
+    "shared90 offset interval-intersection necessity and sufficiency"
+  ],
+  "execution": {
+    "H_calls": 0,
+    "scientific_runs": 0,
+    "AST_compile_import": 0,
+    "ref_changes": 0,
+    "algebra_only": true
+  },
+  "unresolved": [
+    "full neural Markov sufficiency",
+    "uniform local-expansion and grid convergence",
+    "jump/reset/stop PDE wellposedness and comparison",
+    "global expected quality constraints dynamic representation",
+    "computable global optimality of shared neural class",
+    "real encoder/decoder training and generalization"
+  ]
+}

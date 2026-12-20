@@ -1,0 +1,848 @@
+{
+  "schema_version": 1,
+  "scope_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "selection_pin": {
+    "bytes": 16576,
+    "sha256": "1fc99664c609dd5e25d526199abdeeef5d8fdcf6f118f6eb71b9d529293e5b09",
+    "git_blob": "4a19a260cc1c5345fcfbe6732c6647f2a8a3177d"
+  },
+  "baseline_paths": 594,
+  "status": "partial_static_read_only_not_coverage_delivery",
+  "completed_source_notes": 29,
+  "notes": [
+    {
+      "path": "codex-rs/protocol/src/local_media.rs",
+      "git_blob": "7e4cbd9dfdc90d2370569d55aa0d2131da91a0b9",
+      "lines": 93,
+      "read_ids": [
+        "b13r001"
+      ],
+      "findings": [
+        "snapshot_local_user_input turns local images into prepared portable data URLs and local audio into MIME-tagged base64; MAX_PROMPT_AUDIO_INPUT_BYTES is50*1024*1024 in this exact source.",
+        "Image Original selects Original preprocessing; other detail states select ResizeToFit. Audio MIME is selected by wav/mp3/m4a/webm/ogg extension case-insensitively; this branch does not decode or validate a waveform.",
+        "Reads use metadata length and take(max+1), then reject overflow before replacing UserInput; text/already-remote media/skill/mention remain unchanged."
+      ],
+      "implications": [
+        "This is an actual raw-file snapshot boundary, not a shared learned encoder. Dataset/source identity and temporal media features still require separate adapters; do not equate supported extension with validated audio semantics."
+      ],
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "whole_read": true,
+      "semantics": "snapshot_local_user_input turns local images into prepared portable data URLs and local audio into MIME-tagged base64; MAX_PROMPT_AUDIO_INPUT_BYTES is50*1024*1024 in this exact source. Image Original selects Original preprocessing; other detail states select ResizeToFit. Audio MIME is selected by wav/mp3/m4a/webm/ogg extension case-insensitively; this branch does not decode or validate a waveform. Reads use metadata length and take(max+1), then reject overflow before replacing UserInput; text/already-remote media/skill/mention remain unchanged. This is an actual raw-file snapshot boundary, not a shared learned encoder. Dataset/source identity and temporal media features still require separate adapters; do not equate supported extension with validated audio semantics."
+    },
+    {
+      "path": "codex-rs/protocol/src/local_media_tests.rs",
+      "git_blob": "3d03c32620fe53ae99c734a23fde1a1c908fa764",
+      "lines": 128,
+      "read_ids": [
+        "b13r001"
+      ],
+      "findings": [
+        "Four unit tests cover requested image details with exact tiny-PNG data URL, five audio MIME mappings using literal b'audio', unchanged input on image/extension rejection, and sparse oversized-file rejection.",
+        "The audio fixture intentionally verifies the envelope, not a playable waveform; no tests executed by this audit."
+      ],
+      "implications": [
+        "Confirms intended snapshot/mutation contract and scope; no numerical encoder/generation quality evidence."
+      ],
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "whole_read": true,
+      "semantics": "Four unit tests cover requested image details with exact tiny-PNG data URL, five audio MIME mappings using literal b'audio', unchanged input on image/extension rejection, and sparse oversized-file rejection. The audio fixture intentionally verifies the envelope, not a playable waveform; no tests executed by this audit. Confirms intended snapshot/mutation contract and scope; no numerical encoder/generation quality evidence."
+    },
+    {
+      "path": "codex-rs/tools/src/image_detail.rs",
+      "git_blob": "37086f691dac085ddf8e27dbff444671c086441a",
+      "lines": 42,
+      "read_ids": [
+        "b13r001"
+      ],
+      "findings": [
+        "Capability is ModelInfo.supports_image_detail_original. normalize_output_image_detail preserves Original only when supported, drops unsupported Original to None, and preserves explicit Auto/Low/High.",
+        "sanitize_original_image_detail changes only tool InputImage Original entries to DEFAULT_IMAGE_DETAIL when unsupported; other items/details remain intact."
+      ],
+      "implications": [
+        "Actual image-detail compatibility gate belongs in the observation/cost contract; it neither encodes pixels nor learns a policy."
+      ],
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "whole_read": true,
+      "semantics": "Capability is ModelInfo.supports_image_detail_original. normalize_output_image_detail preserves Original only when supported, drops unsupported Original to None, and preserves explicit Auto/Low/High. sanitize_original_image_detail changes only tool InputImage Original entries to DEFAULT_IMAGE_DETAIL when unsupported; other items/details remain intact. Actual image-detail compatibility gate belongs in the observation/cost contract; it neither encodes pixels nor learns a policy."
+    },
+    {
+      "path": "codex-rs/tools/src/image_detail_tests.rs",
+      "git_blob": "0fb26c10c4807a102af3e90744ab2d64b1d9ea02",
+      "lines": 118,
+      "read_ids": [
+        "b13r001"
+      ],
+      "findings": [
+        "Four unit tests cover supported/unsupported Original, preservation of Auto/Low/High, and sanitization of an image while text and Low remain unchanged.",
+        "Tests deserialize a synthetic ModelInfo; none run here."
+      ],
+      "implications": [
+        "Tests specify capability normalization, not actual backend multimodal support or training integration."
+      ],
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "whole_read": true,
+      "semantics": "Four unit tests cover supported/unsupported Original, preservation of Auto/Low/High, and sanitization of an image while text and Low remain unchanged. Tests deserialize a synthetic ModelInfo; none run here. Tests specify capability normalization, not actual backend multimodal support or training integration."
+    },
+    {
+      "path": "codex-rs/core/src/context/unsupported_media.rs",
+      "git_blob": "8b225649c0e993249dd5aa9af5df4ec6b6daef5d",
+      "lines": 42,
+      "read_ids": [
+        "b13r001"
+      ],
+      "findings": [
+        "UnsupportedMedia provides explicit IMAGE/AUDIO omission text with content kinds images.unsupported/audio.unsupported; it emits a contextual user fragment with no markers.",
+        "There is no encoder or content recovery in this type."
+      ],
+      "implications": [
+        "A future generation-state/utility contract must account for deliberately omitted modalities rather than treating an omission notice as encoded sensory evidence."
+      ],
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "whole_read": true,
+      "semantics": "UnsupportedMedia provides explicit IMAGE/AUDIO omission text with content kinds images.unsupported/audio.unsupported; it emits a contextual user fragment with no markers. There is no encoder or content recovery in this type. A future generation-state/utility contract must account for deliberately omitted modalities rather than treating an omission notice as encoded sensory evidence."
+    },
+    {
+      "path": "codex-rs/utils/image/src/lib.rs",
+      "git_blob": "603d19e6aab2f9c115035f98d8bde2b0d3df2e66",
+      "whole_read": true,
+      "read_ids": [
+        "b13r002",
+        "b13r003"
+      ],
+      "semantics": "Actual image preparation decodes bytes, records original/output dimensions, resizes with Triangle under a2048 side limit or explicit32-pixel patch/dimension budgets, and returns encoded bytes/data URL. Unchanged PNG/JPEG/WebP may retain exact source bytes; GIF/other decoded formats are normalized to PNG, so Original is a geometry policy rather than universal byte passthrough or temporal video handling. Reencoding uses JPEG quality85, lossless WebP or RGBA PNG, preserves EXIF and only RGB ICC profiles. Cache is keyed by content digest plus mode, at most32 entries and64MiB encoded-byte capacity; this is not a learned encoder or a total process-memory claim. Data-URL input requires base64 and has separate encoded/decoded1GiB guards; local byte caller guard is in local_media. No image model, token sequence, gradients or Cell/NDU call appears."
+    },
+    {
+      "path": "codex-rs/utils/image/src/error.rs",
+      "git_blob": "aaa3d4f2f3b0725062f96fbae09eed192b0d3124",
+      "whole_read": true,
+      "read_ids": [
+        "b13r002"
+      ],
+      "semantics": "ImageProcessingError distinguishes read/decode/encode/unsupported MIME/invalid data URL/too-large representations. decode_error preserves image::ImageError::Decoding as invalid image, while other image errors map to UnsupportedImageFormat using path MIME guessing; is_invalid_image is intentionally narrower than all failures. This error vocabulary does not certify modality content or neural inference."
+    },
+    {
+      "path": "codex-rs/utils/audio/src/audio_preparation_tests.rs",
+      "git_blob": "3a7276996b417f054de9ed5e65b370753d058fe8",
+      "whole_read": true,
+      "read_ids": [
+        "b13r003"
+      ],
+      "semantics": "Four unit tests specify audio URL MIME canonicalization, remote-URL rejection, invalid base64/unsupported-format placeholders, preservation of unaffected tool content and success metadata, and error-to-placeholder mapping. Fixtures use literal non-waveform b'audio'; they verify protocol/envelope behavior, not waveform decode/resampling or learned audio features. Tests read fully but not run."
+    },
+    {
+      "path": "codex-rs/utils/image/src/image_tests.rs",
+      "git_blob": "35264fba20c537086b53056e10fe364c2c4bddf1",
+      "whole_read": true,
+      "read_ids": [
+        "b13r004",
+        "b13r005"
+      ],
+      "semantics": "Image tests specify exact passthrough for supported small bytes, large/tall resize dimensions, RGB ICC plus Rotate90 EXIF retention and non-RGB-profile dropping, Original geometry/bytes for a large PNG, case-insensitive data URL tokens, GIF-to-PNG conversion, malformed URLs, a2500-patch2048-square→1600-square case, invalid images, changed-content cache behavior and encoded-byte cache eviction. They establish meaningful preprocessing expectations but are fully read and unexecuted in this audit and not neural encoder tests."
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2_images.rs",
+      "git_blob": "d2fecb03a20afbe9ad6edc9302eaf16da9a09a02",
+      "whole_read": true,
+      "read_ids": [
+        "b13r004"
+      ],
+      "semantics": "Remote compaction costs text approximately and images via estimate_image_bytes/detail, but InputAudio explicitly costs zero. The reverse traversal retains later content, treats an image plus adjacent harness labels atomically, preserves annotated metadata, and exhausts remaining budget when an image group cannot fit instead of backfilling older text. Audio remains preserved at zero charge by deliberate contract. This is history truncation with a restricted token accounting scope, not learned multi-output portfolio optimization or a global compute/NDU budget."
+    },
+    {
+      "path": "codex-rs/core/src/compact_remote_v2_image_budget_tests.rs",
+      "git_blob": "30f44b952e8bd42d4fff1a08544d33a4fa91d537",
+      "whole_read": true,
+      "read_ids": [
+        "b13r005"
+      ],
+      "semantics": "Four tests pin atomic image-boundary/no-old-backfill behavior, label+audio+annotation preservation, unchanged text-only behavior across zero/positive budgets, and preserved client-authored developer boundary behavior. Fixtures use synthetic URLs and compare prior compaction semantics; no tests executed. The zero audio charge is intentional compatibility behavior rather than proof of a global multimedia cost cap."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/lib.rs",
+      "git_blob": "3bcd6b1df664b5b0c63d1d69e6a74fb83a4141fd",
+      "lines": 128,
+      "read_ids": [
+        "b13r006"
+      ],
+      "whole_read": true,
+      "semantics": "The extension API library reexports typed capabilities, contributors, event sinks, stores and registry constructors. These exports expose integration seams; the library does not install a native generator, a Hepta encoder or a training producer by itself.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/registry.rs",
+      "git_blob": "f92963b535671a4149450fc8f9454f047be8f699",
+      "lines": 316,
+      "read_ids": [
+        "b13r006",
+        "b13r008"
+      ],
+      "whole_read": true,
+      "semantics": "ExtensionRegistryBuilder::default constructs an empty registry with a NoopExtensionEventSink and empty contributor vectors. Explicit registration appends Arc contributors and build merely freezes the registry; getters preserve registration order. Full and fast approval review take the first contributor that claims a result; empty_extension_registry is explicitly empty. Default activation must be proven at the host builder rather than inferred from module availability.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors.rs",
+      "git_blob": "c2c41b7812a8b20464ebacac1797d851633c9837",
+      "lines": 484,
+      "read_ids": [
+        "b13r009",
+        "b13r010",
+        "b13r011"
+      ],
+      "whole_read": true,
+      "semantics": "Contributor traits define distinct thread/turn/config/token/skill/context/input/tool/provider/turn-item seams. Lifecycle defaults are no-ops, context defaults return empty fragments, token usage is observation after provider accounting, turn input returns contextual fragments, and tool/provider policy defaults allow with a no-op lease. Provider begin is documented before actual send with a single-use terminal lease; tool terminal material conveys no capture/persistence/replay/training permission. These are extensibility contracts, not implementations of learned encoder state or NDU portfolio optimization; execution, persistence and permission must be verified in registered concrete contributors.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+      "git_blob": "a95c3cc53da6c4e7908953b01bae70358f357300",
+      "lines": 242,
+      "read_ids": [
+        "b13r012"
+      ],
+      "whole_read": true,
+      "semantics": "Physical-send ephemeral input is a bounded String proposal, with absolute 999-byte and 999-token-claim ceilings, canonical source name, nonempty scope IDs and a one-shot optional final-use guard. The proposal deliberately lacks Clone/Debug/serde persistence; its constructor checks local shape and bounds, while host scope/content binding and policy dispatch remain separate. The default contributor produces None. This can supply bounded textual context for a send; it is not a general image/audio/video latent tensor or permission to retain examples for training.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+      "git_blob": "3050154b20ecce89c8a0a607dfe162782baa006c",
+      "lines": 203,
+      "read_ids": [
+        "b13r013"
+      ],
+      "whole_read": true,
+      "semantics": "Provider policy receives schema-versioned digest-only bindings, provider/model/transport selectors and physical attempt versus logical request identities. Completed is explicitly only a provider-completion observation, not exactly-once effect proof; CompletedUnary, rejected, not-dispatched and indeterminate are distinct. The consuming lease prevents finishing the same lease twice at this type seam but does not itself provide durable receipt storage. No NDU objective, multimodal encoder or optimizer is implemented here.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/turn_input.rs",
+      "git_blob": "8d2411f8423100ad2701f15d8029271b3337651e",
+      "lines": 24,
+      "read_ids": [
+        "b13r013"
+      ],
+      "whole_read": true,
+      "semantics": "TurnInputContext supplies one turn ID, UserInput vector and host-ordered environment summaries (environment ID, PathUri cwd, primary flag). It carries input context to an installed contributor rather than creating learned features or defining a dynamical state.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/turn_lifecycle.rs",
+      "git_blob": "21c067527e376b57fa2909f716ed291973c9961c",
+      "lines": 162,
+      "read_ids": [
+        "b13r014"
+      ],
+      "whole_read": true,
+      "semantics": "TurnStartGate begins Pending; allow only changes Pending to Allowed, block permanently strengthens any state to Blocked and retains the first bounded reason. The Arc/Mutex gate is explicitly in-memory and turn-scoped; lifecycle inputs expose origin NewTurn/Recovery, mode, token snapshot and stores. A present gate can enforce a provider admission boundary, but these types neither attach one by default nor confer durable training authority.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/extension-api/src/contributors/thread_lifecycle.rs",
+      "git_blob": "57163688c97aa5342b51b3e1e713b44c47c2a7f5",
+      "lines": 90,
+      "read_ids": [
+        "b13r014"
+      ],
+      "whole_read": true,
+      "semantics": "Thread lifecycle input binds host config/session origin/installation identity, persistent-state availability, selected environments, optional MCP resource and metrics capabilities and stores. Ready/resume/stop and completed/interrupted/failed idle causes are separate. These inputs allow concrete extensions to initialize or flush private state; they are no evidence by themselves that a model checkpoint is trained or written back.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/lib.rs",
+      "git_blob": "fd9db419309e5b06acb944a553f5ef144c8a261d",
+      "lines": 9,
+      "read_ids": [
+        "b13r015"
+      ],
+      "whole_read": true,
+      "semantics": "The image-generation crate exposes install and the image_gen/imagegen namespace constants; backend, artifact and tool modules remain extension-owned. Merely linking this crate does not install its contributors.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/artifact.rs",
+      "git_blob": "6c6fce0f9812d88daf5a53880a77485c6eea6cb3",
+      "lines": 46,
+      "read_ids": [
+        "b13r015"
+      ],
+      "whole_read": true,
+      "semantics": "Generated image artifact names sanitize session/call IDs and place a .png beneath generated_images; model-facing saved-path hints are omitted if their UTF-8 byte length exceeds 1024. This is output artifact naming/context, not a training checkpoint or model-weight producer.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/backend.rs",
+      "git_blob": "beb8b99556bda004ce1db3be337db6ebcd50fe1b",
+      "lines": 122,
+      "read_ids": [
+        "b13r015"
+      ],
+      "whole_read": true,
+      "semantics": "CodexImagesBackend resolves the active provider and auth for each request, constructs ImagesClient over ReqwestTransport and sends standalone generate/edit API requests with turn/originator headers. Generation is delegated to the provider; this file contains no local learned decoder, training loop or portfolio optimizer.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/extension.rs",
+      "git_blob": "38a24eed7c63ec251f6b2a50ad54577854f6ea15",
+      "lines": 123,
+      "read_ids": [
+        "b13r015"
+      ],
+      "whole_read": true,
+      "semantics": "install explicitly registers one ImageGenerationExtension for thread lifecycle, config changes and tools. Thread start/config changes seed a private configuration; tools returns empty if config is absent or its provider is not OpenAI/require-OpenAI-auth/actor-authorization compatible. Otherwise it builds an image tool from active provider, optional save root and thread ID. This proves a conditional installer path, not the host-side invocation of install in every default product entry.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/tool.rs",
+      "git_blob": "819dbf30004388ccf3231e66cb665d229feca359",
+      "lines": 654,
+      "read_ids": [
+        "b13r016",
+        "b13r017",
+        "b13r018"
+      ],
+      "whole_read": true,
+      "semantics": "ImageGenerationTool exposes prompt plus mutually exclusive path references or a 1..5 recent-image window, fixes gpt-image-2 and auto background/quality/size, and requests one standalone generate/edit operation. Path images use the selected environment filesystem and Original image preparation; history fallback collects image URLs chronologically from messages/tool outputs/generated calls and is explicitly best-effort without stable references. It emits started/completed/failed items, uses only the first returned image data, and exposes base64 PNG plus optional path hint; artifact-save failure becomes None while a successful provider image remains a successful tool output. The executor save branch has a 32 MiB decoded cap; the explicit save-root branch is a different storage path. No shared encoder, dynamic multimodal output allocation, NDU objective or weight writeback appears in this tool.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/image-generation/src/tests.rs",
+      "git_blob": "c7bca61e8ab25d84be9c9a951db31e1ce9badb89",
+      "lines": 355,
+      "read_ids": [
+        "b13r019",
+        "b13r020"
+      ],
+      "whole_read": true,
+      "semantics": "Static tests cover sanitized artifact names, namespace, fixed generation defaults, chronological recent-image extraction across response forms, selector/count errors, image+hint response conversion, code-mode helper shape and oversized-hint omission. Synthetic result cG5n and synthetic image URLs do not test provider generation quality, image decoding, actual artifact persistence or learned multimodal training. Tests were read completely and not executed.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/items/src/image_generation.rs",
+      "git_blob": "b7e6f15e580ae7955578a2a8d81cfcb8dfaf28bb",
+      "lines": 41,
+      "read_ids": [
+        "b13r019"
+      ],
+      "whole_read": true,
+      "semantics": "ImageGenerationItem serializes extension-owned status, revised prompt, result, optional transparency, usage-limit failure and saved path into the app-server/rollout envelope. It is a representation of tool output; status completed and a result field are not NDU evaluation, source-approved training data or a weight-update receipt.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/lib.rs",
+      "git_blob": "03443fcf092a43484c437fd206a001ed42865421",
+      "lines": 111,
+      "read_ids": [
+        "b13r020"
+      ],
+      "whole_read": true,
+      "semantics": "The Hepta memory extension crate forbids unsafe code and exports explicit installers, feature flags, cognitive/observation and local-development/rehydration/replay/turn-writer APIs plus authority-status constants. These export declarations provide names and seams only; actual gating and behavior must be established from extension.rs and the concrete runtime, not inferred from exported production/runtime flag names.",
+      "execution": "Static full-source reading only; no tests/import/AST/science."
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+      "git_blob": "3e887464153c5fa6140cb7b22c487ba617f3bbe4",
+      "lines": 871,
+      "read_ids": [
+        "b13r021",
+        "b13r022",
+        "b13r023",
+        "b13r024"
+      ],
+      "whole_read": true,
+      "execution": "Static full-source reading only; no tests/import/AST/science.",
+      "semantics": "HeptaMemoryThreadConfig requires memory_enabled to exist; governance+read_only enables textual attachment while governance+write independently enables write state. Ordinary install explicitly supplies no production mutation and disables qualification writer. install_with_turn_writer registers lifecycle, turn input and ephemeral contributors; non-Absent CognitiveRuntime disables legacy same-thread attachment, installs cognitive/tool contributors and optionally a combined federated ephemeral contributor. Legacy local lifecycle requires its explicit flag with no development policy; qualification writer requires its flag, validated policy, available runtime store and host capability. Legacy recall accepts only bounded concatenated Text inputs and exactly one primary absolute workspace, exact parent turn/thread/source binding and a two-second backend lookup; it stores a digest-only preparation, returns no persistent contextual fragment, then rereads/revalidates the state row for each physical send with context-window/999-byte-token host bounds. It neither encodes raw image/audio/video nor trains generator weights. Host installer calls and concrete cognitive writer implementations remain separate evidence obligations."
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+      "git_blob": "1616a2cae914b1bbfe6977f39339ceb9d267b9ee",
+      "lines": 938,
+      "read_ids": [
+        "b13r025",
+        "b13r026",
+        "b13r027",
+        "b13r028",
+        "b13r029"
+      ],
+      "whole_read": true,
+      "execution": "Static full-source reading only; tests were not executed.",
+      "semantics": "Fake-backend tests exercise the full feature-flag conjunction, independent governed write state, shadow digest-only observations, context budget before reread, exact physical attempt binding, revision/workspace/thread/turn drift, disabled/missing identities, ambiguous primary environments, secret-like query suppression, missing/error/timeout backends, invalid times/cross-thread candidates, UTF-8 byte/token bounds and observation replay/conflict. Installer tests confirm three ordinary Absent-runtime seams and no implicit legacy writer for policy-gated available runtime. These are fully read static test expectations; they neither constitute an observed passing run nor demonstrate learned multimodal data/weight production."
+    }
+  ],
+  "read_segments": [
+    {
+      "read_id": "b13r001",
+      "files": [
+        {
+          "path": "codex-rs/protocol/src/local_media.rs",
+          "start": 1,
+          "end": 93
+        },
+        {
+          "path": "codex-rs/protocol/src/local_media_tests.rs",
+          "start": 1,
+          "end": 128
+        },
+        {
+          "path": "codex-rs/tools/src/image_detail.rs",
+          "start": 1,
+          "end": 42
+        },
+        {
+          "path": "codex-rs/tools/src/image_detail_tests.rs",
+          "start": 1,
+          "end": 118
+        },
+        {
+          "path": "codex-rs/core/src/context/unsupported_media.rs",
+          "start": 1,
+          "end": 42
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r002",
+      "files": [
+        {
+          "path": "codex-rs/utils/image/src/lib.rs",
+          "start": 1,
+          "end": 230
+        },
+        {
+          "path": "codex-rs/utils/image/src/error.rs",
+          "start": 1,
+          "end": 63
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r003",
+      "files": [
+        {
+          "path": "codex-rs/utils/image/src/lib.rs",
+          "start": 231,
+          "end": 449
+        },
+        {
+          "path": "codex-rs/utils/audio/src/audio_preparation_tests.rs",
+          "start": 1,
+          "end": 163
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r004",
+      "files": [
+        {
+          "path": "codex-rs/utils/image/src/image_tests.rs",
+          "start": 1,
+          "end": 210
+        },
+        {
+          "path": "codex-rs/core/src/compact_remote_v2_images.rs",
+          "start": 1,
+          "end": 100
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r005",
+      "files": [
+        {
+          "path": "codex-rs/utils/image/src/image_tests.rs",
+          "start": 211,
+          "end": 374
+        },
+        {
+          "path": "codex-rs/core/src/compact_remote_v2_image_budget_tests.rs",
+          "start": 1,
+          "end": 162
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r006",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/lib.rs",
+          "start": 1,
+          "end": 128
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/registry.rs",
+          "start": 1,
+          "end": 170
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r007",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/registry.rs",
+          "start": 171,
+          "end": 316
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors.rs",
+          "start": 1,
+          "end": 240
+        }
+      ],
+      "complete": false,
+      "normal_results": true,
+      "truncated_display": true,
+      "credit": false,
+      "failure_reason": "Outer functions.exec output exceeded available model context and was truncated; no semantic read credit retained."
+    },
+    {
+      "read_id": "b13r008",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/registry.rs",
+          "start": 171,
+          "end": 316
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r009",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors.rs",
+          "start": 1,
+          "end": 160
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r010",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors.rs",
+          "start": 161,
+          "end": 330
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r011",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors.rs",
+          "start": 331,
+          "end": 484
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r012",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+          "start": 1,
+          "end": 242
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r013",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+          "start": 1,
+          "end": 203
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors/turn_input.rs",
+          "start": 1,
+          "end": 24
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r014",
+      "files": [
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors/turn_lifecycle.rs",
+          "start": 1,
+          "end": 162
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/contributors/thread_lifecycle.rs",
+          "start": 1,
+          "end": 90
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r015",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/lib.rs",
+          "start": 1,
+          "end": 9
+        },
+        {
+          "path": "codex-rs/ext/image-generation/src/artifact.rs",
+          "start": 1,
+          "end": 46
+        },
+        {
+          "path": "codex-rs/ext/image-generation/src/backend.rs",
+          "start": 1,
+          "end": 122
+        },
+        {
+          "path": "codex-rs/ext/image-generation/src/extension.rs",
+          "start": 1,
+          "end": 123
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r016",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/tool.rs",
+          "start": 1,
+          "end": 220
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r017",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/tool.rs",
+          "start": 221,
+          "end": 440
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r018",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/tool.rs",
+          "start": 441,
+          "end": 654
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r019",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/tests.rs",
+          "start": 1,
+          "end": 190
+        },
+        {
+          "path": "codex-rs/ext/items/src/image_generation.rs",
+          "start": 1,
+          "end": 41
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r020",
+      "files": [
+        {
+          "path": "codex-rs/ext/image-generation/src/tests.rs",
+          "start": 191,
+          "end": 355
+        },
+        {
+          "path": "codex-rs/ext/hepta-memory/src/lib.rs",
+          "start": 1,
+          "end": 111
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r021",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+          "start": 1,
+          "end": 220
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r022",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+          "start": 221,
+          "end": 440
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r023",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+          "start": 441,
+          "end": 660
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r024",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension.rs",
+          "start": 661,
+          "end": 871
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r025",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+          "start": 1,
+          "end": 200
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r026",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+          "start": 201,
+          "end": 400
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r027",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+          "start": 401,
+          "end": 600
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r028",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+          "start": 601,
+          "end": 800
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    },
+    {
+      "read_id": "b13r029",
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/extension_tests.rs",
+          "start": 801,
+          "end": 938
+        }
+      ],
+      "complete": true,
+      "normal_results": true,
+      "truncated_display": false
+    }
+  ],
+  "execution": {
+    "h_calls": 0,
+    "cloud_calls": 0,
+    "project_imports": 0,
+    "ast": 0,
+    "tests": 0,
+    "science": 0,
+    "ref_writes": 0
+  },
+  "retained_display_failure": "b13r007 was truncated by the outer tool response; credit revoked and replaced by b13r008/009/010/011. No complete file is credited solely from b13r007."
+}

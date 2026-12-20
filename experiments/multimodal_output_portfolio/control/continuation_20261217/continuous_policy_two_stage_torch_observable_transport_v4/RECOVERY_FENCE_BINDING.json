@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.index3.observable-transport-v4.recovery-fence-binding.v1",
+  "raw_v3": {
+    "file": "history/observable_v3.ROOT_STAGE_OBSERVATIONS_AND_FENCE.json",
+    "bytes": 30950,
+    "sha256": "f8e0df0fb1306f4d071bb14c0b546136ec6667ec2e803cf6aaa70dd9ae84926c",
+    "git_blob": "73b1a37e784dc9e17df25d44cc511788c3b76e47"
+  },
+  "v3_identity": {
+    "job_id": "1a2937ab190-774e-c4cd",
+    "request_digest": "b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce",
+    "first_call": "MCP request timed out",
+    "same_key_reconciliation_reused": false,
+    "state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "historical_execution_outcome": "unknown",
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true,
+    "fence_bytes": 820,
+    "fence_sha256": "db55c4ee322a43912fa3d353fcf6613abda953f11387e895edc8137154405912",
+    "science_request_never_invoked": true,
+    "transport_root_cause_not_established": true
+  },
+  "raw_v2": {
+    "file": "history/observable_v2.ROOT_STAGE_RECONCILE_AND_FENCE.json",
+    "bytes": 15190,
+    "sha256": "0bc31a665b891db1cd9a4c62740437afd1af973543ddb1912a93d2eae610ba8b",
+    "git_blob": "4e262bdee870c65ef2bf46e554507b8702e24ac9"
+  },
+  "preexisting_numeric_copy_discrepancy": {
+    "field": "request_fingerprint",
+    "nested_raw_text_integer": "12845255184519950653",
+    "top_level_JSON_copy_integer": "12845255184519950000",
+    "raw_record_modified": false,
+    "both_exact_values_asserted": true,
+    "job_id_request_digest_and_every_other_job_field_match": true,
+    "used_as_authoritative_identity": false,
+    "initial_metadata_assertion_failure_preserved": true
+  },
+  "new_preparation": {
+    "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v4",
+    "upload_id": "ndu-two-stage-index3-torch-observable-wire-v4",
+    "wire": {
+      "bytes": 1045638,
+      "git_blob": "e776faf6faab705bfe7208eceb2d90ef9b2604ca",
+      "sha256": "99d7869d5379783b64d6ca2c347d25fc00c791062bf77d2ce23c92d63ca08d2d"
+    },
+    "science_source": {
+      "bytes": 50621,
+      "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694",
+      "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d"
+    },
+    "H_calls_by_author": 0,
+    "science_execution_by_author": false,
+    "ref_updates": 0
+  },
+  "interpretation": "Future fencing prevents the original launch from starting later. It neither establishes historical nonexecution nor verifies current process quiescence. New isolated transport preparation does not resolve old unknowns."
+}

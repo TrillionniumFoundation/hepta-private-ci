@@ -1,0 +1,305 @@
+{
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "notes": [
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/contract.py",
+      "git_blob": "78412efdc932eb4be374de95ad847208fc166018",
+      "whole_read": true,
+      "semantics": "Finite regenerative CTMC contract explicitly distinguishes its matrix exponential from original continuous first-passage process. It builds 2*(8+2)=20 joint content-bit/health-recovery states by default, HX-derived boundary/reset and task payoff/read-cost arrays. A custom first-order autograd bridge calls the existing ten-input HX Jacobian; trainable physical slots are theta[2,5,6] through bounded sigmoid. Emission has six ordinary symbols plus recovery. External PROTOCOL/kernel dependencies are not independently certified by this read."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/data.py",
+      "git_blob": "d0e759e8d5cdcd8ecd6029ab267ae766922ea0e5",
+      "whole_read": true,
+      "semantics": "Causal synthetic sequences use SciPy finite-Q transitions and an independent Bayes teacher; hidden content labels/full posterior are exposed only for scoring/training. Missing observations retain dummy zero without generating payload. EvidenceWorld pairs initial/transition/observation randomness, generates tokens only on read, tracks read/recovery/advance calls and scores two content answers. These are synthetic finite-model observations, not raw text/audio/images/video."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/models.py",
+      "git_blob": "3d5607d8754e5d35bd4153479a3c899c1c052a8d",
+      "whole_read": true,
+      "semantics": "DistributionCell learns three physical raw parameters plus 2x6 emission logits, propagates a 20-state belief by Torch matrix_exp and Bayes normalization, and exports Q/prior/rewards/costs/emission. Ordinary comparators are width32 GRU or diagonal continuous SSM using 7 token indicators, observed bit and log1p(dt); output is a 20-state posterior. Loss is teacher posterior cross-entropy +0.25 content-label loss. It is real differentiable state estimation, not multimodal generative decoding or NDU portfolio policy training."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/inference.py",
+      "git_blob": "5b04395c19bed2c484bec2270688c49509a0f069",
+      "whole_read": true,
+      "semantics": "Episode Estimator HX path actually calls ctypes NativeOperator.propagate/observe; ordinary cores load selected checkpoint and step their recurrent hidden state; generic HMM uses SciPy/Bayes. Sequence predictions for HX deliberately use loaded Torch DistributionCell while episode predictions use native finite-Q propagation, allowing parity comparison. No connection to product ModelClient or shared encoder owner appears."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/evaluation.py",
+      "git_blob": "f0e9ea7c52908abbd63de0bf527ac25b148ce29c",
+      "whole_read": true,
+      "semantics": "Confirmation validates listed source/fit/native pins, refuses overwrite, freezes ordinary core choice by pre-confirmation validation and uses independent configured confirmation seeds/domains. Paired A/B/C/D separate learned estimator and finite-horizon planner; HMM and true-Bayes controls reuse model semantics. Actual tokens only acquired on READ; hidden states used for scoring. CPU disclosure includes preparation/calibration and two amortization conventions, while production/GPU claims are explicitly excluded. This is executable synthetic experiment code, not execution evidence in this audit."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/statistics.py",
+      "git_blob": "3cf5c8a060e857822ddf2bb239526e6345bceef1",
+      "whole_read": true,
+      "semantics": "Statistics aggregates independent paired fits rather than treating episodes as independent replicates, reports Student intervals and exact sign flips, Holm adjustment across IID/OOD contrasts, noninferiority and conservative cost ratio. Source hardcodes all_scientific_blockers_closed=False and scopes results to eight paired fits in a synthetic known-family finite CTMC. It validates row count/development flag but does not alone establish seed independence or real-content efficacy; source not run here."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/control/controller.py",
+      "git_blob": "f4a9fa0a176c651db3555e5184bb3aaa550a00a5",
+      "whole_read": true,
+      "semantics": "Actual finite-horizon belief-state dynamic program with four actions answer0/answer1/wait/read, horizon and read budget, expected read cost after transition and explicit marginalization of seven possible observations. Zero-mass branches omitted exactly, terminal horizon forces answer, ties lowest index. MC helper samples root READ marginal with exact downstream values; selected max/action is not claimed unbiased. This supplies real dynamic optimal action choice for the declared finite model, not continuous portfolio weights, Merton wealth dynamics or full-modal generation."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/control/test_controller.py",
+      "git_blob": "c8a0ae1d27597e97353e967733166ead1c6b622a",
+      "whole_read": true,
+      "semantics": "Independent alpha-vector contingent-policy enumeration tests compare full four-action Q values over horizons1–3/budgets0–2 and 17 beliefs; edge cases cover rare/zero evidence, post-transition read costs, empty batch, invalid belief and deterministic-MC equality. Source reports constructed fixtures not confirmation data. This is a meaningful independent control-law test design; not executed in this audit."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/adapter.py",
+      "git_blob": "c42d880592e41ba72f5c98c6c9ddfb6ebde28d30",
+      "whole_read": true,
+      "semantics": "ctypes adapter loads a concrete native shared library and declares propagate/observe ABI, contiguous float64 inputs, dimension checks, error codes and failure behavior. It preserves the same finite generator and prior/likelihood semantics. This bridge exists in research code; no Rust compilation/native load or numerical call was executed here."
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/test_contract.py",
+      "git_blob": "e1f151893459728685b3868730aecb46ed8e9f26",
+      "whole_read": true,
+      "semantics": "Existing native contract test compares finite-Q propagation and Bayes observation against SciPy across intervals, validates impossible observations, and invokes separate true-jump event processes to check exact resume/checkpoint trace, causal transitions/recovery order, checksums and refusal of corrupted format. Result explicitly distinguishes one stochastic event trace from expected occupancy and marks production_qualified=False. Source is read-only; none of these executable assertions were run."
+    },
+    {
+      "path": "codex-rs/core/src/image_preparation.rs",
+      "git_blob": "d90106929f984bddd010337edb65544a8acc3d7f",
+      "whole_read": true,
+      "semantics": "Actual central image preparation calls codex_utils_image decode/resize on data URLs, rejects remote URLs/unsupported low detail, records source/prepared dimensions and substitutes bounded placeholders per failed image. High budget=2048 dimension/2500 patches; original/unified=6000/10000. UnifiedImageBudget is image resource accounting plus Original compatibility hint, not a shared multimodal latent or neural encoder. Resize notices are appended for user/tool images."
+    },
+    {
+      "path": "codex-rs/core/src/image_preparation_tests.rs",
+      "git_blob": "67b1f1d4df0d0ee05095565a21f61e65f77e2801",
+      "whole_read": true,
+      "semantics": "Tests decode actual generated PNGs and check byte-preserved small images, high/original dimension and patch budgets, remote/invalid/low-detail replacement, correct tool item IDs, retained content annotations and original image positions in resize notices. These assertions test concrete preprocessing, not representation quality; read only, not run."
+    },
+    {
+      "path": "codex-rs/core/src/original_image_detail.rs",
+      "git_blob": "47d57d9a47514bebd4d49b55891ca6ebddd05135",
+      "whole_read": true,
+      "semantics": "Two-line re-export delegates original-image-detail capability/sanitization to codex_tools. It contains no local image encoder or training logic."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/bem.rs",
+      "git_blob": "ebe4727cc5395498739ecdd0b7b2539a584b2795",
+      "whole_read": true,
+      "semantics": "BEM ChannelParser buffers streamed text until a configured/default analysis/commentary/final prefix resolves MessagePhase, then releases original envelope unchanged. This is channel routing preserving frontend interpretation, not multimodal feature filtering or latent control."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/existing_call.rs",
+      "git_blob": "21ee18dcb37488b8bbfec3d414fc99e5e56edddd",
+      "whole_read": true,
+      "semantics": "ExistingCallAttachment obtains ModelClient realtime sideband headers, connects to an existing call with shared transcript state, then starts the sideband input task carrying text/audio/handoff channels and cancellation. It supplies actual transport wiring; no SharedEncoderOwner/NDU hook is present in this module."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation/sideband.rs",
+      "git_blob": "08d2aeb5a3da93e8f0e7716bd3ec653ec917c3cc",
+      "whole_read": true,
+      "semantics": "Sideband worker reuses transcript state, retains a pending outbound item over reconnect, reconnects only the FramelessBidi parser with200ms→5s delay and30s stability reset, handles404/410 as ended after reconnect, and flushes transcript tail at stop. Transport recovery is not a remote exactly-once guarantee or a learned output control loop."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_prompt.rs",
+      "git_blob": "689c4123875f76e783c1375b0d6ddeab86042772",
+      "whole_read": true,
+      "semantics": "Realtime prompt precedence is nonempty configured override, then explicit request prompt (including intentional empty), then default backend template with first-name substitution. It is prompt setup only; no state estimator or output-portfolio training."
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_delegation.rs",
+      "git_blob": "eba3ee70f422d6dfb769c763e48555326ed4a3ff",
+      "whole_read": true,
+      "semantics": "Realtime delegation wraps handoff input/transcript tail as user context, escapes XML text and bounds each escaped field to4096 UTF8 bytes; input retains beginning while transcript retains end. This is textual context transfer across realtime/backend, not raw audio/video encoding."
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_end_instructions.rs",
+      "git_blob": "b658b2a39e39be88e5e06ac8e1e0a1f719096571",
+      "whole_read": true,
+      "semantics": "Realtime end context is a developer fragment with default or caller-provided end instructions inside shared realtime markers; no learned state or model mutation."
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_start_instructions.rs",
+      "git_blob": "615ee95093b36b9d0f198a13cb7d24c0171190c8",
+      "whole_read": true,
+      "semantics": "Realtime start context is a developer fragment from the default start-instruction template and shared markers; no encoder installation."
+    },
+    {
+      "path": "codex-rs/core/src/context/realtime_start_with_instructions.rs",
+      "git_blob": "bc411645115928d28ed178c8e5d8bcf8e5c9aaf7",
+      "whole_read": true,
+      "semantics": "Custom realtime start instructions become a distinct developer context fragment under the same realtime markers; typed wrapper only."
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/realtime.rs",
+      "git_blob": "7911854c083676a83fdea24a85d7644fa013d055",
+      "whole_read": true,
+      "semantics": "World-state realtime snapshot records active bool. Rendering emits start/end instruction fragments on active transitions and suppresses unchanged state, with backward-compatible retained-fragment matching. It does not contain acoustic/video state, controller weights or NDU."
+    },
+    {
+      "path": "codex-rs/core/src/context/image_resize_notice.rs",
+      "git_blob": "53f98d4a0429bef81ecf127618bc6d5e5660710b",
+      "whole_read": true,
+      "semantics": "ImageResizeNotice is a separate developer context fragment listing source/prepared dimensions with original image index and count. It supplies human/model-readable preprocessing metadata, not latent features or measured perceptual quality."
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image.rs",
+      "git_blob": "22ed3415908aaf3bfd539055973ac34ee0881aac",
+      "whole_read": true,
+      "semantics": "Actual built-in image handler checks selected model image modality, resolves environment and filesystem sandbox, reads a file, rejects invalid image bytes via image decoder before returning code-mode output, and emits image-view UI items. It sends unchanged encoded image bytes for central history resizing. Inline tests cover sandbox propagation, detail validity and early invalid-image rejection. No shared encoder feature sequence or parameter update is produced."
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/view_image_spec.rs",
+      "git_blob": "f28d9f8b1ab5a2f62be97e04c044699198039e95",
+      "whole_read": true,
+      "semantics": "view_image tool schema exposes local path and conditional environment/detail hints, returns image data URL and optionally detail. Unified budget removes detail from schema/output while older hints remain accepted by handler. Schema describes transport/preparation, not generative model parameters."
+    },
+    {
+      "path": "codex-rs/protocol/src/turn_input.rs",
+      "git_blob": "b37de3be641aa8eaa82f09cf42facac3c42c272d",
+      "whole_read": true,
+      "semantics": "TurnInput wraps user content/ResponseItem/inter-agent communication; request binds settings, lineage, output schema, additional context and trace. Start/steer outcome means accepted for processing, explicitly not completion of hooks, history persistence or sampling. Schema compatibility/expected-turn/recovery-state errors preserve owner semantics. No tensor or shared-model training is introduced by this request layer."
+    },
+    {
+      "path": "codex-rs/protocol/src/user_input.rs",
+      "git_blob": "c1e4f239e92c4c017224a321978f14cb10b042df",
+      "whole_read": true,
+      "semantics": "Typed UserInput supports ordered text with UTF8 byte-range elements, encoded/local image, encoded/local audio, selected skill and explicit mention. This pinned enum has no Video variant; realtime video must be traced through its separate protocol rather than assumed ordinary user input. Canonical domain-separated ordered-content binding is used for queue identity; it is metadata, not an encoder feature."
+    },
+    {
+      "path": "codex-rs/core/src/session/mod.rs",
+      "git_blob": "5bdd0b54c0ac7c1ca98edbfaf901630df7528545",
+      "whole_read": true,
+      "semantics": "Complete5414-line Session module traces default spawn/config/model choice, extensions, history/media normalization and persistence. UserInput becomes ResponseItem with deferred local image preparation; central history path calls image and audio preparers, stamps IDs/time and logs dimensions; cold replay also prepares legacy media without changing recorded rollout. ModelClient construction is delegated to session/session.rs, requiring auxiliary full read. Token-usage contributors receive actual usage but no built-in shared-encoder/NDU/weight-update call appears here. Realtime mirrors text/handoff events. Recovery has exact request/history markers and explicit fail-stop storage limits; routing/history acceptance is not scientific effect evidence."
+    },
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "git_blob": "c96cadf1d2300b2bffe807e5f4f89acece375e4e",
+      "whole_read": true,
+      "semantics": "Complete1712-line actual Session::new constructor creates SessionServices and ModelClient::new from provider/config/auth with prompt-cache override, followed by actual RealtimeConversationManager initialization, SessionConfigured event, MCP/prewarm and initial-history persistence. Extension lifecycle contributors are invoked and can supply optional behavior, but this constructor installs no built-in Hepta shared raw-media encoder, Q24 conversion, Cell/NDU controller, training producer or weight writeback. This closes the actual delegated default-construction trace rather than inferring it from imports."
+    },
+    {
+      "path": "codex-rs/utils/audio/src/lib.rs",
+      "git_blob": "a2adf86f72082042fb33d8fc4e7154edd77ce610",
+      "whole_read": true,
+      "semantics": "Complete259-line audio helper is actually called by Session history and replay. It requires a supported MIME data URL, bounded base64 length and decoded bytes, canonicalizes MIME aliases/base64, and replaces invalid/unsupported attachments with text placeholders. Admission does not decode/validate the waveform or resample. Optional Symphonia metadata probing estimates duration at10 tokens/second with32-entry cache; fallback uses approximate string counting. This is byte transport and context accounting, not a shared acoustic latent encoder or trainable feature path."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/mod.rs",
+      "git_blob": "e954e489a57b2612b7c306d48307d26148560a4a",
+      "whole_read": true,
+      "semantics": "Complete module wiring publicly exposes realtime transport/session adapters; all three wire protocol implementations are linked. This proves transport inclusion only, not a shared encoder or NDU provider."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol.rs",
+      "git_blob": "b7fc073dfa2a6294c92499c9270b04e4d843dc5d",
+      "whole_read": true,
+      "semantics": "Closed realtime wire types define PCM/text envelopes, session audio/voice/config, tool/handoff messages and dispatch among V1/FramelessBidi/V2 parsers. Output modality is the protocol enum, not a learned allocation vector; no feature tensor, Q24 values, optimizer state or portfolio utility occurs in this source."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_common.rs",
+      "git_blob": "2c96280672f0dfbc52cee93a1641801e3d955aa1",
+      "whole_read": true,
+      "semantics": "Shared JSON event parsing extracts session id/instructions, text deltas/completions and error messages; malformed or missing-type events return None. It transports server semantics without constructing modality representations."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_frameless_bidi.rs",
+      "git_blob": "bb2154023b5efe5300002a338fa97804485b4f82",
+      "whole_read": true,
+      "semantics": "Frameless parser maps external output_audio.delta to base64 audio tagged24kHz mono, transcript events to text, turn.done to user/assistant completions and client delegation.created to handoff. No local audio synthesis/encoder or joint portfolio control; attached test module is wired but not independently read here."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_v1.rs",
+      "git_blob": "a46485224400627b31a84f4228dd42799a8ddc85",
+      "whole_read": true,
+      "semantics": "V1 parser requires audio sample-rate/channel fields, extracts deltas/transcript completion/conversation item ids and explicit handoff identifiers. Parsed audio bytes remain strings with metadata; no raw feature conversion or optimization is performed."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/protocol_v2.rs",
+      "git_blob": "ee0bba99461438b5ae24a1f3d283ab043546e1a3",
+      "whole_read": true,
+      "semantics": "V2 parser handles response/audio/text/transcription and speech-start/response lifecycle, default24kHz mono audio metadata, background_agent function-call handoff and remain_silent no-op. It extracts transcript aliases from tool arguments. The external service decides actions; these functions do not optimize an NDU or all-modal output portfolio."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_common.rs",
+      "git_blob": "e5482e013467bafe2506cbc6ccb3af8a51d9e6dc",
+      "whole_read": true,
+      "semantics": "Methods_common selects V1/Frameless/V2 envelope constructors, forces V1/Frameless conversational mode, and maps text/handoff/function outputs to their protocol counterparts. V2 unsupported handoff variants use unreachable branches whose actual guard must be traced in methods.rs; no defect claimed before that caller review."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_frameless_bidi.rs",
+      "git_blob": "246878febcd9efb8cb5c99c00ea39bc95c7cdefc",
+      "whole_read": true,
+      "semantics": "Frameless constructors serialize text context/delegation/session messages with voice/client delegation and initial role-labeled text items. Actual context_append_chunks splits at UTF8 boundaries within500 bytes; it is a wire transport bound rather than a feature encoder or learned state transition."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_v1.rs",
+      "git_blob": "aa063d07c67f5e78a246ae5e9e6c940ca2b16904",
+      "whole_read": true,
+      "semantics": "V1 session builder uses Quicksilver conversational PCM24k input and requested voice, with optional model/session populated elsewhere. Text items and handoff are direct envelopes. No local modality encoder or trainable state is introduced."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods_v2.rs",
+      "git_blob": "ee5d5031affabcb85a1112e0efabe67edc68b90e",
+      "whole_read": true,
+      "semantics": "V2 session builder configures PCM24k, near-field preprocessing request, external gpt-4o-mini-transcribe, server VAD500ms, one configured text-or-audio output modality, background_agent/remain_silent tools. Transcription mode omits outputs/tools. This is actual external service configuration, not local training or dynamic mixture allocation; no current API availability assertion is made from this frozen source."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_context.rs",
+      "git_blob": "8213054c2092217a95dd37b9f0cb4ddb1aafa29c",
+      "whole_read": true,
+      "semantics": "Complete realtime startup context builds current-thread turns, recent thread groups and shallow workspace/home listings with fixed section budgets1200/2200/1600/300 and per-turn300-token approximate limits. Caller budget_tokens is logged but does not cap the final blob; tests explicitly specify fixed-section/no-final-truncation behavior, so this is a contract/integration caveat rather than a unilateral repair. Metadata/text preparation has no multimodal latent or NDU allocation."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_context_tests.rs",
+      "git_blob": "d8d13542572930389ea6fb47476cca46a678b442",
+      "whole_read": true,
+      "semantics": "Full tests exercise newest-first current turns, head/tail truncation, fixed per-section budgets with no final total truncation, workspace/user-root listings and recent-thread grouping. The explicit no-total-truncation tests explain source behavior; they were read but not executed, and they do not validate shared media features or scientific training."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation_tests.rs",
+      "git_blob": "70075592d166335a7d12c043f12856417b606400",
+      "whole_read": true,
+      "semantics": "Full realtime conversation tests cover handoff transcript preference/fallback/XML escaping and bounds, pending-output retention on transport loss, active-handoff clearing, bounded streaming head/final tail, V1/V2/Frameless headers and originator. These are protocol/state tests, not numerical encoder/NDU quality experiments; no test was run here."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_call.rs",
+      "git_blob": "b43e02d9b037a1b665e058fbd804e000486ae7e8",
+      "whole_read": true,
+      "semantics": "Real WebRTC call client posts SDP and optional initial session config, API multipart versus backend JSON, validates AVAS uses V1/Frameless rather than V2, resolves rtc_/UUID call id from Location for sideband attach. Initial session sent with call setup because inference may begin immediately. Inline capturing-transport tests cover routes/body/initial-items/id removal/errors; read, not run. This proves service transport integration, not local unified encoder/training."
+    },
+    {
+      "path": "codex-rs/core/src/realtime_conversation.rs",
+      "git_blob": "879c2117d8c81e42c366ce8c9fad0fbac7feb1ae",
+      "whole_read": true,
+      "semantics": "Complete2544-line actual realtime manager installs bounded audio/text/handoff/event channels, selects configured V1/V2/Frameless external service, creates WebRTC call or attaches existing sideband or opens websocket, and routes handoff transcript text into the normal Session. Audio queue saturation explicitly drops a frame and returns Ok; emitted AudioOut is server PCM/base64 with duration bookkeeping/truncation, not locally synthesized neural output. User startup context5300 is a fixed-section convention, with explicit version/voice/item-budget validation. Text versus audio output is chosen per configured V2 session, not dynamic portfolio weights. V2 handoff output routes through ordinary item/function messages so the common V2 unreachable handoff helpers are not reached by this actual manager. Streaming tails/reconnect metadata preserve bounded text but do not prove remote exactly-once delivery. No local video encoder, Q24 feature process, NDU optimization or training invocation appears in this actual path."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/realtime_websocket/methods.rs",
+      "git_blob": "7dd84e536613ddb00530f67d276a503c1fb1e299",
+      "whole_read": true,
+      "semantics": "Complete3077-line websocket actor/transcript/sideband implementation plus inline tests. Outgoing actor queue bounded32, inbound async_channel unbounded; manager bounded channels therefore do not establish a global transport-memory bound. Writer sends audio frame.data only, while session payload declares24k PCM; it does not itself resample/validate sample_rate/channel metadata. Test envelopes use dummy48k frames and only assert outbound append JSON, so waveform correctness needs upstream producer contract. Actual manager uses version-aware V2 item/function routes, avoiding common unsupported handoff helpers. UTF8 context chunking500B,8KiB transcript suffix and done/delta reconciliation, same-call reconnection with404/410 termination, new-session versus existing-session configuration are explicit. Inline mock websocket/parser/URL/transcription tests read, not run; no local shared encoder/NDU optimization/weight producer."
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+      "git_blob": "013541c473beb98af951ed6ee852d43f8406a226",
+      "whole_read": true,
+      "semantics": "Complete1459-line external Responses websocket transport. Actual request serde serialization, shared exclusive response lock, cancellation-safe single-attempt readiness/permit marks transport invocation before release; pre-send failure differs from attempted-send failure in inline tests. Event consumer channel1600 and command32 are bounded, but raw inbound mpsc unbounded means these are not global resident-byte bounds. JSON event processing delegates shared SSE normalizer, records server model/rate/usage/turn and safety buffering, terminal completed required; binary rejected. Header precedence and transport errors explicit; mock/serialization/dispatch tests read, not run. No local modality encoder, Cell/NDU controller, gradient or model-weight update here."
+    },
+    {
+      "path": "codex-rs/codex-api/src/sse/responses.rs",
+      "git_blob": "3bd82f2ab0b145e49238e67a4fc12c838bceb52f",
+      "whole_read": true,
+      "semantics": "Complete1962-line shared Responses event normalizer plus inline tests: external response item/delta/reasoning/tool data and completed token usage are deserialized, not generated locally. Completion requires response.completed, output_item.done alone insufficient; unknown delta kinds are ignored. SSE buffers a parsed response error until stream end whereas websocket caller returns it immediately, so downstream accounting must bind normal terminal state rather than partial output. Server headers/model/rates, moderation and safety buffering semantics explicitly preserved. Token usage includes cached/cache-write/reasoning and optional rollout-budget number but supplies neither trained utility nor multimodal portfolio objective. Inline malformed/missing completion and usage/serialization tests read, not run."
+    },
+    {
+      "path": "codex-rs/protocol/src/models.rs",
+      "git_blob": "e8bcab9c981c7e613dec75b3c42aa1ed091c9877",
+      "whole_read": true,
+      "semantics": "Complete4312-line response/content and user/tool conversion models plus inline tests. Ordinary ContentItem has InputText/InputImage/InputAudio/OutputText only, and FunctionCallOutputContentItem adds opaque EncryptedContent but no video type. ResponseInputItem::from_user_input directly wraps media URLs or reads local bytes; LocalImagePreparation::Defer uses application/octet-stream URL pending actual session preparation. Local audio uses extension MIME and dataURL, without neural features/waveform validation in this conversion. MCP image/audio become structured media; non-null structured_content wins over ordinary content except encrypted item precedence, and unsupported content becomes JSON text. ImageGenerationCall is a returned remote-service result, not local image generator. Puretext preview deliberately drops media while authoritative structured payload remains. Multiple roundtrip/realPNG/mediaerror tests read, not run. MAX_PROMPT_AUDIO_INPUT_BYTES is merely reexported from unreviewed local_media here, so no numeric size bound inferred. Narrow static non-neural finding: format_allow_prefixes names a5000-byte limit but uses char_indices().nth(5000), so nonASCII length contract needs review; existing test uses ASCII."
+    },
+    {
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "git_blob": "90b686e7752f622c9cd530a9d575495fba372479",
+      "whole_read": true,
+      "semantics": "Complete6077-line SQ/EQ session protocol and inline tests. Realtime input is audio frame or role-bearing text/speech; output modality enum Text/Audio, and generic input/history supports text/image/audio only at this pin. There is no video-specific op/event/content or Q24/Cell/NDU training call in this file. ImageGeneration events carry remote result/status/optional saved path. Durable turn-recovery states, start/complete/abort IDs, cost/time observations and raw upstream completion are explicit; RawResponseCompleted is conceptually distinct from aggregated/estimated TokenCount. codex_rollout_budget_units is skip_serializing and is not added by TokenUsage::add_assign, so a persisted NDU cost ledger cannot infer complete provider-budget accounting from accumulated token events. Existing transport/attachment/legacy/recovery/schema tests read, not run. Model reroute enum here is policy-driven single-model metadata, not output-portfolio optimization."
+    }
+  ]
+}

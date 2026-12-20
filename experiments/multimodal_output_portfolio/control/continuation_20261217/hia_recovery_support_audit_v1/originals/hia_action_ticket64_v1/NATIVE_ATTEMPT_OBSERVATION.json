@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.action-ticket64.normal-attempt-observation.v1",
+  "native_execution_complete": false,
+  "core_operation_replacement": false,
+  "objective": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "complete": true,
+    "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+    "request_sha256": "2fe47d32a22100071b4581e465c77a37fa19e62e494ae5d1be022e020b92697e",
+    "response": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-b2062f2a6982dc56195e249788b53d5680155dc8f4ee3bc58278048f3ca0e290",
+      "result": {
+        "artifact": {
+          "id": "a-42cfe813966b424f87e05893a29f7e34",
+          "sha256": "2c7c3e83a8987825a5dcd6362f9f2563ffb55991215b7da362dd1389f440b7dd",
+          "uri": "hia://artifacts/30eb2af79af34f219f3c36bdcf965e4b"
+        },
+        "byte_length": "181",
+        "content_admitted_as_program": false,
+        "execution_authority_granted": false
+      },
+      "status": "completed"
+    },
+    "schema": "hia-agent-worker-report-v1",
+    "tool": "hia_artifact",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "cost": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-5bbfdf06abaef8d5af4f0fcff0ccd7f79b4cc695ae6590490ec18fd1e790a17a\",\"result\":{\"artifact\":{\"id\":\"a-d45ae616b74b448c9b73e110610177df\",\"sha256\":\"a45b4b609b9df1ca6e39af8594ae938bb5ff2294c379f2b229d4430c87c07499\",\"uri\":\"hia://artifacts/ea914a3707bd44b2a2d9487f2398de47\"},\"byte_length\":\"189\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-5bbfdf06abaef8d5af4f0fcff0ccd7f79b4cc695ae6590490ec18fd1e790a17a",
+      "result": {
+        "artifact": {
+          "id": "a-d45ae616b74b448c9b73e110610177df",
+          "sha256": "a45b4b609b9df1ca6e39af8594ae938bb5ff2294c379f2b229d4430c87c07499",
+          "uri": "hia://artifacts/ea914a3707bd44b2a2d9487f2398de47"
+        },
+        "byte_length": "189",
+        "content_admitted_as_program": false,
+        "execution_authority_granted": false
+      },
+      "status": "completed"
+    },
+    "isError": false
+  },
+  "core_initial": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a292b85262-774e-bf84\",\"report_artifact\":null,\"request_sha256\":\"b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b\"},\"request_id\":\"hia_b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b\",\"status\":\"accepted\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a292b85262-774e-bf84",
+        "report_artifact": null,
+        "request_sha256": "b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b"
+      },
+      "request_id": "hia_b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b",
+      "status": "accepted"
+    },
+    "isError": false
+  },
+  "core_original_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a292b85262-774e-bf84'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "core_same_request_observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a292b85262-774e-bf84\",\"report_artifact\":null,\"request_sha256\":\"b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b\"},\"request_id\":\"hia_b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a292b85262-774e-bf84",
+        "report_artifact": null,
+        "request_sha256": "b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b"
+      },
+      "request_id": "hia_b0344d72b039517d442896e01efcbf2489aff38c5e08a961df2ad27c43579e8b",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "workload_inline_rejected": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32602,
+        "message": "HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    },
+    "isError": true
+  },
+  "artifact_profile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-0436789f4ae0b55adb3c516faa79c5cc8ff7b5816069988fb727e89d6bc548e4\",\"result\":{\"artifact\":{\"id\":\"a-7f3dcd5c8a4445459669778bf1395a9b\",\"sha256\":\"446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a\",\"uri\":\"hia://artifacts/c28057fef18d43b9af3b5147ba143392\"},\"content\":\"{\\\"inline_utf8_characters\\\":65536,\\\"max_path_bytes\\\":8388608,\\\"path_authority\\\":\\\"administrator configured roots only\\\",\\\"path_root_count\\\":1,\\\"path_roots_sha256\\\":\\\"a070fca02db275ed770a95fe2a9d86da89a5d0b0a77d0dd562c7bdedbbcf092e\\\",\\\"schema\\\":\\\"hepta.hia.agent.artifact-profile.v1\\\",\\\"symlink_capture\\\":false}\",\"encoding\":\"utf8\",\"next_cursor\":null},\"status\":\"completed\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-0436789f4ae0b55adb3c516faa79c5cc8ff7b5816069988fb727e89d6bc548e4",
+      "result": {
+        "artifact": {
+          "id": "a-7f3dcd5c8a4445459669778bf1395a9b",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a",
+          "uri": "hia://artifacts/c28057fef18d43b9af3b5147ba143392"
+        },
+        "content": "{\"inline_utf8_characters\":65536,\"max_path_bytes\":8388608,\"path_authority\":\"administrator configured roots only\",\"path_root_count\":1,\"path_roots_sha256\":\"a070fca02db275ed770a95fe2a9d86da89a5d0b0a77d0dd562c7bdedbbcf092e\",\"schema\":\"hepta.hia.agent.artifact-profile.v1\",\"symlink_capture\":false}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "isError": false
+  },
+  "note": "512-case original workload has 80713 ASCII bytes, above advertised 65536 inline characters. No workload was retained through the rejected request. Path capture must use an existing permitted runtime root; no profile change or new core replacement."
+}

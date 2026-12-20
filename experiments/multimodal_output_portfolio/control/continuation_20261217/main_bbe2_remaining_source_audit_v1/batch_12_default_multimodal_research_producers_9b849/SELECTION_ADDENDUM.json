@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-static-audit-batch12-selection-addendum-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "original_selection_git_blob": "e21e7c0f9d0748f5d107825c75b9d30ab749ac6c",
+  "original_selection_count": 48,
+  "additional_files": [
+    {
+      "path": "codex-rs/core/src/session/session.rs",
+      "git_blob": "c96cadf1d2300b2bffe807e5f4f89acece375e4e",
+      "bytes": 80374,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Necessary actual ModelClient/SessionServices constructor delegated by fully read session/mod.rs"
+    },
+    {
+      "path": "codex-rs/utils/audio/src/lib.rs",
+      "git_blob": "a2adf86f72082042fb33d8fc4e7154edd77ce610",
+      "bytes": 9627,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "purpose": "Necessary actual raw/local audio preparation invoked by default history and replay"
+    }
+  ],
+  "final_count": 50,
+  "final_bytes": 1268346,
+  "reason": "Whole default Session::spawn read shows concrete construction is in session/session.rs and raw audio normalization is delegated to utils/audio. Read both entirely to close these specific call-chain boundaries without inferring implementations from imports.",
+  "scope": "Static whole-source review only; no runtime or ref operations."
+}

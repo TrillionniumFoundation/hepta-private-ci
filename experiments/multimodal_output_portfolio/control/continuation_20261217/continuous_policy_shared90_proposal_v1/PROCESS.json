@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.full-shared90-proposals.v1.process",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/propose_shared90.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/propose_shared90.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/propose_shared90.py",
+    "bytes": 46850,
+    "sha256": "82eb7c8ef992503acb48f51e1bb650af7126d922e55fa05b3090b960ff46c1cc"
+  },
+  "runtime_versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "same_resource_budget_as_prior_PhaseII": true,
+  "normal_success_status": "COMPLETE_FULL_SHARED90_NUMERIC_PROPOSALS_PENDING_STRICT_CERTIFICATION",
+  "required_outputs": [
+    "ADMISSION.json",
+    "GRADIENT_CHECK.json",
+    "TRACE.json",
+    "CANDIDATES.json",
+    "HEADS.f32le",
+    "NODE_LAWS.json",
+    "LIFT_CHECK.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "actual_Torch_law_not_executed": true,
+  "not_a_Torch_recovery_or_unknown_job_relaunch": true,
+  "strict_lower_acceptance": false,
+  "reason": "Fixed eight byte-pinned local inputs, full shared class and same-budget strong mean control; all final parameters and predictions preserved for later strict actual-law admission.",
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/INPUT.json",
+    "bytes": 2848,
+    "sha256": "b263223f5e90dcced7a5659fd96b8d7c6474b2611f3f6257afa913906394225f"
+  },
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_proposal_v1/WORK_BUDGET.json"
+}

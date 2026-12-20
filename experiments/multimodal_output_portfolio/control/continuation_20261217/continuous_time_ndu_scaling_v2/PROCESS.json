@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.continuous-time-ndu-scaling.v2.process",
+  "state": "STATIC_FROZEN_NOT_LAUNCHED",
+  "identity": "ndu-continuous-time-scaling-local-v2-hoisted-exact",
+  "executor": "ROOT_ONLY",
+  "tool": "exec_command",
+  "request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12' -I -S -B '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/verify_scaling.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/INPUT.json'",
+    "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 4000
+  },
+  "fixed_source": {
+    "name": "verify_scaling.py",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/verify_scaling.py",
+    "bytes": 17136,
+    "sha256": "2c9cb88809cdb796d45b7988eb787722b2982d4981445ee964b24b5f20c0c3ed",
+    "git_blob": "13c2acbc08c883d9dc8690d14ee3310277e2261d",
+    "lines": 292
+  },
+  "fixed_input": {
+    "name": "INPUT.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/INPUT.json",
+    "bytes": 2201,
+    "sha256": "3ae0057b3e10eb41b967797a81772c06a874a8e91faf812f2f279a7c2a9f7013",
+    "git_blob": "06c3de3644dddbe783cf19870529a5e5fd750848",
+    "lines": 77
+  },
+  "budget": {
+    "name": "BUDGET.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/BUDGET.json",
+    "bytes": 489,
+    "sha256": "c8a288c84ee75c5be770ab4676e8a20ddcc04850cef6d00390dcd34c39043d29",
+    "git_blob": "51cbed2d0243a354c45430c8cad90ddd81a7cc62",
+    "lines": 21
+  },
+  "predecessor": {
+    "name": "PREDECESSOR_V1.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/PREDECESSOR_V1.json",
+    "bytes": 8514,
+    "sha256": "deaf5dfc319abdd89d31b25d1d5d1e5ed1624d21bd3b266f497c241506f18a94",
+    "git_blob": "de56f3d276b6f6b541ab3f2bcc974e5ec6d38dd0",
+    "lines": 222
+  },
+  "source_delta": {
+    "name": "SOURCE_EXACT_DELTA.patch",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/SOURCE_EXACT_DELTA.patch",
+    "bytes": 2046,
+    "sha256": "184562ef9d8b8998415d843c148a7b6d0800b98b3362217ca351ab4747a4db23",
+    "git_blob": "08cc68aa7a96621128a04567c6e6d686cf4f9410",
+    "lines": 51
+  },
+  "preconditions": {
+    "full_ROOT_source_delta_review": true,
+    "exact_original_budget": true,
+    "minimum_inherited_allowed_CPU_must_remain": 0,
+    "no_new_CPU_selection": true,
+    "actual_one_must_not_exist": true
+  },
+  "output_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_time_ndu_scaling_v2/actual_one",
+  "expected_output_names": [
+    "ADMISSION.json",
+    "REFERENCE.json",
+    "FIXED_TRAJECTORIES.json",
+    "SCALED_TRAJECTORIES.json",
+    "COMPARISONS.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "required_result": "actual exit 0 AND COMPLETE_DETERMINISTIC_TIME_SCALING_ENCLOSURES AND publication_complete=true AND eight whole-byte artifacts and manifest AND exact menu counts and input postimages",
+  "scientific_call_count_if_ROOT_approves": 1,
+  "automatic_retry": false,
+  "relaunch_original_v1": false,
+  "overwrite_existing_output": false,
+  "remote_or_cloud_process": false,
+  "model_or_LP_or_project_R_calls": 0,
+  "source_preparation_executed": false,
+  "performance_improvement_measured": false,
+  "resources_implemented_by_source": "Same BUDGET.json and byte-identical limits/work functions as v1; effective inherited minimum; no cgroup or external watchdog claim",
+  "publication_or_ref_write": false
+}

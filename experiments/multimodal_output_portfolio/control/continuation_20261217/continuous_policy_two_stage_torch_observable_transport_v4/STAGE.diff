@@ -1,0 +1,37 @@
+--- observable_recovery_v3/STAGE
++++ observable_transport_v4/STAGE
+@@ -12,7 +12,9 @@
+ import time
+ import zlib
+ 
+-TASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3')
++TASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v4')
++WIRE_PATH = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v4.STAGE_INPUT.json')
++WIRE_PIN = {'bytes': 1045638, 'sha256': '99d7869d5379783b64d6ca2c347d25fc00c791062bf77d2ce23c92d63ca08d2d'}
+ PYTHON = '/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python'
+ PY_SHA = '665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a'
+ CHECKPOINT_SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/checkpoints/incumbent.f32le')
+@@ -122,7 +124,8 @@
+         need(sys.orig_argv[1:6]==['-I','-S','-B','-u','-c'],'fixed_inline_stage_argv')
+         source=sys.orig_argv[6].encode()
+         need(len(source)<=32768 and sha(source)==args.source_sha256,'actual_stage_source_from_original_argv')
+-        raw=sys.stdin.buffer.read((1<<20)+1)
++        need(args.input_sha256==WIRE_PIN['sha256'],'fixed_wire_argument_identity')
++        raw=read(WIRE_PATH,WIRE_PIN,1<<20)
+         need(len(raw)<=1<<20 and sha(raw)==args.input_sha256,'full_wire_input')
+         wire=parse(raw)
+         need(set(wire)=={'schema','compression','compressed','expanded','payload_base64'}
+@@ -187,10 +190,12 @@
+                 need(rel in WRITES,'all_staged_files_recorded')
+                 read(q,WRITES[rel],4<<20)
+         need(len(WRITES)==25,'exact_staging_count_before_report')
++        need(read(WIRE_PATH,WIRE_PIN,1<<20)==raw,'whole_uploaded_wire_postimage')
+         REPORT.update(complete=True,runner=conf['runner'],science_input=conf['science_input'],
+                       originals=READS,staged_files=dict(WRITES),staged_count_before_report=len(WRITES),
+                       staged_bytes_before_report=sum(v['bytes'] for v in WRITES.values()),
+-                      original_checkpoint_unchanged=True,wire_bytes=len(raw),wire_sha256=sha(raw))
++                      original_checkpoint_unchanged=True,wire_bytes=len(raw),wire_sha256=sha(raw),
++                      wire_path=str(WIRE_PATH),wire_postimage_unchanged=True)
+         code=0
+     except BaseException as e:
+         REPORT.update(exception_type=type(e).__name__,exception=str(e)[:1024])
