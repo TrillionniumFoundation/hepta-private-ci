@@ -1,0 +1,12 @@
+# ROOT实际进展发布复核
+
+本发布基于研究分支0e0507b38fb2d04a60d9d01c328088b4a2c35aae。内容是缓存断点V2实际闭合、F32残差任务的实际失败接收、P50计数HIA准备与原操作未知。它不合并main，不覆盖历史负结果，不创建调度任务，不宣称20小时运行或全项目blocker关闭。
+
+V2的固定PROCESS仅执行一次，session19035、exit0；16个c⁻ LP全部原解/对偶闭合。完整26原件、ROOT151项核、独立28729项核和精确CE端点共同发布。比较域仍为旧minmass，P50没有回填。
+
+F32 run50559105032/job156005322888实际failure；35科学失败前缀与13载体原件的完整ZIP为7258602B，SHA256 98943b9df93ac175a3919cbfdd1974b3443020467649f4b88ac31178b9796404。normal日志里的科学与收集子步骤exit1，API continue-on-error表面success不能替代终态。baseline strict-law/content gate失败发生于逆求解之前；没有新候选，接受677d不变。2141项纯数据复核、8根初态差异、91个PCM±1及3处计数变化均保留。后续发现旧runtime lock并不把原DELIVERY当时“未读lock”陈述改写；新诊断另行发布。
+
+HIA计数核源码和512工作负载准备完备；四artifact及context完成。candidate原操作仍未知，未进行原生证明或执行、未adopt，完整未知响应随本次发布。HIA验证声明严格区分准备、Core准入与机器码符合性。
+
+发布只更新既有研究分支，使用期望旧SHA的正常fast-forward；完整新增tree条目及正常ref后读保存于本地发布回执。所有UTF8新blob逐字正常读回；F32完整binary ZIP使用正常create返回的本地Git对象身份加全ZIP SHA/CRC验证，没有声称UTF8回读二进制。原报告中的Git路径和身份均来自已实际保存的证据。
+

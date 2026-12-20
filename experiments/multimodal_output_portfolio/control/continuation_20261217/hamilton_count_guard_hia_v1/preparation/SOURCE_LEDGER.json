@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hamilton-count-guard.source-ledger.v1",
+  "mathematical_proof": {
+    "git_blob": "36fa2be2b71dcc5d85cbaa61dbf46ff6872917d5",
+    "peer_delivery": "605f2e3f00ef539f9556f8dcff5d882a792af585"
+  },
+  "sources": [
+    {
+      "name": "count_guard.hia",
+      "bytes": 2699,
+      "lines": 59,
+      "sha256": "351a5e1fa0c84ea12ebd5e7d727269c378bd7dc0fd83e27147abc4dba7ef2cb3",
+      "git_blob_sha1": "990c25aa07c593897480d4af2b320b486d6a3488",
+      "full_git_readback_equal": true
+    },
+    {
+      "name": "count_guard_reference.py",
+      "bytes": 1427,
+      "lines": 44,
+      "sha256": "12c93ff5683d3a3d98002371cb5ead544981b48f9b47e6d132408fdb9153581d",
+      "git_blob_sha1": "f4fcabf770a303aba2b064d7428e746773c39433",
+      "full_git_readback_equal": true
+    },
+    {
+      "name": "count_guard_reference.rs",
+      "bytes": 868,
+      "lines": 30,
+      "sha256": "8525ab6f72617cd2b190375d40db7c7a2a45473dee7babcbc352cc50c20e4696",
+      "git_blob_sha1": "8b0cea1f77015f1fec8c5fa73c07b9619154cf31",
+      "full_git_readback_equal": true
+    }
+  ],
+  "official_read_record_file": "HIA_DISCOVERY_READS.json",
+  "reference_execution": "Only independent Python integer oracle and fixed-width mathematical model, plus saved-data Fraction reader.",
+  "source_checks": "Lexical op/type/name/accounting only, not a call to any HIA parser/verifier.",
+  "rust_status": "Text supplied; not compiled or run.",
+  "baseline_status": "Original 677d baseline occupancy, not optimization extremes; 72 saved nodes independently checked.",
+  "independent_peer_message": {
+    "agent": "runtime_compute_v2",
+    "source": "990c25aa07c593897480d4af2b320b486d6a3488",
+    "scope": "Full 59-line static mathematical/top-two/SSA review; no remaining blocker reported; no HIA/AST/reference-Hamilton execution.",
+    "formal_blob": null
+  },
+  "authoring_history": [
+    "Several long tool calls were interrupted before dispatch by incoming task messages. No HIA operation or failed candidate execution occurred; source creation was then split into small file edits.",
+    "The pure integer builder and saved-data reader both completed once with exit 0; no failing source version was executed."
+  ],
+  "HIA_actual": {
+    "admission": null,
+    "VM": null,
+    "native": null,
+    "refinement": null,
+    "workload": null,
+    "adoption": null
+  },
+  "ref_written": false
+}

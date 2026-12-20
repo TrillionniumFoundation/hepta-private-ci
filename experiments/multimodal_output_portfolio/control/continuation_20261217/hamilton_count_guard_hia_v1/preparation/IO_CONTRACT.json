@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.hamilton-count-guard.documentation-contract.v1",
+  "official_tool_request": false,
+  "language": "hia-asm.v1",
+  "core_schema": "hepta.hia.program.v6",
+  "module": "hamilton_count_guard_v1",
+  "export": "count_guard",
+  "arguments": [
+    {
+      "name": "a",
+      "type": "u32",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    {
+      "name": "b",
+      "type": "u32",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    {
+      "name": "c",
+      "type": "u32",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    {
+      "name": "d",
+      "type": "u32",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    {
+      "name": "e",
+      "type": "u32",
+      "minimum": 0,
+      "maximum": 4294967295
+    }
+  ],
+  "returns": [
+    {
+      "type": "u32",
+      "allowed_values": [
+        0,
+        1
+      ]
+    }
+  ],
+  "effects": [],
+  "predicate": "all(1 <= n_i <= 10) AND sum_in_integers(n)=16 AND all_i_ne_j(2*n_i+n_j <= 22)",
+  "count_class": "new five-legal-action P, D16, no retroactive old-profile adoption",
+  "mathematical_max_second_reduction": "max_{i!=j}(2*n_i+n_j) = 2*largest + second_largest_with_multiplicity",
+  "case_transport": "exact five JSON integers; bool/negative/out-of-u32/wrong arity rejected before ABI; no narrowing",
+  "workload": {
+    "schema": "hepta.hia.agent.workload.v1",
+    "cases": 512,
+    "expected_one": 252,
+    "expected_zero": 260,
+    "warmup_iterations": 0,
+    "repetitions": 1
+  },
+  "actual_status": {
+    "HIA_admission": null,
+    "assembly_canonicalization": null,
+    "VM": null,
+    "native_emission": null,
+    "encoding_check": null,
+    "independent_native_refinement": null,
+    "workload_evaluation": null,
+    "adoption": null
+  },
+  "no_model_or_science_or_ref_execution": true,
+  "ROOT_only_HIA_validation_and_execution": true
+}

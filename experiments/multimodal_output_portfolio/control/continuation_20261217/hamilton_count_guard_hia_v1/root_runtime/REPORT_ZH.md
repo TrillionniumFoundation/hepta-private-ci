@@ -1,0 +1,22 @@
+# P50 Hamilton计数准入核：准备完成与原操作未知
+
+## 数学及源码
+
+固定count_guard.hia（Git990c25aa07c593897480d4af2b320b486d6a3488；SHA256 351a5e1fa0c84ea12ebd5e7d727269c378bd7dc0fd83e27147abc4dba7ef2cb3）使用5个u32参数、1个返回、1块53个操作，无循环、乘法或移位。它在五计数均1..10、和为16、2×最大值＋第二大值≤22时返回1。第二大值保留重数，因此等价于所有有序pair条件。全部u32输入上的非法范围经最终AND拒绝，即使中间wrap加法溢出也不会误接受；合法域内部加法无溢出。
+
+源码、Python/Rust独立参考和512案例已准备。纯整数参考核307,881个向量；保存原baseline72节点全部属于P（71次[3,2,2,3,6]，1次[3,2,3,2,6]）。这些是源码／数学／保存数据结论；原生执行状态以下节为准。
+
+## 正常HIA操作的实际结果
+
+固定安装catalog61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8，worker与backend身份已在准备包中逐一绑定。source、workload、objective和cost四个不可变artifact完成；context的原正常作业x230/1a2913ba8c4-774e-a975已完整读取成功，context id为ctx-5e02c74ed929494ca230964f0490e9e6。context不是资源预留或执行授权。
+
+原workload漂亮排版119279字符超过inline 65536限额，artifact请求明确INVALID_ARGUMENT；没有产生该请求的操作。只改变JSON空白后为51163B，完整512案例／期望值不变，新compact artifact正常完成。原请求、错误、校正、两个字节身份保留；没有改动科学语义或未知任务的输入。
+
+唯一candidate请求键为ndu-hamilton-count-p-root-0e0507b3-v1/candidate，原操作x230/1a2913c14e3-774e-a97f，request SHA256 4bbe6650a44ad1f213835e8aec0bc73c49db6ee7e296d644fa70946d9d400507。正常status/read返回INVALID_ARGUMENT；两次完全相同请求键与参数的恢复均返回HIA_OPERATION_UNKNOWN，要求只观察原操作、不分配替代任务。context同主机正常可读，不能据此认定所有H服务不可用，也不能据未知认定源码失败。
+
+当前没有候选Core引用、实际Core准入、emit、native lowering证明、encoding检查或512案例原生执行结果。ROOT没有发起这些后继，没有创建替代candidate/context，没有adopt。OBSERVATION_LEDGER.json保存原工具请求与响应。runtime计划中的600秒context预算不因未知自动延长；后续仍先恢复原终态。
+
+## 对HIA作用的判断
+
+此核适合作为离散输出组合的确定性准入边界：在实际执行前检查P50计数域，与上层exact rational solver的前提对应。它既不求解NDU，也不替代张量生成器、训练或共享参数实现性证明。只有原候选终态明确并完成已冻结的原生证明／符合性步骤后，才能记录HIA实际闭合；当前状态明确为ORIGINAL_CANDIDATE_TERMINAL_UNKNOWN。
+

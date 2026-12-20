@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.hamilton-count-guard.root-runtime-plan.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "source_git_blob": "990c25aa07c593897480d4af2b320b486d6a3488",
+  "source_sha256": "351a5e1fa0c84ea12ebd5e7d727269c378bd7dc0fd83e27147abc4dba7ef2cb3",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "request_prefix": "ndu-hamilton-count-p-root-0e0507b3-v1",
+  "budget": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 600000
+  },
+  "sequence": [
+    "retain immutable source, workload, objective and cost policy",
+    "create one immutable context, no baseline Core required",
+    "import exact HIA source",
+    "verify Core admission",
+    "emit one direct shared ELF",
+    "request independent native lowering refinement and same-implementation encoding check on the exact retained object/shared pair",
+    "evaluate the same exact shared artifact in both roles over all 512 frozen cases, only if required claims are proved"
+  ],
+  "evaluation_scope": "Same program in both roles to observe reference/native correctness; no optimization or speedup claim. All-input mathematical predicate proof and scoped native refinement remain separate from the 512 finite cases.",
+  "native_roles": {
+    "baseline": "returned single shared native_artifact",
+    "candidate": "the same returned single shared native_artifact"
+  },
+  "workload": {
+    "cases": 512,
+    "warmup_iterations": 0,
+    "repetitions": 1,
+    "expected_one": 252,
+    "expected_zero": 260
+  },
+  "adopt": false,
+  "source_or_workload_adjusted_after_result": false,
+  "recovery": "Unknown tool operations observed using their original host/job/request identity, never relaunched with a new key.",
+  "cost_scope": "External model/discovery costs remain null/incomplete; no net benefit or future deployments assumed.",
+  "current_expected_behavior": "Returns 0 or 1 for every five u32 arguments; reject outside P. No decoder/model/DP/exp/log execution.",
+  "actual": null
+}

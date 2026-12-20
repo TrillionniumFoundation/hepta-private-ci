@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.hamilton-count-guard.artifact-transport-correction.v1",
+  "stage": "before context/candidate/emission/native execution",
+  "original_workload_git": "243be21a009215c67618cf6d012cdaaa2ffcbf1c",
+  "original_workload_sha256": "0850e51d10f4210b8b8e1e6a1260194cd01fb2acd9541bf73980a6175115e3a1",
+  "original_bytes": 119279,
+  "failed_request_key": "ndu-hamilton-count-p-root-0e0507b3-v1/artifact-workload",
+  "actual_error": {
+    "error": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied",
+    "error_code": "INVALID_ARGUMENT",
+    "error_data": {
+      "type": "json_rpc_error",
+      "code": -32602,
+      "message": "HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+    }
+  },
+  "observed_head_schema_utf8_maxLength": 65536,
+  "head_catalog_not_installed_catalog": true,
+  "corrected_bytes": 51163,
+  "transformation": "JSON serialization whitespace removal only",
+  "decoded_objects_exactly_equal": true,
+  "cases_before": 512,
+  "cases_after": 512,
+  "case_values_or_expected_modified": false,
+  "model_or_native_execution_before_correction": false
+}
