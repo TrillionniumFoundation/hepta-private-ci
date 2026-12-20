@@ -38,3 +38,9 @@ SELECT data FROM jobs WHERE request_id = ?
 2026-12-20 **08:49:39.826 UTC**，仅对现存 `rog/1a292899d7e-774e-bd35` 各执行一次 native status/read。status 于 **08:50:18.578 UTC** 返回原 SSH 截止时间耗尽，read 于 **08:50:25.808 UTC** 返回连接关闭。未取得原业务行或 observer 权威终态；observer 与原训练的当前状态仍为 unknown，不能据连接错误推断未运行、训练失败或资源已释放。
 
 脱敏补充见 [FOLLOWUP_SAME_OBSERVER.json](FOLLOWUP_SAME_OBSERVER.json)。本次未另起 observer、换 key、重发原训练或执行 provision/submit/reconcile/release；回读已停止。原 `STATUS.json` 与 observer 源摘要保持原字节，历史 `RECONCILIATION_REQUIRED` 观察没有被改写为本次的新查询结果。
+
+## 连接恢复后的同身份限定回读
+
+其他独立原生任务恢复了连接与读回，这只是再次限定观察的理由，不是原 v4 业务状态的证据。2026-12-20 **09:41:39.681 UTC**，仅对同一个 `rog/1a292899d7e-774e-bd35` 各执行一次 status/read。status 于 **09:41:54.737 UTC** 返回原 SSH 截止时间耗尽；read 于 **09:41:58.164 UTC** 返回绑定 observer 的 job 目录缺失。未取得原业务行或 observer 权威终态，本次查询至此停止。
+
+脱敏记录见 [FOLLOWUP_SAME_OBSERVER_20261220T094139Z.json](FOLLOWUP_SAME_OBSERVER_20261220T094139Z.json)。两份完整新工具表示分别保留，并以 SHA-256/字节数绑定；旧表示和旧脱敏观察均保留。没有重建 observer、重发训练或执行 provision/submit/reconcile/release。observer 与原训练的当前状态继续为 unknown；最后可引用的原业务历史状态仍是此前的 `RECONCILIATION_REQUIRED`，不能将此次回读失败或其他任务成功改写成原训练的成功、失败、未运行或资源已释放。
