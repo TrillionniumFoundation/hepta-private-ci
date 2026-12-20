@@ -6,8 +6,9 @@ Repository administration for the explicitly requested consolidation of
 
 The workflow attempts the default-branch change once with its own runtime token.
 A permission refusal is not bypassed. The live default and `main` are never deleted.
-It freezes all branch heads, reports unmerged deltas and real Git merge previews,
-and verifies and uploads a full Git bundle before attempting any deletion.
+It freezes all branch heads and verifies and uploads a full Git bundle before
+attempting any deletion. By default, the plan also reports unmerged deltas and
+real Git merge previews.
 The backup is also fetched into a new bare repository with an empty template,
 no inherited Git configuration or object directories, and only local-file
 transport enabled. The restored repository must have no alternates, promisor
@@ -113,6 +114,22 @@ lineage loss also triggers the absent-ref recovery described above. Server-side
 branch protections or a coordinated maintenance window are needed to prevent
 those separate administrative races. No branch protection is bypassed by this tool.
 
+## Optional informational previews
+
+Full previews remain the default. On `plan` only, `--skip-unmerged-previews`
+omits the informational `changedPaths`, `mergePreview`, and `mergePreviewClean`
+fields for selected unmerged branches. Their `mergeBases` are still computed,
+and `unmergedPreviewStatus: skipped_by_request` explicitly marks omitted data.
+The plan records `skipUnmergedPreviews` under its retained SHA-256.
+
+This option does not change frozen selection, ref/tree or ancestry checks,
+HIA history inspection, source retention review, independent full cold
+restoration, source qualification, apply leases, atomic pushes, or recovery.
+Read budgets remain frozen and every deletion or recovery push retains its
+300-second timeout. Applying a plan with omitted previews repeats all the
+same live checks; passing this flag to `apply` is rejected before remote
+access. The current full-repository consolidation review uses full previews.
+
 ## Large repository inventory and explicit read budgets
 
 Use `--batch-inventory` on `plan` to read tracking-ref object types and trees
@@ -121,8 +138,9 @@ once. Every advertised branch must still match its exact fetched tracking
 ref and identify a commit and tree. Local tracking aliases and stale names do
 not enter the frozen remote inventory. This optimization preserves all row
 dispositions, selected-branch HIA history inspection, unmerged merge-base
-analysis, changed paths, real merge previews, and independent cold restoration.
-It does not offer an analysis-skipping mode.
+analysis, and independent cold restoration. Changed paths and real merge
+previews remain enabled unless the separate plan-only informational-preview
+option above is explicitly requested.
 
 For a cold repository whose read operations exceed the default, select an
 explicit bounded budget while creating a new plan:

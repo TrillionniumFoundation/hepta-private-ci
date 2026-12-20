@@ -312,11 +312,14 @@ def restore_original_heads(
 
 def plan_retirement(
     root: Path, output: Path, selection: Any = None, *, batch_inventory: bool = False,
+    skip_unmerged_previews: bool = False,
     long_git_timeout_seconds: int = DEFAULT_GIT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
     validate_read_timeout(long_git_timeout_seconds)
     if type(batch_inventory) is not bool:
         raise RefSafetyError("Batch inventory must be an explicit boolean")
+    if type(skip_unmerged_previews) is not bool:
+        raise RefSafetyError("Skipping informational previews must be an explicit boolean")
     selection = validate_selection(selection)
     remote_url = validated_remote_url(root)
     if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
@@ -402,7 +405,9 @@ def plan_retirement(
             if bases.returncode not in (0, 1):
                 raise RefSafetyError("Cannot compute merge bases")
             row["mergeBases"] = bases.stdout.splitlines()
-            if len(row["mergeBases"]) == 1:
+            if skip_unmerged_previews:
+                row["unmergedPreviewStatus"] = "skipped_by_request"
+            elif len(row["mergeBases"]) == 1:
                 row["changedPaths"] = git(
                     root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
                     timeout_seconds=long_git_timeout_seconds,
@@ -440,6 +445,7 @@ def plan_retirement(
         "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "selection": selection, "batchInventory": batch_inventory,
+        "skipUnmergedPreviews": skip_unmerged_previews,
         "longGitTimeoutSeconds": long_git_timeout_seconds,
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "backupVerification": backup_verification,
@@ -677,12 +683,16 @@ def main() -> int:
     parser.add_argument("--selection", type=Path)
     parser.add_argument("--batch-inventory", action="store_true",
                         help="plan only: batch ref/tree and full main-ancestry inventory")
+    parser.add_argument("--skip-unmerged-previews", action="store_true",
+                        help="plan only: omit informational changed paths and merge previews")
     parser.add_argument("--long-git-timeout-seconds", type=int,
                         help="read-only Git budget, 1..7200 seconds; plan default 300; "
                              "apply uses the frozen plan and any explicit value must match")
     args = parser.parse_args()
     if args.batch_inventory and args.action != "plan":
         raise RefSafetyError("--batch-inventory is only valid for planning")
+    if args.skip_unmerged_previews and args.action != "plan":
+        raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
     if args.long_git_timeout_seconds is not None:
         validate_read_timeout(args.long_git_timeout_seconds)
     validated_remote_url(args.root)
@@ -692,6 +702,7 @@ def main() -> int:
         result = plan_retirement(
             args.root, args.output, json.loads(args.selection.read_text()),
             batch_inventory=args.batch_inventory,
+            skip_unmerged_previews=args.skip_unmerged_previews,
             long_git_timeout_seconds=(DEFAULT_GIT_TIMEOUT_SECONDS
                                       if args.long_git_timeout_seconds is None
                                       else args.long_git_timeout_seconds),
