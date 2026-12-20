@@ -1,0 +1,106 @@
+{
+  "checks": [
+    "Complete source/epoch/population/observations/data/method key",
+    "Committed session-bound external H/Z/time/U only; no source-generated supervision",
+    "Operation persisted before native; unknown remains pending; original reply and elapsed required for lost-ACK reconcile",
+    "No cached qualification or observation consumption by fit/HOLD; new committed row changes key",
+    "External source pin before helper import and loaded-origin checks",
+    "Externally pinned warm seal, distinct kernel lifetime, four complete cold receipts, zero new native/targets",
+    "Final cold seal binds immutable DB snapshots and all receipts",
+    "256000us time unit gives one Q8 tick=1000us;512000us max gap matches T<=512"
+  ],
+  "expected_after_authorized_execution": {
+    "cold_complete_replays": 4,
+    "cold_native_calls": 0,
+    "cold_targets": 0,
+    "fold_rows": 194,
+    "input_rows": 258,
+    "retained_jobs": 5,
+    "targets": 210,
+    "warm_estimator_calls": 4,
+    "warm_forward_calls": 226
+  },
+  "files": [
+    {
+      "bytes": 5842,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/CONTRACT_ZH.md",
+      "sha256": "6eb784486ebc3ddfc0a885cd4d64030d44520b9816cca0e8309bc20ec9a76a03"
+    },
+    {
+      "bytes": 4930,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/README.md",
+      "sha256": "84bbfcfc9c4a12672421dc59af27f30ad068da96e2ca0bc3a8e4b4779359adc5"
+    },
+    {
+      "bytes": 6680,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/fixture_artifacts.py",
+      "sha256": "5716cff9730374de31dbcecd06a5cba9601be8dab6e7605f2da1e087fa2feca6"
+    },
+    {
+      "bytes": 5427,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/fixture_cold.py",
+      "sha256": "bbaf3d1d1f2d8ceadb0d21a632e4845a45a2a37ea4b62c52530e89fe8249d5e8"
+    },
+    {
+      "bytes": 6677,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/fixture_evaluation.py",
+      "sha256": "aed8007652029b0f91f0f7ebd1fcbb0de6cd70e4d85bfa66607f8949f5a6866c"
+    },
+    {
+      "bytes": 8227,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/fixture_owner.py",
+      "sha256": "aaa165986d320d388ae027e9ce28630cfff3ba228e6c584498ea59880cf392ae"
+    },
+    {
+      "bytes": 9919,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/fixture_warm.py",
+      "sha256": "b4ca67963bf9364317511a7cbf257ffbf92342d3aee7033526c9ab33adffe3b4"
+    },
+    {
+      "bytes": 3634,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/protocol.json",
+      "sha256": "5f598573db540367f60bb9467a54dd9bd94f2db94e225095b7d52e59eef33518"
+    },
+    {
+      "bytes": 8013,
+      "path": "research/seven_cell_audit_20261220_continuation/native_fit_attempts/run_fixture.py",
+      "sha256": "7a1c488113119db721d3afb5c7e18dd1abed09ce76fe9c3d89c842de7ff35f3f"
+    },
+    {
+      "bytes": 12360,
+      "path": "scripts/hepta_cells/native_fit_attempts.py",
+      "sha256": "0a22b9846df0d360343c8b440c5634d0d276374ff3e84a72df26f211b1826b0a"
+    },
+    {
+      "bytes": 10478,
+      "path": "scripts/hepta_cells/native_fit_requests.py",
+      "sha256": "5b70ccb1b23863d7a315610f8ae4d82aa768b072c8a4559db655396f556d1ac4"
+    }
+  ],
+  "limitations": [
+    "Static review is not an executed fixture or acceptance result",
+    "HOLD evaluation is independent heldout data inside warm process, not a new external EVAL seal",
+    "Catchable lost ACK preserves original elapsed; hard-crash missing elapsed may stay pending",
+    "Host validation/readback is nonzero cost; row budget is not MAC count",
+    "Fixed external-state profile and frozen placeholder roles do not establish seven learned roles, Rust Agentd or RSI"
+  ],
+  "metadata_correction": "Prior source-v1 accidentally included the full112-entry static closure plus three duplicate document entries; no imports/data/native execution occurred. This record lists the11 reviewed new files uniquely.",
+  "new_fixture_executions": 0,
+  "new_native_calls": 0,
+  "new_targets": 0,
+  "resolved_findings": [
+    {
+      "fix": "Validate trigger then omit it; preserve one stable LEARN partition",
+      "issue": "Same semantic frontier had differing canonical trigger partition"
+    },
+    {
+      "fix": "258 completed input rows;194 wide fold rows",
+      "issue": "D=0 validates but returns before wide fold"
+    }
+  ],
+  "review_scope": "All eight new Python files plus three protocol/docs read; existing dependencies inspected only where relevant. Complete frozen closure is a separate publisher gate.",
+  "schema": "hepta.native-fit.hia-source-review.v1",
+  "source_imports": 0,
+  "static_record_sha256": "e73b59535303a998caf0462f467fbda86ca3fbcdb8bec6ffe72941cff549b39f",
+  "status": "PASS_SOURCE_ONLY"
+}
