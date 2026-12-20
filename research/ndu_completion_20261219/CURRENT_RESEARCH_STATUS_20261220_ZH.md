@@ -38,6 +38,8 @@
 | [59395d72](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/59395d7289d05f54dd4830a0a5c2d1843af79cd3) | 同步 signed fixture 的 legal/intuition 候选顺序，并保留后继断言失败的实际错误详情；未改生产选择或目标断言 |
 | [930bc64f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/930bc64fd0802318c3f744ffb446591d106fbd99) | 将 evidence 的 66 项 required-schema 读取合为一次有界查询，保留原校验与首行语义，新增对原 SQL oracle 的完整有序结果回归；原生资格尚待结果 |
 | [02c7e2fe](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/02c7e2fe83a216ab91c56d611085fcaac5a30b32) | 在普通 signed objective 入口传递同次认证的原始 envelope、profile、context 和实际持久发布回执；opaque 借用对象与完整输入校验已通过独立静态审阅，原生整包验证另记 |
+| [45d60996](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/45d60996366ad2da9e0dd3385a03134d9fe6e0a4) | 在执行前固定原仿射 NDU 的硬预算与未决费用责任合同、公开信息控制核及单次 Fraction 检查源；随后实际检查通过，完整原件另存 |
+| [ebe9e509](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ebe9e509b278b929d79d0df110b03ea2445ba024) | 新增 provider 真正返回 Ok 后的 state 交接回归，分别拒绝三类输入替换并保留完全匹配对照；只经过独立静态审阅，原生整包结果另记 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -56,6 +58,10 @@
 随后确认并修复 utility 回执只传摘要、硬可行性未约束后续选择的问题。Agentd 现在保留同次真实 NDU receipt；全部非 abstain 候选不可行时在 utility 阶段拒绝准备；部分候选被排除时，实际 intuition 选择必须属于本次可行集合。可行但不同于 NDU advisory 的选择仍按原 policy 执行。固定 331 的实际运行中，全部非 abstain 不可行和可行非 advisory 两项新 signed 回归通过；拒绝 NDU 已排除候选的回归则在目标决策之前因测试输入的 `NonCanonicalCandidateOrder` 失败。后继 48964 只补候选排序，保留原约束和断言，运行验证须另记。普通入口、真实 encoder、异步 Cell 适配与完成同一候选的具体装配位置见[产品调用链审阅](main_integration_20261220/PRODUCT_CALL_CHAIN_AUDIT_ZH.md)；数值审阅和两项数值修复见[数值链审阅](main_integration_20261220/NUMERIC_AUDIT_AND_FIXES_ZH.md)。
 
 原始 objective 材料的实际传递缺口也已修复：普通入口以前只向 canonical provider 传编译后的 RunStart，认证阶段持有的原 envelope/profile/context 无法沿同一路径抵达 provider。02c7 的 `AgentdAuthenticatedObjectiveHandoffV1` 在认证、准入、编译、持久发布与回读、currentness 核对之后构造，字段和父模块构造器均受限；生产入口必须先比较完整 owner、envelope、profile、context，再执行原 RunStart/generation/fence 校验。合法重试保留原 durable record/publication，同时传入本次准入的实际时钟。公开 in-process provider trait 的参数发生变化，仓库外实现需要适配；wire、CLI 与 journal 格式未变。新增回归使用真实 signed ingress、SQLite/Fleet，但 observer 在取得材料后明确返回错误，不把其他 owner 证据补成 Ready。七文件经过两份独立静态审阅，尚待原生 `codex-hepta-agentd` 整包结果。
+
+后继 ebe9 的测试进一步覆盖真实 `state.validate_handoff`：同一个 signed SQLite/Fleet fixture 内，provider 返回四个 `Ok(invocation)`，分别替换 envelope、profile、context 或完整保留输入。前三项要求实际 state 返回完整替换错误；匹配对照要求越过该边界，在真正的首 owner 当前性检查返回 `FreshnessUnavailable(objective.compiler)`。每次都核对已持久捕获、没有 run admission、没有 authority 文件；provider 不自行调用待测校验。该补丁未生成后六 owner 证据，也没有执行原生测试。
+
+对其余材料的调用链审阅已明确下一步接口：cognitive 真读的公开 DTO 不包含 host 内部的 request binding，lease key 也不包含 query/request；必须在同一次真实注册时捕获完整 private lease，保留原一秒有效期。普通控制连接的原两秒窗口覆盖整个服务过程，客户端计数不能直接当持久业务身份；现有 after-NDU continuation 的借用状态也不能逃逸所属 blocking closure。prompt 枚举、真实模型 tuple、校准和评价签名仍须由各自 owner 提供。具体来源、最小阶段和缺失接口见[七 owner 材料交接审阅](main_integration_20261220/CANONICAL_OWNER_MATERIAL_HANDOFF_ZH.md)。
 
 继续完成了 native 原候选的 core 与宿主适配：显式 V2 对 Refine 使用既有真实执行路径，对 Emit 只 prepare/commit 同一候选的原字节，完整保留 native 来源与可选 usage。固定 054cc 的实际 gate 已通过三个新增 core 用例及真实 CLI 子进程的组合用例，包括重开、历史回读、模式/任务/utility 冲突与 Emit 无新执行。整个两包 gate 为 325 PASS、2 FAIL、2 TIMEOUT，不能标为通过；两项四类 journal 组合测试在共同 fixture 的来源前置条件失败，17949 已补齐五个字段，修复后验证另记。实际接线和权限、来源、费用边界见[Native exact-candidate 集成](main_integration_20261220/NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md)。
 
@@ -185,6 +191,14 @@ y=\sum_i p_i v_i+h(r-\delta y)
 唯一最优分支时，可固定已选动作索引，沿真实概率、状态、收益及 encoder 路径反传。并列点的单侧方向导数是 \(J'(\theta;d)=\max_{\pi\in I(\theta)}\nabla J_\pi(\theta)^\top d\)；一个分支的梯度不能代表所有方向。任一精确活跃分支的非零精确梯度在开参数域内给出足够小步的上升方向，但零梯度、近似 critic 或任意固定学习率不继承这个保证。小型两步模型的 Fraction 核对得到分支梯度 \(19/80\)、\(-11/80\)，五个并列方向与理论完全一致；近似内层反例则实际使精确最优值下降 \(1/1000\)。
 
 零概率时可直接对有限和求导，无需除以概率；开域内的非负光滑概率在零点有零一阶导数，参数域边界则可能有非零可行单侧导数。后继值、移动菜单和 encoder 改变可实现策略类的影响必须各自有定义。该连接支持训练接口设计，实际神经 actor 尚未达到内层最优时不能省略其应有的策略导数，也不能把有限模型的最优值等同于真实媒体模型的全局最优训练。
+
+### 原仿射控制的真实硬预算条件
+
+新增合同把已确认消耗 C、尚未结清的责任 L 和必要完成预留 m 分开，逐资源维度保持 `C + sum(L) + m <= B`。新调用必须在产生外部效果前保留真实总责任上界；部分结算只能在 `d + L_new <= L_old` 下更新；timeout、cancel 和未知账单不自动释放责任。开始收费、结束收费和 receipt 到达时点分别处理，预留/释放本身不是效用支出/退款。证明依赖实际可执行的物理上界与真实 owner 事件，不能由一个拒收超额账单的 ledger 代替。
+
+在充分公开状态及真实有限联合核下，该合同导出原有限 Bellman 证明所需的硬可行支持。接受、拒绝、未知结果保持原概率，continuation 只能依赖实际公开的后继状态；策略不能读取事件标签中尚未公开的质量或费用。独立日历条件覆盖真实等待和完成时间，最多 H 次决策不把强制完成变成免费吸收。
+
+固定 45d60996 后的一次 Fraction 检查已实际通过：完整路径收费流与 affine Bellman 均得 REFINE=`109/320`，STOP=`7/20`，应选择 STOP；只保留接受样本、漏掉拒绝费用或延后开始费三种错误目标都会改选 REFINE。两个资源的 14 个责任状态通过检查，错误释放未知账单会允许总暴露 `(13/16, 9)` 超过预算 `(5/8, 7)`。checker 内部 wall 为 0.000386550 秒，含进程启动的子进程为 0.029153525 秒，二者嵌套；这是一个人工精确算例，尚不替代真实模型和账务部署。见[完整合同与证明](main_integration_20261220/AFFINE_BUDGET_LIABILITY_CONTRACT_ZH.md)及[单次运行原件](main_integration_20261220/affine_budget_liability_20261220/EXECUTION_REPORT_ZH.md)。
 
 ## 4. Merton 类比怎样成为实际控制
 

@@ -21,4 +21,8 @@
 
 如果 fmt/fix 改变字节，先审阅完整后像并发布后继提交；不能把脏工作树称作原 930，不能先运行 helper/tests 再补源码身份。后续 helper、evidence 整包和原两项未插桩 objective 用例各自以实际固定源码、549 输入与真实构建回执运行，保持原断言、工作量、durability、watchdog、单线程及零重试。
 
+`STATIC_EXPECTED_SOURCE_MANIFEST_930.json` 是固定 Git blob 推导的 549 项预期输入，104,371 字节、SHA-256 `4d305d62958eedf7149d11c6ab4fca61ca23d2b5467b66aa2cd647f96960e7cb`。它不是原生前置检查结果，也不覆盖全部外部编译器或缓存输入。准备后实际保存的 before/after 和 helper 回执仍须独立取得。
+
+`EVIDENCE_930_GATE_DRIVER.py` 是已审阅的 8,391 字节原脚本，SHA-256 `45f9c587e896602da90c083fcd0bad9db19ba8f17fbd1385f8b5e6375818f9e9`。工作区恢复后，其持久目录中的字节完整保留并再次核对；未使用按记忆重写的候选。它仅允许 evidence 整包与原两个 objective 精确用例这两个选择，核对 549 去重输入、全部 56 个 evidence tracked 路径、合格 helper、原 observer/launcher、锁及前后身份。当前公开该执行门不预填测试结果。
+
 所有私有路径、launch nonce 和完整原始工具对象留在 operator 私有回收包；公开结果另提供声明明确的脱敏表示。当前这一提交只冻结执行合同，实际结果随后分别发布。
