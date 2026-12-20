@@ -8,6 +8,7 @@ use std::io;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -133,7 +134,7 @@ impl DurableLedger {
             header
         };
         file.seek(SeekFrom::Start(0))?;
-        file.write_all(&header)
+        crate::durable_io::write_all(&mut file, &header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
@@ -216,8 +217,7 @@ impl DurableLedger {
         if self.file.seek(SeekFrom::End(0))? != self.durable_length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.file
-            .write_all(&frame)
+        crate::durable_io::write_all(&mut self.file, &frame)
             .and_then(|()| self.file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         let receipt = self

@@ -9,6 +9,7 @@ use std::fs::File;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -73,7 +74,7 @@ impl LedgerWitnessStore {
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
         file.seek(SeekFrom::Start(0))?;
-        file.write_all(&header)
+        crate::durable_io::write_all(&mut file, &header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
@@ -208,7 +209,7 @@ impl LedgerWitnessStore {
         if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        file.write_all(&frame)
+        crate::durable_io::write_all(file, &frame)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
