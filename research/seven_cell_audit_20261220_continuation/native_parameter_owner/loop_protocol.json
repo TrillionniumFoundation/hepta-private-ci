@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.native-parameter-owner-loop.v1",
+  "scope": "finite known-family identification and Python owner integration; not autonomous RSI, Rust Agentd, seven learning cells, or live state migration",
+  "namespace": "hepta.native-parameter-owner.20261220.loop-v1",
+  "forward": {
+    "library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+    "state_scale": 16777216,
+    "coefficient_scale": 256,
+    "drive_scale": 4096,
+    "time_scale": 256,
+    "time_unit_us": 256000,
+    "max_gap_us": 512000,
+    "state_radius": 8,
+    "rounding": "nearest ties toward positive infinity",
+    "forcing": "current observation right endpoint"
+  },
+  "native_fit": {
+    "runtime_sha256": "2a2fde0fcd32f496b76ca97b430fd1e71828b43040ce1604c48855d64af0fa81",
+    "library_name": "libtemporal_identification_q8.so",
+    "library_sha256": "7e89c44cc7610a9b27398a2e395bf06cb3e80efa32be7bffc9362e2805501356",
+    "build_result_sha256": "b240cfef9e8af5bcc01396734ac78e7877a9fd0f0a89845ca921fe0b5bf97a99",
+    "source_manifest_sha256": "9434eecae867f22ae043eff3b5829d9bd1dbc2ed58f6fe0f3140c4d98a3f12ac",
+    "input": "actual retained owner Hx,Hy,Zx,Zy,T,Ux,Uy rows packed as <iiiiHhh>",
+    "workspace": "<QHhI>: count, source L, source O, version 1",
+    "output_bytes": 80,
+    "candidate": "consume coefficients returned by the actual native kernel; never substitute a reference estimate",
+    "no_update": "status 0 or successful candidate coefficients identical to source; retain observations, create no successor"
+  },
+  "data": {
+    "generator": "SHA256 namespace/case/role/episode/step counter; fixed modulo mapping, not a claim of ideal IID sampling",
+    "training_rows": 64,
+    "evaluation_episodes": 8,
+    "evaluation_steps_per_episode": 16,
+    "ordinary_ticks_q8": [64, 512],
+    "drive_q12": [-4096, 4096],
+    "initial_state_q24": [0, 0],
+    "teacher": "independent physical-unit Fraction backward-Euler solve, rounded once to Q24 at each transition",
+    "roles": ["train", "evaluation", "serve"],
+    "no_resampling_or_threshold_adaptation": true,
+    "zero_time_in_evaluation": false
+  },
+  "cases": {
+    "adopt": {"source": [64, 0], "training_teacher": [192, 128], "evaluation_teacher": [192, 128], "zero_training_time": false, "intended_branch": "ADOPT"},
+    "hold-shift": {"source": [64, 0], "training_teacher": [512, -768], "evaluation_teacher": [64, 0], "zero_training_time": false, "intended_branch": "HOLD"},
+    "no-information": {"source": [64, 0], "training_teacher": [192, 128], "evaluation_teacher": [192, 128], "zero_training_time": true, "intended_branch": "NoUpdate"}
+  },
+  "observation_owner": {
+    "retention": "all external H/Z/T/U and provenance are committed as the training PopulationSessions request payload before 64 actual source step calls",
+    "binding": "each committed step receipt binds the session digest; extract labels only from the resumed retained request after checking exact event, step ID, clock, source identity, row count and receipt",
+    "consumption": "all 64 committed observation references, original payload/receipt bytes, source identity and epoch are validated and consumed in the original adoption transaction",
+    "authority": "trusted host supplies external teacher observations; owner persistence does not authenticate environmental truth"
+  },
+  "evaluation": {
+    "profile": "fresh-state-rollout-sse-v1",
+    "native_prediction": "source and candidate each roll their own actual native hidden state from zero on each new episode",
+    "baseline": "zero-output states on the same 128 nonzero-time targets",
+    "acceptance": "candidate SSE < source SSE AND 4*candidate SSE <= 3*source SSE AND candidate SSE < zero-output SSE",
+    "comparison": "exact Python integers over all 256 Q24 state coordinates; no floating gate",
+    "report": ["integer SSE", "MSE in physical units", "maximum absolute Q24 coordinate error", "all native predicted states", "actual native calls and nanoseconds"],
+    "qualification": "exact source identity, candidate identity and externally pinned independent EVALUATION record; no inherited qualification"
+  },
+  "stages": ["prepare and fit", "external INDEX pin", "fresh evaluation", "external EVALUATION pin", "actual owner admission or HOLD/NoUpdate", "external ADMISSION pin", "separate-process cold restore and complete replay"],
+  "serving": {
+    "old_request": "opened before fitting; no serving observation is added before the training frontier is captured",
+    "new_request": "opened after admission with the actual retained current identity",
+    "cold": "reload immutable parameter artifacts, original request clock/origin and retained state; preserve both original and retry receipts",
+    "replay": "two warm receipts replay after restart and both new cold receipts replay in full, with zero additional native calls",
+    "state_migration": false
+  }
+}
