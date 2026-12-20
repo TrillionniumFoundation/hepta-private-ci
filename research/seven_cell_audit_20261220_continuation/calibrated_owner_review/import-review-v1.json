@@ -1,0 +1,138 @@
+{
+  "accepted": true,
+  "candidate_alpha": 0.13972117744220622,
+  "checker_path": "/tmp/hepta-cell-continuation-1d6dbe589671/calibrated_owner_review/check_retained.py",
+  "checker_sha256": "b6a14b64fc96734da90339d34acf162706f57851a57a7dc7d7931a233abd9984",
+  "cold_process_evidence": "four separate retained subprocess argv/launch/exit/log records plus restored nonzero old state; namespace-local PIDs may repeat",
+  "completed_dense_mac": 1303980,
+  "consumed_observation_batches": 4,
+  "exact_replays_verified": 3,
+  "external_pins": [
+    "33fa95a96d933cca1ee464852e24865ab6abd84512a7b5c683e1d9a1f38872e8",
+    "88e1f3cdd740a9511a54e30bf3e61c5007a8d2b507f4294b7353e2cfbe2e166e",
+    "b3c5d6463b6457583e98ecae753e1a41f1f2feefe1f1e7a4c9e8fc4ddc5d1391",
+    "39a1c21a98cbaa5b17e26dc683ea2db0c0f345c9619cb904abbf5fe731206489"
+  ],
+  "frozen": "/workspace/scratch/1d6dbe589671/continuation_20261220/calibrated_owner/source_frozen_v1",
+  "max_score_recompute_error": 0.0,
+  "mean_nll": {
+    "candidate": 0.6704247272974151,
+    "source": 0.8083915598391322,
+    "uniform": 0.6931471805599453
+  },
+  "mode": "import",
+  "note": "Read-only evidence review; no implementation import, model call, or new labels. PID checks supplement retained state and outer launch receipts.",
+  "outer_stage_wall_seconds": [
+    1.1782860769999388,
+    0.9554750509996666,
+    0.7052212910002709,
+    0.7370153979991301
+  ],
+  "panels": [
+    {
+      "family": 0,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.2461675533538346,
+          "error": 0.53125,
+          "nll": 0.6852493708505168
+        },
+        "source": {
+          "brier": 0.33162755801582927,
+          "error": 0.53125,
+          "nll": 0.9571314008291589
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.46875,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 0
+    },
+    {
+      "family": 1,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.23139978027770197,
+          "error": 0.359375,
+          "nll": 0.6545893657956885
+        },
+        "source": {
+          "brier": 0.2565548301174875,
+          "error": 0.359375,
+          "nll": 0.7630826888734913
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.59375,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 0
+    },
+    {
+      "family": 0,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.24879964118854808,
+          "error": 0.5,
+          "nll": 0.6907895921395729
+        },
+        "source": {
+          "brier": 0.2887359523353955,
+          "error": 0.5,
+          "nll": 0.8471710888849336
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.515625,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 1
+    },
+    {
+      "family": 1,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.2294398511865634,
+          "error": 0.40625,
+          "nll": 0.6510705804038821
+        },
+        "source": {
+          "brier": 0.2365539400787866,
+          "error": 0.40625,
+          "nll": 0.6661810607689451
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.546875,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 1
+    }
+  ],
+  "rejections_verified": 5,
+  "released_rows": 256,
+  "root": "/workspace/scratch/1d6dbe589671/continuation_20261220/calibrated_owner/import-v1",
+  "source_operator_calls": 38,
+  "stage_pids": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "stage_wall_seconds": [
+    0.565779461,
+    0.163610525,
+    0.304381934,
+    0.181500383
+  ],
+  "status": "PASS"
+}

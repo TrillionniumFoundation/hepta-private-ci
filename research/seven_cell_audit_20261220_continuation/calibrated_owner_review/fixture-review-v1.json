@@ -1,0 +1,94 @@
+{
+  "accepted": true,
+  "candidate_alpha": 0.25,
+  "checker_path": "/tmp/hepta-cell-continuation-1d6dbe589671/calibrated_owner_review/check_retained.py",
+  "checker_sha256": "b6a14b64fc96734da90339d34acf162706f57851a57a7dc7d7931a233abd9984",
+  "cold_process_evidence": "four separate retained subprocess argv/launch/exit/log records plus restored nonzero old state; namespace-local PIDs may repeat",
+  "completed_dense_mac": 655788,
+  "consumed_observation_batches": 2,
+  "exact_replays_verified": 3,
+  "external_pins": [
+    "de625d33e45a3acc4e10c32a2cff43ed66d7287ae3eef782444708ab6fab5b11",
+    "ae7b724947c0e1e1e3282121896165310ef5eb5c08fa2674c1ec2593ca066c19",
+    "a87816b35ddabe4513eceee1d8a1709cd4d655b319df46ef8e521cbd50b6c194",
+    "b5d683a4b4c967bf7080d304bef8314b252d1bba673e9a4a6c7337e26f96d2cd"
+  ],
+  "frozen": "/workspace/scratch/1d6dbe589671/continuation_20261220/calibrated_owner/source_frozen_v1",
+  "max_score_recompute_error": 0.0,
+  "mean_nll": {
+    "candidate": 0.5672014115001776,
+    "source": 1.0321296720068744,
+    "uniform": 0.6931471805599453
+  },
+  "mode": "fixture",
+  "note": "Read-only evidence review; no implementation import, model call, or new labels. PID checks supplement retained state and outer launch receipts.",
+  "outer_stage_wall_seconds": [
+    0.7005898620009248,
+    0.5031367940009659,
+    0.5951429369997641,
+    0.8246406090001983
+  ],
+  "panels": [
+    {
+      "family": 0,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.18884994182192416,
+          "error": 0.25,
+          "nll": 0.5658862200891841
+        },
+        "source": {
+          "brier": 0.24100111325695023,
+          "error": 0.25,
+          "nll": 1.0287389465598562
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.5,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 0
+    },
+    {
+      "family": 0,
+      "rows": 64,
+      "scores": {
+        "candidate": {
+          "brier": 0.18998749161409087,
+          "error": 0.25,
+          "nll": 0.568516602911171
+        },
+        "source": {
+          "brier": 0.2416214572563959,
+          "error": 0.25,
+          "nll": 1.035520397453893
+        },
+        "uniform": {
+          "brier": 0.25,
+          "error": 0.5,
+          "nll": 0.6931471805599453
+        }
+      },
+      "task": 1
+    }
+  ],
+  "rejections_verified": 5,
+  "released_rows": 128,
+  "root": "/workspace/scratch/1d6dbe589671/continuation_20261220/calibrated_owner/fixture-v1",
+  "source_operator_calls": 22,
+  "stage_pids": [
+    5,
+    5,
+    5,
+    5
+  ],
+  "stage_wall_seconds": [
+    0.217327242,
+    0.104362606,
+    0.198728233,
+    0.181902508
+  ],
+  "status": "PASS"
+}

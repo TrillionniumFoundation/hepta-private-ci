@@ -1,0 +1,95 @@
+{
+  "files": [
+    {
+      "bytes": 20391,
+      "name": "check_retained.py",
+      "sha256": "b6a14b64fc96734da90339d34acf162706f57851a57a7dc7d7931a233abd9984"
+    },
+    {
+      "bytes": 2685,
+      "name": "check_original_profile.py",
+      "sha256": "aa73582968d7e756ed7d08347f494cd9984cf80599ca3efca0a7b8182ace98df"
+    },
+    {
+      "bytes": 2702,
+      "name": "fixture-review-v1.json",
+      "sha256": "73653fb22434fa2c5bd15fffca39b8c8e1097de9f9b4845ff9df4f6da9c69c08"
+    },
+    {
+      "bytes": 3702,
+      "name": "import-review-v1.json",
+      "sha256": "1d23481317f8ab66acf148484760e9723f30f65d1719cc3f89637b5c74b632b3"
+    },
+    {
+      "bytes": 659,
+      "name": "original-profile-review-v1.json",
+      "sha256": "fbfdbecf2ca1b2a8872a85a22282ee61c57d7428ffecee18558e03a3f904d95c"
+    }
+  ],
+  "formal_artifacts_modified": false,
+  "preserved_partial_checker": "check_retained.partial-enospc.txt",
+  "results": {
+    "fixture": {
+      "candidate_alpha": 0.25,
+      "candidate_identity": "551a173e9c12c718b7a88e41c7f2196c4247bc1a2fcc6719fde39464cbee93cb",
+      "completed_dense_mac": 655788,
+      "mean_brier": {
+        "candidate": 0.18941871671800753,
+        "source": 0.24131128525667306,
+        "uniform": 0.25
+      },
+      "mean_error": {
+        "candidate": 0.25,
+        "source": 0.25,
+        "uniform": 0.5
+      },
+      "mean_nll": {
+        "candidate": 0.5672014115001776,
+        "source": 1.0321296720068744,
+        "uniform": 0.6931471805599453
+      },
+      "outer_stage_wall_seconds": [
+        0.7005898620009248,
+        0.5031367940009659,
+        0.5951429369997641,
+        0.8246406090001983
+      ],
+      "source_identity": "f01f22fc6436d290f480f4b6a44a29f2d2a9710124b84aa7fa340f62e7e321d2",
+      "source_operator_calls": 22,
+      "status": "PASS"
+    },
+    "import": {
+      "candidate_alpha": 0.13972117744220622,
+      "candidate_identity": "4299484a7ebebdb6c8f900fa43b9f5d280fbb0df605f4a5ef39dcc0a6e0d467b",
+      "completed_dense_mac": 1303980,
+      "mean_brier": {
+        "candidate": 0.23895170650166203,
+        "source": 0.2783680701368747,
+        "uniform": 0.25
+      },
+      "mean_error": {
+        "candidate": 0.44921875,
+        "source": 0.44921875,
+        "uniform": 0.53125
+      },
+      "mean_nll": {
+        "candidate": 0.6704247272974151,
+        "source": 0.8083915598391322,
+        "uniform": 0.6931471805599453
+      },
+      "outer_stage_wall_seconds": [
+        1.1782860769999388,
+        0.9554750509996666,
+        0.7052212910002709,
+        0.7370153979991301
+      ],
+      "source_identity": "a0cdd71408d30b96c31eab39e34f85c8384b7d8ac98a3e6ff4d7596893535508",
+      "source_operator_calls": 38,
+      "status": "PASS"
+    }
+  },
+  "root_source_freeze_sha256": "c74ca05440c730a1685a159d7589a9d7cd649375527da8a479d8f1c19bcd7451",
+  "scope": "independent read-only scores/owner state/receipt/provenance review; no implementation imports, forward calls or new labels",
+  "source_commit": "ee3002d960606abb8ab7ff57e0961e7bbcbac128",
+  "status": "PASS"
+}
