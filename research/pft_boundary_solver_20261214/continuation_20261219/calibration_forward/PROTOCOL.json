@@ -1,0 +1,88 @@
+{
+  "id": "pft-calibration-forward-20261219-v1",
+  "status": "preregistered_before_candidate_forward",
+  "original_profile": "pft.pythia14m.natural-readout.v1",
+  "original_protocol_blob": "83c79896d3411dfa47125d8ae3e2651ee86d9c48",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "model_storage_dtype": "F16",
+  "model_runtime_dtype": "F32",
+  "device": "cpu",
+  "threads": 4,
+  "batch": 16,
+  "context": 128,
+  "features": 128,
+  "writable_classes": 846,
+  "vocabulary": 50304,
+  "tau": 1e-08,
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "original_worker_sha256": {
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450",
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+  },
+  "ray_protocol_id": "pft-ce-ray-cache-20261219-recovered-v3-f16",
+  "ray_source_sha256": {
+    "run_cache_ray.py": "ef738ec8afe9aaff7ad4639a7ff1397889af0771ff2bd7bb6e80287a7a5d186d",
+    "PROTOCOL.json": "9ad23bb3273ddac7d1cb3e8cb4fe89069c1f0a679cbaef53c1cf913e8b1544ce",
+    "ce_ray.py": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+    "curvature_gap.py": "49b6ae47a1bf2bfe968248229df930f256aea327ab0f8d8ba1c5323832cdc7d0",
+    "preservation_interval.py": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a"
+  },
+  "ray_input_sha256": {
+    "training": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+    "calibration": "4fcb56b23ea5ba5f3e489ec245e013d8f7327f64338b92412e6567e18debd5b1",
+    "direction": "9bad8f72896bf27233131eeae5d2a46d15a1d14eab57f5bb838fb19db6fe75a5"
+  },
+  "proposal_order": [
+    "N_rho1e-06_beta16",
+    "Q_parent_gradient"
+  ],
+  "source_provenance": {
+    "original_worker": "continuation_20261217/fresh_model/worker; exact SOURCE_FREEZE pins",
+    "input_manifest": "continuation_20261217/fresh_model/PREPARATION_RECEIPT.json",
+    "model_regular_path": "/home/qian-qi/models/116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1__model.safetensors",
+    "config_path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+    "inputs_directory": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs",
+    "source_commit_for_ray": "5f8e1ce14e0a832171eed07a24d10fb2e737f95e",
+    "ray_result_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/cache_run_v3_f16/RESULT.json"
+  },
+  "semantics": "Parent and both fixed ray candidates receive actual canonical GPTNeoXForCausalLM forward, complete 128-token backbone and last-token full-vocabulary head via logits_to_keep=1. No cached hidden reuse. The original pinned load_model and ParentIdentity code is reused unchanged.",
+  "installation": "Original F32 model receives RN64(parent_F32+delta_F64) then RN32 rows. Exact installed word readback and, when present, equality with frozen artifact rows/effective delta are required. ParentIdentity restores in finally and verifies head, nonwritable rows and all other parameters. Model files are only read and rehashed.",
+  "scope": "Previously exposed calibration labels/contexts only. Never open any train/test/final NPZ or previous final outcome. Report both candidates without choosing one. Descriptive NLL/accuracy/KL/preservation outcomes are not new holdout gains or deployment guarantees.",
+  "error_scope": "Actual-versus-affine error is a measurement for these rows and these two installed points only, not a uniform-alpha rounding bound or unseen-input guarantee.",
+  "resource_plan": {
+    "calibration_prompts": 1920,
+    "calibration_input_token_visits": 245760,
+    "canonical_calibration_calls": 120,
+    "additional_original_loader_backbone_probes": 2,
+    "additional_original_loader_input_token_visits": 32,
+    "suggested_timeout_seconds": 900,
+    "suggested_memory_max_bytes": 8589934592
+  },
+  "environment": "The new run requires torch==2.13.0+cpu and transformers==4.57.3. Its CPU Torch build differs from historical 2.13.0+rocm10.0.0; historical runtime qualification and numerical error budgets are not transferred. Actual numpy/safetensors and loader parity are recorded. The missing rocm10 interpreter and unusable system3.12 ML dependencies were documented before root began a dedicated forward_venv installation.",
+  "failure_semantics": "Retain STARTED, completed parent/proposal artifacts and FAILED diagnostics. No completed RESULT on runtime exception or missing restoration; no automatic retry or metric-based candidate selection.",
+  "ray_result_sha256": "d9973491917be4c25519be0db87f7565db82ec373d47eaf7153183e5ee638a57",
+  "candidate_artifacts": {
+    "N_rho1e-06_beta16": {
+      "sha256": "db00e7bed07a57e5e7dea1178c627eeb08fc23a4545ccffac59c578e7f5e7710",
+      "file_bytes": 1608750
+    },
+    "Q_parent_gradient": {
+      "sha256": "d2e0bdc1989880eec1153d40247d554684e394697fc44b1ae15be5a95d1c2c79",
+      "file_bytes": 1608785
+    }
+  },
+  "required_torch": "2.13.0+cpu",
+  "historical_torch": "2.13.0+rocm10.0.0",
+  "historical_runtime_qualification_transferred": false
+}
