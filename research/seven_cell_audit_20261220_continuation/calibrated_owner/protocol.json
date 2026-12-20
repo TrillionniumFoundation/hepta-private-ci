@@ -28,6 +28,21 @@
     "source_mem_margin": "4 times first numeric coordinate; the actual independently initialized GRU is also executed",
     "data": "balanced plus/minus one first coordinate; Gaussian remaining coordinates; shuffled quarter-error labels balanced within sign; finite functional fixture only"
   },
+  "fixture-hold": {
+    "purpose": "complete selected-candidate HOLD functional branch; no research case selection or alpha fitting",
+    "source_seed": 8261221,
+    "input_seed": 8261222,
+    "candidate_alpha": 0.0,
+    "rejected_alpha": 0.0,
+    "rows_per_panel": 64,
+    "tasks": [0, 1],
+    "families": [0],
+    "source_mem_margin": "4 times first numeric coordinate; the actual independently initialized GRU is also executed",
+    "data": "balanced plus/minus one first coordinate; Gaussian remaining coordinates; shuffled quarter-error labels balanced within sign; finite functional fixture only",
+    "expected_selected_status": "HOLD",
+    "expected_state": "source remains active; training generation and logical epoch stay zero; original input observations remain unused; old and new requests execute source after cold restart",
+    "gate": "the unchanged independent admission gate decides; alpha zero produces uniform probabilities and cannot satisfy its strict improvement over uniform"
+  },
   "import": {
     "selection": "fixed first seed and first correlation, Coupled8 selected model, independent of confirmation outcomes",
     "seed": 2026122081,

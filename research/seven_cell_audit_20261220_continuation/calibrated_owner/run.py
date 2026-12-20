@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("prepare", "evaluate", "admit", "cold"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=("fixture", "import"))
+    parser.add_argument("--mode", choices=("fixture", "fixture-hold", "import"))
     parser.add_argument("--study", type=Path)
     parser.add_argument("--original-tree", type=Path)
     parser.add_argument("--index-sha256")

@@ -30,7 +30,7 @@ def prepare(output, mode, study=None, original_tree=None):
     owner, factory, readout_mac = None, None, 0
     try:
         p, manifest = read(HERE / "protocol.json"), sources()
-        if mode not in ("fixture", "import"):
+        if mode not in ("fixture", "fixture-hold", "import"):
             raise ValueError("unknown preparation mode")
         write_json(output / "PROTOCOL.json", p)
         write_json(output / "SOURCE.json", manifest)

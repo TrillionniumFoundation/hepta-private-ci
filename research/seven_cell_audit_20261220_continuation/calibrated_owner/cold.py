@@ -7,7 +7,7 @@ from artifacts import clock, elapsed, load, pinned, read, sha, sources, write_js
 from hepta_cells.component_types import digest
 from hepta_cells.lifecycle import CellOwner
 from hepta_cells.population_session import PopulationSessions
-from owner_support import loader, state_image
+from owner_support import loader, partition, state_image
 
 
 def retained_state(owner, session, cell_id):
@@ -133,6 +133,40 @@ def cold(output, index_pin, admission_pin):
             raise ValueError(
                 "cold continuation changed the admitted observation consumption"
             )
+        unused = set(
+            owner._population.observations(cell_id, models["source"].identity, 0)
+        )
+        expected_unused = {
+            tuple(row)
+            for row in admission["unused_source_observations_after_transition"]
+        } | {
+            (requests["old"].partition(cell_id).digest, "warm"),
+            (requests["old"].partition(cell_id).digest, "cold"),
+        }
+        if not admission["accepted"]:
+            expected_unused.add((requests["new"].partition(cell_id).digest, "cold"))
+        status = owner.status(partition(cell_id))
+        current = owner.db.execute(
+            "SELECT identity,epoch FROM population_current WHERE cell_id=?", (cell_id,)
+        ).fetchone()
+        version = {
+            "identity": digest(json.loads(current["identity"])),
+            "logical_epoch": current["epoch"],
+            "training_generation": status["epoch"],
+        }
+        if (
+            unused != expected_unused
+            or digest(status["identity"]) != expected["new"].identity.digest
+            or version != admission["version_after"]
+        ):
+            raise ValueError(
+                "cold continuation changed the active version or unused observation set"
+            )
+        original = {
+            tuple(row) for row in admission["unused_source_observations_before"]
+        }
+        if unused & original != (set() if admission["accepted"] else original):
+            raise ValueError("cold continuation lost original unconsumed observations")
         if sources() != read(output / "SOURCE.json"):
             raise ValueError("cold inference implementation changed")
         record = {
@@ -141,6 +175,11 @@ def cold(output, index_pin, admission_pin):
             "index_sha256": index_pin,
             "admission_sha256": admission_pin,
             "admission_status": admission["status"],
+            "active_version": version,
+            "unused_source_observation_keys": [list(row) for row in sorted(unused)],
+            "original_observations_still_unused": [
+                list(row) for row in sorted(unused & original)
+            ],
             "before_states": before,
             "after_states": after,
             "receipts": receipts,

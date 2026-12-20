@@ -1,5 +1,6 @@
 """Apply only the externally pinned, independent admission to the real owner."""
 
+import json
 from dataclasses import asdict
 
 from artifacts import (
@@ -93,7 +94,20 @@ def admit(output, index_pin, evaluation_pin):
             raise ValueError("old request no longer retains its original combination")
         part, source = partition(p["cell_id"]), models["source"]
         status = owner.status(part)
-        if digest(status["identity"]) != source.identity.digest or status["epoch"] != 0:
+        current = owner.db.execute(
+            "SELECT identity,epoch FROM population_current WHERE cell_id=?",
+            (p["cell_id"],),
+        ).fetchone()
+        version_before = {
+            "identity": digest(json.loads(current["identity"])),
+            "logical_epoch": current["epoch"],
+            "training_generation": status["epoch"],
+        }
+        if digest(status["identity"]) != source.identity.digest or version_before != {
+            "identity": source.identity.digest,
+            "logical_epoch": 0,
+            "training_generation": 0,
+        }:
             raise ValueError("owner source already changed before admission")
         observations = read(output / "OBSERVATIONS.json")
         expected_observations = {
@@ -155,6 +169,10 @@ def admit(output, index_pin, evaluation_pin):
             )
         )
         accepted = decisions["candidate"]["accepted"]
+        if index["mode"] == "fixture-hold" and accepted:
+            raise ValueError(
+                "alpha-zero fixture unexpectedly passed the unchanged admission gate"
+            )
         transition = None
         if accepted:
             transition = owner.adopt(
@@ -185,12 +203,39 @@ def admit(output, index_pin, evaluation_pin):
             raise ValueError(
                 "adoption changed the pinned old request or consumed a different observation set"
             )
-        new = sessions.open("after-admission", old.payload)
         active = models["candidate"] if accepted else source
+        unused_after = set(
+            owner._population.observations(p["cell_id"], source.identity, 0)
+        )
+        status = owner.status(part)
+        current = owner.db.execute(
+            "SELECT identity,epoch FROM population_current WHERE cell_id=?",
+            (p["cell_id"],),
+        ).fetchone()
+        version_after = {
+            "identity": digest(json.loads(current["identity"])),
+            "logical_epoch": current["epoch"],
+            "training_generation": status["epoch"],
+        }
         if (
-            new.snapshot["bindings"][p["cell_id"]]["identity_digest"]
-            != active.identity.digest
+            unused_after != (set() if accepted else expected_observations)
+            or digest(status["identity"]) != active.identity.digest
+            or version_after
+            != {
+                "identity": active.identity.digest,
+                "logical_epoch": int(accepted),
+                "training_generation": int(accepted),
+            }
         ):
+            raise ValueError(
+                "admission changed the wrong version or unused observation set"
+            )
+        new = sessions.open("after-admission", old.payload)
+        if new.snapshot["bindings"][p["cell_id"]][
+            "identity_digest"
+        ] != active.identity.digest or new.snapshot["bindings"][p["cell_id"]][
+            "logical_epoch"
+        ] != int(accepted):
             raise ValueError("new request did not pin the admitted combination")
         warm = old.step(p["cell_id"], "warm", old.payload)
         if (
@@ -252,8 +297,14 @@ def admit(output, index_pin, evaluation_pin):
             "accepted": accepted,
             "qualification": asdict(qualifications["candidate"]),
             "transition_checkpoint": transition,
+            "version_before": version_before,
+            "version_after": version_after,
             "consumed_observations": len(consumed),
             "consumed_observation_keys": [list(row) for row in sorted(consumed)],
+            "unused_source_observations_before": [list(row) for row in sorted(unused)],
+            "unused_source_observations_after_transition": [
+                list(row) for row in sorted(unused_after)
+            ],
             "old_request": old.snapshot,
             "new_request": new.snapshot,
             "warm_receipt": warm,

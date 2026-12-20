@@ -31,8 +31,8 @@ def original_sources(tree, record):
 
 def create_source(root, p, mode, study=None, original_tree=None):
     destination = root / "models"
-    if mode == "fixture":
-        spec = p["fixture"]
+    if mode in ("fixture", "fixture-hold"):
+        spec = p[mode]
         base, seed = {"hidden_dim": 6, "episode_length": 6}, spec["source_seed"]
         mem, pred = initial_pair(base, seed)
         weights = np.zeros((11, 2))
@@ -51,6 +51,8 @@ def create_source(root, p, mode, study=None, original_tree=None):
         )
         row = save_model_pair(destination, "source", pair)
         origin = {"kind": "predeclared-functional-fixture", "alpha_fitted": False}
+        if mode == "fixture-hold":
+            origin["purpose"] = "selected-candidate-HOLD functional branch"
         alpha = spec["candidate_alpha"]
     elif mode == "import":
         spec, study = p["import"], Path(study)
