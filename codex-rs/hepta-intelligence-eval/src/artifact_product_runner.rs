@@ -173,10 +173,10 @@ pub struct ProductArtifactComparisonInputsV1 {
 /// observed behavior/outcomes, and report the identities actually used. Hash
 /// agreement cannot prove this behavior. Existing inference owners must enforce
 /// their budgets and source grants; this synchronous adapter cannot interrupt IO.
-/// Exact-plan retries may call this provider again under the original
-/// IdempotentReplay contract. The adapter's execution owner must define random
-/// seeds, tool/environment state and retry behavior; this interface promises
-/// neither exactly-once inference nor independent observations on replay.
+/// Exact-plan replay does not call `release_after_consumption` again: the product
+/// runner refuses a previously consumed plan before another holdout release.
+/// The adapter's execution owner still defines random seeds, tool/environment
+/// state and external effects; this interface promises no exactly-once inference.
 pub trait ProductArtifactHoldoutProviderV1 {
     /// Identify the held-out cohort without exposing its observations.
     fn manifest_digest(&mut self) -> Result<Digest32, ProductProviderErrorV1>;
@@ -218,7 +218,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
     /// Compare exact policy artifacts through the existing fenced owner and
     /// estimator. Preflight failures consume nothing. Adapter failures after
     /// consumption retain the CAS anchor and return no evaluation receipt.
-    /// The original exact-plan IdempotentReplay path may invoke the adapter again.
+    /// Exact-plan replay is refused before this adapter releases observations again.
     /// Successful receipts follow the original qualification/signature/sink path;
     /// TemporalEvaluationReceipt.model_digest retains its nuisance-model meaning.
     pub fn evaluate_artifact_temporal_comparison<P: ProductArtifactHoldoutProviderV1>(
