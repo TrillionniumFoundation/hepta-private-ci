@@ -24,6 +24,7 @@ workspace = true
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
+codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
 codex-hepta-agentd = { path = "../hepta-agentd", default-features = false }
@@ -44,6 +45,7 @@ sha2 = { workspace = true }
 
 [dev-dependencies]
 codex-utils-cargo-bin = { workspace = true }
+pretty_assertions = { workspace = true }
 core_test_support = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
 

@@ -320,30 +320,8 @@ impl<D: ModelDriver> InferenceWorker<D> {
         model_id: &str,
         request: WorkerRequest,
     ) -> Result<InferenceExecutionObservation, Error> {
-        self.validate_current_grant(now_ms)?;
-        validate_identity(model_id, "model")?;
-        validate_request(now_ms, &request)?;
-        if self.active_requests.contains_key(&request.request_id) {
-            return Err(Error::RequestCapacity);
-        }
-        let request_limit = self.grant.maximum_active_requests.min(MAX_ACTIVE_REQUESTS);
-        if self.active_requests.len() >= request_limit {
-            return Err(Error::RequestCapacity);
-        }
+        self.validate_run_request(now_ms, model_id, &request)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
-        if request.model_digest != loaded.manifest.model_digest
-            || request.reservation_model_digest != loaded.manifest.model_digest
-        {
-            return Err(Error::ModelMismatch);
-        }
-        if request.maximum_tokens > loaded.manifest.maximum_tokens
-            || request.maximum_tokens > request.reservation_maximum_tokens
-        {
-            return Err(Error::TokenLimit);
-        }
-        if request.payload_digest != request.lease_payload_digest {
-            return Err(Error::PayloadMismatch);
-        }
         if request.cancelled {
             return Ok(InferenceExecutionObservation {
                 request_id: request.request_id,
@@ -449,6 +427,39 @@ impl<D: ModelDriver> InferenceWorker<D> {
             worker_generation: self.generation,
             terminal_observed: true,
         })
+    }
+
+    fn validate_run_request(
+        &self,
+        now_ms: u64,
+        model_id: &str,
+        request: &WorkerRequest,
+    ) -> Result<(), Error> {
+        self.validate_current_grant(now_ms)?;
+        validate_identity(model_id, "model")?;
+        validate_request(now_ms, request)?;
+        if self.active_requests.contains_key(&request.request_id) {
+            return Err(Error::RequestCapacity);
+        }
+        let request_limit = self.grant.maximum_active_requests.min(MAX_ACTIVE_REQUESTS);
+        if self.active_requests.len() >= request_limit {
+            return Err(Error::RequestCapacity);
+        }
+        let loaded = self.models.get(model_id).ok_or(Error::ModelNotLoaded)?;
+        if request.model_digest != loaded.manifest.model_digest
+            || request.reservation_model_digest != loaded.manifest.model_digest
+        {
+            return Err(Error::ModelMismatch);
+        }
+        if request.maximum_tokens > loaded.manifest.maximum_tokens
+            || request.maximum_tokens > request.reservation_maximum_tokens
+        {
+            return Err(Error::TokenLimit);
+        }
+        if request.payload_digest != request.lease_payload_digest {
+            return Err(Error::PayloadMismatch);
+        }
+        Ok(())
     }
 
     fn validate_current_grant(&self, now_ms: u64) -> Result<(), Error> {
@@ -1018,6 +1029,15 @@ pub use frozen_stem_v4::StemPhysicalBatchReceiptV4;
 pub use frozen_stem_v4::StemPhysicalErrorV4;
 pub use frozen_stem_v4::StemSourceSequenceV4;
 pub use frozen_stem_v4::canonical_stem_source_digest_v4;
+
+#[path = "model_worker_generation.rs"]
+mod generation;
+pub use generation::GenerationOutputValidatorV1;
+pub use generation::GenerationWorkerErrorV1;
+pub use generation::GenerationWorkerEvidenceV1;
+pub use generation::GenerationWorkerInterpretationV1;
+pub use generation::GenerationWorkerSessionV1;
+pub use generation::GenerationWorkerStepReceiptV1;
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]
