@@ -1,0 +1,284 @@
+{
+  "binary64_diagnostic_tolerance": {
+    "absolute": 1e-15,
+    "relative": 5e-12
+  },
+  "cases": [
+    {
+      "case": "rotation-0-ticks-16",
+      "effective_damping_binary64": 0.492346538668059,
+      "effective_rotation_binary64": 0.0,
+      "final_states_q24": [
+        [
+          16,
+          0
+        ],
+        [
+          -16,
+          0
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": 447,
+      "first_zero_lower_bound_step": 437,
+      "gap_squared_q48": 1024,
+      "native_ns": 16671860,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 512
+    },
+    {
+      "case": "rotation-0-ticks-64",
+      "effective_damping_binary64": 0.4711321426255338,
+      "effective_rotation_binary64": 0.0,
+      "final_states_q24": [
+        [
+          4,
+          0
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": null,
+      "first_zero_lower_bound_step": 126,
+      "gap_squared_q48": 64,
+      "native_ns": 3783033,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 128
+    },
+    {
+      "case": "rotation-0-ticks-256",
+      "effective_damping_binary64": 0.4054651081081644,
+      "effective_rotation_binary64": 0.0,
+      "final_states_q24": [
+        [
+          39,
+          0
+        ],
+        [
+          -39,
+          0
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": null,
+      "first_zero_lower_bound_step": null,
+      "gap_squared_q48": 6084,
+      "native_ns": 590642,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 32
+    },
+    {
+      "case": "rotation-0-ticks-512",
+      "effective_damping_binary64": 0.34657359027997264,
+      "effective_rotation_binary64": 0.0,
+      "final_states_q24": [
+        [
+          256,
+          0
+        ],
+        [
+          -256,
+          0
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": null,
+      "first_zero_lower_bound_step": null,
+      "gap_squared_q48": 262144,
+      "native_ns": 240729,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 16
+    },
+    {
+      "case": "rotation-768-ticks-16",
+      "effective_damping_binary64": 0.7525320723125393,
+      "effective_rotation_binary64": 2.8776559966796524,
+      "final_states_q24": [
+        [
+          -3,
+          -1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": 331,
+      "first_zero_lower_bound_step": 295,
+      "gap_squared_q48": 40,
+      "native_ns": 10453928,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 512
+    },
+    {
+      "case": "rotation-768-ticks-64",
+      "effective_damping_binary64": 1.2065817028761685,
+      "effective_rotation_binary64": 2.35201041419027,
+      "final_states_q24": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "first_actual_collision_step": null,
+      "first_pair_fixed_point_step": 56,
+      "first_zero_lower_bound_step": 52,
+      "gap_squared_q48": 4,
+      "native_ns": 3623720,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 128
+    },
+    {
+      "case": "rotation-768-ticks-256",
+      "effective_damping_binary64": 1.2101840643252146,
+      "effective_rotation_binary64": 1.1071487177940904,
+      "final_states_q24": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "first_actual_collision_step": 15,
+      "first_pair_fixed_point_step": 16,
+      "first_zero_lower_bound_step": 14,
+      "gap_squared_q48": 0,
+      "native_ns": 458539,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 32
+    },
+    {
+      "case": "rotation-768-ticks-512",
+      "effective_damping_binary64": 0.9222198635284841,
+      "effective_rotation_binary64": 0.6245228861991272,
+      "final_states_q24": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "first_actual_collision_step": 10,
+      "first_pair_fixed_point_step": 11,
+      "first_zero_lower_bound_step": 10,
+      "gap_squared_q48": 0,
+      "native_ns": 267697,
+      "new_labels": 0,
+      "new_native_calls": 0,
+      "steps": 16
+    }
+  ],
+  "checker_sha256": "ea85d67dd7d24408354d894ce31c24c7e8ebfa360dcb33a56a4e712a8886c352",
+  "cpu_ns": 366355057,
+  "formal_bounds": "integer and exact rational only",
+  "imports_of_scientific_implementation": 0,
+  "inputs": {
+    "manifest": "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/SOURCE_MANIFEST.json",
+    "output": "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution_cell_review/review-v1/result",
+    "pins": "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/ROOT_RESULT_PINS.json",
+    "pins_sha256": "9f762fbc5e5d7c12ccaee620619f482719f17037f3cd96d726855836eec71cbd",
+    "root": "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1",
+    "source_pin": "cbc0925933a4abb3e6a1bfe2154d50b81ecc5cc0c708fde62aaecf1d4ced9a68",
+    "source_root": "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source"
+  },
+  "new_labels_or_samples": 0,
+  "new_native_calls": 0,
+  "postcheck_read_errors": {},
+  "reference_verified_existing_coordinates": 5504,
+  "retained_cost": {
+    "accepted_status_calls": 1376,
+    "attempted_calls": 1376,
+    "cell_updates_with_success_status": 2752,
+    "native_ns": 36090148,
+    "returned_calls": 1376,
+    "scientific_seeds": 0,
+    "teacher_labels": 0,
+    "training_runs": 0,
+    "validated_abi_calls": 1376,
+    "validated_cell_updates": 2752,
+    "validated_coordinate_updates": 5504
+  },
+  "retained_whole_run_cpu_ns": 819907721,
+  "retained_whole_run_wall_ns": 7305600804,
+  "reviewed_input_sha256": {
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/ROOT_RESULT_PINS.json": "9f762fbc5e5d7c12ccaee620619f482719f17037f3cd96d726855836eec71cbd",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/ATTEMPT.json": "f6dc353ce7f37d57b1dca66ebad86118181cfe5a32f2a41f0b137a6eac4c3665",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/NATIVE_COST.json": "16880c822c53815c29922b71854db6eb26ebdf00b7945a96c6bc9ff61eaee922",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/NATIVE_TRACE.jsonl": "740390edf1ef68c5ffdaddff127bc215be13a4400555ec25c5ee1817c1f80c25",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/PROTOCOL.json": "258c08266cd70d2280bb7965fbb8577e211f5bb819a0fa66ab60316a1e0a72b1",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/RESULT.json": "1ccf22649fb3f1aa369ffa2327a5750c3f7cf0605231e3e6ad92eaa2f4bae7a6",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/RUN.json": "4f07499ebb2739dd019551d97bd22b35d741944993277a1d2dc841cf4ba4228d",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/SOURCE_MANIFEST.json": "cbc0925933a4abb3e6a1bfe2154d50b81ecc5cc0c708fde62aaecf1d4ced9a68",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/libtemporal_be_q24.so": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-16.csv": "2525c6f0bb74d1b3c0ab7b18e34f194b26414e3d8d5d22164a72d6a522f0f9c6",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-256.csv": "5878a8c618ac127c16b9081eb40cc87146de1c479c582b3b6887c163568c2961",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-512.csv": "ac8c7389e91a59221d7bcf2860a04e16ae8deaeebc839fa37827939f45bcfb07",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-64.csv": "45ec95896a5d059de6024675d3cdbc8ea6b71bb243eec3acb2a04fd556365e5f",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-16.csv": "020e8c1115710b559fe363b7fd0b09bc8bdfe1d435b9160bec48697e46bba37b",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-256.csv": "0c7dfd4b318190d31c7556624facfe0b7bec25aeac2a69e2f020102047ee88a3",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-512.csv": "3559468759f6426d6b3677da2ab1749edbb518ed1985178a45c66c32d36fef19",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-64.csv": "d3062922b6cba0ddebcf7defed30290c759e4abdd1ec0ab9c787a379b85a143b",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/SOURCE_MANIFEST.json": "cbc0925933a4abb3e6a1bfe2154d50b81ecc5cc0c708fde62aaecf1d4ced9a68",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/MATH_CONTRACT_ZH.md": "ea7b0f32fbf847f6600d068bd37b9a9fc4ca93a56443d7adfa02fdd2783763e9",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/README.md": "449c0c874b7d9e9aa325642fc398ffe5ec45b1820efa6cb936deddaca28df76b",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/memory_reference.py": "c34afa58d7f132e52a9b94a8a28f46b5cc8787949e88cdaa5cf5acf6449e1576",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/native_trace.py": "2bba1a89cca379cf23fa515ebc6b66db8981a1836080f7e6fdc28744cbb99f66",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/protocol.json": "5b31c6e29200989321e06ad0599160e349e577fbb53768ed88b5bc3acc8000b5",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/run.py": "0021f9373166f3576a8a2a55fde92cd90f0ce511bf04e8c1ff97c53f14230814",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution_cell_review/review-v1/checker_source/verify_retained.py": "ea85d67dd7d24408354d894ce31c24c7e8ebfa360dcb33a56a4e712a8886c352"
+  },
+  "schema": "hepta.memory-resolution.independent-readonly-review.v1",
+  "source_and_inputs_unchanged": true,
+  "status": "PASS",
+  "unchanged": {
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/ROOT_RESULT_PINS.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/ATTEMPT.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/NATIVE_COST.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/NATIVE_TRACE.jsonl": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/PROTOCOL.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/RESULT.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/RUN.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/SOURCE_MANIFEST.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/libtemporal_be_q24.so": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-16.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-256.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-512.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-0-ticks-64.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-16.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-256.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-512.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/result-v1/rotation-768-ticks-64.csv": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/SOURCE_MANIFEST.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/MATH_CONTRACT_ZH.md": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/README.md": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/memory_reference.py": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/native_trace.py": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/protocol.json": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution/source-v1/source/run.py": true,
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/memory_resolution_cell_review/review-v1/checker_source/verify_retained.py": true
+  },
+  "utc_end": "2026-12-20T18:14:30.240710+00:00",
+  "utc_start": "2026-12-20T18:14:29.857996+00:00",
+  "wall_ns": 382932762
+}
