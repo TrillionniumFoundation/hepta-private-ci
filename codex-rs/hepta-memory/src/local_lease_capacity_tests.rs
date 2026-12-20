@@ -19,14 +19,21 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
         let owner_number = 202;
         let owner = agent_id(owner_number);
         let store_layout = layout(&temp, &owner);
-        let store = CognitiveStore::open(&store_layout).await.expect("open store");
+        let store = CognitiveStore::open(&store_layout)
+            .await
+            .expect("open store");
         let lease_id = "lease:terminal-capacity";
-        let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await.expect("begin seed");
+        let mut transaction = store
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .expect("begin seed");
         let mut previous: Option<LocalLease> = None;
         // Construct one bounded, reader-valid history with the real append
         // codec. Exercise the final acquire and terminal operations publicly.
         for sequence in 1..=MAX_LEASE_ROWS - 3 {
-            let generation = u64::try_from(sequence.div_ceil(/*rhs*/ 2)).expect("bounded generation");
+            let generation =
+                u64::try_from(sequence.div_ceil(/*rhs*/ 2)).expect("bounded generation");
             let token = format!("fence:capacity:{generation}");
             let state = if sequence % 2 == 1 {
                 LocalLeaseState::Active
@@ -59,7 +66,10 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
             .reopen_local_lease(lease_id, seed_head.generation, seed_head.fencing_token)
             .await
             .expect("reopen exact active seed");
-        let retired_seed = seed_handle.release().await.expect("retire seeded generation");
+        let retired_seed = seed_handle
+            .release()
+            .await
+            .expect("retire seeded generation");
         assert_eq!(
             retired_seed.lease_sequence,
             u64::try_from(MAX_LEASE_ROWS - 2).expect("bounded penultimate terminal"),
@@ -94,7 +104,9 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
         );
         let terminal = match terminal_state {
             LocalLeaseState::Released => final_handle.release().await.expect("final release"),
-            LocalLeaseState::RolledBack => final_handle.rollback_lease().await.expect("final rollback"),
+            LocalLeaseState::RolledBack => {
+                final_handle.rollback_lease().await.expect("final rollback")
+            }
             LocalLeaseState::Active => unreachable!("terminal scenarios only"),
         };
         assert_eq!(
@@ -121,15 +133,25 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
             })
         ));
         assert_eq!(
-            store.inspect_local_lease_head(lease_id).await.expect("unchanged full chain").head,
+            store
+                .inspect_local_lease_head(lease_id)
+                .await
+                .expect("unchanged full chain")
+                .head,
             Some(terminal.clone()),
         );
         drop(seed_handle);
         drop(final_handle);
         store.close().await;
-        let reopened = CognitiveStore::open(&store_layout).await.expect("reopen readable store");
+        let reopened = CognitiveStore::open(&store_layout)
+            .await
+            .expect("reopen readable store");
         assert_eq!(
-            reopened.inspect_local_lease_head(lease_id).await.expect("read exact terminal").head,
+            reopened
+                .inspect_local_lease_head(lease_id)
+                .await
+                .expect("read exact terminal")
+                .head,
             Some(terminal),
         );
         reopened.close().await;

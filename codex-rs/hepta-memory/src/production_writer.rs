@@ -3627,7 +3627,10 @@ mod takeover_regression_tests {
             );
 
             let retained = successor
-                .reconcile("occurrence:takeover", LocalReconcileOutcome::StillIndeterminate)
+                .reconcile(
+                    "occurrence:takeover",
+                    LocalReconcileOutcome::StillIndeterminate,
+                )
                 .await
                 .expect("successor retains unknown outcome");
             assert_eq!(retained.state, LocalOutcomeState::Indeterminate);

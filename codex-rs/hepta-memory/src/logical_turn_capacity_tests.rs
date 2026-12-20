@@ -51,7 +51,11 @@ async fn seed_reader_valid_history(
     store: &CognitiveStore,
     request: &LogicalTurnRequest,
 ) -> LogicalTurnAttempt {
-    let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await.expect("begin seed");
+    let mut transaction = store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("begin seed");
     let identity = logical_identity_digest(
         store.owner_agent_id(),
         &request.logical_turn_id,
@@ -140,7 +144,9 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
     let owner_number = 203;
     let owner = agent_id(owner_number);
     let store_layout = layout(&temp, &owner);
-    let store = CognitiveStore::open(&store_layout).await.expect("open store");
+    let store = CognitiveStore::open(&store_layout)
+        .await
+        .expect("open store");
     let request = LogicalTurnRequest::new(
         "logical-turn:capacity",
         "scope:capacity",
@@ -148,35 +154,60 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
     )
     .expect("logical request");
     let head = seed_reader_valid_history(&store, &request).await;
-    let before = store.inspect_logical_turn(request.clone()).await.expect("verify full history");
+    let before = store
+        .inspect_logical_turn(request.clone())
+        .await
+        .expect("verify full history");
     assert_eq!(before.head, Some(head.clone()));
-    assert_eq!(before.disposition, LogicalTurnInspectionDisposition::ExpiredZeroEvidence);
-    assert_eq!(head.registry_sequence, u64::try_from(MAX_REGISTRY_ROWS - 1).expect("bounded head"));
+    assert_eq!(
+        before.disposition,
+        LogicalTurnInspectionDisposition::ExpiredZeroEvidence
+    );
+    assert_eq!(
+        head.registry_sequence,
+        u64::try_from(MAX_REGISTRY_ROWS - 1).expect("bounded head")
+    );
     assert!(before.evidence.is_empty());
     let old_lease = before.lease_head.clone().expect("exact active lease");
 
-    let counts: (i64, i64, i64) =
-        sqlx::query_as(TABLE_COUNTS_QUERY).fetch_one(&store.pool).await.expect("counts before refusal");
+    let counts: (i64, i64, i64) = sqlx::query_as(TABLE_COUNTS_QUERY)
+        .fetch_one(&store.pool)
+        .await
+        .expect("counts before refusal");
     let fresh_number = u64::try_from(MAX_REGISTRY_ROWS).expect("bounded fresh identity");
     let expiry = now_unix_seconds().expect("clock") + 3_600;
     let fresh = physical_attempt(fresh_number, expiry);
-    let result = store.reserve_or_replay_logical_turn(request.clone(), fresh.clone()).await;
+    let result = store
+        .reserve_or_replay_logical_turn(request.clone(), fresh.clone())
+        .await;
     assert!(matches!(
         result,
-        Err(LogicalTurnRegistryError::Lease(LocalLeaseOutboxError::CapacityExceeded {
-            resource: "logical-turn registry",
-            maximum: MAX_REGISTRY_ROWS,
-        }))
+        Err(LogicalTurnRegistryError::Lease(
+            LocalLeaseOutboxError::CapacityExceeded {
+                resource: "logical-turn registry",
+                maximum: MAX_REGISTRY_ROWS,
+            }
+        ))
     ));
-    let after_counts: (i64, i64, i64) =
-        sqlx::query_as(TABLE_COUNTS_QUERY).fetch_one(&store.pool).await.expect("counts after refusal");
+    let after_counts: (i64, i64, i64) = sqlx::query_as(TABLE_COUNTS_QUERY)
+        .fetch_one(&store.pool)
+        .await
+        .expect("counts after refusal");
     assert_eq!(after_counts, counts);
     assert_eq!(
-        store.inspect_local_lease_head(&fresh.lease_id).await.expect("fresh lease still absent").head,
+        store
+            .inspect_local_lease_head(&fresh.lease_id)
+            .await
+            .expect("fresh lease still absent")
+            .head,
         None,
     );
     assert_eq!(
-        store.inspect_local_lease_head(&head.lease_id).await.expect("old lease untouched").head,
+        store
+            .inspect_local_lease_head(&head.lease_id)
+            .await
+            .expect("old lease untouched")
+            .head,
         Some(old_lease.clone()),
     );
 
@@ -191,12 +222,20 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
         )
         .await
         .expect("exact bound timeout handle");
-    let terminal = lease.expire_lease().await.expect("explicit expired lease terminalization");
+    let terminal = lease
+        .expire_lease()
+        .await
+        .expect("explicit expired lease terminalization");
     assert_eq!(terminal.state, LocalLeaseState::RolledBack);
     drop(lease);
     store.close().await;
-    let reopened = CognitiveStore::open(&store_layout).await.expect("reopen bounded store");
-    let after = reopened.inspect_logical_turn(request).await.expect("read complete retained history");
+    let reopened = CognitiveStore::open(&store_layout)
+        .await
+        .expect("reopen bounded store");
+    let after = reopened
+        .inspect_logical_turn(request)
+        .await
+        .expect("read complete retained history");
     let mut expected = before;
     expected.lease_head = Some(terminal);
     expected.disposition = LogicalTurnInspectionDisposition::TerminalPhysicalLease;
