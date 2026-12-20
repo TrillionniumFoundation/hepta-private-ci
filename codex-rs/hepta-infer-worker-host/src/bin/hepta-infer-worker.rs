@@ -9,6 +9,7 @@ use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationAdmissionV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationProfileV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeGenerationProfileV2;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationStatusV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
 use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
@@ -18,12 +19,17 @@ use tokio_util::sync::CancellationToken;
 #[path = "../native_cli.rs"]
 mod cli;
 
+enum OutputGenerationProfile {
+    V1(NativeGenerationProfileV1),
+    V2(NativeGenerationProfileV2),
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let options = match cli::parse(std::env::args().skip(1))? {
         cli::Invocation::Help => {
             println!(
-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--output-generation-profile ABSOLUTE_JSON --output-generation-session-id N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.\nOutput generation executes a fixed text/JSON structure contract and cannot be combined with --context-query or --intelligence-*."
+                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--output-generation-profile ABSOLUTE_JSON --output-generation-session-id N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.\nOutput generation executes a fixed text/JSON structure contract and cannot be combined with --context-query or --intelligence-*.\nProfile schema 1 generates on Emit; schema 2 explicitly seals the last observed native candidate locally without another model call."
             );
             return Ok(());
         }
@@ -36,9 +42,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             std::fs::File::open(generation.profile)?
                 .take(128 * 1024 + 1)
                 .read_to_end(&mut bytes)?;
+            let schema: serde_json::Value = serde_json::from_slice(&bytes)?;
+            let version = schema
+                .get("schema_version")
+                .and_then(serde_json::Value::as_u64)
+                .ok_or("generation profile requires schema_version")?;
+            let profile = match version {
+                1 => OutputGenerationProfile::V1(NativeGenerationProfileV1::from_json(&bytes)?),
+                2 => OutputGenerationProfile::V2(NativeGenerationProfileV2::from_json(&bytes)?),
+                _ => return Err("unsupported generation profile schema_version".into()),
+            };
             Ok::<_, Box<dyn std::error::Error + Send + Sync>>((
                 generation.session_id,
-                NativeGenerationProfileV1::from_json(&bytes)?,
+                profile,
             ))
         })
         .transpose()?;
@@ -78,22 +94,30 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
     });
     if let Some((session_id, profile)) = output_generation {
-        let result = driver
-            .run_generation(
-                &mut control,
-                NativeGenerationAdmissionV1 {
-                    session_id,
-                    request: admission,
-                },
-                prompt,
-                profile,
-                &cancellation,
-            )
-            .await;
+        let admission = NativeGenerationAdmissionV1 {
+            session_id,
+            request: admission,
+        };
+        let result = match profile {
+            OutputGenerationProfile::V1(profile) => driver
+                .run_generation(&mut control, admission, prompt, profile, &cancellation)
+                .await
+                .map(|output| (output.status, serde_json::to_string(&output))),
+            OutputGenerationProfile::V2(profile) => driver
+                .run_generation_exact_candidate(
+                    &mut control,
+                    admission,
+                    prompt,
+                    profile,
+                    &cancellation,
+                )
+                .await
+                .map(|output| (output.status, serde_json::to_string(&output))),
+        };
         signal_task.abort();
-        let output = result?;
-        println!("{}", serde_json::to_string(&output)?);
-        if output.status != NativeGenerationStatusV1::Completed {
+        let (status, report) = result?;
+        println!("{}", report?);
+        if status != NativeGenerationStatusV1::Completed {
             return Err("output generation ended without a completed structure contract; inspect the report and durable journal".into());
         }
         return Ok(());

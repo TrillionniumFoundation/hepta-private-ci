@@ -20,6 +20,7 @@ hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id I
 Reads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.
 --context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.
 Output generation executes a fixed text/JSON structure contract and cannot be combined with --context-query or --intelligence-*.
+Profile schema 1 generates on Emit; schema 2 explicitly seals the last observed native candidate locally without another model call.
 ");
     Ok(())
 }
@@ -70,10 +71,12 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
     use codex_hepta_agentd::test_support::CognitiveTestHost;
     use codex_hepta_contracts::AgentId;
     use codex_hepta_contracts::FinalUseRevocations;
+    use codex_hepta_infer_core::durable_control::DurableInferenceControl;
     use codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig;
     use codex_hepta_types::Digest32;
     use core_test_support::responses;
     use ed25519_dalek::SigningKey;
+    use std::collections::BTreeMap;
     use std::collections::BTreeSet;
     use std::os::unix::fs::PermissionsExt;
     use std::process::Stdio;
@@ -87,7 +90,7 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
     let temporary = tempfile::tempdir()?;
     std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o700))?;
     let server = responses::start_mock_server().await;
-    let bodies = (0..2)
+    let bodies = (0..3)
         .map(|index| {
             let id = format!("cli-generation-{index}");
             responses::sse(vec![
@@ -139,7 +142,7 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
     std::fs::write(&authority_file, serde_json::to_vec(&config)?)?;
     std::fs::set_permissions(&authority_file, std::fs::Permissions::from_mode(0o600))?;
     let issuer = tokio::spawn(async move {
-        for nonce in 1..=2 {
+        for nonce in 1..=3 {
             let (stream, _) = timeout(Duration::from_secs(30), listener.accept()).await??;
             let (read, write) = stream.into_split();
             issuer_fixture::serve_connection(
@@ -169,9 +172,37 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
             ], "initial_state":0, "budget_units":3, "horizon":1, "utility":{"kind":"expected_value"}, "maximum_output_bytes":1024
         }))?,
     )?;
+    let exact_profile = temporary.path().join("exact-profile.json");
+    let exact_data = serde_json::json!({
+        "schema_version": 2,
+        "completion_mode": "seal_observed_native_candidate",
+        "profile": serde_json::from_slice::<serde_json::Value>(&std::fs::read(&profile)?)?,
+    });
+    std::fs::write(&exact_profile, serde_json::to_vec(&exact_data)?)?;
+    let changed_profile = temporary.path().join("changed-profile.json");
+    let mut changed_data = exact_data.clone();
+    // Change only utility, not the selected action or instruction. The full V2
+    // digest must nevertheless make the original Refine payload conflict.
+    changed_data["profile"]["states"][1]["emission"]["utility"] = serde_json::json!(0.75);
+    std::fs::write(&changed_profile, serde_json::to_vec(&changed_data)?)?;
     let journal = temporary.path().join("journal");
-    let mut original = None;
-    for _ in 0..2 {
+    let mut original: BTreeMap<&str, Vec<u8>> = BTreeMap::new();
+    let task = "write the requested answer";
+    for (index, (profile_path, request_id, task, expected_status)) in [
+        (&profile, "cli-portfolio", task, "completed"),
+        (&profile, "cli-portfolio", task, "completed"),
+        (&exact_profile, "cli-exact", task, "completed"),
+        (&exact_profile, "cli-exact", task, "completed"),
+        (&exact_profile, "cli-exact", task, "completed"),
+        (&exact_profile, "cli-portfolio", task, "rejected"),
+        (&profile, "cli-exact", task, "indeterminate"),
+        (&changed_profile, "cli-exact", task, "rejected"),
+        (&exact_profile, "cli-exact", "changed task", "rejected"),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let journal_before = std::fs::read(&journal).ok();
         let mut child = tokio::process::Command::new(cargo_bin("hepta-infer-worker")?)
             .args(["--profile", "native-app-server", "--agentd-socket"])
             .arg(host.control_socket())
@@ -181,14 +212,14 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
             .arg(&journal)
             .args([
                 "--request-id",
-                "cli-portfolio",
+                request_id,
                 "--maximum-in-flight",
                 "1",
                 "--final-use-authority-config",
             ])
             .arg(&authority_file)
             .arg("--output-generation-profile")
-            .arg(&profile)
+            .arg(profile_path)
             .args([
                 "--output-generation-session-id",
                 "42",
@@ -201,15 +232,24 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
             .kill_on_drop(true)
             .spawn()?;
         let mut input = child.stdin.take().ok_or("worker stdin not piped")?;
-        input.write_all(b"write the requested answer").await?;
+        input.write_all(task.as_bytes()).await?;
         drop(input);
         let output = timeout(Duration::from_secs(40), child.wait_with_output()).await??;
         assert!(
-            output.status.success(),
+            output.status.success() == (expected_status == "completed"),
             "worker failed: {}",
             String::from_utf8_lossy(&output.stderr)
         );
         let report: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+        assert_eq!(report["status"], serde_json::json!(expected_status));
+        if expected_status != "completed" {
+            assert_eq!(report["steps"].as_array().ok_or("missing steps")?.len(), 1);
+            assert!(report["steps"][0]["execution"].is_null());
+            assert!(report["output_digest"].is_null());
+            assert!(report["completion"].is_null());
+            assert_eq!(Some(std::fs::read(&journal)?), journal_before);
+            continue;
+        }
         assert_eq!(
             (
                 &report["status"],
@@ -223,10 +263,76 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
             )
         );
         assert_eq!(report["steps"].as_array().ok_or("missing steps")?.len(), 2);
-        if let Some(first) = &original {
-            assert_eq!(&output.stdout, first);
+        if report["schema_version"] == 2 {
+            assert!(report["steps"][1]["execution"].is_null());
+            if index != 4 {
+                assert_eq!(
+                    report["completion"]["source"]["observation"],
+                    report["steps"][0]["execution"]
+                );
+            }
+            assert_eq!(
+                serde_json::json!({
+                    "mode": report["completion_mode"],
+                    "phase": report["completion"]["phase"],
+                    "bytes": report["completion"]["output_bytes"],
+                    "run": report["completion"]["binding"]["run_id"],
+                    "source": report["completion"]["binding"]["source_request_id"],
+                    "revision": report["completion"]["binding"]["source_revision"],
+                    "profile": report["completion"]["binding"]["profile_digest"],
+                    "task": report["completion"]["binding"]["task_digest"],
+                    "version": report["completion"]["binding"]["decision_version"],
+                }),
+                serde_json::json!({
+                    "mode": "seal_observed_native_candidate",
+                    "phase": "committed",
+                    "bytes": CONTENT.as_bytes(),
+                    "run": report["steps"][1]["request_id"],
+                    "source": report["steps"][0]["request_id"],
+                    "revision": report["completion"]["source"]["revision"],
+                    "profile": report["profile_digest"],
+                    "task": report["task_digest"],
+                    "version": report["steps"][1]["version"],
+                })
+            );
+            assert!(observed.requests()[2].body_json().to_string().contains(
+                report["profile_digest"].as_str().ok_or("missing V2 digest")?
+            ));
+        }
+        if let Some(first) = original.get(request_id) {
+            if index == 4 {
+                let first: serde_json::Value = serde_json::from_slice(first)?;
+                assert_eq!(report["completion"], first["completion"]);
+                assert_eq!(
+                    report["steps"][0]["execution"]["observed_output_tokens"],
+                    serde_json::json!(
+                        first["steps"][0]["execution"]["observed_output_tokens"]
+                            .as_u64()
+                            .unwrap_or_default()
+                            + 1
+                    )
+                );
+                assert_eq!(Some(std::fs::read(&journal)?), journal_before);
+            } else {
+                assert_eq!(&output.stdout, first);
+            }
         } else {
-            original = Some(output.stdout);
+            original.insert(request_id, output.stdout);
+        }
+        if index == 3 {
+            // A controlled local fixture update, not a second provider result.
+            // Reopening must retain the already committed historical receipt.
+            let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 16_384)?;
+            let source_id = report["steps"][0]["request_id"]
+                .as_str()
+                .ok_or("missing native source ID")?;
+            let mut observation = durable
+                .native_record(source_id)
+                .and_then(|source| source.observation.clone())
+                .ok_or("missing real source observation")?;
+            observation.observed_output_tokens =
+                Some(observation.observed_output_tokens.unwrap_or_default() + 1);
+            durable.settle_native(source_id, observation)?;
         }
     }
     let mut oversized: serde_json::Value = serde_json::from_slice(&std::fs::read(&profile)?)?;
@@ -274,7 +380,7 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
 Error: "generation task and output bounds exceed native prompt capacity"
 "#);
     assert_eq!(std::fs::read(&journal)?, before_rejection);
-    assert_eq!(observed.requests().len(), 2);
+    assert_eq!(observed.requests().len(), 3);
     issuer.await??;
     host.shutdown().await;
     Ok(())

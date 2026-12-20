@@ -85,10 +85,14 @@ pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 pub use generation::NativeGenerationActionV1;
 pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationCompletionModeV2;
 pub use generation::NativeGenerationProfileV1;
+pub use generation::NativeGenerationProfileV2;
 pub use generation::NativeGenerationRunOutputV1;
+pub use generation::NativeGenerationRunOutputV2;
 pub use generation::NativeGenerationStatusV1;
 pub use generation::NativeGenerationStepV1;
+pub use generation::NativeGenerationStepV2;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;

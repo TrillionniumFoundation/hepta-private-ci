@@ -78,6 +78,16 @@ core 函数只写内部候选状态，不发布给外部系统、不重新执行
 
 既有 `journal_reservation_merge_tests.rs` 扩为四类混合记录：恢复后分别完成四类，要求只释放各自预留；接近总容量时拒绝挤占任一预留，但各终态仍能消耗自己的预留。新增三个独立测试覆盖真实 core 生命周期 fixture 的精确字节/None token/prepare-reopen-commit、错误来源及输出拒绝、source revision 更新后 live commit 与 journal replay 都拒绝；已提交历史 receipt 在后续 usage 更新后保持幂等。fixture 是明确的本地数据，不构成线上 provider/authority 证据。
 
-core 侧使用各自明确命名的普通/native 候选 namespace；新模块不改变普通记录 schema，也不把两个完成接口互相转换。worker-host 的 opt-in profile/CLI/decision 接线由另一位协作者实施并单独审阅；本文不会仅凭 core 类型存在就宣称整个入口已运行。
+core 侧使用各自明确命名的普通/native 候选 namespace；新模块不改变普通记录 schema，也不把两个完成接口互相转换。core 增量已发布于 `1161e21b71a45a087bb614cb9414fc4da6c1772a`。worker-host 的 opt-in profile/CLI/decision 接线也已写入，主代理与另一协作者完成独立静态审阅；运行结论仍须等待新固定源码的原生 gate。
 
 本地 `just fmt` 实际返回 exit 127：环境没有 `just`。已做逐调用点静态容量核对和人工格式审阅；`git diff --check` 与本文 11 个本地相对链接检查通过。没有运行 Cargo、模型或远端任务。新增 Rust/回归在统一固定源码和原生 gate 前不声称编译或运行通过；旧 331 固定源的测试结论不覆盖这项新源码。根报告、Git 发布和后续原生结果由主代理统一处理。
+
+## 8. 已写入的 V2 宿主行为
+
+`NativeGenerationProfileV2` 使用显式 `schema_version: 2` 和 `completion_mode: "seal_observed_native_candidate"`，内含完整 V1 结构配置。整个 envelope 的摘要在首次 Refine 之前进入实际 prompt 和最终 decision binding；业务 request ID 与 decision version 继续决定稳定请求 key。模式、任务或 utility 参数变化不能通过换 key 隐藏成新业务调用。V1 的 `run_generation` 函数体保持原样，CLI 按明确 schema 分派。
+
+新 `run_generation_exact_candidate` 对 Refine 使用原 `self.run`，保存成功来源和控制器的 after-snapshot。Emit 再次核对候选投影、原字节、session/version、principal/generation/model、当前来源及决定摘要，执行同一 owner 的 prepare/commit。其 `execution` 为 null，独立 `completion` 字段保留真实原来源和 Prepared/Committed phase；没有额外 provider 执行、token 消耗或新外部交付权限。
+
+Committed 回读在验证此次重建 binding 后保留历史 source/revision；后来的 usage 更新只出现在最新 Refine 观察中，不能改写历史 receipt。Prepared 来源改变则拒绝，继续保留未完成状态和预留。commit 尝试后的错误保守报告 Indeterminate；这一分类不表示每一种错误都已证明存在持久化不确定性。
+
+现有 CLI 回归的执行与重开矩阵扩为九次命令进程，另保留超限 profile 的拒绝路径，预期三次 mocked-provider/final-use 调用（V1 两次、V2 一次）：包括重开、Emit 无执行、commit 后受控 usage 更新、双向模式混用，以及 utility-only/task 变化时日志和 provider 调用数不增加。它们是明确使用 mocked provider 的功能回归，并未运行；不能计为线上模型调用或生产权限服务的通过证据。必要的格式化、编译和测试结果将另行绑定到实际新固定源。

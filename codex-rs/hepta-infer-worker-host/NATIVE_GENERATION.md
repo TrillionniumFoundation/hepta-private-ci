@@ -121,3 +121,60 @@ The process integration test uses real Agentd/App Server processes and an
 independent test final-use authority with mocked provider responses. It tests
 execution, actual byte projection and recovery. It is not neural quality or
 production-provider qualification evidence.
+
+## Explicit V2 completion of the observed candidate
+
+`NativeGenerationProfileV2::from_json` accepts a separate envelope with
+`schema_version: 2`, `completion_mode: "seal_observed_native_candidate"`, and
+`profile` containing the complete V1 profile object above (including its nested
+`schema_version: 1`). `AppServerModelDriver::run_generation_exact_candidate`
+executes this envelope. V1 and its `run_generation` behavior remain unchanged.
+
+In V2, the terminal utility values the most recent successful refinement's
+existing output. The terminal cost is the declared modeled cost of checking and
+sealing that candidate. It is still charged; it is not a provider token charge,
+measured local latency or monetary bill. The nested emission instruction is
+retained in the configuration digest and conservative capacity admission but is
+never sent to a model by V2 Emit. Operators must supply values for this explicit
+local completion interpretation, rather than treating a fresh generation's
+utility or physical cost estimate as a validated local estimate.
+
+The entire V2 envelope, including mode and all nested numerical parameters, has
+a distinct digest. That digest replaces the prompt-visible profile digest
+before the first Refine; it also binds the final decision and completion.
+The existing business request and step version still determine request IDs.
+Changing mode, task, session, profile or native connection under an existing
+identity therefore cannot silently dispatch a differently configured replacement.
+An existing native payload mismatch is rejected before another provider call.
+
+Each Refine still traverses the original final-use authorizer, exact worker
+generation and durable native boundary. After the output passes the declared
+state projection and transition, V2 retains the actual `NativeRunRecord` and
+the resulting session snapshot. Emit requires that exact candidate snapshot,
+principal, generation, model alias, source request/revision and output digest;
+it prepares and commits through the same owner. It does not call `run`, reserve
+a new native execution, synthesize an ordinary request or create a new grant.
+It is internal local completion, with no new external delivery authorization.
+
+The V2 report has `schema_version: 2`, `completion_mode`, and `completion` with
+the genuine owner receipt, source snapshot, exact output bytes and phase.
+Emit's `execution` is deliberately null; its `request_id` identifies the local
+completion record. Source token usage remains an optional observation, including
+None. A model alias is not an immutable weight identity, and historical
+`ObservedReady` is not a current owner-health assertion. The receipt refers to
+the Refine execution's usage; it is not an additional amount to add to that step.
+
+Only a committed receipt completes the controller. A known preparation rejection
+stops without completion; an uncertain journal write or attempted commit error
+reports indeterminate. A returned Prepared receipt is not success. Cancellation
+before new local completion rejects it; already committed matching history may
+be read back. Recovery preserves the original source in committed receipts even
+if the native record later gains usage evidence. Thus the latest Refine step may
+contain newer usage while the completion retains its exact historical source.
+An uncommitted preparation whose source has changed is never silently replaced.
+
+The CLI process regression includes both modes, exact output/source binding,
+same-identity reopening, a controlled local usage update after commit, and
+mode/task/utility-only conflicts without extra provider calls. These remain
+bounded mocked-provider functional tests, not model quality or production
+deployment evidence.

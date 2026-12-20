@@ -16,6 +16,11 @@ from stdin. The profile format and its structural scope are documented in
 
 The profile file is read once, with a 128 KiB limit. JSON parsing and structural
 errors are rejected before opening the final-use authority or durable journal.
+The explicit `schema_version` selects the implementation: V1 generates again
+on Emit; V2 requires the `seal_observed_native_candidate` mode and the complete
+nested V1 structure contract, then seals the last successful Refine locally.
+No additional CLI flag changes a V1 profile's semantics. The full V2 envelope
+digest enters the actual Refine prompt and durable completion binding.
 Numerical model validity and feasible completion are checked later, during
 execution-owner admission and before native reservation or model execution.
 Partial flag groups, relative profile paths, zero
@@ -34,11 +39,19 @@ modeled charge, native reservation or provider call.
 After execution admission, the CLI prints a JSON report with attempted actions,
 logical costs, observed native outputs and the final output digest. An attempt without a native
 observation has `execution: null`; its identity and cost are retained alongside
-the report's stop reason. It exits successfully only when the
+the report's stop reason. V2 Emit also has `execution: null` because it makes no
+model call; its separate `completion` contains the original source, exact bytes
+and owner phase. Only Committed completes this mode; a Prepared receipt is not
+success. It exits successfully only when the
 declared output structure is completed. A failed/indeterminate report is emitted
 before the unsuccessful exit. Preserve the exact task, profile, request identity
 and journal for recovery; an unresolved native step is never automatically
 replayed.
+An already committed V2 receipt is historical local readback, including its
+original optional usage. It needs no new inference grant and authorizes no
+external delivery. The CLI still requires its ordinary authority configuration
+and all new Refine calls use the existing final-use path. Changed parameters
+under the same business identity conflict rather than obtaining a new key.
 
 The profile's output byte limit is an acceptance check after a native response.
 Logical budget units constrain the admitted finite actions; they do not impose
