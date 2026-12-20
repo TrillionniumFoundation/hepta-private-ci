@@ -92,6 +92,7 @@ impl AppServerModelDriver {
         {
             return Err("invalid native generation task or admission".into());
         }
+        profile.admit_prompt_capacity(&task, admission.session_id)?;
         let config = GenerationExecutionConfigV1 {
             session_id: admission.session_id,
             task_digest: Digest32::of_bytes(task.as_bytes()),

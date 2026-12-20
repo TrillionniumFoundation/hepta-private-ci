@@ -15,6 +15,8 @@ supplied transition probabilities and utility values.
 1–8 named text fields, up to 256 states and up to 8 refinements per state.
 At least one field must be required. Output is bounded by a declared limit of at
 most 16 KiB; the final assembled prompt must also fit the native 32 KiB limit.
+Every declared state must have a constructible JSON object within its output
+limit, including all minimum field contents, names and encoding overhead.
 The numerical model has the completion solver's additional work, budget and
 horizon limits. JSON parsing and structural checks happen in `from_json`;
 numerical validity and feasible completion are checked once when
@@ -33,6 +35,16 @@ selects that instruction by the solver's exact action and state. It includes the
 task, profile digest, session, version and previous observed candidate in the
 actual prompt. Callers cannot supply a different payload for a selected action
 or supply a successor/completion label.
+
+Before creating the execution owner, the runtime checks prompt capacity for
+every declared state/action with the actual task, fields, instruction and
+session. It uses the maximum version width and reserves twice the declared
+output byte limit for embedding a prior valid JSON output as a string. The
+same renderer constructs admitted and actual prompts. This conservative rule
+can reject a profile whose typical shorter outputs would fit; a declared
+16 KiB output maximum alone exhausts the 32 KiB prompt allowance before its
+envelope is included. Choose a tighter output limit when appropriate. Capacity
+rejection causes no modeled attempt, native reservation or provider dispatch.
 
 The following small profile first generates a required answer, then emits it:
 
@@ -99,8 +111,11 @@ observation, that final step has `execution: null` and the report's `stop_reason
 records the error. These attempted costs include pre-dispatch rejection and do
 not assert physical usage. Unknown physical use remains unknown. Cancelled, failed,
 unsupported or indeterminate executions do not complete the task or cause an
-automatic retry. Construction or prompt-bound errors may return before a new
-step is admitted; earlier native observations remain in the durable journal.
+automatic retry. Task/profile admission errors return before modeled spending.
+After capacity admission, an accepted refinement's valid
+bounded JSON fits every subsequent action envelope; numerical feasibility and
+the local owner state preserve later decision admission. Process termination
+or output I/O failure still requires recovery from the durable journal.
 
 The process integration test uses real Agentd/App Server processes and an
 independent test final-use authority with mocked provider responses. It tests

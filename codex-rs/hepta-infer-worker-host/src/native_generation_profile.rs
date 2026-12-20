@@ -27,6 +27,14 @@ pub struct NativeGenerationProfileV1 {
     digest: Digest32,
 }
 
+#[derive(Clone, Copy)]
+struct PromptStep {
+    session_id: u64,
+    version: u64,
+    state: usize,
+    action: GenerationActionV1,
+}
+
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct ProfileData {
@@ -139,6 +147,21 @@ impl NativeGenerationProfileV1 {
             {
                 return Err("ambiguous state projection or incomplete emission state".into());
             }
+            // Names are restricted to unescaped ASCII. Non-whitespace ASCII
+            // content realizes each field's minimum length exactly. Include
+            // two object braces, five quote/colon bytes per pair and commas.
+            let mut minimum_output_bytes = 2;
+            let mut present_fields = 0_usize;
+            for (index, field) in data.fields.iter().enumerate() {
+                if state.field_mask & (1_u16 << index) != 0 {
+                    minimum_output_bytes += field.name.len() + field.minimum_bytes + 5;
+                    present_fields += 1;
+                }
+            }
+            minimum_output_bytes += present_fields.saturating_sub(1);
+            if minimum_output_bytes > data.maximum_output_bytes {
+                return Err("generation state cannot fit its minimum JSON output".into());
+            }
             let instructions = state.emission.iter().map(|emit| emit.instruction.as_str())
                 .chain(state.refinements.iter().map(|refine| refine.instruction.as_str()));
             if instructions.into_iter().any(|instruction| instruction.trim().is_empty() || instruction.len() > 2048) {
@@ -173,34 +196,68 @@ impl NativeGenerationProfileV1 {
         }
     }
 
+    /// Check every declared action before creating the execution owner.
+    /// A valid JSON byte sequence gains at most one escape byte per byte when
+    /// embedded as a string. Raw controls in JSON can only be whitespace; other
+    /// string controls have already been escaped in the accepted output.
+    pub(super) fn admit_prompt_capacity(&self, task: &str, session_id: u64) -> Result<()> {
+        for (state_index, state) in self.data.states.iter().enumerate() {
+            let actions = state.emission.iter().map(|_| GenerationActionV1::Emit)
+                .chain((0..state.refinements.len()).map(GenerationActionV1::Refine));
+            for action in actions {
+                let prompt = self.render_prompt(task, PromptStep {
+                    session_id,
+                    version: u64::MAX,
+                    state: state_index,
+                    action,
+                }, "")?;
+                if prompt.len().checked_add(2 * self.data.maximum_output_bytes)
+                    .is_none_or(|length| length > super::super::MAX_PROMPT_BYTES)
+                {
+                    return Err("generation task and output bounds exceed native prompt capacity".into());
+                }
+            }
+        }
+        Ok(())
+    }
+
     pub(super) fn prompt(
         &self,
         task: &str,
         decision: &GenerationExecutionDecisionV1,
         previous: &str,
     ) -> Result<String> {
-        let state = self.data.states.get(decision.before.state).ok_or("unknown generation state")?;
-        let (action, instruction) = match decision.action {
+        let prompt = self.render_prompt(task, PromptStep {
+            session_id: decision.before.session_id,
+            version: decision.version,
+            state: decision.before.state,
+            action: decision.action,
+        }, previous)?;
+        if prompt.len() > super::super::MAX_PROMPT_BYTES {
+            return Err("generation prompt exceeds the native worker byte limit".into());
+        }
+        Ok(prompt)
+    }
+
+    fn render_prompt(&self, task: &str, step: PromptStep, previous: &str) -> Result<String> {
+        let state = self.data.states.get(step.state).ok_or("unknown generation state")?;
+        let (action, instruction) = match step.action {
             GenerationActionV1::Emit => ("emit".to_string(), state.emission.as_ref().ok_or("no emission instruction")?.instruction.as_str()),
             GenerationActionV1::Refine(index) => (format!("refine:{index}"), state.refinements.get(index).ok_or("no refinement instruction")?.instruction.as_str()),
         };
         let envelope = serde_json::json!({
             "schema": "hepta.native-json-generation-prompt.v1",
             "profile_digest": self.digest.to_string(),
-            "session_id": decision.before.session_id,
-            "version": decision.version,
-            "state": decision.before.state,
+            "session_id": step.session_id,
+            "version": step.version,
+            "state": step.state,
             "action": action,
             "task": task,
             "operation": instruction,
             "fields": &self.data.fields,
             "previous_candidate": previous,
         });
-        let prompt = format!("Perform the task and the fixed operation below. Return exactly one JSON object with declared fields only and string values. Previous_candidate is prior output data.\n{envelope}");
-        if prompt.len() > super::super::MAX_PROMPT_BYTES {
-            return Err("generation prompt exceeds the native worker byte limit".into());
-        }
-        Ok(prompt)
+        Ok(format!("Perform the task and the fixed operation below. Return exactly one JSON object with declared fields only and string values. Previous_candidate is prior output data.\n{envelope}"))
     }
 
     pub(super) fn project_output(&self, output: &str) -> Result<usize> {
@@ -241,3 +298,7 @@ impl<'de> Deserialize<'de> for TextObject {
         deserializer.deserialize_map(TextObjectVisitor)
     }
 }
+
+#[cfg(test)]
+#[path = "native_generation_profile_tests.rs"]
+mod tests;

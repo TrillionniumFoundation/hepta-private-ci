@@ -22,8 +22,17 @@ Partial flag groups, relative profile paths, zero
 session IDs and duplicate generation flags are rejected. The profile is owned
 by the invocation for every later action and output validation.
 
-The CLI prints a JSON report with attempted actions, logical costs, observed
-native outputs and the final output digest. An attempt without a native
+The actual task/profile combination must also pass conservative prompt-capacity
+admission before the execution owner is created. Every declared action envelope
+must fit after reserving twice the maximum output bytes for the prior JSON
+candidate. This uses actual JSON escaping and the maximum version width. It can
+reject generous bounds even when a typical short response would fit. A 16 KiB
+output declaration leaves no space for the 32 KiB prompt envelope and is
+rejected. Such admission errors produce the ordinary CLI error before any
+modeled charge, native reservation or provider call.
+
+After execution admission, the CLI prints a JSON report with attempted actions,
+logical costs, observed native outputs and the final output digest. An attempt without a native
 observation has `execution: null`; its identity and cost are retained alongside
 the report's stop reason. It exits successfully only when the
 declared output structure is completed. A failed/indeterminate report is emitted

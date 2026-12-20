@@ -29,6 +29,22 @@ fn profile() -> Result<NativeGenerationProfileV1> {
     NativeGenerationProfileV1::from_json(&serde_json::to_vec(&profile_data())?)
 }
 
+fn minimum_byte_profile(fields: Vec<serde_json::Value>, maximum_output_bytes: usize) -> serde_json::Value {
+    let full_mask = (1_u16 << fields.len()) - 1;
+    json!({
+        "schema_version": 1,
+        "fields": fields,
+        "states": [
+            {"field_mask":0, "emission":null, "refinements":[
+                {"cost_units":1, "utility_charge":0.0, "instruction":"generate fields", "outcomes":[{"probability":1.0, "next_state":1}]}
+            ]},
+            {"field_mask":full_mask, "emission":{"utility":1.0, "cost_units":1, "instruction":"emit fields"}, "refinements":[]}
+        ],
+        "initial_state":0, "budget_units":2, "horizon":1,
+        "utility":{"kind":"expected_value"}, "maximum_output_bytes":maximum_output_bytes
+    })
+}
+
 fn admission(request_id: &str) -> NativeGenerationAdmissionV1 {
     NativeGenerationAdmissionV1 {
         session_id: 9,
@@ -50,6 +66,50 @@ fn text_bytes_define_state_and_self_reported_completion_is_rejected() -> Result<
         r#"{"answer":"first"} trailing"#,
     ] {
         assert!(profile.project_output(invalid).is_err(), "accepted {invalid}");
+    }
+    Ok(())
+}
+
+#[test]
+fn minimum_json_size_rejects_single_field_and_empty_object_limits() -> Result<()> {
+    let fields = vec![json!({"name":"answer", "required":true, "minimum_bytes":1, "maximum_bytes":1})];
+    // One byte cannot encode the initial empty object. Thirteen cannot encode
+    // even the shortest complete value, {"answer":"x"}.
+    for maximum_output_bytes in [1, 13] {
+        let data = minimum_byte_profile(fields.clone(), maximum_output_bytes);
+        let error = NativeGenerationProfileV1::from_json(&serde_json::to_vec(&data)?).expect_err("impossible JSON output limit was admitted");
+        assert!(error.to_string().contains("minimum JSON output"));
+    }
+    Ok(())
+}
+
+#[test]
+fn minimum_json_size_rejects_the_combined_field_and_encoding_cost() -> Result<()> {
+    let fields = vec![
+        json!({"name":"a", "required":true, "minimum_bytes":2, "maximum_bytes":2}),
+        json!({"name":"long_name", "required":true, "minimum_bytes":3, "maximum_bytes":3}),
+    ];
+    let shortest = serde_json::to_vec(&json!({"a":"xx", "long_name":"xxx"}))?;
+    let data = minimum_byte_profile(fields, shortest.len() - 1);
+    let error = NativeGenerationProfileV1::from_json(&serde_json::to_vec(&data)?).expect_err("combined JSON output limit was admitted");
+    assert!(error.to_string().contains("minimum JSON output"));
+    Ok(())
+}
+
+#[test]
+fn minimum_json_size_accepts_the_exact_constructible_boundary() -> Result<()> {
+    let cases = [
+        (vec![json!({"name":"answer", "required":true, "minimum_bytes":1, "maximum_bytes":1})], json!({"answer":"x"})),
+        (vec![
+            json!({"name":"a", "required":true, "minimum_bytes":2, "maximum_bytes":2}),
+            json!({"name":"long_name", "required":true, "minimum_bytes":3, "maximum_bytes":3}),
+        ], json!({"a":"xx", "long_name":"xxx"})),
+    ];
+    for (fields, shortest) in cases {
+        let output = serde_json::to_string(&shortest)?;
+        let data = minimum_byte_profile(fields, output.len());
+        let profile = NativeGenerationProfileV1::from_json(&serde_json::to_vec(&data)?)?;
+        assert_eq!((profile.project_output("{}")?, profile.project_output(&output)?), (0, 1));
     }
     Ok(())
 }
@@ -186,6 +246,20 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     })?.with_turn_start_authorizer(Arc::new(authorizer));
     let journal = temporary.path().join("journal");
     let mut durable = DurableInferenceControl::open(&journal, 16)?;
+    let oversized = minimum_byte_profile(vec![json!({
+        "name":"answer", "required":true, "minimum_bytes":1, "maximum_bytes":10000
+    })], /*maximum_output_bytes*/ 16384);
+    let before_rejection = std::fs::read(&journal)?;
+    let rejection = driver.run_generation(
+        &mut durable,
+        admission("capacity-rejected"),
+        "x".repeat(24000),
+        NativeGenerationProfileV1::from_json(&serde_json::to_vec(&oversized)?)?,
+        &CancellationToken::new(),
+    ).await.expect_err("unserializable continuation must reject before dispatch");
+    assert!(rejection.to_string().contains("native prompt capacity"));
+    assert!(observed.requests().is_empty());
+    assert_eq!(std::fs::read(&journal)?, before_rejection);
     let output = driver.run_generation(&mut durable, admission("portfolio"), "write the answer".into(), profile()?, &CancellationToken::new()).await?;
     let expected_digest = Digest32::of_bytes(COMPLETE.as_bytes()).to_string();
     assert_eq!((output.status, output.remaining_units, output.steps.len(), output.output_digest.as_deref()), (NativeGenerationStatusV1::Completed, 0, 2, Some(expected_digest.as_str())));

@@ -138,6 +138,31 @@ async fn executable_runs_and_reopens_a_fixed_portfolio_without_new_provider_call
         if let Some(first) = &original { assert_eq!(&output.stdout, first); }
         else { original = Some(output.stdout); }
     }
+    let mut oversized: serde_json::Value = serde_json::from_slice(&std::fs::read(&profile)?)?;
+    oversized["fields"][0]["maximum_bytes"] = serde_json::json!(10000);
+    oversized["maximum_output_bytes"] = serde_json::json!(16384);
+    let oversized_path = temporary.path().join("capacity-profile.json");
+    std::fs::write(&oversized_path, serde_json::to_vec(&oversized)?)?;
+    let before_rejection = std::fs::read(&journal)?;
+    let mut child = tokio::process::Command::new(cargo_bin("hepta-infer-worker")?)
+        .args(["--profile", "native-app-server", "--agentd-socket"]).arg(host.control_socket())
+        .arg("--agent-id").arg(host.agent_id().to_string())
+        .args(["--generation", "1", "--model", MODEL, "--journal"]).arg(&journal)
+        .args(["--request-id", "cli-capacity-rejected", "--maximum-in-flight", "1", "--final-use-authority-config"]).arg(&authority_file)
+        .arg("--output-generation-profile").arg(&oversized_path)
+        .args(["--output-generation-session-id", "42", "--timeout-ms", "15000"])
+        .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true).spawn()?;
+    let mut input = child.stdin.take().ok_or("worker stdin not piped")?;
+    let oversized_task = "x".repeat(24000);
+    input.write_all(oversized_task.as_bytes()).await?;
+    drop(input);
+    let rejected = timeout(Duration::from_secs(40), child.wait_with_output()).await??;
+    assert!(!rejected.status.success());
+    assert_eq!(rejected.stdout, Vec::<u8>::new());
+    insta::assert_snapshot!(String::from_utf8(rejected.stderr)?, @r#"
+Error: "generation task and output bounds exceed native prompt capacity"
+"#);
+    assert_eq!(std::fs::read(&journal)?, before_rejection);
     assert_eq!(observed.requests().len(), 2);
     issuer.await??;
     host.shutdown().await;
