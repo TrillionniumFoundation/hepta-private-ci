@@ -1,0 +1,229 @@
+{
+  "schema": "hepta.ndu.affine-bridge-plan.v1",
+  "date": "2026-12-20",
+  "scope": "One finite text generator arm: fixed preferences, delta=0 affine expected return. No learned encoder, preference formation, stopping optimization, dynamic portfolio allocation or four-modality model.",
+  "arm": "affine_expected_return",
+  "bridge_relative": "research/ndu_completion_20261219/conditional_bridge_20261219",
+  "selection_relative": "research/ndu_completion_20261219/generative_controller/new_cohort/runtime_v2/selection/SELECTION_MANIFEST.json",
+  "model": {
+    "shape": [
+      9025,
+      94
+    ],
+    "parameters": 848350,
+    "dtype": "float64",
+    "alphabet": "Original ASCII 32..126 excluding underscore; holes also exclude space",
+    "eos": "Observed fixed length; no EOS probability factor",
+    "conditional_law": "Original full-row trigram P_theta(y) conditioned on the complete public mask, q=P/H"
+  },
+  "objective": {
+    "quality": "Fixed reference missing-character accuracy, averaged equally over the 32 training contexts",
+    "discount_rate_delta": 0,
+    "h_scaling": "none",
+    "character_fee_numerator": 1,
+    "character_fee_denominator": 256,
+    "cost": "len(public_mask)/256; output length is fixed, so this cost has zero parameter gradient",
+    "loss": "-mean_i(E_q[missing_accuracy]-len(mask_i)/256)",
+    "gradient": "-mean_i(full_row_score_gradient(prob, E_q[accuracy*N]-E_q[accuracy]*E_q[N]))",
+    "zero_hole_contexts": "reject",
+    "small_rho_approximation": false
+  },
+  "training": {
+    "initialization": "Exact original initial.npz bytes",
+    "steps": 100,
+    "batch_contexts": 32,
+    "learning_rate": 0.03,
+    "optimizer": "Adam gradient descent",
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "warmup_steps": 0,
+    "regularization": 0,
+    "early_stopping": false,
+    "checkpoint_selection": "final step 100 only",
+    "maximum_training_attempts": 1,
+    "automatic_retry_or_resume": false,
+    "attempt_id": "affine_bridge_20261220_42f4_once",
+    "attempt_claim_path": "/workspace/scratch/42f4deba94c4/ndu_theory_affine_training_20261220/TRAINING_ATTEMPT_CLAIM.json",
+    "retrain_old_controls": false,
+    "wall_limit_seconds": 600
+  },
+  "generation": {
+    "modes": [
+      "bridge",
+      "map"
+    ],
+    "sample_seeds": [
+      101,
+      31337,
+      20261219
+    ],
+    "seed_rule": "base_seed + 10000*split_index + 100*packet_index; MAP base_seed=0",
+    "expected_new_outputs": 384,
+    "reference_access": false,
+    "wall_limit_seconds": 180
+  },
+  "evaluation": {
+    "splits": [
+      "train",
+      "calibration",
+      "sealed_test"
+    ],
+    "contexts_per_split": 32,
+    "primary_split": "sealed_test",
+    "primary_metric": "mean exact conditional affine expected return",
+    "primary_comparison": "affine_expected_return minus conditional_nll",
+    "entropic_secondary_rho": 2.0,
+    "secondary_controls": [
+      "initial",
+      "ndu"
+    ],
+    "secondary_metrics": [
+      "exact conditional expected missing-character accuracy",
+      "conditional_quality_ce_rho2: global cohort CE of accuracy alone, fee=0 for every arm",
+      "conditional_net_return_ce_rho2: global cohort CE of accuracy-len(mask)/256 for every arm",
+      "mean exact-caption conditional probability",
+      "raw bridge and MAP missing-character accuracy",
+      "raw exact-caption count and byte edit quality",
+      "constraint validity and participant-level differences",
+      "training/generation/scoring wall and CPU seconds"
+    ],
+    "exact_dp_absolute_tolerance": 5e-12,
+    "reuse_old_control_outputs": true,
+    "new_control_sampling": false,
+    "new_checkpoints_and_predictions_frozen_before_evaluation_label_reads": true,
+    "reused_development_cohort": true,
+    "fresh_or_prospective_test": false,
+    "population_claim": false,
+    "sampling_seeds_are_independent_training_runs": false,
+    "followup48_included": false,
+    "followup48_boundary": "Already scored; future reuse is retrospective participant-disjoint comparison, not new prospective confirmation",
+    "wall_limit_seconds": 300
+  },
+  "compute": {
+    "kind": "local CPU only",
+    "blas_threads": 1,
+    "numpy": "2.3.5",
+    "python_major_minor": "3.12",
+    "gpu": false,
+    "cloud_or_v4_operations": false,
+    "historical_100_step_wall_seconds": {
+      "conditional_nll": 68.9879647509988,
+      "ndu": 61.584002316001715
+    },
+    "historical_scoring_wall_seconds": 8.04721024200262,
+    "historical_independent_dp_verification_wall_seconds": 2.7559208419988863,
+    "runtime_statement": "Minute-scale historical reference, not a promise for the new moment-gradient implementation"
+  },
+  "qualification": {
+    "kind": "Independent artificial finite-path enumeration and all-coordinate central differences",
+    "finite_difference_step": 1e-05,
+    "gradient_atol": 2e-09,
+    "gradient_rtol": 1e-06,
+    "real_data_or_training": false,
+    "passed_receipt_required_before_training": true,
+    "receipt_relative": "qualification_v1/RESULT.json",
+    "receipt_identity": {
+      "bytes": 3375,
+      "sha256": "c2846dba5e27c0a5804accde1bfaa95cf68f0ede92126b7b49d8a6a97b920c37"
+    }
+  },
+  "artifact_contract": {
+    "new_run_and_new_admission": true,
+    "old_source_and_results_immutable": true,
+    "source_and_plan_reviewed_and_published_before_training": true,
+    "checkpoint_chunk_max_bytes": 480000,
+    "checkpoint_precision": "Original float64 preserved; lossless NPZ byte chunks",
+    "retained_checkpoints": [
+      "original immutable initial",
+      "new final step 100"
+    ],
+    "intermediate_weight_snapshots": false,
+    "retain_all_updates_outputs_failures": true
+  },
+  "original_files": [
+    {
+      "path": "bridge.py",
+      "bytes": 10654,
+      "sha256": "05bf07e34c63ddc4583f20bc0c2dee7f0b8b5ff4e7e5a5a0614cf325cd9b13cf",
+      "role": "source"
+    },
+    {
+      "path": "score_bridge.py",
+      "bytes": 27104,
+      "sha256": "9b01b2e8af21741d897055e9736a1fe0b5d0e59465b13f839360a89b64cbcb48",
+      "role": "scoring_source"
+    },
+    {
+      "path": "reproduction/verify_frozen_results.py",
+      "bytes": 9878,
+      "sha256": "92b7beb879a6ab94eecd28fe04391d0cb1ff11775475b4a90159a28f809581ff",
+      "role": "scoring_source"
+    },
+    {
+      "path": "run/FIXED_BEFORE_SCORING.json",
+      "bytes": 1699,
+      "sha256": "03d349225472d4e9e509746b35e461f70c17a9090a21c80c950d24cc47a77086",
+      "role": "old_manifest"
+    },
+    {
+      "path": "run/INPUTS.json",
+      "bytes": 18919,
+      "sha256": "b9a5f9f9ed1fd5d74266c93570f460913a5521d921590e5b4d4c16197cec2441",
+      "role": "public_inputs"
+    },
+    {
+      "path": "run/OUTPUTS.json",
+      "bytes": 705986,
+      "sha256": "2f50ca03b75a1a7b3cafe8b00881954c571d92606fe1d0ce89a472fce1c1f761",
+      "role": "old_outputs"
+    },
+    {
+      "path": "run/TRAINING.json",
+      "bytes": 29919,
+      "sha256": "7e29ab0e02467e83630618e19463faf905f1726e3e7d4b964ba7fdfb2a0f2c40",
+      "role": "old_training"
+    },
+    {
+      "path": "run/models/initial.npz",
+      "bytes": 390469,
+      "sha256": "1b6de295a7a82735fb728d80972b2671b2a6250e804107059eb38156d58477ec",
+      "role": "old_checkpoint"
+    },
+    {
+      "path": "run/models/conditional_nll.npz",
+      "bytes": 495633,
+      "sha256": "d9425601e44dfed032d50fe8e86f253f2ca3ebaf2916dfa54fd598880f96dbc8",
+      "role": "old_checkpoint"
+    },
+    {
+      "path": "run/models/ndu.npz",
+      "bytes": 497754,
+      "sha256": "f012e7c9652771d6e5df01ef1e6b8f9e906278dafd253248d70a8fa9e61b2eee",
+      "role": "old_checkpoint"
+    },
+    {
+      "path": "reproduction/scoring_only/TARGETS_train.json",
+      "bytes": 7340,
+      "sha256": "62e22283e57d30deadb896faefe2cfd47c086ddf36c9b08bacc941e38effea35",
+      "role": "training_labels"
+    },
+    {
+      "path": "reproduction/scoring_only/TARGETS_calibration.json",
+      "bytes": 7347,
+      "sha256": "81498d5db5b27e3644ded6696770f9b28d9de6a6a63ed9cdd771e9abe460ebbe",
+      "role": "score_only_labels"
+    },
+    {
+      "path": "reproduction/scoring_only/TARGETS_sealed_test.json",
+      "bytes": 7332,
+      "sha256": "cdad7c12f42d33e22008519ee3df36750a5ecd022f99962ef381665a14806d18",
+      "role": "score_only_labels"
+    }
+  ],
+  "selection_identity": {
+    "bytes": 3215,
+    "sha256": "0cbbb6d1f40975173b6f6e0c4ecfff1fd8f46df2075e33a483d1e9e710eaf549"
+  },
+  "attribution": "Retain original reproduction/DATA_ATTRIBUTION.md; EPIC-KITCHENS annotation-derived text, CC BY-NC 4.0"
+}
