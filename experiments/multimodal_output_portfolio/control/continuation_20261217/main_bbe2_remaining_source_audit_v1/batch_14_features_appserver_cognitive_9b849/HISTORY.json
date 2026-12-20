@@ -1,0 +1,62 @@
+{
+  "schema": "hepta-static-audit-batch14-history-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "peer_prefetch_only": {
+    "agent": "/root/torch_finalize_v3",
+    "files": 49,
+    "bytes": 948297,
+    "semantic_credit": 0,
+    "local_materialize": "aborted before dispatch"
+  },
+  "child_full_semantic_read": {
+    "files": 49,
+    "bytes": 948297,
+    "lines": 25835,
+    "accepted_segments": 103,
+    "rejected_segments": [
+      "b14r010",
+      "b14r075"
+    ],
+    "rejected_have_zero_credit": true
+  },
+  "local_byte_verification": {
+    "initial_chunk_id": "26ecb5",
+    "exit_code": 0
+  },
+  "metadata_attempts": [
+    {
+      "chunk_id": "c32e7d",
+      "exit_code": 1,
+      "error": "KeyError references at metadata line96; first three existing notes used legacy annotation shape",
+      "coverage_written": false,
+      "project_code_executed": false
+    },
+    {
+      "chunk_id": "964fc1",
+      "exit_code": 0,
+      "action": "Added explicit already-read line references to first three semantic notes only; no read credit/source changed"
+    },
+    {
+      "chunk_id": "a21a8c",
+      "exit_code": 0,
+      "checks": 1045,
+      "cumulative_paths": 693,
+      "metadata_only": true
+    }
+  ],
+  "proposal_generation": {
+    "chunk_id": "0afef9",
+    "exit_code": 0,
+    "static_only": true,
+    "changed_proposed_paths": 4,
+    "applied": false,
+    "compiled": false,
+    "tested": false
+  },
+  "root_acceptance": "pending full-delivery review; child cumulative candidate is not root accepted statistics",
+  "ref_updated": false,
+  "h_called": false,
+  "science_executed": false,
+  "tests_executed": false,
+  "project_import_or_ast": false
+}

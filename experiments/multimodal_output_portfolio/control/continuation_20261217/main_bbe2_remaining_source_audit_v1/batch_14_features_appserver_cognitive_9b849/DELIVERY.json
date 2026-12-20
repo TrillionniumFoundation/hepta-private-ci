@@ -1,0 +1,1070 @@
+{
+  "schema": "hepta-static-source-audit-batch14-delivery-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "FROZEN_STATIC_DELIVERY_PENDING_ROOT_FULL_REVIEW",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_14_features_appserver_cognitive_9b849",
+  "local_directory_status": "All 76 payload/raw/context files exist and match exact local bytes/SHA/Git metadata; every blob has normal full Git readback. Final DELIVERY is separately created and full-fetched after this content freezes.",
+  "suggested_publication_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_14_features_appserver_cognitive_9b849/",
+  "baseline": {
+    "prior_coverage_git_blob": "fc53382787c8ec6a0af41757d511c5e90a8d5ee7",
+    "prior_path_count": 644,
+    "selection_git_blob": "a13efcd1555170936295d58231241f314f36b922",
+    "complete_tree_metadata_git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a",
+    "inherited_paths_preserved_and_tree_reverified": true
+  },
+  "successor": {
+    "new_full_read_count": 49,
+    "new_full_read_bytes": 948297,
+    "new_full_read_lines": 25835,
+    "accepted_complete_read_segments": 103,
+    "rejected_zero_credit_segments": [
+      "b14r010",
+      "b14r075"
+    ],
+    "candidate_cumulative_paths": 693,
+    "root_acceptance_pending": true,
+    "new_class_counts": {
+      "implementation_candidate": 38,
+      "test_or_test_support_source": 11
+    },
+    "new_hepta_class_counts": {
+      "implementation_candidate": 24,
+      "test_or_test_support_source": 7
+    },
+    "remaining_repository_class_counts": {
+      "other_data_or_unclassified": 1124,
+      "build_configuration_or_interface_definition": 497,
+      "documentation_or_license": 890,
+      "implementation_candidate": 3718,
+      "test_or_test_support_source": 1993,
+      "workflow": 61,
+      "data_fixture_or_saved_output": 1027,
+      "example_source": 57,
+      "archived_source_copy_or_reference": 42,
+      "path_marked_generated": 27,
+      "external_or_vendor": 2373,
+      "qualification_source": 134
+    },
+    "remaining_hepta_class_counts": {
+      "build_configuration_or_interface_definition": 96,
+      "implementation_candidate": 457,
+      "test_or_test_support_source": 564,
+      "documentation_or_license": 50,
+      "example_source": 24,
+      "other_data_or_unclassified": 75,
+      "data_fixture_or_saved_output": 43,
+      "path_marked_generated": 3
+    }
+  },
+  "primary_report": {
+    "file": "REPORT_ZH.md",
+    "bytes": 22913,
+    "sha256": "850ff16e2954191d3013f2e49388bf30c376e82c2fb6b10ad9bee411e195196a",
+    "git_blob": "32683031452b7b90d490a7e64de56f988a1695dc",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+  },
+  "primary_coverage": {
+    "file": "CURRENT_COVERAGE.json",
+    "bytes": 567026,
+    "sha256": "bacccf5795ba460cc305f65e47dab0326b74a8c41bd69a8161bc2efa44528601",
+    "git_blob": "91109490259367ae454f6370f2f5554f75e09038",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+  },
+  "source_identity_manifest": {
+    "file": "SOURCE_IDENTITIES.json",
+    "bytes": 32886,
+    "sha256": "139cdb8cca2b264b2c6c96a16fe3d18e44205001b3da12ab655dbe562468b932",
+    "git_blob": "d282a0dcf1f0d27fcfd199971a2eb3c40366345a",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+  },
+  "source_read_notes": {
+    "file": "SOURCE_READ_NOTES.json",
+    "bytes": 36520,
+    "sha256": "0e351629a74a2b19a37dacce50599ca47efdb691701a31bfdc432adaf2502fdd",
+    "git_blob": "7429026ccab2a5b7f932f92abfaaf53f58a81c47",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+  },
+  "pure_metadata_validation": {
+    "file": "METADATA_VALIDATION.json",
+    "bytes": 85561,
+    "sha256": "07f4aa7b6621aa13bdf85903a8b031d9aea15e81f53cb6a3990c7105293f2027",
+    "git_blob": "e0e1634084666c93230cbe3e3b99e37d73c32052",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified",
+    "check_count": 1045,
+    "normal_execution_chunk": "a21a8c",
+    "exit_code": 0,
+    "failed_predecessor_chunk": "c32e7d",
+    "failed_reason": "First three semantic notes lacked references annotation; source/read coverage unchanged, explicit old references added and normal rerun passed.",
+    "repository_code_executed": false
+  },
+  "findings": [
+    {
+      "id": "B14-1",
+      "status": "confirmed_default_library_linkage_gap",
+      "summary": "Intended ProductionCognitiveStore facade and existing SQLite reopen test are outside Cargo's default lib module tree; dependencies also missing.",
+      "evidence": [
+        "sources/codex-rs/hepta-cognitive-store/src/lib.rs lines8–9 and full exports",
+        "sources/codex-rs/hepta-cognitive-store/src/production.rs lines1–6,23–27,87–160",
+        "sources/codex-rs/hepta-cognitive-store/src/production_tests.rs lines22–61",
+        "patch_prerequisites/codex-rs/hepta-cognitive-store/Cargo.toml lines8–19"
+      ],
+      "limit": "Does not negate existing durable reexports or imply all consumers are migrated."
+    },
+    {
+      "id": "B14-2",
+      "status": "confirmed_source_defaults",
+      "summary": "Hepta governance/recovery/memory/read-only/write flags remain UnderDevelopment/default false; ImageGeneration Stable/default true. These are source defaults, not live user configuration."
+    },
+    {
+      "id": "B14-3",
+      "status": "confirmed_concrete_retrieval_and_small_numeric_cores",
+      "summary": "Generation-bound weighted recall, Q32 bounded engram dynamics and f64 normalized-delta FastMemory update are real implementations; neither external encoder labels nor these kernels demonstrate full multimodal NDU training."
+    },
+    {
+      "id": "B14-4",
+      "status": "claim_boundary",
+      "summary": "Deterministic propensity one and causal_eligible source completeness are not counterfactual overlap or causal identification; no concrete downstream misuse asserted."
+    },
+    {
+      "id": "B14-5",
+      "status": "test_scope_boundary",
+      "summary": "Sequence Reader test invokes actual Q24 kernel on fixed features; remaining contract/journal/image fixtures and native continuation parity do not establish deployed encoder/whole-model/quality success. All tests here only read."
+    }
+  ],
+  "static_product_changes": {
+    "status": "STATIC_PROPOSAL_NOT_APPLIED_NOT_COMPILED_NOT_TESTED",
+    "changed_path_count": 4,
+    "patch": {
+      "file": "production_facade_proposal/PROPOSED.patch",
+      "bytes": 2103,
+      "sha256": "32cc3dc1c22156b3f85ae2df5cc6d8147dc6d9204f1e2549a5ce615d9a06d792",
+      "git_blob": "418ca39e1e67932c6f17751b9e6dd069424aa212",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    "manifest": {
+      "file": "production_facade_proposal/PROPOSAL_MANIFEST.json",
+      "bytes": 4066,
+      "sha256": "7ea7c310d2cac3cf5c8ee832cb591a5fda919d37cfef7f3dd6e6518948df2766",
+      "git_blob": "3af1b6c4026bedfd02def14eba447efb025305f3",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    "review_and_validation": {
+      "file": "production_facade_proposal/PROPOSAL_REVIEW_ZH.md",
+      "bytes": 6540,
+      "sha256": "c5813d8e485b7e5319a8dbeac78d6bc13d91a645ffca71e48a9a7fae4256d764",
+      "git_blob": "268d25039a59a64786958aac4d3a50087ea29c99",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    "changes": [
+      "lib module declaration and public facade/error exports",
+      "direct paths plus contracts/tempfile/tokio dev dependencies",
+      "exact Cargo.lock cognitive-store dependency-array-only delta",
+      "existing production reopen test imports facade from crate root"
+    ],
+    "no_new_package_versions": true,
+    "old_production_implementation_unchanged": true,
+    "default_features_and_authority_recovery_gates_unchanged": true,
+    "root_integration_and_execution_only": true
+  },
+  "payload_files": [
+    {
+      "file": "CURRENT_COVERAGE.json",
+      "bytes": 567026,
+      "sha256": "bacccf5795ba460cc305f65e47dab0326b74a8c41bd69a8161bc2efa44528601",
+      "git_blob": "91109490259367ae454f6370f2f5554f75e09038",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "HISTORY.json",
+      "bytes": 1684,
+      "sha256": "14279b991ab34b2da35d9258a00f4cc99462e8dd5ca51f4901a8a67936989635",
+      "git_blob": "49e9813363951a973d79b6c4cb230e1994a78e80",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "METADATA_VALIDATION.json",
+      "bytes": 85561,
+      "sha256": "07f4aa7b6621aa13bdf85903a8b031d9aea15e81f53cb6a3990c7105293f2027",
+      "git_blob": "e0e1634084666c93230cbe3e3b99e37d73c32052",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "NEXT_SCOPE_PLAN.json",
+      "bytes": 10191,
+      "sha256": "05bed54298a16e322c76266f5fd84386e406c717e9ec5fa33cc92382980fa195",
+      "git_blob": "8cd0d0f8b7b7cf613b037ad0e0a9c5fe2ed615fc",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "PATCH_PREREQUISITES.json",
+      "bytes": 1719,
+      "sha256": "915a5bb1ec5df42bf873f97f943ffed9277b1598f575d6fd0cb94be1dce64b4e",
+      "git_blob": "a1c85dc47b79fd52693c653074842a62e4417eb1",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "READ_SEGMENTS.json",
+      "bytes": 37547,
+      "sha256": "0907f8b796724cfb13394321153074fc78eb36b07444e0b08841c7ff8371692b",
+      "git_blob": "b89ba9cf9898f54c17fb7719d37da79522525d99",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "REJECTED_READ_SEGMENTS.json",
+      "bytes": 941,
+      "sha256": "5fdc3c827663ea4eef953a0e05de66a59b22f3e925bd2b14ab3ee7c6d4a0b596",
+      "git_blob": "1795f999c650ee2989e07b30de0c09f630db1695",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "REPORT_ZH.md",
+      "bytes": 22913,
+      "sha256": "850ff16e2954191d3013f2e49388bf30c376e82c2fb6b10ad9bee411e195196a",
+      "git_blob": "32683031452b7b90d490a7e64de56f988a1695dc",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "SELECTION.json",
+      "bytes": 10339,
+      "sha256": "7db82638c9643df1eae503711099419114409932ec478fe1550ace3bb55df157",
+      "git_blob": "a13efcd1555170936295d58231241f314f36b922",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused Batch13 exact NEXT_SCOPE normal full fetch; local framing verified by finalizer"
+    },
+    {
+      "file": "SOURCE_FETCH_PROOFS.json",
+      "bytes": 17384,
+      "sha256": "82c3c7c4b2f6118ac89af98bb642aaa6566667782b1aabe69378d7c7063015a4",
+      "git_blob": "dae8f1f8f8ac68fa7d0714382bea4ea910ea7557",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "SOURCE_IDENTITIES.json",
+      "bytes": 32886,
+      "sha256": "139cdb8cca2b264b2c6c96a16fe3d18e44205001b3da12ab655dbe562468b932",
+      "git_blob": "d282a0dcf1f0d27fcfd199971a2eb3c40366345a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "SOURCE_READ_NOTES.json",
+      "bytes": 36520,
+      "sha256": "0e351629a74a2b19a37dacce50599ca47efdb691701a31bfdc432adaf2502fdd",
+      "git_blob": "7429026ccab2a5b7f932f92abfaaf53f58a81c47",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "finalize_metadata.py",
+      "bytes": 12059,
+      "sha256": "dbd5f1d4f76ab8e865a134e03cd679c7027f392e801b3b3fac6133b214e269df",
+      "git_blob": "752bd40da3e73130383e4a235dacd28fe391f25d",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "patch_prerequisites/codex-rs/Cargo.lock",
+      "bytes": 419825,
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused exact prerequisite blob; normal full fetch and metadata preimage SHA/Git verified; no extra semantic coverage"
+    },
+    {
+      "file": "patch_prerequisites/codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused exact prerequisite blob; normal full fetch and metadata preimage SHA/Git verified; no extra semantic coverage"
+    },
+    {
+      "file": "patch_prerequisites/codex-rs/hepta-cognitive-store/BUILD.bazel",
+      "bytes": 145,
+      "sha256": "cdcd064eaf91ec8f0be9b17a8987bf2a47eb897470cbfefe429a4823eb0f5396",
+      "git_blob": "1d0fac676e59f51d60afb1db468fdc336fe642ee",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused exact prerequisite blob; normal full fetch and metadata preimage SHA/Git verified; no extra semantic coverage"
+    },
+    {
+      "file": "patch_prerequisites/codex-rs/hepta-cognitive-store/Cargo.toml",
+      "bytes": 418,
+      "sha256": "ffb2f0dd544d9c91bb3414da88496abe139b149d81c38e622393dce10164033a",
+      "git_blob": "34598e61d6aaff043e048907b48967086d6ecc83",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused exact prerequisite blob; normal full fetch and metadata preimage SHA/Git verified; no extra semantic coverage"
+    },
+    {
+      "file": "patch_prerequisites/codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 1399,
+      "sha256": "5ec9e7bd2a5757cc6241351e65d93cb35812d960ba4516343b4cd66dbbeb016c",
+      "git_blob": "6ba04f39f78e7d6295c9922d279e37e0492180f2",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "reused exact prerequisite blob; normal full fetch and metadata preimage SHA/Git verified; no extra semantic coverage"
+    },
+    {
+      "file": "prepare_production_proposal.py",
+      "bytes": 5000,
+      "sha256": "0e37746fd426659ebdfeff8223ad049ccd4e204d620e08ec763ef97dd087e429",
+      "git_blob": "de5b0bec5555199d5b1402a0418a489fe3ac4b44",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/PROPOSAL_MANIFEST.json",
+      "bytes": 4066,
+      "sha256": "7ea7c310d2cac3cf5c8ee832cb591a5fda919d37cfef7f3dd6e6518948df2766",
+      "git_blob": "3af1b6c4026bedfd02def14eba447efb025305f3",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/PROPOSAL_REVIEW_ZH.md",
+      "bytes": 6540,
+      "sha256": "c5813d8e485b7e5319a8dbeac78d6bc13d91a645ffca71e48a9a7fae4256d764",
+      "git_blob": "268d25039a59a64786958aac4d3a50087ea29c99",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/PROPOSED.patch",
+      "bytes": 2103,
+      "sha256": "32cc3dc1c22156b3f85ae2df5cc6d8147dc6d9204f1e2549a5ce615d9a06d792",
+      "git_blob": "418ca39e1e67932c6f17751b9e6dd069424aa212",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/proposed/codex-rs/Cargo.lock",
+      "bytes": 419896,
+      "sha256": "5bf9848b7e51dbb97733f9aecae9376eb495cabd545e11ab29fda73705f377b9",
+      "git_blob": "188eafb321861abd15a68fc54c7074d596503748",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/proposed/codex-rs/hepta-cognitive-store/Cargo.toml",
+      "bytes": 627,
+      "sha256": "cba9736b57142619a9f0a6b4e0ef13e041d687ae9d16c7f1be24bc635f25982e",
+      "git_blob": "0de8efa456b921b88141db2e89aa6900ccb612b5",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/proposed/codex-rs/hepta-cognitive-store/src/lib.rs",
+      "bytes": 8215,
+      "sha256": "cd49f36c3c64255ab82ea66b41ade97900a1958575d58128dada6d6e608689e0",
+      "git_blob": "3f465a866eedb9e20ebb50c1cd3e1d468b417e6f",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "production_facade_proposal/proposed/codex-rs/hepta-cognitive-store/src/production_tests.rs",
+      "bytes": 1970,
+      "sha256": "d22d6eadb9ee4842e392cb101c1d5821f0684a41c7cd5600ee8a9e44ed06a48e",
+      "git_blob": "5c8cb0b903ecca7617abe30fb7b4f4d550872f50",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+    },
+    {
+      "file": "GIT_FULL_READBACKS.json",
+      "bytes": 52821,
+      "sha256": "22e6839acd2265ed2ac59f599f5c0f12f1683b63a301ced3d00c0e86a9e75c14",
+      "git_blob": "0fcfd9ef439262cb0783c3384982dba8095d1824",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "normal immutable create then full Git fetch exact content"
+    }
+  ],
+  "payload_count": 27,
+  "payload_total_bytes": 1783314,
+  "raw_source_files": [
+    {
+      "path": "codex-rs/app-server/src/message_processor.rs",
+      "git_blob": "88b1af7ee68e5a34d315f5d45ded33d8144d5fb7",
+      "bytes": 74591,
+      "sha256": "4e14332935aa6467ac997ae04752011e7cc12c255e61840b214f6e3530478da6",
+      "lines": 1772,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/app-server/src/message_processor.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_input.rs",
+      "git_blob": "13f7dbe72bb96d4e6ac405b22f89a91ffa3d0727",
+      "bytes": 1230,
+      "sha256": "74c64b92942218d1493481b4795603a9873783b8e537520538a4937f9b8cf716",
+      "lines": 37,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/app-server/src/request_processors/thread_input.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+      "git_blob": "9fd203f3d16b03e5c7edafbdb45b63dc741badc5",
+      "bytes": 72090,
+      "sha256": "431f5bdcafe0845d4e383b024a80ad410c03776347195ca28560847d2b06ad77",
+      "lines": 1825,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/app-server/src/request_processors/turn_processor.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/imagegen_extension.rs",
+      "git_blob": "51e5f9c567dc16c2c7c0bc6706f38dc13bb27878",
+      "bytes": 32282,
+      "sha256": "e32b57ab4c9541b13903c0220debcb276029de9f0bcf5174a579a10c89156aa1",
+      "lines": 963,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/app-server/tests/suite/v2/imagegen_extension.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/combined_digest_table.rs",
+      "git_blob": "b7ac8cc648c3172ee1b7b89fa1d30913b7100016",
+      "bytes": 2356,
+      "sha256": "51b9aefcf1a2aafdfaaf7e0e9f7d769a2b91c668f64ffaf444425e4022eb92b4",
+      "lines": 61,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/combined_digest_table.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "git_blob": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80",
+      "bytes": 60353,
+      "sha256": "343f3e65ee2bdf13c8e39fb868bcfd781ccec80acc5db5c122db7006ba78af18",
+      "lines": 1510,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/kg_extractor.rs",
+      "git_blob": "91282aea931e68599880e6a14b895dd0b64f000f",
+      "bytes": 13890,
+      "sha256": "1b93a5963b5f7250da73989303715904db8c94bac19de7638ba2515f5e57c3d6",
+      "lines": 397,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/kg_extractor.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+      "git_blob": "db3dba13defba49f73a5006c8dafdd4e714b4c7f",
+      "bytes": 34069,
+      "sha256": "67a651a4a14489adc3aa6e53a7a66aefe3b45d922d830f1f7487cca60a97734a",
+      "lines": 982,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tests.rs",
+      "git_blob": "614607fd4dddac15d5242c798c705f2c2c1327a1",
+      "bytes": 31074,
+      "sha256": "41084f85489f5c19ffecadf9fe63ee27c5ea55c8c070c47cdfa87ab457d98ade",
+      "lines": 920,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+      "git_blob": "9114a6184e7793e907cc316fa4327348e107d143",
+      "bytes": 36929,
+      "sha256": "5e9b7b3a4f78cc008d04f7fff60557673ed35bfce0eb4652ffff9d1c5efd939f",
+      "lines": 1001,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+      "git_blob": "5e38587ea8d0a41e936f6d4e771abc151571981c",
+      "bytes": 26973,
+      "sha256": "1522a016d573e995e481aba772da360c183df24c8e541fcba5b73579e1fba43c",
+      "lines": 805,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/features/src/feature_configs.rs",
+      "git_blob": "43e6a4b50675df1b7aaf22feb8157f4594c3b825",
+      "bytes": 18493,
+      "sha256": "9ee64a9cc584b92415c8a095c76a503f00f3ea55d8769a85ebc8ddff7b80b4b9",
+      "lines": 458,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/features/src/feature_configs.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/features/src/legacy.rs",
+      "git_blob": "3e6df58ed1852665c58c3173550d18dbe43f2d06",
+      "bytes": 2724,
+      "sha256": "5899d34d8335ccaa45d8f34d9ed3d54e80e7c518c02733ad54e8014e5a5dd52a",
+      "lines": 115,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/features/src/legacy.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/features/src/lib.rs",
+      "git_blob": "9a2a845642c6a8b7311f2aa23b573b66dfc8cb2d",
+      "bytes": 55775,
+      "sha256": "931ed22fa8caa03251cc43341ff1501cd755c3dfb48af8f8cd39d0b3abef1651",
+      "lines": 1676,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/features/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/features/src/tests.rs",
+      "git_blob": "2e10d91b14dd01de11dbd4c64cbc4c0bc745ef85",
+      "bytes": 24548,
+      "sha256": "135402738e3d51b07529479a946a409a15e08b63283e33a57c981a16430e1587",
+      "lines": 770,
+      "class": "test_or_test_support_source",
+      "hepta": false,
+      "local_relative_path": "sources/codex-rs/features/src/tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+      "git_blob": "b188a755c78a6f73d06eb1848495d1babc479aad",
+      "bytes": 23019,
+      "sha256": "b86a71153999eb6958b2950dda30395db82460156cdd376074bc1eb67b598752",
+      "lines": 645,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-read/src/authoritative.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/ids.rs",
+      "git_blob": "e56b2ef34038c35a0d7c179375ce21ad463f0347",
+      "bytes": 10354,
+      "sha256": "834ec619cc64d41a0709c4b82f8084a1a4e92e8b15d8a5d809a1d04f8042d6c2",
+      "lines": 346,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-read/src/ids.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/lib.rs",
+      "git_blob": "d09895e043521f48864cce46e183182a3794322f",
+      "bytes": 6129,
+      "sha256": "bcba5027937b9b4bf196b8070e3ac2cb08839c181417023582b2d7b64f272cac",
+      "lines": 193,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-read/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/lib_tests.rs",
+      "git_blob": "29f0d431286206d1945bb093c8a39e591821d50b",
+      "bytes": 7591,
+      "sha256": "0897d0f85e096689d17ee78d42d5a63853b99de018f872007cb27fa735d78893",
+      "lines": 234,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-read/src/lib_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/src/v2.rs",
+      "git_blob": "67135f3f56c4779fbd27568ee69c389a38522e5c",
+      "bytes": 21084,
+      "sha256": "cb15a04ce5a028eaa279b142cb82f23e22e6be55ee5aa1e281c3e71d1a5fabec",
+      "lines": 595,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-read/src/v2.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/durable.rs",
+      "git_blob": "6ace80385bed98c5306a00b63898214887e435bb",
+      "bytes": 2884,
+      "sha256": "62e4783d6f35d149a7625f1a4ebd0ec294acd1669af08df37d41a77830dc4d2e",
+      "lines": 53,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-store/src/durable.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/lib.rs",
+      "git_blob": "d0f24956787fc1759c87966a68cfc697d4aa0ed2",
+      "bytes": 8101,
+      "sha256": "86facabac3e6aefd699e6571a151707536e48032b1da535f45a0b47eb2ae603c",
+      "lines": 251,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-store/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/production.rs",
+      "git_blob": "b682ad0cc05f3194b98974a9b1de7aa3cf20449f",
+      "bytes": 5772,
+      "sha256": "dfae498fc9bec9cd8d25f281e835035b112a945fb6135be5817ee8d14d798a45",
+      "lines": 160,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-store/src/production.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/production_tests.rs",
+      "git_blob": "405c430c7fddd8b0f1fc9f42989079bda635d6e2",
+      "bytes": 1970,
+      "sha256": "62e0d273ed76040257a0f9d6ec7ce7314a69342baa6e60b2c84410d45a689f04",
+      "lines": 61,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-store/src/production_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/v2.rs",
+      "git_blob": "e9ec79e983aa4a125536f688e480293c8b7d3131",
+      "bytes": 69055,
+      "sha256": "d81100b467cb540f9b926933ccabec40e0c5ad32f4c64ec5e2ee2751fd547206",
+      "lines": 1760,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-store/src/v2.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/contract.rs",
+      "git_blob": "9a08c9365b8b79fbb9f6a1a076d730b700eb5079",
+      "bytes": 4016,
+      "sha256": "2d3ff1c5c21672c042cafa9a227d0d7edf04ed422f623a854ce46ad8e7959526",
+      "lines": 140,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/contract.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+      "git_blob": "11ba9e3062dd5e9bb99224c98dab7148421c25a4",
+      "bytes": 26834,
+      "sha256": "9bfa278243e571152819d0a80843e11ae9ff695412d7631d75cad4c4701d9567",
+      "lines": 859,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/hnmf.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "git_blob": "eeeb8d4e48d50f4f2238d24ef63791c9a79b0edf",
+      "bytes": 9269,
+      "sha256": "578facd2e691672bee553e62825b9ab09b6b81df3ffe33a68cd3b5c436c52432",
+      "lines": 282,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+      "git_blob": "c5a313016f08297d7af6af4dcfd2a597180a5a7a",
+      "bytes": 6383,
+      "sha256": "ca611b3daa43792035709f2a806fb4736afa630951e4029073a83656528be0d0",
+      "lines": 186,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_tests.rs",
+      "git_blob": "e8dfbee07a4cea52e606618211d0f35adcb3d368",
+      "bytes": 2744,
+      "sha256": "d99901221e04a6d3662660552700350a40e66b8094e2a5bd77d7525d8f5d1823",
+      "lines": 61,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_cell_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_values.rs",
+      "git_blob": "ddb89eb4301860feea242f6871cf9f60b44ed825",
+      "bytes": 3670,
+      "sha256": "12b6b418ecfba10484d151fd089baa690ffa11743f8e78d46254403b591e0fe2",
+      "lines": 98,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_cell_values.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_values_tests.rs",
+      "git_blob": "860b1e98b111187d42d23b674604794424088ed0",
+      "bytes": 1901,
+      "sha256": "4722c054267fb1f180f8198dc2e6e2d6c860a72bc08760f552308953ea844bb0",
+      "lines": 64,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_cell_values_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_inventory.rs",
+      "git_blob": "ca21cc7f7646b5d7dd640cacab742fec2866c12e",
+      "bytes": 8120,
+      "sha256": "c1364038a451f70c9b43404b5402459c6476d4e6ce972a1e73396d32c999d714",
+      "lines": 198,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_inventory.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_inventory_values.rs",
+      "git_blob": "d2947bcc69c8c16ce00d320137f2ad4990e8bed8",
+      "bytes": 6501,
+      "sha256": "4a698b0e878aafc6deae081a59319e156703b45de130af352a33a0b93570f2c4",
+      "lines": 208,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/memory_inventory_values.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+      "git_blob": "f8b1ebbe72f3cd5238a456dc7dc226a76a4fcc3c",
+      "bytes": 12188,
+      "sha256": "05bc6279b3576d4a9cf027e71721d62c76ba18db9ce4d4cf3295176837c12a93",
+      "lines": 369,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-cognitive-types/src/wire.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "git_blob": "15aafb7539ff6b48d1e2f81a22165b116ff48260",
+      "bytes": 11067,
+      "sha256": "d4c01c667abd2b482ca7364ab217a623b5099b9d3631a813410aefc2d506152f",
+      "lines": 325,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_tests.rs",
+      "git_blob": "b424ac3b9cbb690cdaad9b142ac5803c5b8149a0",
+      "bytes": 5895,
+      "sha256": "bcbc48fc86124820abaa1cd08d029cc138689eb30bd88e084fd4528771f2adc7",
+      "lines": 169,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-infer-core/src/neuron_feature_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "git_blob": "5e9f989b2bb964e8139a0e58ae90c2d448d19455",
+      "bytes": 9695,
+      "sha256": "838f21eb1c353c70dd0485b6856d0a40832bdf8c44f3b606b41a2448cd82f1ca",
+      "lines": 239,
+      "class": "test_or_test_support_source",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "git_blob": "abee3e06c64ff468340e928a57ac50dc3bfcda9d",
+      "bytes": 16503,
+      "sha256": "3510e9b45bb953974eef2af17ffc1eee2631e8c093819a9b58865e059f05dd72",
+      "lines": 418,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "git_blob": "5c142d729393429b278596135c16a770f60793ee",
+      "bytes": 58225,
+      "sha256": "ed856992ea23dd5a95c464beac81f9e9955ffa2165a093d81de6db14e38cdf76",
+      "lines": 1515,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/fast_memory.rs",
+      "git_blob": "3d11de6aa90f3b78d0afeb6f8632a640ecd6846c",
+      "bytes": 16413,
+      "sha256": "bc77da0ebde6c00b200115b3baad7445ad7d3edfd4a1557f6cfc22a1d5c391b7",
+      "lines": 454,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/fast_memory.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "git_blob": "adb9724984ed9df6a45109609e4f00d1b83c51eb",
+      "bytes": 47485,
+      "sha256": "0faffa1ed962b78b20b207bc5c16a4e3d6f00352e2fc998ad8ba8ebbcca0dd03",
+      "lines": 1176,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "git_blob": "887967ffd37a57e596fc38a4d91aa9ace700e18f",
+      "bytes": 29742,
+      "sha256": "8d7ec3338ad0cd3595fb7f5982409b2676a940abfd12cd1f6a7764e7eb9da732",
+      "lines": 798,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "git_blob": "b0acc2e43ddfac3b090b132f504cb14a3ef578c6",
+      "bytes": 9106,
+      "sha256": "84981b64ae23fea85bb07e628ffb3d4a6e36cf62b1e4488fe4b1a535a7117f23",
+      "lines": 259,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/memory_cell.rs",
+      "git_blob": "a9b29febd6f1b240d2d3d0403f2016016bddf40e",
+      "bytes": 1927,
+      "sha256": "9763dbb786803b4f74af57e12bc9ac27df8546b4efca204e9169e06bf8ec0851",
+      "lines": 53,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/memory_cell.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/v2.rs",
+      "git_blob": "40f8cbb4bd96c840b117f5dedace3ffc9fef3d69",
+      "bytes": 4286,
+      "sha256": "8dcdceb1dfd10ac613bd5a51f14713fa8aacfa869cc31807b11c3c0f985ae425",
+      "lines": 99,
+      "class": "implementation_candidate",
+      "hepta": true,
+      "local_relative_path": "sources/codex-rs/hepta-memory-retrieval/src/v2.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/continuation_differential.py",
+      "git_blob": "c06fbfa0f3695e89d432ea4bad5c5b2dd3afb3d5",
+      "bytes": 3684,
+      "sha256": "1cac8b0c774c2c613e3d6ac488b7c7679ec2a185fc98a4043f00c54fa86b4487",
+      "lines": 69,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/experiments/multimodal_output_portfolio/v6/continuation_differential.py",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/continuation_native.rs",
+      "git_blob": "6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5",
+      "bytes": 3416,
+      "sha256": "90d8ab52a813d235c4f7bbdb5862cee43bd46cbf0af7e1f1aec23fd925f922d9",
+      "lines": 99,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/experiments/multimodal_output_portfolio/v6/continuation_native.rs",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    },
+    {
+      "path": "tools/hcsn/unified_cell_r12_20261031/native/benchmark_native.py",
+      "git_blob": "93cfa037cceacd3c9722447ba8c28849ff912e70",
+      "bytes": 5891,
+      "sha256": "df71cf5cc6df60dd456fe9220a28efca3e153a46a9739c12859a130e94a84055",
+      "lines": 107,
+      "class": "implementation_candidate",
+      "hepta": false,
+      "local_relative_path": "sources/tools/hcsn/unified_cell_r12_20261031/native/benchmark_native.py",
+      "normal_full_git_fetch": true,
+      "full_semantic_read": true
+    }
+  ],
+  "raw_source_count": 49,
+  "raw_source_total_bytes": 948297,
+  "raw_source_publication_note": "These original blobs already belong to the fixed source commit. Local exact copies are kept for review; raw_source_files are evidence references, not additional documentation payload to duplicate into continuation unless ROOT chooses.",
+  "git_readback_evidence": {
+    "file": "GIT_FULL_READBACKS.json",
+    "bytes": 52821,
+    "sha256": "22e6839acd2265ed2ac59f599f5c0f12f1683b63a301ced3d00c0e86a9e75c14",
+    "git_blob": "0fcfd9ef439262cb0783c3384982dba8095d1824",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create then full Git fetch exact content"
+  },
+  "history": {
+    "file": "HISTORY.json",
+    "bytes": 1684,
+    "sha256": "14279b991ab34b2da35d9258a00f4cc99462e8dd5ca51f4901a8a67936989635",
+    "git_blob": "49e9813363951a973d79b6c4cb230e1994a78e80",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified"
+  },
+  "next_scope": {
+    "file": "NEXT_SCOPE_PLAN.json",
+    "bytes": 1554765,
+    "sha256": "05bed54298a16e322c76266f5fd84386e406c717e9ec5fa33cc92382980fa195",
+    "git_blob": "8cd0d0f8b7b7cf613b037ad0e0a9c5fe2ed615fc",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "normal immutable create_blob followed by full fetch_blob exact text equality; local SHA/bytes already verified",
+    "proposed_unread_paths": 50,
+    "semantic_credit": 0
+  },
+  "scope": {
+    "static_source_review": true,
+    "metadata_only_execution": true,
+    "repository_imports": false,
+    "ast_or_compilation": false,
+    "project_tests": false,
+    "science": false,
+    "h_or_cloud": false,
+    "git_ref_updated": false,
+    "published_commit": false,
+    "whole_repository_complete": false,
+    "all_scientific_blockers_closed": false,
+    "production_qualified": false
+  }
+}

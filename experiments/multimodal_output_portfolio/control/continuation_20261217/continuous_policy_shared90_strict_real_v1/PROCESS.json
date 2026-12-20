@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.shared90-strict-real.v1.process",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/certify_heads.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/certify_heads.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/certify_heads.py",
+    "bytes": 50440,
+    "sha256": "60a646a14d4a4c8a8c0ade1c56d8e36760c5ec00f2f46e3ce4848081acce1cd4",
+    "git_blob": "35c51f711179a6bfb89d76e21a4c3421cd10fd02"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/INPUT.json",
+    "bytes": 11526,
+    "sha256": "e2d48031416edf4c6c7bcce6121411c93d9e6fcd68a8491fb1f491f36c69aac9",
+    "git_blob": "da9ecc14ac8f23b4ea1964352e3685c3baeacda9"
+  },
+  "kernel": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/interval_kernel.py",
+    "bytes": 22994,
+    "sha256": "4d99b028963a3be3fa3b4618c036770d6e104c338300b83607328dd631e3da02",
+    "git_blob": "23acc5a0836c30f120d49f42b137cc8a1a41783b"
+  },
+  "actual_roles": [
+    {
+      "role": "A",
+      "meaning": "A_mean_recommendation",
+      "head_index": 2,
+      "offset": 920,
+      "bytes": 460,
+      "sha256": "50a39d1f0b7b0027041b435026a26abb3e0d8f0270db1a810b9811dbc6c0dbda"
+    },
+    {
+      "role": "B",
+      "meaning": "B_best_NDU_among_mean_full_menu",
+      "head_index": 2,
+      "offset": 920,
+      "bytes": 460,
+      "sha256": "50a39d1f0b7b0027041b435026a26abb3e0d8f0270db1a810b9811dbc6c0dbda"
+    },
+    {
+      "role": "C",
+      "meaning": "C_NDU_recommendation",
+      "head_index": 15,
+      "offset": 6900,
+      "bytes": 460,
+      "sha256": "b2bf17cd52a8b8485a992f4dd801e64cfdde25cd020ac933c1aee6962091cb08"
+    }
+  ],
+  "input_role_count": 27,
+  "source_plus_inputs_bytes": 2413464,
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/actual_one",
+  "runtime_python": "3.12.16",
+  "normal_success_status": "COMPLETE_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT",
+  "required_outputs": [
+    "ADMISSION.json",
+    "ROLE_A.json",
+    "ROLE_B.json",
+    "ROLE_C.json",
+    "COMPARISONS.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "all_roles_all_profiles_even_if_quality_fails": true,
+  "only_quality_eligible_roles_can_improve_lower": true,
+  "all8_output_bytes_and_actual_normal_exit0_required": true,
+  "no_new_solver_Torch_H_or_original_project_imports": true,
+  "no_automatic_replay": true,
+  "no_menu_or_precision_extension": true,
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/WORK_BUDGET.json",
+  "exact_parameters_are_not_original_Torch_execution_words": true
+}

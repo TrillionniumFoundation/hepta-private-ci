@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.root.observable-transport-v5.upload-attempt.v1",
+  "plan_blob": "d2b2b5fab9e0db80b152e7446012d9a4b93b56ab",
+  "wire_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json",
+  "wire_size": 1046422,
+  "wire_sha256": "65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988",
+  "upload_id": "ndu-two-stage-index3-torch-observable-wire-v5",
+  "phase": "stopped_after_error",
+  "verified": false,
+  "responses": [
+    {
+      "action": "chunk",
+      "index": 0,
+      "offset": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":65536,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "action": "chunk",
+      "index": 1,
+      "offset": 65536,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":131072,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "action": "chunk",
+      "index": 2,
+      "offset": 131072,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":196608,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "action": "chunk",
+      "index": 3,
+      "offset": 196608,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Broken pipe (os error 32)"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "automatic_retry": false,
+  "automatic_abort": false,
+  "pending": {
+    "index": 3,
+    "offset": 196608,
+    "request_blob": "15bb4a2344037a22967431bb0f8df0e8a0b3ab9a"
+  },
+  "error": "Error: Upload/read returned an abnormal tool result; original response retained."
+}
+

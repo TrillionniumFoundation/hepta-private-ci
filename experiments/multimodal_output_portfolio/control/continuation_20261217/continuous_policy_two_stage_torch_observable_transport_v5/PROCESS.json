@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.two-stage-index3.actual-torch.execution-contract.observable-transport.v5",
+  "state": "FROZEN_PREPARED_NOT_EXECUTED",
+  "ROOT_sole_launcher_and_ref_writer": true,
+  "candidate_selection": 3,
+  "source": {
+    "bytes": 52776,
+    "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f"
+  },
+  "input": {
+    "bytes": 5461,
+    "sha256": "59e4453da74d3dac178f1b30c7a5b8bc25502762de8fd3039b79d3f3848cdbfb",
+    "git_blob": "cd04a59701041d6e668b56c5d68a096a567f064f"
+  },
+  "stage_source": {
+    "bytes": 11248,
+    "sha256": "502546694a4296caafd05583e8a1f1e5d83457eb3a1f32b90b0a413fd137ca00",
+    "git_blob": "c39d05cdf1f52f6398eae7da592355f76d352db5"
+  },
+  "launcher_source": {
+    "bytes": 22561,
+    "sha256": "0bb0e8746577ceddbe07e59bd285f94f7ef153b0abab4f0133675d251ac47481",
+    "git_blob": "826ac6ead7aa722e1ac403136b2479f98d2048cc"
+  },
+  "stage_request_file": "STAGE_PROCESS.json",
+  "science_request_file": "SCIENCE_PROCESS.json",
+  "stage_request": {
+    "bytes": 11999,
+    "sha256": "d5d02964f1a286e7f397fd0704f62c33f80fe8872a8ec9bf25d8a817e70b2056",
+    "git_blob": "4ae7335fb7e731ebd7ff97b9ef5b422bc3f5e3c3"
+  },
+  "science_request": {
+    "bytes": 4409,
+    "sha256": "75b1def039945e53a07eda8a18814f6321c498098ee09c874e0a22aa1f13db21",
+    "git_blob": "452448cc81e5cb083c6ab8e8bbbc7f7280b21aef"
+  },
+  "sequence": [
+    "ROOT reviews exact v4-to-v5 identity deltas and accepted39-line module-level failure trace; v4 known failed/stopped; v2/v3 unknown histories preserved",
+    "ROOT uploads only frozen chunks under one new upload_id/path with expected_version absent; stop on abnormal result",
+    "commit verifies complete size/SHA; require normal file_info exact path/size/SHA/link_count/version before staging",
+    "ROOT may issue isolated STAGE_PROCESS once; empty stdin and fixed-pin bounded uploaded-file read; no science",
+    "require normal stage exit0, complete namespace/environment and uploaded-wire plus all input postimages",
+    "ROOT may issue frozen SCIENCE_PROCESS once after stage gate",
+    "require normal scientific exit0, observed stopped same unit, all seven originals and full manifest",
+    "retain unknowns/failures; no automatic replay, budget change, candidate reselection or adoption"
+  ],
+  "runtime_profile": {
+    "kind": "reviewed_linux_cgroup_torch_v1",
+    "python_version": [
+      3,
+      12,
+      3
+    ],
+    "torch_version": "2.14.1+cpu",
+    "invoked_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "executable": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+      "bytes": 8014048,
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    },
+    "observed_as_required": [
+      -1,
+      -1
+    ]
+  },
+  "science_unit": {
+    "name": "hepta-two-stage-index3-torch-observable-v5.service",
+    "properties": [
+      "Restart=no",
+      "MemoryAccounting=yes",
+      "CPUAccounting=yes",
+      "MemoryMax=1073741824",
+      "MemorySwapMax=0",
+      "CPUQuota=100%",
+      "CPUQuotaPeriodSec=100ms",
+      "RuntimeMaxSec=90s",
+      "CPUAffinity=0",
+      "TimeoutStartSec=10s",
+      "TimeoutStopSec=5s",
+      "KillMode=control-group",
+      "SendSIGKILL=yes",
+      "NoNewPrivileges=yes",
+      "Nice=15"
+    ]
+  },
+  "invoked_science_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5/validate_index3.py",
+    "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5/INPUT.json",
+    "59e4453da74d3dac178f1b30c7a5b8bc25502762de8fd3039b79d3f3848cdbfb",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5/run_01"
+  ],
+  "no_source_AST_or_scientific_execution_by_author": true,
+  "HOME_home_CODEX_HOME_not_reassigned": true,
+  "actual_execution": null,
+  "accepted_observability_proposal": {
+    "source": {
+      "bytes": 50621,
+      "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+      "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+    },
+    "version_scope": {
+      "bytes": 1384,
+      "sha256": "64f769cc7ff4bd64649b56e1eafda44a810a23cd1c1f1daa4fc448f297071280",
+      "git_blob": "cddca8411e9ba518b848e02c105e1ab3e3cfa0b4"
+    }
+  },
+  "old_failure_preserved": true,
+  "original_scientific_menu_and_budget_unchanged": true,
+  "execution_identity_is_new": true,
+  "ROOT_reported_T_normal_terminal": {
+    "operation_id": "1a293377fff-774e-c30e",
+    "report": "ROOT message: normal exit 0 and stopped; author issued no independent H observation."
+  },
+  "recovery": {
+    "raw_v3_observations_and_fence": {
+      "bytes": 30950,
+      "sha256": "f8e0df0fb1306f4d071bb14c0b546136ec6667ec2e803cf6aaa70dd9ae84926c",
+      "git_blob": "73b1a37e784dc9e17df25d44cc511788c3b76e47"
+    },
+    "previous_v3_delivery": {
+      "bytes": 32193,
+      "sha256": "2e950e0ebb85f180a1115f9cdd842326b90986004cf45571da5e2e1c8a6293a5",
+      "git_blob": "d89f59b9a6ee6dbf6de9e5cece6f01f85a69b405"
+    },
+    "previous_v3_stage_request": {
+      "bytes": 1057209,
+      "sha256": "65073c2f32a32aae785c9d37023539bae2aaf74900701ecd07bcdc8c3e9bdaaf",
+      "git_blob": "62e84d976d4b8fd606bfc0eee077c5bdcf35be42"
+    },
+    "previous_v2_recovery_binding": {
+      "bytes": 2554,
+      "sha256": "5cffa30270700597e6de5ba2b5c90ba0a0d677f6c31a759cf194efad46f44cba",
+      "git_blob": "f4f1dee6d3576d8a2891a4e3ac530cdd78307bd0"
+    },
+    "old_execution_history_remains_unknown": true,
+    "old_current_process_quiescence_verified": false,
+    "original_request_replay_prohibited": true,
+    "new_transport_preparation_authorized_by_ROOT": true,
+    "transport_timeout_root_cause_not_established": true,
+    "child_H_observations": 0
+  },
+  "upload_plan": {
+    "bytes": 9959,
+    "sha256": "1cc2c0ed3d60d9c017bb47944603d4f8bf7b6762c6456c8e2b8fe538989491c4",
+    "git_blob": "d2b2b5fab9e0db80b152e7446012d9a4b93b56ab"
+  },
+  "uploaded_wire": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json",
+    "bytes": 1046422,
+    "sha256": "65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988",
+    "git_blob": "2a4815753f39a9284eb76dba97279c3700738c13"
+  },
+  "accepted_failure_trace_proposal": {
+    "source": {
+      "bytes": 52776,
+      "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+      "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f"
+    },
+    "diff": {
+      "bytes": 2488,
+      "sha256": "dc76f63dde21ee022fdbc590d65b3737d3e14d5ff2eae383a0daea2acf5a2084",
+      "git_blob": "459cdd7ea9aabf47b01e0bcfe9b28ce53bd93cbd"
+    },
+    "diagnosis_delivery": {
+      "bytes": 18666,
+      "sha256": "74c0fe93331f79f64695a3148fd713a3f156a85b9b880bbd9d070138286b704c",
+      "git_blob": "84f77309da74d8785c78cb1abcecf97fa53ec499"
+    },
+    "module_level_scope_review_correction": {
+      "ROOT_initial_claim": "TRACE_BYTES += would make a main() local and raise UnboundLocalError",
+      "independent_full_source_review": "Insertion is in module-level __main__ except after main() definition; main() bytes are unchanged; assignment is module global.",
+      "ROOT_retraction": "ROOT read original875-907 (df99d8), acknowledged module-level scope, withdrew UnboundLocalError claim.",
+      "source_proposal_changed_for_this_claim": false
+    },
+    "new_standard_library_imports": 0,
+    "new_scientific_functions": 0,
+    "new_timers": 0
+  },
+  "predecessor_v4": {
+    "stage_normal": {
+      "bytes": 4871,
+      "sha256": "b2b091b265b7bec314ee6a14132a68fe7e3f9145535d764e60a6b99ffa2cf372",
+      "git_blob": "974c9464e6ba206bd905b6ed51ad5b654ab00e2e"
+    },
+    "complete_failure_reception": {
+      "bytes": 10054,
+      "sha256": "3079ef68dcd96da4e6d0084da803fef8de344e672cb4e7ea016a8cfe467b555d",
+      "git_blob": "5e17d0cf5c433b5cc2b3510e52aaadc9e62f8b42"
+    },
+    "failure_scope_addendum": {
+      "bytes": 688,
+      "sha256": "5e76f2a1c5028d784beeac3fda6b8a1b7a67568a2eab61797965600f793aedd2",
+      "git_blob": "c7d251a2a828368adbb404c65b40035ea81f026f"
+    },
+    "carrier_exit1_not_scientific_normal_exit1": true,
+    "science_service_timeout_TERM": true,
+    "unit_stopped_observed": true,
+    "root_cause_not_established": true,
+    "previous_delivery": {
+      "bytes": 40155,
+      "sha256": "8860324848ac2b2a5be2351d4a6145fb3d3b196183540b57d9854a2500700199",
+      "git_blob": "3febb99b6f7a1aafb183e51d4c36a6fb9af6cfb7"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.index3.observable-transport-v5.history.v1",
+  "previous_v4_delivery": {
+    "bytes": 40155,
+    "sha256": "8860324848ac2b2a5be2351d4a6145fb3d3b196183540b57d9854a2500700199",
+    "git_blob": "3febb99b6f7a1aafb183e51d4c36a6fb9af6cfb7"
+  },
+  "v4_stage_normal": {
+    "bytes": 4871,
+    "sha256": "b2b091b265b7bec314ee6a14132a68fe7e3f9145535d764e60a6b99ffa2cf372",
+    "git_blob": "974c9464e6ba206bd905b6ed51ad5b654ab00e2e"
+  },
+  "v4_complete_failure": {
+    "bytes": 10054,
+    "sha256": "3079ef68dcd96da4e6d0084da803fef8de344e672cb4e7ea016a8cfe467b555d",
+    "git_blob": "5e17d0cf5c433b5cc2b3510e52aaadc9e62f8b42"
+  },
+  "v4_failure_scope_addendum": {
+    "bytes": 688,
+    "sha256": "5e76f2a1c5028d784beeac3fda6b8a1b7a67568a2eab61797965600f793aedd2",
+    "git_blob": "c7d251a2a828368adbb404c65b40035ea81f026f"
+  },
+  "v4_job_id": "1a2939d5127-774e-c66d",
+  "v4_request_digest": "3b58f34074508ddbda3ff39843fd7e522fb12da01ab641415ede3516c8223c83",
+  "v4_carrier_exit": 1,
+  "v4_science_service_result": "timeout/killed TERM",
+  "v4_unit_stopped_observed": true,
+  "v4_policy_calls": 0,
+  "v4_scientific_products": 0,
+  "v4_exact_failed_frame_not_known": true,
+  "v2_v3_execution_history_remains_unknown": true,
+  "v2_v3_current_process_quiescence_not_proven": true,
+  "v2_v3_future_original_launch_fenced_and_original_request_replay_prohibited": true,
+  "c1b8_failure_and_import_only_diagnostic_preserved": true,
+  "prior_v4_metadata_attempt1_fingerprint_discrepancy_preserved": true,
+  "preparation_read_failures": [
+    {
+      "operation": "normal Git fetch of three v4 ROOT history objects",
+      "outcome": "at least one did not return exact normal full content; validation stopped; no source/request writes or H calls",
+      "response_text": "Error: v4 history fullfetch missing",
+      "followup": "recover all five explicit local original files with independent size/SHA/Git checks, then preserve immutable blobs"
+    }
+  ],
+  "scope_review_correction": {
+    "ROOT_initial_claim": "TRACE_BYTES += would make a main() local and raise UnboundLocalError",
+    "independent_full_source_review": "Insertion is in module-level __main__ except after main() definition; main() bytes are unchanged; assignment is module global.",
+    "ROOT_retraction": "ROOT read original875-907 (df99d8), acknowledged module-level scope, withdrew UnboundLocalError claim.",
+    "source_proposal_changed_for_this_claim": false
+  },
+  "proposal_source_unchanged_after_correction": true,
+  "H_calls_by_author": 0,
+  "project_source_AST_compile_import_execution": false,
+  "Git_ref_updates": 0,
+  "scientific_success_claimed": false
+}

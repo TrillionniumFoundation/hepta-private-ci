@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.index3.failure-trace.scope-review-correction.v1",
+  "original_proposal_source": {
+    "bytes": 52776,
+    "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f"
+  },
+  "original_proposal_diff": {
+    "bytes": 2488,
+    "sha256": "dc76f63dde21ee022fdbc590d65b3737d3e14d5ff2eae383a0daea2acf5a2084",
+    "git_blob": "459cdd7ea9aabf47b01e0bcfe9b28ce53bd93cbd"
+  },
+  "ROOT_initial_claim": "TRACE_BYTES += would make a main() local and raise UnboundLocalError",
+  "independent_full_source_review": "Insertion is in module-level __main__ except after main() definition; main() bytes are unchanged; assignment is module global.",
+  "ROOT_retraction": "ROOT read original875-907 (df99d8), acknowledged module-level scope, withdrew UnboundLocalError claim.",
+  "source_proposal_changed_for_this_claim": false,
+  "old_proposal_executed": false,
+  "v5_source_identical_to_original39_line_proposal": true,
+  "reason": "The inserted assignment is at module scope under __main__ except. The main function prefix is byte-identical. No global declaration or counter simplification was added in response to the withdrawn review claim."
+}

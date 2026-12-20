@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.index3.observable-recovery-v3.parent-retirement-report.v1",
+  "provenance": "Parent /root collaboration message; child made no H call and has not independently observed the remote fence.",
+  "job_id": "1a2935c966e-774e-c40f",
+  "request_digest": "b71ec9021fc1808fe4f56baaa5b5a641e08d556e30ad0c4e9c29b8568c29043c",
+  "original_idempotency_key": "ndu-two-stage-index3-torch-observable-stage-v2",
+  "reported_retirement_state": "retired_unobserved",
+  "future_original_launch_fenced": true,
+  "retirement_publication_confirmed": true,
+  "current_process_quiescence_verified": false,
+  "historical_launch_outcome": "unknown",
+  "original_request_replay_prohibited": true,
+  "reported_fence": {
+    "bytes": 820,
+    "sha256": "917133b5bd312e676fad92247531044e8f57251a744511f7757133eb2368715b"
+  },
+  "science_started": false,
+  "raw_retirement_response_in_child_possession": false,
+  "not_claimed": [
+    "original stage never executed",
+    "no existing old process",
+    "normal original stage exit",
+    "verified quiescence"
+  ],
+  "ROOT_instruction": "Prepare one separate v3 data-staging namespace, keeping scientific source, inputs and budgets fixed; ROOT review required before staging. Child must not execute H/science or move refs."
+}

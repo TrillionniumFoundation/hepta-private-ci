@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.index3.transport-v5.metadata-preparation-inputs.v1",
+  "previous_delivery": {
+    "bytes": 40155,
+    "sha256": "8860324848ac2b2a5be2351d4a6145fb3d3b196183540b57d9854a2500700199",
+    "git_blob": "3febb99b6f7a1aafb183e51d4c36a6fb9af6cfb7"
+  },
+  "proposal_source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/proposal/validate_index3.failure_trace.py",
+    "bytes": 52776,
+    "sha256": "0df08f51d8771a50c224045249cdb935894467a1699181dea23b9d9d3d7b2ef9",
+    "git_blob": "34faa4730e522cd89d53c1b94ced193b1fb7a99f"
+  },
+  "proposal_diff": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/SOURCE.diff",
+    "bytes": 2488,
+    "sha256": "dc76f63dde21ee022fdbc590d65b3737d3e14d5ff2eae383a0daea2acf5a2084",
+    "git_blob": "459cdd7ea9aabf47b01e0bcfe9b28ce53bd93cbd"
+  },
+  "diagnosis_delivery": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/DELIVERY.json",
+    "bytes": 18666,
+    "sha256": "74c0fe93331f79f64695a3148fd713a3f156a85b9b880bbd9d070138286b704c",
+    "git_blob": "84f77309da74d8785c78cb1abcecf97fa53ec499"
+  },
+  "root_history": [
+    {
+      "name": "ROOT_STAGE_NORMAL.json",
+      "bytes": 4871,
+      "sha256": "b2b091b265b7bec314ee6a14132a68fe7e3f9145535d764e60a6b99ffa2cf372",
+      "git_blob": "974c9464e6ba206bd905b6ed51ad5b654ab00e2e"
+    },
+    {
+      "name": "ROOT_FAILURE_RECEPTION.json",
+      "bytes": 10054,
+      "sha256": "3079ef68dcd96da4e6d0084da803fef8de344e672cb4e7ea016a8cfe467b555d",
+      "git_blob": "5e17d0cf5c433b5cc2b3510e52aaadc9e62f8b42"
+    },
+    {
+      "name": "ROOT_FAILURE_SCOPE_ADDENDUM.json",
+      "bytes": 688,
+      "sha256": "5e76f2a1c5028d784beeac3fda6b8a1b7a67568a2eab61797965600f793aedd2",
+      "git_blob": "c7d251a2a828368adbb404c65b40035ea81f026f"
+    },
+    {
+      "name": "ROOT_SCIENCE_FULL_READ_AFTER_FAILURE.json",
+      "bytes": 1081,
+      "sha256": "5c52b474b9b124ace75e3f2384fffd0fed91a287c80892d2c5f1df61fba1140c",
+      "git_blob": "fa67d1a35d84a2e307671eb9efbcfd00fd68d47b"
+    },
+    {
+      "name": "ROOT_SCIENCE_ORIGINAL_REQUEST.json",
+      "bytes": 4698,
+      "sha256": "e67d7960395435478a2340848882060637a5a7d1c56e4e281555cae5cc2b9444",
+      "git_blob": "6c44a0b1b61b12c22a91e6a180ccccebc4a05136"
+    }
+  ],
+  "actual_failure_files": [
+    {
+      "name": "science.stdout",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/evidence/v4.science.stdout",
+      "bytes": 1931,
+      "sha256": "e40c0779e937a787e6eb7c8c9d9ca86b59554b37b79cde81ce0d7ed305f89978",
+      "git_blob": "e44511eec08c3fd51022b51b05a148fa658413e8"
+    },
+    {
+      "name": "science.stderr",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/evidence/v4.science.stderr",
+      "bytes": 251,
+      "sha256": "e908c2b59f04de40e5743ada185b926c9281a008c71c5c1492b70a4c4bce224c",
+      "git_blob": "e5663a38c2bee8c63cb078e809a17f67df988f44"
+    },
+    {
+      "name": "RECEIPT.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/evidence/v4.RECEIPT.json",
+      "bytes": 9748,
+      "sha256": "f234570d5682046497c932986d3cc6929cd7bb739c83234a9dc9ee1e1a7c97c6",
+      "git_blob": "b8ec6395ebd47d1f9837401df34b7645242c4aa0"
+    },
+    {
+      "name": "COLLECTION.json",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/torch_v4_import_failure_diagnosis_v1/evidence/v4.COLLECTION.json",
+      "bytes": 225,
+      "sha256": "bd54a7e3cf1d21a76081b79acf403c0b137a9bc068dc45000ee2c5f8c857c274",
+      "git_blob": "c4e9330b9508b460dc6e87a4ad608f7d726cac24"
+    }
+  ],
+  "current_api_descriptions": [
+    {
+      "name": "mcp__codex_apps__h_binary_upload",
+      "description": "Stage binary files in bounded chunks and commit only after total size and SHA256 verification. Retries are bound to upload ID and offsets; destination is unchanged until commit. Commit replay verifies the published destination; abort never deletes committed output. This does not lock out noncooperating writers. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_binary_upload(args: { action: \"chunk\" | \"commit\" | \"abort\"; data_base64?: string; expected_version?: string; host: string; offset?: number /* minimum: 0 */; path: string; sha256?: string; size?: number /* minimum: 0 */; upload_id: string; }): Promise<CallToolResult>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__h_file_info",
+      "description": "Return a regular target file size, immutable-read version token, POSIX mode and full SHA256. Explicit configured operator host; rejects symlinks and special files. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_file_info(args: { host: string; path: string; }): Promise<CallToolResult>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__h_process_start",
+      "description": "Start an explicit executable and argv on one configured host. No shell syntax is parsed. Jobs have durable metadata and logs, survive MCP reconnects, require a stable idempotency_key, and may be resource-limited. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_process_start(args: {\n  args?: Array<string>;\n  // Optional transient systemd CPUQuota percentage, 1..1000.\n  cpu_quota_percent?: number /* minimum: 0, maximum: 65535 */;\n  cwd?: string;\n  env?: { [key: string]: string; };\n  // Executable path or command name. Shell syntax is not accepted.\n  executable: string;\n  // Configured host name, never a raw SSH destination.\n  host: string;\n  // Mandatory stable operation key; exact retries reconcile the original durable job.\n  idempotency_key: string;\n  // Optional transient systemd MemoryMax in bytes.\n  memory_max_bytes?: number /* minimum: 0 */;\n  // Non-negative Unix nice adjustment, 0..19.\n  nice?: number /* minimum: 0, maximum: 255 */;\n  // Optional standard input written once at process start (max 1 MiB).\n  stdin?: string;\n  // Optional process timeout. The remote supervisor terminates the process group.\n  timeout_seconds?: number /* minimum: 0 */;\n}): Promise<CallToolResult>; };\n```"
+    }
+  ],
+  "preparation_failures": [
+    {
+      "operation": "normal Git fetch of three v4 ROOT history objects",
+      "outcome": "at least one did not return exact normal full content; validation stopped; no source/request writes or H calls",
+      "response_text": "Error: v4 history fullfetch missing",
+      "followup": "recover all five explicit local original files with independent size/SHA/Git checks, then preserve immutable blobs"
+    }
+  ],
+  "scope_review_correction": {
+    "ROOT_initial_claim": "TRACE_BYTES += would make a main() local and raise UnboundLocalError",
+    "independent_full_source_review": "Insertion is in module-level __main__ except after main() definition; main() bytes are unchanged; assignment is module global.",
+    "ROOT_retraction": "ROOT read original875-907 (df99d8), acknowledged module-level scope, withdrew UnboundLocalError claim.",
+    "source_proposal_changed_for_this_claim": false
+  },
+  "semantic_execution_forbidden": [
+    "H",
+    "cloud",
+    "scientific source",
+    "project import",
+    "AST",
+    "compilation",
+    "ref writes"
+  ]
+}

@@ -1,0 +1,62 @@
+diff --git a/codex-rs/hepta-cognitive-store/src/lib.rs b/codex-rs/hepta-cognitive-store/src/lib.rs
+--- a/codex-rs/hepta-cognitive-store/src/lib.rs
++++ b/codex-rs/hepta-cognitive-store/src/lib.rs
+@@ -6,6 +6,7 @@
+ #![forbid(unsafe_code)]
+ 
+ mod durable;
++mod production;
+ mod v2;
+ 
+ use std::collections::BTreeMap;
+@@ -65,6 +66,9 @@
+ pub use durable::SourceDraft;
+ pub use durable::StableMemoryId;
+ 
++pub use production::ProductionCognitiveStore;
++pub use production::ProductionCognitiveStoreError;
++
+ pub use v2::AdmittedCognitiveStoreV2;
+ pub use v2::CanonicalDurableMemoryEventBindingV1;
+ pub use v2::CanonicalMemoryEventShadowReceiptV1;
+diff --git a/codex-rs/hepta-cognitive-store/Cargo.toml b/codex-rs/hepta-cognitive-store/Cargo.toml
+--- a/codex-rs/hepta-cognitive-store/Cargo.toml
++++ b/codex-rs/hepta-cognitive-store/Cargo.toml
+@@ -17,3 +17,9 @@
+ codex-hepta-types = { path = "../hepta-types" }
+ codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+ codex-hepta-memory = { workspace = true }
++codex-hepta-paths = { workspace = true }
++
++[dev-dependencies]
++codex-hepta-contracts = { workspace = true }
++tempfile = { workspace = true }
++tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+diff --git a/codex-rs/Cargo.lock b/codex-rs/Cargo.lock
+--- a/codex-rs/Cargo.lock
++++ b/codex-rs/Cargo.lock
+@@ -3618,8 +3618,12 @@
+ version = "0.0.0"
+ dependencies = [
+  "codex-hepta-cognitive-types",
++ "codex-hepta-contracts",
+  "codex-hepta-memory",
++ "codex-hepta-paths",
+  "codex-hepta-types",
++ "tempfile",
++ "tokio",
+ ]
+ 
+ [[package]]
+diff --git a/codex-rs/hepta-cognitive-store/src/production_tests.rs b/codex-rs/hepta-cognitive-store/src/production_tests.rs
+--- a/codex-rs/hepta-cognitive-store/src/production_tests.rs
++++ b/codex-rs/hepta-cognitive-store/src/production_tests.rs
+@@ -8,7 +8,7 @@
+ use codex_hepta_paths::HeptaFleetRoot;
+ use tempfile::TempDir;
+ 
+-use super::ProductionCognitiveStore;
++use crate::ProductionCognitiveStore;
+ 
+ fn layout(temp: &TempDir, owner: &AgentId) -> codex_hepta_paths::HeptaAgentLayout {
+     let root = temp.path().join("fleet");

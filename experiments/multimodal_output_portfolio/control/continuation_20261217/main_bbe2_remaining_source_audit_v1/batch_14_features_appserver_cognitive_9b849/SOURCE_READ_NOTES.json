@@ -1,0 +1,541 @@
+[
+  {
+    "path": "codex-rs/features/src/lib.rs",
+    "git_blob": "9a2a845642c6a8b7311f2aa23b573b66dfc8cb2d",
+    "lines": 1676,
+    "bytes": 55775,
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b14r001 1-300",
+      "b14r002 301-700",
+      "b14r003 701-1100",
+      "b14r004 1101-1450",
+      "b14r005 1451-1676"
+    ],
+    "class": "implementation_candidate",
+    "finding": "Registry plus actual resolution: Features::default is empty; with_defaults populates registry and from_sources applies base then profile then overrides, with only CodeModeOnly→CodeMode dependency normalization. ImageGeneration is Stable/default true (1330–1335), whereas HeptaGovernance, HeptaTurnRecovery, HeptaMemory, HeptaMemoryReadOnly and HeptaCognitiveWrite are UnderDevelopment/default false (1444–1473); MemoryTool false, RealtimeConversation false, RuntimeMetrics false. No automatic Hepta dependency activation or learned model producer here. Canonical image_generation wins over legacy imagegenext; old compatibility flags can be recognized but no-op. Explicit under-development flags generate warnings. These are source defaults, not an observation of the deployed user's effective config.",
+    "references": [
+      "443–455",
+      "608–640",
+      "1330–1335",
+      "1444–1473"
+    ]
+  },
+  {
+    "path": "codex-rs/features/src/feature_configs.rs",
+    "git_blob": "43e6a4b50675df1b7aaf22feb8157f4594c3b825",
+    "lines": 458,
+    "bytes": 18493,
+    "class": "implementation_candidate",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b14r006 1-250",
+      "b14r007 251-458"
+    ],
+    "finding": "Typed, deny-unknown-fields configuration for tool routing, code-mode, Guardian, multi-agent, token/rollout budgets, clock and proxy. FeatureConfig returns explicit Option<bool>; a config table without enabled does not activate the feature. Guardian's custom deserializer actually enforces finite [0,1] threshold, 100..100000 token bounds, positive transcript count and per-entry≤total; other schema range annotations alone are not runtime proof in this file. No NDU optimizer, raw-modal encoder, cost measurement or actual tool scheduling is performed.",
+    "references": [
+      "1–458"
+    ]
+  },
+  {
+    "path": "codex-rs/features/src/legacy.rs",
+    "git_blob": "3e6df58ed1852665c58c3173550d18dbe43f2d06",
+    "lines": 115,
+    "bytes": 2724,
+    "class": "implementation_candidate",
+    "read_ranges": "entire file",
+    "read_chunks": [
+      "b14r008 1-115"
+    ],
+    "finding": "Explicit legacy alias table maps imagegenext→ImageGeneration, memory_tool→MemoryTool and other compatibility names. Only supplied legacy unified-exec Option<bool> changes a set; alias recognition/logging alone does not enable memory, cognitive or Hepta features. No producer/consumer or execution path.",
+    "references": [
+      "1–115"
+    ]
+  },
+  {
+    "path": "codex-rs/features/src/tests.rs",
+    "scope": "full semantic source read; no tests executed",
+    "finding": "Static tests assert all under-development features default off, explicit feature precedence and aliases, removed keys ignored, Guardian finite/bounded deserialization and structured configs. ImageGeneration toggle/alias tests exercise flag state, not model generation or NDU optimization. Source ranges 1–770 fully read; initial attempted 301–600 output was truncated and rejected, then 301–450/451–770 reread.",
+    "references": [
+      "1–88",
+      "142–295",
+      "330–363",
+      "417–461",
+      "712–770"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/src/message_processor.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Hepta bindings are injected through MessageProcessorArgs and validated at 319, cloned into ThreadExtensionDependencies at 367–383; qualification writer is separately passed to ThreadRequestProcessor at 552. Hepta evidence processor is gated by HeptaGovernance at 479–484. Thread store/queue are process-scoped and queue needs SQLite; ordinary model manager/thread extensions are assembled here. JSON and typed request routes share initialized/experimental and serialization gates; TurnStart/steer/realtime/evidence requests dispatch to specific processors. This file wires external dependencies, not an encoder, NDU solver, cognitive runtime producer, or model-training loop; host-supplied Hepta presence is not implied by dispatch existence.",
+    "references": [
+      "270–319",
+      "321–404",
+      "479–484",
+      "534–569",
+      "885–998",
+      "1216–1225",
+      "1549–1605"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Raw user input is image-URL checked, text-char limited, then V2UserInput::into_core and sent as TurnInput to Core; no encoder or NDU allocation is called here. Detached memory startup occurs only on eligible exact Started admission, not Steered/rejected; no direct evidence of Hepta cognitive write from that generic memories-startup branch. Realtime audio is forwarded as ConversationAudioParams.frame after RealtimeConversation/direct-input gates, text/speech similarly; this is a live protocol route, not proof of raw audio feature encoding or training. Recover requires HeptaTurnRecovery, exact interrupted logical tail, idle epoch and Core atomic recover; response remains InProgress. Permission/env settings are previewed and do not imply model quality or optimization.",
+    "references": [
+      "17–69",
+      "470–650",
+      "715–855",
+      "1098–1321",
+      "1592–1783"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/src/request_processors/thread_input.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Direct app-server input is disallowed for MultiAgentVersion::V2 ThreadSpawn subagents; snapshot ownership predicate is shared by validation/capability. This is routing/ownership control, not multimodal encoding or an NDU policy.",
+    "references": [
+      "1–37"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/tests/suite/v2/imagegen_extension.rs",
+    "scope": "full semantic source read; no tests executed",
+    "finding": "Integration test source covers extension-generated image request/turn IDs, saved exact PNG bytes, model-visible image+path hint, transparency including unknown auto and persisted resume, HTTP500/429 terminal failure metadata, image edit input from path/data URL, and direct/code-mode callable exposure. All image/model responses are mock HTTP/SSE and a fixed 1×1 PNG. These tests, if run, exercise plumbing and persistence, not trained encoder quality, real image backend availability, or NDU portfolio efficacy. This audit did not run them.",
+    "references": [
+      "37–43",
+      "58–187",
+      "189–360",
+      "362–577",
+      "579–763",
+      "780–963"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Concrete optional cognitive recall→ephemeral prompt attachment exists: capture joined text query (non-text/text-elements invalidate byte-exact write witness), retrieve owner/workspace-private candidates, retain verified active bounded records, then revalidate bindings and byte/source digest per physical generate/send. Automatic recall fails open by omitting optional context on any mismatch/backend/staleness; captures 16 thread witnesses with conflict poisoning. Constructor filters production mutation to matching store owner. Tools require runtime/write/qualification gates. Output is JSON verified_versioned_memory text with citation IDs/hashes, conservative byte-as-token budget; no raw modality encoding, learned shared state, NDU objective/adjoint, or neural weight update is present.",
+    "references": [
+      "110–181",
+      "266–297",
+      "313–435",
+      "438–545",
+      "547–689",
+      "698–762",
+      "788–910"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Actual remember/correct/forget call ProductionCognitiveMutation when supplied, otherwise explicitly gated qualification store writes; recall/explain read bounded verified active records. Deferred tools require configured runtime, current-turn witness and workspace match. Remember content is Verified only for byte-exact whole user directive; otherwise Provisional and structured KG extraction is rejected downstream. Corrections/tombstones use expected_revision CAS and exact directive. Structured KG is caller-supplied JSON, not a text encoder; outputs are version/projection receipts, not learned parameter updates or NDU quality estimates.",
+    "references": [
+      "127–228",
+      "248–350",
+      "352–606",
+      "630–649",
+      "652–814",
+      "845–981"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/kg_extractor.rs",
+    "scope": "full semantic source read; embedded tests not executed",
+    "finding": "The extractor explicitly normalizes/validates caller-supplied structured facts and does not infer facts from prose (18–21). Enforces 64 entities/128 relations, key/type/label/relation byte limits, normalized unique keys, existing endpoints, nonempty/NUL/secret rejection; provisional memories cannot carry facts. Embedded tests cover these branches, not a learned extraction model or raw multimodal representation.",
+    "references": [
+      "11–23",
+      "87–225",
+      "227–397"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+    "scope": "full semantic source read; embedded tests not executed",
+    "finding": "Federated optional recall preserves typed peer coverage and owner/capability/version provenance. Prepare uses text directive and runtime retrieve; per-send revalidates current verified active memories and content/source binding. FederatedFinalUseGuard additionally checks batch currentness, capability/memory time windows and no clock regression immediately before provider dispatch. Combined mode selects first local+first federated memory, at most one citation each, interns full hashes, retains coverage, and falls back to local if byte/context budget exceeded; this deterministic budgeting is not NDU optimal portfolio selection. Tests cover expiry, coverage binding, bounded combined versions and revocation, but were not executed.",
+    "references": [
+      "58–177",
+      "226–365",
+      "367–486",
+      "534–640",
+      "642–889",
+      "941–1510"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/combined_digest_table.rs",
+    "scope": "full semantic source read; embedded tests not executed",
+    "finding": "Deterministic lossless interning of complete 64-hex strings replaces memory/citation h fields with table indices, rejects malformed hashes. Tests reconstruct exact original values. This is serialization deduplication, not feature embedding or hash truncation.",
+    "references": [
+      "1–61"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/tests.rs",
+    "scope": "full semantic source read; no tests executed",
+    "finding": "Tests build temporary CognitiveStore fixtures and instrumented backends to assert exact text witness, query cap, write capability gating, one retrieval with per-physical-attempt revalidation, 32 identical replay attachments, FTS/entity/graph channel metadata, all-or-nothing stale batch omission, correction/tombstone invalidation. This is substantive static functional coverage of recall/consistency, not evidence the tests ran here, not encoder quality or learned objective efficacy.",
+    "references": [
+      "40–155",
+      "164–314",
+      "316–534",
+      "536–806",
+      "808–920"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+    "scope": "full semantic source read; no tests executed",
+    "finding": "Unit tests verify nonexact corrections/forgets do not write source events or advance heads; provisional remember is honestly labeled and excluded from recall; exact qualified writes produce bounded KG/version receipts; stale CAS and invalid KG leave no event. Deferred dispatch tests cover unavailable/wrong turn/witness and permanent conflicting witness state, no production write tools without opaque capability. Most write cases call private remember/correct/forget directly with qualification enabled, so these are not an end-to-end production-binding or learned-model test. Output size/UTF-8/schema tests are static only.",
+    "references": [
+      "19–173",
+      "175–562",
+      "564–719",
+      "721–805"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "HNMF V1 defines nine modality labels and exact unit-tagged span/event/asset/provenance contracts, optional feature_blob/symbolic projection digests, objective/NDU-state digests and behavior propensity. Validation enforces bounds, nonzero identities, canonical ordering, privacy, cross-modal distinctness, manifest identity and sample/frame/timebase/image extents. It never reads/decodes assets or computes feature blobs, NDU values, learned alignment or calibration; producer manifests and numeric confidence are supplied data. Struct-level/event validation and separate manifest/event binding checks are deliberately distinct, so the caller must invoke exact asset admission; a valid typed contract is not a trained encoder or enabled authority.",
+    "references": [
+      "1–6",
+      "170–210",
+      "267–527",
+      "529–586",
+      "653–777"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_cell.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Typed request/readout contracts bound text/time/hops/cells and JSON bytes. Successful source evidence has no cell artifacts; model/mixed predictions require cell digests; failed reads must have null value, no source/model claims and an explicit reason. Decode helpers call validation. Predictions remain predictions after source dependency revalidation; no model execution in this module.",
+    "references": [
+      "47–181"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_cell_values.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Exact typed-arithmetic profile validates bounded integer Event, Semantic {factor,label}, Procedure {opcode,bias,limit}. Interpreter implements five fixed opcodes identity/add_bias/multiply/affine/clamp with safe million-unit operands. Learning may select a program elsewhere; these fixed arithmetic semantics do not implement multimodal model forward/adjoint or NDU utility.",
+    "references": [
+      "17–94"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_inventory.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Inventory v1/v14 request/readout uses shared bounded envelope and prediction/source labels; v14 explicitly permits source fallback. Apply checks completed trace, max4 steps, last Stop, continuity and Keep/Stop/Halve local arithmetic. ReserveGap/Pack/Cap/AddReserve cannot be fully recomputed from this readout-only envelope and are not proven here; independent execution must bind semantic/procedure inputs. Typed decoder alone is not execution or source authority.",
+    "references": [
+      "22–59",
+      "80–169",
+      "172–198"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_inventory_values.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Fixed inventory arithmetic validates 4-bit reserve/pack/limit, exactly four opcodes 0..6, event million-unit bound and max1..4 steps. The interpreter uses checked arithmetic, Euclidean half division and explicit Stop; BudgetStop/MissingStop/Overflow expose no successful value. This provides actual bounded deterministic program execution semantics, not an NDU optimizer or learned encoder.",
+    "references": [
+      "18–128",
+      "130–204"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/wire.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Canonical integer-only sorted-key UTF-8 wire encodes explicit per-contract schema/version/size caps; decoder validates contract and rejects any re-encoding mismatch. Strong bound digest also includes schema/version/canonicalization profile; these are integrity/interoperability bindings, not producer authentication, model authority or content freshness. No tensor/NDU computation.",
+    "references": [
+      "39–144",
+      "155–225",
+      "228–314"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/contract.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Validated<T> has checked type-local construction and immutable inner reference; Unicode code points preserved and stable error categories. Explicitly does not prove producer authenticity or contextual asset membership/freshness. Useful contract substrate but no executable learning pipeline.",
+    "references": [
+      "1–30",
+      "90–140"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Exports typed HNMF/cell/inventory contracts and fixed interpreters. MemoryRecord/CognitiveSnapshot validation bounds records/citations, predecessor structure, duplicate identities and snapshot digest, with DENY_ALL authority. Snapshot covers exactly supplied records and does not certify external completeness/freshness; no store/model/network producer exists in this crate.",
+    "references": [
+      "1–42",
+      "117–239"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/src/lib.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Snapshot-bound read checks digest/integrity, selects latest revision before kind/tombstone filtering so old live records cannot reappear. Rejects present same-record tombstone→live predecessor edges; missing/cross-record ancestry is explicitly not inferred. Deterministic bounded sort/truncate with omitted count and DENY_ALL receipt. Pure supplied-data read, not product owner acquisition or multimodal/NDU computation.",
+    "references": [
+      "82–181"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Compatibility authoritative snapshot envelope validates coherent supplied snapshot, lease/deadline, scope/purpose/epoch and frontiers. Product uses existing durable CognitiveStore snapshot instead of this synchronous adapter. Canonical shadow bridge requires exact legacy record identity/revision/digest, matching source citation map/lifecycle and complete typed/wire event; it does not infer event identity/content from legacy digest. All receipts retain DENY_ALL and integrity is not live owner acquisition or neural training.",
+    "references": [
+      "1–9",
+      "75–182",
+      "225–248",
+      "320–351",
+      "377–518",
+      "529–561"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/src/ids.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Exact-ID projected read binds requested IDs/fields/snapshot/byte cap, rejects duplicates and >512 IDs, resolves latest current heads, returns explicit missing IDs and requested fields only. Result is all-or-error under byte ceiling with DENY_ALL canonical receipt; no silent prefix truncation, no durable acquisition or neural selection.",
+    "references": [
+      "23–69",
+      "169–284"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/src/v2.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Owner-local V2 byte-bounded read reuses V1 selection and returns canonical prefix with exact omitted count under ≤1MiB full-envelope cap. Decoder checks exact query binding, count/kind/tombstone constraints, structural records/canonical ordering, total encoded length and receipt. Comments explicitly exclude registered durable/wire/ModulePort authority and external freshness claims. This is bounded snapshot transport, not NDU policy.",
+    "references": [
+      "1–7",
+      "114–158",
+      "190–271",
+      "274–428",
+      "457–591"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/src/lib.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Crate root declares only durable and v2 modules. Public CognitiveStore is an in-memory latest-head qualification map with exact retry receipt sequence, expected-predecessor/revision+1 CAS, terminal tombstone, capacity and preflight sequence overflow. Reexports actual hepta-memory durable owner and production writer/capability types via durable. It does not declare production.rs or export ProductionCognitiveStore; full durable/v2 review confirms production façade is not in this default module tree; existing durable reexports remain available.",
+    "references": [
+      "1–10",
+      "22–87",
+      "127–247"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/src/durable.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Reexports hepta-memory::CognitiveStore as DurableCognitiveStore and its production authority/writer/mutation/snapshot types, retaining single cognitive_1.sqlite3 physical owner. It is an alias/API seam, not a second backend, learning engine or model producer.",
+    "references": [
+      "1–53"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/src/production.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Defines private-backend ProductionCognitiveStore façade delegating open/recovery anchor/open_writer to existing durability and authority-verifier path. Recovery preserves fail-closed behavior. Confirmed linkage gap: full crate root declares only durable/v2; full durable and v2 do not load production.rs. Therefore this façade and its production_tests child are outside the default src/lib.rs module tree. Existing durable reexports remain available. Static source exists, but no compiled/default-product credit or execution claim.",
+    "references": [
+      "23–31",
+      "87–160",
+      "lib.rs:8–10"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/src/v2.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Admitted in-memory semantic ledger retains all revisions and exact intent receipts, requires verified candidate/current snapshot/fence plus external verifier for new mutations, preflights counters and reserves tombstone capacity. Exact retries return original receipt; no new mutation. Snapshot paging binds cursor to exact vector/sequence/record; export/reopen validates lineage, journal coverage and final frontier sequence. Canonical durable bridge checks owner/scope/state and exact source revision/digest/time against production receipt, while legacy shadow explicitly lacks source-revision equivalence. No model training/encoder output. Full module contains only v2_tests child and no production.rs linkage, confirming orphan production façade under current root module tree.",
+    "references": [
+      "123–224",
+      "361–568",
+      "570–809",
+      "812–899",
+      "1032–1179",
+      "1199–1453",
+      "1497–1527",
+      "1758–1760"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Exports generator/engram/fast-memory/generation-bound/cell verification paths. Legacy retrieve validates supplied live record candidates/snapshot/uniqueness and sums lexical+graph+freshness FixedQ32 scores, ranks deterministic top-k with omitted count. Its inputs already contain scores; no raw encoder invocation or learned NDU solver occurs. V1 receipt serializes query/snapshot/selected score fields; stronger complete-request V2 wrapper is separate.",
+    "references": [
+      "5–97",
+      "160–248"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Eight owner-bound generator receipt types distinguish associative graph from causal/procedural and external EncoderVector ownership. Exact generation/count/rank/channel/completeness/support validation precedes deterministic merging, cue compilation and recall; enabled channels must exactly match supplied non-unavailable generators. Merging takes minimum channel rank, maximum score/OOD and binds combined supports/receipts. No owner resource query, raw encoder call or NDU training occurs in this contract adapter.",
+    "references": [
+      "1–160",
+      "161–330",
+      "331–540",
+      "541–659",
+      "683–716",
+      "775–798"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Exact generation-bound recall validates all observed candidates before channel truncation, merges supplied scores with nonnegative FixedQ32 weights clamped to one, filters score/OOD, requires admitted channel coverage and optionally abstains on opposite polarity for one proposition. Deterministic top-k and digests retain DENY_ALL. Canonical HNMF shadow adapter requires exact legacy identity bindings but accepts canonical confidence/OOD/resource evidence supplied by context; explicitly no attachment/model/writer/release authority. This is executable deterministic retrieval, not encoder/OOD calibration or an NDU optimizer.",
+    "references": [
+      "36–42",
+      "122–232",
+      "257–380",
+      "424–594",
+      "639–787",
+      "790–922",
+      "925–1057"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Assignment observation independently binds enumerated, policy-legal and selected exact candidates, reconstructs ordinary deterministic recall or checks engram selection/disposition, and records source Exhausted versus generator-relative incomplete. Propensity is exactly one for the bound deterministic assignment; downstream learned rerankers must supply their own propensity. causal_eligible() tests only source completeness, not counterfactual overlap, randomization, outcomes or causal identification. Append-ready evidence is DENY_ALL and not a learning-ledger writer.",
+    "references": [
+      "1–6",
+      "38–70",
+      "73–135",
+      "159–269",
+      "270–357"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real pure deterministic Q32 recurrent engram core validates immutable supplied snapshots, indexes bounded graph, expands at most two hops and performs at most four synchronous settling steps with direct drive, leak, signed synapse contributions, thresholds, clamping and sparse population/global competition. Seven named populations do not themselves establish a learned multimodal neuron model. Resource receipt counts eligible edge-step work, coverage is supported candidate ratio, confidence is activation-weighted supplied node confidence. Retrieval ranks active support then score and applies contradiction abstention. No store ownership, encoder, clock, model invocation, parameter update, convergence or NDU-optimality proof in this module.",
+    "references": [
+      "1–5",
+      "37–43",
+      "170–280",
+      "322–420",
+      "519–664",
+      "747–983",
+      "1013–1162",
+      "1207–1300",
+      "1335–1378"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/fast_memory.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Implements genuine opt-in f64 bounded normalized-delta numeric association state (widths at most 64, weights clipped ±8) independent of frozen base model bytes. Predict/update require exact current snapshot, expected state and nonzero support binding; host must authenticate/revalidate replay eligibility. Reset creates new zero state on permitted monotone generation change. Checkpoint restore requires independent owner anchor and canonical bytes. Rerank only permutes base recall selections, retaining all base gates. This is a concrete small online update kernel, explicitly not Titans reproduction or end-to-end multimodal/NDU training evidence.",
+    "references": [
+      "1–7",
+      "26–44",
+      "120–245",
+      "247–365",
+      "367–445"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/memory_cell.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Typed memory readout verifier validates query/generation/snapshot/hop/cell budgets, requires successful readout, and calls owning verifier for every source dependency. Trait requires real current scope/entity/revocation checks and expressly does not turn a model prediction into a fact. It supplies no concrete source owner or numeric model evaluation.",
+    "references": [
+      "10–48"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/src/v2.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Additive native owner-local V2 retrieval envelope binds every supplied candidate including omitted ones, all scores, query and limits, canonical ordering, and unchanged V1 receipt. Input validation runs first. Explicitly not a registered ModulePort/wire contract and not source authentication, external completeness, freshness or authority.",
+    "references": [
+      "1–6",
+      "17–70",
+      "73–95"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Qualification test backend invokes real CPU Q24 evaluate_sequence_heads_v3 for a supplied immutable 2×2 Text feature matrix with fixed head parameters, observes exact order-sensitive scores, verifies final-use plumbing, joint recovery and reconcile-only replay. Encoder digest is fixture identity; no encoder, deployed issuer, Cell/Circuit lease or ordinary Agentd startup runs. Reported memory is payload footprint plus scratch estimate, explicitly not RSS; no execution evidence added by this audit.",
+    "references": [
+      "1–7",
+      "29–80",
+      "83–192",
+      "194–239"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Fixture-only contract tests bind request/runtime/output/digests and DENY_ALL, reject runtime/head identity drift and numerical payload on non-success terminals, establish borrowed/owned receipt equivalence and Q24 512-feature/numeric caps. Observed resource numbers and vectors are manually supplied fixtures, not measured model execution or multimodal training.",
+    "references": [
+      "12–51",
+      "53–169"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Filesystem-backed test fixtures cover full numeric receipt persistence/reopen without reservation drift, idempotent identical terminal recording, pending/identity conflict preventing second intent, rejection before append, corrupted/partial-tail rejection, protected pending receipt capacity and real file write failure poisoning until reopen. Numeric observation is manually derived x/2 with fixture telemetry, not encoder or model science. These are test definitions, not passed tests in this audit.",
+    "references": [
+      "26–90",
+      "134–235",
+      "237–325"
+    ]
+  },
+  {
+    "path": "tools/hcsn/unified_cell_r12_20261031/native/benchmark_native.py",
+    "scope": "full semantic benchmark source read; not executed",
+    "finding": "CPU-only isolated-process benchmark compares native CTMC propagation with cached SciPy matrix exponential on one immutable homogeneous Q/prior, dt .15/.45/2.1 and 24/64/256 repeated cells, nine samples, import/setup/full-child cost and RSS separated. Validates paired last probabilities at 3e-11; explicitly no training/full-HX/GPU/energy/quality or end-to-end economic advantage claim. Source defines measurements but audit performs none; child subprocess call has no explicit timeout in this script.",
+    "references": [
+      "1–45",
+      "48–90",
+      "93–107"
+    ]
+  },
+  {
+    "path": "experiments/multimodal_output_portfolio/v6/continuation_differential.py",
+    "scope": "full semantic differential-check source read; not executed",
+    "finding": "Bounded explicit TSV export of already identity-admitted standardized linear continuation weights/features (≤8192 features, ≤4096 rows, ≤16MiB). Runs a supplied native binary and compares its four continuation outputs against caller-supplied Torch values with finite atol/rtol and exact zero STOP. Does not load/admit checkpoints or run Torch itself, and expressly limits scope to standardized linear continuation head; no whole model/encoder/NDU optimizer parity established here.",
+    "references": [
+      "1–44",
+      "47–69"
+    ]
+  },
+  {
+    "path": "experiments/multimodal_output_portfolio/v6/continuation_native.rs",
+    "scope": "full semantic native research source read; not compiled/executed",
+    "finding": "Standalone Rust f64 standardized linear four-head evaluator enforces TSV schema/action/dimension/16MiB bounds, finite inputs/standardization/output and rejects trailing rows. Computes sum normalized-feature×weight plus bias; hardcodes STOP zero. Explicitly no encoder/decoder/model authorization/production owner/learned STOP. It is a limited research parity target, not HIA execution or full forward/adjoint training backend.",
+    "references": [
+      "1–9",
+      "11–88",
+      "91–99"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_cell_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Serialization/contract fixture tests preserve model_prediction identity, reject stale payload carrying success evidence, unknown request fields, invalid time ranges, duplicate sources, missing model binding and zero hops. No numeric model inference, source authentication or training runs.",
+    "references": [
+      "4–61"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/src/memory_cell_values_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Five registered typed integer programs have explicit expected identity/bias/multiply/affine/clamp values, with malformed, unknown opcode and out-of-domain rejection fixtures. Demonstrates intended bounded arithmetic semantics, not learned composition or observed passing tests.",
+    "references": [
+      "4–64"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/src/lib_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Tests bound/authority-free snapshot reads, exact legacy receipt-domain identity, stale rejection, explicit omitted count, validation of every source record before filtering, order-canonical receipts, oversized/duplicate snapshot rejection, and latest revision selection before kind/tombstone filtering so old live data cannot reappear. Fixtures do not establish external owner freshness or actual passing runtime tests.",
+    "references": [
+      "56–234"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/src/production_tests.rs",
+    "scope": "full semantic test source read; not executed",
+    "finding": "Single async SQLite facade reopen test uses ProductionCognitiveStore::open, test-only backend append and exact recovery anchor/path equality. It demonstrates intended production facade persistence contract in source. This file is included only from production.rs; with production.rs absent from the default lib.rs module declarations, this test is also unreachable through that default library module tree. No test execution occurred.",
+    "references": [
+      "11–20",
+      "22–61"
+    ]
+  }
+]

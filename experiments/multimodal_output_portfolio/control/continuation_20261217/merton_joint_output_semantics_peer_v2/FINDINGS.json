@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.merton-joint-semantics-peer-v2.findings.v1",
+  "conclusion": "core_correct_with_explicit_information_and_control_class_assumptions",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "required_theorem_scope",
+      "section": "4.2",
+      "status": "correct_for_fixed_context_needs_explicit_initial_information_assumption",
+      "claim": "Constant initial promise requires conditional expected quality at F0; unconditional population mean uses random K0.",
+      "counterexample": "Observed Bernoulli context C, Q=C, kappa=1/2; population mean passes but C=0 cannot support constant promise."
+    },
+    {
+      "id": "R2",
+      "priority": "required_theorem_scope",
+      "section": "4.2",
+      "status": "terminal_measurability_must_be_explicit",
+      "claim": "KT=Q requires Q measurable at FT; hidden quality uses terminal conditional expectation bound or a real observed terminal mark.",
+      "counterexample": "Trivial observable filtration with hidden Bernoulli quality passes mean 1/2 but no observable terminal promise 1/2 can lie below Q almost surely."
+    },
+    {
+      "id": "R3",
+      "priority": "controller_class_preservation",
+      "section": "4.2,5",
+      "status": "shared_theta_warning_correct_add_input_class_scope",
+      "claim": "Adding K as a new network input may enlarge physical policy class; exact projection theorem applies to all adapted policies or a preserving wrapper around original q_theta(s,B)."
+    },
+    {
+      "id": "R4",
+      "priority": "minor_assumption",
+      "section": "4.4",
+      "status": "formula_correct_for_symmetric_cost_matrices",
+      "claim": "Set each C to its symmetric part before M_eff and KKT."
+    },
+    {
+      "id": "R5",
+      "priority": "notation_scope",
+      "section": "4.3",
+      "status": "scalar_formula_correct_vector_quality_needs_matrix_covariance",
+      "claim": "Use lambda^T Cov(Q) lambda and lambda^T Cov(Q,G), or explicitly call the example scalar."
+    },
+    {
+      "id": "R6",
+      "priority": "gradient_scope",
+      "section": "6.2",
+      "status": "chain_rule_correct_under_partition_and_fixed_local_reward_preferences",
+      "claim": "Groups partition leaves; if local reward depends on probabilities, add Delta dr/dp / h' and preference terms."
+    },
+    {
+      "id": "P1",
+      "priority": "new_static_derivation",
+      "section": "peer4",
+      "status": "proved_under_declared_assumptions",
+      "claim": "Explicit finite observable-tree Bellman recursion, downward closed promise domain, value nonincreasing in required quality, upper semicontinuity rather than automatic continuity."
+    },
+    {
+      "id": "P2",
+      "priority": "new_static_derivation",
+      "section": "peer5",
+      "status": "proved_under_declared_assumptions",
+      "claim": "For bounded nonnegative quality and same adapted physical control class, componentwise scaled conditional expectation gives exact martingale promises without loss."
+    },
+    {
+      "id": "P3",
+      "priority": "new_static_derivation",
+      "section": "peer6",
+      "status": "local_algebra_only_no_PDE_claim",
+      "claim": "Fixed promise diffusion Xi adds S Xi^T (V_zK - 2 alpha V_z V_K) to Merton linear term and leaves M_eff unchanged only when Xi is fixed."
+    }
+  ]
+}
