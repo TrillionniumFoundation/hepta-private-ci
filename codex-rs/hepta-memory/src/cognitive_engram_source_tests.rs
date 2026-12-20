@@ -548,3 +548,305 @@ async fn owner_engram_clock_rollback_rejects_unchanged_source() {
     );
     store.close().await;
 }
+
+// Exercise the real owner query and the unchanged product recall policy. The
+// external eleven CURRENT fields in `vector` remain explicit test fixtures.
+fn projection_context(
+    current: &CurrentCognitiveEngramSourceV1,
+    policy: codex_hepta_memory_retrieval::RetrievalPolicyV1,
+) -> crate::RetrievalExecutionContextV1 {
+    let mut generation_vector = vector(current.cut());
+    generation_vector.retrieval_profile_digest = policy.digest();
+    let engram_snapshot = current
+        .bind_context(
+            generation_vector.clone(),
+            /*acquired_at_unix_ms*/ 200_000,
+            /*lease_expires_unix_ms*/ 201_000,
+        )
+        .expect("actual owner graph bound to the retrieval policy");
+    crate::RetrievalExecutionContextV1 {
+        generation_vector,
+        objective_digest: Digest32::of_bytes(b"retrieve the observed cause"),
+        approved_context_digest: current.cut().snapshot().snapshot_digest,
+        cue_profile_digest: crate::sqlite_owner_cue_profile_digest(),
+        retrieval_policy: policy,
+        engram_snapshot,
+        dynamics_policy: codex_hepta_memory_retrieval::EngramDynamicsPolicyV1::product_default()
+            .expect("unchanged product dynamics"),
+    }
+}
+
+fn execute_projection_observation(
+    observation: &crate::RetrievalObservation,
+    current: &CurrentCognitiveEngramSourceV1,
+    context: &crate::RetrievalExecutionContextV1,
+) -> crate::OwnerRetrievalExecutionV1 {
+    crate::execute_owner_observation(
+        observation,
+        current.cut(),
+        context,
+        observation
+            .batch()
+            .query_sha256
+            .as_str()
+            .parse()
+            .expect("actual owner query digest"),
+        /*acquired_at_unix_ms*/ 200_000,
+        /*lease_expires_unix_ms*/ 201_000,
+    )
+    .expect("actual owner observation through original recall")
+}
+
+#[tokio::test]
+async fn owner_engram_projection_reaches_actual_query_and_revocation() {
+    use codex_hepta_memory_retrieval::RecallAbstentionReasonV1;
+    use codex_hepta_memory_retrieval::RecallDispositionV1;
+
+    let temp = TempDir::new().expect("temp");
+    let owner = agent_id(/*suffix*/ 208);
+    let store = CognitiveStore::open(&layout(&temp, &owner))
+        .await
+        .expect("store");
+    let access = CognitiveAccess::agent_private(owner);
+    let scope = CognitiveScope::AgentPrivate;
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
+        .await
+        .expect("actual empty cut");
+    let published = store
+        .publish_engram_source(
+            &access,
+            &before,
+            CognitiveEngramMutationV1::Remember {
+                source: &source(
+                    scope.clone(),
+                    "cause",
+                    "A cause produces an observed effect.",
+                ),
+                draft: &MemoryDraft {
+                    stable_key: "cause".to_string(),
+                    revision: revision("A cause produces an observed effect."),
+                },
+                facts: &facts("effect"),
+            },
+            /*now_unix_seconds*/ 100,
+        )
+        .await
+        .expect("actual owner publication");
+    let anchor = store.recovery_anchor().await.expect("published anchor");
+    let current = store
+        .read_current_engram_source(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .expect("actual current source");
+    let observation = store
+        .observe_memory_retrieval(&access, &crate::RetrievalRequest::new("cause", 200))
+        .await
+        .expect("actual owner query");
+    assert_eq!(observation.candidates().len(), 1);
+    let context = projection_context(
+        &current,
+        crate::sqlite_owner_retrieval_policy_v1().expect("unchanged product retrieval policy"),
+    );
+    let recalled = execute_projection_observation(&observation, &current, &context);
+    assert_eq!(
+        recalled.recall.packet.disposition,
+        RecallDispositionV1::Recalled
+    );
+    let selected = &recalled.recall.packet.selections;
+    assert_eq!(selected.len(), 1);
+    assert_eq!(
+        selected[0].record_id.as_str(),
+        published.write.memory.id.memory_id.as_str()
+    );
+    assert_eq!(
+        selected[0].record_revision.get(),
+        published.write.memory.id.revision
+    );
+    assert!(selected[0].weighted_score > FixedQ32::ZERO);
+    let engram = recalled
+        .recall
+        .packet
+        .engram
+        .as_ref()
+        .expect("actual settling receipt");
+    assert!(!engram.active_nodes.is_empty());
+    assert!(
+        engram
+            .active_nodes
+            .iter()
+            .all(|node| node.activation > FixedQ32::ZERO)
+    );
+    assert!(engram.activation_paths.iter().any(|path| {
+        path.relation == SynapseRelationV1::Causal && path.contribution > FixedQ32::ZERO
+    }));
+    assert_eq!(engram.selected_support.len(), 1);
+
+    // A zero projection threshold cannot bypass the independent score gate.
+    // Seven one-eighth channel weights have total score strictly below one.
+    let mut strict_policy = crate::sqlite_owner_retrieval_policy_v1().expect("policy");
+    strict_policy.minimum_total_score = FixedQ32::ONE;
+    let strict_context = projection_context(&current, strict_policy);
+    let rejected = execute_projection_observation(&observation, &current, &strict_context);
+    assert_eq!(
+        rejected.recall.packet.disposition,
+        RecallDispositionV1::Abstained(RecallAbstentionReasonV1::ScoreBelowFloor)
+    );
+    assert!(rejected.recall.packet.selections.is_empty());
+    assert!(
+        rejected
+            .recall
+            .packet
+            .engram
+            .as_ref()
+            .expect("receipt")
+            .active_nodes
+            .is_empty()
+    );
+    assert_eq!(
+        store
+            .recovery_anchor()
+            .await
+            .expect("after read-only recall"),
+        anchor
+    );
+
+    store
+        .forget_with_kg(
+            &access,
+            &published.write.memory.id.memory_id,
+            published.write.memory.id.revision,
+            &source(scope.clone(), "withdraw-cause", "withdraw the cause"),
+            &ForgetMemoryDraft {
+                scope: scope.clone(),
+                reason: "withdraw the cause".to_string(),
+                valid_from_unix_seconds: 200,
+                citations: Vec::new(),
+            },
+        )
+        .await
+        .expect("original owner revocation");
+    assert!(matches!(
+        store
+            .revalidate_current_engram_source(&access, &scope, &current, 200)
+            .await,
+        Err(CognitiveStoreError::Conflict(_))
+    ));
+    let revoked = store
+        .read_current_engram_source(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .expect("actual revoked source");
+    let after = store
+        .observe_memory_retrieval(&access, &crate::RetrievalRequest::new("cause", 200))
+        .await
+        .expect("actual post-revocation query");
+    assert!(after.candidates().is_empty());
+    let revoked_context = projection_context(
+        &revoked,
+        crate::sqlite_owner_retrieval_policy_v1().expect("original policy"),
+    );
+    let empty = execute_projection_observation(&after, &revoked, &revoked_context);
+    assert_eq!(
+        empty.recall.packet.disposition,
+        RecallDispositionV1::Abstained(RecallAbstentionReasonV1::NoCandidate)
+    );
+    assert!(empty.recall.packet.selections.is_empty());
+    assert!(
+        empty
+            .recall
+            .packet
+            .engram
+            .as_ref()
+            .expect("receipt")
+            .active_nodes
+            .is_empty()
+    );
+}
+
+#[tokio::test]
+async fn owner_engram_projection_retains_actual_contradiction_abstention() {
+    use codex_hepta_memory_retrieval::RecallAbstentionReasonV1;
+    use codex_hepta_memory_retrieval::RecallDispositionV1;
+
+    let temp = TempDir::new().expect("temp");
+    let owner = agent_id(/*suffix*/ 209);
+    let store = CognitiveStore::open(&layout(&temp, &owner))
+        .await
+        .expect("store");
+    let access = CognitiveAccess::agent_private(owner);
+    let scope = CognitiveScope::AgentPrivate;
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 100)
+        .await
+        .expect("actual empty cut");
+    let mut contradictory = facts("effect");
+    contradictory.relations[0].relation = "contradicts".to_string();
+    // The original engine reports a graph contradiction only while both
+    // endpoints remain active. A lone unit negative edge suppresses its target;
+    // simultaneous support and opposition keep both propositions in conflict.
+    contradictory.relations.push(KgRelationFactDraft {
+        key: "support".to_string(),
+        from_entity_key: "cause".to_string(),
+        to_entity_key: "effect".to_string(),
+        relation: "supports".to_string(),
+    });
+    store
+        .publish_engram_source(
+            &access,
+            &before,
+            CognitiveEngramMutationV1::Remember {
+                source: &source(
+                    scope.clone(),
+                    "cause",
+                    "The cause has both supporting and contradicting evidence for the effect.",
+                ),
+                draft: &MemoryDraft {
+                    stable_key: "contradictory-cause".to_string(),
+                    revision: revision(
+                        "The cause has both supporting and contradicting evidence for the effect.",
+                    ),
+                },
+                facts: &contradictory,
+            },
+            /*now_unix_seconds*/ 100,
+        )
+        .await
+        .expect("actual contradictory source");
+    let anchor = store.recovery_anchor().await.expect("published anchor");
+    let current = store
+        .read_current_engram_source(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .expect("actual current source");
+    let observation = store
+        .observe_memory_retrieval(&access, &crate::RetrievalRequest::new("cause", 200))
+        .await
+        .expect("actual contradiction query");
+    assert!(observation.channels().iter().any(|channel| {
+        channel.channel == crate::RetrievalChannel::ContradictionSupport
+            && channel.candidate_count == 1
+    }));
+    let context = projection_context(
+        &current,
+        crate::sqlite_owner_retrieval_policy_v1().expect("unchanged product retrieval policy"),
+    );
+    let recalled = execute_projection_observation(&observation, &current, &context);
+    let engram = recalled
+        .recall
+        .packet
+        .engram
+        .as_ref()
+        .expect("actual conflict receipt");
+    assert_eq!(engram.active_nodes.len(), 2);
+    assert_eq!(engram.contradictions.len(), 1);
+    assert_eq!(
+        recalled.recall.packet.disposition,
+        RecallDispositionV1::Abstained(RecallAbstentionReasonV1::ContradictoryEvidence)
+    );
+    assert!(recalled.recall.packet.selections.is_empty());
+    assert_eq!(
+        store
+            .recovery_anchor()
+            .await
+            .expect("after read-only abstention"),
+        anchor
+    );
+}

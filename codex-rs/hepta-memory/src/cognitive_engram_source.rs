@@ -42,11 +42,16 @@ use crate::cognitive_kg_store::load_canonical_projection_tx;
 use crate::cognitive_store::unavailable;
 
 // Explicit product policy, not trained weights. Each live KG occurrence is a
-// semantic node with its exact Memory revision support. Threshold/confidence
-// are one. Edges are unit weight (minus one for contradictions/inhibition).
-// Unknown KG predicates retain only associative meaning; grouped edges bind
-// every original relation/occurrence in their support digest.
-const PROFILE: &[u8] = b"hepta.sqlite.engram.kg-occurrences:v1:threshold=1:confidence=1:weight=unit:unknown=associative";
+// semantic node with its exact Memory revision support. V2 uses zero threshold
+// so an admitted positive query drive can seed the original dynamics. A unit
+// threshold made every node remain zero: direct drive is clamped to one and
+// recurrent activation starts at zero. The original retrieval score/risk gates,
+// dynamics minimum activation, sparsity and resource bounds remain in force.
+// Confidence is one. Edges are unit weight (negative for contradictions and
+// inhibition). Unknown KG predicates retain associative meaning; grouped edges
+// bind every original relation/occurrence in their support digest. The version
+// binds this policy into source_digest and invalidates retained V1 projections.
+const PROFILE: &[u8] = b"hepta.sqlite.engram.kg-occurrences:v2:threshold=0:confidence=1:weight=unit:unknown=associative";
 
 /// An explicit Engram publication may create or CAS-correct real Memory facts.
 /// The original `forget_with_kg` is the unconditional source-revocation path.
@@ -81,6 +86,15 @@ pub struct CurrentCognitiveEngramSourceV1 {
     source_digest: Digest32,
     graph: EngramSnapshotV1,
 }
+
+// Only these projection outcomes may be unavailable without invalidating the
+// attached owner. Storage, ledger and KG receipt errors remain the original Err.
+enum EngramProjectionUnavailable {
+    NotPublished,
+    Unrepresentable(String),
+}
+
+type EngramSourceProjection = Result<CurrentCognitiveEngramSourceV1, EngramProjectionUnavailable>;
 
 impl CurrentCognitiveEngramSourceV1 {
     pub fn cut(&self) -> &DurableCognitiveSnapshot {
@@ -226,6 +240,30 @@ impl CognitiveStore {
         Ok(source)
     }
 
+    /// Read an optional projection while retaining the original owner error
+    /// boundary. `None` means no publication or a valid KG cut that cannot be
+    /// represented as Engram. Storage, ledger, receipt and I/O failures are Err.
+    /// The source and its durable cut are observed in one read transaction.
+    pub async fn read_current_engram_source_if_available(
+        &self,
+        access: &CognitiveAccess,
+        scope: &CognitiveScope,
+        now_unix_seconds: i64,
+    ) -> Result<Option<CurrentCognitiveEngramSourceV1>, CognitiveStoreError> {
+        self.authorize(access, scope)?;
+        if now_unix_seconds < 0 {
+            return Err(CognitiveStoreError::Invalid(
+                "negative snapshot time".to_string(),
+            ));
+        }
+        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        let projection = self
+            .project_current_engram_source_tx(&mut transaction, scope, now_unix_seconds)
+            .await?;
+        transaction.commit().await.map_err(unavailable)?;
+        Ok(projection.ok())
+    }
+
     /// Fail closed after any actual correction, revocation, expiry or scope
     /// change. A historical graph alone can never satisfy this reread.
     pub async fn revalidate_current_engram_source(
@@ -257,14 +295,32 @@ impl CognitiveStore {
         scope: &CognitiveScope,
         now_unix_seconds: i64,
     ) -> Result<CurrentCognitiveEngramSourceV1, CognitiveStoreError> {
+        match self
+            .project_current_engram_source_tx(transaction, scope, now_unix_seconds)
+            .await?
+        {
+            Ok(source) => Ok(source),
+            Err(EngramProjectionUnavailable::NotPublished) => Err(
+                CognitiveStoreError::Unavailable("no committed KG source publication".to_string()),
+            ),
+            Err(EngramProjectionUnavailable::Unrepresentable(message)) => {
+                Err(CognitiveStoreError::Unavailable(message))
+            }
+        }
+    }
+
+    async fn project_current_engram_source_tx(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        scope: &CognitiveScope,
+        now_unix_seconds: i64,
+    ) -> Result<EngramSourceProjection, CognitiveStoreError> {
         let cut = self
             .lane_c_snapshot_tx(transaction, scope, now_unix_seconds)
             .await?;
         let generation = cut.frontiers().knowledge_graph.get() - 1;
         if generation == 0 {
-            return Err(CognitiveStoreError::Unavailable(
-                "no committed KG source publication".to_string(),
-            ));
+            return Ok(Err(EngramProjectionUnavailable::NotPublished));
         }
         let projection_scope = scope.projection_key();
         let number = i64::try_from(generation)
@@ -320,7 +376,7 @@ impl CognitiveStore {
                     record_revision: Revision::new(revision)
                         .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?,
                 }],
-                threshold: FixedQ32::ONE,
+                threshold: FixedQ32::ZERO,
                 confidence: ProbabilityQ32::ONE,
                 generation_vector_digest: source_digest,
             });
@@ -384,15 +440,21 @@ impl CognitiveStore {
                 generation_vector_digest: source_digest,
             });
         }
-        let graph = EngramSnapshotV1::new(source_digest, source_digest, nodes, synapses)
-            .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?;
-        Ok(CurrentCognitiveEngramSourceV1 {
+        let graph = match EngramSnapshotV1::new(source_digest, source_digest, nodes, synapses) {
+            Ok(graph) => graph,
+            Err(error) => {
+                return Ok(Err(EngramProjectionUnavailable::Unrepresentable(
+                    error.to_string(),
+                )));
+            }
+        };
+        Ok(Ok(CurrentCognitiveEngramSourceV1 {
             cut,
             generation,
             publication_digest: publication.publication_digest,
             source_digest,
             graph,
-        })
+        }))
     }
 }
 
