@@ -58,6 +58,21 @@ class ArtifactBudgetTests(unittest.TestCase):
         self.git("commit", "-qm", "fixture revision")
         return self.git("rev-parse", "HEAD")
 
+    def exempt(self, path, data):
+        self.exceptions.write_text(
+            json.dumps(
+                [
+                    {
+                        "path": path,
+                        "bytes": len(data),
+                        "sha256": hashlib.sha256(data).hexdigest(),
+                        "reason": "Required test artifact",
+                    }
+                ]
+            ),
+            encoding="utf-8",
+        )
+
     def check(self, head, *, base=None, limit=10, env=None):
         result = subprocess.run(
             [
@@ -187,6 +202,13 @@ class ArtifactBudgetTests(unittest.TestCase):
             [
                 ("run.tar.xz.part000", "run.tar.xz.part001"),
                 ("transport/0000.part", "transport/0001.part"),
+                (
+                    "source-before.json.gz.part-000.gz",
+                    "source-before.json.gz.part-001.gz",
+                ),
+                ("compressed/0000.part.gz", "compressed/0001.part.gz"),
+                ("raw/run.part-000", "raw/run.part-001"),
+                ("numeric/run.000.xz", "numeric/run.001.xz"),
             ]
         ):
             with self.subTest(first=first):
@@ -198,6 +220,81 @@ class ArtifactBudgetTests(unittest.TestCase):
                 self.assertEqual(report["charged_bytes"], 6)
                 self.assertEqual(len(report["family_violations"]), 1)
                 self.assertEqual(report["family_violations"][0]["head_bytes"], 12)
+
+    def test_inherited_exception_has_the_same_allowance_as_one_change(self):
+        path, data = "run.tar.part000", b"first!"
+        self.write(path, data)
+        self.exempt(path, data)
+        base = self.commit()
+        self.write("run.tar.part001", b"second")
+        head = self.commit()
+        together, together_report = self.check(head)
+        incremental, report = self.check(head, base=base)
+        self.assertEqual(together.returncode, 0, together.stderr)
+        self.assertEqual(incremental.returncode, 0, incremental.stderr)
+        self.assertEqual(report["charged_bytes"], 6)
+        self.assertEqual(report["families"][0]["exception_bytes"], 6)
+        self.assertEqual(
+            report["families"][0]["budget_bytes"],
+            together_report["families"][0]["budget_bytes"],
+        )
+
+    def test_inherited_exception_does_not_expand_allowance_on_each_change(self):
+        path, data = "run.tar.part000", b"first!"
+        self.write(path, data)
+        self.exempt(path, data)
+        self.write("run.tar.part001", b"second")
+        base = self.commit()
+        initial, _ = self.check(base)
+        self.assertEqual(initial.returncode, 0, initial.stderr)
+        self.write("run.tar.part002", b"third!")
+        result, report = self.check(self.commit(), base=base)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["charged_bytes"], 6)
+        self.assertEqual(len(report["family_violations"]), 1)
+        self.assertEqual(report["family_violations"][0]["head_bytes"], 18)
+        self.assertEqual(report["family_violations"][0]["budget_bytes"], 16)
+
+    def test_inherited_exception_must_still_match_its_bytes(self):
+        path, data = "run.tar.part000", b"first!"
+        self.write(path, data)
+        self.exempt(path, data)
+        base = self.commit()
+        self.exempt(path, b"other!")
+        self.write("run.tar.part001", b"second")
+        result, report = self.check(self.commit(), base=base)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIsNone(report)
+        self.assertIn("does not match its bytes", result.stderr)
+
+    def test_replaced_exception_keeps_its_base_allowance(self):
+        path = "run.tar.part000"
+        self.write(path, b"first!")
+        self.exempt(path, b"first!")
+        self.write("run.tar.part001", b"second")
+        base = self.commit()
+        self.write(path, b"next!!")
+        self.exempt(path, b"next!!")
+        self.write("run.tar.part002", b"third!")
+        result, report = self.check(self.commit(), base=base)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["charged_bytes"], 6)
+        self.assertEqual(report["family_violations"][0]["budget_bytes"], 16)
+
+    def test_renamed_exception_keeps_its_base_allowance(self):
+        path = "run.tar.part000"
+        self.write(path, b"first!")
+        self.exempt(path, b"first!")
+        self.write("run.tar.part001", b"second")
+        base = self.commit()
+        renamed = "run.tar.part003"
+        self.git("mv", path, renamed)
+        self.exempt(renamed, b"first!")
+        self.write("run.tar.part002", b"third!")
+        result, report = self.check(self.commit(), base=base)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["charged_bytes"], 6)
+        self.assertEqual(report["family_violations"][0]["budget_bytes"], 16)
 
     def test_invalid_base_fails_instead_of_treating_it_as_an_empty_tree(self):
         result, report = self.check(self.base, base="missing-revision")

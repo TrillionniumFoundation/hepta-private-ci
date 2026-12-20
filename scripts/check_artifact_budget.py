@@ -13,9 +13,9 @@ from pathlib import Path, PurePosixPath
 
 
 DEFAULT_MAX_BYTES = 500 * 1024
+CHUNK_SUFFIX = r"(?:\.part(?:[-_.]?\d+)?|\.\d{3,})"
 ARTIFACT_SUFFIX = re.compile(
-    r"(?:\.(?:zip|tar|gz|tgz|bz2|tbz2|xz|txz|zst|tzst|7z|rar|bundle)"
-    r"|\.part\d*|\.\d{3,})$",
+    rf"(?:\.(?:zip|tar|gz|tgz|bz2|tbz2|xz|txz|zst|tzst|7z|rar|bundle)|{CHUNK_SUFFIX})$",
     re.IGNORECASE,
 )
 
@@ -40,8 +40,10 @@ def tree_blobs(revision: str) -> dict[str, str]:
     return blobs
 
 
-def load_exceptions(path: Path) -> dict[str, dict]:
-    records = json.loads(path.read_text(encoding="utf-8"))
+def load_exceptions(path: Path, *, content: bytes | None = None) -> dict[str, dict]:
+    records = json.loads(
+        path.read_text(encoding="utf-8") if content is None else content
+    )
     if not isinstance(records, list):
         raise ValueError("Artifact exceptions must be a JSON array.")
     exceptions = {}
@@ -73,14 +75,19 @@ def load_exceptions(path: Path) -> dict[str, dict]:
 
 
 def artifact_family(path: str) -> str:
-    stem = re.sub(r"(?:\.part\d*|\.\d{3,})$", "", path, flags=re.IGNORECASE)
+    stem = re.sub(
+        rf"{CHUNK_SUFFIX}(?:\.(?:gz|bz2|xz|zst))?$", "", path, flags=re.IGNORECASE
+    )
     if stem != path and PurePosixPath(stem).name.isdecimal():
         return str(PurePosixPath(stem).parent / "[numbered parts]")
     return stem
 
 
 def inspect_artifacts(
-    base: str, head: str, exceptions: dict[str, dict]
+    base: str,
+    head: str,
+    exceptions: dict[str, dict],
+    exception_file: Path | None = None,
 ) -> tuple[list[dict], list[dict]]:
     base_blobs, head_blobs = tree_blobs(base), tree_blobs(head)
     base_objects = set(base_blobs.values())
@@ -96,6 +103,24 @@ def inspect_artifacts(
             new_objects[object_id].append(path)
     if not new_objects:
         return [], []
+
+    base_exceptions = exceptions
+    if exception_file is not None:
+        try:
+            root = Path(os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n"))
+            relative = exception_file.resolve().relative_to(root.resolve()).as_posix()
+        except (ValueError, subprocess.CalledProcessError):
+            # An external policy file has no corresponding tracked base version.
+            relative = None
+        if relative is not None:
+            base_policy = base_blobs.get(relative)
+            base_exceptions = (
+                load_exceptions(
+                    exception_file, content=git("cat-file", "blob", base_policy)
+                )
+                if base_policy is not None
+                else {}
+            )
 
     object_ids = sorted(set(base_artifacts.values()) | set(head_artifacts.values()))
     metadata = git(
@@ -113,48 +138,64 @@ def inspect_artifacts(
             raise ValueError(f"Unavailable artifact blob: {object_id}")
         sizes[object_id] = int(fields[2])
 
-    artifacts = []
-    for object_id in sorted(new_objects):
-        size = sizes[object_id]
-        paths = sorted(new_objects[object_id])
-        approved = []
-        digest = None
-        for path in paths:
-            if path not in exceptions:
-                continue
-            if digest is None:
-                digest = hashlib.sha256(git("cat-file", "blob", object_id)).hexdigest()
-            expected = exceptions[path]
-            if expected["bytes"] != size or expected["sha256"] != digest:
+    approved_paths = {"base": set(), "head": set()}
+    digests = {}
+    for revision, blobs, records in (
+        ("head", head_artifacts, exceptions),
+        ("base", base_artifacts, base_exceptions),
+    ):
+        for path in sorted(records.keys() & blobs.keys()):
+            object_id = blobs[path]
+            if object_id not in digests:
+                digests[object_id] = hashlib.sha256(
+                    git("cat-file", "blob", object_id)
+                ).hexdigest()
+            expected = records[path]
+            matches = (
+                expected["bytes"] == sizes[object_id]
+                and expected["sha256"] == digests[object_id]
+            )
+            if not matches and revision == "head":
                 raise ValueError(
                     f"Artifact exception does not match its bytes: {path!r}"
                 )
-            approved.append(path)
+            if matches:
+                approved_paths[revision].add(path)
+
+    artifacts = []
+    for object_id in sorted(new_objects):
+        paths = sorted(new_objects[object_id])
         artifacts.append(
             {
                 "blob": object_id,
                 "paths": paths,
-                "bytes": size,
-                "exception_paths": approved,
+                "bytes": sizes[object_id],
+                "exception_paths": [p for p in paths if p in approved_paths["head"]],
             }
         )
-    approved_paths = {path for item in artifacts for path in item["exception_paths"]}
     families = defaultdict(
         lambda: {
             "base_bytes": 0,
+            "base_exception_bytes": 0,
             "head_bytes": 0,
             "inherited_bytes": 0,
+            "inherited_exception_bytes": 0,
             "exception_bytes": 0,
         }
     )
     for path, object_id in base_artifacts.items():
-        families[artifact_family(path)]["base_bytes"] += sizes[object_id]
+        family = families[artifact_family(path)]
+        family["base_bytes"] += sizes[object_id]
+        if path in approved_paths["base"]:
+            family["base_exception_bytes"] += sizes[object_id]
     for path, object_id in head_artifacts.items():
         family = families[artifact_family(path)]
         family["head_bytes"] += sizes[object_id]
         if object_id in base_objects:
             family["inherited_bytes"] += sizes[object_id]
-        if path in approved_paths:
+            if path in approved_paths["head"]:
+                family["inherited_exception_bytes"] += sizes[object_id]
+        if path in approved_paths["head"]:
             family["exception_bytes"] += sizes[object_id]
     changed_families = {
         artifact_family(p) for paths in new_objects.values() for p in paths
@@ -176,7 +217,7 @@ def main() -> int:
 
     try:
         artifacts, families = inspect_artifacts(
-            args.base, args.head, load_exceptions(args.exceptions)
+            args.base, args.head, load_exceptions(args.exceptions), args.exceptions
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Artifact budget could not be checked: {error}", file=sys.stderr)
@@ -187,7 +228,11 @@ def main() -> int:
     charged = total - exempt
     for family in families:
         family["budget_bytes"] = (
-            max(args.max_bytes, family["base_bytes"], family["inherited_bytes"])
+            max(
+                args.max_bytes,
+                family["base_bytes"] - family["base_exception_bytes"],
+                family["inherited_bytes"] - family["inherited_exception_bytes"],
+            )
             + family["exception_bytes"]
         )
     family_violations = [f for f in families if f["head_bytes"] > f["budget_bytes"]]
