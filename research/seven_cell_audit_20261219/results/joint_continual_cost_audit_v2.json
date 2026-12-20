@@ -1,0 +1,184 @@
+{
+  "audit_script_sha256": "e34baf7013343d7c03a670bcd7a86e9b6d3f16773fa1125b3ddfcddac2441c19",
+  "cases": 24,
+  "confirmation_rows_per_arm_case": 18,
+  "cost_scope": "count executed dense products in the frozen linear head and GRU forward/BPTT code; report observed wall/CPU separately; exclude scalar arithmetic, optimizer elementwise work, I/O from dense MAC; energy and physical peak memory unmeasured",
+  "cpu_accounting": "process CPU includes all threads; overlapping case/arm process-clock spans must not be summed; thread CPU belongs to the recording thread",
+  "dense_mac_total": 1315070208,
+  "dense_mac_totals": {
+    "enumeration": 316281600,
+    "frozen": 43683840,
+    "joint": 316281600,
+    "sequential": 316281600,
+    "shared_confirmation": 3883008,
+    "shared_warmup": 318658560
+  },
+  "explicit_summary": true,
+  "grand_arm_means": {
+    "enumeration": 0.7863096233445339,
+    "frozen": 1.2334823021761763,
+    "joint": 0.7999298231190842,
+    "sequential": 0.7922823867564568
+  },
+  "inferential_claims": false,
+  "joint_better_seeds": 2,
+  "joint_worse_seeds": 6,
+  "labels_generated": false,
+  "limits": "Checks saved metric arithmetic and declared dense-product counts only. Does not replay optimizer steps, generate labels, re-run models, establish label custody, estimate energy or physical total cost, or provide statistical significance. 1e-12 is a numerical comparison tolerance, not an acceptance threshold.",
+  "model_forward_performed": false,
+  "omitted_full_fields": [
+    "case_details",
+    "fit_shard_clocks"
+  ],
+  "original_bytes": 64334,
+  "original_input_sha256": {
+    "cold-once/COLD_VERIFY.json": "2b4da97afee339b73689164380eb6fa2ab49ebf404435c8e88ba1673e4e14fef",
+    "cold-once/confirmation/2026121941-0/CONFIRMATION.json": "73891f7363265f2fee10206b5b7a1f3fb5915f8793c4024a9d429cee2db1ab22",
+    "cold-once/confirmation/2026121941-0/TRAINING_TRACE.json": "f623fafcd4ed486b86fbbd59a9d9353feda873a6fcd1bcba80b1ab5fb839abc5",
+    "cold-once/confirmation/2026121941-1/CONFIRMATION.json": "f8627b0bbdecda2d9a5289de17f9b3d66d3a2a703ea105339b5ec803266b7ce3",
+    "cold-once/confirmation/2026121941-1/TRAINING_TRACE.json": "89b5f01d826b3de4e6ec73725eed99223eace0f340c2d962fb709d4790f12483",
+    "cold-once/confirmation/2026121941-2/CONFIRMATION.json": "627b3be615bb563ef7ca95f8958d1c58ce88be7120e46142560dcc51df68bbda",
+    "cold-once/confirmation/2026121941-2/TRAINING_TRACE.json": "1176e42ed132e74d0588f0e1ba060d3b62af69be5c262ccefe626ad99209bb14",
+    "cold-once/confirmation/2026121942-0/CONFIRMATION.json": "8fa451912e303246bb278855cf032e9c73b03d14dd33ce7802f4a91910dd7ec7",
+    "cold-once/confirmation/2026121942-0/TRAINING_TRACE.json": "294080bce69bc083ecbc32e835374300e504fdb21f400a69b58871909cf93022",
+    "cold-once/confirmation/2026121942-1/CONFIRMATION.json": "ece33baf08cf12945e49662b9a68a5a4443d3c12ca78c27dfe8aac6ad2c29f82",
+    "cold-once/confirmation/2026121942-1/TRAINING_TRACE.json": "7183a77496942d750588e4692737794c4bbf3512bf6717d8264c27f8745ea2d3",
+    "cold-once/confirmation/2026121942-2/CONFIRMATION.json": "2399b98f7f2034d434c6de987138caf08ef21caf378b5be0dad370b99c773aa2",
+    "cold-once/confirmation/2026121942-2/TRAINING_TRACE.json": "02ffd49fe164b0c1fc4d195f289ee2ec0d5997a9f6bd46d43a18524f6208bec5",
+    "cold-once/confirmation/2026121943-0/CONFIRMATION.json": "b8df45437146969e14c729cfb0c8856a4dc2402dad995fa7b32ff620a0940526",
+    "cold-once/confirmation/2026121943-0/TRAINING_TRACE.json": "535a5e1d30680c7f6b72f58f67916ebc71d41c97558ab746ee6ad6ba07a1c755",
+    "cold-once/confirmation/2026121943-1/CONFIRMATION.json": "afc4987d7d127656e75684ed357ec2905280d749235597b9888d5c65ba2fe9fd",
+    "cold-once/confirmation/2026121943-1/TRAINING_TRACE.json": "608743c3fa212142cda04c8b249b917b75cd647187216b5e765b67c6823f1b03",
+    "cold-once/confirmation/2026121943-2/CONFIRMATION.json": "1566931bf8774e118d4364d2d5f566a56b32899fb22ca022baa017ae3ea274d5",
+    "cold-once/confirmation/2026121943-2/TRAINING_TRACE.json": "be2891ebcdba5c753937416c0883b26796a59e710a063a20970ebaea2ea645b0",
+    "cold-once/confirmation/2026121944-0/CONFIRMATION.json": "22f2a3ed64f59d09230cf92fcda191d27f4bce01077b06ee6edd1910efb5f344",
+    "cold-once/confirmation/2026121944-0/TRAINING_TRACE.json": "ecd9e3a4f235c49d89941e0437ac264b844bf1fa502853ed8f43c20963fdc468",
+    "cold-once/confirmation/2026121944-1/CONFIRMATION.json": "c2c1af6e529b2d4b3c85a9d924dfcd9e49a5a6764947df70735aab335028a817",
+    "cold-once/confirmation/2026121944-1/TRAINING_TRACE.json": "019af9514bf3a9764f9c8ee1967eae72004017addcaa1e0dcef418704433e47a",
+    "cold-once/confirmation/2026121944-2/CONFIRMATION.json": "ca631e4de9971619d50fbee041059638c3ca0f8c609041f5f798e8184c2dd0aa",
+    "cold-once/confirmation/2026121944-2/TRAINING_TRACE.json": "69682e9dea1bad80940e274d7023f35f2026f20f2cae509583fd8c552f71ccea",
+    "cold-once/confirmation/2026121945-0/CONFIRMATION.json": "9d3220f2d958930a5ba7b248fb85c2501c834c3a23075c506f5a47089b3a3478",
+    "cold-once/confirmation/2026121945-0/TRAINING_TRACE.json": "ade0c951468704b51f80838eee5f16e049cff02c306fdd2e45546beb80b59aa6",
+    "cold-once/confirmation/2026121945-1/CONFIRMATION.json": "9ba6e7ac027bb0167f711846b048ef57448df35f53f2b8672150a3524d872604",
+    "cold-once/confirmation/2026121945-1/TRAINING_TRACE.json": "163aa8b4be46a2a03bcd392bb4620b9d6f0e0329ffe729c16bd261873465994c",
+    "cold-once/confirmation/2026121945-2/CONFIRMATION.json": "1c6de894b547203968d874e5a8f741ff06aa51ed3d3ff63a60229d71c04232e8",
+    "cold-once/confirmation/2026121945-2/TRAINING_TRACE.json": "3b424b5ecbc75d3903beee20c07c89f5cbf304a39af0e1aae6faeff8c605a1f4",
+    "cold-once/confirmation/2026121946-0/CONFIRMATION.json": "8f9db9c3efa1df5af4567ee6e50091acac7b086dc14ba1fa9f7c0d542e862dba",
+    "cold-once/confirmation/2026121946-0/TRAINING_TRACE.json": "84f08fe02d789cb1fce273a24180ea4e3c3bbfa2d8545ebc394818a2c1435005",
+    "cold-once/confirmation/2026121946-1/CONFIRMATION.json": "2fe6c6c517075aa0f4bdab926bd5fc8c8d108b296d3d57ca7c6a66d42a373c4b",
+    "cold-once/confirmation/2026121946-1/TRAINING_TRACE.json": "e62bb6025dcee53ad39e66549d581836e72f474d22de1aa1971b4610f1bfce7f",
+    "cold-once/confirmation/2026121946-2/CONFIRMATION.json": "c2e2d6573013bc7c59e46371c03ca19e9376f0e30dcb7e4676129d2f44b99e6e",
+    "cold-once/confirmation/2026121946-2/TRAINING_TRACE.json": "f581276264808d327493c2f048725a165cf3dbcb0c1dc0352a8590e6539e0555",
+    "cold-once/confirmation/2026121947-0/CONFIRMATION.json": "9562113c0073884d6d658662216ef7b4c8a44188fc132c25502b64db551326a1",
+    "cold-once/confirmation/2026121947-0/TRAINING_TRACE.json": "0a0167f41e079faf8d22cc089040ae1e07383b2d7d8d9a2a1dee609ba60dab32",
+    "cold-once/confirmation/2026121947-1/CONFIRMATION.json": "d0d9200c313d6fded6de464c74947a3eb66758416093e060182321aaed195c5c",
+    "cold-once/confirmation/2026121947-1/TRAINING_TRACE.json": "0763e0b99a9630048f2327a66c94ddc370a3091297d9e6098490f3a637057bf2",
+    "cold-once/confirmation/2026121947-2/CONFIRMATION.json": "0b435002f6d38e88c4ccd4eb0bf3c4eed7b9c440fc686011c15623f1f42de060",
+    "cold-once/confirmation/2026121947-2/TRAINING_TRACE.json": "6f6e345d3323f29b1fadb564285023249c22f32aa0c819ead8b3121475cd8850",
+    "cold-once/confirmation/2026121948-0/CONFIRMATION.json": "ac07e904ea0d6baa0a10ded553d12cee87c98b528c928827478e1df35aa453ac",
+    "cold-once/confirmation/2026121948-0/TRAINING_TRACE.json": "c6e09958e68a8f607e909728c2b4f591789340790ee25098b270e863f1710c25",
+    "cold-once/confirmation/2026121948-1/CONFIRMATION.json": "8f851a97a59bf374ef7b71faa5b8e16d7770d8355336a688a78d7d2a5c063fe8",
+    "cold-once/confirmation/2026121948-1/TRAINING_TRACE.json": "791e28fc466c4d05244b78db3817d4689440200ceaa84022f46c46a61142e86c",
+    "cold-once/confirmation/2026121948-2/CONFIRMATION.json": "bcb03cf2d0a14dd5162ccac52c86a3d1c32f2f0908780d0d7154828810fa4eec",
+    "cold-once/confirmation/2026121948-2/TRAINING_TRACE.json": "5e5fb337406e20007fe83c5887c33ab8767881dceb6e6bc566fbd0f902f880ad",
+    "cold-once/confirmation/RESULT.json": "f4173959c64300f639256a54822369e62416bf1e4d6a59275516ca40d2b132d6",
+    "fit0/image/source/research/seven_cell_audit_20261219/joint_continual_protocol_v2.json": "4a404c75cb668f6eb11cefef336c86469e3e692e30156237b5b6d45726153c3e"
+  },
+  "original_retained_in_supplement": true,
+  "original_sha256": "6129b7c1259daa08dd96dd289d91ff12e89278995076b269dc6e94aa202f9d1d",
+  "phase_panel_counts": [
+    2,
+    4,
+    6,
+    6
+  ],
+  "primary_mean_delta": 0.013620199774550298,
+  "python": "3.14.4",
+  "sampling_units": 8,
+  "schema": "hepta.joint-continual-cost-audit-summary.v2",
+  "seed_aggregates": [
+    {
+      "arms": {
+        "enumeration": 0.6763960632008899,
+        "frozen": 0.8650351169051773,
+        "joint": 0.6765269189918541,
+        "sequential": 0.6948019017444421
+      },
+      "joint_minus_enumeration": 0.00013085579096427935,
+      "seed": 2026121941
+    },
+    {
+      "arms": {
+        "enumeration": 0.6560812679349407,
+        "frozen": 0.9682490387875468,
+        "joint": 0.6524035747308671,
+        "sequential": 0.66047175782558
+      },
+      "joint_minus_enumeration": -0.0036776932040736288,
+      "seed": 2026121942
+    },
+    {
+      "arms": {
+        "enumeration": 0.8317627267073818,
+        "frozen": 1.24989259053119,
+        "joint": 0.85981594991534,
+        "sequential": 0.8503968611588401
+      },
+      "joint_minus_enumeration": 0.028053223207958222,
+      "seed": 2026121943
+    },
+    {
+      "arms": {
+        "enumeration": 0.9892030811031919,
+        "frozen": 1.323141555622408,
+        "joint": 0.9899880647820218,
+        "sequential": 0.9913641014073962
+      },
+      "joint_minus_enumeration": 0.0007849836788299536,
+      "seed": 2026121944
+    },
+    {
+      "arms": {
+        "enumeration": 0.8277453290450444,
+        "frozen": 1.5835813738604128,
+        "joint": 0.8067886166213358,
+        "sequential": 0.8338382162026265
+      },
+      "joint_minus_enumeration": -0.020956712423708557,
+      "seed": 2026121945
+    },
+    {
+      "arms": {
+        "enumeration": 0.7417641340526187,
+        "frozen": 1.1138583940623887,
+        "joint": 0.8041546739104127,
+        "sequential": 0.7417868159102415
+      },
+      "joint_minus_enumeration": 0.06239053985779408,
+      "seed": 2026121946
+    },
+    {
+      "arms": {
+        "enumeration": 0.7777401249458591,
+        "frozen": 1.3117955363385263,
+        "joint": 0.7961686075294336,
+        "sequential": 0.7758151800361827
+      },
+      "joint_minus_enumeration": 0.018428482583574546,
+      "seed": 2026121947
+    },
+    {
+      "arms": {
+        "enumeration": 0.789784259766345,
+        "frozen": 1.45230481130176,
+        "joint": 0.8135921784714085,
+        "sequential": 0.789784259766345
+      },
+      "joint_minus_enumeration": 0.02380791870506349,
+      "seed": 2026121948
+    }
+  ],
+  "status": "READ_ONLY_DESCRIPTIVE_ARITHMETIC_VERIFIED",
+  "total_scope": "Recorded fit through original confirmation dense products; excludes later cold verifier forwards and physical total costs",
+  "training_performed": false
+}
