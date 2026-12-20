@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.probe.actual-result-ready.v1",
+  "status": "PASS_FIXED_FUNCTIONAL_WITNESS",
+  "utc": "2026-12-20T19:40:39.463879+00:00",
+  "source_pin": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+  "science_publication": "7d3f1da841e359123657c6b9da726596e00bb7d6",
+  "launcher_publication": "81b8816fe808c16244575a00a2e763dc120b279a",
+  "launcher_pin": "ef6d7ce5f4dceb08adf2ccf7afc05a13c45c88bc45a858297a81be69450f2a19",
+  "pins": {
+    "result-v1/RESULT.json": {
+      "sha256": "8e67446a61b46dfe07208b40502fc992220517bbde0c065d719d33ce1246f473",
+      "bytes": 18246
+    },
+    "result-v1/NATIVE_TRACE.jsonl": {
+      "sha256": "0fbd7c24eb45315c7d91a38e79f46b852a0c86e311ec01922f651a6b22519565",
+      "bytes": 16814
+    },
+    "result-v1/OBSERVATIONS.jsonl": {
+      "sha256": "ebc4439be852a10b8a4e0eec1922b893f82261fc30961665e7ea485c51455167",
+      "bytes": 14054
+    },
+    "result-v1/INPUT_FRAMES.json": {
+      "sha256": "d175731871044ab68c5a68ee23ea037f564d6420a2f5256d04423d32baae7140",
+      "bytes": 7989
+    },
+    "result-v1/INPUT_MANIFEST.json": {
+      "sha256": "b27301b8be5fe83aad52c9f8454bcfad1a7e136c87a9fa72365f8581e52cde81",
+      "bytes": 12000
+    },
+    "result-v1/CASE_INTENTS.jsonl": {
+      "sha256": "b8a9ad9e9eb090482ac3c67039c0ec512f16cb52c1903737de90b11200292777",
+      "bytes": 441
+    },
+    "result-v1/CASE_RESULTS.jsonl": {
+      "sha256": "60f0c3c95ece8befe2423bb4c478cc0f7baa7878c759479877c1bf9ce24756e5",
+      "bytes": 3988
+    },
+    "result-v1/IMPORTED_ORIGINS_BEFORE.json": {
+      "sha256": "f604d2fe57f6897389e5bcfe298a72f804c4961afcf2a20c673ac49a1f052f95",
+      "bytes": 1931
+    },
+    "result-v1/IMPORTED_ORIGINS_AFTER.json": {
+      "sha256": "f604d2fe57f6897389e5bcfe298a72f804c4961afcf2a20c673ac49a1f052f95",
+      "bytes": 1931
+    },
+    "launch-v1/OUTCOME.json": {
+      "sha256": "6a9b4e5882a2fdcd2ee277ccb59f79d7c5f2193f0d2f00311a91f437d2a1a815",
+      "bytes": 3954
+    },
+    "launch-v1/OUTPUT_PINS.json": {
+      "sha256": "718d2a3d078212352843df9f1f666f52dbd6886a6ba0ca37b189bc45432f296e",
+      "bytes": 8156
+    },
+    "execution-v1/INTENT.json": {
+      "sha256": "dc4abe9941060dd0294aa72ca0212b5f79794e80276c8a03e64e5a9d38d20ced",
+      "bytes": 1099
+    },
+    "execution-v1/EXECUTE.stdout": {
+      "sha256": "97d038e25ac69cf42602eaf008f2efb75f6355a6dd81b9fc21754c8cfafbb105",
+      "bytes": 268
+    },
+    "execution-v1/EXECUTE.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "output_files_verified": 52,
+  "unique_execution_attempts": 1,
+  "native_calls": 2,
+  "native_presented_and_fold_rows": 128,
+  "unique_constructed_diagnostic_rows": 64,
+  "new_quality_samples": 0,
+  "new_quality_seeds": 0,
+  "new_builds": 0,
+  "repeated_qualifications": 0,
+  "native_cost": {
+    "attempted_calls": 2,
+    "candidate_fold_rows": 128,
+    "completed_input_rows": 128,
+    "native_ns": 1094049,
+    "returned_calls": 2,
+    "returned_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "other": 0,
+      "reject": 0
+    },
+    "validated_abi_calls": 2,
+    "validated_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "reject": 0
+    }
+  },
+  "host_cost": {
+    "candidate_solutions_encoded": 2,
+    "cases_matched": 2,
+    "cases_started": 2,
+    "common_input_prefix_rows_compared": 64,
+    "compared_output_bytes": 480,
+    "constructed_diagnostic_rows": 64,
+    "constructed_true_state_vectors": 64,
+    "fraction_incomplete_rows_upper_bound": 0,
+    "fraction_oracle_rows": 128,
+    "oracle_input_validation_rows": 128,
+    "packed_native_rows": 128,
+    "recorded_rows_reloaded": 64,
+    "true_relation_rows_checked": 64
+  },
+  "outer_cpu": {
+    "child_user_seconds": 0.144636,
+    "child_system_seconds": 0.058758,
+    "launcher_cpu_ns": 36688446,
+    "wall_ns": 521726005
+  },
+  "postchecks": {
+    "inner": [],
+    "outer": [],
+    "all_outer_inputs_unchanged": true
+  },
+  "independent_numerical_review_pending": true,
+  "limitations": "Controlled fixed algebraic instrument witness; no new quality evidence, deployment/adoption or RSI result."
+}

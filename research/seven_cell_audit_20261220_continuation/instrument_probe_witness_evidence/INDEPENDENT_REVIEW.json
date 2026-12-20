@@ -1,0 +1,117 @@
+{
+  "bytes_read_and_hashed": 6421023,
+  "checks": [
+    {
+      "coefficients_q8": [
+        352,
+        640
+      ],
+      "label": "actual_U",
+      "native_ns": 340800,
+      "output_hex": "01000000010000006001800240000000010000000000000000000000802500000000000000000000000000000000000001000000000000000000000000320000000000000000000000000000000000000100000000000000000000000090b000000000000000000000000000000000000100000000000000000000000000190000000000000000000000000000000000000000c40900000000000000000000000040420f00000000000000000000000001000000000000000000000000000000000018fb140000000000000000000000010000000000000000000000000000000000a025260000000000000000000000",
+      "statistics": {
+        "A": "41231686041600",
+        "B": "54975581388800",
+        "C": "49697925575475200",
+        "D": "4722366482869645213696000000",
+        "E": "7036874417766400",
+        "N_lambda": "1662273001970115115220992000000",
+        "N_omega": "3022314549036572936765440000000",
+        "Q": "41943040000"
+      }
+    },
+    {
+      "coefficients_q8": [
+        256,
+        512
+      ],
+      "label": "independent_probe",
+      "native_ns": 753249,
+      "output_hex": "01000000010000000001000240000000010000000000000000000000c012000000000000000000000000000000000000010000000000000000000000001900000000000000000000000000000000000001000000000000000000000000c044000000000000000000000000000000000001000000000000000000000000800c0000000000000000000000000000000000000000e20400000000000000000000000090d00300000000000000000000000001000000000000000000000000000000000090d003000000000000000000000001000000000000000000000000000000000020a1070000000000000000000000",
+      "statistics": {
+        "A": "20615843020800",
+        "B": "27487790694400",
+        "C": "19351404648857600",
+        "D": "1180591620717411303424000000",
+        "E": "3518437208883200",
+        "N_lambda": "302231454903657293676544000000",
+        "N_omega": "604462909807314587353088000000",
+        "Q": "20971520000"
+      }
+    }
+  ],
+  "finished_utc": "2026-12-20T19:42:34.606506+00:00",
+  "independent_cost": {
+    "offline_integer_moment_rows": 128,
+    "offline_output_bytes_checked": 480
+  },
+  "limits": [
+    "Exact designed factorial witness, not random IID sampling or task-generalization evidence.",
+    "The proposed probe has explicit drive cost; no positive net task utility is claimed.",
+    "Correct instrument validity depends on the causal/noise assumptions and predictable inclusion/weights, not the ABI alone.",
+    "Old 32-case metrics and statistical units remain unchanged.",
+    "No simulation teacher, heldout rollout, stochastic seed, model deployment or RSI result is produced."
+  ],
+  "matched_output_bytes": 480,
+  "new_diagnostic_input_rows": 0,
+  "new_native_calls": 0,
+  "new_quality_samples": 0,
+  "new_quality_seeds": 0,
+  "original_host_cost": {
+    "candidate_solutions_encoded": 2,
+    "cases_matched": 2,
+    "cases_started": 2,
+    "common_input_prefix_rows_compared": 64,
+    "compared_output_bytes": 480,
+    "constructed_diagnostic_rows": 64,
+    "constructed_true_state_vectors": 64,
+    "fraction_incomplete_rows_upper_bound": 0,
+    "fraction_oracle_rows": 128,
+    "oracle_input_validation_rows": 128,
+    "packed_native_rows": 128,
+    "recorded_rows_reloaded": 64,
+    "true_relation_rows_checked": 64
+  },
+  "original_input_cost": {
+    "bytes_read_and_hashed": 3653070,
+    "postcheck_files": 42,
+    "read_operations": 126
+  },
+  "original_native_cost": {
+    "attempted_calls": 2,
+    "candidate_fold_rows": 128,
+    "completed_input_rows": 128,
+    "native_ns": 1094049,
+    "returned_calls": 2,
+    "returned_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "other": 0,
+      "reject": 0
+    },
+    "validated_abi_calls": 2,
+    "validated_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "reject": 0
+    }
+  },
+  "original_process_cpu_ns": 133410766,
+  "original_wall_ns": 378439929,
+  "postcheck_errors": [],
+  "process_cpu_ns": 30664035,
+  "producer_imports": 0,
+  "read_operations": 254,
+  "result_pin": "8e67446a61b46dfe07208b40502fc992220517bbde0c065d719d33ce1246f473",
+  "review_source_pin": "670a9a643004b276baf7a0b8bc18901ac6c3f0c026a910dd24d4641bf1b97471",
+  "schema": "hepta.exogenous-probe.independent-review.v1",
+  "source_pin": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+  "started_utc": "2026-12-20T19:42:34.575847+00:00",
+  "status": "PASS",
+  "trace_pin": "0fbd7c24eb45315c7d91a38e79f46b852a0c86e311ec01922f651a6b22519565",
+  "verified_distinct_files": 93,
+  "verified_frame_rows": 128,
+  "verified_saved_observations": 64,
+  "wall_ns": 30670102,
+  "watched_input_records": 42
+}

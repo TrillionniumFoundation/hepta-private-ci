@@ -1,0 +1,23 @@
+{
+  "complete_reaped_child_cpu_seconds": 0.203394,
+  "launcher_cpu_ns": 36688446,
+  "native_calls_in_original": 2,
+  "native_nanoseconds_in_original": 1094049,
+  "new_input_batch_generation": 0,
+  "new_native_calls": 0,
+  "new_quality_samples": 0,
+  "offline_review_sha256": "15eb1468af81047d804cee6b3fca122bc5f4a50a9056b5b30cbd5c39beaaa9bd",
+  "original_inner_scope": {
+    "inner_end": "after input postchecks and output index, before RESULT write and process exit",
+    "inner_start": "after stdlib import, argument parsing and fresh output mkdir",
+    "outer_launcher": "records fresh-process startup, imports, RESULT retention and exit"
+  },
+  "outer_wall_ns": 521726005,
+  "schema": "hepta.exogenous-probe.outer-independent-review.v1",
+  "scope": "Verify actual retained original launch/cost/pins; timing scopes are nested except disjoint launcher and child CPU; no native rerun.",
+  "status": "PASS_READ_ONLY",
+  "verified_outer_source_files": 41,
+  "verified_output_files": 52,
+  "verified_ready_pins": 14,
+  "watched_before_after_files": 100
+}

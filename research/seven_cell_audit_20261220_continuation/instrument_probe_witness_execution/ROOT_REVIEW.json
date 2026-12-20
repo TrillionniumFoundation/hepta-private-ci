@@ -1,9 +1,19 @@
 {
-  "schema": "hepta.probe.launcher-root-review.v1",
-  "utc": "2026-12-20T19:41:00Z",
-  "status": "PASS_SOURCE_REVIEW_ONLY",
   "launcher_sha256": "ef6d7ce5f4dceb08adf2ccf7afc05a13c45c88bc45a858297a81be69450f2a19",
-  "source_pin": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+  "limits": [
+    "No execution result is claimed by this source review",
+    "Ruff unavailable after environment recovery; no Ruff pass claimed",
+    "Timing begins after launcher parsing and directory creation; recorded scope is explicit"
+  ],
+  "metadata_erratum": {
+    "correction_clock_observed_utc": "2026-12-20 19:43:28 UTC",
+    "previous_manual_utc": "2026-12-20T19:41:00Z",
+    "reason": "Manually entered minute was not an observed clock and must not be used as event chronology. Source bytes and execution receipts are unchanged."
+  },
+  "native_calls": 0,
+  "new_scientific_samples": 0,
+  "review_clock": "Not separately instrumented; source was read before publication 81b8816fe808c16244575a00a2e763dc120b279a.",
+  "schema": "hepta.probe.launcher-root-review.v1",
   "scope": [
     "Read all 243 launcher lines and readiness receipt",
     "Pinned source and previously built native library are checked before a fresh subprocess",
@@ -11,11 +21,6 @@
     "Exit and exception paths retain child CPU, partial results, output pins and input postchecks",
     "Timeout stops the owned child; no qualification or build is repeated"
   ],
-  "limits": [
-    "No execution result is claimed by this source review",
-    "Ruff unavailable after environment recovery; no Ruff pass claimed",
-    "Timing begins after launcher parsing and directory creation; recorded scope is explicit"
-  ],
-  "native_calls": 0,
-  "new_scientific_samples": 0
+  "source_pin": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+  "status": "PASS_SOURCE_REVIEW_ONLY"
 }

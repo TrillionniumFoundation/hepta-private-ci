@@ -1,0 +1,481 @@
+{
+  "adoptions": 0,
+  "argv": [
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/instrument_probe_witness/source-v1/source/run.py",
+    "--manifest",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/instrument_probe_witness/source-v1/SOURCE_MANIFEST.json",
+    "--source-pin",
+    "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+    "--transport-manifest",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_migration/source-v1/SOURCE_MANIFEST.json",
+    "--transport-source-root",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_migration/source-v1/source",
+    "--native-manifest",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_native/source-v1/SOURCE_MANIFEST.json",
+    "--native-source-root",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_native/source-v1/source",
+    "--build",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_native/build-v1",
+    "--qualification-root",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/native_iv_native/qualification-v1",
+    "--output",
+    "/workspace/scratch/1d6dbe589671/continuation_20261220/instrument_probe_witness/result-v1"
+  ],
+  "captured_inputs_unchanged": true,
+  "cases": [
+    {
+      "actual_output_hex": "01000000010000006001800240000000010000000000000000000000802500000000000000000000000000000000000001000000000000000000000000320000000000000000000000000000000000000100000000000000000000000090b000000000000000000000000000000000000100000000000000000000000000190000000000000000000000000000000000000000c40900000000000000000000000040420f00000000000000000000000001000000000000000000000000000000000018fb140000000000000000000000010000000000000000000000000000000000a025260000000000000000000000",
+      "checks": {
+        "all_240_output_bytes": true,
+        "coefficients_equal_closed_form": true,
+        "eight_statistics_equal_closed_form": true,
+        "exact_grid_without_clipping": true,
+        "runtime_decoding_equal": true
+      },
+      "coefficients_q8": [
+        352,
+        640
+      ],
+      "exact_unclipped_coefficients_q8": [
+        [
+          352,
+          1
+        ],
+        [
+          640,
+          1
+        ]
+      ],
+      "expected_output_hex": "01000000010000006001800240000000010000000000000000000000802500000000000000000000000000000000000001000000000000000000000000320000000000000000000000000000000000000100000000000000000000000090b000000000000000000000000000000000000100000000000000000000000000190000000000000000000000000000000000000000c40900000000000000000000000040420f00000000000000000000000001000000000000000000000000000000000018fb140000000000000000000000010000000000000000000000000000000000a025260000000000000000000000",
+      "label": "actual_U",
+      "native_call": 1,
+      "native_cost_after": {
+        "attempted_calls": 1,
+        "candidate_fold_rows": 64,
+        "completed_input_rows": 64,
+        "native_ns": 340800,
+        "returned_calls": 1,
+        "returned_statuses": {
+          "candidate": 1,
+          "hold": 0,
+          "other": 0,
+          "reject": 0
+        },
+        "validated_abi_calls": 1,
+        "validated_statuses": {
+          "candidate": 1,
+          "hold": 0,
+          "reject": 0
+        }
+      },
+      "oracle_timing": "computed only after this actual native return",
+      "statistics": {
+        "A": "41231686041600",
+        "B": "54975581388800",
+        "C": "49697925575475200",
+        "D": "4722366482869645213696000000",
+        "E": "7036874417766400",
+        "N_lambda": "1662273001970115115220992000000",
+        "N_omega": "3022314549036572936765440000000",
+        "Q": "41943040000"
+      },
+      "status": "PASS"
+    },
+    {
+      "actual_output_hex": "01000000010000000001000240000000010000000000000000000000c012000000000000000000000000000000000000010000000000000000000000001900000000000000000000000000000000000001000000000000000000000000c044000000000000000000000000000000000001000000000000000000000000800c0000000000000000000000000000000000000000e20400000000000000000000000090d00300000000000000000000000001000000000000000000000000000000000090d003000000000000000000000001000000000000000000000000000000000020a1070000000000000000000000",
+      "checks": {
+        "all_240_output_bytes": true,
+        "coefficients_equal_closed_form": true,
+        "eight_statistics_equal_closed_form": true,
+        "exact_grid_without_clipping": true,
+        "runtime_decoding_equal": true
+      },
+      "coefficients_q8": [
+        256,
+        512
+      ],
+      "exact_unclipped_coefficients_q8": [
+        [
+          256,
+          1
+        ],
+        [
+          512,
+          1
+        ]
+      ],
+      "expected_output_hex": "01000000010000000001000240000000010000000000000000000000c012000000000000000000000000000000000000010000000000000000000000001900000000000000000000000000000000000001000000000000000000000000c044000000000000000000000000000000000001000000000000000000000000800c0000000000000000000000000000000000000000e20400000000000000000000000090d00300000000000000000000000001000000000000000000000000000000000090d003000000000000000000000001000000000000000000000000000000000020a1070000000000000000000000",
+      "label": "independent_probe",
+      "native_call": 2,
+      "native_cost_after": {
+        "attempted_calls": 2,
+        "candidate_fold_rows": 128,
+        "completed_input_rows": 128,
+        "native_ns": 1094049,
+        "returned_calls": 2,
+        "returned_statuses": {
+          "candidate": 2,
+          "hold": 0,
+          "other": 0,
+          "reject": 0
+        },
+        "validated_abi_calls": 2,
+        "validated_statuses": {
+          "candidate": 2,
+          "hold": 0,
+          "reject": 0
+        }
+      },
+      "oracle_timing": "computed only after this actual native return",
+      "statistics": {
+        "A": "20615843020800",
+        "B": "27487790694400",
+        "C": "19351404648857600",
+        "D": "1180591620717411303424000000",
+        "E": "3518437208883200",
+        "N_lambda": "302231454903657293676544000000",
+        "N_omega": "604462909807314587353088000000",
+        "Q": "20971520000"
+      },
+      "status": "PASS"
+    }
+  ],
+  "cost": {
+    "candidate_solutions_encoded": 2,
+    "cases_matched": 2,
+    "cases_started": 2,
+    "common_input_prefix_rows_compared": 64,
+    "compared_output_bytes": 480,
+    "constructed_diagnostic_rows": 64,
+    "constructed_true_state_vectors": 64,
+    "fraction_incomplete_rows_upper_bound": 0,
+    "fraction_oracle_rows": 128,
+    "oracle_input_validation_rows": 128,
+    "packed_native_rows": 128,
+    "recorded_rows_reloaded": 64,
+    "true_relation_rows_checked": 64
+  },
+  "files": [
+    {
+      "bytes": 441,
+      "path": "CASE_INTENTS.jsonl",
+      "sha256": "b8a9ad9e9eb090482ac3c67039c0ec512f16cb52c1903737de90b11200292777"
+    },
+    {
+      "bytes": 3988,
+      "path": "CASE_RESULTS.jsonl",
+      "sha256": "60f0c3c95ece8befe2423bb4c478cc0f7baa7878c759479877c1bf9ce24756e5"
+    },
+    {
+      "bytes": 1931,
+      "path": "IMPORTED_ORIGINS_AFTER.json",
+      "sha256": "f604d2fe57f6897389e5bcfe298a72f804c4961afcf2a20c673ac49a1f052f95"
+    },
+    {
+      "bytes": 1931,
+      "path": "IMPORTED_ORIGINS_BEFORE.json",
+      "sha256": "f604d2fe57f6897389e5bcfe298a72f804c4961afcf2a20c673ac49a1f052f95"
+    },
+    {
+      "bytes": 9279,
+      "path": "INPUTS/native/BUILD_RESULT.json",
+      "sha256": "33c6c6150461baaa6a478e16323529991f8d1df1bb57cbfe046a691e418944d6"
+    },
+    {
+      "bytes": 2031,
+      "path": "INPUTS/native/BUILD_SOURCE_MANIFEST.json",
+      "sha256": "3e8ee56b34180e1198ecb4d89f75139ad8278da8235aa8e69a39834880ae63cb"
+    },
+    {
+      "bytes": 2031,
+      "path": "INPUTS/native/SOURCE_MANIFEST.json",
+      "sha256": "3e8ee56b34180e1198ecb4d89f75139ad8278da8235aa8e69a39834880ae63cb"
+    },
+    {
+      "bytes": 140072,
+      "path": "INPUTS/native/libtemporal_iv_w_q8.so",
+      "sha256": "39ef2699d0be455e915990f2dbe2d55601f2ae2153890a6455311cb1fca8dfb9"
+    },
+    {
+      "bytes": 480474,
+      "path": "INPUTS/native/qualification/NATIVE_TRACE.jsonl",
+      "sha256": "985691186a6e79cae962182daf6b2d51e8d8737ae3aabde7f14a98ac89dfb446"
+    },
+    {
+      "bytes": 1856,
+      "path": "INPUTS/native/qualification/REJECTION_CASES.jsonl",
+      "sha256": "050c9b4a473fce200884feb84d775a509b220c9dec71110488119534214f3da2"
+    },
+    {
+      "bytes": 3740,
+      "path": "INPUTS/native/qualification/RESULT.json",
+      "sha256": "1b587a8a70ffbc4bf298ffaf603e6bdb29a27698a211b57afc7169d068f840f2"
+    },
+    {
+      "bytes": 205678,
+      "path": "INPUTS/native/qualification/VALID_CASES.jsonl",
+      "sha256": "2e6e3eea37cc099fad31fc188a1d1e509b19521817849a57e206f551174cb077"
+    },
+    {
+      "bytes": 8064,
+      "path": "INPUTS/native/source/CONTRACT.md",
+      "sha256": "663224be93651d4e5035ef2a15a8592043572e20a0f33a7799b34f212164eb4d"
+    },
+    {
+      "bytes": 6351,
+      "path": "INPUTS/native/source/README.md",
+      "sha256": "a51b0843113c7a0910c0a4d4adf2cf7a16c5fe6e38126602c93e3602c36898c7"
+    },
+    {
+      "bytes": 16226,
+      "path": "INPUTS/native/source/build.py",
+      "sha256": "531af329cce8a7e0b6435919ccfb5b553ca7e90847b6c515b241622a0722e20e"
+    },
+    {
+      "bytes": 3640,
+      "path": "INPUTS/native/source/compiler_gate.py",
+      "sha256": "a650cb95f37b8c848df20bb4d12b9351165bfd3dccb98c28140f34dc6f7037f0"
+    },
+    {
+      "bytes": 3351,
+      "path": "INPUTS/native/source/emitter_ops.py",
+      "sha256": "17b4a5fd8d8cc7eaf6b918f72d077956cc318309d75023ef5305997e6f9d98d1"
+    },
+    {
+      "bytes": 2055,
+      "path": "INPUTS/native/source/generate_source.py",
+      "sha256": "9b9ada33b849890f50a8cb788d3019cd88bb447800c398e78b1501232f8592cd"
+    },
+    {
+      "bytes": 9214,
+      "path": "INPUTS/native/source/iv_entry.py",
+      "sha256": "5c0c193d5a55f44fefb93d2ca8cd827ac683b6669effb3c49faac52d4ec0e729"
+    },
+    {
+      "bytes": 9018,
+      "path": "INPUTS/native/source/native_runtime.py",
+      "sha256": "9aec28330a8ace2923db5110b8769beb91fc182fa4df929ce3ad3a788b78b0ce"
+    },
+    {
+      "bytes": 2736,
+      "path": "INPUTS/native/source/protocol.json",
+      "sha256": "fd01813425689fa39e4df92960570b6fbe429ee33657c97ca60a754efd56c771"
+    },
+    {
+      "bytes": 8533,
+      "path": "INPUTS/native/source/small_limbs.py",
+      "sha256": "2fee411cb5e21d319e214de90cd9c1475e991bd01c20d8e9e63ba198a439e5f2"
+    },
+    {
+      "bytes": 3290,
+      "path": "INPUTS/native/source/source_capsule.py",
+      "sha256": "c96fa5059dc5486594a213da5f50a5f3bbafe8f74d3b14b17fd94e101da13edd"
+    },
+    {
+      "bytes": 154808,
+      "path": "INPUTS/native/source/temporal_iv_w_q8.hepta",
+      "sha256": "d2b2d79b7452c02bd170ecafed3c581b6298ea100741a6f87d4ab958a08a37eb"
+    },
+    {
+      "bytes": 15633,
+      "path": "INPUTS/native/source/verify_native.py",
+      "sha256": "38888ed1435d30c5c9b3c689ca8e529c48366522c235fee1772208cbd23d1377"
+    },
+    {
+      "bytes": 4653,
+      "path": "INPUTS/native/source/wide_products.py",
+      "sha256": "04754b40bb5b8738ccf741172e975d20980fa68aab539cd02de2e4d151eb98d9"
+    },
+    {
+      "bytes": 1219,
+      "path": "INPUTS/transport/SOURCE_MANIFEST.json",
+      "sha256": "bcefc7c5e930048adc5ee5d43f4127a94c6c57e818cafc510270232825fe3113"
+    },
+    {
+      "bytes": 3311,
+      "path": "INPUTS/transport/source/CONTRACT_ZH.md",
+      "sha256": "6433fc2654a087ac6e25d94f75a65223cd2bef902f0fe8ed78468fe8787db394"
+    },
+    {
+      "bytes": 2417,
+      "path": "INPUTS/transport/source/README.md",
+      "sha256": "56e5ab63ad94df09e2f34a78539f88618363981f4020f5d76a48cd284daf2a72"
+    },
+    {
+      "bytes": 4315,
+      "path": "INPUTS/transport/source/migration_io.py",
+      "sha256": "aba207b9e455b87d6e3f2439ba47ccf8e01f2119016a2d4cf51bc07542b5b33b"
+    },
+    {
+      "bytes": 4135,
+      "path": "INPUTS/transport/source/native_dependency.py",
+      "sha256": "3c1d187dfd8823710bf64b70541ed4ddae123d6b16b6b100cdb3cc4497f69925"
+    },
+    {
+      "bytes": 5003,
+      "path": "INPUTS/transport/source/protocol.json",
+      "sha256": "c2513054d5d0bf7efaa3e7a37b8bcc3869d7d4e25dd3391aba501c217662737a"
+    },
+    {
+      "bytes": 15901,
+      "path": "INPUTS/transport/source/run.py",
+      "sha256": "a5c7b9a0d01b18383b2e69da63c87f46b88b0b31ad97d68b3dfaab9dc2ce19ad"
+    },
+    {
+      "bytes": 4247,
+      "path": "INPUTS/transport/source/stored_candidate.py",
+      "sha256": "60b20d5df185526dba173ce65de9c91a1e712446b5fb40e52e5bd485cdf13cbe"
+    },
+    {
+      "bytes": 7954,
+      "path": "INPUTS/transport/source/study_inputs.py",
+      "sha256": "1125cac0eedfd5092891b144911da36a9cffe227cb85fd58a0024a491d6f1ebc"
+    },
+    {
+      "bytes": 7989,
+      "path": "INPUTS/witness/INPUT_FRAMES.json",
+      "sha256": "d175731871044ab68c5a68ee23ea037f564d6420a2f5256d04423d32baae7140"
+    },
+    {
+      "bytes": 14054,
+      "path": "INPUTS/witness/OBSERVATIONS.jsonl",
+      "sha256": "ebc4439be852a10b8a4e0eec1922b893f82261fc30961665e7ea485c51455167"
+    },
+    {
+      "bytes": 1246,
+      "path": "INPUTS/witness/SOURCE_MANIFEST.json",
+      "sha256": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a"
+    },
+    {
+      "bytes": 6801,
+      "path": "INPUTS/witness/source/CONTRACT_ZH.md",
+      "sha256": "7a501eb11d7b70276ca728a28d0755ab64b80819578806e9f4e58aee7e0ea8df"
+    },
+    {
+      "bytes": 9883,
+      "path": "INPUTS/witness/source/MATH_PROPOSAL_ZH.md",
+      "sha256": "23d85992e57549d542910950b7b52f62a540eea5c518d9ea5196a6d65ef37ea0"
+    },
+    {
+      "bytes": 3959,
+      "path": "INPUTS/witness/source/README.md",
+      "sha256": "d4e9bfc12c86bb3b42abc8e9e46da347691186ce63a3a0fa400a8e81d4508d2c"
+    },
+    {
+      "bytes": 3156,
+      "path": "INPUTS/witness/source/balanced_probe.py",
+      "sha256": "6f80ce42038072161bc9975240646e5183a11b2bab423138ed0449b013b51d01"
+    },
+    {
+      "bytes": 4393,
+      "path": "INPUTS/witness/source/fraction_check.py",
+      "sha256": "37ebbf663ed79961ab57f437a101405ce7d3b8ef4ef3191ddd6b23de847fb907"
+    },
+    {
+      "bytes": 2946,
+      "path": "INPUTS/witness/source/probe_check.py",
+      "sha256": "4958327734d536ed01bb1d6f6118fbf6d760cc9f452124b297684ffd98f92f17"
+    },
+    {
+      "bytes": 4334,
+      "path": "INPUTS/witness/source/protocol.json",
+      "sha256": "bdeb18e0abf9ad9fd7a6c4073163ce5d8f734953083195944a0beee347ded4d4"
+    },
+    {
+      "bytes": 17694,
+      "path": "INPUTS/witness/source/run.py",
+      "sha256": "de7fce3108e317b9bd3910ceb027c24e98ec7334709695f79d9714a64d0350e4"
+    },
+    {
+      "bytes": 7989,
+      "path": "INPUT_FRAMES.json",
+      "sha256": "d175731871044ab68c5a68ee23ea037f564d6420a2f5256d04423d32baae7140"
+    },
+    {
+      "bytes": 12000,
+      "path": "INPUT_MANIFEST.json",
+      "sha256": "b27301b8be5fe83aad52c9f8454bcfad1a7e136c87a9fa72365f8581e52cde81"
+    },
+    {
+      "bytes": 1887,
+      "path": "LAUNCH.json",
+      "sha256": "783856fe7925b4e1085b4c25d800ada3106833977808f690e3bf1fbce6bbdac0"
+    },
+    {
+      "bytes": 16814,
+      "path": "NATIVE_TRACE.jsonl",
+      "sha256": "0fbd7c24eb45315c7d91a38e79f46b852a0c86e311ec01922f651a6b22519565"
+    },
+    {
+      "bytes": 14054,
+      "path": "OBSERVATIONS.jsonl",
+      "sha256": "ebc4439be852a10b8a4e0eec1922b893f82261fc30961665e7ea485c51455167"
+    }
+  ],
+  "finished_utc": "2026-12-20T19:40:18.607537+00:00",
+  "input_cost": {
+    "bytes_read_and_hashed": 3653070,
+    "postcheck_files": 42,
+    "read_operations": 126
+  },
+  "limits": [
+    "Exact designed factorial witness, not random IID sampling or task-generalization evidence.",
+    "The proposed probe has explicit drive cost; no positive net task utility is claimed.",
+    "Correct instrument validity depends on the causal/noise assumptions and predictable inclusion/weights, not the ABI alone.",
+    "Old 32-case metrics and statistical units remain unchanged.",
+    "No simulation teacher, heldout rollout, stochastic seed, model deployment or RSI result is produced."
+  ],
+  "max_rss_kib": 15724,
+  "native_cost": {
+    "attempted_calls": 2,
+    "candidate_fold_rows": 128,
+    "completed_input_rows": 128,
+    "native_ns": 1094049,
+    "returned_calls": 2,
+    "returned_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "other": 0,
+      "reject": 0
+    },
+    "validated_abi_calls": 2,
+    "validated_statuses": {
+      "candidate": 2,
+      "hold": 0,
+      "reject": 0
+    }
+  },
+  "native_identity": {
+    "build_pin": "33c6c6150461baaa6a478e16323529991f8d1df1bb57cbfe046a691e418944d6",
+    "library_pin": "39ef2699d0be455e915990f2dbe2d55601f2ae2153890a6455311cb1fca8dfb9",
+    "publication_commit": "a829eecefb3886373224d4b115897469798cc3fc",
+    "qualification_files": {
+      "NATIVE_TRACE.jsonl": "985691186a6e79cae962182daf6b2d51e8d8737ae3aabde7f14a98ac89dfb446",
+      "REJECTION_CASES.jsonl": "050c9b4a473fce200884feb84d775a509b220c9dec71110488119534214f3da2",
+      "RESULT.json": "1b587a8a70ffbc4bf298ffaf603e6bdb29a27698a211b57afc7169d068f840f2",
+      "VALID_CASES.jsonl": "2e6e3eea37cc099fad31fc188a1d1e509b19521817849a57e206f551174cb077"
+    },
+    "runtime_pin": "9aec28330a8ace2923db5110b8769beb91fc182fa4df929ce3ad3a788b78b0ce",
+    "source_pin": "3e8ee56b34180e1198ecb4d89f75139ad8278da8235aa8e69a39834880ae63cb"
+  },
+  "new_native_forward_calls": 0,
+  "new_quality_samples": 0,
+  "new_quality_seeds": 0,
+  "new_study_teacher_experiences": 0,
+  "observations_sha256": "ebc4439be852a10b8a4e0eec1922b893f82261fc30961665e7ea485c51455167",
+  "planned_calls": 2,
+  "postcheck_errors": [],
+  "process_cpu_ns": 133410766,
+  "publication_commit": "7d3f1da841e359123657c6b9da726596e00bb7d6",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.exogenous-probe.result.v1",
+  "source_pin": "18d1ffca9061469a11bd416e6884cdff07051dc9ac6f51e8cc36cc14c8c04c6a",
+  "started_utc": "2026-12-20T19:40:18.229133+00:00",
+  "status": "PASS",
+  "timing_scope": {
+    "inner_end": "after input postchecks and output index, before RESULT write and process exit",
+    "inner_start": "after stdlib import, argument parsing and fresh output mkdir",
+    "outer_launcher": "records fresh-process startup, imports, RESULT retention and exit"
+  },
+  "wall_ns": 378439929
+}
