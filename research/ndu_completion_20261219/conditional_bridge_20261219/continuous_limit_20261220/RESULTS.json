@@ -1,0 +1,521 @@
+{
+  "schema": "hepta.ndu.bernoulli-continuous-limit-check.v1",
+  "passed": true,
+  "scope": "Exact known fixed-policy scalar Fourier model; no model training, learned dynamics, multidimensional convergence, or timing comparison.",
+  "source_sha256": "de8693089f54006a37d1888954b0248a7de2ea966d0fc4f8582a3f3d6781827f",
+  "protocol_sha256": "c10423db380790b40751f19f983fba057e49292d305f10b20ac5cbe215802e82",
+  "python": "3.12.16",
+  "results": [
+    {
+      "p": 0.2,
+      "frequency": 1,
+      "predicted_generic_order": 0.5,
+      "binary_third_moment": 1.4999999999999998,
+      "leading_sqrt_h_log_coefficient": [
+        -0.09187499999999997,
+        -0.08574999999999997
+      ],
+      "binomial_vs_fourier_max_error": 3.552713678800501e-15,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.027435460580149163,
+          "observed_doubling_order": null,
+          "positive_weight": 0.22712933753943218,
+          "negative_weight": 0.7823343848580442
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.01959594936688509,
+          "observed_doubling_order": 0.4854863266191118,
+          "positive_weight": 0.21870283908788815,
+          "negative_weight": 0.7860067370502595
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.013968529781845122,
+          "observed_doubling_order": 0.4883752870761389,
+          "positive_weight": 0.2129992169146437,
+          "negative_weight": 0.7893500391542679
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.00993815231588392,
+          "observed_doubling_order": 0.4911306234852262,
+          "positive_weight": 0.20908385490730136,
+          "negative_weight": 0.7920893949949279
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.007059485391883682,
+          "observed_doubling_order": 0.49341463268930025,
+          "positive_weight": 0.20637092046120775,
+          "negative_weight": 0.7942153605628298
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 0.005008479216676478,
+          "observed_doubling_order": 0.49519041317094914,
+          "positive_weight": 0.20447932343420328,
+          "negative_weight": 0.7958137311716383
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 0.0035500728980028453,
+          "observed_doubling_order": 0.49652395793848403,
+          "positive_weight": 0.2031547589979001,
+          "negative_weight": 0.7969917468379157
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 0.002514625704146915,
+          "observed_doubling_order": 0.4975049751474135,
+          "positive_weight": 0.2022245200574231,
+          "negative_weight": 0.7978487274948879
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 0.0017803073138953278,
+          "observed_doubling_order": 0.49821737592646553,
+          "positive_weight": 0.20156988170953527,
+          "negative_weight": 0.7984667407253684
+        }
+      ]
+    },
+    {
+      "p": 0.2,
+      "frequency": 2,
+      "predicted_generic_order": 0.5,
+      "binary_third_moment": 1.4999999999999998,
+      "leading_sqrt_h_log_coefficient": [
+        -0.3674999999999999,
+        -0.6859999999999997
+      ],
+      "binomial_vs_fourier_max_error": 3.885780586188048e-16,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.08322526422596603,
+          "observed_doubling_order": null,
+          "positive_weight": 0.22712933753943218,
+          "negative_weight": 0.7823343848580442
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.05873239056701704,
+          "observed_doubling_order": 0.5028651850651772,
+          "positive_weight": 0.21870283908788815,
+          "negative_weight": 0.7860067370502595
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.041633312185693994,
+          "observed_doubling_order": 0.49641802232203075,
+          "positive_weight": 0.2129992169146437,
+          "negative_weight": 0.7893500391542679
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.02954651651301649,
+          "observed_doubling_order": 0.49475028930170506,
+          "positive_weight": 0.20908385490730136,
+          "negative_weight": 0.7920893949949279
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.020965748042350893,
+          "observed_doubling_order": 0.49495374360128824,
+          "positive_weight": 0.20637092046120775,
+          "negative_weight": 0.7942153605628298
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 0.014868534066599461,
+          "observed_doubling_order": 0.4957718906248256,
+          "positive_weight": 0.20447932343420328,
+          "negative_weight": 0.7958137311716383
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 0.010537844720074338,
+          "observed_doubling_order": 0.49668258855324415,
+          "positive_weight": 0.2031547589979001,
+          "negative_weight": 0.7969917468379157
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 0.00746435086223507,
+          "observed_doubling_order": 0.49749111935603674,
+          "positive_weight": 0.2022245200574231,
+          "negative_weight": 0.7978487274948879
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 0.005284885316531123,
+          "observed_doubling_order": 0.49814463667826225,
+          "positive_weight": 0.20156988170953527,
+          "negative_weight": 0.7984667407253684
+        }
+      ]
+    },
+    {
+      "p": 0.5,
+      "frequency": 1,
+      "predicted_generic_order": 1.0,
+      "binary_third_moment": 0.0,
+      "leading_sqrt_h_log_coefficient": [
+        0.0,
+        -0.0
+      ],
+      "binomial_vs_fourier_max_error": 7.993605777301127e-15,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.0016831959769742584,
+          "observed_doubling_order": null,
+          "positive_weight": 0.5362776025236593,
+          "negative_weight": 0.47318611987381703
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.0008374615643392294,
+          "observed_doubling_order": 1.0071082775684295,
+          "positive_weight": 0.524555942894397,
+          "negative_weight": 0.48015363324375043
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.00041770305585583673,
+          "observed_doubling_order": 1.0035452807742051,
+          "positive_weight": 0.5168363351605325,
+          "negative_weight": 0.485512920908379
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.0002085953901423748,
+          "observed_doubling_order": 1.0017704227453395,
+          "positive_weight": 0.511648131109684,
+          "negative_weight": 0.48952511879254523
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.00010423375961875484,
+          "observed_doubling_order": 1.000884656592348,
+          "positive_weight": 0.5081102208325191,
+          "negative_weight": 0.49247606019151846
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 5.2100908291233004e-05,
+          "observed_doubling_order": 1.0004421899681954,
+          "positive_weight": 0.5056724179442145,
+          "negative_weight": 0.49462063666162703
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 2.6046462851692297e-05,
+          "observed_doubling_order": 1.0002210579932298,
+          "positive_weight": 0.503980075206329,
+          "negative_weight": 0.49616643062948673
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 1.302223373696328e-05,
+          "observed_doubling_order": 1.0001105267880892,
+          "positive_weight": 0.5027989619598566,
+          "negative_weight": 0.49727428559245435
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 6.510867310387936e-06,
+          "observed_doubling_order": 1.0000552966766507,
+          "positive_weight": 0.501971507745645,
+          "negative_weight": 0.4980651146892586
+        }
+      ]
+    },
+    {
+      "p": 0.5,
+      "frequency": 2,
+      "predicted_generic_order": 1.0,
+      "binary_third_moment": 0.0,
+      "leading_sqrt_h_log_coefficient": [
+        0.0,
+        -0.0
+      ],
+      "binomial_vs_fourier_max_error": 7.216449660063518e-16,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.009419979989429974,
+          "observed_doubling_order": null,
+          "positive_weight": 0.5362776025236593,
+          "negative_weight": 0.47318611987381703
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.004650648700596648,
+          "observed_doubling_order": 1.0182920290861766,
+          "positive_weight": 0.524555942894397,
+          "negative_weight": 0.48015363324375043
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.002310806374492422,
+          "observed_doubling_order": 1.0090355865295122,
+          "positive_weight": 0.5168363351605325,
+          "negative_weight": 0.485512920908379
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.0011518123205779746,
+          "observed_doubling_order": 1.0044907202643796,
+          "positive_weight": 0.511648131109684,
+          "negative_weight": 0.48952511879254523
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.0005750132087863952,
+          "observed_doubling_order": 1.0022386571946758,
+          "positive_weight": 0.5081102208325191,
+          "negative_weight": 0.49247606019151846
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 0.00028728395829797634,
+          "observed_doubling_order": 1.0011176607772059,
+          "positive_weight": 0.5056724179442145,
+          "negative_weight": 0.49462063666162703
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 0.00014358639132538344,
+          "observed_doubling_order": 1.0005584147437605,
+          "positive_weight": 0.503980075206329,
+          "negative_weight": 0.49616643062948673
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 7.177930792546996e-05,
+          "observed_doubling_order": 1.0002791031594596,
+          "positive_weight": 0.5027989619598566,
+          "negative_weight": 0.49727428559245435
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 3.588618302525256e-05,
+          "observed_doubling_order": 1.000139531756289,
+          "positive_weight": 0.501971507745645,
+          "negative_weight": 0.4980651146892586
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "frequency": 1,
+      "predicted_generic_order": 0.5,
+      "binary_third_moment": -1.5000000000000004,
+      "leading_sqrt_h_log_coefficient": [
+        0.09187500000000001,
+        0.08575
+      ],
+      "binomial_vs_fourier_max_error": 2.55351295663786e-15,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.03021444517896566,
+          "observed_doubling_order": null,
+          "positive_weight": 0.832807570977918,
+          "negative_weight": 0.17665615141955832
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.020989391076547386,
+          "observed_doubling_order": 0.5255781372018807,
+          "positive_weight": 0.8215285847707767,
+          "negative_weight": 0.18318099136737082
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.014666194265299777,
+          "observed_doubling_order": 0.5171657589454275,
+          "positive_weight": 0.8144087705559906,
+          "negative_weight": 0.18794048551292084
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.010287215034855197,
+          "observed_doubling_order": 0.5116420870050671,
+          "positive_weight": 0.8097878048486389,
+          "negative_weight": 0.1913854450535903
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.007234073694176258,
+          "observed_doubling_order": 0.5079722671964733,
+          "positive_weight": 0.8067226890756303,
+          "negative_weight": 0.19386359194840722
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 0.00509578751918731,
+          "observed_doubling_order": 0.5055031726412375,
+          "positive_weight": 0.8046551561977082,
+          "negative_weight": 0.19563789840813328
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 0.003593730576382367,
+          "observed_doubling_order": 0.5038228688968952,
+          "positive_weight": 0.8032426624993896,
+          "negative_weight": 0.1969038433364262
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 0.0025364554238466786,
+          "observed_doubling_order": 0.5026684469049917,
+          "positive_weight": 0.8022684685888097,
+          "negative_weight": 0.19780477896350124
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 0.00179122239338418,
+          "observed_doubling_order": 0.5018693368887788,
+          "positive_weight": 0.8015918551704775,
+          "negative_weight": 0.19844476726442614
+        }
+      ]
+    },
+    {
+      "p": 0.8,
+      "frequency": 2,
+      "predicted_generic_order": 0.5,
+      "binary_third_moment": -1.5000000000000004,
+      "leading_sqrt_h_log_coefficient": [
+        0.36750000000000005,
+        0.686
+      ],
+      "binomial_vs_fourier_max_error": 6.661338147750939e-16,
+      "levels": [
+        {
+          "steps": 16,
+          "h": 0.0625,
+          "sup_norm_error": 0.09271917247525878,
+          "observed_doubling_order": null,
+          "positive_weight": 0.832807570977918,
+          "negative_weight": 0.17665615141955832
+        },
+        {
+          "steps": 32,
+          "h": 0.03125,
+          "sup_norm_error": 0.0634374786614929,
+          "observed_doubling_order": 0.547532258348309,
+          "positive_weight": 0.8215285847707767,
+          "negative_weight": 0.18318099136737082
+        },
+        {
+          "steps": 64,
+          "h": 0.015625,
+          "sup_norm_error": 0.043974495157915364,
+          "observed_doubling_order": 0.5286684167399075,
+          "positive_weight": 0.8144087705559906,
+          "negative_weight": 0.18794048551292084
+        },
+        {
+          "steps": 128,
+          "h": 0.0078125,
+          "sup_norm_error": 0.030714167409151234,
+          "observed_doubling_order": 0.5177627394969181,
+          "positive_weight": 0.8097878048486389,
+          "negative_weight": 0.1913854450535903
+        },
+        {
+          "steps": 256,
+          "h": 0.00390625,
+          "sup_norm_error": 0.021548826491121616,
+          "observed_doubling_order": 0.5112949706942589,
+          "positive_weight": 0.8067226890756303,
+          "negative_weight": 0.19386359194840722
+        },
+        {
+          "steps": 512,
+          "h": 0.001953125,
+          "sup_norm_error": 0.015159885101774568,
+          "observed_doubling_order": 0.5073504857477363,
+          "positive_weight": 0.8046551561977082,
+          "negative_weight": 0.19563789840813328
+        },
+        {
+          "steps": 1024,
+          "h": 0.0009765625,
+          "sup_norm_error": 0.01068347301304291,
+          "observed_doubling_order": 0.5048781006470908,
+          "positive_weight": 0.8032426624993896,
+          "negative_weight": 0.1969038433364262
+        },
+        {
+          "steps": 2048,
+          "h": 0.00048828125,
+          "sup_norm_error": 0.007537153180571171,
+          "observed_doubling_order": 0.5032891000267188,
+          "positive_weight": 0.8022684685888097,
+          "negative_weight": 0.19780477896350124
+        },
+        {
+          "steps": 4096,
+          "h": 0.000244140625,
+          "sup_norm_error": 0.005321283515895674,
+          "observed_doubling_order": 0.5022454416459219,
+          "positive_weight": 0.8015918551704775,
+          "negative_weight": 0.19844476726442614
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.0050687379989540204
+}
