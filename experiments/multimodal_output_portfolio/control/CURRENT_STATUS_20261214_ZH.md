@@ -1,12 +1,12 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [ad814ad7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ad814ad712698feffc099425c1bbc8e79be32475)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [13133321](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1313332165c42ec6475841322d1d8cf688e01cbe)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
 
 ## 最新实际更新
 
 [已完成的Signed32整包工程验收](continuation_20261217/signed32_monotone_ndu_actions_v1/actual/REPORT_ZH.md)实际194项通过、55个必需叶全部覆盖，645成员原包与5×78源码快照均核验保存。随后[原有理底线分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)证明并复算当前16条image/video等号的Q32有损嵌入误拒；[独立Rational32实现](continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md)已随230a推送，完整保留原native优先与原32κ语义。新[whole-crate工程门](continuation_20261217/rational32_monotone_ndu_actions_v1/ROOT_REVIEW_ZH.md)完成ROOT全文及附加独立审阅，80源针/65必需叶已固定；正常run50561642895/job156013341548已排队，实际结果未知，旧194不覆盖新源码。
 
-[固定677d的同CE组合上界模型](continuation_20261217/fixed677d_same_ce_occupancy_v1/ROOT_REVIEW_ZH.md)已完成公共history、minmass、32原floor及严格对偶/log方向证明。360变量/112等式/392不等式由完整八树584叶重建，ROOT5606保存数据核通过。72决策发生只有40组actor输入，而公共history为64组；更紧输入等价松弛正在独立源码与数学审阅。实际数值上界、共享权重实现和新优化结果仍待后续执行。
+[固定677d的同CE组合上界模型](continuation_20261217/fixed677d_same_ce_occupancy_v1/ROOT_REVIEW_ZH.md)已由八棵完整树584叶重建360变量/112等式/392不等式，ROOT5606保存数据核通过。后继[实际actor输入约束](continuation_20261217/fixed677d_feature_policy_lp_v1/ROOT_REVIEW_ZH.md)已完成证明和独立审阅：72次决策有40组完整actor输入、64组公开历史；新增120个同父机会分支等式，形成360/232/392原矩阵及200/40/232消元矩阵。作者3847项原始保存数据核、ROOT1786项独立有理数lift核全部通过。实际数值上界和共享神经权重实现仍未由这些纯数据检查给出；有界双域DP已进入执行前最终校核。
 
 [共享音频全局组合实际单扫](continuation_20261217/shared_audio_global_ce_v1/actual/REPORT_ZH.md)已产出固定64维整数残差并给连续剩余差距上界，原32floor保持，19次局部退化完整保留。新[F32实际实现程序](continuation_20261217/shared_audio_exact_f32_v1/runner/ROOT_REVIEW_ZH.md)已普通push并排队run50559105032/job156005322888；当前没有新安装/cgroup/模型执行事实，接受权重仍是677d/c836。两项排队均不是科学成功，未发起自动重跑。
 
