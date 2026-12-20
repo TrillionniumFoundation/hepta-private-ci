@@ -180,8 +180,8 @@ class PreparationReceiptSchema(unittest.TestCase):
         (self.evidence / "producing-build.json").write_bytes(preparation.canonical(build))
         return preparation.producing_build(self.evidence, self.prepared)
 
-    def test_selected_naming_v4_accepts_bound_preparation(self):
-        report = self.admit(self.naming, "codex.hia.native-source-producer.v4")
+    def test_selected_naming_v5_accepts_bound_preparation(self):
+        report = self.admit(self.naming, "codex.hia.native-source-producer.v5")
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["checks"], 13)
         self.assertFalse(report["whole_native_delivery_qualified"])
@@ -190,11 +190,17 @@ class PreparationReceiptSchema(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "component producer mode, compiler or custody"):
             self.admit(self.naming, "codex.hia.native-source-producer.v3")
 
+    def test_selected_naming_rehashed_v4_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "component producer mode, compiler or custody"):
+            self.admit(self.naming, "codex.hia.native-source-producer.v4")
+
     def test_legacy_v2_contract_is_unchanged(self):
         self.assertEqual(self.admit("gnu-objcopy-f0", "codex.hia.native-source-producer.v2")["status"],
                          "passed")
-        with self.assertRaisesRegex(ValueError, "component producer mode, compiler or custody"):
-            self.admit("gnu-objcopy-f0", "codex.hia.native-source-producer.v4")
+        for schema in ("codex.hia.native-source-producer.v4", "codex.hia.native-source-producer.v5"):
+            with self.subTest(schema=schema), self.assertRaisesRegex(
+                    ValueError, "component producer mode, compiler or custody"):
+                self.admit("gnu-objcopy-f0", schema)
 
 
 if __name__ == "__main__":

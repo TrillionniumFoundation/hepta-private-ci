@@ -463,6 +463,16 @@ impl AgentdConfig {
                 "cognitive retrieval context already configured".to_string(),
             ));
         }
+        if let Some(authority) = current.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
         let context = current
             .current(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(AgentdError::Invalid)?;
@@ -470,6 +480,42 @@ impl AgentdConfig {
             .validate()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         self.cognitive_retrieval_context = Some(current);
+        Ok(self)
+    }
+
+    /// Attach an explicit async composition of the supplied authenticated
+    /// external provider and an already-open Compact host. The old synchronous
+    /// configuration method and the ordinary CLI remain unchanged.
+    pub async fn with_compact_cognitive_retrieval_context(
+        mut self,
+        external: std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        compact: std::sync::Arc<
+            crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1,
+        >,
+    ) -> Result<Self, AgentdError> {
+        if self.cognitive_retrieval_context.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive retrieval context already configured".to_string(),
+            ));
+        }
+        if let Some(authority) = external.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
+        let current = crate::OwnerCompactRetrievalContext::new(
+            external,
+            compact,
+            &self.identity.agent_id,
+            self.identity.spawn_generation,
+        )
+        .await?;
+        self.cognitive_retrieval_context = Some(std::sync::Arc::new(current));
         Ok(self)
     }
 

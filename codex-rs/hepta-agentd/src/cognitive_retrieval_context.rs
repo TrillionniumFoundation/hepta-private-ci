@@ -20,6 +20,23 @@ pub trait CurrentMemoryRetrievalContext: Send + Sync {
         body_generation: u64,
     ) -> Result<RetrievalExecutionContextV1, String>;
 
+    /// An optional, stable existing Compact owner. Agentd awaits its pure
+    /// CURRENT read after this provider's original blocking-pool call and at
+    /// each existing revalidation boundary. None preserves the original path.
+    fn compact_source(
+        &self,
+    ) -> Option<std::sync::Arc<crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1>>
+    {
+        None
+    }
+
+    /// A stable, explicitly attached production owner, never a fabricated epoch.
+    /// Wrappers must forward this handle unchanged. Agentd performs live
+    /// verification asynchronously; returning a handle grants no read permission.
+    fn production_authority(&self) -> Option<std::sync::Arc<crate::AgentdProductionWriterHost>> {
+        None
+    }
+
     /// A stable source choice. Existing providers retain their original graph.
     /// Selecting the attached owner does not authenticate external generations.
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
@@ -60,5 +77,16 @@ impl CurrentMemoryRetrievalContext for OwnerEngramRetrievalContext {
 
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         MemoryRetrievalEngramSource::CognitiveStore
+    }
+
+    fn production_authority(&self) -> Option<std::sync::Arc<crate::AgentdProductionWriterHost>> {
+        self.external.production_authority()
+    }
+
+    fn compact_source(
+        &self,
+    ) -> Option<std::sync::Arc<crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1>>
+    {
+        self.external.compact_source()
     }
 }

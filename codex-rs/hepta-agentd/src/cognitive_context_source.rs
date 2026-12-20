@@ -16,6 +16,7 @@ use codex_hepta_types::Digest32;
 
 use crate::CurrentMemoryRetrievalContext;
 use crate::MemoryRetrievalEngramSource;
+use crate::cognitive_authority_context::VerifiedProductionAuthority;
 
 use super::CognitiveContextError;
 
@@ -67,6 +68,21 @@ pub(super) fn revalidate_owner_binding(
 pub(super) struct LoadedContext {
     pub(super) context: RetrievalExecutionContextV1,
     pub(super) source: MemoryRetrievalEngramSource,
+    authority: Option<VerifiedProductionAuthority>,
+    provider_binding_digest: Digest32,
+}
+
+impl LoadedContext {
+    fn binding_digest(&self) -> Digest32 {
+        let original = self.provider_binding_digest;
+        let Some(authority) = &self.authority else {
+            return original;
+        };
+        let mut bytes = b"hepta.agentd.authority-bound-retrieval-context.v1\0".to_vec();
+        bytes.extend_from_slice(original.as_array());
+        bytes.extend_from_slice(authority.digest.as_array());
+        Digest32::of_bytes(&bytes)
+    }
 }
 
 pub(super) struct BoundContext {
@@ -99,7 +115,7 @@ impl OwnerCut {
         loaded: LoadedContext,
         now_unix_seconds: i64,
     ) -> Result<BoundContext, CognitiveContextError> {
-        let original_digest = loaded.context.binding_digest();
+        let original_digest = loaded.binding_digest();
         let mut context = loaded.context;
         let binding = match (self, loaded.source) {
             (Self::Existing(_), MemoryRetrievalEngramSource::Provider) => RetrievalBinding {
@@ -173,20 +189,58 @@ pub(super) async fn read_owner_cut(
 
 pub(super) async fn load(
     current: &Arc<dyn CurrentMemoryRetrievalContext>,
+    store: &CognitiveStore,
     owner: &AgentId,
     body_generation: u64,
 ) -> Result<LoadedContext, CognitiveContextError> {
     let source = current.engram_source();
+    let compact = current.compact_source();
+    let authority = match current.production_authority() {
+        Some(host) => {
+            Some(VerifiedProductionAuthority::acquire(host, store, owner, body_generation).await?)
+        }
+        None => None,
+    };
     let current = Arc::clone(current);
-    let owner = owner.clone();
-    let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
+    let provider_owner = owner.clone();
+    let context =
+        tokio::task::spawn_blocking(move || current.current(&provider_owner, body_generation))
+            .await
+            .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
+            .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
     context
         .validate()
         .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    Ok(LoadedContext { context, source })
+    if let Some(authority) = &authority {
+        authority.revalidate(store, owner, body_generation).await?;
+        if context.generation_vector.authority_epoch != authority.authority_epoch {
+            return Err(CognitiveContextError::RetrievalContextUnavailable);
+        }
+    }
+    let provider_binding_digest = if let Some(compact) = compact {
+        let binding = crate::cognitive_compact_context::bind_current_compact(
+            &compact,
+            &context,
+            owner,
+            body_generation,
+        )
+        .await;
+        // Compact adds an awaited owner read after the original authority
+        // boundary. Preserve typed authority errors even if this optional
+        // selection also became unavailable during that read.
+        if let Some(authority) = &authority {
+            authority.revalidate(store, owner, body_generation).await?;
+        }
+        binding.map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
+    } else {
+        context.binding_digest()
+    };
+    Ok(LoadedContext {
+        context,
+        source,
+        authority,
+        provider_binding_digest,
+    })
 }
 
 pub(super) async fn current_binding(
@@ -198,14 +252,19 @@ pub(super) async fn current_binding(
     let Some(current) = current else {
         return Ok(RetrievalBinding::default());
     };
-    let loaded = load(current, owner, body_generation).await?;
+    let loaded = load(current, store, owner, body_generation).await?;
     if loaded.source == MemoryRetrievalEngramSource::Provider {
         return Ok(RetrievalBinding {
-            digest: Some(loaded.context.binding_digest()),
+            digest: Some(loaded.binding_digest()),
             owner_engram: None,
         });
     }
     let now_unix_seconds = super::core::now_seconds()?;
     let cut = read_owner_cut(store, owner, loaded.source, now_unix_seconds).await?;
-    Ok(cut.bind(loaded, now_unix_seconds)?.binding)
+    let authority = loaded.authority.clone();
+    let bound = cut.bind(loaded, now_unix_seconds)?;
+    if let Some(authority) = authority {
+        authority.revalidate(store, owner, body_generation).await?;
+    }
+    Ok(bound.binding)
 }

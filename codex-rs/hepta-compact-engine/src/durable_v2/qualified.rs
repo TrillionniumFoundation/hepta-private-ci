@@ -775,10 +775,10 @@ pub fn build_qualified_candidate(
         return Err(QualifiedCompactionError::InputLimitExceeded);
     }
 
-    let mut snapshot_heads = BTreeMap::<StableId, MemoryRecord>::new();
+    let mut snapshot_heads = BTreeMap::<StableId, &MemoryRecord>::new();
     for record in &source_memory_snapshot.records {
         if snapshot_heads
-            .insert(record.record_id.clone(), record.clone())
+            .insert(record.record_id.clone(), record)
             .is_some()
         {
             return Err(QualifiedCompactionError::SourceSnapshotNotHeadOnly(
@@ -828,7 +828,7 @@ pub fn build_qualified_candidate(
         let Some(head) = lineage.pop() else {
             return Err(QualifiedCompactionError::EmptyLineage);
         };
-        if snapshot_heads.get(&record_id) != Some(&head.record) {
+        if snapshot_heads.get(&record_id).copied() != Some(&head.record) {
             return Err(QualifiedCompactionError::SourceSnapshotRecordMismatch(
                 record_id.to_string(),
             ));

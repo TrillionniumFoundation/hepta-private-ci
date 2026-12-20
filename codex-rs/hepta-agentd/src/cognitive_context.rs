@@ -649,3 +649,7 @@ mod integrity_tests {
 #[cfg(test)]
 #[path = "cognitive_context_lease_tests.rs"]
 mod lease_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_context_compact_tests.rs"]
+mod compact_current_tests;

@@ -100,6 +100,16 @@ impl CurrentMemoryRetrievalContext for PromptBoundRetrievalContext {
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         self.external.engram_source()
     }
+
+    fn production_authority(&self) -> Option<Arc<crate::AgentdProductionWriterHost>> {
+        self.external.production_authority()
+    }
+
+    fn compact_source(
+        &self,
+    ) -> Option<Arc<crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1>> {
+        self.external.compact_source()
+    }
 }
 
 #[cfg(test)]

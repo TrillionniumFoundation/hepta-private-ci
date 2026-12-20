@@ -21,9 +21,10 @@ def rebind_hashes(directory):
         kernel["compiler_output_sha256"] = sha(child / (label + ".output.bin"))
         write(child / "kernel.json", kernel)
         backend["kernel_" + name + "_sha256"] = sha(child / "kernel.json")
-    operations = [("fd_adapter", "fd_rename")]
+    operations = [("fd_object", "fd_object"), ("fd_adapter", "fd_rename")]
     if cli:
         operations.insert(0, ("launcher_text", "launcher_text"))
+        operations.insert(0, ("budget_object", "budget_object"))
     for operation, name in operations:
         path = root / (operation + ".json")
         recipe = json.loads(path.read_bytes())
@@ -53,10 +54,13 @@ def rebind_hashes(directory):
         recipe["product_sha256"] = sha(directory / "native-producer/execution.elf")
         write(recipe_path, recipe)
         backend["recipe_producer_entry_packing_sha256"] = sha(recipe_path)
+    build["platform_components"]["fd_transfer"]["adapter_object_recipe_sha256"] = backend["recipe_fd_object_sha256"]
     build["platform_components"]["fd_transfer"]["adapter_naming_recipe_sha256"] = backend["recipe_fd_adapter_sha256"]
     if cli:
         producer_path = directory / "native-producer/producer-receipt.json"
         producer = json.loads(producer_path.read_bytes())
+        producer["budget_object_recipe_sha256"] = backend["recipe_budget_object_sha256"]
+        producer["budget_object_sha256"] = sha(directory / "native-producer/budget.o")
         producer["launcher_text_recipe_sha256"] = backend["recipe_launcher_text_sha256"]
         producer["entry_packing_recipe_sha256"] = backend["recipe_producer_entry_packing_sha256"]
         producer["execution_image_sha256"] = sha(directory / "native-producer/execution.elf")
@@ -112,6 +116,8 @@ def rejected_cases(directory, check):
         ("operations", "operations", []),
         ("operation-count", "operation_count", 0),
         ("hidden-objcopy", "runtime_objcopy", True),
+        ("hidden-fd-assembler", "runtime_fd_assembler", True),
+        ("hidden-budget-assembler", "runtime_budget_assembler", True),
         ("hidden-python", "runtime_python", False),
         ("false-host-exit", "whole_native_delivery_qualified", True),
         ("cpu", "budget_cpu_seconds", 11),
@@ -151,9 +157,10 @@ def rejected_cases(directory, check):
                              ("image", "/wrong/bootstrap/B2.image.bin"), ("unexpected", True)):
             add(name + "-compiler-request-" + field, child / (label + ".request.json"), (field,), value)
 
-    operations = [("fd_adapter", "fd_rename")]
+    operations = [("fd_object", "fd_object"), ("fd_adapter", "fd_rename")]
     if cli:
         operations.insert(0, ("launcher_text", "launcher_text"))
+        operations.insert(0, ("budget_object", "budget_object"))
     for operation, name in operations:
         for field, value in (("operation", "wrong-role"), ("relative_input", "wrong.o"),
                              ("relative_output", "wrong.o"), ("output_capacity", 0),
@@ -169,8 +176,24 @@ def rejected_cases(directory, check):
             ("cpu", ("limits", "cpu_seconds"), 11), ("dumpable-type", ("limits", "core_dumpable"), 0),
         ):
             add(operation + "-invocation-" + label, calls / (operation + ".receipt.json"), fields, value)
+    for label, value in (("called", True), ("false-type", 0)):
+        add("fd-object-assembler-" + label, root / "fd_object.json", ("assembler_invoked",), value)
+    add("fd-object-hidden-assembler-command", directory / "build.json",
+        ("platform_components", "fd_transfer", "fd_link_abi", "platform_commands"),
+        build["platform_components"]["fd_transfer"]["fd_link_abi"]["platform_commands"]
+        + [["as", "--64", "fd_transfer_syscalls.S"]])
     if cli:
+        for label, value in (("called", True), ("false-type", 0)):
+            add("budget-object-assembler-" + label, root / "budget_object.json", ("assembler_invoked",), value)
         producer_path = directory / "native-producer/producer-receipt.json"
+        for label, field, value in (
+            ("backend", "startup_object_backend", "gnu-as"),
+            ("assembler", "runtime_startup_assembler", True),
+            ("assembler-type", "runtime_startup_assembler", 0),
+            ("old-schema", "schema", "codex.hia.native-source-producer.v4"),
+            ("hidden-command", "startup_commands", [["as", "--64", "native_producer_budget.S"]]),
+        ):
+            add("producer-budget-object-" + label, producer_path, (field,), value)
         for field, value in (("schema", "codex.hia.native-source-producer.v2"),
                              ("startup_text_backend", "gnu-objcopy")):
             add("producer-" + field, producer_path, (field,), value)
@@ -237,6 +260,12 @@ def rejected_cases(directory, check):
     if cli:
         paths.update((directory / "native-producer" / name for name in
                       ("producer-receipt.json", "execution.elf")))
+    fd_request = directory / "fd_transfer.adapter.request.bin"
+    fd_calls = root / "fd_object/calls"
+    paths.update((fd_request, fd_calls / "fd_object.input.bin"))
+    if cli:
+        paths.update((directory / "native-producer/budget.request.bin",
+                      root / "budget_object/calls/budget_object.input.bin"))
     originals = {path: path.read_bytes() for path in paths}
     def restore():
         for path, raw in originals.items():
@@ -254,6 +283,31 @@ def rejected_cases(directory, check):
                 write(path, data)
             rebind_hashes(directory)
             check("rehashed-remainders-" + label)
+        finally:
+            restore()
+    profiles = [("fd_object", fd_request, fd_calls)]
+    if cli:
+        profiles.append(("budget_object", directory / "native-producer/budget.request.bin",
+                         root / "budget_object/calls"))
+    for operation, profile_request, profile_calls in profiles:
+        try:
+            invalid_profile = b"\x02" + bytes(15)
+            profile_request.write_bytes(invalid_profile)
+            (profile_calls / (operation + ".input.bin")).write_bytes(invalid_profile)
+            digest = sha(profile_request)
+            for path, fields in (
+                (root / (operation + ".json"), ("input_object_sha256",)),
+                (profile_calls / (operation + ".request.json"), ("source_sha256",)),
+                (profile_calls / (operation + ".receipt.json"), ("input_sha256", "source_sha256")),
+            ):
+                data = json.loads(path.read_bytes())
+                data.update({key: digest for key in fields})
+                if path.name.endswith(".request.json"):
+                    path.write_text(json.dumps(data, sort_keys=True) + "\n")
+                else:
+                    write(path, data)
+            rebind_hashes(directory)
+            check("rehashed-remainders-" + operation.replace("_", "-") + "-wrong-profile")
         finally:
             restore()
     if cli:

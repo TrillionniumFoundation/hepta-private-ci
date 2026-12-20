@@ -387,6 +387,9 @@ impl AgentdState {
                         message: "selected ranker is unavailable; explicit reload required"
                             .to_string(),
                     },
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
+                    }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_context_unavailable".to_string(),
@@ -558,6 +561,9 @@ impl AgentdState {
                                     .to_string(),
                             },
                         );
+                    }
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
                     }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {

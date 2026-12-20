@@ -85,14 +85,16 @@ Its constants follow the pinned native observer; a pre-exec dumpability setting
 alone would not survive an ordinary exec. The driver accepts only the qualified
 producer's closed static ELF layout, retains its original bytes, records the
 changed execution image separately, and runs sealed captured bytes with an
-empty PATH. This adapter is a **transitional host boundary**, not an HIA module.
+empty PATH. With native ELF naming selected, the HIA object emitter and
+launcher extractor described below provide these exact startup bytes. The
+unselected route retains the original GNU assembly path.
 
 Remaining boundaries and the next concrete code work are:
 
 | Boundary still in use | Next implementation and acceptance condition |
 | --- | --- |
-| Python config capture, source framing and the unselected ELF wrapping path; GNU as for the fixed startup adapter | Native ELF naming selects the HIA launcher extractor and producer entry packer described below. Migrate config capture, source framing and assembly emission while retaining the existing post-exec limits and complete executable comparison. |
-| GNU as for the FD syscall adapter; GNU ld for FD libraries and unselected pure shared fixtures | Add a bounded HIA object emitter for the fixed FD adapter and compare its complete text, symbol and relocation tables. The selected HIA archive and pure-object shared linker already own their admitted emission paths; general linking remains separate work. |
+| Python config capture, source framing and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. Migrate config capture and source framing while retaining the existing post-exec limits and complete executable comparison. |
+| GNU as on unselected adapter routes; GNU ld for FD libraries and unselected pure shared fixtures | Selected native naming emits the fixed FD and startup-budget objects and compares their complete bytes with independent GNU oracles. The selected HIA archive and pure-object shared linker own their admitted emission paths; general linking remains separate work. |
 | Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
 
@@ -157,9 +159,10 @@ claims.
 Python still performs Core checking, selection, framing, file I/O, process
 supervision, source custody and JSON receipts. The original Python observer
 loads the sealed HIA image and owns the syscall/FFI boundary; its use is recorded
-as `runtime_python=true`. GNU as/objcopy still prepare the source producer's
-budget adapter, GNU objcopy still names product ELF symbols, and GNU ld still
-links images. This change does not establish a Python-free cold installation or
+as `runtime_python=true`. With only the archive backend selected, GNU
+as/objcopy prepare the source producer's budget adapter, GNU objcopy names
+product ELF symbols, and GNU ld links images. The naming and shared-link
+selections below migrate their own bounded operations independently. This change does not establish a Python-free cold installation or
 an HIA-owned Agentd main loop.
 
 ## Explicit HIA ELF naming backend
@@ -187,11 +190,13 @@ unchanged official observer must match the explicit selection. The primary
 naming and archive auxiliaries stay outside the product manifest; a selected
 source CLI batch includes each of those selected auxiliaries exactly once.
 
-Before that component producer starts, the actual B3 compiles three additional
+Before that component producer starts, the actual B3 compiles five additional
 auxiliaries through the ordinary native observer:
 `experimental/native_elf_remainders/fd_rename.hepta`,
-`experimental/native_elf_remainders/launcher_text.hepta`, and
-`experimental/native_producer_entry_packing/pack_entry_window.hepta`.
+`experimental/native_elf_remainders/launcher_text.hepta`,
+`experimental/native_producer_entry_packing/pack_entry_window.hepta`,
+`experimental/native_fd_adapter/emit_adapter.hepta`, and
+`experimental/native_budget_adapter/emit_adapter.hepta`.
 This explicit `ordinary-native-auxiliary-bootstrap` phase prepares the launcher
 extractor and entry packer before they can launch the source compiler. It is
 required whenever native ELF naming is selected. These auxiliaries are outside
@@ -211,7 +216,7 @@ output is a selected auxiliary identity, and no shared-linker selector is
 required. The source, contract, compiler and object pins remain unchanged.
 
 Archive selection/backend records are v2 and naming selection/backend records
-are v3. Remainder selection, backend, kernel and emission records are v3;
+are v3. Remainder selection, backend, kernel and emission records are v5;
 the archive and primary naming kernel/emission records remain v2.
 These versions describe the execution transport;
 algorithm modes and top-level build/static-link schemas above stay unchanged.
@@ -235,9 +240,13 @@ limit; capacity is the request length and workspace is empty.
 `native-elf-naming-budget` remains a common stage in every consumer mode,
 including maximum-input and actual scalar GNU oracle comparisons.
 
-The FD auxiliary admits the exact nine-section GNU as object, renames both
+The FD object emitter constructs the original nine-section object; the FD
+naming auxiliary admits that exact object and renames both
 declared symbols and preserves every instruction and the real PC-relative
-relocation target, type and addend. The launcher auxiliary admits its exact
+relocation target, type and addend. The startup-budget emitter constructs the
+original 960-byte object, preserving all 244 startup instruction bytes and its
+zero entry placeholder. Both object emitters accept only the 16-byte version-1
+request with a zero reserved word. The launcher auxiliary admits its exact
 eight-section object and copies its 244-byte `.text`. Both check all fixed
 metadata before writing, preserve unused output bytes and require empty
 workspace. Their production capacity is the expected output size plus a
@@ -253,7 +262,7 @@ buffers and guards. Operation evidence binds the complete input/output roles,
 actual observer results and original CPU, memory, stack, file, descriptor,
 core and wall limits. Cargo and Python admission also prove that the admitted
 launcher bytes are the startup code in the actual execution ELF. Source CLI
-receipts use v4 for selected extraction and entry packing; unselected source
+receipts use v5 for selected object emission, extraction and entry packing; unselected source
 CLI receipts remain v2. Existing build rejection controls remain active.
 
 `native-elf-remainders-budget` is an additional common validation stage in
@@ -272,9 +281,11 @@ path, including scalar normalization, FD dual-symbol naming and launcher text
 extraction. The source producer and archive choices remain independently
 selectable. Python owns Core checking, package framing, file I/O, process
 supervision and JSON custody receipts. Its observers own loading and the FFI
-boundary. GNU as assembles the fixed syscall/budget adapters; the separately
-selected shared linker determines whether pure product images use HIA or GNU
-ld. The budget adapter remains transitional Linux assembly.
+boundary. HIA emits both fixed adapter objects on the selected path. The retained
+assembly sources remain independent reference inputs; their full object bytes
+are checked with fresh GNU oracles. The separately selected shared linker
+determines whether pure product images use HIA or GNU ld. Unselected routes
+and the unchanged upstream bootstrap keep their declared GNU dependencies.
 
 With native source compilation and native ELF naming both selected, HIA entry
 packing is already connected through `NativeElfRemainders.pack` and
@@ -295,7 +306,7 @@ limits. These checks accompany the independent component and original wrapping
 oracles; component fixtures alone do not qualify an integrated product.
 
 The remaining migrations include source-package framing, canonical receipt
-emission, fixed adapter assembly, general linking and the default CLI/cold
+emission, upstream bootstrap assembly, general linking and the default CLI/cold
 installer. Agentd's event loop and durable writers retain their existing owners.
 
 ## Explicit HIA pure-object shared linker
@@ -378,9 +389,8 @@ selection/custody,
 bounded input/output transport, process supervision and JSON receipts. It also
 copies the already admitted auxiliary object's text unchanged into a flat
 image; it does not emit shared ELF bytes. The restricted observer still uses
-Python/ctypes for loading and calling that flat HIA image. GNU as, the native
-source startup adapter and the default CLI/cold installer remain independent
-host boundaries.
+Python/ctypes for loading and calling that flat HIA image. The upstream bootstrap, the unselected assembler routes and the default
+CLI/cold installer remain independent host boundaries.
 
 ## Validation and migration
 

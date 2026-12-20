@@ -1,4 +1,4 @@
-"""Witness both remaining ELF transforms under the unchanged official limits."""
+"""Witness selected ELF construction/transforms under the unchanged official limits."""
 import argparse
 import fcntl
 import hashlib
@@ -110,15 +110,29 @@ def main():
         command = ["as", "--64", str(assembly), "-o", str(launcher_input)]
         subprocess.run(command, check=True, capture_output=True, timeout=20)
         report["oracle_commands"] = [command]
+        fd_oracle = oracle / "fd-original.o"
+        command = ["/usr/bin/as", "--64", str(HIA / "fd_transfer_syscalls.S"), "-o", str(fd_oracle)]
+        subprocess.run(command, check=True, capture_output=True, timeout=20)
+        report["oracle_commands"].append(command)
+        require(fd_input.read_bytes() == fd_oracle.read_bytes(),
+                "actual native FD object differs from the fresh GNU oracle")
+        fd_request = oracle / "fd-profile.bin"
+        fd_request.write_bytes(b"\x01" + bytes(15))
+        budget_request = oracle / "budget-profile.bin"
+        budget_request.write_bytes(b"\x01" + bytes(15))
         for kernel, source_path, options, expected_size in (
+            ("budget_object", budget_request, None, 960),
+            ("fd_object", fd_request, None, 1168),
             ("fd_rename", fd_input, ["--redefine-sym=hia_fd_transfer_v1=codex_hia_fd_transfer",
              "--redefine-sym=hia_fd_transfer_policy_v1=codex_hia_fd_transfer_policy_v1"], 1176),
             ("launcher_text", launcher_input, ["-O", "binary", "--only-section=.text"], 244),
         ):
-            target = oracle / (kernel + ".expected")
-            command = ["/usr/bin/objcopy", *options, str(source_path), str(target)]
-            subprocess.run(command, check=True, capture_output=True, timeout=20)
-            report["oracle_commands"].append(command)
+            target = ((launcher_input if kernel == "budget_object" else fd_oracle)
+                      if options is None else oracle / (kernel + ".expected"))
+            if options is not None:
+                command = ["/usr/bin/objcopy", *options, str(source_path), str(target)]
+                subprocess.run(command, check=True, capture_output=True, timeout=20)
+                report["oracle_commands"].append(command)
             source, expected = source_path.read_bytes(), target.read_bytes()
             require(len(expected) == expected_size, "independent GNU oracle output extent differs")
             for label, data, capacity, workspace, result_size, witness in (
@@ -148,7 +162,7 @@ def main():
         if build["build_mode"] == "native-selfhost-source-bundle-v1":
             producer = directory / "native-producer"
             require((producer / "budget.o").read_bytes() == launcher_input.read_bytes(),
-                    "fresh launcher assembly differs from actual production input")
+                    "fresh GNU launcher oracle differs from the actual native startup object")
             image = (producer / "execution.elf").read_bytes()
             wire = (producer / "sources.hiapack").read_bytes()
             expected = (producer / "result.hiapack").read_bytes()
