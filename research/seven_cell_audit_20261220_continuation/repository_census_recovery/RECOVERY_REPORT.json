@@ -1,0 +1,203 @@
+{
+  "attempts": [
+    {
+      "method": "bulk",
+      "receipt": "recovery-run-v1/RESULT.json",
+      "result": "SIGKILL exit -9; cause not established"
+    },
+    {
+      "method": "stream",
+      "receipt": "INTERRUPTION_OBSERVATION.json",
+      "result": "environment interruption after last retained 4000 progress; final cost unknown, not zero"
+    },
+    {
+      "method": "checkpoint",
+      "receipt": "checkpoint-run-v1/RESULT.json",
+      "result": "PASS, all 12636 processed, no resumed items"
+    }
+  ],
+  "failed_fetch_receipts": [
+    "FETCH_RESULT.json",
+    "persistent-fetch-v1/FETCH.stderr"
+  ],
+  "head": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "library_snapshot": {
+    "current_version_number": 0,
+    "directory_id": "personal-root:v1",
+    "external_connectors_accessed": false,
+    "file_id": "file_00000000c58482129de09a68ff1f822a",
+    "file_name": "hepta-fixed-main-9b849ab-recovery-pack-v1.tar.gz",
+    "file_size_bytes": 72452404,
+    "library_artifact_type": "other",
+    "library_file_id": "libfile_fde3_f-ca156eec964481918f74d5b429e6050e_8da960a3c0b48191a74898256d846263",
+    "mime_type": "application/x-tar",
+    "operation": "create_library_file",
+    "path": "/hepta-fixed-main-9b849ab-recovery-pack-v1.tar.gz",
+    "restored_from_version_number": null,
+    "status": "succeeded",
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ]
+  },
+  "original_counts": {
+    "blobs_read": 12636,
+    "head": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "limits": [
+      "no code execution or compilation",
+      "no Rust macro expansion or name/type resolution",
+      "attributes retained, cfg combinations not evaluated",
+      "a grammar finding can be an intentional fixture or parser version mismatch",
+      "source census does not establish behavioral correctness or full manual semantic review"
+    ],
+    "non_blob_entries": [],
+    "outputs": {
+      "FILES.json": "78730de3f70e10a19ac313c321bac6af4491c98f6ceb91fc05a2bf5a4dc8787f",
+      "RUST_STRUCTURE.json": "8621c09b56008b83b8a10f3567c0cb380a6bc5c20fe6124d11b2aa355f344568",
+      "SYNTAX.json": "37ecc46851c0668283a787e01b1f67c57ced0154e98f4f1c348c958178803073"
+    },
+    "parser_script_sha256": "fa4f8b21911f5e783e17436b93c4fa683ff9811eb307ce480fdea133390b112f",
+    "rust_functions": 93413,
+    "rust_impls": 13450,
+    "rust_target_call_sites": 129,
+    "schema": "hepta.fixed-tree-source-census.v1",
+    "scope": "all tracked blobs read; Rust/Python/TOML/JSON syntax and selected Rust source structure",
+    "syntax_counts": [
+      {
+        "count": 4,
+        "language": ".json",
+        "status": "GRAMMAR_ERROR"
+      },
+      {
+        "count": 855,
+        "language": ".json",
+        "status": "PARSED"
+      },
+      {
+        "count": 533,
+        "language": ".py",
+        "status": "PARSED"
+      },
+      {
+        "count": 3,
+        "language": ".rs",
+        "status": "GRAMMAR_ERROR"
+      },
+      {
+        "count": 6915,
+        "language": ".rs",
+        "status": "PARSED"
+      },
+      {
+        "count": 272,
+        "language": ".toml",
+        "status": "PARSED"
+      }
+    ],
+    "tool_versions": {
+      "tree-sitter": "0.27.0",
+      "tree-sitter-rust": "0.24.2"
+    },
+    "total_bytes": 176525286,
+    "tracked_entries": 12636,
+    "tree_listing_sha256": "bea5d432eb101f3b1bdb3dbb260077e98d2ae1385b876fe3c7899dfb604bd287",
+    "unique_blobs": 12416,
+    "utf8_files": 12390,
+    "utf8_lines": 3489356,
+    "wall_seconds": 77.79771118999997
+  },
+  "original_summary": {
+    "bytes": 1956,
+    "sha256": "83f2715f0543e3eb16084fd5fa9ba46452a7ba00bdd659d6f6a548a7ce2c258a"
+  },
+  "outputs": {
+    "FILES.json": {
+      "bytes": 4067768,
+      "sha256": "78730de3f70e10a19ac313c321bac6af4491c98f6ceb91fc05a2bf5a4dc8787f"
+    },
+    "RUST_STRUCTURE.json": {
+      "bytes": 6021742,
+      "sha256": "8621c09b56008b83b8a10f3567c0cb380a6bc5c20fe6124d11b2aa355f344568"
+    },
+    "SYNTAX.json": {
+      "bytes": 1929569,
+      "sha256": "37ecc46851c0668283a787e01b1f67c57ced0154e98f4f1c348c958178803073"
+    }
+  },
+  "partial_bare": "fixed_main_git_snapshot is incomplete after ENOSPC, not a usable snapshot",
+  "schema": "hepta.main-census-restoration-closeout.v1",
+  "scope": "Restoration reread; not a new audit or independent scientific result. No target program/model/native calls.",
+  "sources": {
+    "census_checkpoint.py": {
+      "bytes": 6634,
+      "sha256": "440621d5e99e38f2d030c98463437d2f9fc442f7971f579e42480e018d6015b5"
+    },
+    "checkpointed_census.py": {
+      "bytes": 14933,
+      "sha256": "035fdacc5bf486ce6c741b6f6b7a02eb2908a8f0465d653e947ac8d3449b68ab"
+    },
+    "inputs/census.py": {
+      "bytes": 10910,
+      "sha256": "fa4f8b21911f5e783e17436b93c4fa683ff9811eb307ce480fdea133390b112f"
+    },
+    "rebuild_census.py": {
+      "bytes": 6257,
+      "sha256": "bb22ed4257501222e3ddf2de68af357611ace236785ed5bf1b73d1fa225bd4cb"
+    },
+    "streaming_census.py": {
+      "bytes": 14076,
+      "sha256": "c4b0359705381a4d7d722b8fe21d788356ad0494a2776753c4c24aaa88f286a1"
+    }
+  },
+  "status": "PASS",
+  "success_outer_cost": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-S",
+      "-B",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/checkpointed_census.py",
+      "--inputs",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/inputs",
+      "--git-dir",
+      "/tmp/hepta-cell-continuation-1d6dbe589671/main_snapshot_library_v1/snapshot.git",
+      "--parser-site",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/parser-site-v2",
+      "--output",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/checkpoint-census-v1",
+      "--receipts",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/checkpoint-run-v1",
+      "--retain",
+      "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/checkpoint-census-v1"
+    ],
+    "child_maxrss_kib": 83700,
+    "child_system_cpu_seconds": 8.606511,
+    "child_user_cpu_seconds": 159.61806,
+    "ended_utc": "2026-12-20T16:44:40.679718+00:00",
+    "exit_code": 0,
+    "scope": "third recovery attempt, not new audit; original parser functions and all three exact old SHA gates",
+    "snapshot_library_file_id": "libfile_fde3_f-ca156eec964481918f74d5b429e6050e_8da960a3c0b48191a74898256d846263",
+    "source_files": [
+      {
+        "bytes": 14933,
+        "lines": 358,
+        "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/checkpointed_census.py",
+        "sha256": "035fdacc5bf486ce6c741b6f6b7a02eb2908a8f0465d653e947ac8d3449b68ab"
+      },
+      {
+        "bytes": 6634,
+        "lines": 140,
+        "path": "/workspace/scratch/1d6dbe589671/continuation_20261220/repository_census_recovery/census_checkpoint.py",
+        "sha256": "440621d5e99e38f2d030c98463437d2f9fc442f7971f579e42480e018d6015b5"
+      }
+    ],
+    "started_utc": "2026-12-20T16:40:41.430729+00:00",
+    "status": "PASS",
+    "wall_seconds": 239.24833374999798
+  },
+  "successful_result": {
+    "bytes": 3459,
+    "sha256": "616efff778509729e07ac5a9104b3855d506cdf8c433fd1e98479901a8d48e08"
+  }
+}
