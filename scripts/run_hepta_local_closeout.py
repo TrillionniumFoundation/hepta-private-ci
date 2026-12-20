@@ -262,13 +262,15 @@ def git_snapshot(path: Path) -> dict[str, Any]:
             if name
         }
         executable_git_config = {
-            name for name in config_names
+            name
+            for name in config_names
             if name == "core.fsmonitor"
             or (name.startswith("diff.") and name.endswith(".command"))
             or (name.startswith("merge.") and name.endswith(".driver"))
         }
         filter_config_names = {
-            name for name in config_names
+            name
+            for name in config_names
             if name.startswith("filter.")
             and name.rsplit(".", 1)[-1] in ("clean", "smudge", "process")
         }
@@ -281,23 +283,27 @@ def git_snapshot(path: Path) -> dict[str, Any]:
             # check-attr evaluates tracked paths without running filter code.
             tracked = subprocess.run(
                 ["git", "-C", str(path), "ls-files", "--cached", "-z"],
-                capture_output=True, check=True, timeout=20,
+                capture_output=True,
+                check=True,
+                timeout=20,
             ).stdout
             attributes = subprocess.run(
                 ["git", "-C", str(path), "check-attr", "-z", "--stdin", "filter"],
-                input=tracked, capture_output=True, check=True, timeout=20,
+                input=tracked,
+                capture_output=True,
+                check=True,
+                timeout=20,
             ).stdout.split(b"\0")
             active_drivers = {
                 attributes[index + 2].decode("utf-8", "surrogateescape").casefold()
                 for index in range(0, len(attributes) - 2, 3)
                 if attributes[index + 1] == b"filter"
-                and attributes[index + 2] not in
-                (b"unspecified", b"unset", b"set")
+                and attributes[index + 2] not in (b"unspecified", b"unset", b"set")
             }
             executable_git_config.update(
-                name for name in filter_config_names
-                if name.removeprefix("filter.").rsplit(".", 1)[0]
-                in active_drivers
+                name
+                for name in filter_config_names
+                if name.removeprefix("filter.").rsplit(".", 1)[0] in active_drivers
             )
         if executable_git_config:
             return {
