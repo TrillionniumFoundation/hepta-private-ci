@@ -687,6 +687,10 @@ impl DriverHost {
         // otherwise idle external authorization endpoint retains no new work.
         self.issuer.abort();
         let _ = self.issuer.await;
+        // This fixture owns a second CognitiveStore outside the daemon runtime.
+        // Its last Drop only schedules SQLite worker shutdown; wait for the
+        // original source owner before the cold filesystem snapshot.
+        Arc::unwrap_or_clone(self.replay_source).close().await;
         require_runtime_owner_locks_released(&self.identity)?;
         Ok(self.root.keep())
     }
