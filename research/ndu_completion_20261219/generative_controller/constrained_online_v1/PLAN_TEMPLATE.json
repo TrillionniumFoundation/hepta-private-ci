@@ -1,0 +1,345 @@
+{
+  "actions": [
+    "copy",
+    "mask_constrained_initial_generation",
+    "mask_constrained_initial_then_refinement"
+  ],
+  "artifact_storage": {
+    "checkpointing": "Atomic metadata and archive refresh before dispatch, after synchronization and after each complete record; no model cache recursion",
+    "empty_archives_written": true,
+    "fixed_archive_count": 8,
+    "global_finalization_error": "Clear active call references after successful call checkpoints; global marker errors do not mark prior retained calls failed",
+    "inputs_and_plan_original_bytes_preserved": true,
+    "known_output_before_gzip": "Persist actual returned IDs/count, raw SHA and score/whole-decode durations with output_retained=False before compression",
+    "maximum_decoded_bytes_across_actual_records": 85899345920,
+    "maximum_decoded_bytes_per_record": 536870912,
+    "maximum_original_tar_bytes_per_archive": 16777216,
+    "maximum_parts_per_record": 8,
+    "metadata_archive": 0,
+    "on_record_limit_failure": "Retain attempted action identity, physical completion or uncertainty, error and every written part in the fixed archives; no complete record index, no score truncation pretending success, no retry",
+    "pre_dispatch_capacity_reservation": "Reserve all eight maximum-size record parts before each physical call; stop before another call if fixed archives cannot fit them",
+    "record_archives": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "record_format": "Concatenate exact ordered gzip parts, verify compressed bytes/SHA, then bounded-decompress UTF-8 JSON and verify decoded bytes/SHA",
+    "record_order": "slot=3*(packet_index-64)+order_position; record_ordinal=2*slot+int(action==refine)",
+    "record_part_bytes": 4194304,
+    "record_part_name": "RECORD_{ordinal:03d}.json.gz.part{part:03d}",
+    "record_storage_schema": "hepta.ndu.gzip-json-record-parts.v1",
+    "records_index": "OUTPUTS.json",
+    "schema": "hepta.ndu.fixed-constrained-artifact-storage.v1",
+    "tokenizer_archive": 1
+  },
+  "baseline_identity": {
+    "historical_negative_results_preserved": true,
+    "identical_input_bytes_to_free_online_v2": true,
+    "input_bytes": 7823,
+    "input_sha256": "0d5d9b9a50d9e9ea36e83a3d18e494b16db40beba67909a297efdcec1d1d8e01"
+  },
+  "claim_boundary": "Same participant-disjoint natural-annotation text restoration cohort and frozen public decoder; this is a new constrained-generation action. Decoder weights are not trained. Structural validity is not a semantic-quality improvement claim; no audiovisual or cross-model claim.",
+  "cohort": {
+    "actor_input_identities": [
+      {
+        "bytes": 6477,
+        "name": "INPUTS_sealed_test.json",
+        "sha256": "71d85b63fedbcfea805ff58ed082494ad43ad7f835c8407a76e43d23d68a3f59"
+      }
+    ],
+    "actor_inputs": "Exactly the old online 32 target-free sealed inputs; no participant IDs or scoring labels",
+    "critic_plan_commit": "4cc7effc228c30db9fc5c4b1a67898d7ba214248",
+    "critic_plan_sha256": "b9c2ecde7215e18a8f8d92d0f28cad73e47173029d04b2a4387c76ba0cb0565b",
+    "model_receives": "damaged text and prior response only",
+    "new_encoder_forward_calls": 0,
+    "old_participants_and_captions_excluded": true,
+    "packets": 32,
+    "packets_per_split": 32,
+    "participant_disjoint": true,
+    "participants_per_split": 4,
+    "pretraining_contamination_known": false,
+    "selection_plan_commit": "315a8e9ab1e64ac650f21b28b108a0419cfb35d8",
+    "source_license": "CC BY-NC 4.0",
+    "split_order": [
+      "sealed_test"
+    ],
+    "targets_exported_to_cloud": false
+  },
+  "comparison_generation_identity": {
+    "actor_revision": "v3-exact-nfc-admission",
+    "bundle_sha256": "2b80fc457c12f76ef8c655d1221c2c2d25829d46ba64b8ca716813f51926955b",
+    "manifest_sha256": "37d7faac31f34be6b602dd0756ac8f4c31fd4db1f823838773573526178eec76",
+    "prior_v2_failure_preserved": true,
+    "source_sha256": "79d4778a64a17a1b66de43ee624c5607f5ea2145bf7e4c3e8883d6a02b9af6ae"
+  },
+  "constraint": {
+    "adapter_stage_manifest_sha256": "a952da8838f8965287fb8a925e4b8a6f1e66d8c3867f4d84e45dab3d9a5e67ac",
+    "bytelevel_stage_manifest_sha256": "59aedc86e487142062626c03082ec1c564e79140fe083e305054c1bae32f9c3c",
+    "core_stage_manifest_sha256": "c966c5f2bb9dfb8da40692564461cb5f6916a35ce774dd4f94f7128fed1bb830",
+    "decoder_source_directory": "../../ascii_mask_decoder",
+    "eos_allowed_only_after_complete_length": true,
+    "every_offered_token_has_completing_suffix": true,
+    "evidence_stage_manifest_sha256": "05956a3f8dd580a6ceeb55ef6b74653c42aa9f11fa1dde85ccb72b5041ce9603",
+    "fallback_on_admission_or_constraint_failure": false,
+    "hole_bytes": "33 through 126 excluding 95; no spaces, underscores, controls or non-ASCII",
+    "input_sha256": "0d5d9b9a50d9e9ea36e83a3d18e494b16db40beba67909a297efdcec1d1d8e01",
+    "known_characters_and_all_spaces_exact": true,
+    "maximum_calls": 160,
+    "maximum_generated_tokens_including_eos": 10240,
+    "maximum_generated_tokens_per_call_including_eos": 64,
+    "nfc_admission_delta_manifest_sha256": "13098ba7a7bba2736c08990cc697d61d0d013fe7dde6901ebc010e284cbd8785",
+    "original_model_globally_conditioned_distribution_claimed": false,
+    "projection_repairs": false,
+    "raw_output_only": true,
+    "schema": "hepta.ndu.ascii-mask-token-constraint.v1",
+    "semantic_quality_guaranteed": false,
+    "tokens_consume_nonempty_ascii_bytes": true
+  },
+  "controller": {
+    "decision_durable_before_refine_dispatch": true,
+    "eta": "1/256",
+    "family": "ndu/uncertainty10/eta_1_256",
+    "feature_family": "uncertainty10",
+    "features": [
+      "intercept",
+      "input_length/63",
+      "clip(raw_initial_length_minus_input_length,-63,63)/63",
+      "raw_initial_known_violation_fraction",
+      "raw_initial_missing_unresolved_fraction",
+      "raw_initial_ascii_valid",
+      "initial_output_tokens/64",
+      "clip(initial_non_eos_mean_normalized_score_nll/16,0,1)",
+      "clip(initial_non_eos_max_normalized_score_nll/16,0,1)",
+      "mean_initial_non_eos_normalized_score_entropy"
+    ],
+    "inference_source_sha256": "67e1c4c1e494fb5308d43ec23d157a4cf03ff0a0de23fd86e4affd9319251754",
+    "lambda_selection": "Calibration only from the fixed96 actor; no sealed labels or online outcome",
+    "refinement_reservation": 64,
+    "token_budget": 128,
+    "uncertainty_source_sha256": "9fe88600acdd1442a33fbf2e68f05b1d70f7b2a3cdc440501410f91fc8cbc5ab",
+    "weight_binding": "Pending fitted ONLINE_GATE.json and CRITICS_FIXED_BEFORE_TEST_SCORING.json; no runnable bundle without them"
+  },
+  "decision_protocol": {
+    "canonical_decision_json": "sort_keys=True, separators=(comma,colon), allow_nan=False, UTF-8 plus LF",
+    "choice_source": "frozen shared inference using actual initial raw bytes and complete score observations",
+    "durable_order": "initial retained; decision JSON fsync and archive checkpoint; bound ticket; optional refine dispatch",
+    "fresh_initial_per_policy": true,
+    "historical_prefix_replay": "DECISIONS schema with decisions up to decision_index inclusive and complete=false",
+    "refinement_results_never_available_to_choice": true,
+    "same_slot_initial_required": true,
+    "ticket_binding": [
+      "slot",
+      "policy",
+      "packet_index",
+      "decision_index",
+      "decision_sha256",
+      "decisions_prefix_sha256",
+      "durable_checkpoint_elapsed_task_seconds"
+    ]
+  },
+  "evidence": {
+    "all_large_originals_retained_via_archive_not_git_blob": true,
+    "termination_record": "Each actual token ID and start/end byte positions; only final EOS has zero byte advance",
+    "token_table": "All admitted ordinary token IDs and exact ASCII bytes, bound to pinned original tokenizer files",
+    "tokenizer_originals": [
+      "TOKENIZER_ORIGINAL.json",
+      "TOKENIZER_CONFIG_ORIGINAL.json"
+    ],
+    "whole_decode_checked_against_byte_concatenation": true
+  },
+  "failure_policy": "Keep partial outputs and terminal error stage. Do not silently retry uncertain cloud effects or replace failed responses.",
+  "frozen_artifacts": null,
+  "generation": {
+    "actual_max_new_tokens_per_call": "mask ASCII byte length plus one terminal EOS, at most 64",
+    "do_sample": true,
+    "enable_thinking": false,
+    "fresh_initial_for_every_policy": true,
+    "initial_seed_base": 2026122900,
+    "max_new_tokens": 64,
+    "max_new_tokens_change": "Per-mask proven bound n+1, rather than the old uniform 64; EOS is permitted only after full mask length",
+    "maximum_calls": 160,
+    "minimum_calls": 128,
+    "new_cohort_seed_namespace_predeclared_before_generation": true,
+    "output_scores": true,
+    "previous_attempt_representation": "Validated raw constrained initial output, with no clean/quote removal",
+    "prompt_template_matches_free_generation_v1": true,
+    "refinement_seed_base": 2026123900,
+    "return_dict_in_generate": true,
+    "same_seed_across_policies": true,
+    "sampling_parameters_and_seed_namespace_match_free_generation_v1": true,
+    "sampling_temperature_topk_topp_unchanged_from_free_generation_v1": true,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8,
+    "use_model_defaults": false
+  },
+  "historical_results_informed_method": true,
+  "inference_observables": [
+    "input length",
+    "candidate length",
+    "known-character violations",
+    "ASCII validity",
+    "output token count",
+    "actual synchronized generation wall time",
+    "complete actual post-warper finite support and binary32 scores",
+    "initial-only canonical normalized-score uncertainty",
+    "score reduction and whole-output validation wall time",
+    "actual output persistence cost in attempt ledger"
+  ],
+  "intent": "Fresh actual initial outputs and frozen uncertainty10 NDU decisions before optional refinement, compared with fixed raw baselines",
+  "libraries": {
+    "huggingface-hub": "0.30.2",
+    "safetensors": "0.5.3",
+    "tokenizers": "0.21.4",
+    "torch": "provider-installed, exact observed identity recorded",
+    "transformers": "4.51.3"
+  },
+  "model": {
+    "dtype": "float16",
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "training": false,
+    "trust_remote_code": false
+  },
+  "no_controller_fitted_in_cloud_task": true,
+  "no_new_cohort_outcome_used_to_select_constraint": true,
+  "no_pilot_outcome_selected_prompt_or_model": true,
+  "no_scoring_targets_read_during_authoring": true,
+  "outputs_and_decisions_fixed_before_any_sealed_scoring": true,
+  "outputs_fixed_before_scoring": true,
+  "policies": [
+    "ndu/uncertainty10/eta_1_256",
+    "always_initial/raw",
+    "always_refine/raw"
+  ],
+  "policy_order": "Rotate this list left by global packet_index modulo 3",
+  "postprocess": [
+    "Identity: retain exact validated raw ASCII bytes"
+  ],
+  "preflight": {
+    "actual_ascii_normalizer_observations": {
+      "ascii_ordered_pair_checks": 16384,
+      "ascii_singleton_checks": 128,
+      "bounded_ascii_sequence_checks": 4,
+      "domain": "U+0000..U+007F",
+      "empty_string_checks": 1,
+      "general_unicode_concatenation_claim": false,
+      "maximum_observed_sequence_length": 128
+    },
+    "actual_fixed_tokenizer_admission_status_before_execution": "pending",
+    "actual_generation_config_merge_positive_and_isolation_controls": true,
+    "actual_torch_transformers_processor_chain_on_cpu": true,
+    "all_32_sealed_input_masks_have_completing_token_paths": true,
+    "all_eligible_token_single_decodes_and_bounded_concatenations": true,
+    "every_printable_nonunderscore_byte_singleton_covered": true,
+    "fixed_tokenizer_files_and_pinned_versions": true,
+    "max_length_eos_boundary_and_nonfinite_rejection_cases": true,
+    "on_failure": "Zero model.generate dispatches; persist failure manifest and exact original task artifacts; no fallback or replacement task",
+    "pinned_original_and_live_normalizer": {
+      "type": "NFC"
+    },
+    "required_before_weight_load_or_any_model_generate": true
+  },
+  "quality_metrics_after_retention": [
+    "predeclared legacy text edit quality",
+    "missing-character accuracy",
+    "exact caption",
+    "known-character preservation",
+    "conditional-moment and matched expected-value controller comparison",
+    "selected trace token cost; online execution separately required"
+  ],
+  "record_schema": {
+    "absent_unselected_refinements_are_expected": true,
+    "actual_successful_call_count": "128..160; failed attempts retained separately",
+    "maximum_ordinal_count": 192,
+    "maximum_slot_count": 96,
+    "record_ordinal": "2*slot+int(action==refine)",
+    "roles": [
+      "packet_index",
+      "experimental_split",
+      "policy",
+      "slot",
+      "record_ordinal",
+      "action"
+    ],
+    "slot": "3*(packet_index-64)+order_position"
+  },
+  "runtime": {
+    "account": "sunfo",
+    "account_rotation": false,
+    "allocation_attempts": 1,
+    "measured_planning_basis": {
+      "constrained_online_timing_not_measured": true,
+      "maximum_calls": 160,
+      "minimum_calls": 128,
+      "timeout_is_ceiling_not_requested_compute_duration": true
+    },
+    "provider": "colab",
+    "provider_artifacts": [
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_000.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_001.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_002.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_003.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_004.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_005.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_006.tar.gz",
+      "ndu_constrained_online/ORIGINAL_ARTIFACTS_007.tar.gz",
+      "ndu_constrained_online/ARCHIVE_MANIFEST.json",
+      "ndu_constrained_online/RUN_MANIFEST.json",
+      "ndu_constrained_online/OUTPUTS.json",
+      "ndu_constrained_online/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+      "ndu_constrained_online/DECISIONS.json",
+      "ndu_constrained_online/POLICY_RUNS.json"
+    ],
+    "requested_accelerator": "T4",
+    "timeout_seconds": 600
+  },
+  "schema": "hepta.ndu.constrained-online-comparison-plan.v1",
+  "slot_rule": "slot=3*(packet_index-64)+order_position; record_ordinal=2*slot+int(action==refine)",
+  "time_accounting": {
+    "control_compute_wall_seconds": "Measured shared stdlib feature extraction and fixed decision; no future refinement data",
+    "cuda_event_span_milliseconds": "Recorded event span includes host/device gaps; not active-kernel time",
+    "equal_production_observation_overhead_claimed": false,
+    "failure_observations": "Elapsed since call start sampled in exception handler; persistence-to-handler elapsed when persistence has begun. Neither is GPU active time or a zero-cost claim.",
+    "generation_call_wall_seconds": "Before prompt tokenization/preparation through score reduction and whole decode; includes intent and synchronization checkpoint overhead, excludes subsequent output storage",
+    "manifest_wall_seconds": "Task elapsed time sampled at checkpoint entry; final stdout elapsed time includes final artifact refresh",
+    "output_persistence_wall_seconds": "Pre-gzip known-output ledger checkpoint, record compression, record archive refresh and atomic OUTPUTS index write; subsequent metadata checkpoint excluded",
+    "policy_elapsed_before_receipt_write_seconds": "Fresh initial, durable decision, optional refinement and prior evidence writes; sampled before its policy receipt is written",
+    "python_platform_and_libc_recorded": true,
+    "raw7_and_uncertainty10_share_score_collection_in_this_batch": true,
+    "score_reduction_wall_seconds": "Actual returned dense scores reduced to complete finite support and canonical statistics",
+    "whole_output_validation_wall_seconds": "Actual tokenizer binding and whole-decoding equality"
+  },
+  "transport": {
+    "download_deadline_seconds": 180,
+    "existing_resource_limits_changed": false,
+    "minimum_address_space_bytes": 8589934592,
+    "model_weight_file_written": false,
+    "previous_trial": "V2 historical pilot completed all 32 calls, retained every original artifact, and released its one Colab T4 runtime. Same verified bounded public-weight loading is reused.",
+    "schema": "hepta.ndu.bounded-public-weight-memory-load.v1",
+    "weight": {
+      "bytes": 1503300328,
+      "path": "model.safetensors",
+      "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    },
+    "weight_transport_unchanged_from_pilot_v2": true
+  },
+  "uncertainty_observations": {
+    "actual_observation_computation_cost_recorded": true,
+    "canonical_source": "../../constrained_controller/uncertainty_observation.py",
+    "canonical_source_sha256": "9fe88600acdd1442a33fbf2e68f05b1d70f7b2a3cdc440501410f91fc8cbc5ab",
+    "dense_gpu_scores_persisted": false,
+    "exact_score_dtype": "binary32",
+    "initial_feature_aggregation": "Exclude EOS; clip mean NLL/16 and max NLL/16 into [0,1]; mean normalized-score entropy, clipped only for roundoff",
+    "retain_complete_finite_support": true,
+    "selected_normalized_score_log_probability_must_be_finite": true,
+    "singleton_entropy_and_normalized_entropy": 0,
+    "source": "Actual GenerateDecoderOnlyOutput.scores after mask, temperature, top_k and top_p",
+    "statistics_arithmetic": "binary64 max-shifted log-sum-exp using math.exp/log/fsum; normalized-score observations are not bitwise GPU probabilities or semantic posteriors",
+    "support_token_ids_order": "ascending",
+    "top_k_ties": "May yield more than 20 finite scores; preserve all, never truncate"
+  }
+}

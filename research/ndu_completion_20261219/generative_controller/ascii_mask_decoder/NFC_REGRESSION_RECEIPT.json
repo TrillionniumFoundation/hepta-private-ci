@@ -1,0 +1,36 @@
+{
+  "actual_pinned_tokenizer_used": false,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_nfc_admission",
+    "test_tokenizer_admission.TokenizerAdmissionTests.test_decoder_chains_normalizers_and_missing_byte_coverage_fail"
+  ],
+  "elapsed_seconds": 1.3988318170013372,
+  "exit_code": 0,
+  "gpu_calls": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "schema": "hepta.ndu.exact-nfc-regression.v1",
+  "source_files": [
+    {
+      "bytes": 11619,
+      "path": "tokenizer_admission.py",
+      "sha256": "3499cac8e80b72f6b5295da9e7eb2c6ea9a1f8b0e118df07a163d0e7a3897f1d"
+    },
+    {
+      "bytes": 3567,
+      "path": "test_nfc_admission.py",
+      "sha256": "0eea5e87aa59af5a221154c2e501154cd661de9d960800b4a0e3310e4f53fd77"
+    },
+    {
+      "bytes": 6601,
+      "path": "test_tokenizer_admission.py",
+      "sha256": "7d84868f9ffde800db247b6507f924820f6fa62438976534e5644ca4d8ee30f3"
+    }
+  ],
+  "stderr": "test_ascii_fixed_point_observations_have_explicit_limited_domain (test_nfc_admission.NFCAdmissionTests.test_ascii_fixed_point_observations_have_explicit_limited_domain) ... ok\ntest_backend_changes_at_empty_single_pair_or_long_string_fail (test_nfc_admission.NFCAdmissionTests.test_backend_changes_at_empty_single_pair_or_long_string_fail) ... ok\ntest_exact_nfc_preserves_table_and_changes_bound_contract (test_nfc_admission.NFCAdmissionTests.test_exact_nfc_preserves_table_and_changes_bound_contract) ... ok\ntest_identity_fixture_is_not_a_production_nfc_observation (test_nfc_admission.NFCAdmissionTests.test_identity_fixture_is_not_a_production_nfc_observation) ... ok\ntest_unsupported_normalizers_and_non_bpe_remain_rejected (test_nfc_admission.NFCAdmissionTests.test_unsupported_normalizers_and_non_bpe_remain_rejected) ... ok\ntest_decoder_chains_normalizers_and_missing_byte_coverage_fail (test_tokenizer_admission.TokenizerAdmissionTests.test_decoder_chains_normalizers_and_missing_byte_coverage_fail) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.167s\n\nOK\n",
+  "stdout": ""
+}

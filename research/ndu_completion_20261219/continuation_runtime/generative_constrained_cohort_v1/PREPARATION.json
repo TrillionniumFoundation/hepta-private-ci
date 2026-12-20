@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.ndu.constrained-runtime-preparation.v1",
+  "status": "preparing_only_no_remote_execution_authorized",
+  "request_id": null,
+  "compute_profile": {
+    "provider": "colab",
+    "account": "sunfo",
+    "accelerator": "T4",
+    "timeout_seconds": 600,
+    "timeout_is_ceiling_not_requested_duration": true,
+    "allocation_attempts": 1,
+    "automatic_account_rotation": false
+  },
+  "actor_source_review": "passed_exact_v2_waiting_root_publish_and_request_authorization",
+  "collection": {
+    "declared_artifacts": 12,
+    "fixed_archives": 8,
+    "chunk_read_max_bytes": 65536,
+    "expected_version_required": true,
+    "full_original_sha256_required": true,
+    "archive_members_verified_before_use": true,
+    "sealed_targets_read": 0,
+    "large_original_staging": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96",
+    "ephemeral_only_for_rereadable_chunk_caches": true,
+    "maximum_collection_bytes": 268435456,
+    "receiver": "/workspace/scratch/ec2b5fce1984/ndu-runtime-originals/constrained96/recover_packet.py",
+    "receiver_sha256": "037d1cd20841975631677ac44d0ed2f80b72836acdebd52cbd836aadf20191f9",
+    "receiver_is_unchanged_previously_verified_archive_recovery_helper": true
+  },
+  "prior_verified_runtime_profile": "generative_online_v1/COLLECTION_RECEIPT.json",
+  "read_only_runtime_preparation": {
+    "command_wrapper_sha256": "9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a",
+    "bootstrap_sha256": "c2db2a17f45eabb27892ab5ef0e4a792ce3d0334b947eee2e9dabd190996b36e"
+  },
+  "remote_processes_started": 0
+}

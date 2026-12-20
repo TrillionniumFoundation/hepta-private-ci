@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "mode": "stop",
+      "policy_runs": 96,
+      "synthetic_calls": 128
+    },
+    {
+      "mode": "selective",
+      "policy_runs": 96,
+      "synthetic_calls": 144
+    },
+    {
+      "mode": "refine",
+      "policy_runs": 96,
+      "synthetic_calls": 160
+    }
+  ],
+  "check_count": 11,
+  "checks": [
+    "real flow and lossless/raw admission reconciled stop",
+    "real flow and lossless/raw admission reconciled selective",
+    "real flow and lossless/raw admission reconciled refine",
+    "reject ticket prefix digest",
+    "reject chosen action",
+    "reject unobserved selected branch",
+    "reject record order",
+    "reject underreported policy calls",
+    "reject cost exceeds elapsed",
+    "reject wrong rotation position",
+    "reject unknown physical effect"
+  ],
+  "passed": true,
+  "real_model_calls": 0,
+  "real_targets_read": false,
+  "schema": "hepta.ndu.raw-online-semantics-verification.v1",
+  "source_sha256": {
+    "constrained_controller/online_reconcile.py": "7f0f5e6c9e210f6a24bc62cd75ad35810e177c824c1213ff7c4e1f31eb88ed6f",
+    "constrained_controller/online_record_io.py": "b576e58bfb0bb1de14c67d1c875f772a2604763bfa32b1c5776f49d52ac5c172",
+    "constrained_controller/online_semantics.py": "eb22701a70ea8cae5427fdddd426c20134b5934343b9b57256c9531b38d9b243",
+    "constrained_controller/verify_online_semantics.py": "c8a0d29ce5a1747726e755a2157e47c795fa342cb28da38dc50e3cc38fe501af",
+    "constrained_online_v1/online_artifact_store.py": "4069fcacf634fdad6cbad516ad9525c95dbf897acc9e74ee5a5dc100e68453fb",
+    "constrained_online_v1/online_contract.py": "73f5ead6896f8c110c76fa26e9ee669efd91c436e7a95db958b5f0342c70c30c",
+    "constrained_online_v1/online_flow.py": "b62274e60a6de760ad034e98b0eee83aa0f0fb737021c5f3622694841812be77"
+  },
+  "synthetic_tokenizer_and_call_receipts": true,
+  "whole_live_manifest_admission_executed": false
+}

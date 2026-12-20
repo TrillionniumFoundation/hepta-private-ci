@@ -1,0 +1,26 @@
+{
+  "check_count": 4,
+  "checks": [
+    "only the causal-clock admission guard changed from preserved reviewed source",
+    "valid 128-call/96-slot artificial serial run unchanged, including observed refinements",
+    "prior version admits and revised version rejects ticket before its own initial dispatch",
+    "prior version admits and revised version rejects next initial before previous durable ticket"
+  ],
+  "earlier_27_checks_not_rerun": true,
+  "earlier_receipts_preserved_with_their_exact_sources": true,
+  "not_a_claim_of_independently_authenticated_timestamps_or_power_loss_durability": true,
+  "passed": true,
+  "previous_reconcile_sha256": "7f0f5e6c9e210f6a24bc62cd75ad35810e177c824c1213ff7c4e1f31eb88ed6f",
+  "real_model_calls": 0,
+  "real_scoring_targets_read": false,
+  "schema": "hepta.ndu.raw-online-causal-clock-delta-verification.v1",
+  "source_sha256": {
+    "constrained_controller/online_reconcile.py": "f3f2bfd011e342f8868b9cc8074a25e62fc27ae797b0d72b235f04cc6228c191",
+    "constrained_controller/verify_online_semantics.py": "c8a0d29ce5a1747726e755a2157e47c795fa342cb28da38dc50e3cc38fe501af",
+    "constrained_controller/verify_online_timing.py": "6319779a754973eba6309782e6a6860b6e34c46b1f185b4af703e91f06ebd587",
+    "constrained_online_v1/online_artifact_store.py": "30c99f7badf66fd3b7a5961f818a31068d8b765be7838ddfd3379b25c3802732",
+    "constrained_online_v1/online_contract.py": "e84cbf44fb2a171e05d3152bb71020ac2080847774895b430c2cb576d0625424",
+    "constrained_online_v1/online_flow.py": "b62274e60a6de760ad034e98b0eee83aa0f0fb737021c5f3622694841812be77"
+  },
+  "synthetic_calls": 128
+}

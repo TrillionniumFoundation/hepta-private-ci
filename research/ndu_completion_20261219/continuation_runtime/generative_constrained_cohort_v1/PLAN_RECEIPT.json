@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "result": {
+    "account": "sunfo",
+    "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "created_at": "2026-12-20T02:45:52.202492+00:00",
+    "digest": "11b451edf2c83bbde3706fcae55e193fbc2feb7f24ef7b41e32807166c9d9461",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-20T02:45:52.197309+00:00",
+          "observed_at": "2026-12-20T02:45:38.026696+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 14.171,
+      "observed_at": "2026-12-20T02:45:52.197528+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-20T02:45:52.202500+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "T4",
+      "artifacts": [
+        "ndu_text_constrained_cohort/ARCHIVE_MANIFEST.json",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_000.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_001.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_002.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_003.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_004.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_005.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_006.tar.gz",
+        "ndu_text_constrained_cohort/ORIGINAL_ARTIFACTS_007.tar.gz",
+        "ndu_text_constrained_cohort/OUTPUTS.json",
+        "ndu_text_constrained_cohort/PREDICTIONS_FIXED_BEFORE_SCORING.json",
+        "ndu_text_constrained_cohort/RUN_MANIFEST.json"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "sunfo",
+      "requested_provider": "colab",
+      "source_sha256": "1c080620bce591baf8fb2cbab135086f2555c0224a481e76e719e84c4c7ec9bb",
+      "timeout": 600
+    },
+    "lease_until": 1797735652.2024996,
+    "provider": "colab",
+    "provider_request_id": "hc-3ad6cae8464328f10ec7f94ae4498419ab765e9f",
+    "provision_key": "hc-3ad6cae8464328f10ec7f94ae4498419ab765e9f",
+    "receipts": {},
+    "request_id": "ndu-constrained96-ec2b-20261219-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/3ad6cae8464328f10ec7f94ae4498419ab765e9f1d144ca0093b4c61728d5289/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-20T02:45:52.202497+00:00"
+  }
+}

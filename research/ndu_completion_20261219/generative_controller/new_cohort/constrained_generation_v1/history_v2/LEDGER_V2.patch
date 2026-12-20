@@ -1,0 +1,65 @@
+--- a/run_cloud.py
++++ b/run_cloud.py
+@@ -20,6 +20,7 @@
+ os.environ["USE_TF"] = "0"
+ started, stage, records, attempts, store = time.perf_counter(), "admission", [], [], None
+ active_prepared, active_attempt = None, None
++call_started, persistence_started = None, None
+ manifest = {"schema": "hepta.ndu.constrained-text-runtime.v1", "source_sha256": SOURCE_SHA256,
+             "plan": PLAN, "input_count": len(INPUTS["packets"]), "python": platform.python_version(),
+             "platform": {"system": platform.system(), "release": platform.release(), "machine": platform.machine()},
+@@ -222,6 +223,7 @@
+         damaged, index, previous = packet["damaged_text"], packet["packet_index"], None
+         for action, seed_base in (("initial", generation["initial_seed_base"]), ("refine", generation["refinement_seed_base"])):
+             active_prepared, active_attempt = None, None
++            call_started, persistence_started = None, None
+             store.ensure_next_record_capacity()
+             prompt = ("Restore a short English kitchen-action caption. Each underscore is exactly one missing character. "
+                       "Preserve every visible character, every space, and the exact character count. "
+@@ -254,7 +256,10 @@
+ 
+             before.record()
+             decoded = active_prepared.generate(synchronized)
+-            active_attempt.update(active_prepared.execution_state)
++            active_attempt.update(active_prepared.execution_state, output_token_count=decoded["output_token_count"],
++                output_token_ids=decoded["output_token_ids"], raw_text_sha256=sha(decoded["raw_text"].encode("ascii")),
++                score_reduction_wall_seconds=decoded["score_reduction_wall_seconds"],
++                whole_output_validation_wall_seconds=decoded["whole_output_validation_wall_seconds"])
+             raw = decoded["raw_text"]
+             row = {**decoded, "packet_index": index, "experimental_split": packet["experimental_split"],
+                 "action": action, "prompt": prompt, "raw_text_sha256": sha(raw.encode("ascii")),
+@@ -265,6 +270,7 @@
+                 "effective_eos_token_ids": list(admission.eos_ids),
+                 "termination_record": termination_record(active_prepared.machine, decoded["output_token_ids"], raw, token_table_sha)}
+             persistence_started = time.perf_counter()
++            checkpoint("persist_output")
+             record_index = store.write_record(len(records), row)
+             store.refresh_archives()
+             next_records = records+[record_index]
+@@ -275,11 +281,14 @@
+                                   record_artifact=record_index["record_artifact"],
+                                   output_persistence_wall_seconds=time.perf_counter()-persistence_started)
+             checkpoint("generate")
++            active_prepared, active_attempt = None, None
++            call_started, persistence_started = None, None
+             print(json.dumps({"event": "constrained_generation_recorded", "packet_index": index, "action": action,
+                               "output_token_count": decoded["output_token_count"],
+                               "call_wall_seconds": row["generation_call_wall_seconds"]}), flush=True)
+             del decoded, row, tokens
+     assert len(records) == 192
++    checkpoint("finalize")
+     manifest["peak_cuda_allocated_bytes"] = torch.cuda.max_memory_allocated()
+     bindings = {name: sha((OUT/name).read_bytes()) for name in ("OUTPUTS.json", "TOKEN_BYTES.json",
+         "TOKENIZER_ADMISSION.json", "PROCESSOR_PREFLIGHT.json", "DECODER_SOURCE_MANIFEST.json", "INPUTS.json", "PLAN.json")}
+@@ -293,6 +302,11 @@
+         active_attempt.update(active_prepared.execution_state)
+         active_attempt["known_not_dispatched"] = not active_prepared.execution_state["model_dispatch_started"]
+         active_attempt["failed"] = True
++        failed_at = time.perf_counter()
++        active_attempt["failure_phase"] = stage
++        active_attempt["elapsed_since_call_start_to_failure_seconds"] = failed_at-call_started
++        if persistence_started is not None:
++            active_attempt["observed_output_persistence_until_failure_seconds"] = failed_at-persistence_started
+ finally:
+     manifest["max_rss_native_units"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+     try:

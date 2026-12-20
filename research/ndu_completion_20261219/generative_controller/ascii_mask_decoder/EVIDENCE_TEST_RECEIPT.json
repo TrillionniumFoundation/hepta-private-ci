@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "actual token offset replay and exact raw quotes",
+    "table identity required",
+    "multipart gzip preserves all 300 tied support entries",
+    "fixed archives and exact original members",
+    "model cache excluded",
+    "failed record bytes retained with no complete index",
+    "decoded and pre-dispatch archive capacity rejection"
+  ],
+  "failed": 0,
+  "gpu_calls": 0,
+  "initial_command": "python -m unittest test_token_evidence -v",
+  "model_calls": 0,
+  "passed": 5,
+  "remote_tasks": 0,
+  "schema": "hepta.ndu.ascii-mask-evidence-local-tests.v1",
+  "source_sha256": {
+    "EVIDENCE_SCHEMA.md": "7d49cb7bdf1de9957e873e71292c3fb163533d1ec89945d46898a884829a62b5",
+    "artifact_store.py": "405a520c4bf48ba5d7aa065163b2727e1fd454565e8dd0cb7da3e1c1198c756d",
+    "test_token_evidence.py": "d73980255092cf395fa1771b56ca53c88d2c5cc0eea57f02fd45f8dde873b26a",
+    "token_evidence.py": "c8e663aca42eb3aba92971620891397a4ec3465c0fd6dfdda19bae5521a5b66c"
+  },
+  "targeted_after_archive_placement_change": {
+    "command": "python -m unittest test_token_evidence.ArtifactStoreTests.test_multipart_gzip_roundtrip_preserves_all_ties_and_original_members -v",
+    "passed": 1,
+    "tests": 1
+  },
+  "tests": 5
+}

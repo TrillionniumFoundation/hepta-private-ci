@@ -66,7 +66,12 @@ CE 使用原评分器的 80 位 Decimal 计算并显示 18 位有效数字，属
 原有 `../continuation_theory/verify_resource_qp.py` 已实际执行：33 个四通道正定二次模型，
 2,112 个精确有理数目标差核对全部通过；独立 SLSQP 最大坐标误差
 `1.8761119380261704e-7`。结果为
-`../continuation_theory/RESOURCE_QP_RESULTS.json`，执行记录在本目录 `results`。
+`results/RESOURCE_QP_RESULTS.json`，执行记录在本目录 `results`。
+
+2026-12-20 合并 resource-control 研究线时保留了其原有
+`../continuation_theory/RESOURCE_QP_RESULTS.json`；本轮独立执行的结果迁入上述
+本轮目录。两次运行的全部数值、案例和源码身份完全相同，只有实测运行时长不同，
+各自的执行原件保持完整。
 这验证已声明的模型与数值实现；其中系数是数学例子，没有把它们冒充真实多模态生成动态。
 
 ## 接下来的科学问题

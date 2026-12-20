@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.ndu.readonly-lookup-failure.v1",
+  "tool": "h_view",
+  "args": {
+    "path": "ssh://rog/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/hepta_compute_base.py",
+    "content": "max_bytes|max-bytes",
+    "regex": true,
+    "context": 5
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "direct SSH original deadline expired; no automatic retry"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "mutation_requested": false,
+  "remote_processes_started": 0
+}

@@ -4,19 +4,31 @@
 
 ## 当前接续状态（2026-12-19）
 
-后续证据与已修复状态如下；下文早期批次的记录继续保留其发生时的范围。
+当前合并候选为 [PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660)，固定于 `aa7b639acd3b3708f004fc6ee0c9791af3797a39`，使必需 CI 可以在同一版本上完成。后续研究发布在 `research/ndu-resource-control-20261219-ec2b`；不以追加研究提交反复取消该 CI。下文早期批次记录保留其发生时的范围。
 
-- completion owner 已接上同步 model worker、真实异步 App Server 驱动和原生 CLI。最终语义候选通过同源 CLI 构建和 **166/166 包测试，0 skipped**；scoped fix、fmt、实际 Bazel lock update 均通过。机械修改已逐文件审阅，22 个发布文件的 Git blob 身份全部核对。原仓 GitHub CI 仍独立等待，不以包测试替代。
-- 12 个强凸读出臂及 3 个对照的原始文本均为 0/8 精确匹配；NDU 在 6 组配对中仅 2 组提高解码后的联合 CE。独立环境重跑有 71/960 文件出现 1 个数值单位的差异；固定原始 dual 后逐项解释，全部 960 原始载荷身份的重建及 7,800 项评分/汇总复核通过。
-- 已知输入边界投影保留所有缺失数值坐标，修复全部已知数值坐标；文本仅 centered-direct-MSE 达到 1/8，全部 NDU 臂仍为 0/8。保留所有原始与投影臂，没有按结果筛选赢家。
-- 新增有限时域生成/精修/停止的全局熵 NDU 推导、critic 一致误差界和 11 个冻结策略/终端变体。64 项控制器功能检查通过，12 类无效账本被拒绝；256 个有限模型、6,912 个完整策略值的独立枚举与 Bellman 结果一致。
-- Colab 第一轮因权重文件写入大小限制失败，原件和失败记录完整保留。第二轮使用同一固定模型和有界内存载入，实际完成 Tesla T4 上的 32 次生成，全部响应/成本已回收，runtime 已释放。任务墙钟 64.094911 秒、生成调用合计 15.898104 秒。历史评估 8 条上所有策略 0/8 精确恢复；投影后 missing-character accuracy 为零；refine 未提高质量。完整结果见 [真实生成第二轮](continuation_runtime/generative_text_pilot_v2/RESULTS_ZH.md)。
-- HIA 已有两部分同一原生小型质量核的编译及完成评估回执；本地独立复核已覆盖第一部分 256 个 native 输入，完整测量与费用账本仍在回收。其状态不能再描述为完全未执行 workload，也不能扩展为完整模型或任意输入机器语义证明。
+### 已完成并有原件的实现与实验
 
-- 原始证据回收已闭合：读出 1,001 个计算成员（含全部 12 个 NPZ checkpoint）、投影 1,953 个成员（含 1,920 个媒体文件）、原生门禁完整包，以及独立队列的官方 CSV/选择结果均逐项核验并保存 Library；见 [当前原件索引](continuation_runtime/CURRENT_ORIGINAL_RETENTION.json)。
-- 独立 96 条 caption 队列已按下载前协议选出 12 位新参与者，train/calibration/sealed_test 各 32 条，参与者互斥。192 次成对生成源及审查在 `4e64578318ccb55bbe2b5f2a1a1d719148a93ae3` 冻结；当前运行证据另记。条件指数矩 critic 的训练目标、7 特征、λ/η 菜单及先冻结测试决策再评分的流程已在 `041f5b5d6e18459fc515b83c17459416317e2202` 冻结。
+- completion owner 已接上同步 model worker、真实异步 App Server 驱动和原生 CLI。最终语义候选通过同源 CLI 构建和 **166/166 包测试，0 skipped**；scoped fix、fmt、实际 Bazel lock update 均通过。机械修改逐文件审阅，22 个发布文件的 Git blob 身份全部核对。必需 GitHub CI 仍 queued/pending，尚未通过。
+- 12 个强凸读出臂及 3 个对照的原始文本均为 0/8 精确匹配；NDU 在 6 组配对中仅 2 组提高解码后联合 CE。独立环境重跑有 71/960 文件出现 1 个数值单位的差异；固定原始 dual 后重建全部 960 个原始载荷身份，7,800 项评分及汇总复核通过。已知输入边界投影保留全部缺失数值坐标；文本仅 centered-direct-MSE 达到 1/8，全部 NDU 臂仍为 0/8。全部臂保留。
+- Colab 历史第二轮实际完成 T4 上 **32 次生成**，调用合计 15.898104 秒，任务 64.094911 秒，原件完整且 runtime 已释放。历史 8 条评估上全部策略为 0/8 精确恢复，refine 未改善质量。第一轮权重文件写入失败的原件也继续保留。[完整历史结果](continuation_runtime/generative_text_pilot_v2/RESULTS_ZH.md)。
+- 独立 **96 条 caption** 按下载前协议选出 12 位新参与者，train/calibration/sealed_test 各 32 条、参与者互斥。固定 Qwen3-0.6B 已在 Colab 完成 **192 次 initial/refine 调用**：调用合计 69.325237 秒、任务 118.462799 秒；192 个独立调用身份和原始响应全部核对并归档，runtime 已释放。封存 test 质量仍未评分。
+- 七维条件指数矩 critic 已按冻结菜单实际拟合 **36 个候选**、选择 12 个族，并固定 **23 个策略 × 32 条测试决策**。全部候选与校准比较保留；训练源码在实际拟合前冻结。主策略固定为 `ndu/known_projected/eta_1_256`，校准选择 λ=1。原始权重及全部决策见 [完整归档回执](generative_controller/actual_retention_v1/LIBRARY_RECEIPT.json)。
+- 新鲜在线比较已在 Colab 实际完成 **128 次调用**，共 96 个策略运行：主 NDU、always-initial、always-refine 各 32 条，三者都重新生成 initial；仅 always-refine 又调用 32 次 refine。调用合计 52.266401 秒，任务 101.753131 秒，所有调用/响应/成本原件已归档，runtime 已释放。主 NDU 和 always-initial 都为 32 次 initial、261 输出 token，不能据此宣称 NDU 有调用量或 token 优势；冷启动也不能当作策略时延收益。[原始执行](continuation_runtime/generative_online_v1)。
 
-详见 [读出与边界结果](convex_readout/RESULTS_ZH.md)、[生成组合理论](continuation_theory/GENERATIVE_PORTFOLIO_PROTOCOL_ZH.md)、[控制器复现](generative_controller/README.md)及 [原生门禁原件](continuation_runtime/native_capacity_v1/LIBRARY_RECEIPT.json)。16 个旧上下文均按开发数据报告；新的 participant 隔离文本集合已在下载前冻结选样协议。
+### 本轮理论推进
+
+- 有限时域生成/精修/停止控制给出全局熵 NDU、critic 一致误差界及完整账本。64 项功能检查、12 类账本拒绝、256 个有限模型及 6,912 个完整策略枚举已核对。
+- [语义桥接推导](continuation_theory/NDU_SEMANTIC_BRIDGE_ZH.md)区分原始 NDU 的偏好形成与当前固定风险参数模块，并给出完整策略改进的成本加权占用恒等式。64 个精确模型、4,096 个完整策略及 192 个单时点替换核对通过；错误地用旧策略边际之和替代新策略占用会产生反例。
+- [已拟合 gate 的全域分析](generative_controller/GATE_DOMAIN_PROOF_ZH.md)证明其理想实数版本在整个声明特征盒中都选择停止，最大动作优势为 −0.005260619644827749。4096/8192 定点映射也严格停止，最大部分和 15,757,312。该结论描述这一个已拟合 gate；不意味着未知真实最优策略总应停止，也不替代 HIA 实际机器执行。
+- [Merton 资源控制推导](continuation_theory/MERTON_RESOURCE_CONTROL_ZH.md)写出预算机会成本、风险和曲率项。完整 simplex 上的线性时间分配给出切换规则；同时缩放通道且 Q 正定时才得到 Q 度量投影的内部组合解。独立审阅通过，**33 个四通道正定模型、2,112 个精确 gap 恒等式**与独立 SLSQP 比较全部通过。全局价值误差界明确要求对应真实模型的全域残差与比较条件。
+
+### 正在闭合的下一组缺口
+
+严格 ASCII 生成器已完成有限状态、token 字节、终止和 tokenizer admission 的实现与阶段验证；实际 tokenizer/processor gate 及 constrained96 生成尚未执行。新的 `raw7` 与 `uncertainty10` 比较、完整 post-warper 有限支持及二进制64规范统计已在 `4cc7effc228c30db9fc5c4b1a67898d7ba214248` 和 `f8ee7c8915b87f12746ac9ebc7249dd4b133ad73` 冻结。其全部生成输出、权重和测试决策固定后，才开启共用 sealed test 评分。四位 test 参与者的结果将分别报告，不把 32 条 caption 当作 32 位独立参与者。
+
+HIA 已有两部分同一小型质量核的编译及完成评估回执；本地独立复核覆盖第一部分 256 个 native 输入。四个精确原始读取仍为 `HIA_OPERATION_UNKNOWN`，完整测量与费用账本尚未回收，不改写为通过或完全未执行。全模态自然语义、真实 encoder/decoder 参数更新及完整产品 CI 仍是独立验收项。
+
+原件索引现包含 8 个完整归档：读出、投影、原生门禁、独立队列、历史 V2、独立96生成、critic 与测试决策、新鲜在线执行。[当前原件索引](continuation_runtime/CURRENT_ORIGINAL_RETENTION.json)与[当前执行状态](continuation_runtime/CURRENT_RUNTIME_STATUS.json)记录每项精确身份与边界。原始失败、未改善结果和历史范围都保留。
 
 ## 一、最初审计批次的判断与交付（保留当时范围）
 

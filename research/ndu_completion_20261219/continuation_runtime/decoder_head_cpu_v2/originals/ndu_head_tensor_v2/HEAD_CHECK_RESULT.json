@@ -1,0 +1,28 @@
+{
+  "all_tensors_artificial": true,
+  "ambient_cpu_autocast_positive_control": "bfloat16",
+  "base_unchanged": true,
+  "device": "cpu",
+  "finite_difference_coordinates": 22,
+  "finite_difference_step": 0.001,
+  "finite_paths": 4,
+  "foundation_models_loaded": 0,
+  "independent_pairs": 16,
+  "isolated_head_law_bitwise_unchanged": true,
+  "limits": [
+    "No transformer, CUDA, tokenizer, independence, task-quality or actual decoder training validation."
+  ],
+  "maximum_absolute_head_gradient_difference": 0.00028011202812194824,
+  "maximum_absolute_paired_gradient_difference": 7.450580596923828e-08,
+  "passed": true,
+  "real_labels_read": false,
+  "rejected": [
+    "stale parameter version",
+    "altered selected log probability",
+    "probability underflow"
+  ],
+  "same_head_logp_replay_exact": true,
+  "schema": "hepta.ndu.frozen-head-tensor-check.v1",
+  "torch_version": "2.14.1+cpu",
+  "zero_b_preserves_base_and_has_gradient": true
+}
