@@ -111,7 +111,7 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 [HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md) 给出概率量化、value 误差和实际算术误差如何传到动作比较。当每个动作价值误差不超过 ε、唯一最优间隙严格大于 2ε 时，最优动作保持不变。近似 CE 的有限期误差和部署政策损失也有明确递推界。该补充没有声称新的 HIA 编译、全模型训练或加速结果。
 
-真实文本 decoder 的另一条执行证据见 [Colab T4 96 次约束生成](../generative_controller/constrained_generation_v2/RESULTS_ZH.md)：96 条原始 token/字节输出全部满足公开 mask，模型权重未更新；生成、准备和 actor 总成本分别保留。该实验使用此前的 96 个开发输入，与本节新增参与者的有限模型检验分开。
+真实文本 decoder 的另一条执行证据见 [Colab T4 96 次约束生成](../generative_controller/constrained_generation_v2/RESULTS_ZH.md)：96 条原始 token/字节输出全部满足公开 mask，模型权重未更新；生成、准备和 actor 总成本分别保留。[独立语义评分](../generative_controller/constrained_generation_v2/semantic_scores/RESULTS_ZH.md) 得到整句正确 0/96、开发测试切分缺字正确率 5.7705%。约 0.60 的 byte edit quality 含已知输入字符的贡献，不能解释为 60% 的缺字恢复。该实验使用此前的 96 个开发输入，与本节新增参与者的有限模型检验分开；其局部 FSA 也不等同于完整条件桥。
 
 ## 复现与原始权重
 
