@@ -14,6 +14,7 @@ main 与现有研究线的基准观察时间为 2026-12-20 00:22 UTC（纽约时
 | --- | --- | --- |
 | main 全树 | `47601b765ac1f6831bb0403a64cb42200729850b` | 取得全部 12,595 个 tracked file 的 Git 身份清单；没有将清单当逐文件语义审计 |
 | 当前真实媒体研究线 | `38a12d6bd2631c18ff9316236b129301fe766b10` | 读取当前状态、完整架构推导、单调 Y/Z 不变域独审、Signed32 Bellman 桥接；接续实际 F32 记录核验 |
+| 该线后续 12 个提交 | `ad814ad712698feffc099425c1bbc8e79be32475` | 按固定版本补审新状态、共享音频实际结果、同 CE 占用流协议及 Bellman/共享权重差距推导；没有用状态报告代替本轮模型重跑 |
 | 本轮研究线 | `research/ndu-output-control-20261214-3179` | 先固定源码与协议，再执行，完整成功/失败结果随增量推送；详见相邻目录 |
 | 原 native 资格 | `1d09b070c5e15400890483171d53275154f5d289` | 恢复原四 shard 的 20,878 个唯一测试结果和原 CI 终态；没有重做已完成协方差核验 |
 
@@ -55,9 +56,20 @@ g=r-\beta Y-\gamma Y|Y|+\kappa^\top Z.
 
 在非负归一倾斜核、已知费用、固定可测条件 law、有限非空动作和独立 STOP 等明确条件下，已有非空 `[-1,1]` 不变域及精确 Bellman 收缩系数 `q<=8/9`。其唯一固定点与可拼接策略类最优性成立。Q32 外包误差按 `e_k <= q e_{k+1}+(1+q)/2^32` 递推；不能把舍入映射本身称为同一严格收缩。
 
-Signed32 桥接进一步用物理概率保持 8 context × 4 modality 的 32 条质量承诺，而效用使用倾斜核；物理可达但 tilt=0 的行仍有质量与成本义务。完整有限公开历史允许拼接时，承诺状态 Bellman 给必要/充分递推及最优取到。当前 Rust 尚无这一完整 32 维 promise 状态，实际共享 NN 也未被证明能实现所有逐历史最优选择。
+Signed32 桥接进一步用物理概率保持 8 context × 4 modality 的 32 条质量承诺，而效用使用倾斜核；物理可达但 tilt=0 的行仍有质量与成本义务。完整有限公开历史允许拼接时，承诺状态 Bellman 给必要/充分递推及最优取到。新 `ad814ad7` 状态已包含 Rust 单步 Signed32 验证器及原有理分母接口，须计入开发进展；它们仍不等于完整 32 维 promise-state 全局求解器，实际共享 NN 也未被证明能实现所有逐历史最优选择。
 
 因此，剩余问题不能写成“没有任何非线性 NDU 理论”，也不能写成“一般 NDU 已全部解决”。连续模型误差、真实 conditional law/critic 误差、owner 成本误差，以及共享参数约束，仍需各自证据。
+
+### 3.3 新研究增量及本轮接续点
+
+固定 `ad814ad7` 相对 `38a12d6` 的 12 个提交，已有下列实质进展，后继工作直接复用：
+
+- 共享音频 64 维单扫实际生成整数 PCM 残差，严格 CE 增益约 `2.3676238723e-8`，该固定连续盒的剩余差距上界约 `1.8199565534e-8`。原 32 floor 均通过，但 P06_02 有 19 个发生质量下降、相对当前均值约 `-8.54255e-9`；其相对原 95899 底线仍有正余量。当前状态是 INTEGER_RESIDUAL_PROPOSED，尚待完整 F32 bias 与新树验收，保留模型仍为 677d/c836。
+- Signed32 单步 Rust 工程门在固定 c55ae 前像上已有 194 成功测试、55 必需叶。后来的 Rational32 单步接口保留每行原分母，不用 Q32 舍入破坏原 image/video 等号；其新 65 必需叶工程门不能借用旧 194 结果。
+- Bellman/共享权重桥已给同一真实可行域和共同收缩 q 下的差距界 `(2r+epsilon)/(1-q)`；特定域为 `18r+9epsilon`。r/epsilon 必须是实际全域界，当前没有这样的测量。有限时域及直接“松弛上界减网络下界”也已有推导，不重复记为本轮新定理。
+- 固定 677d 的同目标公共历史占用流矩阵已构造：360 变量、72 flow 加 40 alias 等式、360 最小概率与 32 原 floor 不等式，完整 8×73 叶及共同 Q32 中心均保留。目标是 pooled CE，不能换成每场景 CE 平均。原矩阵尚无实际 exp/log/LP 上界；本轮接续这一数值上界，而不重做矩阵构造。固定 root 下的真实 actor-input 别名可形成更紧子问题，其适用策略类须另列。
+
+上述跨分支事实分别以固定版本的原报告和协议为依据；本轮独立读报告不扩张为重新验证了那一分支的全部原媒体、工具链或 CI。
 
 ## 4. 本轮已经完成的具体闭合
 
@@ -131,7 +143,7 @@ dR=q^{*\top}dv+r^{*\top}dp+2\lambda^*d\delta.
 
 HIA 原生评估的原 job 为 `x230/1a290ca2320-774e-a3b4`。它先返回 unknown，直接原任务状态读取报告 SSH deadline expired；后续沿原身份恢复为 completed、outcome unchanged、planned_workload_complete/report_complete/termination_confirmed 全为 true。原 unknown 观察保留，逐例 measurements 仍在正常接收；未换请求键重复计算。完整 Core/object/ELF/build receipt/机器码证明 evidence 已随 `d83bc601217e122f26d674f722fa9d285a8e5d6d` 发布。
 
-原工具的四份细节读取仍有 page transport / final publication 的 unknown 观察，见 `../portfolio_execution/HIA_OPERATION_LOG.json`。已有独立本地 native 桥接不能改写这四个读取状态，也不需要等待它们才能推进实际 actor 训练。desktop 已实际确认 Python 3.12.3、Torch 2.14.1+cpu 与固定解释器身份；该 Torch 环境缺少 SciPy，因此组合实验使用单独依赖环境，模型实验保留原 Torch 环境。
+原工具细节读取保留 page transport / final publication 的 unknown 历史，见 `../portfolio_execution/HIA_OPERATION_LOG.json`。其中 evaluation receipt 的 2,142 原字节现已完整接收并核对服务端 SHA；cost ledger、measurements 的后续页及 native proof receipt 仍按原身份恢复。已有独立本地 native 桥接不能改写未收到的细节，也不需要等待它们才能推进实际 actor 训练。desktop 已实际确认 Python 3.12.3、Torch 2.14.1+cpu 与固定解释器身份；该 Torch 环境缺少 SciPy，因此组合实验使用单独依赖环境，模型实验保留原 Torch 环境。
 
 已授权的源码与实验增量直接推研究分支。原 `1d09` native 资格不能覆盖新 head；原 CI 的外部 RBE/编译超时等失败仍保留。main 合并门没有被跳过，也未用研究结果把部署状态改成 true。
 

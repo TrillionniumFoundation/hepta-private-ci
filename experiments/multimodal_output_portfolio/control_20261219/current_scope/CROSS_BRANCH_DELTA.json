@@ -1,0 +1,924 @@
+{
+  "schema": "hepta.ndu.cross-branch-source-delta.v1",
+  "base": "38a12d6bd2631c18ff9316236b129301fe766b10",
+  "head": "ad814ad712698feffc099425c1bbc8e79be32475",
+  "ahead": 12,
+  "behind": 0,
+  "changed_files": 228,
+  "diff_name_status_sha256": "08ab2f20f7bce1faf0e9b429ca0493782a0db69941d2ee8e14c9abc5b2dbdc0a",
+  "files": [
+    {
+      "status": "A",
+      "path": ".github/workflows/ndu-rational32-monotone-engineering-v1.yml"
+    },
+    {
+      "status": "A",
+      "path": ".github/workflows/ndu-shared-audio-exact-f32-v1.yml"
+    },
+    {
+      "status": "A",
+      "path": ".github/workflows/ndu-signed32-monotone-engineering-v1.yml"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+    },
+    {
+      "status": "M",
+      "path": "codex-rs/hepta-ndu/src/lib.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow.rs"
+    },
+    {
+      "status": "A",
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs"
+    },
+    {
+      "status": "M",
+      "path": "experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual/ACTUAL_STATUS_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/AFTER_FMT_FULL_IDENTITIES.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DATA_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DATA_REPORT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/EXACT_FMT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/FINALIZATION_TRANSPORT_NOTES.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/LOCAL_READER_EXECUTION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/ORIGINAL_INDEX.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/ORIGINAL_ZIP_GIT_UPLOAD.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/REPORT_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/Hepta_Agentd_Context_Lease_50544147317_Originals.zip"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/artifact_manifest.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/execution_receipt.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/junit.xml"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/23_build_codex.stderr"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/30_just_test.stderr"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/36_just_fix.stderr"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/after_fix/source.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/after_fmt/source.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/final/source.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_context.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_metadata.sha256"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_steps.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/reader/LOCAL_BINDINGS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/reader/audit_saved_data.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/FORMAT_PEER.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/after_fmt.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/postimages/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/preimages/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/BELLMAN_SHARED_WEIGHT_BRIDGE_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/EXACT_SCOPE_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/INDEPENDENT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/INDEPENDENT_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/INDEPENDENT_PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/bellman_shared_weight_bridge_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/AUTHOR_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/MAPPING.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/ORIGINAL_FLOORS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PEER_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PEER_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PEER_RECONSTRUCTED_STRICT_INPUT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PROBLEM_IDENTITY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/PROTOCOL_ROOT_COUNTS_EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/ROOT_SAVED_MATRIX_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/SAME_CE_OCCUPANCY_PROTOCOL.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/SAVED_DATA_REVIEW.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/audit_saved_mapping.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/audit_saved_mapping_root.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed677d_same_ce_occupancy_v1/history/SAME_CE_OCCUPANCY_PROTOCOL.initial.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/main_increment_47601b7_v1/REPORT_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/main_increment_47601b7_v1/REVIEW.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/AUTHOR_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/AUTHOR_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/INDEPENDENT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/INDEPENDENT_CHECK_GROUPS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/INDEPENDENT_REPORT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/PEER.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/PEER_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/READER_NEGATIVE_HISTORY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/ROOT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/SAVED_DENOMINATORS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/audit_q32_rounding.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/audit_saved_denominators.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_denominator_bridge_v1/independent_saved_fraction_check.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/PROTOCOL_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/RESOURCE_LEDGER.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/REVIEW_PACKAGE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/ROOT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/RUN_ACTIONS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/SOURCE_BINDINGS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/STATIC_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_ndu_actions_v1/run_rational32_monotone_ndu_ci.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/AUTHOR_STATIC_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/CONTRACT_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/LIB_EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/P06_SAVED_FIXTURE_READER.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/PEER_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/RATIONAL32_P06_SAVED_FIXTURE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/RATIONAL32_SOURCE_PEER_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/RATIONAL32_SOURCE_PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/REVIEW_PACKAGE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/ROOT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/rational32_monotone_step_v1/SOURCE_BINDING.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/BUDGET.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/CONTRACT.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/FAILURE_RECORD_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/INDEPENDENT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/INDEPENDENT_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/INDEPENDENT_PEER.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/INPUT_ROLES.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/PROGRESS_UNION_KEYS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/ROOT_TEXT_REVIEW.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/STATIC_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/core/audio_bias_exact.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/AUTHOR_PUBLICATION_INDEX.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/BANK_FILES.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/BUDGET.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/CAP_SCOPE_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/CONTRACT.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/EXECUTION_ROUTE.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/INPUT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/LOG_BUDGET.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_CARRIER_FINAL.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_CARRIER_FINAL_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_CARRIER_FINAL_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_IO_ORIGINAL.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_IO_ORIGINAL_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_IO_ORIGINAL_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_FINAL.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_FINAL_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_FINAL_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_ORIGINAL.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_ORIGINAL_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PEER_MATH_ORIGINAL_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PREPARATION_NEGATIVES.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/PROCESS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/ROOT_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/ROOT_SOURCE_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/ROOT_SYNTAX_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/RUN.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/RUNNER_DRAFT_FINAL_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/RUNNER_EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/SAVED_INPUT_RECONCILIATION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/SOURCE_LEDGER.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/STATIC_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/WHEELS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/collect_ci.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/RESIDUAL.i16le"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/recovery_decision.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/recovery_functional.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/recovery_manifest.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/recovery_quality.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/recovery_terminal.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/run_bound.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/shared_admission.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/shared_baseline.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/shared_candidate.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/shared_coefficients.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/evidence/shared_result.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/prepare_ci.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/runner.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_exact_f32_v1/runner/runner.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/GAP_EXACT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/GAP_PEER_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/GAP_PEER_WORDING_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/GAP_PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/RAW_PCM_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/RAW_PCM_EXECUTION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/REPORT_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/SAVED_DATA_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/SAVED_DATA_REVIEW.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/audit_raw_pcm.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/audit_saved_shared_audio.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/normal_artifacts.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/normal_jobs.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/ARTIFACT_MANIFEST.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/CANDIDATE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/COEFFICIENTS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/GAP.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/Hepta_Shared_Audio_50551487672_Originals.zip"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/RECEIPT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/RESULT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/originals/originals.zip.xz"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/reader_history/DESCRIPTOR_ASSUMPTION_FAILURE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/reader_history/STEP_SCHEMA_ASSUMPTION_FAILURE.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/reader_history/initial_descriptor_reader.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/actual/reader_history/initial_step_schema_reader.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/EXECUTION_PROTOCOL_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/INDEPENDENT_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/INDEPENDENT_DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/INDEPENDENT_PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/ROOT_REVIEW.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/RUN_ACTIONS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/FORMATTER_PEER_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/FORMATTER_PEER_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/FROZEN_RUN_RECONCILIATION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/FULL_ARTIFACT_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/NORMAL_ARTIFACTS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/NORMAL_JOBS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/NORMAL_LOG_RECEPTION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/ORIGINALS.zip"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/READER_ADAPTATION.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/REPORT_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/artifact_manifest.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/audit_saved_gate.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/execution_receipt.original.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/formatter.original.patch"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/formatter_postimage.rs.txt"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/actual/junit.original.xml"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/run_signed32_monotone_ndu_ci.py"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/AUTHOR_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/CONTRACT.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/DELIVERY.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/EXACT_DELTA.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/READING_LEDGER.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/ROOT_REVIEW_ZH.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/ROOT_SOURCE_CHECKS.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/SOURCE.patch"
+    }
+  ],
+  "qualification": "inventory_plus_explicit_source_scope_only; no_blanket_semantic_or_scientific_validation"
+}
