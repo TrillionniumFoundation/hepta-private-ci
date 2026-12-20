@@ -35,6 +35,12 @@ max-threads = 1
 max-threads = 2
 
 [[profile.default.overrides]]
+# Production keeps its encrypted-store startup deadline. Run the real
+# passphrase migration without competing with unrelated workspace tests.
+filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
+threads-required = 'num-test-threads'
+
+[[profile.default.overrides]]
 # Do not add new tests here
 filter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'
 slow-timeout = { period = "1m", terminate-after = 4 }
