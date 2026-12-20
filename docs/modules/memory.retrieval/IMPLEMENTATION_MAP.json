@@ -86,12 +86,36 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+          "symbol": "recall_with_engram"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The existing generated-input checks and generator receipts remain in place. recall_with_engram uses the two admitted populations before the original Rust engram settling and competition; the generated adapter preserves NativeBoundary as the typed Recall error. After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
     },
     {
       "operation": "observe_retrieval_assignment",
@@ -125,11 +149,32 @@
       "sourcePath": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
     },
     {
       "operation": "adapt_generation_bound_recall_to_canonical_shadow_v1",
@@ -287,6 +332,11 @@
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "nativeSymbol": "read_with_retrieval_context_and_learning",
       "state": "explicit_authenticated_retrieval_profile"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "nativeSymbol": "prepare_with_retrieval_context_and_learning",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "sourceObjects": [

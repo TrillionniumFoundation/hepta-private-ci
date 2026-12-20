@@ -64,6 +64,7 @@ impl ShadowRecallTurnReason {
                 }
                 RecallObservationReason::NoEligibleCandidates => "recall:no_eligible_candidates",
                 RecallObservationReason::NoLexicalMatch => "recall:no_lexical_match",
+                RecallObservationReason::NativeBoundary => "recall:native_boundary",
             },
             Self::BackendMissing => "backend_missing",
             Self::BackendUnavailable => "backend_unavailable",

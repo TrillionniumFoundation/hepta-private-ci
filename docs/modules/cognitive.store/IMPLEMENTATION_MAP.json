@@ -256,6 +256,81 @@
           "path": "hia/cognitive_retrieval_rank.hepta"
         }
       ]
+    },
+    {
+      "operation": "revalidate_memory_candidates",
+      "nativeSymbol": "revalidate_memory_candidates",
+      "sourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "state": "source_implemented_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::retrieval_rrf_is_deterministic_explainable_and_revalidated",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::retrieval_fails_closed_across_agent_and_workspace_scope",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generation_drift",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_owner_tests.rs::revalidation_preserves_real_owner_drift_order_without_appending_before_and_after_reopen",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_native_tests.rs",
+        "hia/tests/test_cognitive_revalidation_abi.py",
+        "hia/tests/cognitive_revalidation_original.py",
+        "hia/tests/fixtures/cognitive_revalidation/original.json",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_retrieval.rs.txt",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_model.rs.txt"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "owner_snapshot_bound_read_only_revalidation",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "symbol": "revalidate_memory_candidates_with_after_each",
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs"
+        },
+        {
+          "symbol": "revalidate_memory_candidate_tx",
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs"
+        },
+        {
+          "symbol": "revalidate",
+          "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native.rs"
+        },
+        {
+          "symbol": "cognitive_revalidation",
+          "path": "codex-rs/utils/hia-native/src/revalidation.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/cognitive_revalidation.hepta"
+        }
+      ],
+      "sourceSemantics": "With hia-native, only the complete post-query comparison delegates to HIA. Batch authorization, one ordered SQLite read transaction, actual head-revision priority and authorized explanation loading remain with CognitiveStore. The pure comparison preserves exact values, ordered citation identity, original drift priority and final eligibility without adding a total-length or citation-count cap. NativeBoundary returns explicitly and never selects the Rust comparison as fallback. SQLite commit, authoritative mutation, recovery, owner identity and physical-send final-use checks remain with their existing owners."
+    },
+    {
+      "operation": "shadow_recall",
+      "designOperation": "bounded_read_only_shadow_recall",
+      "nativeSymbol": "shadow_recall",
+      "sourcePath": "codex-rs/hepta-memory/src/recall.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "authority": "none",
+      "state": "source_implemented_partial_hia_opt_in_not_product_qualified",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory/src/recall_native.rs",
+          "symbol": "select"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_recall_decision.rs",
+          "symbol": "memory_recall_decision"
+        },
+        {
+          "path": "hia/memory_recall_decision.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-memory/src/recall_native_consumer_tests.rs",
+        "codex-rs/hepta-memory/src/recall_native_tests.rs",
+        "hia/tests/test_memory_recall_decision_abi.py"
+      ],
+      "sourceSemantics": "The existing shadow_recall API remains a pure read-only function. Rust retains request and scope admission, exact tokenization, identity validation, lifecycle and secret filtering, candidate-set construction, reason priority and observation digests. Under hia-native the admitted candidate frame delegates score, deterministic rank and source/total token-budget decisions to memory_recall_decision; the typed boundary checks the complete reply against the original candidates. Native refusal remains an explicit observation failure and never invokes Rust selection as fallback. No SQLite mutation, new writer, context attachment, external effect or current-product qualification is introduced."
     }
   ],
   "repositoryControlledGaps": [
@@ -316,6 +391,11 @@
       "sourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
       "nativeSymbol": "open_cognitive_runtime_after_generation_fence",
       "state": "default_fenced_store_open"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "nativeSymbol": "prepare_read",
+      "state": "source_composed_current_execution_and_activation_pending"
     }
   ],
   "sourceObjects": [

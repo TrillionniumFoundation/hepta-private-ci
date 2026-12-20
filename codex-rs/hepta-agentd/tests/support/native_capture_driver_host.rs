@@ -23,12 +23,34 @@ use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
-use crate::TestResult;
-use crate::effect;
-use crate::observer::Observer;
-use crate::owners::Signing;
-use crate::owners::digest;
-use crate::owners::{self};
+use super::TestResult;
+use super::effect;
+use super::observer::Observer;
+use super::owners::Signing;
+use super::owners::digest;
+use super::owners::{self};
+
+#[path = "native_capture_retrieval_profile.rs"]
+mod retrieval_profile;
+
+pub(super) struct PreparedRanker {
+    pub ranker: Arc<PinnedCognitiveRanker>,
+    pub expected_order: Vec<CognitiveContextItem>,
+    pub payload_digest: codex_hepta_types::Digest32,
+}
+
+pub(super) type EvaluatedRankerFactory =
+    fn(&Path, AgentId, u64, &[CognitiveContextItem]) -> TestResult<PreparedRanker>;
+
+enum ObjectiveEntry {
+    ExistingFixture,
+    PublicIngress,
+}
+
+pub(super) struct ObjectivePublication {
+    pub record_digest: codex_hepta_types::Digest32,
+    pub chain_digest: codex_hepta_types::Digest32,
+}
 
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
@@ -36,16 +58,83 @@ pub(super) struct DriverHost {
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
+    pub replay_source: Arc<CognitiveStore>,
+    pub replay_source_use: SharedExperienceUseV1,
     pub original: NativeTerminalDecisionV1,
+    pub objective_owner: Option<Arc<super::objective_owner::ObjectiveOwner>>,
+    pub objective_publication: Option<ObjectivePublication>,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
+    pub evaluated_ranker: Option<Arc<PinnedCognitiveRanker>>,
+    pub learned_context_order: Vec<CognitiveContextItem>,
+    pub initial_recall_order: Vec<CognitiveContextItem>,
+    pub ranker_payload_digest: Option<codex_hepta_types::Digest32>,
+    pub retained_retrieval_context: Option<RetrievalExecutionContextV1>,
     registry: FleetRegistry,
+    retrieval_enabled: bool,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_profile(base_url, false, None, false).await
+    }
+
+    pub async fn start_with_retrieval(base_url: &str) -> TestResult<Self> {
+        Self::start_profile(base_url, true, None, false).await
+    }
+
+    pub async fn start_with_evaluated_ranker(
+        base_url: &str,
+        factory: EvaluatedRankerFactory,
+    ) -> TestResult<Self> {
+        Self::start_profile(base_url, true, Some(factory), false).await
+    }
+
+    /// The original Generator signs the exact query/Memory action domain before
+    /// the physical request. No post-hoc relabeling of read/abstain records.
+    pub async fn start_with_context_action_ranker(
+        base_url: &str,
+        factory: EvaluatedRankerFactory,
+    ) -> TestResult<Self> {
+        Self::start_profile(base_url, true, Some(factory), true).await
+    }
+
+    pub async fn start_with_objective(base_url: &str) -> TestResult<Self> {
+        Self::start_profile_with_entry(
+            base_url,
+            /*retrieval_enabled*/ true,
+            /*evaluated*/ None,
+            /*context_actions*/ false,
+            ObjectiveEntry::PublicIngress,
+        )
+        .await
+    }
+
+    async fn start_profile(
+        base_url: &str,
+        retrieval_enabled: bool,
+        evaluated: Option<EvaluatedRankerFactory>,
+        context_actions: bool,
+    ) -> TestResult<Self> {
+        Self::start_profile_with_entry(
+            base_url,
+            retrieval_enabled,
+            evaluated,
+            context_actions,
+            ObjectiveEntry::ExistingFixture,
+        )
+        .await
+    }
+
+    async fn start_profile_with_entry(
+        base_url: &str,
+        retrieval_enabled: bool,
+        evaluated: Option<EvaluatedRankerFactory>,
+        context_actions: bool,
+        objective_entry: ObjectiveEntry,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -118,10 +207,20 @@ impl DriverHost {
             ResourceBudget::local_default(),
         )?)?;
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
+        // A cancelled pre-launch preparation has no provider or daemon effects.
+        // Use only the original Fleet transition owner to allocate the next
+        // legal process incarnation required by independent model selection.
+        let body_generation = if evaluated.is_some() {
+            registry.compare_and_transition(&agent, 1, AgentLifecycle::Stopped)?;
+            registry.compare_and_transition(&agent, 2, AgentLifecycle::Starting)?;
+            3
+        } else {
+            1
+        };
         let config = AgentdConfig::load(
             fleet_path,
             agent.clone(),
-            1,
+            body_generation,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -129,28 +228,48 @@ impl DriverHost {
         )?;
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
-        let (writer, signing) = owners::learning(
-            &canonical.join("learning"),
-            owners::WitnessMode::Writable,
-            now,
-        )?;
+        let objective_source = match objective_entry {
+            ObjectiveEntry::ExistingFixture => None,
+            ObjectiveEntry::PublicIngress => Some(Arc::new(
+                super::objective_source::ObjectiveSource::new(now)?,
+            )),
+        };
+        let (writer, signing) = if let Some(source) = &objective_source {
+            owners::learning_with_objective(
+                &canonical.join("learning"),
+                owners::WitnessMode::Writable,
+                now,
+                digest("native-ledger-binding"),
+                source.objective_digest,
+            )?
+        } else {
+            owners::learning(
+                &canonical.join("learning"),
+                owners::WitnessMode::Writable,
+                now,
+            )?
+        };
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
-            1,
+            body_generation,
             Arc::clone(&signing.verifier),
-            AgentdIntuitionPolicyPinsV2 {
-                policy_profile_digest: digest("native-policy-profile"),
-                policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
-                objective_class_digest: digest("native-objective-class"),
-                model_artifact_digest: digest("native-model"),
-                scorer_contract_digest: digest("native-scorer"),
-                calibration_artifact_digest: digest("native-calibration"),
-                ood_artifact_digest: digest("native-ood"),
-                risk_rule_digest: digest("native-risk-rule"),
-                rng_owner_digest: None,
+            if objective_source.is_some() {
+                super::objective_policy::pins(&super::objective_policy::profile()?)?
+            } else {
+                AgentdIntuitionPolicyPinsV2 {
+                    policy_profile_digest: digest("native-policy-profile"),
+                    policy_digest: digest("native-policy"),
+                    policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
+                    objective_class_digest: digest("native-objective-class"),
+                    model_artifact_digest: digest("native-model"),
+                    scorer_contract_digest: digest("native-scorer"),
+                    calibration_artifact_digest: digest("native-calibration"),
+                    ood_artifact_digest: digest("native-ood"),
+                    risk_rule_digest: digest("native-risk-rule"),
+                    rng_owner_digest: None,
+                }
             },
             Arc::clone(&learning),
         )?);
@@ -177,16 +296,84 @@ impl DriverHost {
         )?;
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             agent.clone(),
-            1,
+            body_generation,
             replay,
             learning,
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
             4,
         )?;
         let config = config
-            .with_intuition_policy_host(policy_host)?
+            .with_intuition_policy_host(Arc::clone(&policy_host))?
             .with_shared_terminal_runtime(bootstrap)?;
-        let policy = seed_replay(&source, &consumer).await?;
+        let mut evaluated_ranker = None;
+        let mut learned_context_order = Vec::new();
+        let mut initial_recall_order = Vec::new();
+        let mut ranker_payload_digest = None;
+        let mut retained_retrieval_context = None;
+        let mut objective_owner = None;
+        let config = if let Some(source) = objective_source {
+            let seed = CognitiveStore::open(&record.layout).await?;
+            let memory = super::objective_memory::seed(
+                &seed,
+                &canonical,
+                now,
+                body_generation,
+                source.objective_digest,
+            )
+            .await?;
+            retained_retrieval_context = Some(memory.current.current(&agent, body_generation)?);
+            initial_recall_order = vec![memory.evidence.context_item.clone()];
+            let owner = Arc::new(super::objective_owner::ObjectiveOwner::new(
+                Arc::clone(&source),
+                memory.evidence,
+                Arc::clone(&policy_host),
+                Arc::clone(&signing),
+                now,
+            )?);
+            drop(seed);
+            let config = config
+                .with_cognitive_retrieval_mode(CognitiveRetrievalMode::HnmfRequired)
+                .with_cognitive_retrieval_context(memory.current)?
+                .with_cognitive_retrieval_learning(memory.learning)?;
+            let config = source.configure(config, &canonical).await?;
+            let config = owner.configure(config, &canonical)?;
+            objective_owner = Some(owner);
+            config
+        } else if retrieval_enabled {
+            let seed = CognitiveStore::open(&record.layout).await?;
+            let (current, retrieval, items) = if evaluated.is_some() {
+                retrieval_profile::enroll_ranked(&seed, &canonical, now, body_generation).await?
+            } else {
+                let (current, retrieval) =
+                    retrieval_profile::enroll(&seed, &canonical, now).await?;
+                (current, retrieval, Vec::new())
+            };
+            let mut config = config;
+            if let Some(factory) = evaluated {
+                let selected = factory(
+                    &canonical.join("evaluated-ranker"),
+                    agent.clone(),
+                    body_generation,
+                    &items,
+                )?;
+                ranker_payload_digest = Some(selected.payload_digest);
+                initial_recall_order = items;
+                learned_context_order = selected.expected_order;
+                evaluated_ranker = Some(Arc::clone(&selected.ranker));
+                config = config.with_cognitive_ranker(selected.ranker)?;
+            }
+            retained_retrieval_context = Some(current.current(&agent, body_generation)?);
+            // The real daemon owns this CognitiveStore after startup.
+            drop(seed);
+            config
+                .with_cognitive_retrieval_mode(CognitiveRetrievalMode::HnmfRequired)
+                .with_cognitive_retrieval_context(current)?
+                .with_cognitive_retrieval_learning(retrieval)?
+        } else {
+            config
+        };
+        let replay_source_use = seed_replay(&source, &consumer).await?;
+        let policy = replay_source_use.policy_id().clone();
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -216,9 +403,15 @@ impl DriverHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
-        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent.clone(),
+            body_generation,
+        )?;
+        let mut promoted = false;
+        let mut last_health = None;
+        let mut last_health_error = None;
         tokio::time::timeout(Duration::from_secs(10), async {
-            let mut promoted = false;
             loop {
                 if runtime.is_finished() {
                     return Err(format!(
@@ -227,53 +420,196 @@ impl DriverHost {
                     )
                     .into());
                 }
-                if let Ok(health) = client.health().await {
-                    if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
-                        promoted = true;
+                match client.health().await {
+                    Ok(health) => {
+                        last_health = Some(health.clone());
+                        last_health_error = None;
+                        if health.promotion_ready && !promoted {
+                            registry.compare_and_transition(&agent, body_generation, AgentLifecycle::Running)?;
+                            promoted = true;
+                        }
+                        if health.ready {
+                            return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                        }
                     }
-                    if health.ready {
-                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
-                    }
+                    Err(error) => last_health_error = Some(error.to_string()),
                 }
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
-        let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+        .await
+        .map_err(|error| {
+            format!(
+                "actual Agentd readiness exceeded 10s: {error}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}"
+            )
+        })??;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            if retrieval_enabled { 3 } else { 2 },
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
-            generation: 1,
+            generation: body_generation,
             model: "mock-model".into(),
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let mut objective_publication = None;
+        let (original, intelligence) = if let Some(owner) = &objective_owner {
+            use codex_hepta_types::Digest32;
+            use std::str::FromStr;
+            let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
+                .call(SharedTerminalRuntimeRequestV1::Snapshot)
+                .await?
+            else {
+                return Err("original Objective predecessor Snapshot missing".into());
+            };
+            if !snapshot.records().is_empty() {
+                return Err("Objective writer was not fresh".into());
+            }
+            owner.arm_original_predecessor(snapshot.head_digest)?;
+            // This public ingress publishes the authenticated RunStart and runs
+            // Objective/NDU/Neuron/Prompt/Intuition/Context/Evaluation. There is
+            // no fixture run_start, context attachment, or Decision append here.
+            let ObjectiveStartOutcome::Admitted { receipt } = client
+                .objective_start(owner.source.request(&identity)?)
+                .await?
+            else {
+                return Err("real ObjectiveStart was not admitted".into());
+            };
+            let published = owner.published()?;
+            if receipt.disposition != "canonical_ready"
+                || receipt.idempotent
+                || receipt.run_id != published.record.snapshot.run_id.as_str()
+                || receipt.objective_digest
+                    != published.record.snapshot.objective_digest.to_string()
+                || receipt.hard_constraint_digest
+                    != published.record.snapshot.hard_constraint_digest.to_string()
+            {
+                return Err(
+                    "actual Objective publication did not complete all canonical owners".into(),
+                );
+            }
+            let record_digest = Digest32::from_str(&receipt.publication_digest)?;
+            let chain_digest = Digest32::from_str(&receipt.chain_digest)?;
+            if record_digest.is_zero() || chain_digest.is_zero() {
+                return Err("actual Objective publication lacks durable receipt".into());
+            }
+            let attached = client
+                .run_status(receipt.run_id.clone())
+                .await?
+                .ok_or("canonical run owner did not retain the Objective run")?;
+            let context_digest = attached
+                .context_digest
+                .clone()
+                .ok_or("canonical run lacks its actual context")?;
+            let envelope_digest = attached
+                .compilation_receipt_digest
+                .clone()
+                .ok_or("canonical run lacks its actual compilation receipt")?;
+            if attached.phase != AgentRunPhase::ContextAttached
+                || context_digest != published.expected.context_digest.to_string()
+                || Digest32::from_str(&envelope_digest)?.is_zero()
+            {
+                return Err("actual run/context receipt differs from owner composition".into());
+            }
+            objective_publication = Some(ObjectivePublication {
+                record_digest,
+                chain_digest,
+            });
+            (
+                published.original,
+                NativeIntelligenceRunBinding {
+                    run_id: receipt.run_id,
+                    expected_revision: attached.revision,
+                    context_digest,
+                    envelope_digest,
+                },
+            )
+        } else if context_actions {
+            admit_context_action(
+                &handle,
+                &signing,
+                &identity,
+                &registry,
+                "context-action-first",
+                "kumquat",
+                &initial_recall_order,
+                0,
+            )
+            .await?
+        } else {
+            admit(
+                &handle,
+                &signing,
+                &identity,
+                &registry,
+                "capture-first",
+                "read",
+            )
+            .await?
+        };
         Ok(Self {
             root,
             identity,
             handle,
             signing,
             policy,
+            replay_source: source,
+            replay_source_use,
             original,
+            objective_owner,
+            objective_publication,
             intelligence,
             driver,
+            evaluated_ranker,
+            learned_context_order,
+            initial_recall_order,
+            ranker_payload_digest,
+            retained_retrieval_context,
             registry,
+            retrieval_enabled,
             runtime,
             issuer,
         })
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {
+        self.admit_named("capture-recovery").await
+    }
+
+    pub async fn admit_named(&mut self, name: &str) -> TestResult<()> {
+        self.admit_named_action(name, "read").await
+    }
+
+    pub async fn admit_named_action(&mut self, name: &str, action: &str) -> TestResult<()> {
         let (original, intelligence) = admit(
             &self.handle,
             &self.signing,
             &self.identity,
             &self.registry,
-            "capture-recovery",
+            name,
+            action,
+        )
+        .await?;
+        self.original = original;
+        self.intelligence = intelligence;
+        Ok(())
+    }
+
+    pub async fn admit_named_context_action(&mut self, name: &str, index: usize) -> TestResult<()> {
+        let (original, intelligence) = admit_context_action(
+            &self.handle,
+            &self.signing,
+            &self.identity,
+            &self.registry,
+            name,
+            "kumquat",
+            &self.initial_recall_order,
+            index,
         )
         .await?;
         self.original = original;
@@ -288,7 +624,7 @@ impl DriverHost {
                 maximum_in_flight: 1,
             },
             prompt: "Return the qualification response.".into(),
-            context_query: None,
+            context_query: self.retrieval_enabled.then(|| "kumquat".to_string()),
             intelligence: self.intelligence.clone(),
         }
     }
@@ -318,6 +654,43 @@ impl DriverHost {
         Ok(snapshot.records().to_vec())
     }
 
+    /// The two physical effects and their independent Observer ACKs must have
+    /// completed before this fixture method is called. The original Fleet
+    /// owner retires the process; the runtime's existing task host joins every
+    /// required service before the next process can acquire the same writer.
+    pub async fn shutdown_preserving_files(self) -> TestResult<PathBuf> {
+        let current = self.registry.load_agent(&self.identity.agent_id)?.lifecycle;
+        if current.lifecycle != AgentLifecycle::Running {
+            return Err("physical parent must finish in its original Running state".into());
+        }
+        let draining = self.registry.compare_and_transition(
+            &self.identity.agent_id,
+            current.generation,
+            AgentLifecycle::Draining,
+        )?;
+        drain_current_runtime(&self.identity).await?;
+        self.registry.compare_and_transition(
+            &self.identity.agent_id,
+            draining.generation,
+            AgentLifecycle::Stopped,
+        )?;
+        match self.runtime.await? {
+            Err(AgentdError::GenerationFenced(_)) => {}
+            observed => {
+                return Err(format!(
+                    "original Fleet retirement did not fence and join runtime: {observed:?}"
+                )
+                .into());
+            }
+        }
+        // Both completed physical turns were already ACKed. The fixture's
+        // otherwise idle external authorization endpoint retains no new work.
+        self.issuer.abort();
+        let _ = self.issuer.await;
+        require_runtime_owner_locks_released(&self.identity)?;
+        Ok(self.root.keep())
+    }
+
     pub async fn shutdown(self) {
         self.runtime.abort();
         let _ = self.runtime.await;
@@ -326,12 +699,66 @@ impl DriverHost {
     }
 }
 
+/// Await the existing owner acknowledgement before the Fleet stop fence.
+/// A joined outer task does not acknowledge separately spawned inner owners.
+pub(super) async fn drain_current_runtime(identity: &AgentdIdentity) -> TestResult<()> {
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id.clone(),
+        identity.spawn_generation,
+    )?;
+    tokio::time::timeout(Duration::from_secs(10), async {
+        loop {
+            let observed = client.drain().await?;
+            if observed.lifecycle != AgentLifecycle::Draining
+                || observed.fenced
+                || !observed.admission_closed
+            {
+                return Err("original runtime drain did not close current admission".into());
+            }
+            if observed.drained {
+                if observed.running_turns != 0 {
+                    return Err("original runtime acknowledged drain with running turns".into());
+                }
+                return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+            }
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+    })
+    .await
+    .map_err(|error| format!("original runtime drain acknowledgement exceeded 10s: {error}"))?
+}
+
+/// Probe existing files after the original runtime has joined. This never
+/// unlinks a lock, opens another store, or certifies an external effect.
+pub(super) fn require_runtime_owner_locks_released(identity: &AgentdIdentity) -> TestResult<()> {
+    let paths = [
+        identity.layout.writer_lock().to_path_buf(),
+        identity.run_root.join("prompt-runtime/prompt-runtime.lock"),
+    ];
+    for path in paths {
+        let owner_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&path)?;
+        owner_lock.try_lock().map_err(|error| {
+            format!(
+                "original runtime owner lock remains held: {}: {error}",
+                path.display()
+            )
+        })?;
+        owner_lock.unlock()?;
+    }
+    Ok(())
+}
+
 async fn admit(
     handle: &SharedTerminalRuntimeHandleV1,
     signing: &Signing,
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
+    action: &str,
 ) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
@@ -339,7 +766,78 @@ async fn admit(
     else {
         return Err("Snapshot reply".into());
     };
-    let decision = owners::decision(name)?;
+    let mut decision = owners::decision(name)?;
+    decision.selected_candidate_id = owners::id(action)?;
+    if !decision
+        .candidate_ids
+        .contains(&decision.selected_candidate_id)
+    {
+        return Err("fixture action is outside the original complete candidate set".into());
+    }
+    admit_decision(
+        handle, signing, identity, registry, name, decision, snapshot,
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn admit_context_action(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+    query: &str,
+    items: &[CognitiveContextItem],
+    index: usize,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+    use codex_hepta_learning_ledger::candidate_ids_digest_v2;
+    use codex_hepta_learning_ledger::candidate_order_digest_v2;
+    let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
+        .call(SharedTerminalRuntimeRequestV1::Snapshot)
+        .await?
+    else {
+        return Err("original Snapshot reply".into());
+    };
+    let actions = items
+        .iter()
+        .map(cognitive_action_id)
+        .collect::<Result<Vec<_>, _>>()?;
+    let selected = actions
+        .get(index)
+        .ok_or("unknown original Memory choice")?
+        .clone();
+    let mut decision = owners::decision(name)?;
+    decision.candidate_ids = actions.clone();
+    decision.candidate_ids.push(owners::id("abstain")?);
+    decision.selected_candidate_id = selected;
+    decision.completeness.state_digest =
+        codex_hepta_types::Digest32::of_bytes(cognitive_sensor_id(query)?.as_str().as_bytes());
+    decision.completeness.candidates_digest = candidate_ids_digest_v2(&decision.candidate_ids);
+    decision.completeness.canonical_order_digest =
+        candidate_order_digest_v2(&decision.candidate_ids);
+    decision.completeness.candidate_count = decision.candidate_ids.len().try_into()?;
+    let context = CognitiveRankEvaluationContextV1 {
+        decision_id: decision.record_id.clone(),
+        query: query.to_owned(),
+        items: items.to_vec(),
+    };
+    decision.support_digest = cognitive_rank_context_digest_v1(&[context])?;
+    admit_decision(
+        handle, signing, identity, registry, name, decision, snapshot,
+    )
+    .await
+}
+
+async fn admit_decision(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+    decision: codex_hepta_learning_ledger::ProductionDecisionV2,
+    snapshot: Box<codex_hepta_learning_ledger::LedgerSnapshot>,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let evidence = signing.sign(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
@@ -382,7 +880,7 @@ async fn admit(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        identity.spawn_generation,
     )?;
     let admitted = client.run_start(run.clone()).await?;
     let attached = client
@@ -417,7 +915,7 @@ async fn admit(
 async fn seed_replay(
     source: &CognitiveStore,
     consumer: &FederationConsumerAccess,
-) -> TestResult<Sha256Digest> {
+) -> TestResult<SharedExperienceUseV1> {
     let access = CognitiveAccess::agent_private(source.owner_agent_id().clone());
     let seconds = i64::try_from(owners::now_ms()? / 1_000)?;
     let citation = source
@@ -465,5 +963,77 @@ async fn seed_replay(
             0,
         )
         .await?;
-    Ok(granted.policy_id().clone())
+    Ok(granted)
+}
+
+#[cfg(test)]
+mod retirement_tests {
+    use super::*;
+
+    fn fixture() -> TestResult<(
+        tempfile::TempDir,
+        AgentdIdentity,
+        std::fs::File,
+        std::fs::File,
+    )> {
+        let root = tempfile::tempdir()?;
+        let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
+        let fleet_root = HeptaFleetRoot::parse(root.path().join("fleet"))?;
+        let layout = fleet_root.layout().agent(&agent_id);
+        let identity = AgentdIdentity {
+            agent_id,
+            workspace: root.path().join("workspace"),
+            home_root: layout.home_root().to_path_buf(),
+            run_root: layout.run_root().to_path_buf(),
+            control_socket: layout.agentd_control_socket().to_path_buf(),
+            app_server_socket: layout.app_server_socket().to_path_buf(),
+            layout,
+            spawn_generation: 1,
+            fleet_root: fleet_root.as_path().to_path_buf(),
+            resources: ResourceBudget::local_default(),
+        };
+        let writer_path = identity.layout.writer_lock();
+        let prompt_path = identity.run_root.join("prompt-runtime/prompt-runtime.lock");
+        for path in [writer_path, prompt_path.as_path()] {
+            std::fs::create_dir_all(path.parent().ok_or("lock parent missing")?)?;
+        }
+        let writer = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(writer_path)?;
+        let prompt = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(prompt_path)?;
+        Ok((root, identity, writer, prompt))
+    }
+
+    #[test]
+    fn retirement_probe_rejects_a_live_prompt_runtime_owner() -> TestResult<()> {
+        let (_root, identity, _writer, prompt) = fixture()?;
+        prompt.try_lock()?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        prompt.unlock()?;
+        require_runtime_owner_locks_released(&identity)?;
+        assert_eq!(prompt.metadata()?.len(), 0);
+        Ok(())
+    }
+
+    #[test]
+    fn retirement_probe_requires_daemon_release_and_both_existing_lock_files() -> TestResult<()> {
+        let (_root, identity, writer, prompt) = fixture()?;
+        writer.try_lock()?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        writer.unlock()?;
+        require_runtime_owner_locks_released(&identity)?;
+        drop(prompt);
+        let prompt_path = identity.run_root.join("prompt-runtime/prompt-runtime.lock");
+        std::fs::remove_file(&prompt_path)?;
+        assert!(require_runtime_owner_locks_released(&identity).is_err());
+        assert!(!prompt_path.exists());
+        assert_eq!(writer.metadata()?.len(), 0);
+        Ok(())
+    }
 }

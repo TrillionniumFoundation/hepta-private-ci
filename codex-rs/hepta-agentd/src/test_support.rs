@@ -61,11 +61,22 @@ pub struct SeededMemory {
     expected_revision: u64,
 }
 
+impl SeededMemory {
+    pub fn memory_id(&self) -> &StableMemoryId {
+        &self.memory_id
+    }
+
+    pub fn revision(&self) -> u64 {
+        self.expected_revision
+    }
+}
+
 pub struct CognitiveTestHost {
     _root: PathBuf,
     agent_id: AgentId,
     layout: HeptaAgentLayout,
     store: Arc<CognitiveStore>,
+    state: Arc<AgentdState>,
     cancellation: CancellationToken,
     control_task: Option<JoinHandle<Result<(), crate::AgentdError>>>,
     app_server_task: Option<JoinHandle<std::io::Result<()>>>,
@@ -201,6 +212,7 @@ impl CognitiveTestHost {
             agent_id,
             layout: identity.layout,
             store,
+            state,
             cancellation,
             control_task: Some(control_task),
             app_server_task: Some(app_server_task),
@@ -213,6 +225,46 @@ impl CognitiveTestHost {
 
     pub fn control_socket(&self) -> &Path {
         self.layout.agentd_control_socket()
+    }
+
+    /// Read this fixture's real owner cut for a generation-bound retrieval profile.
+    pub async fn retrieval_owner_snapshot(
+        &self,
+    ) -> TestResult<codex_hepta_memory::DurableCognitiveSnapshot> {
+        Ok(self
+            .store
+            .lane_c_snapshot(
+                &CognitiveAccess::agent_private(self.agent_id.clone()),
+                &CognitiveScope::AgentPrivate,
+                now_seconds()?,
+            )
+            .await?)
+    }
+
+    /// Enroll one explicit current profile and durable learning owner in this
+    /// temporary test host. Requests still use the ordinary control socket.
+    pub fn attach_retrieval_learning(
+        &mut self,
+        current: Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        sink: Arc<crate::CognitiveRetrievalLearningSink>,
+    ) -> TestResult<()> {
+        if self.state.cognitive_retrieval_context.get().is_some()
+            || self.state.cognitive_retrieval_learning.get().is_some()
+        {
+            return Err("retrieval learning fixture already enrolled".into());
+        }
+        current
+            .current(&self.agent_id, /*body_generation*/ 1)?
+            .validate()?;
+        self.state
+            .cognitive_retrieval_context
+            .set(current)
+            .map_err(|_| "retrieval context already enrolled")?;
+        self.state
+            .cognitive_retrieval_learning
+            .set(sink)
+            .map_err(|_| "retrieval learning writer already enrolled")?;
+        Ok(())
     }
 
     pub async fn seed_verified_memory(
@@ -303,7 +355,8 @@ impl CognitiveTestHost {
     pub async fn shutdown(mut self) {
         self.cancellation.cancel();
         if let Some(task) = self.control_task.take() {
-            task.abort();
+            // Let the real server collect admitted connections under their
+            // existing envelopes before releasing the host's writer owners.
             let _ = task.await;
         }
         if let Some(task) = self.app_server_task.take() {

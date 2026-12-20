@@ -248,3 +248,14 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-ndu:__pkg__"],
 )
+
+filegroup(
+    name = "memory_recall_decision_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "tests/fixtures/memory_recall_decision/original.json",
+        "tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "tests/fixtures/memory_recall_decision/recall_original.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)

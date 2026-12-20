@@ -2,6 +2,42 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
+        link_native("objective_timestamp");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
+        link_native("artifact_lifecycle");
+    }
+    if std::env::var_os("CARGO_FEATURE_LEDGER_VALIDATION").is_some() {
+        link_native("ledger_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_PREFERENCE").is_some() {
+        link_native("ndu_preference");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_AGGREGATION").is_some() {
+        link_native("ndu_aggregation");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
+        link_native("cognitive_revalidation");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_RECALL_DECISION").is_some() {
+        link_native("memory_recall_decision");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
+        link_native("tabular_cell_bounds");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_STATISTICS").is_some() {
+        link_native("tabular_statistics");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
+        link_native("cognitive_learned_order");
+    }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
+        link_native("tabular_grid_lookup");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CANDIDATE_ADMISSION").is_some() {
+        link_native("memory_candidate_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
         link_native("knowledge_query_rules");
     }

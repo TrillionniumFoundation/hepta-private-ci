@@ -96,19 +96,153 @@ def admit_codex_cli(receipt, native):
     return {"executable": str(executable), "sha256": receipt["sha256"], "unchanged": True}
 
 
-def prepare_codex_cli(run, repo, native, environment, dependencies):
+def cli_file_binding(path):
+    path = Path(path)
+    require(path.is_absolute() and path.is_file() and not path.is_symlink(),
+            "native CLI policy input must be an actual regular file")
+    path = path.resolve(strict=True)
+    return {"path": str(path), "bytes": path.stat().st_size, "sha256": digest(path)}
+
+
+def native_cli_rustc(item):
+    lines = Path(item["stdout"]).read_text().splitlines()
+    require(len(lines) == 1 and lines[0] and len(lines[0]) <= 4096,
+            "native CLI rustc sysroot response differs")
+    sysroot = Path(lines[0])
+    require(sysroot.is_absolute() and sysroot.is_dir(), "native CLI sysroot must be absolute")
+    rustc = (sysroot / "bin/rustc").resolve(strict=True)
+    require(os.access(rustc, os.X_OK), "native CLI compiler is not executable")
+    return {"sysroot": str(sysroot.resolve(strict=True)), "compiler": cli_file_binding(rustc)}
+
+
+def native_cli_configuration(report, repo, compiler, config, receipts):
+    value = json.loads(report.read_text())
+    expected_env = {"RUSTC_WRAPPER": str(repo / "hia/similar_policy.py"),
+                    "CODEX_HIA_SIMILAR_POLICY_CONFIG": str(config)}
+    require(value.get("schema") == "codex.hia.unified-policy-configuration.v1"
+            and value.get("passed") is True
+            and value.get("actual_compiler_artifacts_qualified") is False
+            and value.get("environment") == expected_env
+            and value.get("compiler") == compiler == cli_file_binding(compiler["path"])
+            and value.get("config") == cli_file_binding(config)
+            and value.get("receipt_root") == str(receipts)
+            and value.get("supported_modes") == [0, 1]
+            and all(type(mode) is int for mode in value["supported_modes"])
+            and value.get("mixed_policy_qualified") is False
+            and value.get("lto_qualified") is False,
+            "native CLI policy configuration identity differs")
+    sources = value.get("source_inputs")
+    require(isinstance(sources, list) and sources
+            and len({row["path"] for row in sources}) == len(sources)
+            and all(cli_file_binding(row["path"]) == row for row in sources)
+            and str(repo / "hia/runtime_test_support.py") in {row["path"] for row in sources},
+            "native CLI policy source footprint differs")
+    return {**value, "report": cli_file_binding(report)}
+
+
+def retain_cli_policy_artifact(row, directory):
+    source = Path(row["path"])
+    require(cli_file_binding(source) == row, "native CLI policy artifact changed before retention")
+    directory.mkdir(parents=True, exist_ok=True)
+    destination = directory / (row["sha256"] + "-" + source.name)
+    if not destination.exists():
+        with source.open("rb") as original, destination.open("xb") as retained:
+            shutil.copyfileobj(original, retained)
+            retained.flush()
+            os.fsync(retained.fileno())
+        for folder in (directory, directory.parent):
+            descriptor = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(descriptor)
+            finally:
+                os.close(descriptor)
+    copy = cli_file_binding(destination)
+    require(copy["bytes"] == row["bytes"] and copy["sha256"] == row["sha256"]
+            and cli_file_binding(source) == row,
+            "native CLI policy artifact retention differs")
+    return {"original": row, "preserved": copy}
+
+
+def bind_native_cli_policy(item, built, configured, snapshot):
+    """Accept the original wrapper's actual Cargo admission, then retain its evidence."""
+    report = json.loads(Path(item["stdout"]).read_text())
+    require(report.get("schema") == "codex.hia.similar-policy-cache-admission.v1"
+            and report.get("passed") is True
+            and report.get("cargo_log") == cli_file_binding(Path(built["stdout"])),
+            "native CLI policy admission selected another Cargo invocation")
+    artifacts = report.get("consumer_artifacts")
+    require(isinstance(artifacts, list) and artifacts
+            and all(type(row.get("policy_mode")) is int and row["policy_mode"] in (0, 1)
+                    for row in artifacts),
+            "native CLI policy admission did not verify same-policy compiler artifacts")
+    retained = [retain_cli_policy_artifact(row[key], snapshot.parent / "policy-artifacts")
+                for row in artifacts for key in ("actual_cargo_artifact", "selected_extern")]
+    configuration = configured["result"]
+    rows = [configuration["report"], configuration["config"], configuration["compiler"],
+            cli_file_binding(Path(item["stdout"])), *configuration["source_inputs"],
+            *(row["preserved"] for row in retained)]
+    require(all(cli_file_binding(row["path"]) == row for row in rows),
+            "native CLI policy evidence changed during admission")
+    result = {**built["result"], "input_hashes": dict(built["result"]["input_hashes"])}
+    result["input_hashes"].update({row["path"]: row["sha256"] for row in rows})
+    result["native_policy"] = {"schema": report["schema"], "passed": True,
+                               "configuration": configuration["report"],
+                               "admission": cli_file_binding(Path(item["stdout"])),
+                               "actual_cargo_log": report["cargo_log"],
+                               "retained_compiler_artifacts": retained,
+                               "receipt_root": configuration["receipt_root"]}
+    return result
+
+
+def prepare_codex_cli(run, repo, native, environment, dependencies, *, consumer="agentd"):
+    require(consumer in ("agentd", "worker"), "unknown Codex CLI fixture consumer")
     mode = "native" if native else "default"
     env = dict(environment)
     env.pop(CLI_ENVIRONMENT, None)
-    snapshot = run.output / "agentd-codex" / mode / "codex"
-    built = run.stage(mode + "-agentd-codex-build", codex_cli_command(native),
+    snapshot = run.output / (consumer + "-codex") / mode / "codex"
+    prefix = mode + "-" + consumer + "-codex"
+    configured = None
+    if native:
+        # Use the original policy configurator and compiler wrapper. Arithmetic
+        # policy remains determined by actual compiler receipts and probes.
+        for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CODEX_HIA_SIMILAR_POLICY_CONFIG"):
+            env.pop(name, None)
+        compiler = run.stage(prefix + "-rustc-sysroot",
+            [env.get("RUSTC", "rustc"), "--print", "sysroot"],
+            cwd=repo / "codex-rs", env=env, depends=dependencies, check=native_cli_rustc)
+        output = (run.output / "native-codex-policy").resolve()
+        config, receipts = output / "config.json", output / "compiler-receipts"
+        report = snapshot.parent / "policy-configuration.json"
+        command = None
+        if compiler["status"] == "passed":
+            actual = compiler["result"]["compiler"]
+            env["RUSTC"] = actual["path"]
+            command = [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
+                       "--repo", repo, "--rustc", actual["path"], "--config", config,
+                       "--receipt-root", receipts, "--bind-input", repo / "hia/runtime_test_support.py",
+                       "--report", report]
+        configured = run.stage(prefix + "-policy-configuration", command,
+            cwd=repo, env=env, depends=(*dependencies, compiler),
+            check=lambda _: native_cli_configuration(report, repo,
+                compiler["result"]["compiler"], config, receipts))
+        if configured["status"] == "passed":
+            env.update(configured["result"]["environment"])
+        dependencies = (*dependencies, configured)
+    built = run.stage(prefix + "-build", codex_cli_command(native),
                       cwd=repo / "codex-rs", env=env, depends=dependencies,
                       check=lambda item: bind_codex_cli(repo, Path(item["stdout"]),
                           Path(env["CARGO_TARGET_DIR"]), native, snapshot))
-    if built["status"] == "passed":
-        env[CLI_ENVIRONMENT] = built["result"]["executable"]
-        run.summary.setdefault("external_artifact_hashes", {}).update(built["result"]["input_hashes"])
-    return env, built
+    admitted = built
+    if native:
+        command = ([sys.executable, repo / "hia/similar_policy.py", "--verify-cargo-log", built["stdout"]]
+                   if built["status"] == "passed" else None)
+        admitted = run.stage(prefix + "-policy-admission", command,
+            cwd=repo, env=env, depends=(configured, built),
+            check=lambda item: bind_native_cli_policy(item, built, configured, snapshot))
+    if admitted["status"] == "passed":
+        env[CLI_ENVIRONMENT] = admitted["result"]["executable"]
+        run.summary.setdefault("external_artifact_hashes", {}).update(admitted["result"]["input_hashes"])
+    return env, admitted
 
 
 def prepare_runtime_support(run, repo, owners, environment):

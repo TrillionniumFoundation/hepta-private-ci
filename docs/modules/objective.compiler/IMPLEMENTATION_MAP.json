@@ -249,13 +249,56 @@
         {
           "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
           "symbol": "two_phase_admission_matches_convenience_wrapper"
-        }
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "utc_parser_preserves_epoch_maximum_and_fraction_scale"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "utc_parser_rejects_invalid_calendar_clock_and_text_without_abi_error"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "native_utc_parser_matches_original_for_all_supported_leap_year_edges"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "native_utc_parser_matches_original_for_ascii_mutations_and_prefixes"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+          "symbol": "native_timestamp_reply_distinguishes_epoch_and_semantic_rejection"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+          "symbol": "native_timestamp_reply_rejects_wrong_extent_protocol_echo_or_status"
+        },
+        "hia/tests/test_objective_timestamp_abi.py"
       ],
       "designOperation": "admit_objective_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "parse_current_utc_micros"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+          "symbol": "parse"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+          "symbol": "objective_timestamp"
+        },
+        {
+          "path": "hia/objective_timestamp.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f",
+      "sourceSemantics": "Under the hia-native feature, the existing UTC parser uses the bounded objective_timestamp HIA kernel for Gregorian calendar validation and exact microsecond conversion. Observation parsing still precedes clock, future and stale checks; deadline parsing remains at its original later callsite. Epoch zero, years 1970 through 9999 and optional one-to-six fractional digits preserve the original behavior. Invalid text retains its original semantic rejection and field-specific OBJ-E001 mapping; native invocation or reply failure propagates as OBJ-E010 without executing the Rust parser as a fallback. Other admission checks, compilation, destination journal ownership and product activation remain unchanged."
     },
     {
       "operation": "compile_admitted_objective_v1",

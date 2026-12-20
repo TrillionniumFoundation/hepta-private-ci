@@ -156,6 +156,13 @@
           "symbol": "pub fn start_run(",
           "buildTarget": "codex-hepta-agentd",
           "ownerModule": "runtime.agentd"
+        },
+        {
+          "role": "delegated_callee",
+          "path": "codex-rs/hepta-agentd/src/client.rs",
+          "symbol": "AgentdClient::drain",
+          "buildTarget": "codex-hepta-agentd",
+          "ownerModule": "runtime.agentd"
         }
       ],
       "tests": [
@@ -168,9 +175,32 @@
           "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
           "kind": "bounded_drain_reconciliation",
           "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/control_connection_shutdown_tests.rs",
+          "kind": "bounded_control_connection_retirement",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "symbol": "retirement_probe_rejects_a_live_prompt_runtime_owner",
+          "kind": "actual_existing_os_lock_retirement_probe",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+          "symbol": "retirement_probe_requires_daemon_release_and_both_existing_lock_files",
+          "kind": "actual_existing_os_lock_retirement_probe",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_reopen.rs",
+          "symbol": "query",
+          "kind": "physical_cold_owner_reopen_after_generation_retirement",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
         }
       ],
-      "sourceSemantics": "The real Agentd control path owns one Fleet-budget-bounded run coordinator, advertises run.lifecycle/1.1, enforces complete frozen tuple/deadline/reasoned-cancellation semantics, advances a 3-second cancellation-ack deadline to Indeterminate, supports exact-revision closed-record release, and keeps terminal reconciliation available during bounded drain.",
+      "sourceSemantics": "The real Agentd control path owns one Fleet-budget-bounded run coordinator, advertises run.lifecycle/1.1, enforces complete frozen tuple/deadline/reasoned-cancellation semantics, advances a 3-second cancellation-ack deadline to Indeterminate, supports exact-revision closed-record release, and keeps terminal reconciliation available during bounded drain. The control listener retains every admitted connection in its owned task set, stops accepting on cancellation, and joins each original two-second connection envelope before reporting listener completion. The real Unix-socket regression verifies the admitted permit and state reference are released within the unchanged runtime shutdown grace. The thin AgentdClient::drain entry sends the existing generation-bound Drain request and returns the original DrainSnapshot; it adds no writer or shutdown authority. The physical capture fixture first records its existing Fleet Draining state, polls the original two-second transport for a real drained acknowledgement under the existing ten-second envelope, and then uses the existing Stopped transition and process join. After that join, no-create probes require both existing daemon and prompt-runtime OS locks to be released before a cold reopen. A timeout, active owner, absent lock file or unsuccessful original retirement is an explicit failure; the probes do not unlink locks, open another database or bypass the single writer. These paths are source navigation only; the prior StateLocked failure is retained and current cold-owner behavior remains unqualified.",
       "operation": "daemon_run_lifecycle_control",
       "nativeSymbol": "crate::AgentdMethod::RunStart",
       "sourcePath": "codex-rs/hepta-agentd/src/state_control.rs",
@@ -246,13 +276,14 @@
           "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
           "kind": "native_integration",
           "command": "just test --locked -p codex-hepta-agentd --test terminal_cell_owner -E test(clean_agent_recall_replay_training_load_and_source_withdrawal)"
-        }
+        },
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority. Restored retrieval publications require an independently configured Artifacts CURRENT floor; the original Load reads actual stored payload, creates a fresh model, and retains current Memory/two-Ledger/Artifacts checks. Historical ACK recovery never republishes or revives an old runtime model."
     },
     {
       "operation": "shared_terminal_cell_predict",
@@ -266,27 +297,28 @@
           "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
           "kind": "native_integration",
           "command": "just test --locked -p codex-hepta-agentd --test terminal_cell_owner -E test(clean_agent_recall_replay_training_load_and_source_withdrawal)"
-        }
+        },
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority. Restored retrieval publications require an independently configured Artifacts CURRENT floor; the original Load reads actual stored payload, creates a fresh model, and retains current Memory/two-Ledger/Artifacts checks. Historical ACK recovery never republishes or revives an old runtime model."
     },
     {
       "operation": "read_with_retrieval_context_and_learning",
       "designOperation": "assemble_read_only_cognitive_context",
-      "nativeSymbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
-      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "nativeSymbol": "pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_composed_partial_hia_opt_in_not_product_qualified",
       "authority": "existing_read_authority_only_no_writer_or_provider_effect_transfer",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
-        "symbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
+        "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "symbol": "pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(",
         "buildTarget": "codex-hepta-agentd"
       },
       "delegatedCallees": [
@@ -301,6 +333,10 @@
         {
           "symbol": "f0",
           "path": "hia/cognitive_context_delivery.hepta"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+          "symbol": "pub(super) async fn prepare_read("
         }
       ],
       "tests": [
@@ -308,9 +344,10 @@
         "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
         "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
         "hia/tests/test_cognitive_context_delivery_abi.py",
-        "hia/tests/cognitive_context_delivery_original.py"
+        "hia/tests/cognitive_context_delivery_original.py",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs"
       ],
-      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner."
+      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner. Context publication uses one monotonic clock per serving host. Production observes the real Instant clock; an explicitly constructed test host can advance the same clock for exact ACK-boundary checks at the original one-second lease. The existing read identity, expiry and learning acknowledgement checks remain in place. Production prepares through the current owner API and publishes only after the original outer owner and generation fences. The convenience read wrapper is test-only. Preparation itself does not append a learning event; negotiated ACK is a separately validated owner operation."
     },
     {
       "operation": "compile_canonical_context_v1",
@@ -395,6 +432,432 @@
         "hia/tests/test_neuron_sparse_abi.py"
       ],
       "sourceSemantics": "The original agent objective, NDU receipt and neural feature binding invoke the existing sparse_tick API. Agentd's opt-in feature now reaches the HIA successor; typed receipts and the existing checkpoint, journal, witness and effect owners retain their contracts."
+    },
+    {
+      "operation": "prepare_native_retrieval_terminal",
+      "designOperation": "prepare_native_retrieval_terminal",
+      "nativeSymbol": "pub(in crate::shared_terminal_runtime) async fn prepare_native_retrieval_terminal(",
+      "sourcePath": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_protocol.rs",
+          "symbol": "native_retrieval_terminal_capture_payload_v2"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_tests.rs",
+        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs"
+      ],
+      "sourceSemantics": "Prepares the explicit V2 capture using the configured retrieval owner and original native terminal preparation. It binds the original Decision, Started/native terminal and physical record, distinct context digests and both Ledger bindings; preparation adds no writer or Outcome. Ordinary V1 capture and Observe bytes keep their original contract."
+    },
+    {
+      "operation": "commit_native_retrieval_terminal",
+      "designOperation": "commit_native_retrieval_terminal",
+      "nativeSymbol": "pub(in crate::shared_terminal_runtime) async fn commit_native_retrieval_terminal(",
+      "sourcePath": "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "symbol": "pub fn append_outcome(",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/native_retrieval_terminal_capture_tests.rs",
+        "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs"
+      ],
+      "sourceSemantics": "Rechecks the original retrieval assignment, current Memory source and Decision, and the same original Observer's separate Outcome and relation signatures before the existing learning owner appends. A post-append admission change retains the actual append receipt; it cannot undo that append or authorize repeated external dispatch. The two owner observations are not one cross-store transaction."
+    },
+    {
+      "operation": "freeze_retrieval_dataset",
+      "designOperation": "freeze_retrieval_dataset",
+      "nativeSymbol": "pub(super) fn freeze_retrieval_dataset(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+          "symbol": "pub(crate) fn freeze("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+          "symbol": "pub fn freeze_retrieval_dataset_lineage_v1(",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs"
+      ],
+      "sourceSemantics": "The existing bounded runtime request uses configured retrieval and learning owners, in that lock order, to retain original Observer material and the original Evaluator with an unchanged V3 dataset. Bounds are checked before owner queue admission; no synchronous owner guard crosses an await. The physical-output source fixture feeds the original signed relation recovered read-only from the Worker V2 journal through this same request. Independent evaluation targets remain distinct from physical execution status. That fixture is a source obligation and does not itself assert a passed full owner or deployment gate. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required."
+    },
+    {
+      "operation": "train_retrieval_bound",
+      "designOperation": "train_retrieval_bound",
+      "nativeSymbol": "pub(super) async fn train_retrieval_bound(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+          "symbol": "pub(crate) fn fit_retrieval_bound_from_source("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs"
+      ],
+      "sourceSemantics": "Constructs a bounded terminal-cell candidate only after current Memory Replay support, exact original source revision, both owner bindings, full retrieval lineage and signed decision replay bindings agree. The candidate retains process-local original evidence and its lineage digest; no durable candidate codec, restart recovery, production model selection or HIA host replacement is established. The physical-output source fixture feeds the original signed relation recovered read-only from the Worker V2 journal through this same request. Independent evaluation targets remain distinct from physical execution status. That fixture is a source obligation and does not itself assert a passed full owner or deployment gate. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required."
+    },
+    {
+      "operation": "revalidate_retrieval_candidate_from_owners",
+      "designOperation": "revalidate_retrieval_candidate_from_owners",
+      "nativeSymbol": "pub(super) fn revalidate_candidate_from_owners(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+          "symbol": "pub(crate) fn revalidate_retrieval_owners("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+          "symbol": "pub fn revalidate_retrieval_dataset_lineage_v1<'owner, 'receipt>(",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+      ],
+      "sourceSemantics": "Routes retrieval-bound candidates through both configured original owners for current lineage validation. Legacy candidates retain their original learning-owner path. A retrieval-bound candidate cannot use the legacy one-owner fallback."
+    },
+    {
+      "operation": "publish_retrieval_candidate_with_current_owners",
+      "designOperation": "publish_retrieval_candidate_with_current_owners",
+      "nativeSymbol": "Request::Publish { candidate, request }",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+          "symbol": "pub(crate) async fn publish_with_ledger_check<F>("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+          "symbol": "pub(super) fn revalidate_candidate_from_owners("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+      ],
+      "sourceSemantics": "The real runtime request passes current two-owner revalidation into the existing artifact publication path. Memory and lineage are checked around publication. If source eligibility changes after acknowledgement, the real publication receipt is retained and a usable handle is refused; publication is not production CURRENT or FinalUse."
+    },
+    {
+      "operation": "load_retrieval_candidate_with_current_owners",
+      "designOperation": "load_retrieval_candidate_with_current_owners",
+      "nativeSymbol": "Request::Load {",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+          "symbol": "pub(crate) async fn load_with_ledger_check<F>("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+          "symbol": "pub(super) fn revalidate_candidate_from_owners("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+      ],
+      "sourceSemantics": "Rechecks current Memory and both Ledger owners around loading the original artifact-owner snapshot and payload with its current registry. Retaining the in-process publication and lineage objects does not prove a cold process can reconstruct candidate provenance."
+    },
+    {
+      "operation": "predict_retrieval_candidate_with_current_owners",
+      "designOperation": "predict_retrieval_candidate_with_current_owners",
+      "nativeSymbol": "Request::Predict {",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+          "symbol": "pub(crate) async fn predict_with_ledger_check<F>("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+          "symbol": "pub(super) fn revalidate_candidate_from_owners("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+      ],
+      "sourceSemantics": "Uses the existing read-only terminal prediction path after current Memory, retrieval/learning owner and artifact-registry checks. A failed source check closes loaded state, and the runtime removes resident model state on a failed request. This grants no external effect or activation authority."
+    },
+    {
+      "operation": "decode_retrieval_dataset_history",
+      "designOperation": "decode_retrieval_dataset_history",
+      "nativeSymbol": "pub fn decode(bytes: &[u8]) -> Result<Self, SharedTerminalCellError> {",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+          "symbol": "SharedTerminalRuntimeRequestV1::RestoreRetrieval { history, .. }"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+          "symbol": "pub fn decode(bytes: &[u8]) -> Result<Self, ProductionLedgerError> {",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_restore_tests.rs"
+      ],
+      "sourceSemantics": "Constructs bounded historical input from the original framed Ledger envelope. The 16 MiB encoded limit, at most 128 relations, 32 KiB individual capture and 1 MiB aggregate capture are checked before the existing runtime queue. Decoding never creates a current owner observation or candidate permission."
+    },
+    {
+      "operation": "export_retrieval_dataset_history",
+      "designOperation": "export_retrieval_dataset_history",
+      "nativeSymbol": "pub fn export_history(&self) -> Result<Vec<u8>, SharedTerminalCellError> {",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+          "symbol": "pub fn encode(",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_restore_tests.rs"
+      ],
+      "sourceSemantics": "Exports the original owner-created dataset receipt and complete original Observer/Evaluator signed claims. Export preserves historical evidence without renewing current trust, Memory consent, witness acknowledgement or any candidate training/publication permission. It does not serialize a candidate or loaded model."
+    },
+    {
+      "operation": "restore_retrieval_dataset_from_current_owners",
+      "designOperation": "restore_retrieval_dataset_from_current_owners",
+      "nativeSymbol": "Request::RestoreRetrieval { policy_id, history }",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+          "symbol": "pub(super) async fn restore_retrieval_dataset("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_dataset.rs",
+          "symbol": "pub(crate) fn restore("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+          "symbol": "pub fn admit_retrieval_dataset_lineage_history_v1<'owner, 'history>(",
+          "ownerModule": "learning.ledger"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_restore_tests.rs"
+      ],
+      "sourceSemantics": "The real bounded request reads current Memory Replay support before acquiring either Ledger lock, then borrows the configured original retrieval and learning owners in the existing order. Every retained relation must match the original source revision, consumer, workspace, policy and scope before fresh Ledger history admission. Time is sampled inside the owner pair. Missing original retrieval ownership, revoked Memory or current trust refuses use; no provider replay, witness repair, replacement writer, candidate/model cold restore or production activation is granted."
+    },
+    {
+      "operation": "decode_retrieval_publication_history",
+      "designOperation": "decode_retrieval_publication_history",
+      "nativeSymbol": "pub fn decode(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_wire.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+          "symbol": "SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Decode HRTART01 into a private bounded historical input, never a current registry view, readiness lease, runtime identity, selected artifact, or model capability. Validate exact checked framing and checksum before slices; reject trailing/unknown data. Bound the full history to 16 MiB, metadata to 512 KiB, payload to 1 MiB, Generator bindings to 128, unique actions to 128, and minimum samples per action to 1..4096. The existing dataset history keeps its own 128-relation and 1 MiB aggregate capture bound. Revalidate these bounds before the existing runtime queue."
+    },
+    {
+      "operation": "export_retrieval_publication_history",
+      "designOperation": "export_retrieval_publication_history",
+      "nativeSymbol": "pub fn export_retrieval_history(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_wire.rs",
+          "symbol": "encode"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+          "symbol": "historical_request"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Export only retained original dataset lineage, training profile, complete Generator attestations, original admitted and signed publication request, source-use digest, and exact payload bytes. Export uses a versioned bounded frame and checks the same decoder. It serializes neither an independently trusted CURRENT floor nor current authority, writer lease, runtime generation, readiness, activation, selection, or model cache."
+    },
+    {
+      "operation": "restore_retrieval_publication_without_republish",
+      "designOperation": "restore_retrieval_publication_without_republish",
+      "nativeSymbol": "pub(super) async fn restore_retrieval_publication(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+          "symbol": "Request::RestoreRetrievalPublication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+          "symbol": "SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+          "symbol": "reconstruct_retrieval_publication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+          "symbol": "recover_acknowledged"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Consume RestoreRetrievalPublication through the existing configured runtime owner. Read the original acknowledged publication first; await current Memory without holding either Ledger mutex; then acquire original retrieval followed by learning owner and sample current now inside the owner scope. Re-admit the complete original dataset and signatures, rerun only original pure training, and compare exact source-use digest, complete payload and prepared manifest/admission. Reconstruct a historical Publication through read-only original ACK lookup and independently anchored current Artifacts validation. Never call publish, replay a side effect, repair a witness, or create another writer. Failure after a known ACK retains that real receipt. Original Load must read the actual stored payload to create a fresh model; every use still revalidates current Memory, both Ledgers and Artifacts."
+    },
+    {
+      "operation": "rank_admitted_cognitive_candidates",
+      "designOperation": "stable_learned_order_after_original_model_support",
+      "nativeSymbol": "pub(crate) fn rank(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "existing_verified_artifact_view_and_read_admission_no_writer_transfer",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+        "symbol": "pub(crate) fn rank(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "symbol": "order",
+          "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs"
+        },
+        {
+          "symbol": "cognitive_learned_order",
+          "path": "codex-rs/utils/hia-native/src/learned_order.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/cognitive_learned_order.hepta"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_rank_batch_native.rs",
+          "symbol": "score"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+          "symbol": "predict_batch"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+          "symbol": "find_indices"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+          "symbol": "tabular_grid_lookup"
+        },
+        {
+          "path": "hia/tabular_grid_lookup.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs",
+        "hia/tests/test_cognitive_learned_order_abi.py",
+        "hia/tests/cognitive_learned_order_original.py",
+        "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_rank_grid_owner_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+        "hia/tests/test_tabular_grid_lookup_abi.py"
+      ],
+      "sourceSemantics": "After the original owner identity, signed CURRENT view and candidate revalidation checks, every supported model prediction retains its full signed FixedQ32 raw value. The opt-in HIA selector returns decreasing values with increasing original indices for ties. The typed host requires the exact reply extent, version and count plus a complete unique in-range permutation before changing any item. Unsupported model cells keep the original whole-ranking abstention. Native failures use the existing ranker-unavailable error boundary. The original model, artifact state, read authority and learning writers retain their existing roles. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required. The native scoring step now uses ordered windows of at most 512 actions and complete HIA grid lookup before the unchanged learned-order selector. The owner retains its 1024-candidate limit, CURRENT fence, full signed Q32 values and input-order error precedence. An unsupported cell keeps whole-ranking abstention and its original CURRENT restoration; other prediction failures retain their original error/cache path. No partial reorder or Rust search fallback is permitted. Three actual CURRENT owner test cases supplement, rather than replace, the original complete suites and physical product consumers. Performance remains an independently measured open requirement."
+    },
+    {
+      "operation": "acknowledge_cognitive_context_with_original_retrieval_selector",
+      "designOperation": "acknowledge_cognitive_context_with_original_retrieval_selector",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/cognitive_context_publication.rs",
+        "symbol": "pub(crate) async fn acknowledge_with_selector(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "nativeSymbol": "pub(crate) async fn acknowledge_with_selector(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_publication.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+          "symbol": "pub(crate) fn append_prepared_assignment("
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_selector.rs",
+          "symbol": "pub(crate) fn selector("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_identity_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_state_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_selector_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_lease_tests.rs"
+      ],
+      "sourceSemantics": "The negotiated ACK revalidates the existing serving registration and exact echoed response, samples the original per-host monotonic lease before durable work and retains the one actual retrieval-owner append result. After I/O it repeats current owner/generation/registration checks before returning the original selector. Cancellation or a later stale lease cannot undo or repeat an acknowledged append. The selector is an untrusted cross-owner coordinate, not a Decision, Outcome, model-use proof or permission to send. Nonlearning publications retain the original 97 V1 key and native lease cleanup; learning publications keep independent V2 receipt identity. All native cleanup replies are admitted before mutation."
     }
   ],
   "repositoryControlledGaps": [

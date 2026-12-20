@@ -51,6 +51,18 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "objective-timestamp",
+    feature = "artifact-lifecycle",
+    feature = "ledger-validation",
+    feature = "ndu-preference",
+    feature = "ndu-aggregation",
+    feature = "cognitive-revalidation",
+    feature = "memory-recall-decision",
+    feature = "tabular-cell-bounds",
+    feature = "tabular-statistics",
+    feature = "cognitive-learned-order",
+    feature = "tabular-grid-lookup",
+    feature = "memory-candidate-admission",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -354,3 +366,63 @@ pub use knowledge_query_rules::knowledge_query_rules;
 mod ndu_recursive;
 #[cfg(feature = "ndu-recursive")]
 pub use ndu_recursive::ndu_recursive;
+
+#[cfg(feature = "memory-candidate-admission")]
+mod memory_candidate_admission;
+#[cfg(feature = "memory-candidate-admission")]
+pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "tabular-grid-lookup")]
+mod tabular_grid_lookup;
+#[cfg(feature = "tabular-grid-lookup")]
+pub use tabular_grid_lookup::tabular_grid_lookup;
+
+#[cfg(feature = "cognitive-learned-order")]
+mod learned_order;
+#[cfg(feature = "cognitive-learned-order")]
+pub use learned_order::cognitive_learned_order;
+
+#[cfg(feature = "tabular-statistics")]
+mod tabular_statistics;
+#[cfg(feature = "tabular-statistics")]
+pub use tabular_statistics::tabular_statistics;
+
+#[cfg(feature = "tabular-cell-bounds")]
+mod tabular_cell_bounds;
+#[cfg(feature = "tabular-cell-bounds")]
+pub use tabular_cell_bounds::tabular_cell_bounds;
+
+#[cfg(feature = "ndu-preference")]
+mod ndu_preference;
+#[cfg(feature = "ndu-preference")]
+pub use ndu_preference::ndu_preference;
+
+#[cfg(feature = "ndu-aggregation")]
+mod ndu_aggregation;
+#[cfg(feature = "ndu-aggregation")]
+pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "ledger-validation")]
+mod ledger_validation;
+#[cfg(feature = "ledger-validation")]
+pub use ledger_validation::ledger_validation;
+
+#[cfg(feature = "memory-recall-decision")]
+mod memory_recall_decision;
+#[cfg(feature = "memory-recall-decision")]
+pub use memory_recall_decision::memory_recall_decision;
+
+#[cfg(feature = "cognitive-revalidation")]
+mod revalidation;
+#[cfg(feature = "cognitive-revalidation")]
+pub use revalidation::cognitive_revalidation;
+
+#[cfg(feature = "artifact-lifecycle")]
+mod artifact_lifecycle;
+#[cfg(feature = "artifact-lifecycle")]
+pub use artifact_lifecycle::artifact_lifecycle;
+
+#[cfg(feature = "objective-timestamp")]
+mod objective_timestamp;
+#[cfg(feature = "objective-timestamp")]
+pub use objective_timestamp::objective_timestamp;

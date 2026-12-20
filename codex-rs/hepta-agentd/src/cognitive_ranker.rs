@@ -29,6 +29,23 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[path = "cognitive_rank_evaluation.rs"]
+mod evaluation;
+pub use evaluation::CognitiveRankArtifactHoldoutProviderV1;
+pub use evaluation::CognitiveRankEvaluationContextV1;
+pub use evaluation::CognitiveRankHoldoutInputsV1;
+pub use evaluation::CognitiveRankHoldoutSourceV1;
+pub use evaluation::cognitive_rank_context_digest_v1;
+pub use evaluation::cognitive_rank_evaluation_semantics_v1;
+
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_learned_order_native.rs"]
+mod learned_order_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_rank_batch_native.rs"]
+mod rank_batch_native;
+
 /// The artifact authority, not the model or a caller-supplied receipt,
 /// determines currentness. Implementations must return an opaque view issued
 /// only after signed CURRENT verification and exact snapshot binding.
@@ -155,6 +172,36 @@ impl CognitiveRankerCountersV1 {
     }
 }
 
+/// Independently authenticated CURRENT learning trust supplied by the host.
+/// Implementations must re-read their trusted currentness/revocation source,
+/// authenticate the original signed distribution at the current time, and fail
+/// when it changes or is unavailable. A retained historical verifier is not a
+/// CURRENT source. The model and untrusted cold claims cannot implement trust.
+pub trait CurrentCognitiveSelectionTrust: Send + Sync {
+    fn current(&self) -> Result<codex_hepta_learning_ledger::ActivatedLearningTrustV1, String>;
+}
+
+/// Selection authority is retained only for config-admitted model loads.
+/// Legacy loaders keep their existing contract. This guard grants no effects.
+struct CurrentCognitiveSelectionV1 {
+    selection: VerifiedSelfEvolutionSelectionV1,
+    current: Arc<dyn CurrentCognitiveSelectionTrust>,
+}
+
+impl CurrentCognitiveSelectionV1 {
+    fn require_current(&self) -> Result<(), String> {
+        let current = self.current.current()?;
+        // Sample after the actual CURRENT read; its IO may cross an expiry.
+        let now = codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+            std::time::SystemTime::now(),
+        )
+        .map_err(|error| error.to_string())?;
+        self.selection
+            .revalidate_current(current.verifier(), now.evidence_unix_micros())
+            .map_err(|error| error.to_string())
+    }
+}
+
 /// A host-selected, generation-bound read-only ranking consumer. Replacing the
 /// model requires an explicit new host/configuration, not a candidate's score.
 pub struct PinnedCognitiveRanker {
@@ -164,6 +211,7 @@ pub struct PinnedCognitiveRanker {
     model: LoadedTabularOperatorV1,
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
+    selection: Option<CurrentCognitiveSelectionV1>,
     metrics: CognitiveRankerCountersV1,
 }
 
@@ -230,6 +278,7 @@ impl PinnedCognitiveRanker {
             model,
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
+            selection: None,
             metrics: CognitiveRankerCountersV1::default(),
         };
         value.revalidate()?;
@@ -271,6 +320,50 @@ impl PinnedCognitiveRanker {
             model_pin,
             current,
         )
+    }
+
+    /// Internal bridge from an admitted configuration, never caller-supplied
+    /// host identity. Artifact/model generations retain their original checks.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn load_evaluated_for_config(
+        config: &crate::AgentdConfig,
+        snapshot: File,
+        payload: File,
+        selected: PinnedCandidateSpec,
+        model_pin: TabularPayloadPinV1,
+        current: Arc<dyn CurrentCognitiveRegistry>,
+        selection: VerifiedSelfEvolutionSelectionV1,
+        selection_trust: Arc<dyn CurrentCognitiveSelectionTrust>,
+    ) -> Result<Self, String> {
+        let receipt = selection.receipt();
+        if selected.manifest.artifact_id != receipt.candidate_id
+            || selected.manifest.generation != receipt.candidate_generation
+            || selected.manifest.content_digest != receipt.candidate_artifact_digest
+            || selected.manifest.objective_digest != receipt.objective_digest
+            || selected.manifest.support_digest != receipt.dataset_digest
+        {
+            return Err(
+                "selected ranker does not match independently admitted candidate".to_string(),
+            );
+        }
+        let authority = CurrentCognitiveSelectionV1 {
+            selection,
+            current: selection_trust,
+        };
+        authority.require_current()?;
+        let identity = config.identity();
+        let mut value = Self::load(
+            identity.agent_id.clone(),
+            identity.spawn_generation,
+            snapshot,
+            payload,
+            selected,
+            model_pin,
+            current,
+        )?;
+        value.selection = Some(authority);
+        value.revalidate()?;
+        Ok(value)
     }
 
     /// Reload the exact predecessor only after an independent evaluator has
@@ -352,7 +445,19 @@ impl PinnedCognitiveRanker {
                 return Err(error);
             }
         };
-        let result = match candidate.with_current(current, |_| consume()) {
+        let result = match candidate.with_current(current, |_| {
+            if let Some(selection) = &self.selection
+                && let Err(error) = selection.require_current()
+            {
+                self.metrics
+                    .revalidation_failures
+                    .fetch_add(1, Ordering::Relaxed);
+                // Do not restore the taken cache after current-trust or
+                // expiry failure. Retaining an old Arc cannot revive it.
+                return Err(error);
+            }
+            consume()
+        }) {
             Ok(result) => result?,
             Err(error) => {
                 self.metrics
@@ -367,6 +472,17 @@ impl PinnedCognitiveRanker {
 
     pub(crate) fn revalidate(&self) -> Result<(), String> {
         self.with_current(|| Ok(()))
+    }
+
+    /// Recheck the original owner and CURRENT authorities without fabricating
+    /// an empty ranking decision or incrementing the product ranking counter.
+    pub(crate) fn current_policy_digest(
+        &self,
+        owner: &AgentId,
+        generation: u64,
+    ) -> Result<Digest32, String> {
+        self.require_identity(owner, generation)?;
+        self.with_current(|| Ok(self.policy_digest))
     }
 
     pub(crate) fn rank(
@@ -393,7 +509,9 @@ impl PinnedCognitiveRanker {
             }
         };
         self.with_current(|| {
+            #[cfg(not(feature = "hia-native"))]
             let mut scored = Vec::with_capacity(items.len());
+            #[cfg(not(feature = "hia-native"))]
             for (index, item) in items.iter().enumerate() {
                 let action = match cognitive_action_id(item) {
                     Ok(action) => action,
@@ -427,9 +545,43 @@ impl PinnedCognitiveRanker {
                     }
                 }
             }
-            scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+            #[cfg(feature = "hia-native")]
+            let scored =
+                match rank_batch_native::score(&self.model, &sensor, items, cognitive_action_id) {
+                    Ok(scored) => scored,
+                    Err(rank_batch_native::BatchScoreError::UnsupportedCell) => {
+                        self.metrics
+                            .unsupported_abstentions
+                            .fetch_add(1, Ordering::Relaxed);
+                        return Ok(CognitiveRankObservation {
+                            policy_digest: self.policy_digest,
+                            propensity: ProbabilityQ32::ONE,
+                            applied: false,
+                        });
+                    }
+                    Err(rank_batch_native::BatchScoreError::Prediction(error)) => {
+                        self.metrics
+                            .prediction_failures
+                            .fetch_add(1, Ordering::Relaxed);
+                        return Err(error);
+                    }
+                };
+            #[cfg(feature = "hia-native")]
+            let order = learned_order_native::order(&scored).inspect_err(|_| {
+                self.metrics
+                    .ranker_unavailable
+                    .fetch_add(1, Ordering::Relaxed);
+            })?;
+            #[cfg(not(feature = "hia-native"))]
+            let order = {
+                scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+                scored
+                    .into_iter()
+                    .map(|(index, _)| index)
+                    .collect::<Vec<_>>()
+            };
             let original = items.to_vec();
-            for (destination, (source, _)) in scored.into_iter().enumerate() {
+            for (destination, source) in order.into_iter().enumerate() {
                 items[destination] = original[source].clone();
             }
             self.metrics

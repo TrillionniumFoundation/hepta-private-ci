@@ -110,6 +110,53 @@
       "nativeSymbol": "pub fn settle_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
       "sourcePathExists": true
+    },
+    {
+      "operation": "retain_native_retrieval_selector",
+      "designOperation": "retain_native_retrieval_selector",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "symbol": "pub fn retain_native_retrieval_selector(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn retain_native_retrieval_selector(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+      ],
+      "sourceSemantics": "The same exclusive DurableInferenceControl journal validates the live pre-effect owner token, exact dispatch revision and complete negotiated ACK selector before appending its versioned binding. An identical retained binding is read-only; a different selector cannot replace it. The append preserves the original abort authority, creates no Started event, changes no native revision and grants no physical-send permission. Append failure keeps the original writer poison rule."
+    },
+    {
+      "operation": "current_native_retrieval_assignment_terminal",
+      "designOperation": "current_native_retrieval_assignment_terminal",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "symbol": "pub fn current_native_retrieval_assignment_terminal(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn current_native_retrieval_assignment_terminal(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal.rs",
+          "symbol": "pub fn current_native_retrieval_terminal("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+      ],
+      "sourceSemantics": "Read through the existing borrowed native journal owner, requiring its unchanged private file, exact retained binding and physical-record/context digests, an independent earlier Started revision and a matching observed released terminal. Missing, uncertain or quarantined observations are rejected. The immutable view does not append, open another writer, contact a provider or establish current eligibility in the separately owned retrieval Ledger."
     }
   ],
   "repositoryControlledGaps": [

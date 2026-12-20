@@ -4,6 +4,7 @@
 
 mod authbus;
 mod capabilities;
+mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
 pub use authbus::AuthBusObjectiveBody;
@@ -22,6 +23,11 @@ pub use capabilities::AgentdCapability;
 pub use capabilities::AgentdCapabilitySet;
 pub use capabilities::NegotiatedAgentdCapabilities;
 pub use capabilities::negotiate_capabilities;
+pub use cognitive_retrieval_selector::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY;
+pub use cognitive_retrieval_selector::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1;
+pub use cognitive_retrieval_selector::CognitiveContextAcknowledgmentV1;
+pub use cognitive_retrieval_selector::CognitiveRetrievalAssignmentCurrentV1;
+pub use cognitive_retrieval_selector::CognitiveRetrievalAssignmentSelectorV1;
 pub use evidence::KernelEvidenceAppendIngress;
 pub use evidence::KernelEvidenceCandidateV1;
 pub use evidence::KernelEvidenceQueryV1;
@@ -609,6 +615,16 @@ pub enum AgentdMethod {
         items: Vec<CognitiveContextItem>,
         plan: Option<CognitiveContextPlan>,
     },
+    CognitiveContextAcknowledgeV1 {
+        snapshot_digest: String,
+        read_digest: String,
+        omitted_records: u64,
+        items: Vec<CognitiveContextItem>,
+        plan: Option<CognitiveContextPlan>,
+    },
+    CognitiveRetrievalAssignmentCurrentV1 {
+        selector: CognitiveRetrievalAssignmentSelectorV1,
+    },
     Events {
         after_cursor: u64,
         limit: u16,
@@ -751,6 +767,8 @@ pub enum AgentdPayload {
     ProductionWriterRecoverySnapshot(ProductionWriterRecoverySnapshotV1),
     CognitiveContext(CognitiveContextSnapshot),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
+    CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
+    CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),
     AuthBusTextStatus(AuthBusTextStatus),
     KernelEvidenceResult(KernelEvidenceResult),
     Events(EventBatch),

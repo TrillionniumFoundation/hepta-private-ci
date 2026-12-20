@@ -297,6 +297,43 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             self.admit()
 
+    def test_complete_gate_adds_original_protocols_without_removing_current_owners(self):
+        data = {"lock": {"modules": ["objective_timestamp"]}, "domain_abi_modules": [],
+                "platform_components": [], "owners": [
+                    {"package": package, "modules": []} for package in (
+                        matrix.agentd.PACKAGE, matrix.exec_support.PACKAGE,
+                        matrix.fixtures.artifact_fixture_policy.PACKAGE,
+                        matrix.fixtures.memory_fixture_policy.PACKAGE,
+                        "codex-hepta-infer-worker-host", "codex-hepta-learning-ledger")]}
+        for mode in ("all", *matrix.MODES):
+            with self.subTest(mode=mode):
+                old = matrix.plan(data, mode, True)
+                complete = matrix.plan(data, mode, True, complete_consumers=True)
+                self.assertLessEqual(set(old["stages"]), set(complete["stages"]))
+                self.assertLessEqual(set(old["junit"]), set(complete["junit"]))
+                self.assertTrue(complete["complete_consumer_gate_enabled"])
+                self.assertIn("current-source-native-and-retained-ELFs-final", complete["stages"])
+                self.assertIn(matrix.transport.STAGE, complete["stages"])
+                self.assertIn("objective-timestamp-receipt", complete["reports"])
+                supports = [row["package"] for row in complete["junit"].values()
+                            if row.get("complete_support")]
+                self.assertNotIn("codex-hepta-learning-ledger", supports)
+                if mode != "native":
+                    self.assertIn(matrix.qualification.E.PACKAGE, supports)
+                    self.assertIn(matrix.qualification.I.PACKAGE, supports)
+                for selected in matrix.consumer_modes(mode):
+                    prefix = selected + "-" + matrix.agentd.PACKAGE
+                    self.assertIn(prefix + "-original-and-required-identities", complete["stages"])
+                    for profile in matrix.agentd.PROFILES:
+                        self.assertIn(prefix + "-" + profile + "-compiled-custody", complete["stages"])
+                    self.assertIn(selected + "-" + matrix.exec_support.PACKAGE + "-compiled-custody",
+                                  complete["stages"])
+        summaries = copy.deepcopy(self.summaries)
+        with patch.object(validate, "manifest", return_value=data), self.assertRaises(ValueError):
+            matrix.admit_pair(self.repo, self.paths, self.source["revision"], "success",
+                              complete_consumers=True)
+        self.assertEqual(self.summaries, summaries)
+
     def test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit(self):
         data = validate.manifest(REPO)
         plans = {mode: matrix.plan(data, mode, True) for mode in ("all", *matrix.MODES)}
@@ -445,7 +482,14 @@ class MatrixTests(unittest.TestCase):
         (support / "receipt.json").write_text('{"scope":"physical process records"}')
         arguments = ["validation_matrix.py", "--repo", str(self.repo), "--reports", str(self.root),
                      "--expected-revision", self.source["revision"], "--job-result", "success"]
-        with patch.object(sys, "argv", arguments), \
+        original_admit = matrix.admit_pair
+        def orchestration_fixture(*args, **kwargs):
+            # The CLI must request the complete gate. This existing
+            # tiny fixture tests transport routing, not Rust custody.
+            self.assertIs(kwargs.pop("complete_consumers"), True)
+            return original_admit(*args, **kwargs)
+        with patch.object(matrix, "admit_pair", side_effect=orchestration_fixture), \
+             patch.object(sys, "argv", arguments), \
              patch.object(validate, "manifest", return_value=self.data), \
              patch("builtins.print") as printed:
             matrix.main()

@@ -199,6 +199,8 @@ jobs:
           python3 scripts/test_hepta_ci_v8.py
           python3 hia/tests/test_validate.py
           python3 hia/tests/test_validation_matrix.py
+          python3 hia/tests/test_qualification_policies.py
+          python3 hia/tests/test_qualification_transport.py
           python3 hia/tests/test_target_provenance.py
           python3 hia/tests/test_native_source_preparation.py
           python3 hia/tests/test_consumer_runtime.py
@@ -279,6 +281,7 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/qualification-evidence.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr

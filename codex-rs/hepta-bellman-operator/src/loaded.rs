@@ -17,6 +17,10 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[cfg(feature = "hia-native")]
+#[path = "loaded_grid_lookup_native.rs"]
+mod grid_lookup_native;
+
 const MAGIC: &[u8; 8] = b"HEPTTB01";
 const MAX_BYTES: usize = 64 * 1024 * 1024;
 const MAX_CELLS: usize = 262_144;
@@ -40,6 +44,7 @@ pub enum TabularPayloadError {
     Grid,
     Authority,
     UnsupportedCell,
+    NativeBoundary,
 }
 impl fmt::Display for TabularPayloadError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -51,6 +56,8 @@ impl Error for TabularPayloadError {}
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LoadedTabularOperatorV1 {
     artifact: TabularOperatorArtifactV1,
+    #[cfg(feature = "hia-native")]
+    key_index: grid_lookup_native::KeyIndex,
 }
 
 impl LoadedTabularOperatorV1 {
@@ -88,7 +95,13 @@ impl LoadedTabularOperatorV1 {
             return Err(TabularPayloadError::Binding);
         }
         validate_tabular_artifact(&artifact)?;
-        Ok(Self { artifact })
+        #[cfg(feature = "hia-native")]
+        let key_index = grid_lookup_native::KeyIndex::from_admitted_cells(&artifact.cells)?;
+        Ok(Self {
+            artifact,
+            #[cfg(feature = "hia-native")]
+            key_index,
+        })
     }
 
     /// The immutable training identity, for binding an existing registry manifest.
@@ -103,6 +116,19 @@ impl LoadedTabularOperatorV1 {
         sensor: &StableId,
         action: &StableId,
     ) -> Result<TabularOperatorPredictionV1, TabularPayloadError> {
+        #[cfg(feature = "hia-native")]
+        let index = self
+            .key_index
+            .find_indices(
+                &self.artifact.cells,
+                sensor,
+                std::slice::from_ref(action),
+                true,
+            )?
+            .into_iter()
+            .next()
+            .ok_or(TabularPayloadError::NativeBoundary)??;
+        #[cfg(not(feature = "hia-native"))]
         let index = self
             .artifact
             .cells
@@ -119,6 +145,47 @@ impl LoadedTabularOperatorV1 {
             synthetic: true,
             authority: AuthorityPosture::DENY_ALL,
         })
+    }
+    /// Resolve one bounded transport window in original input order.
+    /// Admission, CURRENT authority and the 1,024-item owner budget remain
+    /// outside this immutable model. The native path never falls back to Rust.
+    pub fn predict_batch(
+        &self,
+        sensor: &StableId,
+        actions: &[StableId],
+    ) -> Result<Vec<TabularOperatorPredictionV1>, TabularPayloadError> {
+        if actions.len() > 512 {
+            return Err(TabularPayloadError::Bounds);
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            actions
+                .iter()
+                .map(|action| self.predict(sensor, action))
+                .collect()
+        }
+        #[cfg(feature = "hia-native")]
+        {
+            let indices =
+                self.key_index
+                    .find_indices(&self.artifact.cells, sensor, actions, true)?;
+            indices
+                .into_iter()
+                .map(|index| {
+                    let cell = &self.artifact.cells[index?];
+                    Ok(TabularOperatorPredictionV1 {
+                        artifact_id: self.artifact.artifact_id.clone(),
+                        sensor_id: cell.sensor_id.clone(),
+                        action_id: cell.action_id.clone(),
+                        value: cell.mean_target,
+                        cell_evidence_digest: cell.evidence_digest,
+                        learned: true,
+                        synthetic: true,
+                        authority: AuthorityPosture::DENY_ALL,
+                    })
+                })
+                .collect()
+        }
     }
 }
 
