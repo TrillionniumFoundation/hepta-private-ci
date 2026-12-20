@@ -10,7 +10,7 @@ impl LocalLeaseOutbox {
         dispatch_event_id: &str,
         operation_digest: &Sha256Digest,
     ) -> Result<(), LocalLeaseOutboxError> {
-        self.require_current_transaction(transaction).await?;
+        self.verify_current_in_transaction(transaction).await?;
         let event = latest_occurrence_event(
             transaction,
             &self.lease_id,
