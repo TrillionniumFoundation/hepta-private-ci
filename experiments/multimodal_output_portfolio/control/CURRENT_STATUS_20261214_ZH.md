@@ -1,3 +1,13 @@
+# 完整权重修改原件已收齐；真实 T 已返回成功记录
+
+fixed55 的完整 105 原件、35,181,602 B 已逐件恢复。正常新归档原字、旧字节复用的当前 file_info、九主件原文、全部复原映射与原 SSH 失败记录已发布于 continuation_20261217/shared_audio_fixed55_f32_v1/full_reception。独立保存数据复核 844433 项通过，另有 695 个字节复原、1980 个来源检查；它们是检查次数，不是独立样本数。
+
+训练 2432000 PCM 样本逐项等于 incumbent + 固定 z55，456 个非音频输出不变，110 个 F32 变词与冻结计划相同；原 95899 的 32 底线通过，严格训练 CE 下界为正。19 个负 occurrence、D_min=−1415790 和开发集负收益全部保留。采用状态仍为 false；A/B/C 开发差异分解是后续独立任务，尚未执行。
+
+真实 T 唯一科学作业 b5fc 已正常输出 complete=true/exit_code=0/one start/unit stopped；已全收 verification、38 件 science manifest、carrier receipt 与 collection。其报告 22 个完整条件列、1672 个真实 head 输出、16 个 root laws、CPU 32.6939 秒、wall 45.3282 秒、科学 RSS 361742336 B。38 科学 +18 carrier 共56原件预期45965732 B，完整接收尚在进行，因此这里保留“成功记录已取得、全量独立接收未完成”的界线。driver 75项窄审和 parent/stager 108项补审独立封存；新模型、实际entropy、一般R、promise与部署仍不据此自动成立。
+
+---
+
 # 最新推进：固定两列递归 NDU 最优性已实际核验
 
 三种递归 profile 的导数条件在六个双列根上全部成立；原质量可行区间为 [L,1]，现有 dyadic64 控制器正是最小可行整数 threshold，因此在已冻结的一列/两列族内达到三种递归目标的最优选择。16 根 / 56312 检查一次正常完成；八输入平均连续至 dyadic 的差界约 1.1e−23 至 2.1e−23。完整原件、推导和执行记录位于 continuation_20261217/recursive_mixture_monotonic_v1。额外信息披露、实际来源费用、全 P50 或共享 NN 全局最优不在此结论内。
