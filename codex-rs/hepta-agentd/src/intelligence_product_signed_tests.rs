@@ -139,6 +139,11 @@ async fn intuition_cannot_select_an_ndu_rejected_candidate() {
             candidate_id: id("action.other"),
             support_digest: digest("other-action-support"),
         });
+    value
+        .request
+        .legal_candidates
+        .candidates
+        .sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
     let intuition = &mut value.inputs.intuition_request;
     let mut other = intuition
         .candidates
@@ -195,16 +200,19 @@ async fn intuition_cannot_select_an_ndu_rejected_candidate() {
     let result = runner
         .prepare_and_admit(&mut coordinator, value.request, value.inputs)
         .await;
-    assert!(matches!(
-        result,
-        Err(AgentdIntelligenceProductError::Canonical(
-            CanonicalIntelligenceError::PortFailure {
-                stage: CanonicalStageV1::IntuitionDecided,
-                class: CanonicalPortFailureClassV1::Rejected,
-                ..
-            }
-        ))
-    ));
+    assert!(
+        matches!(
+            &result,
+            Err(AgentdIntelligenceProductError::Canonical(
+                CanonicalIntelligenceError::PortFailure {
+                    stage: CanonicalStageV1::IntuitionDecided,
+                    class: CanonicalPortFailureClassV1::Rejected,
+                    ..
+                }
+            ))
+        ),
+        "unexpected preparation result: {result:?}"
+    );
     assert!(coordinator.run(run_id.as_str()).is_none());
     assert_eq!(coordinator.active_run_count(), 0);
 }
