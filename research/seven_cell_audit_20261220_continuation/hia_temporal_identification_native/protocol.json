@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.temporal-identification.native-fixture.v1",
+  "status_before_publication": "source_only_not_built_or_executed",
+  "purpose": "Real HIA bounded 128-bit sufficient statistics and clipped algebraic LS candidate",
+  "source_manifest_files": 11,
+  "native_calls": 38,
+  "candidate_cases": 12,
+  "hold_cases": 3,
+  "reject_cases": 23,
+  "candidate_folded_rows": 1042,
+  "inputs": "All 15 valid and 23 rejection fixtures from the separately published hia_temporal_identification capsule, in its fixed protocol order; no additional native ratio probes",
+  "oracle": "Independently derived physical-unit Fraction oracle evaluated only after each native return; compare all 80 candidate bytes exactly",
+  "frame": {"source_record": "<iiiiHhh", "workspace": "<QHhI", "output_bytes": 80, "max_count": 512, "version": 1},
+  "return_codes": {"candidate": 80, "zero_information_hold": 0, "reject": 4294967295},
+  "caller_ownership": "Three valid, owned, pairwise-disjoint buffers; full raw left/right canaries are retained before and after every call",
+  "mutation": "Full frame validation precedes every store; HOLD/reject change no bytes; success changes output only",
+  "accumulation": "Eight little-endian u16 magnitude limbs in final output regions; i64 only for residual/norm/dot; streaming small multipliers <=2^25; canonical signed zero",
+  "quantizer": "Greatest k in the deployment box satisfying 2N >= (2k-1)D, with clamp minimum fallback; exact half ties toward positive infinity",
+  "compiler": {"revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44", "B3_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a", "target": "Linux x86_64"},
+  "execution_gate": "Root independently publishes all eleven source bytes and the seven reference sources, supplies both external manifest pins, then authorizes build. Native execution additionally requires a pinned successful BUILD_RESULT.",
+  "failure_policy": "Create a new result directory per attempt; retain prior source snapshot, stdout/stderr and raw call records; no overwrite or threshold adjustment",
+  "limits": [
+    "Fixed arithmetic qualification, not new training or held-out-quality evidence.",
+    "No Python estimator result is supplied to HIA; Python packs observations, loads the library and independently checks output.",
+    "Exact arithmetic solves bounded known-drive full-state implicit algebraic LS; it need not minimize forward prediction error.",
+    "D>0 gives an algebraic candidate only; no automatic adoption or general PRED learning claim.",
+    "No evidence of automatic differentiation, general sequence training, autonomous cell differentiation or RSI.",
+    "Canary preservation is a functional buffer-contract observation for these fixed owned-buffer calls, not a general memory-safety proof."
+  ]
+}
