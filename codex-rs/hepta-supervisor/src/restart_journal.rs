@@ -302,14 +302,38 @@ fn write_record(run_root: &Path, record: RestartRecord) -> Result<(), Supervisor
         run_root,
         record,
         |staging, destination| {
+            #[cfg(all(unix, feature = "hia-native"))]
+            {
+                crate::durable_publish::publish_at_with_sync(
+                    staging,
+                    destination,
+                    "restart_journal",
+                    sync_descriptor,
+                )
+            }
+            #[cfg(not(all(unix, feature = "hia-native")))]
             crate::durable_publish::publish_at(staging, destination, "restart_journal")
         },
         |file, parent| {
-            crate::durability::sync_all(file, "restart_journal")?;
+            sync_record(file)?;
             crate::durability::check("restart_journal", "directory_sync")?;
-            parent.sync_all()
+            sync_descriptor(parent)
         },
     )
+}
+
+fn sync_record(file: &File) -> std::io::Result<()> {
+    crate::durability::check("restart_journal", "file_sync")?;
+    sync_descriptor(file)
+}
+
+fn sync_descriptor(file: &File) -> std::io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    file.sync_all()
 }
 
 fn write_record_with_io(
@@ -372,7 +396,7 @@ fn write_record_with_io(
         }
         #[cfg(not(feature = "hia-native"))]
         crate::durability::write_all(&mut file, &bytes, "restart_journal")?;
-        crate::durability::sync_all(&file, "restart_journal")?;
+        sync_record(&file)?;
         drop(file);
         publish(&temp_path, &final_path)
     })();

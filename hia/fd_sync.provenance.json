@@ -1,0 +1,10 @@
+{
+  "schema": "codex.hia.platform-source-provenance.v1",
+  "module": "fd_sync",
+  "origin": "first-party HIA fsync policy and Linux x86-64 syscall boundary",
+  "source_base": "cb42b78ab7b816077d4161784a7c232fe6bf2ca0",
+  "behavior_reference": "std::fs::File::sync_all with Linux fsync errno and EINTR semantics",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "production_owner": "codex-hepta-supervisor restart journal",
+  "scope": "Synchronous file and directory acknowledgement only; descriptor lifecycle, clock, serialization, publication and recovery remain with the existing owner."
+}
