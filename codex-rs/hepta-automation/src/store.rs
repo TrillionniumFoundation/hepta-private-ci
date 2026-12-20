@@ -1369,8 +1369,9 @@ fn protect_database_file(_path: &Path) -> Result<(), AutomationError> {
     Ok(())
 }
 
-/// Preserve the two independently applied v4/v5 histories after their source
-/// imports collided. Only exact original checksums can move to versions 17/18.
+/// Preserve independently applied v4/v5 and v20 histories after their source
+/// imports collided. Only exact original checksums can move to versions 17/18,
+/// 21 or 27.
 /// This transaction changes migration identities, never their SQL, checksums,
 /// timestamps or product data. Unknown/dirty/duplicate histories fail closed.
 async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), AutomationError> {
@@ -1415,8 +1416,12 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         let relocated = match version {
             4 => 17,
             5 => 18,
-            // Only the exact earlier Circuit V2 checksum can occupy this slot.
+            // Independent Circuit V2 and native cursor histories used v20.
             // The canonical provider identity migration still runs at version 20.
+            20 if MIGRATOR.iter().any(|migration| {
+                migration.version == 27
+                    && migration.checksum.as_ref() == checksum.as_slice()
+            }) => 27,
             20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };

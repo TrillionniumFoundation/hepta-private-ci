@@ -638,3 +638,108 @@ async fn reconciled_provider_absence_allows_a_new_fenced_owner() {
             .is_empty()
     );
 }
+
+#[tokio::test]
+async fn legacy_two_non_absent_observations_keep_the_original_recovery_owner() {
+    let intent = Sha256Digest::for_bytes(b"effect-intent");
+    let payload = Sha256Digest::for_bytes(b"effect-payload");
+    let (_temp, layout, store, fence) = prepared_store(&intent, &payload).await;
+    let second_intent = claim_second_attempt(&store, &fence).await;
+    admitted_attempt(&store, &fence).await;
+    // Use the same historical row fixture as the existing legacy test. This
+    // models persisted old data, not fresh admission or real provider contact.
+    sqlx::query(
+        "INSERT INTO taskflow_effect_dispatch_attempts (
+            owner_agent_id, run_id, step_id, attempt, intent_digest, payload_digest,
+            binding_digest, destination_id, authority_epoch, grant_id,
+            grant_nonce_digest, record_command_id, started_at_ms, provider_effect_key
+         ) SELECT owner_agent_id, run_id, step_id, 2, ?, payload_digest,
+            binding_digest, destination_id, authority_epoch, 'grant-2', ?,
+            'record-effect-2', 22, provider_effect_key
+           FROM taskflow_effect_dispatch_attempts
+           WHERE owner_agent_id = ? AND run_id = 'effect-run' AND step_id = 'work' AND attempt = 1",
+    )
+    .bind(second_intent.as_str())
+    .bind(Sha256Digest::for_bytes(b"effect-nonce-2").as_str())
+    .bind(store.taskflow_owner_agent_id().as_str())
+    .execute(store.taskflow_pool())
+    .await
+    .expect("legacy second barrier");
+    let original = store
+        .taskflow_run("effect-run")
+        .await
+        .expect("read original owner")
+        .expect("run");
+    store.close().await;
+    let reopened = AutomationStore::open(&layout)
+        .await
+        .expect("cold legacy history");
+    for attempt in [1, 2] {
+        let evidence = Sha256Digest::for_bytes(format!("provider-success-{attempt}").as_bytes());
+        assert!(matches!(
+            reopened
+                .recover_authorized_taskflow_effect(
+                    "effect-run",
+                    "work",
+                    attempt,
+                    &fence,
+                    AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                        outcome: AuthorizedEffectOutcome::Succeeded,
+                        receipt_digest: evidence.clone(),
+                    }),
+                    /*observed_at_ms*/ 10_030,
+                )
+                .await,
+            Err(AuthorizedEffectError::TaskFlow(TaskFlowError::Conflict(_))),
+        ));
+        let durable = reopened
+            .effect_dispatch_attempt("effect-run", "work", attempt)
+            .await
+            .expect("retained attempt")
+            .expect("present");
+        let observation = durable.observation.expect("actual retained observation");
+        assert_eq!(observation.kind, EffectDispatchObservationKind::Succeeded);
+        assert_eq!(observation.evidence_digest, evidence);
+        let step = reopened
+            .read_taskflow_step("effect-run", "work", attempt, &fence)
+            .await
+            .expect("original step")
+            .expect("present");
+        assert_eq!(step.state, crate::TaskFlowStepState::Claimed);
+        assert!(step.receipt_digest.is_none());
+        assert!(step.final_outcome.is_none());
+    }
+    let retained = reopened
+        .taskflow_run("effect-run")
+        .await
+        .expect("retained owner")
+        .expect("run");
+    assert_eq!(retained.state, TaskFlowRunState::Indeterminate);
+    assert!(!retained.cancel_requested);
+    assert_eq!(
+        (
+            &retained.owner_id,
+            retained.owner_epoch,
+            retained.generation,
+            &retained.fencing_token,
+            retained.lease_expires_at_ms,
+        ),
+        (
+            &original.owner_id,
+            original.owner_epoch,
+            original.generation,
+            &original.fencing_token,
+            original.lease_expires_at_ms,
+        )
+    );
+    assert_eq!(
+        reopened
+            .pending_authorized_taskflow_effects(/*limit*/ 8)
+            .await
+            .expect("both unresolved projections")
+            .iter()
+            .map(|effect| effect.attempt)
+            .collect::<Vec<_>>(),
+        vec![1, 2]
+    );
+}

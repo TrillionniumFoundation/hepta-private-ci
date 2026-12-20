@@ -336,3 +336,6 @@ async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
         store.close().await;
     }
 }
+
+#[path = "migration_cursor_convergence_tests.rs"]
+mod native_cursor_convergence_tests;

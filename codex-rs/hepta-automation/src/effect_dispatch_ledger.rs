@@ -77,6 +77,7 @@ pub(crate) enum EffectDispatchStart {
 }
 
 impl AutomationStore {
+    #[cfg(test)]
     #[allow(clippy::too_many_arguments)]
     pub(crate) async fn begin_effect_dispatch_attempt(
         &self,
@@ -96,25 +97,63 @@ impl AutomationStore {
         started_at_ms: u64,
         retained_wire_payload: Option<&[u8]>,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        self.begin_effect_dispatch_attempt_with_time(
+            run_id,
+            step_id,
+            attempt,
+            intent_digest,
+            payload_digest,
+            provider_effect_key,
+            binding_digest,
+            destination_id,
+            authority_epoch,
+            grant_id,
+            grant_nonce_digest,
+            record_command_id,
+            fence,
+            crate::taskflow_clock_effect::EffectDispatchTime::Caller(started_at_ms),
+            retained_wire_payload,
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
+    pub(crate) async fn begin_effect_dispatch_attempt_with_time(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        intent_digest: &Sha256Digest,
+        payload_digest: &Sha256Digest,
+        provider_effect_key: Option<&ProviderEffectKey>,
+        binding_digest: &Sha256Digest,
+        destination_id: &str,
+        authority_epoch: u64,
+        grant_id: &str,
+        grant_nonce_digest: &Sha256Digest,
+        record_command_id: &str,
+        fence: &TaskFlowFence,
+        time: crate::taskflow_clock_effect::EffectDispatchTime<'_>,
+        retained_wire_payload: Option<&[u8]>,
+    ) -> Result<EffectDispatchStart, TaskFlowError> {
         if let Some(wire_payload) = retained_wire_payload {
             crate::effect_dispatch_wire::validate_retained_wire(payload_digest, wire_payload)?;
         }
         let mut transaction = self.begin_taskflow_write().await?;
-        let step = self
-            .verify_taskflow_effect_dispatch_tx(
-                &mut transaction,
+        let started_at_ms = crate::taskflow_step::validate_effect_step_admission(
+            self,
+            &mut transaction,
+            &crate::taskflow_step::EffectStepAdmission {
                 run_id,
                 step_id,
                 attempt,
+                intent_digest,
+                payload_digest,
                 fence,
-                started_at_ms,
-            )
-            .await?;
-        if step.intent_digest != *intent_digest || step.payload_digest != *payload_digest {
-            return Err(TaskFlowError::Conflict(
-                "effect dispatch barrier is bound to different step bytes".to_string(),
-            ));
-        }
+                time,
+            },
+        )
+        .await?;
         let inserted = sqlx::query(
             "INSERT INTO taskflow_effect_dispatch_attempts (
                 owner_agent_id, run_id, step_id, attempt, intent_digest,
@@ -203,33 +242,14 @@ impl AutomationStore {
         step_id: &str,
         attempt: u32,
     ) -> Result<Option<EffectDispatchAttempt>, TaskFlowError> {
-        let row = sqlx::query(
-            "SELECT a.*,
-                    COALESCE(r.observation, o.observation) AS observation,
-                    COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
-                    COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
-             FROM taskflow_effect_dispatch_attempts a
-             LEFT JOIN taskflow_effect_dispatch_observations o
-               ON o.owner_agent_id = a.owner_agent_id
-              AND o.run_id = a.run_id
-              AND o.step_id = a.step_id
-              AND o.attempt = a.attempt
-             LEFT JOIN taskflow_effect_dispatch_reconciliations r
-               ON r.owner_agent_id = a.owner_agent_id
-              AND r.run_id = a.run_id
-              AND r.step_id = a.step_id
-              AND r.attempt = a.attempt
-             WHERE a.owner_agent_id = ? AND a.run_id = ? AND a.step_id = ?
-               AND a.attempt = ?",
+        load_effect_dispatch_attempt(
+            self.taskflow_pool(),
+            self.taskflow_owner_agent_id().as_str(),
+            run_id,
+            step_id,
+            attempt,
         )
-        .bind(self.taskflow_owner_agent_id().as_str())
-        .bind(run_id)
-        .bind(step_id)
-        .bind(i64::from(attempt))
-        .fetch_optional(self.taskflow_pool())
         .await
-        .map_err(|_| TaskFlowError::Unavailable)?;
-        row.map(effect_attempt_from_row).transpose()
     }
 
     pub(crate) async fn first_effect_dispatch_attempt(
@@ -456,6 +476,45 @@ impl AutomationStore {
             Err(_) => Err(TaskFlowError::Unavailable),
         }
     }
+}
+
+pub(crate) async fn load_effect_dispatch_attempt<'e, E>(
+    executor: E,
+    owner_agent_id: &str,
+    run_id: &str,
+    step_id: &str,
+    attempt: u32,
+) -> Result<Option<EffectDispatchAttempt>, TaskFlowError>
+where
+    E: sqlx::Executor<'e, Database = sqlx::Sqlite>,
+{
+    let row = sqlx::query(
+        "SELECT a.*,
+                COALESCE(r.observation, o.observation) AS observation,
+                COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
+                COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
+         FROM taskflow_effect_dispatch_attempts a
+         LEFT JOIN taskflow_effect_dispatch_observations o
+           ON o.owner_agent_id = a.owner_agent_id
+          AND o.run_id = a.run_id
+          AND o.step_id = a.step_id
+          AND o.attempt = a.attempt
+         LEFT JOIN taskflow_effect_dispatch_reconciliations r
+           ON r.owner_agent_id = a.owner_agent_id
+          AND r.run_id = a.run_id
+          AND r.step_id = a.step_id
+          AND r.attempt = a.attempt
+         WHERE a.owner_agent_id = ? AND a.run_id = ? AND a.step_id = ?
+           AND a.attempt = ?",
+    )
+    .bind(owner_agent_id)
+    .bind(run_id)
+    .bind(step_id)
+    .bind(i64::from(attempt))
+    .fetch_optional(executor)
+    .await
+    .map_err(|_| TaskFlowError::Unavailable)?;
+    row.map(effect_attempt_from_row).transpose()
 }
 
 pub(crate) fn effect_attempt_from_row(

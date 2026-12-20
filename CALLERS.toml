@@ -62,7 +62,8 @@ required_boundary_ids = [
   "cell_q24_model_material_owner_create",
   "cell_q24_model_material_owner_recover",
   "cell_q24_model_material_owner_commit",
-  "cell_q24_model_material_owner_readback"
+  "cell_q24_model_material_owner_readback",
+  "cell_q24_original_training_observation"
 ]
 
 [[boundary]]
@@ -798,3 +799,119 @@ sequence = ["profile.require_files(&journal, &witness)?", "LiveFactoryProfile::w
 [[protected_file.required_function_order]]
 function = "fn exchange("
 sequence = [".transport\n            .take()", "let request_id = self.next_request_id", ".checked_add(1)", "transport.read(&request).await", "response.schema != self.profile.wire_schema()", "response.operation != self.profile.purpose()", "response.request_id != request_id", "response.binding != self.profile.binding()", "validate_reply(&request.command, &response.reply)?", "self.transport = Some(transport)", "Ok(response.reply)"]
+
+# Preserve original Q24 NoUpdate checks through the retained source-aware read
+# and the current scoped-owner and independent receipt-validation modules.
+
+[[boundary]]
+id = "cell_q24_original_training_observation"
+symbol = "CellQ24TrainingOwnerV1::read_learning_observation"
+receiver_type = "CellQ24TrainingOwnerV1"
+definition_path = "codex-rs/hepta-agentd/src/cell_composed_q24_training_observation.rs"
+definition_markers = ["pub fn read_learning_observation(", "if original_dataset_cut != &self.plan.prefix", "self.journal.readback(&self.key)?", "self.decode(&payload)?", "pub(crate) fn read_learning_observation_with_source("]
+product_callers = ["codex-rs/hepta-agentd/src/cell_q24_training_receipt_owner.rs", "codex-rs/hepta-agentd/src/cell_q24_model_proposal_admission.rs"]
+caller_markers = ["read_learning_observation"]
+receiver_methods = ["read_learning_observation", "read_learning_observation_with_source"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_composed_q24_training_observation.rs"
+required = ["hepta.cell.q24.original-training-observation.v2\\0", "struct CellQ24TrainingObservationV2", "LearningTrainingNoUpdateReasonV2::QuantizedWeightsUnchanged", "metrics.elapsed_microseconds.div_ceil(1_000).max(1)", "pub fn read_learning_observation(", "pub(crate) fn read_learning_observation_with_source("]
+forbidden = ["SigningKey", ".sign(", ".claim(", ".complete(", ".fit(", "fit_or_readback(", "SystemTime", "observed_unix_seconds:", "with_root_learning_stage_owners(", "GenerationLearningPublicationV1::Published", "unwrap_or", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn read_learning_observation("
+sequence = ["self.read_learning_observation_with_source(original_dataset_cut, &OriginalQ24OwnerReadV1)"]
+top_level = ["self.read_learning_observation_with_source(original_dataset_cut, &OriginalQ24OwnerReadV1)"]
+
+[[protected_file.required_function_order]]
+function = "fn read_learning_observation_with_source("
+sequence = ["self.require_current_with_source(source)?", "if original_dataset_cut != &self.plan.prefix", "self.journal.readback(&self.key)?", "ProductEvaluationExecutionStateV1::Pending => return Err(Error::Pending)", "self.decode(&payload)?", "CellQ24TrainingOutcomeV1::Candidate", "LearningIterationObservationV1::Training", "CellQ24TrainingOutcomeV1::NoUpdate", "LearningIterationObservationV1::TrainingNoUpdateV2", "self.plan\n            .scope\n            .validate_observation(&observation)", "self.require_current_with_source(source)?", "Ok(CellQ24TrainingObservationV2", "self.plan.prefix.head_digest", "self.plan.scope.binding()", "self.key.binding_digest.as_array(),\n                &payload"]
+top_level = ["if original_dataset_cut != &self.plan.prefix", "let payload = match self.journal.readback(&self.key)?", "let observation = match self.decode(&payload)?", "self.plan\n            .scope\n            .validate_observation(&observation)", "Ok(CellQ24TrainingObservationV2"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_composed_q24_training_owner.rs"
+required = ["OriginalQ24DatasetReadV1::require_current_batch(source, &self.batch)?", "let physical = anchor(self.journal.read_current_anchor()?)", "before != Some(physical) || after != Some(physical)"]
+forbidden = []
+
+[[protected_file.required_function_order]]
+function = "fn require_current_with_source("
+sequence = ["if self.fenced", "return Err(Error::CommitUncertain)", "OriginalQ24DatasetReadV1::require_current_batch(source, &self.batch)?", "self.require_current()"]
+top_level = ["OriginalQ24DatasetReadV1::require_current_batch(source, &self.batch)?", "self.require_current()"]
+
+[[protected_file.required_function_order]]
+function = "fn require_current("
+sequence = ["source_operation_fenced(source)", "self.fenced = true", "if self.fenced", "return Err(Error::CommitUncertain)", "let before = self.witness.current()?", "let physical = anchor(self.journal.read_current_anchor()?)", "let after = self.witness.current()?", "before != Some(physical) || after != Some(physical)", "return Err(Error::CommitUncertain)", "if result.is_err()", "self.fenced = true", "result"]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs"
+required = ["LearningIterationObservationV1::TrainingNoUpdateV2(outcome)", "outcome.update_rule != self.update_rule"]
+forbidden = []
+
+[[protected_file.required_function_order]]
+function = "fn validate_observation("
+sequence = ["LearningIterationObservationV1::TrainingNoUpdateV2(outcome)", "outcome.update_rule != self.update_rule", "return Err(LearningIterationError::UpdateScopeMismatch)", "if let LearningIterationObservationV1::Training"]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs"
+required = ["pub fn requires_scoped_owner_v2(", "self.training_no_update_v2().is_some() || self.local_decision_v2().is_some()"]
+forbidden = []
+
+[[protected_file.required_function_order]]
+function = "fn requires_scoped_owner_v2("
+sequence = ["self.training_no_update_v2().is_some() || self.local_decision_v2().is_some()"]
+top_level = ["self.training_no_update_v2().is_some() || self.local_decision_v2().is_some()"]
+
+[[protected_file.required_function_order]]
+function = "fn training_no_update_v2("
+sequence = ["self.receipts", ".find_map(|receipt| match &receipt.observation", "LearningIterationObservationV1::TrainingNoUpdateV2(outcome) => Some(outcome)", "_ => None"]
+
+[[protected_file.required_function_order]]
+function = "fn local_decision_v2("
+sequence = ["self.receipts", ".find_map(|receipt| match &receipt.observation", "LearningIterationObservationV1::LocalDecisionV2(decision) => Some(decision)", "_ => None"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/learning_iteration_receipt_validation.rs"
+required = ["LearningIterationStageV1::Selection if snapshot.training_no_update_v2().is_some()", "LearningIterationStageV1::Training => LearningEvidenceRoleV1::Generator", "LearningIterationStageV1::Selection => LearningEvidenceRoleV1::Selector"]
+forbidden = ["SigningKey", "AllowVerifier", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn new("
+sequence = ["let role = match receipt.observation.stage()", "LearningIterationStageV1::Training => LearningEvidenceRoleV1::Generator", "LearningIterationStageV1::Evaluation => LearningEvidenceRoleV1::Evaluator", "LearningIterationStageV1::Selection => LearningEvidenceRoleV1::Selector", "LearningIterationStageV1::Proposal =>", "SignedEvidenceError::RoleMismatch", "learning_iteration_receipt_signing_bytes_v1(receipt)?", "Ok(Self"]
+
+[[protected_file.required_function_order]]
+function = "fn verify("
+sequence = [".verify(self.role, signature, &self.payload, now)", "verified.principal().principal_id != self.receipt.actor_id", "self.snapshot.owners.owner(self.receipt.observation.stage())", "verified.trust_digest() != self.snapshot.owners.evidence_trust_digest", "verified.objective_digest() != self.snapshot.request.envelope.objective_digest", "SignedEvidenceError::ContextMismatch", "Ok(verified)"]
+
+[[protected_file.required_function_order]]
+function = "fn independent_receipt_stages("
+sequence = ["LearningIterationStageV1::Evaluation => &[LearningIterationStageV1::Training]", "LearningIterationStageV1::Selection if snapshot.training_no_update_v2().is_some()", "&[LearningIterationStageV1::Training]", "LearningIterationStageV1::Selection =>", "LearningIterationStageV1::Training", "LearningIterationStageV1::Evaluation", "LearningIterationStageV1::NextUse =>", "LearningIterationStageV1::Training", "LearningIterationStageV1::Selection"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/learning_iteration_auth.rs"
+required = ["let independent_stages = independent_receipt_stages(snapshot, receipt)", "verify_signed_actor_separation(&prior, &current, clock()?)"]
+forbidden = ["SigningKey", "AllowVerifier", "permit_all"]
+
+[[protected_file.required_function_order]]
+function = "fn authenticate_iteration_receipt_v1("
+sequence = ["let current_time = ||", "require_ready(state)?", "clock()", "authenticate_iteration_receipt_at_clock_v1(ports, verifier, coordinator, receipt, &current_time)"]
+
+[[protected_file.required_function_order]]
+function = "fn authenticate_iteration_receipt_at_clock_v1("
+sequence = ["verify_receipt(ports, verifier, snapshot, receipt, clock).await?", "if let Some(decision)", "LearningIterationObservationV1::LocalDecisionV2(_)", "verify_receipt(ports, verifier, snapshot, decision, clock).await?", "let independent_stages = independent_receipt_stages(snapshot, receipt)", "for stage in independent_stages", "earlier.observation.stage() == *stage", "SignedEvidenceError::ContextMismatch", "verify_receipt(ports, verifier, snapshot, earlier, clock).await?", "verify_signed_actor_separation(&prior, &current, clock()?)"]
+
+[[protected_file.required_function_order]]
+function = "fn verify_receipt("
+sequence = ["OriginalReceiptVerificationV1::new(verifier, snapshot, receipt)?", ".receipt_attestation(snapshot, receipt, clock()?)", "verification.verify(&signature, clock()?)"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/learning_iteration.rs"
+required = ["else if restored.snapshot().requires_scoped_owner_v2()", "self.scope.is_none()", "LearningIterationObservationV1::TrainingNoUpdateV2(_)", "LearningIterationObservationV1::LocalDecisionV2(_)"]
+forbidden = []
+
+[[protected_file.required_function_order]]
+function = "fn process_readback("
+sequence = ["scope.validate_snapshot(restored.snapshot())?", "else if restored.snapshot().requires_scoped_owner_v2()", "return Err(LearningIterationRuntimeErrorV1::WrongScope)", "authenticate_restored_iteration_v1("]
+
+[[protected_file.required_function_order]]
+function = "fn process("
+sequence = ["self.require_frozen_scope(&request)?", "LearningIterationCoordinatorV1::from_snapshot(snapshot)?", "scope.validate_snapshot(restored.snapshot())?", "else if restored.snapshot().requires_scoped_owner_v2()", "return Err(LearningIterationRuntimeErrorV1::WrongScope)", "self.ports.execute_stage(coordinator.snapshot(), stage)", "if self.scope.is_none()", "LearningIterationObservationV1::TrainingNoUpdateV2(_)", "LearningIterationObservationV1::LocalDecisionV2(_)", "return Err(LearningIterationRuntimeErrorV1::WrongScope)", "authenticate_iteration_receipt_v1(", "scope.validate_observation(&receipt.observation)?", "coordinator.record(receipt, clock()?)?", ".checkpoint(previous, coordinator.snapshot())"]
