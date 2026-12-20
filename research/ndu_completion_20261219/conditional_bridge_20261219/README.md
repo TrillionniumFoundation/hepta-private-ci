@@ -10,7 +10,7 @@
 
 现有 completion solver 已连接 owner、同步 worker、异步 AppServer 和独立 native generation CLI。旧文档中“只有求解器测试、尚未接到 worker”的判断已经过时。但当前 native profile 用字段存在/非空得到的 `field_mask` 作为 Bellman 状态，同一组字段下不同内容仍会合并为同一控制状态。普通 intelligence/context 入口与独立 generation CLI 也尚未统一。
 
-上述调用链属于固定研究基线 `aa7b639a`。独立核对主线 `e0385bd1` 的 Git tree 后，研究分支中的 `codex-rs/hepta-infer-worker-host/src/native_generation.rs` 与 `codex-rs/hepta-ndu/src/generation_completion.rs` 两个同名路径均不存在。不能把这些研究分支接口解释为当前 main 的产品能力。另一个接入差异是该研究版 native `Emit` 仍会调用模型重新生成；未来内容 critic 的“当前候选停止价值”必须与实际封存载荷绑定，或者把最终再生成明确计入独立随机核。
+上述调用链属于固定研究基线 `aa7b639a`。主线跟进到固定快照 `e793edc221216de8916d17c0db8ed7bd7458cb2d` 后，研究分支中的 `codex-rs/hepta-infer-worker-host/src/native_generation.rs` 与 `codex-rs/hepta-ndu/src/generation_completion.rs` 两个同名路径仍未加入。主线新增的 feature plan V2、持久执行和实际 SequenceReader 数值测试源码有独立价值，但没有自动接通这条生成路径；核查范围见 [MAIN_FOLLOWUP_20261220_ZH.md](../online_scoring_followup_20261219/MAIN_FOLLOWUP_20261220_ZH.md)。另一个接入差异是该研究版 native `Emit` 仍会调用模型重新生成；内容 critic 的“当前候选停止价值”必须与实际封存载荷绑定，或者把最终再生成明确计入独立随机核。
 
 已训练的旧 online gate 在整个声明特征域内恒为 STOP；实数最大 refine advantage 为 −0.0052606196，整数门也保持负值。重新评分的 32 个测试上下文中，NDU 与 always-initial 的原始文本、tokens 和质量全部相同，整句正确数均为 0。与 always-refine 相比节约了 252 个输出 tokens，但没有产生额外恢复能力。提高该 gate 的定点精度不能解决这个问题。
 
@@ -109,6 +109,10 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 ## 动态组合与 HIA 的新增接口
 
+[GENERAL_RECURSIVE_NDU_ZH.md](GENERAL_RECURSIVE_NDU_ZH.md) 把同一前向生成过程与一般标量 BSDE 接起来，给出有明确适用条件的 HJB 验证和局部参数梯度。递归权重满足 `dΓ=Γ f_y dt+Γ f_z dW`；encoder 初值、漂移、扩散、策略反馈以及直接效用依赖均保留。两套独立解析家族分别检查 32 和 48 个参数坐标，伴随与独立导数的最大误差分别为 3.42e−14 和 1.67e−15。它区分条件效用平均与跨 context 的全局 CE，也说明固定时域公式不能直接忽略参数相关停止边界。这里核验的是已知系统的梯度，没有新增神经训练或全局最优权重求解结果。
+
+[MERTON_RESOURCE_ALLOCATION_ZH.md](MERTON_RESOURCE_ALLOCATION_ZH.md) 明确三类不同的 portfolio：可线性组合的标量随机收益、估计任务的采样计算配额、以及实际生成时钟的动作分配。已知独立样本的连续最优配额为 `n_i ∝ |g_i| sqrt(v_i/c_i)`；四通道预算 38 的例子得到连续方差 0.38，整数动态规划和全部 1,014 个可行分配均得到最小方差 0.394。直接向上取整会花费 46，超过预算；按收益/费用贪心也有保留的反例。对状态局部线性的时钟分配，最优点常在 simplex 顶点，不能据金融资产的二次协方差项自动推导出混合媒体权重。
+
 [ADAPTER_NDU_GRADIENT_ZH.md](ADAPTER_NDU_GRADIENT_ZH.md) 推导真实输出 adapter 的全路径 score、四上下文各两轨迹的分组偏差与直接优化指数矩的无偏 LOO 梯度。有限八原子例中，真实 CE 损失梯度为 −0.1645110092，4×2 自归一化估计的期望为 −0.1473544569；直接指数矩估计的期望精确匹配其自身梯度 −0.1621246344。无偏性属于裁剪前估计器，不能延伸为 clipped Adam 更新或短期训练收敛保证。
 
 [AFFINE_NDU_FORMATION_ZH.md](AFFINE_NDU_FORMATION_ZH.md) 则沿原稿的 `f−λL−δY` 路线，单独给出联合生成/耗时/费用核上的 Bellman、折扣占用梯度与外部价值约束。完整梯度包含 actor、generator、共享 encoder 及合法的直接收益/折扣项。有限模型的 27 个完整策略与 Bellman 精确一致；33 条路径、7 个参数的梯度与中央差分最大误差 1.18e−11。一个有正形成费用的反例中，内部最优从 0.75 升至 0.9，外部任务价值却从 0.75 降至 −0.1；因此偏好形成必须通过固定外部评价、可观察形成动态和费用另行检验。
@@ -118,6 +122,8 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 手工定义的两输出、3 步预算模型枚举全部 28 个完整条件策略，与 Bellman 得到同一指数值 `5065/8192`。动态最优和单步贪心的 CE 分别为 0.4808039306、0.4098386719。它是有明确假设的有限控制核检验，通道标签 text/audio 不代表生成了自然音频。
 
 [HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md) 给出概率量化、value 误差和实际算术误差如何传到动作比较。当每个动作价值误差不超过 ε、唯一最优间隙严格大于 2ε 时，最优动作保持不变。近似 CE 的有限期误差和部署政策损失也有明确递推界。该补充没有声称新的 HIA 编译、全模型训练或加速结果。
+
+随后新增了独立的 [HIA 四候选选择器](../hia_portfolio_kernel_20261220/PLAN.json)：52 个 Core 操作，从已允许且确定费用不超过预算的候选中选择最大无符号 Q16.16 原始值，并列取最小下标，无可行项返回 4。源、Core、原生目标文件和共享库分别绑定身份；独立 safe-Core/machine 模型的 Z3 验证通过。正式执行回执确认固定 workload 已完成，根代理另将收回的同一共享库按 SysV 标量 ABI 实际调用，376 个唯一固定输入全部匹配独立解码参考。baseline 和 candidate 是同一个原件，结果是 `unchanged`，没有部署、提速或净优化收益结论。执行与证明仅覆盖这一标量 profile；价值估计、量化和真实费用上界仍由调用者提供。输入文件在本地执行前冻结，于 `5d344391` 在执行已开始后推送，不能写成执行前外部预注册。
 
 [MODEL_AND_STATE_ERROR_ZH.md](MODEL_AND_STATE_ERROR_ZH.md) 进一步分开 encoder 信息损失、学得联合核误差和 critic 误差。在有限时域、共同硬合约和有界净收益等明确假设下，推导真实完整公开历史最优与编码策略之间的闭环损失界；9 个已知合成核分别枚举 96 个编码政策和 784 对完整信息条件计划。一个公开输入 bit 被编码丢失的反例中，压缩 critic 可以完全校准，CE 仍只有 0.3798854930，保留该公开信息的策略为 1。另有遗漏 1% 失败尾部、边际正确而联合分布错误、以及小 TV 不能保证硬预算的反例。现有自然媒体/Qwen 实验尚未验证这些统一误差假设。
 
@@ -146,7 +152,7 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 [neural_adapter_v4/](../generative_controller/neural_adapter_v4/README.md) 已固定 rank-4 输出头的四组训练对照：共同 8 步 NLL warmup 后，分别保留 warm 参数或追加 16 步 NLL、自归一化 NDU、无偏指数矩梯度训练。共 56 更新、256 条新训练采样、32 条 teacher feature paths，随后全部四 checkpoint 各评估 96 次。只有 32 条 train 标签进入训练，评估不携带答案。源码和两阶段协议先保留于 `918a6b0d`，独立评分源码于 `be70ed42` 保留，均在训练执行请求之前。
 
-首次 Colab T4 请求完成了分配和 kernel 绑定，但提交接口返回 `DISPATCH_LEDGER_INVALID`，原请求进入 `RECONCILIATION_REQUIRED`；截至此更新尚无模型训练成功证据。正在通过原请求的受支持状态恢复和回收流程处理，不改动共享账本或将未知执行计成零成本。这个执行阻断不改变此前完成的有限模型及 v2/v3 原始结果。
+首次 Colab T4 请求完成了分配和 kernel 绑定，但提交接口返回 `DISPATCH_LEDGER_INVALID`，原请求进入 `RECONCILIATION_REQUIRED`。正式恢复观察器随后完整返回 `FIXED_RUNTIME_NOT_FOUND`；实现条件是匹配数不等于一，不能据此判定分配不存在、从未训练或已经释放。两项历史 collect helper 已阻止未来重放，但历史未知执行和当前静止状态仍未得到证明。所有新的云端执行、分配和重试已停止，保留 [24 份恢复交付文件](../generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md) 及原始 60 字节错误输出。56 步更新、四 checkpoint 和 384 次评估目前都只是冻结计划；实际 GPU 工作量、费用和回收状态未知。这个执行阻断不改变此前完成并回收的 v2/v3 结果。
 
 ## 复现与原始权重
 
@@ -175,7 +181,7 @@ HIA 可承担有明确边界的预算状态机、动作筛选、定点效用比�
 
 尚未闭合的主要交付为：内容敏感的部署状态、至少两个真实同步输出通道的联合训练、真实 decoder 的条件生成验证、完整计时/费用模型、普通入口的一体化调用和具有足够独立样本的新评估。研究分支上的有限生成器结果不应被标记成这些交付全部完成。
 
-具体初态、联合动作核、参数更新与现有 Rust 接口的连接见 [MULTIMODAL_IMPLEMENTATION_ZH.md](MULTIMODAL_IMPLEMENTATION_ZH.md)，其中补充核对了 ICML 2026 的表征/生成联合学习与 latent policy 工作。工作期间主线新增 Cell 群体版本表与持久执行的核查另见 [MAIN_REFRESH_ZH.md](../online_scoring_followup_20261219/MAIN_REFRESH_ZH.md)；本研究分支、最新主线和普通 Agentd 启用状态分别记录。
+具体初态、联合动作核、参数更新与现有 Rust 接口的连接见 [MULTIMODAL_IMPLEMENTATION_ZH.md](MULTIMODAL_IMPLEMENTATION_ZH.md)，其中补充核对了 ICML 2026 的表征/生成联合学习与 latent policy 工作。工作期间主线两次跟进见 [MAIN_REFRESH_ZH.md](../online_scoring_followup_20261219/MAIN_REFRESH_ZH.md) 与 [MAIN_FOLLOWUP_20261220_ZH.md](../online_scoring_followup_20261219/MAIN_FOLLOWUP_20261220_ZH.md)；本研究分支、所核对的固定主线快照和普通 Agentd 启用状态分别记录。
 
 ## 相关已发表研究
 

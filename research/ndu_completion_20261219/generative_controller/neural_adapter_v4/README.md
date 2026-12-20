@@ -2,6 +2,16 @@
 
 本目录训练冻结 Qwen3-0.6B 上的 rank-4 输出头适配器，不涉及 encoder 或全模态训练。源和协议存在不代表实验已经运行，也不构成全局 NDU 最优性结论。
 
+## 已观察的执行状态
+
+第一阶段原请求完成了 Colab T4 分配和绑定，提交时返回 `DISPATCH_LEDGER_INVALID`，状态为 `RECONCILIATION_REQUIRED`。没有收回合格训练轨迹或 checkpoint，实际执行与成本保留 unknown；这不是可评分的模型负结果。正式 provider observer 随后返回 `FIXED_RUNTIME_NOT_FOUND`，其安装源码含义为原 endpoint 匹配数不等于一，不能解释成已释放或从未执行。
+
+两个启动未确认的 collector 已建立禁止原身份再次启动的 fence，但历史效果与当前 quiescence 未确认。因此没有换 key 重发模型或回收操作。第二阶段尚未物化或申请资源，384 次评估未启动。完整派生回执、原始 60 字节 provider stdout、逐文件身份与限制见 [RECOVERY_REPORT_ZH.md](runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md) 和 [RECOVERY_STATUS.json](runtime_train/recovery_20261220/RECOVERY_STATUS.json)，首次外部保留于 `406f0fc5`。
+
+以下是训练前冻结的协议，预定次数与工程估计不作为完成观测。训练源和方案保持 `918a6b0d` 的原身份，评分源保持 `be70ed42` 的原身份。
+
+## 两阶段协议
+
 阶段一先做 8 步共享 conditional-NLL warmup；随后从同一 warm 参数分别继续 16 步 NLL、自归一化 NDU、无偏 M 梯度目标。三分支均新建相同 Adam，不继承 warm 动量，共 56 更新。两个 NDU 每步按相同的固定 schedule 访问 4 个均匀有放回 train context，各采两条独立轨迹，总共 256 条新 on-policy 训练轨迹。全部八条固定之前参数不变。另有 32 条 canonical teacher-forced 路径的冻结 backbone 特征只计算一次，缓存复用不计为新的 backbone 前向。
 
 阶段二加载全部四份原 checkpoint：warm_frozen、conditional_nll、ndu_self_normalized、ndu_unbiased_m，对相同 96 个既有输入各生成一次，共 384 次。该 cohort 先前已被评分，本轮只作 development 比较。两阶段各自有 600 秒上限、独立分配和 setup 成本；预计各约 300–500 秒仅是工程估计，超时和未知成本原样保留，不缩臂、不挑 checkpoint、不隐式重跑。
