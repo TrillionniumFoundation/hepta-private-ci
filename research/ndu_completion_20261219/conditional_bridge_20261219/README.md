@@ -1,0 +1,151 @@
+# NDU 条件生成训练：本轮结果与复现入口
+
+## 结论
+
+将多模态 encoder 的输出作为联合生成过程初态，再用全局递归效用控制生成、细化、验证、停止和资源分配，在数学和工程上可行。关键是让效用影响实际生成分布，并让控制状态保留内容、跨模态一致性、预算和不确定性。本轮完成了一个可训练的有限条件生成器，给出真实生成输出、同模型条件 NLL 对照、完整条件分布积分以及独立评分。随后固定全部 checkpoint，在 6 名新增参与者、48 个上下文上做了预先冻结的检验：NDU 的主 CE 指标小幅增加 0.0016776562，实际三次抽样的缺字正确率略低于 NLL，参与者 CE 为 3 增 3 减。它为生成层的训练和推理提供了证据；全模态神经网络、动态多输出组合和普通产品入口的统一闭环仍需要后续实现。
+
+本轮基线为 `aa7b639acd3b3708f004fc6ee0c9791af3797a39`。仓库全树盘点、关键调用链和旧在线实验的复核位于 [CURRENT_AUDIT_ZH.md](../online_scoring_followup_20261219/CURRENT_AUDIT_ZH.md) 与 [旧在线结果](../online_scoring_followup_20261219/RESULTS_ZH.md)。全树盘点覆盖 13,294 个 Git blobs、239 个 Cargo manifests；源码阅读集中于 NDU、生成执行、worker、AppServer、CLI、HIA 和研究实现，不能解释为逐行验证了所有源文件。
+
+## 现有实现与本轮修复的研究缺口
+
+现有 completion solver 已连接 owner、同步 worker、异步 AppServer 和独立 native generation CLI。旧文档中“只有求解器测试、尚未接到 worker”的判断已经过时。但当前 native profile 用字段存在/非空得到的 `field_mask` 作为 Bellman 状态，同一组字段下不同内容仍会合并为同一控制状态。普通 intelligence/context 入口与独立 generation CLI 也尚未统一。
+
+已训练的旧 online gate 在整个声明特征域内恒为 STOP；实数最大 refine advantage 为 −0.0052606196，整数门也保持负值。重新评分的 32 个测试上下文中，NDU 与 always-initial 的原始文本、tokens 和质量全部相同，整句正确数均为 0。与 always-refine 相比节约了 252 个输出 tokens，但没有产生额外恢复能力。提高该 gate 的定点精度不能解决这个问题。
+
+本轮因此直接更新生成器参数，并区分两件事：
+
+1. 推理必须考虑未来约束完成的概率，而不只屏蔽当前不合法字符。
+2. 在约束后的生成分布上训练 NDU 时，必须对约束配分函数求导。
+
+## 数学实现
+
+给定公开输入掩码 `x`，合法完整输出集合为 `C(x)`。令 `h(p)` 为基础生成器从前缀 `p` 最终满足全部公开约束的概率，则完整条件生成转移为
+
+\[
+q_\theta(a\mid p,x)
+=p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
+\]
+
+这是基础分布在合法完整输出事件上的条件化。它保留基础模型在合法集合内的相对路径概率；单独使用这个变换并不自动最大化用户效用。精确性依赖使用真实后向概率。在本实验二阶生成器中，可按位置和最近两个字符进行动态规划；真实 Transformer 的完整前缀状态不能无条件合并成这种小状态。
+
+令 `A_i(y)` 为训练样本缺失字符正确率，`rho = 2`。定义
+
+\[
+H_i(\theta)=\sum_{y\in C_i}P_\theta(y),\qquad
+Z_i(\theta)=\sum_{y\in C_i}P_\theta(y)e^{-\rho A_i(y)}.
+\]
+
+本次最小化的全局损失为
+
+\[
+L(\theta)=\rho^{-1}\log\left[\frac1n\sum_i\frac{Z_i(\theta)}{H_i(\theta)}\right].
+\]
+
+实现同时计算 `Z_i` 和 `H_i` 的导数，以及 softmax 行归一化的导数；全局样本权重由 `Z_i/H_i` 决定。缺少分母导数会改变优化问题：即使合法集合内的奖励为常数，也可能产生错误的非零梯度。
+
+推导、适用条件、最小 KL 解释、近似后向概率误差界和梯度反例见 [THEORY_ZH.md](THEORY_ZH.md)。这里保留实验 arm 名 `ndu`，其实际目标是明确选定的 entropic 扩展。原 NDU 主文的仿射 driver `f−λL−δY` 对应另一目标；偏好状态的主动形成机制也未由这个字符实验验证。一般递归 NDU 必须另行指定 aggregator 和形成动态，不能与本次熵风险目标直接等同。
+
+## 实验设计与结果
+
+模型是二阶 ASCII 自回归生成器，共 848,350 个 logits，使用 32 条自然语言 caption 的训练集计数初始化。NDU 和 conditional NLL 从相同参数开始，各训练 100 个 full-batch Adam steps，学习率 0.03。没有在评分后修改超参数、挑选 checkpoint 或重跑筛选结果。3 个采样种子只是同一个 checkpoint 的抽样，不是 3 次独立训练。
+
+训练、校准、测试各 32 个上下文；这个 cohort 曾用于此前研究，因此本轮属于开发性实验。目录沿用的 `sealed_test` 名称并不表示它是一个此前从未查看过的新测试集。本轮训练只读取训练标签；全部模型和 2,016 条输出先冻结，独立评分器再读取校准/测试标签。
+
+### 完整条件分布：开发测试集 32 个上下文
+
+| 指标 | 初始计数模型 | Conditional NLL | NDU |
+|---|---:|---:|---:|
+| Entropic CE，rho = 2 | 0.3846017621 | 0.3926659619 | 0.4031141153 |
+| 期望缺字正确率 | 43.5563% | 44.8508% | 45.9431% |
+| 平均整句正确概率 | 2.4341% | 4.6095% | 4.0990% |
+| MAP 实际整句正确数 | 2 / 32 | 2 / 32 | 1 / 32 |
+
+上述前三行对有限条件生成分布求和，不依赖三次抽样的运气。NDU 相对 NLL 的 CE 增加 0.0104481534，期望缺字正确率增加约 1.0923 个百分点；NLL 的整句正确概率更高。四名测试参与者中 P21 的 NDU CE 比 NLL 低约 0.00537。目标和群体之间的取舍完整保留。
+
+### 实际生成输出：每模型、每推理策略 96 次
+
+| 模型 | 局部合法字符采样：缺字正确率 | 完整条件桥采样：缺字正确率 | 条件桥整句正确数 |
+|---|---:|---:|---:|
+| 初始计数模型 | 22.0088% | 43.4777% | 3 / 96 |
+| Conditional NLL | 23.1674% | 44.0946% | 4 / 96 |
+| NDU | 24.7583% | 46.7945% | 5 / 96 |
+
+相同初始权重下 22.0% 到 43.5% 的主要增益来自完整条件推理。NDU 训练的效应应通过相同推理策略、相同模型的 NLL 对照判断。抽样整句成功排序与完整条件分布的整句成功概率排序不同，两个口径都保留。
+
+![Frozen development results](RESULTS_FIGURE.svg)
+
+完整原始预测见 [run/OUTPUTS.json](run/OUTPUTS.json)，训练轨迹见 [run/TRAINING.json](run/TRAINING.json)，逐例评分和解释见 [scores_20261219/RESULTS_ZH.md](scores_20261219/RESULTS_ZH.md) 与 [INTERPRETATION_ZH.md](scores_20261219/INTERPRETATION_ZH.md)。
+
+## 验证与成本
+
+生成核心的 6 项测试覆盖全路径枚举、配分函数、占用计数、全坐标有限差分、归一化梯度、常数奖励梯度、MAP 和抽样分布。另一个独立有限模型核验覆盖全部 48 个坐标。独立评分器先验证所有模型、源码、输入、输出与选择清单身份，再打开目标文件。
+
+第二套动态规划不调用 `bridge.Topology` 或 `bridge.partition`，重算全部 288 个模型/上下文组合；配分函数、风险比和第一矩最大误差分别在 1e−14、1e−14 和 1e−15 量级。2,016 条输出的编辑距离独立重算；405 组经验 CE 和 45 组分布 CE 用 80 位 decimal 复核。最终训练目标也从 checkpoint 独立重建并匹配。这里是 float64 算法交叉核验，不是区间算术或未知总体的统计保证。
+
+NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训练加生成流水线 wall 为 136.555950 秒，CPU 为 132.721278 秒；其中生成 wall 为 4.042447 秒，已经包含在总量内。两个训练分项 wall 分别为 NDU 61.584002 秒、NLL 68.987965 秒。顺序执行的单次 wall 差不能证明一种训练算法更快。主评分、独立复核是额外评估成本。
+
+## 新参与者检验：固定模型，48 个新上下文
+
+在看到上述开发结果后，先把选择规则、排除名单、三个固定 checkpoint 和运行源码推送到 `f4b6c93304b363ad555e040d57d6f641de2e856a`，再读取固定版本源 annotations 选样。排除明确记录的 28 名历史参与者以及 112 条历史 caption/input 记录，按固定哈希排名选出剩余 6 名参与者，各 8 个上下文。没有重新训练、调整参数或根据结果换样。全部 1,008 条输出在评分标签读取前另行推送封存到 `22d3a822efcfbb3b5b3177a4811d4e47f6de0666`。
+
+| 新参与者检验指标 | 初始计数模型 | Conditional NLL | NDU |
+|---|---:|---:|---:|
+| 完整条件分布 CE，rho = 2 | 0.4107131894 | 0.4462657413 | 0.4479433976 |
+| 完整条件分布期望缺字正确率 | 47.7659% | 50.6455% | 51.2250% |
+| 完整条件分布平均整句正确概率 | 7.5400% | 9.6954% | 11.3451% |
+| 实际条件桥抽样缺字正确率 | 48.9226% | 52.0196% | 51.6497% |
+| 实际条件桥抽样整句正确数 | 8 / 144 | 15 / 144 | 16 / 144 |
+| MAP 整句正确数 | 4 / 48 | 6 / 48 | 6 / 48 |
+
+预注册主指标 NDU − NLL 为 +0.0016776562，明显小于开发测试切分的 +0.0104481534。三个参与者 CE 上升，三个下降；实际抽样缺字正确率和 MAP 缺字正确率也出现下降。这支持在固定有限模型上进一步研究该目标，不支持所有指标或所有参与者稳定占优。推理必须匹配训练的完整条件分布；NDU 在局部 mask 推理下也未优于 NLL。
+
+![Prospective participant follow-up](followup_48/RESULTS_FIGURE.svg)
+
+全部 144 个模型/上下文组合由第二套 DP 独立复核，1,008 条输出用独立编辑距离复核，所有 CE 分组用 80 位 decimal 复核。生成含输入核验和权重加载 wall 为 4.842791 秒，评分与独立核验另为 2.515319 秒。完整六人结果、逐例配对及复现入口见 [followup_48/README.md](followup_48/README.md) 和 [RESULTS_ZH.md](followup_48/scores/RESULTS_ZH.md)。
+
+## 动态组合与 HIA 的新增接口
+
+[DYNAMIC_PORTFOLIO_ZH.md](DYNAMIC_PORTFOLIO_ZH.md) 给出共享预算、有限时域、生成/精修/停止的 Bellman 证明与动态风险占用梯度。固定初始风险系数下的折扣总收益目标，换到局部时间单位后须使用 `κ(t)=ρ₀ exp(−δt)`；恒定 κ 的嵌套 CE 是另一种递归偏好。逐动作条件生成核的梯度都需减去该动作合法配分函数的梯度。
+
+手工定义的两输出、3 步预算模型枚举全部 28 个完整条件策略，与 Bellman 得到同一指数值 `5065/8192`。动态最优和单步贪心的 CE 分别为 0.4808039306、0.4098386719。它是有明确假设的有限控制核检验，通道标签 text/audio 不代表生成了自然音频。
+
+[HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md) 给出概率量化、value 误差和实际算术误差如何传到动作比较。当每个动作价值误差不超过 ε、唯一最优间隙严格大于 2ε 时，最优动作保持不变。近似 CE 的有限期误差和部署政策损失也有明确递推界。该补充没有声称新的 HIA 编译、全模型训练或加速结果。
+
+真实文本 decoder 的另一条执行证据见 [Colab T4 96 次约束生成](../generative_controller/constrained_generation_v2/RESULTS_ZH.md)：96 条原始 token/字节输出全部满足公开 mask，模型权重未更新；生成、准备和 actor 总成本分别保留。该实验使用此前的 96 个开发输入，与本节新增参与者的有限模型检验分开。
+
+## 复现与原始权重
+
+核心依赖 Python 3 和 NumPy 2.3.5；绘图另需 Matplotlib。所有模型和输出身份由 [run/FIXED_BEFORE_SCORING.json](run/FIXED_BEFORE_SCORING.json) 固定，最初源文件身份由 [SOURCE_FREEZE.json](SOURCE_FREEZE.json) 固定。
+
+原始三个 checkpoint 已原样保存在 [run/models/](run/models/)，对应首次发布 commit `53a308e7b77ea84581386e368d7fc5e5c1cbf24d`。Git blob 身份与本地原件逐一匹配，没有重新保存或训练模型，公开复现和云端引导实验可以使用同一原件。用户 Library 另有交付归档 `Hepta_NDU_Conditional_Bridge_Checkpoints_20261219_cbdf.zip`；归档及各模型 SHA-256 见 [CHECKPOINT_ARCHIVE.json](CHECKPOINT_ARCHIVE.json)。归档 SHA-256 为 `7eb4bb220b3bf22098d131e890fa6607e60436dcddbe6ed38b98940be173de97`。模型适用的数据来源与 CC BY-NC 4.0 归属一并保留。
+
+从本目录运行核心校验：
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest test_bridge
+python3 -B verify_theory.py
+```
+
+完整训练复现与评分命令、后续发布的评分专用标签及来源见 [reproduction/README.md](reproduction/README.md)。复现始终使用新输出目录，不能覆盖本次冻结的 `run/` 或评分目录。重训练可能因平台数值库不同产生细微浮点差异；重新打包的 NPZ/ZIP 也可能有不同容器元数据，不能据此宣称与原始字节完全相同。
+
+数据来自 EPIC-KITCHENS-100 annotations，保留 CC BY-NC 4.0、固定源版本、原始 narration 及公开缺字变换的归属信息。原始媒体未参与本次实验，文本恢复分数不能当作视频/音频语义质量分数。
+
+## 向全模态 NDU 训练和推理推进
+
+实现上应维护共享语义状态、各模态生成前缀或 latent、KV/cache、剩余预算、实际时间戳和可观测的不确定性。动作包括生成下一段、切换模态、追加细化、做一致性验证和停止。输出效用应评价联合结果：例如语音和字幕的内容一致、视频和音频对齐，以及用户任务完成度。资源权重用于分配计算量；字符、波形和图像像素本身不能按金融资产权重直接相加。
+
+训练必须更新共享表示或实际 decoder/adapter 参数，并同时学习可部署的控制策略。前向过程提供内容轨迹，后向 value/utility 估计提供继续计算的价值。对 Transformer 的完整条件概率通常需要可训练近似，不能照搬本实验的精确小状态合并；近似误差和控制模型误差需要单独评估。
+
+HIA 可承担有明确边界的预算状态机、动作筛选、定点效用比较、事务执行和小型动态规划内核。现有 HIA 证据还不能替代大张量算子、GPU/NPU 后端、自动微分和分布式训练。本轮 NumPy 参考实现给出了今后 HIA 内核必须逐项匹配的数学与数值行为。
+
+尚未闭合的主要交付为：内容敏感的部署状态、至少两个真实同步输出通道的联合训练、真实 decoder 的条件生成验证、完整计时/费用模型、普通入口的一体化调用和具有足够独立样本的新评估。研究分支上的有限生成器结果不应被标记成这些交付全部完成。
+
+## 相关已发表研究
+
+- Merton (1971), *Optimum Consumption and Portfolio Rules in a Continuous-Time Model*, Journal of Economic Theory. [论文](https://www.sfu.ca/~kkasa/Merton_71.pdf)
+- Duffie and Epstein (1992), *Stochastic Differential Utility*, Econometrica. [作者论文](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)
+- Zhang et al. (2023), *Tractable Control for Autoregressive Language Generation*, ICML. [正式 proceedings](https://proceedings.mlr.press/v202/zhang23g.html)
+- *Adaptable Logical Control for Large Language Models*, NeurIPS 2024 (Ctrl-G). [正式 proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/d15c16cf5619a2b1606da5fc88e3f1a9-Abstract-Conference.html)
+- Wu et al. (2024), *NExT-GPT: Any-to-Any Multimodal LLM*, ICML. [正式 proceedings](https://proceedings.mlr.press/v235/wu24e.html)
+
+条件生成、自动机约束和多模态 encoder/decoder 均有明确先行研究。本轮贡献是当前仓库中的可复现实现、正确归一化的全局 NDU 训练对照与完整证据链，不主张首次提出这些一般概念。

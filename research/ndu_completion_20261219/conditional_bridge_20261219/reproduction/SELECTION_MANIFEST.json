@@ -1,0 +1,105 @@
+{
+  "actor_launched": false,
+  "all_split_participants_disjoint": true,
+  "artifacts": [
+    {
+      "bytes": 6445,
+      "name": "actor_inputs/INPUTS_train.json",
+      "role": "actor_input",
+      "sha256": "c98f47d78e2a9b16335af11dd2c44181ad5b34468d710e18758df66a3e9a6777"
+    },
+    {
+      "bytes": 7340,
+      "name": "scoring_only/TARGETS_train.json",
+      "role": "scoring_only",
+      "sha256": "62e22283e57d30deadb896faefe2cfd47c086ddf36c9b08bacc941e38effea35"
+    },
+    {
+      "bytes": 6480,
+      "name": "actor_inputs/INPUTS_calibration.json",
+      "role": "actor_input",
+      "sha256": "6179e12ca650714b93a47c103c01f3502ac92df49f3decd1df752cd0e40b404e"
+    },
+    {
+      "bytes": 7347,
+      "name": "scoring_only/TARGETS_calibration.json",
+      "role": "scoring_only",
+      "sha256": "81498d5db5b27e3644ded6696770f9b28d9de6a6a63ed9cdd771e9abe460ebbe"
+    },
+    {
+      "bytes": 6477,
+      "name": "actor_inputs/INPUTS_sealed_test.json",
+      "role": "actor_input",
+      "sha256": "71d85b63fedbcfea805ff58ed082494ad43ad7f835c8407a76e43d23d68a3f59"
+    },
+    {
+      "bytes": 7332,
+      "name": "scoring_only/TARGETS_sealed_test.json",
+      "role": "scoring_only",
+      "sha256": "cdad7c12f42d33e22008519ee3df36750a5ecd022f99962ef381665a14806d18"
+    }
+  ],
+  "exclusions_sha256": "1d3db481697fa923197c7f2c5e274335788e0d93301e637b855701b5d90d895b",
+  "model_calls": 0,
+  "participants": {
+    "calibration": [
+      "P05",
+      "P20",
+      "P35",
+      "P37"
+    ],
+    "sealed_test": [
+      "P17",
+      "P21",
+      "P24",
+      "P29"
+    ],
+    "train": [
+      "P10",
+      "P18",
+      "P23",
+      "P25"
+    ]
+  },
+  "passed": true,
+  "plan_freeze_commit": "315a8e9ab1e64ac650f21b28b108a0419cfb35d8",
+  "plan_sha256": "1ac0f80cd9c0935742d18f3eb1b93eb060e1c023fdaf8dd8286de687f762886e",
+  "public_pretraining_contamination_known": false,
+  "rows_per_split": {
+    "calibration": 32,
+    "sealed_test": 32,
+    "train": 32
+  },
+  "schema": "hepta.ndu.independent-text-cohort-selection.v1",
+  "sealed_test_scores_computed": false,
+  "selection_counts": {
+    "eligible_before_deduplication": 28968,
+    "eligible_participants": 18,
+    "excluded_character_length": 12,
+    "excluded_global_canonical_duplicate": 20364,
+    "excluded_global_damaged_duplicate": 1098,
+    "excluded_old_canonical_caption": 425,
+    "excluded_old_participant": 47480,
+    "participants_after_global_deduplication": 18,
+    "rows_after_global_deduplication": 7506,
+    "source_rows": 76885
+  },
+  "selector_source_sha256": "609831ab2aa878d4a05f73746d1ab11b17635086837907a69578b67aab3c5393",
+  "semantic_video_alignment_validated": false,
+  "source_files": [
+    {
+      "bytes": 8415872,
+      "git_blob_sha1": "a7c4d226126f60bf1a15a7524092f7c731beeea9",
+      "name": "EPIC_100_train.csv",
+      "sha256": "a3a7ef2e397bd8af12bd0496b09d61b1f2c1f3f6e1726fa86af50a27f4855e87"
+    },
+    {
+      "bytes": 1184998,
+      "git_blob_sha1": "5683790a9b2e22834e3932849f9a8e40b4d273a3",
+      "name": "EPIC_100_validation.csv",
+      "sha256": "35f7932ba0a1127a96cac215a98d35398946f343e3cea9ad6688ed17eee9d75d"
+    }
+  ],
+  "source_license": "CC BY-NC 4.0",
+  "target_files_isolated_from_actor_inputs": true
+}

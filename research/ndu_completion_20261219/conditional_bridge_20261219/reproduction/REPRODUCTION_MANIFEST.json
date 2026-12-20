@@ -1,0 +1,51 @@
+{
+  "actor_inputs_modified": false,
+  "artifacts": [
+    {
+      "bytes": 7340,
+      "path": "scoring_only/TARGETS_train.json",
+      "role": "post_score_reproduction_labels",
+      "sha256": "62e22283e57d30deadb896faefe2cfd47c086ddf36c9b08bacc941e38effea35"
+    },
+    {
+      "bytes": 7347,
+      "path": "scoring_only/TARGETS_calibration.json",
+      "role": "post_score_reproduction_labels",
+      "sha256": "81498d5db5b27e3644ded6696770f9b28d9de6a6a63ed9cdd771e9abe460ebbe"
+    },
+    {
+      "bytes": 7332,
+      "path": "scoring_only/TARGETS_sealed_test.json",
+      "role": "post_score_reproduction_labels",
+      "sha256": "cdad7c12f42d33e22008519ee3df36750a5ecd022f99962ef381665a14806d18"
+    }
+  ],
+  "attribution": "DATA_ATTRIBUTION.md",
+  "created_at": "2026-12-19T23:28:27.095663-05:00",
+  "models_or_predictions_modified": false,
+  "portable_verifier": {
+    "bytes": 9878,
+    "changes": [
+      "Add explicit base/target/output CLI arguments",
+      "Use repository reproduction labels instead of historical scratch path",
+      "Write new verification receipt without changing original score artifacts"
+    ],
+    "derived_from": "../scores_20261219/verify_results.py",
+    "original_sha256": "ff1b807d1f0ad4bedbcecfc5d6a22bdd9eb6fd8d657cd378fb41e038af1a228c",
+    "path": "verify_frozen_results.py",
+    "sha256": "92b7beb879a6ab94eecd28fe04391d0cb1ff11775475b4a90159a28f809581ff"
+  },
+  "released_after_models_and_predictions_fixed": true,
+  "released_after_original_scoring": true,
+  "schema": "hepta.ndu.bridge-reproduction.v1",
+  "scope": "Previously scored development cohort only; not prospective follow-up labels",
+  "selection_manifest": {
+    "bytes": 3215,
+    "path": "SELECTION_MANIFEST.json",
+    "sha256": "0cbbb6d1f40975173b6f6e0c4ecfff1fd8f46df2075e33a483d1e9e710eaf549"
+  },
+  "source_license": "CC BY-NC 4.0",
+  "source_repository": "https://github.com/epic-kitchens/epic-kitchens-100-annotations",
+  "source_revision": "ea8b40457a400c3fffa1c7f406ef3dc169cc2522",
+  "transform": "Preserve original narration; keep even zero-based characters and all whitespace, mask remaining characters with underscore"
+}
