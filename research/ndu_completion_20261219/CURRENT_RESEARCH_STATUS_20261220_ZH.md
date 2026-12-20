@@ -40,6 +40,7 @@
 | [02c7e2fe](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/02c7e2fe83a216ab91c56d611085fcaac5a30b32) | 在普通 signed objective 入口传递同次认证的原始 envelope、profile、context 和实际持久发布回执；opaque 借用对象与完整输入校验已通过独立静态审阅，原生整包验证另记 |
 | [45d60996](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/45d60996366ad2da9e0dd3385a03134d9fe6e0a4) | 在执行前固定原仿射 NDU 的硬预算与未决费用责任合同、公开信息控制核及单次 Fraction 检查源；随后实际检查通过，完整原件另存 |
 | [ebe9e509](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ebe9e509b278b929d79d0df110b03ea2445ba024) | 新增 provider 真正返回 Ok 后的 state 交接回归，分别拒绝三类输入替换并保留完全匹配对照；只经过独立静态审阅，原生整包结果另记 |
+| [192c61b8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/192c61b8c72db79583bcd33aa705ba0820325f7b) | 捕获同次真实 cognitive read 的 host-only 材料，以注册时共享的 Arc 区分同值替换，重验完整请求和原有效期；静态审阅通过，原生整包资格待实际结果 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
@@ -62,6 +63,8 @@
 后继 ebe9 的测试进一步覆盖真实 `state.validate_handoff`：同一个 signed SQLite/Fleet fixture 内，provider 返回四个 `Ok(invocation)`，分别替换 envelope、profile、context 或完整保留输入。前三项要求实际 state 返回完整替换错误；匹配对照要求越过该边界，在真正的首 owner 当前性检查返回 `FreshnessUnavailable(objective.compiler)`。每次都核对已持久捕获、没有 run admission、没有 authority 文件；provider 不自行调用待测校验。该补丁未生成后六 owner 证据，也没有执行原生测试。
 
 对其余材料的调用链审阅已明确下一步接口：cognitive 真读的公开 DTO 不包含 host 内部的 request binding，lease key 也不包含 query/request；必须在同一次真实注册时捕获完整 private lease，保留原一秒有效期。普通控制连接的原两秒窗口覆盖整个服务过程，客户端计数不能直接当持久业务身份；现有 after-NDU continuation 的借用状态也不能逃逸所属 blocking closure。prompt 枚举、真实模型 tuple、校准和评价签名仍须由各自 owner 提供。具体来源、最小阶段和缺失接口见[七 owner 材料交接审阅](main_integration_20261220/CANONICAL_OWNER_MATERIAL_HANDOFF_ZH.md)。
+
+192c61b8 将 cognitive 的最小进程内材料交接写入生产接口：旧读取仍投影同一次实际读取的 DTO，新材料借用真实 host/store，保留完整请求绑定与原一秒期限。成功注册只分配一次 Arc，注册表和材料共享该次身份，异步 owner/currentness 重验前后都核对指针身份和期限；同值新注册也不能替代原观察。新增真实 SQLite/Fleet 回归覆盖五类请求错配、自然与同值替换、移除、旧 DTO 入口、真实 tombstone 和实际到期。两份独立静态审阅通过，尚未编译或运行；该接口尚未自动装入 ObjectiveStart，不解决跨 client 身份、共享 deadline 或其余 owner 装配。
 
 继续完成了 native 原候选的 core 与宿主适配：显式 V2 对 Refine 使用既有真实执行路径，对 Emit 只 prepare/commit 同一候选的原字节，完整保留 native 来源与可选 usage。固定 054cc 的实际 gate 已通过三个新增 core 用例及真实 CLI 子进程的组合用例，包括重开、历史回读、模式/任务/utility 冲突与 Emit 无新执行。整个两包 gate 为 325 PASS、2 FAIL、2 TIMEOUT，不能标为通过；两项四类 journal 组合测试在共同 fixture 的来源前置条件失败，17949 已补齐五个字段，修复后验证另记。实际接线和权限、来源、费用边界见[Native exact-candidate 集成](main_integration_20261220/NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md)。
 
@@ -191,6 +194,12 @@ y=\sum_i p_i v_i+h(r-\delta y)
 唯一最优分支时，可固定已选动作索引，沿真实概率、状态、收益及 encoder 路径反传。并列点的单侧方向导数是 \(J'(\theta;d)=\max_{\pi\in I(\theta)}\nabla J_\pi(\theta)^\top d\)；一个分支的梯度不能代表所有方向。任一精确活跃分支的非零精确梯度在开参数域内给出足够小步的上升方向，但零梯度、近似 critic 或任意固定学习率不继承这个保证。小型两步模型的 Fraction 核对得到分支梯度 \(19/80\)、\(-11/80\)，五个并列方向与理论完全一致；近似内层反例则实际使精确最优值下降 \(1/1000\)。
 
 零概率时可直接对有限和求导，无需除以概率；开域内的非负光滑概率在零点有零一阶导数，参数域边界则可能有非零可行单侧导数。后继值、移动菜单和 encoder 改变可实现策略类的影响必须各自有定义。该连接支持训练接口设计，实际神经 actor 尚未达到内层最优时不能省略其应有的策略导数，也不能把有限模型的最优值等同于真实媒体模型的全局最优训练。
+
+### 质量约束移动时的外层训练导数
+
+生成器和 encoder 更新还会改变每个完整策略的外部期望质量，因此即使物理动作菜单固定，满足质量下界的最优混合可行域也会移动。新增[质量约束推导](main_integration_20261220/AFFINE_QUALITY_CONSTRAINED_TRAINING_ZH.md)将原 affine 净值写为有限策略混合 LP，在可逆基、严格正基变量和严格负非基约化成本下完整证明局部导数为 `sum(w_i dJ_i) + sum(lambda_m w_i dQ_mi)`。这里质量阈值与评分规则固定，物理逐路径预算仍由独立责任合同保证。
+
+新的两策略例在参数 1/2 的正确导数为 3/4，其中固定当前组合的净值导数只有 1/2；余下 1/4 来自移动质量约束。参数 3/4 处最优组合唯一，但左右导数分别为 3 与 1，任意最优对偶的偏导不能称为同一个普通梯度。四份执行输入已完成静态审阅，当前尚未执行该例检查器；此前真实 affine 训练也没有施加此约束或训练 encoder。有限 LP 的全局内层最优不提供神经参数外层全局最优。
 
 ### 原仿射控制的真实硬预算条件
 
@@ -470,6 +479,12 @@ HEAD/tree、482 项输入、Cargo.lock、观察器及 codex helper 在原 gate �
 
 这次关闭两类 fixture 的三个已知断言失败，不重分类旧 331/054cc 的完整 suite，也不代表四个不同的超时用例通过。容量阶段诊断、930 evidence 改动以及 02c7 普通入口接线各自绑定后续独立结果。
 
+### 59395 容量阶段诊断仍有两个超时
+
+保持原容量、断言、同步持久化、线程 1、重试 0 与 60 秒 watchdog 的独立诊断实际为 **2 run、0 PASS、0 断言 FAIL、2 TIMEOUT，328 skipped**；nextest 120.660 秒包含在 just 768.680756 秒内，外层任务完整退出 100。core 最后可见 128 pending，发生于 15.815417 秒；host 最后可见 1,024 个 256 帧群组，发生于 59.865019 秒。两项均没有 fill end 或末尾容量拒绝断言的标记，不能当作断言已通过。
+
+完整 11 条阶段标记与 stderr 逐项对应。受检原始和插桩清单、锁、helper 及 observer 前后不变，未因回收连接错误重跑测试。粗阶段没有分解 CPU、clone 或 fsync 时间，因此尚不能将某一项认定为耗时根因。完整日志、计数和投影关系见[容量阶段结果](main_integration_20261220/native_gate_20261220/capacity_phase_results_59395_20261220/REPORT_ZH.md)。
+
 ### 两个旧 objective-input 超时的阶段观察
 
 同一固定 054cc 基线的独立插桩诊断完成 2 项：0 PASS、2 TIMEOUT，333 skipped。原 60 秒 watchdog、断言、fixture 数量和故障分支未改；nextest 122.540 秒包含在 just 的 863.376365 秒中，两者及外层执行均退出 100。插桩的 494 项输入、原未插桩检出的 493 项输入，以及 helper、observer 和锁的前后身份一致。完整流中有两个进程、各 62 条阶段标记，共 124 条；summary 重列不代表重跑。见[完整阶段结果](main_integration_20261220/native_gate_20261220/objective_phase_results_054cc_20261220/REPORT_ZH.md)。
@@ -479,6 +494,12 @@ capture 用例前两次 fixture 构造分别为 24.655121 秒和 22.609667 秒�
 这些原件将耗时定位到重复持久化存储初始化的粗粒度阶段，不能据此确定迁移、SQL、磁盘、fsync 或锁的具体根因，也不能把未到达断言视为通过。初始 evidence 的 drop 与显式 await close、state 中另一个 attach pool 的存活分别记录；尚无充分证据认定资源泄漏。
 
 静态审阅发现 evidence schema manifest 每次 open 仍按 66 个既定对象逐项读取，cognitive 的 131 项读取已批处理。后续候选 930bc64f 已发布，将 evidence 的读取往返合并，同时保留原对象顺序、未排序首行选择、type/table/SQL-fragment 校验和错误分类。原大文件减少到 906 行，新增逻辑与测试分别置于私有模块；完整有序结果的新增回归使用原逐对象 SQL 作参照，覆盖合法额外对象、同名 trigger、缺失和错误类型。派生索引检查返回 0，原生 fmt/fix、语义回归及原负载测试仍待结果；观察到初始化较慢不等于候选已经消除超时。
+
+### 930 准备的失败与后继实际结果
+
+准备程序 V2 的唯一运行真实 exit 1：旧 helper 路径在最初身份读取时返回不存在，程序尚未执行 import、checkout、fmt、fix 或 helper build。完整 traceback、原退出回执和 0 字节逻辑 stdout 均保留，缺失原因未知；见[V2 原始失败](main_integration_20261220/native_gate_20261220/evidence_preparation_v2_failure_20261220/REPORT_ZH.md)。V3 只区分旧 helper 的真实缺失与不可读取/悬空链接，不把缺失视为新 helper 已取得资格。
+
+固定发布的 V3 随后实际 exit 0：严格 import、固定 930 检出、初次 fmt、evidence scoped fix、末次 fmt 和差异检查均返回 0。两个 fmt 分别为 0.379725、0.373247 秒，scoped fix 为 176.167390 秒；实际补丁 0 字节，549 项前后清单逐字节相同，并逐项匹配已发布 930 Git blobs。该准备运行没有构建 helper 或执行测试；后继正常 helper 和必要测试的实际结果另记。
 
 ### 原 v4 神经训练仍需对账
 
@@ -510,7 +531,7 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 12:44 的单次只读 provider 查询已明确当前原 endpoint 匹配数 0；历史效果、checkpoint、费用和释放仍未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | native 同候选完成的 core/显式 V2 已写入；普通 canonical provider 的真实七 owner 输入、每步绑定与资源结算未装配 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 的两类 fixture 修复已有三项精确回归 3 PASS。旧两项超时已有初始化阶段原件，四个不同超时均尚未取得修后通过。930 evidence 查询批处理与 02c7 objective 原件接线已发布，原生验证另记。main a7c6c378 的异步增量已正常合并 | 四个超时、后继源码的必要运行资格、其余真实 owner 输入和主线 required checks 分别取得实际结果 |
+| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT；054cc 两包 325 PASS、2 FAIL、2 TIMEOUT，另 signed 单例 1 FAIL。V2 三个 core 与 CLI 主组合已通过；59395 的两类 fixture 修复已有三项精确回归 3 PASS。旧两项 objective 超时已有初始化阶段原件；两项容量诊断仍为 2 TIMEOUT，四个不同超时均尚未取得修后通过。930 evidence 查询批处理已有原 fmt/fix 全部 0、patch 0、549 原件匹配；helper 与测试另记。02c7 objective 原件接线及后继实际 state 负例已发布，原生整包验证另记。main a7c6c378 的异步增量已正常合并 | 四个超时、后继源码的必要运行资格、其余真实 owner 输入和主线 required checks 分别取得实际结果 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 

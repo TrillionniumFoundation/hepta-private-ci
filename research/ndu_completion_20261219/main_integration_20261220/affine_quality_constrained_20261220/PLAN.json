@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.ndu.affine-quality-constrained-envelope.v1",
+  "status": "frozen_before_execution",
+  "review_base_commit": "eefdb087e328615601e7b72511fd7147be9905c0",
+  "intent": "One exact finite example for the moving expected-quality feasible set in original affine NDU; no model or old experiment rerun",
+  "model": {
+    "horizon_decisions": 1,
+    "time_discount": "0",
+    "hard_fee_budget": "1",
+    "completion_fee": "0",
+    "completion_duration": "0",
+    "theta_domain": "0 < theta < 1",
+    "action_a": {
+      "quality_good_probability": "theta",
+      "quality_bad_probability": "1-theta",
+      "begin_fee": "0"
+    },
+    "action_b": {
+      "quality_good_probability": "1",
+      "begin_fee": "3/4"
+    },
+    "external_expected_quality_floor": "3/4",
+    "mix": "draw one complete policy at task start, independent of future hidden outcomes",
+    "quality_scope": "fixed expectation, not per-output guarantee"
+  },
+  "checks": {
+    "regular_theta_points": [
+      "31/64",
+      "1/2",
+      "33/64"
+    ],
+    "regular_region": "1/4 < theta < 3/4",
+    "center": "1/2",
+    "epsilon": "1/64",
+    "expected_center": {
+      "weight_a": "1/2",
+      "value": "3/8",
+      "lambda": "1/2",
+      "basis_derivative": "3/4",
+      "frozen_mix_derivative": "1/2",
+      "constraint_correction": "1/4",
+      "frozen_mix_quality_after_left_step": "95/128",
+      "left_secant": "8/11",
+      "right_secant": "24/31",
+      "frozen_mix_value_after_left_step": "47/128"
+    },
+    "kink": "3/4",
+    "kink_dual_certificate_samples": [
+      "0",
+      "1",
+      "2"
+    ],
+    "expected_kink": {
+      "weight_a": "1",
+      "value": "3/4",
+      "left_neighbor_value": "12/17",
+      "right_neighbor_value": "49/64",
+      "left_secant": "48/17",
+      "right_secant": "1",
+      "analytic_left_derivative": "3",
+      "analytic_right_derivative": "1",
+      "candidate_lagrangian_partials": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "oracle": "enumerate feasible interval vertices without using the basis solution or closed-form optimal value",
+    "independent_certificate": "solve exact 2x2 primal/dual basis equations and their derivative; compare primal-dual value and objective-gradient decomposition",
+    "secant_scope": "finite exact differences plus identities; analytic derivative limits are proved in the document, not estimated by floating differences"
+  },
+  "execution": {
+    "permission": "one ordinary CPU execution after independent static review and source publication",
+    "automatic_retry": false,
+    "overwrite_existing_result": false,
+    "source_files": [
+      "../AFFINE_QUALITY_CONSTRAINED_TRAINING_ZH.md",
+      "PLAN.json",
+      "check_quality_envelope.py",
+      "REVIEWED_SOURCES.json"
+    ],
+    "no_model_calls": true,
+    "no_network_operations_by_checker": true,
+    "no_native_commands": true,
+    "no_scientific_dataset_access": true,
+    "all_predeclared_cases_retained": true
+  },
+  "limits": [
+    "stable nondegenerate basis is a sufficient local condition, not necessary",
+    "unique primal at the kink does not imply differentiability",
+    "physical hard menus and observable strategy class must remain valid in the parameter neighborhood",
+    "outer encoder and generator optimization is still generally nonconvex",
+    "quality calibration and deployment cost caps are not established by this arithmetic example"
+  ]
+}
