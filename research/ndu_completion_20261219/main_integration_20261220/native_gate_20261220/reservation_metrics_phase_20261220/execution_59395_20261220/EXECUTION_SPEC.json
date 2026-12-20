@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.ndu.capacity-diagnostic-execution-binding.v1",
+  "status": "bound_to_actual_source_and_successful_helper_not_started_awaiting_prior_regressions_and_protocol_publication",
+  "functional_source": {
+    "commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+    "tree": "ebb3f3afdb65f217a43c0dbf047c202583f60734",
+    "manifest": {
+      "bytes": 92145,
+      "sha256": "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+      "file_count": 493
+    }
+  },
+  "helper_result": {
+    "bytes": 1968,
+    "sha256": "ae84d968566aa2ce0888e0733ae60b001448eb5c87bf1bcdbef0da541e89c9d9",
+    "actual_job_id": "1a29382db7a-774e-c541",
+    "raw_cargo_returncode": 0,
+    "elapsed_seconds": 457.6689526322298
+  },
+  "helper_binary": {
+    "built_from_source_commit": "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+    "bytes": 565222704,
+    "sha256": "6f0d3aaa284cd86059511d3bd1a5da976702c21ab80482cac3c58bf63655f412"
+  },
+  "driver": {
+    "file": "CAPACITY_PHASE_DIAGNOSTIC_DRIVER.py",
+    "bytes": 12171,
+    "sha256": "306465a6cf8eb6c1b38ca0ea3db019f8a8d5d68da408d672a44efb61242f1dcd"
+  },
+  "overlay_patch": {
+    "bytes": 8228,
+    "sha256": "63461d4109ac2aeeb23fbc24d104383a3fd0dda749abdc18eae834c0f04e13fd"
+  },
+  "overlay_source_manifest": {
+    "bytes": 1526,
+    "sha256": "34a5429530b2b0ff39dee3dc5b78135aa0e7786e0ab8d7d9b28f628b10dc8cd4"
+  },
+  "observer": {
+    "bytes": 4130,
+    "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+  },
+  "repository_launcher": {
+    "bytes": 10206,
+    "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+  },
+  "process_start_request": {
+    "host": "<NATIVE_HOST>",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/capacity_phase_diagnostic_306465a6.py",
+      "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/worktree",
+      "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_and_signed_59395",
+      "<NATIVE_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "<NATIVE_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "59395d7289d05f54dd4830a0a5c2d1843af79cd3",
+      "ebb3f3afdb65f217a43c0dbf047c202583f60734",
+      "ef73f3e1fcd4be1b471e55ff4036e6d77b8f18a356880a9c41b4943f0e41ba3e",
+      "ae84d968566aa2ce0888e0733ae60b001448eb5c87bf1bcdbef0da541e89c9d9",
+      "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_metrics_phase_timing_63461d41.patch",
+      "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_metrics_SOURCE_MANIFEST_34a54295.json"
+    ],
+    "cwd": "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/worktree/codex-rs",
+    "env": {
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_TARGET_DIR": "<NATIVE_HOME>/hepta-candidate-seal-cbdf-20261220/target",
+      "CARGO_BUILD_JOBS": "4",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "PATH": "<NATIVE_HOME>/.local/bin:<NATIVE_HOME>/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "GIT_TERMINAL_PROMPT": "0",
+      "GCM_INTERACTIVE": "Never"
+    },
+    "idempotency_key": "<ORIGINAL_OPERATION_KEY>",
+    "timeout_seconds": 7200
+  },
+  "expected_test_invocation": {
+    "executable": "<NATIVE_HOME>/.cargo/bin/just",
+    "args": [
+      "--set",
+      "python",
+      "/usr/bin/python3 <NATIVE_HOME>/hepta-main-integration-42f4-20261220-2b55/observe_nextest_child_ab3ff2d6.py",
+      "test",
+      "-p",
+      "codex-hepta-infer-core",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-E",
+      "test(=durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result) | test(=neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend)",
+      "--success-output",
+      "final",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0"
+    ],
+    "cwd": "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_and_signed_59395/reservation_metrics_phase_59395d7289d0/worktree/codex-rs",
+    "extra_environment": {
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "<NATIVE_HOME>/hepta-candidate-seal-cbdf-20261220/target/debug/codex",
+      "HEPTA_NATIVE_OBSERVER_SCRIPT_SHA256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "HEPTA_NATIVE_CHILD_RETURN_LOG": "<NATIVE_HOME>/hepta-main-v2-42f4-20261220-48964/reservation_and_signed_59395/reservation_metrics_phase_59395d7289d0/PHASE_CHILD_RETURNS.jsonl"
+    }
+  },
+  "sequencing": {
+    "prior_regressions_job": "1a2938a961b-774e-c574",
+    "prior_gate_terminal_required": true,
+    "prior_gate_postflight_identity_required": true,
+    "no_concurrent_cargo_target_use": true,
+    "prior_gate_pass_not_assumed": true,
+    "root_publication_required_before_start": true
+  },
+  "limits": {
+    "capture": "unchanged",
+    "watchdog": "unchanged repository 60s per-case",
+    "assertions": "unchanged",
+    "fixtures_and_workload": "unchanged",
+    "signal_handlers": "none added",
+    "test_threads": 1,
+    "retries": 0,
+    "source_count_before": 493,
+    "source_count_instrumented": 493,
+    "overlay_dirty_paths": 2,
+    "scoped_format_after_overlay_requires_exact_declared_after_hashes": true
+  },
+  "boundary": "Diagnostic overlay results remain separate from all uninstrumented historical results. Instrumentation adds finite monotonic/stderr markers including a read-only reservation scan; elapsed is not CPU and does not by itself establish root cause."
+}
