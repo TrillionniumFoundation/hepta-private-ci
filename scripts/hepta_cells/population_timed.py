@@ -107,9 +107,16 @@ class PopulationTimedComponent:
 
 def execution_binding(component):
     """Only explicitly admitted timed classes have a separate run binding."""
+    from .native_parameter_observations import NativeParameterCandidate
     from .native_temporal_component import NativeTemporalComponent
+    from .parameterized_native_temporal import ParameterizedNativeTemporalComponent
 
-    if type(component) in (PopulationTimedComponent, NativeTemporalComponent):
+    if type(component) in (
+        PopulationTimedComponent,
+        NativeTemporalComponent,
+        ParameterizedNativeTemporalComponent,
+        NativeParameterCandidate,
+    ):
         return component.execution_binding
     return None
 
@@ -118,8 +125,14 @@ def check_retained_time(binding, state, run_id):
     """Check the saved per-request binding against the actual owner state."""
     from .native_temporal_component import IMPLEMENTATION as NATIVE_IMPLEMENTATION
     from .native_temporal_component import STATE_SCHEMA as NATIVE_STATE_SCHEMA
+    from .native_temporal_parameters import IMPLEMENTATION as PARAMETER_IMPLEMENTATION
+    from .native_temporal_parameters import STATE_SCHEMA as PARAMETER_STATE_SCHEMA
 
-    schemas = {IMPLEMENTATION: STATE_SCHEMA, NATIVE_IMPLEMENTATION: NATIVE_STATE_SCHEMA}
+    schemas = {
+        IMPLEMENTATION: STATE_SCHEMA,
+        NATIVE_IMPLEMENTATION: NATIVE_STATE_SCHEMA,
+        PARAMETER_IMPLEMENTATION: PARAMETER_STATE_SCHEMA,
+    }
     implementation = binding["identity"]["implementation"]
     if implementation not in schemas:
         if "execution_binding" in binding:

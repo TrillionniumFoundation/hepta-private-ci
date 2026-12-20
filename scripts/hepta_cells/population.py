@@ -32,7 +32,8 @@ class CellSpec:
     update_rule: str | None = None
     evaluation_profile: str | None = None
     min_observations: int = 1
-    budget: Budget = Budget()
+    # Budget is frozen; retain the existing shared default for compatibility.
+    budget: Budget = Budget()  # noqa: RUF009
     total_work_units: int = 1000000
 
     def __post_init__(self):
@@ -74,8 +75,8 @@ class CellSpec:
             ),
             "stateful_temporal": (
                 ("PRED", "CTRL", "ACT"),
-                ("gru", "diag_ssm", "hia_rot2_be"),
-                ("frozen", "kernel_and_heads"),
+                ("gru", "diag_ssm", "hia_rot2_be", "hia_rot2_be_parameters"),
+                ("frozen", "kernel_and_heads", "coefficients_q8"),
             ),
             "deterministic": (
                 LINEAGES,
@@ -91,6 +92,17 @@ class CellSpec:
             or self.kernel not in kernels
             or self.trainable not in parts
             or (self.kernel == "hia_rot2_be" and self.trainable != "frozen")
+            or (
+                self.kernel == "hia_rot2_be_parameters"
+                and (
+                    self.lineage != "PRED"
+                    or self.trainable not in ("frozen", "coefficients_q8")
+                )
+            )
+            or (
+                self.trainable == "coefficients_q8"
+                and self.kernel != "hia_rot2_be_parameters"
+            )
         ):
             raise CellError("lineage, kernel and trainable scope are incompatible")
         if self.plastic:
@@ -179,13 +191,13 @@ class PopulationPlan:
         )
 
     def record(self):
-        return dict(
-            schema=SCHEMA,
-            principal_id=self.principal_id,
-            agent_id=self.agent_id,
-            cells=[cell.record() for cell in self.cells],
-            max_plastic_cells=self.max_plastic_cells,
-        )
+        return {
+            "schema": SCHEMA,
+            "principal_id": self.principal_id,
+            "agent_id": self.agent_id,
+            "cells": [cell.record() for cell in self.cells],
+            "max_plastic_cells": self.max_plastic_cells,
+        }
 
     @property
     def digest(self):

@@ -89,7 +89,10 @@ class PopulationPolicy:
             RuleVerifier,
             ToolCell,
         )
+        from .native_parameter_observations import NativeParameterCandidate
         from .native_temporal_component import NativeTemporalComponent
+        from .native_temporal_parameters import KERNEL as PARAMETER_KERNEL
+        from .parameterized_native_temporal import ParameterizedNativeTemporalComponent
         from .population_timed import PopulationTimedComponent
         from .semantic_component import SemanticComponent
         from .temporal_component import TemporalComponent
@@ -110,6 +113,18 @@ class PopulationPolicy:
                 raise CellError(
                     "native temporal component belongs to another cell or run"
                 )
+        elif type(component) in (
+            ParameterizedNativeTemporalComponent,
+            NativeParameterCandidate,
+        ):
+            family, kernel = "stateful_temporal", PARAMETER_KERNEL
+            if (
+                component.cell_id != spec.cell_id
+                or component.episode_id != partition.run_id
+            ):
+                raise CellError("native parameters belong to another cell or run")
+            # This slot retains a tagged parameter artifact, never a fake Bundle.
+            bundle = component.parameters
         elif type(component) in (TemporalComponent, PopulationTimedComponent):
             family, kernel = "stateful_temporal", component.kernel.config.kind
             if (
@@ -197,10 +212,18 @@ class PopulationPolicy:
         if self.plan is None:
             return
         spec, identity, bundle = self.describe(partition, component)
+        from .native_parameter_observations import (
+            NativeParameterCandidate,
+            validate_native_observations,
+        )
         from .native_temporal_component import IMPLEMENTATION as NATIVE_IMPLEMENTATION
+        from .native_temporal_parameters import (
+            IMPLEMENTATION as PARAMETER_IMPLEMENTATION,
+        )
+        from .native_temporal_parameters import NativeTemporalParameters
         from .population_timed import IMPLEMENTATION, execution_binding
 
-        if {IMPLEMENTATION, NATIVE_IMPLEMENTATION} & {
+        if {IMPLEMENTATION, NATIVE_IMPLEMENTATION, PARAMETER_IMPLEMENTATION} & {
             current.implementation,
             identity.implementation,
         }:
@@ -236,21 +259,42 @@ class PopulationPolicy:
         if mode == "adopt":
             if not spec.plastic or bundle is None or latest["bundle"] is None:
                 raise CellError("this logical cell is frozen")
-            source = Bundle(**json.loads(latest["bundle"]))
+            native_parameters = type(bundle) is NativeTemporalParameters
+            source_record = json.loads(latest["bundle"])
+            source = (
+                NativeTemporalParameters.from_record(source_record)
+                if native_parameters
+                else Bundle(**source_record)
+            )
             if source.digest() != current.bundle_digest:
                 raise CellError(
                     "retained source bundle differs from the active identity"
                 )
-            validate_local_update(spec.family, source, bundle, spec.trainable)
-            if (
-                bundle.training_lineage["update_rule"] != spec.update_rule
-                or bundle.training_lineage["evaluation_profile"]
-                != spec.evaluation_profile
-            ):
-                raise CellError(
-                    "candidate changed the frozen update or evaluation rule"
+            if native_parameters:
+                if type(component) is not NativeParameterCandidate:
+                    raise CellError(
+                        "native adoption requires its typed observation candidate"
+                    )
+                observed = validate_native_observations(
+                    self,
+                    spec,
+                    current,
+                    latest["epoch"],
+                    source,
+                    bundle,
+                    component.observation_manifest,
                 )
-            observed = self.observations(spec.cell_id, current, latest["epoch"])
+            else:
+                validate_local_update(spec.family, source, bundle, spec.trainable)
+                if (
+                    bundle.training_lineage["update_rule"] != spec.update_rule
+                    or bundle.training_lineage["evaluation_profile"]
+                    != spec.evaluation_profile
+                ):
+                    raise CellError(
+                        "candidate changed the frozen update or evaluation rule"
+                    )
+                observed = self.observations(spec.cell_id, current, latest["epoch"])
             if len(observed) < spec.min_observations:
                 raise CellError(
                     "not enough unused committed observations for an update"
@@ -279,10 +323,10 @@ class PopulationPolicy:
             ).fetchone()
             if row is None:
                 raise CellError("partition has lost its population admission")
-            record["population"] = dict(
-                plan_digest=self.plan.digest,
-                lineage=spec.lineage,
-                cell_id=spec.cell_id,
-                trainable=spec.trainable,
-                logical_epoch=row["epoch"],
-            )
+            record["population"] = {
+                "plan_digest": self.plan.digest,
+                "lineage": spec.lineage,
+                "cell_id": spec.cell_id,
+                "trainable": spec.trainable,
+                "logical_epoch": row["epoch"],
+            }
