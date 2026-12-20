@@ -211,3 +211,8 @@ impl SequenceReaderHostV2 {
         Ok(SequenceReaderHostOutcomeV2::Executed(Box::new(receipt)))
     }
 }
+
+#[path = "cell_sequence_bridge_v1.rs"]
+mod cell_bridge;
+pub use cell_bridge::CellSequenceBridgeErrorV1;
+pub use cell_bridge::CellSequenceDispatchV1;

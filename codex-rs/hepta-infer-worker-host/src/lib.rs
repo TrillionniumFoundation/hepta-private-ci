@@ -37,6 +37,8 @@ pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
 pub use sequence_reader_provider_v1::SequenceReaderPlanContextV1;
 pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
 
+pub use neuron_microbatch::CellSequenceBridgeErrorV1;
+pub use neuron_microbatch::CellSequenceDispatchV1;
 pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
