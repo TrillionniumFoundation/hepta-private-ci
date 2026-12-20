@@ -11,7 +11,7 @@ import tempfile
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-PILOT = HERE.parents[1] / "generative_text_pilot"
+PILOT = HERE.parents[1] / "generative_text_pilot" / "transport_v1_source"
 SOURCE_SHA256 = "34f1e6058c6c44ba8b8603ce8893e74683ea3e4529773658338ab776a78532cc"
 
 
