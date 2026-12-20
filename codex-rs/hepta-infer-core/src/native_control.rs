@@ -475,8 +475,15 @@ impl DurableInferenceControl {
         // This exclusive owner serializes active calls. Leave room for bounded
         // dispatch/cancel metadata and the next maximal observed output before
         // admitting a new external execution. This is not an archival policy.
-        if self.journal_bytes > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64
-        {
+        // Pending capture, candidate and feature records already own their
+        // recovery space; a new native call cannot count it as free headroom.
+        let reserved = self
+            .journal_bytes
+            .checked_add(self.capture.pending_response_bytes())
+            .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if reserved > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64 {
             return Err(Error::CapacityExceeded);
         }
         Ok(())

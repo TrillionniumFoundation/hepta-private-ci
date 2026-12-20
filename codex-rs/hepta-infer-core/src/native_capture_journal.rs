@@ -139,6 +139,8 @@ impl DurableInferenceControl {
             .checked_add(encoded.len() as u64)
             .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(RESPONSE_RESERVE_BYTES))
+            .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
             .and_then(|bytes| bytes.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
             .ok_or(Error::ArithmeticOverflow)?;
         if reserved > super::MAX_JOURNAL_BYTES {
