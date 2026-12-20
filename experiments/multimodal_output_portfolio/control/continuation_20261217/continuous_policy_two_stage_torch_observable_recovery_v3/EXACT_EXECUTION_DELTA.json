@@ -1,0 +1,675 @@
+{
+  "schema": "hepta.index3.observable-recovery-v3.exact-delta.v1",
+  "before_delivery": {
+    "bytes": 25976,
+    "sha256": "4b01dbb2ecfbf19d6a388a8cfac880a61df538063d904c49da9aad0e91541bf5",
+    "git_blob": "b81e0c5cab2b12de58c3ed3d4e8211e681bb6252"
+  },
+  "science_source_exact_whole_bytes_unchanged": {
+    "bytes": 50621,
+    "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+  },
+  "source_diff_empty": true,
+  "launcher_exact_literal_replacements": [
+    [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3"
+    ],
+    [
+      "hepta-two-stage-index3-torch-observable-v2.service",
+      "hepta-two-stage-index3-torch-observable-v3.service"
+    ]
+  ],
+  "stage_exact_literal_replacements": [
+    [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3"
+    ]
+  ],
+  "input_changed_fields": [
+    {
+      "path": "/inputs/codec/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/neural_media_codecs.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_codecs.py"
+    },
+    {
+      "path": "/inputs/model/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/neural_media_model.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_model.py"
+    },
+    {
+      "path": "/inputs/tree/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/neural_media_tree.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_tree.py"
+    },
+    {
+      "path": "/inputs/adjoint/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/recursive_ndu_adjoint.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/recursive_ndu_adjoint.py"
+    },
+    {
+      "path": "/inputs/checkpoint/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/checkpoint_677d.f32le",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/checkpoint_677d.f32le"
+    },
+    {
+      "path": "/inputs/training_bundle/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/original_inputs_v2.zip",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/original_inputs_v2.zip"
+    },
+    {
+      "path": "/inputs/producer_source/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/producer_source.original.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_source.original.py"
+    },
+    {
+      "path": "/inputs/producer_candidates/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/producer_candidates.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_candidates.original.json"
+    },
+    {
+      "path": "/inputs/producer_result/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/producer_result.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_result.original.json"
+    },
+    {
+      "path": "/inputs/producer_normal/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/producer_normal.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_normal.original.json"
+    },
+    {
+      "path": "/inputs/independent_report/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/independent_report.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/independent_report.original.json"
+    },
+    {
+      "path": "/inputs/independent_final/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/independent_final.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/independent_final.original.json"
+    },
+    {
+      "path": "/inputs/runtime_lock/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/runtime_lock.original.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/runtime_lock.original.json"
+    },
+    {
+      "path": "/inputs/constructor_source/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/construct_index3.original.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/construct_index3.original.py"
+    },
+    {
+      "path": "/inputs/candidate_record/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/CANDIDATE.json",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/CANDIDATE.json"
+    },
+    {
+      "path": "/inputs/candidate_words/path",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/inputs/POLICY_CANDIDATE.f32le",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/POLICY_CANDIDATE.f32le"
+    }
+  ],
+  "run_changed_fields": [
+    {
+      "path": "/launcher/git_blob",
+      "before": "cf6612e5ba50da099cbe6e022d0b7d6bda70bec6",
+      "after": "f15a4c45012c5b306748f370a938c34e9b476806"
+    },
+    {
+      "path": "/launcher/sha256",
+      "before": "c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717",
+      "after": "3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9"
+    },
+    {
+      "path": "/science_input/git_blob",
+      "before": "005a9becac4f079b2be43eedad8f86a39a6cc20b",
+      "after": "777aa222c936cb1c3363300f99773a929ab6a4f3"
+    },
+    {
+      "path": "/science_input/sha256",
+      "before": "b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f",
+      "after": "2a46c4a161fb484ce6baabaac7886db98fbba0732b703530371d28cd48c3c205"
+    },
+    {
+      "path": "/task_root",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3"
+    },
+    {
+      "path": "/unit",
+      "before": "hepta-two-stage-index3-torch-observable-v2.service",
+      "after": "hepta-two-stage-index3-torch-observable-v3.service"
+    }
+  ],
+  "budget_changed_fields": [
+    {
+      "path": "/schema",
+      "before": "hepta.two-stage-index3.actual-torch.prepared-budget.observable.v2",
+      "after": "hepta.two-stage-index3.actual-torch.prepared-budget.observable-recovery.v3"
+    },
+    {
+      "path": "/outer_proposal/source_sha256",
+      "before": "c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717",
+      "after": "3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9"
+    },
+    {
+      "path": "/staging/wire_bytes",
+      "before": 1045638,
+      "after": 1045646
+    }
+  ],
+  "stage_request_changed_fields": [
+    {
+      "path": "/args/5",
+      "before_full_bytes": {
+        "bytes": 10780,
+        "sha256": "3856a5bc39ccd9de670f77069108c955d24dca0acb9a1049f580156c65a9120d",
+        "git_blob": "8302f05cc86227b97fa5aba37d33fe3971c10e1c"
+      },
+      "after_full_bytes": {
+        "bytes": 10780,
+        "sha256": "d6a6fba1b8ff8e87702a771d881772090272a2679dabe0c6f13fdcbb1572cefe",
+        "git_blob": "849f080c6c9fec4f5059779ea46324a325454d21"
+      },
+      "exact_contents_available_in_both_frozen_requests": true
+    },
+    {
+      "path": "/args/7",
+      "before": "3856a5bc39ccd9de670f77069108c955d24dca0acb9a1049f580156c65a9120d",
+      "after": "d6a6fba1b8ff8e87702a771d881772090272a2679dabe0c6f13fdcbb1572cefe"
+    },
+    {
+      "path": "/args/9",
+      "before": "1199d23f0c94b41e3c7e81e9d3fd0b18c747e913fcee41366e6e6bad5cf6b220",
+      "after": "3bf31d782a2f59c71b38c70439c4c614db0ef622ff4c8cda0d4ddf562bd716d2"
+    },
+    {
+      "path": "/idempotency_key",
+      "before": "ndu-two-stage-index3-torch-observable-stage-v2",
+      "after": "ndu-two-stage-index3-torch-observable-stage-v3"
+    },
+    {
+      "path": "/stdin",
+      "before_full_bytes": {
+        "bytes": 1045638,
+        "sha256": "1199d23f0c94b41e3c7e81e9d3fd0b18c747e913fcee41366e6e6bad5cf6b220",
+        "git_blob": "92da6d4fe1f81b7a1e512a9215fbe5c2436e9675"
+      },
+      "after_full_bytes": {
+        "bytes": 1045646,
+        "sha256": "3bf31d782a2f59c71b38c70439c4c614db0ef622ff4c8cda0d4ddf562bd716d2",
+        "git_blob": "eafe4acef78e9a1e3f1482ad0674602154b89478"
+      },
+      "exact_contents_available_in_both_frozen_requests": true
+    }
+  ],
+  "science_request_changed_fields": [
+    {
+      "path": "/args/4",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2/launch.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/launch.py"
+    },
+    {
+      "path": "/args/6",
+      "before": "c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717",
+      "after": "3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9"
+    },
+    {
+      "path": "/args/8",
+      "before": "a966fbdc6d3c88cc03b2a03574ed00e45fa2ca0c502d719aedcb85ccb1022b73",
+      "after": "47d81aea85360043c3cdef68334052393664396c23e69dfcd018bf8cdb9161c7"
+    },
+    {
+      "path": "/cwd",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3"
+    },
+    {
+      "path": "/idempotency_key",
+      "before": "ndu-two-stage-index3-torch-observable-science-v2",
+      "after": "ndu-two-stage-index3-torch-observable-science-v3"
+    },
+    {
+      "path": "/stdin",
+      "before": "{\"actual_entropy_calls\":0,\"candidate_not_adopted\":true,\"carrier_caps\":{\"COLLECTION.json\":262144,\"RECEIPT.json\":131072,\"ctl_version.stderr\":32768,\"ctl_version.stdout\":32768,\"input.original.json\":32768,\"run_version.stderr\":32768,\"run_version.stdout\":32768,\"science.stderr\":2097152,\"science.stdout\":2097152,\"source.original.py\":65536,\"unit_cleanup_final.stderr\":32768,\"unit_cleanup_final.stdout\":32768,\"unit_cleanup_probe.stderr\":32768,\"unit_cleanup_probe.stdout\":32768,\"unit_final.stderr\":32768,\"unit_final.stdout\":32768,\"unit_initial_0.stderr\":32768,\"unit_initial_0.stdout\":32768,\"unit_initial_1.stderr\":32768,\"unit_initial_1.stdout\":32768,\"unit_initial_2.stderr\":32768,\"unit_initial_2.stdout\":32768,\"unit_initial_3.stderr\":32768,\"unit_initial_3.stdout\":32768,\"unit_initial_4.stderr\":32768,\"unit_initial_4.stdout\":32768,\"unit_preflight.stderr\":32768,\"unit_preflight.stdout\":32768,\"unit_stop.stderr\":32768,\"unit_stop.stdout\":32768},\"deployment_accepted\":false,\"execute_now\":false,\"fine64_source_unverified\":true,\"launcher\":{\"bytes\":22561,\"git_blob\":\"cf6612e5ba50da099cbe6e022d0b7d6bda70bec6\",\"sha256\":\"c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717\"},\"outer_h_timeout_seconds\":120,\"properties\":[\"Restart=no\",\"MemoryAccounting=yes\",\"CPUAccounting=yes\",\"MemoryMax=1073741824\",\"MemorySwapMax=0\",\"CPUQuota=100%\",\"CPUQuotaPeriodSec=100ms\",\"RuntimeMaxSec=90s\",\"CPUAffinity=0\",\"TimeoutStartSec=10s\",\"TimeoutStopSec=5s\",\"KillMode=control-group\",\"SendSIGKILL=yes\",\"NoNewPrivileges=yes\",\"Nice=15\"],\"runner\":{\"bytes\":50621,\"git_blob\":\"249b50503347323d5dc9c4c194ac735fbe55c694\",\"sha256\":\"9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d\"},\"schema\":\"hepta.two-stage-index3.torch-desktop-carrier-run.v1\",\"science_evaluation_schedule\":{\"advance\":0,\"autograd_backward\":0,\"candidates\":1,\"child_processes_started_by_source\":0,\"codec_emit_decode_score\":0,\"complete_action_laws\":6,\"constructor_log_atanh_or_solver_calls\":0,\"encoder_initial\":0,\"factory_from_checkpoint\":1,\"fine64_integer_allocations\":144,\"head\":0,\"implicit_bisection_iteration_upper\":36864,\"implicit_local_value_calls\":384,\"leaves_per_root\":73,\"local_value_calls\":1152,\"new_complete_tree_build\":0,\"new_strict_exp_log_enclosures\":0,\"note\":\"Torch policy includes original softmax arithmetic. local_value retains its own unused derivative fields; no parameter adjoint is accumulated.\",\"optimizer_updates\":0,\"original_Hamilton16\":144,\"policy_baseline\":72,\"policy_candidate\":72,\"policy_total\":144,\"profiles\":3,\"random_initialization\":0,\"recursive_root_evaluations\":144,\"roots_per_law\":8,\"sampling\":0},\"science_input\":{\"bytes\":5461,\"git_blob\":\"005a9becac4f079b2be43eedad8f86a39a6cc20b\",\"sha256\":\"b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f\"},\"science_resources\":{\"affinity_cpu\":0,\"alarm_seconds\":85,\"cpu_hard_seconds\":31,\"cpu_quota_percent\":100,\"cpu_soft_seconds\":30,\"memory_bytes\":1073741824,\"nice\":15,\"output_bytes\":3145728,\"publication_cpu_seconds\":29,\"publication_wall_seconds\":80,\"service_runtime_seconds\":90,\"swap_bytes\":0,\"work_cpu_seconds\":26,\"work_wall_seconds\":75},\"task_root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2\",\"unit\":\"hepta-two-stage-index3-torch-observable-v2.service\",\"unset_environment\":[\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"MKL_NUM_THREADS\",\"OMP_NUM_THREADS\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"OPENBLAS_NUM_THREADS\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"]}\n",
+      "after": "{\"actual_entropy_calls\":0,\"candidate_not_adopted\":true,\"carrier_caps\":{\"COLLECTION.json\":262144,\"RECEIPT.json\":131072,\"ctl_version.stderr\":32768,\"ctl_version.stdout\":32768,\"input.original.json\":32768,\"run_version.stderr\":32768,\"run_version.stdout\":32768,\"science.stderr\":2097152,\"science.stdout\":2097152,\"source.original.py\":65536,\"unit_cleanup_final.stderr\":32768,\"unit_cleanup_final.stdout\":32768,\"unit_cleanup_probe.stderr\":32768,\"unit_cleanup_probe.stdout\":32768,\"unit_final.stderr\":32768,\"unit_final.stdout\":32768,\"unit_initial_0.stderr\":32768,\"unit_initial_0.stdout\":32768,\"unit_initial_1.stderr\":32768,\"unit_initial_1.stdout\":32768,\"unit_initial_2.stderr\":32768,\"unit_initial_2.stdout\":32768,\"unit_initial_3.stderr\":32768,\"unit_initial_3.stdout\":32768,\"unit_initial_4.stderr\":32768,\"unit_initial_4.stdout\":32768,\"unit_preflight.stderr\":32768,\"unit_preflight.stdout\":32768,\"unit_stop.stderr\":32768,\"unit_stop.stdout\":32768},\"deployment_accepted\":false,\"execute_now\":false,\"fine64_source_unverified\":true,\"launcher\":{\"bytes\":22561,\"git_blob\":\"f15a4c45012c5b306748f370a938c34e9b476806\",\"sha256\":\"3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9\"},\"outer_h_timeout_seconds\":120,\"properties\":[\"Restart=no\",\"MemoryAccounting=yes\",\"CPUAccounting=yes\",\"MemoryMax=1073741824\",\"MemorySwapMax=0\",\"CPUQuota=100%\",\"CPUQuotaPeriodSec=100ms\",\"RuntimeMaxSec=90s\",\"CPUAffinity=0\",\"TimeoutStartSec=10s\",\"TimeoutStopSec=5s\",\"KillMode=control-group\",\"SendSIGKILL=yes\",\"NoNewPrivileges=yes\",\"Nice=15\"],\"runner\":{\"bytes\":50621,\"git_blob\":\"249b50503347323d5dc9c4c194ac735fbe55c694\",\"sha256\":\"9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d\"},\"schema\":\"hepta.two-stage-index3.torch-desktop-carrier-run.v1\",\"science_evaluation_schedule\":{\"advance\":0,\"autograd_backward\":0,\"candidates\":1,\"child_processes_started_by_source\":0,\"codec_emit_decode_score\":0,\"complete_action_laws\":6,\"constructor_log_atanh_or_solver_calls\":0,\"encoder_initial\":0,\"factory_from_checkpoint\":1,\"fine64_integer_allocations\":144,\"head\":0,\"implicit_bisection_iteration_upper\":36864,\"implicit_local_value_calls\":384,\"leaves_per_root\":73,\"local_value_calls\":1152,\"new_complete_tree_build\":0,\"new_strict_exp_log_enclosures\":0,\"note\":\"Torch policy includes original softmax arithmetic. local_value retains its own unused derivative fields; no parameter adjoint is accumulated.\",\"optimizer_updates\":0,\"original_Hamilton16\":144,\"policy_baseline\":72,\"policy_candidate\":72,\"policy_total\":144,\"profiles\":3,\"random_initialization\":0,\"recursive_root_evaluations\":144,\"roots_per_law\":8,\"sampling\":0},\"science_input\":{\"bytes\":5461,\"git_blob\":\"777aa222c936cb1c3363300f99773a929ab6a4f3\",\"sha256\":\"2a46c4a161fb484ce6baabaac7886db98fbba0732b703530371d28cd48c3c205\"},\"science_resources\":{\"affinity_cpu\":0,\"alarm_seconds\":85,\"cpu_hard_seconds\":31,\"cpu_quota_percent\":100,\"cpu_soft_seconds\":30,\"memory_bytes\":1073741824,\"nice\":15,\"output_bytes\":3145728,\"publication_cpu_seconds\":29,\"publication_wall_seconds\":80,\"service_runtime_seconds\":90,\"swap_bytes\":0,\"work_cpu_seconds\":26,\"work_wall_seconds\":75},\"task_root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3\",\"unit\":\"hepta-two-stage-index3-torch-observable-v3.service\",\"unset_environment\":[\"ATEN_CPU_CAPABILITY\",\"DNNL_DEFAULT_FPMATH_MODE\",\"MKL_CBWR\",\"MKL_DEBUG_CPU_TYPE\",\"MKL_NUM_THREADS\",\"OMP_NUM_THREADS\",\"ONEDNN_DEFAULT_FPMATH_MODE\",\"OPENBLAS_NUM_THREADS\",\"LD_LIBRARY_PATH\",\"LD_PRELOAD\",\"PYTHONPATH\",\"PYTHONHOME\"]}\n"
+    }
+  ],
+  "expanded_top_level_changes": [
+    {
+      "path": "/science_input/git_blob",
+      "before": "005a9becac4f079b2be43eedad8f86a39a6cc20b",
+      "after": "777aa222c936cb1c3363300f99773a929ab6a4f3"
+    },
+    {
+      "path": "/science_input/sha256",
+      "before": "b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f",
+      "after": "2a46c4a161fb484ce6baabaac7886db98fbba0732b703530371d28cd48c3c205"
+    },
+    {
+      "path": "/task_root",
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v2",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3"
+    }
+  ],
+  "payload_manifest": [
+    {
+      "name": "inputs/neural_media_codecs.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "previous_v2_pin": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/neural_media_model.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_model.py",
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "previous_v2_pin": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+        "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+        "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/neural_media_tree.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/neural_media_tree.py",
+      "bytes": 24665,
+      "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+      "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f",
+      "previous_v2_pin": {
+        "bytes": 24665,
+        "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+        "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 24665,
+        "sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d",
+        "git_blob": "ae8ae423f7811f6b896e9da2039fe07a426b9b0f"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/recursive_ndu_adjoint.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/recursive_ndu_adjoint.py",
+      "bytes": 8999,
+      "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+      "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f",
+      "previous_v2_pin": {
+        "bytes": 8999,
+        "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+        "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 8999,
+        "sha256": "25d681e27beee037425d150c673ba8d55958024747765be8e7d212cdb7737b71",
+        "git_blob": "12d44ff17840810bf24348e1d89343cb5563cf9f"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/original_inputs_v2.zip",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/original_inputs_v2.zip",
+      "bytes": 670503,
+      "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d",
+      "git_blob": "78bde86cc17e908bbd124bbc42fd2db8c0d1c336",
+      "previous_v2_pin": {
+        "bytes": 670503,
+        "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d",
+        "git_blob": "78bde86cc17e908bbd124bbc42fd2db8c0d1c336"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 670503,
+        "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d",
+        "git_blob": "78bde86cc17e908bbd124bbc42fd2db8c0d1c336"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/producer_source.original.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_source.original.py",
+      "bytes": 26717,
+      "sha256": "b6e57c94cfb953a7966a78c328c6a4262a7195d382e1979b884c9f04f8ac7365",
+      "git_blob": "e850355bd5fd934de04ade4cad41d7e9adb2a806",
+      "previous_v2_pin": {
+        "bytes": 26717,
+        "sha256": "b6e57c94cfb953a7966a78c328c6a4262a7195d382e1979b884c9f04f8ac7365",
+        "git_blob": "e850355bd5fd934de04ade4cad41d7e9adb2a806"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 26717,
+        "sha256": "b6e57c94cfb953a7966a78c328c6a4262a7195d382e1979b884c9f04f8ac7365",
+        "git_blob": "e850355bd5fd934de04ade4cad41d7e9adb2a806"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/producer_candidates.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_candidates.original.json",
+      "bytes": 209280,
+      "sha256": "44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0",
+      "git_blob": "eb08f3fbec2421b232f640a16b63fcac1dad715c",
+      "previous_v2_pin": {
+        "bytes": 209280,
+        "sha256": "44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0",
+        "git_blob": "eb08f3fbec2421b232f640a16b63fcac1dad715c"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 209280,
+        "sha256": "44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0",
+        "git_blob": "eb08f3fbec2421b232f640a16b63fcac1dad715c"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/producer_result.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_result.original.json",
+      "bytes": 870,
+      "sha256": "d4bb2816dad4cb4d388627cd88de6916aa9ddb6cdfde9be99792f210ac91b4b7",
+      "git_blob": "0058b4c5153cfb75888762010e9476a1ab2c97d0",
+      "previous_v2_pin": {
+        "bytes": 870,
+        "sha256": "d4bb2816dad4cb4d388627cd88de6916aa9ddb6cdfde9be99792f210ac91b4b7",
+        "git_blob": "0058b4c5153cfb75888762010e9476a1ab2c97d0"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 870,
+        "sha256": "d4bb2816dad4cb4d388627cd88de6916aa9ddb6cdfde9be99792f210ac91b4b7",
+        "git_blob": "0058b4c5153cfb75888762010e9476a1ab2c97d0"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/producer_normal.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/producer_normal.original.json",
+      "bytes": 9835,
+      "sha256": "19677af76c2c710ffc21eb7256087584c8e0b4f0dd96016e7cf5e060253899ec",
+      "git_blob": "c493f90c37321f654bc400a191d3cbc58382e7d6",
+      "previous_v2_pin": {
+        "bytes": 9835,
+        "sha256": "19677af76c2c710ffc21eb7256087584c8e0b4f0dd96016e7cf5e060253899ec",
+        "git_blob": "c493f90c37321f654bc400a191d3cbc58382e7d6"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 9835,
+        "sha256": "19677af76c2c710ffc21eb7256087584c8e0b4f0dd96016e7cf5e060253899ec",
+        "git_blob": "c493f90c37321f654bc400a191d3cbc58382e7d6"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/independent_report.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/independent_report.original.json",
+      "bytes": 22377,
+      "sha256": "160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91",
+      "git_blob": "11e511fa45f9451563e9b5bc1e2236b151be2208",
+      "previous_v2_pin": {
+        "bytes": 22377,
+        "sha256": "160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91",
+        "git_blob": "11e511fa45f9451563e9b5bc1e2236b151be2208"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 22377,
+        "sha256": "160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91",
+        "git_blob": "11e511fa45f9451563e9b5bc1e2236b151be2208"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/independent_final.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/independent_final.original.json",
+      "bytes": 471,
+      "sha256": "11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c",
+      "git_blob": "ad65cc38016c3476e3d8d8cd53f8ee9e9cbdd72a",
+      "previous_v2_pin": {
+        "bytes": 471,
+        "sha256": "11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c",
+        "git_blob": "ad65cc38016c3476e3d8d8cd53f8ee9e9cbdd72a"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 471,
+        "sha256": "11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c",
+        "git_blob": "ad65cc38016c3476e3d8d8cd53f8ee9e9cbdd72a"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/runtime_lock.original.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/runtime_lock.original.json",
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+      "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+      "previous_v2_pin": {
+        "bytes": 2971,
+        "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+        "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 2971,
+        "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+        "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/construct_index3.original.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/construct_index3.original.py",
+      "bytes": 22059,
+      "sha256": "6ea07e1cf3149560b01757b3fc3e7d6ee356aa06379516ff8a786d5a72fbcb8f",
+      "git_blob": "fd480af98691f837e34b05f7ee620ef0fa4b43f1",
+      "previous_v2_pin": {
+        "bytes": 22059,
+        "sha256": "6ea07e1cf3149560b01757b3fc3e7d6ee356aa06379516ff8a786d5a72fbcb8f",
+        "git_blob": "fd480af98691f837e34b05f7ee620ef0fa4b43f1"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 22059,
+        "sha256": "6ea07e1cf3149560b01757b3fc3e7d6ee356aa06379516ff8a786d5a72fbcb8f",
+        "git_blob": "fd480af98691f837e34b05f7ee620ef0fa4b43f1"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/CANDIDATE.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/CANDIDATE.json",
+      "bytes": 7553,
+      "sha256": "4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c",
+      "git_blob": "b668f010db51e6c6d3a71d2aeae991a8c8fcbfac",
+      "previous_v2_pin": {
+        "bytes": 7553,
+        "sha256": "4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c",
+        "git_blob": "b668f010db51e6c6d3a71d2aeae991a8c8fcbfac"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 7553,
+        "sha256": "4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c",
+        "git_blob": "b668f010db51e6c6d3a71d2aeae991a8c8fcbfac"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "inputs/POLICY_CANDIDATE.f32le",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/inputs/POLICY_CANDIDATE.f32le",
+      "bytes": 460,
+      "sha256": "88102b197b1c66dcb20115e082d87700817f101eaa3978a1b7ef6ddee0d75990",
+      "git_blob": "31b15180ebc5a0ee8c79f19b3d8426eab4fd906a",
+      "previous_v2_pin": {
+        "bytes": 460,
+        "sha256": "88102b197b1c66dcb20115e082d87700817f101eaa3978a1b7ef6ddee0d75990",
+        "git_blob": "31b15180ebc5a0ee8c79f19b3d8426eab4fd906a"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 460,
+        "sha256": "88102b197b1c66dcb20115e082d87700817f101eaa3978a1b7ef6ddee0d75990",
+        "git_blob": "31b15180ebc5a0ee8c79f19b3d8426eab4fd906a"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "INPUT.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/INPUT.json",
+      "bytes": 5461,
+      "sha256": "2a46c4a161fb484ce6baabaac7886db98fbba0732b703530371d28cd48c3c205",
+      "git_blob": "777aa222c936cb1c3363300f99773a929ab6a4f3",
+      "previous_v2_pin": {
+        "bytes": 5461,
+        "sha256": "b4989aa393fae626a918a006b5770f04109521278d7f97b088aa88bad994683f",
+        "git_blob": "005a9becac4f079b2be43eedad8f86a39a6cc20b"
+      },
+      "previous_v2_whole_bytes_unchanged": false,
+      "original_pin": {
+        "bytes": 5477,
+        "sha256": "d284d600987f7f9f63a1b0453168a974dbe0869db58d7a9af75917da589ddb0a",
+        "git_blob": "4d8f8fd8533c32a27e30f7c75a0bdfd9166b7531"
+      },
+      "original_whole_bytes_unchanged": false
+    },
+    {
+      "name": "RUN.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/RUN.json",
+      "bytes": 3473,
+      "sha256": "47d81aea85360043c3cdef68334052393664396c23e69dfcd018bf8cdb9161c7",
+      "git_blob": "93a8c70be754cf697d2d5efdd74cae49aa6f6a2d",
+      "previous_v2_pin": {
+        "bytes": 3473,
+        "sha256": "a966fbdc6d3c88cc03b2a03574ed00e45fa2ca0c502d719aedcb85ccb1022b73",
+        "git_blob": "72f94fe1966765679a0076040c1af24da24e0dd3"
+      },
+      "previous_v2_whole_bytes_unchanged": false,
+      "original_pin": {
+        "bytes": 3475,
+        "sha256": "efe426358a972ffdf7c8d25ea7cf969ef47f4ff1709f8b2cafe1e22c67c84151",
+        "git_blob": "bd3b7f23fb5b037205a27ca3a94a22f70f8bbef0"
+      },
+      "original_whole_bytes_unchanged": false
+    },
+    {
+      "name": "launch.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/launch.py",
+      "bytes": 22561,
+      "sha256": "3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9",
+      "git_blob": "f15a4c45012c5b306748f370a938c34e9b476806",
+      "previous_v2_pin": {
+        "bytes": 22561,
+        "sha256": "c465bddcce5a7f0a510135a769bb14c942f4419ec86a9e83b353c67cea2af717",
+        "git_blob": "cf6612e5ba50da099cbe6e022d0b7d6bda70bec6"
+      },
+      "previous_v2_whole_bytes_unchanged": false,
+      "original_pin": {
+        "bytes": 22563,
+        "sha256": "e7ed6f4161a1a0ae5f7cdc92cf9c5de2cbe25f699120a7d9dcfa4c95ff25d56c",
+        "git_blob": "1b2e9ca16b34523415d3068bfa3f8b9bca9807c4"
+      },
+      "original_whole_bytes_unchanged": false
+    },
+    {
+      "name": "validate_index3.py",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/validate_index3.py",
+      "bytes": 50621,
+      "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+      "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694",
+      "previous_v2_pin": {
+        "bytes": 50621,
+        "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+        "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 48773,
+        "sha256": "1654ff5427623f34ba57c5ae7fb328db41e27d0fa93cc97ceb254da8fd66d7de",
+        "git_blob": "a1d7e5802faad3a269c08f55e423866601f84155"
+      },
+      "original_whole_bytes_unchanged": false
+    },
+    {
+      "name": "provenance/constructor.RECEIPT.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/provenance/constructor.RECEIPT.json",
+      "bytes": 1124,
+      "sha256": "200ada5bf6e96bac669688be1f23891382881bdf9e3defdb4ba4be4d2deef0b9",
+      "git_blob": "26594844786236ef8d9571121a04735a3cf2c779",
+      "previous_v2_pin": {
+        "bytes": 1124,
+        "sha256": "200ada5bf6e96bac669688be1f23891382881bdf9e3defdb4ba4be4d2deef0b9",
+        "git_blob": "26594844786236ef8d9571121a04735a3cf2c779"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 1124,
+        "sha256": "200ada5bf6e96bac669688be1f23891382881bdf9e3defdb4ba4be4d2deef0b9",
+        "git_blob": "26594844786236ef8d9571121a04735a3cf2c779"
+      },
+      "original_whole_bytes_unchanged": true
+    },
+    {
+      "name": "provenance/constructor.ROOT_NORMAL.json",
+      "remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3/provenance/constructor.ROOT_NORMAL.json",
+      "bytes": 8878,
+      "sha256": "480afecb9edf28c0b24d2190f80e5d8d6b6057cc7c8718b9754d4a6ea70e00a0",
+      "git_blob": "891f908801720b47003f3dbf827b710f41d75a82",
+      "previous_v2_pin": {
+        "bytes": 8878,
+        "sha256": "480afecb9edf28c0b24d2190f80e5d8d6b6057cc7c8718b9754d4a6ea70e00a0",
+        "git_blob": "891f908801720b47003f3dbf827b710f41d75a82"
+      },
+      "previous_v2_whole_bytes_unchanged": true,
+      "original_pin": {
+        "bytes": 8878,
+        "sha256": "480afecb9edf28c0b24d2190f80e5d8d6b6057cc7c8718b9754d4a6ea70e00a0",
+        "git_blob": "891f908801720b47003f3dbf827b710f41d75a82"
+      },
+      "original_whole_bytes_unchanged": true
+    }
+  ],
+  "changed_payload_names": [
+    "INPUT.json",
+    "RUN.json",
+    "launch.py"
+  ],
+  "previous_v2_unchanged_payload_count": 18,
+  "original_inputs_and_provenance_unchanged_count": 17,
+  "observability_unchanged": {
+    "schema": "hepta.two-stage-index3.observability.v2",
+    "success_stage_calls": 22,
+    "stage_call_cap": 32,
+    "one_record_bytes_cap": 1024,
+    "total_stage_stdout_bytes_cap": 16384,
+    "counts_against_original_CPU_wall_and_carrier_stdout_limits": true,
+    "new_model_or_solver_calls": 0,
+    "new_signal_timers_or_budget_resets": 0
+  },
+  "HOME_home_CODEX_HOME_not_reassigned": true,
+  "project_import_AST_compile_science_H_or_ref_calls": 0
+}

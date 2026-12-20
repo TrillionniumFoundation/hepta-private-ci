@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.root.observable-v3.original-stage-observations-and-fence.v1",
+  "stage_request_pin": {
+    "bytes": 1057209,
+    "sha256": "65073c2f32a32aae785c9d37023539bae2aaf74900701ecd07bcdc8c3e9bdaaf",
+    "git_blob": "62e84d976d4b8fd606bfc0eee077c5bdcf35be42"
+  },
+  "first_call": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "after_timeout_file_reads": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-two-stage-index3-torch-observable-20261218-v3'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-two-stage-index3-torch-observable-20261218-v3'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "same_key_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"-u\",\n      \"-c\",\n      \"\\\"\\\"\\\"Pure byte staging for one fixed index3 Torch diagnostic; no science executes.\\\"\\\"\\\"\\nimport argparse\\nimport base64\\nimport hashlib\\nimport json\\nimport os\\nfrom pathlib import Path\\nimport resource\\nimport signal\\nimport stat\\nimport sys\\nimport time\\nimport zlib\\n\\nTASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3')\\nPYTHON = '/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python'\\nPY_SHA = '665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a'\\nCHECKPOINT_SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/checkpoints/incumbent.f32le')\\nCHECKPOINT_PIN = {'bytes':3308492,'sha256':'677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8'}\\nSTART = time.monotonic()\\nREADS, WRITES = {}, {}\\nOWNED = False\\nREPORT = {'schema':'hepta.two-stage-index3.torch-staging.v1','complete':False,\\n          'scientific_imports_or_execution':0,'subprocesses':0,'installation_performed':False}\\n\\ndef need(ok, why):\\n    if not ok:\\n        raise ValueError(why)\\n\\ndef clock():\\n    need(time.monotonic()-START < 90 and time.process_time() < 18, 'bounded_byte_staging')\\n\\ndef sha(b):\\n    return hashlib.sha256(b).hexdigest()\\n\\ndef encoded(v):\\n    return (json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False)+'\\\\n').encode()\\n\\ndef parse(b):\\n    def unique(rows):\\n        out={}\\n        for k,v in rows:\\n            need(k not in out,'duplicate_json_key')\\n            out[k]=v\\n        return out\\n    return json.loads(b,object_pairs_hook=unique,\\n        parse_constant=lambda x: (_ for _ in ()).throw(ValueError('nonfinite_json')))\\n\\ndef safe(p):\\n    p=Path(p)\\n    need(p.is_absolute() and '..' not in p.parts,'absolute_path')\\n    need(not any(q.is_symlink() for q in [p,*p.parents]),'nofollow_path')\\n    return p\\n\\ndef stamp(s):\\n    return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode,s.st_nlink)\\n\\ndef read(p,pin,cap=4<<20):\\n    clock();p=safe(p)\\n    need(type(pin['bytes']) is int and 0<=pin['bytes']<=cap,'bounded_pin')\\n    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\\n    with os.fdopen(fd,'rb') as f:\\n        a=os.fstat(f.fileno())\\n        need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size==pin['bytes'],'regular_input')\\n        b=f.read(pin['bytes']+1);z=os.fstat(f.fileno())\\n    need(stamp(a)==stamp(z)==stamp(p.lstat()) and len(b)==pin['bytes'] and sha(b)==pin['sha256'],'complete_stable_input')\\n    row={'bytes':len(b),'sha256':sha(b),'version':list(map(str,stamp(z)))}\\n    need(READS.setdefault(str(p),row)==row,'same_input_since_first_read')\\n    return b\\n\\ndef write(name,b,cap=4<<20,final=False):\\n    if not final:\\n        clock()\\n    rel=Path(name)\\n    need(type(b) is bytes and not rel.is_absolute() and rel.as_posix()==name and '..' not in rel.parts\\n         and name not in WRITES and len(b)<=cap,'bounded_new_output')\\n    need(sum(r['bytes'] for r in WRITES.values())+len(b)<=12<<20,'total_staged_file_cap')\\n    p=safe(TASK/rel)\\n    need(TASK in p.parents,'own_task_output')\\n    p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\\n    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\\n    with os.fdopen(fd,'wb') as f:\\n        need(f.write(b)==len(b),'complete_write');f.flush();os.fsync(f.fileno())\\n    pin={'bytes':len(b),'sha256':sha(b)}\\n    if not final:\\n        need(read(p,pin,cap)==b,'full_staged_readback')\\n    WRITES[name]=pin\\n\\ndef tool_pin(name):\\n    p=safe('/usr/bin/'+name);n=p.lstat().st_size\\n    need(0<n<=4<<20,'bounded_systemd_tool')\\n    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\\n    with os.fdopen(fd,'rb') as f:\\n        b=f.read(n+1)\\n    pin={'path':str(p),'bytes':len(b),'sha256':sha(b)}\\n    read(p,pin)\\n    return pin\\n\\ndef main():\\n    global OWNED\\n    code=1\\n    try:\\n        for kind,lo,hi in [(resource.RLIMIT_AS,128<<20,128<<20),(resource.RLIMIT_CPU,20,21),\\n                           (resource.RLIMIT_FSIZE,4<<20,4<<20),(resource.RLIMIT_NOFILE,64,64),\\n                           (resource.RLIMIT_CORE,0,0)]:\\n            old=resource.getrlimit(kind)\\n            nh=hi if old[1]==resource.RLIM_INFINITY else min(hi,old[1])\\n            ns=min(lo,nh) if old[0]==resource.RLIM_INFINITY else min(lo,nh,old[0])\\n            resource.setrlimit(kind,(ns,nh))\\n        os.umask(0o077)\\n        if os.nice(0)<15:\\n            os.nice(15-os.nice(0))\\n        os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})\\n        signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.alarm(100)\\n        p=argparse.ArgumentParser()\\n        p.add_argument('--source-sha256',required=True)\\n        p.add_argument('--input-sha256',required=True)\\n        args=p.parse_args()\\n        need(sys.platform=='linux' and sys.version_info[:3]==(3,12,3)\\n             and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode\\n             and str(Path(sys.executable).resolve())==PYTHON,'fixed_copied_venv_interpreter')\\n        need(sys.orig_argv[1:6]==['-I','-S','-B','-u','-c'],'fixed_inline_stage_argv')\\n        source=sys.orig_argv[6].encode()\\n        need(len(source)<=32768 and sha(source)==args.source_sha256,'actual_stage_source_from_original_argv')\\n        raw=sys.stdin.buffer.read((1<<20)+1)\\n        need(len(raw)<=1<<20 and sha(raw)==args.input_sha256,'full_wire_input')\\n        wire=parse(raw)\\n        need(set(wire)=={'schema','compression','compressed','expanded','payload_base64'}\\n             and wire['schema']=='hepta.two-stage-index3.torch-stage-wire.v1'\\n             and wire['compression']=='zlib-single-stream','wire_schema')\\n        zipped=base64.b64decode(wire['payload_base64'],validate=True)\\n        need(len(zipped)==wire['compressed']['bytes']<=1<<20\\n             and sha(zipped)==wire['compressed']['sha256'],'compressed_identity')\\n        dec=zlib.decompressobj()\\n        body=dec.decompress(zipped,(2<<20)+1)\\n        need(dec.eof and not dec.unused_data and not dec.unconsumed_tail\\n             and len(body)==wire['expanded']['bytes']<=2<<20\\n             and sha(body)==wire['expanded']['sha256'],'single_bounded_expansion')\\n        conf=parse(body)\\n        need(set(conf)=={'schema','task_root','payloads','runner','science_input','checkpoint_source','checkpoint_pin'}\\n             and conf['schema']=='hepta.two-stage-index3.torch-stage-input.v1'\\n             and conf['task_root']==str(TASK) and conf['checkpoint_source']==str(CHECKPOINT_SOURCE)\\n             and conf['checkpoint_pin']==CHECKPOINT_PIN,'closed_stage_contract')\\n        read(PYTHON,{'bytes':8014048,'sha256':PY_SHA},16<<20)\\n        checkpoint=read(CHECKPOINT_SOURCE,CHECKPOINT_PIN)\\n        safe(TASK).mkdir(mode=0o700,exist_ok=False);OWNED=True\\n        write('STAGING_SOURCE.original.py',source,32768)\\n        write('STAGING_INPUT.original.json',body,2<<20)\\n        for name in ['inputs','provenance','tmp']:\\n            (TASK/name).mkdir(mode=0o700)\\n        rows=conf['payloads']\\n        need(len(rows)==len({x['name'] for x in rows})==21,'fixed21_payloads')\\n        for row in rows:\\n            need(row['encoding'] in ('utf-8','base64') and type(row['content']) is str,'payload_encoding')\\n            b=(row['content'].encode() if row['encoding']=='utf-8' else\\n               base64.b64decode(row['content'],validate=True))\\n            need(len(b)==row['bytes']<=1<<20 and sha(b)==row['sha256'],'inline_payload_identity')\\n            write(row['name'],b,1<<20)\\n        spec=parse(read(TASK/'INPUT.json',conf['science_input'],65536))\\n        read(TASK/'validate_index3.py',conf['runner'],65536)\\n        need(spec['state']=='FROZEN_FOR_ONE_REVIEWED_RUN'\\n             and spec['source_sha256']==conf['runner']['sha256']\\n             and len(spec['inputs'])==16,'frozen_scientific_inputs')\\n        expected={'INPUT.json','RUN.json','launch.py','validate_index3.py',\\n                  'provenance/constructor.RECEIPT.json','provenance/constructor.ROOT_NORMAL.json'}\\n        expected|={str(Path(r['path']).relative_to(TASK)) for k,r in spec['inputs'].items() if k!='checkpoint'}\\n        need({r['name'] for r in rows}==expected,'closed_staging_namespace')\\n        need(spec['inputs']['checkpoint']=={'path':str(TASK/'inputs/checkpoint_677d.f32le'),**CHECKPOINT_PIN},\\n             'same_full_checkpoint_destination')\\n        write('inputs/checkpoint_677d.f32le',checkpoint)\\n        for role,row in spec['inputs'].items():\\n            need(TASK in safe(row['path']).parents,'input_stays_in_task')\\n            read(row['path'],row,4<<20)\\n        tools={n:tool_pin(n) for n in ('systemd-run','systemctl')}\\n        py={'path':PYTHON,'bytes':8014048,'sha256':PY_SHA}\\n        read(PYTHON,py,16<<20)\\n        need(read(CHECKPOINT_SOURCE,CHECKPOINT_PIN)==checkpoint,'whole_original_checkpoint_postimage')\\n        env={'schema':'hepta.two-stage-index3.torch-staging-environment.v1','complete':True,\\n             'python_resolved':py,'carrier_python':sys.version,'tools':tools,\\n             'runner_sha256':conf['runner']['sha256'],'input_sha256':conf['science_input']['sha256'],\\n             'installation_performed':False,'scientific_imports_or_queries':0}\\n        write('environment.json',encoded(env),65536)\\n        for base,dirs,names in os.walk(TASK,followlinks=False):\\n            need(not any((Path(base)/n).is_symlink() for n in dirs),'no_directory_symlinks')\\n            for n in names:\\n                q=Path(base)/n;rel=q.relative_to(TASK).as_posix()\\n                need(rel in WRITES,'all_staged_files_recorded')\\n                read(q,WRITES[rel],4<<20)\\n        need(len(WRITES)==25,'exact_staging_count_before_report')\\n        REPORT.update(complete=True,runner=conf['runner'],science_input=conf['science_input'],\\n                      originals=READS,staged_files=dict(WRITES),staged_count_before_report=len(WRITES),\\n                      staged_bytes_before_report=sum(v['bytes'] for v in WRITES.values()),\\n                      original_checkpoint_unchanged=True,wire_bytes=len(raw),wire_sha256=sha(raw))\\n        code=0\\n    except BaseException as e:\\n        REPORT.update(exception_type=type(e).__name__,exception=str(e)[:1024])\\n    finally:\\n        REPORT.update(exit_code=code,cpu_seconds=time.process_time(),wall_seconds=time.monotonic()-START,\\n                      existing_prefix_never_reused=True,scientific_unit_not_started=True)\\n        try:\\n            if OWNED:\\n                write('STAGING.json',encoded(REPORT),262144,final=True)\\n        except BaseException as e:\\n            code=2\\n            print(json.dumps({'complete':False,'publication_error':type(e).__name__}))\\n        signal.alarm(0)\\n        print(json.dumps({'complete':REPORT['complete'] and code==0,'exit_code':code,\\n                          'failure':REPORT.get('exception'),'scientific_unit_started':False},sort_keys=True))\\n    raise SystemExit(code)\\n\\nif __name__=='__main__':\\n    main()\\n\",\n      \"--source-sha256\",\n      \"d6a6fba1b8ff8e87702a771d881772090272a2679dabe0c6f13fdcbb1572cefe\",\n      \"--input-sha256\",\n      \"3bf31d782a2f59c71b38c70439c4c614db0ef622ff4c8cda0d4ddf562bd716d2\"\n    ],\n    \"created_unix_ms\": 1797770621328,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2937ab190-774e-c4cd\",\n    \"idempotency_key\": \"ndu-two-stage-index3-torch-observable-stage-v3\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2937ab190-774e-c4cd\",\n    \"request_digest\": \"b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce\",\n    \"request_fingerprint\": 12845255184519950653,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2937ab190-774e-c4cd\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2937ab190-774e-c4cd\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "job_identity": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "-c",
+      "\"\"\"Pure byte staging for one fixed index3 Torch diagnostic; no science executes.\"\"\"\nimport argparse\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport signal\nimport stat\nimport sys\nimport time\nimport zlib\n\nTASK = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v3')\nPYTHON = '/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python'\nPY_SHA = '665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a'\nCHECKPOINT_SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-fixed55-f32-desktop-20261218-v1/run_01/checkpoints/incumbent.f32le')\nCHECKPOINT_PIN = {'bytes':3308492,'sha256':'677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8'}\nSTART = time.monotonic()\nREADS, WRITES = {}, {}\nOWNED = False\nREPORT = {'schema':'hepta.two-stage-index3.torch-staging.v1','complete':False,\n          'scientific_imports_or_execution':0,'subprocesses':0,'installation_performed':False}\n\ndef need(ok, why):\n    if not ok:\n        raise ValueError(why)\n\ndef clock():\n    need(time.monotonic()-START < 90 and time.process_time() < 18, 'bounded_byte_staging')\n\ndef sha(b):\n    return hashlib.sha256(b).hexdigest()\n\ndef encoded(v):\n    return (json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False)+'\\n').encode()\n\ndef parse(b):\n    def unique(rows):\n        out={}\n        for k,v in rows:\n            need(k not in out,'duplicate_json_key')\n            out[k]=v\n        return out\n    return json.loads(b,object_pairs_hook=unique,\n        parse_constant=lambda x: (_ for _ in ()).throw(ValueError('nonfinite_json')))\n\ndef safe(p):\n    p=Path(p)\n    need(p.is_absolute() and '..' not in p.parts,'absolute_path')\n    need(not any(q.is_symlink() for q in [p,*p.parents]),'nofollow_path')\n    return p\n\ndef stamp(s):\n    return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_mode,s.st_nlink)\n\ndef read(p,pin,cap=4<<20):\n    clock();p=safe(p)\n    need(type(pin['bytes']) is int and 0<=pin['bytes']<=cap,'bounded_pin')\n    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n    with os.fdopen(fd,'rb') as f:\n        a=os.fstat(f.fileno())\n        need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and a.st_size==pin['bytes'],'regular_input')\n        b=f.read(pin['bytes']+1);z=os.fstat(f.fileno())\n    need(stamp(a)==stamp(z)==stamp(p.lstat()) and len(b)==pin['bytes'] and sha(b)==pin['sha256'],'complete_stable_input')\n    row={'bytes':len(b),'sha256':sha(b),'version':list(map(str,stamp(z)))}\n    need(READS.setdefault(str(p),row)==row,'same_input_since_first_read')\n    return b\n\ndef write(name,b,cap=4<<20,final=False):\n    if not final:\n        clock()\n    rel=Path(name)\n    need(type(b) is bytes and not rel.is_absolute() and rel.as_posix()==name and '..' not in rel.parts\n         and name not in WRITES and len(b)<=cap,'bounded_new_output')\n    need(sum(r['bytes'] for r in WRITES.values())+len(b)<=12<<20,'total_staged_file_cap')\n    p=safe(TASK/rel)\n    need(TASK in p.parents,'own_task_output')\n    p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\n    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n    with os.fdopen(fd,'wb') as f:\n        need(f.write(b)==len(b),'complete_write');f.flush();os.fsync(f.fileno())\n    pin={'bytes':len(b),'sha256':sha(b)}\n    if not final:\n        need(read(p,pin,cap)==b,'full_staged_readback')\n    WRITES[name]=pin\n\ndef tool_pin(name):\n    p=safe('/usr/bin/'+name);n=p.lstat().st_size\n    need(0<n<=4<<20,'bounded_systemd_tool')\n    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)\n    with os.fdopen(fd,'rb') as f:\n        b=f.read(n+1)\n    pin={'path':str(p),'bytes':len(b),'sha256':sha(b)}\n    read(p,pin)\n    return pin\n\ndef main():\n    global OWNED\n    code=1\n    try:\n        for kind,lo,hi in [(resource.RLIMIT_AS,128<<20,128<<20),(resource.RLIMIT_CPU,20,21),\n                           (resource.RLIMIT_FSIZE,4<<20,4<<20),(resource.RLIMIT_NOFILE,64,64),\n                           (resource.RLIMIT_CORE,0,0)]:\n            old=resource.getrlimit(kind)\n            nh=hi if old[1]==resource.RLIM_INFINITY else min(hi,old[1])\n            ns=min(lo,nh) if old[0]==resource.RLIM_INFINITY else min(lo,nh,old[0])\n            resource.setrlimit(kind,(ns,nh))\n        os.umask(0o077)\n        if os.nice(0)<15:\n            os.nice(15-os.nice(0))\n        os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})\n        signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.alarm(100)\n        p=argparse.ArgumentParser()\n        p.add_argument('--source-sha256',required=True)\n        p.add_argument('--input-sha256',required=True)\n        args=p.parse_args()\n        need(sys.platform=='linux' and sys.version_info[:3]==(3,12,3)\n             and sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode\n             and str(Path(sys.executable).resolve())==PYTHON,'fixed_copied_venv_interpreter')\n        need(sys.orig_argv[1:6]==['-I','-S','-B','-u','-c'],'fixed_inline_stage_argv')\n        source=sys.orig_argv[6].encode()\n        need(len(source)<=32768 and sha(source)==args.source_sha256,'actual_stage_source_from_original_argv')\n        raw=sys.stdin.buffer.read((1<<20)+1)\n        need(len(raw)<=1<<20 and sha(raw)==args.input_sha256,'full_wire_input')\n        wire=parse(raw)\n        need(set(wire)=={'schema','compression','compressed','expanded','payload_base64'}\n             and wire['schema']=='hepta.two-stage-index3.torch-stage-wire.v1'\n             and wire['compression']=='zlib-single-stream','wire_schema')\n        zipped=base64.b64decode(wire['payload_base64'],validate=True)\n        need(len(zipped)==wire['compressed']['bytes']<=1<<20\n             and sha(zipped)==wire['compressed']['sha256'],'compressed_identity')\n        dec=zlib.decompressobj()\n        body=dec.decompress(zipped,(2<<20)+1)\n        need(dec.eof and not dec.unused_data and not dec.unconsumed_tail\n             and len(body)==wire['expanded']['bytes']<=2<<20\n             and sha(body)==wire['expanded']['sha256'],'single_bounded_expansion')\n        conf=parse(body)\n        need(set(conf)=={'schema','task_root','payloads','runner','science_input','checkpoint_source','checkpoint_pin'}\n             and conf['schema']=='hepta.two-stage-index3.torch-stage-input.v1'\n             and conf['task_root']==str(TASK) and conf['checkpoint_source']==str(CHECKPOINT_SOURCE)\n             and conf['checkpoint_pin']==CHECKPOINT_PIN,'closed_stage_contract')\n        read(PYTHON,{'bytes':8014048,'sha256':PY_SHA},16<<20)\n        checkpoint=read(CHECKPOINT_SOURCE,CHECKPOINT_PIN)\n        safe(TASK).mkdir(mode=0o700,exist_ok=False);OWNED=True\n        write('STAGING_SOURCE.original.py',source,32768)\n        write('STAGING_INPUT.original.json',body,2<<20)\n        for name in ['inputs','provenance','tmp']:\n            (TASK/name).mkdir(mode=0o700)\n        rows=conf['payloads']\n        need(len(rows)==len({x['name'] for x in rows})==21,'fixed21_payloads')\n        for row in rows:\n            need(row['encoding'] in ('utf-8','base64') and type(row['content']) is str,'payload_encoding')\n            b=(row['content'].encode() if row['encoding']=='utf-8' else\n               base64.b64decode(row['content'],validate=True))\n            need(len(b)==row['bytes']<=1<<20 and sha(b)==row['sha256'],'inline_payload_identity')\n            write(row['name'],b,1<<20)\n        spec=parse(read(TASK/'INPUT.json',conf['science_input'],65536))\n        read(TASK/'validate_index3.py',conf['runner'],65536)\n        need(spec['state']=='FROZEN_FOR_ONE_REVIEWED_RUN'\n             and spec['source_sha256']==conf['runner']['sha256']\n             and len(spec['inputs'])==16,'frozen_scientific_inputs')\n        expected={'INPUT.json','RUN.json','launch.py','validate_index3.py',\n                  'provenance/constructor.RECEIPT.json','provenance/constructor.ROOT_NORMAL.json'}\n        expected|={str(Path(r['path']).relative_to(TASK)) for k,r in spec['inputs'].items() if k!='checkpoint'}\n        need({r['name'] for r in rows}==expected,'closed_staging_namespace')\n        need(spec['inputs']['checkpoint']=={'path':str(TASK/'inputs/checkpoint_677d.f32le'),**CHECKPOINT_PIN},\n             'same_full_checkpoint_destination')\n        write('inputs/checkpoint_677d.f32le',checkpoint)\n        for role,row in spec['inputs'].items():\n            need(TASK in safe(row['path']).parents,'input_stays_in_task')\n            read(row['path'],row,4<<20)\n        tools={n:tool_pin(n) for n in ('systemd-run','systemctl')}\n        py={'path':PYTHON,'bytes':8014048,'sha256':PY_SHA}\n        read(PYTHON,py,16<<20)\n        need(read(CHECKPOINT_SOURCE,CHECKPOINT_PIN)==checkpoint,'whole_original_checkpoint_postimage')\n        env={'schema':'hepta.two-stage-index3.torch-staging-environment.v1','complete':True,\n             'python_resolved':py,'carrier_python':sys.version,'tools':tools,\n             'runner_sha256':conf['runner']['sha256'],'input_sha256':conf['science_input']['sha256'],\n             'installation_performed':False,'scientific_imports_or_queries':0}\n        write('environment.json',encoded(env),65536)\n        for base,dirs,names in os.walk(TASK,followlinks=False):\n            need(not any((Path(base)/n).is_symlink() for n in dirs),'no_directory_symlinks')\n            for n in names:\n                q=Path(base)/n;rel=q.relative_to(TASK).as_posix()\n                need(rel in WRITES,'all_staged_files_recorded')\n                read(q,WRITES[rel],4<<20)\n        need(len(WRITES)==25,'exact_staging_count_before_report')\n        REPORT.update(complete=True,runner=conf['runner'],science_input=conf['science_input'],\n                      originals=READS,staged_files=dict(WRITES),staged_count_before_report=len(WRITES),\n                      staged_bytes_before_report=sum(v['bytes'] for v in WRITES.values()),\n                      original_checkpoint_unchanged=True,wire_bytes=len(raw),wire_sha256=sha(raw))\n        code=0\n    except BaseException as e:\n        REPORT.update(exception_type=type(e).__name__,exception=str(e)[:1024])\n    finally:\n        REPORT.update(exit_code=code,cpu_seconds=time.process_time(),wall_seconds=time.monotonic()-START,\n                      existing_prefix_never_reused=True,scientific_unit_not_started=True)\n        try:\n            if OWNED:\n                write('STAGING.json',encoded(REPORT),262144,final=True)\n        except BaseException as e:\n            code=2\n            print(json.dumps({'complete':False,'publication_error':type(e).__name__}))\n        signal.alarm(0)\n        print(json.dumps({'complete':REPORT['complete'] and code==0,'exit_code':code,\n                          'failure':REPORT.get('exception'),'scientific_unit_started':False},sort_keys=True))\n    raise SystemExit(code)\n\nif __name__=='__main__':\n    main()\n",
+      "--source-sha256",
+      "d6a6fba1b8ff8e87702a771d881772090272a2679dabe0c6f13fdcbb1572cefe",
+      "--input-sha256",
+      "3bf31d782a2f59c71b38c70439c4c614db0ef622ff4c8cda0d4ddf562bd716d2"
+    ],
+    "created_unix_ms": 1797770621328,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2937ab190-774e-c4cd",
+    "idempotency_key": "ndu-two-stage-index3-torch-observable-stage-v3",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2937ab190-774e-c4cd",
+    "request_digest": "b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce",
+    "request_fingerprint": 12845255184519950000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2937ab190-774e-c4cd"
+  },
+  "original_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2937ab190-774e-c4cd'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "original_logs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2937ab190-774e-c4cd'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "retirement_request": {
+    "host": "desktop",
+    "job_id": "1a2937ab190-774e-c4cd",
+    "expected_request_digest": "b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce",
+    "acknowledge_historical_unknown": true
+  },
+  "retirement_raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1797770753979,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 2050,\n    \"inode\": 17575402,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 820,\n  \"fence_sha256\": \"db55c4ee322a43912fa3d353fcf6613abda953f11387e895edc8137154405912\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2937ab190-774e-c4cd\",\n  \"job_id\": \"1a2937ab190-774e-c4cd\",\n  \"launch_lock_identity\": {\n    \"device\": 2050,\n    \"inode\": 17575403,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"request_digest\": \"b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce\",\n  \"retirement_observed_unix_ms\": 1797770754014,\n  \"retirement_publication_confirmed\": true,\n  \"reused_retirement\": false,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"unit\": \"hepta-runtime-job-1a2937ab190-774e-c4cd\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "retirement": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797770753979,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 2050,
+      "inode": 17575402,
+      "uid": 1000
+    },
+    "fence_bytes": 820,
+    "fence_sha256": "db55c4ee322a43912fa3d353fcf6613abda953f11387e895edc8137154405912",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2937ab190-774e-c4cd",
+    "job_id": "1a2937ab190-774e-c4cd",
+    "launch_lock_identity": {
+      "device": 2050,
+      "inode": 17575403,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "b2438388828e713db37ec53281bec8d77a9da4fb979b15692446cd9be67ae1ce",
+    "retirement_observed_unix_ms": 1797770754014,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a2937ab190-774e-c4cd"
+  },
+  "interpretation": {
+    "first_tool_timeout_not_proof_of_no_effect": true,
+    "reconciliation_reused_false_record_preserved": true,
+    "historical_execution_outcome": "unknown",
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true,
+    "science_request_never_invoked": true,
+    "transport_root_cause_not_established": true
+  }
+}

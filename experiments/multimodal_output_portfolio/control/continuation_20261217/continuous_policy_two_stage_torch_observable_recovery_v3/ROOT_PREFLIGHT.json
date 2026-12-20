@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.root.observable-recovery-v3.preflight.v1",
+  "state": "PASS_METADATA_AND_EXACT_DELTA_ONLY",
+  "reviewer": "/root",
+  "delivery": {
+    "bytes": 32193,
+    "sha256": "2e950e0ebb85f180a1115f9cdd842326b90986004cf45571da5e2e1c8a6293a5",
+    "git_blob": "d89f59b9a6ee6dbf6de9e5cece6f01f85a69b405"
+  },
+  "current_payload_count": 46,
+  "prior_payload_count": 37,
+  "current_payload_bytes": 1450815,
+  "science_whole_bytes_unchanged": true,
+  "stage_only_task_literal_change": true,
+  "launcher_only_task_unit_literal_change": true,
+  "input_only_16_destination_paths_changed": true,
+  "run_only_6_pin_identity_leaves_changed": true,
+  "stage_payload_count": 21,
+  "stage_whole_unchanged_payload_count": 18,
+  "changed_payload_names": [
+    "INPUT.json",
+    "RUN.json",
+    "launch.py"
+  ],
+  "wire_bytes": 1045646,
+  "stage_request": {
+    "bytes": 1057209,
+    "sha256": "65073c2f32a32aae785c9d37023539bae2aaf74900701ecd07bcdc8c3e9bdaaf",
+    "git_blob": "62e84d976d4b8fd606bfc0eee077c5bdcf35be42"
+  },
+  "science_request": {
+    "bytes": 4409,
+    "sha256": "cc607487588bf878a560a66f3e4c7f3ff8901e58b492a54c971a2b9973b3a353",
+    "git_blob": "879ee44c10a1243dc97d75b79fb4c2b03b78883f"
+  },
+  "original_fence": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797769511395,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 2050,
+      "inode": 17575226,
+      "uid": 1000
+    },
+    "fence_bytes": 820,
+    "fence_sha256": "917133b5bd312e676fad92247531044e8f57251a744511f7757133eb2368715b",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2935c966e-774e-c40f",
+    "job_id": "1a2935c966e-774e-c40f",
+    "launch_lock_identity": {
+      "device": 2050,
+      "inode": 17575227,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "b71ec9021fc1808fe4f56baaa5b5a641e08d556e30ad0c4e9c29b8568c29043c",
+    "retirement_observed_unix_ms": 1797769513109,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a2935c966e-774e-c40f"
+  },
+  "scientific_execution": false,
+  "remote_calls": 0,
+  "authorization": "Existing user auto-progress authorization; isolated v3 namespace and frozen budget; original v2 request remains prohibited."
+}

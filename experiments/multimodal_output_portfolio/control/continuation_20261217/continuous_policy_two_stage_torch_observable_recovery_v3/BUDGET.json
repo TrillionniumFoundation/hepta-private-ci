@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.two-stage-index3.actual-torch.prepared-budget.observable-recovery.v3",
+  "state": "FROZEN_PREPARED_NOT_EXECUTED",
+  "source": {
+    "bytes": 50621,
+    "sha256": "9d1f838d73aef6b8fe6626ac2b343c0b90dc0da8b0a8cab197cc39c596fbd51d",
+    "git_blob": "249b50503347323d5dc9c4c194ac735fbe55c694",
+    "lines": 907
+  },
+  "calls": {
+    "factory_from_checkpoint": 1,
+    "policy_baseline": 72,
+    "policy_candidate": 72,
+    "policy_total": 144,
+    "original_Hamilton16": 144,
+    "fine64_integer_allocations": 144,
+    "candidates": 1,
+    "complete_action_laws": 6,
+    "roots_per_law": 8,
+    "leaves_per_root": 73,
+    "profiles": 3,
+    "recursive_root_evaluations": 144,
+    "local_value_calls": 1152,
+    "implicit_local_value_calls": 384,
+    "implicit_bisection_iteration_upper": 36864,
+    "random_initialization": 0,
+    "encoder_initial": 0,
+    "head": 0,
+    "advance": 0,
+    "codec_emit_decode_score": 0,
+    "new_complete_tree_build": 0,
+    "autograd_backward": 0,
+    "optimizer_updates": 0,
+    "sampling": 0,
+    "constructor_log_atanh_or_solver_calls": 0,
+    "new_strict_exp_log_enclosures": 0,
+    "child_processes_started_by_source": 0,
+    "note": "Torch policy includes original softmax arithmetic. local_value retains its own unused derivative fields; no parameter adjoint is accumulated."
+  },
+  "input": {
+    "roles": 16,
+    "fixed_roles": 14,
+    "fixed_body_bytes": 4361427,
+    "candidate_words_bytes": 460,
+    "candidate_record_cap": 131072,
+    "full_body_bound_bytes": 4492959,
+    "joint_body_guard": 16777216,
+    "source_cap": 65536,
+    "input_cap": 131072,
+    "executable_separate_cap": 33554432,
+    "rational_input_bits": 512,
+    "rational_output_bits": 1024,
+    "actual_body_bytes": 4369440,
+    "candidate_record_bytes": 7553
+  },
+  "output": {
+    "files": 7,
+    "caps": {
+      "ADMISSION.json": 131072,
+      "POLICY_WORDS.json": 262144,
+      "COUNTS_AND_DIFFERENCES.json": 524288,
+      "QUALITY_AND_NDU.json": 1048576,
+      "RUNTIME.json": 131072,
+      "RESULT.json": 65536,
+      "ARTIFACT_MANIFEST.json": 65536
+    },
+    "sum_caps": 2228224,
+    "joint_guard": 3145728,
+    "publication": "Create-only and full byte readback. Complete result requires normal exit0, all seven originals, manifest and namespace. Failure is a prefix; interrupted72-node blocks have no full-row durability promise."
+  },
+  "process": {
+    "work_cpu_seconds": 26,
+    "publication_cpu_seconds": 29,
+    "work_wall_seconds": 75,
+    "publication_wall_seconds": 80,
+    "alarm_seconds": 85,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ],
+    "RLIMIT_NOFILE": [
+      128,
+      128
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_AS": "Preserve inherited and require exact [-1,-1]; not a memory-cap substitute.",
+    "required_actual_cgroup": {
+      "memory.max": "1073741824",
+      "memory.swap.max": "0",
+      "cpu.max": "100000 100000"
+    },
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "aggregate_launcher_plus_unit_memory_claim": false
+  },
+  "outer_proposal": {
+    "bound": true,
+    "science_unit_runtime_max_seconds": 90,
+    "timeout_stop_seconds": 5,
+    "outer_normal_timeout_seconds": 120,
+    "outer_memory_bytes": 134217728,
+    "outer_cpu_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "outer_alarm_seconds": 115,
+    "KillMode": "control-group",
+    "SendSIGKILL": true,
+    "execution_started": false,
+    "normal_process_request_file": "SCIENCE_PROCESS.json",
+    "source_sha256": "3582ae485174ffdff1babc35e483b7de2c53e6bb9ef8a7ae8ae5eca439e548b9",
+    "observed_unit_stopped_required": true
+  },
+  "scope": {
+    "unknown_source_costs_not_zero": true,
+    "fine64_entropy_source_cost": null,
+    "fine64_law_assumes_independent_uniform_hidden_fresh_u64": true,
+    "fine64_rounding": "largest remainder of 2^60*p; action marginal (2^60+11*w)/2^64",
+    "no_new_candidate_selection": true,
+    "no_actual_model_execution": true,
+    "no_AST": true,
+    "no_ref_update": true
+  },
+  "staging": {
+    "normal_process_request_file": "STAGE_PROCESS.json",
+    "wire_bytes": 1045646,
+    "wire_cap_bytes": 1048576,
+    "expanded_bytes": 1408369,
+    "expanded_cap_bytes": 2097152,
+    "payloads": 21,
+    "copy_checkpoint_bytes": 3308492,
+    "staged_files_before_report": 25,
+    "total_staging_output_cap": 12582912,
+    "memory_and_AS_bytes": 134217728,
+    "CPU_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "work_CPU_seconds": 18,
+    "work_wall_seconds": 90,
+    "alarm_seconds": 100,
+    "outer_H_timeout_seconds": 110,
+    "subprocesses": 0,
+    "scientific_calls": 0,
+    "full_copied_checkpoint_postimage_required": true,
+    "stdin_source_in_orig_argv_full_SHA_required": true
+  },
+  "observability": {
+    "schema": "hepta.two-stage-index3.observability.v2",
+    "success_stage_calls": 22,
+    "stage_call_cap": 32,
+    "one_record_bytes_cap": 1024,
+    "total_stage_stdout_bytes_cap": 16384,
+    "counts_against_original_CPU_wall_and_carrier_stdout_limits": true,
+    "new_model_or_solver_calls": 0,
+    "new_signal_timers_or_budget_resets": 0
+  }
+}

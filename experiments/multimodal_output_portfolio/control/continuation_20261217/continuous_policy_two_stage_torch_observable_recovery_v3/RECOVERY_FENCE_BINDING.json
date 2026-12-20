@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.index3.observable-recovery-v3.fence-binding.v1",
+  "original_record": {
+    "name": "history/observable_v2.ROOT_STAGE_RECONCILE_AND_FENCE.json",
+    "bytes": 15190,
+    "sha256": "0bc31a665b891db1cd9a4c62740437afd1af973543ddb1912a93d2eae610ba8b",
+    "git_blob": "4e262bdee870c65ef2bf46e554507b8702e24ac9"
+  },
+  "full_local_read_chunk": "4b97a4",
+  "normal_immutable_Git_full_readback": true,
+  "retirement_response": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797769511395,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 2050,
+      "inode": 17575226,
+      "uid": 1000
+    },
+    "fence_bytes": 820,
+    "fence_sha256": "917133b5bd312e676fad92247531044e8f57251a744511f7757133eb2368715b",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2935c966e-774e-c40f",
+    "job_id": "1a2935c966e-774e-c40f",
+    "launch_lock_identity": {
+      "device": 2050,
+      "inode": 17575227,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "b71ec9021fc1808fe4f56baaa5b5a641e08d556e30ad0c4e9c29b8568c29043c",
+    "retirement_observed_unix_ms": 1797769513109,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a2935c966e-774e-c40f"
+  },
+  "interpretation": {
+    "future_original_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "historical_execution": "unknown",
+    "current_process_quiescence_verified": false,
+    "science_started": false,
+    "original_request_must_not_be_replayed": true,
+    "any_successor_stage_must_have_disjoint_namespace_and_full_review": true
+  },
+  "parent_message_record_retained": "history/ROOT_RETIREMENT_REPORT.json",
+  "parent_message_record_was_written_before_raw_response_arrived": true,
+  "child_H_calls": 0,
+  "child_did_not_observe_remote_process_quiescence": true,
+  "new_stage_namespace_disjoint": true,
+  "new_scientific_source_unchanged": true,
+  "history_events": [
+    {
+      "event": "CONTRACT_ZH initial write call aborted before dispatch by incoming parent raw-fence message",
+      "mutation_happened": false,
+      "artifact_read_credit": false
+    }
+  ]
+}

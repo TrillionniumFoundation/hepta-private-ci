@@ -2,7 +2,7 @@
 
 状态快照：2026-12-17，用户时区 America/New_York。沿用原入口文件名，以本文和所链原件为准。
 
-**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界、独立验证与解析方差扣减；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 544 路径。** 原始四模态联合训练、实际 F32 候选、完整原件接收及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
+**固定生成核的连续 NDU 策略已经取得严格改进、新的切线上界、独立验证与解析方差扣减；实际 22 列 forward/承诺接线正常完成。全仓语义覆盖已到 544 路径。** T 的44件原始产物已全部接收并独立核验；原始四模态联合训练、实际 F32 候选及全仓审阅继续推进。[本轮详细进展](continuation_20261217/publication_tangent_runtime_audit_v1/PROGRESS_ZH.md)。
 
 ## 当前数值结果
 
@@ -27,7 +27,7 @@ mean/MV 的原上界 0.7577288734572907 及三 profile 各候选的区间分别�
 
 ## 实际执行链
 
-T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完整收到 carrier 和五件主要科学记录：22 棵条件树、1,672 次实际生成解码、2,794 条事件，公开视图与私有承诺比较完成；CPU52.2619秒、wall54.0621秒。使用固定权重、既有 encoder embedding 与实际小型 adapter/生成 head/状态推进/codec。固定列控制器决定动作，reference 神经 policy 不等于重新优化后的在线策略；没有权重更新或随机源独立性验证。44 件科学原始产物共17,987,471B的完整回收正在进行，不能把已收摘要写成全部文件已接收。[实际结果](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/RESULT.json)、[科学运行记录](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/process_receipt.json)。
+T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完整收到 carrier 和全部44件原始科学记录：22 棵条件树、1,672 次实际生成解码、2,794 条事件，公开视图与私有承诺比较完成；CPU52.2619秒、wall54.0621秒。使用固定权重、既有 encoder embedding 与实际小型 adapter/生成 head/状态推进/codec。固定列控制器决定动作，reference 神经 policy 不等于重新优化后的在线策略；没有权重更新或随机源独立性验证。44件共17,987,471B已逐件核验，22个graph解压58,784,451B身份一致；128项保存root端点quality/κ比较均无负margin。[实际结果](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/RESULT.json)、[科学运行记录](continuation_20261217/recursive_event_promise_real_tree_v1/actual_run_01/process_receipt.json)。
 
 原 index3 Torch `c1b8` 仍为 FAILED exit1，unit 已停止，37,590 检查、0 次 policy 查询、0 科学产物；完整失败证据保留。新的 import-only job 正常返回 Torch 2.14.1+cpu，约6.562秒，但没有确定旧失败原因。observable-v2 提案只新增22个有界阶段标记，保持原候选、科学函数和预算，完整执行包已冻结审阅；唯一stage job 1a2935c966e-774e-c40f返回launch_unknown，原身份状态和文件读取报告对应job及新task目录不存在。未知终态保留，science尚未启动。[原失败](continuation_20261217/continuous_policy_two_stage_torch_v1/ROOT_FAILURE_RECEPTION.json)、[导入诊断](continuation_20261217/torch_import_only_profile_v1/ROOT_NORMAL.json)、[可观察性提案](continuation_20261217/torch_index3_observability_proposal_v2/REVIEW_ZH.md)。
 
@@ -41,7 +41,7 @@ T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完�
 
 ## 原目标剩余工作
 
-继续收紧固定类最优性间距；取得实际F32/fine64候选与随机源成本证据；收齐T全部原件；把原始文字/声音/图片/视频encoder、共享生成状态、动态控制、decoder、NDU和权重更新/重载接成同一条执行链；继续剩余源码审阅及默认入口集成。HIA应以实际状态推进、采样、合同与机器码执行的对照结果证明价值。原HIA和Colab未知任务仅追踪原身份，未重复提交；本批没有声称取得云GPU结果。
+继续收紧固定类最优性间距；取得实际F32/fine64候选与随机源成本证据；把原始文字/声音/图片/视频encoder、共享生成状态、动态控制、decoder、NDU和权重更新/重载接成同一条执行链；继续剩余源码审阅及默认入口集成。HIA应以实际状态推进、采样、合同与机器码执行的对照结果证明价值。原HIA和Colab未知任务仅追踪原身份，未重复提交；本批没有声称取得云GPU结果。
 
 本入口只按正常执行与完整证据更新，不把源码提案、任务已提交或单个flag当作blocker闭合。
 
@@ -61,4 +61,8 @@ T 原科学 job `1a293377fff-774e-c30e` 正常 exit0，unit 已停止。已完�
 
 原1920案例给56个真实child NDU区间；原P21根概率的30顶点与每顶点15cell完整枚举，8个context的统一根方差下界均严格正。Droot=(2/75)Σρ=0.00045922241083967143，从已覆盖sup Vν的对偶界扣除，得到上界0.6437827347073094，当前可行下界不变，最优性差距区间[0,0.016851586912834303…]。原32κ、232E/2112F、三个profile全部保留，不重复扣inner风险。286e7b→90156→c291cb exit0，15件2489093B全部完整接收核验。[本批结果](continuation_20261217/publication_root_variance_v1/PROGRESS_ZH.md)。
 
-旧F32 stage c40f通过正式process_retire_unobserved取得future_original_launch_fenced=true、retirement_publication_confirmed=true。历史执行仍unknown、current_process_quiescence_verified=false；原请求不可重放。已准备在独立namespace恢复纯字节staging，科学版本尚未启动，原科学源和预算不变。[完整原生回执](continuation_20261217/continuous_policy_two_stage_torch_observable_v2/ROOT_STAGE_RECONCILE_AND_FENCE.json)。
+旧F32 stage c40f通过正式process_retire_unobserved取得future_original_launch_fenced=true、retirement_publication_confirmed=true。历史执行仍unknown、current_process_quiescence_verified=false；原请求不可重放。隔离v3的原stage也返回launch_unknown，随后取得正式future-fence；历史执行仍未知，science从未启动。正在审阅官方binary_upload先完整传入wire、stage再从固定文件读取的运输修复，原科学源和预算保持。[完整原生回执](continuation_20261217/continuous_policy_two_stage_torch_observable_v2/ROOT_STAGE_RECONCILE_AND_FENCE.json)。
+
+## T 全部原件与共享90推导已完成
+
+T 的44件共17,987,471B、22个解压graph共58,784,451B和299段元数据已由ROOT独立核验；完整运输失败记录保留。原115 box4在当前72节点的精确90系数表示、共享梯度与同预算mean对照方案已全文审阅，尚无新训练分数。observable-v3原stage c4cd已正式future-fenced，历史未知，未运行science。[完整进展](continuation_20261217/publication_T_full_reception_v1/PROGRESS_ZH.md)。
