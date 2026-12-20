@@ -1,0 +1,94 @@
+{
+  "fulltheta_transport_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,os,stat,json,hashlib,tarfile,gzip,io,time\ntask=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1')\nroot=task/'actual_one'\nmanifest_raw=(root/'ARTIFACT_MANIFEST.json').read_bytes()\nassert len(manifest_raw)==14295 and hashlib.sha256(manifest_raw).hexdigest()=='fe18c36851b20d97e39b3662a9e3ee6ce4934997bd5fb07470cb5bcc78a607ce'\nm=json.loads(manifest_raw)\nrows=m['files']+[{'name':'ARTIFACT_MANIFEST.json','bytes':len(manifest_raw),'sha256':hashlib.sha256(manifest_raw).hexdigest()}]\nassert len(rows)==111 and sum(x['bytes'] for x in rows)==119505796\nassert len({x['name'] for x in rows})==111\nassert {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}=={x['name'] for x in rows}\nfor row in rows:\n p=pathlib.PurePosixPath(row['name']);assert not p.is_absolute() and '..' not in p.parts\n st=(root/p).lstat();assert stat.S_ISREG(st.st_mode) and st.st_nlink==1 and st.st_size==row['bytes'] and row['bytes']<=8388608\ncg=pathlib.Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-full-theta-recursive-one-step-v1.service')\nstop={'path':str(cg),'exists':cg.exists(),'cgroup_procs':(cg/'cgroup.procs').read_text() if cg.exists() else None}\nassert not stop['exists'] or not stop['cgroup_procs'].strip()\nout=task/'reception_transport_v1';out.mkdir(mode=0o700)\ndest=out/'actual_originals.tar.gz'\nwith dest.open('xb') as raw:\n with gzip.GzipFile(filename='',fileobj=raw,mode='wb',compresslevel=1,mtime=0) as gz:\n  with tarfile.open(mode='w|',fileobj=gz,format=tarfile.USTAR_FORMAT) as tf:\n   for row in rows:\n    b=(root/row['name']).read_bytes()\n    assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']\n    ti=tarfile.TarInfo(row['name']);ti.size=len(b);ti.mode=0o600;ti.mtime=0\n    tf.addfile(ti,io.BytesIO(b))\nfor row in rows:\n b=(root/row['name']).read_bytes();assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']\nh=hashlib.sha256()\nwith dest.open('rb') as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nreport={'schema':'original-full-theta-artifact-transport.v1','scientific_execution':False,'model_imported':False,'original_files':111,'original_bytes':119505796,'all_originals_verified_before_archive_and_after':True,'manifest_sha256':hashlib.sha256(manifest_raw).hexdigest(),'archive_path':str(dest),'archive_bytes':dest.stat().st_size,'archive_sha256':h.hexdigest(),'original_unit_cgroup_after_normal_completion':stop,'entries':rows}\nr=(json.dumps(report,sort_keys=True,separators=(',',':'))+'\\n').encode()\nwith (out/'TRANSPORT.json').open('xb') as f:f.write(r)\nprint(json.dumps({k:v for k,v in report.items() if k!='entries'},sort_keys=True))\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "idempotency_key": "ndu-full-theta-original-artifact-transport-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "fulltheta_transport_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import pathlib,os,stat,json,hashlib,tarfile,gzip,io,time\\ntask=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1')\\nroot=task/'actual_one'\\nmanifest_raw=(root/'ARTIFACT_MANIFEST.json').read_bytes()\\nassert len(manifest_raw)==14295 and hashlib.sha256(manifest_raw).hexdigest()=='fe18c36851b20d97e39b3662a9e3ee6ce4934997bd5fb07470cb5bcc78a607ce'\\nm=json.loads(manifest_raw)\\nrows=m['files']+[{'name':'ARTIFACT_MANIFEST.json','bytes':len(manifest_raw),'sha256':hashlib.sha256(manifest_raw).hexdigest()}]\\nassert len(rows)==111 and sum(x['bytes'] for x in rows)==119505796\\nassert len({x['name'] for x in rows})==111\\nassert {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}=={x['name'] for x in rows}\\nfor row in rows:\\n p=pathlib.PurePosixPath(row['name']);assert not p.is_absolute() and '..' not in p.parts\\n st=(root/p).lstat();assert stat.S_ISREG(st.st_mode) and st.st_nlink==1 and st.st_size==row['bytes'] and row['bytes']<=8388608\\ncg=pathlib.Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-full-theta-recursive-one-step-v1.service')\\nstop={'path':str(cg),'exists':cg.exists(),'cgroup_procs':(cg/'cgroup.procs').read_text() if cg.exists() else None}\\nassert not stop['exists'] or not stop['cgroup_procs'].strip()\\nout=task/'reception_transport_v1';out.mkdir(mode=0o700)\\ndest=out/'actual_originals.tar.gz'\\nwith dest.open('xb') as raw:\\n with gzip.GzipFile(filename='',fileobj=raw,mode='wb',compresslevel=1,mtime=0) as gz:\\n  with tarfile.open(mode='w|',fileobj=gz,format=tarfile.USTAR_FORMAT) as tf:\\n   for row in rows:\\n    b=(root/row['name']).read_bytes()\\n    assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']\\n    ti=tarfile.TarInfo(row['name']);ti.size=len(b);ti.mode=0o600;ti.mtime=0\\n    tf.addfile(ti,io.BytesIO(b))\\nfor row in rows:\\n b=(root/row['name']).read_bytes();assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']\\nh=hashlib.sha256()\\nwith dest.open('rb') as f:\\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\\nreport={'schema':'original-full-theta-artifact-transport.v1','scientific_execution':False,'model_imported':False,'original_files':111,'original_bytes':119505796,'all_originals_verified_before_archive_and_after':True,'manifest_sha256':hashlib.sha256(manifest_raw).hexdigest(),'archive_path':str(dest),'archive_bytes':dest.stat().st_size,'archive_sha256':h.hexdigest(),'original_unit_cgroup_after_normal_completion':stop,'entries':rows}\\nr=(json.dumps(report,sort_keys=True,separators=(',',':'))+'\\\\n').encode()\\nwith (out/'TRANSPORT.json').open('xb') as f:f.write(r)\\nprint(json.dumps({k:v for k,v in report.items() if k!='entries'},sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1797794903056,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294ed3410-d253-8d4\",\n    \"idempotency_key\": \"ndu-full-theta-original-artifact-transport-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294ed3410-d253-8d4\",\n    \"request_digest\": \"015a6908222d90074c9becd75dbd566a1d0884bd5e78e9638c6dcf60957d9b39\",\n    \"request_fingerprint\": 97505825595953159,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294ed3410-d253-8d4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294ed3410-d253-8d4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_transport_status1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794909049,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a294ed3410-d253-8d4\",\n  \"launch_nonce\": \"2ebab444291abb2d17c756d3d46d3720\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 773,\n      \"stored\": 773\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_transport_read1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294ed3410-d253-8d4\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c6c5f6f726967696e616c735f76657269666965645f6265666f72655f617263686976655f616e645f6166746572223a20747275652c2022617263686976655f6279746573223a2036323734303333382c2022617263686976655f70617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312f726563657074696f6e5f7472616e73706f72745f76312f61637475616c5f6f726967696e616c732e7461722e677a222c2022617263686976655f736861323536223a202261326263333131363033636333323366303366383033616162633465363332363432646636376564353037393137353837386439656663363864653165356463222c20226d616e69666573745f736861323536223a202266653138633336383531623230643937653339623336363261396533656536636534393334393937626435666230373437306362356263633738613630376365222c20226d6f64656c5f696d706f72746564223a2066616c73652c20226f726967696e616c5f6279746573223a203131393530353739362c20226f726967696e616c5f66696c6573223a203131312c20226f726967696e616c5f756e69745f6367726f75705f61667465725f6e6f726d616c5f636f6d706c6574696f6e223a207b226367726f75705f70726f6373223a206e756c6c2c2022657869737473223a2066616c73652c202270617468223a20222f7379732f66732f6367726f75702f757365722e736c6963652f757365722d313030302e736c6963652f7573657240313030302e736572766963652f6170702e736c6963652f68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e73657276696365227d2c2022736368656d61223a20226f726967696e616c2d66756c6c2d74686574612d61727469666163742d7472616e73706f72742e7631222c2022736369656e74696669635f657865637574696f6e223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 773,\n    \"offset\": 0,\n    \"size\": 773,\n    \"text\": \"{\\\"all_originals_verified_before_archive_and_after\\\": true, \\\"archive_bytes\\\": 62740338, \\\"archive_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/reception_transport_v1/actual_originals.tar.gz\\\", \\\"archive_sha256\\\": \\\"a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc\\\", \\\"manifest_sha256\\\": \\\"fe18c36851b20d97e39b3662a9e3ee6ce4934997bd5fb07470cb5bcc78a607ce\\\", \\\"model_imported\\\": false, \\\"original_bytes\\\": 119505796, \\\"original_files\\\": 111, \\\"original_unit_cgroup_after_normal_completion\\\": {\\\"cgroup_procs\\\": null, \\\"exists\\\": false, \\\"path\\\": \\\"/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-full-theta-recursive-one-step-v1.service\\\"}, \\\"schema\\\": \\\"original-full-theta-artifact-transport.v1\\\", \\\"scientific_execution\\\": false}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_transport_xz_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,hashlib,gzip,lzma,json\nroot=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/reception_transport_v1')\nsrc=root/'actual_originals.tar.gz';h=hashlib.sha256()\nwith src.open('rb') as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nassert src.stat().st_size==62740338 and h.hexdigest()=='a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc'\ndst=root/'actual_originals.tar.xz'\nwith gzip.open(src,'rb') as inp,dst.open('xb') as raw:\n with lzma.LZMAFile(raw,mode='w',format=lzma.FORMAT_XZ,check=lzma.CHECK_CRC64,filters=[{'id':lzma.FILTER_LZMA2,'preset':1,'dict_size':33554432}]) as out:\n  for b in iter(lambda:inp.read(1048576),b''):out.write(b)\nh=hashlib.sha256()\nwith dst.open('rb') as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nreport={'schema':'lossless-original-archive-recompression.v1','scientific_execution':False,'source_sha256':'a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc','archive_path':str(dst),'archive_bytes':dst.stat().st_size,'archive_sha256':h.hexdigest()}\nwith (root/'XZ_TRANSPORT.json').open('x') as f:json.dump(report,f,sort_keys=True);f.write('\\n')\nprint(json.dumps(report,sort_keys=True))\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "idempotency_key": "ndu-full-theta-lossless-archive-xz-transport-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 120
+  },
+  "fulltheta_transport_xz_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import pathlib,hashlib,gzip,lzma,json\\nroot=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/reception_transport_v1')\\nsrc=root/'actual_originals.tar.gz';h=hashlib.sha256()\\nwith src.open('rb') as f:\\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\\nassert src.stat().st_size==62740338 and h.hexdigest()=='a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc'\\ndst=root/'actual_originals.tar.xz'\\nwith gzip.open(src,'rb') as inp,dst.open('xb') as raw:\\n with lzma.LZMAFile(raw,mode='w',format=lzma.FORMAT_XZ,check=lzma.CHECK_CRC64,filters=[{'id':lzma.FILTER_LZMA2,'preset':1,'dict_size':33554432}]) as out:\\n  for b in iter(lambda:inp.read(1048576),b''):out.write(b)\\nh=hashlib.sha256()\\nwith dst.open('rb') as f:\\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\\nreport={'schema':'lossless-original-archive-recompression.v1','scientific_execution':False,'source_sha256':'a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc','archive_path':str(dst),'archive_bytes':dst.stat().st_size,'archive_sha256':h.hexdigest()}\\nwith (root/'XZ_TRANSPORT.json').open('x') as f:json.dump(report,f,sort_keys=True);f.write('\\\\n')\\nprint(json.dumps(report,sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1797794957815,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294ee09f7-d253-8e2\",\n    \"idempotency_key\": \"ndu-full-theta-lossless-archive-xz-transport-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294ee09f7-d253-8e2\",\n    \"request_digest\": \"041e5c281df0ab2169e17290383fe3566de5593b3938e3eedcebb7f7010e43ea\",\n    \"request_fingerprint\": 296775952823790369,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294ee09f7-d253-8e2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294ee09f7-d253-8e2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_transport_xz_status1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794969450,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a294ee09f7-d253-8e2\",\n  \"launch_nonce\": \"443ada1917e7ad56178a4c7ff871a428\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 421,\n      \"stored\": 421\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_transport_xz_read1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294ee09f7-d253-8e2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22617263686976655f6279746573223a2031333339393538382c2022617263686976655f70617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312f726563657074696f6e5f7472616e73706f72745f76312f61637475616c5f6f726967696e616c732e7461722e787a222c2022617263686976655f736861323536223a202232633863313661626631646433303534396433336331663331393462643566343361346233323433346434393336373366396534343461336331613031613935222c2022736368656d61223a20226c6f73736c6573732d6f726967696e616c2d617263686976652d7265636f6d7072657373696f6e2e7631222c2022736369656e74696669635f657865637574696f6e223a2066616c73652c2022736f757263655f736861323536223a202261326263333131363033636333323366303366383033616162633465363332363432646636376564353037393137353837386439656663363864653165356463227d0a\",\n    \"eof\": true,\n    \"next_offset\": 421,\n    \"offset\": 0,\n    \"size\": 421,\n    \"text\": \"{\\\"archive_bytes\\\": 13399588, \\\"archive_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/reception_transport_v1/actual_originals.tar.xz\\\", \\\"archive_sha256\\\": \\\"2c8c16abf1dd30549d33c1f3194bd5f43a4b32434d493673f9e444a3c1a01a95\\\", \\\"schema\\\": \\\"lossless-original-archive-recompression.v1\\\", \\\"scientific_execution\\\": false, \\\"source_sha256\\\": \\\"a2bc311603cc323f03f803aabc4e632642df67ed5079175878d9efc68de1e5dc\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "fulltheta_science_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/systemd-run",
+    "args": [
+      "--user",
+      "--no-ask-password",
+      "--unit=hepta-full-theta-recursive-one-step-v1.service",
+      "--wait",
+      "--pipe",
+      "--service-type=exec",
+      "--description=hepta-full-theta-recursive-one-step:fac6779400d7e3511755d6723f346f703ad3c6be2c446423c9ea7b190ec3767b:401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a",
+      "--working-directory=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+      "--property=Restart=no",
+      "--property=MemoryAccounting=yes",
+      "--property=CPUAccounting=yes",
+      "--property=MemoryMax=1073741824",
+      "--property=MemorySwapMax=0",
+      "--property=CPUQuota=100%",
+      "--property=CPUQuotaPeriodSec=100ms",
+      "--property=RuntimeMaxSec=255s",
+      "--property=CPUAffinity=0",
+      "--property=TimeoutStartSec=10s",
+      "--property=TimeoutStopSec=5s",
+      "--property=KillMode=control-group",
+      "--property=SendSIGKILL=yes",
+      "--property=NoNewPrivileges=yes",
+      "--property=Nice=15",
+      "--property=UnsetEnvironment=ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE MKL_NUM_THREADS OMP_NUM_THREADS ONEDNN_DEFAULT_FPMATH_MODE OPENBLAS_NUM_THREADS LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME",
+      "--setenv=TMPDIR=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/tmp",
+      "--setenv=PATH=/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin:/usr/bin:/bin",
+      "--setenv=PYTHONNOUSERSITE=1",
+      "--setenv=PYTHONDONTWRITEBYTECODE=1",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/source/run_full_theta_pair.py",
+      "--input",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/INPUT.json",
+      "--input-sha256",
+      "401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "env": {
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "stdin": "",
+    "idempotency_key": "ndu-full-theta-recursive-one-step-science-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "timeout_seconds": 300
+  },
+  "fulltheta_science_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--user\",\n      \"--no-ask-password\",\n      \"--unit=hepta-full-theta-recursive-one-step-v1.service\",\n      \"--wait\",\n      \"--pipe\",\n      \"--service-type=exec\",\n      \"--description=hepta-full-theta-recursive-one-step:fac6779400d7e3511755d6723f346f703ad3c6be2c446423c9ea7b190ec3767b:401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a\",\n      \"--working-directory=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n      \"--property=Restart=no\",\n      \"--property=MemoryAccounting=yes\",\n      \"--property=CPUAccounting=yes\",\n      \"--property=MemoryMax=1073741824\",\n      \"--property=MemorySwapMax=0\",\n      \"--property=CPUQuota=100%\",\n      \"--property=CPUQuotaPeriodSec=100ms\",\n      \"--property=RuntimeMaxSec=255s\",\n      \"--property=CPUAffinity=0\",\n      \"--property=TimeoutStartSec=10s\",\n      \"--property=TimeoutStopSec=5s\",\n      \"--property=KillMode=control-group\",\n      \"--property=SendSIGKILL=yes\",\n      \"--property=NoNewPrivileges=yes\",\n      \"--property=Nice=15\",\n      \"--property=UnsetEnvironment=ATEN_CPU_CAPABILITY DNNL_DEFAULT_FPMATH_MODE MKL_CBWR MKL_DEBUG_CPU_TYPE MKL_NUM_THREADS OMP_NUM_THREADS ONEDNN_DEFAULT_FPMATH_MODE OPENBLAS_NUM_THREADS LD_LIBRARY_PATH LD_PRELOAD PYTHONPATH PYTHONHOME\",\n      \"--setenv=TMPDIR=/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/tmp\",\n      \"--setenv=PATH=/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin:/usr/bin:/bin\",\n      \"--setenv=PYTHONNOUSERSITE=1\",\n      \"--setenv=PYTHONDONTWRITEBYTECODE=1\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\",\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/source/run_full_theta_pair.py\",\n      \"--input\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/INPUT.json\",\n      \"--input-sha256\",\n      \"401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a\"\n    ],\n    \"created_unix_ms\": 1797794236104,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"XDG_RUNTIME_DIR\"\n    ],\n    \"executable\": \"/usr/bin/systemd-run\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294e306c8-d253-841\",\n    \"idempotency_key\": \"ndu-full-theta-recursive-one-step-science-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294e306c8-d253-841\",\n    \"request_digest\": \"262786c71a3f5d826b5a8eeb847be029bc04fc254907f49da633772759b694d8\",\n    \"request_fingerprint\": 2749314287229951362,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294e306c8-d253-841\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294e306c8-d253-841\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_science_status2": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794390129,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a294e306c8-d253-841\",\n  \"launch_nonce\": \"16bccd4c7f726d99471f44ae62adfae5\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 734,\n      \"stored\": 734\n    },\n    \"stdout\": {\n      \"seen\": 130,\n      \"stored\": 130\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_science_read1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294e306c8-d253-841\",\n  \"stderr\": {\n    \"bytes_hex\": \"52756e6e696e6720617320756e69743a2068657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e736572766963653b20696e766f636174696f6e2049443a2035346364386538336164303834323461623639323566663962363761623333300a2f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312f736f757263652f6e657572616c5f6d656469615f6d6f64656c2e70793a3131303a20557365725761726e696e673a20436f6e76657274696e6720612074656e736f7220776974682072657175697265735f677261643d5472756520746f2061207363616c6172206d6179206c65616420746f20756e6578706563746564206265686176696f722e0a436f6e7369646572207573696e672074656e736f722e64657461636828292066697273742e202854726967676572656420696e7465726e616c6c79206174202f5f5f772f7079746f7263682f7079746f7263682f746f7263682f637372632f6175746f677261642f67656e6572617465642f707974686f6e5f7661726961626c655f6d6574686f64732e6370703a3832302e290a2020636f6465632e6e65656428626f6f6c28746f7263682e697366696e6974652876616c7565292e616c6c28292920616e6420666c6f61742876616c75652e61627328292e6d6178282929203c3d20342c0a\",\n    \"eof\": true,\n    \"next_offset\": 548,\n    \"offset\": 0,\n    \"size\": 548,\n    \"text\": \"Running as unit: hepta-full-theta-recursive-one-step-v1.service; invocation ID: 54cd8e83ad08424ab6925ff9b67ab330\\n/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1/source/neural_media_model.py:110: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\\n  codec.need(bool(torch.isfinite(value).all()) and float(value.abs().max()) <= 4,\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_science_read2": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294e306c8-d253-841\",\n  \"stderr\": {\n    \"bytes_hex\": \"46696e6973686564207769746820726573756c743a20737563636573730a4d61696e2070726f636573736573207465726d696e6174656420776974683a20636f64653d6578697465642f7374617475733d300a536572766963652072756e74696d653a20326d696e2033322e383936730a4350552074696d6520636f6e73756d65643a20316d696e2035392e323932730a4d656d6f7279207065616b3a203337392e354d0a4d656d6f72792073776170207065616b3a2030420a\",\n    \"eof\": true,\n    \"next_offset\": 734,\n    \"offset\": 548,\n    \"size\": 734,\n    \"text\": \"Finished with result: success\\nMain processes terminated with: code=exited/status=0\\nService runtime: 2min 32.896s\\nCPU time consumed: 1min 59.292s\\nMemory peak: 379.5M\\nMemory swap peak: 0B\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226279746573223a3131393530353739362c22657869745f636f6465223a302c2266696c6573223a3131312c227075626c69636174696f6e5f636f6d706c657465223a747275652c22737461747573223a22434f4d504c4554455f46495845445f46554c4c5f54484554415f5245435552534956455f4e44555f50414952227d0a\",\n    \"eof\": true,\n    \"next_offset\": 130,\n    \"offset\": 0,\n    \"size\": 130,\n    \"text\": \"{\\\"bytes\\\":119505796,\\\"exit_code\\\":0,\\\"files\\\":111,\\\"publication_complete\\\":true,\\\"status\\\":\\\"COMPLETE_FIXED_FULL_THETA_RECURSIVE_NDU_PAIR\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_initial_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/systemctl",
+    "args": [
+      "--user",
+      "--no-ask-password",
+      "--no-pager",
+      "show",
+      "--property=Id,Description,LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainCode,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,RuntimeMaxUSec,TimeoutStopUSec,KillMode,SendSIGKILL,Nice,CPUUsageNSec,MemoryPeak",
+      "hepta-full-theta-recursive-one-step-v1.service"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "env": {
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-full-theta-recursive-one-step-unit-observation-01",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "timeout_seconds": 15
+  },
+  "fulltheta_unit_initial_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--user\",\n      \"--no-ask-password\",\n      \"--no-pager\",\n      \"show\",\n      \"--property=Id,Description,LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainCode,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,RuntimeMaxUSec,TimeoutStopUSec,KillMode,SendSIGKILL,Nice,CPUUsageNSec,MemoryPeak\",\n      \"hepta-full-theta-recursive-one-step-v1.service\"\n    ],\n    \"created_unix_ms\": 1797794250851,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"XDG_RUNTIME_DIR\"\n    ],\n    \"executable\": \"/usr/bin/systemctl\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294e34063-d253-844\",\n    \"idempotency_key\": \"ndu-full-theta-recursive-one-step-unit-observation-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294e34063-d253-844\",\n    \"request_digest\": \"74500266c207122d6cdea4de7d384b250be07bf139260368ddfeb4b92d41437f\",\n    \"request_fingerprint\": 8381201546901656109,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294e34063-d253-844\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294e34063-d253-844\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_initial_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794251703,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a294e34063-d253-844\",\n  \"launch_nonce\": \"7bc7b0b6a89f7d79f28bae3b9853a914\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 655,\n      \"stored\": 655\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_initial_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294e34063-d253-844\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"54696d656f757453746f70555365633d35730a52756e74696d654d6178555365633d346d696e203135730a4d61696e5049443d313630363139350a526573756c743d737563636573730a457865634d61696e436f64653d300a457865634d61696e5374617475733d300a436f6e74726f6c47726f75703d2f757365722e736c6963652f757365722d313030302e736c6963652f7573657240313030302e736572766963652f6170702e736c6963652f68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e736572766963650a4d656d6f72795065616b3d3339373935303937360a43505555736167654e5365633d31313034303632393030300a43505551756f7461506572536563555365633d31730a4d656d6f72794d61783d313037333734313832340a4d656d6f7279537761704d61783d300a4e6963653d31350a4b696c6c4d6f64653d636f6e74726f6c2d67726f75700a53656e645349474b494c4c3d7965730a49643d68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e736572766963650a4465736372697074696f6e3d68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465703a666163363737393430306437653335313137353564363732336633343666373033616433633662653263343436343233633965613762313930656333373637623a343031623462656332383139343461343735393064646263643533623037613536646161626631663966623631626461613364323766313632336535643639610a4c6f616453746174653d6c6f616465640a41637469766553746174653d6163746976650a53756253746174653d72756e6e696e670a\",\n    \"eof\": true,\n    \"next_offset\": 655,\n    \"offset\": 0,\n    \"size\": 655,\n    \"text\": \"TimeoutStopUSec=5s\\nRuntimeMaxUSec=4min 15s\\nMainPID=1606195\\nResult=success\\nExecMainCode=0\\nExecMainStatus=0\\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-full-theta-recursive-one-step-v1.service\\nMemoryPeak=397950976\\nCPUUsageNSec=11040629000\\nCPUQuotaPerSecUSec=1s\\nMemoryMax=1073741824\\nMemorySwapMax=0\\nNice=15\\nKillMode=control-group\\nSendSIGKILL=yes\\nId=hepta-full-theta-recursive-one-step-v1.service\\nDescription=hepta-full-theta-recursive-one-step:fac6779400d7e3511755d6723f346f703ad3c6be2c446423c9ea7b190ec3767b:401b4bec281944a47590ddbcd53b07a56daabf1f9fb61bdaa3d27f1623e5d69a\\nLoadState=loaded\\nActiveState=active\\nSubState=running\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_final_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/systemctl",
+    "args": [
+      "--user",
+      "--no-ask-password",
+      "--no-pager",
+      "show",
+      "--property=Id,Description,LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainCode,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,RuntimeMaxUSec,TimeoutStopUSec,KillMode,SendSIGKILL,Nice,CPUUsageNSec,MemoryPeak",
+      "hepta-full-theta-recursive-one-step-v1.service"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1",
+    "env": {
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-full-theta-recursive-one-step-unit-final-observation-01",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "timeout_seconds": 15
+  },
+  "fulltheta_unit_final_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--user\",\n      \"--no-ask-password\",\n      \"--no-pager\",\n      \"show\",\n      \"--property=Id,Description,LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainCode,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,RuntimeMaxUSec,TimeoutStopUSec,KillMode,SendSIGKILL,Nice,CPUUsageNSec,MemoryPeak\",\n      \"hepta-full-theta-recursive-one-step-v1.service\"\n    ],\n    \"created_unix_ms\": 1797794852369,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-full-theta-recursive-one-step-v1\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"XDG_RUNTIME_DIR\"\n    ],\n    \"executable\": \"/usr/bin/systemctl\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a294ec6e11-d253-8bf\",\n    \"idempotency_key\": \"ndu-full-theta-recursive-one-step-unit-final-observation-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a294ec6e11-d253-8bf\",\n    \"request_digest\": \"74500266c207122d6cdea4de7d384b250be07bf139260368ddfeb4b92d41437f\",\n    \"request_fingerprint\": 8381201546901656109,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a294ec6e11-d253-8bf\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a294ec6e11-d253-8bf\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_final_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797794853505,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a294ec6e11-d253-8bf\",\n  \"launch_nonce\": \"53ba190411073c62b88240792ef82a1f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 444,\n      \"stored\": 444\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fulltheta_unit_final_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a294ec6e11-d253-8bf\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"54696d656f757453746f70555365633d316d696e203330730a52756e74696d654d6178555365633d696e66696e6974790a4d61696e5049443d300a526573756c743d737563636573730a457865634d61696e436f64653d300a457865634d61696e5374617475733d300a436f6e74726f6c47726f75703d0a4d656d6f72795065616b3d5b6e6f74207365745d0a43505555736167654e5365633d5b6e6f74207365745d0a43505551756f7461506572536563555365633d696e66696e6974790a4d656d6f72794d61783d696e66696e6974790a4d656d6f7279537761704d61783d696e66696e6974790a4e6963653d300a4b696c6c4d6f64653d636f6e74726f6c2d67726f75700a53656e645349474b494c4c3d7965730a49643d68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e736572766963650a4465736372697074696f6e3d68657074612d66756c6c2d74686574612d7265637572736976652d6f6e652d737465702d76312e736572766963650a4c6f616453746174653d6e6f742d666f756e640a41637469766553746174653d696e6163746976650a53756253746174653d646561640a\",\n    \"eof\": true,\n    \"next_offset\": 444,\n    \"offset\": 0,\n    \"size\": 444,\n    \"text\": \"TimeoutStopUSec=1min 30s\\nRuntimeMaxUSec=infinity\\nMainPID=0\\nResult=success\\nExecMainCode=0\\nExecMainStatus=0\\nControlGroup=\\nMemoryPeak=[not set]\\nCPUUsageNSec=[not set]\\nCPUQuotaPerSecUSec=infinity\\nMemoryMax=infinity\\nMemorySwapMax=infinity\\nNice=0\\nKillMode=control-group\\nSendSIGKILL=yes\\nId=hepta-full-theta-recursive-one-step-v1.service\\nDescription=hepta-full-theta-recursive-one-step-v1.service\\nLoadState=not-found\\nActiveState=inactive\\nSubState=dead\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
