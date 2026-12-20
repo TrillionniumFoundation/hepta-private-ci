@@ -48,3 +48,22 @@ provider token, billing or device-memory limits.
 mode. A multi-step intelligence integration needs independently admitted owner
 bindings for each step. The generation profile does not mint those bindings or
 install an `AgentdIntelligenceInvocationProviderV1`.
+
+## Process-test environment
+
+The CLI integration tests select `integration_test_use_workspace_launcher` in
+[BUILD.bazel](BUILD.bazel). The existing
+[crate macro](../../defs.bzl) otherwise uses a direct `rust_test` for an
+unsharded integration test. The
+[Mac CI job](../../.github/workflows/bazel.yml) creates an owned short
+`/private/tmp/bz.*` directory and supplies `CODEX_BAZEL_MAC_TEST_TMPDIR`.
+The [workspace launcher](../../workspace_root_test_launcher.sh.tpl) converts
+that setting to a canonical `TMPDIR` before starting the test. The direct
+`rust_test` path does not perform that conversion.
+
+This package opt-in keeps the same public integration-test targets, test bodies
+and assertions while giving their real Unix sockets the existing CI temporary
+directory policy. Native Cargo qualification separately uses an owned short
+canonical temporary directory with mode `0700` as its runner's `TMPDIR`;
+Cargo does not invoke the Bazel launcher. The tests retain all path-owner and
+final-use checks.
