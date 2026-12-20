@@ -5,6 +5,13 @@ from freeze_decisions import MODEL_REVISION, need, sha
 from .raw_validation import EOS_IDS, TOKENIZER_FILES, reconstruct_token_bytes
 
 
+def validate_normalizer_observations(observations):
+    expected = {"configuration": {"type": "NFC"}, "domain": "U+0000..U+007F", "empty_string_checks": 1,
+        "ascii_singleton_checks": 128, "ascii_ordered_pair_checks": 16384, "bounded_ascii_sequence_checks": 4,
+        "maximum_observed_sequence_length": 128, "general_unicode_concatenation_claim": False}
+    need(all(observations[key] == value for key, value in expected.items()), "live backend NFC ASCII fixed-point observations")
+
+
 def validate_tokenizer(root, values, identities):
     documents, expected_files = {}, {}
     for name, original in (("tokenizer.json", "TOKENIZER_ORIGINAL.json"), ("tokenizer_config.json", "TOKENIZER_CONFIG_ORIGINAL.json")):
@@ -13,8 +20,10 @@ def validate_tokenizer(root, values, identities):
         documents[name] = json.loads((root / original).read_bytes())
         expected_files[name] = {"bytes": size, "sha256": digest}
     definition = documents["tokenizer.json"]
+    need(definition.get("normalizer") == {"type": "NFC"}, "actual pinned tokenizer has the exact NFC normalizer")
     table = reconstruct_token_bytes(definition)
     document, admission = values["TOKEN_BYTES.json"], values["TOKENIZER_ADMISSION.json"]
+    need(admission["definition"]["normalizer"] == definition["normalizer"], "live receipt retains exact original NFC configuration")
     need(document["schema"] == "hepta.ndu.accepted-ascii-token-table.v1" and document["model_revision"] == MODEL_REVISION, "token table revision/schema")
     need(document["tokenizer_files"] == expected_files == admission["files"], "token table/receipt original files")
     specials = document["live_special_token_ids"]
@@ -34,6 +43,7 @@ def validate_tokenizer(root, values, identities):
     need(document["eos_token_ids"] == admission["eos_token_ids"] == list(EOS_IDS), "terminal EOS identities")
     need(admission["schema"] == "hepta.ndu.live-ascii-tokenizer-admission.v1" and admission["passed"] is True
          and admission["model_calls"] == 0, "live pre-generation tokenizer admission")
+    validate_normalizer_observations(admission["normalizer_observations"])
     need(admission["libraries"] == {"transformers": "4.51.3", "tokenizers": "0.21.4"}, "pinned tokenizer versions")
     need(admission["definition"]["admitted_ascii_tokens"] == len(table) and admission["definition"]["one_byte_coverage_count"] == 94,
          "complete ASCII definition counts")

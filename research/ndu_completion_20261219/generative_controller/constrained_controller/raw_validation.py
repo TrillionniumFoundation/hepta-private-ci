@@ -14,7 +14,9 @@ def reconstruct_token_bytes(definition):
     need(type(decoder) is dict and decoder.get("type") == "ByteLevel" and
          set(decoder) <= {"type", "add_prefix_space", "trim_offsets", "use_regex"}, "sole ByteLevel decoder")
     need(all(type(value) is bool for key, value in decoder.items() if key != "type"), "ByteLevel options")
-    need(definition.get("normalizer") is None and definition["model"]["type"] == "BPE", "unnormalized BPE")
+    normalizer = definition.get("normalizer")
+    need(normalizer is None or (type(normalizer) is dict and normalizer == {"type": "NFC"}), "identity or exact NFC ASCII-fixed-point normalizer")
+    need(definition["model"]["type"] == "BPE", "fixed BPE model")
     added = definition["added_tokens"]
     added_ids = [row["id"] for row in added]
     need(all(type(value) is int and value >= 0 for value in added_ids) and len(set(added_ids)) == len(added_ids), "unique added token IDs")
