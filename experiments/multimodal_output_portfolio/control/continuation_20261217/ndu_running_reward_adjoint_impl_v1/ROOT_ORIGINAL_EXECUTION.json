@@ -1,0 +1,17 @@
+{
+  "request": {
+    "cmd": "'/usr/bin/taskset' '-c' '0' '/usr/bin/nice' '-n' '15' '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-B' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_running_reward_adjoint_impl_v1/run_fixed_menu.py' '--input' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/ndu_running_reward_adjoint_impl_v1/INPUT.json' '--input-sha256' 'd6cf74ff8cce9743e663f7774e316a761ce939cd474836c1081e040b9d5bee5e'",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000
+  },
+  "result": {
+    "chunk_id": "84d2e5",
+    "wall_time_seconds": 0.267893359,
+    "exit_code": 0,
+    "original_token_count": 373,
+    "output": "{\"status\": \"COMPLETE_FIXED_RUNNING_REWARD_MENU\", \"counts\": {\"graph_requests\": 15, \"graph_returns\": 10, \"graph_errors\": 5, \"expected_rejections\": 5, \"accepted_primary_passes\": 8, \"probe_returns\": 2, \"shared_three_Jacobian_contractions\": 1}, \"outputs\": [{\"name\": \"ADMISSION.json\", \"bytes\": 5266, \"sha256\": \"d1a2e2ebf8000003ac1de01a1ca1acbc1553eaa225cbdd1678b02808689b3f94\", \"git_blob\": \"a109b988fdf0f38d4af80a553e23657b31881ebf\"}, {\"name\": \"CASE_RECORDS.json\", \"bytes\": 9583, \"sha256\": \"eba442193ce12d6eaae314c3d2cd778030f9e2c62f490277557615ae82ea3bed\", \"git_blob\": \"5bb43d01cba08274a2386821dbd2766b88207145\"}, {\"name\": \"REQUEST_TRACE.json\", \"bytes\": 6428, \"sha256\": \"87d6898bf0b0c90ec8116a107eeea95f043fbe9d8b424e9200b3c258e3193d46\", \"git_blob\": \"f0d6693b0e85aa8c639b0d31e587bf39ba94f03b\"}, {\"name\": \"TEST_LOG.txt\", \"bytes\": 1261, \"sha256\": \"3842f78119ddf69f16a27f119eef96488cc00493b776444bd61ed40c66521c75\", \"git_blob\": \"be52c6cbea8c9a1ae26ad16a47e73f7e6c2f9c8f\"}, {\"name\": \"RESULT.json\", \"bytes\": 1246, \"sha256\": \"966fd8ea0c042ba8e844385a42f1c1de92ed2e69c59ed3004f153d6c39fb295c\", \"git_blob\": \"0f699a7d4644d319d3fc2b42be5b0a7076bb078d\"}, {\"name\": \"READBACK.json\", \"bytes\": 4878, \"sha256\": \"a0f07f2e5c887fd12644317f7caf608062455f87eb502a4c1498813e3f29cfab\", \"git_blob\": \"6bb772601e7ebff20663e4e806d24fecc521a98e\"}, {\"name\": \"MANIFEST.json\", \"bytes\": 1434, \"sha256\": \"f2896a5a3024b50ecbbc14c47293505cd25b2e06d1a09db06f4f86862464b781\", \"git_blob\": \"cd8e9f7257edd3a55fece514dbed72c8c643502b\"}]}\n"
+  }
+}

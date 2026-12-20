@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.static-functional-patch.metadata-receipt.v2",
+  "status": "normal_functions_JS_metadata_complete",
+  "checks": 1075,
+  "runtime": "functions isolated JavaScript; text, SHA pins, exact replacements and line-patch replay only",
+  "project_execution": false,
+  "AST_or_project_import": false,
+  "Rust_compilation_or_tests": false,
+  "text_roundtrip": {
+    "checks": 1054,
+    "routes": 2,
+    "changed_file_route_pairs": 6,
+    "forward_and_reverse": true
+  },
+  "exact_replacement_roundtrip": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "exact_replacements": 1,
+      "forward_and_reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs",
+      "exact_replacements": 4,
+      "forward_and_reverse_equal": true
+    }
+  ],
+  "unchanged_original_queued_and_revalidation_test_bodies": true,
+  "production_prefix_and_suffix_of_single_v1_delta_exact": true,
+  "daemon_and_parent_v1_postimages_exact": true,
+  "published_F18_01_four_full_fetches_equal": true,
+  "new_test_path_absent_404": true,
+  "change_stats": {
+    "after_F18_01": {
+      "codex-rs/hepta-supervisor/src/supervisor.rs": {
+        "added": 73,
+        "removed": 21,
+        "hunks": 4
+      },
+      "codex-rs/hepta-supervisor/src/daemon.rs": {
+        "added": 12,
+        "removed": 0,
+        "hunks": 2
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs": {
+        "added": 3,
+        "removed": 0,
+        "hunks": 1
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs": {
+        "added": 480,
+        "removed": 0,
+        "hunks": 1
+      }
+    },
+    "after_v1": {
+      "codex-rs/hepta-supervisor/src/supervisor.rs": {
+        "added": 12,
+        "removed": 2,
+        "hunks": 1
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs": {
+        "added": 204,
+        "removed": 13,
+        "hunks": 5
+      }
+    }
+  },
+  "workspace_offline_history": {
+    "status": "offline",
+    "operation": "read-only pwd",
+    "normal_session_returned": false,
+    "error": "exec_command failed to query exec-server capabilities; websocket HTTP 502 Bad Gateway",
+    "source": "actual tool result plus environment_context offline",
+    "local_writes_started": false,
+    "project_execution_started": false
+  },
+  "limitations": [
+    "Text replay does not prove Rust parses or type checks.",
+    "Full immutable Git and local readback are independently recorded in DELIVERY.",
+    "Cold recovery availability with an unrelated historical terminal journal remains separate."
+  ]
+}

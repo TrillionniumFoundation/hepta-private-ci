@@ -1,0 +1,420 @@
+{
+  "schema": "hepta-batch21-cross-chain-findings-v1",
+  "new_functional_gaps": 1,
+  "ordinary_functional_review_only": true,
+  "findings": [
+    {
+      "id": "F21-01",
+      "title": "qualification host在Self构造前spawn任务，后续启动错误缺少cleanup owner",
+      "status": "SOURCE_CONFIRMED_STATIC_INFERENCE_NOT_EXECUTED",
+      "new_functional_gap": true,
+      "relationship": "Different test/qualification startup-task owner from F19-02 supervisor process/lease owner; does not close F20-01.",
+      "impact": "After first spawn, fallible readiness paths return before the owner with cancel/abort Drop exists. Tasks may outlive failed startup until other stopping conditions/runtime teardown; not a reproduced runtime observation.",
+      "minimal_design": "Own token/root/store and each task before any later fallible await; reuse async cancel/abort/join on normal startup errors plus Drop fallback on cancelled startup future; retain all original admission and readiness gates.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/test_support.rs",
+          "git_blob": "ac7ba596d49ed5fad98f7a33a9066e71a6ffddef",
+          "ranges": [
+            [
+              141,
+              195
+            ],
+            [
+              291,
+              314
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/runtime_shutdown_outcomes.rs",
+          "git_blob": "664da435c9da89432ea66171a9757aa3633e5bcd",
+          "ranges": [
+            [
+              24,
+              152
+            ],
+            [
+              154,
+              236
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-02",
+      "title": "tabular终端参数存在真实fit、发布、文件冷载与数值预测链",
+      "status": "STATIC_IMPLEMENTATION_AND_TEST_DEFINITIONS_ONLY",
+      "new_functional_gap": false,
+      "relationship": "Positive chain detail for F20-02/F20-04/F20-06; synthetic rewards and unexecuted tests do not close omnmodal training.",
+      "impact": "Preserves existing numeric learning and cold-load capabilities; no claim of new training, external quality or full multimodal backbone.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+          "git_blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+          "ranges": [
+            [
+              203,
+              258
+            ],
+            [
+              259,
+              428
+            ],
+            [
+              431,
+              499
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+          "git_blob": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28",
+          "ranges": [
+            [
+              27,
+              265
+            ],
+            [
+              570,
+              765
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+          "git_blob": "b9b3b375519ee01869a9759e9d893fef7901d0de",
+          "ranges": [
+            [
+              291,
+              347
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+          "git_blob": "cb71b0ebef5ee549278d071257bc0ef39b4054a4",
+          "ranges": [
+            [
+              35,
+              116
+            ],
+            [
+              385,
+              405
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-03",
+      "title": "cell当前是校准/预算后的masked activation one-hot，NDU仅作digest关联",
+      "status": "STATIC_ARCHITECTURE_BOUNDARY_NOT_AN_EXPLOIT",
+      "new_functional_gap": false,
+      "relationship": "Concrete source boundary supporting prior NDU product integration blockers; does not contradict separately executed research experiments.",
+      "impact": "The cell controller does not solve recursive utility or dynamic output-portfolio choice; one-hot policy must not be described as optimal portfolio policy.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell.rs",
+          "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+          "ranges": [
+            [
+              58,
+              150
+            ],
+            [
+              171,
+              299
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+          "git_blob": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+          "ranges": [
+            [
+              123,
+              219
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+          "git_blob": "d37d24f5ea99b60cf07cd32aca91870665fc26f1",
+          "ranges": [
+            [
+              401,
+              494
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-04",
+      "title": "共享encoder/Q24 head/冻结F32 head均有实现，但模型范围与训练安装链不同",
+      "status": "STATIC_SOURCE_ONLY",
+      "new_functional_gap": false,
+      "relationship": "Further source qualification of F20-02/F20-03/F20-04.",
+      "impact": "Real matrix arithmetic and numeric payload loader exist; raw multimodal encoder adapter, end-to-end NDU gradients and installed new weights are not demonstrated by these interfaces/tests.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+          "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+          "ranges": [
+            [
+              14,
+              33
+            ],
+            [
+              146,
+              227
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+          "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+          "ranges": [
+            [
+              45,
+              91
+            ],
+            [
+              143,
+              212
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+          "git_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+          "ranges": [
+            [
+              1,
+              29
+            ],
+            [
+              98,
+              292
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+          "git_blob": "98450a43ac2306f79dfe309628be23108f020094",
+          "ranges": [
+            [
+              1,
+              148
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/plasticity_tests.rs",
+          "git_blob": "5c9a3d33895e647b3666b12f27c0239ad150d6fe",
+          "ranges": [
+            [
+              41,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-05",
+      "title": "journal/ledger冷恢复保留当前资格、原请求、成本和UNKNOWN边界",
+      "status": "SOURCE_EXPECTATIONS_NOT_NEW_MEASUREMENT",
+      "new_functional_gap": false,
+      "relationship": "Positive recovery test detail, not closure of unrelated supervisor restart/lease or model-loader gaps.",
+      "impact": "Historical ACK remains historical; current readback cannot repair/advance history; unmeasured pending cost stays unknown; replay is not new model execution.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+          "git_blob": "cdeebf66897a4c717f153ff5ab6c09e01574ee74",
+          "ranges": [
+            [
+              221,
+              354
+            ],
+            [
+              479,
+              610
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+          "git_blob": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4",
+          "ranges": [
+            [
+              131,
+              306
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+          "git_blob": "801d81a5a150ad6982da583b5529d2d7b8c9dc6f",
+          "ranges": [
+            [
+              8,
+              165
+            ],
+            [
+              174,
+              294
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_readback_tests.rs",
+          "git_blob": "592d6c61e92e4dfa9b4a16e9b3a62cf6b86d22d7",
+          "ranges": [
+            [
+              35,
+              143
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs",
+          "git_blob": "70ec6856bc228e7c3545d24449a560c24ce03d00",
+          "ranges": [
+            [
+              5,
+              141
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/ack_only_recovery_tests.rs",
+          "git_blob": "69bd2d54e0d767f7b2284b87da923898607c1733",
+          "ranges": [
+            [
+              1,
+              83
+            ],
+            [
+              347,
+              375
+            ],
+            [
+              530,
+              605
+            ],
+            [
+              643,
+              698
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/inspection_tests.rs",
+          "git_blob": "212f8087ddb450dd32013d651ffed4dafea41d53",
+          "ranges": [
+            [
+              119,
+              207
+            ],
+            [
+              249,
+              290
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-06",
+      "title": "端到端测试真实运行边界与synthetic评估边界需分别报告",
+      "status": "TEST_DEFINITIONS_NOT_RUN",
+      "new_functional_gap": false,
+      "relationship": "Extends F20-08; does not treat test assertions as current passing receipts.",
+      "impact": "Product caller test uses mock SSE; cross-owner evaluation probabilities are manual fixtures; two-agent recovery expects three A physical sends for interrupted+recovered+queued work rather than exactly once for original physical model call.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+          "git_blob": "4bb79f12679da5230dd21a6d86f639b62615ca47",
+          "ranges": [
+            [
+              213,
+              275
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+          "git_blob": "a3101b5730e9062a4af334179a0a755730e51100",
+          "ranges": [
+            [
+              68,
+              219
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/two_agent_turn_recovery.rs",
+          "git_blob": "5ed24159c7ae6204a4f2c58fe15f2dbfeb906671",
+          "ranges": [
+            [
+              596,
+              947
+            ],
+            [
+              976,
+              993
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs",
+          "git_blob": "55ff2baae3872e3413e06c17498fbe08a16962d0",
+          "ranges": [
+            [
+              1,
+              58
+            ],
+            [
+              218,
+              310
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F21-07",
+      "title": "启动required store测试与optional worker测试没有闭合F20-01运行中失效readiness",
+      "status": "PRIOR_FINDING_STILL_OPEN_STATIC",
+      "new_functional_gap": false,
+      "relationship": "F20-01 duplicate/follow-up only; no new defect count.",
+      "impact": "Required cognitive startup fail-closed and optional automation failure tolerance are separate tests. Neither demonstrates that removal of a running critical cognitive owner updates cached ready/admission.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+          "git_blob": "e68c4b071f77911fb3225e644763109bad28e178",
+          "ranges": [
+            [
+              310,
+              368
+            ],
+            [
+              779,
+              789
+            ],
+            [
+              835,
+              917
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "production_patch_applied": false,
+  "project_or_tests_executed": false
+}

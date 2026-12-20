@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.compact-capacity.guard-metadata-checks.v1",
+  "line_patch_roundtrip": [
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "forward_checks": 8,
+      "reverse_checks": 9,
+      "forward_reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "forward_checks": 24,
+      "reverse_checks": 27,
+      "forward_reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_atomic_witness.rs",
+      "forward_checks": 24,
+      "reverse_checks": 27,
+      "forward_reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_capacity.rs",
+      "forward_checks": 2,
+      "reverse_checks": 81,
+      "forward_reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/compact_capacity_tests.rs",
+      "forward_checks": 2,
+      "reverse_checks": 458,
+      "forward_reverse_equal": true
+    }
+  ],
+  "exact_replacements": {
+    "codex-rs/hepta-memory/src/lib.rs": [
+      [
+        "mod cognitive_store;\nmod compact_persistence;\n",
+        "mod cognitive_store;\nmod compact_capacity;\nmod compact_persistence;\n"
+      ]
+    ],
+    "codex-rs/hepta-memory/src/local_compact_executor.rs": [
+      [
+        "use crate::checkpoint_digest;\n",
+        "use crate::checkpoint_digest;\nuse crate::compact_capacity::CompactAppendBudget;\n"
+      ],
+      [
+        "const MAX_JOURNAL_EVENTS: usize = 4_096;\n",
+        "pub(crate) const MAX_JOURNAL_EVENTS: usize = 4_096;\n"
+      ],
+      [
+        "        let mut journal = self.load_journal(&mut transaction).await?;\n        let before = journal.entries().len();\n        let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;\n",
+        "        let mut journal = self.load_journal(&mut transaction).await?;\n        let budget = CompactAppendBudget::capture(&journal)?;\n        let before = journal.entries().len();\n        let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;\n        budget.validate_after(&journal)?;\n"
+      ]
+    ],
+    "codex-rs/hepta-memory/src/local_atomic_witness.rs": [
+      [
+        "use crate::checkpoint_digest;\n",
+        "use crate::checkpoint_digest;\nuse crate::compact_capacity::CompactAppendBudget;\n"
+      ],
+      [
+        "    let mut journal = executor.load_journal(&mut transaction).await?;\n",
+        "    let mut journal = executor.load_journal(&mut transaction).await?;\n    let budget = CompactAppendBudget::capture(&journal)?;\n"
+      ],
+      [
+        "        .map_err(LocalAtomicWitnessError::from)?;\n    for entry in &journal.entries()[before..] {\n",
+        "        .map_err(LocalAtomicWitnessError::from)?;\n    budget.validate_after(&journal)?;\n    for entry in &journal.entries()[before..] {\n"
+      ]
+    ]
+  },
+  "stats": {
+    "codex-rs/hepta-memory/src/lib.rs": {
+      "added": 1,
+      "removed": 0,
+      "hunks": 1
+    },
+    "codex-rs/hepta-memory/src/local_compact_executor.rs": {
+      "added": 4,
+      "removed": 1,
+      "hunks": 2
+    },
+    "codex-rs/hepta-memory/src/local_atomic_witness.rs": {
+      "added": 3,
+      "removed": 0,
+      "hunks": 3
+    },
+    "codex-rs/hepta-memory/src/compact_capacity.rs": {
+      "added": 79,
+      "removed": 0,
+      "hunks": 1
+    },
+    "codex-rs/hepta-memory/src/compact_capacity_tests.rs": {
+      "added": 456,
+      "removed": 0,
+      "hunks": 1
+    }
+  },
+  "two_sql_write_sites_checked": true,
+  "original_qualifiers_and_formats_preserved_by_exact_replacements": true,
+  "old_4096_constant_unchanged_only_crate_visibility_added": true,
+  "authored_normal_regression_functions": 3,
+  "metadata_diff_algorithm_git_blob": "05b733b0090c7e2958df22538607bb9eae56217c",
+  "project_execution": false,
+  "Rust": false,
+  "SQLite": false,
+  "AST": false,
+  "H": false,
+  "science": false,
+  "refs": false
+}

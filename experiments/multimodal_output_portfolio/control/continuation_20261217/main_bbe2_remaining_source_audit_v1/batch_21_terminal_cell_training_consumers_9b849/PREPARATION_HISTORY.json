@@ -1,0 +1,113 @@
+{
+  "schema": "hepta-batch21-preparation-history-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "chronology": [
+    {
+      "stage": "selection",
+      "root_accepted": 943,
+      "prior_batch20_candidate": 993,
+      "selection_original_bytes_preserved": true
+    },
+    {
+      "stage": "fetch_materialize",
+      "normal_original_git_full_fetch": true,
+      "files": 50,
+      "bytes": 677629,
+      "lines": 19069,
+      "errors": [],
+      "materialization_exec_chunks": [
+        "a81775",
+        "8165f5",
+        "8396b4",
+        "bfb682",
+        "adf0e8",
+        "5b8ea0",
+        "60d0df",
+        "9856c8",
+        "25378c",
+        "1cbdc3"
+      ]
+    },
+    {
+      "stage": "checkpoint024",
+      "bytes": 68122,
+      "sha256": "4fd5765a6990586710369b0f2188e8b06eb53b787ac685610c07ce4fbad3fb3e",
+      "git_blob": "3fbe5a90937781c6b9e98f0ae1d44a0358cd30f0",
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "stage": "truncated_source_read",
+      "rejected_ids": [
+        "b21r065",
+        "b21r066"
+      ],
+      "zero_credit": true,
+      "replacements": [
+        "b21r067",
+        "b21r068",
+        "b21r069"
+      ]
+    },
+    {
+      "stage": "root_acceptance_of_batch20",
+      "root_review_git_blob": "d92166904060ad11e89e7393031071db6889e47b",
+      "normal": true,
+      "checks": 1191,
+      "root_accepted": 993
+    },
+    {
+      "stage": "checkpoint042",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_21_terminal_cell_training_consumers_9b849/READ_PROGRESS_042.json",
+      "bytes": 92614,
+      "sha256": "ca6cee810c5b97515e10f2809bb7b17c7121a763c645a370c7d76765028c9524",
+      "git_blob": "5337d8ae2b8e062a6859aa12fe98379892dc534f",
+      "exact": true,
+      "normal_create_fullfetch_equal": true
+    },
+    {
+      "stage": "complete_source_read",
+      "files": 50,
+      "accepted_full_segments": 122,
+      "lines": 19069
+    },
+    {
+      "stage": "prior_chain_cross_reference",
+      "old_files": 6,
+      "ranges": 17,
+      "new_credit": 0
+    },
+    {
+      "stage": "next_scope_metadata",
+      "files": 50,
+      "bytes": 385992,
+      "source_read_credit": 0
+    },
+    {
+      "stage": "candidate_freeze",
+      "root_accepted": 993,
+      "candidate_union": 1043,
+      "root_batch21_review_pending": true
+    }
+  ],
+  "nondispatch_events": [
+    {
+      "scope": "accept r088-r090 and schedule r091-r093",
+      "result": "aborted before dispatch",
+      "mutations_executed": false,
+      "retry": "same source read and bookkeeping"
+    }
+  ],
+  "metadata_search_truncations_have_no_source_credit": [
+    {
+      "operation": "unread-path metadata listing",
+      "remedy": "stored complete metadata narrowed before choosing next scope"
+    },
+    {
+      "operation": "cross-reference symbol rg",
+      "remedy": "read exact source ranges from preserved full original text; symbol matches carry no source credit"
+    }
+  ],
+  "project_or_science_executed": false,
+  "H_or_native_called": false,
+  "refs_updated": false
+}

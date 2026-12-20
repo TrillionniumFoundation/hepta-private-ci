@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.root.supervisor-feature-and-serial-reception.v1",
+  "source_commit": "c7261cbc7e4893b69c0e20702ec184dfbe09f89b",
+  "normal": true,
+  "checks": 59,
+  "feature": {
+    "job_id": "1a294ad5794-d253-568",
+    "request_digest": "3361474450fc3f05a9cc6c0b21fd06f02e5872307b7c46389f0137cfa8d13b31",
+    "request": {
+      "host": "desktop",
+      "executable": "/home/qian-qi/.cargo/bin/just",
+      "args": [
+        "test",
+        "-p",
+        "codex-hepta-supervisor",
+        "--features",
+        "production-authority",
+        "-E",
+        "test(signed_grant) | binary(daemon_product) | binary(authority_distribution)",
+        "--test-threads",
+        "4"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs",
+      "env": {
+        "CARGO_BUILD_JOBS": "4"
+      },
+      "idempotency_key": "ndu-supervisor-production-authority-722d2987-v1",
+      "cpu_quota_percent": 400,
+      "memory_max_bytes": 12884901888,
+      "nice": 15
+    },
+    "terminal": {
+      "at_unix_ms": 1797791051106,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a294ad5794-d253-568",
+      "launch_nonce": "a724127824ac09fd1996a0c4916afa0b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 32682,
+          "stored": 32682
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": [
+      {
+        "path": "ROOT_FEATURE_STDOUT.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "ROOT_FEATURE_STDERR.txt",
+        "bytes": 32682,
+        "sha256": "064953f03a8edc3345a9b2de6a6f019a49f81ad45dd3a413875cdd74bcd555e6"
+      }
+    ],
+    "summary_line": "Summary [  85.922s] 10 tests run: 10 passed (2 slow, 2 flaky), 155 skipped"
+  },
+  "serial_recheck": {
+    "job_id": "1a294b35566-d253-5be",
+    "request_digest": "b5009a1331489cbd6fa15091eac729ccab04d6746f2e16e2003324d7bafa14a2",
+    "request": {
+      "host": "desktop",
+      "executable": "/home/qian-qi/.cargo/bin/just",
+      "args": [
+        "test",
+        "-p",
+        "codex-hepta-supervisor",
+        "--features",
+        "production-authority",
+        "-E",
+        "test(prepared_write_errors_preserve_recovery_without_starting_lifecycle) | test(queued_write_errors_preserve_recovery_and_live_evidence)",
+        "--test-threads",
+        "1"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-supervisor-gates-722d2987-v1/repo/codex-rs",
+      "env": {
+        "CARGO_BUILD_JOBS": "4"
+      },
+      "idempotency_key": "ndu-supervisor-feature-flaky-serial-722d2987-v1",
+      "cpu_quota_percent": 400,
+      "memory_max_bytes": 12884901888,
+      "nice": 15
+    },
+    "terminal": {
+      "at_unix_ms": 1797791133091,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a294b35566-d253-5be",
+      "launch_nonce": "57c76949a6607c83bde7e90034937ff8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 26927,
+          "stored": 26927
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "logs": [
+      {
+        "path": "ROOT_SERIAL_STDOUT.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "ROOT_SERIAL_STDERR.txt",
+        "bytes": 26927,
+        "sha256": "a3a2b6749ccc20cec83a9874cd35e97b576c44ff0d333a3452a3715994d65913"
+      }
+    ],
+    "summary_line": "Summary [  16.852s] 2 tests run: 2 passed, 163 skipped"
+  },
+  "feature_flaky_tests": [
+    "prepared_write_errors_preserve_recovery_without_starting_lifecycle",
+    "queued_write_errors_preserve_recovery_and_live_evidence"
+  ],
+  "original_60_second_test_watchdog_retained": true,
+  "serial_recheck_changed_only_test_threads": true,
+  "parallel_latency_variability_resolved": false,
+  "CI_pass_or_merge_claimed": false,
+  "new_project_execution": false
+}

@@ -1,0 +1,242 @@
+{
+  "schema": "hepta-batch22-preparation-history-v1",
+  "scope": "Audit metadata history; no project/test/science/H/native/ref execution",
+  "accepted_at_start": 993,
+  "accepted_at_freeze": 1043,
+  "prior_root_acceptance": {
+    "git_blob": "b415c570dd4642e9e887ad89f20236d57d014a29",
+    "root_exec": "cd9665",
+    "exit_code": 0,
+    "checks": 1215,
+    "accepted_paths": 1043,
+    "normal_full_fetch": true,
+    "history": "ROOT reported preliminary receiver082182 exit1 from mechanical tree-literal replacement; original source/delivery unchanged; corrected receiver cd9665 accepted."
+  },
+  "nondispatch_events": [
+    {
+      "operation": "accept lane_e_api_contract and emit lane_e_closure_tests first range",
+      "status": "aborted before dispatch",
+      "source_ranges_emitted": false,
+      "semantic_credit_added": 0,
+      "reason": "ROOT Batch21 acceptance message arrived; unchanged pending source range retained for later normal acceptance"
+    },
+    {
+      "operation": "stage Batch22 metadata in functions store",
+      "status": "aborted before dispatch",
+      "source_ranges_emitted": false,
+      "semantic_credit_added": 0,
+      "reason": "Peer task message arrived before dispatch; no files, store edits or Git writes occurred"
+    },
+    {
+      "operation": "stage Batch22 final report and regression plan",
+      "status": "aborted before dispatch",
+      "source_ranges_emitted": false,
+      "semantic_credit_added": 0,
+      "reason": "ROOT live-main delta task arrived before dispatch; no documents or store changes executed"
+    }
+  ],
+  "metadata_only_errors": [
+    {
+      "operation": "cross-reference symbol metadata search followed by candidate-list display",
+      "status": "JavaScript TypeError after normal e9cf22 rg exit0",
+      "reason": "Stored candidate metadata is an object, not an array; attempted optional .slice",
+      "source_semantic_credit": 0,
+      "project_execution": false
+    }
+  ],
+  "read_progress_corrections": [
+    {
+      "file": "READ_PROGRESS_027.json",
+      "git_blob": "dbe9c56efcfd99cb474c0aac0304a54b12a3328a",
+      "field": "source_notes: driver.rs summary",
+      "old": "All six send paths",
+      "corrected": "Five implementation write sites covering nine logical messages (5app+4MCP)",
+      "scope": "Count wording correction only; source ranges, reading coverage and cancellation reasoning unchanged. Historical checkpoint retained exact."
+    }
+  ],
+  "checkpoint_027_identity": {
+    "file": "READ_PROGRESS_027.json",
+    "bytes": 37338,
+    "sha256": "37cbef014148eb9a81c514484f1d98de1691bfef5cb4de9304e52902636f3fd3",
+    "git_blob": "dbe9c56efcfd99cb474c0aac0304a54b12a3328a",
+    "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_22_shadow_training_owner_current_9b849/READ_PROGRESS_027.json"
+  },
+  "source_materialization_receipts": [
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs",
+        "codex-rs/hepta-shadow-qualification/src/child.rs",
+        "codex-rs/hepta-shadow-qualification/src/child_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/closure.rs",
+        "codex-rs/hepta-shadow-qualification/src/digest.rs",
+        "codex-rs/hepta-shadow-qualification/src/driver.rs",
+        "codex-rs/hepta-shadow-qualification/src/driver_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/durable.rs",
+        "codex-rs/hepta-shadow-qualification/src/durable_tests.rs"
+      ],
+      "execution": {
+        "chunk_id": "e2d2a9",
+        "wall_time_seconds": 0.000030756,
+        "exit_code": 0,
+        "original_token_count": 750,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs\", \"git_blob\": \"495046af4bcc8a6d689d1ba5da3854f1d1529e44\", \"bytes\": 3552, \"sha256\": \"1fce06dad3c626dc0e0979cbf63fb82153124236b63d2190d9d3475fe87a608e\", \"lines\": 82, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/child.rs\", \"git_blob\": \"de6cca5ecc663ada4a00a7833a2728c0129b3b6b\", \"bytes\": 12529, \"sha256\": \"3d1d88ae2debcd63bc0d825a35cebbde64e26e3157443363026292730a68e829\", \"lines\": 389, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/child_tests.rs\", \"git_blob\": \"ee798772535d6baf1e24f92ac133fba749700b15\", \"bytes\": 1739, \"sha256\": \"5e4d884db2576d7ef10343b0ef19f3f70441da614026fff0586858cb46fd3a9f\", \"lines\": 51, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/closure.rs\", \"git_blob\": \"873c4ba1e7ff1b72acfcffa8e467631b4570ac63\", \"bytes\": 2006, \"sha256\": \"dbfa7fbe0820ad6f55a2791af946b6b223add72daa0a2030c9946e77359618f3\", \"lines\": 65, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/digest.rs\", \"git_blob\": \"51ed09180f258ae48b12c9d0b774defa37543ae1\", \"bytes\": 561, \"sha256\": \"d6cba4429c2de32f00020a527320081d7cd3eea6d68cfeeb4bc88c0ff453f24a\", \"lines\": 20, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/driver.rs\", \"git_blob\": \"690d684dc5151c0250ece07fb1fdeda4c692ef6b\", \"bytes\": 13371, \"sha256\": \"297f7badd5ec4085e500be1a4c275067040598d69877ce7b034f2f3ae3202c41\", \"lines\": 455, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/driver_tests.rs\", \"git_blob\": \"fd8953e77bd0b46ebf12ca6762771e5273cc97b4\", \"bytes\": 4071, \"sha256\": \"06d6fb0940bb7c0348ccc9135775f12b4de86f0b1c204683f184a62fd3ac2415\", \"lines\": 136, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/durable.rs\", \"git_blob\": \"0b8cf5198b31f82f4fbaffe413eed2350b4fa059\", \"bytes\": 6329, \"sha256\": \"20fe6277e8610b0d226a20b011c448767bc79743c0e29d4b11a0b8df20c890fd\", \"lines\": 192, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/durable_tests.rs\", \"git_blob\": \"93b1eae0cd9494a9b63afdf65d37e99857b7c273\", \"bytes\": 606, \"sha256\": \"00f0f925e741020dafed195c3e9e39698857f17030e388911713f2546f6478c6\", \"lines\": 15, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/importer.rs",
+        "codex-rs/hepta-shadow-qualification/src/importer_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/lib.rs"
+      ],
+      "execution": {
+        "chunk_id": "b59219",
+        "wall_time_seconds": 0.000030687,
+        "exit_code": 0,
+        "original_token_count": 335,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/importer.rs\", \"git_blob\": \"3a8823eda629e78970332d9a56a9f9b804ab5312\", \"bytes\": 11302, \"sha256\": \"45491cea3f57e4018ec36e1bd2f933c0db5c32bdabcc3d2bdd54649c380c9e26\", \"lines\": 315, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/importer_tests.rs\", \"git_blob\": \"9f3cab4ddf6cdf68ebeeb117769c016342a6fc37\", \"bytes\": 2071, \"sha256\": \"c13c9552d67bff936821c2486904d2522061327fb5b71660011426537fdece30\", \"lines\": 54, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs\", \"git_blob\": \"b01992c355c8bc4a1c37ce8198b4a0b0ec459f28\", \"bytes\": 28596, \"sha256\": \"15c54a4b489bbe62464707b35196a6eb584d9797364a0d5bda52bdafd1b5d523\", \"lines\": 711, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/lib.rs\", \"git_blob\": \"289f0fad73d545d2441597de122a5f5345bb2d12\", \"bytes\": 2575, \"sha256\": \"e5e7130f493ee43e222f36492df030ab59ede935c997cde93a94accb923f4a79\", \"lines\": 106, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/loopback.rs",
+        "codex-rs/hepta-shadow-qualification/src/loopback_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/observer.rs",
+        "codex-rs/hepta-shadow-qualification/src/observer_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/oracle.rs",
+        "codex-rs/hepta-shadow-qualification/src/oracle_tests.rs"
+      ],
+      "execution": {
+        "chunk_id": "04f199",
+        "wall_time_seconds": 0.000034382,
+        "exit_code": 0,
+        "original_token_count": 501,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/loopback.rs\", \"git_blob\": \"1662217b9f152a28736e872c4f3216f6bd67675c\", \"bytes\": 17426, \"sha256\": \"64b3475d8bba759b5d565c9e64606a9cd090fc15118b0096b4c97e7d5221d27f\", \"lines\": 515, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/loopback_tests.rs\", \"git_blob\": \"b29d1b76994b1b8e70999b88278b7bcd431b33d1\", \"bytes\": 2816, \"sha256\": \"e7f02f3a85d995970cc85521d1aa58bc37edf6fcfe1c33d7f911d8f2069b7870\", \"lines\": 83, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/observer.rs\", \"git_blob\": \"94b3f91566581ca7f48a31eaba9396fba9f45b91\", \"bytes\": 12859, \"sha256\": \"da910155f2a4c2cdc7cd10a6d2eb10613cd86bd307d9b1c992fd3d8fca731375\", \"lines\": 393, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/observer_tests.rs\", \"git_blob\": \"7b26b675856bc21011e3770810111639e833c70a\", \"bytes\": 3765, \"sha256\": \"7999aac166c5672b3397f1df6441af0a4000cae1b1b7f687f7030ab7d14dd245\", \"lines\": 103, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/oracle.rs\", \"git_blob\": \"80fafdf1b3874e857214a75fd2175350725ec3d7\", \"bytes\": 10850, \"sha256\": \"a4c5e6c060236fb9aa58d1caacab8b727e7e16a164da7066de395da4cfc02459\", \"lines\": 281, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/oracle_tests.rs\", \"git_blob\": \"21c63d1431fd30d4e6e66ace6caf5274610b9992\", \"bytes\": 1169, \"sha256\": \"3373930f32a66707515be42d13f7b16c733a65d321311f16f177239451c62967\", \"lines\": 36, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/product_database.rs",
+        "codex-rs/hepta-shadow-qualification/src/product_receipts.rs",
+        "codex-rs/hepta-shadow-qualification/src/product_receipts_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/report.rs",
+        "codex-rs/hepta-shadow-qualification/src/report_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/request.rs"
+      ],
+      "execution": {
+        "chunk_id": "718953",
+        "wall_time_seconds": 0.050573676,
+        "exit_code": 0,
+        "original_token_count": 505,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/product_database.rs\", \"git_blob\": \"d89c1c4399f603eda8076ccea8cfe737f09baf50\", \"bytes\": 10518, \"sha256\": \"ff5a9384a32c68ce74ec406e0f07c5aad6cf11ba5834a4211fd0e3f660cf53bf\", \"lines\": 271, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/product_receipts.rs\", \"git_blob\": \"1b4d1bdd8da92c24cad3214dadc687e1d7be1a7a\", \"bytes\": 14010, \"sha256\": \"5f154573fdf825e077fa6353a14f80f8e34f4d25662edbc2c2270396aaf048ab\", \"lines\": 402, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/product_receipts_tests.rs\", \"git_blob\": \"7a225361309cd921fb8e93067410046211a97845\", \"bytes\": 1920, \"sha256\": \"a8d7b6cd8187d0513b3cf437d9c76bee6ca919c6dc6c01bf7a74352d4f8e8c85\", \"lines\": 59, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/report.rs\", \"git_blob\": \"2537bb878a92fb9ac0dc73eb7118118d4b740d53\", \"bytes\": 13697, \"sha256\": \"f6a31207f7f4b5fbc1d08c7a35601bae522239587c73bf9fb31672d095369221\", \"lines\": 417, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/report_tests.rs\", \"git_blob\": \"3278117364493863d532f0b0fa0d6044dcb29ca6\", \"bytes\": 3397, \"sha256\": \"7a9e1277aaaa7b24c2c7822cf10b6f551405bb02442787b002eaedf2cfa6ce25\", \"lines\": 94, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/request.rs\", \"git_blob\": \"51cdf7578099f060cd511dca2672ef61ad3b8f60\", \"bytes\": 10614, \"sha256\": \"9f84f07599430a597ac8cccec4ce0625e51aee2f7e3b24ab00d5f20e56b94c94\", \"lines\": 334, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/request_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/runtime.rs",
+        "codex-rs/hepta-shadow-qualification/src/runtime_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/sealer.rs",
+        "codex-rs/hepta-shadow-qualification/src/sealer_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/semantic_verifier.rs",
+        "codex-rs/hepta-shadow-qualification/src/semantic_verifier_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/session.rs",
+        "codex-rs/hepta-shadow-qualification/src/session_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/test_support.rs"
+      ],
+      "execution": {
+        "chunk_id": "502f5b",
+        "wall_time_seconds": 0.031766893,
+        "exit_code": 0,
+        "original_token_count": 838,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/request_tests.rs\", \"git_blob\": \"e183d6b1bc4dc87a2814259549ee385a96771b92\", \"bytes\": 1572, \"sha256\": \"599b8b647e26c48ed53ae2168d4b9760ad5b36b21ebdf3e4ee8643954a6805e5\", \"lines\": 43, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/runtime.rs\", \"git_blob\": \"4d95a7653bbe65435dd0195703e7333fcc6b1221\", \"bytes\": 11087, \"sha256\": \"97b29587d335975cb73f231c87f86f7457544770bc6c7c7e2261f4833064a111\", \"lines\": 363, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/runtime_tests.rs\", \"git_blob\": \"428a8dc5ef72b61153a264ac73c59bab57423a75\", \"bytes\": 2081, \"sha256\": \"5137cc4770421feae17a3186f15204b9e51f030598f53cc5e95b1109e9a32c7b\", \"lines\": 53, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/sealer.rs\", \"git_blob\": \"c0439ced799cf640e81a6f57948e122ea7bb5609\", \"bytes\": 5558, \"sha256\": \"5531f18c9c5aae5ccce0d519d971ef6003b59f817b66976ce5736933b108303d\", \"lines\": 182, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/sealer_tests.rs\", \"git_blob\": \"aee623401314b93bee368811df3944887f7fcc16\", \"bytes\": 2892, \"sha256\": \"0ec463dc12afde3878a7f7e74adee1353b57582734386d70d1cdbef0a5dc90c6\", \"lines\": 66, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/semantic_verifier.rs\", \"git_blob\": \"238b535f3803260513bdc45a6d009d0fd1dab5f6\", \"bytes\": 8812, \"sha256\": \"3a449aed16014e82a63b4051457dbc5d057c0e5ef500860668dd366ccffbae32\", \"lines\": 259, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/semantic_verifier_tests.rs\", \"git_blob\": \"8d35af11efea5244787086d502884e5a4821213d\", \"bytes\": 1575, \"sha256\": \"80f1106ebffeb379c50c03d1c6a3afcbe9560884ed82e03df70722775f6f41a1\", \"lines\": 39, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/session.rs\", \"git_blob\": \"1bc3f675ddadfa66bab21e9aa767458743d4456b\", \"bytes\": 9730, \"sha256\": \"dd9db1c4fff3552a49c23a7506d790b410f4269e4b36e32eff6595a0c483d8c0\", \"lines\": 293, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/session_tests.rs\", \"git_blob\": \"b5bd43537f623af3b2ce21dc7b22ef57eabde13d\", \"bytes\": 779, \"sha256\": \"a6d002af59111addc18028f8d432acf22c28372cd94ff1811025ea3bf4abefdf\", \"lines\": 27, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/test_support.rs\", \"git_blob\": \"a6247cafec0ebf94f7364afac09523bf358629f4\", \"bytes\": 6276, \"sha256\": \"e7d2a23d7027627a363ef1e691c8aa808d3d277992a6aee3b6444775a1fa7d28\", \"lines\": 155, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/src/transport.rs",
+        "codex-rs/hepta-shadow-qualification/src/transport_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/trial.rs",
+        "codex-rs/hepta-shadow-qualification/src/trial_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/value_learning_tests.rs",
+        "codex-rs/hepta-shadow-qualification/src/verification_primitives.rs",
+        "codex-rs/hepta-shadow-qualification/tests/cross_language_wire_fault.rs",
+        "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs"
+      ],
+      "execution": {
+        "chunk_id": "64bbfa",
+        "wall_time_seconds": 0.004259076,
+        "exit_code": 0,
+        "original_token_count": 680,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/src/transport.rs\", \"git_blob\": \"85cd81bbdc0ed903729e972ba5149d2ae8553857\", \"bytes\": 15068, \"sha256\": \"dbe5b0ced7f4e60f82d74b0ae7831648fa5f767fb6d1403ae23fc0fb2d9dda59\", \"lines\": 419, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/transport_tests.rs\", \"git_blob\": \"2ca1b4e03a531af57c400b1a099be70f6c7e9c7a\", \"bytes\": 473, \"sha256\": \"b22298d942de8d9dd447655038c3b1e9103e01c8b4580ec1459bcb55b9600cf7\", \"lines\": 13, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/trial.rs\", \"git_blob\": \"d3394210e68e4eca4b20db8c795e4160c905d62d\", \"bytes\": 3150, \"sha256\": \"1c8444af9fae08cb2fa6839f1b0e6a8d224695f454f417dec0d815731bc30b47\", \"lines\": 105, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/trial_tests.rs\", \"git_blob\": \"dc1b9b9f65e908af0db6c0063e97e47ff1296698\", \"bytes\": 595, \"sha256\": \"895d11a72d13ba60f0a69708b27f109272e203d9bdf8b1b7f8d50fc7959cb45a\", \"lines\": 21, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/value_learning_tests.rs\", \"git_blob\": \"f64c2404dc86111b7cedc06a337661c6562c0dc8\", \"bytes\": 10288, \"sha256\": \"4a3c4198354be74ea4e318677c2d5c36d6d1a57f23f3a6f76605059f8d7070be\", \"lines\": 269, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/src/verification_primitives.rs\", \"git_blob\": \"7f2d0caff7f6ff9e29cca4afc165e7370a0e746d\", \"bytes\": 1676, \"sha256\": \"c373da8735596451581aa340cc709e6fa688d091fa6f634b1b50b726c097e519\", \"lines\": 48, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/tests/cross_language_wire_fault.rs\", \"git_blob\": \"ec69dd5fdb9812faa9714006b2fcac86cc00296a\", \"bytes\": 4185, \"sha256\": \"938a40684bc083505aa514ed99efedee5ce7c001bfa133aa6b610452ba3af7d1\", \"lines\": 109, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs\", \"git_blob\": \"3d743e5a3282d48f71dd900284c7fd0dd11c4996\", \"bytes\": 5819, \"sha256\": \"181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b\", \"lines\": 162, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs",
+        "codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs",
+        "codex-rs/hepta-shadow-qualification/tests/support/durable_process.rs"
+      ],
+      "execution": {
+        "chunk_id": "63d2a8",
+        "wall_time_seconds": 0.000031648,
+        "exit_code": 0,
+        "original_token_count": 262,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs\", \"git_blob\": \"7b4ce3c0103ca25d15668cd9cc6dfabefe5e4ad5\", \"bytes\": 16176, \"sha256\": \"6993d9289f7f9f589baaff1fa7651038c654ba20a4765d38004dca1aaa607c9b\", \"lines\": 414, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs\", \"git_blob\": \"d431b321b34f9ce88ab16c0d34da49fb7c93c9df\", \"bytes\": 8962, \"sha256\": \"116de333ce4b7a1326575742ac3f53567499d0d263001d1e1c9bdf815b93f160\", \"lines\": 167, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-shadow-qualification/tests/support/durable_process.rs\", \"git_blob\": \"3d6d49b1405d16426ec227d4f904cb5e9adbc385\", \"bytes\": 12083, \"sha256\": \"fd98f5da35b73f8a5d46e7be66db11d614543d94d3ff65542735c4bd09abcff3\", \"lines\": 350, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs"
+      ],
+      "execution": {
+        "chunk_id": "9732a8",
+        "wall_time_seconds": 0.112508511,
+        "exit_code": 0,
+        "original_token_count": 173,
+        "output": "[{\"path\": \"codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs\", \"git_blob\": \"3d44ef849f169679db633160dd195e78226e2cb8\", \"bytes\": 21084, \"sha256\": \"79ed07af6507e41ebc3c82a453e3e515a60feb9bdd1f84f65829f4024feb7ce0\", \"lines\": 524, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs\", \"git_blob\": \"ebace46b8634dc9e4e6a058a8c4deafa59625047\", \"bytes\": 24934, \"sha256\": \"6c4923f1a8f2d1a905b59ad6f95db75a001755752d39f1ec6af6ce058707a651\", \"lines\": 706, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    },
+    {
+      "paths": [
+        "codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs"
+      ],
+      "execution": {
+        "chunk_id": "215f17",
+        "wall_time_seconds": 0.000033531,
+        "exit_code": 0,
+        "original_token_count": 176,
+        "output": "[{\"path\": \"codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs\", \"git_blob\": \"0fdd66d8da594f9a7fc5de4dae8f1d30ead7e279\", \"bytes\": 9445, \"sha256\": \"32bb6953d1908d964d458f3fe3114393a9e1376d14d832e2ae279aa7417a50b9\", \"lines\": 248, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs\", \"git_blob\": \"d3147e70a1c8a144fa47cf700de11f870bc0b7cb\", \"bytes\": 9343, \"sha256\": \"619d899d8f0aec6fb11bced8ebec22daca957c972c4f78125b87b04c76319f20\", \"lines\": 304, \"normal_full_git_fetch\": true, \"local_exact\": true, \"semantic_read_complete\": false, \"read_credit\": 0}]\n"
+      }
+    }
+  ],
+  "next_scope_metadata_execution": {
+    "chunk_id": "ec1e6e",
+    "wall_time_seconds": 0.664858387,
+    "exit_code": 0,
+    "original_token_count": 2215,
+    "output": "{\"tree_file_bytes\": 2271779, \"tree_file_git\": \"dd2065c4d76fe919e0f649046336ae1fd76b380a\", \"commit\": \"9b849ab60cb26677831b3fcac409317093e9585e\", \"tree\": \"87bc796d1993c52fb13ebd1a45edd7b0cc446af2\", \"complete\": true, \"files\": [{\"path\": \"codex-rs/hepta-bellman-operator/src/authenticated_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"c7ef304ad2cb5223c8379312e6764b908466632b\", \"size\": 7390}, {\"path\": \"codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"68eb8e297811a0b011d39b7cb9d73ae3785b34f1\", \"size\": 6091}, {\"path\": \"codex-rs/hepta-bellman-operator/src/lib_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"c013fdbff9150e16bfeea371e7e0584e6496f5c7\", \"size\": 4105}, {\"path\": \"codex-rs/hepta-bellman-operator/src/loaded_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"629b36757ff16637cd85030418afead577849dc5\", \"size\": 10248}, {\"path\": \"codex-rs/hepta-bellman-operator/src/reference_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"f24cb7d1a209a4657309ca5f9c2df60fdd78be8f\", \"size\": 11061}, {\"path\": \"codex-rs/hepta-bellman-operator/src/world_model_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58\", \"size\": 7872}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/citation_audit_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"98fdef27d0cedba15c6b354d580b0dd1baeab2f0\", \"size\": 9491}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/citation_confidence_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"5a8ce39273beb765ec5fa3798791644c7f60ce2e\", \"size\": 1187}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/durable_holdout_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"9c0f17040b4bac480f58b991f614f714f3ec62f1\", \"size\": 15328}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/fenced_holdout_file_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"80601a64c74d5eb08fa3bef05820a76aa15d845d\", \"size\": 17409}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/fenced_holdout_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"4cdfe5bc2a242dd9962e51e101e42f2bad503ca1\", \"size\": 8197}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/holdout_file_lock_unix_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"648be62d637de66e7b765dd09c195d84dd810b80\", \"size\": 448}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/lib_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"1249b4a50bc05f32bfec63ceb68494665a17eeb5\", \"size\": 4827}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"a0475e5638f7602ed235b49c911e3341583dfb1f\", \"size\": 10837}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/memory_citation_gate_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"1ba435be31a0038f0fdfbaea3c2f3de2896712cb\", \"size\": 15391}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"50d35f65931eeea7b3d69d4ef9e7b49ff6d2e4e3\", \"size\": 9423}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/ope_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"09ad24ba537f5f3237fe19a9db9adfe26d5df160\", \"size\": 10534}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/risk_budget_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"97f9d8920e3f13e44e7ed9434ab95319187c4008\", \"size\": 11778}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/self_evolution_rollback_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"d818eb614fd24c24424b21172036b03b91bce610\", \"size\": 8517}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/self_evolution_selection_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"6ad39ab03729be2066811ea999e4940430305e68\", \"size\": 9089}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/sequential_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"aacfd9ea2cf55815991097cd06c9e9ca2990e431\", \"size\": 17963}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/signed_qualification_e2e_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"e8ed7f314810d5a2e3a124e89e3ed2d48fe7f97f\", \"size\": 8849}, {\"path\": \"codex-rs/hepta-intelligence-eval/src/temporal_fold_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"b084eeb081040db2ade99357d80846267c8334e7\", \"size\": 6194}, {\"path\": \"codex-rs/hepta-intelligence-eval/tests/operator_claim.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"35a2f0f995cbafcf197d9dc500e53d65ebad7afd\", \"size\": 5920}, {\"path\": \"codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"d5bb2fcd262feead81536add997f5dd66917b90a\", \"size\": 5689}, {\"path\": \"codex-rs/hepta-intelligence/src/evaluated_shadow_test_support.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"aab3858ede613482b869f0684315068c6f13f20b\", \"size\": 23337}, {\"path\": \"codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"75d1029a2af9e87dd55aa0eb2297e0a1aea02f26\", \"size\": 19706}, {\"path\": \"codex-rs/hepta-intelligence/src/neuron_observation_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"a3d80793b453df22350901033548f0b17d4b26d1\", \"size\": 2341}, {\"path\": \"codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"fde4f1da35b01f75af6b1b0a876249b94b906e8d\", \"size\": 8652}, {\"path\": \"codex-rs/hepta-intelligence/src/pipeline_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"58691d4f8156eb862c04b5c3bfdb98dd04460dc7\", \"size\": 11332}, {\"path\": \"codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"9ff211c350b7b782a43d04c5f47dbd895f745623\", \"size\": 8031}, {\"path\": \"codex-rs/hepta-intelligence/src/plasticity_product_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"0a6b33e90532f4490fa1249e942e3bd485954a64\", \"size\": 24078}, {\"path\": \"codex-rs/hepta-intelligence/tests/cell_circuit_route.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"168102c901d183f2485810f7f2c22bf02a38d55d\", \"size\": 12401}, {\"path\": \"codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"817bd968c343c7841562e12a3a3497e92bf96aff\", \"size\": 15885}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/closure_v2_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"8f3c902d82daa65e77fff7e86f0a4b0ad54bcee7\", \"size\": 6319}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/dataset_revocation_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"de0a5d66ddf49155e66b5ce21c4f4945ad524f1d\", \"size\": 11759}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/invariant_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"e12bd347c25505004738dd6a30bafb1902992305\", \"size\": 4755}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"1ed6e455bc52b1f40eb714592df5d52ce0d8145e\", \"size\": 6107}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/lifecycle_producer_binding_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"e8f03a0adcd6ec7986fd92574060e2e705209da8\", \"size\": 5683}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/pft_boundary_candidate_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"fc3ca7705e2ed80ff54fd585be85df8572a83378\", \"size\": 17500}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/pinned_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"8ce2ae590be530c886f2f9c78884e01bc079208d\", \"size\": 13617}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/registry_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"b6eda8bfc10fe729c181c4e13affae4904e41afc\", \"size\": 6377}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/storage_budget_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"421a235372fe5b5e3f065c1174584268b919b12e\", \"size\": 4643}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/storage_lock_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"59d9ac7afa374b3ae31fd808f1e02f0137d422b2\", \"size\": 6034}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/storage_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"712b74507056f64d55a4e84b307089288ab2da0f\", \"size\": 18217}, {\"path\": \"codex-rs/hepta-learning-artifacts/src/test_support.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"7cbc608383e2dc83985fd1294e2e9f73d55026fa\", \"size\": 1211}, {\"path\": \"codex-rs/hepta-learning-ledger/examples/target_host_qualification.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"61c2527e300ca4a828e7d78903864b3916c2a72b\", \"size\": 15282}, {\"path\": \"codex-rs/hepta-learning-ledger/src/shadow_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"8ed45eda5bae9580ca6301788201838a629d202c\", \"size\": 7089}, {\"path\": \"codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"436b42ee783f50028c9210bb1f5774e0ec0c1926\", \"size\": 15896}, {\"path\": \"codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs\", \"mode\": \"100644\", \"type\": \"blob\", \"sha\": \"dc41111ed5077df4abe9210fae43a090a4f9e16e\", \"size\": 8026}]}\n"
+  },
+  "next_scope_metadata_output_note": "The next-scope metadata call completed normally. Response display exceeded remaining context; stored exit0 metadata was subsequently inspected. This was not source reading and added zero source semantic credit.",
+  "complete_source_segments": 69,
+  "rejected_source_segments": 0,
+  "cross_reference_segments": 7,
+  "cross_reference_credit": 0,
+  "repository_code_executed": false,
+  "tests_executed": false,
+  "H_called": false,
+  "git_refs_updated": false,
+  "live_main_followup": {
+    "commit": "dd25ea192c1be82044066706d38d894f74865ee6",
+    "old_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "paths": [
+      "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs",
+      "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs"
+    ],
+    "status": "separate follow-up after Batch22; not read or credited in Batch22"
+  }
+}

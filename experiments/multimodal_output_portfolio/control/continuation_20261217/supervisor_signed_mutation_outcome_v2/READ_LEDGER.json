@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.static-functional-patch.read-ledger.v2",
+  "coverage_note": "Inherited source reads are tied to immutable identities. No whole-repository coverage count added. Local materialization is tracked separately.",
+  "inherited_v1_delivery": {
+    "bytes": 12748,
+    "sha256": "358068a94f23b2359245c08fd71dee56ec4cd64553e7db3f7019faceefb47b6f",
+    "git_blob": "223bd290994b333cc3d7722015dc82cc980f0fad",
+    "normal_create": true,
+    "normal_full_fetch_equal": true
+  },
+  "inherited_v1_ledger_pin": {
+    "bytes": 6057,
+    "sha256": "f0436436aaf4e94ce70586befc432b05805be437991d16f3a9678b63b1b8d278",
+    "git_blob": "a79bd8aa0e07aaa80babde444b56edaede2b8e78"
+  },
+  "followup_reads": [
+    {
+      "path": "F18-01/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "git_blob": "a6abd840d58e0988e0fa0d9c9e5dedcda4a8728c",
+      "ranges": [
+        [
+          61,
+          117
+        ],
+        [
+          385,
+          550
+        ],
+        [
+          730,
+          1232
+        ]
+      ],
+      "note": "inherited whole original plus exact F18-01 changes retained"
+    },
+    {
+      "path": "F18-02-v1/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "git_blob": "2b38b335ca449b2b59bcf8f51910b183dfc3e84a",
+      "ranges": [
+        [
+          237,
+          285
+        ],
+        [
+          546,
+          731
+        ],
+        [
+          942,
+          993
+        ]
+      ],
+      "note": "precise writer and revision boundary"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/release.rs",
+      "git_blob": "394464915486a2e5e1db97bdd66d5c11a2a2bf31",
+      "ranges": [
+        [
+          95,
+          147
+        ],
+        [
+          169,
+          230
+        ],
+        [
+          245,
+          325
+        ],
+        [
+          474,
+          588
+        ]
+      ],
+      "note": "474-588 reread after prior output truncation"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "ranges": [
+        [
+          654,
+          869
+        ],
+        [
+          1058,
+          1223
+        ]
+      ],
+      "note": "1058-1117 reread from complete stored source after truncated output"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/signed_intent.rs",
+      "git_blob": "f6ef049a06e57cd523da4de40f6071fa34529abb",
+      "ranges": [
+        [
+          1,
+          100
+        ],
+        [
+          176,
+          310
+        ]
+      ],
+      "remaining": "inherited full v1 read"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
+      "git_blob": "520cd7408475663ef49261cbedfa6b7312edb9d8",
+      "ranges": [
+        [
+          1,
+          170
+        ]
+      ],
+      "basis": "inherited v1 full read; publication phases re-examined"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+      "bytes": 15622,
+      "sha256": "c669b78e2ab99c2d44735c375d0b18c8c9060d39ec4a8467d6d45dc5cb399a44",
+      "git_blob": "039992f36735a70d88f76937ec4152ec69e2d187",
+      "ranges": [
+        [
+          195,
+          366
+        ]
+      ],
+      "note": "other lines fetched but not credited as semantic read"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+      "git_blob": "6481483e862819f576c7d59e59d64ecc01d46b9c",
+      "ranges": [
+        [
+          1,
+          215
+        ],
+        [
+          351,
+          444
+        ],
+        [
+          1099,
+          1167
+        ],
+        [
+          1933,
+          2023
+        ]
+      ],
+      "remaining": "inherited full F18-01 read"
+    },
+    {
+      "path": "F18-01/codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "git_blob": "4d4876829b164c7650734aebb4cedaa1cd39a5eb",
+      "ranges": [
+        [
+          1,
+          235
+        ]
+      ],
+      "remaining": "inherited complete 445-line read"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/release_transaction.rs",
+      "git_blob": "6279e88abfe61e8ba1203814a557b5ea29ae099c",
+      "ranges": [
+        [
+          26,
+          88
+        ]
+      ],
+      "remaining": "inherited F18-01 coverage"
+    }
+  ],
+  "proposed_review": {
+    "supervisor": "Exact 1-block v1->v2 delta and combined F18-01 production diff read completely; unchanged bytes inherited by exact identity",
+    "outcome_tests": {
+      "bytes": 21965,
+      "sha256": "8eaaa9886006c269366d2bc9a9615afc8318f923aa5de9349a60e3b75c9672e8",
+      "git_blob": "97cbc97f4b6cedbb21e71d59ac204bd0482eeb3f",
+      "ranges": [
+        [
+          1,
+          480
+        ]
+      ],
+      "basis": "complete final source explicitly read in bounded tool outputs"
+    },
+    "daemon": "entire v1 postimage unchanged; production unchanged from baseline",
+    "signed_parent": "entire v1 postimage unchanged"
+  },
+  "published_preimage_full_fetch": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "ref": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+      "bytes": 55763,
+      "sha256": "1b755f85e9180237ce9692f2723296a8b2a72d2a9a83b68faaccd0eea9f61b79",
+      "git_blob": "a6abd840d58e0988e0fa0d9c9e5dedcda4a8728c",
+      "reported_blob": "a6abd840d58e0988e0fa0d9c9e5dedcda4a8728c",
+      "expected_known": true,
+      "expected_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+      "ref": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+      "bytes": 81351,
+      "sha256": "37ec2c144d0ef80afef4e45c7b3016036e1cdfd64905719f7102baeccec7767f",
+      "git_blob": "c24507c4cc5dc76e0c5b22f2f7823d1837e08aa8",
+      "reported_blob": "c24507c4cc5dc76e0c5b22f2f7823d1837e08aa8",
+      "expected_known": true,
+      "expected_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "ref": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+      "bytes": 17196,
+      "sha256": "b0678c81cb06690c156dc6d3dcc803f732b5801723f3ba806821c078c6d01a17",
+      "git_blob": "4d4876829b164c7650734aebb4cedaa1cd39a5eb",
+      "reported_blob": "4d4876829b164c7650734aebb4cedaa1cd39a5eb",
+      "expected_known": true,
+      "expected_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "ref": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+      "bytes": 62705,
+      "sha256": "aaf780f945bf45b9a0e6442c22fdee06f2c953efcc968d61141efe61b25bce16",
+      "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "reported_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "expected_known": true,
+      "expected_equal": true
+    }
+  ],
+  "execution": "Static text only. No project parsing/import, AST, compilation, formatting, Rust test, H, science, SQLite, or ref mutation."
+}

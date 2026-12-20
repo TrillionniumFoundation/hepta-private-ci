@@ -1,0 +1,4078 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "hia_q16_exact",
+  "functions": [
+    {
+      "name": "ndu_q16_exact",
+      "params": [
+        {
+          "name": "p",
+          "type": "u32"
+        },
+        {
+          "name": "a",
+          "type": "u32"
+        },
+        {
+          "name": "b",
+          "type": "u32"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "p",
+              "type": "u32"
+            },
+            {
+              "name": "a",
+              "type": "u32"
+            },
+            {
+              "name": "b",
+              "type": "u32"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "entry_q",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "p",
+                "entry_q"
+              ],
+              "out": [
+                {
+                  "name": "entry_p_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "a",
+                "entry_q"
+              ],
+              "out": [
+                {
+                  "name": "entry_a_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "b",
+                "entry_q"
+              ],
+              "out": [
+                {
+                  "name": "entry_b_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "entry_p_ok",
+                "entry_a_ok"
+              ],
+              "out": [
+                {
+                  "name": "entry_pa_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "entry_pa_ok",
+                "entry_b_ok"
+              ],
+              "out": [
+                {
+                  "name": "entry_all_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "entry_all_ok",
+            "then": {
+              "target": "body",
+              "args": [
+                "p",
+                "a",
+                "b"
+              ]
+            },
+            "else": {
+              "target": "invalid",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "body",
+          "params": [
+            {
+              "name": "body_p",
+              "type": "u32"
+            },
+            {
+              "name": "body_a",
+              "type": "u32"
+            },
+            {
+              "name": "body_b",
+              "type": "u32"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_zero",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_one",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_four_q2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 17179869184
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_d",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1125899906842624
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_du",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 137438953472
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_36q2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 154618822656
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c_rem_scale",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 8192
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_p"
+              ],
+              "out": [
+                {
+                  "name": "p64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_a"
+              ],
+              "out": [
+                {
+                  "name": "a64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "body_b"
+              ],
+              "out": [
+                {
+                  "name": "b64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "c_q",
+                "p64"
+              ],
+              "out": [
+                {
+                  "name": "q_minus_p",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "a64",
+                "b64"
+              ],
+              "out": [
+                {
+                  "name": "a_ge_b",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "a_ge_b",
+                "a64",
+                "b64"
+              ],
+              "out": [
+                {
+                  "name": "payoff_max",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "a_ge_b",
+                "b64",
+                "a64"
+              ],
+              "out": [
+                {
+                  "name": "payoff_min",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "payoff_max",
+                "payoff_min"
+              ],
+              "out": [
+                {
+                  "name": "payoff_diff",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "p64",
+                "a64"
+              ],
+              "out": [
+                {
+                  "name": "p_times_a",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "q_minus_p",
+                "b64"
+              ],
+              "out": [
+                {
+                  "name": "complement_times_b",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "p_times_a",
+                "complement_times_b"
+              ],
+              "out": [
+                {
+                  "name": "s_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "p64",
+                "q_minus_p"
+              ],
+              "out": [
+                {
+                  "name": "probability_product",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "payoff_diff",
+                "payoff_diff"
+              ],
+              "out": [
+                {
+                  "name": "payoff_diff_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "probability_product",
+                "payoff_diff_squared"
+              ],
+              "out": [
+                {
+                  "name": "n_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "s_numerator",
+                "c_q"
+              ],
+              "out": [
+                {
+                  "name": "mean_floor",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "s_numerator",
+                "c_q"
+              ],
+              "out": [
+                {
+                  "name": "mean_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "n_numerator",
+                "c_d"
+              ],
+              "out": [
+                {
+                  "name": "risk_floor",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "n_numerator",
+                "c_d"
+              ],
+              "out": [
+                {
+                  "name": "risk_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_four_q2",
+                "mean_remainder"
+              ],
+              "out": [
+                {
+                  "name": "scaled_mean_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "scaled_mean_remainder",
+                "risk_remainder"
+              ],
+              "out": [
+                {
+                  "name": "borrow_bool",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "borrow_bool",
+                "c_one",
+                "c_zero"
+              ],
+              "out": [
+                {
+                  "name": "borrow_u64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "mean_floor",
+                "risk_floor"
+              ],
+              "out": [
+                {
+                  "name": "ce_preborrow_floor",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "ce_preborrow_floor",
+                "borrow_u64"
+              ],
+              "out": [
+                {
+                  "name": "ce_floor",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "scaled_mean_remainder",
+                "risk_remainder"
+              ],
+              "out": [
+                {
+                  "name": "mean_rem_ge_risk_rem",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "mean_rem_ge_risk_rem",
+                "scaled_mean_remainder",
+                "risk_remainder"
+              ],
+              "out": [
+                {
+                  "name": "rem_max",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "mean_rem_ge_risk_rem",
+                "risk_remainder",
+                "scaled_mean_remainder"
+              ],
+              "out": [
+                {
+                  "name": "rem_min",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "rem_max",
+                "rem_min"
+              ],
+              "out": [
+                {
+                  "name": "rem_abs_difference",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "c_d",
+                "rem_abs_difference"
+              ],
+              "out": [
+                {
+                  "name": "rem_complement",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "mean_rem_ge_risk_rem",
+                "rem_abs_difference",
+                "rem_complement"
+              ],
+              "out": [
+                {
+                  "name": "ce_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit15_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32768
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "c_zero",
+                "bit15_value"
+              ],
+              "out": [
+                {
+                  "name": "bit15_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit15_trial",
+                "bit15_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit15_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit15_trial_squared",
+                "bit15_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit15_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit15_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit15_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit15_linear",
+                "bit15_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit15_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit15_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit15_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit15_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit15_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit15_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit15_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit15_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit15_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit15_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit15_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit15_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit15_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit15_floor_equal",
+                "bit15_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit15_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit15_floor_less",
+                "bit15_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit15_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit15_accept",
+                "bit15_trial",
+                "c_zero"
+              ],
+              "out": [
+                {
+                  "name": "bit15_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit14_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 16384
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit15_k",
+                "bit14_value"
+              ],
+              "out": [
+                {
+                  "name": "bit14_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit14_trial",
+                "bit14_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit14_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit14_trial_squared",
+                "bit14_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit14_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit14_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit14_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit14_linear",
+                "bit14_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit14_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit14_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit14_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit14_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit14_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit14_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit14_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit14_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit14_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit14_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit14_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit14_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit14_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit14_floor_equal",
+                "bit14_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit14_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit14_floor_less",
+                "bit14_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit14_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit14_accept",
+                "bit14_trial",
+                "bit15_k"
+              ],
+              "out": [
+                {
+                  "name": "bit14_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit13_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 8192
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit14_k",
+                "bit13_value"
+              ],
+              "out": [
+                {
+                  "name": "bit13_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit13_trial",
+                "bit13_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit13_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit13_trial_squared",
+                "bit13_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit13_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit13_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit13_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit13_linear",
+                "bit13_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit13_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit13_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit13_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit13_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit13_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit13_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit13_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit13_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit13_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit13_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit13_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit13_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit13_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit13_floor_equal",
+                "bit13_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit13_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit13_floor_less",
+                "bit13_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit13_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit13_accept",
+                "bit13_trial",
+                "bit14_k"
+              ],
+              "out": [
+                {
+                  "name": "bit13_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit12_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4096
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit13_k",
+                "bit12_value"
+              ],
+              "out": [
+                {
+                  "name": "bit12_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit12_trial",
+                "bit12_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit12_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit12_trial_squared",
+                "bit12_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit12_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit12_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit12_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit12_linear",
+                "bit12_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit12_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit12_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit12_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit12_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit12_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit12_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit12_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit12_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit12_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit12_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit12_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit12_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit12_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit12_floor_equal",
+                "bit12_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit12_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit12_floor_less",
+                "bit12_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit12_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit12_accept",
+                "bit12_trial",
+                "bit13_k"
+              ],
+              "out": [
+                {
+                  "name": "bit12_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit11_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2048
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit12_k",
+                "bit11_value"
+              ],
+              "out": [
+                {
+                  "name": "bit11_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit11_trial",
+                "bit11_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit11_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit11_trial_squared",
+                "bit11_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit11_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit11_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit11_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit11_linear",
+                "bit11_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit11_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit11_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit11_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit11_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit11_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit11_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit11_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit11_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit11_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit11_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit11_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit11_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit11_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit11_floor_equal",
+                "bit11_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit11_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit11_floor_less",
+                "bit11_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit11_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit11_accept",
+                "bit11_trial",
+                "bit12_k"
+              ],
+              "out": [
+                {
+                  "name": "bit11_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit10_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1024
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit11_k",
+                "bit10_value"
+              ],
+              "out": [
+                {
+                  "name": "bit10_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit10_trial",
+                "bit10_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit10_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit10_trial_squared",
+                "bit10_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit10_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit10_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit10_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit10_linear",
+                "bit10_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit10_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit10_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit10_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit10_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit10_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit10_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit10_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit10_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit10_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit10_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit10_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit10_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit10_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit10_floor_equal",
+                "bit10_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit10_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit10_floor_less",
+                "bit10_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit10_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit10_accept",
+                "bit10_trial",
+                "bit11_k"
+              ],
+              "out": [
+                {
+                  "name": "bit10_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit09_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 512
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit10_k",
+                "bit09_value"
+              ],
+              "out": [
+                {
+                  "name": "bit09_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit09_trial",
+                "bit09_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit09_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit09_trial_squared",
+                "bit09_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit09_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit09_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit09_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit09_linear",
+                "bit09_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit09_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit09_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit09_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit09_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit09_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit09_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit09_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit09_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit09_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit09_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit09_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit09_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit09_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit09_floor_equal",
+                "bit09_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit09_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit09_floor_less",
+                "bit09_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit09_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit09_accept",
+                "bit09_trial",
+                "bit10_k"
+              ],
+              "out": [
+                {
+                  "name": "bit09_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit08_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 256
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit09_k",
+                "bit08_value"
+              ],
+              "out": [
+                {
+                  "name": "bit08_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit08_trial",
+                "bit08_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit08_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit08_trial_squared",
+                "bit08_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit08_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit08_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit08_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit08_linear",
+                "bit08_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit08_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit08_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit08_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit08_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit08_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit08_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit08_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit08_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit08_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit08_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit08_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit08_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit08_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit08_floor_equal",
+                "bit08_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit08_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit08_floor_less",
+                "bit08_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit08_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit08_accept",
+                "bit08_trial",
+                "bit09_k"
+              ],
+              "out": [
+                {
+                  "name": "bit08_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit07_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 128
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit08_k",
+                "bit07_value"
+              ],
+              "out": [
+                {
+                  "name": "bit07_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit07_trial",
+                "bit07_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit07_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit07_trial_squared",
+                "bit07_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit07_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit07_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit07_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit07_linear",
+                "bit07_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit07_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit07_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit07_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit07_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit07_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit07_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit07_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit07_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit07_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit07_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit07_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit07_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit07_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit07_floor_equal",
+                "bit07_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit07_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit07_floor_less",
+                "bit07_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit07_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit07_accept",
+                "bit07_trial",
+                "bit08_k"
+              ],
+              "out": [
+                {
+                  "name": "bit07_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit06_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit07_k",
+                "bit06_value"
+              ],
+              "out": [
+                {
+                  "name": "bit06_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit06_trial",
+                "bit06_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit06_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit06_trial_squared",
+                "bit06_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit06_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit06_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit06_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit06_linear",
+                "bit06_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit06_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit06_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit06_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit06_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit06_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit06_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit06_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit06_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit06_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit06_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit06_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit06_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit06_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit06_floor_equal",
+                "bit06_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit06_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit06_floor_less",
+                "bit06_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit06_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit06_accept",
+                "bit06_trial",
+                "bit07_k"
+              ],
+              "out": [
+                {
+                  "name": "bit06_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit05_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit06_k",
+                "bit05_value"
+              ],
+              "out": [
+                {
+                  "name": "bit05_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit05_trial",
+                "bit05_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit05_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit05_trial_squared",
+                "bit05_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit05_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit05_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit05_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit05_linear",
+                "bit05_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit05_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit05_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit05_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit05_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit05_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit05_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit05_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit05_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit05_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit05_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit05_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit05_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit05_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit05_floor_equal",
+                "bit05_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit05_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit05_floor_less",
+                "bit05_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit05_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit05_accept",
+                "bit05_trial",
+                "bit06_k"
+              ],
+              "out": [
+                {
+                  "name": "bit05_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit04_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit05_k",
+                "bit04_value"
+              ],
+              "out": [
+                {
+                  "name": "bit04_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit04_trial",
+                "bit04_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit04_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit04_trial_squared",
+                "bit04_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit04_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit04_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit04_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit04_linear",
+                "bit04_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit04_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit04_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit04_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit04_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit04_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit04_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit04_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit04_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit04_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit04_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit04_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit04_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit04_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit04_floor_equal",
+                "bit04_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit04_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit04_floor_less",
+                "bit04_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit04_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit04_accept",
+                "bit04_trial",
+                "bit05_k"
+              ],
+              "out": [
+                {
+                  "name": "bit04_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit03_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit04_k",
+                "bit03_value"
+              ],
+              "out": [
+                {
+                  "name": "bit03_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit03_trial",
+                "bit03_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit03_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit03_trial_squared",
+                "bit03_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit03_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit03_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit03_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit03_linear",
+                "bit03_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit03_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit03_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit03_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit03_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit03_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit03_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit03_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit03_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit03_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit03_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit03_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit03_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit03_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit03_floor_equal",
+                "bit03_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit03_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit03_floor_less",
+                "bit03_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit03_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit03_accept",
+                "bit03_trial",
+                "bit04_k"
+              ],
+              "out": [
+                {
+                  "name": "bit03_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit02_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit03_k",
+                "bit02_value"
+              ],
+              "out": [
+                {
+                  "name": "bit02_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit02_trial",
+                "bit02_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit02_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit02_trial_squared",
+                "bit02_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit02_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit02_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit02_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit02_linear",
+                "bit02_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit02_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit02_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit02_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit02_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit02_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit02_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit02_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit02_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit02_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit02_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit02_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit02_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit02_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit02_floor_equal",
+                "bit02_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit02_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit02_floor_less",
+                "bit02_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit02_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit02_accept",
+                "bit02_trial",
+                "bit03_k"
+              ],
+              "out": [
+                {
+                  "name": "bit02_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit01_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit02_k",
+                "bit01_value"
+              ],
+              "out": [
+                {
+                  "name": "bit01_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit01_trial",
+                "bit01_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit01_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit01_trial_squared",
+                "bit01_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit01_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit01_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit01_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit01_linear",
+                "bit01_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit01_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit01_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit01_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit01_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit01_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit01_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit01_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit01_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit01_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit01_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit01_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit01_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit01_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit01_floor_equal",
+                "bit01_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit01_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit01_floor_less",
+                "bit01_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit01_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit01_accept",
+                "bit01_trial",
+                "bit02_k"
+              ],
+              "out": [
+                {
+                  "name": "bit01_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "bit00_value",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit01_k",
+                "bit00_value"
+              ],
+              "out": [
+                {
+                  "name": "bit00_trial",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit00_trial",
+                "bit00_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit00_trial_squared",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit00_trial_squared",
+                "bit00_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit00_trial_cubed",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "c_36q2",
+                "bit00_trial"
+              ],
+              "out": [
+                {
+                  "name": "bit00_linear",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "bit00_linear",
+                "bit00_trial_cubed"
+              ],
+              "out": [
+                {
+                  "name": "bit00_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "bit00_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit00_quotient",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.rem.checked",
+              "args": [
+                "bit00_numerator",
+                "c_du"
+              ],
+              "out": [
+                {
+                  "name": "bit00_unscaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "bit00_unscaled_remainder",
+                "c_rem_scale"
+              ],
+              "out": [
+                {
+                  "name": "bit00_scaled_remainder",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "bit00_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit00_floor_less",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "bit00_quotient",
+                "ce_floor"
+              ],
+              "out": [
+                {
+                  "name": "bit00_floor_equal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "bit00_scaled_remainder",
+                "ce_remainder"
+              ],
+              "out": [
+                {
+                  "name": "bit00_remainder_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "bit00_floor_equal",
+                "bit00_remainder_le"
+              ],
+              "out": [
+                {
+                  "name": "bit00_equal_and_le",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "bit00_floor_less",
+                "bit00_equal_and_le"
+              ],
+              "out": [
+                {
+                  "name": "bit00_accept",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "bit00_accept",
+                "bit00_trial",
+                "bit01_k"
+              ],
+              "out": [
+                {
+                  "name": "bit00_k",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "bit00_k"
+              ],
+              "out": [
+                {
+                  "name": "result_u32",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "result_u32"
+            ]
+          }
+        },
+        {
+          "id": "invalid",
+          "params": [],
+          "ops": [],
+          "term": {
+            "op": "trap",
+            "code": "bounds"
+          }
+        }
+      ]
+    }
+  ]
+}

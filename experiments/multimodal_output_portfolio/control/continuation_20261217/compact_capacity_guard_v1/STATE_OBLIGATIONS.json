@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.compact-capacity.guard-obligations.v1",
+  "healthy_state": "P_before=N_before+sum R_before <= 4096 implies P_after<=4096",
+  "legacy_state": "P_before>4096 permits only P_after<=P_before and N_after<=4096",
+  "reserve": {
+    "Pending": 3,
+    "Indeterminate": 2,
+    "Committed_unrehydrated": 1,
+    "Rejected_or_rehydrated": 0
+  },
+  "new_intent_delta_P": 4,
+  "extra_unknown_delta_P": 1,
+  "terminal_progress_delta_P": "0 or -1",
+  "exact_replay_delta_P": 0,
+  "physical_cap": 4096,
+  "legacy_debt_erased": false,
+  "suffix_protocol_implemented": false,
+  "old_UNKNOWN_reclassified": false,
+  "original_both_writers_bound": true,
+  "source_state": "static_candidate_Rust_gate_pending"
+}

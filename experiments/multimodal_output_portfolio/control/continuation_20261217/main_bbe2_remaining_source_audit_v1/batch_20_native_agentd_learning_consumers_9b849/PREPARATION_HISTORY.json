@@ -1,0 +1,100 @@
+{
+  "schema": "hepta-batch20-preparation-history-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "scope": "metadata/provenance only; no source/test/H/model/scientific execution",
+  "chronology": [
+    {
+      "stage": "selection",
+      "formal_accepted": 893,
+      "prior_batch19_candidate": 943,
+      "selection_preserved_original_bytes": true
+    },
+    {
+      "stage": "source_fetch_and_materialization",
+      "files": 50,
+      "bytes": 749409,
+      "normal_original_git_full_fetch": true
+    },
+    {
+      "stage": "semantic_read",
+      "accepted_complete_segments": 119,
+      "rejected_truncated_ids": [
+        "b20r040"
+      ],
+      "replacements": [
+        "b20r041",
+        "b20r042"
+      ],
+      "eof_bounded_id": "b20r081"
+    },
+    {
+      "stage": "prior_root_acceptance",
+      "formal_accepted": 943,
+      "normal_full_git_fetch": "5658dec400e6c43cc55337f7e4da0b37694b7bde"
+    },
+    {
+      "stage": "executor_offline",
+      "root_reported_websocket502_without_execution": true,
+      "continued_only_cached_source_and_normal_git": true,
+      "new_docs_at_that_stage_not_claimed_local": true
+    },
+    {
+      "stage": "checkpoint40",
+      "git_blob": "4cc9422a3df0e45612156d29e3cc9a36e6239290",
+      "normal_create_fullfetch_equal": true,
+      "local_written_at_original_checkpoint": false
+    },
+    {
+      "stage": "executor_restored",
+      "root_observation": "5c8874 exit0; key old bytes unchanged",
+      "agent_normal_local_metadata_inventory": "768431 exit0",
+      "original_source_refetch_required": false
+    },
+    {
+      "stage": "metadata_path_typo",
+      "exec": "7de4eb exit2",
+      "reason": "read-only rg used uppercase SOURCES; no source read credit",
+      "followup": "cffa12 exit0 confirmed lowercase sources"
+    },
+    {
+      "stage": "cross_reference",
+      "files": 2,
+      "narrow_visible_ranges": 8,
+      "new_coverage": 0
+    },
+    {
+      "stage": "freeze_candidate",
+      "formal_accepted": 943,
+      "candidate_union": 993,
+      "root_batch20_review_pending": true
+    }
+  ],
+  "nondispatch_events": [
+    {
+      "event": "Source acceptance/read tool call interrupted by ROOT acceptance message before dispatch; pending r008-r009 unchanged.",
+      "credit": 0
+    },
+    {
+      "event": "Call to accept r038 and read file16 lines501-756 aborted before dispatch on peer message; repeated once normally.",
+      "credit": 0
+    },
+    {
+      "event": "accept b20r113-b20r114, note file45, read file46 tail+47 prefix",
+      "status": "aborted before dispatch on ROOT workspace-restored message; no semantic credit from aborted call"
+    },
+    {
+      "event": "Read-only local pre-finalize metadata inventory aborted before dispatch on peer Q16 notice; repeated without source/semantic credit.",
+      "credit": 0
+    }
+  ],
+  "prior_erratum": {
+    "file": "batch_19_head_updates_checkpoint_recovery_9b849/ERRATUM_F18_ROSTER_ID_ZH.md",
+    "git_blob": "5d2f67bf5ff0c72a216ab262811fe8c35f78e301",
+    "bytes": 877,
+    "sha256": "f9436962033fe24f552d766393e9ee06185baac4d2553cab827f204cd7e24a01",
+    "correction": "Batch19 §6 roster F18-02 -> F18-03",
+    "old_report_and_delivery_unchanged": true
+  },
+  "scientific_or_project_code_executed": false,
+  "git_ref_changed": false
+}

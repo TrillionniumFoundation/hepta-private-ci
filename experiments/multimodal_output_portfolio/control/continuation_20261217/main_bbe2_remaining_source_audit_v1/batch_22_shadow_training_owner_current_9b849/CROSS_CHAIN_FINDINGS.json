@@ -1,0 +1,278 @@
+{
+  "schema": "hepta-batch22-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "new_functional_gaps": 1,
+  "findings": [
+    {
+      "id": "F22-01",
+      "new_functional_gap": true,
+      "classification": "ordinary async cancellation lifecycle correctness; static source finding",
+      "summary": "Five driver write sites advance next/Complete before write_all+flush await. Cancellation of a pending send future bypasses Err cleanup and can leave advanced local/run state. Full qualification closure has additional independent evidence requirements; no false full-closure conclusion or execution is asserted.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/driver.rs",
+          "git_blob": "690d684dc5151c0250ece07fb1fdeda4c692ef6b",
+          "ranges": [
+            [
+              189,
+              249
+            ],
+            [
+              312,
+              405
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/driver_tests.rs",
+          "git_blob": "fd8953e77bd0b46ebf12ca6762771e5273cc97b4",
+          "ranges": [
+            [
+              12,
+              81
+            ],
+            [
+              99,
+              135
+            ]
+          ]
+        }
+      ],
+      "minimal_design": "Pessimistically poison local and run stage immediately before the first write await; restore intended next and active run only after complete write and flush. Preserve durable pre-send records and uncertain-effect state, no automatic resend or token reuse.",
+      "implementation_applied": false,
+      "tests_executed": false
+    },
+    {
+      "id": "B22-TRAINING-CONSUMERS",
+      "new_functional_gap": false,
+      "classification": "positive implementation/test-source linkage with explicit fixture limits",
+      "summary": "Numeric fitted and encoded tabular payload has a fresh-process loader+predict test; other durability paths load two literal policy strings, and Lane E evaluation probabilities are manually constructed, not predictions produced by the fitted model.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+          "git_blob": "3d44ef849f169679db633160dd195e78226e2cb8",
+          "ranges": [
+            [
+              68,
+              93
+            ],
+            [
+              325,
+              414
+            ],
+            [
+              416,
+              524
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/support/durable_process.rs",
+          "git_blob": "3d6d49b1405d16426ec227d4f904cb5e9adbc385",
+          "ranges": [
+            [
+              227,
+              350
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs",
+          "git_blob": "7b4ce3c0103ca25d15668cd9cc6dfabefe5e4ad5",
+          "ranges": [
+            [
+              1,
+              2
+            ],
+            [
+              75,
+              123
+            ],
+            [
+              265,
+              414
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs",
+          "git_blob": "b01992c355c8bc4a1c37ce8198b4a0b0ec459f28",
+          "ranges": [
+            [
+              231,
+              308
+            ],
+            [
+              425,
+              498
+            ],
+            [
+              500,
+              608
+            ]
+          ]
+        }
+      ],
+      "tests_executed": false
+    },
+    {
+      "id": "B22-QUALIFICATION-SCOPE",
+      "new_functional_gap": false,
+      "classification": "evidence boundary",
+      "summary": "Frozen product/real protocol runners use deterministic local provider responses. Qualification DB checkpoints and seals are evidence artifacts, not numeric neural weights. We read source; no product runner or model was executed.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/runtime.rs",
+          "git_blob": "4d95a7653bbe65435dd0195703e7333fcc6b1221",
+          "ranges": [
+            [
+              20,
+              80
+            ],
+            [
+              246,
+              323
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/loopback.rs",
+          "git_blob": "1662217b9f152a28736e872c4f3216f6bd67675c",
+          "ranges": [
+            [
+              136,
+              209
+            ],
+            [
+              426,
+              474
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/product_database.rs",
+          "git_blob": "d89c1c4399f603eda8076ccea8cfe737f09baf50",
+          "ranges": [
+            [
+              27,
+              116
+            ],
+            [
+              122,
+              235
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/test_support.rs",
+          "git_blob": "a6247cafec0ebf94f7364afac09523bf358629f4",
+          "ranges": [
+            [
+              49,
+              120
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/src/report.rs",
+          "git_blob": "2537bb878a92fb9ac0dc73eb7118118d4b740d53",
+          "ranges": [
+            [
+              78,
+              115
+            ],
+            [
+              225,
+              359
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B22-OWNER-CURRENT",
+      "new_functional_gap": false,
+      "classification": "positive contract + explicit regression/visibility boundary",
+      "summary": "Historical ACK remains recovery evidence, not current eligibility. OwnerService current view rejects recovery_required. Independent reader is point-in-time, retains caller-supplied monotone floor and matches receipt phase >= RegistryDurable, not necessarily ACK. Do not claim every reader inherits service pending-ACK fence or that one view locks later effects.",
+      "references": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+          "git_blob": "ebace46b8634dc9e4e6a058a8c4deafa59625047",
+          "ranges": [
+            [
+              468,
+              706
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs",
+          "git_blob": "0fdd66d8da594f9a7fc5de4dae8f1d30ead7e279",
+          "ranges": [
+            [
+              81,
+              248
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs",
+          "git_blob": "d3147e70a1c8a144fa47cf700de11f870bc0b7cb",
+          "ranges": [
+            [
+              111,
+              304
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+          "git_blob": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e",
+          "ranges": [
+            [
+              35,
+              154
+            ],
+            [
+              223,
+              358
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "git_blob": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+          "ranges": [
+            [
+              162,
+              241
+            ],
+            [
+              527,
+              569
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+          "git_blob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+          "ranges": [
+            [
+              260,
+              347
+            ],
+            [
+              387,
+              397
+            ]
+          ]
+        }
+      ],
+      "new_defect_asserted": false,
+      "regression_proposal_only": true
+    }
+  ],
+  "whole_repository_audit_complete": false,
+  "execution": "static only"
+}

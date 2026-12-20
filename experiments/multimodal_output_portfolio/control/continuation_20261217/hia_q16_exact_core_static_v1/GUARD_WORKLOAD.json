@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hia.agent.workload.v1",
+  "cases": [
+    {
+      "function": "ndu_q16_exact",
+      "arguments": [
+        65537,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "ndu_q16_exact",
+      "arguments": [
+        0,
+        4294967295,
+        0
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "ndu_q16_exact",
+      "arguments": [
+        65536,
+        0,
+        65537
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    }
+  ],
+  "warmup_iterations": 0,
+  "repetitions": 1
+}

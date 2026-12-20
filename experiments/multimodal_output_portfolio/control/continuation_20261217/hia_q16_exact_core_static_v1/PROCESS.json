@@ -1,0 +1,158 @@
+{
+  "schema": "hia_q16_exact_core_static_v1_process",
+  "status": "STATIC_REQUEST_FROZEN_NOT_DISPATCHED_BY_THIS_AGENT",
+  "sole_launcher": "ROOT",
+  "input_manifest": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/INPUT.json",
+    "bytes": 5061,
+    "sha256": "f04504b35f96b42d42b86772fb3f0205fe1f756eede175aa4901652213b96e92",
+    "git_blob": "601ef437294e6277e03707683620f4d359354f38"
+  },
+  "metadata_generator": {
+    "already_completed_once": true,
+    "normal_chunk": "837bc2",
+    "must_not_rerun_to_replace_existing_generated_Core": true
+  },
+  "reference_once": {
+    "purpose": "Produce exact Fraction expected values for the original fourteen valid cases only",
+    "command_argv": [
+      "/usr/bin/taskset",
+      "-c",
+      "0",
+      "/usr/bin/nice",
+      "-n",
+      "15",
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/fraction_reference.py",
+      "--menu",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/FIXED_MENU.json",
+      "--core",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/metadata_one/CORE.json",
+      "--out-dir",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/oracle_actual_one"
+    ],
+    "exec_request": {
+      "cmd": "'/usr/bin/taskset' '-c' '0' '/usr/bin/nice' '-n' '15' '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-B' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/fraction_reference.py' '--menu' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/FIXED_MENU.json' '--core' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/metadata_one/CORE.json' '--out-dir' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/oracle_actual_one'",
+      "workdir": "/",
+      "shell": "/bin/bash",
+      "login": false,
+      "max_output_tokens": 10000,
+      "yield_time_ms": 1000
+    },
+    "input_pins": {
+      "source": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/fraction_reference.py",
+        "bytes": 9815,
+        "sha256": "5742e45f0559223be38f57b032d886e048f912bbe16e79ac533b67a482ae498b",
+        "git_blob": "f634f5da42d7c85605dd5f36fc2c3edbfa263d03"
+      },
+      "core": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/metadata_one/CORE.json",
+        "bytes": 100655,
+        "sha256": "bb265d3b7e4cf70a552f527059ca84949a60627ed2a061552052f2dfe4b59a0c",
+        "git_blob": "3ee019b1a4d479e3f4d698a9a676e68832e712f9"
+      },
+      "menu": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_compare_static_review_v1/FIXED_MENU.json",
+        "bytes": 4139,
+        "sha256": "059f3c17613389706b94e5a969f62b21b47036023e9436c31e994bd1a148b0b2",
+        "git_blob": "5ea057186c844b6672d70ce05b6fad418dcd83ef"
+      },
+      "budget": {
+        "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/WORK_BUDGET.json",
+        "bytes": 2612,
+        "sha256": "80ef7aebf36a48ad782f47a1c2b7a7cad6cb19f877ef7edb2470fb58bf06c68d",
+        "git_blob": "d52bcdff3dc5f8e86994dfcfb29fc7271fbd2503"
+      }
+    },
+    "preflight": [
+      "Read complete immutable source and fixed menu",
+      "Verify INPUT and all source/Core/menu/budget/runtime bytes and SHA256",
+      "Require oracle_actual_one absent; never overwrite a prior prefix or terminal",
+      "Confirm 14 valid cases, 224 bisection comparisons, 309 exact polynomial evaluations, original constants and budgets"
+    ],
+    "runtime_pin": {
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "minimum_allowed_cpu": 0
+    },
+    "outputs": [
+      "ADMISSION.json",
+      "EXPECTED_WORKLOAD.json",
+      "ORACLE_CERTIFICATES.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "failure_prefix": "Already written outputs plus FAILURE.json when catchable; abnormal terminal remains failure/unknown, never inferred success",
+    "normal_reception": "Retain actual process terminal exit0, all complete output bytes, manifest, source/input postimages and the fixed counters. RESULT text alone is not terminal evidence.",
+    "scientific_model_or_GPU_calls": 0,
+    "native_or_H_calls": 0
+  },
+  "native_phase": {
+    "not_an_HIA_API_request": true,
+    "actual_call_owner": "ROOT",
+    "source_core": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/metadata_one/CORE.json",
+      "bytes": 100655,
+      "sha256": "bb265d3b7e4cf70a552f527059ca84949a60627ed2a061552052f2dfe4b59a0c",
+      "git_blob": "3ee019b1a4d479e3f4d698a9a676e68832e712f9"
+    },
+    "future_workload": "Use the actual accepted EXPECTED_WORKLOAD.json; do not prefill analytic expected fields as native observations.",
+    "guard_workload": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/GUARD_WORKLOAD.json",
+      "bytes": 628,
+      "sha256": "4dc261b3db641d479edf56cb71f3190dadfd27e6873384993e740aa1f5728b86",
+      "git_blob": "4e1b98808b2a887437285e0ace70003f20323af0"
+    },
+    "actual_invocation_and_artifact_bindings": null,
+    "required_separation": [
+      "Core admission",
+      "actual finite native returns or traps",
+      "encoding evidence",
+      "mathematical integer algorithm proof",
+      "independent whole-domain native lowering_refinement is outside the 64-op profile for this 284-op kernel"
+    ],
+    "runtime_budget_and_baseline_candidate_counts": "ROOT freezes against the live API and records actual counts; this package does not guess them."
+  },
+  "receiver_phase": {
+    "source": {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/receive_native.py",
+      "bytes": 15714,
+      "sha256": "f9a08c085ae749cccd7da8fe8767235ef2ac921094aa358a911a621fa7d0bd75",
+      "git_blob": "ce6daed890cdbddc8603609ae1360bc4a1b7d001"
+    },
+    "actual_bindings": null,
+    "launch_request": null,
+    "reason_not_yet_bound": "There are no native originals or actual field pointers yet. ROOT must freeze the exact actual input bindings SHA before one receiver launch.",
+    "argv_pattern": [
+      "<same pinned Python>",
+      "-B",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/receive_native.py",
+      "--bindings",
+      "<ROOT frozen absolute actual bindings path>",
+      "--bindings-sha256",
+      "<ROOT actual bindings SHA256>",
+      "--out-dir",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/hia_q16_exact_core_static_v1/receiver_actual_one"
+    ],
+    "required_bindings_state": "FROZEN_ACTUAL_ROOT_BINDINGS",
+    "no_import_oracle_Core_HIA": true,
+    "no_new_inverse_searches": true,
+    "valid_cases": 14,
+    "optional_guards_must_be_all_three_or_explicit_NOT_OBSERVED": true,
+    "expected_polynomial_evaluations": 29,
+    "output_names": [
+      "ADMISSION.json",
+      "EXACT_CASE_RECEPTION.json",
+      "RESULT.json",
+      "READBACK.json",
+      "MANIFEST.json"
+    ]
+  },
+  "relocation": "A different executor/runtime needs a separately frozen ROOT launch/materialization record before first execution, with byte-identical sources/menu/Core and unchanged arithmetic/menu/resource limits. This is not permission to replay an already dispatched job.",
+  "automation_or_recurrence_created": false,
+  "Git_ref_writes_by_this_agent": 0
+}

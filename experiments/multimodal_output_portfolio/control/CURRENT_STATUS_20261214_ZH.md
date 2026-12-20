@@ -1,7 +1,11 @@
 # 多模态 NDU 当前状态
 
-正式完整审阅943/12,636。实际Torch原作业1a29461e12c-d253-17a正常完成，ROOT51,520 checks。candidate continuous/fine64质量32/32，Hamilton16为31/32，失败保留。连续时间36案例实验与共享参数桥本地功能验证完成；后者6 passed/2 Torch skipped。running-reward为静态设计，Q16整数核原生验证接续。
+固定main9b849ab60cb26677831b3fcac409317093e9585e正式完整审阅1093/12,636；新main dd25ea192c1be82044066706d38d894f74865ee6的4个变化路径另行完整审阅，未宣称全仓完成。
 
-生产PR8686/8692/8698已推；原Rust/CI未记通过。前批冻结实例NDU下界0.6327432383421002228、上界0.6437773355771874843，间隔上界0.0110340972350872615；与旧index3实际结果分列。
+阶段效用三Jacobian实现已实际执行：14项测试通过、15个预定图请求全部按约定返回或拒绝，ROOT245项独立检查。Encoder近似充分性给出E_k递推与2E_0+epsilon_policy策略损失条件界，已独立审阅。Q16多层误差与时间网格预算补齐；HIA原native作业仍UNKNOWN，未宣称全域验证。
 
-完整报告：continuation_20261217/publication_actual_torch_and_stochastic_v1/PROGRESS_ZH.md。全部原件：continuation_20261217/actual_torch_v5_reception_v1/。
+Supervisor c7261cbc默认164/164通过；production-authority选择门10/10通过，保留2项首次超时和重试记录；同两项串行复核2/2通过。Memory22ec11cf原gate为306通过、1失败、1超时；两项夹具修订43d66a70及Compact容量补丁29d8fb29已发布，正在接入原生门。GitHub CI／合并按原状态保留。
+
+完整145文件自然媒体bank字节已核验，真实共享参数mean/NDU对照正在接入。Kaggle当前不可用，Colab原作业UNKNOWN；使用已核验桌面后备路径。实际index3的Hamilton16 video失败及原冻结实例最优值间隔均保留。
+
+本批完整进展与证据索引：continuation_20261217/publication_rate_encoder_native_v1/PROGRESS_ZH.md。前批实际Torch及连续时间原件保留在对应目录。

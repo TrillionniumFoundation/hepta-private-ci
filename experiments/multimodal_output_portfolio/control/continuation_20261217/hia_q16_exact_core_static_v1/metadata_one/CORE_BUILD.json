@@ -1,0 +1,82 @@
+{
+  "schema": "hia_q16_exact_core_metadata_build_v1",
+  "status": "CORE_JSON_CONSTRUCTED_NO_CORE_OR_ORACLE_EXECUTION",
+  "source_sha256": "be0f1a36e18fc0ae98c778a0b6515a77da8b207d67764c86288fbd54ea220585",
+  "core_sha256": "bb265d3b7e4cf70a552f527059ca84949a60627ed2a061552052f2dfe4b59a0c",
+  "core_bytes": 100655,
+  "menu_sha256": "059f3c17613389706b94e5a969f62b21b47036023e9436c31e994bd1a148b0b2",
+  "live_contract_local_files": [
+    {
+      "name": "CORE_LANGUAGE_PART1.md",
+      "bytes": 16385,
+      "sha256": "cfb1bdaac0199e8a4288063d1c07b68e4fdddec6fbec310939099e0b60601d91"
+    },
+    {
+      "name": "BACKEND.json",
+      "bytes": 1844,
+      "sha256": "570b70a1ed35b8e61057d135730e81a86fe19a005d6ce194e303ebb90cc53f1b"
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 2330,
+      "sha256": "b896957f7cdf7894c5420ccbe5f78f41f8c93743de16d95bacecdd6dbdba6c7e"
+    },
+    {
+      "name": "WORKLOAD_SCHEMA.json",
+      "bytes": 1009,
+      "sha256": "2ea49753d2ac8988e510c1e69b045443a305f9fb3e2dabc9f75039ea0d2b92ca"
+    },
+    {
+      "name": "TARGET.json",
+      "bytes": 257,
+      "sha256": "8c85ce876ef967d602c3e78eeb26151f51d20bc870273db94907455bb5c75a10"
+    }
+  ],
+  "independent_native_profile_operation_cap": 64,
+  "not_an_independent_native_refinement_result": true,
+  "scope": "JSON construction and symbolic structure inspection only",
+  "checks": {
+    "block_count": 3,
+    "function_count": 1,
+    "instruction_count": 284,
+    "opcode_counts": {
+      "bool.and": 18,
+      "bool.or": 16,
+      "compare.eq": 16,
+      "compare.ge": 2,
+      "compare.le": 19,
+      "compare.lt": 17,
+      "const": 25,
+      "int.add.checked": 33,
+      "int.cast": 4,
+      "int.div.checked": 18,
+      "int.mul.checked": 70,
+      "int.rem.checked": 18,
+      "int.sub.checked": 6,
+      "select": 22
+    },
+    "ssa_definition_count": 290,
+    "greedy_stage_count": 16,
+    "stage_names": [
+      "bit15_k",
+      "bit14_k",
+      "bit13_k",
+      "bit12_k",
+      "bit11_k",
+      "bit10_k",
+      "bit09_k",
+      "bit08_k",
+      "bit07_k",
+      "bit06_k",
+      "bit05_k",
+      "bit04_k",
+      "bit03_k",
+      "bit02_k",
+      "bit01_k",
+      "bit00_k"
+    ],
+    "all_core_arithmetic_unevaluated": true,
+    "symbolic_names_and_edges_only": true,
+    "native_validation_or_lowering_proof": false
+  }
+}

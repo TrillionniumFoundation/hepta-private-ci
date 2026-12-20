@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.encoder-sufficiency.static-peer-delivery.v1",
+  "root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_peer_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "static_peer_complete_three_Q16_clarifications_required",
+  "payloads": [
+    {
+      "path": "REVIEW_ZH.md",
+      "bytes": 8063,
+      "sha256": "f95099134dbe7416d1ddda1062ab0de0a095bf981cbc87578f73931c1e691efb",
+      "git_blob": "9ad9df9769168eb0dfa2a7c391ae18971d1c7533",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "SOURCES.json",
+      "bytes": 1150,
+      "sha256": "7698498ec8a590c2a042ad28e9120a96e2d20b209b4a3c5e308a6887ea792a74",
+      "git_blob": "101fbd56b3ca7d51a99d22c27003e02d8d06c8b9",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "REVIEW_RESULT.json",
+      "bytes": 3013,
+      "sha256": "370e43b88d117f79357d87089c8e8025194da299aabced024afdde5819aee51c",
+      "git_blob": "17c7b0d3bfd40e520aea36272dcc8c681895150a",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    }
+  ],
+  "payload_files": 3,
+  "payload_bytes": 12226,
+  "originals": [
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_v1/THEORY_ZH.md",
+      "bytes": 12001,
+      "sha256": "7a1a0e3d671aaf0cd9712352ab8894c64c935e42188d130e215efdf8769cba55",
+      "git_blob": "6ae88b2516f7edcecd2cb64a51d058136fbb0ad6",
+      "lines": 154,
+      "read": "whole",
+      "initial_blob_fetch": "normal NOT_FOUND 404; source was supplied as local working file",
+      "normal_local_read": true,
+      "normal_immutable_copy_create": true,
+      "normal_full_fetch_equal": true,
+      "source_file_modified": false
+    },
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_v1/Q16_DEPTH_AND_TIME_GRID_ZH.md",
+      "bytes": 4916,
+      "sha256": "f79b369a336b51c1fcfdbcfdf1ad80a6cf667c4f366c57f82800c34abe944af0",
+      "git_blob": "4e98b8405e36a198c6b5b939dedbd5370bad8a28",
+      "lines": 58,
+      "read": "whole",
+      "initial_blob_fetch": "normal NOT_FOUND 404; source was supplied as local working file",
+      "normal_local_read": true,
+      "normal_immutable_copy_create": true,
+      "normal_full_fetch_equal": true,
+      "source_file_modified": false
+    }
+  ],
+  "local_normal": {
+    "chunk_id": "25a4c7",
+    "exit_code": 0,
+    "receipt": {
+      "status": "normal_metadata_only",
+      "files": 3,
+      "bytes": 12226,
+      "proof": [
+        {
+          "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_peer_v1/REVIEW_ZH.md",
+          "bytes": 8063,
+          "sha256": "f95099134dbe7416d1ddda1062ab0de0a095bf981cbc87578f73931c1e691efb",
+          "git_blob": "9ad9df9769168eb0dfa2a7c391ae18971d1c7533"
+        },
+        {
+          "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_peer_v1/SOURCES.json",
+          "bytes": 1150,
+          "sha256": "7698498ec8a590c2a042ad28e9120a96e2d20b209b4a3c5e308a6887ea792a74",
+          "git_blob": "101fbd56b3ca7d51a99d22c27003e02d8d06c8b9"
+        },
+        {
+          "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_peer_v1/REVIEW_RESULT.json",
+          "bytes": 3013,
+          "sha256": "370e43b88d117f79357d87089c8e8025194da299aabced024afdde5819aee51c",
+          "git_blob": "17c7b0d3bfd40e520aea36272dcc8c681895150a"
+        }
+      ]
+    }
+  },
+  "mathematical_result": "Main conditional encoder theorem, TV/W1 constants, policy 2E bound, hard-constraint counterexample, fixed-grid Q16 depth and time-refinement sufficient budgets are valid under stated hypotheses.",
+  "required_corrections": [
+    "extra leaf rounding: require downward ordering to retain one-sided lower bound, otherwise use absolute error",
+    "shortest root-to-leaf depth rho^d_min is a valid conservative leaf-discount factor; longest depth d_max controls internal quantization sum",
+    "sum of CE child derivatives is 1; sum for full implicit T is 1/F'<=8/9"
+  ],
+  "original_text_modified": false,
+  "numerical_evidence_or_previous_job_status_reclassified": false,
+  "execution": {
+    "scientific": false,
+    "numerical_experiment": false,
+    "AST": false,
+    "import": false,
+    "Rust": false,
+    "SQLite": false,
+    "H": false,
+    "refs": false
+  },
+  "next_step": "ROOT revises original text in a new reviewed identity; continue Compact guard separately"
+}

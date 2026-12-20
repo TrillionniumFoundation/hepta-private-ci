@@ -1,0 +1,117 @@
+{
+  "baseline_commit": "22ec11cfaaa94a6660bd846a63fa7315ef244764",
+  "method": "Static source reading plus full byte acquisition; no source execution. Full immutable acquisition is not counted as new semantic full-file review.",
+  "source_reads": [
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs",
+      "blob": "15af2eb7ccaa7a4548622a19dee63ffec56869b8",
+      "ranges": [
+        [
+          1,
+          245
+        ]
+      ],
+      "post_full_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "blob": "38195d147db10f80c5f8cda1914c58df3b6c52a1",
+      "ranges": [
+        [
+          1,
+          90
+        ],
+        [
+          1951,
+          2003
+        ],
+        [
+          2879,
+          2953
+        ]
+      ],
+      "inherited_prior_full_read": "f16_02_lease_registry_capacity_v1",
+      "current_complete_edited_function_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "blob": "b8cc260f0b50ef8a0f119da2d6af6b992d01e570",
+      "ranges": [
+        [
+          3412,
+          3678
+        ],
+        [
+          5138,
+          5184
+        ]
+      ],
+      "additional": "GENESIS constant, LocalLeaseBinding fields/new, LocalLeaseState strings, digest_parts; no production modification"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+      "blob": "f84f3beaab57d95e1e88463c30aecb6848826718",
+      "ranges": [
+        [
+          1,
+          55
+        ],
+        [
+          908,
+          1108
+        ],
+        [
+          1130,
+          1656
+        ],
+        [
+          1675,
+          1759
+        ],
+        [
+          1824,
+          1940
+        ]
+      ],
+      "additional": "Relevant original append/load/digest/witness and migration validation chain"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/framing.rs",
+      "blob": "cab115c3246c0dfc2f0f262e0cf536c38b0f9878",
+      "ranges": [
+        [
+          1,
+          44
+        ]
+      ]
+    }
+  ],
+  "migrations_full": [
+    {
+      "path": "0010_logical_turn_registry.sql",
+      "bytes": 6248,
+      "sha256": "ae74af600eed253e088ac54ad6a8bf4ecf5e0a3aae99a8252a3cef9df82d2046",
+      "git_blob": "16a0aec7def811acba72102f3c51a4eb6b73015a"
+    },
+    {
+      "path": "0005_local_lease_outbox.sql",
+      "bytes": 6790,
+      "sha256": "a6bdc1d4d8cbc569e134bfc944428e1a8b9323661629186cb11a980294a83527",
+      "git_blob": "e740740ad241685c6118924dcfa25ead14eb63c4"
+    },
+    {
+      "path": "0007_local_lease_compact_binding.sql",
+      "bytes": 2299,
+      "sha256": "ae0682c0c106405023c37ab6f456a02f4f9875d8514bdcf5e032e7c7f051b208",
+      "git_blob": "ec3aa77dd08067904ac72e9c1624024ed3bd1d91"
+    }
+  ],
+  "guidance": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "inherited": "Already fully read. Narrow large-file change justification in REVIEW; original formatter/test gate remains ROOT-only."
+  },
+  "retrieval_notes": [
+    "One initial local production JSON read was output-truncated and was not treated as full source. Exact sources were subsequently fetched normally at fixed parent and checked by SHA.",
+    "An attempted parent progress message was aborted before dispatch; it was not a delivered update."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.root.signed-mutation-publication.v2",
+  "PR": 8698,
+  "commit": "4aa4f673feb7db16e9a1f8621d69197572f8033b",
+  "tree": "de8d86fb0c33f7338f3c313e2629dd4b723d274b",
+  "parent": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+  "normal_four_postimages": true,
+  "normal_patch_replay_chunk": "961304",
+  "normal_patch_replay_checks": 26,
+  "Rust_tests_completed": false,
+  "original_observations": {
+    "f18v2_root_preflight_0": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"ref\":\"refs/heads/fix/supervisor-grant-slot-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvZml4L3N1cGVydmlzb3ItZ3JhbnQtc2xvdC03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/supervisor-grant-slot-722d2987\",\"object\":{\"sha\":\"1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/1f8ea27f6ffeb9be602c4a089c677d98746add14\"}}",
+          "title": "supervisor-grant-slot-722d2987",
+          "modified_date": null,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987",
+          "display_title": "supervisor-grant-slot-722d2987",
+          "structuredContent": {
+            "title": "supervisor-grant-slot-722d2987",
+            "content": "{\"ref\":\"refs/heads/fix/supervisor-grant-slot-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvZml4L3N1cGVydmlzb3ItZ3JhbnQtc2xvdC03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/supervisor-grant-slot-722d2987\",\"object\":{\"sha\":\"1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/1f8ea27f6ffeb9be602c4a089c677d98746add14\"}}",
+            "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987"
+          }
+        },
+        "isError": false
+      }
+    },
+    "f18v2_tree_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "sha": "de8d86fb0c33f7338f3c313e2629dd4b723d274b"
+      },
+      "isError": false
+    },
+    "f18v2_commit_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "sha": "4aa4f673feb7db16e9a1f8621d69197572f8033b"
+      },
+      "isError": false
+    },
+    "f18v2_commit_readback": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "{\"sha\":\"4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"node_id\":\"C_kwDOTrgxoNoAKDRhYTRmNjczZmViN2RiMTZlOWExZjg2MjFkNjkxOTc1NzJmODAzM2I\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T17:46:13Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T17:46:13Z\"},\"tree\":{\"sha\":\"de8d86fb0c33f7338f3c313e2629dd4b723d274b\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/de8d86fb0c33f7338f3c313e2629dd4b723d274b\"},\"message\":\"fix(supervisor): retain recovery after ambiguous signed intent publication\\n\\nAdvance the validated revision before attempting durable intent publication, retain the live recovery gate on Prepared or Queued writer errors, and return the existing indeterminate outcome. Preserve authority, admission, lifecycle journals, and best-effort recovery evidence.\\n\\nAdd ordinary writer-result regression cases, fresh signed retry checks, and cold recovery checks only when a new durable witness exists. Rust gates remain pending at this source publication.\",\"parents\":[{\"sha\":\"1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1f8ea27f6ffeb9be602c4a089c677d98746add14\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+        "title": "4aa4f673feb7db16e9a1f8621d69197572f8033b",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b",
+        "display_title": "4aa4f673feb7db16e9a1f8621d69197572f8033b",
+        "structuredContent": {
+          "title": "4aa4f673feb7db16e9a1f8621d69197572f8033b",
+          "content": "{\"sha\":\"4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"node_id\":\"C_kwDOTrgxoNoAKDRhYTRmNjczZmViN2RiMTZlOWExZjg2MjFkNjkxOTc1NzJmODAzM2I\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T17:46:13Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T17:46:13Z\"},\"tree\":{\"sha\":\"de8d86fb0c33f7338f3c313e2629dd4b723d274b\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/de8d86fb0c33f7338f3c313e2629dd4b723d274b\"},\"message\":\"fix(supervisor): retain recovery after ambiguous signed intent publication\\n\\nAdvance the validated revision before attempting durable intent publication, retain the live recovery gate on Prepared or Queued writer errors, and return the existing indeterminate outcome. Preserve authority, admission, lifecycle journals, and best-effort recovery evidence.\\n\\nAdd ordinary writer-result regression cases, fresh signed retry checks, and cold recovery checks only when a new durable witness exists. Rust gates remain pending at this source publication.\",\"parents\":[{\"sha\":\"1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/1f8ea27f6ffeb9be602c4a089c677d98746add14\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1f8ea27f6ffeb9be602c4a089c677d98746add14\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b"
+        }
+      },
+      "isError": false
+    },
+    "f18v2_update_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    },
+    "f18v2_ref_after": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "{\"ref\":\"refs/heads/fix/supervisor-grant-slot-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvZml4L3N1cGVydmlzb3ItZ3JhbnQtc2xvdC03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/supervisor-grant-slot-722d2987\",\"object\":{\"sha\":\"4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b\"}}",
+        "title": "supervisor-grant-slot-722d2987",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987",
+        "display_title": "supervisor-grant-slot-722d2987",
+        "structuredContent": {
+          "title": "supervisor-grant-slot-722d2987",
+          "content": "{\"ref\":\"refs/heads/fix/supervisor-grant-slot-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvZml4L3N1cGVydmlzb3ItZ3JhbnQtc2xvdC03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/supervisor-grant-slot-722d2987\",\"object\":{\"sha\":\"4aa4f673feb7db16e9a1f8621d69197572f8033b\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4aa4f673feb7db16e9a1f8621d69197572f8033b\"}}",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/supervisor-grant-slot-722d2987"
+        }
+      },
+      "isError": false
+    }
+  }
+}

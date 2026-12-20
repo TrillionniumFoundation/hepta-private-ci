@@ -1,0 +1,519 @@
+{
+  "schema": "hepta-batch20-cross-chain-findings-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "findings": [
+    {
+      "id": "F20-01",
+      "kind": "ordinary_functional_readiness_defect_static",
+      "title": "关键 cognitive owner 运行中失效后 readiness 缓存未随 handle 撤除",
+      "status": "SOURCE_CONFIRMED_NOT_EXECUTED",
+      "new_vs_prior": "本批新确认的 agentd 可用性一致性问题；不同于 F19 supervisor 持久取消/cleanup owner，也不重复 F16 capacity 或 F18-03 roster 容量问题。",
+      "claim": "cognitive_error_response 对 Unavailable/Corrupt 执行 self.cognitive.take 后返回 unavailable，但不撤销 critical_stores_ready/admission_open。Health 与 SessionIngress 使用缓存 flags；启动时才从 handle 初始化 prerequisite，generation monitor 不检查失效后的 cognitive handle。因而该普通错误分支可能留下 required cognitive owner 已缺失而 Health 仍 ready 的状态。run/plasticity 的准入 helper 又弱于完整 readiness，修复不能仅改变 Health 输出。",
+      "limits": "静态调用链确认；没有项目运行、故障注入或外部复现。不推断线上发生、授权绕过或已执行下游工作。可选 automation store 和外部 federation owner 的 outage 语义必须保留，不能一并降为 critical failure。",
+      "minimal_remedy": "增加 owner-local 的 critical cognitive unavailable transition，使 cached critical/admission、SessionIngress、fresh run/plasticity 准入一致关闭，保留原 generation/lease/reconciliation/UNKNOWN 事实；显式正常恢复或重启后才重新具备准入条件。不用无理由的 generation fencing 代替 availability 状态设计。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/state_control.rs",
+          "git_blob": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8",
+          "ranges": [
+            [
+              82,
+              85
+            ],
+            [
+              148,
+              204
+            ],
+            [
+              253,
+              305
+            ],
+            [
+              436,
+              486
+            ],
+            [
+              1037,
+              1058
+            ],
+            [
+              1147,
+              1171
+            ],
+            [
+              1224,
+              1236
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/state.rs",
+          "git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+          "ranges": [
+            [
+              378,
+              464
+            ],
+            [
+              490,
+              519
+            ],
+            [
+              591,
+              635
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime.rs",
+          "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+          "ranges": [
+            [
+              190,
+              211
+            ],
+            [
+              240,
+              307
+            ],
+            [
+              441,
+              485
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "git_blob": "f8c0ab649059308c6abb72be7a68b4d805075b1f",
+          "ranges": [
+            [
+              1293,
+              1313
+            ],
+            [
+              1372,
+              1445
+            ],
+            [
+              1447,
+              1732
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-02",
+      "kind": "positive_numeric_consumer_and_encoder_scope",
+      "title": "已有真实数值 head/pen/ranker 消费者，但输入、训练和授权范围各异",
+      "status": "STATIC_SOURCE_AND_TEST_DEFINITIONS_ONLY",
+      "claim": "native_task_head 从 manifest/weights 运行 f32 head，memory_cell_read 从 Q12 bundle 运行数值诊断和 owner tick；输入已编码。pen runtime test 从固定16维 pen状态调用真实 frozen head；context budget test 对人工分数运行严格tabular拟合并由 registry/ranker 冷载入排序。这些是实际数值接口实现，不是本批新训练结果，也不构成文字/声音/图片/视频四类可训练encoder闭环。",
+      "limits": "全部只读源码；没有加载模型、执行CLI或测试。memory_cell_read 诊断 predict 与 owner tick 不能算一次forward；校准 tick abstention、fixture appserverready 与真实资格须区分。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/examples/native_task_head.rs",
+          "git_blob": "bf9d603c7d5b5283aa4222ecb1167755ead45756",
+          "ranges": [
+            [
+              1,
+              108
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/examples/memory_cell_read.rs",
+          "git_blob": "680dd5609c0271d19fc5fe79c0a1aa011f8b2fed",
+          "ranges": [
+            [
+              1,
+              317
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+          "git_blob": "3ee6ca0bf3a6a0aaab17df5418ca8b902476c532",
+          "ranges": [
+            [
+              1,
+              271
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs",
+          "git_blob": "2d23fc831d38669dd4f0d668cb174ac37e249992",
+          "ranges": [
+            [
+              1,
+              258
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+          "git_blob": "d6347cc9be5255e2b64dc07558f8efa31a87266d",
+          "ranges": [
+            [
+              1,
+              392
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-03",
+      "kind": "learning_feedback_and_fixture_boundary",
+      "title": "当前所读 plasticity/H7 产品测试未形成数值权重更新闭环",
+      "status": "TEST_SCOPE_CONFIRMED_NOT_RUN",
+      "claim": "plasticity runtime lifetime 测试明确 Update 数为0并发布 NoAdmissibleUpdate；process E2E 只验证 ready 与持久文件存在。intelligence product fixture 使用稀疏tick/合成质量数据，真实 outcome append 另受 qualification-legacy-learning-write feature 控制。cognitive product E2E 的 H7只检查start/terminal观察事件，不含训练更新或外部effects权限。",
+      "limits": "这不否认别处小型实际训练实现；它只拒绝把这些测试当成 H7→训练样本→梯度/参数更新→新head使用 已运行的证据。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+          "git_blob": "6f0cf1eb973dbca69ba191aa282f802f0063ef54",
+          "ranges": [
+            [
+              1,
+              1111
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+          "git_blob": "e91fa3d4d3e671cbcc99abae8a3d2d3058c0b7b7",
+          "ranges": [
+            [
+              1,
+              592
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+          "git_blob": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d",
+          "ranges": [
+            [
+              1,
+              1101
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "git_blob": "f8c0ab649059308c6abb72be7a68b4d805075b1f",
+          "ranges": [
+            [
+              209,
+              240
+            ],
+            [
+              280,
+              380
+            ],
+            [
+              552,
+              850
+            ],
+            [
+              1747,
+              1845
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-04",
+      "kind": "checkpoint_recovery_scope",
+      "title": "语义store/运行时journal/数值weights是三个不同恢复对象",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "compaction host 实现串行资格复核、publication/selection和有界outbox；product writer 用同active lease/generation1重开并做真实remember/correct/forget，但 checkpoint recovery 为None。NeuronRuntime 测试冷恢复journal/eligibility/witness后重新由调用者提供FakeModel，并不从journal恢复数值weights。",
+      "limits": "同代恢复不关闭 F15 跨代 lease 责任问题；语义checkpoint和string模型摘要不替代数值参数保存/加载，不声称旧checkpoint接收是新训练。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+          "git_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+          "ranges": [
+            [
+              1,
+              392
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+          "git_blob": "8b1877fb268b9dde1ecabd3ba6e5bd99d4650cd3",
+          "ranges": [
+            [
+              155,
+              328
+            ],
+            [
+              330,
+              576
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+          "git_blob": "903c681bf5d7821bfbd8ad0c81e6324b6d32807c",
+          "ranges": [
+            [
+              21,
+              31
+            ],
+            [
+              188,
+              329
+            ],
+            [
+              331,
+              585
+            ],
+            [
+              763,
+              929
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-05",
+      "kind": "time_credit_and_continuous_limit_boundary",
+      "title": "时间规划和信用分配测试有实际整数合同，尚不同于NDU连续控制与更新安装",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "continuous_time_tests 检查微秒差、grid/age模型、clock checkpoint；backend final tensors 仅为提供的digest字面量。real_time/temporal credit tests 覆盖四时间常数、Q24固定参考、因果前缀、future排除、clipping与deny-authority delta receipt。",
+      "limits": "固定参考是源码内既存期望值，本批未计算或验证运行。它们不证明NDU utility/hazard连续尺度/HJB，也没有训练参数安装或新编码器；未来输入和frozen-eval边界仍须保留。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-neuron/src/continuous_time_tests.rs",
+          "git_blob": "6b8ab65535810169df152de2aefefd3f4248702f",
+          "ranges": [
+            [
+              1,
+              430
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs",
+          "git_blob": "72ab482f87fd8a4add8fc28c82fa5802be77b778",
+          "ranges": [
+            [
+              1,
+              304
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs",
+          "git_blob": "db3146900314f0ba5725b3f934c4d6c1a3c6672b",
+          "ranges": [
+            [
+              1,
+              659
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_frozen_credit_tests.rs",
+          "git_blob": "06bdbea7f4b137a0d58ef6f45fdc7901782f001a",
+          "ranges": [
+            [
+              1,
+              70
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-06",
+      "kind": "objective_and_replay_consumer_scope",
+      "title": "样本来源和durable admission已接入，permission receipt不是数值训练",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "objective input tests 通过正常control/AuthBus绑定durable ObjectiveStart；短暂capture容量拒绝保留admission并允许exact retry。MemoryReplay严格绑定当前grant/workspace/purpose/revision，withdrawal阻止未来export而不抹除既存历史。Decision Replay绑定决策证据与独立source commitment。",
+      "limits": "只审既有库的正常接口正确性，无密码学分析、攻击或执行；这些producer/consumer身份链不自动产生可训练数据质量、梯度或模型提升。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+          "git_blob": "984d6c0cededa49aa2646fdc5a50e5314b592a15",
+          "ranges": [
+            [
+              1,
+              426
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_input_replay_tests.rs",
+          "git_blob": "74cac49b08e229177e19ca1a16588941e72138ed",
+          "ranges": [
+            [
+              1,
+              435
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/objective_runtime_tests.rs",
+          "git_blob": "3209d4aa46587f383dc87296f3ebcce8ccfd7b91",
+          "ranges": [
+            [
+              1,
+              288
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+          "git_blob": "895b7f4d59c6c122bdce06ac0a14650b8cae83f7",
+          "ranges": [
+            [
+              1,
+              508
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-07",
+      "kind": "runtime_resource_and_unknown_boundary",
+      "title": "有界运行合同、未知态和实际资源观测应分开陈述",
+      "status": "STATIC_SOURCE_ONLY",
+      "claim": "runtime service retirement 只以exact acknowledgment结束旧generation；timeout/quarantine/abort不是ack。OperationsHost将durable intent与独立grant分开，Unknown observation保留dispatched。Cell inference各种backend错误保留admission且只允许exact原readback；late success记usage再abstain。durable control冷开保留Assigned/Indeterminate；ignored history measurement并未在本批运行。",
+      "limits": "native head pool复制同一frozen head并统计proc/AS；它不是独立训练模型。control socket2s超时只证明传输未完成，不证明effects停止；未测量实际吞吐、模型质量或新资源SLO。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime_service_generations.rs",
+          "git_blob": "93bdf73157f47b1d6a9aa9b3b3803d75729413a4",
+          "ranges": [
+            [
+              1,
+              185
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime_service_retirement_tests.rs",
+          "git_blob": "6dc0ba356918595dfcda8403b575d6649320fbcc",
+          "ranges": [
+            [
+              1,
+              288
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/operations_host.rs",
+          "git_blob": "19e8c07cb625ed2de70d68aff6ecdb2a1f3bf315",
+          "ranges": [
+            [
+              1,
+              356
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/control.rs",
+          "git_blob": "7042273c675606b9a3cb478737234ec43aaa62a1",
+          "ranges": [
+            [
+              27,
+              88
+            ],
+            [
+              104,
+              148
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_inference_tests.rs",
+          "git_blob": "698d4db4bea6153ec5ccc768196693bebeea3d18",
+          "ranges": [
+            [
+              1,
+              544
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/durable_control_tests.rs",
+          "git_blob": "400a95285e4dc054a8b46038727ba277261f3c93",
+          "ranges": [
+            [
+              1,
+              181
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs",
+          "git_blob": "4a9a07a782a33f0bee3f8373ba9bc9d3c7d11dae",
+          "ranges": [
+            [
+              1,
+              171
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-neuron/examples/native_task_head_pool.rs",
+          "git_blob": "1db89274d023530966b2a6c43fb51458dafe2c50",
+          "ranges": [
+            [
+              1,
+              275
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20-08",
+      "kind": "product_process_vs_real_provider_boundary",
+      "title": "E2E有真实进程与持久化链，真实provider smoke默认忽略",
+      "status": "SOURCE_EXPECTATIONS_NOT_NEW_MEASUREMENT",
+      "claim": "cognitive product E2E 有supervisor/agentd/App Server进程、SQLite记忆重启和物理provider请求附着断言；多数回复来自本地mock SSE。写入测试受qualification feature控制，默认只读用host-seeded memory。真实local/external provider smoke默认ignored，external断言精确provider/model与persisted read-only结果，local只等Completed。",
+      "limits": "本批没有运行这些测试或任何provider；不能把进程接线定义升级为真实模型训练/质量或生产部署证据。",
+      "references": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "git_blob": "f8c0ab649059308c6abb72be7a68b4d805075b1f",
+          "ranges": [
+            [
+              399,
+              549
+            ],
+            [
+              552,
+              965
+            ],
+            [
+              2199,
+              2395
+            ]
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+          "git_blob": "c7f7d080ac94724ad8625d0e5d9287df94af2abe",
+          "ranges": [
+            [
+              1,
+              42
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "ordinary_functional_defects": 1,
+  "execution": false
+}

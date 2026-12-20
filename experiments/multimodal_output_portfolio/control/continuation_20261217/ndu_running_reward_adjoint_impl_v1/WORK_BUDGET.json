@@ -1,0 +1,73 @@
+{
+  "schema": "ndu_running_reward_adjoint_impl_v1_work_budget",
+  "status": "FROZEN_STATIC_REQUEST_NO_EXECUTION",
+  "inherited_menu": {
+    "git_blob": "95b348e444d480b9446de3429f1e598051d4e9c3",
+    "sha256": "7537b0a6e5eac59a8aae6abecb8664ce188b2ce0c2a9abcaad11ca4f51953ce7"
+  },
+  "work": {
+    "CPU_seconds": 10,
+    "wall_seconds": 20,
+    "memory_bytes": 134217728,
+    "single_output_bytes": 1048576,
+    "total_output_bytes": 2097152,
+    "threads": 1,
+    "nice": 15,
+    "cpu_id": 0
+  },
+  "sealing_only": {
+    "hard_CPU_seconds_total": 12,
+    "wall_seconds_after_work": 4,
+    "new_graph_requests": 0,
+    "new_parameter_probes": 0,
+    "note": "Only seal existing records and re-read pinned input bytes. A work-budget violation is failure regardless of successful sealing."
+  },
+  "exact_menu": {
+    "unittest_objects": 14,
+    "accepted_primary_graph_requests": 8,
+    "rejected_primary_graph_requests": 5,
+    "shared_theta_probe_graph_requests": 2,
+    "total_graph_requests": 15,
+    "expected_returned_graph_requests": 10,
+    "expected_ValueError_graph_requests": 5,
+    "shared_three_Jacobian_contractions": 1,
+    "training_steps": 0,
+    "new_Torch_calls": 0,
+    "H_or_native_calls": 0,
+    "random_calls": 0,
+    "profile_learning": 0
+  },
+  "tolerances": {
+    "analytic_value_and_gradient_absolute": "1/500000000000",
+    "shared_parameter_central_difference_absolute": "1/50000000",
+    "finite_gate_and_shape_failures": "exact ValueError",
+    "boundary_clipping_allowed": false
+  },
+  "limits": {
+    "implicit_bisection_iterations_per_local_call": 96,
+    "shared_probe_offsets": [
+      "-1/65536",
+      "1/65536"
+    ],
+    "all_accepted_and_rejected_families_unchanged": true,
+    "automatic_retry": false,
+    "additional_case_search": false,
+    "strict_real_interval_claim": false
+  },
+  "publication": {
+    "normal_files": 7,
+    "normal_names": [
+      "ADMISSION.json",
+      "CASE_RECORDS.json",
+      "REQUEST_TRACE.json",
+      "TEST_LOG.txt",
+      "RESULT.json",
+      "READBACK.json",
+      "MANIFEST.json"
+    ],
+    "output_directory": "actual_one",
+    "must_not_exist_before_launch": true,
+    "failure_behavior": "Preserve only actual written prefix and actual nonzero/timeout terminal status. Do not fabricate omitted outputs or rerun automatically."
+  },
+  "execution_authority": "ROOT only after complete static review and concrete input pins"
+}

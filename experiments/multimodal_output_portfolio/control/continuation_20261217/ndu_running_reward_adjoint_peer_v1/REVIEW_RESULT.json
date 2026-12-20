@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.running-reward.static-peer-result.v1",
+  "module_git_blob": "49ec2125edba831eaa923f46b477a40ae8b0c887",
+  "status": "no_new_blocking_issue_found_in_inherited_bounded_profile_domain",
+  "not_a_test_result": true,
+  "reviewed": [
+    "local child/weight/rate implicit derivatives",
+    "all-input admission and reachable DAG accumulation",
+    "three-Jacobian shared parameter contraction",
+    "fixed menu analytic values",
+    "inherited finite profile upper bound"
+  ],
+  "correction": {
+    "initial_condition": "unbounded cubic would invalidate general 96-step bracket claims and may overflow 3*b",
+    "resolved_fact": "actual Profile.validate restricts beta/cubic/dt <= 1e6",
+    "current_bug_claim": false,
+    "frozen_source_changed": false,
+    "fixed_menu_changed": false
+  },
+  "remaining": [
+    "final runner/tests not reviewed",
+    "ROOT actual frozen-contract execution and receipts pending",
+    "not strict-real certificate",
+    "not random edge-reward operator",
+    "not multimodal training/global optimality/quality proof"
+  ]
+}

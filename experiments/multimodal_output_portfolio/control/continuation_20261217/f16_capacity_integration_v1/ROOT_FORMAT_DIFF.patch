@@ -1,0 +1,224 @@
+diff --git a/codex-rs/hepta-memory/src/local_lease_capacity_tests.rs b/codex-rs/hepta-memory/src/local_lease_capacity_tests.rs
+index 833db7a..051cb05 100644
+--- a/codex-rs/hepta-memory/src/local_lease_capacity_tests.rs
++++ b/codex-rs/hepta-memory/src/local_lease_capacity_tests.rs
+@@ -19,14 +19,21 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
+         let owner_number = 202;
+         let owner = agent_id(owner_number);
+         let store_layout = layout(&temp, &owner);
+-        let store = CognitiveStore::open(&store_layout).await.expect("open store");
++        let store = CognitiveStore::open(&store_layout)
++            .await
++            .expect("open store");
+         let lease_id = "lease:terminal-capacity";
+-        let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await.expect("begin seed");
++        let mut transaction = store
++            .pool
++            .begin_with("BEGIN IMMEDIATE")
++            .await
++            .expect("begin seed");
+         let mut previous: Option<LocalLease> = None;
+         // Construct one bounded, reader-valid history with the real append
+         // codec. Exercise the final acquire and terminal operations publicly.
+         for sequence in 1..=MAX_LEASE_ROWS - 3 {
+-            let generation = u64::try_from(sequence.div_ceil(/*rhs*/ 2)).expect("bounded generation");
++            let generation =
++                u64::try_from(sequence.div_ceil(/*rhs*/ 2)).expect("bounded generation");
+             let token = format!("fence:capacity:{generation}");
+             let state = if sequence % 2 == 1 {
+                 LocalLeaseState::Active
+@@ -59,7 +66,10 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
+             .reopen_local_lease(lease_id, seed_head.generation, seed_head.fencing_token)
+             .await
+             .expect("reopen exact active seed");
+-        let retired_seed = seed_handle.release().await.expect("retire seeded generation");
++        let retired_seed = seed_handle
++            .release()
++            .await
++            .expect("retire seeded generation");
+         assert_eq!(
+             retired_seed.lease_sequence,
+             u64::try_from(MAX_LEASE_ROWS - 2).expect("bounded penultimate terminal"),
+@@ -94,7 +104,9 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
+         );
+         let terminal = match terminal_state {
+             LocalLeaseState::Released => final_handle.release().await.expect("final release"),
+-            LocalLeaseState::RolledBack => final_handle.rollback_lease().await.expect("final rollback"),
++            LocalLeaseState::RolledBack => {
++                final_handle.rollback_lease().await.expect("final rollback")
++            }
+             LocalLeaseState::Active => unreachable!("terminal scenarios only"),
+         };
+         assert_eq!(
+@@ -121,15 +133,25 @@ async fn final_active_generation_keeps_its_terminal_row_and_reopens() {
+             })
+         ));
+         assert_eq!(
+-            store.inspect_local_lease_head(lease_id).await.expect("unchanged full chain").head,
++            store
++                .inspect_local_lease_head(lease_id)
++                .await
++                .expect("unchanged full chain")
++                .head,
+             Some(terminal.clone()),
+         );
+         drop(seed_handle);
+         drop(final_handle);
+         store.close().await;
+-        let reopened = CognitiveStore::open(&store_layout).await.expect("reopen readable store");
++        let reopened = CognitiveStore::open(&store_layout)
++            .await
++            .expect("reopen readable store");
+         assert_eq!(
+-            reopened.inspect_local_lease_head(lease_id).await.expect("read exact terminal").head,
++            reopened
++                .inspect_local_lease_head(lease_id)
++                .await
++                .expect("read exact terminal")
++                .head,
+             Some(terminal),
+         );
+         reopened.close().await;
+diff --git a/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs b/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs
+index dd364aa..15af2eb 100644
+--- a/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs
++++ b/codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs
+@@ -51,7 +51,11 @@ async fn seed_reader_valid_history(
+     store: &CognitiveStore,
+     request: &LogicalTurnRequest,
+ ) -> LogicalTurnAttempt {
+-    let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await.expect("begin seed");
++    let mut transaction = store
++        .pool
++        .begin_with("BEGIN IMMEDIATE")
++        .await
++        .expect("begin seed");
+     let identity = logical_identity_digest(
+         store.owner_agent_id(),
+         &request.logical_turn_id,
+@@ -140,7 +144,9 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
+     let owner_number = 203;
+     let owner = agent_id(owner_number);
+     let store_layout = layout(&temp, &owner);
+-    let store = CognitiveStore::open(&store_layout).await.expect("open store");
++    let store = CognitiveStore::open(&store_layout)
++        .await
++        .expect("open store");
+     let request = LogicalTurnRequest::new(
+         "logical-turn:capacity",
+         "scope:capacity",
+@@ -148,35 +154,60 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
+     )
+     .expect("logical request");
+     let head = seed_reader_valid_history(&store, &request).await;
+-    let before = store.inspect_logical_turn(request.clone()).await.expect("verify full history");
++    let before = store
++        .inspect_logical_turn(request.clone())
++        .await
++        .expect("verify full history");
+     assert_eq!(before.head, Some(head.clone()));
+-    assert_eq!(before.disposition, LogicalTurnInspectionDisposition::ExpiredZeroEvidence);
+-    assert_eq!(head.registry_sequence, u64::try_from(MAX_REGISTRY_ROWS - 1).expect("bounded head"));
++    assert_eq!(
++        before.disposition,
++        LogicalTurnInspectionDisposition::ExpiredZeroEvidence
++    );
++    assert_eq!(
++        head.registry_sequence,
++        u64::try_from(MAX_REGISTRY_ROWS - 1).expect("bounded head")
++    );
+     assert!(before.evidence.is_empty());
+     let old_lease = before.lease_head.clone().expect("exact active lease");
+ 
+-    let counts: (i64, i64, i64) =
+-        sqlx::query_as(TABLE_COUNTS_QUERY).fetch_one(&store.pool).await.expect("counts before refusal");
++    let counts: (i64, i64, i64) = sqlx::query_as(TABLE_COUNTS_QUERY)
++        .fetch_one(&store.pool)
++        .await
++        .expect("counts before refusal");
+     let fresh_number = u64::try_from(MAX_REGISTRY_ROWS).expect("bounded fresh identity");
+     let expiry = now_unix_seconds().expect("clock") + 3_600;
+     let fresh = physical_attempt(fresh_number, expiry);
+-    let result = store.reserve_or_replay_logical_turn(request.clone(), fresh.clone()).await;
++    let result = store
++        .reserve_or_replay_logical_turn(request.clone(), fresh.clone())
++        .await;
+     assert!(matches!(
+         result,
+-        Err(LogicalTurnRegistryError::Lease(LocalLeaseOutboxError::CapacityExceeded {
+-            resource: "logical-turn registry",
+-            maximum: MAX_REGISTRY_ROWS,
+-        }))
++        Err(LogicalTurnRegistryError::Lease(
++            LocalLeaseOutboxError::CapacityExceeded {
++                resource: "logical-turn registry",
++                maximum: MAX_REGISTRY_ROWS,
++            }
++        ))
+     ));
+-    let after_counts: (i64, i64, i64) =
+-        sqlx::query_as(TABLE_COUNTS_QUERY).fetch_one(&store.pool).await.expect("counts after refusal");
++    let after_counts: (i64, i64, i64) = sqlx::query_as(TABLE_COUNTS_QUERY)
++        .fetch_one(&store.pool)
++        .await
++        .expect("counts after refusal");
+     assert_eq!(after_counts, counts);
+     assert_eq!(
+-        store.inspect_local_lease_head(&fresh.lease_id).await.expect("fresh lease still absent").head,
++        store
++            .inspect_local_lease_head(&fresh.lease_id)
++            .await
++            .expect("fresh lease still absent")
++            .head,
+         None,
+     );
+     assert_eq!(
+-        store.inspect_local_lease_head(&head.lease_id).await.expect("old lease untouched").head,
++        store
++            .inspect_local_lease_head(&head.lease_id)
++            .await
++            .expect("old lease untouched")
++            .head,
+         Some(old_lease.clone()),
+     );
+ 
+@@ -191,12 +222,20 @@ async fn full_registry_refuses_two_row_takeover_but_keeps_physical_terminal_path
+         )
+         .await
+         .expect("exact bound timeout handle");
+-    let terminal = lease.expire_lease().await.expect("explicit expired lease terminalization");
++    let terminal = lease
++        .expire_lease()
++        .await
++        .expect("explicit expired lease terminalization");
+     assert_eq!(terminal.state, LocalLeaseState::RolledBack);
+     drop(lease);
+     store.close().await;
+-    let reopened = CognitiveStore::open(&store_layout).await.expect("reopen bounded store");
+-    let after = reopened.inspect_logical_turn(request).await.expect("read complete retained history");
++    let reopened = CognitiveStore::open(&store_layout)
++        .await
++        .expect("reopen bounded store");
++    let after = reopened
++        .inspect_logical_turn(request)
++        .await
++        .expect("read complete retained history");
+     let mut expected = before;
+     expected.lease_head = Some(terminal);
+     expected.disposition = LogicalTurnInspectionDisposition::TerminalPhysicalLease;
+diff --git a/codex-rs/hepta-memory/src/production_writer.rs b/codex-rs/hepta-memory/src/production_writer.rs
+index 7d73516..f626280 100644
+--- a/codex-rs/hepta-memory/src/production_writer.rs
++++ b/codex-rs/hepta-memory/src/production_writer.rs
+@@ -3627,7 +3627,10 @@ mod takeover_regression_tests {
+             );
+ 
+             let retained = successor
+-                .reconcile("occurrence:takeover", LocalReconcileOutcome::StillIndeterminate)
++                .reconcile(
++                    "occurrence:takeover",
++                    LocalReconcileOutcome::StillIndeterminate,
++                )
+                 .await
+                 .expect("successor retains unknown outcome");
+             assert_eq!(retained.state, LocalOutcomeState::Indeterminate);

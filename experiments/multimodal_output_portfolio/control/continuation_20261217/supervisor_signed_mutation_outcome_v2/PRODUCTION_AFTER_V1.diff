@@ -1,0 +1,26 @@
+diff --git a/codex-rs/hepta-supervisor/src/supervisor.rs b/codex-rs/hepta-supervisor/src/supervisor.rs
+index 2b38b335ca449b2b59bcf8f51910b183dfc3e84a..cbef2decba6d3600756484246934d63c6477a82e 100644
+--- a/codex-rs/hepta-supervisor/src/supervisor.rs
++++ b/codex-rs/hepta-supervisor/src/supervisor.rs
+@@ -685,9 +685,19 @@
+             let recovery = intent
+                 .with_status(SignedIntentStatus::RecoveryRequired)
+                 .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+-            persist_intent(record.layout.run_root(), &intent)
+-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
++            // A writer error may follow publication. Consume the checked
++            // revision before this attempt so a stale control token cannot
++            // re-enter an uncertain durable boundary.
+             Self::set_control_revision_for_slot(slot, next_control_revision)?;
++            if persist_intent(record.layout.run_root(), &intent).is_err() {
++                // No lifecycle call has run, but Prepared may already exist.
++                // Keep the live gate even if recovery cannot be persisted.
++                slot.signed_intent = Some(recovery.clone());
++                let _ = persist_intent(record.layout.run_root(), &recovery);
++                return Err(SupervisorError::SignedMutationIndeterminate(
++                    agent_id.clone(),
++                ));
++            }
+             slot.signed_intent = Some(intent);
+             let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
+             let outcome = supervisor

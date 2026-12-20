@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.encoder-sufficiency.static-peer-result.v1",
+  "reviewed_sources": [
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_v1/THEORY_ZH.md",
+      "bytes": 12001,
+      "sha256": "7a1a0e3d671aaf0cd9712352ab8894c64c935e42188d130e215efdf8769cba55",
+      "git_blob": "6ae88b2516f7edcecd2cb64a51d058136fbb0ad6",
+      "lines": 154,
+      "read": "whole",
+      "initial_blob_fetch": "normal NOT_FOUND 404; source was supplied as local working file",
+      "normal_local_read": true,
+      "normal_immutable_copy_create": true,
+      "normal_full_fetch_equal": true,
+      "source_file_modified": false
+    },
+    {
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/encoder_sufficiency_ndu_v1/Q16_DEPTH_AND_TIME_GRID_ZH.md",
+      "bytes": 4916,
+      "sha256": "f79b369a336b51c1fcfdbcfdf1ad80a6cf667c4f366c57f82800c34abe944af0",
+      "git_blob": "4e98b8405e36a198c6b5b939dedbd5370bad8a28",
+      "lines": 58,
+      "read": "whole",
+      "initial_blob_fetch": "normal NOT_FOUND 404; source was supplied as local working file",
+      "normal_local_read": true,
+      "normal_immutable_copy_create": true,
+      "normal_full_fetch_equal": true,
+      "source_file_modified": false
+    }
+  ],
+  "status": "main_theorem_and_fixed_grid_Q16_depth_bound_valid_conditionally; Q16_leaf_extension_requires_clarification",
+  "corrections": [
+    {
+      "location": "Q16 section 2 leaf error extension",
+      "kind": "mathematical domain qualification",
+      "finding": "absolute leaf error does not preserve 0<=V-Vhat",
+      "fix": "require downward leaves or use absolute error",
+      "counterexample": "equal leaves x=9/(2Q)+1/Q^3; RNE leaves=5/Q; true root<4/Q; floored root=4/Q"
+    },
+    {
+      "location": "Q16 section 2 shortest-path wording",
+      "kind": "incorrect statement about a valid conservative bound",
+      "finding": "rho^d_min is valid for leaf error",
+      "fix": "leaf contribution rho^d_min*e_leaf; d_max is for the internal rounding geometric sum"
+    },
+    {
+      "location": "Q16 section 1 derivative-weight explanation",
+      "kind": "precision of wording",
+      "finding": "CE derivative sum=1; full T sum=1/F'<=8/9",
+      "fix": "distinguish CE and full implicit operator"
+    }
+  ],
+  "confirmed": [
+    "TV B=D+alpha D^2 with TV half-l1 convention",
+    "variance coupling bound 2D E|X-Y|",
+    "W1 bound with actual value Lipschitz condition",
+    "global F inverse rho on common I",
+    "encoder uniform-action induction and product indices",
+    "policy loss <=2E+epsilon_policy",
+    "hard-constraint loss counterexample",
+    "fixed-grid Q16 depth sum and DAG qualification",
+    "h refinement error sufficient budgets and qerr outside rho"
+  ],
+  "implemented_changes": false,
+  "execution": {
+    "science": false,
+    "numerical_experiment": false,
+    "AST": false,
+    "import": false,
+    "Rust": false,
+    "SQLite": false,
+    "H": false,
+    "refs": false
+  }
+}

@@ -1,0 +1,598 @@
+{
+  "schema": "ndu_running_reward_adjoint_design_v1_fixed_menu",
+  "state": "STATIC_DESIGN_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "core_profile_mapping": {
+    "eta": "cubic",
+    "h": "dt"
+  },
+  "accepted_cases": [
+    {
+      "id": "M0_zero_rate",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "3/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "0/1"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "5/8",
+        "terminal_gradient": [
+          "1/4",
+          "3/4"
+        ],
+        "edge_weight_gradient": [
+          "-3/32",
+          "1/32"
+        ],
+        "reward_rate_gradient": [
+          "1/4"
+        ]
+      },
+      "boundary": null
+    },
+    {
+      "id": "MP_positive_rate",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "3/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "1/2"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "3/4",
+        "terminal_gradient": [
+          "1/4",
+          "3/4"
+        ],
+        "edge_weight_gradient": [
+          "-3/32",
+          "1/32"
+        ],
+        "reward_rate_gradient": [
+          "1/4"
+        ]
+      },
+      "boundary": null
+    },
+    {
+      "id": "MN_negative_rate",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "3/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "-1/2"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "1/2",
+        "terminal_gradient": [
+          "1/4",
+          "3/4"
+        ],
+        "edge_weight_gradient": [
+          "-3/32",
+          "1/32"
+        ],
+        "reward_rate_gradient": [
+          "1/4"
+        ]
+      },
+      "boundary": null
+    },
+    {
+      "id": "I_exact_cubic_root",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "1/1"
+          ],
+          "profile": {
+            "alpha": "1/4",
+            "beta": "1/8",
+            "eta": "1/64",
+            "h": "1/2"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "49/512"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "1/2",
+        "rhs": "545/1024",
+        "inverse_slope": "547/512",
+        "terminal_gradient": [
+          "288/547",
+          "224/547"
+        ],
+        "edge_weight_gradient": [
+          "-64/547",
+          "64/547"
+        ],
+        "reward_rate_gradient": [
+          "256/547"
+        ]
+      }
+    },
+    {
+      "id": "D_shared_alias_and_unused_rate",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ],
+        [
+          "d",
+          "1/2"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "child",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "1/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/2"
+          }
+        },
+        {
+          "name": "root",
+          "children": [
+            "child",
+            "child",
+            "d"
+          ],
+          "weights": [
+            "1/1",
+            "1/1",
+            "4/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        },
+        {
+          "name": "unused",
+          "children": [
+            "d"
+          ],
+          "weights": [
+            "1/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "1/4",
+        "-1/8",
+        "1/3"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "49/96",
+        "child_value": "5/8",
+        "terminal_gradient": [
+          "1/6",
+          "1/6",
+          "2/3"
+        ],
+        "edge_weight_gradient": [
+          "-1/24",
+          "1/24",
+          "1/72",
+          "1/72",
+          "-1/144",
+          "0/1"
+        ],
+        "reward_rate_gradient": [
+          "1/6",
+          "1/4",
+          "0/1"
+        ],
+        "shared_parameter_gradient": [
+          "5/144"
+        ]
+      },
+      "shared_parameter_fixture": {
+        "dimension": 1,
+        "theta": [
+          "0/1"
+        ],
+        "terminal_jacobian": [
+          [
+            "1/32"
+          ],
+          [
+            "0/1"
+          ],
+          [
+            "0/1"
+          ]
+        ],
+        "edge_weight_jacobian": [
+          [
+            "0/1"
+          ],
+          [
+            "0/1"
+          ],
+          [
+            "1/8"
+          ],
+          [
+            "1/8"
+          ],
+          [
+            "0/1"
+          ],
+          [
+            "0/1"
+          ]
+        ],
+        "reward_rate_jacobian": [
+          [
+            "1/16"
+          ],
+          [
+            "1/16"
+          ],
+          [
+            "1/7"
+          ]
+        ],
+        "outputs_are_affine_in_theta": true,
+        "central_difference_probe_offsets": [
+          "-1/65536",
+          "1/65536"
+        ],
+        "training_steps": 0
+      }
+    },
+    {
+      "id": "H0_zero_duration",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "1/1"
+          ],
+          "profile": {
+            "alpha": "1/4",
+            "beta": "1/8",
+            "eta": "1/64",
+            "h": "0/1"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "7/1"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "31/64",
+        "terminal_gradient": [
+          "9/16",
+          "7/16"
+        ],
+        "edge_weight_gradient": [
+          "-1/8",
+          "1/8"
+        ],
+        "reward_rate_gradient": [
+          "0/1"
+        ]
+      },
+      "scope": "Rate-chain operator boundary only; no physical zero-time stochastic-kernel claim."
+    },
+    {
+      "id": "B0_lower_domain_boundary",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "3/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "-5/2"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "0/1",
+        "terminal_gradient": [
+          "1/4",
+          "3/4"
+        ],
+        "edge_weight_gradient": [
+          "-3/32",
+          "1/32"
+        ],
+        "reward_rate_gradient": [
+          "1/4"
+        ]
+      },
+      "boundary": "Only feasible positive-rate directions; no outward probe."
+    },
+    {
+      "id": "B1_upper_domain_boundary",
+      "terminals": [
+        [
+          "a",
+          "1/4"
+        ],
+        [
+          "b",
+          "3/4"
+        ]
+      ],
+      "branches": [
+        {
+          "name": "root",
+          "children": [
+            "a",
+            "b"
+          ],
+          "weights": [
+            "1/1",
+            "3/1"
+          ],
+          "profile": {
+            "alpha": "0/1",
+            "beta": "0/1",
+            "eta": "0/1",
+            "h": "1/4"
+          }
+        }
+      ],
+      "root": "root",
+      "reward_rates": [
+        "3/2"
+      ],
+      "expected_from_analytic_derivation": {
+        "value": "1/1",
+        "terminal_gradient": [
+          "1/4",
+          "3/4"
+        ],
+        "edge_weight_gradient": [
+          "-3/32",
+          "1/32"
+        ],
+        "reward_rate_gradient": [
+          "1/4"
+        ]
+      },
+      "boundary": "Only feasible negative-rate directions; no outward probe."
+    }
+  ],
+  "rejected_cases": [
+    {
+      "id": "R_low_rhs",
+      "base_case": "M0_zero_rate",
+      "replace_reward_rates": [
+        "-3/1"
+      ],
+      "analytic_rhs": "-1/8",
+      "expected_error": "ValueError"
+    },
+    {
+      "id": "R_high_rhs",
+      "base_case": "M0_zero_rate",
+      "replace_reward_rates": [
+        "2/1"
+      ],
+      "analytic_rhs": "9/8",
+      "expected_error": "ValueError"
+    },
+    {
+      "id": "R_nan_rate",
+      "base_case": "M0_zero_rate",
+      "replace_reward_rates": [
+        {
+          "nonfinite_token": "NaN"
+        }
+      ],
+      "expected_error": "ValueError"
+    },
+    {
+      "id": "R_infinite_rate",
+      "base_case": "M0_zero_rate",
+      "replace_reward_rates": [
+        {
+          "nonfinite_token": "+Infinity"
+        }
+      ],
+      "expected_error": "ValueError"
+    },
+    {
+      "id": "R_rate_row_count",
+      "base_case": "D_shared_alias_and_unused_rate",
+      "replace_reward_rates": [
+        "1/4",
+        "-1/8"
+      ],
+      "expected_error": "ValueError"
+    }
+  ],
+  "fixed_request_counts": {
+    "accepted_primary": 8,
+    "rejected_primary": 5,
+    "central_difference_probe_graph_requests": 2,
+    "total_graph_requests": 15,
+    "training_steps": 0,
+    "profile_learning": 0,
+    "new_Torch_calls": 0,
+    "new_models": 0,
+    "random_calls": 0
+  },
+  "future_numerical_tolerances": {
+    "analytic_value_and_gradient_absolute": "1/500000000000",
+    "shared_parameter_central_difference_absolute": "1/50000000",
+    "finite_gate_and_shape_failures": "exact rejection",
+    "boundary_clipping_allowed": false
+  },
+  "planned_resource_envelope": {
+    "shared_work_CPU_seconds": 10,
+    "shared_work_wall_seconds": 20,
+    "maximum_memory_bytes": 134217728,
+    "maximum_single_output_bytes": 1048576,
+    "maximum_total_output_bytes": 2097152,
+    "executable_contract_not_supplied": true
+  },
+  "observed_results": null
+}

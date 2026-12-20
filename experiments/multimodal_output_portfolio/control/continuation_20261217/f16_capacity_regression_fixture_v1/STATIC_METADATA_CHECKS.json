@@ -1,0 +1,52 @@
+{
+  "kind": "static_text_metadata_only",
+  "science_runs": 0,
+  "rust_runs": 0,
+  "sqlite_runs": 0,
+  "h_calls": 0,
+  "ref_mutations": 0,
+  "patch_roundtrips": [
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "forward_equal": true,
+      "reverse_equal": true,
+      "forward_checks": 22,
+      "reverse_checks": 55
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs",
+      "forward_equal": true,
+      "reverse_equal": true,
+      "forward_checks": 118,
+      "reverse_checks": 294
+    }
+  ],
+  "files_changed": 2,
+  "all_changed_paths_test_files": true,
+  "added_lines": 297,
+  "removed_lines": 88,
+  "registry_public_body_equal": true,
+  "fixture_shape": {
+    "physical_attempts": 8192,
+    "physical_rows": 16383,
+    "registry_rows": 16383,
+    "last_registry_sequence": 16383,
+    "old_fixture_sql_calls_excluding_begin_commit": 81917,
+    "new_fixture_sql_calls_excluding_begin_commit": 1026,
+    "max_bind_variables": 704
+  },
+  "timing_measured": false,
+  "compiler_or_formatter_executed": false,
+  "remaining_gate": "ROOT original formatter and scoped memory nextest, unchanged timeout and resources",
+  "prior_failure": {
+    "source": "ROOT message; raw logs remain ROOT-owned",
+    "job_id": "1a294a701c8-d253-508",
+    "exit_code": 100,
+    "pass": 306,
+    "fail": 1,
+    "timeout": 1,
+    "skip": 8,
+    "original_automatic_retries_preserved": true
+  },
+  "qualification": "Fixture SQL call counts are source-level arithmetic, not measured performance; no guarantee of 60-second completion."
+}

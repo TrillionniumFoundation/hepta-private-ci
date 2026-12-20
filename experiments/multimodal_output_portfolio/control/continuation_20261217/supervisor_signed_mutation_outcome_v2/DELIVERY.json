@@ -1,0 +1,410 @@
+{
+  "schema": "hepta.static-functional-patch.delivery.v2",
+  "task": "F18-02 Prepared and Queued writer-return outcome classification",
+  "package": "supervisor_signed_mutation_outcome_v2",
+  "status": "FROZEN_SOURCE_READY_FOR_ROOT_REVIEW_NOT_RUST_TESTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "root_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/supervisor_signed_mutation_outcome_v2",
+  "baseline_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "published_F18_01_commit": "1f8ea27f6ffeb9be602c4a089c677d98746add14",
+  "composition": {
+    "recommended": "Apply PATCH_AFTER_F18_01.diff to the exact published F18-01 preimages; four existing source/dependency files fully fetched and equal, new test file confirmed absent by normal GitHub 404",
+    "alternative": "PATCH_AFTER_V1.diff only after exact complete F18-02 v1; do not apply both routes",
+    "v1_delivery": {
+      "bytes": 12748,
+      "sha256": "358068a94f23b2359245c08fd71dee56ec4cd64553e7db3f7019faceefb47b6f",
+      "git_blob": "223bd290994b333cc3d7722015dc82cc980f0fad",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    "f18_01_delivery": {
+      "bytes": 10802,
+      "sha256": "0c8405c9d16bad993e0b34e21e3b5f6c32189c80be307373b81da8331b3b337b",
+      "git_blob": "37aab7980e424210102baa7795559ea210bb9877"
+    },
+    "v1_prior_assumption_superseded": "Prepared writer error is not proof of no publication; its original Invalid-only test remains preserved in frozen v1"
+  },
+  "payload_count": 24,
+  "payload_total_bytes": 484889,
+  "payloads": [
+    {
+      "path": "preimages/after_F18_01/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "bytes": 55763,
+      "sha256": "1b755f85e9180237ce9692f2723296a8b2a72d2a9a83b68faaccd0eea9f61b79",
+      "git_blob": "a6abd840d58e0988e0fa0d9c9e5dedcda4a8728c",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "preimages/after_F18_01/codex-rs/hepta-supervisor/src/daemon.rs",
+      "bytes": 62705,
+      "sha256": "aaf780f945bf45b9a0e6442c22fdee06f2c953efcc968d61141efe61b25bce16",
+      "git_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "preimages/after_F18_01/codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "bytes": 17196,
+      "sha256": "b0678c81cb06690c156dc6d3dcc803f732b5801723f3ba806821c078c6d01a17",
+      "git_blob": "4d4876829b164c7650734aebb4cedaa1cd39a5eb",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "preimages/after_v1/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "bytes": 57314,
+      "sha256": "5484c6245ac18469bd26dbf91a547a248b697ff538585db72a5249e84711d87a",
+      "git_blob": "2b38b335ca449b2b59bcf8f51910b183dfc3e84a",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "preimages/after_v1/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs",
+      "bytes": 13130,
+      "sha256": "a0125ed9241f408d9d5e02ead2fc6c5872270d26360bb78b83924320a7461fe6",
+      "git_blob": "fdef24e12dcd65d3f6885a459e2bb6e8d807de7e",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "postimages/codex-rs/hepta-supervisor/src/supervisor.rs",
+      "bytes": 57890,
+      "sha256": "a5730d364023340224adbbe23489a71d82de916f8c21156a61bf238036ecb1dc",
+      "git_blob": "cbef2decba6d3600756484246934d63c6477a82e",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "postimages/codex-rs/hepta-supervisor/src/daemon.rs",
+      "bytes": 63225,
+      "sha256": "f43f624873f398254e26fa72a3a67ec61a92003d4f7a59e2e49a9e76ec7c8646",
+      "git_blob": "52d4133b2d41e1635147352d0fe9b37c38594754",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "postimages/codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+      "bytes": 17263,
+      "sha256": "389a3a0e763fc61cc77b343095d8d505630bd92757750c4b930ef5c628c1a581",
+      "git_blob": "8c35bb80018a9cea24e6721ad0a39f4bdf8baf5e",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "postimages/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs",
+      "bytes": 21965,
+      "sha256": "8eaaa9886006c269366d2bc9a9615afc8318f923aa5de9349a60e3b75c9672e8",
+      "git_blob": "97cbc97f4b6cedbb21e71d59ac204bd0482eeb3f",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "SOURCE_IDENTITIES.json",
+      "bytes": 3921,
+      "sha256": "e8be9d54670bf838f2b9df8c7cda462eb5988a84e4aa4e19afa355ac6bca0226",
+      "git_blob": "45b755dd5521c7fdf8cb96c3757a5dfa6217896e",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "bytes": 6192,
+      "sha256": "eb460c7c144d4b71fc366089691e2f52d04cb8196860b37707562b9e6c3dd6f4",
+      "git_blob": "0d484414e4e9e4f30e5f6d5cea2705ebc2cb2b34",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "READ_LEDGER.json",
+      "bytes": 6760,
+      "sha256": "50109eb02897201d67378e40e0c2dda5b5a9299eed71e57eee5436f2fa9c5625",
+      "git_blob": "ad81ea32ae67474d30e84511f50d2afad75c029a",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "SOURCE_DELTA.json",
+      "bytes": 15659,
+      "sha256": "317312185aa70cc9c37dcb1d943c11ca8cb6f47fa7ac20628f3688fdb0fb7f17",
+      "git_blob": "4e41b36b7d5be3bfef0098941517d447c1b73562",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "REVIEW_ZH.md",
+      "bytes": 9452,
+      "sha256": "affc0fe3773a5dc7c27b222c5291bc7b6ef52a7e1061de680de5b1e11ca84621",
+      "git_blob": "84c2a39c5950b1fa18b6304acb58b57814a3be73",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "TEST_PLAN.md",
+      "bytes": 3265,
+      "sha256": "c532ebb2d2a0f50935c1186e86847cb85b18e674b1b30ccf8f9c315976c14844",
+      "git_blob": "c1dcbde6ea9286ca8f7d8ede0b5f41230c8a9924",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "OPEN_RECOVERY_FINDINGS.md",
+      "bytes": 3434,
+      "sha256": "be06be35c9342fb0094baf67e4209e6eb426473ba072a18cdd9597889aa6f7fa",
+      "git_blob": "0e2e7ad149b7b1457e72c3522acbecf376277ca7",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "PATCH_AFTER_F18_01.diff",
+      "bytes": 30525,
+      "sha256": "cf935bdc40e503bcb8ce72095bf4b2d794b8668f697e90e035c4255bd618fac5",
+      "git_blob": "7030ea3dce8761ba566f8918d260d57d0f879d98",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "PATCH_AFTER_V1.diff",
+      "bytes": 14016,
+      "sha256": "ff298a5d3e86dee7105738fb39148d56824190f39228a3f7e464d2a327b80c8b",
+      "git_blob": "4270130a4df2de389571e3a8a36cf32587be8298",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "PRODUCTION_AFTER_F18_01.diff",
+      "bytes": 5990,
+      "sha256": "2bca020f3ba026b36b87e8dda3032a31214f59fcc8710b790ce5a43c2bd47122",
+      "git_blob": "8f3b28a1bc56d39c38a38c0adb0518b8c8d35c11",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "PRODUCTION_AFTER_V1.diff",
+      "bytes": 1638,
+      "sha256": "393e2d9cbde7d7113b74c6eaf7aa92bef159f21df9f296d9fdf19d195a464e74",
+      "git_blob": "a6185c9af5e76ec6999d0212d60f55664d642d7c",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "STATIC_METADATA_CHECKS.json",
+      "bytes": 2657,
+      "sha256": "a4233472f5325f38cf08688d87072f60b2db90e635e6712ba542a22cc09b3ae1",
+      "git_blob": "4a299cc3a5523ead359d03c9d6906bbbdd3672ec",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "metadata_text_diff_function_body.js",
+      "bytes": 4318,
+      "sha256": "b2746fc3c724318de9b3cb773c9e722cfb5cc38cb2c1ace7c2d36a738a30f543",
+      "git_blob": "05b733b0090c7e2958df22538607bb9eae56217c",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "PUBLISHED_BASE_OBSERVATIONS.json",
+      "bytes": 2525,
+      "sha256": "c570a67deb9bd9b263a0f349ccde8023a818fa72491a38e353264863fb242d11",
+      "git_blob": "c6c76045bb5e9cde25929db51deaebf23aa5473a",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    },
+    {
+      "path": "REGRESSION_MATRIX.json",
+      "bytes": 8086,
+      "sha256": "c28f3c0724257ea68faa53588b527d54b53ec25245696f2c6dfe491af8cabfd3",
+      "git_blob": "6a12fd34e660a636c50bf1178efb40fa6dd9fdc1",
+      "normal_create": true,
+      "normal_full_fetch_equal": true
+    }
+  ],
+  "metadata_verification": {
+    "normal_functions_text_checks": 1075,
+    "local_full_byte_reception": {
+      "chunk_id": "5b5b27",
+      "exit_code": 0,
+      "status": "normal_metadata_only",
+      "checks": 1276,
+      "payload_files": 24,
+      "payload_bytes": 484889,
+      "routes": [
+        {
+          "route": "after_F18_01",
+          "paths": [
+            "codex-rs/hepta-supervisor/src/supervisor.rs",
+            "codex-rs/hepta-supervisor/src/daemon.rs",
+            "codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs",
+            "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs"
+          ],
+          "forward_reverse_equal": true
+        },
+        {
+          "route": "after_v1",
+          "paths": [
+            "codex-rs/hepta-supervisor/src/supervisor.rs",
+            "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs"
+          ],
+          "forward_reverse_equal": true
+        }
+      ],
+      "frozen_history": [
+        {
+          "root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/supervisor_grant_slot_preflight_v1",
+          "files_read_equal": 14,
+          "bytes_read_equal": 351755,
+          "missing": []
+        },
+        {
+          "root": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/supervisor_signed_mutation_outcome_v1",
+          "files_read_equal": 17,
+          "bytes_read_equal": 360443,
+          "missing": []
+        }
+      ]
+    },
+    "local_writes": [
+      {
+        "group": 0,
+        "chunk_id": "84995c",
+        "exit_code": 0
+      },
+      {
+        "group": 1,
+        "chunk_id": "65d2f8",
+        "exit_code": 0
+      },
+      {
+        "group": 2,
+        "chunk_id": "2be307",
+        "exit_code": 0
+      },
+      {
+        "group": 3,
+        "chunk_id": "d6f9d8",
+        "exit_code": 0
+      },
+      {
+        "group": 4,
+        "chunk_id": "14ba3b",
+        "exit_code": 0
+      },
+      {
+        "group": 5,
+        "chunk_id": "c70407",
+        "exit_code": 0
+      },
+      {
+        "group": 6,
+        "chunk_id": "d197be",
+        "exit_code": 0
+      },
+      {
+        "group": 7,
+        "chunk_id": "16ff97",
+        "exit_code": 0
+      },
+      {
+        "group": 8,
+        "chunk_id": "d7f53f",
+        "exit_code": 0
+      },
+      {
+        "group": 9,
+        "chunk_id": "367052",
+        "exit_code": 0
+      }
+    ],
+    "git_immutable": {
+      "all_normal_create": true,
+      "all_normal_full_fetch_equal": true,
+      "ref_updated": false
+    },
+    "historical_local_failure": {
+      "status": "offline",
+      "operation": "read-only pwd",
+      "normal_session_returned": false,
+      "error": "exec_command failed to query exec-server capabilities; websocket HTTP 502 Bad Gateway",
+      "source": "actual tool result plus environment_context offline",
+      "local_writes_started": false,
+      "project_execution_started": false
+    },
+    "meaning": "Only source identities, exact text deltas and forward/reverse line-patch replay; not Rust parsing, type checking or behavioral execution."
+  },
+  "change_stats": {
+    "after_F18_01": {
+      "codex-rs/hepta-supervisor/src/supervisor.rs": {
+        "added": 73,
+        "removed": 21,
+        "hunks": 4
+      },
+      "codex-rs/hepta-supervisor/src/daemon.rs": {
+        "added": 12,
+        "removed": 0,
+        "hunks": 2
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_tests.rs": {
+        "added": 3,
+        "removed": 0,
+        "hunks": 1
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs": {
+        "added": 480,
+        "removed": 0,
+        "hunks": 1
+      }
+    },
+    "after_v1": {
+      "codex-rs/hepta-supervisor/src/supervisor.rs": {
+        "added": 12,
+        "removed": 2,
+        "hunks": 1
+      },
+      "codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs": {
+        "added": 204,
+        "removed": 13,
+        "hunks": 5
+      }
+    }
+  },
+  "behavior": {
+    "pre_writer_authority_preflight_and_record_construction": "unchanged typed rejection and state",
+    "control_revision": "one checked revision consumed before the first writer invocation; no reset on ambiguous return",
+    "prepared_writer_error": "all returned errors conservatively classified SignedMutationIndeterminate; live RecoveryRequired installed before best-effort persistence; no lifecycle invocation",
+    "post_prepared_error": "v1 upgrade_slot/Queued recovery classification and original queued test bodies unchanged",
+    "writer_unresolved_guard": "unchanged; best-effort recovery cannot overwrite a different unresolved grant",
+    "successful_final_receipt": "unchanged queued receipt and next revision",
+    "durable_and_live_state": "kept distinct; no claimed durable witness when both writes fail before publication"
+  },
+  "regression_source": {
+    "functions": 4,
+    "main_authored_cases": 19,
+    "queued_matrix": 8,
+    "prepared_matrix": 8,
+    "pre_writer_authority_cases": 2,
+    "post_admission_revalidation_cases": 1,
+    "embedded_fresh_grant_gate_checks": 8,
+    "embedded_cold_reopen_checks": 6,
+    "executed_by_child": false
+  },
+  "existing_wire_regression": "v1 daemon test extension retained; daemon production code unchanged",
+  "execution": {
+    "Rust_formatting": false,
+    "Rust_compilation": false,
+    "Rust_tests": false,
+    "project_process": false,
+    "AST": false,
+    "H": false,
+    "SQLite": false,
+    "science": false,
+    "Git_ref_mutation": false
+  },
+  "remaining": [
+    "ROOT just fmt and original scoped Rust/CI validation pending.",
+    "Unrelated historical terminal release transaction may still block exact-intent Abort for a Prepared-only operation; original recovery authority predicates are unchanged and finding is separately retained.",
+    "Both writes leaving no new durable intent cannot promise cold recovery of this live gate.",
+    "Direct Supervisor library mutation APIs are not converted into a universal recovery gate by this scoped daemon/signed-admission patch."
+  ],
+  "next_root_gate": "Review exact patch and postimages, apply one route, run just fmt then just test -p codex-hepta-supervisor under original platform/authority CI scope, publish only observed outcomes."
+}

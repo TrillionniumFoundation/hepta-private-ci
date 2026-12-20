@@ -1,0 +1,287 @@
+diff --git a/codex-rs/hepta-supervisor/src/supervisor.rs b/codex-rs/hepta-supervisor/src/supervisor.rs
+index 2b38b335ca449b2b59bcf8f51910b183dfc3e84a..cbef2decba6d3600756484246934d63c6477a82e 100644
+--- a/codex-rs/hepta-supervisor/src/supervisor.rs
++++ b/codex-rs/hepta-supervisor/src/supervisor.rs
+@@ -685,9 +685,19 @@
+             let recovery = intent
+                 .with_status(SignedIntentStatus::RecoveryRequired)
+                 .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+-            persist_intent(record.layout.run_root(), &intent)
+-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
++            // A writer error may follow publication. Consume the checked
++            // revision before this attempt so a stale control token cannot
++            // re-enter an uncertain durable boundary.
+             Self::set_control_revision_for_slot(slot, next_control_revision)?;
++            if persist_intent(record.layout.run_root(), &intent).is_err() {
++                // No lifecycle call has run, but Prepared may already exist.
++                // Keep the live gate even if recovery cannot be persisted.
++                slot.signed_intent = Some(recovery.clone());
++                let _ = persist_intent(record.layout.run_root(), &recovery);
++                return Err(SupervisorError::SignedMutationIndeterminate(
++                    agent_id.clone(),
++                ));
++            }
+             slot.signed_intent = Some(intent);
+             let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
+             let outcome = supervisor
+diff --git a/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs b/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs
+index fdef24e12dcd65d3f6885a459e2bb6e8d807de7e..97cbc97f4b6cedbb21e71d59ac204bd0482eeb3f 100644
+--- a/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs
++++ b/codex-rs/hepta-supervisor/src/supervisor_signed_grant_outcome_tests.rs
+@@ -1,6 +1,7 @@
+ use std::time::Instant;
+ 
+ use codex_hepta_fleet::AgentLifecycle;
++use codex_hepta_fleet::ReleaseId;
+ use pretty_assertions::assert_eq;
+ 
+ use super::AUTHORITY_EPOCH;
+@@ -14,6 +15,7 @@
+ use super::config;
+ use super::finish_release_drain;
+ use super::signed_operation;
++use crate::AgentRelease;
+ use crate::ControlRuntimePhase;
+ use crate::SupervisorError;
+ use crate::TickReport;
+@@ -86,6 +88,12 @@
+ }
+ 
+ #[derive(Clone, Copy, Debug)]
++enum PreparedPublication {
++    NotPublished,
++    Published,
++}
++
++#[derive(Clone, Copy, Debug)]
+ enum RecoveryPersistence {
+     Stored,
+     Unavailable,
+@@ -198,11 +206,191 @@
+ }
+ 
+ #[test]
+-fn prepared_write_rejection_preserves_pre_admission_classification() -> Result<(), SupervisorError> {
++fn prepared_write_errors_preserve_recovery_without_starting_lifecycle() -> Result<(), SupervisorError> {
+     for transition in [
+         H7H89ProductionTransition::Upgrade,
+         H7H89ProductionTransition::Rollback,
+     ] {
++        for (publication, recovery) in [
++            (PreparedPublication::NotPublished, RecoveryPersistence::Stored),
++            (PreparedPublication::Published, RecoveryPersistence::Stored),
++            (PreparedPublication::NotPublished, RecoveryPersistence::Unavailable),
++            (PreparedPublication::Published, RecoveryPersistence::Unavailable),
++        ] {
++            let RunningGrant {
++                fleet,
++                control,
++                mut supervisor,
++                now,
++                operation,
++            } = running_grant(transition)?;
++            let before = supervisor.snapshot(&fleet.first).expect("running snapshot");
++            let peer = supervisor.snapshot(&fleet.second).expect("peer snapshot");
++            let record = supervisor.record(&fleet.first)?;
++            let before_intent = read_intent(record.layout.run_root()).expect("original intent");
++            let before_journal =
++                read_release_transaction(record.layout.run_root()).expect("original journal");
++            let counts = control.counts(&fleet.first);
++            let spawns = control.spawn_count(&fleet.first);
++            let mut writes = Vec::new();
++            let mut prepared = None;
++            let error = supervisor
++                .apply_production_grant_with_writer(
++                    &fleet.first,
++                    &operation.grant,
++                    &operation.envelope,
++                    &operation.verifier,
++                    AUTHORITY_EPOCH,
++                    NOW_UNIX_SECONDS,
++                    now,
++                    |run_root, intent| {
++                        writes.push(intent.status);
++                        match intent.status {
++                            SignedIntentStatus::Prepared => {
++                                prepared = Some(intent.clone());
++                                if let PreparedPublication::Published = publication {
++                                    write_intent(run_root, intent)?;
++                                }
++                                Err(SignedIntentError::Io(std::io::Error::other(
++                                    "prepared fixture error",
++                                )))
++                            }
++                            SignedIntentStatus::RecoveryRequired => match recovery {
++                                RecoveryPersistence::Stored => write_intent(run_root, intent),
++                                RecoveryPersistence::Unavailable => Err(SignedIntentError::Io(
++                                    std::io::Error::other("recovery fixture error"),
++                                )),
++                            },
++                            SignedIntentStatus::Queued
++                            | SignedIntentStatus::Committed
++                            | SignedIntentStatus::RolledBack
++                            | SignedIntentStatus::Aborted => {
++                                panic!("Prepared error must not queue or terminalize a lifecycle")
++                            }
++                        }
++                    },
++                )
++                .expect_err("Prepared writer error requires refresh and recovery");
++            assert!(
++                matches!(error, SupervisorError::SignedMutationIndeterminate(id) if id == fleet.first)
++            );
++            assert_eq!(
++                writes,
++                vec![SignedIntentStatus::Prepared, SignedIntentStatus::RecoveryRequired],
++            );
++            let prepared = prepared.expect("attempted Prepared intent");
++            let expected_recovery = Some(
++                prepared
++                    .with_status(SignedIntentStatus::RecoveryRequired)
++                    .expect("valid recovery status"),
++            );
++            assert_eq!(
++                supervisor.slots.get(&fleet.first).expect("reinserted slot").signed_intent,
++                expected_recovery,
++            );
++            let durable_intent = match (publication, recovery) {
++                (
++                    PreparedPublication::NotPublished | PreparedPublication::Published,
++                    RecoveryPersistence::Stored,
++                ) => expected_recovery.clone(),
++                (PreparedPublication::Published, RecoveryPersistence::Unavailable) => {
++                    Some(prepared)
++                }
++                (PreparedPublication::NotPublished, RecoveryPersistence::Unavailable) => {
++                    before_intent
++                }
++            };
++            assert_eq!(
++                read_intent(record.layout.run_root()).expect("actual durable intent"),
++                durable_intent,
++            );
++            let mut expected = before;
++            expected.control_revision += 1;
++            assert_eq!(supervisor.snapshot(&fleet.first), Some(expected.clone()));
++            assert_eq!(supervisor.record(&fleet.first)?.lifecycle, record.lifecycle);
++            assert_eq!(
++                read_release_transaction(record.layout.run_root()).expect("unchanged journal"),
++                before_journal,
++            );
++            assert_eq!(control.counts(&fleet.first), counts);
++            assert_eq!(control.spawn_count(&fleet.first), spawns);
++            assert_eq!(supervisor.snapshot(&fleet.second), Some(peer));
++            assert!(supervisor.production_recovery_required(&fleet.first)?);
++            assert!(supervisor.any_production_recovery_required());
++
++            // A freshly signed grant with the new revision must still encounter
++            // the retained intent gate before another writer can run.
++            let source = supervisor
++                .slots
++                .get(&fleet.first)
++                .expect("retained slot")
++                .active_release
++                .clone()
++                .expect("retained active release");
++            let target_id = ReleaseId::parse(operation.grant.target_release.clone())?;
++            let target =
++                AgentRelease::try_from(supervisor.registry.resolve_release(&fleet.first, &target_id)?)?;
++            let retry = signed_operation(&supervisor, &fleet.first, &source, &target, transition)?;
++            let retry_error = supervisor
++                .apply_production_grant_with_writer(
++                    &fleet.first,
++                    &retry.grant,
++                    &retry.envelope,
++                    &retry.verifier,
++                    AUTHORITY_EPOCH,
++                    NOW_UNIX_SECONDS,
++                    now,
++                    |_run_root, _intent| panic!("unresolved intent must block the next writer"),
++                )
++                .expect_err("fresh authority does not erase an unresolved intent");
++            assert!(
++                matches!(retry_error, SupervisorError::SignedIntentRecoveryRequired(id) if id == fleet.first)
++            );
++            assert_eq!(supervisor.snapshot(&fleet.first), Some(expected));
++            assert_eq!(
++                read_intent(record.layout.run_root()).expect("intent after blocked retry"),
++                durable_intent,
++            );
++            assert_eq!(
++                read_release_transaction(record.layout.run_root()).expect("journal after blocked retry"),
++                before_journal,
++            );
++            assert_eq!(control.counts(&fleet.first), counts);
++
++            // Reopen only the cases that actually left this new durable intent.
++            // Two failed pre-publication writes cannot supply a cold witness.
++            if matches!(publication, PreparedPublication::Published)
++                || matches!(recovery, RecoveryPersistence::Stored)
++            {
++                drop(supervisor);
++                let (recovered, report) =
++                    Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
++                assert_eq!(report, TickReport::default());
++                assert!(recovered.production_recovery_required(&fleet.first)?);
++                assert_eq!(
++                    read_intent(record.layout.run_root()).expect("cold recovery intent"),
++                    expected_recovery,
++                );
++                assert_eq!(
++                    recovered.slots.get(&fleet.first).expect("recovered slot").signed_intent,
++                    expected_recovery,
++                );
++                assert_eq!(
++                    read_release_transaction(record.layout.run_root()).expect("cold retained journal"),
++                    before_journal,
++                );
++            }
++        }
++    }
++    Ok(())
++}
++
++#[test]
++fn authority_rejection_before_the_writer_preserves_pre_admission_state() -> Result<(), SupervisorError> {
++    for transition in [
++        H7H89ProductionTransition::Upgrade,
++        H7H89ProductionTransition::Rollback,
++    ] {
+         let RunningGrant {
+             fleet,
+             control,
+@@ -213,19 +401,22 @@
+         let before = supervisor.snapshot(&fleet.first).expect("running snapshot");
+         let record = supervisor.record(&fleet.first)?;
+         let before_intent = read_intent(record.layout.run_root()).expect("original intent");
+-        let before_journal = read_release_transaction(record.layout.run_root()).expect("original journal");
++        let before_journal =
++            read_release_transaction(record.layout.run_root()).expect("original journal");
+         let counts = control.counts(&fleet.first);
+-        let mut writes = Vec::new();
+-        let error = supervisor.apply_production_grant_with_writer(
+-            &fleet.first, &operation.grant, &operation.envelope, &operation.verifier,
+-            AUTHORITY_EPOCH, NOW_UNIX_SECONDS, now,
+-            |_run_root, intent| {
+-                writes.push(intent.status);
+-                Err(SignedIntentError::Io(std::io::Error::other("prepared fixture error")))
+-            },
+-        ).expect_err("Prepared write did not admit a lifecycle change");
+-        assert!(matches!(error, SupervisorError::Invalid(_)));
+-        assert_eq!(writes, vec![SignedIntentStatus::Prepared]);
++        let error = supervisor
++            .apply_production_grant_with_writer(
++                &fleet.first,
++                &operation.grant,
++                &operation.envelope,
++                &operation.verifier,
++                AUTHORITY_EPOCH + 1,
++                NOW_UNIX_SECONDS,
++                now,
++                |_run_root, _intent| panic!("authority rejection must precede all writes"),
++            )
++            .expect_err("mismatched authority epoch is rejected before persistence");
++        assert!(matches!(error, SupervisorError::ProductionAuthority(_)));
+         assert_eq!(supervisor.snapshot(&fleet.first), Some(before));
+         assert_eq!(supervisor.record(&fleet.first)?.lifecycle, record.lifecycle);
+         assert_eq!(read_intent(record.layout.run_root()).expect("retained intent"), before_intent);

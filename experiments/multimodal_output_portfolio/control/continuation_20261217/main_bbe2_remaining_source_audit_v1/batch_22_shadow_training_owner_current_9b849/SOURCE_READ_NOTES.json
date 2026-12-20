@@ -1,0 +1,906 @@
+[
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/lib.rs",
+    "git_blob": "289f0fad73d545d2441597de122a5f5345bb2d12",
+    "finding": "Crate forbids unsafe; explicitly wires child, driver, durable/importer, observer, oracle, product receipts/database, report, runtime, sealer/semantic verifier, session, transport and trial modules. Tests gated individually; public API exposes concrete qualification closure/runtime/report/receipt types. Module presence grants no training or execution credit.",
+    "references": [
+      {
+        "start": 1,
+        "end": 61
+      },
+      {
+        "start": 63,
+        "end": 106
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs",
+    "git_blob": "495046af4bcc8a6d689d1ba5da3854f1d1529e44",
+    "finding": "CLI accepts frozen product and absent runtime root, runs qualification closure with 120s and emits child/HTTP/seal/report identifiers. Explicit authority/enforce/outbound/promotion=false. Returns failure unless exact_closure; this executable definition is not an observed run or actual model training.",
+    "references": [
+      {
+        "start": 4,
+        "end": 59
+      },
+      {
+        "start": 62,
+        "end": 82
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/closure.rs",
+    "git_blob": "873c4ba1e7ff1b72acfcffa8e467631b4570ac63",
+    "finding": "Closure invokes frozen oracle and two-surface trial, captures transport, imports product receipts, writes manifest/import checkpoint/terminal seal, obtains semantic sample reports, verifies transport and writes report. These are evidence/qualification consumers, not model fitting. Error propagation preserves incomplete closure as failure.",
+    "references": [
+      {
+        "start": 17,
+        "end": 39
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/trial.rs",
+    "git_blob": "d3394210e68e4eca4b20db8c795e4160c905d62d",
+    "finding": "Trial validates nonzero timeout up to300s, verifies product binary, creates isolated layout and observer driver, sequentially runs app-server then MCP with same timeout parameter, hardens known product files and verifies tree before finishing observer. Actual child/HTTP/thread/turn outputs retained; timeout is passed to per-surface runners, no global duration guarantee inferred here.",
+    "references": [
+      {
+        "start": 15,
+        "end": 49
+      },
+      {
+        "start": 53,
+        "end": 105
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/runtime.rs",
+    "git_blob": "4d95a7653bbe65435dd0195703e7333fcc6b1221",
+    "finding": "Frozen runtime accepts exactly pinned556410456B product binary, normal established SHA256 file identity with before/after snapshot. Creates absent isolated root and app/MCP homes/db/work; defines fixed loopback-only Responses provider with retries0, no credential requirement and many remote features disabled. Harden known installation UUID permissions and sync. This source builds a synthetic qualification environment, not an observed current product/model run; no env/profile is changed during audit.",
+    "references": [
+      {
+        "start": 20,
+        "end": 80
+      },
+      {
+        "start": 92,
+        "end": 178
+      },
+      {
+        "start": 191,
+        "end": 243
+      },
+      {
+        "start": 246,
+        "end": 323
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/child.rs",
+    "git_blob": "de6cca5ecc663ada4a00a7833a2728c0129b3b6b",
+    "finding": "ProductChild re-verifies fixed product, spawns strict-config stdio child with kill_on_drop, captures bounded retained stderr while hashing full stream, persists inbound raw and receipt before parsing. Normal shutdown waits/kill-waits, drains protocol/stderr and requires successful exit; Drop requests kill/abort. abort() ignores wait timeout/result and returns Ok, so caller must not equate Ok with observed stopped. Per-message read timeout and post-read1MiB protocol rejection are distinct from a global deadline/allocation limit. Static ordinary lifecycle/format audit only; no invocation or reproduction.",
+    "references": [
+      {
+        "start": 43,
+        "end": 108
+      },
+      {
+        "start": 116,
+        "end": 208
+      },
+      {
+        "start": 210,
+        "end": 258
+      },
+      {
+        "start": 306,
+        "end": 380
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/session.rs",
+    "git_blob": "1bc3f675ddadfa66bab21e9aa767458743d4456b",
+    "finding": "Sessions use actual fixed child stdin/stdout and loopback: app-server two turns require expected home/model/provider and unique turn ids/completed identity; MCP two calls retain one thread/protocol version. Success requires child successful shutdown, exactly four ordered HTTP exchanges with post2 validation and unchanged config. Protocol error invokes abort but always returns original/combined error; abort Ok is not promoted into successful closure. Responses are fixed qualification provider outputs, not trained-head metrics.",
+    "references": [
+      {
+        "start": 31,
+        "end": 84
+      },
+      {
+        "start": 86,
+        "end": 179
+      },
+      {
+        "start": 202,
+        "end": 266
+      },
+      {
+        "start": 279,
+        "end": 288
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/request.rs",
+    "git_blob": "51cdf7578099f060cd511dca2672ef61ad3b8f60",
+    "finding": "Frozen two-sample workload constructs exact canonical compact JSON+LF for app turn/start and MCP codex/codex-reply. deny_unknown_fields, expected id/ordinal/prompt/model/cwd/instructions and dynamic-id character/length checks constrain observer semantics. Fixed sample-token/provider-semantic digests intentionally identify ordered workload and explicitly do not claim product HTTP pre-send. Canonicalization recursively sorts object keys; normal library hash usage only.",
+    "references": [
+      {
+        "start": 9,
+        "end": 19
+      },
+      {
+        "start": 51,
+        "end": 103
+      },
+      {
+        "start": 177,
+        "end": 278
+      },
+      {
+        "start": 280,
+        "end": 329
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/driver.rs",
+    "git_blob": "690d684dc5151c0250ece07fb1fdeda4c692ef6b",
+    "finding": "Driver enforces app-then-MCP ordered state machines and records/syncs immutable pre-send bytes before writing/flushing actual AsyncWrite. Explicit awaited write errors set both local/run Failed. All five write sites (app start_turn/send_control; MCP start_thread/continue_thread/send_control) advance local state before await; cancellation of a send future has no guard and skips the Err handler, leaving next/Complete state even if transport incomplete. This is a static cancellation-lifecycle gap in reusable driver API, not proof that full closure can pass without product receipts; minimal design should pessimistically retain failed/in-flight state until write+flush succeeds, preserve pre-send evidence and disallow automatic resend. Full driver_tests review confirms normal completion and Ready BrokenPipe coverage, with no Pending/cancellation writer.",
+    "references": [
+      {
+        "start": 24,
+        "end": 109
+      },
+      {
+        "start": 189,
+        "end": 249
+      },
+      {
+        "start": 312,
+        "end": 397
+      },
+      {
+        "start": 399,
+        "end": 450
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/driver_tests.rs",
+    "git_blob": "fd8953e77bd0b46ebf12ca6762771e5273cc97b4",
+    "finding": "ProbeWriter tests pre-send receipt existence at every sample write, exact5app/4MCP writes and4tokens; broken-pipe Ready(Err) poisons FSM while retaining durable evidence. Probe always Ready for normal write/flush, so it does not cover pending partial write/flush or send-future cancellation. Test definitions unexecuted.",
+    "references": [
+      {
+        "start": 12,
+        "end": 81
+      },
+      {
+        "start": 83,
+        "end": 136
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/observer.rs",
+    "git_blob": "94b3f91566581ca7f48a31eaba9396fba9f45b91",
+    "finding": "Observer creates random run identity bound to frozen oracle/version and private durable tree, then exactly2app+2MCP pre-send artifacts. Request64KiB bound and shape validation precede immutable raw/receipt writes, file+parent sync precedes stage advance/token. CompletedPreSend is only durable driver pre-send completion; explicit false product_http_pre_send_claimed/authority/enforce/promotion prevent conflation with send completion, model success or deployment. Hash framing uses established SHA2 unchanged, no cryptanalytic assessment.",
+    "references": [
+      {
+        "start": 19,
+        "end": 147
+      },
+      {
+        "start": 149,
+        "end": 205
+      },
+      {
+        "start": 229,
+        "end": 358
+      },
+      {
+        "start": 361,
+        "end": 384
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/loopback.rs",
+    "git_blob": "1662217b9f152a28736e872c4f3216f6bd67675c",
+    "finding": "Loopback binds local IPv4 ephemeral listener, owns abortable4-exchange task and persists requests/responses with real hashes. HTTP uses bounded64KiB headers/8MiB body and exact method/host/model/stream/history validation. Provider deterministically emits one fixed printf shell call and fixed completion per sample, validates expected controlled shell output, and declares token usage0. Therefore actual product transport/shell receipt evidence may be real while response generation and quality signal remain controlled fixtures; no neural encoder/head/optimizer is invoked by this provider.",
+    "references": [
+      {
+        "start": 23,
+        "end": 26
+      },
+      {
+        "start": 79,
+        "end": 209
+      },
+      {
+        "start": 220,
+        "end": 313
+      },
+      {
+        "start": 315,
+        "end": 424
+      },
+      {
+        "start": 426,
+        "end": 500
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/oracle.rs",
+    "git_blob": "80fafdf1b3874e857214a75fd2175350725ec3d7",
+    "finding": "Frozen embedded one-case oracle checks trackedLF and canonical payload exact hashes/sizes and strict schema. It binds known printf arguments and normalized GovernanceReceipt while explicitly requiring qualification_only and allauthorityfalse; frozen reachability statement is parser-reachable, actual live product reachability not_proven until later exact trial. Fixed identity normalization retains tool/source/payload/policy/decisions/acceptance/outcome; no NDU task distribution or model quality oracle.",
+    "references": [
+      {
+        "start": 7,
+        "end": 71
+      },
+      {
+        "start": 197,
+        "end": 276
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/digest.rs",
+    "git_blob": "51ed09180f258ae48b12c9d0b774defa37543ae1",
+    "finding": "Thin established SHA2 wrapper plus length-prefixed domain/field serialization for ordinary receipt identity. Reviewed only functional API/framing behavior; no cryptographic hardness, weaknesses or attack research.",
+    "references": [
+      {
+        "start": 1,
+        "end": 20
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/verification_primitives.rs",
+    "git_blob": "7f2d0caff7f6ff9e29cca4afc165e7370a0e746d",
+    "finding": "Independent verifier-owned canonical JSON and SHA2 framing avoid calling writer/importer helpers. Recursively sorted JSON and incremental length-prefixed string parts provide functional cross-implementation checking; this is implementation separation, not independent cryptographic primitive proof.",
+    "references": [
+      {
+        "start": 1,
+        "end": 48
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/durable.rs",
+    "git_blob": "0b8cf5198b31f82f4fbaffe413eed2350b4fa059",
+    "finding": "Create-new private files fsync content then parent; bounded reads take max+1 and reject oversize, nonregular and Unix group/other modes. Real-directory/tree checks reject unsupported path types; Windows directory flushing separately uses backup/reparse flags. Snapshot equality compares stable metadata for caller-specific pin checks. These persistence helpers preserve qualification records and do not load learned numeric weights or prove runtime success.",
+    "references": [
+      {
+        "start": 12,
+        "end": 56
+      },
+      {
+        "start": 58,
+        "end": 119
+      },
+      {
+        "start": 121,
+        "end": 188
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/importer.rs",
+    "git_blob": "3a8823eda629e78970332d9a56a9f9b804ab5312",
+    "finding": "ImportCheckpoint requires same run/root for CompletedPreSend and product set, loads/validates captured transport, verifies4ordered pre-send plus product artifact pairs and records sorted failures without converting missing data into success. Import complete requires failures empty and4verified. Stored observer bytes must be private bounded canonical and match rawrequest/opaque token; unexpected run-root entries are failures. This checkpoint is an evidence-set seal input, not learned weights, optimizer state or model checkpoint.",
+    "references": [
+      {
+        "start": 44,
+        "end": 137
+      },
+      {
+        "start": 151,
+        "end": 173
+      },
+      {
+        "start": 220,
+        "end": 311
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/semantic_verifier.rs",
+    "git_blob": "238b535f3803260513bdc45a6d009d0fd1dab5f6",
+    "finding": "Verifier independently parses bounded canonical strict GovernanceReceipt, recomputes its dynamic action/decision/receipt identity, requires frozen shadow admission+authorization NotEvaluated, direct exact payload, correct policy, host acceptance and reported handler success, then normalizes only dynamic identities and compares complete bytes with frozen oracle. This proves correspondence of one governance receipt case, not NDU optimality or learned encoder quality; no authority is inferred from NotEvaluated.",
+    "references": [
+      {
+        "start": 20,
+        "end": 54
+      },
+      {
+        "start": 78,
+        "end": 171
+      },
+      {
+        "start": 173,
+        "end": 255
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/sealer.rs",
+    "git_blob": "c0439ced799cf640e81a6f57948e122ea7bb5609",
+    "finding": "TerminalSeal consumes ImportCheckpoint once, rereads exact checkpoint bytes before binding and emits complete only when importer verified4andno failures; otherwise writes failed terminal seal retaining failures/transport pins. authority/enforce/outbound/promotion remainfalse. The seal is a qualification evidence terminal record, not current artifact eligibility, process-stopped confirmation or model weights.",
+    "references": [
+      {
+        "start": 17,
+        "end": 111
+      },
+      {
+        "start": 158,
+        "end": 182
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/product_database.rs",
+    "git_blob": "d89c1c4399f603eda8076ccea8cfe737f09baf50",
+    "finding": "Reads fixed product evidence db+WAL only after runtime session; copies bounded32MiB pair to private staging, checks snapshots/headers, checkpoints only copy and opens resulting immutable read-only query-only snapshot. Pins exact50schema objects and5migrations; expects4decisions/2receipts/4provider intents+terminals per surface, no memory/ingress. Returns actual governance rows, not numeric model weights; snapshot/SQL WAL checkpoint here must not be described as trained-model checkpoint. No DB command ran in this audit.",
+    "references": [
+      {
+        "start": 19,
+        "end": 116
+      },
+      {
+        "start": 122,
+        "end": 168
+      },
+      {
+        "start": 171,
+        "end": 235
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/product_receipts.rs",
+    "git_blob": "1b4d1bdd8da92c24cad3214dadc687e1d7be1a7a",
+    "finding": "Imports each real product database snapshot into4expected governance receipt artifacts, retaining per-sample failures. Ordered rows bind seq/schema/indexedthread/turn/call/payloadhash to trial and HTTP records; indexed receipt/action/decision ids checked against canonical payload, then independent semantic verifier checks frozen shadow case. Durable verification rereads db/raw/import files before and after semantic parsing and preserves missing/changed-artifact failure. Imported receipts are sample-governance evidence, not model outputs/weights or a training update. Nested action identity vs indexed field consistency should remain an explicit producer/validator contract; no attack or reproduction performed.",
+    "references": [
+      {
+        "start": 37,
+        "end": 77
+      },
+      {
+        "start": 91,
+        "end": 165
+      },
+      {
+        "start": 198,
+        "end": 313
+      },
+      {
+        "start": 315,
+        "end": 393
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/transport.rs",
+    "git_blob": "85cd81bbdc0ed903729e972ba5149d2ae8553857",
+    "finding": "Production capture requires fixed40app/53MCP inbound,5/4outbound and4HTTP exchanges each, exact protocol/HTTP/stderr artifact inventory and pairwise captured byte hashes. Load/verify rereads current artifact set and compares complete pinned manifest, aggregate64MiB/perfile16MiB bounds. Truncated stderr cannot pass. capture_tree bypasses live exact cardinalities only under cfg(test), so test-only synthetic transport inventory must not be reported as frozen-product trial evidence. No model/learner execution here.",
+    "references": [
+      {
+        "start": 21,
+        "end": 125
+      },
+      {
+        "start": 226,
+        "end": 294
+      },
+      {
+        "start": 296,
+        "end": 415
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/report.rs",
+    "git_blob": "2537bb878a92fb9ac0dc73eb7118118d4b740d53",
+    "finding": "Qualification report binds manifest/seal/current transport identities and rereads manifest, preserves import/semantic/terminal failures, rejects missing/duplicate/out-of-menu semantic samples and requires4verified plus complete seal andnonemptytransport. Allauthority flagsfalse, qualification_only controlled_short_trial, duration_soakfalse. exact_closure refers fixed governance sample/transport correspondence; cannot infer model quality, optimizer convergence, current artifact usability or20hour research. Test helpertransport vs actualcapture distinction retained.",
+    "references": [
+      {
+        "start": 24,
+        "end": 45
+      },
+      {
+        "start": 78,
+        "end": 115
+      },
+      {
+        "start": 159,
+        "end": 191
+      },
+      {
+        "start": 225,
+        "end": 359
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/child_tests.rs",
+    "git_blob": "ee798772535d6baf1e24f92ac133fba749700b15",
+    "finding": "Tests preserve invalid inbound raw/receipt before JSON rejection and retain1MiB stderr while total-size/truncation record includes17extra bytes. Full digest only shape64 asserted, not independent exact full-stream oracle. No ProductChild cancellation, abort stopped-state or live fixed-binary invocation in these definitions.",
+    "references": [
+      {
+        "start": 11,
+        "end": 51
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/runtime_tests.rs",
+    "git_blob": "428a8dc5ef72b61153a264ac73c59bab57423a75",
+    "finding": "Tests private isolated layout, parse fixed loopback config, environment/home mapping and installation UUID permission hardening; small unpinned binary rejected. Does not execute frozen product or train a model; audit only reads definitions.",
+    "references": [
+      {
+        "start": 7,
+        "end": 53
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/session_tests.rs",
+    "git_blob": "b5bd43537f623af3b2ce21dc7b22ef57eabde13d",
+    "finding": "Narrow unit cases validate bounded dynamic identifier extraction and explicit response result presence only; not full subprocess/protocol session or sender cancellation coverage.",
+    "references": [
+      {
+        "start": 7,
+        "end": 27
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/trial_tests.rs",
+    "git_blob": "dc1b9b9f65e908af0db6c0063e97e47ff1296698",
+    "finding": "Rejects301s timeout before runtime creation even with missing product. Tests argument admission, not whole-trial elapsed deadline or resource execution; no test run performed.",
+    "references": [
+      {
+        "start": 5,
+        "end": 21
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/request_tests.rs",
+    "git_blob": "e183d6b1bc4dc87a2814259549ee385a96771b92",
+    "finding": "Frozen app/MCP two-request fixtures accepted; noncanonical key ordering or multiline rejected. Digest assertions check shape only. No actual network/provider/model in tests; no test execution.",
+    "references": [
+      {
+        "start": 10,
+        "end": 43
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/observer_tests.rs",
+    "git_blob": "7b26b675856bc21011e3770810111639e833c70a",
+    "finding": "Four ordered request pairs produce4tokens+9runfiles with allauthority/productHTTPpre-send flagsfalse andprivatepermissions. Out-of-order/incomplete and noncanonical inputs reject before extra artifact. Covers observer durable pre-send semantics, not actual AsyncWrite completion or driver cancellation.",
+    "references": [
+      {
+        "start": 12,
+        "end": 90
+      },
+      {
+        "start": 93,
+        "end": 103
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/durable_tests.rs",
+    "git_blob": "93b1eae0cd9494a9b63afdf65d37e99857b7c273",
+    "finding": "Unix-only ordinary file-mode regression accepts private tree then rejects group/other-readable artifact. No Windows directory or model persistence coverage; tests not run.",
+    "references": [
+      {
+        "start": 1,
+        "end": 15
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/test_support.rs",
+    "git_blob": "a6247cafec0ebf94f7364afac09523bf358629f4",
+    "finding": "Test-only helpers fabricate dynamic receipt from frozen oracle, write literal text as .sqlite snapshot, reuse receipt across4artifacts, and capture two dummy transport files through cfg(test) capture_tree. completed_run records pre-send only, no actual driver child. These fixtures intentionally test downstream identity/format logic and do not establish real SQL extraction, full protocol cardinalities or learning quality.",
+    "references": [
+      {
+        "start": 21,
+        "end": 120
+      },
+      {
+        "start": 122,
+        "end": 155
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/importer_tests.rs",
+    "git_blob": "9f3cab4ddf6cdf68ebeeb117769c016342a6fc37",
+    "finding": "Synthetic helper-based importer accepts4artifacts; missing raw, malformed receipt and extra root entry yield2verified/3failures. This validates failure inventory/sealing input under fixtures, not actual product database import or model checkpoint. Unexecuted definitions.",
+    "references": [
+      {
+        "start": 11,
+        "end": 54
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/oracle_tests.rs",
+    "git_blob": "21c63d1431fd30d4e6e66ace6caf5274610b9992",
+    "finding": "Checks embedded frozen oracle commit/tree/normalized1606B shape and rejects trackedLF as rawcanonicalinput plus changedbytes. Ordinary exact-identity regression only; no fresh scientific oracle or actual live reachability.",
+    "references": [
+      {
+        "start": 4,
+        "end": 36
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/semantic_verifier_tests.rs",
+    "git_blob": "8d35af11efea5244787086d502884e5a4821213d",
+    "finding": "Dynamic fixture normalizes to frozen receipt; changed host acceptance and inconsistent call identity rejected. These unit definitions exercise semantic/identity checks without product process, numerical reward or training execution.",
+    "references": [
+      {
+        "start": 9,
+        "end": 39
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/product_receipts_tests.rs",
+    "git_blob": "7a225361309cd921fb8e93067410046211a97845",
+    "finding": "Constructed row from dynamic fixture verifies indexed IDs/thread/turn/call and payload; payload-hash drift rejects. No real database importer or nestedidentity/index synchronization matrix is exercised. Unexecuted unit coverage only.",
+    "references": [
+      {
+        "start": 10,
+        "end": 59
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/sealer_tests.rs",
+    "git_blob": "aee623401314b93bee368811df3944887f7fcc16",
+    "finding": "Synthetic fixtures seal complete with allgatesfalse; missing/extra artifacts preserve failed status and exact failurelist; changedcheckpoint rejects beforesealfile. These are evidence checkpoint tests, not live product or model state checkpoint tests.",
+    "references": [
+      {
+        "start": 14,
+        "end": 66
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/loopback_tests.rs",
+    "git_blob": "b29d1b76994b1b8e70999b88278b7bcd431b33d1",
+    "finding": "Uses actual localTcpStream into provider task and checks4HTTPrecords/16files, but manually supplies known shell output text; no product binary or shell is executed by test helper. Validates local transport persistence and deterministic SSE response shape only.",
+    "references": [
+      {
+        "start": 10,
+        "end": 83
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/report_tests.rs",
+    "git_blob": "3278117364493863d532f0b0fa0d6044dcb29ca6",
+    "finding": "Fixture-based report can exact_closure with noauthorityflags; second test combines import failure, duplicate semantic sample, missing and failed samples and preserves reasons. Positive report uses synthetic database and test-only transport rather than actual fixed-product capture. No test run performed.",
+    "references": [
+      {
+        "start": 17,
+        "end": 94
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/transport_tests.rs",
+    "git_blob": "2ca1b4e03a531af57c400b1a099be70f6c7e9c7a",
+    "finding": "Synthetic captured-tree regression rereads evidence and rejects later changed artifact. Does not exercise actual exact40/53message transport inventory, child lifecycle or a training pipeline.",
+    "references": [
+      {
+        "start": 1,
+        "end": 13
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/value_learning_tests.rs",
+    "git_blob": "f64c2404dc86111b7cedc06a337661c6562c0dc8",
+    "finding": "Constructs structured legacy objective and hand-authored utility contributions: abstain0, safe1, infeasible100. Actual evaluate_candidates_with_policy gives UniqueParetoRecommendation of safe candidate; independent decision/outcome/credit registry events replay and revoke. Values/propensities/support are fixtures, artifact content is id digest, and no encoder/gradient/fit/parameterfile is involved. This product NDU Pareto evaluator test is not the research recursive stochastic NDU portfolio optimizer or demonstrated training quality.",
+    "references": [
+      {
+        "start": 58,
+        "end": 103
+      },
+      {
+        "start": 105,
+        "end": 215
+      },
+      {
+        "start": 217,
+        "end": 269
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs",
+    "git_blob": "d431b321b34f9ce88ab16c0d34da49fb7c93c9df",
+    "finding": "Cross-crate compile linkage contract references ledger validation/freezing, Bellman fit/predict/regularity, evaluation/holdout, artifact lifecycle/publication/currentview/selection APIs. All operations are function items or wrapper function references; test calls none of them. NoCasStore is dummy linkage implementation, not durable CAS. Presence is API visibility/linkage intention only, no executed compile or functional training integration proof.",
+    "references": [
+      {
+        "start": 1,
+        "end": 29
+      },
+      {
+        "start": 31,
+        "end": 167
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs",
+    "git_blob": "b01992c355c8bc4a1c37ce8198b4a0b0ec459f28",
+    "finding": "Cross-crate test invokes actual ledger completeness/authenticated outcome/credit conservation/dataset freeze, fits a transition model from one synthetic sample and evaluates finite Bellman reference cells, then builds deny-all artifact/evaluation/lifecycle metadata. ProductEvaluationRunner consumes1024synthetic heldout rows with manually assigned candidate .75/.25 and baseline .25/.75 probabilities; fitted world model is lineage metadata, not probability producer. LocalCas is in-memory and EvalSink returns a digest without writing a durable file. Thus real API/numerical linkage exists, but Trained lifecycle label/EligibleForIndependentSelection cannot be claimed as parameter-file training, cold loading, real encoder improvement or durable owner receipt from this test. Normal signing library used unchanged; tests not executed.",
+    "references": [
+      {
+        "start": 129,
+        "end": 195
+      },
+      {
+        "start": 231,
+        "end": 308
+      },
+      {
+        "start": 326,
+        "end": 459
+      },
+      {
+        "start": 461,
+        "end": 498
+      },
+      {
+        "start": 500,
+        "end": 608
+      },
+      {
+        "start": 610,
+        "end": 711
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/cross_language_wire_fault.rs",
+    "git_blob": "ec69dd5fdb9812faa9714006b2fcac86cc00296a",
+    "finding": "Defines a real subprocess interoperability test: RustHPTAv1 opaque payload frame passed ashex to independent Python struct/hash parser, asserts identity/bytes/digest and ordinary corrupt-payload rejection. Payload is treated as opaque bytes, not parsed NDU model state; the objective marker is not an NDU computation. Neither subprocess nor test was run during audit; no cryptanalytic or exploit work.",
+    "references": [
+      {
+        "start": 1,
+        "end": 40
+      },
+      {
+        "start": 52,
+        "end": 109
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+    "git_blob": "3d743e5a3282d48f71dd900284c7fd0dd11c4996",
+    "finding": "Defines binary-pipe Rust/PythonHPTAv2 negotiation/metadata-bound frame and typed schema admission; Python enforces bounded version/capability/identities/payload and exact three fixturefields then compares output, with normal corruption rejection. This is an interoperability/serialization contract, not encoder weights, gradient transport, HIA runtime acceptance or NDU evaluation. Source read only.",
+    "references": [
+      {
+        "start": 18,
+        "end": 102
+      },
+      {
+        "start": 104,
+        "end": 162
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/support/durable_process.rs",
+    "git_blob": "3d6d49b1405d16426ec227d4f904cb5e9adbc385",
+    "finding": "Defines real fresh-native-test-process fixture boundary with process/executable/config receipt verification, no inherited in-memory registry. Train inspects exact anchoredledger then calls parent fit_binary_fixture, returning a policy string; load rereads pinnedregistry/candidatebytes and switches only title-order/freshness-order of two alreadylegalfixture facts. This is durable selection/adoption engineering with literal policy payloads, not numeric/neural weights. Generation is fixture identity, never owner authority. No subprocess executed during audit.",
+    "references": [
+      {
+        "start": 25,
+        "end": 119
+      },
+      {
+        "start": 139,
+        "end": 225
+      },
+      {
+        "start": 227,
+        "end": 288
+      },
+      {
+        "start": 290,
+        "end": 350
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs",
+    "git_blob": "7b4ce3c0103ca25d15668cd9cc6dfabefe5e4ad5",
+    "finding": "Explicitly qualification-only real-file/process fixture, not authenticated production learner/efficacy. Durable ledger reopened against acknowledged anchor; fresh worker fits equal-support success-count policy string and independent fixedheldout ranksfreshness. Candidate+registryfiles loaded in separateprocess generations show changedordering androllback over samelegal facts; objective/compatibility/payload mismatch, acknowledgedtail loss, stale witness and revokedcandidate/predecessor all reject withoutrepair or expandedeligibility. Good durable-consumer engineering evidence in test definitions; payload title/freshness is not numericencoder checkpoint or NDU training. No test/process run here.",
+    "references": [
+      {
+        "start": 1,
+        "end": 40
+      },
+      {
+        "start": 75,
+        "end": 123
+      },
+      {
+        "start": 154,
+        "end": 263
+      },
+      {
+        "start": 265,
+        "end": 352
+      },
+      {
+        "start": 354,
+        "end": 414
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+    "git_blob": "3d44ef849f169679db633160dd195e78226e2cb8",
+    "finding": "Unlike literalpolicy fixture, this defines actual strict tabular numerical fit of two symmetricQ32targets, encodes HEPTTB01 payload, registers/writes it through existing storage and loads it in fresh native processes using independently signed fixturehead+selection. Child reopens exactsnapshot/payload, verifies finalcurrentview before bytesextraction, decodes LoadedTabularOperator from independent payload/artifact/objective/dataset/sensor/training/generation pins, and predicts exactraw1or7. Threeprocesses show baseline/candidate/rollback; current predecessor revocation rejects bothdescendant andpredecessor selection. Trust/signers/timing/requestpins are explicit fixtures; no actual multimodalencoder/utility gradient/task improvement or production authority is inferred. Test definitions not run.",
+    "references": [
+      {
+        "start": 3,
+        "end": 5
+      },
+      {
+        "start": 68,
+        "end": 93
+      },
+      {
+        "start": 124,
+        "end": 323
+      },
+      {
+        "start": 325,
+        "end": 384
+      },
+      {
+        "start": 386,
+        "end": 524
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+    "git_blob": "ebace46b8634dc9e4e6a058a8c4deafa59625047",
+    "finding": "Owner-service tests use7Bpayload/fixed signing fixtures and actual file-backed service APIs. Cover idempotent exact publish/reopen, mismatch no durable side effects, lease/time/readiness, ephemeral shutdown versus durable drain, prepared-operation rotation, corruption retained at RegistryDurable/WitnessDurable, and current-view fencing until same operation reconciles. Historical ACK remains readonly after expiry/shutdown without restoring ready/current use. No newoperation escapes recovery; no eligibility weakening. These are meaningful owner contracts in unexecuted tests, not learnedparameter quality or runtime deployment evidence.",
+    "references": [
+      {
+        "start": 20,
+        "end": 163
+      },
+      {
+        "start": 182,
+        "end": 302
+      },
+      {
+        "start": 304,
+        "end": 466
+      },
+      {
+        "start": 468,
+        "end": 664
+      },
+      {
+        "start": 666,
+        "end": 706
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs",
+    "git_blob": "0fdd66d8da594f9a7fc5de4dae8f1d30ead7e279",
+    "finding": "Real file-backed owner and normal signature fixtures revalidate original head expiry inclusive boundary and scheduled signer revocation, storage binding/trust/key/epoch mismatches, advanced currenthead and reopened prepared-operation recoveryfence. Checks storebytes/status unchanged by view verification; owning a previously valid opaqueview does not grant use after its originalconditions orcurrenthead change. Synthetic7Bpayloadqualifications, no external grants or training model. Tests unexecuted.",
+    "references": [
+      {
+        "start": 1,
+        "end": 79
+      },
+      {
+        "start": 81,
+        "end": 130
+      },
+      {
+        "start": 132,
+        "end": 192
+      },
+      {
+        "start": 194,
+        "end": 248
+      }
+    ],
+    "semantic_read_complete": true
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader_tests.rs",
+    "git_blob": "d3147e70a1c8a144fa47cf700de11f870bc0b7cb",
+    "finding": "Owner-current-reader tests open alongside live exclusivewriter without holding/releasing writerfence, get same authenticated registry, follow newer head and enforce independently retained newer floor against old backup; initialreader is not claimed to automatically ratchet floor. Revoked signer, expiredhead and missing backing snapshot reject; missingowner is not initialized. Real store+signatures but syntheticfixtures only, no numerical model evidence or production enrollment.",
+    "references": [
+      {
+        "start": 1,
+        "end": 109
+      },
+      {
+        "start": 111,
+        "end": 225
+      },
+      {
+        "start": 227,
+        "end": 304
+      }
+    ],
+    "semantic_read_complete": true
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "schema": "hia_q16_exact_u32_domain_guards_v1",
+  "status": "STATIC_FIXTURES_NOT_EXECUTED",
+  "separate_from_original_14_valid_theory_cases": true,
+  "cases": [
+    {
+      "id": "GUARD_p_65537",
+      "args": [
+        65537,
+        0,
+        0
+      ],
+      "expected_trap": "bounds",
+      "expected_normal_return": false
+    },
+    {
+      "id": "GUARD_a_uint32_max",
+      "args": [
+        0,
+        4294967295,
+        0
+      ],
+      "expected_trap": "bounds",
+      "expected_normal_return": false
+    },
+    {
+      "id": "GUARD_b_65537",
+      "args": [
+        65536,
+        0,
+        65537
+      ],
+      "expected_trap": "bounds",
+      "expected_normal_return": false
+    }
+  ],
+  "case_count": 3,
+  "oracle_values_generated": false,
+  "scope": "All three arguments remain representable u32; the Core entry guard must reject before body arithmetic."
+}

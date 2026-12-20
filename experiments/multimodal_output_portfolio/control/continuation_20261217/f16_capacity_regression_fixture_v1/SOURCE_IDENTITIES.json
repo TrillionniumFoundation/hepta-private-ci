@@ -1,0 +1,87 @@
+{
+  "schema": "f16-capacity-regression-fixture-v1",
+  "baseline_commit": "22ec11cfaaa94a6660bd846a63fa7315ef244764",
+  "paths": [
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "pre": {
+        "bytes": 102753,
+        "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+        "git_blob": "38195d147db10f80c5f8cda1914c58df3b6c52a1"
+      },
+      "post": {
+        "bytes": 104524,
+        "sha256": "b7044eaa1ca0f9244f821ef487499c6bba833e8d5eeff59affce309a4b6caaf7",
+        "git_blob": "8e81c157ba355482662bd2cbec64e950e4b238e1"
+      },
+      "pre_lines": 2953,
+      "post_lines": 2986,
+      "added": 47,
+      "removed": 14
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/logical_turn_capacity_tests.rs",
+      "pre": {
+        "bytes": 8842,
+        "sha256": "232374d479b37f0d0e29d8bb2ad253b5e41f580da90fded323e47d8d4e81d1a7",
+        "git_blob": "15af2eb7ccaa7a4548622a19dee63ffec56869b8"
+      },
+      "post": {
+        "bytes": 16247,
+        "sha256": "423d631b30fefafd7b0f33cb57ae1eec785444b48e76e5ef050a27f69f515899",
+        "git_blob": "90b542d12a3ff552ad03005aa2a84ad81e89e940"
+      },
+      "pre_lines": 245,
+      "post_lines": 421,
+      "added": 250,
+      "removed": 74
+    }
+  ],
+  "production_changed": false,
+  "public_test_body": {
+    "bytes": 3673,
+    "sha256": "267de8f48c9383422d8441c63c48ae61e6c1399ba933fb2bfc3b6a12870c92d7",
+    "git_blob": "d68e37069b99d27df10e5ccb52c1d0c4e1d1de15",
+    "equal": true
+  },
+  "dependencies": {
+    "codex-rs/hepta-memory/src/local_lease_outbox.rs": {
+      "bytes": 208591,
+      "sha256": "c99c772d7a45277d356e8697714b43d20ed29c631ec192a9a826c7a84870d1fd",
+      "git_blob": "b8cc260f0b50ef8a0f119da2d6af6b992d01e570",
+      "lines": 5530
+    },
+    "codex-rs/hepta-memory/src/logical_turn_registry.rs": {
+      "bytes": 75361,
+      "sha256": "0e183d786c1783e664ca9217f2a594abf2db558cc932816f85029a66c762d762",
+      "git_blob": "f84f3beaab57d95e1e88463c30aecb6848826718",
+      "lines": 1940
+    },
+    "codex-rs/hepta-memory/src/framing.rs": {
+      "bytes": 1280,
+      "sha256": "95af3ea198d77dfd1012d43d65159ccfedd1d4c668aec738772c4044c3d14483",
+      "git_blob": "cab115c3246c0dfc2f0f262e0cf536c38b0f9878",
+      "lines": 44
+    }
+  },
+  "migrations": [
+    {
+      "path": "0010_logical_turn_registry.sql",
+      "bytes": 6248,
+      "sha256": "ae74af600eed253e088ac54ad6a8bf4ecf5e0a3aae99a8252a3cef9df82d2046",
+      "git_blob": "16a0aec7def811acba72102f3c51a4eb6b73015a"
+    },
+    {
+      "path": "0005_local_lease_outbox.sql",
+      "bytes": 6790,
+      "sha256": "a6bdc1d4d8cbc569e134bfc944428e1a8b9323661629186cb11a980294a83527",
+      "git_blob": "e740740ad241685c6118924dcfa25ead14eb63c4"
+    },
+    {
+      "path": "0007_local_lease_compact_binding.sql",
+      "bytes": 2299,
+      "sha256": "ae0682c0c106405023c37ab6f456a02f4f9875d8514bdcf5e032e7c7f051b208",
+      "git_blob": "ec3aa77dd08067904ac72e9c1624024ed3bd1d91"
+    }
+  ]
+}
