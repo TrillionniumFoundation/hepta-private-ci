@@ -1,19 +1,30 @@
 {
   "schema": "codex.hia.supervisor-restart-original.v1",
-  "revision": "4bd130e540a0d4096271cf06c791eac6ce5df96d",
+  "revision": "0fc06cae1e521eb71c55a3556e6d2ccfa4b9721a",
   "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
-  "git_blob": "84970b5800a14142aa6a78bf04406d8aa8a6b864",
-  "bytes": 7876,
-  "sha256": "22060db18ea87d39f29456ef3e456103bd67833b9b649041950d449cd09e04da",
+  "git_blob": "d54f84e722edb9418cc124a4201078bc7b1ed6c8",
+  "bytes": 9200,
+  "sha256": "697512a9cec916488473eea0d41e86d74ba6d5c98163c4b280173c0758ba733b",
   "blocks": {
+    "validate_state": {
+      "bytes": 759,
+      "sha256": "95112ac556e080a804981e9d6a440f401b1af81815b945f0259c8d1eb354d672"
+    },
     "claim": {
-      "bytes": 1270,
-      "sha256": "b26aec2586555d330864d46846230218e723b840b4454e67c040d560fca85943"
+      "bytes": 950,
+      "sha256": "501049b5e228ba0f6add4089aba935b5911cff51511a8f1a1956ee91f9e672ea"
     },
     "backoff": {
       "bytes": 477,
       "sha256": "59982b9900b244b6b2f97fa26e62a3d390b1368d0ae1260e9c24513fc190ccc1"
     }
   },
-  "scope": "Original pure claim expression block and full Duration backoff function. Serde, journal I/O and real clock remain product qualification obligations."
+  "scope": "Unmodified original state validation, pending-first claim decision and full Duration backoff blocks. Policy, journal I/O and real clock remain product qualification obligations.",
+  "original_identity_regression": {
+    "revision": "0fc06cae1e521eb71c55a3556e6d2ccfa4b9721a",
+    "path": "codex-rs/hepta-supervisor/src/restart_budget_identity_tests.rs",
+    "git_blob": "554be8d9948348a156cb29896ad6819549c01890",
+    "sha256": "e33d0c81815b6b43982fae5baee50e7fee582fc44a2df36ba2d3847cf73e5998",
+    "applied_test_adaptation": "Fallible fixture setup uses Result and ?; original test names, inputs and all behavioral assertions are retained."
+  }
 }

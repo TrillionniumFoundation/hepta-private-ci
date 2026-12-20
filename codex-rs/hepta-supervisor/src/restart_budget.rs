@@ -48,9 +48,46 @@ pub fn claim_restart(
     window: Duration,
     base_backoff: Duration,
 ) -> Result<RestartClaim, RestartBudgetError> {
-    let now_ms = unix_ms()?;
+    claim_restart_at(run_root, maximum_attempts, window, base_backoff, unix_ms()?)
+}
+
+fn validate_state(
+    state: &RestartBudgetState,
+    maximum_attempts: u32,
+    now_ms: u64,
+) -> Result<(), RestartBudgetError> {
+    if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION
+        || state.window_started_unix_ms == 0
+        || state.attempts > maximum_attempts
+        || (state.pending
+            && (state.attempts == 0 || state.next_eligible_unix_ms < state.window_started_unix_ms))
+    {
+        return Err(RestartBudgetError::Invalid(
+            "restart budget state is outside configured bounds".to_string(),
+        ));
+    }
+    if now_ms < state.window_started_unix_ms {
+        return Err(RestartBudgetError::Invalid(
+            "clock rollback cannot replenish restart budget".to_string(),
+        ));
+    }
+    Ok(())
+}
+
+fn claim_restart_at(
+    run_root: &Path,
+    maximum_attempts: u32,
+    window: Duration,
+    base_backoff: Duration,
+    now_ms: u64,
+) -> Result<RestartClaim, RestartBudgetError> {
     let window_ms = u64::try_from(window.as_millis())
         .map_err(|_| RestartBudgetError::Invalid("restart window exceeds u64".to_string()))?;
+    if maximum_attempts == 0 || window_ms == 0 || base_backoff.is_zero() {
+        return Err(RestartBudgetError::Invalid(
+            "restart policy must have a positive budget, window and backoff".to_string(),
+        ));
+    }
     let mut state = read_restart_budget(run_root)?.unwrap_or(RestartBudgetState {
         schema_version: RESTART_BUDGET_SCHEMA_VERSION,
         window_started_unix_ms: now_ms,
@@ -104,20 +141,24 @@ pub fn restart_available(
     maximum_attempts: u32,
     window: Duration,
 ) -> Result<bool, RestartBudgetError> {
+    restart_available_at(run_root, maximum_attempts, window, unix_ms()?)
+}
+
+fn restart_available_at(
+    run_root: &Path,
+    maximum_attempts: u32,
+    window: Duration,
+    now_ms: u64,
+) -> Result<bool, RestartBudgetError> {
     let Some(state) = read_restart_budget(run_root)? else {
         return Ok(true);
     };
-    if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION || state.attempts > maximum_attempts {
-        return Err(RestartBudgetError::Invalid(
-            "restart budget state is outside configured bounds".to_string(),
-        ));
-    }
+    validate_state(&state, maximum_attempts, now_ms)?;
     if state.pending {
         return Ok(true);
     }
     let window_ms = u64::try_from(window.as_millis())
         .map_err(|_| RestartBudgetError::Invalid("restart window exceeds u64".to_string()))?;
-    let now_ms = unix_ms()?;
     Ok(
         now_ms.saturating_sub(state.window_started_unix_ms) >= window_ms
             || state.attempts < maximum_attempts,
@@ -134,16 +175,19 @@ pub(crate) fn recover_restart_budget(
     run_root: &Path,
     maximum_attempts: u32,
 ) -> Result<Option<RecoveredRestartBudget>, RestartBudgetError> {
+    recover_restart_budget_at(run_root, maximum_attempts, unix_ms()?)
+}
+
+fn recover_restart_budget_at(
+    run_root: &Path,
+    maximum_attempts: u32,
+    now_ms: u64,
+) -> Result<Option<RecoveredRestartBudget>, RestartBudgetError> {
     let Some(state) = read_restart_budget(run_root)? else {
         return Ok(None);
     };
-    if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION || state.attempts > maximum_attempts {
-        return Err(RestartBudgetError::Invalid(
-            "restart budget state is outside configured bounds".to_string(),
-        ));
-    }
+    validate_state(&state, maximum_attempts, now_ms)?;
     let pending = if state.pending {
-        let now_ms = unix_ms()?;
         Some(RestartClaim {
             attempt: state.attempts,
             backoff: Duration::from_millis(state.next_eligible_unix_ms.saturating_sub(now_ms)),
@@ -206,7 +250,7 @@ mod tests {
         let dir = tempfile::tempdir().expect("temp");
         let first = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -214,7 +258,7 @@ mod tests {
         assert_eq!(first.attempt, 1);
         let replay = claim_restart(
             dir.path(),
-            3,
+            /*maximum_attempts*/ 3,
             Duration::from_secs(60),
             Duration::from_millis(10),
         )
@@ -224,7 +268,7 @@ mod tests {
         assert_eq!(
             claim_restart(
                 dir.path(),
-                3,
+                /*maximum_attempts*/ 3,
                 Duration::from_secs(60),
                 Duration::from_millis(10),
             )
@@ -238,6 +282,10 @@ mod tests {
 #[cfg(test)]
 #[path = "restart_budget_recovery_tests.rs"]
 mod recovery_tests;
+
+#[cfg(test)]
+#[path = "restart_budget_identity_tests.rs"]
+mod identity_tests;
 
 #[cfg(test)]
 #[path = "restart_budget_calculation_tests.rs"]
