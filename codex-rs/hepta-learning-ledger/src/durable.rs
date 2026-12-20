@@ -5,6 +5,7 @@ use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
 use std::io;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -344,7 +345,7 @@ fn replay_frames(
     }
     file.seek(SeekFrom::Start(0))?;
     let mut header = [0; HEADER];
-    file.read_exact(&mut header)?;
+    crate::durable_io::read_exact(file, &mut header)?;
     #[cfg(feature = "hia-native")]
     crate::durable_codec::validate_header_v1(binding, &header)?;
     #[cfg(not(feature = "hia-native"))]
@@ -363,7 +364,7 @@ fn replay_frames(
             break;
         }
         let mut prefix = [0; 8];
-        file.read_exact(&mut prefix)?;
+        crate::durable_io::read_exact(file, &mut prefix)?;
         #[cfg(feature = "hia-native")]
         let size = crate::durable_codec::frame_size(&prefix, false)?;
         #[cfg(not(feature = "hia-native"))]
@@ -392,7 +393,7 @@ fn replay_frames(
         }
         let mut frame = vec![0; total];
         frame[..8].copy_from_slice(&prefix);
-        file.read_exact(&mut frame[8..])?;
+        crate::durable_io::read_exact(file, &mut frame[8..])?;
         #[cfg(feature = "hia-native")]
         let checksum_matches = crate::durable_codec::checksum_matches(&frame)?;
         #[cfg(not(feature = "hia-native"))]

@@ -6,6 +6,7 @@
 //! the ledger file it is meant to protect.
 
 use std::fs::File;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -110,7 +111,7 @@ impl LedgerWitnessStore {
         }
         file.seek(SeekFrom::Start(0))?;
         let mut header = [0_u8; HEADER];
-        file.read_exact(&mut header)?;
+        crate::durable_io::read_exact(&mut file, &mut header)?;
         if &header[..8] != MAGIC
             || &header[8..40] != binding.as_array()
             || Digest32::of_bytes(&header[..40]).as_array() != &header[40..]
@@ -124,7 +125,7 @@ impl LedgerWitnessStore {
         let mut history_digest = Digest32::of_bytes(&header);
         while length - cursor >= FRAME as u64 {
             let mut frame = [0_u8; FRAME];
-            file.read_exact(&mut frame)?;
+            crate::durable_io::read_exact(&mut file, &mut frame)?;
             if Digest32::of_bytes(&frame[..FRAME - 32]).as_array() != &frame[FRAME - 32..] {
                 return Err(DurableLedgerError::Corrupt);
             }
