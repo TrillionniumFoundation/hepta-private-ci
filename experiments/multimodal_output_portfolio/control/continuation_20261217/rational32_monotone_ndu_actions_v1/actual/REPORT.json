@@ -1,0 +1,210 @@
+{
+  "schema": "rational32-whole-ndu.independent-saved-data-review.v1",
+  "passed": true,
+  "run_id": 50561642895,
+  "job_id": 156013341548,
+  "artifact_id": 17343928367,
+  "event_head": "ad814ad712698feffc099425c1bbc8e79be32475",
+  "tested_source_commit": "230a08cd239560cfb8340f0e3c2912bb8752e0aa",
+  "source_tree": "3d38f24f7ee38a79e86665a36e1d6890e72959b0",
+  "archive": {
+    "bytes": 2379069,
+    "sha256": "3b4ac5e386e195376260da06eed63098d07670c9c64def4a8a3f3340c0ad5ccf",
+    "git_blob": "25c87fef7fab653c34fc5d5d56b13369cb8168c8"
+  },
+  "members": 657,
+  "expanded_bytes": 9341222,
+  "manifest_entries": 650,
+  "source_pins": 80,
+  "source_scope_tree_entries": 10828,
+  "tests": {
+    "total": 204,
+    "library": 198,
+    "binary": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "required": 65,
+    "new_rational32": 10,
+    "old_required_retained": 55,
+    "old_194_not_inherited": true
+  },
+  "snapshots": {
+    "before_test": {
+      "files": 80,
+      "changed": [],
+      "clean": true
+    },
+    "after_test": {
+      "files": 80,
+      "changed": [],
+      "clean": true
+    },
+    "after_fix": {
+      "files": 80,
+      "changed": [],
+      "clean": true
+    },
+    "after_fmt": {
+      "files": 80,
+      "changed": [
+        "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+        "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs"
+      ],
+      "clean": false
+    },
+    "final": {
+      "files": 80,
+      "changed": [
+        "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+        "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs"
+      ],
+      "clean": false
+    }
+  },
+  "formatter": {
+    "patch": {
+      "bytes": 15817,
+      "sha256": "11d586daedbe34421cd95dbd51149cd2216c5dab8859ef3617e4280054e31739",
+      "git_blob": "4ea5c134588af74a09c79e006b0e40ffeee3d8ae"
+    },
+    "forward_and_reverse_exact": true,
+    "postprocessed_content_tested": false,
+    "changed_files": [
+      {
+        "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+        "before": "3710af4a00da94ec6e82fb9f435cf82a7f3f44fc",
+        "after": "7d0fd8b1f9897d6196308f96602d0fb0754d8ff0",
+        "hunks": 1
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs",
+        "before": "a4bb1d4f36a354197a411caf0ece7c8022fd5c4e",
+        "after": "74d2c46473aebd96046bab5fcd437a263beefe34",
+        "hunks": 14
+      }
+    ]
+  },
+  "normal_log_publication": {
+    "files": 5,
+    "chunks": 67,
+    "records": 78,
+    "full_bytes_equal_archive": true
+  },
+  "phases": {
+    "just_fix": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "exit_code": 0,
+      "seconds": 19.520832061767578
+    },
+    "just_fmt": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "b6178b6a7310b0b705a25d91adfe8a95ff7c997c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2149045467376709
+    },
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "exit_code": 0,
+      "seconds": 47.99253559112549
+    }
+  },
+  "reported_prepublication_wall_seconds": 71.376921675,
+  "reported_self_plus_reaped_cpu_seconds": 67.613211,
+  "reported_usage": {
+    "reaped_children": {
+      "maxrss_bytes": 580542464,
+      "system_cpu_seconds": 12.522732,
+      "user_cpu_seconds": 54.672843
+    },
+    "self": {
+      "maxrss_bytes": 25378816,
+      "system_cpu_seconds": 0.14849299999999999,
+      "user_cpu_seconds": 0.26914299999999997
+    }
+  },
+  "scope": {
+    "saved_data_only": true,
+    "product_or_test_execution": false,
+    "workflow_dispatch": false,
+    "source_or_ref_mutation": false,
+    "semantics_or_performance_proof": false,
+    "formatter_postimage_retested": false,
+    "aggregate_memory_cgroup_claimed": false
+  },
+  "read_failures": [
+    {
+      "operation": "exec rg --files .audit_tmp/rational32_monotone_ndu_actions_v1",
+      "exit_code": 2,
+      "output": "rg: .audit_tmp/rational32_monotone_ndu_actions_v1: IO error for operation on .audit_tmp/rational32_monotone_ndu_actions_v1: No such file or directory (os error 2)",
+      "scope": "local prepared directory absent in this execution environment; not a test or workflow failure"
+    },
+    {
+      "operation": "initial tool discovery output",
+      "result": "Output exceeded the available model context and was truncated",
+      "scope": "metadata display; later narrow retrieval used, no actions initiated"
+    },
+    {
+      "operation": "local exec full base64 payload read",
+      "error": "JSON parse failed at 524288; tool output truncated at 1048607 chars despite larger requested output budget",
+      "scope": "local tool-output framing only; fixed ZIP unchanged and independently full SHA/CRC checked",
+      "resolution": "13 bounded local saved-byte reads of at most196608B, concatenated base64; no remote or workflow repeat"
+    },
+    {
+      "operation": "normal GitHub Fetch git/blobs/25c87fef7fab653c34fc5d5d56b13369cb8168c8",
+      "error": "HTTPError400: GitHub Fetch only accepts UTF-8 text",
+      "scope": "binary whole ZIP full-readback unsupported; normal create returned expected Git SHA; complete local ZIP SHA and657CRC verified; no alternate bypass"
+    },
+    {
+      "operation": "normal github_fetch_blob c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+      "error": "GitHub404 NOT_FOUND",
+      "scope": "reader misinterpreted previous_engineering_source commit as blob; existing previous receipt identifies it as source_commit; not a test/source failure"
+    }
+  ],
+  "reader_negative_history": {
+    "schema": "saved-data-reader-negative-history.v1",
+    "original_source_sha256": "c3513ebfa34fd0e09c70b3dc1297c033dbad9b4915540f886e9574930c45cf40",
+    "original_source_git": "6322479c82adcd9fd826f6343a8f3a5055b5e8a0",
+    "failure": "AssertionError: 204 actual PASS log lines",
+    "stage": "local saved-data reader; no product/test execution",
+    "pending_diagnosis": false,
+    "cause": "The saved-data reader regex omitted left-padding spaces inside nextest numeric progress parentheses; actual 1 through 99 were present.",
+    "correction": "Accept whitespace immediately after opening parenthesis; require exact ordered 1..204 and original full testcase identities.",
+    "observed_raw_pass_lines": 204,
+    "incorrect_reader_match_count": 105,
+    "scientific_or_product_source_changed": false,
+    "tests_or_workflow_replayed": false
+  },
+  "checks_count": 26842,
+  "checks_all_pass": true,
+  "previous_required_names_origin": {
+    "source_commit": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+    "engineering_event_sha": "77696042899cf0fdbc6d043714536d7ee03b38ce",
+    "receipt_bytes": 305780,
+    "receipt_sha256": "452c92587e27f705a088ed18bc2025d2358a9ccef93199a161537e38ada67e73",
+    "receipt_git_blob": "3ac0f72481757766b91ccf6483efb5c31f3b9445",
+    "only_required_names_compared": true,
+    "actual204_derived_from_new_JUnit_and_stderr": true
+  },
+  "archive_persistence": {
+    "normal_create_returned_expected_git_blob": true,
+    "remote_full_binary_readback": false,
+    "remote_read_error": "GitHub Fetch accepts UTF-8 only",
+    "local_full_SHA_CRC_and_bytes_verified": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "saved-data-reader-negative-history.v1",
+  "original_source_sha256": "c3513ebfa34fd0e09c70b3dc1297c033dbad9b4915540f886e9574930c45cf40",
+  "original_source_git": "6322479c82adcd9fd826f6343a8f3a5055b5e8a0",
+  "failure": "AssertionError: 204 actual PASS log lines",
+  "stage": "local saved-data reader; no product/test execution",
+  "pending_diagnosis": false,
+  "cause": "The saved-data reader regex omitted left-padding spaces inside nextest numeric progress parentheses; actual 1 through 99 were present.",
+  "correction": "Accept whitespace immediately after opening parenthesis; require exact ordered 1..204 and original full testcase identities.",
+  "observed_raw_pass_lines": 204,
+  "incorrect_reader_match_count": 105,
+  "scientific_or_product_source_changed": false,
+  "tests_or_workflow_replayed": false
+}

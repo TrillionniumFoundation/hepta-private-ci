@@ -126,9 +126,7 @@ pub fn evaluate_rational32_monotone_step_shadow_v1(
             return Err(E::PromiseDomain);
         }
         bounds[row] = bound;
-        physical_denominators[row] = denominator
-            .checked_mul(1_u128 << 16)
-            .ok_or(E::Arithmetic)?;
+        physical_denominators[row] = denominator.checked_mul(1_u128 << 16).ok_or(E::Arithmetic)?;
     }
     let profile_digest = Digest32::of_bytes(b"hepta.ndu.rational32-monotone.q16-den96.v1\0");
     let mut bytes = b"hepta.ndu.rational32-monotone.request.shadow.v1\0".to_vec();

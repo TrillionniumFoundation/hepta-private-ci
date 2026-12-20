@@ -22,13 +22,17 @@ fn point(raw: i64) -> AffineYzIntervalQ32ShadowV1 {
 }
 
 fn rebind(input: &mut Rational32MonotoneStepRequestShadowV1) {
-    input.successors = input.monotone.affine.atoms.iter().map(|atom| {
-        Rational32MonotoneSuccessorShadowV1 {
+    input.successors = input
+        .monotone
+        .affine
+        .atoms
+        .iter()
+        .map(|atom| Rational32MonotoneSuccessorShadowV1 {
             atom_id: atom.atom_id,
             public_history_bytes: atom.atom_id.as_array().to_vec(),
             promise_numerators: [0; 32],
-        }
-    }).collect();
+        })
+        .collect();
 }
 
 fn request() -> Rational32MonotoneStepRequestShadowV1 {
@@ -63,15 +67,17 @@ fn request() -> Rational32MonotoneStepRequestShadowV1 {
                 kappa_q16: vec![0],
                 running_utility_rate: FixedQ32::ZERO,
                 new_left_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-                atoms: [-65_536, 65_536].into_iter().enumerate().map(|(index, w)| {
-                    AffineYzAtomShadowV1 {
+                atoms: [-65_536, 65_536]
+                    .into_iter()
+                    .enumerate()
+                    .map(|(index, w)| AffineYzAtomShadowV1 {
                         atom_id: Digest32::of_bytes(format!("atom-{index}").as_bytes()),
                         probability_q16: 32_768,
                         innovation_q16: vec![w],
                         continuation: point(13 * Q32 / 32),
                         right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-                    }
-                }).collect(),
+                    })
+                    .collect(),
             },
         },
     };
@@ -138,9 +144,17 @@ fn rational32_preserves_actual_p06_image_tie_rejected_by_q32_floor() {
     // Each group is split into independent +/-1 fixture innovations. This
     // preserves its physical quality marginal; it is not an actual path clock.
     let groups: [(i128, u32); 11] = [
-        (-519_841, 56), (-513_185, 12), (-496_801, 8), (-476_321, 8),
-        (-239_521, 8), (-200_097, 8), (-147_873, 12), (-114_337, 12),
-        (-29_857, 12), (37_471, 832), (337_503, 56),
+        (-519_841, 56),
+        (-513_185, 12),
+        (-496_801, 8),
+        (-476_321, 8),
+        (-239_521, 8),
+        (-200_097, 8),
+        (-147_873, 12),
+        (-114_337, 12),
+        (-29_857, 12),
+        (37_471, 832),
+        (337_503, 56),
     ];
     let mut input = request();
     let template = input.monotone.affine.atoms[0].clone();
@@ -167,20 +181,29 @@ fn rational32_preserves_actual_p06_image_tie_rejected_by_q32_floor() {
         promise_semantics_digest: input.promise_semantics_digest,
         public_information_digest: input.public_information_digest,
         parent_promise_q32: [FixedQ32::ZERO; 32],
-        successors: input.successors.iter().map(|successor| {
-            let mut values = [FixedQ32::ZERO; 32];
-            let raw = (successor.promise_numerators[1] * i128::from(Q32))
-                .div_euclid(/*rhs*/51_137_740_800);
-            values[1] = FixedQ32::from_raw(i64::try_from(raw).unwrap());
-            Signed32MonotoneSuccessorShadowV1 {
-                atom_id: successor.atom_id,
-                public_history_bytes: successor.public_history_bytes.clone(),
-                promise_q32: values,
-            }
-        }).collect(),
+        successors: input
+            .successors
+            .iter()
+            .map(|successor| {
+                let mut values = [FixedQ32::ZERO; 32];
+                let raw = (successor.promise_numerators[1] * i128::from(Q32))
+                    .div_euclid(/*rhs*/ 51_137_740_800);
+                values[1] = FixedQ32::from_raw(i64::try_from(raw).unwrap());
+                Signed32MonotoneSuccessorShadowV1 {
+                    atom_id: successor.atom_id,
+                    public_history_bytes: successor.public_history_bytes.clone(),
+                    promise_q32: values,
+                }
+            })
+            .collect(),
     };
-    let rounded: i128 = old.successors.iter().zip(&old.monotone.affine.atoms)
-        .map(|(child, atom)| i128::from(atom.probability_q16) * i128::from(child.promise_q32[1].raw()))
+    let rounded: i128 = old
+        .successors
+        .iter()
+        .zip(&old.monotone.affine.atoms)
+        .map(|(child, atom)| {
+            i128::from(atom.probability_q16) * i128::from(child.promise_q32[1].raw())
+        })
         .sum();
     // -11008 / 2^48 = -43 / 2^40, despite the exact unrounded zero above.
     assert_eq!(rounded, -11_008);
@@ -194,14 +217,23 @@ fn rational32_preserves_actual_p06_image_tie_rejected_by_q32_floor() {
 fn rational32_zero_tilt_keeps_positive_physical_obligation() {
     let mut input = request();
     input.monotone.affine.kappa_q16 = vec![16_384; 4];
-    input.monotone.affine.atoms = (0..16).map(|index| AffineYzAtomShadowV1 {
-        atom_id: Digest32::of_bytes(format!("joint-{index}").as_bytes()),
-        probability_q16: 4096,
-        innovation_q16: (0..4)
-            .map(|j| if index & (1 << j) == 0 { -65_536 } else { 65_536 }).collect(),
-        continuation: point(Q32 / 8),
-        right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
-    }).collect();
+    input.monotone.affine.atoms = (0..16)
+        .map(|index| AffineYzAtomShadowV1 {
+            atom_id: Digest32::of_bytes(format!("joint-{index}").as_bytes()),
+            probability_q16: 4096,
+            innovation_q16: (0..4)
+                .map(|j| {
+                    if index & (1 << j) == 0 {
+                        -65_536
+                    } else {
+                        65_536
+                    }
+                })
+                .collect(),
+            continuation: point(Q32 / 8),
+            right_fee: InformationCostObservationV1::Measured(FixedQ32::ZERO),
+        })
+        .collect();
     rebind(&mut input);
     input.row_denominators[7] = 16;
     input.successors[0].promise_numerators[7] = -16;
@@ -213,7 +245,10 @@ fn rational32_zero_tilt_keeps_positive_physical_obligation() {
     let result = evaluate_rational32_monotone_step_shadow_v1(&input).unwrap();
     assert_eq!(result.physical_expected_numerators[7], -65_536);
     assert_eq!(result.physical_margin_numerators[7], 0);
-    assert_eq!(result.monotone, evaluate_monotone_yz_step_shadow_v1(&input.monotone).unwrap());
+    assert_eq!(
+        result.monotone,
+        evaluate_monotone_yz_step_shadow_v1(&input.monotone).unwrap()
+    );
 }
 
 #[test]
@@ -224,15 +259,24 @@ fn rational32_public_aliases_use_original_continuation() {
         InformationCostObservationV1::Measured(FixedQ32::from_raw(Q32 / 8));
     let result = evaluate_rational32_monotone_step_shadow_v1(&input).unwrap();
     assert_eq!(result.public_successor_count, 1);
-    assert_eq!(result.monotone, evaluate_monotone_yz_step_shadow_v1(&input.monotone).unwrap());
+    assert_eq!(
+        result.monotone,
+        evaluate_monotone_yz_step_shadow_v1(&input.monotone).unwrap()
+    );
     let mut bad = input.clone();
     bad.successors[1].promise_numerators[0] = 1;
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&bad), Err(E::PublicSuccessorConflict));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&bad),
+        Err(E::PublicSuccessorConflict)
+    );
     bad = input;
     // Equal net continuation after fee is insufficient: original values differ.
     bad.monotone.affine.atoms[1].continuation = point(17 * Q32 / 32);
     assert!(evaluate_monotone_yz_step_shadow_v1(&bad.monotone).is_ok());
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&bad), Err(E::PublicSuccessorConflict));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&bad),
+        Err(E::PublicSuccessorConflict)
+    );
 }
 
 #[test]
@@ -257,7 +301,9 @@ fn rational32_checks_all_rows_and_exact_2pow96_extremes() {
         child.promise_numerators = [bound; 32];
     }
     assert_eq!(
-        evaluate_rational32_monotone_step_shadow_v1(&input).unwrap().physical_margin_numerators,
+        evaluate_rational32_monotone_step_shadow_v1(&input)
+            .unwrap()
+            .physical_margin_numerators,
         [1_i128 << 113; 32]
     );
     for row in 0..32 {
@@ -275,25 +321,43 @@ fn rational32_does_not_round_expectation_back_to_the_row_grid() {
     let mut input = request();
     input.successors[0].promise_numerators[0] = 1;
     let result = evaluate_rational32_monotone_step_shadow_v1(&input).unwrap();
-    assert_eq!((result.physical_expected_numerators[0], result.physical_denominators[0]), (32_768, 65_536));
+    assert_eq!(
+        (
+            result.physical_expected_numerators[0],
+            result.physical_denominators[0]
+        ),
+        (32_768, 65_536)
+    );
     input.parent_promise_numerators[0] = 1;
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::PromiseDecrease { row: 0 }));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::PromiseDecrease { row: 0 })
+    );
 }
 
 #[test]
 fn rational32_rejects_shape_denominator_numerator_and_atom_mismatch() {
     let mut input = request();
     input.successors.pop();
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::Shape));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::Shape)
+    );
     let mut input = request();
     input.successors.push(input.successors[0].clone());
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::Shape));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::Shape)
+    );
     let mut input = request();
     input.successors[0].public_history_bytes = vec![0; 2048];
     input.successors[1].public_history_bytes = vec![1; 2048];
     assert!(evaluate_rational32_monotone_step_shadow_v1(&input).is_ok());
-    input.successors[1].public_history_bytes.push(/*value*/1);
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::Shape));
+    input.successors[1].public_history_bytes.push(/*value*/ 1);
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::Shape)
+    );
     for denominator in [0, MAX_D + 1, u128::MAX] {
         let mut input = request();
         input.row_denominators[31] = denominator;
@@ -305,14 +369,23 @@ fn rational32_rejects_shape_denominator_numerator_and_atom_mismatch() {
     for numerator in [i128::MIN, -2, 2, i128::MAX] {
         let mut input = request();
         input.parent_promise_numerators[31] = numerator;
-        assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::PromiseDomain));
+        assert_eq!(
+            evaluate_rational32_monotone_step_shadow_v1(&input),
+            Err(E::PromiseDomain)
+        );
         input.parent_promise_numerators[31] = 0;
         input.successors[0].promise_numerators[31] = numerator;
-        assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::PromiseDomain));
+        assert_eq!(
+            evaluate_rational32_monotone_step_shadow_v1(&input),
+            Err(E::PromiseDomain)
+        );
     }
     let mut input = request();
     input.successors.reverse();
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::AtomBinding));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::AtomBinding)
+    );
 }
 
 #[test]
@@ -323,7 +396,9 @@ fn rational32_keeps_native_error_priority_and_zero_mass_unknown_fees() {
     input.monotone.affine.duration = AffineYzDurationShadowV1::RandomMacro;
     assert_eq!(
         evaluate_rational32_monotone_step_shadow_v1(&input),
-        Err(E::Step(AffineYzStepErrorShadowV1::RandomDurationUnsupported))
+        Err(E::Step(
+            AffineYzStepErrorShadowV1::RandomDurationUnsupported
+        ))
     );
     let mut input = request();
     input.successors.clear();
@@ -332,7 +407,10 @@ fn rational32_keeps_native_error_priority_and_zero_mass_unknown_fees() {
         evaluate_rational32_monotone_step_shadow_v1(&input),
         Err(E::Step(AffineYzStepErrorShadowV1::NumericDomain))
     );
-    for fee in [InformationCostObservationV1::Pending, InformationCostObservationV1::Unknown] {
+    for fee in [
+        InformationCostObservationV1::Pending,
+        InformationCostObservationV1::Unknown,
+    ] {
         let mut input = request();
         let mut atom = input.monotone.affine.atoms[0].clone();
         atom.atom_id = Digest32::of_bytes(b"zero physical mass");
@@ -355,11 +433,13 @@ fn rational32_identity_binds_each_denominator_and_declared_public_data() {
     let original = evaluate_rational32_monotone_step_shadow_v1(&input).unwrap();
     let mut variants: [Rational32MonotoneStepRequestShadowV1; 7] =
         std::array::from_fn(|_| input.clone());
-    variants[0].row_denominators.swap(/*a*/0, /*b*/1);
+    variants[0].row_denominators.swap(/*a*/ 0, /*b*/ 1);
     variants[1].row_denominators[31] = MAX_D;
     variants[2].promise_semantics_digest = Digest32::of_bytes(b"other rational thresholds");
     variants[3].public_information_digest = Digest32::of_bytes(b"other observation rule");
-    variants[4].successors[0].public_history_bytes.push(/*value*/9);
+    variants[4].successors[0]
+        .public_history_bytes
+        .push(/*value*/ 9);
     variants[5].successors[0].promise_numerators[0] = 1;
     variants[6].parent_promise_numerators[0] = -1;
     for changed in variants {
@@ -376,8 +456,14 @@ fn rational32_identity_binds_each_denominator_and_declared_public_data() {
     assert_eq!(result.physical_denominators, original.physical_denominators);
     assert_ne!(result.input_digest, original.input_digest);
     input.promise_semantics_digest = Digest32::ZERO;
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::MissingIdentity));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::MissingIdentity)
+    );
     input.promise_semantics_digest = Digest32::of_bytes(b"restored");
     input.public_information_digest = Digest32::ZERO;
-    assert_eq!(evaluate_rational32_monotone_step_shadow_v1(&input), Err(E::MissingIdentity));
+    assert_eq!(
+        evaluate_rational32_monotone_step_shadow_v1(&input),
+        Err(E::MissingIdentity)
+    );
 }

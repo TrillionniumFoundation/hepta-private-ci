@@ -1,0 +1,29 @@
+[
+  {
+    "operation": "exec rg --files .audit_tmp/rational32_monotone_ndu_actions_v1",
+    "exit_code": 2,
+    "output": "rg: .audit_tmp/rational32_monotone_ndu_actions_v1: IO error for operation on .audit_tmp/rational32_monotone_ndu_actions_v1: No such file or directory (os error 2)",
+    "scope": "local prepared directory absent in this execution environment; not a test or workflow failure"
+  },
+  {
+    "operation": "initial tool discovery output",
+    "result": "Output exceeded the available model context and was truncated",
+    "scope": "metadata display; later narrow retrieval used, no actions initiated"
+  },
+  {
+    "operation": "local exec full base64 payload read",
+    "error": "JSON parse failed at 524288; tool output truncated at 1048607 chars despite larger requested output budget",
+    "scope": "local tool-output framing only; fixed ZIP unchanged and independently full SHA/CRC checked",
+    "resolution": "13 bounded local saved-byte reads of at most196608B, concatenated base64; no remote or workflow repeat"
+  },
+  {
+    "operation": "normal GitHub Fetch git/blobs/25c87fef7fab653c34fc5d5d56b13369cb8168c8",
+    "error": "HTTPError400: GitHub Fetch only accepts UTF-8 text",
+    "scope": "binary whole ZIP full-readback unsupported; normal create returned expected Git SHA; complete local ZIP SHA and657CRC verified; no alternate bypass"
+  },
+  {
+    "operation": "normal github_fetch_blob c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+    "error": "GitHub404 NOT_FOUND",
+    "scope": "reader misinterpreted previous_engineering_source commit as blob; existing previous receipt identifies it as source_commit; not a test/source failure"
+  }
+]
