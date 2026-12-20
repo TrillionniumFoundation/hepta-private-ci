@@ -15,11 +15,17 @@ import struct
 import sys
 import urllib.request
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hepta_smollm_execution_source_v1 as execution
+
 PROFILES = (
     Path(__file__).resolve().parents[1] / "codex-rs/hepta-learning-artifacts/profiles"
 )
 PREFIX = "smollm2-public-initial-v2"
 CONTRACT = "c9b06f9a029a3257801844f89acb59b5f59f6a39087335af323f274e9152992f"
+PUBLIC_PLAN_FILE_SHA256 = (
+    "01ec1a644f37b9fc7a4c6616f589768df97f8eed7a289b5de86afadaa7ce6165"
+)
 
 
 def require(condition, reason):
@@ -56,22 +62,60 @@ def fetch_materials(runtime, materials):
     )
 
 
-def derive(chain, materials, output, download):
+def public_material_plan(runtime, manifest, execution_source_profile):
+    """Keep historical genesis provenance after explicit execution-source admission.
+
+    The caller verifies the complete selected source before importing runtime.
+    Only its runtime-source identity may differ; no execution is performed here.
+    Selected source provenance remains in the separate execution-source record.
+    """
+    generated = runtime.experiment_plan(manifest)
+    historical_raw = (PROFILES / f"{PREFIX}.plan.json").read_bytes()
+    require(
+        hashlib.sha256(historical_raw).hexdigest() == PUBLIC_PLAN_FILE_SHA256,
+        "historical public plan bytes changed",
+    )
+    if execution_source_profile is None:
+        require(
+            runtime.canonical(generated) + b"\n" == historical_raw,
+            "public plan bytes differ",
+        )
+        return generated
+    selected = execution.checked_manifest(execution_source_profile)
+    runtime_source = selected["files"]["scripts/llm_runtime_pilot.py"]["sha256"]
+    require(
+        type(generated) is dict and generated.get("runtime_source") == runtime_source,
+        "public plan does not bind the selected execution source",
+    )
+    historical = json.loads(historical_raw, object_pairs_hook=execution.unique)
+    current_semantics = dict(historical, runtime_source=runtime_source)
+    require(
+        runtime.canonical(generated) == runtime.canonical(current_semantics),
+        "public plan semantics differ",
+    )
+    return historical
+
+
+def derive(chain, materials, output, download, execution_source_profile=None):
     require(sys.byteorder == "little", "the V2 source profile is little-endian")
     source_manifest = json.loads((PROFILES / f"{PREFIX}.sources.json").read_bytes())
     require(
         source_manifest["schema"] == "hepta-smollm-public-initial-sources-v2",
         "source schema",
     )
-    for relative, expected in source_manifest["files"].items():
-        path = chain / relative
-        require(path.resolve() == path and path.is_file(), "source path")
-        raw = path.read_bytes()
-        require(
-            len(raw) == expected["size"]
-            and hashlib.sha256(raw).hexdigest() == expected["sha256"],
-            f"source differs from the public V2 profile: {relative}",
-        )
+    execution_source = None
+    if execution_source_profile is None:
+        for relative, expected in source_manifest["files"].items():
+            path = chain / relative
+            require(path.resolve() == path and path.is_file(), "source path")
+            raw = path.read_bytes()
+            require(
+                len(raw) == expected["size"]
+                and hashlib.sha256(raw).hexdigest() == expected["sha256"],
+                f"source differs from the public V2 profile: {relative}",
+            )
+    else:
+        execution_source = execution.verify(chain, execution_source_profile)
     # All project imports below follow verification of their complete static
     # source/config dependency set. The Python runtime is separately qualified.
     sys.path.insert(0, str(chain / "scripts"))
@@ -118,12 +162,7 @@ def derive(chain, materials, output, download):
                 byte_length=count * 4,
                 sha256=digest.hexdigest(),
             )
-    plan = runtime.experiment_plan(manifest)
-    require(
-        runtime.canonical(plan) + b"\n"
-        == (PROFILES / f"{PREFIX}.plan.json").read_bytes(),
-        "public plan bytes differ",
-    )
+    plan = public_material_plan(runtime, manifest, execution_source_profile)
     tokenizer = runtime.read_json(materials / "tokenizer_config.json")
     contract, raw, cid = runtime.contract_from_inventory(
         index, tokenizer["chat_template"], config, manifest, plan
@@ -146,6 +185,8 @@ def derive(chain, materials, output, download):
         ("artifact.safetensors", artifact),
     ]:
         (output / name).write_bytes(value)
+    if execution_source is not None:
+        runtime.save(output / "execution-source.json", execution_source)
     runtime.save(output / "experiment-plan.json", plan)
     runtime.save(
         output / "parent-material.json",
@@ -185,6 +226,11 @@ def main():
     for name in ["chain", "materials", "output"]:
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument(
+        "--execution-source-profile",
+        choices=execution.registered_sources(),
+        help="explicit audited execution source; preserves the historical V2 model profile",
+    )
+    parser.add_argument(
         "--fetch-materials",
         action="store_true",
         help="download and verify the seven fixed files into a new materials directory",
@@ -194,7 +240,13 @@ def main():
         all(p.is_absolute() for p in [args.chain, args.materials, args.output]),
         "absolute paths required",
     )
-    derive(args.chain, args.materials, args.output, args.fetch_materials)
+    derive(
+        args.chain,
+        args.materials,
+        args.output,
+        args.fetch_materials,
+        args.execution_source_profile,
+    )
 
 
 if __name__ == "__main__":
