@@ -86,6 +86,8 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 15. [固定共享音频的连续投影定理](continuation_20261217/shared_audio_global_ce_v1/CONTINUOUS_CONTRACTION_PROOF.md)已证明：整盒收益分支及原八个音频floor下，连续最大点唯一且等价于d*=P_C(m(d*)/2)，压缩率≤1/500；完整支持面论证给有限非负乘子、强对偶与可复用的Taylor上界。四次/六次数字是精确均值和投影oracle距离界；整数、F32及实际32floor接受仍分别核验。
 
+16. [Bellman松弛与共享神经权重的误差桥](continuation_20261217/bellman_shared_weight_bridge_v1/BELLMAN_SHARED_WEIGHT_BRIDGE_ZH.md)已完成262行完整证明和ROOT/独立数学审阅：在同一真实可行域、不变空间和精确共同q<1下，全域residual r与greedy defect ε给差距≤(2r+ε)/(1−q)；特定q≤8/9域给18r+9ε。有限时域另给允许q_t=1的逐层界。无需greedy时，可用同目标的松弛上界减实际可行网络下界；严格二公开状态反例给共享参数与矩形拼接类差额1/2。生成器/encoder更新须有共同kernel嵌入或独立模型误差，根可行不自动成为全部promise状态可行；当前没有实际全域r/ε，也未把现有CE与另一nonlinear driver视为同一效用。
+
 ## 云资源与执行事实
 
 本次终端消元V2已通过HeptaRuntime实际分配并运行Colab标准CPU：request `ndu-public-history-flow-lp-colab-20261218-v2`，adapter `511718f4-6b56-4ee3-a195-95c2fd890c1f`，COLLECTED且release confirmed。旧Colab/Kaggle失败各保留当时原件，不能用旧状态代替新的可用性事实。

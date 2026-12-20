@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.bellman-shared-nn.independent-proof-checks.v1",
+  "final": "c3dbfdb12adcc2ddd1210f3dacb0bfc821048353",
+  "delta": "866a6ca1dca977fd1a681b00134c47bb70f451de",
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "unique_before_0",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "unique_before_1",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "unique_after_1",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "unique_after_0",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "forward_complete",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "reverse_complete",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "262_lines",
+      "kind": "text",
+      "pass": true
+    },
+    {
+      "name": "class_inclusion",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "At the same root task, feasible shared implementations form a subset of publicly pastable policies; NN supremum need not be attained."
+    },
+    {
+      "name": "binary_parameter_gap",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Both shared parameter choices and their global mixture give 1/2, while the rectangular selector gives 1."
+    },
+    {
+      "name": "true_promise_domain",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Finite suffix expectation witnesses suffice only with complete finite histories and menus; positive physical / zero utility-tilt successors remain obligatory."
+    },
+    {
+      "name": "critic_invariant_membership",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Final text explicitly imposes vhat in X before using contraction, closing the identified missing condition."
+    },
+    {
+      "name": "root_scope",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Final equation(1) is explicitly confined to the same root task and aggregator; root feasibility is not all-state feasibility."
+    },
+    {
+      "name": "fixed_point_dominance",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Vpi=Tpi Vpi<=T Vpi, so monotone contraction iterates prove Vpi<=Vstar."
+    },
+    {
+      "name": "critic_error",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Triangle inequality gives ||vhat-Vstar||<=r/(1-q)."
+    },
+    {
+      "name": "policy_error_and_gap",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Policy residual is at most r+epsilon; combining errors gives (2r+epsilon)/(1-q), hence 18r+9epsilon for q<=8/9."
+    },
+    {
+      "name": "extension_of_root_policy",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "True conditional physical expectations define on-path promises. Off-path feasible completion is an analysis policy, not automatically a shared NN."
+    },
+    {
+      "name": "upper_minus_lower",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "A same-objective rectangular upper minus a feasible actual lower bounds shared-class regret. A negative result indicates inconsistent premises."
+    },
+    {
+      "name": "root_aggregator",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "The same root aggregator and public initial promise allocation must be retained; no fictitious discount at a zero-time event."
+    },
+    {
+      "name": "finite_horizon",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "The two error recurrences sum to weighted 2r_t+epsilon_t and 2e_H times the product of q_t; q_t=1 is permitted."
+    },
+    {
+      "name": "interval_and_greedy",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Full-menu max endpoints enclose Bellman values; uniform action-value error gives greedy defect<=2delta+tau."
+    },
+    {
+      "name": "representation_error",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Adding and subtracting T vtilde and Ttilde vtilde yields delta_op+(1+q)delta_v plus computed residual."
+    },
+    {
+      "name": "cross_model_error",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Common domain, feasible menu and implementation identity are required before adding (delta_star+delta_pi)/(1-q)."
+    },
+    {
+      "name": "quality_error",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "Utility residual cannot certify 32 rows; each estimated quality needs its own kappa+eta margin or true-law validation."
+    },
+    {
+      "name": "missing_domain_counterexample",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "On X=[0,1] use T=1,Tpi=0; at v>=2 both take v. vhat=2 gives r=epsilon=0 but true gap1; final vhat in X excludes this."
+    },
+    {
+      "name": "objective_scope",
+      "kind": "manual_conditional_proof",
+      "pass": true,
+      "reason": "8/9 monotone, 1/500 audio projection and 2^-32 CE acceptance belong to different fixed objectives/domains; no current numerical global residual is supplied."
+    }
+  ],
+  "scientific_execution": false
+}
