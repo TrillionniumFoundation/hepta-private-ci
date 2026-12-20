@@ -1,0 +1,43 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking generic-array v0.14.7
+    Checking hybrid-array v0.4.15
+    Checking cfg-if v1.0.4
+    Checking zeroize v1.9.1
+    Checking const-oid v0.10.2
+    Checking der v0.8.2
+    Checking block-buffer v0.12.0
+    Checking crypto-common v0.2.2
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking digest v0.11.3
+    Checking spki v0.8.1
+    Checking cpufeatures v0.2.17
+    Checking cpufeatures v0.3.0
+    Checking sha2 v0.10.9
+    Checking pkcs8 v0.11.0
+    Checking serde_core v1.0.229
+    Checking signature v3.0.0
+    Checking subtle v2.6.1
+    Checking curve25519-dalek v5.1.0
+    Checking ed25519 v3.0.0
+    Checking zmij v1.0.19
+    Checking codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-types)
+    Checking sha2 v0.11.0
+    Checking memchr v2.8.1
+    Checking itoa v1.0.17
+    Checking serde_json v1.0.157
+    Checking ed25519-dalek v3.0.0
+    Checking serde v1.0.229
+    Checking codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-cognitive-types)
+    Checking codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-memory-retrieval)
+    Checking codex-hepta-intuition v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-intuition)
+    Checking codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-learning-ledger)
+    Checking codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-55b334de-20261219-v2/source/codex-rs/hepta-bellman-operator)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.70s

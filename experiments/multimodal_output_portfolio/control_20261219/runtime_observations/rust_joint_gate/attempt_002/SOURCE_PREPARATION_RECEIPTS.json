@@ -1,0 +1,87 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-ops-0ccc8d62-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py",
+      "prepare",
+      "--operations-commit",
+      "0ccc8d62e47f3678f22cfd8ddf027ab009373cfe"
+    ],
+    "idempotency_key": "ndu-3179-joint-world-model-rust-source-55b334de-20261219-v2",
+    "timeout_seconds": 900,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    }
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-joint-world-model-rust-ops-0ccc8d62-20261219-v2/experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py\",\n      \"prepare\",\n      \"--operations-commit\",\n      \"0ccc8d62e47f3678f22cfd8ddf027ab009373cfe\"\n    ],\n    \"created_unix_ms\": 1797731432505,\n    \"cwd\": null,\n    \"env_keys\": [\n      \"BLIS_NUM_THREADS\",\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"VECLIB_MAXIMUM_THREADS\"\n    ],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-portfolio-deps-7ea0c36b-20261219-v1/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a29124b839-774e-a862\",\n    \"idempotency_key\": \"ndu-3179-joint-world-model-rust-source-55b334de-20261219-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29124b839-774e-a862\",\n    \"request_digest\": \"8d57487c0e675a578b80430ddc810c26cc01319f5d4d358deb34c3d0e6facf5b\",\n    \"request_fingerprint\": 10184688779976464983,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29124b839-774e-a862\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29124b839-774e-a862\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "observations": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"backend\": \"systemd\",\n  \"job_id\": \"1a29124b839-774e-a862\",\n  \"state\": \"running\",\n  \"systemd\": {\n    \"ActiveState\": \"active\",\n    \"Description\": \"Hepta Runtime job 1a29124b839-774e-a862 0197d3c3b638fd64e6c64cc949d90fd7\",\n    \"ExecMainCode\": \"0\",\n    \"ExecMainPID\": \"2163500\",\n    \"ExecMainStatus\": \"0\",\n    \"InvocationID\": \"25067b5cbb4e4d9d9c4eb1b999ecd5e7\",\n    \"LoadState\": \"loaded\",\n    \"Result\": \"success\",\n    \"SubState\": \"running\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29124b839-774e-a862\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a2022707265706172655f30315f696e6974222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30315f696e6974222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30325f6c696e655f656e64696e6773222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30325f6c696e655f656e64696e6773222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30335f6f726967696e222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30335f6f726967696e222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30345f6665746368222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30345f6665746368222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30355f7370617273655f696e6974222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30355f7370617273655f696e6974222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30365f7370617273655f736574222c20227374617465223a202273746172746564227d0a7b227068617365223a2022707265706172655f30365f7370617273655f736574222c20227374617465223a202266696e6973686564222c202272657475726e636f6465223a20307d0a7b227068617365223a2022707265706172655f30375f636865636b6f7574222c20227374617465223a202273746172746564227d0a\",\n    \"eof\": true,\n    \"next_offset\": 797,\n    \"offset\": 0,\n    \"size\": 797,\n    \"text\": \"{\\\"phase\\\": \\\"prepare_01_init\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_01_init\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_02_line_endings\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_02_line_endings\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_03_origin\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_03_origin\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_04_fetch\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_04_fetch\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_05_sparse_init\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_05_sparse_init\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_06_sparse_set\\\", \\\"state\\\": \\\"started\\\"}\\n{\\\"phase\\\": \\\"prepare_06_sparse_set\\\", \\\"state\\\": \\\"finished\\\", \\\"returncode\\\": 0}\\n{\\\"phase\\\": \\\"prepare_07_checkout\\\", \\\"state\\\": \\\"started\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797731607258,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29124b839-774e-a862\",\n  \"launch_nonce\": \"0197d3c3b638fd64e6c64cc949d90fd7\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 2717,\n      \"stored\": 2717\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  ],
+  "raw_streams": {
+    "audit_recorded": true,
+    "job_id": "1a29124b839-774e-a862",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 2717,
+      "offset": 0,
+      "size": 2717,
+      "text": "{\"phase\": \"prepare_01_init\", \"state\": \"started\"}\n{\"phase\": \"prepare_01_init\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_02_line_endings\", \"state\": \"started\"}\n{\"phase\": \"prepare_02_line_endings\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_03_origin\", \"state\": \"started\"}\n{\"phase\": \"prepare_03_origin\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_04_fetch\", \"state\": \"started\"}\n{\"phase\": \"prepare_04_fetch\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_05_sparse_init\", \"state\": \"started\"}\n{\"phase\": \"prepare_05_sparse_init\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_06_sparse_set\", \"state\": \"started\"}\n{\"phase\": \"prepare_06_sparse_set\", \"state\": \"finished\", \"returncode\": 0}\n{\"phase\": \"prepare_07_checkout\", \"state\": \"started\"}\n{\"phase\": \"prepare_07_checkout\", \"state\": \"finished\", \"returncode\": 0}\n{\"schema\": \"hepta.rust-joint-gate.prepare.v2\", \"ready\": true, \"source_commit\": \"55b334debb0b877d5b29302c35862cdff85e6476\", \"base_commit\": \"f0931da990df5dc7e640b74960d999fe170605c6\", \"operations_identity\": {\"commit\": \"0ccc8d62e47f3678f22cfd8ddf027ab009373cfe\", \"files\": [{\"path\": \"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/rust_gate_ops.py\", \"bytes\": 16513, \"sha256\": \"22b5ebb9ffbe75999321d9423e9988767df9b90c322c5c42a44f11846d78e582\"}, {\"path\": \"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/CONTRACT.json\", \"bytes\": 5326, \"sha256\": \"8869807ede06068aade43fc892799745a169885bb9189d968acb229e560082d4\"}, {\"path\": \"experiments/multimodal_output_portfolio/control_20261219/runtime_observations/rust_joint_gate/ops_v2/PLAN_ZH.md\", \"bytes\": 3333, \"sha256\": \"d57548cd9ca161424d01dd9134075cea0626acd59bba18a7188d17a9adfdec87\"}]}, \"resource_before\": {\"memory.max\": \"2147483648\", \"cpu.max\": \"100000 100000\", \"memory.current\": \"21970944\", \"cpu.stat\": \"usage_usec 150868\\nuser_usec 127047\\nsystem_usec 23821\\nnice_usec 128000\\ncore_sched.force_idle_usec 0\\nnr_periods 2\\nnr_throttled 0\\nthrottled_usec 0\\nnr_bursts 0\\nburst_usec 0\"}, \"source_tree\": \"36c24e3e9b34b5ee958a8e787fdfca8db058fa47\", \"before\": {\"manifest\": {\"bytes\": 3930483, \"mode\": \"100644\", \"sha256\": \"206647142f7582ba8b34cc04829b85b07ca625a4f493ab8261271bb2c83e7d12\", \"git_blob\": \"5cc6a9cdcf9eb625a721a4292899162364299c60\"}, \"git_status_bytes\": 0, \"changed_paths\": []}, \"resource_after\": {\"memory.max\": \"2147483648\", \"cpu.max\": \"100000 100000\", \"memory.current\": \"254742528\", \"cpu.stat\": \"usage_usec 8808021\\nuser_usec 6880046\\nsystem_usec 1927975\\nnice_usec 6691000\\ncore_sched.force_idle_usec 0\\nnr_periods 1457\\nnr_throttled 11\\nthrottled_usec 696379\\nnr_bursts 0\\nburst_usec 0\"}}\n"
+    }
+  }
+}
