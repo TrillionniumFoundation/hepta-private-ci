@@ -16,6 +16,14 @@ pub enum AgentdError {
     Invalid(String),
     #[error("agentd generation fenced: {0}")]
     GenerationFenced(String),
+    /// The original initialization refusal remains the source. A failed
+    /// shutdown is additional information, never a replacement success/error.
+    #[error("{original}; original production owner shutdown also failed: {shutdown}")]
+    ProductionOwnerShutdown {
+        #[source]
+        original: Box<AgentdError>,
+        shutdown: Box<AgentdError>,
+    },
     #[error("cognitive write runtime unavailable")]
     CognitiveWriteRuntimeUnavailable,
     #[error("agentd protocol error: {0}")]

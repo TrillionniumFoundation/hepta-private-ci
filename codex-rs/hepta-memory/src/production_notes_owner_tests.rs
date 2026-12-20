@@ -663,3 +663,122 @@ mod previous_recovery_tests;
 mod cancellation_tests;
 #[path = "production_notes_read_fence_tests.rs"]
 mod read_fence_tests;
+
+#[tokio::test]
+async fn notes_writer_clone_cannot_close_the_live_original_pool() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let fleet_path = temp.path().join("fleet");
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
+    let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d26")?;
+    let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;
+    let writer = ProductionDurableWriter::open_with_live_verifier(
+        store.clone(),
+        source(&owner, /*epoch*/ 1)?,
+        Arc::new(Verifier),
+        LEASE,
+        /*generation*/ 1,
+    )
+    .await?;
+    let duplicate = writer.clone();
+    assert!(duplicate.close().await.is_err());
+    writer.verify_current_authority().await?;
+    writer.close().await?;
+    store.close().await;
+    Ok(())
+}
+
+
+#[tokio::test]
+async fn original_writer_close_waits_for_checked_out_connection_with_live_wal_reader() -> TestResult {
+    use sqlx::Connection;
+    use std::future::Future;
+    use std::task::Poll;
+
+    let temp = tempfile::tempdir()?;
+    let fleet_path = temp.path().join("fleet");
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
+    let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d27")?;
+    let layout = fleet.layout().agent(&owner);
+    let genesis = CognitiveStore::open(&layout).await?;
+    let initial_cut = genesis.recovery_anchor().await?;
+    genesis.close().await;
+    let authority = source(&owner, /*epoch*/ 1)?;
+    let verifier = Arc::new(Verifier);
+    let store = CognitiveStore::open_with_recovery(
+        &layout,
+        crate::CognitiveRecoveryRequirement::ExactCurrentCut(&initial_cut),
+        &authority,
+        verifier.as_ref(),
+    )
+    .await?;
+    let path = store.path().to_path_buf();
+    let pool = store.pool.clone();
+    let writer = ProductionDurableWriter::open_with_live_verifier(
+        store,
+        authority.clone(),
+        verifier.clone(),
+        LEASE,
+        /*generation*/ 1,
+    )
+    .await?;
+
+    // An independent physical SQLite reader pins the original WAL snapshot.
+    // It is not a pool clone and must remain independently owned after close.
+    let options = sqlx::sqlite::SqliteConnectOptions::new()
+        .filename(&path)
+        .read_only(true);
+    let mut reader = sqlx::SqliteConnection::connect_with(&options).await?;
+    sqlx::query("BEGIN").execute(&mut reader).await?;
+    let observed_owner: String =
+        sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
+            .fetch_one(&mut reader)
+            .await?;
+    assert_eq!(observed_owner, owner.as_str());
+    writer.admit("close-barrier-committed", "test", "{}").await?;
+    let current_cut = writer.recovery_anchor().await?;
+    let mut wal_path = path.as_os_str().to_os_string();
+    wal_path.push("-wal");
+    assert!(std::fs::metadata(std::path::PathBuf::from(wal_path))?.len() > 0);
+
+    let checked_out = pool.acquire().await?;
+    let close = writer.close();
+    tokio::pin!(close);
+    let first_poll =
+        std::future::poll_fn(|cx| Poll::Ready(close.as_mut().poll(cx))).await;
+    assert!(first_poll.is_pending());
+    assert!(pool.is_closed());
+    assert!(
+        CognitiveStore::open(&layout).await.is_err(),
+        "the original recovery fence must remain held while close is pending"
+    );
+    let still_observed: String =
+        sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
+            .fetch_one(&mut reader)
+            .await?;
+    assert_eq!(still_observed, owner.as_str());
+
+    drop(checked_out);
+    close.await?;
+    assert!(pool.acquire().await.is_err());
+    // Closing the owner pool does not pretend to close this independent reader.
+    let after_owner_close: String =
+        sqlx::query_scalar("SELECT owner_agent_id FROM cognitive_meta WHERE singleton = 1")
+            .fetch_one(&mut reader)
+            .await?;
+    assert_eq!(after_owner_close, owner.as_str());
+    sqlx::query("ROLLBACK").execute(&mut reader).await?;
+    reader.close().await?;
+
+    let reopened = CognitiveStore::open_with_recovery(
+        &layout,
+        crate::CognitiveRecoveryRequirement::ExactCurrentCut(&current_cut),
+        &authority,
+        verifier.as_ref(),
+    )
+    .await?;
+    assert_eq!(reopened.recovery_anchor().await?, current_cut);
+    reopened.close().await;
+    Ok(())
+}
