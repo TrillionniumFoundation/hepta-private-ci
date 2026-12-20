@@ -1,0 +1,76 @@
+{
+  "all_376_annotation_values_match_reference": true,
+  "all_376_before_and_after_call_journal_pairs_match_result": true,
+  "all_376_parameter_rows_match_frozen_workload": true,
+  "all_376_recorded_native_values_match_independent_bitfield_reference": true,
+  "all_4_source_identities_match_current_fixed_files": true,
+  "all_case_ids_and_fingerprints_unique": true,
+  "cases_containing_argument_above_2_pow_53": 110,
+  "journal_event_count": 756,
+  "journal_identity": {
+    "bytes": 1130752,
+    "sha256": "9f6222426b23ff9da87c222b0d9a956d1c75b58e95375a5f502cffbff60dad37"
+  },
+  "journal_last_record_binds_exact_result_bytes": true,
+  "journal_sequence_is_exact_0_through_755": true,
+  "new_native_calls_in_this_readback": 0,
+  "original_result_and_journal_unchanged_by_readback": true,
+  "representation": "Derived read-only post-run consistency checks; no native library loaded or executed",
+  "result_identity": {
+    "bytes": 759902,
+    "sha256": "c240b43bae8f24f8f979a592ad612d5813854243d91bf5e86b94ac979f53b691"
+  },
+  "result_value_histogram": {
+    "0": 115,
+    "1": 101,
+    "2": 59,
+    "3": 40,
+    "4": 61
+  },
+  "run_id": "12749e3c-c127-4e11-b572-a9d525338683",
+  "schema": "hepta.ndu.hia-requalification-readback.v1",
+  "scope_limit": "Checks the complete preserved record against independent Python integer decoding; the actual native calls are those of the single root qualification run, not new calls made by this readback.",
+  "source_publication_commit": "12886385b5754a044cb6e9069a9a31b06506f33e",
+  "special_boundary_results": [
+    {
+      "case_index": 304,
+      "name": "all_u64_max_equal_budget",
+      "result": 0
+    },
+    {
+      "case_index": 305,
+      "name": "all_u64_max_unaffordable",
+      "result": 4
+    },
+    {
+      "case_index": 306,
+      "name": "unsigned_high_bit_order",
+      "result": 1
+    },
+    {
+      "case_index": 307,
+      "name": "free_zero_values_have_real_winner",
+      "result": 0
+    },
+    {
+      "case_index": 308,
+      "name": "no_enabled_action",
+      "result": 4
+    },
+    {
+      "case_index": 309,
+      "name": "quantized_tie_prefers_smaller_index",
+      "result": 0
+    },
+    {
+      "case_index": 310,
+      "name": "one_quantum_difference",
+      "result": 1
+    },
+    {
+      "case_index": 311,
+      "name": "unaffordable_best_is_excluded",
+      "result": 1
+    }
+  ]
+}
