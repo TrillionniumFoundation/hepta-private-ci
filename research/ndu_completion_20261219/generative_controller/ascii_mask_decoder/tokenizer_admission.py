@@ -52,8 +52,9 @@ def inspect_bytelevel_definition(definition, special_ids, eos_ids):
             "unrecognized ByteLevel decoder configuration")
     require(all(type(value) is bool for key, value in decoder.items() if key != "type"),
             "invalid ByteLevel decoder options")
-    require(definition.get("normalizer") is None and definition["model"]["type"] == "BPE",
-            "the fixed no-normalizer BPE contract is required")
+    require(definition.get("normalizer") in (None, {"type": "NFC"})
+            and definition["model"]["type"] == "BPE",
+            "only identity or exact NFC BPE contracts are supported")
     special = tuple(special_ids)
     eos = tuple(eos_ids)
     require(all(type(value) is int and value >= 0 for value in (*special, *eos)), "invalid special IDs")
@@ -88,9 +89,28 @@ def inspect_bytelevel_definition(definition, special_ids, eos_ids):
     require(set(one_byte) == PRINTABLE, "missing printable one-byte coverage, including known spaces")
     table = TokenBytes(payloads)
     return table, {"contract_sha256": contract_digest(definition, special),
+                   "normalizer": definition.get("normalizer"),
                    "base_vocabulary_entries": len(vocab), "admitted_ascii_tokens": len(payloads),
                    "excluded_base_entries": rejected, "excluded_added_ids": sorted(excluded),
                    "one_byte_coverage_count": len(one_byte)}
+
+
+def verify_ascii_normalizer(tokenizer):
+    """Observe the pinned live NFC backend on ASCII; do not infer Unicode closure."""
+    definition = json.loads(tokenizer.backend_tokenizer.to_str())
+    require(definition.get("normalizer") == {"type": "NFC"}, "the pinned normalizer must be exact NFC")
+    normalizer = tokenizer.backend_tokenizer.normalizer
+    require(normalizer is not None, "the pinned NFC backend is missing")
+    alphabet = "".join(map(chr, range(128)))
+    bounded = (alphabet, alphabet[::-1], ("\"\x00_ '\\\t\n"*8)[:63], "a"*63)
+    sequences = [""]+list(alphabet)+[left+right for left in alphabet for right in alphabet]+list(bounded)
+    for text in sequences:
+        require(normalizer.normalize_str(text) == text, "live NFC changes an admitted ASCII observation")
+    return {"configuration": {"type": "NFC"}, "domain": "U+0000..U+007F",
+            "empty_string_checks": 1, "ascii_singleton_checks": 128,
+            "ascii_ordered_pair_checks": 16384, "bounded_ascii_sequence_checks": len(bounded),
+            "maximum_observed_sequence_length": max(map(len, bounded)),
+            "general_unicode_concatenation_claim": False}
 
 
 def verify_decode_observations(tokenizer, table, eos_ids):
@@ -176,9 +196,13 @@ def admit_fixed_tokenizer(tokenizer, model_directory: Path) -> TokenizerAdmissio
     special_ids = tokenizer.all_special_ids
     require(output_contract(definition, special_ids) == output_contract(documents["tokenizer.json"], special_ids),
             "live tokenizer differs from the pinned output contract")
+    require(documents["tokenizer.json"].get("normalizer") == {"type": "NFC"},
+            "the pinned original normalizer must be exact NFC")
     table, inspection = inspect_bytelevel_definition(definition, special_ids, EOS_IDS)
+    normalizer_observations = verify_ascii_normalizer(tokenizer)
     observations = verify_decode_observations(tokenizer, table, EOS_IDS)
     receipt = {"schema": "hepta.ndu.live-ascii-tokenizer-admission.v1", "passed": True,
                "files": files, "libraries": versions, "definition": inspection, "observations": observations,
+               "normalizer_observations": normalizer_observations,
                "eos_token_ids": list(EOS_IDS), "model_calls": 0}
     return TokenizerAdmission(table, EOS_IDS, receipt, tokenizer)

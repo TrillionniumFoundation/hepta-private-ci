@@ -74,7 +74,7 @@ class TokenizerAdmissionTests(unittest.TestCase):
     def test_decoder_chains_normalizers_and_missing_byte_coverage_fail(self):
         for mutate in [lambda x: x.update(decoder={"type": "Sequence", "decoders": [{"type": "ByteLevel"}]}),
                        lambda x: x.update(decoder={"type": "ByteLevel", "cleanup": True}),
-                       lambda x: x.update(normalizer={"type": "NFC"}),
+                       lambda x: x.update(normalizer={"type": "NFKC"}),
                        lambda x: x["model"].update(type="Unigram"),
                        lambda x: x["model"]["vocab"].pop(byte_alphabet()[32]),
                        lambda x: x["model"]["vocab"].pop("~")]:

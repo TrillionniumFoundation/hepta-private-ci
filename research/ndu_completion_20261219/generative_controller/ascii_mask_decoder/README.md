@@ -15,6 +15,11 @@ on finite live legal scores and the declared sampling path. See `PROOF_ZH.md`.
 decoder, exclusions, one-byte coverage and actual singleton/concatenation decoding.
 It does not independently decode arbitrary UTF-8 fragments and concatenate them.
 Whole actual output decoding is checked again on each call.
+The pinned original and live normalizer must be exactly `{"type":"NFC"}`.
+The live backend must preserve the declared ASCII observation corpus; unsupported
+normalizers fail. `None` remains only a data-level synthetic fixture contract.
+See `NFC_ADMISSION_PROOF.md` for the ASCII-specific proof and retained first
+actual admission failure, which occurred with zero model calls.
 `validate_tokenizer.py --model-dir PATH --out RECEIPT.json` performs admission with
 existing local files only, without downloading or loading model weights.
 
@@ -44,8 +49,9 @@ nonfinite legal scores and changed prefixes. This is not a neural forward pass.
 The independent actor runs it before weight loading or model generation and
 retains any failure with zero model calls.
 
-Local pure tests do not establish that the actual tokenizer/processor admission
-has run: that gate remains pending until the separately frozen cloud actor runs.
+Local pure tests do not establish actual tokenizer/processor admission success.
+The first actual gate failed on the overly strict no-normalizer requirement;
+the corrected exact-NFC gate remains pending until its separate CPU validation.
 Structural validity is not evidence of improved missing-character accuracy or
 semantic quality. Stepwise constrained sampling is not claimed to reproduce the
 model law globally conditioned on the complete valid-string language.
