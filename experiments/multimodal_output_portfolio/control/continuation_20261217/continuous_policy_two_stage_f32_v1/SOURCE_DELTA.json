@@ -1,0 +1,22 @@
+{
+  "after": {
+    "bytes": 22059,
+    "git_blob": "fd480af98691f837e34b05f7ee620ef0fa4b43f1",
+    "sha256": "6ea07e1cf3149560b01757b3fc3e7d6ee356aa06379516ff8a786d5a72fbcb8f"
+  },
+  "before": {
+    "bytes": 22052,
+    "git_blob": "05b0391e5e8fa1e54d534c91b4f8e78b5c9c0eb4",
+    "sha256": "71fd0f4729034a9ca57d737cf39a211f9ac8af2c640fba372e0aabd773a50011"
+  },
+  "old_source_executed": false,
+  "purpose": "Report the real wall START after stdlib imports; mathematics and budgets unchanged",
+  "replacements": [
+    {
+      "after": "wall_clock_begins_at_START_after_stdlib_imports",
+      "before": "wall_clock_begins_at_source_module_entry",
+      "offset": 17782
+    }
+  ],
+  "schema": "hepta.exact-text-single-replacement.v1"
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.root.normal_execution_record.v1",
+  "root_is_sole_launcher": true,
+  "process": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/assemble_saved_menu.py",
+      "9e9c8d48259add05eb40511cde96234f274916067b4817b24f2508aca28fcd5d",
+      "ff32786496fe7b08451acbda5f05896b0eed5ced0e5cebed470594bff81c81c7",
+      "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/actual_saved_one"
+    ],
+    "exec_command": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -S -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/assemble_saved_menu.py 9e9c8d48259add05eb40511cde96234f274916067b4817b24f2508aca28fcd5d ff32786496fe7b08451acbda5f05896b0eed5ced0e5cebed470594bff81c81c7 /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/actual_saved_one",
+      "login": false,
+      "max_output_tokens": 4000,
+      "shell": "bash",
+      "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3",
+      "yield_time_ms": 1000
+    },
+    "executed": false,
+    "execution_authorized_only_after_ROOT_review": true,
+    "input": {
+      "bytes": 10319,
+      "git_blob": "5b105e29c3446867f6dedde2a452f7d619ccf7b1",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/INPUT.json",
+      "sha256": "ff32786496fe7b08451acbda5f05896b0eed5ced0e5cebed470594bff81c81c7"
+    },
+    "new_science_calls": 0,
+    "resources": {
+      "RLIMIT_AS_bytes": 1073741824,
+      "RLIMIT_CORE": 0,
+      "RLIMIT_CPU": [
+        90,
+        91
+      ],
+      "RLIMIT_FSIZE_bytes": 4194304,
+      "RLIMIT_NOFILE": 48,
+      "cgroup": false,
+      "child_processes": 0,
+      "external_watchdog": false,
+      "nice_at_least": 15,
+      "publication_cpu_seconds_from_same_start": 85,
+      "publication_wall_seconds_from_same_start": 96,
+      "self_alarm_seconds": 98,
+      "single_affinity_cpu": true,
+      "work_cpu_seconds": 80,
+      "work_wall_seconds": 90
+    },
+    "result": null,
+    "root_is_sole_launcher": true,
+    "schema": "hepta.fixed677d.promise-staged-menu-assembly.v3.process",
+    "source": {
+      "bytes": 35888,
+      "git_blob": "b9c2a539d8baca32153335a020ae13c67b6345f4",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_staged_menu_assembly_v3/assemble_saved_menu.py",
+      "sha256": "9e9c8d48259add05eb40511cde96234f274916067b4817b24f2508aca28fcd5d"
+    }
+  },
+  "launch": {
+    "chunk_id": "813aa4",
+    "wall_time_seconds": 1.000972792,
+    "session_id": 62590,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "d39c44",
+    "wall_time_seconds": 0.000019369,
+    "exit_code": 0,
+    "original_token_count": 917,
+    "output": "{\"bulk\":\"catalog_hidden_J_p64.json.gz\",\"cpu_seconds\":0.9804714569999999,\"phase\":\"before_catalogue_parse\",\"phase_record\":1,\"ru_maxrss_kib_process_high_water_not_cgroup\":20308,\"wall_seconds\":1.139173641000525}\n{\"bulk\":\"catalog_hidden_J_p64.json.gz\",\"cpu_seconds\":1.495802416,\"phase\":\"after_catalogue_parse\",\"phase_record\":2,\"ru_maxrss_kib_process_high_water_not_cgroup\":38968,\"wall_seconds\":1.6577564890030771}\n{\"bulk\":\"catalog_hidden_J_all_A.json.gz\",\"cpu_seconds\":2.986564064,\"phase\":\"before_catalogue_parse\",\"phase_record\":3,\"ru_maxrss_kib_process_high_water_not_cgroup\":38968,\"wall_seconds\":3.175864217999333}\n{\"bulk\":\"catalog_hidden_J_all_A.json.gz\",\"cpu_seconds\":3.502389195,\"phase\":\"after_catalogue_parse\",\"phase_record\":4,\"ru_maxrss_kib_process_high_water_not_cgroup\":56876,\"wall_seconds\":3.701039062005293}\n{\"bulk\":\"replay_hidden_J_declared_exact.json.gz\",\"cpu_seconds\":4.792129481,\"phase\":\"before_replay_parse\",\"phase_record\":5,\"ru_maxrss_kib_process_high_water_not_cgroup\":57388,\"wall_seconds\":5.0053334460026235}\n{\"bulk\":\"replay_hidden_J_declared_exact.json.gz\",\"cpu_seconds\":5.362480733,\"phase\":\"after_replay_parse\",\"phase_record\":6,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":5.577140451001469}\n{\"bulk\":\"replay_hidden_J_unknown_preaction_error_rate.json.gz\",\"cpu_seconds\":5.607552117999999,\"phase\":\"before_replay_parse\",\"phase_record\":7,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":5.826948190006078}\n{\"bulk\":\"replay_hidden_J_unknown_preaction_error_rate.json.gz\",\"cpu_seconds\":6.161847109999999,\"phase\":\"after_replay_parse\",\"phase_record\":8,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":6.383169089000148}\n{\"bulk\":\"catalog_J_visible_at_first_continuation_p64.json.gz\",\"cpu_seconds\":7.236006529999999,\"phase\":\"before_catalogue_parse\",\"phase_record\":9,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":7.65202960500028}\n{\"bulk\":\"catalog_J_visible_at_first_continuation_p64.json.gz\",\"cpu_seconds\":7.683799735,\"phase\":\"after_catalogue_parse\",\"phase_record\":10,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":8.106350818001374}\n{\"bulk\":\"catalog_J_visible_at_first_continuation_all_A.json.gz\",\"cpu_seconds\":9.284672171,\"phase\":\"before_catalogue_parse\",\"phase_record\":11,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":9.724298590001126}\n{\"bulk\":\"catalog_J_visible_at_first_continuation_all_A.json.gz\",\"cpu_seconds\":9.6520741,\"phase\":\"after_catalogue_parse\",\"phase_record\":12,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":10.091059664999193}\n{\"bulk\":\"replay_J_visible_at_first_continuation_declared_exact.json.gz\",\"cpu_seconds\":10.864814899999999,\"phase\":\"before_replay_parse\",\"phase_record\":13,\"ru_maxrss_kib_process_high_water_not_cgroup\":80044,\"wall_seconds\":11.31672415399953}\n{\"bulk\":\"replay_J_visible_at_first_continuation_declared_exact.json.gz\",\"cpu_seconds\":11.572723519,\"phase\":\"after_replay_parse\",\"phase_record\":14,\"ru_maxrss_kib_process_high_water_not_cgroup\":91720,\"wall_seconds\":12.023786930003553}\n{\"bulk\":\"replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz\",\"cpu_seconds\":12.038143384,\"phase\":\"before_replay_parse\",\"phase_record\":15,\"ru_maxrss_kib_process_high_water_not_cgroup\":91720,\"wall_seconds\":12.515303288004361}\n{\"bulk\":\"replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz\",\"cpu_seconds\":12.65922159,\"phase\":\"after_replay_parse\",\"phase_record\":16,\"ru_maxrss_kib_process_high_water_not_cgroup\":91720,\"wall_seconds\":13.155156482003804}\n{\"bytes\": 5780435, \"checks\": 1824863, \"complete\": true, \"error\": null, \"files\": 13, \"namespace_verified\": true}\n"
+  },
+  "full_output_readback": {
+    "manifest_all_full_bytes_match": true,
+    "files": [
+      {
+        "name": "ARTIFACT_MANIFEST.json",
+        "bytes": 3217,
+        "sha256": "b71e9aa916f7b293827bb480980b5d0506aa52811ec79c7fdc3d2eef6575078f",
+        "git_blob": "82637c23517fa25a0caf84b3b8b15d9ef94b6b54"
+      },
+      {
+        "name": "RECEIPT.json",
+        "bytes": 673,
+        "sha256": "1a58e5378cafccb19447db29cfbd745facafc7260e5896f3b0219b3e90f73f24",
+        "git_blob": "ae6b8effbcac984ef3550bd1da6ca415bed45559"
+      },
+      {
+        "name": "REPORT.json",
+        "bytes": 3373,
+        "sha256": "3f51fac3c5deb43b92c7e20e03231f1531d90176c65d9797b3431fc35e965dd8",
+        "git_blob": "8a301c71cd5574b916aa74475493e02d5e81f56b"
+      },
+      {
+        "name": "catalog_J_visible_at_first_continuation_all_A.json.gz",
+        "bytes": 600373,
+        "sha256": "f874e7988eafb7dbc007f3813e98692757a3c96e07f8cd18bc76bf8d3c0ff917",
+        "git_blob": "73436e8e56f9b0837696f843c7aa104f0dceb285"
+      },
+      {
+        "name": "catalog_J_visible_at_first_continuation_p64.json.gz",
+        "bytes": 706712,
+        "sha256": "08c8defd36c74e7644df2c4dff2e656a19a121d70320e432a940905643276d67",
+        "git_blob": "975d278b599d1f9b1ac33a9a37188247200e8815"
+      },
+      {
+        "name": "catalog_hidden_J_all_A.json.gz",
+        "bytes": 595969,
+        "sha256": "116ce468d9fd163a2276850331aed472e659ad5fad82891e2c099cd43c220c77",
+        "git_blob": "cd5dd95ea455eafe50c1fe71209d6a9f2934ddf5"
+      },
+      {
+        "name": "catalog_hidden_J_p64.json.gz",
+        "bytes": 609043,
+        "sha256": "62ac8954836dfaeef05be378c4c6e4e49de36fa03da44e3f37f48a5634f74a3c",
+        "git_blob": "387aaf5ac46b54105de6aa78445f77e9fc147e33"
+      },
+      {
+        "name": "input.original.json",
+        "bytes": 10319,
+        "sha256": "ff32786496fe7b08451acbda5f05896b0eed5ced0e5cebed470594bff81c81c7",
+        "git_blob": "5b105e29c3446867f6dedde2a452f7d619ccf7b1"
+      },
+      {
+        "name": "replay_J_visible_at_first_continuation_declared_exact.json.gz",
+        "bytes": 930486,
+        "sha256": "2fd399ad9cc4f87bd072339ec9c106deff51964f2129e2b03d1f465444138e1e",
+        "git_blob": "ba5764875cf8373df89e96dbfb84f5e5137b12b8"
+      },
+      {
+        "name": "replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz",
+        "bytes": 845590,
+        "sha256": "c377671e974b627a2da731c413dfbde8080097e9d808183214a5f141278afd91",
+        "git_blob": "3750384854ac64ed9e9a576ab05a4b2dcb73ad30"
+      },
+      {
+        "name": "replay_hidden_J_declared_exact.json.gz",
+        "bytes": 766734,
+        "sha256": "56b23b4047ed9d5dfb4d0fd1b4cc1730c2e60c79c102d55639bfc5babe7add21",
+        "git_blob": "2976eca2bff06d3c52988467533edb4b863a4488"
+      },
+      {
+        "name": "replay_hidden_J_unknown_preaction_error_rate.json.gz",
+        "bytes": 672058,
+        "sha256": "8a37ee1c6a285758a85ce30cdfe2f8b7bf86ed2e8efdb018bbe3ad5adfe8f264",
+        "git_blob": "c21755035985e6b635fe968e9476dce7ea4cfc02"
+      },
+      {
+        "name": "source.original.py",
+        "bytes": 35888,
+        "sha256": "9e9c8d48259add05eb40511cde96234f274916067b4817b24f2508aca28fcd5d",
+        "git_blob": "b9c2a539d8baca32153335a020ae13c67b6345f4"
+      }
+    ],
+    "total_bytes": 5780435,
+    "receipt": {
+      "CPU_seconds": 13.965802156999999,
+      "checks_pre_final": 1824855,
+      "complete": true,
+      "maxrss_kib": 91720,
+      "normal_exit_and_namespace_stdout_required": true,
+      "program_exit_code": 0,
+      "runtime": {
+        "affinity": [
+          0
+        ],
+        "cgroup_enforced": false,
+        "child_processes": 0,
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "external_watchdog_enforced": false,
+        "limits": {
+          "AS": [
+            1073741824,
+            1073741824
+          ],
+          "CORE": [
+            0,
+            0
+          ],
+          "CPU": [
+            90,
+            91
+          ],
+          "FSIZE": [
+            4194304,
+            4194304
+          ],
+          "NOFILE": [
+            48,
+            48
+          ]
+        },
+        "nice": 15,
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "self_alarm_seconds": 98
+      },
+      "schema": "hepta.fixed677d.promise-staged-menu-assembly.v3.receipt",
+      "wall_seconds": 14.536134901005425
+    }
+  },
+  "claim_scope": "staged saved event menu verified; nonlinear R not recomputed; original partial status unchanged"
+}

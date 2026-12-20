@@ -67,13 +67,13 @@
 
 ## 最新实际增量
 
-[八上下文复用及序列化](continuation_20261217/recursive_event_promise_replay_adapter_reuse_v1/ROOT_REPORT_ZH.md)保留两次原35秒预算负结果：复用版3catalogue/44replay/5588事件，17件3552485B；序列化版2catalogue/38replay/4826事件，15件2171639B。后一版只有22列完整回放bulk落盘，返回计数不等于全部制品。随后80CPU/90wall作业已正常exit2，4catalogue和66列完整回放bulk已保存；另独立suffix作业正常exit0，最后22列完成，并核两个重算catalogue与旧字节一致。完整88列跨作业独立核验正在准备。
+[八上下文复用及序列化](continuation_20261217/recursive_event_promise_replay_adapter_reuse_v1/ROOT_REPORT_ZH.md)保留两次原35秒预算负结果：复用版3catalogue/44replay/5588事件，17件3552485B；序列化版2catalogue/38replay/4826事件，15件2171639B。后一版只有22列完整回放bulk落盘，返回计数不等于全部制品。随后80CPU/90wall作业已正常exit2，4catalogue和66列完整回放bulk已保存；另独立suffix作业正常exit0，最后22列完成，并核两个重算catalogue与旧字节一致。完整88列跨作业独立核验已正常完成，见下方本批实际。
 
 [塑性owner与worker](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_02_plasticity_owner_worker/REPORT_ZH.md)新增28全文，[原生provider与terminal learning](continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_03_native_provider_terminal_learning/REPORT_ZH.md)新增27全文。这两批当时累计186文件。随后composition/topology两批增至230全文文件，Neuron50/50实现；固定bbe2的49Hepta crates仍有697implementation、585tests/support、24examples未全文覆盖。后继main a7c6共32变更，6处旧全文增量及14新全文已审；当前244审阅路径，Hepta实现尚余695、test/support598、examples24，Neuron未读独立test/support为52。真实显式owner启动、proposal、Text TurnStart、durable settle和可选learning capture均存在；尚未组成四模态32-floor及shared-NN更新闭环。本批未执行Rust测试、未确认新产品补丁。
 
 HIA已从原任务完整取回objective/cost/target/compiler/proof契约，成功保存objective/cost；动作Core保存请求bf84仍UNKNOWN，未重派。512案例workload80713B超过65536字符inline上限，请求准入拒绝，未进入编译或原生验证。原件与负记录保留在[HIA当前观察](continuation_20261217/hia_action_ticket64_v1/NATIVE_ATTEMPT_OBSERVATION.json)。
 
-[最新实际增量](continuation_20261217/publication_staged_replay_v1/PROGRESS_ZH.md)：根耦合LP已独立精确复核；常数真实共享头三固定起点的有限搜索完成，6个候选均未过原质量门，best normalized tau=-0.008845825946068699，保持未采用。依赖剩余步数的两阶段共享头现已正常搜索并独立核验，三个返回值均32/32，best normalized tau=0.0032644809296489595。事件桥最后22列正常完成，分阶段保存菜单待独立统一核验。最新main a7c6的32文件变化已完整差分，224旧同字继承、6旧全文加完整增量、14新全文，共244当前审阅路径。
+[最新实际增量](continuation_20261217/publication_staged_replay_v1/PROGRESS_ZH.md)：根耦合LP已独立精确复核；常数真实共享头三固定起点的有限搜索完成，6个候选均未过原质量门，best normalized tau=-0.008845825946068699，保持未采用。依赖剩余步数的两阶段共享头现已正常搜索并独立核验，三个返回值均32/32，best normalized tau=0.0032644809296489595。事件桥最后22列正常完成，分阶段保存菜单现已独立统一核验。最新main a7c6的32文件变化已完整差分，224旧同字继承、6旧全文加完整增量、14新全文，共244当前审阅路径。
 
 ## 两阶段共享头已得到严格可行见证
 
@@ -81,11 +81,17 @@ HIA已从原任务完整取回objective/cost/target/compiler/proof契约，成�
 
 [最新main完整增量](continuation_20261217/main_bbe2_remaining_source_audit_v1/main_a7c6_delta/REPORT_ZH.md)确认真实opt-in Q24 sequence-head consumer已经存在；它仍消费已有sequence，未新接物理encoder或默认Agentd/Cell，完整tensor上限512词。当前244路径审阅不表示全仓功能验证，未执行本批Rust测试。
 
-完整事件菜单仍待独立统一成功终态。assembler v1发现合法TERMINAL remaining=0被错误拒绝，保留9件/exit2；v2只修该状态判定与版本身份，随后正常工具报告exit137、stdout空，留下4catalog+3replay及source/input共9件，没有REPORT/RECEIPT/manifest。原因未定，不能称OOM事实或全菜单通过；正在优化逐组对象生命周期并保留原预算。
+完整事件菜单已由v3取得独立统一成功终态；以下两项为保留的前序失败。assembler v1发现合法TERMINAL remaining=0被错误拒绝，保留9件/exit2；v2只修该状态判定与版本身份，随后正常工具报告exit137、stdout空，留下4catalog+3replay及source/input共9件，没有REPORT/RECEIPT/manifest。原因未定，不能称OOM事实。v3逐组释放对象并保留原预算，之后正常exit0，13件5780435B、1824863检查，完整菜单通过。
+
+## F32参数构造与完整菜单已实际完成
+
+[本批完整记录](continuation_20261217/publication_f32_and_event_menu_v1/PROGRESS_ZH.md)：固定index3已生成460B/115词F32参数片，唯一294517正常exit0、五件12397B；实际Torch前向与三个law的原32κ/NDU仍待执行。assembler v3正常exit0、完整13件5780435B，统一检查4catalogue/88列/11176事件；原非线性R数值未重算，实际在线promise接入继续推进。
+
+[共享策略质量图](continuation_20261217/continuous_policy_two_stage_head_v1/TWO_STAGE_FEASIBILITY.svg)及精确原表已保存；图展示固定树实数见证，不作为F32或NDU改进证据。
 
 ## 接下来闭合的具体项
 
-1. 真实事件图全56件接收/独立复核和promise fee格式修复已完成；分阶段66+22列完整保存现已完成，继续独立核验4catalogue/88列/11176事件。
+1. 真实事件图全56件接收/独立复核和promise fee格式修复已完成；分阶段66+22列完整保存及4catalogue/88列/11176事件独立核验均已完成。
 2. 将质量promise与递归NDU安装到实际生成状态，保持明确的信息语义。
 3. A/B/C诊断已完成；按训练内约束另立条件表示/方向修改与新的独立验证。
 4. raw和normalized本地参考优化均已运行且未满足原约束。严格余量与共享类实数可行性现已闭合；继续F32/fine64/旧Hamilton独立比较及实际Torch验证；Colab新原任务继续原身份核对。

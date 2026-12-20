@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.two-stage-policy-f32.delivery.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_two_stage_f32_v1",
+  "payloads": [
+    {
+      "name": "construct_policy.py",
+      "bytes": 22059,
+      "sha256": "6ea07e1cf3149560b01757b3fc3e7d6ee356aa06379516ff8a786d5a72fbcb8f",
+      "git_blob": "fd480af98691f837e34b05f7ee620ef0fa4b43f1",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 2041,
+      "sha256": "9e4354f8e4c2199b386b90475044194cc450aa6130338ff560ae631c0d6c6799",
+      "git_blob": "105b5c43b5ea9db221267e6eacd9c5fd5903ed72",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 2082,
+      "sha256": "3f6ef218fee90039034b937f28ccb028ac9f2bf7a4476745d1a2dac3a2d59140",
+      "git_blob": "3d13a48fb041832b2709004428656807e025eb05",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "SOURCE_DELTA.json",
+      "bytes": 732,
+      "sha256": "5d78891ece04a1b8bdd7d1ba2c9a5733971974188333b77ad5b52cd0217e1ef9",
+      "git_blob": "3e2fdb1ad27a7277e126bdef82fcc54c180ec17b",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "METHOD_AND_CONTRACT_ZH.md",
+      "bytes": 7044,
+      "sha256": "1448e0289eeb1e308b86addf02c7635b7f9269265793ee2194ab0789959c4c30",
+      "git_blob": "30490bfa5093fb146900465ec8549342c7ed5624",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "WORK_BUDGET.json",
+      "bytes": 1975,
+      "sha256": "8c01750a2d26a163ab378df1623af2950e429e0cbb7c78bf8a0c1f3f194617a1",
+      "git_blob": "be1baf084bf7136228079bfd879bcfa3d4eb7f5b",
+      "created": true,
+      "full_readback": true
+    },
+    {
+      "name": "PREPARATION.json",
+      "bytes": 1663,
+      "sha256": "1b1cd374a1ec32155ca9556ed9fe62a18320761049e7bf4120051498e49d96fe",
+      "git_blob": "d393128ab90a601868bee7c6572fe98908fcf53e",
+      "created": true,
+      "full_readback": true
+    }
+  ],
+  "total_payload_bytes": 37596,
+  "source_lines": 435,
+  "selected_index": 3,
+  "scope": [
+    "fixed saved exact index 3; independent normal-complete witness admission",
+    "binary64 log/atanh proposal followed by exact integer RNE64-to32",
+    "115 original-layout words, 460 B; no full checkpoint generation",
+    "same physical generator expected SHA 677d; actual Torch and quality gates remain null"
+  ],
+  "source_initial_history": [
+    {
+      "name": "construct_policy.py",
+      "bytes": 22052,
+      "sha256": "71fd0f4729034a9ca57d737cf39a211f9ac8af2c640fba372e0aabd773a50011",
+      "git_blob": "05b0391e5e8fa1e54d534c91b4f8e78b5c9c0eb4",
+      "executed": false
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 2041,
+      "sha256": "3511b4629b64cfc16e7ea66c970f94aa0da6cf4dcda9a3a1929233a409770ff8",
+      "git_blob": "0e5bc4ef2adf44da01ea120cb677974c449d38b8",
+      "executed": false
+    },
+    {
+      "name": "PROCESS.json",
+      "bytes": 2082,
+      "sha256": "d6b2bbf5831bc2681a8b6f800abdda45d081cc358787ad09bdca4589a10cc862",
+      "git_blob": "56afd45f826d7a1fd8874dc8b5c66e83dd715f5f",
+      "executed": false
+    }
+  ],
+  "single_source_delta": "3e2fdb1ad27a7277e126bdef82fcc54c180ec17b",
+  "source_delta_reason": "wall START reporting only: after stdlib imports; no formula/order/budget change",
+  "caller_owner": "repo_audit_v2; root is sole launcher",
+  "ROOT_sole_launcher_and_ref_writer": true,
+  "author_source_import_AST_compile_execution": false,
+  "author_new_log_atanh_RNE_computation": false,
+  "planned_log_calls": 10,
+  "planned_atanh_calls": 10,
+  "planned_RNE64to32_calls": 10,
+  "new_model_solver_exp_random_calls": 0,
+  "fine64_interface": "N=2^60; largest-remainder(N*normalized_actual_F32_p); q64=(N+11*w)/2^64",
+  "actual_outputs": null,
+  "actual_policy_f32le_sha256": null,
+  "actual_Torch_law": null,
+  "actual_32floor": null,
+  "actual_NDU_improvement": null
+}
