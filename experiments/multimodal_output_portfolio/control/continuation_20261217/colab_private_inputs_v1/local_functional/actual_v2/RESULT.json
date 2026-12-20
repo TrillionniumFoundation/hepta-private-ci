@@ -1,0 +1,31 @@
+{
+  "check_count": 76,
+  "checks_passed": 75,
+  "cloud_allocation": false,
+  "cloud_authentication": false,
+  "cloud_execution": false,
+  "details": {
+    "private": {
+      "actual_local_task_children": 1,
+      "execute_wrapper_calls": 2,
+      "job_id": "f1612b8c-1ee9-4d44-83a6-2294f632e2c7",
+      "scientific_cloud_job": false,
+      "scope": "actual adapter ledger/runner + mocked local transport"
+    }
+  },
+  "engineering_wall_seconds": 4.507644055000128,
+  "error": {
+    "message": "normal-old:normal_succeeded",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/colab_private_inputs_local_mock_v1/validate_local.py\", line 319, in <module>\n    main()\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/colab_private_inputs_local_mock_v1/validate_local.py\", line 289, in main\n    oldcol, _ = run_case(old_adapter, 'normal-old', plain, ('result.json',))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/colab_private_inputs_local_mock_v1/validate_local.py\", line 252, in run_case\n    check(label+':normal_succeeded', final['state'], 'succeeded')\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/colab_private_inputs_local_mock_v1/validate_local.py\", line 60, in check\n    raise AssertionError(name)\nAssertionError: normal-old:normal_succeeded\n",
+    "type": "AssertionError"
+  },
+  "external_watchdog": "timeout TERM 24s + KILL 1s",
+  "frozen_package_modified": false,
+  "passed": false,
+  "production_changes": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "schema": "colab-private-local-functional-result-v1",
+  "scope": "isolated cooperative local engineering; actual helpers/ledger/runner, mocked transport/inventory",
+  "self_alarm_seconds": 20
+}

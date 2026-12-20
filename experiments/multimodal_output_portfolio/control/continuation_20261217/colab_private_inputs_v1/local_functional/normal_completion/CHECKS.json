@@ -1,0 +1,350 @@
+[
+  {
+    "actual": "4c5490e0-05a2-48a4-b025-5187fd0cd311",
+    "expected": "4c5490e0-05a2-48a4-b025-5187fd0cd311",
+    "name": "old:submit_idempotent",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": "succeeded",
+    "expected": "succeeded",
+    "name": "old:succeeded",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "old:single_dispatch",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "old:child_stopped",
+    "passed": true
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "name": "old:group_gone",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "old:one_runner_wrapper",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "old:no_redispatch",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "old:normal_fetch_verified",
+    "passed": true
+  },
+  {
+    "actual": "38827104-6bcc-4849-9571-b0ce3ec59847",
+    "expected": "38827104-6bcc-4849-9571-b0ce3ec59847",
+    "name": "new:submit_idempotent",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": "succeeded",
+    "expected": "succeeded",
+    "name": "new:succeeded",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "new:single_dispatch",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "new:child_stopped",
+    "passed": true
+  },
+  {
+    "actual": false,
+    "expected": false,
+    "name": "new:group_gone",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "new:one_runner_wrapper",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "mock_read_own_fixture",
+    "passed": true
+  },
+  {
+    "actual": 1,
+    "expected": 1,
+    "name": "new:no_redispatch",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "new:normal_fetch_verified",
+    "passed": true
+  },
+  {
+    "actual": "d677e44956ab1bbb31bff8f37dc705e5246da90207e2af724a8b67032d4767cd",
+    "expected": "d677e44956ab1bbb31bff8f37dc705e5246da90207e2af724a8b67032d4767cd",
+    "name": "old_new_normal_artifact_same",
+    "passed": true
+  },
+  {
+    "actual": [
+      4194304,
+      4194304
+    ],
+    "expected": [
+      4194304,
+      4194304
+    ],
+    "name": "normal_child_fsize_matches_declared_profile",
+    "passed": true
+  },
+  {
+    "actual": "FunctionDef(name='write_bytes', args=arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='remote_path'), arg(arg='data')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[]), ops=[Gt()], comparators=[Constant(value=65536)]), body=[Raise(exc=Call(func=Name(id='IntegrityError', ctx=Load()), args=[Constant(value='control_message_too_large')], keywords=[]))], orelse=[]), With(items=[withitem(context_expr=Call(func=Attribute(value=Name(id='tempfile', ctx=Load()), attr='TemporaryDirectory', ctx=Load()), args=[], keywords=[keyword(arg='prefix', value=Constant(value='hepta-colab-write-'))]), optional_vars=Name(id='tmp', ctx=Store()))], body=[Assign(targets=[Name(id='source', ctx=Store())], value=BinOp(left=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='tmp', ctx=Load())], keywords=[]), op=Div(), right=Constant(value='request.json'))), Expr(value=Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='write_bytes', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[])), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='contents', ctx=Load()), attr='upload', ctx=Load()), args=[Call(func=Name(id='str', ctx=Load()), args=[Name(id='source', ctx=Load())], keywords=[]), Name(id='remote_path', ctx=Load())], keywords=[]))])], decorator_list=[], type_params=[])",
+    "expected": "FunctionDef(name='write_bytes', args=arguments(posonlyargs=[], args=[arg(arg='self'), arg(arg='remote_path'), arg(arg='data')], kwonlyargs=[], kw_defaults=[], defaults=[]), body=[If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[]), ops=[Gt()], comparators=[Constant(value=65536)]), body=[Raise(exc=Call(func=Name(id='IntegrityError', ctx=Load()), args=[Constant(value='control_message_too_large')], keywords=[]))], orelse=[]), With(items=[withitem(context_expr=Call(func=Attribute(value=Name(id='tempfile', ctx=Load()), attr='TemporaryDirectory', ctx=Load()), args=[], keywords=[keyword(arg='prefix', value=Constant(value='hepta-colab-write-'))]), optional_vars=Name(id='tmp', ctx=Store()))], body=[Assign(targets=[Name(id='source', ctx=Store())], value=BinOp(left=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='tmp', ctx=Load())], keywords=[]), op=Div(), right=Constant(value='request.json'))), Expr(value=Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='write_bytes', ctx=Load()), args=[Name(id='data', ctx=Load())], keywords=[])), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='self', ctx=Load()), attr='contents', ctx=Load()), attr='upload', ctx=Load()), args=[Call(func=Name(id='str', ctx=Load()), args=[Name(id='source', ctx=Load())], keywords=[]), Name(id='remote_path', ctx=Load())], keywords=[]))])], decorator_list=[], type_params=[])",
+    "name": "ordinary_control_write_method_unchanged",
+    "passed": true
+  },
+  {
+    "actual": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "expected": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "name": "frozen_package_unchanged:postimage/account_launcher.py",
+    "passed": true
+  },
+  {
+    "actual": "ed83142b0f98b1eb19ef3127c1989fcaa586dfc8da5df5ada5262e671c918821",
+    "expected": "ed83142b0f98b1eb19ef3127c1989fcaa586dfc8da5df5ada5262e671c918821",
+    "name": "frozen_package_unchanged:postimage/bootstrap_fixed.py",
+    "passed": true
+  },
+  {
+    "actual": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "expected": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "name": "frozen_package_unchanged:postimage/colab_private_protocol.py",
+    "passed": true
+  },
+  {
+    "actual": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a",
+    "expected": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a",
+    "name": "frozen_package_unchanged:postimage/hepta-colab-account.proposed",
+    "passed": true
+  },
+  {
+    "actual": "0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe",
+    "expected": "0bef35e8979494b225d2524eb262d3768e8377b33eea10d20bce80c996eedefe",
+    "name": "frozen_package_unchanged:postimage/hepta-compute.proposed",
+    "passed": true
+  },
+  {
+    "actual": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "expected": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "name": "frozen_package_unchanged:postimage/hepta_colab.py",
+    "passed": true
+  },
+  {
+    "actual": "667d229d319ab168026c09f55ab1eb398005f0e74d061ac3f5e312d766a0d849",
+    "expected": "667d229d319ab168026c09f55ab1eb398005f0e74d061ac3f5e312d766a0d849",
+    "name": "frozen_package_unchanged:postimage/hepta_compute_adoption.py",
+    "passed": true
+  },
+  {
+    "actual": "c2c52489b929e8a516c6fd04880fa9ab2711ba8f218ebd020147a966716607ee",
+    "expected": "c2c52489b929e8a516c6fd04880fa9ab2711ba8f218ebd020147a966716607ee",
+    "name": "frozen_package_unchanged:postimage/hepta_compute_base.py",
+    "passed": true
+  },
+  {
+    "actual": "65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491",
+    "expected": "65f82444a9db032f46ed329b7c1c2bfe61afe5992bff5b2151bbb2aba0174491",
+    "name": "frozen_package_unchanged:postimage/release-map.proposed.json",
+    "passed": true
+  },
+  {
+    "actual": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "expected": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "name": "frozen_package_unchanged:postimage/release_dispatcher.py",
+    "passed": true
+  },
+  {
+    "actual": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "expected": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "name": "frozen_package_unchanged:postimage/remote_runner.py",
+    "passed": true
+  },
+  {
+    "actual": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "expected": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "name": "frozen_package_unchanged:postimage/resource_profiles.py",
+    "passed": true
+  },
+  {
+    "actual": "8f26aac634a488a1072263977e7f4eb0437796c2239f3024b68a4db48b089769",
+    "expected": "8f26aac634a488a1072263977e7f4eb0437796c2239f3024b68a4db48b089769",
+    "name": "frozen_package_unchanged:postimage/runtime-files.proposed.json",
+    "passed": true
+  },
+  {
+    "actual": "911194a60369a5202ad3a9593728e677c4e3a5554695421b05040a65d3f8e398",
+    "expected": "911194a60369a5202ad3a9593728e677c4e3a5554695421b05040a65d3f8e398",
+    "name": "frozen_package_unchanged:CONTRACT.md",
+    "passed": true
+  },
+  {
+    "actual": "e4fa7b4351fc06feba5b008b68f88d971485be8633aebbc37da8b72bf2814337",
+    "expected": "e4fa7b4351fc06feba5b008b68f88d971485be8633aebbc37da8b72bf2814337",
+    "name": "frozen_package_unchanged:INTERFACE.md",
+    "passed": true
+  },
+  {
+    "actual": "dd69f5cd5dbbb604d0131414c770981a963d00672aac762a8a88ad4bf4e5c492",
+    "expected": "dd69f5cd5dbbb604d0131414c770981a963d00672aac762a8a88ad4bf4e5c492",
+    "name": "frozen_package_unchanged:BUDGET.json",
+    "passed": true
+  },
+  {
+    "actual": "f8d9df31bab973db12848ce4f9d0b467e525e10c20d98473dea396175c50cddd",
+    "expected": "f8d9df31bab973db12848ce4f9d0b467e525e10c20d98473dea396175c50cddd",
+    "name": "frozen_package_unchanged:EXACT_SOURCE_DELTAS.json",
+    "passed": true
+  },
+  {
+    "actual": "a51295eabba74a9426d17056f68754acd4c4d5d695591220d6b1e5f33e672430",
+    "expected": "a51295eabba74a9426d17056f68754acd4c4d5d695591220d6b1e5f33e672430",
+    "name": "frozen_package_unchanged:RELEASE_METADATA_DELTA.json",
+    "passed": true
+  },
+  {
+    "actual": "90da85249b4f93113144010426a5f88934cb4743f3f652abd29ebb5a97a38d12",
+    "expected": "90da85249b4f93113144010426a5f88934cb4743f3f652abd29ebb5a97a38d12",
+    "name": "frozen_package_unchanged:INSTALL_COPY_PLAN.json",
+    "passed": true
+  },
+  {
+    "actual": "b6198a8dcf145bf908ea1290a5fc399e841ab42634a6742045513f10dab4294d",
+    "expected": "b6198a8dcf145bf908ea1290a5fc399e841ab42634a6742045513f10dab4294d",
+    "name": "frozen_package_unchanged:STATIC_REVIEW.json",
+    "passed": true
+  },
+  {
+    "actual": "6257792fad2a94f24a945877618902ad829c28b3dc73f2341f7242e7edd0737f",
+    "expected": "6257792fad2a94f24a945877618902ad829c28b3dc73f2341f7242e7edd0737f",
+    "name": "frozen_package_unchanged:static_review.py",
+    "passed": true
+  },
+  {
+    "actual": "b7f3f8b680ec511f84a7f11d1f3bd09044f38e0717b37c1e602d61dcc45b64d5",
+    "expected": "b7f3f8b680ec511f84a7f11d1f3bd09044f38e0717b37c1e602d61dcc45b64d5",
+    "name": "frozen_package_unchanged:assemble_text_delta.py",
+    "passed": true
+  },
+  {
+    "actual": "8274df8d13cd86c55947b6c201e41fc42c2c86b8ce6ccf2e35646a724b624606",
+    "expected": "8274df8d13cd86c55947b6c201e41fc42c2c86b8ce6ccf2e35646a724b624606",
+    "name": "frozen_package_unchanged:prepare_release_metadata.py",
+    "passed": true
+  },
+  {
+    "actual": true,
+    "expected": true,
+    "name": "no_sdk_auth_imports",
+    "passed": true
+  }
+]

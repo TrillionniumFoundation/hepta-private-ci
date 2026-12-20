@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.eight-root.control.audit-execution.v1",
+  "original_normal_job": "1a291607c19-774e-ab21",
+  "original_only_normal_H_reads": true,
+  "new_remote_processes": 0,
+  "own_reader_first": {
+    "chunk_id": "399b8f",
+    "exit_code": 1,
+    "reason": "same_root_terminal",
+    "kind": "independent_reader_observation_schema_mismatch_before_numeric_work"
+  },
+  "own_reader_final": {
+    "chunk_id": "a0a257",
+    "wall_time_seconds": 0.000020061,
+    "exit_code": 0,
+    "original_token_count": 36,
+    "output": "{\"checks\": 708, \"all_passed\": true, \"old_root_matches\": 8, \"failed_GHA_root_matches\": 0, \"RNE_equal\": 23, \"RNE_different\": 105, \"max_ULP\": 44}\n"
+  },
+  "normal_Git_binary_fetch_rejections": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  ],
+  "original_binary_Git_create_sha_checked": true,
+  "original_binary_full_Git_byte_fetch_supported": false,
+  "ROOT_authorized_scope": "Normal Git create expected SHA plus local/normal H full bytes or authorized complete-SHA checkpoint reuse; no optional base64 Git mirrors.",
+  "optional_local_base64_pack_created_but_no_mirror_Git_uploaded": true
+}
+

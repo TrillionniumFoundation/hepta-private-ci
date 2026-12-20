@@ -1,0 +1,143 @@
+--- runner.old.py
++++ runner.desktop.py
+@@ -2,6 +2,8 @@
+ The fixed shared residual may lower individual audio scores. Acceptance requires
+ full realization/invariants, fresh strict CE and all original 32 own-law floors.
+ No optimizer, encoder, policy search, initializer, retry or radius acceptance gate.
++Desktop carrier revision: existing pinned Python, fresh private inputs and a
++dedicated user service; the original zero-swap and full-baseline gates remain.
+ """
+ import argparse
+ import array
+@@ -30,8 +32,11 @@
+ FUNCTIONAL = "c836a1be573d0fca8623ee02feaba025ad17cb27e0d7ecae7c19ef24e26cfca1"
+ FLOOR_CHECKPOINT = "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2"
+ FLOOR_FUNCTIONAL = "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664"
+-TASK = "/tmp/hepta-audio-exact-realization-v1"
+-UNIT = "hepta-audio-exact-realization-v1.service"
++TASK = "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-exact-f32-desktop-20261218-v1"
++UNIT = "hepta-shared-audio-exact-f32-desktop-20261218-v1.service"
++PYTHON = "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python"
++PYTHON_SHA = "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
++RUNTIME_LOCK_SHA = "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+ POLICY_SHA = "dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d"
+ BIAS_START, BIAS_END = 2408908, 2472908
+ N_AUDIO, QUALITY_DEN = 16000, 16000*65535**2
+@@ -45,7 +50,7 @@
+     "worker_helpers": "069d711801229621e14fe8fea7483cba9ca2fd274276c44fbc6f00a88e26f165",
+     "audio_bias_exact": "807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339",
+ }
+-REPORT = {"schema": "hepta.shared-audio-exact-f32-verification.v1",
++REPORT = {"schema": "hepta.shared-audio-exact-f32-desktop-verification.v1",
+           "complete": False, "committed": False, "deployment_accepted": False,
+           "inverse_calls": 0, "inverse_returned": False,
+           "inverse_head_entries": 0, "inverse_head_returns": 0,
+@@ -169,7 +174,7 @@
+ def resource_state():
+     need(sys.platform == "linux" and sys.version_info[:3] == (3, 12, 3)
+          and sys.byteorder == "little" and platform.machine() == "x86_64",
+-         "new explicit Linux CPython3.12.3 x86_64 little-endian environment")
++         "explicit original-desktop Linux CPython3.12.3 x86_64 little-endian environment")
+     group = cgroup_snapshot()  # Before every scientific dependency import.
+     need(os.nice(0) <= 15, "nice cannot be raised")
+     os.nice(15-os.nice(0))
+@@ -291,13 +296,18 @@
+ 
+ 
+ def admit(spec):
+-    need(spec["schema"] == "hepta.shared-audio-exact-f32-run.v1"
++    need(spec["schema"] == "hepta.shared-audio-exact-f32-desktop-run.v1"
+          and spec["accepted_checkpoint_sha256"] == CHECKPOINT
+          and spec["accepted_functional_id"] == FUNCTIONAL
+          and spec["task_root"] == TASK and spec["output_root"] == TASK+"/run_01"
+          and spec["source_path"] == TASK+"/runner.py" and spec["bank_root"] == TASK+"/bank"
+          and tuple(spec["train_contexts"]) == TRAIN and spec["output_caps"] == output_caps()
+          and spec["parameter_R8_enforced"] is False, "fixed current center and exact domain")
++    need(spec["python"] == {"path": PYTHON, "version": [3, 12, 3], "torch": "2.14.1+cpu",
++         "resolved": {"path": PYTHON, "bytes": 8014048, "sha256": PYTHON_SHA}}
++         and spec["environment_report"] == TASK+"/environment.json"
++         and spec["runtime_lock"] == {"path": TASK+"/evidence/runtime_lock.original.json",
++              "bytes": 2971, "sha256": RUNTIME_LOCK_SHA}, "fixed desktop environment provenance")
+     need(spec["limits"] == {
+         "whole_seconds": 600, "work_wall_seconds": 576, "cpu_soft_seconds": 480,
+         "cpu_hard_seconds": 481, "memory_bytes": 1073741824, "cpu_quota_percent": 100,
+@@ -740,19 +750,31 @@
+     resolved = Path(sys.executable).resolve()
+     with resolved.open("rb") as stream:
+         executable_bytes = stream.read((16 << 20)+1)
+-    need(len(executable_bytes) <= 16 << 20, "bounded newly installed Python executable")
++    need(len(executable_bytes) <= 16 << 20, "bounded existing Python executable")
+     executable = {"path": str(resolved), "bytes": len(executable_bytes), "sha256": sha(executable_bytes)}
+     read_fixed(executable, "resolved_python", 16 << 20)
+-    install_path = plain_path(spec["installation_report"])
+-    installation_raw = install_path.read_bytes()
+-    need(len(installation_raw) <= 65536, "bounded new installation receipt")
+-    installation = parse(installation_raw)
+-    need(installation["complete"] is True and installation["python_resolved"] == executable
+-         and installation["runner_sha256"] == REPORT["source_sha256"]
+-         and installation["input_sha256"] == REPORT["input_sha256"],
+-         "new installation recorded resolved Python identity")
+-    installation_item = {"path": str(install_path), "bytes": len(installation_raw), "sha256": sha(installation_raw)}
+-    read_fixed(installation_item, "installation", 65536)
++    need(executable == spec["python"]["resolved"], "actual original-desktop executable full byte identity")
++    lock_raw = read_fixed(spec["runtime_lock"], "runtime_lock", 4096)
++    lock = parse(lock_raw)
++    need(lock["schema"] == "hepta.encoder.environment-lock.v1" and lock["python"] == "3.12.3"
++         and lock["python_executable"] == PYTHON and lock["packages"]["torch"] == "2.14.1+cpu",
++         "historical environment-lock provenance; not a full current backend certificate")
++    environment_path = plain_path(spec["environment_report"])
++    environment_size = environment_path.lstat().st_size
++    need(0 < environment_size <= 65536, "bounded existing-runtime preparation receipt")
++    with environment_path.open("rb") as stream:
++        environment_raw = stream.read(environment_size+1)
++    environment_item = {"path": str(environment_path), "bytes": environment_size,
++                        "sha256": sha(environment_raw)}
++    environment = parse(read_fixed(environment_item, "environment", 65536))
++    need(environment["schema"] == "hepta.shared-audio-exact-existing-desktop-runtime.v1"
++         and environment["complete"] is True and environment["python_resolved"] == executable
++         and environment["runner_sha256"] == REPORT["source_sha256"]
++         and environment["input_sha256"] == REPORT["input_sha256"]
++         and environment["runtime_lock_sha256"] == RUNTIME_LOCK_SHA
++         and environment["installation_performed"] is False
++         and environment["model_imports_or_queries"] == 0,
++         "existing interpreter and saved provenance; no new installation or float equivalence claim")
+     modules, source_bytes = import_fixed(spec, out)
+     codec, M, T, core, W, inverse_api = [modules[k] for k in
+         ("codec", "legacy_model", "tree", "interval", "worker_helpers", "audio_bias_exact")]
+@@ -767,7 +789,8 @@
+         functional_identity_is_not_cross_environment_float_equivalence=True)
+     cpuinfo = Path("/proc/cpuinfo").read_bytes()
+     need(len(cpuinfo) <= 4 << 20, "bounded CPU identity record")
+-    resources.update(installation=installation, torch_build_configuration=torch.__config__.show(),
++    resources.update(existing_desktop_environment=environment,
++        torch_build_configuration=torch.__config__.show(),
+         cpuinfo_sha256=sha(cpuinfo), cpuinfo_prefix=cpuinfo[:8192].decode("ascii", "replace"),
+         machine=platform.machine(), kernel=platform.release(),
+         fresh_baseline_required_before_query=True, old_backend_byte_identity_presumed=False)
+@@ -950,7 +973,8 @@
+         combined_inputs[key] = value
+     full_postread(spec, combined_inputs, W)
+     read_fixed(executable, "resolved_python", 16*1024*1024)
+-    read_fixed(installation_item, "installation", 65536)
++    read_fixed(environment_item, "environment", 65536)
++    read_fixed(spec["runtime_lock"], "runtime_lock", 4096)
+     final_group = cgroup_snapshot()
+     need(all(final_group[k] == resources["cgroup_initial"][k]
+              for k in ("path", "memory_max_bytes", "swap_max_bytes", "cpu_max")),
+@@ -1000,6 +1024,7 @@
+         out.write("input.original.json", stdin, 65536)
+         REPORT.update(source_sha256=sha(source), input_sha256=sha(stdin),
+                       normal_resources=resources, single_process=True,
++                      single_process_scope="scientific runner only; separate normal H/user-unit carrier",
+                       old_BP_parent_validator_used=False)
+         run(spec, out, resources)
+         read_fixed(source_item, "worker_source", 98304)
+@@ -1027,6 +1052,8 @@
+                     "complete": REPORT["complete"], "program_exit_code": exit_code,
+                     "committed": REPORT["committed"], "normal_outer_terminal_embedded": False,
+                     "deployment_accepted": False, "single_process": True,
++                    "single_process_scope": "scientific runner only",
++                    "outer_launcher_is_separate_process_and_cgroup": True,
+                     "wall_seconds": time.monotonic()-START, "cpu_seconds": time.process_time()-CPU_START,
+                     "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+                     "output_limit_bytes": LIMIT, "expected_success_files_including_manifest": 87,

@@ -1,0 +1,67 @@
+{
+  "AST_used": false,
+  "baseline": {
+    "bytes": 63925,
+    "git_blob": "593a6093d08cab0c9c76fedff24104bae4df686c",
+    "sha256": "3b63443e67ee889d84872437ee780d6a06a3d6f78d6d95ba43f02cd7b2a3682b"
+  },
+  "candidate": {
+    "bytes": 66102,
+    "git_blob": "872cf6c3220a69da2245267d257f30e2a152cbc9",
+    "sha256": "7524c46ab1032eb9b132a9c2bb46e4dc7a4d9ba52acf6d5f4907c616d4e7ee2d"
+  },
+  "candidate_executed": false,
+  "forward_and_reverse_equal": true,
+  "replacement_count": 12,
+  "replacements": [
+    {
+      "after": "No optimizer, encoder, policy search, initializer, retry or radius acceptance gate.\nDesktop carrier revision: existing pinned Python, fresh private inputs and a\ndedicated user service; the original zero-swap and full-baseline gates remain.\n",
+      "before": "No optimizer, encoder, policy search, initializer, retry or radius acceptance gate.\n"
+    },
+    {
+      "after": "TASK = \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-exact-f32-desktop-20261218-v1\"\nUNIT = \"hepta-shared-audio-exact-f32-desktop-20261218-v1.service\"\nPYTHON = \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python\"\nPYTHON_SHA = \"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a\"\nRUNTIME_LOCK_SHA = \"d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623\"\n",
+      "before": "TASK = \"/tmp/hepta-audio-exact-realization-v1\"\nUNIT = \"hepta-audio-exact-realization-v1.service\"\n"
+    },
+    {
+      "after": "REPORT = {\"schema\": \"hepta.shared-audio-exact-f32-desktop-verification.v1\",",
+      "before": "REPORT = {\"schema\": \"hepta.shared-audio-exact-f32-verification.v1\","
+    },
+    {
+      "after": "\"explicit original-desktop Linux CPython3.12.3 x86_64 little-endian environment\")",
+      "before": "\"new explicit Linux CPython3.12.3 x86_64 little-endian environment\")"
+    },
+    {
+      "after": "need(spec[\"schema\"] == \"hepta.shared-audio-exact-f32-desktop-run.v1\"",
+      "before": "need(spec[\"schema\"] == \"hepta.shared-audio-exact-f32-run.v1\""
+    },
+    {
+      "after": "         and spec[\"parameter_R8_enforced\"] is False, \"fixed current center and exact domain\")\n    need(spec[\"python\"] == {\"path\": PYTHON, \"version\": [3, 12, 3], \"torch\": \"2.14.1+cpu\",\n         \"resolved\": {\"path\": PYTHON, \"bytes\": 8014048, \"sha256\": PYTHON_SHA}}\n         and spec[\"environment_report\"] == TASK+\"/environment.json\"\n         and spec[\"runtime_lock\"] == {\"path\": TASK+\"/evidence/runtime_lock.original.json\",\n              \"bytes\": 2971, \"sha256\": RUNTIME_LOCK_SHA}, \"fixed desktop environment provenance\")\n",
+      "before": "         and spec[\"parameter_R8_enforced\"] is False, \"fixed current center and exact domain\")\n"
+    },
+    {
+      "after": "    need(len(executable_bytes) <= 16 << 20, \"bounded existing Python executable\")\n",
+      "before": "    need(len(executable_bytes) <= 16 << 20, \"bounded newly installed Python executable\")\n"
+    },
+    {
+      "after": "    need(executable == spec[\"python\"][\"resolved\"], \"actual original-desktop executable full byte identity\")\n    lock_raw = read_fixed(spec[\"runtime_lock\"], \"runtime_lock\", 4096)\n    lock = parse(lock_raw)\n    need(lock[\"schema\"] == \"hepta.encoder.environment-lock.v1\" and lock[\"python\"] == \"3.12.3\"\n         and lock[\"python_executable\"] == PYTHON and lock[\"packages\"][\"torch\"] == \"2.14.1+cpu\",\n         \"historical environment-lock provenance; not a full current backend certificate\")\n    environment_path = plain_path(spec[\"environment_report\"])\n    environment_size = environment_path.lstat().st_size\n    need(0 < environment_size <= 65536, \"bounded existing-runtime preparation receipt\")\n    with environment_path.open(\"rb\") as stream:\n        environment_raw = stream.read(environment_size+1)\n    environment_item = {\"path\": str(environment_path), \"bytes\": environment_size,\n                        \"sha256\": sha(environment_raw)}\n    environment = parse(read_fixed(environment_item, \"environment\", 65536))\n    need(environment[\"schema\"] == \"hepta.shared-audio-exact-existing-desktop-runtime.v1\"\n         and environment[\"complete\"] is True and environment[\"python_resolved\"] == executable\n         and environment[\"runner_sha256\"] == REPORT[\"source_sha256\"]\n         and environment[\"input_sha256\"] == REPORT[\"input_sha256\"]\n         and environment[\"runtime_lock_sha256\"] == RUNTIME_LOCK_SHA\n         and environment[\"installation_performed\"] is False\n         and environment[\"model_imports_or_queries\"] == 0,\n         \"existing interpreter and saved provenance; no new installation or float equivalence claim\")\n",
+      "before": "    install_path = plain_path(spec[\"installation_report\"])\n    installation_raw = install_path.read_bytes()\n    need(len(installation_raw) <= 65536, \"bounded new installation receipt\")\n    installation = parse(installation_raw)\n    need(installation[\"complete\"] is True and installation[\"python_resolved\"] == executable\n         and installation[\"runner_sha256\"] == REPORT[\"source_sha256\"]\n         and installation[\"input_sha256\"] == REPORT[\"input_sha256\"],\n         \"new installation recorded resolved Python identity\")\n    installation_item = {\"path\": str(install_path), \"bytes\": len(installation_raw), \"sha256\": sha(installation_raw)}\n    read_fixed(installation_item, \"installation\", 65536)\n"
+    },
+    {
+      "after": "    resources.update(existing_desktop_environment=environment,\n        torch_build_configuration=torch.__config__.show(),\n",
+      "before": "    resources.update(installation=installation, torch_build_configuration=torch.__config__.show(),\n"
+    },
+    {
+      "after": "    read_fixed(environment_item, \"environment\", 65536)\n    read_fixed(spec[\"runtime_lock\"], \"runtime_lock\", 4096)\n",
+      "before": "    read_fixed(installation_item, \"installation\", 65536)\n"
+    },
+    {
+      "after": "                      normal_resources=resources, single_process=True,\n                      single_process_scope=\"scientific runner only; separate normal H/user-unit carrier\",\n",
+      "before": "                      normal_resources=resources, single_process=True,\n"
+    },
+    {
+      "after": "                    \"deployment_accepted\": False, \"single_process\": True,\n                    \"single_process_scope\": \"scientific runner only\",\n                    \"outer_launcher_is_separate_process_and_cgroup\": True,\n",
+      "before": "                    \"deployment_accepted\": False, \"single_process\": True,\n"
+    }
+  ],
+  "schema": "exact-literal-replacements.v1"
+}

@@ -1,0 +1,12 @@
+{
+  "cause": "Saved MAPPING interleaves the first public alias rows between flow rows, while the certificate equality_dual explicitly uses all 9 flow rows before alias rows. The independent reader initially reused mapping row order without this permutation.",
+  "correction": "Permute original full rows to flow-then-alias certificate order; preserve and compare the original full row multiset. No scientific source, inputs, certificate or saved result is changed.",
+  "exit_code": 1,
+  "failure": "AssertionError: all_45_exact_dual_columns",
+  "kind": "independent_reader_matrix_row_order",
+  "normal_reader_session": 32330,
+  "schema": "hepta.p50.d16-face.reader-negative.v1",
+  "source_git_blob": "bb390d492208fe4a453edcfe12a1317865332ba1",
+  "source_model_solver_calls": 0,
+  "terminal_chunk": "c1e799"
+}

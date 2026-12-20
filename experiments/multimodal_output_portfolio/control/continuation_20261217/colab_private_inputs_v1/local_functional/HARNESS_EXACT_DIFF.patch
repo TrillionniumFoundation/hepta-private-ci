@@ -1,0 +1,42 @@
+--- validate_local.attempt1.py
++++ validate_local.py
+@@ -27,7 +27,7 @@
+ ROOT = Path(__file__).resolve().parent
+ PACKAGE = ROOT.parent / 'colab_private_inputs_v1'
+ POST, PRE = PACKAGE / 'postimage', PACKAGE / 'preimage'
+-OUT = ROOT / 'actual'
++OUT = ROOT / 'actual_v2'
+ CHECKS, EVENTS, DETAILS = [], [], {}
+ START = time.monotonic()
+ AST_FILES = ('account_launcher.py', 'bootstrap_fixed.py', 'colab_private_protocol.py',
+@@ -103,7 +103,7 @@
+     tree = ast.parse(path.read_text(), filename=str(path))
+     klass = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'Router')
+     method = next(n for n in klass.body if isinstance(n, ast.FunctionDef) and n.name == 'plan')
+-    namespace = {'base': base, 'Path': Path, 'stat': stat, 'time': time,
++    namespace = {'base': base, 'Path': Path, 'stat': stat, 'time': time, 'os': os,
+                  'sha': base.digest, 'canonical': base.canonical,
+                  'ROUTE': 'registered_completed_target_adoption',
+                  'extended_inputs_requested': lambda intent: bool(intent.get('kaggle_internet') or
+@@ -122,8 +122,8 @@
+     resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
+     resource.setrlimit(resource.RLIMIT_NOFILE, (128, 128))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+-    signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError('LOCAL_ENGINEERING_24_SECONDS')))
+-    signal.alarm(24)
++    signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError('LOCAL_ENGINEERING_20_SECONDS')))
++    signal.alarm(20)
+     sys.meta_path.insert(0, NoCloudImports())
+     pins = {p['name']: p for p in json.loads((PACKAGE / 'DELIVERY.json').read_bytes())['payloads']}
+     for name in AST_FILES:
+@@ -336,8 +336,8 @@
+             report = {'schema':'colab-private-local-functional-result-v1', 'passed':error is None,
+                 'scope':'isolated cooperative local engineering; actual helpers/ledger/runner, mocked transport/inventory',
+                 'cloud_execution':False,'cloud_authentication':False,'cloud_allocation':False,
+-                'production_changes':False,'frozen_package_modified':False,'external_watchdog':'timeout TERM 29s + KILL 1s',
+-                'self_alarm_seconds':24,'engineering_wall_seconds':time.monotonic()-START,
++                'production_changes':False,'frozen_package_modified':False,'external_watchdog':'timeout TERM 24s + KILL 1s',
++                'self_alarm_seconds':20,'engineering_wall_seconds':time.monotonic()-START,
+                 'check_count':len(CHECKS),'checks_passed':sum(x['passed'] for x in CHECKS),
+                 'details':DETAILS,'error':error,'python':sys.version,'python_executable':sys.executable}
+             save('CHECKS.json', safe(CHECKS)); save('MOCK_EVENTS.json', EVENTS); save('RESULT.json', report)

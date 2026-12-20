@@ -1,0 +1,9 @@
+{
+  "schema": "hepta.eight-root.control.reader-correction.v1",
+  "before": "len(rootnormal['result_read_errors_observed_before_success'])==2",
+  "after": "rootnormal['result_read_errors_observed_before_success']['count']==2",
+  "exact_forward_and_reverse": true,
+  "failure_kind": "Reader treated ROOT summary dict length as number of read errors; candidate data and all mathematical outputs unchanged.",
+  "first_reader_git": "674fa97a45f61fb5c3b6757a79b3c5f2d83c3fd0",
+  "final_reader_git": "58239a7a6dd22270dd00ea574b8bb428809a67ba"
+}

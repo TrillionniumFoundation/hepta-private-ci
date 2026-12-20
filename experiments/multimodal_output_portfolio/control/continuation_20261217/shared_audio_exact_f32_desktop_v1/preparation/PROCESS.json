@@ -1,0 +1,22 @@
+{
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-exact-f32-desktop-20261218-v1/launch.py",
+    "--source-sha256",
+    "93cc15715a85bd5a8fdc82b83923f650964c5dc406c7c71f2a90952d07f07f28",
+    "--input-sha256",
+    "1a8e9c8c1211b833079af7db4b205f9b61bd473fbcd85d44ad8d113d0ad9ca2c"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-exact-f32-desktop-20261218-v1",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "host": "desktop",
+  "idempotency_key": "ndu-shared-audio-exact-f32-desktop-science-20261218-v1",
+  "memory_max_bytes": 134217728,
+  "nice": 15,
+  "stdin": "{\n  \"carrier_caps\": {\n    \"COLLECTION.json\": 262144,\n    \"RECEIPT.json\": 131072,\n    \"ctl_version.stderr\": 32768,\n    \"ctl_version.stdout\": 32768,\n    \"input.original.json\": 32768,\n    \"run_version.stderr\": 32768,\n    \"run_version.stdout\": 32768,\n    \"science.stderr\": 2097152,\n    \"science.stdout\": 2097152,\n    \"source.original.py\": 65536,\n    \"unit_cleanup_final.stderr\": 32768,\n    \"unit_cleanup_final.stdout\": 32768,\n    \"unit_cleanup_probe.stderr\": 32768,\n    \"unit_cleanup_probe.stdout\": 32768,\n    \"unit_final.stderr\": 32768,\n    \"unit_final.stdout\": 32768,\n    \"unit_initial_0.stderr\": 32768,\n    \"unit_initial_0.stdout\": 32768,\n    \"unit_initial_1.stderr\": 32768,\n    \"unit_initial_1.stdout\": 32768,\n    \"unit_initial_2.stderr\": 32768,\n    \"unit_initial_2.stdout\": 32768,\n    \"unit_initial_3.stderr\": 32768,\n    \"unit_initial_3.stdout\": 32768,\n    \"unit_initial_4.stderr\": 32768,\n    \"unit_initial_4.stdout\": 32768,\n    \"unit_preflight.stderr\": 32768,\n    \"unit_preflight.stdout\": 32768,\n    \"unit_stop.stderr\": 32768,\n    \"unit_stop.stdout\": 32768\n  },\n  \"execute_now\": false,\n  \"launcher\": {\n    \"bytes\": 22315,\n    \"git_blob\": \"9cc74e625ef640bf64f39a3ed91c6f96e484a2f7\",\n    \"sha256\": \"93cc15715a85bd5a8fdc82b83923f650964c5dc406c7c71f2a90952d07f07f28\"\n  },\n  \"new_runtime_full_law_not_presumed\": true,\n  \"old_GHA_failure_preserved\": true,\n  \"outer_h_timeout_seconds\": 660,\n  \"properties\": [\n    \"Restart=no\",\n    \"MemoryAccounting=yes\",\n    \"CPUAccounting=yes\",\n    \"MemoryMax=1073741824\",\n    \"MemorySwapMax=0\",\n    \"CPUQuota=100%\",\n    \"CPUQuotaPeriodSec=100ms\",\n    \"RuntimeMaxSec=595s\",\n    \"TimeoutStartSec=10s\",\n    \"TimeoutStopSec=5s\",\n    \"KillMode=control-group\",\n    \"SendSIGKILL=yes\",\n    \"NoNewPrivileges=yes\",\n    \"Nice=15\"\n  ],\n  \"runner\": {\n    \"bytes\": 66102,\n    \"git_blob\": \"872cf6c3220a69da2245267d257f30e2a152cbc9\",\n    \"sha256\": \"7524c46ab1032eb9b132a9c2bb46e4dc7a4d9ba52acf6d5f4907c616d4e7ee2d\"\n  },\n  \"schema\": \"hepta.shared-audio-exact-desktop-carrier-run.v1\",\n  \"science_evaluation_schedule\": {\n    \"advance_calls\": 192,\n    \"combined_head_calls_max\": 7296,\n    \"exact_query_head_calls_max\": 5472,\n    \"fresh_baseline_trees\": 8,\n    \"fresh_candidate_trees\": 8,\n    \"fresh_head_calls\": 1824,\n    \"initial_calls\": 24,\n    \"policy_calls\": 216,\n    \"postdecision_dev_trees\": 8\n  },\n  \"science_input\": {\n    \"bytes\": 52059,\n    \"git_blob\": \"0a6cc0f710cf6e149084a8d054f875f08182cd47\",\n    \"sha256\": \"5cd482c2114131e523929780a6688a704bd3b5ff771cb9af507b5654875937b1\"\n  },\n  \"science_resources\": {\n    \"cpu_hard_seconds\": 481,\n    \"cpu_quota_percent\": 100,\n    \"cpu_soft_seconds\": 480,\n    \"head_call_cap\": 5472,\n    \"inverse_absolute_cpu_offset\": 400,\n    \"inverse_absolute_wall_offset\": 480,\n    \"memory_bytes\": 1073741824,\n    \"nice\": 15,\n    \"output_bytes\": 100663296,\n    \"per_file_bytes\": 4194304,\n    \"reserve_bytes\": 524288,\n    \"whole_seconds\": 600,\n    \"work_wall_seconds\": 576\n  },\n  \"task_root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-audio-exact-f32-desktop-20261218-v1\",\n  \"unit\": \"hepta-shared-audio-exact-f32-desktop-20261218-v1.service\",\n  \"unset_environment\": [\n    \"ATEN_CPU_CAPABILITY\",\n    \"DNNL_DEFAULT_FPMATH_MODE\",\n    \"MKL_CBWR\",\n    \"MKL_DEBUG_CPU_TYPE\",\n    \"MKL_NUM_THREADS\",\n    \"OMP_NUM_THREADS\",\n    \"ONEDNN_DEFAULT_FPMATH_MODE\",\n    \"OPENBLAS_NUM_THREADS\",\n    \"LD_LIBRARY_PATH\",\n    \"LD_PRELOAD\",\n    \"PYTHONPATH\",\n    \"PYTHONHOME\"\n  ]\n}\n",
+  "timeout_seconds": 660
+}
