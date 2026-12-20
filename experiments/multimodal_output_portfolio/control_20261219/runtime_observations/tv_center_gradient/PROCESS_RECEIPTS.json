@@ -1,0 +1,356 @@
+{
+  "schema": "hepta.runtime.tv-center-gradient-execution.v1",
+  "source_freeze": "8c2cc3a79f8e1e9a0bf970c81111ab2646572e05",
+  "scientific_budget_seconds": 300,
+  "outer_hard_timeout_seconds": 330,
+  "external_grace_seconds": 30,
+  "preparation": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "\"\"\"Prepare one immutable partial Git checkout; never run scientific code.\"\"\"\nimport hashlib\nimport importlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport shutil\nimport subprocess\nimport sys\n\nconfig = json.loads(sys.argv[1])\ndestination = Path(config[\"destination\"])\nassert destination.is_absolute()\nfreeze = config[\"freeze_commit\"]\nassert len(freeze) == 40 and all(c in \"0123456789abcdef\" for c in freeze)\nfor name in config[\"files\"]:\n    assert not name.startswith(\"/\") and \"..\" not in Path(name).parts\nrecord = next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ncgroup = Path(\"/sys/fs/cgroup\") / record.split(\"::\", 1)[1].lstrip(\"/\")\nlimits = {name: (cgroup / name).read_text().strip() for name in (\"memory.max\", \"cpu.max\")}\nassert limits[\"memory.max\"] == \"2147483648\"\nquota, period = map(int, limits[\"cpu.max\"].split())\nassert quota == period\nreceipt = {\n    \"schema\": \"hepta-frozen-source-preparation.v1\",\n    \"freeze_commit\": freeze,\n    \"destination\": str(destination),\n    \"python\": platform.python_version(),\n    \"executable\": sys.executable,\n    \"git\": shutil.which(\"git\"),\n    \"resource_limits\": limits,\n    \"scientific_execution\": False,\n}\nif config[\"require_scipy\"]:\n    import numpy\n    import scipy\n    from scipy.optimize import linprog\n    assert callable(linprog)\n    receipt[\"numpy\"] = numpy.__version__\n    receipt[\"scipy\"] = scipy.__version__\n    receipt[\"native_threads_after_import\"] = len(list(Path(\"/proc/self/task\").iterdir()))\ndestination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)\nassert destination.parent.resolve() == destination.parent\ndestination.mkdir(mode=0o700)\ndef git(*args):\n    result = subprocess.run([\"git\", \"-C\", str(destination), *args],\n                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                            timeout=120, check=False)\n    if result.returncode:\n        raise RuntimeError(\"git failed: \" + repr(list(args)) + \"\\n\" +\n                           result.stderr.decode(\"utf-8\", \"replace\")[-8000:])\n    return result.stdout\ntry:\n    git(\"init\", \"-q\")\n    git(\"remote\", \"add\", \"origin\", \"https://github.com/TrillionniumFoundation/hepta-private-ci.git\")\n    git(\"fetch\", \"--depth=1\", \"--filter=blob:none\", \"origin\", freeze)\n    assert git(\"rev-parse\", freeze + \"^{commit}\").decode().strip() == freeze\n    git(\"checkout\", freeze, \"--\", *config[\"files\"])\n    manifest = {}\n    for name in config[\"files\"]:\n        raw = (destination / name).read_bytes()\n        assert raw == git(\"show\", freeze + \":\" + name)\n        manifest[name] = {\"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n                          \"git_blob\": git(\"rev-parse\", freeze + \":\" + name).decode().strip()}\n    receipt.update(status=\"ready\", files=manifest)\nexcept Exception as error:\n    receipt.update(status=\"failed\", error_type=type(error).__name__, error=str(error))\n    raise\nfinally:\n    (destination / \"SOURCE_PREPARATION_RECEIPT.json\").write_text(\n        json.dumps(receipt, ensure_ascii=False, indent=2) + \"\\n\")\n    print(json.dumps(receipt, ensure_ascii=False, sort_keys=True))\n",
+        "{\"destination\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1\",\"freeze_commit\":\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\",\"require_scipy\":true,\"files\":[\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/tv_center_gradient.py\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/PROTOCOL.json\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/THEORY_ZH.md\",\"experiments/multimodal_output_portfolio/control_20261219/full_alphabet_tv/full_alphabet_tv.py\"]}"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "GIT_TERMINAL_PROMPT": "0"
+      },
+      "idempotency_key": "ndu-3179-tv-center-gradient-source-8c2cc3a7-v1",
+      "timeout_seconds": 180,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "\"\"\"Prepare one immutable partial Git checkout; never run scientific code.\"\"\"\nimport hashlib\nimport importlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport shutil\nimport subprocess\nimport sys\n\nconfig = json.loads(sys.argv[1])\ndestination = Path(config[\"destination\"])\nassert destination.is_absolute()\nfreeze = config[\"freeze_commit\"]\nassert len(freeze) == 40 and all(c in \"0123456789abcdef\" for c in freeze)\nfor name in config[\"files\"]:\n    assert not name.startswith(\"/\") and \"..\" not in Path(name).parts\nrecord = next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ncgroup = Path(\"/sys/fs/cgroup\") / record.split(\"::\", 1)[1].lstrip(\"/\")\nlimits = {name: (cgroup / name).read_text().strip() for name in (\"memory.max\", \"cpu.max\")}\nassert limits[\"memory.max\"] == \"2147483648\"\nquota, period = map(int, limits[\"cpu.max\"].split())\nassert quota == period\nreceipt = {\n    \"schema\": \"hepta-frozen-source-preparation.v1\",\n    \"freeze_commit\": freeze,\n    \"destination\": str(destination),\n    \"python\": platform.python_version(),\n    \"executable\": sys.executable,\n    \"git\": shutil.which(\"git\"),\n    \"resource_limits\": limits,\n    \"scientific_execution\": False,\n}\nif config[\"require_scipy\"]:\n    import numpy\n    import scipy\n    from scipy.optimize import linprog\n    assert callable(linprog)\n    receipt[\"numpy\"] = numpy.__version__\n    receipt[\"scipy\"] = scipy.__version__\n    receipt[\"native_threads_after_import\"] = len(list(Path(\"/proc/self/task\").iterdir()))\ndestination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)\nassert destination.parent.resolve() == destination.parent\ndestination.mkdir(mode=0o700)\ndef git(*args):\n    result = subprocess.run([\"git\", \"-C\", str(destination), *args],\n                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                            timeout=120, check=False)\n    if result.returncode:\n        raise RuntimeError(\"git failed: \" + repr(list(args)) + \"\\n\" +\n                           result.stderr.decode(\"utf-8\", \"replace\")[-8000:])\n    return result.stdout\ntry:\n    git(\"init\", \"-q\")\n    git(\"remote\", \"add\", \"origin\", \"https://github.com/TrillionniumFoundation/hepta-private-ci.git\")\n    git(\"fetch\", \"--depth=1\", \"--filter=blob:none\", \"origin\", freeze)\n    assert git(\"rev-parse\", freeze + \"^{commit}\").decode().strip() == freeze\n    git(\"checkout\", freeze, \"--\", *config[\"files\"])\n    manifest = {}\n    for name in config[\"files\"]:\n        raw = (destination / name).read_bytes()\n        assert raw == git(\"show\", freeze + \":\" + name)\n        manifest[name] = {\"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n                          \"git_blob\": git(\"rev-parse\", freeze + \":\" + name).decode().strip()}\n    receipt.update(status=\"ready\", files=manifest)\nexcept Exception as error:\n    receipt.update(status=\"failed\", error_type=type(error).__name__, error=str(error))\n    raise\nfinally:\n    (destination / \"SOURCE_PREPARATION_RECEIPT.json\").write_text(\n        json.dumps(receipt, ensure_ascii=False, indent=2) + \"\\n\")\n    print(json.dumps(receipt, ensure_ascii=False, sort_keys=True))\n",
+          "{\"destination\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1\",\"freeze_commit\":\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\",\"require_scipy\":true,\"files\":[\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/tv_center_gradient.py\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/PROTOCOL.json\",\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/THEORY_ZH.md\",\"experiments/multimodal_output_portfolio/control_20261219/full_alphabet_tv/full_alphabet_tv.py\"]}"
+        ],
+        "created_unix_ms": 1797726252419,
+        "cwd": null,
+        "env_keys": [
+          "BLIS_NUM_THREADS",
+          "GIT_TERMINAL_PROMPT",
+          "MKL_NUM_THREADS",
+          "NUMEXPR_NUM_THREADS",
+          "OMP_NUM_THREADS",
+          "OPENBLAS_NUM_THREADS",
+          "VECLIB_MAXIMUM_THREADS"
+        ],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a290d5ad83-774e-a48a",
+        "idempotency_key": "ndu-3179-tv-center-gradient-source-8c2cc3a7-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a290d5ad83-774e-a48a",
+        "request_digest": "5eec557492b954f6185fe374cc402a9c0949666370fe24a1f71eca43ba6232cf",
+        "request_fingerprint": 6839935893235127000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a290d5ad83-774e-a48a"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a290d5ad83-774e-a48a"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1797726276108,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290d5ad83-774e-a48a",
+      "launch_nonce": "078310c6238b2caa5557076853ddd6bb",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1742,
+          "stored": 1742
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "output": {
+      "audit_recorded": true,
+      "job_id": "1a290d5ad83-774e-a48a",
+      "stderr": {
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "eof": true,
+        "next_offset": 1742,
+        "offset": 0,
+        "size": 1742,
+        "text": "{\"destination\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1\", \"executable\": \"/usr/bin/python3\", \"files\": {\"experiments/multimodal_output_portfolio/control_20261219/full_alphabet_tv/full_alphabet_tv.py\": {\"bytes\": 6463, \"git_blob\": \"773bdf733b8fb1fabf82a4939b8410d5063efc33\", \"sha256\": \"b975a2910016fb03e6fa3c502f132adc9dae590d8637c3769b466a60390d6fa7\"}, \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/PROTOCOL.json\": {\"bytes\": 2379, \"git_blob\": \"82454a03ea45bcc11987eeb7ce53ea43cbc2aa19\", \"sha256\": \"507031d87b42dce08393db0e85c28dd9237a928c047aa3c43f2bc3815692f677\"}, \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/THEORY_ZH.md\": {\"bytes\": 7830, \"git_blob\": \"b2589ebf402981c5e965ea4b9ece14faad09e856\", \"sha256\": \"472db23b896e4ec422c9412232102eb690a965f5f4d00cc13161a7f7c449b430\"}, \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/tv_center_gradient.py\": {\"bytes\": 3612, \"git_blob\": \"00359389b08d7b57b8f0abca248b8e29c936f2b2\", \"sha256\": \"be0a4bc431044378e75ebd6a689015dd24ed55c7be2ef5534b6727796c495c29\"}, \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\": {\"bytes\": 17154, \"git_blob\": \"b386be44a046c1e829049a7c4899fb556b3fb670\", \"sha256\": \"4756f4c261ad24fc320377558610fb01940362d815b4719ef1d80ae5b385faf5\"}}, \"freeze_commit\": \"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\", \"git\": \"/usr/bin/git\", \"native_threads_after_import\": 1, \"numpy\": \"2.3.5\", \"python\": \"3.14.4\", \"resource_limits\": {\"cpu.max\": \"100000 100000\", \"memory.max\": \"2147483648\"}, \"schema\": \"hepta-frozen-source-preparation.v1\", \"scientific_execution\": false, \"scipy\": \"1.16.3\", \"status\": \"ready\"}\n"
+      }
+    }
+  },
+  "scientific": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib,json,os,platform,resource,runpy,sys,time\nfrom pathlib import Path\nconfig=json.loads(sys.argv[1])\nroot=Path(config[\"root\"])\nscript=root/config[\"script\"]\nprep=root/\"SOURCE_PREPARATION_RECEIPT.json\"\nprepared=json.loads(prep.read_text())\nassert prepared[\"status\"]==\"ready\" and prepared[\"freeze_commit\"]==config[\"freeze_commit\"]\nfor name,identity in prepared[\"files\"].items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==identity[\"sha256\"]\nrow=next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ngroup=Path(\"/sys/fs/cgroup\")/row.split(\"::\",1)[1].lstrip(\"/\")\nlimits={name:(group/name).read_text().strip() for name in (\"memory.max\",\"cpu.max\")}\nassert limits[\"memory.max\"]==\"2147483648\"\nquota,period=map(int,limits[\"cpu.max\"].split());assert quota==period\nrecord={\"schema\":\"hepta-scientific-execution-resource.v1\",\"freeze_commit\":config[\"freeze_commit\"],\"python\":platform.python_version(),\"executable\":sys.executable,\"source_preparation_receipt_sha256\":hashlib.sha256(prep.read_bytes()).hexdigest(),\"resource_limits\":limits,\"thread_env\":{k:os.environ.get(k) for k in (\"OMP_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"MKL_NUM_THREADS\",\"VECLIB_MAXIMUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"BLIS_NUM_THREADS\")},\"native_threads_before\":len(list(Path(\"/proc/self/task\").iterdir())),\"scientific_argv\":[str(script),*config[\"args\"]],\"completed\":False}\nreceipt=root/\"EXECUTION_RESOURCES.json\"\nwith receipt.open(\"x\") as f:json.dump(record,f,indent=2)\nsys.path.insert(0,str(script.parent))\nsys.argv=[str(script),*config[\"args\"]]\nstarted=time.monotonic()\ntry:\n runpy.run_path(str(script),run_name=\"__main__\")\nfinally:\n record.update(completed=True,launcher_wall_seconds=time.monotonic()-started,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,native_threads_after=len(list(Path(\"/proc/self/task\").iterdir())))\n temporary=root/\"EXECUTION_RESOURCES.json.tmp\"\n temporary.write_text(json.dumps(record,indent=2)+\"\\n\")\n os.replace(temporary,receipt)\n",
+        "{\"root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1\",\"freeze_commit\":\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\",\"script\":\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\",\"args\":[\"--freeze-commit\",\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\"]}"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1",
+      "env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "idempotency_key": "ndu-3179-tv-center-gradient-8c2cc3a7-rog-v1",
+      "timeout_seconds": 330,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import hashlib,json,os,platform,resource,runpy,sys,time\nfrom pathlib import Path\nconfig=json.loads(sys.argv[1])\nroot=Path(config[\"root\"])\nscript=root/config[\"script\"]\nprep=root/\"SOURCE_PREPARATION_RECEIPT.json\"\nprepared=json.loads(prep.read_text())\nassert prepared[\"status\"]==\"ready\" and prepared[\"freeze_commit\"]==config[\"freeze_commit\"]\nfor name,identity in prepared[\"files\"].items():\n assert hashlib.sha256((root/name).read_bytes()).hexdigest()==identity[\"sha256\"]\nrow=next(x for x in Path(\"/proc/self/cgroup\").read_text().splitlines() if x.startswith(\"0::\"))\ngroup=Path(\"/sys/fs/cgroup\")/row.split(\"::\",1)[1].lstrip(\"/\")\nlimits={name:(group/name).read_text().strip() for name in (\"memory.max\",\"cpu.max\")}\nassert limits[\"memory.max\"]==\"2147483648\"\nquota,period=map(int,limits[\"cpu.max\"].split());assert quota==period\nrecord={\"schema\":\"hepta-scientific-execution-resource.v1\",\"freeze_commit\":config[\"freeze_commit\"],\"python\":platform.python_version(),\"executable\":sys.executable,\"source_preparation_receipt_sha256\":hashlib.sha256(prep.read_bytes()).hexdigest(),\"resource_limits\":limits,\"thread_env\":{k:os.environ.get(k) for k in (\"OMP_NUM_THREADS\",\"OPENBLAS_NUM_THREADS\",\"MKL_NUM_THREADS\",\"VECLIB_MAXIMUM_THREADS\",\"NUMEXPR_NUM_THREADS\",\"BLIS_NUM_THREADS\")},\"native_threads_before\":len(list(Path(\"/proc/self/task\").iterdir())),\"scientific_argv\":[str(script),*config[\"args\"]],\"completed\":False}\nreceipt=root/\"EXECUTION_RESOURCES.json\"\nwith receipt.open(\"x\") as f:json.dump(record,f,indent=2)\nsys.path.insert(0,str(script.parent))\nsys.argv=[str(script),*config[\"args\"]]\nstarted=time.monotonic()\ntry:\n runpy.run_path(str(script),run_name=\"__main__\")\nfinally:\n record.update(completed=True,launcher_wall_seconds=time.monotonic()-started,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,native_threads_after=len(list(Path(\"/proc/self/task\").iterdir())))\n temporary=root/\"EXECUTION_RESOURCES.json.tmp\"\n temporary.write_text(json.dumps(record,indent=2)+\"\\n\")\n os.replace(temporary,receipt)\n",
+          "{\"root\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1\",\"freeze_commit\":\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\",\"script\":\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\",\"args\":[\"--freeze-commit\",\"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\"]}"
+        ],
+        "created_unix_ms": 1797726288943,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1",
+        "env_keys": [
+          "BLIS_NUM_THREADS",
+          "MKL_NUM_THREADS",
+          "NUMEXPR_NUM_THREADS",
+          "OMP_NUM_THREADS",
+          "OPENBLAS_NUM_THREADS",
+          "VECLIB_MAXIMUM_THREADS"
+        ],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a290d63c2f-774e-a48f",
+        "idempotency_key": "ndu-3179-tv-center-gradient-8c2cc3a7-rog-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a290d63c2f-774e-a48f",
+        "request_digest": "570d7193c023f39acd2f7dd09e98e3c671174f177b50362bb7902b00f38b8ac9",
+        "request_fingerprint": 6272794735394682000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a290d63c2f-774e-a48f"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a290d63c2f-774e-a48f"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1797726295957,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290d63c2f-774e-a48f",
+      "launch_nonce": "8bb0b3e67677efb5585d5fc51f10c601",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1825,
+          "stored": 1825
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "output": {
+      "audit_recorded": true,
+      "job_id": "1a290d63c2f-774e-a48f",
+      "stderr": {
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "eof": true,
+        "next_offset": 1825,
+        "offset": 0,
+        "size": 1825,
+        "text": "{\"attempt\": {\"number\": 1, \"status\": \"complete\", \"freeze_commit\": \"8c2cc3a79f8e1e9a0bf970c81111ab2646572e05\", \"source_sha256\": {\"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/tv_center_gradient.py\": \"be0a4bc431044378e75ebd6a689015dd24ed55c7be2ef5534b6727796c495c29\", \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py\": \"4756f4c261ad24fc320377558610fb01940362d815b4719ef1d80ae5b385faf5\", \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/PROTOCOL.json\": \"507031d87b42dce08393db0e85c28dd9237a928c047aa3c43f2bc3815692f677\", \"experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/THEORY_ZH.md\": \"472db23b896e4ec422c9412232102eb690a965f5f4d00cc13161a7f7c449b430\", \"experiments/multimodal_output_portfolio/control_20261219/full_alphabet_tv/full_alphabet_tv.py\": \"b975a2910016fb03e6fa3c502f132adc9dae590d8637c3769b466a60390d6fa7\"}, \"started_utc\": \"2026-12-20T00:24:55.191459+00:00\", \"runtime\": {\"python\": \"3.14.4\", \"platform\": \"Linux-7.0.0-44-generic-x86_64-with-glibc2.43\", \"numpy\": \"2.3.5\", \"scipy\": \"1.16.3\"}, \"wall_seconds\": 0.6679387129843235, \"cpu_seconds\": 0.5944639110000001, \"raw_bytes\": 610901, \"raw_sha256\": \"69127592dafe2516c30db3be2695894623a97bc41372bfe3b4a228944b5b8a2e\", \"artifact\": \"attempt_001.json.gz\", \"artifact_bytes\": 173651, \"artifact_sha256\": \"77d6ffdf687234fd399c0db90fc36e61c289092c7a9362f9393b35fffdd467ab\"}, \"summary\": {\"smooth_cases\": 48, \"finite_difference_pairs\": 432, \"strict_supergradient_checks\": 768, \"lp_solves\": 98, \"kink_supergradient_checks\": 48, \"maximum_fd_error\": 1.7777922260612244e-14, \"maximum_lp_error\": 2.220446049250313e-16, \"maximum_lp_gradient_error\": 1.1102230246251565e-16, \"minimum_negative_control_error\": 0.048773939416050814}, \"error\": null}\n"
+      }
+    }
+  },
+  "collection": {
+    "remote_artifact": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+      "sha256": "77d6ffdf687234fd399c0db90fc36e61c289092c7a9362f9393b35fffdd467ab",
+      "size": 173651,
+      "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+    },
+    "initial_read_errors": [
+      {
+        "offset": 0,
+        "limit": 65536,
+        "error_code": "INVALID_ARGUMENT"
+      },
+      {
+        "offset": 65536,
+        "limit": 65536,
+        "error_code": "INVALID_ARGUMENT"
+      },
+      {
+        "offset": 131072,
+        "limit": 65536,
+        "error_code": "INVALID_ARGUMENT"
+      },
+      {
+        "offset": 163840,
+        "limit": 32768,
+        "error_code": "INVALID_ARGUMENT"
+      }
+    ],
+    "successful_chunks": [
+      {
+        "chunk_sha256": "caf633ba7972d1f5bc416f7f82dee8c9cacf86a7cc9eb7281317585731d9b18a",
+        "eof": false,
+        "next_offset": 32768,
+        "offset": 0,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      },
+      {
+        "chunk_sha256": "23f97b7c2c85599b88219c7ae89dd44de2e675f9292359d00e27281a01c5417c",
+        "eof": false,
+        "next_offset": 65536,
+        "offset": 32768,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      },
+      {
+        "chunk_sha256": "a0668a08aabf32f7834971f5afb109c33ed6dfda6f0159b4262ebbe1760d7a41",
+        "eof": false,
+        "next_offset": 98304,
+        "offset": 65536,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      },
+      {
+        "chunk_sha256": "15e2fda301fd5da7f0a7f02fc6e1f3b3520e0ad524e18653ddb74c0554272b07",
+        "eof": false,
+        "next_offset": 131072,
+        "offset": 98304,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      },
+      {
+        "chunk_sha256": "ca73005054e5e6b44849209edc1f7ebed42663ef55237d41d19726c13eaf065d",
+        "eof": false,
+        "next_offset": 163840,
+        "offset": 131072,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      },
+      {
+        "chunk_sha256": "5eb05a83f08e0d2100de595b46460c6a27e537f94fc4be52df92e7f60634d4b8",
+        "eof": true,
+        "next_offset": 173651,
+        "offset": 163840,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/attempt_001.json.gz",
+        "size": 173651,
+        "version": "66306:54001832:173651:1797726295883613402:1797726295883613402"
+      }
+    ],
+    "scientific_retries": 0
+  }
+}

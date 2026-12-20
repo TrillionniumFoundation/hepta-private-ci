@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-scientific-execution-resource.v1",
+  "freeze_commit": "8c2cc3a79f8e1e9a0bf970c81111ab2646572e05",
+  "python": "3.14.4",
+  "executable": "/usr/bin/python3",
+  "source_preparation_receipt_sha256": "f01844ee3b41a76536d087bfe2096c0c5be6bb2d4c75482f3fc83878bc93e1e2",
+  "resource_limits": {
+    "memory.max": "2147483648",
+    "cpu.max": "100000 100000"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "native_threads_before": 1,
+  "scientific_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-3179-tv-center-gradient-8c2cc3a7-20261219-v1/experiments/multimodal_output_portfolio/control_20261219/tv_center_gradient/verify_tv_center_gradient.py",
+    "--freeze-commit",
+    "8c2cc3a79f8e1e9a0bf970c81111ab2646572e05"
+  ],
+  "completed": true,
+  "launcher_wall_seconds": 0.7241249580401927,
+  "peak_rss_kib": 77256,
+  "native_threads_after": 16
+}
