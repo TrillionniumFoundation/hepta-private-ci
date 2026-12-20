@@ -16,6 +16,7 @@ use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
 use crate::AgentdError;
+use crate::AgentdAuthenticatedObjectiveHandoffV1;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
 
@@ -55,6 +56,20 @@ pub struct AgentdIntelligenceInvocationV1 {
 }
 
 impl AgentdIntelligenceInvocationV1 {
+    pub(crate) fn validate_handoff(
+        &self,
+        identity: &AgentdIdentity,
+        objective: &AgentdAuthenticatedObjectiveHandoffV1<'_>,
+    ) -> Result<(), AgentdError> {
+        objective.require_exact_inputs(
+            identity,
+            &self.inputs.objective_envelope,
+            &self.inputs.objective_profile,
+            &self.inputs.objective_context,
+        )?;
+        self.validate(identity, objective.record())
+    }
+
     pub(crate) fn validate(
         &self,
         identity: &AgentdIdentity,
@@ -121,14 +136,17 @@ impl AgentdIntelligenceInvocationV1 {
 
 /// Composition seam for the seven canonical intelligence owners.
 ///
-/// Implementations are host-owned and must derive current stage inputs from
-/// their authoritative owners. Request/wire callers cannot provide this object
+/// Implementations preserve the exact authenticated objective handoff and derive
+/// the remaining current stage inputs from their authoritative owners. The
+/// borrowed handoff replaces the former record-only host API; there is no
+/// fallback that reconstructs an envelope from compiled bytes.
+/// Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
         identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        objective: &AgentdAuthenticatedObjectiveHandoffV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 }

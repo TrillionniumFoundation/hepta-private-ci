@@ -245,6 +245,7 @@ pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;
+pub use objective_runtime::AgentdAuthenticatedObjectiveHandoffV1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;

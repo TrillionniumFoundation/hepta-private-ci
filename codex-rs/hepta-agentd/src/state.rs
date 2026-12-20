@@ -653,7 +653,7 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        objective: &crate::AgentdAuthenticatedObjectiveHandoffV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
         // This check precedes every early return, including an entirely absent
@@ -676,9 +676,10 @@ impl AgentdState {
 
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
+        let record = objective.record();
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
-        invocation.validate(&self.identity, record)?;
+        let invocation = provider.build(&self.identity, objective)?;
+        invocation.validate_handoff(&self.identity, objective)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
