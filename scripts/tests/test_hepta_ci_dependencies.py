@@ -750,14 +750,15 @@ class RuntimeBinaryTests(unittest.TestCase):
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")
         output = self.root.parent / "runtime-test-record.json"
+        record_path = output.resolve()
         status, result = self.dispatch(record_output=output)
         self.assertEqual(status, 0)
         commands = [cmd for cmd in self.calls if cmd[0] == sys.executable]
         self.assertEqual(len(commands), 4)
         self.assertEqual(
             [cmd[3] for cmd in commands],
-            [str(output) + f".runtime-build-{index}" for index in range(3)]
-            + [str(output)],
+            [str(record_path) + f".runtime-build-{index}" for index in range(3)]
+            + [str(record_path)],
         )
         self.assertEqual(
             [cmd[cmd.index("--") + 1 :] for cmd in commands[:-1]],
