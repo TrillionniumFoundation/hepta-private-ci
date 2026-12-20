@@ -1,0 +1,200 @@
+{
+  "schema": "hepta.joint-continual-v1-gate-diagnostic.v1",
+  "status": "DESCRIPTIVE_SAVED_TRACE_ONLY",
+  "archive_sha256": "c1a43c76665c1046b6e10d3639e18ad60916347e553b4dc9c581cd19fa9fe30b",
+  "source_base_commit_label": "8e3d0e266002b10f5a90b70102658429974dfb17",
+  "source_manifest_sha256": "385e63e777ac1321ef14ade6cbc5253280fb8f5c11794f1ae29be63778c093a2",
+  "policy_source_sha256": "ec48f1a2eeffe179b9ad34ab58f1bf66b51dc017e13deee325570a9a4cc37e17",
+  "protocol_sha256": "50ea4363fcfb9e059dfb97b38608e7b234e1615d89547257a9aec09e0ea423d4",
+  "verified_source_files": 75,
+  "verified_evidence_files": 2797,
+  "coverage": {
+    "cases": 24,
+    "seeds": [
+      2026121921,
+      2026121922,
+      2026121923,
+      2026121924,
+      2026121925,
+      2026121926,
+      2026121927,
+      2026121928
+    ],
+    "correlation_indices": [
+      0,
+      1,
+      2
+    ],
+    "adapting_arms": [
+      "joint",
+      "sequential"
+    ],
+    "rounds_per_case_arm": 10,
+    "total_rounds": 480
+  },
+  "frozen_thresholds": {
+    "minimum_gate_improvement": 1e-12,
+    "old_task_tolerance_nll": 0.02
+  },
+  "mask_order": {
+    "0": "source MEM + source PRED (00)",
+    "1": "candidate MEM + source PRED (10)",
+    "2": "source MEM + candidate PRED (01)",
+    "3": "candidate MEM + candidate PRED (11)"
+  },
+  "definitions": {
+    "feasible": "00 hold plus nonzero masks with G(mask)<=G(00)-epsilon and old(mask)<=anchor+tolerance; source-guard violations are counted separately",
+    "minimum": "minimum recorded G over that finite set; exact ties choose the lower integer mask",
+    "regret": "recorded G(actual selected mask) minus that finite-set minimum, raw NLL",
+    "joint_missed_better_single": "a feasible 10 or 01 beats the actual 00/11 selection by at least frozen epsilon",
+    "sequential_missed_better_both": "first attempted singleton was rejected, 11 is feasible, and 11 beats the actual selected mask by at least frozen epsilon",
+    "sequential_pure_synergy": "subset of missed 11 rounds where neither singleton is feasible from 00",
+    "aggregation": "all rounds retained; seed rows average all three correlations, each with the same ten released rounds"
+  },
+  "policy_replay_mismatches": 0,
+  "overall": {
+    "joint": {
+      "rounds": 240,
+      "gate_regret_sum_nll": 3.1454272963201166,
+      "gate_regret_mean_nll": 0.013105947068000485,
+      "gate_regret_max_nll": 0.18909494903627677,
+      "chosen_mask_counts": {
+        "0": 86,
+        "1": 0,
+        "2": 0,
+        "3": 154
+      },
+      "minimum_mask_counts": {
+        "0": 36,
+        "1": 62,
+        "2": 64,
+        "3": 78
+      },
+      "positive_regret": 126,
+      "actionable_regret": 126,
+      "source_guard_violation": 0,
+      "joint_missed_better_single": 126,
+      "joint_hold_with_feasible_single": 50,
+      "joint_both_with_better_single": 76,
+      "sequential_missed_better_both": 0,
+      "sequential_pure_synergy": 0
+    },
+    "sequential": {
+      "rounds": 240,
+      "gate_regret_sum_nll": 0.20025938521058562,
+      "gate_regret_mean_nll": 0.0008344141050441068,
+      "gate_regret_max_nll": 0.029436246502943852,
+      "chosen_mask_counts": {
+        "0": 39,
+        "1": 60,
+        "2": 65,
+        "3": 76
+      },
+      "minimum_mask_counts": {
+        "0": 39,
+        "1": 65,
+        "2": 65,
+        "3": 71
+      },
+      "positive_regret": 18,
+      "actionable_regret": 18,
+      "source_guard_violation": 0,
+      "joint_missed_better_single": 0,
+      "joint_hold_with_feasible_single": 0,
+      "joint_both_with_better_single": 0,
+      "sequential_missed_better_both": 4,
+      "sequential_pure_synergy": 0
+    }
+  },
+  "seed_columns": [
+    "seed",
+    "joint_mean_regret_nll",
+    "joint_missed_better_single",
+    "joint_hold_with_feasible_single",
+    "sequential_mean_regret_nll",
+    "sequential_missed_better_both",
+    "sequential_pure_synergy"
+  ],
+  "seed_rows": [
+    [2026121921, 0.009016257979540036, 13, 5, 0.0006532126859563318, 1, 0],
+    [2026121922, 0.006074485388131916, 11, 4, 0.0010264216884187476, 1, 0],
+    [2026121923, 0.016433151356921187, 18, 7, 0.0006192903887411413, 0, 0],
+    [2026121924, 0.01594967592616594, 15, 5, 0.0008751032958348004, 0, 0],
+    [2026121925, 0.017062558999527685, 17, 5, 0.0016302696435593715, 1, 0],
+    [2026121926, 0.007582646463959975, 12, 5, 0.000515951770492747, 1, 0],
+    [2026121927, 0.016304123938144566, 21, 10, 0.000981208216764795, 0, 0],
+    [2026121928, 0.01642467649161259, 19, 9, 0.00037385515058491935, 0, 0]
+  ],
+  "case_columns": [
+    "seed",
+    "correlation_index",
+    "joint_mean_regret_nll",
+    "joint_missed_better_single",
+    "joint_hold_with_feasible_single",
+    "sequential_mean_regret_nll",
+    "sequential_missed_better_both",
+    "sequential_pure_synergy"
+  ],
+  "case_rows": [
+    [2026121921, 0, 0.011953543466464812, 4, 1, 0.0009280197940981672, 0, 0],
+    [2026121921, 1, 0.008217534513508484, 5, 3, 0.0010316182637708283, 1, 0],
+    [2026121921, 2, 0.006877695958646813, 4, 1, 0.0, 0, 0],
+    [2026121922, 0, 0.004572393145410314, 3, 1, 0.0, 0, 0],
+    [2026121922, 1, 0.005764758588082175, 4, 1, 0.00017860143853496436, 1, 0],
+    [2026121922, 2, 0.007886304430903258, 4, 2, 0.002900663626721278, 0, 0],
+    [2026121923, 0, 0.010777435947473435, 5, 1, 0.0, 0, 0],
+    [2026121923, 1, 0.01818616296965576, 5, 3, 0.0, 0, 0],
+    [2026121923, 2, 0.020335855153634362, 8, 3, 0.0018578711662234238, 0, 0],
+    [2026121924, 0, 0.012164918903292488, 4, 3, 0.0, 0, 0],
+    [2026121924, 1, 0.01983711362351296, 7, 2, 0.0026253098875044013, 0, 0],
+    [2026121924, 2, 0.015846995251692374, 4, 0, 0.0, 0, 0],
+    [2026121925, 0, 0.009951257048323925, 5, 1, 0.0005110282373709362, 0, 0],
+    [2026121925, 1, 0.013352532686882645, 6, 2, 0.000815721668338143, 0, 0],
+    [2026121925, 2, 0.027883887263376483, 6, 2, 0.003564059024969035, 1, 0],
+    [2026121926, 0, 0.005655441984139498, 3, 0, 0.001455174103629464, 0, 0],
+    [2026121926, 1, 0.015840369834571866, 6, 3, 0.0, 0, 0],
+    [2026121926, 2, 0.00125212757316856, 3, 2, 9.268120784877709e-05, 1, 0],
+    [2026121927, 0, 0.008768662374776304, 5, 5, 0.0, 0, 0],
+    [2026121927, 1, 0.009749975726221716, 7, 2, 0.0, 0, 0],
+    [2026121927, 2, 0.030393733713435678, 9, 3, 0.0029436246502943853, 0, 0],
+    [2026121928, 0, 0.014681699911593215, 7, 4, 0.0002344107103546933, 0, 0],
+    [2026121928, 1, 0.02398668346352186, 6, 2, 0.0, 0, 0],
+    [2026121928, 2, 0.010605646099722688, 6, 3, 0.0008871547414000646, 0, 0]
+  ],
+  "trace_sha256": {
+    "2026121921-0": "d4ea9cae6c18029d3ba7eb5c4fdc559b1efb9264223e9e5c8b83d7406add3378",
+    "2026121921-1": "1dd159916a637a8c4988927790a477a0a6275c8e545001fbb36bed1b69b1228d",
+    "2026121921-2": "76e1c1673fb63c26c91a77904e9354059e6e38373d88e392d4bb57f461aaeb44",
+    "2026121922-0": "2b85f3baeb2cb2ccd8832713784fcdf4ab1104b145bc45f557cb8488c0ec15f6",
+    "2026121922-1": "7f0b96ed7fa92a3b7f597fa94140d062e344622fc88c7144344fb5c502fb5413",
+    "2026121922-2": "48d96954ba3373d30dd2acc0d5ae62c6b5c07e684ee7369f9c43620c5446297b",
+    "2026121923-0": "2e95ee4c2835b3e749dbc8e52956a741084f06677cc4694cff6290f2807af911",
+    "2026121923-1": "9267ebac2b4ac41e80e2b692f8ae84417b16de544ebd55501145b3c9aa79ec92",
+    "2026121923-2": "2c29e75e44526d883e4b7a9a7bad116c26aa464d291a1c73ea7039e76e4adab7",
+    "2026121924-0": "7f58f3668fde2085e3b4ce8a294bc2b321814dfd16ebc2da1ea235d00163ba6e",
+    "2026121924-1": "09856461ac462da00b22a7ab229e4b2e7938d00730fa16b263541febd38beb38",
+    "2026121924-2": "e65647145e56bd0c869e84b558b5df640aa8bd26ebecf31c752730517cefbd95",
+    "2026121925-0": "6b55a6180e84779fdfa4ed4c0fa4b52e26ca98e72903f94aeb366024c07a3b4f",
+    "2026121925-1": "5286f0c2970e8034fb009911b6303ae9ab5d735d21b8618c9f13474c82c86236",
+    "2026121925-2": "9edede21c475a5de608e888a5f35f35711f747ca806877be6b9c4988bd78828a",
+    "2026121926-0": "09adfd32fab8dc0b01cd51232ac9455a14126b9b893616fff2798de8e8f54cc8",
+    "2026121926-1": "0e2701015f8cdb1f5ddb530e0e17b599990a5050a3e116a5dd409452f6c3a699",
+    "2026121926-2": "2fdf21ff545783a8f9b98ec69ecd00f76f32df21b1fb30037acd60fdc092f8f2",
+    "2026121927-0": "697d512e9b7774f2ce23d73d90eb0c7543578f7b3bb4c2d837dc12fbf3492298",
+    "2026121927-1": "ab06dcad8d56c74ea569b8f3c6e152d156b093e1f671714c3e31bbdfdb404864",
+    "2026121927-2": "e3ef648f296df34b53b3f73948306d10b70102d176ee18ab16084c86844edf79",
+    "2026121928-0": "66d21824ab3328d65bbc660fb6065c13bf79f48950fe116afbe40a76e6a17dec",
+    "2026121928-1": "063d3988b5130e8638e5766fc6b2e73883f377bf85c2b76a25f252d1040d7d32",
+    "2026121928-2": "a318bb27c4e7c8dcdf451003ad91e2e94907e2bbc25f6b1e52c708b4a6b46e66"
+  },
+  "limits": [
+    "Training/gate inputs and labels were not retained; recorded scalar gate scores are not independently rescored here.",
+    "No fitting, model inference, new labels, threshold change, seed selection, or new confirmation evaluation is performed.",
+    "Each finite comparison uses one arm/round's existing source and candidates; different arms generally have different trajectories.",
+    "These counts cannot causally explain the held-out arm difference or predict an enumeration arm's full trajectory.",
+    "Frozen has no candidate-round gate table and is not assigned a fabricated gate regret.",
+    "NLL is raw and unbounded; this is descriptive, with no confidence bound, significance, population-risk, RSI, or total-physical-cost claim."
+  ],
+  "inferential_claims": false,
+  "training_performed": false
+}
