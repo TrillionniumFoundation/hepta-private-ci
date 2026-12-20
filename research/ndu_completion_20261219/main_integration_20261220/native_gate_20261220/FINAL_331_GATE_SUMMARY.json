@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.ndu.final-five-package-gate-summary.v1",
+  "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+  "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab",
+  "job_id": "1a292fd11c0-774e-c1a9",
+  "nextest_run_id": "f734c675-256a-456b-a1b1-13fb8675877d",
+  "raw_just_returncode": 100,
+  "wall_seconds": 1724.5762583171017,
+  "nextest_seconds": 971.251,
+  "run": 1171,
+  "passed": 1168,
+  "failed": 1,
+  "timed_out": 2,
+  "skipped": 7,
+  "slow_passes": 5,
+  "binaries": 49,
+  "packages": {
+    "codex-hepta-agentd": {
+      "PASS": 326,
+      "TIMEOUT": 2,
+      "FAIL": 1
+    },
+    "codex-hepta-infer-core": {
+      "PASS": 117
+    },
+    "codex-hepta-infer-worker-host": {
+      "PASS": 209
+    },
+    "codex-hepta-ndu": {
+      "PASS": 197
+    },
+    "codex-hepta-neuron": {
+      "PASS": 319
+    }
+  },
+  "failures": [
+    {
+      "outcome": "TIMEOUT",
+      "seconds": 60.817,
+      "ordinal": 7,
+      "binary": "codex-hepta-agentd",
+      "case": "authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay"
+    },
+    {
+      "outcome": "TIMEOUT",
+      "seconds": 60.009,
+      "ordinal": 9,
+      "binary": "codex-hepta-agentd",
+      "case": "authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission"
+    },
+    {
+      "outcome": "FAIL",
+      "seconds": 0.035,
+      "ordinal": 100,
+      "binary": "codex-hepta-agentd",
+      "case": "intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate"
+    }
+  ],
+  "summary_lines": [
+    "Finished `test` profile [unoptimized] target(s) in 12m 13s",
+    "Nextest run ID f734c675-256a-456b-a1b1-13fb8675877d with nextest profile: local",
+    "Starting 1171 tests across 49 binaries (7 tests skipped)",
+    "Summary [ 971.251s] 1171 tests run: 1168 passed (5 slow), 1 failed, 2 timed out, 7 skipped"
+  ],
+  "source_scope_checked": 482,
+  "source_and_helper_identity_unchanged": true,
+  "test_threads": 1,
+  "retries": 0,
+  "no_fail_fast": true,
+  "watchdog_changed": false,
+  "counting_rule": "Only numbered 1..1171 outcomes before the final Summary are counted; repeated failure recap is excluded. Skips are an overall summary count and are not guessed by package.",
+  "known_failure_followup": {
+    "fixture_repair_commit": "48964c3c2ae8bf56b2996ece042beb378bd0935d",
+    "fixture_repair_scope": "Three test-only sort lines before completeness digests; production validation and all assertions unchanged. Not tested by this fixed 331 run.",
+    "timeout_root_causes": "undetermined",
+    "diagnostic_protocol_commit": "67a852a00fc7f1f20013af98e1e28895737d4ae0"
+  },
+  "does_not_qualify_native_v2_or_other_sources": true
+}

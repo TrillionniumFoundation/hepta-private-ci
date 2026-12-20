@@ -29,10 +29,15 @@
 | [777d0296](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/777d02967052c0a0412c0bcafadac699d29312a8) | 在训练前发布单个 affine arm 的完整协议、直接一阶矩梯度、独立评分器和已通过的人工梯度资格 |
 | [fcbc41de](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fcbc41de516b51dbf8b252f54375fbcc36c3a235) | 在评分前发布实际 100 步更新、最终 float64 checkpoint、384 条新输出及原始过程记录 |
 | [60527c7f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/60527c7f4e0527443b559866a4ae796894dd85f7) | 发布新旧四分支的独立评分，保留主期望收益、实际抽样、MAP、整句指标及参与者差异 |
+| [1161e21b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1161e21b71a45a087bb614cb9414fc4da6c1772a) | 新增同一 durable owner 下 native 原候选的 prepare/commit、完整来源和历史回读，统一四类 journal 恢复预留 |
+| [f877c747](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f877c747dc56f4b4f795b37d29c000a44b391ca6) | 新增显式 V2 profile、宿主与 CLI 接线，Emit 封存成功 Refine 的原字节，完整配置摘要在首次实际请求中生效 |
+| [48964c3c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/48964c3c2ae8bf56b2996ece042beb378bd0935d) | 按原 331 gate 的确定失败补三行候选排序，保持目标 signed 回归的可行性、选择前提和全部断言 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。已发布源码快照 7fc137fc 的 Git 树有 14,251 个文件、6,927 个 Rust 文件和 239 个 Cargo manifests，见[固定快照盘点](main_integration_20261220/publication_gate_20261220/FINAL_TREE_OBSERVATION.json)。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
 本轮随后固定的源码快照 1cf39ef5 有 14,255 个 Git 文件、6,930 个 Rust 文件和 239 个 Cargo manifests，见[后续合并盘点](main_integration_20261220/publication_gate_20261220/ASYNC_MERGE_TREE_OBSERVATION.json)。报告及执行回执的后续提交不会被算作这些固定源码快照中的既有文件。
+
+新增 native completion 与 fixture 修复后的固定快照 `48964c3c` 有 14,369 个 Git 文件、6,933 个 Rust 文件和 239 个 Cargo manifests；相对 `33136ec6` 改变 97 个路径，其中 15 个 Rust 路径。该数字包含已发布的研究结果与证据，见[新固定源盘点](main_integration_20261220/publication_gate_20261220/NATIVE_CANDIDATE_TREE_OBSERVATION_48964.json)，不表示所有文件都经过逐行正确性证明。
 
 成果位于[研究分支](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/ndu-completion-control-20261219-ec2b)，由既有 [PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660) 承接。研究分支推送与保护主线合并分别核对。
 
@@ -40,9 +45,11 @@
 
 后续异步 host 将已有 Assigned control、Unix acquisition、原 provider 与 worker 串接；首次等待前持久化 acquisition 尝试，取消后保留未决状态。其实际数值仍为 score-only Q24 Reader；普通 Agentd、encoder、token settlement 和完整调用成本仍由后续宿主集成负责。七个文件的独立静态审阅及五个新测试的范围见[异步 host 增量](main_integration_20261220/ASYNC_HOST_FOLLOWUP_ZH.md)。
 
-本轮继续审阅了数值决策与普通产品入口，新增三项功能修复。SNGR 在完整图结构预检之后只对正概率后继求值，零质量不再触发无关决策失败，最小正 subnormal 仍必须有合法后继。通用 evaluator 在聚合前拒绝负的 risk、resource、uncertainty，保留有号 utility 和注册单位，不额外施加数值 1 上界。canonical runner 在任何 owner 工作前核对 ContributionSet 的 generation 与当前 body generation，以及贡献覆盖与合法候选集合；保留原 intuition 顺序要求和同一候选多个 organ 的贡献。九个新回归函数已随固定源码发布，是否实际通过由后续原生门单独记录。
+本轮继续审阅了数值决策与普通产品入口，新增三项功能修复。SNGR 在完整图结构预检之后只对正概率后继求值，零质量不再触发无关决策失败，最小正 subnormal 仍必须有合法后继。通用 evaluator 在聚合前拒绝负的 risk、resource、uncertainty，保留有号 utility 和注册单位，不额外施加数值 1 上界。canonical runner 在任何 owner 工作前核对 ContributionSet 的 generation 与当前 body generation，以及贡献覆盖与合法候选集合；保留原 intuition 顺序要求和同一候选多个 organ 的贡献。九个新回归函数均已在固定 331 的原五包运行中逐项 PASS；完整 suite 仍有 1 FAIL 和 2 TIMEOUT，这些通过结果也不覆盖后继 native V2 或排序修复。
 
-随后确认并修复 utility 回执只传摘要、硬可行性未约束后续选择的问题。Agentd 现在保留同次真实 NDU receipt；全部非 abstain 候选不可行时在 utility 阶段拒绝准备；部分候选被排除时，实际 intuition 选择必须属于本次可行集合。可行但不同于 NDU advisory 的选择仍按原 policy 执行。新增三项 signed composition 回归分别覆盖这三种行为，原生运行仍待固定源验证。普通入口、真实 encoder、异步 Cell 适配与完成同一候选的具体装配位置见[产品调用链审阅](main_integration_20261220/PRODUCT_CALL_CHAIN_AUDIT_ZH.md)；数值审阅和两项数值修复见[数值链审阅](main_integration_20261220/NUMERIC_AUDIT_AND_FIXES_ZH.md)。
+随后确认并修复 utility 回执只传摘要、硬可行性未约束后续选择的问题。Agentd 现在保留同次真实 NDU receipt；全部非 abstain 候选不可行时在 utility 阶段拒绝准备；部分候选被排除时，实际 intuition 选择必须属于本次可行集合。可行但不同于 NDU advisory 的选择仍按原 policy 执行。固定 331 的实际运行中，全部非 abstain 不可行和可行非 advisory 两项新 signed 回归通过；拒绝 NDU 已排除候选的回归则在目标决策之前因测试输入的 `NonCanonicalCandidateOrder` 失败。后继 48964 只补候选排序，保留原约束和断言，运行验证须另记。普通入口、真实 encoder、异步 Cell 适配与完成同一候选的具体装配位置见[产品调用链审阅](main_integration_20261220/PRODUCT_CALL_CHAIN_AUDIT_ZH.md)；数值审阅和两项数值修复见[数值链审阅](main_integration_20261220/NUMERIC_AUDIT_AND_FIXES_ZH.md)。
+
+继续完成了 native 原候选的 core 与宿主适配：显式 V2 对 Refine 使用既有真实执行路径，对 Emit 只 prepare/commit 同一候选的原字节，完整保留 native 来源与可选 usage。其四类 journal 预留、恢复、模式/任务/utility 冲突和历史回读已写入回归并独立静态审阅；新源码尚待自身原生验证，不能继承旧 331 结果。实际接线和权限、来源、费用边界见[Native exact-candidate 集成](main_integration_20261220/NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md)。
 
 ## 2. Encoder 应形成可更新的控制初态
 
@@ -238,7 +245,7 @@ p_\theta(a\mid p,x)\frac{h_\theta(pa,x)}{h_\theta(p,x)}.
 
 每次实际观测后重新规划：核对预算与动作，比较当前候选完成价值和续接价值，保存决策与执行身份，观察输出、费用和终态，再更新状态。停止应完成被评价的候选；若停止会重新生成，就必须把该随机核和费用写入模型。
 
-已有 opt-in 本地完成接口可保存并完成实际观察过的字节，不再调用 decoder。默认 CLI / Agentd / AppServer 尚未全部切换。见[核心完成记录](../../codex-rs/hepta-infer-core/src/local_candidate_completion.rs)和[worker 接口](../../codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs)。
+普通 RequestRecord 已有 opt-in 本地完成接口，见[普通来源完成记录](../../codex-rs/hepta-infer-core/src/local_candidate_completion.rs)和[普通 worker 接口](../../codex-rs/hepta-infer-worker-host/src/model_worker_local_candidate.rs)。本轮进一步新增了独立 native 来源记录与显式 V2 宿主；其 Emit 不再调用 decoder，完成的是成功 Refine 后被评价的原候选。V1 的再次生成行为保持原样，不能混用两种动作的效用与费用解释。CLI 的 V2 接线已写入，但默认入口、学习型 encoder、普通 canonical provider 和真实资源结算尚未全部装配；见[新 native 完成路径](main_integration_20261220/NATIVE_EXACT_CANDIDATE_INTEGRATION_ZH.md)。
 
 ### 联合训练的具体接口
 
@@ -342,7 +349,7 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 随后在先发布的固定协议下，原 `tensor_checks.verify()` 与真实 Qwen3 库的小随机模型接口检查一次通过。扩展两层模型的 float32 / float16 共 252 组数值对照；连原门共 171 次 Qwen 前向。实际 DynamicCache、attention、完整前缀、same-logits 和 A/B 梯度均达到冻结门槛。表格精度指 backbone/cache，adapter 为 float32、路径 log-softmax 为 float64。原门的 SDPA / sliding-window 警告原样保留；扩展模型使用显式 eager、无 sliding window。此结果不涉及公有 checkpoint 训练或原云请求重试，见[真实 Qwen CPU 接口](qwen_cpu_interface_20261220/README_ZH.md)。
 
-### 最终研究源码的实际 Rust 验证
+### 较早固定研究源码的实际 Rust 验证
 
 固定最终研究版的 7 个 Rust 文件，在 Desktop 的既有隔离 checkout 实际执行 core 与 worker-host 两包的必要 scoped suite：**285 项运行并通过，1 项 skipped，nextest 61.389 秒**。测试前后 7 个源码及 Cargo.lock 的字节身份相同，断言、watchdog、重试和默认跳过设置均未改变；完整日志的 285 条 PASS 序号和汇总一致。该结果覆盖 aa7 基础与最终研究源码，随后 main e833fb6 的 feature-grant 增量需要合并后另验。
 
@@ -356,13 +363,21 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 243 项输入源码和 Cargo.lock 在门前后逐字节不变。完整原始日志身份、公开脱敏日志、失败定位和所有准备记录见 [7fc 原生门](main_integration_20261220/native_gate_20261220/NATIVE_7FC_GATE_ZH.md)。后续异步 host 与新功能修复需要以其自己的固定源码另行验证；先前的 285 项成功和这里的四项 CLI 成功均不自动转移。
 
+### 固定 331 的完整五包结果与后继源码
+
+固定 `33136ec68171a7a074135ac307884652deda8ee6`、tree `f13a41c519659c42c23bb6c3d8a63e71a83776ab`，使用原 `just test`、单线程、重试 0 和既有 watchdog，实际完成 core、worker-host、neuron、NDU、agentd 五包运行。nextest 汇总为 **1,171 项运行：1,168 PASS、1 FAIL、2 TIMEOUT，另 7 skipped**，测试阶段 971.251 秒；整个 just 进程 1,724.576258 秒，退出 100。metadata 子进程退出 0、nextest 和 just 均退出 100；不是原 7fc 那次没有测试汇总的退出 254。
+
+唯一断言失败是 `intuition_cannot_select_an_ndu_rejected_candidate` 的 fixture 在追加 `action.other` 后未恢复严格候选顺序。后继 48964 在重算 completeness 摘要前排序，生产校验与最终 `IntuitionDecided / Rejected`、无 run 等断言未改。两个 60 秒超时属于 objective-input capture/replay 用例，尚无阶段计时或确定根因；一次资源快照显示 I/O 等待，不能据此归因。静态成本展开见[超时路径审阅](main_integration_20261220/native_gate_20261220/TIMEOUT_OBJECTIVE_INPUT_STATIC_REVIEW_ZH.md)。
+
+HEAD/tree、482 项输入、Cargo.lock、观察器及 codex helper 在原 gate 前后均未变，完整终态、失败和原日志身份见 [331 原生门](main_integration_20261220/native_gate_20261220/NATIVE_331_GATE_ZH.md)。新 V2 与三行 fixture 修复属于 331 之后的后继源码，未包含在该 gate 的固定测试输入中，仍须绑定自己的源码验证。后续诊断会保留原断言、fixture 和时间限制；插桩运行将单独标明，不代称未插桩 331 已通过。
+
 ### 原 v4 神经训练仍需对账
 
 v4 冻结 rank-4 输出头四臂协议。原请求确认 T4 分配和绑定，最后可引用的 router 历史观察为 RECONCILIATION_REQUIRED，更新时间为 2026-12-20 05:39:09.390622 UTC。没有收回合格 checkpoint，实际历史更新、GPU 工作量、费用和释放状态仍 unknown；它不是可赋零分的模型负结果。
 
 56 更新、256 训练采样、384 评价是协议计数，不能当实测。第二阶段未物化。原身份未决期间，不能换 key 重复提交同一业务操作。见[原请求对账](generative_controller/neural_adapter_v4/runtime_train/recovery_20261220/RECOVERY_REPORT_ZH.md)。
 
-本轮取回原 provider observer 的同一历史退出结果，另外提交了仅定位原业务单行的只读 observer。后者启动回执为 launch_unknown，同身份回读遇到目录缺失和宿主连接关闭，未取得业务行或权威终态。这些观察不能证明训练从未执行或资源已经释放，也不能把旧 router 时间改写成本轮的新状态。没有重新 provision、submit、reconcile 或 release。见[本轮只读回查](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
+本轮取回原 provider observer 的同一历史退出结果，另外提交了仅定位原业务单行的只读 observer。后者启动回执为 launch_unknown；直到本轮第四次同身份 status/read，仍只得到目录或宿主连接错误，没有取得业务行或权威终态。这些观察不能证明训练从未执行或资源已经释放，也不能把旧 router 时间改写成本轮的新状态。没有重新 provision、submit、reconcile 或 release。见[本轮只读回查](generative_controller/neural_adapter_v4/runtime_train/readback_20261220_42f4/README_ZH.md)。
 
 ## 7. HIA 的作用
 
@@ -383,8 +398,8 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 原始递归 NDU | 已新增固定偏好、delta=0 的仿射目标真实训练；偏好形成动力学、动态资源与一般递归尚未统一联合训练 | 在真实联合状态中固定形成动态、外部评价和离散算子，实际更新并验证对应参数 |
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
-| 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 旧研究源两包 285 passed / 1 skipped；7fc 的两个 helper 构建及四项 CLI 用例通过，三包 Rust 门退出 254 且根因未定；main a7c6c378 的异步增量已正常合并 | 后续固定修复源的必要 scoped suite、组合回归和相关 CLI 行为各自有实际执行与身份记录 |
+| 普通产品入口 | native 同候选完成的 core/显式 V2 已写入；普通 canonical provider 的真实七 owner 输入、每步绑定与资源结算未装配 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
+| 原生最终源码与主线整合 | 331 五包 1,168 PASS、1 FAIL、2 TIMEOUT、7 skipped；确定 fixture 排序已修，两个超时无确定根因；新 V2 待自身验证。main a7c6c378 的异步增量已正常合并 | 后继固定修复源的必要 scoped suite、组合回归和相关 CLI 行为各自有实际执行与身份记录，保留既有失败与后继诊断的不同身份 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 

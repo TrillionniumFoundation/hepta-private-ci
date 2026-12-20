@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.ndu.historical-readonly-resource-summary.v1",
+  "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+  "job_id": "1a292fd11c0-774e-c1a9",
+  "aggregate_observed_unix_ns": 1797763508868355338,
+  "aggregate_memory": {
+    "Dirty": "876144 kB",
+    "MemAvailable": "45738784 kB",
+    "MemTotal": "131760784 kB",
+    "SwapFree": "4 kB",
+    "SwapTotal": "8388604 kB",
+    "Writeback": "12272 kB"
+  },
+  "aggregate_pressure_io": "some avg10=4.76 avg60=9.92 avg300=23.07 total=211816069789\nfull avg10=4.49 avg60=9.51 avg300=22.13 total=197475434591\n",
+  "aggregate_pressure_memory": "some avg10=0.00 avg60=0.10 avg300=0.06 total=8578473106\nfull avg10=0.00 avg60=0.10 avg300=0.06 total=8376214627\n",
+  "aggregate_load_1_5_15_min": [
+    "10.62",
+    "12.81",
+    "13.18"
+  ],
+  "task_filesystems": [
+    {
+      "role": "/tmp",
+      "bytes_available": 195368550400,
+      "bytes_total": 982240026624,
+      "st_dev": 2050,
+      "filesystem": "ext4   /"
+    },
+    {
+      "role": "task_checkout",
+      "bytes_available": 195368554496,
+      "bytes_total": 982240026624,
+      "st_dev": 2050,
+      "filesystem": "ext4   /"
+    },
+    {
+      "role": "task_shared_target",
+      "bytes_available": 195368554496,
+      "bytes_total": 982240026624,
+      "st_dev": 2050,
+      "filesystem": "ext4   /"
+    }
+  ],
+  "first_unit_query_valid_for_owned_gate": false,
+  "first_unit_query_limitation": "The preceding diagnostic queried the system manager and returned unloaded defaults. Those are not the state or resource counters of this user-managed gate.",
+  "correct_user_unit_observed_unix_ns": 1797763599955397102,
+  "correct_unit_identity_matches": true,
+  "correct_user_unit_cumulative_properties": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "MemoryCurrent": "8940441600",
+    "MemoryPeak": "16002469888",
+    "MemorySwapCurrent": "0",
+    "MemorySwapPeak": "0",
+    "CPUUsageNSec": "1984396189000",
+    "TasksCurrent": "59",
+    "TasksMax": "142795",
+    "IOReadBytes": "[not set]",
+    "IOWriteBytes": "[not set]",
+    "RuntimeMaxUSec": "infinity"
+  },
+  "running_result_default_not_a_test_outcome": true,
+  "limitations": [
+    "One aggregate resource snapshot and own-unit counters cannot establish the cause of a specific test timeout.",
+    "Counters are cumulative for this gate, and a running Result default is not a terminal test outcome.",
+    "A single aggregate snapshot and cumulative own-unit counters do not establish either timeout root cause."
+  ],
+  "source_or_target_mutated": false,
+  "new_build_or_test_started": false,
+  "private_original_files": [
+    {
+      "filename": "FINAL_331_RESOURCE_SYSTEM_MANAGER.original.json",
+      "bytes": 2920,
+      "sha256": "211a442a27a7b1a54af740041c16b0289be468d018308342975860bf9ecee280"
+    },
+    {
+      "filename": "FINAL_331_RESOURCE_USER_MANAGER.original.json",
+      "bytes": 1589,
+      "sha256": "735df274b4267a034e5c6ead03bf5cd2e3f85a84ffdad3ed86275c41f7d49ff8"
+    }
+  ],
+  "reconstruction": "Decoded from retained original tool records after local staging cleanup; no new native query."
+}

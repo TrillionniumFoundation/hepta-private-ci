@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ndu.historical-active-gate-observation.v2",
+  "source": {
+    "commit": "33136ec68171a7a074135ac307884652deda8ee6",
+    "job_id": "1a292fd11c0-774e-c1a9"
+  },
+  "observation_stage": "while the first fixed 331 suite was running",
+  "terminal_result_at_observation": false,
+  "not_exhaustive_at_observation": true,
+  "observed": [
+    {
+      "outcome": "TIMEOUT",
+      "seconds": 60.817,
+      "ordinal": 7,
+      "binary": "codex-hepta-agentd",
+      "case": "authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay"
+    },
+    {
+      "outcome": "TIMEOUT",
+      "seconds": 60.009,
+      "ordinal": 9,
+      "binary": "codex-hepta-agentd",
+      "case": "authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission"
+    },
+    {
+      "outcome": "FAIL",
+      "seconds": 0.035,
+      "ordinal": 100,
+      "binary": "codex-hepta-agentd",
+      "case": "intelligence_product::tests::signed::intuition_cannot_select_an_ndu_rejected_candidate"
+    }
+  ],
+  "known_assertion": "valid external intuition request: NonCanonicalCandidateOrder",
+  "private_original_bundle": {
+    "filename": "FINAL_331_ACTIVE_FAILURES_AND_RESOURCES_ORIGINALS.json",
+    "bytes": 243732,
+    "sha256": "522a8146821a570086de6cd56ab201878bbeb69b77a856e0ef55612be0700ea9"
+  },
+  "reconstruction": "Derived again from the retained original active tool records after local staging was cleared. This is not a new native observation. Complete terminal results are in FINAL_331_GATE_SUMMARY.json."
+}
