@@ -1,0 +1,15 @@
+--- pre_review_identity_correction/saved_output_reader.py
++++ saved_output_reader.py
+@@ -84,9 +84,10 @@
+     )
+     require(identity(before) == identity(after), "input changed during read")
+     data = b"".join(chunks)
+-    require(digest(data) == expected_sha256, "input SHA256 mismatch")
++    actual_sha256 = digest(data)
++    require(actual_sha256 == expected_sha256, "input SHA256 mismatch")
+     return data, {
+-        "path": str(path), "bytes": len(data), "sha256": digest(data),
++        "path": str(path), "bytes": len(data), "sha256": actual_sha256,
+         "stable_stat": list(identity(before)),
+     }
+ 

@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming 研究与实际验证
 
-研究日期：2026-12-18，America/New_York。本文区分当前设备观测、本轮新增实验、历史实验的恢复核对和作者公开结果。未向生产 checkpoint 写入参数，未发出交易指令。
+研究日期：2026-12-18 至 2026-12-20，America/New_York。本文区分当前设备观测、本轮新增实验、历史实验的恢复核对和作者公开结果。未向生产 checkpoint 写入参数，未发出交易指令。
 
 ## 一、当前结论
 
@@ -20,9 +20,11 @@ Pocket4 的六次实际前向和保存激活分析进一步定位了输出合同
 
 后续精确零空间构造及原输入独立复核进一步排除了固定旧 H/终端分数下的任意实数线性 WAIT 头；同时，三个冲突根保留 WAIT 的另一组安全闭包已实际成立，所缺 31 行真实隐藏状态也已成功捕获，形成明确版本化的 2,272 行共享权重问题。新版本没有完全相同输入的标签冲突。随后独立必要条件诊断和 Root 原输入复核证明，新 2,272 行固定 H、Belief 与原 L2≤4 预算内也不存在实际 F32 Q147 解，99 条正支持的严格分离余量约 0.012739126776487187。不能继续拟合同一受限末层来实现这一固定目标；下一阶段须保留安全动作选择自由，或联合修改 Belief／表示。当前尚未得到修复这些缺口的新共享 checkpoint。详见第 8.16–8.20 节。
 
-本版已补全原终止捷径跳过的两个根，其原BP4 WAIT均属于完整可存活集合。新闭包所缺16行真实H也已捕取，80项输出字段逐字匹配，形成独立2,288行版本，仅替换原两处根标签并追加16行。新版本无精确别名冲突，共享Q可行性仍待必要外域检验。另已推导joint Q147+B49条件凸充分域，以及含可达性和固定保护条件的动作区域搜索、冲突切割与修改代价下界，见8.21–8.24。
+本版已补全原终止捷径跳过的两个根，其原BP4 WAIT均属于完整可存活集合。新闭包所缺16行真实H也已捕取，80项输出字段逐字匹配，形成独立2,288行版本，仅替换原两处根标签并追加16行。新版本无精确别名冲突。12月20日实际必要外域检查及从原始输入重建的独立有理数复核，已证明其固定H/B和原预算内的共享F32 Q仍不可行，严格分离余量约0.016144334986703028，见8.25。另已推导joint Q147+B49条件凸充分域，以及含可达性和固定保护条件的动作区域搜索、冲突切割与修改代价下界，见8.21–8.24。
 
 Theta官方200M三臂实际完成：同一ViT checkpoint在CIFAR10 test的原模型、encode-decode、每window固定10步latent Adam准确率分别为85.12%、39.64%、58.75%。Refinement恢复19.11个百分点，仍低于原模型26.37个百分点，包含500次真实latent backward。HIA精确KKT入口也完成59/59原生验收，证明原D连续内问题最优性与RN32见证，D的历史planning/quality/production门保持。详见3.1与9.1。
+
+本次12月20日续接进一步完成 Theta 同一10,000样本的逐例配对审计、真实2,288行 X85 恢复、当前环境的一次完整隐藏输出核对和单隐藏单元区间编辑推导。隐藏核对在fresh901行全部逐字相同，design1387行有23,942字不同，最大绝对差3.33e-16；差异已完整保存，正在追溯原design生成合同，不能把当前环境写成原环境的普遍替代。Pocket4最新完整观测仍为0 running，完整9,988字节候选未变。当前HIA KKT消费者的684文件源码已恢复、格式化，唯一实际构建已启动；尚不计为MCP验收完成。
 
 Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的改善不能写成当前交易模型已经改善。
 
@@ -30,7 +32,13 @@ Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的
 
 ### 2.1 当前状态与完整身份
 
-最近成功取得完整内容的控制状态时间为纽约 11:26:47.935，评估状态时间为 11:26:57.022：114 completed、2 failed、0 running、0 admitted；当前候选仍为 8fe51f…bf5a，对应下表 94a8… 小适配器，本次完整 adapter SHA 与版本仍相同。原 job 本次元数据读取 SSH255，未取得新的 job 字节或身份，沿用上次成功读取作为历史证据。当前控制状态已变为 HOLD_NEW_TRAINING_FORWARD_WINDOW，阻塞为 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；资源阻塞列表为空，manual_hold=false，worker_launch_authority=false。该控制器没有记录运行中的训练任务，不能把已完成候选称为正在训练。
+**12月20日当前完整观测。** 控制状态采样于纽约07:30:28.064，评估状态采样于07:30:13.516；原job和实际adapter也已重新读取完整字节。仍为114 completed、2 failed、0 running、0 admitted，候选仍为8fe51f…bf5a，完整adapter SHA为94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0。控制状态为HOLD_NEW_TRAINING_FORWARD_WINDOW，资源blockers为空、manual_hold=false、worker_launch_authority=false。日历当前为MARKET_SESSION_CLOSED，下一资格时间为当天17:15，最早可容纳完整窗口的时间为17:17；这是日历计算，没有新增trial或未来样本。
+
+原job完整33,745字节SHA为6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5。四epoch训练请求按job重置optimizer，114个完成job不能相加成同一模型的连续训练步数。当前NO_FORWARD_TRIAL注册的checked_at仍为原11月5日，future_observations=0。评估汇总仍是71个历史REJECTED plan、1,005 observed、3,431 censored；自动交易为false、订单数0。控制/评估文件逐个读取，不构成跨文件原子快照。本次没有新的训练、行情扫描或参数写入。
+
+本次完整控制、评估、job、adapter原字节、失败与成功传输响应均保存于 `Hepta_Pocket4_Actual_Model_Status_20261220.private.zip`，74,723字节、SHA5924b259c2687a7e6cea312b20befe3827329eae4cdd7d1c5b3025ff895cec10。它更新下面保留的12月18日历史观测，不删除此前失败记录。公开摘要与私有原件位置见 `qualification/wsp_pocket4_current_status_20261220_6016`。
+
+12月18日曾成功取得的控制状态时间为纽约 11:26:47.935，评估状态时间为 11:26:57.022：114 completed、2 failed、0 running、0 admitted；当前候选仍为 8fe51f…bf5a，对应下表 94a8… 小适配器，本次完整 adapter SHA 与版本仍相同。原 job 本次元数据读取 SSH255，未取得新的 job 字节或身份，沿用上次成功读取作为历史证据。当前控制状态已变为 HOLD_NEW_TRAINING_FORWARD_WINDOW，阻塞为 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；资源阻塞列表为空，manual_hold=false，worker_launch_authority=false。该控制器没有记录运行中的训练任务，不能把已完成候选称为正在训练。
 
 02:49:23–02:49:32 EST 的较早快照曾为 WAITING_FOR_NEW_MATURE_LABELS；06:24:24.383 曾为 HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE，原因 HOST_FULL_MEMORY_PSI_PRESSURE。08:34 状态与本次 11:26 的新控制观测均记录同一窗口阻塞。早先可用融合窗口 0、不可用 24及权威行情约 44.12 天未更新，是旧窗口记录，未作为新测量使用。新状态给出下一个日历资格时间为纽约 12 月 20 日 17:15，但未分配 trial，也未证明届时具有新鲜数据或实际启动资格。
 
@@ -54,7 +62,7 @@ Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的
 
 三项均重新读取完整文件计算 SHA256，前后 stat 稳定。底座有 170 个张量、321,908,998 个标量，包含温度 buffer；父、子适配器有 2,313 和 2,379 个 F32 因子标量。本地分析读取了实际小适配器，没有将底座哈希检查冒充完整模型 forward。
 
-之后再次刷新这两个状态文件，file_info成功取得7420/2893字节及新的版本/SHA，说明文件仍有更新；完整UTF8读取均返回INVALID_ARGUMENT，随后每文件一次有界binary读取均因原SSH deadline到期失败。没有取得这轮新的状态内容，因而不把11:26的作业计数冒充之后时点的完整快照，也没有据连接失败判定模型或文件不存在。本轮仍未启动训练、修改权重或交易。
+12月18日之后的一次刷新曾在file_info成功取得7420/2893字节及新的版本/SHA，说明文件仍有更新；完整UTF8读取均返回INVALID_ARGUMENT，随后每文件一次有界binary读取均因原SSH deadline到期失败。没有取得这轮新的状态内容，因而不把11:26的作业计数冒充之后时点的完整快照，也没有据连接失败判定模型或文件不存在。本轮仍未启动训练、修改权重或交易。
 
 ### 2.2 同校准预算下的增量
 
@@ -160,7 +168,7 @@ CPU 对历史 ROCm 的 raw PRICE、校准 PRICE、ACT 最大绝对误差分别�
 
 公开源码、原始结果和 root 审阅见 `qualification/wsp_pocket4_parent_original_data_20261218_6016`。全部原数据、六块固定版本读取、失败/未知记录与原源码保全于 [HeptaTrader_Pocket4_Original_Parent_Data_Recovery_20261218.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-e8fc60d35c688191a7c68894d0988400_8da960a3c0b48191a74898256d846263&account_id=personal)，410,321 字节、SHA `51491813d77428f18239316cc28ff07e553bc81bab62c4e0069ed50f24b04438`；root 已独立核对整个归档和 Library 身份。原 dataset 与入训成员缺口已解决，未改写旧的 NO_FORWARD_TRIAL 和质量准入结果。
 
-## 三、截至 12 月 18 日的主要公开成果
+## 三、截至 12 月 20 日已核对的主要公开成果
 
 这些是作者报告，不能与本轮实际复现混写。
 
@@ -249,6 +257,28 @@ GPU allocator 峰值 allocated 2,454,178,304 字节、reserved 2,589,982,720 字
 这是一个官方小型 ViT checkpoint、一个固定 seed 与该资源/版本封套的实际复现，不是论文全部模型/实验的复现，也不能外推到 Laya、ModernBERT 或 Hepta NDU 质量。它说明学习到的权重 latent 能进行重构与梯度修复；是否优于原模型必须由原端点对照决定，不能仅由重构误差下降或相对重构 baseline 的恢复收益判断。
 
 Root已完整读取实际RESULT，核对三个EVALUATION与RESULT一致，并逐SHA检查18个公开文本文件。入口为qualification/wsp_theta200m_official_three_arm_20261218_6016/actual_results_v2。原初始失败包继续保留，完整逐例和两真实端点的独立归档正在回收。
+
+### 3.2 Theta 原保存输出的逐例配对审计
+
+一次独立只读程序解析原三臂300,000个F32 logits和同一10,000个标签，重新计算30,000个argmax及三臂联合正确模式，没有调用Theta、ViT、梯度、优化器或新测试数据。实际CPU0.631秒、wall0.631秒；全部原始输入身份和执行回执保留。
+
+| 配对（前臂→后臂） | 两者均正确 | 原正确变错 | 原错变正确 | 两者均错误 | 净增加正确数 |
+|---|---:|---:|---:|---:|---:|
+| encode-decode→latent10 | 3,325 | 639 | 2,550 | 3,486 | +1,911 |
+| 原ViT→encode-decode | 3,596 | 4,916 | 368 | 1,120 | −4,548 |
+| 原ViT→latent10 | 5,505 | 3,007 | 370 | 1,118 | −2,637 |
+
+latent10恢复了原模型正确、decode损坏的4,916例中的2,393例，同时也损失了decode已经正确的639例。类别8的正确数为914→114→7（每类1,000例），说明总均值恢复掩盖了严重类别退化。原三臂均无最高分平局。相对平方L2参数误差下降不能证明功能保留，latent10的500次backward也不能标为无需梯度。
+
+完整配对报告和可复算来源见 `qualification/wsp_theta200m_paired_saved_output_20261220_6016`。这是原test结果的进一步分析，已经暴露的测试样本不能用于修补后再声称独立评估。原158,747,076字节两个参数端点的完整归档仍在传输核验，尚不因拥有其原manifest或部分片段就宣称已经本地回收；原三臂科学执行与本次配对审计均已有完整结果。
+
+### 3.3 最新一手论文对方法选择的约束
+
+12月20日再次检索并核对了一手全文。`Weight-Space In-Context Reinforcement Learning`（arXiv:2612.24990v1，12月15日）用预训练经验编码器生成策略权重，测试时可以不更新梯度，但生成器本身使用监督目标训练。论文报告的似然排序与闭环回报不一致，以及快速belief变化时步内记忆的重要性，支持将Hepta的NDU行为验证和动态状态回滚作为独立环节。文中Theta回归及raw-weight DAgger负结果是作者实验，未冒充本地复现。
+
+`Weight-Space Programming of Reusable Neural Representations for Human Activity Recognition`（arXiv:2612.28354v1，12月17日）区分不依赖传感器预训练的编码器构造与后续probe/fine-tune训练。其验证标签预算收紧后，报告的相对优势及区间也改变。因此直接编辑与训练对照必须统一验证数据、选择次数和下游训练预算。此次未取得可固定的官方可执行HAR复现仓库，不声称已经复现该论文。
+
+对上述论文、Theta、WISP和Tool Use/Reasoning相关论文，当前检索没有核实到12月18–20日的新版本；这不是对所有WSP论文的穷尽证明。全文、作者代码和版本记录见 `qualification/wsp_primary_literature_update_20261220_6016/Hepta_WSP_Primary_Literature_Update_20261220_ZH.md`。主链接：[WS-ICRL](https://arxiv.org/html/2612.24990v1)、[HAR](https://arxiv.org/html/2612.28354v1)、[Theta](https://arxiv.org/html/2612.25075v1)、[WISP](https://arxiv.org/html/2612.29333v1)。
 
 ## 四、本轮 WeightCode 官方复现与九臂消融
 
@@ -755,6 +785,46 @@ RESULT SHA93eed023d65bf9284f0d6c6f55bf3160b0bcf4e25fd0fe833c179c29fdcca86a，mer
 
 推导已独立数学静审，明确实际势增量先逐路径相消，再用塔式法则得到期望优势；固定动作保护与固定规律价值保护分别处理。完整分支搜索器尚未实现，也未由本文产生新权重。原生KKT内问题证明与外域搜索下界具有不同绑定，不能互换。
 
+### 8.25 新2,288行实际F32必要外域：完整原输入独立复核
+
+预冻结的唯一必要外域LP实际完成，622次迭代、LP wall2.583秒。Worker CPU24.302秒、wall25.595秒；监督进程记录子CPU25.438秒、wall26.873秒。其浮点phase-I目标不是最终证明。程序从99条正支持构造有理数分离，涉及98个不同状态（53个design、45个fresh），包括新追加状态2275和2277。
+
+把固定B剩余的Q147球写为 $\|q-r_Q\|\le\rho$，必要比较写为 $A(q-r_Q)\ge\beta$。对实际支持的非负有理数 $\lambda$，任一解都要求
+
+$$
+\lambda^\top\beta\le \rho\|A^\top\lambda\|_2.
+$$
+
+实际重建先证左侧为正，再用完全有理数平方比较排除这个条件，并用向外舍入给出约0.016144334986703028的严格正余量。这里的β已纳入原实际F32存储、固定B、完整196维距R半径4以及原head gamma100必要误差。99条支持足够，结论不依赖求解器返回status。
+
+Root另外编写标准库独立验证器，直接解码原BP4/R safetensors、原2,288行NPZ和原LP乘子；没有读取编译后的RHS或调用原LP编译器。它重新构造5,760项可编辑比较、1,822项固定比较，复核2,288条保存动作与21处修改，再从原字节重建99条支持、固定B预算和严格分离不等式。实际唯一数学重建CPU0.784秒、wall0.816秒，0 solver、head、Actor、DP、backward或权重编辑。
+
+独立验证器的首次启动错误传入了protocol SHA，在读取科学输入和创建执行目录之前被拒绝。原失败argv、旧protocol与显式修订完整保留；第二次使用实际文件SHA，只进行一次完整数学重建。它不是LP重试，也没有删除失败记录。
+
+完整LP原件为 `Hepta_Frozen2288_Necessary_Outer_Complete_Evidence_20261220.private.zip`（3,882,774字节，SHA6132d881…3e980）；独立原输入包为 `Hepta_2288_Independent_Raw_Input_Verification_20261220.private.zip`（1,007,660字节，SHA5a9beedb…79644）。Git分别保存于 `qualification/wsp_closed2288_necessary_outer_20261220_6016` 和 `qualification/wsp_closed2288_independent_raw_review_20261220_6016`。
+
+这个结果拒绝的是明确版本化的固定标签/H/B/半径问题。改变允许动作集、B或第一层以后必须建立新问题，不能把它泛化为“所有Hepta直接编辑不可能”。因此不再向同一固定Q目标追加优化迭代。
+
+### 8.26 单隐藏单元的区间编辑与真实X85
+
+对85→48→4 Actor只改一个隐藏单元的85权重和1偏置，令共享位移为 $u\in\mathbb R^{86}$。该单元在状态s的值是 $t_s=\tanh(a_{sk}+u^\top\bar x_s)$。其余单元及输出层固定时，每个动作分差都可写成
+
+$$
+F_s(t)=\alpha_s+\beta t+c\tanh((\gamma_s+\delta t)/2),\quad c\in\{-2,-1,0,1,2\}.
+$$
+
+非恒零未clip分差最多三个根。驻点至多两个，来自sech平方水平集；相切根、恒零比较和first-argmax的严格/非严格端点必须分别保留。对称clip的全局界也已补证：非零仿射斜率时导数只可能两次变号，零斜率时须保留外侧零平台。STOP与两个submit同时合法时，STOP条件强制B logit为零，可能直接产生一个单点等式。
+
+允许动作集合的winner区间经artanh转换为同一u的线性条带或等式。固定区间分支及独立声明的第一层半径后，闭合非空分支上的最小范数问题严格凸。开放端点可能只有下确界；有限根数也不保证相切/精确等号可在任意有限数值预算内判定，未决必须保留UNKNOWN。选择神经元或分支仍非凸，条件分支最优不等于全局NDU最优。
+
+实际BP4 Belief行的精确系数L1为8165863721/1073741824≈7.60505，小于700。因此固定这行、只改第一层的理想隐藏立方体不会触及clip。该静态结果没有调用模型。完整推导、独立审阅和STOP/clip补充证明见 `qualification/wsp_single_hidden_unit_intervals_20261220_6016`。
+
+实际输入恢复没有重新计算解析representation：从原design/fresh证据中逐身份提取mass33与bank9的96,096个F64字，按原public43定义恢复2,288行X85；错误日期的fresh归档因世界输入身份不符已排除。唯一重构CPU4.773秒、wall11.703秒；X85为1,555,840字节，SHA68a8ce70…9abe；XBAR86为1,574,144字节，SHA8406b056…465e。world、state、mask和全局偏移均已对齐。
+
+之后在明示冻结的当前NumPy/BLAS平台进行唯一2,288行GEMV+tanh，CPU2.919秒、wall3.008秒，0 head、完整Actor、DP、backward或候选。fresh901行的43,248个隐藏字全部匹配；design1387行中1326行有差异，共23,942字，最大绝对差精确为3/9007199254740992。独立标准库逐字重核耗CPU0.672秒、wall0.688秒，完整mask与统计一致。当前状态为MISMATCH_DO_NOT_ADOPT_RUNTIME，没有切换core type、调精度或重试。原H仍保持原身份，差异来源继续通过源码及原数据追溯；不能用近似相等替代动作边界的严格检查。
+
+这一步完成了表示编辑所需的真实输入恢复和具体数值差异定位，尚未产生新的F32第一层候选。原Q147 KKT ABI也不能直接消费新的86维问题；新的行权重和偏置跨两个张量，需要共同验证及恢复。
+
 ## 九、HIA / HeptaRuntime 子系统
 
 目标架构如下；质量准入与事务执行各自有明确证据。
@@ -863,6 +933,14 @@ Root完整审读14份Python生成/执行/参考源、协议和整数backend合�
 
 源码与25份公开结果已推至[hepta-runtime 4cbc7011](https://github.com/TrillionniumFoundation/hepta-runtime/commit/4cbc70117d64d93312cf2bdfdd4d73929122bc31)，root独立GET确认ref/commit/tree/parent。该ABI接入MCP版本化证明消费入口的工作正在进行，独立内核验收不等于已经完成该集成。
 
+### 9.2 原生KKT与MCP消费者的实际集成状态
+
+12月20日已恢复原合格整数KKT实现及实际消费者增量。消费者绑定问题版本、完整覆盖、cohort generation、创建请求身份、whole-proof预算及不可变journal。原源码复制在95秒alarm中止，留下532个正确原文件、0 formatter；独立只读对账后，同一root只补146个缺文件，应用同9个源码增量，唯一formatter成功。实际684文件18,022,172字节清单SHA为f66e88dac031cf90b0bb3f3e74aa70e2f4846ae1e71d59a9f1de6e04cced7db0。
+
+新的隔离main all-features构建与5个身份/协议测试已按冻结请求启动。构建结果、实际资源边界和完整终态将独立核对，通过之后再验收固定11次MCP调用。当前不把源码准备或构建启动写成MCP通过。历史installed-mcp文件观察为缺失，旧构建receipt仍在；没有声称该旧二进制已恢复或字节保持。原59次KKT验收不重跑，也不改变D的历史质量门。
+
+main的最新定点审阅固定在9b849ab60cb26677831b3fcac409317093e9585e，核对26份相关源码/文档。新增CellPopulation、执行journal和queue cost恢复可为cohort所有权提供工程结构；现有CLI的≤64维Q24仿射/标量SequenceReader并不是85→48→4 F32模型。研究、NDU/Bellman/plasticity数值树未因此更新，不能将这些入口视为新的训练收益或原生完整Actor证明。源码reset也不自动等于模型权重及动态Belief状态的联合回滚。详细差异见 `qualification/wsp_neuron_main_delta_20261220_6016`。
+
 ## 十、资源与恢复
 
 05:38 UTC 旧资源检查三 Kaggle 为 HTTP_ERROR，三 Colab 为 AUTH_KEYRING_LOCKED；原任务因此采用隔离 desktop CPU。07:26–07:27 UTC 新检查显示三个 Colab 全部 authenticated/ready=true，Kaggle 仍 HTTP_ERROR。ready 是入口 eligibility，不等于分配成功。
@@ -881,15 +959,19 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 
 控制接口超时和共享工作区重置后，三个 Library 包按原 SHA 恢复，GitHub head/tree 回读一致。未知启动使用原完整 payload 和原幂等身份对账；reused=false 如实保留。恢复文件和重读源码未计为新模型实验。
 
+12月20日纽约07:54实际刷新HeptaCompute标准evaluate入口，durable job成功、exit0，wall27.320秒。3个Colab账户authenticated且ready，3个Kaggle账户返回HTTP_ERROR；没有创建plan、分配runtime或启动模型。完整原stdout2,329字节SHA113f32ec034210d27c8f4280dbbdd9d46b149ffdc6eee725cfc0959b6ee664ce。
+
+本次hidden检查的完整必要输入即使把expected H换为完整/分域哈希，tar.gz再base64仍为812,668字节，超过现有Colab内联262,144字节上限，且尚未计loader。全部X85不能按大小筛掉部分状态；因此该有限本地核对有具体输入合同理由，并非宣称Colab不可用。云资格不等于实际分配。完整快照及保存回执见 `qualification/wsp_cloud_readiness_20261220T1254Z_6016`。
+
 ## 十一、交付及尚未闭合的目标
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定 B 权重求解与拒绝、同 BP4 起点的直接/训练完整 161 世界验证、一次五端点新 128 检验、其中四世界的保存值因果归因和全部 17 缺口世界的逐状态包络、精确 KKT 同字节与独立复核、Belief49/ACT64 修复边界、4,080 条曝光账本、Pocket 历史 62 行和 ACT394 谱系检查及六次实际模型前向、固定校准与真实 ACT 保存激活分析、原生支持/argmax/浮点头阶段 1 及全 71,433 状态阶段 2、D/T 精确稳定筛查及未决行 HIA 重放、MCP 回滚验证。
 
 本次还闭合了 17 世界的安全策略存在、854 行原环境真实隐藏表示捕获、2,241 行共享约束的只读精确编译、旧微小编辑盒的 10 个不可能见证、170 行增量 backup 与 19,160 项完整参考相等，以及新保存 head 消费者的实际构建和 10 调用 MCP 验收。父原训练行与 62 条历史观测的条件性时间排除也已完成，完整父 dataset 原件、19 条评分记录及 17 条实际 optimizer 成员现已重建；适用条件和剩余来源缺口见第 2.7–2.8 节。
 
-新增 HIA 34-limb 稳定筛查的合成域、完整 D/T 保存掩码资格和实际 12 调用 MCP 接入均已通过，包括预算 18 和预算 0 的完整恢复。联合 Q147 的原 SLSQP 在冻结 CPU 上限停止，没有返回候选；后续独立的一次必要外域 LP 及精确复核已证明当前固定标签在原 F32 预算内不可实现，随后原支持的一次精确零空间构造又排除了固定 H/terminal 的任意实数 WAIT 头；三个根保留 WAIT 的新安全闭包则已成立，详见 8.14–8.18。所缺31行真实H已捕获，2,272行新目标已冻结并独立证明在固定H/B和原R4预算内不可行（第8.19–8.20节）；新共享权重实现仍待完成。T的5,970行分批消费者已经完成实际构建、8调用MCP验收及部分执行后完整回滚。最新WISP已核对一手资料；Theta官方三臂实际完成，准确率85.12%→39.64%→58.75%，原首次forward前失败完整保留，详见3.1。两根完整C_K及16行原H捕取成功，新2,288行输入已冻结；joint Q/B与动作区域搜索推导见8.21–8.24。原生KKT最小修复完成59/59验收，历史D质量门保持，MCP消费入口继续集成，见9.1。
+新增 HIA 34-limb 稳定筛查的合成域、完整 D/T 保存掩码资格和实际 12 调用 MCP 接入均已通过，包括预算 18 和预算 0 的完整恢复。联合 Q147 的原 SLSQP 在冻结 CPU 上限停止，没有返回候选；后续独立的一次必要外域 LP 及精确复核已证明当前固定标签在原 F32 预算内不可实现，随后原支持的一次精确零空间构造又排除了固定 H/terminal 的任意实数 WAIT 头；三个根保留 WAIT 的新安全闭包则已成立，详见 8.14–8.18。所缺31行真实H已捕获，2,272行新目标已冻结并独立证明在固定H/B和原R4预算内不可行（第8.19–8.20节）；新共享权重实现仍待完成。T的5,970行分批消费者已经完成实际构建、8调用MCP验收及部分执行后完整回滚。最新WISP已核对一手资料；Theta官方三臂实际完成，准确率85.12%→39.64%→58.75%，原首次forward前失败完整保留，详见3.1。两根完整C_K及16行原H捕取成功，新2,288行输入已冻结并由实际必要外域及独立原字节重建证明固定Q目标不可行；joint Q/B、动作区域及单隐藏单元区间推导见8.21–8.26。原生KKT最小修复完成59/59验收，历史D质量门保持，MCP消费入口继续集成，见9.1。
 
-尚需闭合：将 17 世界已找到的安全闭包策略实现为共享权重并保留其他世界；Pocket4 父原 config／第三份 source-prefix／历史执行环境绑定、未来独立窗口及修改后的质量增益；ACT 到全局 utility 的目标连接；精确规划见证的原生接受、完整数值规划、真实 Actor 绑定和生产安装/采用闭环。Pocket4 的六次实际前向及保存 head 的真实 MCP 验收已完成，不能继续记为待重建。D 的五个局部退化和 T 的一好一坏根变化已经定位，但尚未由新参数修复。两个固定端点的新 128 比较、BP4 原生保存状态验证及 D/T 候选完整策略对账已经执行；负结果也不能删除或解释为已修复。原 F64 规划失败已由独立有理数构造解决连续内问题，旧失败记录不变。
+尚需闭合：将 17 世界已找到的安全闭包策略实现为共享权重并保留其他世界，先解决固定头已证不可行与第一层设计集数值来源差异；Pocket4 父原 config／第三份 source-prefix／历史执行环境绑定、未来独立窗口及修改后的质量增益；ACT 到全局 utility 的目标连接；已合格原生KKT与MCP消费者的真实接入、新表示的数值合同、完整数值规划、真实 Actor 绑定和生产安装/采用闭环。Pocket4 的六次实际前向及保存 head 的真实 MCP 验收已完成，不能继续记为待重建。D 的五个局部退化和 T 的一好一坏根变化已经定位，但尚未由新参数修复。两个固定端点的新 128 比较、BP4 原生保存状态验证及 D/T 候选完整策略对账已经执行；负结果也不能删除或解释为已修复。原 F64 规划失败已由独立有理数构造解决连续内问题，旧失败记录不变。
 
 当前证据支持受约束的直接权重修复，并要求同时比较训练与非权重控制；尚不能宣布当前交易模型未来收益提升或 WSP 全面替代 BP。
 
@@ -950,3 +1032,15 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 - qualification/wsp_complete_ck16_hcapture_20261218_6016：16行原Actor捕取、新2,288行身份与完整回收证据。
 - qualification/wsp_safe_action_cells_20261218_6016：可达性/保护条件、精确剪枝下界与数学静审。
 - qualification/wsp_native_kkt_qualified_root_review_20261218_6016：HIA真实KKT验收的root完整归档复核与远端绑定。
+
+12月20日新增复核入口：
+
+- qualification/wsp_closed2288_necessary_outer_20261220_6016：唯一必要外域LP、99支持精确分离、完整实际成本。
+- qualification/wsp_closed2288_independent_raw_review_20261220_6016：不使用编译RHS的原始权重/状态独立重建与首次protocol gate失败记录。
+- qualification/wsp_theta200m_paired_saved_output_20261220_6016：同10,000例三臂逐样本正确转换与类别退化。
+- qualification/wsp_x85_reconstruction_20261220_6016：真实输入身份、逐字mass/bank、公有特征重构和完整原件位置。
+- qualification/wsp_single_hidden_unit_intervals_20261220_6016：86维共享条带、严格边界、STOP等式和clip补充证明。
+- qualification/wsp_neuron_main_delta_20261220_6016：固定main提交26份相关源码/文档审阅。
+- qualification/wsp_primary_literature_update_20261220_6016：最新一手论文版本、训练边界与验证预算。
+- qualification/wsp_pocket4_current_status_20261220_6016：最新完整状态、原job和9,988字节adapter身份。
+- qualification/wsp_cloud_readiness_20261220T1254Z_6016：最新3个Colab ready、3个Kaggle HTTP_ERROR的原执行身份。

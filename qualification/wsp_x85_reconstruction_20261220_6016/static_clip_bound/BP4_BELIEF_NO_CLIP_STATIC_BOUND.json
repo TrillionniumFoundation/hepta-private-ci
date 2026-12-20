@@ -1,0 +1,42 @@
+{
+  "BP4": {
+    "bytes": 17592,
+    "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+  },
+  "L_exact": {
+    "decimal_display_only": "7.6050532246008515",
+    "denominator": "1073741824",
+    "numerator": "8165863721"
+  },
+  "claim": "For every real hidden vector with |h_j|<=1, the unchanged BP4 Belief row has |b_B+sum w_Bj*h_j|<=L<700. This remains true after arbitrary edits confined to first-layer parameters.",
+  "conditional_fp_claim": "If the separately reviewed 48-term head dot+b gamma100 absolute-error contract applies to the actual current implementation, |computed logit|<700. This file does not prove that arithmetic contract or any tanh/exp error bound.",
+  "conditional_gamma100_margin_below_700": {
+    "decimal_display_only": "692.39494677539903",
+    "denominator": "2251799813685223",
+    "numerator": "1559134812145433508"
+  },
+  "conditional_gamma100_upper": {
+    "decimal_display_only": "7.6050532246009359",
+    "denominator": "2251799813685223",
+    "numerator": "17125057434222592"
+  },
+  "ideal_margin_below_700": {
+    "decimal_display_only": "692.39494677539915",
+    "denominator": "1073741824",
+    "numerator": "743453413079"
+  },
+  "method": "Decode original F32 values into exact dyadic Fraction, sum 49 absolute values exactly; no dot product with a state is evaluated.",
+  "new_model_or_H_or_head_calls": 0,
+  "new_optimizer_or_candidate": 0,
+  "rounding_unit": {
+    "decimal_display_only": "1.1102230246251565e-16",
+    "denominator": "9007199254740992",
+    "numerator": "1"
+  },
+  "schema": "hepta.bp4-belief-no-clip-static-bound.v1",
+  "source": {
+    "belief_output_index": 3,
+    "joint_deploy_sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+  },
+  "status": "EXACT_STORED_COEFFICIENT_BOUND_PROVED"
+}
