@@ -1,22 +1,23 @@
 {
+  "schema": "pft.physical-ce.recovered-validation-record.v1",
+  "tests_passed": 3,
+  "returncode": 0,
+  "unittest_seconds": 1.261,
+  "outer_wall_seconds": 2.248058167999261,
+  "log_sha256": "9d7d445d4ec92d9aba0a1de0daad6aa412f9f60c5e8743d325382366799f8a6a",
+  "source_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+  "science_source_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
   "command": [
-    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python3",
     "-B",
     "-m",
     "unittest",
     "-v",
-    "test_q_refinement.py",
-    "test_owners.py"
+    "test_owner_registration.py"
   ],
-  "log_sha256": "9f8bc00fe8b5163c024f3711b1058e49b3bc19bd511d326bcee32c08890a075b",
-  "real_cache_loaded": false,
-  "real_provider_CLI_executed": false,
-  "remote_execution": false,
-  "returncode": 0,
-  "schema": "pft.physical.local-validation.v2-v4",
-  "scope": "Synthetic numerical/transport tests and immutable recorded v3 preparation receipts only; no true TRAIN/model/cloud execution",
-  "source_freeze_sha256": "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd",
-  "source_unchanged_during_tests": true,
-  "test_count": 12,
-  "wall_seconds": 2.123917025000992
+  "actual_execution_before_executor_reset": true,
+  "rerun_after_recovery": false,
+  "original_log_reconstructed_and_exact_SHA_verified": true,
+  "record_metadata_recreated_after_reset": true,
+  "scope": "Actual original local tests, not remote/model/real-cache work. Science test uses real controller init on synthetic metadata. Transport includes synthetic local owner and lifecycle children, pure fixed-evidence gates, and stubbed preparation boundary. All candidate runtime bytes and new test source bytes matched original pre-reset SHA."
 }

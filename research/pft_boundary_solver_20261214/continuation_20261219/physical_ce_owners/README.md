@@ -1,78 +1,15 @@
-# Two physical CE owners: science v2 numerical preparation repair
+# Physical CE owners：science v3 身份登记修复
 
-This revision is registered before its first real execution. Previous science v1
-files are preserved byte for byte in version_history/v1. The one real v3
-transport preparation failed the original Q residual gate before any owner,
-cloud job or key; it is retained as a failure, never a successful experiment.
+SOURCE_FREEZE：`20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6`。
 
-Source freeze:
+五份 Python 运行源与 v2 逐字相同。仅协议的 owner pair/key 和版本、失败证据改变；旧核心七文件精确保存在 `version_history/v2`。
 
-e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd
+v5 的真实 preparation 通过原 Q 门，但 coordinator 收到实际 cloud-v2 origin，而科学协议仍登记 cloud-v1，因而在创建 controller 目录前拒绝。两条命令已知以 0/1 退出且组停止；没有 owner、云 key/job。这不是云执行失败或训练结果。v3 显式登记实际已绑定的 cloud-v2；不会把它冒标为旧 origin，也不创建或替换资源。
 
-## Fixed problem and numerical repair
+TRAIN SHA、固定 64/32/16 子问题、128 features、完整 50,304 类归一化、rho/beta/原 trace 尺度、分片、alpha 域和停止门全部保持。原同 Q、最多五次 longdouble residual correction、首次过原 F64 门停止的准备规则未改。新 alpha 仍由两份新的 owner 响应驱动。小问题与完整问题分别报告，不读旧解、模型、calibration 或 final/test。
 
-Profiles remain full_cache (2048 training / 256 protected training / 846 writable
-classes) and colab_bounded (fixed first 64 / 32 / 16). All 128 features and the
-complete 50,304-class softmax normalization remain. The smaller problem is a
-separate objective; physical transport v4 registers only that smaller profile.
-TRAIN SHA, row/class order, rho=1e-6, beta=16, variance scaling and even/odd
-partitions remain unchanged. No model, calibration, final or old solution is read.
+`test_owner_registration.py` 的 3 项实际本地检查已通过，unittest 1.261 秒，外层 2.248058167999261 秒：真实冻结 guard/coordinator init 在合成 metadata 上接受新 pair，旧 v2 保持拒绝，新 v3 拒绝旧/未知 key。没有数组、owner、模型或 provider 调用。
 
-Preparation first executes the original D = -np.linalg.solve(Q,g0) on the same
-materialized F64 Q. Its exact original F64 gate remains:
+随后环境重连清空临时 checkout。运行七文件、新测试源和原日志都已按原 SHA 精确恢复；原日志 SHA 为 `9d7d445d4ec92d9aba0a1de0daad6aa412f9f60c5e8743d325382366799f8a6a`。恢复没有重跑测试；`LOCAL_VALIDATION.json` 明示其记录元数据为重建。旧数值回归属于 v2 历史，不重新标成新实跑。
 
-    norm(Q @ D + g0) <= 1e-8 * max(1, norm(g0))
-
-An original direct pass is returned byte for byte and does not import SciPy.
-Only a finite failing direct result can enter refinement. Factor that same Q
-once with installed SciPy LU. Compute residual Q_LD D_LD + g_LD in longdouble,
-solve its negative using that LU after F64 conversion, and add the correction
-in F64. Stop at the first original-gate pass; at most five corrections. No
-best-later-iterate selection, changed tolerance/ridge/operator/subset, alpha
-solution or quality tuning is involved. Insufficient longdouble precision,
-failed/nonfinite operations or five failing gates reject the proposal.
-
-The prior registered read-only diagnostic result SHA is
-4533532b11f1c408f337b165d15c8d7735d3128bdc136e322403af445e51917b.
-It observed condition number about 8.34e8, direct residual 5.2936711695621166e-8
-against the unchanged gate 4.3195969151363185e-8, and the first same-Q correction
-residual 3.063241491130381e-8. These prior observations motivate this implementation;
-they do not predeclare a successful new run or a rigorous forward-error bound.
-
-Q_PROPOSAL_INPUTS_AND_ITERATES.npz retains exact Q, g0, the original direction,
-and every completed correction/direction. Q_PROPOSAL.json retains all residuals,
-array identities, accepted step or failure, actual versions and measured costs.
-PREPARATION.json binds this artifact on success. Rejection writes a partial
-trace and PREPARATION_FAILED.json before raising; no owner packet is written.
-All output files are create-only. The complete preparation timer includes
-input formation, imports, all attempted steps and artifact serialization;
-smaller factorization and per-step timers have explicit scopes.
-
-## Unchanged fresh owner feedback
-
-wire.py, owner_worker.py, coordinator.py and build_colab_task.py are byte-identical
-to v1. NumPy remains the sole owner numerical dependency; only central failing-
-direct preparation conditionally imports SciPy. No environment is installed or
-modified by this package. Six unnormalized sums and counts are aggregated using
-global N/M and one ridge term. Later alpha values depend on two fresh verified
-responses. Missing/stale/duplicate/failed/unknown responses cannot advance them.
-Preparation never computes alpha or loads a saved optimum.
-
-No whole-head/global optimum, new holdout, privacy, autonomous decentralized
-training, distributed speedup or full-LLM inverse conclusion follows here.
-
-## Validation and deployment
-
-The final 12 local tests passed: five original objective/normalization/feedback/
-transport checks plus seven numerical-repair checks. New cases cover bitwise
-direct acceptance, first-pass stopping, five-step rejection, no extra LD
-precision, correction exception, nonfinite direct output and failed-main trace
-retention without owner packets. LOCAL_VALIDATION.json and .txt contain the
-final frozen-source receipt. No real cache, model, CLI or remote task was run.
-
-Root deploys the six sources and SOURCE_FREEZE into a new bundle and uses the
-separately frozen physical transport v4. Before any new command it checks the
-original exact nine-event ledger, known preparation exit 1, stopped group,
-fixed stderr and absence of owner/cloud keys/jobs. An unknown job cannot pass.
-Old outputs and bundles are never reused. Detailed v1 CLI examples are retained
-only in the history README; their old science hash is not valid for v2.
+root 审阅后部署六源和 SOURCE_FREEZE，搭配 transport v6 从新输出重新准备。旧 packet、响应和输出不复用。本地契约通过不预先证明真实两主机求解、全参数逆解或训练加速。

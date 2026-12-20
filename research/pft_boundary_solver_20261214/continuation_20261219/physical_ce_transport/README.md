@@ -1,41 +1,31 @@
-# Physical CE transport v5：已退役原任务与预先绑定的新 CPU
+# Physical CE transport v6：owner 登记与已知 v5 失败准入
 
-本版只改变 transport 的前驱准入和固定运行身份。Science v2 六源及清单逐字不变，SOURCE_FREEZE 仍为 e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd。v4 的 18 份顶层文件原样保存在 version_history/v4；其旧运行输出、账本和失败不被覆盖。本版尚未远端执行或推送。
+Science freeze：`20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6`。Transport freeze：`12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702`。
 
-## 为什么另建 v5
+## 失败事实及修复范围
 
-v4 的真实准备已通过原 Q 残差门，ROG owner0 完成 round0。唯一 Colab run 本地命令以 returncode 2 结束，原 stdout 精确为 IntegrityError / fixed_cloud_runtime_no_longer_exists；未取得 owner1 结果。后续只读 inspect-key 仍见原 submit 整对象 queued、submit_attempts 0、dispatch / worker / receipt 全为空。root 随后按原 job 身份请求取消，原适配器只执行 queued 分支的本地事务，返回 cancelled、local_only_cancel true。
+v5 真实 preparation 成功，controller init 随后以 exit 1 抛出 `ValueError: unregistered owner pair`。实际绑定是 cloud-v2，科学协议却仍登记 cloud-v1。原 STOP SHA 为 `f8fc650a68ea927269370bbcb9748e21b10a02fb7e2720a683aaa4681ac3bffc`；原 1,418 B stderr SHA 为 `f295832497e00fccafa108ae519ee2551a336cd4393589e326fbf0e3afa24373`。
 
-这证明的是该固定原 job 没有 claim / dispatch 且已本地退役。cloud_execution_stopped=false 在此不是未结束云任务的成功凭证；它来自没有云 receipt。不能把本次特定证据扩大成任意 unknown 任务可重放。
+原 15 个事件准确记录两条本地命令（exit 0/1）、两个已停止进程组、零 owner、零云 key/job。它是已知本地登记失败，不是云任务失败、unknown 重放资格或训练结果。先前 v5 审阅遗漏了真实 init 的跨协议配对；原审阅保留，本版用真实入口回归和前置 gate 关闭该具体缺口。
 
-## 新命令之前的强制门
+Science v3 只修正明确资源登记及版本证据，五份 Python 计算文件逐字不变。v6 新增 `verify_science_owner_registration`，在任何命令前将实际 transport provision origin 与已核 SHA 的科学 pair/key 比较，后续 coordinator 原检查仍保留。
 
-PROTOCOL.json 固定原 v4 的 32 份必要证据：STOP、完整 49-event LEDGER、8 条命令的 RECEIPT / stdout / stderr、旧三份 v3 前驱记录、已生成 Colab source、原键观察及取消回执。完整 123 成员 archive 的 SHA 也保留作归档定位。
+`verify_failed_controller_predecessor` 固定 v5 的 14 份原始证据：STARTED/STOPPED/LEDGER、两条命令的 INTENT/RECEIPT/stdout/stderr，以及 PREPARATION/PROBLEM/Q_PROPOSAL。核验完整 15-event 规范链、原 argv/source、明确退出和停止、原错误、空云身份、成本及旧准备记录。它不重新计算 Q，也不使用旧 packet 求解。
 
-supervisor 首先核所有原字节、规范事件链、8 组 intent / PID / receipt / 原 argv 身份、raw stream 与成本、所有本地组已知停止、前七条 return 0 和末条 return 2、精确最后错误。source/transport/training 身份和旧 v3 的九事件失败准入继续绑定。按原代码和 adapter payload 重新算提交身份，核唯一原 key / job / payload / code / endpoint / kernel / session / remote_dir。
+原 v4 的 32 份证据、49-event/8-command 退役门和同一 CPU 的 create/bind 门仍完整执行。历史 v4/v5 science 单独固定为旧 e04bd…，不误用当前 science 身份。新 v6 输出、run ID 都固定且 create-only；历史证据被复制，新问题重新准备。
 
-然后原 submit 与 inspect 的 job 必须整对象相同，queued0；取消必须相同身份、cancelled0、local_only_cancel true、无 dispatch / worker / receipt，其他字段仅允许本地取消所需变化。任何 hash、数量、状态、身份或链差异都在新命令前停止。
+## 执行和成本边界
 
-## 新 CPU 已由 root 创建和绑定
+仅使用现有 `pft-ce-ray-53fa14228509-cloud-v2` CPU，四项 profile/endpoint/kernel/client-session 绑定保持。每轮 inspect-key 必须证明新 round key 不存在且绑定相同。允许分支仍只有 inspect-key、submit、run、fetch；没有 manage/create/bind/cancel/status、自动资源替换或未知重放。
 
-只接受 key pft-ce-ray-53fa14228509-cloud-v2。root 的原 CREATE / BIND 回执均固定 SHA，并要求创建和绑定实际完成、owned_runtime / owned_kernel true、各一次提交、CPU NONE / STANDARD / DEFAULT 的请求与实得一致、旧 resource contract 不变。
+原 wrapper/解释器/dispatcher/release 闭包、WNOWAIT 保留 leader、最后 wait4、信号延后至 cleanup/receipt 的源码保持。样本、数值目标、gate、预算和 alpha 求解规则未改变。新 run ID 为 `pft-phys-twoowners-53fa-v6`，目录尾名为 `physical_ce_transport_run_v6`。
 
-四项运行绑定直接固定在协议中。run session_id 必须取 bind 的 client_session_id，不是 server_session_id。首次和每轮 inspect-key 都须匹配这四项；不可从新的观察静默接受替代 runtime。
+v5 两条命令 wall 合计 1.7380234519951046 秒、CPU 合计 1.498519 秒；supervisor 会话 wall 1.9247838729061186 秒、自身 CPU 0.162880719 秒。内部准备 wall 0.831710014026612 秒/CPU 0.772803801 秒属于外层准备命令的子区间，不能重复相加。v5 初始部署和 v4、v3、Q 诊断、原键取消、CPU create/bind 等既往成本继续单列。没有把未测 provider 费用、完整云 CPU 或 TCP 字节写成零。
 
-调度器不能调用 manage、create、bind、authorize、release、cancel 或 status。实际 CLI 子进程仍为原 shell wrapper；wrapper / system Python / dispatcher / selected release 五源、原 payload、fresh receipt、fetch、unknown handling 与 v4 相同，不改 installed 文件。
+## 实际检查、恢复与部署
 
-## 新执行与成本
+43 项本地 transport 检查通过（原 36 项加新 7 项），unittest 9.539 秒、外层 10.951293903002806 秒。新用例检查精确正例、缺失/变字节、重新绑定 fixture hash 后仍拒绝 unknown/未停止组/额外派发/错误退出/成本篡变、错误 stderr、历史身份冒换、配对错误及完整 prepare 前缀到首条准备调用边界。后者用 stub；原套件另包含合成 owner 的本地子进程，不是物理两主机实验。
 
-新 run ID 固定 pft-phys-twoowners-53fa-v5，新输出固定私有任务根下 physical_ce_transport_run_v5，create-only。先通过前驱及 CPU 两个门，再复制证据并从真实 TRAIN 重新准备、重新执行 ROG owner0、提交 owner1。旧 owner0 的结果只保留在旧账本，不复用。每个后续 alpha 仍由两份 fresh owner 回执驱动，科学问题仍是同一 64 / 32 / 16 小问题。
+环境重连随后清空了临时 checkout。全部运行源、两个新测试及原日志已逐 SHA 精确恢复；原 transport 日志 SHA 为 `972237234b0f72966440372d92925ac40a9a7826198bcfcdefd4034c73005318`。恢复没有重新执行这些检查。`LOCAL_VALIDATION.json` 明示重新整理的记录元数据，历史核心源/原 36 项记录保存在 `version_history/v5`；完整旧提交仍可由固定 Git f0680c8beb900e3456a586760edafe43c32f1bf4 取得。
 
-整体 1,800 秒；owner / preparation / controller 为 1 GiB、120 CPU / wall 秒、单线程；CLI 2 GiB 与 metadata 60 / run 180 秒。WNOWAIT 保留 leader、最后 wait4、pending signal 延后到 cleanup / receipt 的实现逐字保留。
-
-旧 v3、Q 诊断、v4 八条命令及未复用 owner0、原键观察 / 取消、新 CPU create / bind、初始部署和本次运行分别留成本。管理回执中的 wall 保存在准入事件，不能与嵌套部署耗时重复相加。新 supervisor 总计只统计自己的新命令；未提供的完整云 CPU 仍明确缺失。
-
-## 本地复核与部署
-
-test_v5_predecessor.py 只读固定回执，不调用 CLI / 模型 / 真训练数据；包括精确正例，重新绑定测试 hash 后仍拒绝 unknown、额外事件、未停止组、错误身份、派发痕迹、未退役原任务、假 CPU 绑定与 server/client session 混用，以及准入失败前零命令检查。
-
-    python -B -m unittest -v test_transport.py test_v4_predecessor.py test_v5_predecessor.py
-
-实际本地结果见 LOCAL_VALIDATION.json / .txt；不是远端成功声明。root 先核 TRANSPORT_SOURCE_FREEZE、supervise.py 和既有科学六源，再从持有的 PTY 首次启动。LAUNCH_ARGV_TEMPLATE 只允许替换已部署 transport / science 目录；新 run / out 已写定。所有前驱和 CPU 回执在原 ROG 路径已存在，不需要新管理动作。
+root 审阅运行源、独立 review 和 ZIP 字节后，按 `LAUNCH_ARGV_TEMPLATE.json` 首次派发。只替换两个已确认的部署目录占位符；本次没有 provider/model/真实缓存求解或远端 launch，不预报 v6 成功或分布式加速。
