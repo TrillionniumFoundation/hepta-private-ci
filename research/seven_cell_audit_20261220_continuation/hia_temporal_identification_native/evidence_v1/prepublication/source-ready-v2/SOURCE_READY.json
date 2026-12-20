@@ -1,0 +1,105 @@
+{
+  "change": "Before exec of source_capsule.py, stdlib verifies external manifest SHA and exact helper SHA/size. Algorithms, generated HIA and fixture protocol unchanged.",
+  "changed_files": [
+    "build.py",
+    "verify_native.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "format",
+        "--no-cache",
+        "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/hia_temporal_identification_native/build.py",
+        "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/hia_temporal_identification_native/verify_native.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "E4,E7,E9,F,I",
+        "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/hia_temporal_identification_native"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "format",
+        "--no-cache",
+        "--check",
+        "/workspace/scratch/1d6dbe589671/hepta-research/research/seven_cell_audit_20261220_continuation/hia_temporal_identification_native"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "files": {
+    "CONTRACT.md": {
+      "bytes": 5796,
+      "lines": 117,
+      "sha256": "4abff4a19fe4bab7b022a8a94e5fab107ac42140559c84c3fa97f485d775437d"
+    },
+    "README.md": {
+      "bytes": 4502,
+      "lines": 90,
+      "sha256": "23c3ae4a643614d076c20ebd06756185987f94a523a3d5bb85fe4e5d55619c91"
+    },
+    "build.py": {
+      "bytes": 9181,
+      "lines": 232,
+      "sha256": "599733dd504573880df4909f834a8127dd52b05e2055fa99c28176743d7e5d38"
+    },
+    "emitter_ops.py": {
+      "bytes": 3315,
+      "lines": 100,
+      "sha256": "049d6d16f8322f49069b76a36c06df3de998c7fb2bc791211446fa13404d7633"
+    },
+    "generate_source.py": {
+      "bytes": 8163,
+      "lines": 256,
+      "sha256": "e204f8d612ed6e47e5645f53d9fd54ed2e792e78f6829138bb5d20def149585c"
+    },
+    "limb_emitter.py": {
+      "bytes": 8529,
+      "lines": 241,
+      "sha256": "8f9d0031c917920c520a5f55ced0083ccf833fe35a1bea28c340d45b10a78208"
+    },
+    "native_runtime.py": {
+      "bytes": 4826,
+      "lines": 124,
+      "sha256": "2a2fde0fcd32f496b76ca97b430fd1e71828b43040ce1604c48855d64af0fa81"
+    },
+    "protocol.json": {
+      "bytes": 2818,
+      "lines": 30,
+      "sha256": "242c6fc7638cdf03f37e58263bd0d7abffde435db26fd4ba801de0446cf237e6"
+    },
+    "source_capsule.py": {
+      "bytes": 2939,
+      "lines": 98,
+      "sha256": "4f7b72571335f13037e6bdf6848175b1c7863f8022a93c36a0f3a3f40a9fe916"
+    },
+    "temporal_identification_q8.hepta": {
+      "bytes": 56236,
+      "lines": 1533,
+      "sha256": "50d631964341838f8c994a9e8a563654a2a427dad0668d5721a5352ecd09970c"
+    },
+    "verify_native.py": {
+      "bytes": 10597,
+      "lines": 252,
+      "sha256": "7e1bea4e24b034cd361ba02023b13fe5daaee8c6ecdaac2d6fba338827a34023"
+    }
+  },
+  "fixture_generation_calls": 0,
+  "hia_static_frontend": "PASS unchanged from v1",
+  "native_builds": 0,
+  "native_calls": 0,
+  "python_ast": "PASS",
+  "ruff_sha256": "fb2f2e382a5a9d4fa90bd76e9f7170a035f36a7ca69e2c63c6f1b137196d423b",
+  "status": "SOURCE_READY_NOT_BUILT",
+  "supersedes": "/workspace/scratch/1d6dbe589671/continuation_20261220/hia_temporal_identification_native/source-ready-v1/SOURCE_READY.json"
+}

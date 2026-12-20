@@ -1,0 +1,54 @@
+--- before/build.py
++++ after/build.py
+@@ -36,9 +36,19 @@
+         source_pin=args.source_pin,
+     )
+     helper_path = source / "source_capsule.py"
++    manifest_bytes = args.manifest.read_bytes()
++    if hashlib.sha256(manifest_bytes).hexdigest() != args.source_pin:
++        raise ValueError("external manifest pin before helper execution")
++    helper_entry = json.loads(manifest_bytes)["files"]["source_capsule.py"]
++    helper_bytes = helper_path.read_bytes()
++    if (
++        hashlib.sha256(helper_bytes).hexdigest() != helper_entry["sha256"]
++        or len(helper_bytes) != helper_entry["bytes"]
++    ):
++        raise ValueError("helper source pin before execution")
+     helper = ModuleType("wide_build_capsule")
+     helper.__file__ = str(helper_path)
+-    exec(compile(helper_path.read_bytes(), str(helper_path), "exec"), helper.__dict__)
++    exec(compile(helper_bytes, str(helper_path), "exec"), helper.__dict__)
+     capsule = None
+ 
+     def command(*argv):
+--- before/verify_native.py
++++ after/verify_native.py
+@@ -1,6 +1,7 @@
+ """Frozen 38-call native qualification against an independently derived oracle."""
+ 
+ import argparse
++import hashlib
+ import json
+ import struct
+ import sys
+@@ -48,9 +49,19 @@
+         planned_native_calls=38,
+     )
+     helper_path = source / "source_capsule.py"
++    manifest_bytes = args.manifest.read_bytes()
++    if hashlib.sha256(manifest_bytes).hexdigest() != args.source_pin:
++        raise ValueError("external manifest pin before helper execution")
++    helper_entry = json.loads(manifest_bytes)["files"]["source_capsule.py"]
++    helper_bytes = helper_path.read_bytes()
++    if (
++        hashlib.sha256(helper_bytes).hexdigest() != helper_entry["sha256"]
++        or len(helper_bytes) != helper_entry["bytes"]
++    ):
++        raise ValueError("helper source pin before execution")
+     helper = ModuleType("wide_verify_capsule")
+     helper.__file__ = str(helper_path)
+-    exec(compile(helper_path.read_bytes(), str(helper_path), "exec"), helper.__dict__)
++    exec(compile(helper_bytes, str(helper_path), "exec"), helper.__dict__)
+     capsule = reference = native = None
+ 
+     def append(name, value):
