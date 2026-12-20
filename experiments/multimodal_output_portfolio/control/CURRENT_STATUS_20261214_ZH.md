@@ -1,8 +1,12 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [0e0507b3](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0e0507b38fb2d04a60d9d01c328088b4a2c35aae)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本次状态更新前已推送 [1ebd778e](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1ebd778eae764e9e8aa24dcafd5bd9b736cdf1f7)，新整包工程门固定产品源码 `230a08cd239560cfb8340f0e3c2912bb8752e0aa`。正常最新读取的 main 为 `47601b765ac1f6831bb0403a64cb42200729850b`，其相对历史盘点基线45f4的增量已单独审阅。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时准备、排队和未知，实际后继结果以下文与原件为准。原件运行时日期及版本字符串原样保存。
 
 ## 最新实际更新
+
+[同权重F32配对路径与底线审阅](continuation_20261217/f32_paired_law_floor_v1/REPORT_ZH.md)已完成：原/新八树584路径的联合TV=19/2048，新基线原32底线只保持30项，P08_25和P12_05两项video违约完全由law变化产生。完整旧59/新48归档、同677d权重与全部叶概率已由[独立46,889项保存数据核](continuation_20261217/f32_paired_law_floor_v1/independent_peer/PEER_ZH.md)闭合。ROOT原1,893核及输入绑定局限原样保留。新增[计数稳定半径证明](continuation_20261217/f32_paired_law_floor_v1/COUNT_STABILITY_ZH.md)与675项节点数据核：3处计数变化对应旧/新分界并列；P50域准入不能替代law复现或质量约束。证明独立审阅另续。
+
+[八根F32初值诊断](continuation_20261217/f32_initial_diagnostic_v1/CONTRACT.md)已完成ROOT和[35项独立静态审阅](continuation_20261217/f32_initial_diagnostic_v1/independent_peer/PEER_ZH.md)，执行前补回原no_grad上下文，保留旧稿差分。14数据/完整677d、源7a879/输入d3f3均已正常HeptaRuntime写入，checkpoint另由file_info完整核验；[ROOT staging回执](continuation_20261217/f32_initial_diagnostic_v1/ROOT_STAGING_RECEIPT.json)保留原最后chunk超时和同ID/offset原字恢复。此版为STAGED_NOT_EXECUTED，实际进程尚未启动。新的正常资源发现有两项Colab CPU ready，但当前部署的私有input及所需资源协议仍未实现，正推进独立合法扩展；此次窄诊断使用已核验原desktop环境。
 
 [严格比值下的Hamilton精确局部凸包](continuation_20261217/hamilton_local_hull_v1/HAMILTON_LOCAL_HULL_ZH.md)及[独立终审](continuation_20261217/hamilton_local_hull_v1/independent_peer/INDEPENDENT_PEER_ZH.md)已完成：五动作reserve-one D16、max/min<21时，sum n=16、1<=n_i<=10、2n_i+n_j<=22的50顶点恰为A=(10,2,2,1,1)与B=(9,4,1,1,1)的排列。闭式成本、显式dual和严格21反例均核；全部1365正整数表、3125整数成本+4有理成本、25381位词向量的21组纯数据核通过。此为新局部类，不追认旧F32后端或共享115参数跨节点可达；[HIA count准入核](continuation_20261217/hamilton_count_guard_hia_v1/root_runtime/REPORT_ZH.md)已完成53操作源码与512案例准备，保存baseline72节点全在P。四artifact及context完成，唯一candidate原操作终态未知；尚无原生证明／执行，未创建替代任务。
 
@@ -24,7 +28,7 @@
 
 主调用链审计同时推进[Agentd返回时租约复核修复](continuation_20261217/agentd_context_lease_return_v1/CONTRACT_ZH.md)：在awaited core读取完成后再次验证同绑定key的当前租约，并在registry锁内采样时间；不宣称原发布期限跨await原子保持。已审两处生产修改和两项隔离回归，新增[固定3605源码的whole-crate工程门](continuation_20261217/agentd_context_lease_actions_v1/CONTRACT_ZH.md)，正常push已触发run50544147317/job155958411826，[正常实际终态](continuation_20261217/agentd_context_lease_actions_v1/actual/ACTUAL_STATUS_ZH.md)已全部成功：CLI build→完整Agentd just test→scoped fix→fmt。[完整保存数据验收](continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/REPORT_ZH.md)已闭合：1,658成员/1,652manifest、53命令及6×210源快照全核，JUnit349通过，nextest另6skip，30必需叶含2项新增回归齐。after_fix无改动，fmt唯一977B hunk经独审和ROOT当前前像全文正反核后应用；postprocessed_content_tested=false保留。数学上新增[共享参数可行步及反馈零空间](continuation_20261217/feedback_parameter_feasible_step_v1/FEEDBACK_PARAMETER_FEASIBLE_STEP.md)，明确输出可行方向还须属于原参数Jacobian的像，并给二阶底线/目标误差条件及正核非负传播条件。
 
-103份完整保存数据的[独立GitHub CI验收](continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/actual/REPORT_ZH.md)已实际完成：run50548295509/job155971400931、19,565项通过，数据固定fe669的两份XZ。103件35,347,143B、24树/1,824媒体段、三权重与32底线核验通过；REPORT/FINAL已从正常日志完整收齐并做188项ROOT交叉核验。它不重新调用模型或重评分target。H正常source写入仍以审计服务不可用明确拒派，file_info恢复只证明读取可用；原H任务未stage、未启动。CI使用独立readonly GitHub执行环境，其进程限制不冒称H的MemoryMax/CPUQuota。
+103份完整保存数据的[独立GitHub CI验收](continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/actual/REPORT_ZH.md)已实际完成：run50548295509/job155971400931、19,565项通过，数据固定fe669的两份XZ。103件35,347,143B、24树/1,824媒体段、三权重与32底线核验通过；REPORT/FINAL已从正常日志完整收齐并做188项ROOT交叉核验。它不重新调用模型或重评分target。该历史H任务当时因审计服务不可用而未stage、未启动；后继八根初值诊断的正常写入已恢复并另有完整staging回执，见本页最新更新。CI使用独立readonly GitHub执行环境，其进程限制不冒称H的MemoryMax/CPUQuota。
 
 ## 研究结论与可实现模型
 
