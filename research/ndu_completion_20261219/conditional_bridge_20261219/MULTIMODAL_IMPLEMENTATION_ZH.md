@@ -47,6 +47,8 @@ P_\omega(dS',dR,dC,d\Delta\tau,dF\mid S,a),
 
 本表的生成接口存在于研究基线 `aa7b639a`。`main` 与该研究分支分开演进，不能把研究分支上已接通的独立 CLI 描述为已在 `main` 普通 Agentd 启动中启用。已核对的主线快照为 `e793edc221216de8916d17c0db8ed7bd7458cb2d`，差异与阅读范围见 [MAIN_FOLLOWUP_20261220_ZH.md](../online_scoring_followup_20261219/MAIN_FOLLOWUP_20261220_ZH.md)。
 
+后续固定快照 `2ac92f4b` 新增实际 head 文件加载、Linux 程序身份和 SequenceReader provider，经原有 feature V2/FinalUse/worker 执行实际 Q24 序列评分。完整新实现与测试源码已读，未在本轮重新测试该 main。它没有调用 encoder、GPU 或生成 decoder；需要把真实多模态特征来源、内容敏感 critic 和当前输出候选接入同一状态。详见 [主线 provider 跟进](../online_scoring_followup_20261219/MAIN_SEQUENCE_PROVIDER_20261220_ZH.md)。
+
 ## 3. 训练时要更新什么
 
 建议将参数分为 encoder/fusion `phi`、实际生成器/adapter `omega`、资源 actor `eta` 和 value / transition estimator `psi`。原始 NDU 的偏好形成控制 `nu` 是运行控制，不是网络权重的另一名称。当前字符实验改变生成器 logits；真实 Qwen 引导实验保持基础网络权重不变。两者分别回答不同问题。
@@ -63,6 +65,8 @@ P_\omega(dS',dR,dC,d\Delta\tau,dF\mid S,a),
 ### 一般递归 NDU 与两个明确特例
 
 一般标量 BSDE 的 HJB、encoder/生成器/资源策略的完整局部梯度以及状态反馈链已在 [GENERAL_RECURSIVE_NDU_ZH.md](GENERAL_RECURSIVE_NDU_ZH.md) 推导并用两套解析家族核对。递归对偶权重同时包含 `f_y` 与 `f_z`，扩散梯度还包含完整 `Q` 项。连续前向系统必须与实际生成机制一致，离散 token 需要自己的轨迹概率或递归算子；不能将 Brownian 公式直接贴到任意 token controller。以下两条路线是一般目标的具体选择。
+
+[离散递归实现](discrete_recursive_20261220/THEORY_ZH.md) 给出了非零 `f_y/f_z` 的二元隐式目标、全域单调准入、预算内当前候选交付及概率归一化的完整梯度，三组各 151,329 个策略独立对照通过。[连续极限研究](continuous_limit_20261220/THEORY_ZH.md) 另对明确 Bernoulli Euler 族证明条件性收敛与数值精度要求。二者分别解决离散目标与连续近似的接口；当前没有全词表多结果算子或神经参数梯度收敛实验。
 
 原主文的 `f - lambda L - delta Y` driver 对应带前向偏好形成状态的折扣期望目标。若沿这条路线，学习任务收益、形成动态及其费用，并使用该目标自己的 Bellman/BSDE 语义。
 
@@ -107,6 +111,6 @@ HIA 有用的第一层是 bounded state、预算可行域、候选动作比较�
 
 对控制核，应把数学目标固定为同一个参考实现，并验证近似概率、定点值与算术误差在动作间隙内是否保持决定，见 [HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md)。对于一般大模型，HIA 语言本身既不会给出未知生成核，也不会消除非凸优化或数据识别问题。
 
-本轮另已实际编译并核验一个 [四候选 HIA 选择器](../hia_portfolio_kernel_20261220/PLAN.json)：52 个 Core 操作，执行预算可行性、允许掩码、无符号定点价值和确定并列规则。独立 machine-model 验证通过，收回的原生共享库在根代理的 376 例独立实际调用中全通过。它让控制层的一个边界清楚的小核可落地；尚未部署到普通生成入口，也没有测得净提速或神经训练结果。这个核接收的价值和费用必须已经按上游真实模型校准，不能由原生正确性反推估计值正确。
+本轮实际编译并核验了 [四候选 HIA 选择器](../hia_portfolio_kernel_20261220/REPORT_ZH.md)：52 个 Core 操作，执行预算可行性、允许掩码、无符号定点价值和确定并列规则。独立 machine-model 验证及六项完整原件已经保留；正式评估已终态，完整逐案例测量文件的读取仍受原请求 unknown 状态阻断。旧 root 的 376 例实际调用观察全通过，但其本地原件在环境中断后丢失，已披露；另有完整保留的 [17 状态 Bellman 原生接口检查](../hia_portfolio_bridge_20261220/README_ZH.md)。这个核尚未部署到普通生成入口，没有净提速或神经训练结论。上游价值和费用仍需由实际模型校准，不能由原生正确性反推估计值正确。
 
 下一项能改变根目标状态的验收，是在同一任务上真正生成至少两种相互约束的自然媒体，更新实际共享生成参数，并用同数据、同预算的 static / greedy / 期望效用 / NDU 对照展示结果。必须同时保留内容质量、跨模态一致性、完成率、各类真实成本和失败。只增加通道名称或更换内核语言，不会关闭这一项。

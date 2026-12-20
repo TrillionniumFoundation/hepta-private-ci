@@ -8,6 +8,8 @@
 
 ## 现有实现与本轮修复的研究缺口
 
+主线进一步核对到固定快照 `2ac92f4bc93dca813b7954177371a08df951ebb1`：相对前次 e793edc2，新加实际参数 artifact loader、Linux 程序身份与 SequenceReader provider，经既有 V2 plan、FinalUse、worker 和 WAL 消费不可变序列，共 3 提交、9 文件、1,414 新增行。它推进了真实序列评分接口，仍明确是 CPU Q24、score-only、no-encoder、no-gpu；没有加入多模态 decoder 或普通 Agentd 的统一启动路径。该增量已读源码和测试定义，本轮未在新 main 运行测试，详见 [MAIN_SEQUENCE_PROVIDER_20261220_ZH.md](../online_scoring_followup_20261219/MAIN_SEQUENCE_PROVIDER_20261220_ZH.md)。
+
 现有 completion solver 已连接 owner、同步 worker、异步 AppServer 和独立 native generation CLI。旧文档中“只有求解器测试、尚未接到 worker”的判断已经过时。但当前 native profile 用字段存在/非空得到的 `field_mask` 作为 Bellman 状态，同一组字段下不同内容仍会合并为同一控制状态。普通 intelligence/context 入口与独立 generation CLI 也尚未统一。
 
 上述调用链属于固定研究基线 `aa7b639a`。主线跟进到固定快照 `e793edc221216de8916d17c0db8ed7bd7458cb2d` 后，研究分支中的 `codex-rs/hepta-infer-worker-host/src/native_generation.rs` 与 `codex-rs/hepta-ndu/src/generation_completion.rs` 两个同名路径仍未加入。主线新增的 feature plan V2、持久执行和实际 SequenceReader 数值测试源码有独立价值，但没有自动接通这条生成路径；核查范围见 [MAIN_FOLLOWUP_20261220_ZH.md](../online_scoring_followup_20261219/MAIN_FOLLOWUP_20261220_ZH.md)。另一个接入差异是该研究版 native `Emit` 仍会调用模型重新生成；内容 critic 的“当前候选停止价值”必须与实际封存载荷绑定，或者把最终再生成明确计入独立随机核。
@@ -109,6 +111,10 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 ## 动态组合与 HIA 的新增接口
 
+[有限事件递归 NDU](discrete_recursive_20261220/THEORY_ZH.md) 定义了非零 `f_y`、`f_z` 的二元隐式算子、统一根唯一性和单调性条件、硬预算、当前已有候选的停止障碍与完整局部梯度。三个合成问题各枚举 151,329 个完整策略，DP 最大差异 1.33e−15；35 个算子与 21 个组合梯度坐标的差分最大误差分别为 1.67e−10、1.81e−10。反例保留了“根唯一但不单调”、多根、漏概率归一化和漏 encoder 闭环状态链等问题。首次临时原件丢失后，恢复源作为新 revision 先发布于 `78ded169`，随后独立运行并完整保存新结果；没有冒充原字节恢复，详见 [恢复记录](discrete_recursive_20261220/RECOVERY_ZH.md)。
+
+[连续极限资格](continuous_limit_20261220/THEORY_ZH.md) 对另一个明确的 Bernoulli Euler 族证明单调稳定性、局部一致性和光滑 HJB 解条件下的价值误差界。概率统一远离 0/1、driver 导数有界、网格满足比较条件时，一般偏斜事件得到 O(sqrt(h)) 界；全域对称事件改善为 O(h)。预先封存源码后执行的六个已知 Fourier 算例观测到约 0.498–0.502 阶和 1.0001 阶；独立二项聚合差异不超过 7.99e−15。它没有把固定 text/image 候选跳跃解释成 Brownian 小步，也不从价值收敛推断神经梯度收敛；[独立审阅](continuous_limit_20261220/REVIEW_ZH.md)保留完整假设。
+
 [GENERAL_RECURSIVE_NDU_ZH.md](GENERAL_RECURSIVE_NDU_ZH.md) 把同一前向生成过程与一般标量 BSDE 接起来，给出有明确适用条件的 HJB 验证和局部参数梯度。递归权重满足 `dΓ=Γ f_y dt+Γ f_z dW`；encoder 初值、漂移、扩散、策略反馈以及直接效用依赖均保留。两套独立解析家族分别检查 32 和 48 个参数坐标，伴随与独立导数的最大误差分别为 3.42e−14 和 1.67e−15。它区分条件效用平均与跨 context 的全局 CE，也说明固定时域公式不能直接忽略参数相关停止边界。这里核验的是已知系统的梯度，没有新增神经训练或全局最优权重求解结果。
 
 [MERTON_RESOURCE_ALLOCATION_ZH.md](MERTON_RESOURCE_ALLOCATION_ZH.md) 明确三类不同的 portfolio：可线性组合的标量随机收益、估计任务的采样计算配额、以及实际生成时钟的动作分配。已知独立样本的连续最优配额为 `n_i ∝ |g_i| sqrt(v_i/c_i)`；四通道预算 38 的例子得到连续方差 0.38，整数动态规划和全部 1,014 个可行分配均得到最小方差 0.394。直接向上取整会花费 46，超过预算；按收益/费用贪心也有保留的反例。对状态局部线性的时钟分配，最优点常在 simplex 顶点，不能据金融资产的二次协方差项自动推导出混合媒体权重。
@@ -123,7 +129,7 @@ NDU 实际改变 370,852 个 logits，conditional NLL 改变 370,851 个。训�
 
 [HIA_TRANSFER_ZH.md](HIA_TRANSFER_ZH.md) 给出概率量化、value 误差和实际算术误差如何传到动作比较。当每个动作价值误差不超过 ε、唯一最优间隙严格大于 2ε 时，最优动作保持不变。近似 CE 的有限期误差和部署政策损失也有明确递推界。该补充没有声称新的 HIA 编译、全模型训练或加速结果。
 
-随后新增了独立的 [HIA 四候选选择器](../hia_portfolio_kernel_20261220/PLAN.json)：52 个 Core 操作，从已允许且确定费用不超过预算的候选中选择最大无符号 Q16.16 原始值，并列取最小下标，无可行项返回 4。源、Core、原生目标文件和共享库分别绑定身份；独立 safe-Core/machine 模型的 Z3 验证通过。正式执行回执确认固定 workload 已完成，根代理另将收回的同一共享库按 SysV 标量 ABI 实际调用，376 个唯一固定输入全部匹配独立解码参考。baseline 和 candidate 是同一个原件，结果是 `unchanged`，没有部署、提速或净优化收益结论。执行与证明仅覆盖这一标量 profile；价值估计、量化和真实费用上界仍由调用者提供。输入文件在本地执行前冻结，于 `5d344391` 在执行已开始后推送，不能写成执行前外部预注册。
+随后新增独立的 [HIA 四候选选择器](../hia_portfolio_kernel_20261220/REPORT_ZH.md)：52 个 Core 操作，从已允许且确定费用不超过预算的候选中选择最大无符号 Q16.16 原始值，并列取最小下标，无可行项返回 4。独立 safe-Core/machine 模型的 Z3 验证通过，六项远端原件已完整核对并发布。正式评估回执声明固定 workload 已完成，但逐案例 measurements 只收回 458,752 字节前缀，第八页原请求仍为 `HIA_OPERATION_UNKNOWN`，未改变请求来重放。旧 root 本地 376 例独立运行观察为全部匹配，其源码与完整结果随后随临时工作树丢失；这里明确披露，不能将丢失文件说成可下载原件。baseline 和 candidate 是同一原件，结果 `unchanged`，没有提速或净优化收益结论。成本只归属四条当前 context 记录，1,803 条无 context 历史被排除，未知成本保留。输入在本地执行前冻结，于 `5d344391` 在执行已开始后推送；完整限定见 [发布清单](../hia_portfolio_kernel_20261220/publication/PUBLICATION_MANIFEST.json)。
 
 另一个 [求解器到 HIA 的整合检查](../hia_portfolio_bridge_20261220/README_ZH.md) 在源码与方案推送 `88cd5547` 后实际执行。将前述动态 NDU 模型的精确动作指数矩作共同单调移位与 Q16 编码，17 个可达状态的原生选择全部匹配参考，整条策略的指数矩仍为全 28 个条件计划的最小值 `5065/8192`。这些值恰好精确可表示，实际量化误差为零，因此这里只关闭有限模型的求值—编码—原生选择接口；没有新增非零舍入误差或自然媒体实验。
 
