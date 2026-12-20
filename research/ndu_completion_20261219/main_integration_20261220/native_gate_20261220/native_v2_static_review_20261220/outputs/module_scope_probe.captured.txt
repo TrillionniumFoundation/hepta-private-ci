@@ -1,0 +1,94 @@
+{
+  "source_sha": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "scope_diff_base": "33136ec68171a7a074135ac307884652deda8ee6",
+  "scope_limited_to_two_native_packages": true,
+  "changed_paths_count": 16,
+  "scope": {
+    "effects": true,
+    "inference": true,
+    "learning": true,
+    "lifecycle": true,
+    "objective": true,
+    "native": true,
+    "derived": false,
+    "full_repo": false,
+    "windows_wal": false
+  },
+  "module_source_edges": [
+    {
+      "source": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "resolved_target": "codex-rs/hepta-infer-core/src/native_candidate_completion.rs",
+      "conservative_opaque_flag": false
+    },
+    {
+      "source": "codex-rs/hepta-infer-core/src/native_candidate_completion.rs",
+      "resolved_target": "codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs",
+      "conservative_opaque_flag": false
+    },
+    {
+      "source": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+      "conservative_opaque_flag": false
+    },
+    {
+      "source": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+      "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs",
+      "conservative_opaque_flag": false
+    },
+    {
+      "source": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+      "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+      "conservative_opaque_flag": false
+    }
+  ],
+  "source_identities": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    ".github/workflows/blocking-ci.yml": {
+      "bytes": 10806,
+      "sha256": "da6825822fa6515638187fdbf5f13ecf582ad98edbc5ded113d1ca54aa6f2b80"
+    },
+    ".github/workflows/hepta-architecture-convergence.yml": {
+      "bytes": 21388,
+      "sha256": "57b2f6f41c2c4f5a2b40fea2a620261720fb106621e2780cc5e5d685fcd816cf"
+    },
+    ".github/workflows/hepta-contract-gate.yml": {
+      "bytes": 3137,
+      "sha256": "a1d18ffe0e114951a45dd60dd8057b3afe616fa10e33248681a2d9bb704e4361"
+    },
+    "scripts/hepta_ci_scope.py": {
+      "bytes": 12802,
+      "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449"
+    },
+    "scripts/hepta_ci_dependencies.py": {
+      "bytes": 33945,
+      "sha256": "6bd043a3c3c1cb2bca1a5800e0fcac5204e949b568f211e7900b1a63591420ab"
+    },
+    ".github/scripts/verify_cargo_workspace_manifests.py": {
+      "bytes": 6527,
+      "sha256": "a19465b7d04985a1ed127c34f32e7f4776bdd8bbbe3fefdd8b2d1564770994f1"
+    },
+    "scripts/verify_hepta_callers.py": {
+      "bytes": 26292,
+      "sha256": "e42fb09f4165067053852821a4b901e21c4a521468a01d11150feb605bf7e21b"
+    },
+    "scripts/hepta-module-docs.py": {
+      "bytes": 19460,
+      "sha256": "fd1ace48a785b33063869372fdac1672745eec11a41f38b232b5378ce9d676d0"
+    },
+    "scripts/hepta-docs.py": {
+      "bytes": 78882,
+      "sha256": "63adeefe7231e970b21b8d6a3014986fcb8cf16f1741f4a36b9dd4717196e33d"
+    },
+    ".github/scripts/test_hepta_blocking_ci_fanin.py": {
+      "bytes": 5577,
+      "sha256": "a048c4732fca06eb7ef5e85a403f59ffc27cbe7c88658f5cd1fd1977cf5354ba"
+    },
+    ".github/scripts/hepta_blocking_ci_fanin.py": {
+      "bytes": 2690,
+      "sha256": "baa9117abe262d573f3fb866ba0a6fc5d8286778226cdb581ff7ea12cff9797a"
+    }
+  }
+}

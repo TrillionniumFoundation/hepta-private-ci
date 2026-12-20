@@ -1,0 +1,104 @@
+{
+  "old_331_outcomes_reclassified": false,
+  "phase": {
+    "actual_marker_count": null,
+    "elapsed_seconds": null,
+    "execution_started": false,
+    "outcome": null,
+    "state": "frozen_before_upload_and_execution",
+    "submitted": false,
+    "tests_started": false
+  },
+  "potential_complete_path_markers": 226,
+  "potential_marker_count_is_an_observation": false,
+  "schema": "hepta.ndu.native-v2-validation-static-review-and-archival.v1",
+  "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+  "static_review": {
+    "blocking_issue_found": false,
+    "capture_and_watchdog_unchanged": true,
+    "complete": true,
+    "driver_python_ast_parse_only": true,
+    "drivers_executed_by_reviewer": false,
+    "nextest_only_output_addition": [
+      "--success-output",
+      "final"
+    ],
+    "original_overlay_and_assertions_preserved": true,
+    "retries": 0,
+    "test_threads": 1,
+    "three_overlay_preimages_match_054cc_git_blobs": true
+  },
+  "uninstrumented_054cc_gate_outcomes": "separate evidence, not claimed here",
+  "workspace": {
+    "driver_result": {
+      "automatic_retry_performed": false,
+      "cargo_build_executed": false,
+      "driver": {
+        "bytes": 3624,
+        "sha256": "b64514cacdc46d9c6fe9452730a6dae4d25033b8ba9f0beaf9fcc3495fb1e9e3"
+      },
+      "input_files_checked": 223,
+      "input_manifest": {
+        "bytes": 38163,
+        "sha256": "004d68fe049595e4563b8011def327a019a36732679e198c1e8afecd42a0fe06"
+      },
+      "original_script": {
+        "bytes": 6527,
+        "sha256": "a19465b7d04985a1ed127c34f32e7f4776bdd8bbbe3fefdd8b2d1564770994f1"
+      },
+      "postflight_git_status": "",
+      "python_bytecode_writes_disabled": true,
+      "schema": "hepta.ndu.cargo-workspace-manifest-native-gate.v1",
+      "source_and_inputs_unchanged": true,
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+      "step": {
+        "argv": [
+          "/usr/bin/python3",
+          "<PRIVATE_SOURCE_CHECKOUT>/.github/scripts/verify_cargo_workspace_manifests.py"
+        ],
+        "cwd_relative_to_checkout": ".",
+        "elapsed_seconds": 0.833831334952265,
+        "raw_script_returncode": 0
+      },
+      "subprocess_contract": "Original script retains cargo metadata --locked --offline --no-deps --format-version=1 and its original output policy.",
+      "tests_executed": false
+    },
+    "input_manifest_local_full_bytes_verified_here": false,
+    "input_manifest_note": "38,163-byte INPUTS identity comes from the fixed host result; full INPUTS bytes not yet retrieved in this snapshot.",
+    "state": "executed_then_archived",
+    "terminal": {
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2934bec15-774e-c39a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1927,
+          "stored": 1927
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "witness_matches_exact_exit_bytes": true
+  }
+}

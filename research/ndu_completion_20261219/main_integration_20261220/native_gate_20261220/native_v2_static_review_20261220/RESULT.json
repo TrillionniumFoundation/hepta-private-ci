@@ -1,0 +1,266 @@
+{
+  "all_required_gates_passed": false,
+  "archival_actions": {
+    "blob_gate_repeated": false,
+    "checker_reexecutions": 0,
+    "github_queries": 0,
+    "model_calls": 0,
+    "native_business_actions": 0,
+    "new_scientific_experiment": false,
+    "rust_compilations": 0,
+    "rust_tests": 0,
+    "source_or_workflow_modification": false,
+    "workflow_dispatch_retry_cancel": 0
+  },
+  "assessment": "NO_CONFIRMED_STATIC_BLOCKER_IN_REVIEWED_NATIVE_V2_SCOPE",
+  "checks_reported_by_original_output": {
+    "authority_granted": false,
+    "blocking_fanin_tests": 9,
+    "blocking_fanin_time_scope": "The original unittest summary's rounded test duration only; not process elapsed time.",
+    "blocking_fanin_unittest_reported_seconds": 0.008,
+    "development_docs_historical_evidence_revalidated": false,
+    "privileged_boundaries": 50,
+    "privileged_rust_files_scanned": 6641
+  },
+  "commands": [
+    {
+      "assessment": "ENVIRONMENT_BLOCKED",
+      "captured_output_artifact": "outputs/workspace_manifest.captured.txt",
+      "captured_output_uncompressed": {
+        "bytes": 229,
+        "sha256": "9f476ba99df3b19c09aae57dbde9dbd89d066ed625154335345bc71a87944a0b"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 .github/scripts/verify_cargo_workspace_manifests.py",
+      "elapsed_measurement_available": false,
+      "exit_code": 1,
+      "id": "workspace_manifest",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "retained_tool_value",
+      "published_artifact": {
+        "bytes": 229,
+        "sha256": "9f476ba99df3b19c09aae57dbde9dbd89d066ed625154335345bc71a87944a0b"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    },
+    {
+      "assessment": "PASS",
+      "captured_output_artifact": "outputs/module_projections.captured.txt",
+      "captured_output_uncompressed": {
+        "bytes": 42,
+        "sha256": "dd338ae2d65000941c4a2c3afe356096d35c98d69ca23ec86c7b98ba0490ab1f"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/hepta-module-docs.py refresh-derived --check",
+      "elapsed_measurement_available": false,
+      "exit_code": 0,
+      "id": "module_projections",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "retained_tool_value",
+      "published_artifact": {
+        "bytes": 42,
+        "sha256": "dd338ae2d65000941c4a2c3afe356096d35c98d69ca23ec86c7b98ba0490ab1f"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    },
+    {
+      "assessment": "PASS",
+      "captured_output_artifact": "outputs/development_docs.captured.txt",
+      "captured_output_uncompressed": {
+        "bytes": 683,
+        "sha256": "079e958668a861388c9af0daaf22c4b2cc90f112ba6d715178b3d8955aa3e934"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/hepta-docs.py verify --profile development",
+      "elapsed_measurement_available": false,
+      "exit_code": 0,
+      "id": "development_docs",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "retained_tool_value",
+      "published_artifact": {
+        "bytes": 683,
+        "sha256": "079e958668a861388c9af0daaf22c4b2cc90f112ba6d715178b3d8955aa3e934"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    },
+    {
+      "assessment": "PASS",
+      "captured_output_artifact": "outputs/privileged_callers.captured.txt.gz",
+      "captured_output_uncompressed": {
+        "bytes": 17851,
+        "sha256": "877829dd61a636e1215e283c0755bde76aef8334df0141bc223c8bc577e15c68"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify_hepta_callers.py verify",
+      "elapsed_measurement_available": false,
+      "exit_code": 0,
+      "id": "privileged_callers",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "conversation_recovered_complete_terminal_tool_representation",
+      "published_artifact": {
+        "bytes": 2018,
+        "sha256": "56eb8164c167c9b48b1323b47f281e052b86ece1def8e6b890a88972ddb4545f"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    },
+    {
+      "assessment": "PASS",
+      "captured_output_artifact": "outputs/blocking_fanin.captured.txt",
+      "captured_output_uncompressed": {
+        "bytes": 107,
+        "sha256": "ca18ffc8e8fdc6b71e49e9b4fd64e04661daa3243fb767d57a64ce80ea2d7b63"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 .github/scripts/test_hepta_blocking_ci_fanin.py",
+      "elapsed_measurement_available": false,
+      "exit_code": 0,
+      "id": "blocking_fanin",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "retained_tool_value",
+      "published_artifact": {
+        "bytes": 107,
+        "sha256": "ca18ffc8e8fdc6b71e49e9b4fd64e04661daa3243fb767d57a64ce80ea2d7b63"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    },
+    {
+      "assessment": "PASS",
+      "captured_output_artifact": "outputs/module_scope_probe.captured.txt",
+      "captured_output_uncompressed": {
+        "bytes": 3468,
+        "sha256": "0b15950a7cc068159d001c6494550dfceebdd4deb8ec7e9920b073ce3fd10542"
+      },
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nimport hashlib,json,subprocess\nfrom pathlib import Path\nfrom scripts.hepta_ci_scope import select\nfrom scripts.hepta_ci_dependencies import module_source_inputs\nhead=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()\nbase='33136ec68171a7a074135ac307884652deda8ee6'\npaths=subprocess.check_output(['git','diff','--name-only',base,head,'--','codex-rs/hepta-infer-core','codex-rs/hepta-infer-worker-host'],text=True).splitlines()\ntracked=set(subprocess.check_output(['git','ls-files','-z'],text=True).split('\\0'))\npairs=[('codex-rs/hepta-infer-core/src/durable_control.rs','codex-rs/hepta-infer-core/src/native_candidate_completion.rs'),('codex-rs/hepta-infer-core/src/native_candidate_completion.rs','codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs'),('codex-rs/hepta-infer-worker-host/src/native_app_server.rs','codex-rs/hepta-infer-worker-host/src/native_generation.rs'),('codex-rs/hepta-infer-worker-host/src/native_generation.rs','codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs'),('codex-rs/hepta-infer-worker-host/src/native_generation.rs','codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs')]\nrows=[]\nfor source,target in pairs:\n    targets,opaque=module_source_inputs(source,Path(source).read_text(),tracked)\n    assert target in targets,(source,target)\n    rows.append({'source':source,'resolved_target':target,'conservative_opaque_flag':opaque})\nidentities={}\nfor path in ['AGENTS.md','.github/workflows/blocking-ci.yml','.github/workflows/hepta-architecture-convergence.yml','.github/workflows/hepta-contract-gate.yml','scripts/hepta_ci_scope.py','scripts/hepta_ci_dependencies.py','.github/scripts/verify_cargo_workspace_manifests.py','scripts/verify_hepta_callers.py','scripts/hepta-module-docs.py','scripts/hepta-docs.py','.github/scripts/test_hepta_blocking_ci_fanin.py','.github/scripts/hepta_blocking_ci_fanin.py']:\n    payload=Path(path).read_bytes(); identities[path]={'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest()}\nprint(json.dumps({'source_sha':head,'scope_diff_base':base,'scope_limited_to_two_native_packages':True,'changed_paths_count':len(paths),'scope':select(paths),'module_source_edges':rows,'source_identities':identities},ensure_ascii=False,indent=2))\nPY",
+      "elapsed_measurement_available": false,
+      "exit_code": 0,
+      "id": "module_scope_probe",
+      "output_capture_contract": "The tool exposed one output field. No independent stdout/stderr bytes were supplied or reconstructed.",
+      "process_elapsed_seconds": null,
+      "process_finished_at": null,
+      "process_started_at": null,
+      "provenance": "retained_tool_value",
+      "published_artifact": {
+        "bytes": 3468,
+        "sha256": "0b15950a7cc068159d001c6494550dfceebdd4deb8ec7e9920b073ce3fd10542"
+      },
+      "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+      "stderr": null,
+      "stdout": null,
+      "stream_separation_available": false,
+      "working_directory": "repository_root_at_source_commit"
+    }
+  ],
+  "evidence_limits": [
+    "No separate OS stdout/stderr captures were provided by the execution tool; preserve its single output field and explicit exit code.",
+    "No process wall duration or per-command start/finish timestamps were recorded. Tool wait durations are private operation metadata, not reconstructed process timings.",
+    "The complete privileged-caller terminal representation was recovered from its displayed conversation tool result; it was not independently downloaded from a host log.",
+    "The other command return values and GitHub responses were retained in the orchestration store before packaging.",
+    "The archived inline probe source was preserved after execution; this is not a preregistration claim.",
+    "Static development documentation validation does not revalidate historical evidence or prove production activation.",
+    "Hosted required checks remain governed by their own exact-candidate results."
+  ],
+  "github_observation_artifact": "GITHUB_OBSERVATION.json",
+  "local_check_process_count": 6,
+  "local_environment_blocked_count": 1,
+  "local_pass_count": 5,
+  "module_scope_probe": {
+    "changed_paths_count": 16,
+    "diff_base": "33136ec68171a7a074135ac307884652deda8ee6",
+    "is_actual_whole_pr_scope": false,
+    "limited_to_two_native_packages": true,
+    "module_source_edges": [
+      {
+        "conservative_opaque_flag": false,
+        "resolved_target": "codex-rs/hepta-infer-core/src/native_candidate_completion.rs",
+        "source": "codex-rs/hepta-infer-core/src/durable_control.rs"
+      },
+      {
+        "conservative_opaque_flag": false,
+        "resolved_target": "codex-rs/hepta-infer-core/src/native_candidate_completion_tests.rs",
+        "source": "codex-rs/hepta-infer-core/src/native_candidate_completion.rs"
+      },
+      {
+        "conservative_opaque_flag": false,
+        "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation.rs",
+        "source": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs"
+      },
+      {
+        "conservative_opaque_flag": false,
+        "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation_exact_candidate.rs",
+        "source": "codex-rs/hepta-infer-worker-host/src/native_generation.rs"
+      },
+      {
+        "conservative_opaque_flag": false,
+        "resolved_target": "codex-rs/hepta-infer-worker-host/src/native_generation_profile.rs",
+        "source": "codex-rs/hepta-infer-worker-host/src/native_generation.rs"
+      }
+    ],
+    "scope": {
+      "derived": false,
+      "effects": true,
+      "full_repo": false,
+      "inference": true,
+      "learning": true,
+      "lifecycle": true,
+      "native": true,
+      "objective": true,
+      "windows_wal": false
+    }
+  },
+  "review_conclusions": {
+    "cargo_and_bazel_dependency_inputs_changed_against_base": false,
+    "cli_module_lines": 157,
+    "cli_schema_1_dispatch": "run_generation",
+    "cli_schema_2_dispatch": "run_generation_exact_candidate",
+    "new_compile_time_non_rust_resource_reads_found": false,
+    "new_core_module_lines": 337,
+    "new_host_module_lines": 349,
+    "new_logic_kept_in_independent_modules": true,
+    "new_rust_modules_included_by_existing_bazel_glob": true,
+    "profile_module_lines": 457,
+    "profile_parse_precedes_authorizer_driver_and_journal_initialization": true,
+    "required_module_paths_and_public_reexports_present": true,
+    "runtime_typechecking_or_behavior_proven_by_this_review": false
+  },
+  "schema": "hepta.ndu.native-v2-static-review.result.v1",
+  "source_commit": "054cc78a4c32295b627f464f465b5c44ebefd54d",
+  "source_tree": "f060280a92bba94f7b4be2ef5ddb76e6cba2e198",
+  "workspace_manifest_limitation": {
+    "complete_gate_passed": false,
+    "error_category": "LOCAL_CARGO_EXECUTABLE_UNAVAILABLE",
+    "exit_code": 1,
+    "only_reported_error": "Cargo manifest validation unavailable: [Errno 2] No such file or directory: 'cargo'",
+    "separate_manifest_parse_error_reported": false,
+    "unavailable_subcommand": "cargo metadata --locked --offline --no-deps --format-version=1 --manifest-path <repository>/codex-rs/Cargo.toml"
+  }
+}
