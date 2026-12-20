@@ -1,0 +1,105 @@
+{
+  "actor_source_catalog_sha256": "131d9605b2a270b48342b35c2b9bd10c7b6c2a9d482e7205709782a369220fb4",
+  "baseline_receipts_and_previous_source_retained": true,
+  "baseline_validation": {
+    "complete_artificial_pipeline_checks": 16,
+    "final_actor_helper_semantics_checks": 11,
+    "rerun_after_guard_change": false
+  },
+  "current_delta_verification": {
+    "checks": 4,
+    "sole_guard_change_verified": true,
+    "two_previously_accepted_causal_violations_now_rejected": true,
+    "valid_128_call_flow_unchanged": true
+  },
+  "current_reconcile_sha256": "f3f2bfd011e342f8868b9cc8074a25e62fc27ae797b0d72b235f04cc6228c191",
+  "current_source_identities": [
+    {
+      "bytes": 2769,
+      "lines": 45,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_record_io.py",
+      "sha256": "b576e58bfb0bb1de14c67d1c875f772a2604763bfa32b1c5776f49d52ac5c172"
+    },
+    {
+      "bytes": 6218,
+      "lines": 76,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_semantics.py",
+      "sha256": "eb22701a70ea8cae5427fdddd426c20134b5934343b9b57256c9531b38d9b243"
+    },
+    {
+      "bytes": 7951,
+      "lines": 98,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_reconcile.py",
+      "sha256": "f3f2bfd011e342f8868b9cc8074a25e62fc27ae797b0d72b235f04cc6228c191"
+    },
+    {
+      "bytes": 8500,
+      "lines": 94,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_headers.py",
+      "sha256": "0c833e134800d6c0be7c36ad785a781bfdf0a6564d446201422f945097e71cf8"
+    },
+    {
+      "bytes": 9438,
+      "lines": 134,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_admission.py",
+      "sha256": "b67dcac07806ce6130c633dd157e9335ad91f6615ed0ee6b1d155a627e298531"
+    },
+    {
+      "bytes": 2228,
+      "lines": 31,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/ONLINE_REPORTING_PLAN.json",
+      "sha256": "e2f6958f610338550d63d6acda261a6e4993df5b9e88dcdb5fa43b5f7cacd67a"
+    },
+    {
+      "bytes": 3420,
+      "lines": 53,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_cluster_summary.py",
+      "sha256": "0213d43dc961b02c56f49f82b98a9aa92bf28ab19d88f6048cdaa82121f3d493"
+    },
+    {
+      "bytes": 8269,
+      "lines": 119,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/score_online.py",
+      "sha256": "4f1d17fae100c9770c908ef10f26c5d899d2c246c5d110cbb25ddaa2483aa99a"
+    },
+    {
+      "bytes": 6283,
+      "lines": 87,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/ONLINE_SCORING_PROTOCOL_ZH.md",
+      "sha256": "21c27fd44b8bb23c3ba8d63c2a3f4a9bc89bdbc914e7f8739f9764e82b249193"
+    },
+    {
+      "bytes": 9322,
+      "lines": 139,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/verify_online_semantics.py",
+      "sha256": "c8a0d29ce5a1747726e755a2157e47c795fa342cb28da38dc50e3cc38fe501af"
+    },
+    {
+      "bytes": 14219,
+      "lines": 203,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/verify_online_fixture.py",
+      "sha256": "4eb4775a731f4c7f77370b3dbaf1f26df30f8eb669ee9072b4a34f8617ad6039"
+    },
+    {
+      "bytes": 10161,
+      "lines": 141,
+      "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/verify_online_pipeline.py",
+      "sha256": "8683b2edc276361f76773de8068baab2911e8bd20964d8fb39260d04036a6ee1"
+    }
+  ],
+  "new_model_calls": 0,
+  "only_production_change": "Require previous_ticket_time <= initial_dispatch <= ticket_time <= runtime_wall.",
+  "previous_reconcile_sha256": "7f0f5e6c9e210f6a24bc62cd75ad35810e177c824c1213ff7c4e1f31eb88ed6f",
+  "ready_for_parent_freeze": true,
+  "real_scoring_targets_read": false,
+  "review_delta": {
+    "bytes": 1727,
+    "lines": 26,
+    "path": "research/ndu_completion_20261219/generative_controller/constrained_controller/online_timing_fix_v1/REVIEW_DELTA_ZH.md",
+    "sha256": "4836c2119e8f1df9860a2f00a3f7a8315cd82c5e3f80b22248f2d913aeeccce3"
+  },
+  "schema": "hepta.ndu.raw-online-scoring-source-freeze.v2",
+  "scientific_protocol_or_actor_changed": false,
+  "supersedes_group_manifest_sha256": "906fec2897c71c11a8a2cad1be57bc4820ca35ad4a8c845589923c84c03ec69e",
+  "validation_scope": "Artificial calls, clocks, receipts and labels. Original pinned public tokenizer only. No production backend or generation claim."
+}
