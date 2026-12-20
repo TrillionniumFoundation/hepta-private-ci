@@ -151,6 +151,7 @@ pub use metrics::NeuronBatchMetricV1;
 pub use metrics::NeuronMetricsCommitV1;
 pub use metrics::NeuronMetricsErrorV1;
 pub use metrics::NeuronMetricsGroupCommitWriterV1;
+pub use metrics::NeuronRecordedExecutionV1;
 pub use multimodal_stem::MAX_MULTIMODAL_FEATURES_V1;
 pub use multimodal_stem::MAX_MULTIMODAL_INPUT_WIDTH_V1;
 pub use multimodal_stem::MAX_MULTIMODAL_MODALITIES_V1;
