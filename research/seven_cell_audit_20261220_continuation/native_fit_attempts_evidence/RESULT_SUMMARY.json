@@ -1,0 +1,131 @@
+{
+  "cases": {
+    "hold": {
+      "cold_replays": 2,
+      "completed": 2,
+      "consumed": 0,
+      "epoch": 0,
+      "jobs": 2,
+      "retained_targets": 81,
+      "source_forward_calls": 97,
+      "warm_replays": 4
+    },
+    "no-update": {
+      "cold_replays": 2,
+      "completed": 2,
+      "consumed": 0,
+      "epoch": 0,
+      "jobs": 2,
+      "retained_targets": 65,
+      "source_forward_calls": 65,
+      "warm_replays": 4
+    },
+    "unknown": {
+      "cold_replays": 0,
+      "completed": 0,
+      "consumed": 0,
+      "epoch": 0,
+      "jobs": 1,
+      "retained_targets": 64,
+      "source_forward_calls": 64,
+      "warm_replays": 0
+    }
+  },
+  "cold_cost": {
+    "cpu_ns": 208702470,
+    "estimator_calls": 0,
+    "estimator_native_ns": 0,
+    "forward_calls": 0,
+    "forward_native_ns": 0,
+    "state_target_computations": 0,
+    "wall_ns": 250269462
+  },
+  "four_external_pins": {
+    "COLD.json": "0e2e8931123abd5b2e282ab4caf54ad99ae814a275b7bc2632c64158607c0e93",
+    "COLD_PROCESS.json": "68d17ebd09d7672a7fceba26cf46c956abca589016a42ac9ecfb350a746aa62e",
+    "WARM_INDEX.json": "6c6677f55502ef93755d0fd3df9d8edd22bad453d5c6f030b93b7911d754797e",
+    "WARM_PROCESS.json": "580c6ba98d47f9749cc3c122f6a93e60f60e6bea58da8969a6b5ba6f19736584"
+  },
+  "independent_review": {
+    "launch_sha256": "f4e4b2d723c6d36fb300c52685f7541feb60ebca7f59eadd08d775c0160763a2",
+    "new_native_calls": 0,
+    "new_targets": 0,
+    "result_path": "review-v1/result/RESULT.json",
+    "result_sha256": "aa9826eb006013e3c412974eb73cbd721a5f6a79465a9180abf00499b58e23fa",
+    "scientific_files_unchanged": 33,
+    "source_files_unchanged": 112
+  },
+  "schema": "hepta.native-fit-dedup-evidence.v1",
+  "scope": [
+    "fixed Python owner native LS method; five other roles remain dot placeholders",
+    "HOLD is predeclared shifted-teacher functional rejection; no efficacy/generalization claim",
+    "four actual fits only; eight warm and four cold complete receipt replays",
+    "unknown before-port fault retains pending/reservation; no claim of solving every hard-crash window",
+    "no original source/epoch change, no observation consumption and no qualification from cached fitting",
+    "bounded64 jobs and512 supervised observations; no delayed-label/global-cache/RustAgentd/RSI claim"
+  ],
+  "source_manifest_sha256": "416069644d655f9665013f36217593716333d2a9ca27dcd3048e624a5c11db6c",
+  "source_publication_commit": "49e8053506cf4eeddb44e9afcd5102fc37d0feba",
+  "status": "PASS",
+  "warm_cost": {
+    "cpu_ns": 2918831457,
+    "estimator_attempted_input_rows": 258,
+    "estimator_calls": 4,
+    "estimator_completed_input_rows": 258,
+    "estimator_fold_rows": 194,
+    "estimator_native_ns": 1143470,
+    "estimator_rejected_calls": [],
+    "estimator_unresolved_calls": [],
+    "fit_request_rows": 5,
+    "forward_calls": 226,
+    "forward_native_ns": 7089903,
+    "state_target_computations": 210,
+    "wall_ns": 4647564980
+  },
+  "whole_producer_processes": {
+    "cold": {
+      "cpu_ns": 925580282,
+      "process_identity_after": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 6,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532842,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 2414418
+      },
+      "process_identity_before": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 6,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532842,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 2414418
+      },
+      "source_and_inputs_unchanged": true,
+      "status": "PASS",
+      "wall_ns": 979319292
+    },
+    "warm": {
+      "cpu_ns": 3337415007,
+      "process_identity_after": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 6,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532477,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 2412933
+      },
+      "process_identity_before": {
+        "boot_id": "5f4ed801-bc01-4222-a713-27b71e92427e",
+        "pid": 6,
+        "pid_namespace_device": 4,
+        "pid_namespace_inode": 4026532477,
+        "schema": "hepta.linux-process-identity.v1",
+        "starttime_ticks": 2412933
+      },
+      "source_and_inputs_unchanged": true,
+      "status": "PASS",
+      "wall_ns": 5086477175
+    }
+  }
+}
