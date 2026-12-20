@@ -56,6 +56,26 @@ impl CognitiveWriteTransaction {
         self.settle(Settlement::Rollback).await
     }
 
+    /// Return a domain result only after SQLite confirms its commit or rollback.
+    pub(crate) async fn finish<T, E>(self, result: Result<T, E>) -> Result<T, E>
+    where
+        E: From<CognitiveStoreError>,
+    {
+        match result {
+            Ok(value) => {
+                self.commit().await.map_err(unavailable).map_err(E::from)?;
+                Ok(value)
+            }
+            Err(error) => {
+                self.rollback()
+                    .await
+                    .map_err(unavailable)
+                    .map_err(E::from)?;
+                Err(error)
+            }
+        }
+    }
+
     async fn settle(self, settlement: Settlement) -> Result<(), sqlx::Error> {
         let transaction = self.transaction;
         let mut pending = Box::pin(async move {
