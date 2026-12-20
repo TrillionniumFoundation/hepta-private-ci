@@ -66,6 +66,7 @@ impl Error for NativeAbiError {}
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
+    feature = "inference-journal-budget",
     feature = "native-reserve-admission",
     feature = "native-dispatch-admission",
     feature = "native-event-admission",
@@ -336,6 +337,11 @@ pub use neuron_tick_input::neuron_tick_input;
 mod inference_admission;
 #[cfg(feature = "inference-admission")]
 pub use inference_admission::inference_admission;
+
+#[cfg(feature = "inference-journal-budget")]
+mod inference_journal_budget;
+#[cfg(feature = "inference-journal-budget")]
+pub use inference_journal_budget::inference_journal_budget;
 
 #[cfg(feature = "native-reserve-admission")]
 mod native_reserve_admission;
