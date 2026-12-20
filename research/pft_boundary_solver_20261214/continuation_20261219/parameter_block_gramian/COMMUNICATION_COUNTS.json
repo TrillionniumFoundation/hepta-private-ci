@@ -1,0 +1,80 @@
+{
+  "derived": {
+    "full_residual_stream_boundary_F32_bytes": 131072,
+    "future_m_table": [
+      {
+        "dense_J_F64_bytes": 225083392,
+        "dual_F64_bytes": 16,
+        "m": 2,
+        "symmetric_K_F64_bytes": 24
+      },
+      {
+        "dense_J_F64_bytes": 1800667136,
+        "dual_F64_bytes": 128,
+        "m": 16,
+        "symmetric_K_F64_bytes": 1088
+      },
+      {
+        "dense_J_F64_bytes": 14405337088,
+        "dual_F64_bytes": 1024,
+        "m": 128,
+        "symmetric_K_F64_bytes": 66048
+      },
+      {
+        "dense_J_F64_bytes": 28810674176,
+        "dual_F64_bytes": 2048,
+        "m": 256,
+        "symmetric_K_F64_bytes": 263168
+      },
+      {
+        "dense_J_F64_bytes": 230485393408,
+        "dual_F64_bytes": 16384,
+        "m": 2048,
+        "symmetric_K_F64_bytes": 16785408
+      },
+      {
+        "dense_J_F64_bytes": 921941573632,
+        "dual_F64_bytes": 65536,
+        "m": 8192,
+        "symmetric_K_F64_bytes": 268468224
+      }
+    ],
+    "gradient_cosine": 0.017763797512968187,
+    "head_input_last_token_F32_bytes": 1024,
+    "input_token_ID_int64_bytes": 2048,
+    "label_int64_bytes": 16,
+    "last_token_logits_F32_bytes": 402432,
+    "one_full_parameter_vector_F64_bytes": 112541696
+  },
+  "extra_tests_executed": false,
+  "network_bytes_measured": false,
+  "new_model_or_remote_execution": false,
+  "observed": {
+    "J_F64_array_bytes": 225083392,
+    "J_file_bytes": 225093120,
+    "gram": [
+      [
+        114164.66072669662,
+        5664.013732180248
+      ],
+      [
+        5664.013732180248,
+        890523.2789287484
+      ]
+    ],
+    "parameter_F32_bytes": 56270848,
+    "parameter_tensors": 76,
+    "parameters": 14067712,
+    "parent_buffer_bytes": 16,
+    "reverse_autograd_calls": 2
+  },
+  "schema": "pft.parameter-owner.communication-accounting.v1",
+  "scope": "integer dimension accounting and stated protocol payload; no communication optimality or speed claim",
+  "source_fields": [
+    "experiment.state_identity",
+    "experiment.jacobian_artifacts",
+    "experiment.counts",
+    "experiment.gram"
+  ],
+  "source_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d"
+}
