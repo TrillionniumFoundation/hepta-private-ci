@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.original-upper-to-v3-gap-link.process-preparation.v1",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_gap_link_v1/check_link_and_tighten.py",
+    "bytes": 47587,
+    "sha256": "0131234f6ab7f7d4fa30d632a8a8e0112f841c7a50fea038b2515fbc943c65db"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_gap_link_v1/INPUT.json",
+    "bytes": 11683,
+    "sha256": "b503145f31a20b4ba076ca73a859a3346a6e4175432e45a9e429364e5a49e438"
+  },
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -S -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_gap_link_v1/check_link_and_tighten.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_ndu_gap_link_v1/INPUT.json'",
+    "login": false,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "max_output_tokens": 4000,
+    "yield_time_ms": 1000
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "new_LP_calls": 0,
+  "new_model_calls": 0,
+  "new_upper_inverse_calls": 1,
+  "source_module_imports": 0
+}

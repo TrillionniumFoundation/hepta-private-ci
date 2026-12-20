@@ -15,13 +15,13 @@
 | v2 mean 训练候选 | 0.6262406213905028 | 比 v2 NDU 训练候选更强 |
 | v2 NDU 训练候选 | 0.6233118889699965 | 负排序保留；原菜单选 λ=1/2 |
 | v3 精确前缀候选 | 0.6269311477944751 | 精确区间严格超过 v2 mean |
-| 固定类全局上界 | 0.6489738154286343 | 仍有非零间距，未证明最优 |
+| 固定类加强后的全局上界 | 0.6452427158919136 | 最优性差距上限约0.01831156809743848，未证明最优 |
 
 v2 正常 exit0，8 件 325,845B；两次搜索共享 25 秒 CPU 预算。v2 的 implicit 端点通过原 κ，但附加 guard 第 6 行略负，原预声明菜单必须退到半程。v3 对同一冻结射线做固定 64 步精确有理二分，取 `18446744073639209999 / 2^64`，保持全部 32 κ 和 24 条原 δ64/γ 缓冲；没有重新优化模型或放松约束。v3 正常 exit0，7 件 109,588B。前缀边界误差至多 `2^-64`，不是 NDU 最优性误差界。[v2 原结果](continuation_20261217/continuous_policy_ndu_phase2_exact_real_v2/ROOT_NORMAL.json)、[v3 原结果](continuation_20261217/continuous_policy_exact_prefix_v3/ROOT_NORMAL.json)。
 
 独立 checker 正常 exit0，4 件 24,432B，121,064 项检查；从原 catalogue 独立核全部 26 射线的 1,456 个整段最小值、768 递归节点、1,536 次逆像和 40,960 二分步，不导入训练源或原 R。[独立核验](continuation_20261217/continuous_policy_ndu_phase2_independent_v1/ROOT_NORMAL.json)、[数学审阅及 P16 实现桥接引理](continuation_20261217/continuous_policy_ndu_phase2_review_v1/REVIEW_ZH.md)。
 
-upper v1 正常 exit0，8 件 691,313B；精确有理对偶证书覆盖固定原生成核上的 box4 精确实数连续头类。它不自动覆盖 Hamilton16、实际 F32/fine64、任意新 encoder/decoder 或完整大模型训练类。原 upper 保存的下界仍为 index3 与两条 v2 候选；v3 后续更强下界的独立联接、Jensen 上界加强不在本批冒充完成。[上界原结果](continuation_20261217/continuous_policy_ndu_global_upper_v1/ROOT_NORMAL.json)、[证书](continuation_20261217/continuous_policy_ndu_global_upper_v1/actual_one/CERTIFICATES.json)。
+upper v1 正常 exit0，8 件 691,313B；精确有理对偶证书覆盖固定原生成核上的 box4 精确实数连续头类。它不自动覆盖 Hamilton16、实际 F32/fine64、任意新 encoder/decoder 或完整大模型训练类。原 upper 保存的下界仍为 index3 与两条 v2 候选；v3 更强下界与该全局上界的独立联接现已正常完成，并以Jensen不等式将主implicit上界收紧至约0.6452427158919136；原upper文件和原值保持不变。[上界原结果](continuation_20261217/continuous_policy_ndu_global_upper_v1/ROOT_NORMAL.json)、[证书](continuation_20261217/continuous_policy_ndu_global_upper_v1/actual_one/CERTIFICATES.json)。
 
 ## 实际执行链与审计进度
 
@@ -36,3 +36,7 @@ Torch 纯数据 stage c1af 正常完成。原 science c1b8 在曾出现 SSH dead
 需要定位原 Torch 失败并取得实际实现验证，执行冻结的实际 T 接线，收紧已证最优性间距，验证 F32/fine64 law 及随机源成本，接入真实文字/声音/图片/视频 encoder 和生成器并完成训练目标闭环，继续剩余源码审阅。当前成果支持继续研究动态多模态输出组合控制；不能把固定树可行策略或有限菜单的改善外推为完整全模态大模型最优训练方法。
 
 本批发布保留原失败、负排序、正文和结果；QUEUE 仅列具体内容与 blob 复用证据。分支更新须由 ROOT 的正常 Git 发布结果确认，不能由准备文件存在推断已发布。
+
+## 后续独立联接与上界加强已完成
+
+原进程 `7d0c4b → 75938 → 2b9c14 exit0`，8件131,131B，264,559项独立检查；CPU2.218379523秒、wall2.151675474秒。原32κ、原费用和原公开信息结构保持不变。新上界与当前implicit候选的严格最优性gap区间为 `[0, 0.01831156809743848...]`；三个原profile与全部候选分别保留。此次无新模型或求解器调用，新增一次80步有理上界逆像。[本次推导与结果](continuation_20261217/publication_gap_link_v1/PROGRESS_ZH.md)、[独立正常记录](continuation_20261217/continuous_policy_ndu_gap_link_v1/ROOT_NORMAL.json)。
