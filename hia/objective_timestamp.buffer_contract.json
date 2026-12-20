@@ -1,0 +1,121 @@
+{
+  "schema": "codex.hia.objective-timestamp-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_objective_timestamp",
+  "source_bytes": 16648,
+  "source_sha256": "252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787",
+  "source_authority": {
+    "revision": "f901d80a5741f2ba57502c57da1a0a7e614256e1",
+    "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+    "blob": "427e6c01db0629c2b1609509bfca972ec6470f4c",
+    "bytes": 61106,
+    "sha256": "cd7ada361f66eac7e3340984cca50b2af82ca3de75bfa4e7fd1d3aa2dadeefad",
+    "fixture": "hia/tests/fixtures/objective_timestamp_admission_original.rs.txt",
+    "fixture_bytes": 61106,
+    "fixture_sha256": "cd7ada361f66eac7e3340984cca50b2af82ca3de75bfa4e7fd1d3aa2dadeefad"
+  },
+  "input": {
+    "header": "two little-endian u64: protocol=1, original UTF-8 byte length",
+    "payload": "first min(original length,27) bytes; exact extent 16+min(length,27)",
+    "scope": "Only 20 or 22..27 byte strings can be valid; longer values remain semantic-invalid."
+  },
+  "output": {
+    "bytes": 32,
+    "words": [
+      "protocol=1",
+      "status",
+      "original length echo",
+      "microseconds"
+    ],
+    "status": {
+      "0": "valid, including epoch zero",
+      "1": "invalid timestamp; microseconds=0"
+    },
+    "maximum_microseconds": 253402300799999999
+  },
+  "grammar": "YYYY-MM-DDTHH:MM:SS[.1..6 ASCII decimal digits]Z, Gregorian years 1970..9999; fractions right-pad to microseconds",
+  "priority": [
+    "source framing",
+    "output capacity",
+    "semantic parsing"
+  ],
+  "return": {
+    "32": "complete domain decision",
+    "4294967294": "valid frame but output capacity below 32",
+    "4294967295": "invalid protocol or exact source extent"
+  },
+  "mutation": "source and workspace unchanged; only first32 output bytes written for semantic decisions; ABI rejection leaves all buffers unchanged",
+  "host_boundary": "Each original parse call remains in place; observedAt parses before original future/stale checks, then deadline. Invalid timestamps preserve OBJ-E001; failed ABI/invalid reply becomes original Compiler(NativeBoundary), OBJ-E010, with no Rust parser fallback.",
+  "outside_scope": [
+    "trusted clock and future/age/deadline policy",
+    "source authentication",
+    "canonical digests",
+    "Objective compilation",
+    "journals and authoritative writers",
+    "production activation defaults"
+  ],
+  "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "historical_qualification_transferred": false
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+      "bytes": 61837,
+      "sha256": "afdcdd26814fcc2185786434729951287b0d0a28329a2b2c74198f7e89a7f755"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+      "bytes": 2010,
+      "sha256": "71a0033358ae3c7e4fc73a88c009d50fa7f6dc183428724a61b665fd06c20c52"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+      "bytes": 25241,
+      "sha256": "dc40b86a94b8f035e93d2f2dd1c74e910295e3307c8a305b8ae81efee8804eaf"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+      "bytes": 2841,
+      "sha256": "36a9e7e051284bc4fe52034a7b1a1c9c81c2526fd7890c06fb768584f61ae621"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+      "bytes": 3377,
+      "sha256": "ef06e6ab547e31919ba0cd81789539939c7421af8249b4163071f4887d1ad871"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+      "bytes": 570,
+      "sha256": "f07f90a9c7662b55f02adff1a219854e398f8820a548d95cc7f505f849787513"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
+      "bytes": 9167,
+      "sha256": "df4e18ba36d6cb0810fbbb59c6e198b9bd53d302ad21fea2305d37b0c451ddc8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "bytes": 26298,
+      "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780"
+    },
+    {
+      "path": "hia/tests/fixtures/objective_timestamp_admission_original.rs.txt",
+      "bytes": 61106,
+      "sha256": "cd7ada361f66eac7e3340984cca50b2af82ca3de75bfa4e7fd1d3aa2dadeefad"
+    },
+    {
+      "path": "hia/tests/objective_timestamp_oracle.py",
+      "bytes": 6301,
+      "sha256": "225414d2e983d4d99d38203b1f98d0988e292a3811537a83b377c6a121e0d02e"
+    },
+    {
+      "path": "hia/tests/test_objective_timestamp_abi.py",
+      "bytes": 10115,
+      "sha256": "735b16f3cdbf1d328904f9b3d1d64482ead1b7f60113e36c570974dce6db8849"
+    }
+  ]
+}

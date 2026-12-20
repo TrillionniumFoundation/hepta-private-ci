@@ -671,6 +671,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                                   output / "reports/learning_ledger_event-abi.json"])
             checks.append((f"{module}-abi", f"test_{module}_abi.py", arguments,
                            "checks" if module == "learning_ledger_envelope" else "native_calls"))
+        if "objective_timestamp" in data["domain_abi_modules"]:
+            checks.append(("objective-timestamp-receipt", "test_build_receipt.py",
+                           ["--artifacts", native, "--mutation-module", "objective_timestamp"],
+                           "checks"))
         checked_gates = {}
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
@@ -715,6 +719,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
             gate_environment = native_env
+            if script in ("test_tabular_statistics_abi.py",
+                          "test_tabular_cell_bounds_abi.py",
+                          "test_cognitive_learned_order_abi.py",
+                          "test_tabular_grid_lookup_abi.py") and "RUSTC" in base:
+                gate_environment = {**native_env, "HIA_ORACLE_RUSTC": base["RUSTC"]}
             if script == "test_ndu_fixed_abi.py":
                 # The frozen Rust oracle must use its historical Cargo profiles.
                 # Current consumer build settings belong only to the current lane.

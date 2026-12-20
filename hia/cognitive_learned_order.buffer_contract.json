@@ -1,0 +1,149 @@
+{
+  "schema": "codex.hia.cognitive-learned-order-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_cognitive_learned_order",
+  "source_bytes": 11842,
+  "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1",
+  "scope": "Stable ordering of the existing PinnedCognitiveRanker predictions after every admitted action has a supported model value. Complete signed FixedQ32 raw values are ordered descending, with increasing original candidate index resolving ties.",
+  "authority": "Agentd retains identity checks, the existing 1024-candidate bound, signed CURRENT verification, artifact revalidation, model prediction, whole-ranking abstention, item ownership and learning publication. This module performs no reads, writes, training or external effects.",
+  "input": {
+    "exact_bytes": "16 + 8 * count",
+    "word_encoding": "Little-endian u64; score words retain the complete two's-complement i64 representation.",
+    "header": [
+      {
+        "offset": 0,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "name": "count",
+        "minimum": 0,
+        "maximum": 1024
+      }
+    ],
+    "records": "At offset 16 + 8 * index, the exact i64 raw prediction for the original candidate at index. No padding or trailing data."
+  },
+  "output": {
+    "minimum_bytes": "16 + 8 * count",
+    "written_bytes": "16 + 8 * count",
+    "header": [
+      {
+        "offset": 0,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "name": "count",
+        "value": "input count"
+      }
+    ],
+    "records": "At offset 16 + 8 * destination, the original candidate index for this destination, as u64. The indices form a complete permutation of 0..count.",
+    "tail": "Bytes after the complete reply are unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": "8 * count",
+    "ownership": "A private mutable index array for this invocation; no retained or shared state.",
+    "tail": "Bytes after 8 * count are unchanged."
+  },
+  "ordering": {
+    "primary": "Descending signed i64 value over the full domain, including i64::MIN and i64::MAX.",
+    "secondary": "Increasing original candidate index for equal raw values.",
+    "signed_comparison": "Compare sign categories first. Within the same sign category, unsigned bit-pattern ordering equals signed ordering. No negation, subtraction, rescaling, floating conversion or score arithmetic is used.",
+    "algorithm": "The existing validated Context heap index routines are retained verbatim; the comparison and frame contract select the learned-score ordering."
+  },
+  "return_values": {
+    "16 + 8 * count": "Complete valid permutation reply.",
+    "4294967294": "Admitted input frame but insufficient output or workspace capacity; neither region is written.",
+    "4294967295": "Malformed source frame, unsupported protocol or count outside the original bound; neither output nor workspace is written."
+  },
+  "mutation": "Source bytes are never changed. Frame and capacity refusal occurs before writes. Valid execution writes only the declared result and workspace regions.",
+  "typed_host": "Encode original indices and full signed values; require exact returned extent, version, count and a complete unique in-range permutation before changing any CognitiveContextItem. Native refusal propagates through the existing ranker error boundary.",
+  "source_authority": {
+    "revision": "bb66dbde4c2188167064b68c67ae201c9d8fdacf",
+    "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+    "git_blob": "cd0a1860b11c33c152b3d59ad331c3bb311924fc",
+    "sha256": "31ba564230f41353c4402155c6ea61e9be9f18fe1c1b851f38ba4befabdc920e",
+    "comparator": "scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));",
+    "fixture": "hia/tests/fixtures/cognitive_learned_order/cognitive_ranker.rs.txt"
+  },
+  "historical_source_validation_record": {
+    "recorded_in_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_contract_sha256": "90d02ccfaf1a7a9ca8d9572327a9ec629cac1d8e4b91feca125e57bfdabc402d",
+    "applies_to_receiving_candidate": false,
+    "independently_reverified_in_this_task": false,
+    "record": {
+      "native_build_job": "1a289854f41-774e-5915",
+      "native_build_receipt_sha256": "449b4918cf9a50b524d7189a21f6a7c9a6f3032d999e83c3aa655eae1353c2c2",
+      "native_raw_job": "1a2898db389-774e-597b",
+      "native_raw_report_sha256": "49afbeebc722a8dbb0deb8b9088c2932b7e63edec91417bb203f022392b73dc0",
+      "independent_original_binding_sha256": "bdb231369e5e92b075971c3a118f187ea5fb9493d15952e850a27f19522948cd",
+      "original_cases": 1564,
+      "native_calls": 3372,
+      "malformed_cases": 79,
+      "concurrent_calls": 64,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Observed independent leaf build and raw Rust differential. Current locked aggregate build, full Agentd consumers and product default switching remain separate gates."
+    }
+  },
+  "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "bytes": 20396,
+      "sha256": "a86060fa5ddaf9f1fd97e5c8ac55fa5c6a6d84407f05fd83b4d4292ea12ccdc5"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "bytes": 24851,
+      "sha256": "113d64766c7053732bee3b5e698daeb694d806209a71b7b46935f0d5ed92e4a5"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "bytes": 28979,
+      "sha256": "e7f03c804800cb60dc26a804bd8cfbbc4531a1cec7d34cc062d23e7aceff335a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs",
+      "bytes": 2710,
+      "sha256": "9114774de55466e3f691c1b15a3b8d52d9e4695d9d7ff994ed9785fd69d5e318"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs",
+      "bytes": 2289,
+      "sha256": "7cdda86277bbdb50340875d5f199a07b7b7603e23a3e8bc48ba287f660f1ffcc"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/learned_order.rs",
+      "bytes": 589,
+      "sha256": "33ec6447f945eb271ef8f9bb7c3d639629a0bca3eb370c995fc29ddefa96d66e"
+    },
+    {
+      "path": "hia/tests/cognitive_learned_order_original.py",
+      "bytes": 4024,
+      "sha256": "ca336a7e00a3588b3ba660f0575e00ae18e975bedc731cb4cfb7ad65369f16d4"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_learned_order/cognitive_ranker.rs.txt",
+      "bytes": 19677,
+      "sha256": "31ba564230f41353c4402155c6ea61e9be9f18fe1c1b851f38ba4befabdc920e"
+    },
+    {
+      "path": "hia/tests/test_cognitive_learned_order_abi.py",
+      "bytes": 12801,
+      "sha256": "2d0e08e80baf6f116e6493670f7f3c33f9cc3d2fad5646eaae873cfbb40ca98c"
+    }
+  ],
+  "validation": {
+    "receiving_candidate": "not_executed",
+    "historical_qualification_transferred": false,
+    "production_entry": "original per-item prediction loop followed by native ordering only"
+  }
+}

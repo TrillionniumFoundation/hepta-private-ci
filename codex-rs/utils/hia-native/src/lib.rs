@@ -51,6 +51,11 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "tabular-grid-lookup",
+    feature = "cognitive-learned-order",
+    feature = "tabular-cell-bounds",
+    feature = "tabular-statistics",
+    feature = "objective-timestamp",
     feature = "intuition-request-admission",
     feature = "intuition-distribution",
     feature = "intuition-selection",
@@ -390,3 +395,28 @@ pub use intuition_distribution::intuition_distribution;
 mod intuition_request_admission;
 #[cfg(feature = "intuition-request-admission")]
 pub use intuition_request_admission::intuition_request_admission;
+
+#[cfg(feature = "objective-timestamp")]
+mod objective_timestamp;
+#[cfg(feature = "objective-timestamp")]
+pub use objective_timestamp::objective_timestamp;
+
+#[cfg(feature = "tabular-statistics")]
+mod tabular_statistics;
+#[cfg(feature = "tabular-statistics")]
+pub use tabular_statistics::tabular_statistics;
+
+#[cfg(feature = "tabular-cell-bounds")]
+mod tabular_cell_bounds;
+#[cfg(feature = "tabular-cell-bounds")]
+pub use tabular_cell_bounds::tabular_cell_bounds;
+
+#[cfg(feature = "cognitive-learned-order")]
+mod learned_order;
+#[cfg(feature = "cognitive-learned-order")]
+pub use learned_order::cognitive_learned_order;
+
+#[cfg(feature = "tabular-grid-lookup")]
+mod tabular_grid_lookup;
+#[cfg(feature = "tabular-grid-lookup")]
+pub use tabular_grid_lookup::tabular_grid_lookup;

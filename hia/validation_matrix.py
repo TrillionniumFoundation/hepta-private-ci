@@ -74,6 +74,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
         reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
+    if "objective_timestamp" in data["domain_abi_modules"]:
+        reports["objective-timestamp-receipt"] = "checks"
     if "ndu_fixed" in data["domain_abi_modules"]:
         reports["ndu-fixed-convergence-abi"] = "native_calls"
     packages = [owner["package"] for owner in data["owners"]]

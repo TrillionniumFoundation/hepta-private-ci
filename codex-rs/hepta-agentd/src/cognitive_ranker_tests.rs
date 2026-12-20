@@ -18,6 +18,8 @@ use codex_hepta_learning_artifacts::write_registry_snapshot;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn hash(value: &str) -> Digest32 {
@@ -640,4 +642,54 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         .unwrap()
         .unwrap()
         .unwrap();
+}
+
+#[test]
+fn loaded_model_preserves_negative_values_and_original_order_for_ties() {
+    let original = vec![
+        item("negative"),
+        item("tie-first"),
+        item("tie-second"),
+        item("zero"),
+    ];
+    let fixture = fixture(&original, &[-10, 5, 5, 0]);
+    let payload_before = std::fs::read(fixture.directory.path().join("payload")).unwrap();
+    let snapshot_before = std::fs::read(fixture.directory.path().join("snapshot")).unwrap();
+    let mut ranked = original.clone();
+    let observation = fixture
+        .ranker
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
+        .unwrap();
+    assert_eq!(
+        observation,
+        CognitiveRankObservation {
+            policy_digest: fixture.ranker.policy_digest,
+            propensity: ProbabilityQ32::ONE,
+            applied: true,
+        }
+    );
+    assert_eq!(
+        ranked,
+        vec![
+            original[1].clone(),
+            original[2].clone(),
+            original[3].clone(),
+            original[0].clone()
+        ]
+    );
+    assert_eq!(
+        fixture.ranker.metrics(),
+        CognitiveRankerMetricsV1 {
+            rankings_applied: 1,
+            ..CognitiveRankerMetricsV1::default()
+        }
+    );
+    assert_eq!(
+        std::fs::read(fixture.directory.path().join("payload")).unwrap(),
+        payload_before
+    );
+    assert_eq!(
+        std::fs::read(fixture.directory.path().join("snapshot")).unwrap(),
+        snapshot_before
+    );
 }
