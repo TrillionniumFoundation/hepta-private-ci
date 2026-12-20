@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.rational32-monotone.review-package.v1",
+  "status": "prepared, immutable Git readback complete; no Rust execution or application",
+  "base_commit": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+  "lib_preimage": "d6da3ee19166cb794c66d77e8871badb8f54ed11",
+  "payloads": [
+    {
+      "key": "core",
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+      "git_blob": "3710af4a00da94ec6e82fb9f435cf82a7f3f44fc",
+      "bytes": 9179,
+      "sha256": "6b83cb13716175770a85d10d5826f69a8a9bdf18f0e221c0c207923695b8cde8",
+      "lines": 226
+    },
+    {
+      "key": "tests",
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs",
+      "git_blob": "a4bb1d4f36a354197a411caf0ece7c8022fd5c4e",
+      "bytes": 17338,
+      "sha256": "1ec3591ab73b2ebf43d187119d0ea0b0dbb2a34c1322128470972e34a6087b04",
+      "lines": 383
+    },
+    {
+      "key": "lib",
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "27c37e40095a78304653b75ba5ccb355280d40c6",
+      "bytes": 10713,
+      "sha256": "792ed14f7a2a8ae87bdbf1c9affb4d198e91f0d930e0359a80072b15bd58f467",
+      "lines": 235
+    },
+    {
+      "key": "lib_delta",
+      "path": "LIB_EXACT_DELTA.json",
+      "git_blob": "d107202076e8e52402f882f5cf49d438bf1318d6",
+      "bytes": 2125,
+      "sha256": "82af42a623eb2222fa02087b4c2d6561cdb037444856807097f4d03e1531d2eb",
+      "lines": 51
+    },
+    {
+      "key": "contract",
+      "path": "CONTRACT_ZH.md",
+      "git_blob": "c79baf05c6486b4ba27502c9ead0d0c09801a6ce",
+      "bytes": 5455,
+      "sha256": "be26cd818a36e6bc5eb1c8eebcd27f12a90aef45db4eec2c0ce4889f64bf1baf",
+      "lines": 34
+    },
+    {
+      "key": "checks",
+      "path": "AUTHOR_STATIC_CHECKS.json",
+      "git_blob": "7f290c33eb56c82dc3611be43a528c51ddb67ad9",
+      "bytes": 6368,
+      "sha256": "efacb71746ec27457b904167b41cfdaacd17b79dcba4916ecb26197a91943daa",
+      "lines": 261
+    },
+    {
+      "key": "binding",
+      "path": "SOURCE_BINDING.json",
+      "git_blob": "2408072c2d9dbb2fa9b9f8e70d222a3514bbf3da",
+      "bytes": 4085,
+      "sha256": "fd25d81ac1fd082338369ab4567346f438ddbe6a7ea59c253a64edd88bdeb41f",
+      "lines": 125
+    },
+    {
+      "key": "p06_fixture_reader",
+      "path": "P06_SAVED_FIXTURE_READER.py",
+      "git_blob": "4af1b2efb3424ae1f05370bc0fe4fcecbc1c86a0",
+      "bytes": 1162,
+      "sha256": "0899b2cad144e005054d7bf604c2d4a635ac47d70e7061c149173b5711564cbd",
+      "lines": 17
+    }
+  ],
+  "product_delta": {
+    "new_modules": 2,
+    "existing_modified_paths": 1,
+    "lib_added_lines": 6,
+    "total_Rust_added_lines": 615,
+    "old_signed32_and_native_sources_unchanged": true,
+    "dependencies_unchanged": true
+  },
+  "new_test_definitions": [
+    "rational32_monotone_step_shadow::tests::rational32_preserves_native_receipt_input_and_unknown_errors",
+    "rational32_monotone_step_shadow::tests::rational32_embeds_actual_62_and_75_bit_training_grids",
+    "rational32_monotone_step_shadow::tests::rational32_preserves_actual_p06_image_tie_rejected_by_q32_floor",
+    "rational32_monotone_step_shadow::tests::rational32_zero_tilt_keeps_positive_physical_obligation",
+    "rational32_monotone_step_shadow::tests::rational32_public_aliases_use_original_continuation",
+    "rational32_monotone_step_shadow::tests::rational32_checks_all_rows_and_exact_2pow96_extremes",
+    "rational32_monotone_step_shadow::tests::rational32_does_not_round_expectation_back_to_the_row_grid",
+    "rational32_monotone_step_shadow::tests::rational32_rejects_shape_denominator_numerator_and_atom_mismatch",
+    "rational32_monotone_step_shadow::tests::rational32_keeps_native_error_priority_and_zero_mass_unknown_fees",
+    "rational32_monotone_step_shadow::tests::rational32_identity_binds_each_denominator_and_declared_public_data"
+  ],
+  "existing_gate_required_count": 55,
+  "new_leaf_count": 10,
+  "whole_crate_test_result": null,
+  "static_author_checks": 36,
+  "denominator_math": {
+    "proof": "23f6b02c26a1e19d2eb954033ecfea06e9254572",
+    "saved_report": "fd37e482bc99979383e3c9676fb6a8616d2e38c3",
+    "independent_data_peer": "07292b446b1a4f02a64a59491da9c6bf564c9837",
+    "peer_does_not_cover_new_Rust": true
+  },
+  "boundaries": {
+    "D_max": "79228162514264337593543950336",
+    "abs_margin_max": "10384593717069655257060992658440192",
+    "authority": "DENY_ALL",
+    "error_bounds": "native four None retained",
+    "terminal_truth_verified": false,
+    "serde_or_wire_transport_added": false,
+    "AST_compiler_Rust_test_fmt_CI_H_model_solver_execution": false,
+    "ref_written": false
+  },
+  "reviewers_requested": [
+    "ROOT",
+    "repo_audit_v2"
+  ]
+}

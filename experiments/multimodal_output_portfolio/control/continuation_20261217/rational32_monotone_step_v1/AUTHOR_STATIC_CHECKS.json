@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.rational32-monotone.static-author-checks.v1",
+  "source": {
+    "git_blob": "3710af4a00da94ec6e82fb9f435cf82a7f3f44fc",
+    "bytes": 9179,
+    "sha256": "6b83cb13716175770a85d10d5826f69a8a9bdf18f0e221c0c207923695b8cde8",
+    "lines": 226
+  },
+  "tests": {
+    "git_blob": "a4bb1d4f36a354197a411caf0ece7c8022fd5c4e",
+    "bytes": 17338,
+    "sha256": "1ec3591ab73b2ebf43d187119d0ea0b0dbb2a34c1322128470972e34a6087b04",
+    "lines": 383
+  },
+  "lib": {
+    "git_blob": "27c37e40095a78304653b75ba5ccb355280d40c6",
+    "bytes": 10713,
+    "sha256": "792ed14f7a2a8ae87bdbf1c9affb4d198e91f0d930e0359a80072b15bd58f467",
+    "lines": 235
+  },
+  "count": 36,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "core_lt500",
+      "passed": true,
+      "detail": "226 LF"
+    },
+    {
+      "id": "separate_tests_lt500",
+      "passed": true,
+      "detail": "383 LF"
+    },
+    {
+      "id": "one_native_evaluation",
+      "passed": true,
+      "detail": "one original evaluator call"
+    },
+    {
+      "id": "native_error_priority",
+      "passed": true,
+      "detail": "native first"
+    },
+    {
+      "id": "no_float_serde_transport",
+      "passed": true,
+      "detail": "Rust integer-only wrapper; original utility type unchanged"
+    },
+    {
+      "id": "no_wrapper_clone",
+      "passed": true,
+      "detail": "bounded native normalization remains in unchanged evaluator"
+    },
+    {
+      "id": "checked_arithmetic",
+      "passed": true,
+      "detail": "checked represented arithmetic"
+    },
+    {
+      "id": "no_abs_on_min",
+      "passed": true,
+      "detail": "direct range rejection"
+    },
+    {
+      "id": "i128_extreme",
+      "passed": true,
+      "detail": "margin max 2^113"
+    },
+    {
+      "id": "denominator_extreme",
+      "passed": true,
+      "detail": "exact denominator max"
+    },
+    {
+      "id": "ten_tests",
+      "passed": true,
+      "detail": "declared; not executed"
+    },
+    {
+      "id": "old_signed_pin",
+      "passed": true,
+      "detail": "original source unchanged"
+    },
+    {
+      "id": "p06_count",
+      "passed": true,
+      "detail": "11 grouped actual quality values"
+    },
+    {
+      "id": "p06_exact_tie",
+      "passed": true,
+      "detail": "original signed marginal has mean zero"
+    },
+    {
+      "id": "p06_q32_false_reject",
+      "passed": true,
+      "detail": "exact mean -43/2^40 after terminal Q32 floor"
+    },
+    {
+      "id": "p06_native_moments",
+      "passed": true,
+      "detail": "22 independent +/-1 fixture atoms; not actual path clock"
+    },
+    {
+      "id": "wide_image_3377596642099200000",
+      "passed": true,
+      "detail": "exact original P06 image threshold"
+    },
+    {
+      "id": "wide_audio_3377596642099200000",
+      "passed": true,
+      "detail": "exact P06 current audio slack"
+    },
+    {
+      "id": "wide_cap_3377596642099200000",
+      "passed": true,
+      "detail": "62/75 bit grid within cap"
+    },
+    {
+      "id": "wide_image_27669271692076646400000",
+      "passed": true,
+      "detail": "exact original P06 image threshold"
+    },
+    {
+      "id": "wide_audio_27669271692076646400000",
+      "passed": true,
+      "detail": "exact P06 current audio slack"
+    },
+    {
+      "id": "wide_cap_27669271692076646400000",
+      "passed": true,
+      "detail": "62/75 bit grid within cap"
+    },
+    {
+      "id": "zero_tilt_joint_moments",
+      "passed": true,
+      "detail": "positive physical atom at Gamma=0"
+    },
+    {
+      "id": "zero_tilt_exact_margin",
+      "passed": true,
+      "detail": "-1/16 physical promise; tilt not used"
+    },
+    {
+      "id": "lib_forward_unique_973",
+      "passed": true,
+      "detail": "unique forward offset"
+    },
+    {
+      "id": "lib_forward_unique_7967",
+      "passed": true,
+      "detail": "unique forward offset"
+    },
+    {
+      "id": "lib_reverse_unique_7967",
+      "passed": true,
+      "detail": "unique reverse literal"
+    },
+    {
+      "id": "lib_reverse_unique_973",
+      "passed": true,
+      "detail": "unique reverse literal"
+    },
+    {
+      "id": "lib_forward_full",
+      "passed": true,
+      "detail": "complete postimage"
+    },
+    {
+      "id": "lib_reverse_full",
+      "passed": true,
+      "detail": "complete original lib"
+    },
+    {
+      "id": "root_AGENTS_read",
+      "passed": true,
+      "detail": "fullread"
+    },
+    {
+      "id": "rules_absent_codex-rs/AGENTS.md",
+      "passed": true,
+      "detail": "normal 404 at c55"
+    },
+    {
+      "id": "rules_absent_codex-rs/hepta-ndu/AGENTS.md",
+      "passed": true,
+      "detail": "normal 404 at c55"
+    },
+    {
+      "id": "rules_absent_codex-rs/hepta-ndu/src/AGENTS.md",
+      "passed": true,
+      "detail": "normal 404 at c55"
+    },
+    {
+      "id": "new_file_rational32_monotone_step_shadow.rs",
+      "passed": true,
+      "detail": "normal 404 before new module"
+    },
+    {
+      "id": "new_file_rational32_monotone_step_shadow_tests.rs",
+      "passed": true,
+      "detail": "normal 404 before new module"
+    }
+  ],
+  "p06_fixture": {
+    "member_sha256": "a9cc900aa8779d4baa300ba456db448034ad51e1f6a87865f3301031ab9fce0c",
+    "D": "51137740800",
+    "kappa_numerator": "49133810081",
+    "groups": [
+      {
+        "signed_numerator": "-519841",
+        "count": 56
+      },
+      {
+        "signed_numerator": "-513185",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-496801",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-476321",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-239521",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-200097",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-147873",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-114337",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-29857",
+        "count": 12
+      },
+      {
+        "signed_numerator": "37471",
+        "count": 832
+      },
+      {
+        "signed_numerator": "337503",
+        "count": 56
+      }
+    ],
+    "floor_Q32_weighted_sum_raw_count": "-172",
+    "Q16_signed_floor_numerator": "-11008"
+  },
+  "request_digest_bytes_upper": 75444,
+  "evidence_digest_bytes_upper": 1649,
+  "scope": "text/byte identity and abstract exact integer fixture checks only; no Rust, compiler, AST, tests, CI, H, model or solver executed"
+}

@@ -92,7 +92,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 [main最新增量审阅](continuation_20261217/main_increment_47601b7_v1/REPORT_ZH.md)已补齐：47601b7第一父为历史45f4，仅Supervisor重启事件计数回归+14/-5，前后288/297行全文及唯一文本块正逆核通过；没有把目录索引扩张为源码语义审计，也没有自动合并或修改main生产实现。
 
-18. [原有理32底线的精确分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)及[独立数学/保存数据审阅](continuation_20261217/rational32_denominator_bridge_v1/PEER.md)完成：每行D≤2^96、i128分子配原物理Q16，E=Σp a、N=E−65536b、分母65536D精确保留，不舍回Q32。当前两目录的实际全部suffix集合共用62位最小D，固定H2/D16加1/8初态混合有75位充分D；当前16个image/video等号的逐叶Q32误拒反例已精确复算。作者302项与独立13763项/140组全部保存，ROOT核完整账与边界；该域不覆盖任意连续策略/隐藏后验/改生成器。独立新Rust实现准备并在审，新源尚未应用或运行，旧194测试不扩大到新接口。
+18. [原有理32底线的精确分母桥](continuation_20261217/rational32_denominator_bridge_v1/RATIONAL32_DENOMINATOR_BRIDGE_ZH.md)及[独立数学/保存数据审阅](continuation_20261217/rational32_denominator_bridge_v1/PEER.md)完成：每行D≤2^96、i128分子配原物理Q16，E=Σp a、N=E−65536b、分母65536D精确保留，不舍回Q32。当前两目录的实际全部suffix集合共用62位最小D，固定H2/D16加1/8初态混合有75位充分D；当前16个image/video等号的逐叶Q32误拒反例已精确复算。作者302项与独立13763项/140组全部保存，ROOT核完整账与边界；该域不覆盖任意连续策略/隐藏后验/改生成器。[Rational32新Rust局部接口](continuation_20261217/rational32_monotone_step_v1/ROOT_REVIEW_ZH.md)已在全文双审后应用：226行core、383行十叶测试、lib六行导出；原native先验、原receipt/四None/DENY_ALL、公共别名与原continuation、μ0/Γ0义务均保留。ROOT18项文本/整数核和peer132项核完成；新工程门待实际运行，将保旧55+新10共65必需叶，旧194测试不扩大到新接口。
 
 ## 云资源与执行事实
 

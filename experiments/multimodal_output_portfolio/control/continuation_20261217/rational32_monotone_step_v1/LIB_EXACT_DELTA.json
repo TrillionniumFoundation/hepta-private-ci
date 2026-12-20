@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.rational32-monotone.lib-exact-delta.v1",
+  "base_commit": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+  "path": "codex-rs/hepta-ndu/src/lib.rs",
+  "before": {
+    "git_blob": "d6da3ee19166cb794c66d77e8871badb8f54ed11",
+    "bytes": 10274,
+    "sha256": "1edb22d8789d9a1b21dc5919507b1b08025a5b3a07e58e6c751f2fe2954191c2"
+  },
+  "after": {
+    "git_blob": "27c37e40095a78304653b75ba5ccb355280d40c6",
+    "bytes": 10713,
+    "sha256": "792ed14f7a2a8ae87bdbf1c9affb4d198e91f0d930e0359a80072b15bd58f467",
+    "lines": 235
+  },
+  "replacements_in_order": [
+    {
+      "before": "mod protocol;\nmod recursive;\n",
+      "after": "mod protocol;\nmod rational32_monotone_step_shadow;\nmod recursive;\n",
+      "offset": 973
+    },
+    {
+      "before": "pub use recursive::RecursiveUtilityError;\n",
+      "after": "pub use rational32_monotone_step_shadow::Rational32MonotoneStepErrorShadowV1;\npub use rational32_monotone_step_shadow::Rational32MonotoneStepReceiptShadowV1;\npub use rational32_monotone_step_shadow::Rational32MonotoneStepRequestShadowV1;\npub use rational32_monotone_step_shadow::Rational32MonotoneSuccessorShadowV1;\npub use rational32_monotone_step_shadow::evaluate_rational32_monotone_step_shadow_v1;\npub use recursive::RecursiveUtilityError;\n",
+      "offset": 7967
+    }
+  ],
+  "reverse": "Apply replacement after->before in reverse order; both directions independently reconstruct complete bytes.",
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+      "before": null,
+      "after": {
+        "git_blob": "3710af4a00da94ec6e82fb9f435cf82a7f3f44fc",
+        "bytes": 9179,
+        "sha256": "6b83cb13716175770a85d10d5826f69a8a9bdf18f0e221c0c207923695b8cde8",
+        "lines": 226
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs",
+      "before": null,
+      "after": {
+        "git_blob": "a4bb1d4f36a354197a411caf0ece7c8022fd5c4e",
+        "bytes": 17338,
+        "sha256": "1ec3591ab73b2ebf43d187119d0ea0b0dbb2a34c1322128470972e34a6087b04",
+        "lines": 383
+      }
+    }
+  ]
+}

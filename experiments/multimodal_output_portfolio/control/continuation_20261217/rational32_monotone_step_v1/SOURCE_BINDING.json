@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.rational32-monotone.source-binding.v1",
+  "fixed_commit": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+  "whole_source_reads": [
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "d6da3ee19166cb794c66d77e8871badb8f54ed11",
+      "bytes": 10274,
+      "sha256": "1edb22d8789d9a1b21dc5919507b1b08025a5b3a07e58e6c751f2fe2954191c2",
+      "lines": 229
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow.rs",
+      "git_blob": "c6952e1d8db14c1bd08cdc42cd643c7dae2b7edd",
+      "bytes": 8232,
+      "sha256": "9215567d4ecdce2af1352d99a1dccb33bae5d64715991916add60f989f7ce5a2",
+      "lines": 206
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs",
+      "git_blob": "7376d095dfaff821dc308c2a40681ec45d27c557",
+      "bytes": 12694,
+      "sha256": "e63d683f0c12b4a9746473b06eddbea728734676c17d0041ea7a868679e258db",
+      "lines": 293
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs",
+      "git_blob": "f9d10d723ffdb29c597144fb7dd410d9edad1923",
+      "bytes": 8842,
+      "sha256": "967bbf5bdb8febb1535ee970291b2a3836bfe286bc56e1255c168dd0600f5299",
+      "lines": 230
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "bytes": 14603,
+      "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+      "lines": 400
+    }
+  ],
+  "cargo": {
+    "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+    "pretty_assertions_existing": true
+  },
+  "root_rule": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+  "nested_rules_absent": [
+    "codex-rs/AGENTS.md",
+    "codex-rs/hepta-ndu/AGENTS.md",
+    "codex-rs/hepta-ndu/src/AGENTS.md"
+  ],
+  "new_paths_absent": [
+    "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow.rs",
+    "codex-rs/hepta-ndu/src/rational32_monotone_step_shadow_tests.rs"
+  ],
+  "fixture": {
+    "member_sha256": "a9cc900aa8779d4baa300ba456db448034ad51e1f6a87865f3301031ab9fce0c",
+    "D": "51137740800",
+    "kappa_numerator": "49133810081",
+    "groups": [
+      {
+        "signed_numerator": "-519841",
+        "count": 56
+      },
+      {
+        "signed_numerator": "-513185",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-496801",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-476321",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-239521",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-200097",
+        "count": 8
+      },
+      {
+        "signed_numerator": "-147873",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-114337",
+        "count": 12
+      },
+      {
+        "signed_numerator": "-29857",
+        "count": 12
+      },
+      {
+        "signed_numerator": "37471",
+        "count": 832
+      },
+      {
+        "signed_numerator": "337503",
+        "count": 56
+      }
+    ],
+    "floor_Q32_weighted_sum_raw_count": "-172",
+    "Q16_signed_floor_numerator": "-11008"
+  },
+  "data_scope": "Fixed saved tree quality/count arithmetic; no codec or model. Failed-prefix XZ/ZIP hashes verified by the attached reader. The recovery decision is separately bound by the mathematical report.",
+  "test_names": [
+    "rational32_preserves_native_receipt_input_and_unknown_errors",
+    "rational32_embeds_actual_62_and_75_bit_training_grids",
+    "rational32_preserves_actual_p06_image_tie_rejected_by_q32_floor",
+    "rational32_zero_tilt_keeps_positive_physical_obligation",
+    "rational32_public_aliases_use_original_continuation",
+    "rational32_checks_all_rows_and_exact_2pow96_extremes",
+    "rational32_does_not_round_expectation_back_to_the_row_grid",
+    "rational32_rejects_shape_denominator_numerator_and_atom_mismatch",
+    "rational32_keeps_native_error_priority_and_zero_mass_unknown_fees",
+    "rational32_identity_binds_each_denominator_and_declared_public_data"
+  ],
+  "rust_tests_executed": false,
+  "AST_executed": false,
+  "scientific_execution": false,
+  "ref_written": false
+}
