@@ -74,6 +74,8 @@ EVAL 是独立评价责任，无须因此增加第八个可训练 lineage。独�
 
 先接全实际推理与恢复链，再让一个可塑组件进入普通请求；随后逐个扩大真实反馈和可塑性点。规则验证和请求授权继续由确定性边界负责。学习组件可以提出候选，不能自行将提议当成执行许可。
 
+新增 [七类细胞 HIA 工作计划 v3](SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md) 已逐类列明最小算子与宿主合同、任务与强基线、消融及可观察验收。顺序是 ordinary 接线、单点 next-use、局部更新、时序、组合、元改进；第三可塑点在 PERC 私有 adapter、CTRL 或 VERIFY 校准头中按已测任务缺口选择，不同时开放七处更新。计划中的函数形状是拟议端口，不冒称既有 HIA ABI。[S23]
+
 ## 5. 完整持续学习：结果、执行与成本
 
 ### 5.1 原 v1 负结果仍保留
@@ -170,9 +172,28 @@ Fit0 请求 `hepta-cell-37580-v5-fit0-20261219`，digest `e94e12f928767822535378
 
 **计量补充。** Colab fit0/fit1 外层包装 wall 分别为 285.76374857400003 / 457.92979903700007 秒，包含表中内部训练，不能再相加。confirm/verify 子进程 wall 分别 28.071264640195295 / 29.163469335995615 秒；内部确认 25.836874447 秒和内部 verifier 28.815336701925844 秒均包含在相应外层及 64.09328786400147 秒 cold pipeline 中。fit0 前置 prepare 27.269048749934882 秒在该 pipeline 之外。训练 Python 3.13.18 / NumPy 2.3.5，冷处理 Python 3.14.4 / NumPy 2.3.5，各自记录，不跨进程补证。本批实际两片使用 Colab CPU，没有 Kaggle 执行证据。[S6]
 
-完整原归档 **Hepta_Continual_V2_Full_Evidence_20261219.tar.xz** 在执行宿主完整保留并核验，**25,288,232 bytes**。Library 转存曾因 workspace offline 未完成；截至本稿对应存储状态，不宣称原包或最终总报告已经保存到 Library，须由实际存储回执更新。研究结果已发布 [6d54066fd5e8d0833f493859e4f60e82cfef3ae7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6d54066fd5e8d0833f493859e4f60e82cfef3ae7)，其前序冷操作提交为 f882054287853ca0cacea42a8d0de8184be4336f；发表结果的 commit 不替代原冻结科学源 423817d64e5f07251c0dc9d9bf4f0b75506e46af。[S6]
+完整原归档 **Hepta_Continual_V2_Full_Evidence_20261219.tar.xz** 已完成 386 块续传、整包 SHA 和全部 10,073 成员的集合/大小/内容校验，并保存为 [Library 版本0](https://chatgpt.com/library?file_id=libfile_fde3_f-d97dad9c2498819181fedba4e13cc0cc_8da960a3c0b48191a74898256d846263&account_id=personal)。包为 **25,288,232 bytes**，SHA-256 **1859e32060a7422061c84ba4cab2dfc1f032045eb4fe184a815c7d141015bdaa**；展开内容合计 747,386,000 bytes，验收只作流式读取，没有磁盘展开。workspace offline、磁盘空间保护、SSH 失败及本地初版验收器遗漏固定归档根前缀的错误均保留；纠正验收器后，对同一未改动包通过。研究结果已发布 [6d54066fd5e8d0833f493859e4f60e82cfef3ae7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6d54066fd5e8d0833f493859e4f60e82cfef3ae7)，前序冷操作提交为 f882054287853ca0cacea42a8d0de8184be4336f；结果发布提交不替代冻结科学源 423817d64e5f07251c0dc9d9bf4f0b75506e46af。[S6]
 
-## 6. 三项可以成立的数学结论
+### 5.8 逐案例预算的独立算术审计
+
+后续只读脚本重新聚合了全部 24×4 条轨迹的 phase/task/family 记录和成本项，51 份原输入运行前后 SHA 一致。三个自适应 arm 在每个 case 的已记录拟合 dense MAC 都是 **8,486,432**；原确认与互作用评价之后，每 arm/case 为 **13,178,400**。[S19]
+
+| 每 adaptive arm / case | 已记录 dense MAC |
+| --- | ---: |
+| 10 轮候选训练 | 6,214,080 |
+| 当前/旧任务 gate | 1,617,920 |
+| owner 观测 | 290,400 |
+| 在线预测 | 364,032 |
+| 拟合小计 | **8,486,432** |
+| 原确认风险 | 1,456,128 |
+| 原确认四组合互作用 | 3,235,840 |
+| 拟合至原确认 | **13,178,400** |
+
+owner 观测项只计实际执行的 MEM 与 recurrent 部分，没有补计未执行的 PRED head。全部 24 case 的三个适应 arm 各 316,281,600，frozen 43,683,840，共享预热/初始 anchor 318,658,560，共享确认 anchor 3,883,008，合计 **1,315,070,208**。这是“拟合至原确认的已记录 dense MAC”，不含随后冷验证器的再次前向、标量优化器、加载、存储和 I/O，不代表完整物理成本或能耗。[S19]
+
+因此，在本轮已完整计算四组合的入口中，枚举选择没有靠更多候选训练或额外 dense 评分获得预算优势；事务次数、I/O 和完整物理成本仍需另行计量。该只读核算是在原科学包封存之后产生，单独保留其源码、原始完整结果、执行回执及摘要，没有改写原拟合或确认材料。
+
+## 6. 可以成立的数学结论与数值边界
 
 ### 6.1 同一候选对上的有限集合选择
 
@@ -302,6 +323,90 @@ D_n=\operatorname{diag}(1-n^2)U_n^\top[\operatorname{diag}(r)+\operatorname{diag
 
 末阶段六步最大奇异值均值约 1.001592，同时最小均值约 0.000295812、能量熵有效秩约 1.230027。最大增益近 1 仍可伴随多数方向收缩，因此要关联全谱、重新学习速度和目标相关作用。当前没有无限时间 Lyapunov/临界性、可塑性收益或 RSI 证明，也没有修改 v5 模型/阈值/seed。首次输出父目录不存在的失败和成功原件均保留；成功约 3.02 秒 wall 不冒充包括失败尝试的总成本。[S16]
 
+### 6.6 HIA 数值误差怎样进入接受门
+
+已在固定的原 HIA dot/clip/logits 二进制上完成独立算术研究，并发布 5ce87fb6005fa27a34100326990ddd224c1d7cf1。检查器先格式化，再冻结两个新源码与相关输入；首次执行通过，13 个输入前后零漂移，没有读取 v1/v2 确认数据。[S20]
+
+令 \(Q=4096\)，HIA 的实际计算为
+
+\[
+F_i=\left\lfloor(q_i+Q/2)/Q\right\rfloor,\quad
+A_j=QB_j+\sum_iF_iW_{ij},\quad
+H_j=\operatorname{clip}_{[-Q,Q]}\left(\left\lfloor(A_j+Q/2)/Q\right\rfloor\right),
+\quad L_k=QC_k+\sum_jH_jV_{jk}.
+\]
+
+对同一量化工件的连续 hard-tanh 参考，Q24 输入到 Q12 的误差也必须传播。解码权重为 \(w=W/Q,v=V/Q\) 时，冻结模型可使用
+
+\[
+d_j=\min\left(2,\frac{1+\sum_i|w_{ij}|}{2Q}\right),\qquad
+E_k=\sum_j|v_{jk}|d_j
+\]
+
+界定 raw logit 误差；两侧使用相同 ±8 owner clip 时可取 \(\min(16,E_k)\)。这不是任意浮点 checkpoint 的导出保证。全合法权重域的统一保守界很宽，实际接入应从每个冻结工件计算范数界，或直接评价目标部署算子。[S20]
+
+标量 binary NLL 对 logit 为 1-Lipschitz；一般 softmax NLL 则需要 \(e_y+\max_k e_k\)，不能套同一个常数。若评分实现与目标实现对 source/candidate 的全域 loss 误差分别不超过 \(\varepsilon_0,\varepsilon_j\)，安全接受条件应是
+
+\[
+\widehat\Delta_{\rm score}^{\,upper}+r^{upper}
++\varepsilon_0+\varepsilon_j+\lambda(c_j-c_0)\le-m.
+\]
+
+实际内核验证了只加一端会误报连续参考改善的合法反例：两模型参考 logit 相同，都是 \(-8+1/8192\)；native 输出却为 \(-8\) 与 \(-8+1/4096\)。各端误差都是 \(1/8192\)，实际 binary NLL 差严格落在约 \(-0.000244058742418\) 附近的有理数区间。只加一端裕量会接受，加两端则保持原模型。如果目标就是 native NLL，此例仍是实际部署改善，不能把所有舍入收益都算作无效。[S20]
+
+| 冻结后检查 | 实际数量 |
+| --- | ---: |
+| 原生 phase 调用 | 7,601 |
+| hidden 舍入余数/饱和边界 | 24,576 |
+| Q24 代表余数/边界 | 16,385 |
+| dot / logits 各自的 int16 乘积 | 各 196,608 |
+| 精确误差传播比较 | 1,215 |
+| 非法范围/phase 拒绝且原字节不变 | 8 |
+| 有界配对转移检查 | 2,646 |
+| 其中接受 / 数值误接受 | 653 / 0 |
+
+Q24 样本不是穷举全部 33,554,433 个合法输入；全域结论来自舍入周期性及误差传播证明。运行 wall 0.945084926 秒、CPU 0.939455498 秒。该检查没有新增完整 Rust 行为门，也没有把认证 NLL、误差裕量或统计预算接入生产 VERIFY；MEM 局部界不能直接替代下游 GRU/全局 NDU 的误差分析。[S20]
+
+### 6.7 数值不确定性与评价样本成本
+
+数值门还需要检出能力。令 E 已是 source/candidate 两端的总误差界，g 是目标实现的真实改善（含条件固定的成本差），并认证均值上界比精确样本均值至多宽 \(\eta_{\rm eval}\)。主 gate 至少 \(1-\beta\) 功效的一个充分条件为
+\[
+R_{\alpha,\mathrm{actual}}+r_\beta+2E+\eta_{\rm eval}\le g-m.
+\]
+一次 E 用于接受安全校正，另一次来自评分实现相对目标的最坏偏移。仅知道“均值上界有效”不能保证功效；任意宽的上界可以一直拒绝。g 若定义为评分实现自身的改善，公式不同，不能互换。[S21]
+
+分层时 \(E=\sum_hw_hE_h\)，令 \(S=\sum_hw_hB_h\sqrt{c_h}\)，实际对数上界为 \(U_\alpha,U_\beta\)。效应余量 \(d=g-m-2E-\eta_{\rm eval}>0\) 时，连续设计可用
+\[
+C\ge2S^2(\sqrt{U_\alpha}+\sqrt{U_\beta})^2/d^2.
+\]
+整数分配须再验证实际半径。新的精确 Fraction 研究使用预设 \(g=0.2,\beta=0.05\)、轮次 t=1/10 和独立有界损失夹具；没有生成这些数量的真实 episode，也没有训练或运行模型。[S21]
+
+| 配对 E | 原功效 t=1 / t=10 | 设计评价量 t=1 / t=10 | 新功效 |
+| --- | --- | --- | --- |
+| 0 | 99.6227% / 99.7863% | 770 / 1190 | 保持 |
+| 1/36864 | 99.6220% / 99.7858% | 770 / 1190 | 保持 |
+| 1/24576 | 99.6217% / 99.7855% | 770 / 1190 | 保持 |
+| 1/64 | 96.9532% / 96.1113% | 1080 / 1598 | 99.7061% / 99.7009% |
+| 1/32 | 83.9615% / 74.4456% | 1626 / 2407 | 99.7176% / 99.7035% |
+
+小误差下原预算仍满足充分条件，不必机械增加评价量。E=1/64 时充分条件失效，但此夹具的实际精确功效仍超过95%；E=1/32 才同时出现本夹具的实际功效不足。上述 E 部分来自六个小量化工件的范数上界，功效分布则是另行声明的假想损失分布；不能把这张表当作这些模型或 Hepta 的真实任务功效。[S21]
+
+E=g/2 的边界还可构造“目标有改善/目标无改善”两个世界，而 A 评分分布和共同辅助信息相同。因此只观察这些 A 样本与共同信息的安全门不能靠加样同时得到95%功效；直接评价目标或取得新的有向误差信息不受此信息限制。这不证明实际 Hepta 无法改善。
+
+本轮 12 个设计点、30 个精确 CDF 记录首次冻结执行通过，15 个输入前后零漂移；计算 wall 0.263907 秒，完整命令 0.374869476 秒，0 native 调用、0 训练。生产 gate、评分计算和统计预算账本仍未因此接入。[S21]
+
+### 6.8 时序与闭环误差的组合
+
+新的条件性推导把单点误差接到状态、读出和完整 episode：若完整状态域上有状态/输入 Lipschitz 常数 \(\rho_t,\kappa_t\)、实现差 \(\nu_t\) 和输入差 \(\delta_t\)，则
+\[
+e_{t+1}\le\rho_t e_t+\kappa_t\delta_t+\nu_t.
+\]
+逐步展开含所有后续状态增益乘积；再经读出与 loss 常数累计整个 episode 的两端误差。当前 GRU 的行向量与转置范数已核对，状态盒及扩大 H 盒都有明确条件；终端 head 使用 \(e_T\)，不能使用观察前状态界。[S22]
+
+若输出改变离散动作，下一次输入就可能改变，必须把环境、动作和共享状态纳入闭环。任意小的 logit 差都可能跨过零阈值并改变一个损失为0/1的动作；没有 margin 或完整闭环条件，不能由局部 parity 推出全局 NDU 接近。当前最清晰的接入选择是直接评价真实部署系统的完整独立 episode，再分别证明数据、成本和恢复条件。
+
+该文是独立复审通过的条件性证明，没有运行新模型，没有获得原生 GRU、全局 NDU 或 RSI 资格；旧六步谱诊断也不变成全域 Lipschitz 上界。[S22]
+
 ## 7. 最新计算神经科学怎样影响下一步
 
 下列文章已由正式期刊/会议发布；其中 BTSP 与兴奋/抑制误差信号论文是期刊提供的同行评审提前版本。这里提取机制与对照需求，不将生物实验的结果当作 Hepta 的实验结果。
@@ -390,6 +495,14 @@ Core v9 / borrowed-buffers-u32-v1，每 buffer 上限 1 MiB；n≤512、h≤1024
 
 待开发模块与部署依赖应分别验收。typed feature acquisition、完整 binding、受保护传输、服务端不支持版本的明确拒绝，以及 ordinary composition 都可以继续实现；真实 issuer 的 socket/process/key/epoch/revocation/policy、Cell/Circuit 当前许可和 ordinary assignment 则必须来自实际 owner 状态。测试签名、通用 operator 权限或客户端新增字符串不能替代后一层。[S18]
 
+### 8.5 当前跨仓候选与本轮固定资格
+
+已读取 `HIA_Integration_Progress_20261219_b90ab_ZH.md` 的 Library v4，并独立从 GitHub 回读四个 ref：`integration/hia-product-chain-b90ab0bc-r7` 上 Runtime 为 `9e4f7c6eb062388a777c09129d7af339cf2fec29`，Hepta 为 `efbeb39027b18b8ac28270306b69e5f94f89b881`；main 仍分别为 `818d86257d05f859e81ceff25f2f86e8f78e9d4c` 和 `e3ff51605c1bb3cdfce11f734d9b73096b1fa20b`。Library 报告记录两仓同一 451,039 字节 HIA catalog，SHA-256 为 `6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18`；这是该跨仓工作已有证据，不是本轮重新运行。[S24]
+
+报告中的 Hepta 146 项原门、109 项 source/preflight 和 Runtime 340 项组件门也分别归于其原 source/owner。实际 producer、Worker、ARM、安装与恢复尚有开放门，生产安装没有切换。上述源码候选、本轮 main Q24 Reader，以及 compiler `ef784f65c50bcc3c72ffffbb715caadcf0f96b44`／83-module build 的 MEM 切片是三套明确的版本范围；新源不能自动继承旧编译器和算子的资格。
+
+本轮另有 typed feature acquisition 的隔离实现和两个参数范数界 HIA 内核正在开发验证；当前不计为已通过。后者只拟提供既定 Q12/Q24 参考目标下的整数误差上界，仍需实际编译、原生调用、同一 artifact 的宿主管理及独立 oracle。它不能直接完成 NLL 评价、学习更新或生产采纳门。
+
 ## 9. RSI 应怎样成为可验收目标
 
 建议将验收对象固定为改进器 \(A\)、初始系统 \(S\)、任务分布 \(\mathcal D\) 和总预算 \(b\)。一次比较从相同 \(S\) 出发，允许两个改进器消耗相同数据和全部计算预算，然后在此前未用于选择它们的任务族上评价实际行为。成本包含候选训练、失败候选、评价、数据处理、持久化、重试和服务。
@@ -450,6 +563,18 @@ Core v9 / borrowed-buffers-u32-v1，每 buffer 上限 1 MiB；n≤512、h≤1024
 [S17] [HIA_INTEGRATION_PLAN.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6d54066fd5e8d0833f493859e4f60e82cfef3ae7/research/seven_cell_audit_20261219/HIA_INTEGRATION_PLAN.md) 固定数值/ABI，历史待办由本报告更新。core 原包 SHA-256 6e471bb753f6094a6b31048322f760964c0051690f78add5fac3bae57bc3a9e8；ledger DIAGNOSIS SHA-256 004f2251afbfcef0ad6d5fe565e6e2fd06403569c866b340b26e4418d48565bb。私人账号、远端用户路径与端点不复制进报告。
 
 [S18] [hepta-runtime library](https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/lib.rs)、[shadow execution](https://github.com/TrillionniumFoundation/hepta-runtime/blob/818d86257d05f859e81ceff25f2f86e8f78e9d4c/src/mcp/runtime/execution.rs)、[Hepta prepared-artifact leases](https://github.com/TrillionniumFoundation/Hepta/blob/e3ff51605c1bb3cdfce11f734d9b73096b1fa20b/docs/HIA_PREPARED_ARTIFACT_LEASES_20261029.md)。逐文件 Git blob 身份及可实施依赖清单见仓库 `FEATURE_ISSUER_DEPENDENCIES_20261219.md`。
+
+[S19] [独立成本与聚合审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/779c2d0b6ee50b62be1f26b98625916ca1945ad4/research/seven_cell_audit_20261219/JOINT_CONTINUAL_COST_AUDIT_V2.md)。脚本 SHA-256 e34baf7013343d7c03a670bcd7a86e9b6d3f16773fa1125b3ddfcddac2441c19，完整原结果 6129b7c1259daa08dd96dd289d91ff12e89278995076b269dc6e94aa202f9d1d；仓库明确标注摘要，完整结果另存补充证据。
+
+[S20] [HIA 数值与两端门推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5ce87fb6005fa27a34100326990ddd224c1d7cf1/research/seven_cell_audit_20261219/hia_gate_numeric_derivation.md)、[冻结检查器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5ce87fb6005fa27a34100326990ddd224c1d7cf1/research/seven_cell_audit_20261219/hia_gate_numeric_check.py)、[原始结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5ce87fb6005fa27a34100326990ddd224c1d7cf1/research/seven_cell_audit_20261219/hia_gate_numeric_result_v1.json)。检查器 SHA-256 ada9dd83d1cf43d18b83b55f9b09188951c5be63d379a81f812219aa267adcbe，结果 28a0732a93351c0aca6f3c7bf3e75e0ddfe54a9036200de018d373fa8ae3b949。独立审查、格式化前后 AST、冻结、原始命令和首次运行日志均保留。
+
+[S21] [数值裕量与功效/整数预算](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/hia_gate_numeric_power_derivation.md)、[精确原始结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/hia_gate_numeric_power_result_v1.jsonl)、[独立成本/功效审查](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/HIA_NUMERIC_POWER_REVIEW.md)。检查器 SHA-256 60c72f4879d58c3581dc111c501541fbb7d3ea3a2092abae57c2940fd5ac7f45，结果 9b67c87d0387b3c0f636af8c4c0946e00b69855c135cb5d6d558fdba58c935be；完整精确分数与冻结计划保留于 Hepta_HIA_Numeric_Gate_Power_Evidence_20261219.tar.xz。
+
+[S22] [时序和闭环误差组合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/HIA_TEMPORAL_ERROR_COMPOSITION.md)及[独立审查记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80b2f6e4de52ebe11bbc02051b71df32b6272fdb/research/seven_cell_audit_20261219/results/hia_temporal_independent_review_v1.json)。正文 SHA-256 af2f2f78bf2d5df5107f4801a3996ac13ffd7c73797895ba2605ca026c1034ff；固定 models.py 已从科学源 423817d64e5f07251c0dc9d9bf4f0b75506e46af 逐字回读匹配。
+
+[S23] [七类细胞 HIA 工作计划 v3](SEVEN_LINEAGE_HIA_WORKPLAN_V3_ZH.md)，列出七类独立工作包、共享表示变更的依赖闭包、第三可塑点的对照要求与分阶段验收。
+
+[S24] [HIA 跨仓整合进度 Library v4](https://chatgpt.com/library?file_id=libfile_fde3_f-8dc27de721c88191bd4e15f8100b6339_8da960a3c0b48191a74898256d846263&account_id=personal)。本轮的 `upstream-hia-context-v4.json` 分别记录该报告及配套 JSON v6 的读取范围、四个独立回读 ref 和固定 MEM 资格边界，没有复跑其跨仓原门。
 
 ## 正式研究来源
 
