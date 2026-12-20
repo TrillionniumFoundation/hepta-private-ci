@@ -688,6 +688,11 @@ impl DriverHost {
         self.issuer.abort();
         let _ = self.issuer.await;
         require_runtime_owner_locks_released(&self.identity)?;
+        // This replay donor belongs to the fixture, not the cold Agentd owner.
+        // Await its SQLite workers before the caller freezes the cold write set.
+        let replay_source = Arc::try_unwrap(self.replay_source)
+            .map_err(|_| "retired runtime still retains the replay source owner")?;
+        replay_source.close().await;
         Ok(self.root.keep())
     }
 
