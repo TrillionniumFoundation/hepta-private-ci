@@ -1,10 +1,26 @@
 {
-  "schema": "hepta.regularization-order-study.v1",
+  "schema": "hepta.regularization-order-study.v2",
   "status": "predeclared_before_new_data",
-  "seeds": [2026122201, 2026122202, 2026122203, 2026122204, 2026122205, 2026122206, 2026122207, 2026122208],
-  "correlations": [-0.6, 0.0, 0.6],
+  "seeds": [
+    2026122201,
+    2026122202,
+    2026122203,
+    2026122204,
+    2026122205,
+    2026122206,
+    2026122207,
+    2026122208
+  ],
+  "correlations": [
+    -0.6,
+    0.0,
+    0.6
+  ],
   "case_count": 24,
-  "neural_l2": [0.0, 0.1],
+  "neural_l2": [
+    0.0,
+    0.1
+  ],
   "neural_parameters": 302,
   "neural_warm_cycles": 64,
   "neural_new_cycles": 128,
@@ -16,14 +32,28 @@
   "ordinary_new_steps": 256,
   "old_training_rows": 64,
   "new_training_rows": 24,
-  "replay_task_mass": [0.5, 0.5],
+  "replay_task_mass": [
+    0.5,
+    0.5
+  ],
   "calibration_rows_per_task": 64,
   "calibration_batch": 7,
   "calibration_clock": 9,
   "alpha_maximum_iterations": 64,
   "confirmation_rows_per_task_family": 64,
-  "confirmation_families": [0, 1],
-  "arms": ["zero_jacobi", "zero_sequential", "reg_jacobi", "reg_sequential", "ordinary26", "zero_frozen", "reg_frozen"],
+  "confirmation_families": [
+    0,
+    1
+  ],
+  "arms": [
+    "zero_jacobi",
+    "zero_sequential",
+    "reg_jacobi",
+    "reg_sequential",
+    "ordinary26",
+    "zero_frozen",
+    "reg_frozen"
+  ],
   "primary": "new_task_calibrated_nll_regularization_main_effect",
   "sampling_unit": "seed",
   "automatic_candidate_selection": false,
@@ -36,5 +66,9 @@
   "retain_failed_and_negative_results": true,
   "automatic_retry": false,
   "training_and_inference_precision": "numpy_float64",
-  "scope": "Same-architecture factor study; no equality of capacity or function-space prior with ordinary26; no HIA product or RSI qualification."
+  "scope": "Same-architecture factor study; no equality of capacity or function-space prior with ordinary26; no HIA product or RSI qualification.",
+  "original_completed_phase_binding_required": true,
+  "source_and_upstream_postcheck_on_failure": true,
+  "provisional_outputs_until_postchecks": true,
+  "algorithmic_cost_scope": "Declared dense MAC and operator counters; CPU/wall includes unitemized copies, hashes and IO; incomplete calls remain separate."
 }

@@ -4,9 +4,10 @@ from pathlib import Path
 
 import numpy as np
 from calibration_core import fit_alpha
-from reg_io import add, arrays, cases, clock, pinned, seal, sha, timing, verify, write
+from reg_barriers import require_final
+from reg_cost import generate_panel
+from reg_io import arrays, cases, clock, pinned, seal, sha, timing, verify, write
 from reg_study import identity, load_fits, margin, retain_panel
-from study_data import make_panel
 
 
 def calibrate(root, p, source_pin, fit_pin):
@@ -22,8 +23,17 @@ def calibrate(root, p, source_pin, fit_pin):
             directory.mkdir()
             panels, inputs = [], []
             for task in (0, 1):
-                value = make_panel(p, case, "old", task, 7, 64, clock=9)
-                add(costs, "information", {"calibration_labels": 64, "panel_calls": 1})
+                value = generate_panel(
+                    p,
+                    case,
+                    "old",
+                    task,
+                    7,
+                    64,
+                    costs,
+                    "calibration_information",
+                    clock=9,
+                )
                 inputs.append(retain_panel(directory / "panels", f"task{task}", value))
                 panels.append(value)
             combined = {
@@ -66,12 +76,13 @@ def calibrate(root, p, source_pin, fit_pin):
             "source_pin": source_pin,
             "fit_pin": fit_pin,
             "cases": entries,
-            "status": "completed",
+            "status": "prepared",
             "costs": costs,
             "timing": timing(start),
             "confirmation_labels_generated": False,
         }
-        return write(root / "CALIBRATION_SEAL.json", body)
+        name = "PROPOSED_CALIBRATION_SEAL.json"
+        return {"prepared_path": name, "prepared_pin": write(root / name, body)}
     except Exception as error:
         write(
             root / "CALIBRATION_FAILURE.json",
@@ -87,7 +98,9 @@ def calibrate(root, p, source_pin, fit_pin):
 
 def load_profiles(root, p, source_pin, fit_pin, cal_pin, models):
     root = Path(root)
-    sealed = pinned(root / "CALIBRATION_SEAL.json", cal_pin)
+    sealed = require_final(
+        root, "CALIBRATION_SEAL.json", cal_pin, "calibrate", source_pin
+    )
     if sealed["source_pin"] != source_pin or sealed["fit_pin"] != fit_pin:
         raise ValueError("calibration source/candidate pin mismatch")
     if [row["case"] for row in sealed["cases"]] != cases(p):
