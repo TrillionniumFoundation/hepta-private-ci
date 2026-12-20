@@ -53,7 +53,8 @@ use codex_protocol::auth::AuthMode as DomainAuthMode;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use serial_test::serial;
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::path::Path;
 use std::time::Duration;
 use tempfile::TempDir;
@@ -94,6 +95,19 @@ fn private_codex_home() -> std::io::Result<TempDir> {
     {
         TempDir::new()
     }
+}
+
+// Nextest runs these fixtures in different processes. Hold the lock until
+// the app server drops so another fixture cannot claim its fixed login port.
+fn lock_login_port() -> std::io::Result<File> {
+    let path = std::env::temp_dir().join("codex-app-server-test-login-port.lock");
+    let file = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(path)?;
+    file.lock()?;
+    Ok(file)
 }
 
 // Helper to create a minimal config.toml for the app server
@@ -2291,9 +2305,8 @@ async fn login_account_chatgpt_device_code_can_be_cancelled() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_start_can_be_cancelled() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
@@ -2351,9 +2364,8 @@ async fn login_account_chatgpt_start_can_be_cancelled() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_uses_debug_oauth_overrides() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
@@ -2394,9 +2406,8 @@ async fn login_account_chatgpt_uses_debug_oauth_overrides() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let mock_server = MockServer::start().await;
@@ -2500,9 +2511,8 @@ async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> 
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
@@ -2559,9 +2569,8 @@ async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_includes_forced_workspace_query_param() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
@@ -2591,9 +2600,8 @@ async fn login_account_chatgpt_includes_forced_workspace_query_param() -> Result
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_includes_forced_workspace_allowlist_query_param() -> Result<()> {
+    let _login_port = lock_login_port()?;
     let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
