@@ -1,0 +1,89 @@
+{
+  "author_execution": {
+    "AST": 0,
+    "SciPy_import": 0,
+    "compile": 0,
+    "exp": 0,
+    "log": 0,
+    "model": 0,
+    "rank": 0,
+    "ref_write": 0,
+    "remote": 0,
+    "solver": 0,
+    "source_import": 0
+  },
+  "existing_work_not_repeated": [
+    "39681 saved-data checks",
+    "ROOT exact matrix preparation",
+    "ROOT exact span elimination and independent checker"
+  ],
+  "final_operative": {
+    "INPUT_V3.json": {
+      "bytes": 2237,
+      "git_blob": "21e1d7e5461fd5fa2d26ae7be2cb2994cae19176",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/INPUT_V3.json",
+      "sha256": "bfe890d125fc87464d5f84dc54fa93e2820d3500467a36d087ac8df9f4978891"
+    },
+    "PROCESS_V3.json": {
+      "bytes": 2679,
+      "git_blob": "c0194417a68059c066bc4ab4f63b24c5658d0fd9",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/PROCESS_V3.json",
+      "sha256": "c4150e706f295e9b336d34b155285fead6190e940b17f8155238ab831171c614"
+    },
+    "solve_slack_proposals_v3.py": {
+      "bytes": 34816,
+      "git_blob": "ef915aee78e754d6fcf4d17764c03596622d7d32",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/solve_slack_proposals_v3.py",
+      "sha256": "fc200321e333702e99c0bfde407270bd67105cc0540cb181dc5642bc8900b34e"
+    }
+  },
+  "planned_failures_not_executed": [
+    "Wrong pins or exact rational inconsistency: REJECTED_INPUT_OR_EXACT_CHECK.",
+    "Resource/bit/warning/solver exception: UNKNOWN with prefix preserved.",
+    "Missing finite marginals or zero lambda sum: null dual, never upper0.",
+    "Incomplete file/publication: UNKNOWN_PUBLICATION_PREFIX, primary reason retained."
+  ],
+  "primary_sources_read_only": [
+    "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.linprog-highs-ds.html",
+    "installed scipy/optimize/_linprog_highs.py",
+    "installed scipy/optimize/_highspy/_highs_wrapper.py"
+  ],
+  "schema": "hepta.continuous-policy-slack-highs.preparation-and-negative-history.v1",
+  "static_findings": [
+    "Original quality normalization uses actual sum of nine physical flow rows.",
+    "All three classes of SciPy marginals change sign; all y/z/lambda normalize together.",
+    "Four original quality multipliers lift back to original matrix, retaining text floor.",
+    "Exact epsilon repair is checked in all45 columns; each root upper increment2epsilon.",
+    "Original 32quality floors, feature aliases, ratio21 and nonnegativity remain mandatory.",
+    "Exact global bounds take min root bounds and embed one root dual; no1/8factor.",
+    "Missing numerical primal uses known baseline only; no arbitrary positive mix guarantee.",
+    "Original_float_quality_error and shared115 feasibility remain null."
+  ],
+  "tool_dispatch_history": "Some author metadata/blob writes were explicitly aborted before dispatch by incoming messages; no scientific execution occurred; only those un-dispatched writes were reissued.",
+  "v1": {
+    "ROOT_normal": {
+      "bytes": 1945,
+      "git_blob": "bd6bf628625a79ee910e56ea8fa700d9543a6106",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/ROOT_NORMAL.json",
+      "sha256": "394ff33c9e0365774b44839a4053a6764cc1c48ee3615d7d0e93a97a0f545ad3"
+    },
+    "observed_exit_code": 1,
+    "observed_reason": "Limited:publication_not_sealable",
+    "observed_status": "UNKNOWN_PUBLICATION_PREFIX",
+    "primary_reason_and_call_counters_were_not_published": true,
+    "root_only_execution": true,
+    "source": "070efc1e0e8807b53da7db6c2058b779a31c3b9b"
+  },
+  "v2": {
+    "changes": "Only preserve primary status/reason/exit_code/counters before publication and expose them in stdout.",
+    "source": "7b0fbe3a3f88a1e7bc95e4584fa3bd6baf88fd8f",
+    "status": "PREPARED_NOT_EXECUTED"
+  },
+  "v3": {
+    "actual_matrix_variables_type": "list",
+    "actual_variables_count": 360,
+    "changes": "Only accept the actual list descriptor shape; retains both v2 diagnostic changes.",
+    "scientific_algorithm_options_caps_same_as_v1": true,
+    "source": "ef915aee78e754d6fcf4d17764c03596622d7d32"
+  }
+}

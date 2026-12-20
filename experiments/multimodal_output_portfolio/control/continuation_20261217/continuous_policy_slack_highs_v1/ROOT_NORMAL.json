@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.continuous-policy-slack.root-normal.v1",
+  "invocation": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/solve_slack_proposals.py < /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/INPUT.json",
+    "login": false,
+    "max_output_tokens": 3500,
+    "shell": "bash",
+    "workdir": "/workspace/scratch/722d298732ac",
+    "yield_time_ms": 1000
+  },
+  "prelaunch": {
+    "chunk_id": "86b5ae",
+    "wall_time_seconds": 0.000025348,
+    "exit_code": 0,
+    "original_token_count": 114,
+    "output": "{\"cmd\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/solve_slack_proposals.py < /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/INPUT.json\", \"login\": false, \"max_output_tokens\": 3500, \"shell\": \"bash\", \"workdir\": \"/workspace/scratch/722d298732ac\", \"yield_time_ms\": 1000}\n"
+  },
+  "source_review": {
+    "sha": "070efc1e0e8807b53da7db6c2058b779a31c3b9b",
+    "bytes": 34447,
+    "sha256": "9f51ee75b2f4585f46bafa54b286be7ae39d78b52da9ec54229b82db6f2019b9",
+    "normal_Git_full_readback_equal": true
+  },
+  "normal_result": {
+    "chunk_id": "bfe59f",
+    "wall_time_seconds": 0.174082736,
+    "exit_code": 1,
+    "original_token_count": 40,
+    "output": "{\"bytes\": 0, \"exit_code\": 1, \"files\": 0, \"publication_complete\": false, \"reason\": \"Limited:publication_not_sealable\", \"status\": \"UNKNOWN_PUBLICATION_PREFIX\"}\n"
+  },
+  "conclusion": "Normal exit1. Output reports no sealed files; primary failure detail was overwritten by publication_not_sealable. No LP success or exact feasibility conclusion is inferred."
+}

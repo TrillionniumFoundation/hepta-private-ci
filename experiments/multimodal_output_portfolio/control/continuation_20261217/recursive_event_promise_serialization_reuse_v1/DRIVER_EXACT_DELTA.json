@@ -1,0 +1,31 @@
+{
+  "after": {
+    "bytes": 31096,
+    "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+    "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+  },
+  "before": {
+    "bytes": 30922,
+    "git_blob": "f4fe50a010c796739e22e12b41097df772e9715b",
+    "sha256": "87f1cf82cf19e62baac04aef4abb69e9dbcbd6f3417699715ed874244f19be9d"
+  },
+  "groups": [
+    {
+      "after": "        encoder = json.JSONEncoder(sort_keys=True, separators=(\",\", \":\"),\n                                   ensure_ascii=True, allow_nan=False)\n        decoded = bytearray()\n        budget()\n        for piece in encoder.iterencode(value, _one_shot=True):\n            budget()\n            if len(piece) > BULK_DECODED_CAP-1-len(decoded):\n                raise Limited(\"decoded_bulk_exceeds_declared_12MiB_cap\")\n            decoded.extend(piece.encode())\n        piece = None  # Release a potentially whole-document encoder chunk.\n        decoded.extend(b\"\\n\")\n",
+      "before": "        encoder = json.JSONEncoder(sort_keys=True, separators=(\",\", \":\"), allow_nan=False)\n        decoded = bytearray()\n        for piece in encoder.iterencode(value):\n            budget()\n            decoded.extend(piece.encode())\n            if len(decoded) > BULK_DECODED_CAP-1:\n                raise Limited(\"decoded_bulk_exceeds_declared_12MiB_cap\")\n        decoded.extend(b\"\\n\")\n",
+      "byte_offset": 8581,
+      "label": "one_shot_same_ascii_JSON_with_before_after_work_guard",
+      "postimage": {
+        "bytes": 31096,
+        "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+        "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+      },
+      "preimage": {
+        "bytes": 30922,
+        "git_blob": "f4fe50a010c796739e22e12b41097df772e9715b",
+        "sha256": "87f1cf82cf19e62baac04aef4abb69e9dbcbd6f3417699715ed874244f19be9d"
+      }
+    }
+  ],
+  "schema": "hepta.promise-serialization-reuse.exact-delta.v1"
+}

@@ -1,0 +1,161 @@
+{
+  "actual_complete_output_bytes": null,
+  "actual_cpu_wall_RSS": null,
+  "input": {
+    "actual_read_raw_bytes": 47492866,
+    "actual_read_roles": 33,
+    "all_original_stat_and_full_bytes_checked_before_after": true,
+    "data_original_bytes": 47311025,
+    "data_original_files": 25,
+    "dependency_modules": 6,
+    "graph_bytes": 45538452,
+    "graphs": 22,
+    "source_and_input_files": 2
+  },
+  "new_model_optimizer_exp_log_sampling_remote_calls": 0,
+  "phase_timing": {
+    "clock_reset_or_additional_allowance": false,
+    "failed_calls_included": true,
+    "maximum_calls_on_complete_path": 125,
+    "names": [
+      "dataset_preparation",
+      "catalog_compilation",
+      "catalog_serialization",
+      "adapter_preparation",
+      "column_replay",
+      "adapter_after_check",
+      "public_bundle_validation",
+      "bulk_publication"
+    ],
+    "overhead_and_admission_and_final_publication_not_exhaustively_in_phase_sums": true,
+    "phases_sequential_not_nested": true
+  },
+  "preparation_science_AST_or_import_execution": false,
+  "prior_partial": {
+    "fee_wire_and_prepared_reuse_results_unchanged": true,
+    "new_run_cannot_inherit_completion": true,
+    "prepared_reuse_published_replay_columns": 22,
+    "prepared_reuse_reported_returned_replays": 43,
+    "returned_but_unpublished_columns": 21
+  },
+  "replay_adapter_reuse": {
+    "all_88_complete_graph_parses_retained_bytes": 182153808,
+    "cache_key_fields": [
+      "complete_33_identity_preparation_id",
+      "visibility",
+      "catalog_id",
+      "domain",
+      "probability_mode",
+      "all_A_catalog_id_or_null"
+    ],
+    "constructor_calls_after": 8,
+    "constructor_calls_before": 88,
+    "duplicate_key_checks_removed": 43520,
+    "fixed_table_snapshots": 16,
+    "full_plan_JSON_parse_bytes_removed": 252241760,
+    "full_plan_canonicalization_bytes_removed": 252235120,
+    "new_runtime_or_completion_guaranteed": false,
+    "phase_CPU_attribution_from_old_run": null,
+    "snapshot_added_canonicalization_bytes": 37801800,
+    "snapshot_controller_roots_bytes_by_domain": {
+      "actor_feature": 18886,
+      "public_history": 1553317
+    },
+    "snapshot_plan_bytes_each": 1576511,
+    "total_A_constructor_calls_after": 10,
+    "total_A_constructor_calls_before": 90,
+    "two_dataset_preparation_A_constructors_unchanged": true
+  },
+  "resources": {
+    "AS_bytes": 1073741824,
+    "CORE_bytes": 0,
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 48,
+    "affinity_CPUs": 1,
+    "application_processes": 1,
+    "cgroup_enforced": false,
+    "child_processes_created": 0,
+    "cpu_rlimit_seconds": [
+      40,
+      41
+    ],
+    "external_watchdog_enforced": false,
+    "nice_min": 15,
+    "parent_or_cloud_aggregate_resources_claimed": false,
+    "publication_cpu_seconds_from_same_start": 39,
+    "publication_wall_seconds_from_same_start": 54,
+    "self_hard_exit_seconds": 58,
+    "work_cpu_seconds": 35,
+    "work_wall_seconds": 45
+  },
+  "reuse": {
+    "all_88_replay_graph_parse_and_validation_remain": true,
+    "complete_column_decode_after": 22,
+    "complete_column_decode_before": 88,
+    "complete_menu_counts_are_static_not_prior_partial_actual": true,
+    "dataset_preparation_entered_max": 1,
+    "dataset_preparation_returned_required": 1,
+    "no_runtime_speedup_or_completion_guarantee": true,
+    "prior_partial_data_used": false,
+    "private_flow_tables_after": 16,
+    "private_flow_tables_before": 64,
+    "public_flow_tables_still_recomputed": 64,
+    "public_path_visibilities": 2,
+    "retained_mutable_decoded_JSON_or_controller": true,
+    "shared_objects": "Compiler preparation remains deeply immutable. Each of 8 frozen replay bindings owns the original mutable A/D table objects; reviewed episode methods only read them. Complete table snapshots are equal before/after each batch. Episode states and records are never cached."
+  },
+  "schema": "hepta.promise-replay-adapter-reuse.budget.v1",
+  "shared_limits": {
+    "adapter_after_checks_required": 8,
+    "adapter_preparations_entered_max": 8,
+    "aggregate_entered_max": 2304,
+    "all_shared_clock_not_per_catalogue": true,
+    "bulk_files_required": 8,
+    "catalogues_required": 4,
+    "counted_checks": 5000000,
+    "replay_events_required": 11176,
+    "replays_required": 88,
+    "success_output_files_including_manifest": 20
+  },
+  "status": "PREPARED_NOT_EXECUTED",
+  "storage": {
+    "bulk_encoding": {
+      "compresslevel": 1,
+      "format": "gzip",
+      "full_bounded_roundtrip": true,
+      "mtime": 0
+    },
+    "byte_component_bounds_are_not_total_RSS_bound": true,
+    "decoded_payload_raw_byte_upper_bound": 54788096,
+    "immutable_graph_atoms": 1606,
+    "joint_physical_output_cap": 29360128,
+    "output_caps": {
+      "ARTIFACT_MANIFEST.json": 65536,
+      "RECEIPT.json": 65536,
+      "RESULT.json": 262144,
+      "catalog_J_visible_at_first_continuation_all_A.json.gz": 4194304,
+      "catalog_J_visible_at_first_continuation_p64.json.gz": 4194304,
+      "catalog_hidden_J_all_A.json.gz": 4194304,
+      "catalog_hidden_J_p64.json.gz": 4194304,
+      "input.original.json": 65536,
+      "input_admission.json": 131072,
+      "replay_J_visible_at_first_continuation_declared_exact.json.gz": 4194304,
+      "replay_J_visible_at_first_continuation_unknown_preaction_error_rate.json.gz": 4194304,
+      "replay_hidden_J_declared_exact.json.gz": 4194304,
+      "replay_hidden_J_unknown_preaction_error_rate.json.gz": 4194304,
+      "source.original.py": 65536,
+      "source_originals/dyadic64_controller.py": 65536,
+      "source_originals/episode_policy_adapter.py": 32768,
+      "source_originals/promise_event_adapter.py": 32768,
+      "source_originals/promise_event_compiler.py": 65536,
+      "source_originals/promise_event_replay.py": 16384,
+      "source_originals/recursive_event_ndu.py": 32768
+    },
+    "per_bulk_decoded_cap": 12582912,
+    "per_bulk_physical_cap": 4194304,
+    "private_state_upper_bound": 2794,
+    "public_frame_pool_cap": 67108864,
+    "sum_individual_output_caps": 34455552,
+    "two_public_path_state_reference_upper_bound": 16060
+  }
+}

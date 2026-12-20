@@ -1,0 +1,321 @@
+{
+  "schema": "hepta.bbe2.native-provider-terminal-learning-read-ledger.v1",
+  "fixed_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "fixed_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "batch": "03_native_provider_terminal_learning",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "git_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "bytes": 4046,
+      "lines": 98,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real explicit native-app-server CLI: required final-use owner configuration, bounded stdin and cancellation, DurableInferenceControl plus run/run_intelligence. It does not attach an observation owner or invoke the optional learning wrappers.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "git_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "bytes": 5076,
+      "lines": 130,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Parses exact profile/identity/generation/model/journal/admission/owner configuration before I/O. Intelligence flags are an all-or-none group; context-query and intelligence combination is rejected rather than guessed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "git_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "bytes": 8723,
+      "lines": 239,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real durable reserve/run/settle path. Existing unresolved calls reconcile without turn replay; terminal output is settled before optional local observation publication. In-flight slots are request admission, not billed resource measurements.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "git_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "bytes": 67440,
+      "lines": 1593,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual hosted text TurnStart path with Agentd and final-use fences, one physical send, bounded observation, unknown reconciliation, terminal correlation and owner-loss downgrade. Two clocks bound the request. No local tensor encoder/weight update or four-modality generation law is produced by this path.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/runtime_codex_attempt.rs",
+      "git_blob": "c0d2b1a1e5c2d81166e56bbe9d23d0f91e90bfd5",
+      "bytes": 10926,
+      "lines": 351,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "I/O-free typestate vocabulary for an effect attempt; effect entry removes pre-effect abort transition. Its digest/identity transitions are not the concrete authority/persistence operation, and the inspected native caller does not use this type to replace its durable gates.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "bytes": 15134,
+      "lines": 369,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Explicit optional post-driver learning capture; current source/Decision and independent Observer are supplied. Physical terminal, capture ACK, known commit and unknown signed intent remain distinct; output_tokens stays optional and usefulness is not inferred from completion.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "bytes": 21167,
+      "lines": 513,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Optional durable capture journals request before Observer submit and exact response before Commit. Cold recovery only queries the original attempt and historical Outcome; it neither repeats model calls nor retries append and cannot upgrade historical Outcome to relation/current-use admission.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "git_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "bytes": 11046,
+      "lines": 300,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Explicit bounded process-local observation owner retains exact frozen TurnStartParams, typed terminal DTO and settled output only for successful live calls. DENY_ALL, count/payload capacity and explicit refusal; not complete token/tool trace, correctness, pinned provider weights or training permission.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "bytes": 8608,
+      "lines": 227,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Concrete bounded Unix client for pre-existing Observer, exact endpoint identity, protected peer/path checks and bounded frame/timeout. No signer minted; semantic authentication remains the learning owner; submit and query are distinct.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "bytes": 5489,
+      "lines": 127,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Lossless bounded-version claims bind output to canonical capture identity; Q32/signature/timestamp material is preserved. Decode checks shape and correspondence, not usefulness or authorization.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "git_blob": "ddb47127755547b6f964e838f5a37ce503bf690a",
+      "bytes": 9475,
+      "lines": 226,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Prepare/commit use existing sole ledger and Memory Replay source. Original Decision is acknowledged/current; both Observer claims are checked under live trust, source rechecked before/after. A durable append remains known if later source changes; checks are not cross-store atomicity.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+      "git_blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4",
+      "bytes": 11574,
+      "lines": 325,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Typed physical/run/source/Decision signing relation, with separate spawn/lifecycle generations and epochs. Optional token usage, no automatic value. Canonical payload includes distinct original Decision and new Outcome support; prepared handle is owner-local.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs",
+      "git_blob": "cf976e4c33659f5b0ebee9b3abb7202baa2736b8",
+      "bytes": 14939,
+      "lines": 388,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Lossless wire conversion retains raw Q32 and optional/censored fields. Canonical capture decoder bounds and re-encodes exact bytes; it does not authenticate signatures or current permission.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "git_blob": "3ba1e4ceaf696293b124931baeb001e7accae34e",
+      "bytes": 11636,
+      "lines": 287,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Requires one original-Generator-signed Replay relation per authenticated Decision in exact frozen dataset. Dataset/source/original support remain distinct; no source grant or truth inferred from digest and caller must re-read current source.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "git_blob": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "bytes": 9801,
+      "lines": 262,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded process-local handle routes prepare/commit, freeze/train, publish/load/predict and historical queries to existing owner. Opaque owner-local model references and separate known/unacknowledged/unknown outcomes; no public wire authority.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "git_blob": "4874812018a376e582a6644accd0a3924ccd7c43",
+      "bytes": 10136,
+      "lines": 261,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Exact terminal-tabular artifact payload and full V2 manifest bind publication/load/current prediction. Durable artifact owner and current registry are used; failed currentness loses cached availability. Prediction does not confer selection/FinalUse.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-inferd/src/lib.rs",
+      "git_blob": "a149b745e7eb2d40c93fe312ea95070c119ddb7b",
+      "bytes": 3555,
+      "lines": 119,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Dispatch planner validates exact request/reservation/lease/model/deadline bindings and returns DENY_ALL with provider_dispatch_authority=false. It does not run a model.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "git_blob": "248ae352a5738d5091c80ff4e6b3a9d1243310a1",
+      "bytes": 649,
+      "lines": 19,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Fixed library clock and native milliseconds are explicit alternatives; native callers resample existing Agentd time after asynchronous I/O. No cost is inferred from a timestamp.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+      "git_blob": "92a50ff703961ec3f454c9351d5bc96109d63929",
+      "bytes": 14755,
+      "lines": 404,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "One capture attempt per physical request shares durable lock/journal. Exact bounded request/response, response space reservation, poisoned uncertain writer and cold replay checks; stored Observer bytes are untrusted and never imply ledger ACK.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "git_blob": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+      "bytes": 11131,
+      "lines": 315,
+      "scope": "full_test_or_support_source_read_no_execution",
+      "note": "Integration test source calls optional learning through real public daemon/driver composition with local mock responses and censored Observer. Includes stale fence, missing/timeout Observer and historical intent checks; source read only, not executed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "git_blob": "75046549cfaf19475dcca8740bdde83433fca52b",
+      "bytes": 10269,
+      "lines": 280,
+      "scope": "full_test_or_support_source_read_no_execution",
+      "note": "Integration test source covers exact request/response persistence, caller file-owner reopen, Query-only cold recovery, no resubmit/append/model-repeat assertions. This is not full daemon restart or actual user usefulness evidence; not executed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "git_blob": "0422f822665e95a08b9eee1e2e170cedfda8edec",
+      "bytes": 7069,
+      "lines": 181,
+      "scope": "full_test_or_support_source_read_no_execution",
+      "note": "Integration test source distinguishes exact historical Outcome ACK from separate relation admission/current use; names and assertion scope read without executing its negative fixture.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "git_blob": "f4e4ebdf30e5df9b0a806e483aceac5b86475e78",
+      "bytes": 18430,
+      "lines": 469,
+      "scope": "full_test_or_support_source_read_no_execution",
+      "note": "Concrete test composition starts public Agentd with explicit SharedTerminal and policy hosts, source Replay grant and source-built Codex binary aimed at local mock provider. Original Decision/context/owner identities are fixture-supplied; this is not ordinary CLI automatic learning.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_observer.rs",
+      "git_blob": "4a9163cae3069816ebaf548a58ad0d383eef7e6a",
+      "bytes": 5286,
+      "lines": 145,
+      "scope": "full_test_or_support_source_read_no_execution",
+      "note": "Independent test Observer emits Censored with value=None/observed_at=None, signs support relation using fixture trust, or deliberately remains pending. Never labels physical completion as positive utility.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "bytes": 4856,
+      "lines": 126,
+      "scope": "full_build_manifest_read_no_execution",
+      "note": "Agentd's crate default production-cognitive-write and explicit qualification features are distinct; worker-host is a dev dependency with default-features=false, explaining test consumer direction rather than a production dependency cycle.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "bytes": 1694,
+      "lines": 50,
+      "scope": "full_build_manifest_read_no_execution",
+      "note": "Normal worker default forwards Agentd default, underlying dependency disables defaults for explicit forwarding. Concrete host/core/neuron dependencies and test-support remain distinguishable; no program run.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-inferd/Cargo.toml",
+      "git_blob": "4b7d6a9e0a775e3da69a873d3d92ff643662731a",
+      "bytes": 290,
+      "lines": 17,
+      "scope": "full_build_manifest_read_no_execution",
+      "note": "Planner crate depends only on hepta-types; no provider/encoder runtime dependency is declared.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false
+    }
+  ],
+  "inherited_coverage": {
+    "old94": "61bc04ed6c1e6cde25ba8a00258bbd526156215c",
+    "batch01": "9feee46818f955c52448b19474df3ee152663b6f",
+    "batch02": "7a691f0e1a37a2a72c5d574ae198a94df017828d",
+    "combined_full_before": 159
+  },
+  "execution": {
+    "repository_source": false,
+    "tests": false,
+    "models": false,
+    "AST": false,
+    "solvers": false,
+    "H": false,
+    "CI": false,
+    "Git_refs": false
+  }
+}

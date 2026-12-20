@@ -1,0 +1,72 @@
+{
+  "source_rows": [
+    {
+      "name": "dyadic64_controller.py",
+      "bytes": 52681,
+      "sha256": "3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610",
+      "git_blob": "88071665c31c0f1c77e2c75dcc09503e9dd40dff"
+    },
+    {
+      "name": "episode_policy_adapter.py",
+      "bytes": 11179,
+      "sha256": "7de76a97eae5eb3028bbd5c328f8547a2d3b3064f29abffc9d3c945cad797224",
+      "git_blob": "6523f1269da702d8f3be54c7b53662bae7cb89f9"
+    },
+    {
+      "name": "recursive_event_ndu.py",
+      "bytes": 15300,
+      "sha256": "f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a",
+      "git_blob": "b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf"
+    },
+    {
+      "name": "promise_event_compiler.py",
+      "bytes": 39576,
+      "sha256": "7fba0ec3197ac458424a39f7aadd47df491e1b2d5abc78b05690880423bfbe19",
+      "git_blob": "cbe39d26a1f4d3c6ed4c7586ba6036fca156ef52"
+    },
+    {
+      "name": "promise_event_adapter.py",
+      "bytes": 14208,
+      "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6",
+      "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c"
+    },
+    {
+      "name": "promise_event_replay.py",
+      "bytes": 9610,
+      "sha256": "726c683ae789984529773908f3b37b1e5355ef83fd083683d8a3e0d55d50937e",
+      "git_blob": "f43a6ee3ddc401b8b4ec5a20f591c96139d4219d"
+    },
+    {
+      "name": "promise_saved_driver.py",
+      "bytes": 30922,
+      "sha256": "87f1cf82cf19e62baac04aef4abb69e9dbcbd6f3417699715ed874244f19be9d",
+      "git_blob": "f4fe50a010c796739e22e12b41097df772e9715b"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 8365,
+      "sha256": "bafc34a76d0519c3b17b776aab6ea04dc02fd9f4c88573972fc9f7da362571cb",
+      "git_blob": "7934399f7e8511559e787604aec96dccccaa6101"
+    }
+  ],
+  "exact_deltas": [
+    {
+      "file": "promise_event_replay.py",
+      "groups": 3,
+      "forward_reverse_exact": true
+    },
+    {
+      "file": "promise_saved_driver.py",
+      "groups": 18,
+      "forward_reverse_exact": true
+    },
+    {
+      "file": "INPUT.json",
+      "groups": 2,
+      "forward_reverse_exact": true
+    }
+  ],
+  "scope": "ROOT read whole replay and full driver diff; inspected original adapter and controller methods: no mutable episode state retained by adapter.",
+  "output_absent": true,
+  "all_original_event_checks_and_same_budgets": true
+}

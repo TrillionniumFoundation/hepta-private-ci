@@ -1,0 +1,63 @@
+{
+  "after": {
+    "bytes": 39718,
+    "git_blob": "c1842a6aa47b61d03f1e9844023b4b50406f6932",
+    "sha256": "60c53165aa365e449a0d82159231750f4880715aee82431d3a3ae4ab65c72dfe"
+  },
+  "before": {
+    "bytes": 39576,
+    "git_blob": "cbe39d26a1f4d3c6ed4c7586ba6036fca156ef52",
+    "sha256": "7fba0ec3197ac458424a39f7aadd47df491e1b2d5abc78b05690880423bfbe19"
+  },
+  "groups": [
+    {
+      "after": "    tokens, encoded = {}, {}\n\n    def encode(key):\n",
+      "before": "    tokens = {}\n\n    def encode(key):\n",
+      "byte_offset": 37082,
+      "label": "per_catalog_full_key_memo",
+      "postimage": {
+        "bytes": 39589,
+        "git_blob": "d67ec3103ae177c926f12e582875fa610a07876d",
+        "sha256": "d3c847fe0c5b8108de7da2825f33735e68a0c80d24a4dfd008550c848230cabc"
+      },
+      "preimage": {
+        "bytes": 39576,
+        "git_blob": "cbe39d26a1f4d3c6ed4c7586ba6036fca156ef52",
+        "sha256": "7fba0ec3197ac458424a39f7aadd47df491e1b2d5abc78b05690880423bfbe19"
+      }
+    },
+    {
+      "after": "    def encode(key):\n        cached = encoded.get(key)\n        if cached is not None:\n            return cached\n        kind, raw, action, column = key\n",
+      "before": "    def encode(key):\n        kind, raw, action, column = key\n",
+      "byte_offset": 37112,
+      "label": "return_only_exact_previously_verified_key",
+      "postimage": {
+        "bytes": 39680,
+        "git_blob": "fc2ff9bab05037a0235dde61de109b641ed92e65",
+        "sha256": "906afc82ac95b9da97dd6582f1ed394917ccb9ad1a6232404dbcbc6afdd543f6"
+      },
+      "preimage": {
+        "bytes": 39589,
+        "git_blob": "d67ec3103ae177c926f12e582875fa610a07876d",
+        "sha256": "d3c847fe0c5b8108de7da2825f33735e68a0c80d24a4dfd008550c848230cabc"
+      }
+    },
+    {
+      "after": "        need(old == key, \"serialized_key_hash_is_an_unambiguous_index\")\n        encoded[key] = (token, description)\n        return encoded[key]\n",
+      "before": "        need(old == key, \"serialized_key_hash_is_an_unambiguous_index\")\n        return token, description\n",
+      "byte_offset": 37551,
+      "label": "retain_first_distinct_key_collision_check",
+      "postimage": {
+        "bytes": 39718,
+        "git_blob": "c1842a6aa47b61d03f1e9844023b4b50406f6932",
+        "sha256": "60c53165aa365e449a0d82159231750f4880715aee82431d3a3ae4ab65c72dfe"
+      },
+      "preimage": {
+        "bytes": 39680,
+        "git_blob": "fc2ff9bab05037a0235dde61de109b641ed92e65",
+        "sha256": "906afc82ac95b9da97dd6582f1ed394917ccb9ad1a6232404dbcbc6afdd543f6"
+      }
+    }
+  ],
+  "schema": "hepta.promise-serialization-reuse.exact-delta.v1"
+}

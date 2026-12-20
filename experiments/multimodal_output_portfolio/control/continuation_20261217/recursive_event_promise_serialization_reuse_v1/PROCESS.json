@@ -1,0 +1,128 @@
+{
+  "Colab_claimed": false,
+  "adapter_reuse_profile": "hepta.fixed677d.promise-replay-adapter-reuse.v1",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_serialization_reuse_v1/promise_saved_driver.py",
+    "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338",
+    "db2dde0e434784b1687846b653476295f6b57060bf275095190243a6f42e0a69",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_serialization_reuse_v1/actual_saved_one",
+    "SAVED_ONLY_NO_MODEL"
+  ],
+  "cgroup_enforced": false,
+  "exec_command_request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -S -B -u /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_serialization_reuse_v1/promise_saved_driver.py 16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338 db2dde0e434784b1687846b653476295f6b57060bf275095190243a6f42e0a69 /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_bridge_v3/data-originals /workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_serialization_reuse_v1/actual_saved_one SAVED_ONLY_NO_MODEL",
+    "login": false,
+    "max_output_tokens": 5000,
+    "shell": "bash",
+    "workdir": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/recursive_event_promise_serialization_reuse_v1",
+    "yield_time_ms": 1000
+  },
+  "external_watchdog_enforced": false,
+  "input": {
+    "bytes": 8365,
+    "git_blob": "33504bca0fee5a7a19634cbd2a419961b081f25a",
+    "sha256": "db2dde0e434784b1687846b653476295f6b57060bf275095190243a6f42e0a69"
+  },
+  "input_changes": [
+    "modules.promise_event_compiler identity"
+  ],
+  "new_data_originals": false,
+  "normal_exit_full_manifest_and_namespace_required": true,
+  "only_mutated_sources": [
+    "promise_event_compiler.py",
+    "promise_saved_driver.py"
+  ],
+  "prior_partial_output_used": false,
+  "prior_prepared_reuse_partial_preserved": true,
+  "prior_v3_and_fee_wire_failures_preserved": true,
+  "replay_menu": {
+    "adapter_keys": 8,
+    "all_original_event_checks_retained": true,
+    "catalogues": 4,
+    "columns_per_replay_bulk": 22,
+    "events": 11176,
+    "events_per_column": 127,
+    "replay_bulks": 4,
+    "replays": 88
+  },
+  "root_is_sole_launcher": true,
+  "schema": "hepta.promise-serialization-reuse.local-proposal.v1",
+  "serialization_change": {
+    "bulk_JSON": "same sorted ASCII JSON, separators and nonfinite rejection; iterencode one-shot request; decoded byte cap checked before buffer extension",
+    "catalog_record": "local memo indexed by complete (kind, raw bytes, action, disclosed column); distinct-key token collision validation retained",
+    "claim_of_improved_runtime_or_completion": false,
+    "cooperative_interrupt_change": "shared budget before encoder call and after returned chunk; native encoding may finish one chunk before next cooperative check; original OS AS/CPU/alarm limits remain",
+    "peak_memory": "accepted total ASCII chunks <=12MiB; new transient chunk retention is released before payload/gzip; a cap-violating encoding can allocate before its cooperative rejection and remains under unchanged AS hard limit",
+    "unchanged": "gzip1/mtime0, decoded12MiB, physical4MiB, joint28MiB, complete CRC/single-member/fullbytes roundtrip, fsync/readback"
+  },
+  "source": {
+    "bytes": 31096,
+    "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+    "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+  },
+  "source_rows": [
+    {
+      "bytes": 52681,
+      "git_blob": "88071665c31c0f1c77e2c75dcc09503e9dd40dff",
+      "name": "dyadic64_controller.py",
+      "sha256": "3b4e9e492288d4d59d9b156cdf6ba38e4a9a2d271748810f6a9983616cd55610"
+    },
+    {
+      "bytes": 11179,
+      "git_blob": "6523f1269da702d8f3be54c7b53662bae7cb89f9",
+      "name": "episode_policy_adapter.py",
+      "sha256": "7de76a97eae5eb3028bbd5c328f8547a2d3b3064f29abffc9d3c945cad797224"
+    },
+    {
+      "bytes": 15300,
+      "git_blob": "b46b2c5f8a9c17018ce0b915d0dccca0d517f8cf",
+      "name": "recursive_event_ndu.py",
+      "sha256": "f87083eece5133520afb3303d1007e59ccd2bd54ae4973ca0412ef67393fe14a"
+    },
+    {
+      "bytes": 39718,
+      "git_blob": "c1842a6aa47b61d03f1e9844023b4b50406f6932",
+      "name": "promise_event_compiler.py",
+      "sha256": "60c53165aa365e449a0d82159231750f4880715aee82431d3a3ae4ab65c72dfe"
+    },
+    {
+      "bytes": 14208,
+      "git_blob": "459c96582a1faddd9a2072043dc7dccdbcd9aa6c",
+      "name": "promise_event_adapter.py",
+      "sha256": "188dee19710d4b5d9dbf3f53f28a951c741fab4822caaacd2fdbe6e180b5aaa6"
+    },
+    {
+      "bytes": 9610,
+      "git_blob": "f43a6ee3ddc401b8b4ec5a20f591c96139d4219d",
+      "name": "promise_event_replay.py",
+      "sha256": "726c683ae789984529773908f3b37b1e5355ef83fd083683d8a3e0d55d50937e"
+    },
+    {
+      "bytes": 31096,
+      "git_blob": "fb380d14d9fbf92f4045f87c506521a40811d141",
+      "name": "promise_saved_driver.py",
+      "sha256": "16bd3e9ed0b1876a6f775770b986784be0c5aa838169c32be6fdbd8270c77338"
+    },
+    {
+      "bytes": 8365,
+      "git_blob": "33504bca0fee5a7a19634cbd2a419961b081f25a",
+      "name": "INPUT.json",
+      "sha256": "db2dde0e434784b1687846b653476295f6b57060bf275095190243a6f42e0a69"
+    }
+  ],
+  "state": "PREPARED_NOT_EXECUTED",
+  "timing_scope": "Eight fixed sequential phases; elapsed CPU/wall includes failed calls. Diagnostics do not reset or enlarge any existing shared budget.",
+  "unchanged_dependencies": [
+    "dyadic64_controller.py",
+    "episode_policy_adapter.py",
+    "recursive_event_ndu.py",
+    "promise_event_adapter.py",
+    "promise_event_replay.py"
+  ]
+}

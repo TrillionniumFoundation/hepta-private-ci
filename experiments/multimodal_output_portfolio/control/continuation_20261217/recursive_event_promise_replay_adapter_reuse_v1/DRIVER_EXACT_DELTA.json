@@ -1,0 +1,303 @@
+{
+  "after": {
+    "bytes": 30922,
+    "git_blob": "f4fe50a010c796739e22e12b41097df772e9715b",
+    "sha256": "87f1cf82cf19e62baac04aef4abb69e9dbcbd6f3417699715ed874244f19be9d"
+  },
+  "before": {
+    "bytes": 27644,
+    "git_blob": "d54dfdad1ee5e1c080de7d726a87de0927ba82e1",
+    "sha256": "6779eaaf5100a016d457b5af6be91bba9570a8608b6b3777d06267b3e6d606ed"
+  },
+  "groups": [
+    {
+      "after": "PREPARATION_PROFILE = \"hepta.fixed677d.promise-dataset-preparation.v1\"\nADAPTER_REUSE_PROFILE = \"hepta.fixed677d.promise-replay-adapter-reuse.v1\"\n",
+      "before": "PREPARATION_PROFILE = \"hepta.fixed677d.promise-dataset-preparation.v1\"\n",
+      "byte_offset": 558,
+      "label": "explicit_replay_binding_profile",
+      "postimage": {
+        "bytes": 27718,
+        "git_blob": "41a03c4c73ac6031ebd8c63d7bd514a99d4e01a7",
+        "sha256": "7dee8b889dbe5b0c2ee5c7c0e458747e1a31ebc93f1515362152d4d0605649f8"
+      },
+      "preimage": {
+        "bytes": 27644,
+        "git_blob": "d54dfdad1ee5e1c080de7d726a87de0927ba82e1",
+        "sha256": "6779eaaf5100a016d457b5af6be91bba9570a8608b6b3777d06267b3e6d606ed"
+      }
+    },
+    {
+      "after": "         \"dataset_preparations_entered\": 0, \"dataset_preparations_returned\": 0,\n         \"adapter_preparations_entered\": 0, \"adapter_preparations_returned\": 0,\n         \"adapter_after_checks\": 0, \"phase_timings\": {},\n         \"source_start\": None, \"cpu_start\": None}",
+      "before": "         \"dataset_preparations_entered\": 0, \"dataset_preparations_returned\": 0,\n         \"source_start\": None, \"cpu_start\": None}",
+      "byte_offset": 2520,
+      "label": "shared_adapter_and_timing_counters",
+      "postimage": {
+        "bytes": 27855,
+        "git_blob": "b534f227b09f69228aa8b5fa8cc1bb3a9a1fe48c",
+        "sha256": "ed2ae38c0fad5abf4791f036371de423c7414c1123f7134446a64b234096b70f"
+      },
+      "preimage": {
+        "bytes": 27718,
+        "git_blob": "41a03c4c73ac6031ebd8c63d7bd514a99d4e01a7",
+        "sha256": "7dee8b889dbe5b0c2ee5c7c0e458747e1a31ebc93f1515362152d4d0605649f8"
+      }
+    },
+    {
+      "after": "def timed_phase(label, function, *args, **kwargs):\n    \"\"\"Account elapsed work, including a failed call, without a new/reset budget.\"\"\"\n    row = STATE[\"phase_timings\"].setdefault(label, {\n        \"entered\": 0, \"returned\": 0, \"cpu_seconds\": 0.0, \"wall_seconds\": 0.0})\n    row[\"entered\"] += 1\n    started_cpu, started_wall = time.process_time(), time.monotonic()\n    try:\n        value = function(*args, **kwargs)\n        row[\"returned\"] += 1\n        return value\n    finally:\n        row[\"cpu_seconds\"] += time.process_time() - started_cpu\n        row[\"wall_seconds\"] += time.monotonic() - started_wall\n\n\ndef need(ok, reason):\n",
+      "before": "def need(ok, reason):\n",
+      "byte_offset": 3462,
+      "label": "diagnostic_timing_no_clock_reset",
+      "postimage": {
+        "bytes": 28460,
+        "git_blob": "cb0c6e33f759c99db85eb84553f3408263884cb5",
+        "sha256": "5c3504d305655a3788ebf3087c9bf71b6d9afffe409e8e0b8f2dace2de3bb674"
+      },
+      "preimage": {
+        "bytes": 27855,
+        "git_blob": "b534f227b09f69228aa8b5fa8cc1bb3a9a1fe48c",
+        "sha256": "ed2ae38c0fad5abf4791f036371de423c7414c1123f7134446a64b234096b70f"
+      }
+    },
+    {
+      "after": "    originals, source, input_raw, observed = [], None, None, []\n    adapter_records = []\n",
+      "before": "    originals, source, input_raw, observed = [], None, None, []\n",
+      "byte_offset": 16038,
+      "label": "partial_keeps_only_verified_adapter_postimages",
+      "postimage": {
+        "bytes": 28485,
+        "git_blob": "a5bdcb5a5a23d954956c91d10f3e855e04458a48",
+        "sha256": "b1cdf7aafe012422ee23781c3e29355612ee8e10d9dd6d35355ee29a827ec262"
+      },
+      "preimage": {
+        "bytes": 28460,
+        "git_blob": "cb0c6e33f759c99db85eb84553f3408263884cb5",
+        "sha256": "5c3504d305655a3788ebf3087c9bf71b6d9afffe409e8e0b8f2dace2de3bb674"
+      }
+    },
+    {
+      "after": "             and spec[\"preparation_profile\"] == PREPARATION_PROFILE\n             and spec[\"replay_adapter_profile\"] == ADAPTER_REUSE_PROFILE,\n",
+      "before": "             and spec[\"preparation_profile\"] == PREPARATION_PROFILE,\n",
+      "byte_offset": 17278,
+      "label": "input_freezes_adapter_profile",
+      "postimage": {
+        "bytes": 28558,
+        "git_blob": "b203856ec757f5ad819e002733c203b35f39db13",
+        "sha256": "d8db32bbe496155c9248c775547165651407f6a57cdfaf6eec9712fcb054e096"
+      },
+      "preimage": {
+        "bytes": 28485,
+        "git_blob": "a5bdcb5a5a23d954956c91d10f3e855e04458a48",
+        "sha256": "b1cdf7aafe012422ee23781c3e29355612ee8e10d9dd6d35355ee29a827ec262"
+      }
+    },
+    {
+      "after": "        D, A, R, C, M, P = (loaded[name] for name in MODULES)\n        need(P.ADAPTER_REUSE_PROFILE == ADAPTER_REUSE_PROFILE, \"same_replay_reuse_profile\")\n",
+      "before": "        D, A, R, C, M, P = (loaded[name] for name in MODULES)\n",
+      "byte_offset": 21711,
+      "label": "loaded_replay_profile_binding",
+      "postimage": {
+        "bytes": 28650,
+        "git_blob": "61a6324c8fadb7a18a24b741b00d8a9275069a12",
+        "sha256": "22179a95bd94a7b59e1e82ec67bce6c91b466884478e7f2c59cf8443e91a0a7d"
+      },
+      "preimage": {
+        "bytes": 28558,
+        "git_blob": "b203856ec757f5ad819e002733c203b35f39db13",
+        "sha256": "d8db32bbe496155c9248c775547165651407f6a57cdfaf6eec9712fcb054e096"
+      }
+    },
+    {
+      "after": "        prepared = timed_phase(\"dataset_preparation\", C.prepare_catalog_inputs,\n                               metadata[\"controller\"], metadata[\"audit\"], graph_inputs, carrier_bindings)\n",
+      "before": "        prepared = C.prepare_catalog_inputs(metadata[\"controller\"], metadata[\"audit\"],\n                                             graph_inputs, carrier_bindings)\n",
+      "byte_offset": 22924,
+      "label": "time_sole_dataset_preparation",
+      "postimage": {
+        "bytes": 28672,
+        "git_blob": "fc05ed17bb18af544b0f4fe24e39d49e6cfe7477",
+        "sha256": "b923e01fb6e7d82739ad24959457fe1d0ed97491f931d0b092197c9e385832d0"
+      },
+      "preimage": {
+        "bytes": 28650,
+        "git_blob": "61a6324c8fadb7a18a24b741b00d8a9275069a12",
+        "sha256": "22179a95bd94a7b59e1e82ec67bce6c91b466884478e7f2c59cf8443e91a0a7d"
+      }
+    },
+    {
+      "after": "             and len(preparation_record[\"carrier_bindings\"]) == 9, \"complete_bound_preparation\")\n        graph_domains = {}\n        for family in prepared.families.values():\n            for column in family.columns:\n                graph_sha = dict(column.input_identity)[\"sha256\"]\n                need(graph_sha not in graph_domains, \"one_original_graph_in_one_domain\")\n                graph_domains[graph_sha] = family.domain\n        need(len(graph_domains) == 22\n             and set(graph_domains) == {pin[\"sha256\"] for _, pin in graph_inputs},\n             \"complete_verified_graph_domain_dispatch\")\n",
+      "before": "             and len(preparation_record[\"carrier_bindings\"]) == 9, \"complete_bound_preparation\")\n",
+      "byte_offset": 23337,
+      "label": "domain_dispatch_from_verified_immutable_preparation",
+      "postimage": {
+        "bytes": 29180,
+        "git_blob": "7595d9c97f46939a941314267d292eeffe360c7c",
+        "sha256": "cab4d613f75f179a50b4e9b3c78285c1a644403eb5a2ae1d92e88e78bab013b5"
+      },
+      "preimage": {
+        "bytes": 28672,
+        "git_blob": "fc05ed17bb18af544b0f4fe24e39d49e6cfe7477",
+        "sha256": "b923e01fb6e7d82739ad24959457fe1d0ed97491f931d0b092197c9e385832d0"
+      }
+    },
+    {
+      "after": "            lower = timed_phase(\"catalog_compilation\", C.compile_prepared_catalog, prepared, visibility)\n",
+      "before": "            lower = C.compile_prepared_catalog(prepared, visibility)\n",
+      "byte_offset": 24025,
+      "label": "time_p64_catalog_without_result_change",
+      "postimage": {
+        "bytes": 29216,
+        "git_blob": "dc25e65001d24c07d8e4af6b101bebcf63a2de52",
+        "sha256": "c181f92b66eeee209feb39acaa4fdca421c0edec3fa699ddc207fa65ece4b920"
+      },
+      "preimage": {
+        "bytes": 29180,
+        "git_blob": "7595d9c97f46939a941314267d292eeffe360c7c",
+        "sha256": "cab4d613f75f179a50b4e9b3c78285c1a644403eb5a2ae1d92e88e78bab013b5"
+      }
+    },
+    {
+      "after": "            timed_phase(\"bulk_publication\", writer.bulk_json, \"catalog_\" + visibility + \"_p64.json.gz\",\n                        timed_phase(\"catalog_serialization\", C.catalog_record, lower))\n",
+      "before": "            writer.bulk_json(\"catalog_\" + visibility + \"_p64.json.gz\", C.catalog_record(lower))\n",
+      "byte_offset": 24174,
+      "label": "time_p64_record_and_publication",
+      "postimage": {
+        "bytes": 29311,
+        "git_blob": "07e59a85f657edbee50abc7896c7aa96a7840fc7",
+        "sha256": "d8e954c10f3785e2cf463f3f12b03d7b4e17c565d85d37f6f0bcd4e718a5154d"
+      },
+      "preimage": {
+        "bytes": 29216,
+        "git_blob": "dc25e65001d24c07d8e4af6b101bebcf63a2de52",
+        "sha256": "c181f92b66eeee209feb39acaa4fdca421c0edec3fa699ddc207fa65ece4b920"
+      }
+    },
+    {
+      "after": "            high = timed_phase(\"catalog_compilation\", C.compile_prepared_catalog,\n                               prepared, visibility, high_probabilities)\n",
+      "before": "            high = C.compile_prepared_catalog(prepared, visibility, high_probabilities)\n",
+      "byte_offset": 24485,
+      "label": "time_allA_catalog_without_result_change",
+      "postimage": {
+        "bytes": 29378,
+        "git_blob": "91354353b3fe5d0641998133324bb5578a8425a5",
+        "sha256": "faaeb335745ab068cd148a8441e2545c5da7d557a8829018f5ccc8ed1c74d8ce"
+      },
+      "preimage": {
+        "bytes": 29311,
+        "git_blob": "07e59a85f657edbee50abc7896c7aa96a7840fc7",
+        "sha256": "d8e954c10f3785e2cf463f3f12b03d7b4e17c565d85d37f6f0bcd4e718a5154d"
+      }
+    },
+    {
+      "after": "            timed_phase(\"bulk_publication\", writer.bulk_json, \"catalog_\" + visibility + \"_all_A.json.gz\",\n                        timed_phase(\"catalog_serialization\", C.catalog_record, high))\n",
+      "before": "            writer.bulk_json(\"catalog_\" + visibility + \"_all_A.json.gz\", C.catalog_record(high))\n",
+      "byte_offset": 24684,
+      "label": "time_allA_record_and_publication",
+      "postimage": {
+        "bytes": 29473,
+        "git_blob": "b3cd77dc684afd41d128628bfa9c1d0161cbaad9",
+        "sha256": "1394844312b7060916cb02c298c549ca1e88118361b35e33cce0ef4483ecc48f"
+      },
+      "preimage": {
+        "bytes": 29378,
+        "git_blob": "91354353b3fe5d0641998133324bb5578a8425a5",
+        "sha256": "faaeb335745ab068cd148a8441e2545c5da7d557a8829018f5ccc8ed1c74d8ce"
+      }
+    },
+    {
+      "after": "            for mode in MODES:\n                replays, adapters = [], {}\n                for domain in (\"public_history\", \"actor_feature\"):\n                    STATE[\"adapter_preparations_entered\"] += 1\n                    need(STATE[\"adapter_preparations_entered\"] <= 8, \"eight_fixed_adapter_keys\")\n                    adapters[domain] = timed_phase(\"adapter_preparation\", P.prepare_replay_adapter,\n                        prepared.identity, metadata[\"controller\"], domain, lower, mode,\n                        high if mode == \"unknown_preaction_error_rate\" else None)\n                    STATE[\"adapter_preparations_returned\"] += 1\n                for raw, pin in graph_inputs:\n",
+      "before": "            for mode in MODES:\n                replays = []\n                for raw, pin in graph_inputs:\n",
+      "byte_offset": 24956,
+      "label": "eight_fixed_adapters_before_fresh_columns",
+      "postimage": {
+        "bytes": 30048,
+        "git_blob": "9fd91280af9e7cd1d66c18c4fa4b78e385954bbc",
+        "sha256": "95f5f3cbaa201d8158c8b58e5f39dba9d6a146eb5df4b587e68dea416558ccab"
+      },
+      "preimage": {
+        "bytes": 29473,
+        "git_blob": "b3cd77dc684afd41d128628bfa9c1d0161cbaad9",
+        "sha256": "1394844312b7060916cb02c298c549ca1e88118361b35e33cce0ef4483ecc48f"
+      }
+    },
+    {
+      "after": "                    replay = timed_phase(\"column_replay\", P.replay_saved_column,\n                        lower, metadata[\"controller\"], raw, pin, probability_mode=mode,\n                        all_A_catalog=high if mode == \"unknown_preaction_error_rate\" else None,\n                        prepared_adapter=adapters[graph_domains[pin[\"sha256\"]]])\n",
+      "before": "                    replay = P.replay_saved_column(lower, metadata[\"controller\"], raw, pin,\n                        probability_mode=mode,\n                        all_A_catalog=high if mode == \"unknown_preaction_error_rate\" else None)\n",
+      "byte_offset": 25766,
+      "label": "actual_replay_calls_bound_adapter",
+      "postimage": {
+        "bytes": 30159,
+        "git_blob": "0e6df43ac401d20826bd886915b7d50116638e40",
+        "sha256": "8206021f054bb4d593b824611520ce355ef17afd0ceff849a5100818638f4f9c"
+      },
+      "preimage": {
+        "bytes": 30048,
+        "git_blob": "9fd91280af9e7cd1d66c18c4fa4b78e385954bbc",
+        "sha256": "95f5f3cbaa201d8158c8b58e5f39dba9d6a146eb5df4b587e68dea416558ccab"
+      }
+    },
+    {
+      "after": "                for domain in (\"public_history\", \"actor_feature\"):\n                    adapter_records.append(timed_phase(\"adapter_after_check\",\n                        P.verify_replay_adapter_after, adapters[domain]))\n                    STATE[\"adapter_after_checks\"] += 1\n                timed_phase(\"bulk_publication\", writer.bulk_json,\n                            \"replay_\" + visibility + \"_\" + mode + \".json.gz\",\n                            timed_phase(\"public_bundle_validation\", checked_replay_bundle, replays, M))\n",
+      "before": "                writer.bulk_json(\"replay_\" + visibility + \"_\" + mode + \".json.gz\",\n                            checked_replay_bundle(replays, M))\n",
+      "byte_offset": 26362,
+      "label": "verify_shared_tables_before_each_complete_bulk",
+      "postimage": {
+        "bytes": 30535,
+        "git_blob": "27e460055f9a20b61e7c1a168991e143a803bdb2",
+        "sha256": "67d0c6e8525460a088582accad7b6f445b2ab143d624b22af85ad56d1246b360"
+      },
+      "preimage": {
+        "bytes": 30159,
+        "git_blob": "0e6df43ac401d20826bd886915b7d50116638e40",
+        "sha256": "8206021f054bb4d593b824611520ce355ef17afd0ceff849a5100818638f4f9c"
+      }
+    },
+    {
+      "after": "                del replays, adapters\n",
+      "before": "                del replays\n",
+      "byte_offset": 27072,
+      "label": "release_only_completed_batch_adapters",
+      "postimage": {
+        "bytes": 30545,
+        "git_blob": "1ec32c873cf222d4d791061d651efe33a75d4d99",
+        "sha256": "ea9ec476f4a27ac70746be4f5f4dce542ccbc135ea8e8976a6876b76cb5da1b0"
+      },
+      "preimage": {
+        "bytes": 30535,
+        "git_blob": "27e460055f9a20b61e7c1a168991e143a803bdb2",
+        "sha256": "67d0c6e8525460a088582accad7b6f445b2ab143d624b22af85ad56d1246b360"
+      }
+    },
+    {
+      "after": "             and STATE[\"replayed_events\"] == 11176 and STATE[\"bulk_files_written\"] == 8\n             and STATE[\"adapter_preparations_entered\"] == STATE[\"adapter_preparations_returned\"] == 8\n             and STATE[\"adapter_after_checks\"] == len(adapter_records) == 8,\n",
+      "before": "             and STATE[\"replayed_events\"] == 11176 and STATE[\"bulk_files_written\"] == 8,\n",
+      "byte_offset": 27366,
+      "label": "success_requires_all_eight_postimages",
+      "postimage": {
+        "bytes": 30723,
+        "git_blob": "0f7a523e5f6e5d6b161cdfaa437edad8d38f5d55",
+        "sha256": "e10bc756635113275b27d41a0b450be2f7077d10c3ec8cb0ddb45899b406cc0e"
+      },
+      "preimage": {
+        "bytes": 30545,
+        "git_blob": "1ec32c873cf222d4d791061d651efe33a75d4d99",
+        "sha256": "ea9ec476f4a27ac70746be4f5f4dce542ccbc135ea8e8976a6876b76cb5da1b0"
+      }
+    },
+    {
+      "after": "            \"error\": error, \"counters\": dict(STATE),\n            \"replay_adapter_profile\": ADAPTER_REUSE_PROFILE,\n            \"verified_adapter_postimages\": adapter_records,\n            \"phase_timings_are_diagnostics_not_extra_or_reset_budgets\": True,\n",
+      "before": "            \"error\": error, \"counters\": dict(STATE),\n",
+      "byte_offset": 28888,
+      "label": "publish_verified_cache_and_timing_scope",
+      "postimage": {
+        "bytes": 30922,
+        "git_blob": "f4fe50a010c796739e22e12b41097df772e9715b",
+        "sha256": "87f1cf82cf19e62baac04aef4abb69e9dbcbd6f3417699715ed874244f19be9d"
+      },
+      "preimage": {
+        "bytes": 30723,
+        "git_blob": "0f7a523e5f6e5d6b161cdfaa437edad8d38f5d55",
+        "sha256": "e10bc756635113275b27d41a0b450be2f7077d10c3ec8cb0ddb45899b406cc0e"
+      }
+    }
+  ],
+  "schema": "hepta.promise-replay-adapter-reuse.exact-delta.v1"
+}

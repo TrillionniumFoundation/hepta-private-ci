@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.bbe2.batch02-search-and-reader-scope.v1",
+  "search_index_observed": "e833fb60650dc4c79dd7c9b68e11ccc27fa62494",
+  "fixed_source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "caller_search_scope": "Search results are positive locators only. Indexed revision differs from fixed source; absence from results is never a fixed-source whole-repository absence claim.",
+  "identity_reader_negative": {
+    "stage": "identity_reader_first_attempt",
+    "observed_exit_code": 1,
+    "label": "neuron51_test_support_unread",
+    "reason": "Reader used guessed inventory class key test_or_test_support; exact inventory schema must be read and corrected. All preceding source identity/read-range checks had completed; not a repository test or source failure.",
+    "raw_tool_chunk": "650ee9"
+  },
+  "correction": {
+    "inventory_test_class": "test_or_test_support_source",
+    "inventory_example_class": "example_source",
+    "final_reader_exit_code": 0,
+    "checks": 151,
+    "source_changes": false
+  },
+  "output_negative": {
+    "kind": "metadata_print_truncated",
+    "operation": "Accidentally printed old94 coverage object while counting batch02; long tool display truncated. It was inherited evidence already frozen, not a new semantic read or source-failure. No new file is counted from that truncated output."
+  },
+  "repository_execution": false,
+  "ast": false,
+  "h": false,
+  "refs": false
+}

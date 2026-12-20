@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.promise-replay-adapter-reuse.exact-delta.v1",
+  "before": {
+    "bytes": 5558,
+    "sha256": "ecc982444af342b0d571411a63f0167634dc7bd56139c6cf5c8d28e21c7bdecb",
+    "git_blob": "8c670bea22bcbd4d3ff66ca53f6bca988d608180"
+  },
+  "after": {
+    "bytes": 9610,
+    "sha256": "726c683ae789984529773908f3b37b1e5355ef83fd083683d8a3e0d55d50937e",
+    "git_blob": "f43a6ee3ddc401b8b4ec5a20f591c96139d4219d"
+  },
+  "groups": [
+    {
+      "label": "frozen_binding_import",
+      "before": "import episode_policy_adapter as A\n",
+      "after": "from dataclasses import dataclass\nimport episode_policy_adapter as A\n",
+      "preimage": {
+        "bytes": 5558,
+        "sha256": "ecc982444af342b0d571411a63f0167634dc7bd56139c6cf5c8d28e21c7bdecb",
+        "git_blob": "8c670bea22bcbd4d3ff66ca53f6bca988d608180"
+      },
+      "postimage": {
+        "bytes": 5592,
+        "sha256": "3b37e734262bbe7fe147a2588c1e80c802c1ffd49c53fee290187517d1145e20",
+        "git_blob": "fae8780071be89934edbd1e291e5fb2cf27aa8d7"
+      }
+    },
+    {
+      "label": "one_bound_constructor_and_fixed_plan_aftercheck",
+      "before": "def replay_saved_column(catalog, plan_raw, graph_raw, graph_pin, *,\n                        probability_mode, all_A_catalog=None):\n",
+      "after": "ADAPTER_REUSE_PROFILE = \"hepta.fixed677d.promise-replay-adapter-reuse.v1\"\n\n\n@dataclass(frozen=True)\nclass PreparedReplayAdapter:\n    preparation_id: str\n    plan_raw: bytes\n    plan_identity: tuple\n    cache_key: tuple\n    adapter: object\n    fixed_snapshot: tuple\n\n\ndef _adapter_snapshot(adapter):\n    need(type(adapter) is EpisodePolicyAdapter and type(adapter.base) is A.EpisodePolicyAdapter,\n         \"original_adapter_classes\")\n    base = adapter.base\n    need(adapter.plan is base.plan and adapter.controller is base.controller\n         and base.public_rows is base.plan[\"domains\"][\"public_history\"]\n         and base.feature_rows is base.plan[\"domains\"][\"actor_feature\"]\n         and base.controller.roots == base.plan[\"domains\"][adapter.domain]\n         and base.controller.plan_id == A.PLAN_ID\n         and base.controller.domain == base.domain == adapter.domain,\n         \"original_fixed_plan_aliases_and_controller_root_copy\")\n    return tuple(sorted({\n        \"plan\": tuple(sorted(identity(A.D.canonical(base.plan)).items())),\n        \"controller_roots\": tuple(sorted(identity(A.D.canonical(base.controller.roots)).items())),\n        \"base_owner\": base.owner, \"owner\": adapter.owner, \"domain\": adapter.domain,\n        \"execution_mode\": adapter.execution_mode, \"probability_mode\": adapter.probability_mode,\n        \"catalog_id\": adapter.catalog.identity, \"visibility\": adapter.catalog.visibility,\n        \"all_A_catalog_id\": None if adapter.all_A_catalog is None else adapter.all_A_catalog.identity,\n    }.items()))\n\n\ndef prepare_replay_adapter(preparation_id, plan_raw, domain, catalog, probability_mode,\n                           all_A_catalog=None):\n    \"\"\"One fixed table consumer, not one episode; every replay still calls fresh begin.\"\"\"\n    need(type(preparation_id) is str and len(preparation_id) == 64\n         and all(c in \"0123456789abcdef\" for c in preparation_id), \"complete_dataset_context_key\")\n    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\",\n                                   probability_mode, all_A_catalog)\n    key = (preparation_id, catalog.visibility, catalog.identity, domain, probability_mode,\n           None if all_A_catalog is None else all_A_catalog.identity)\n    return PreparedReplayAdapter(preparation_id, plan_raw, tuple(sorted(identity(plan_raw).items())),\n                                 key, adapter, _adapter_snapshot(adapter))\n\n\ndef verify_replay_adapter_after(prepared):\n    need(type(prepared) is PreparedReplayAdapter\n         and _adapter_snapshot(prepared.adapter) == prepared.fixed_snapshot,\n         \"all_cached_adapter_tables_and_fixed_bindings_unchanged\")\n    return {\"profile\": ADAPTER_REUSE_PROFILE, \"cache_key\": list(prepared.cache_key),\n            \"plan_identity\": dict(prepared.plan_identity),\n            \"fixed_snapshot_sha256\": A.digest(A.D.canonical(prepared.fixed_snapshot)),\n            \"fixed_plan_and_controller_after_equal\": True,\n            \"episode_state_or_records_cached\": False}\n\n\ndef replay_saved_column(catalog, plan_raw, graph_raw, graph_pin, *,\n                        probability_mode, all_A_catalog=None, prepared_adapter=None):\n",
+      "preimage": {
+        "bytes": 5592,
+        "sha256": "3b37e734262bbe7fe147a2588c1e80c802c1ffd49c53fee290187517d1145e20",
+        "git_blob": "fae8780071be89934edbd1e291e5fb2cf27aa8d7"
+      },
+      "postimage": {
+        "bytes": 8620,
+        "sha256": "614913a12729c02e167965c6064c289f2b4b1499bdba8942f39b06289969744d",
+        "git_blob": "554f488b92294f6240f5241a66dfd1d9cce12bb8"
+      }
+    },
+    {
+      "label": "reuse_fixed_adapter_keep_fresh_begin_states_records",
+      "before": "    adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\",\n                                   probability_mode, all_A_catalog)\n    payloads = tree[\"payloads\"]\n",
+      "after": "    if prepared_adapter is None:\n        # Compatibility path; the new driver always supplies the prepared adapter.\n        adapter = EpisodePolicyAdapter(plan_raw, domain, catalog, \"complete_column_enumeration\",\n                                       probability_mode, all_A_catalog)\n    else:\n        need(type(prepared_adapter) is PreparedReplayAdapter, \"prepared_adapter_type\")\n        expected_key = (prepared_adapter.preparation_id, catalog.visibility, catalog.identity,\n                        domain, probability_mode,\n                        None if all_A_catalog is None else all_A_catalog.identity)\n        need(prepared_adapter.plan_raw is plan_raw and prepared_adapter.cache_key == expected_key,\n             \"same_immutable_plan_and_full_replay_cache_key\")\n        adapter = prepared_adapter.adapter\n        need(type(adapter) is EpisodePolicyAdapter and adapter.domain == domain\n             and adapter.catalog is catalog and adapter.all_A_catalog is all_A_catalog\n             and adapter.execution_mode == \"complete_column_enumeration\"\n             and adapter.probability_mode == probability_mode, \"exact_prepared_adapter_objects\")\n    payloads = tree[\"payloads\"]\n",
+      "preimage": {
+        "bytes": 8620,
+        "sha256": "614913a12729c02e167965c6064c289f2b4b1499bdba8942f39b06289969744d",
+        "git_blob": "554f488b92294f6240f5241a66dfd1d9cce12bb8"
+      },
+      "postimage": {
+        "bytes": 9610,
+        "sha256": "726c683ae789984529773908f3b37b1e5355ef83fd083683d8a3e0d55d50937e",
+        "git_blob": "f43a6ee3ddc401b8b4ec5a20f591c96139d4219d"
+      }
+    }
+  ]
+}

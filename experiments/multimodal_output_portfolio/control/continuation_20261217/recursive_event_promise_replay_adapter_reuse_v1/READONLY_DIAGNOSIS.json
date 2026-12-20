@@ -1,0 +1,71 @@
+{
+  "new_receipt": {
+    "CPU_budget_exceeded": true,
+    "CPU_seconds": 35.006148255999996,
+    "maxrss_kib": 207976,
+    "wall_seconds": 35.46360767200531,
+    "work_wall_not_exceeded": true
+  },
+  "old_and_new_counts_differ_because_prepare_frontloads_both_visibilities": true,
+  "prior_hidden_manifest_comparison": [
+    {
+      "name": "catalog_hidden_J_all_A.json.gz",
+      "new_published": true,
+      "physical_manifest_identity_equal": true
+    },
+    {
+      "name": "catalog_hidden_J_p64.json.gz",
+      "new_published": true,
+      "physical_manifest_identity_equal": true
+    },
+    {
+      "name": "replay_hidden_J_declared_exact.json.gz",
+      "new_published": true,
+      "physical_manifest_identity_equal": true
+    },
+    {
+      "name": "replay_hidden_J_unknown_preaction_error_rate.json.gz",
+      "new_published": false,
+      "physical_manifest_identity_equal": null
+    }
+  ],
+  "published_vs_memory": {
+    "not_completed_replays": 45,
+    "published_replay_columns": 22,
+    "published_replay_events": 2794,
+    "reported_returned_without_published_replay_columns": 21,
+    "reported_returned_without_published_replay_events": 2667
+  },
+  "reported_counts": {
+    "aggregate_entered": 768,
+    "aggregate_returned": 768,
+    "bulk_files_written": 3,
+    "catalogs_returned": 2,
+    "dataset_preparations_entered": 1,
+    "dataset_preparations_returned": 1,
+    "public_alias_comparisons": 2794,
+    "replayed_events": 5461,
+    "replays_entered": 44,
+    "replays_returned": 43
+  },
+  "source_call_structure": {
+    "canonical_plan_equal_raw": true,
+    "complete_replay_constructor_count_before": 88,
+    "includes_C_prepare_two_constructors_separately": true,
+    "no_prepared_source_import_AST_execution": true,
+    "observed_phase_timing_available": false,
+    "original_complete_replay_graph_parse_bytes_retained": 182153808,
+    "per_constructor_canonicalized_bytes": 3152939,
+    "per_constructor_parse_bytes": 3153022,
+    "plan_JSON_canonicalizations_per_adapter_constructor": 2,
+    "plan_JSON_parses_per_adapter_constructor": 2,
+    "plan_bytes": 1576511,
+    "plan_dictionary_key_visits_per_parse": 272,
+    "proposed_after": 8,
+    "removed_constructor_count": 80,
+    "removed_duplicate_JSON_key_checks": 43520,
+    "removed_plan_canonicalization_bytes": 252235120,
+    "removed_plan_parse_bytes": 252241760,
+    "stage_CPU_attribution": null
+  }
+}

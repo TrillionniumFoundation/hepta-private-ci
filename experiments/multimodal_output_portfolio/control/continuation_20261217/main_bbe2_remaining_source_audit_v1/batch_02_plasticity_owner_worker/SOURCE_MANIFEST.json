@@ -1,0 +1,691 @@
+{
+  "schema": "hepta.bbe2.plasticity-owner-worker-full-read.v1",
+  "source_commit": "bbe2f802c42748a3fbc53ad04937058f0dc459d9",
+  "source_tree": "620a80deab45f92a0787461bcfd299b4ef337e26",
+  "inherited_94_coverage_blob": "61bc04ed6c1e6cde25ba8a00258bbd526156215c",
+  "inherited_batch01_manifest_blob": "9feee46818f955c52448b19474df3ee152663b6f",
+  "initial_inventory_delivery": "6d00add70beef7a0e2258eb89669409d20d9a34e",
+  "new_full_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "git_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+      "bytes": 1875,
+      "lines": 47,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Internal named facade forwards already assembled parameter/topology requests and caller time through bounded owner handle; it does not itself derive a learning event or mutate weights.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "edeaa5f185988dc4b33c6ebf9892b3fa0490d2fee09a4653dca857c6934af312"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "git_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+      "bytes": 12753,
+      "lines": 354,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Opt-in composition retains the sole mutable owner, bounded mpsc capacity 1..64, readiness/cancellation checks and request/response channel; dispatches parameter/topology proposal functions, not artifact adoption.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "git_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+      "bytes": 49395,
+      "lines": 1272,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Seven real evidence owner kinds, current artifact/ledger and next generation binding, receipt owner/time/context checks, fresh admission recomputation and independently anchored durable proposal ownership; inline tests read, not run.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "f67ed155f498ea2a98126874c9fd12f07eb6b0a687569b4eccc4ba2ebffa4a6d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "bytes": 9303,
+      "lines": 203,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual CLI requires descriptor and digest together, builds bootstrap only when explicitly supplied and passes it into Agentd run. No ambient plasticity bootstrap.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "git_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "bytes": 34348,
+      "lines": 936,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Descriptor is bounded and fixed-digest; restores selected artifact/ledger, independently acknowledged Neuron chain, NDU projection journal and separate proposal anchors. Explicit bootstrap/resume/reopen modes and raw file admission; no manufactured default owner facts.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+      "git_blob": "c3db02b42db094556889774b40306198292dc27e",
+      "bytes": 52605,
+      "lines": 1438,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Concrete dataset/policy owners plus NDU selected projection and current anchored Neuron eligibility. Validates numeric modulation digest and live owner frontiers; current eligibility may advance from original anchor. Learning rate/bounds remain supplied signal values bound into evidence, not independently inferred costs or quality law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "19eb2ebf54becb6a7f3202d9354762a082e5a2c861137e3531876f4f817131dc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "bytes": 16220,
+      "lines": 314,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Complete module/export surface read. Exports do not establish default construction, caller activation or permission.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "bytes": 21991,
+      "lines": 574,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual run takes optional plasticity bootstrap, composes handle and sole owner, and registers required plasticity-owner future in RuntimeTasks only when configured; no canonical owner-order change.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "bytes": 38461,
+      "lines": 932,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Daemon state stores producer in OnceLock and exposes crate-local parameter/topology submission after readiness. Canonical objective path is separately wired. This file does not construct an autonomous parameter-learning request from physical outcome data.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/lib.rs",
+      "git_blob": "ba10c760be1c448cb68b14b024ae2dde57e44601",
+      "bytes": 8452,
+      "lines": 210,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Versioned proposal-only exports. V1 write paths disabled, historical V1 structural read maintained; V2 bounded candidates and V3 generator do not deploy/install.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "8d9bc85d713a982e1eaf72a5936fb79a176c66047112c954b66dfbfd9a6dc6d7"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/types.rs",
+      "git_blob": "f72b6cd4fbe265db171c14cf0e16eb46ed76dd30",
+      "bytes": 8994,
+      "lines": 302,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Precise proposal/generation/digest types and finite limits. V2 candidate set explicitly not a completeness proof; evaluator labels alone do not prove independence.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "5a88896813b7253fb763990ea8fc560e3649c46c1c1aef0c1d15d80bc68cc6c0"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/legacy.rs",
+      "git_blob": "4afa2547eeecc3249d57d9ffb044c2515e2c0ece",
+      "bytes": 2332,
+      "lines": 62,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Historical readonly structural validation retains opaque digest meaning and DENY_ALL; not a new computed-observation certificate.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "562ec9561bbdd1b6137af73cbbfd5d920d713303151d175fca4b69f687422fe9"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/registry.rs",
+      "git_blob": "615ce01e246ff284ae6378c9638a8d4b8dd5cc11",
+      "bytes": 4624,
+      "lines": 127,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded artifact/window proposal slot and exact idempotence/conflict semantics; registry success is not independent selection or adoption.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "f27cdbcac945458ae4dcd8e3826abf69924c124ff84cc0a022b9217b0a3215e4"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+      "git_blob": "bfbfc27f8f4210ced8eee4210c6120e7cb8a2d00",
+      "bytes": 17709,
+      "lines": 454,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Canonical norms/deltas, checked arithmetic, exact next generation and rollback binding, finite candidate/no-change constraints and squared relative norm bounds; independent provenance handled above.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "471c1d6d7137c1ba3c9a9d750b7402e211a3acf50ac9d03e5c6b8f476ca0dd77"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "git_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+      "bytes": 42388,
+      "lines": 1138,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded positive declared scale library plus NoChange; fixed-point eligibility*modulator*rate*scale with policy clamp and trust-region filtering. Exact regeneration and explicit coverage gaps are verified; completeness is relative to declared mutation grammar/signal set, not global parameter optimization.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "fc8534e24299d4aaa3a3281e720ebe1764c6db4d2f3819a071c1e70e3a0a327e"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "git_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+      "bytes": 33201,
+      "lines": 804,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Authenticated Generator/Observer/Evaluator separation and coverage/admission binding. Every generated update requires matching eligible independent evaluation; no-update has its own evaluation. Durable append and external anchor persistence gate receipt; result remains pending independent acceptance, not installed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "c104e196ad70daf70577a8bf93551c7341539e68c752b94aff4e37ee32f5934f"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+      "git_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "bytes": 11455,
+      "lines": 342,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Typed allowlist binds mutation grammar, selected artifact/window, parameter/layer, learnable surface and bounded delta interval; digest alone not authority. Full inline test source read, no tests executed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "d8c6cb617e2dc9c34baf65a2845e49d526c590410e913117eff2d14e2beaca76"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_chain_recovery.rs",
+      "git_blob": "3a491a3a4a5ecc69acc25f6756a066adabaecc67",
+      "bytes": 5465,
+      "lines": 163,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual bootstrap helper accepts one legacy journal or bounded exact chain, opens existing owned regular files and recovers against independent acknowledged anchor; no synthesized new eligibility history.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "e1ea252cd6ccfbe53ad80f4ae8707b487cdaa049ff5ab43baf471f0a76feb1e4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "bytes": 24990,
+      "lines": 643,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Default config keeps plasticity/shared-terminal/intelligence owners absent. Explicit attach methods enforce uniqueness and relevant identity/source dependencies; environment retrieval default is Compatibility, not fabricated HNMF/current owner.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "git_blob": "cb8fb7f2e75d134b6fc55272daadf850f779a147",
+      "bytes": 15328,
+      "lines": 414,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Owned and borrowed Q24 request/receipt identity, bounded width/value/status and runtime model/weights binding. Numeric receipt explicitly DENY_ALL; verifier checks semantics, not worker authentication or future multimodal quality law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "7c95324147a227bcd65ea35fe5c7b3d4c0015187c762ed5d4e271e2cf2224432"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "fcc7792a30203bf81758667513f74167345631d9",
+      "bytes": 8272,
+      "lines": 276,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Legacy observed-execution contract and module surface. Consumes existing lease/reservation and terminal observation; no provider dispatch/grant creation. Native profile is a separate declared module, not conflated with Q24 reference path.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "538780b3fd3d9a686d09b093d4f94e6f87fd09ee7e042d4f12c9ce2bba108b93"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "git_blob": "7404e20f3871aee3540f78aa822352a93d28b121",
+      "bytes": 37574,
+      "lines": 1024,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real generic driver load/run/unload state machine, bounded resources and unknown-effect poison; Q24 path dispatches real feature driver and projects exact observations. Legacy physical batch/gated_cpu modules are cfg(test), while V3/V4 reference APIs are exposed separately.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "2c0a5ee926a320d5a6336def10bc521f6763bd7a2f45e03ab0d6715736bb8cf3"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+      "git_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "bytes": 17383,
+      "lines": 445,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real bounded fixed-weight Q24 CPU projection once then V3 heads; validates source numeric bytes/model/mask/budget before arithmetic. Raw source and numeric input are bound together but no tokenizer or provenance derivation is performed; explicitly research-only and DENY_ALL.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "cc7e9b0e878441d9214c044603015279ca7e457a0c8a62b3d017cd2d7c5cca56"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "git_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "bytes": 16517,
+      "lines": 450,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Real bounded ordered/masked/coordinate-aware Q24 Reader, linear nonnegative similarity weights and fixed distance buckets, causal/bidirectional policy, independently parameterized heads. No encoder, optimizer, producer authentication or final-use dispatch.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+      "git_blob": "8592ed601e6cd70f1cc61b021c30c0f5ab036462",
+      "bytes": 49095,
+      "lines": 1213,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Public request/result/digest remains available, but physical batch trait/validation/dispatch are cfg(test). Arc content/partition/resource checks and inline tests are fully read; no production batch activation or passed tests claimed.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "8aadd1c3cd780fc61cf9f6674f1b074be0bce64920d3e57e62f35c1c8283a18a"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+      "git_blob": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+      "bytes": 19589,
+      "lines": 487,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Pure shared buffer validates exact Q24 content, per-use supplied scope/principal/epoch/generation/expiry and head compatibility. Access context is explicitly an unverified claim; no authorization or output-quality facts invented.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "bdc90cc12b593ca62125c683face4dfbff39f211f05492e78509391d9627784c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "git_blob": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6",
+      "bytes": 33550,
+      "lines": 879,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Actual durable native dispatch/observation state machine preserves unknown slots, optional usage and monotone terminal evidence. Cancellation/abort acknowledgements and terminal provider truth are distinct from authorized success; no learned output-quality law.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "eba55c1ef36ccfa0d8c283033df8b7c763fec817e501af653819820d3c8d6e58"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+      "git_blob": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+      "bytes": 17929,
+      "lines": 504,
+      "scope": "full_static_semantic_read_including_inline_tests_no_execution",
+      "note": "Bounded lifecycle host supervises required/optional admitted owner futures, propagates failures/fences, retains outcome through shutdown and never automatically retries unknown effects. Versioned-generation helper is a separate unread dependency.",
+      "read_ranges": "entire file",
+      "reader": "repo_audit_v2",
+      "executed": false,
+      "sha256": "456a21ce0b186dc664b2af3877a9c6fa0a376b1dceb445d50e0d721f9de1b655"
+    }
+  ],
+  "new_full_count": 28,
+  "new_full_lines": 16007,
+  "new_full_bytes": 611798,
+  "combined_full_file_count": 159,
+  "remaining_repository_class_counts": {
+    "other_data_or_unclassified": 1125,
+    "build_configuration_or_interface_definition": 501,
+    "documentation_or_license": 890,
+    "implementation_candidate": 4139,
+    "test_or_test_support_source": 2042,
+    "workflow": 64,
+    "data_fixture_or_saved_output": 1027,
+    "example_source": 57,
+    "archived_source_copy_or_reference": 42,
+    "path_marked_generated": 27,
+    "external_or_vendor": 2373,
+    "qualification_source": 158
+  },
+  "remaining_hepta_class_counts": {
+    "build_configuration_or_interface_definition": 100,
+    "implementation_candidate": 753,
+    "test_or_test_support_source": 590,
+    "documentation_or_license": 50,
+    "example_source": 24,
+    "other_data_or_unclassified": 76,
+    "data_fixture_or_saved_output": 43,
+    "path_marked_generated": 3
+  },
+  "remaining_priority16_class_counts": {
+    "documentation_or_license": 30,
+    "build_configuration_or_interface_definition": 31,
+    "example_source": 9,
+    "implementation_candidate": 258,
+    "test_or_test_support_source": 279,
+    "data_fixture_or_saved_output": 29,
+    "other_data_or_unclassified": 1
+  },
+  "remaining_hepta_directory_counts": {
+    "codex-rs/hepta-agent-protocol": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 5,
+      "test_or_test_support_source": 1
+    },
+    "codex-rs/hepta-agentd": {
+      "documentation_or_license": 3,
+      "build_configuration_or_interface_definition": 2,
+      "example_source": 1,
+      "implementation_candidate": 66,
+      "test_or_test_support_source": 81
+    },
+    "codex-rs/hepta-authbus": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "other_data_or_unclassified": 4,
+      "implementation_candidate": 14,
+      "test_or_test_support_source": 8
+    },
+    "codex-rs/hepta-authbus-p1-3-qualification": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 1,
+      "test_or_test_support_source": 1
+    },
+    "codex-rs/hepta-automation": {
+      "build_configuration_or_interface_definition": 2,
+      "other_data_or_unclassified": 22,
+      "implementation_candidate": 26,
+      "test_or_test_support_source": 22
+    },
+    "codex-rs/hepta-bao-adapter": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "example_source": 1,
+      "data_fixture_or_saved_output": 4,
+      "implementation_candidate": 7,
+      "test_or_test_support_source": 4
+    },
+    "codex-rs/hepta-bellman-operator": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "implementation_candidate": 10,
+      "test_or_test_support_source": 7
+    },
+    "codex-rs/hepta-codex-adapter": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "example_source": 1,
+      "test_or_test_support_source": 5,
+      "implementation_candidate": 6
+    },
+    "codex-rs/hepta-cognitive-read": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 4,
+      "test_or_test_support_source": 5
+    },
+    "codex-rs/hepta-cognitive-store": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 4,
+      "test_or_test_support_source": 3
+    },
+    "codex-rs/hepta-cognitive-types": {
+      "build_configuration_or_interface_definition": 3,
+      "implementation_candidate": 12,
+      "test_or_test_support_source": 7
+    },
+    "codex-rs/hepta-compact-engine": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 16,
+      "other_data_or_unclassified": 1,
+      "test_or_test_support_source": 9
+    },
+    "codex-rs/hepta-compiled-use": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "example_source": 1,
+      "implementation_candidate": 2,
+      "test_or_test_support_source": 1
+    },
+    "codex-rs/hepta-context-compiler": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "implementation_candidate": 8,
+      "test_or_test_support_source": 6
+    },
+    "codex-rs/hepta-contracts": {
+      "build_configuration_or_interface_definition": 3,
+      "documentation_or_license": 3,
+      "data_fixture_or_saved_output": 1,
+      "implementation_candidate": 30,
+      "test_or_test_support_source": 16
+    },
+    "codex-rs/hepta-control-plane": {
+      "build_configuration_or_interface_definition": 2,
+      "example_source": 1,
+      "documentation_or_license": 3,
+      "implementation_candidate": 35,
+      "test_or_test_support_source": 25
+    },
+    "codex-rs/hepta-evidence": {
+      "build_configuration_or_interface_definition": 2,
+      "other_data_or_unclassified": 14,
+      "implementation_candidate": 23,
+      "test_or_test_support_source": 15
+    },
+    "codex-rs/hepta-fleet": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 16,
+      "test_or_test_support_source": 5
+    },
+    "codex-rs/hepta-infer-core": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 12,
+      "test_or_test_support_source": 10
+    },
+    "codex-rs/hepta-infer-worker-host": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "implementation_candidate": 18,
+      "test_or_test_support_source": 15
+    },
+    "codex-rs/hepta-inferd": {
+      "build_configuration_or_interface_definition": 2,
+      "test_or_test_support_source": 2,
+      "implementation_candidate": 1
+    },
+    "codex-rs/hepta-intelligence": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "example_source": 1,
+      "implementation_candidate": 18,
+      "test_or_test_support_source": 19,
+      "data_fixture_or_saved_output": 3
+    },
+    "codex-rs/hepta-intelligence-eval": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 4,
+      "example_source": 9,
+      "implementation_candidate": 29,
+      "test_or_test_support_source": 29
+    },
+    "codex-rs/hepta-intuition": {
+      "build_configuration_or_interface_definition": 3,
+      "example_source": 1,
+      "implementation_candidate": 8,
+      "test_or_test_support_source": 4,
+      "data_fixture_or_saved_output": 1
+    },
+    "codex-rs/hepta-kg": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 4,
+      "test_or_test_support_source": 3
+    },
+    "codex-rs/hepta-learning-artifacts": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 7,
+      "implementation_candidate": 37,
+      "test_or_test_support_source": 26
+    },
+    "codex-rs/hepta-learning-ledger": {
+      "documentation_or_license": 8,
+      "build_configuration_or_interface_definition": 2,
+      "example_source": 1,
+      "implementation_candidate": 25,
+      "test_or_test_support_source": 18
+    },
+    "codex-rs/hepta-matrix-protocol": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 2
+    },
+    "codex-rs/hepta-matrix-sdk": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 19,
+      "test_or_test_support_source": 10
+    },
+    "codex-rs/hepta-matrix-store": {
+      "build_configuration_or_interface_definition": 2,
+      "other_data_or_unclassified": 14,
+      "implementation_candidate": 13,
+      "test_or_test_support_source": 5
+    },
+    "codex-rs/hepta-matrixd": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 18,
+      "test_or_test_support_source": 12,
+      "data_fixture_or_saved_output": 4
+    },
+    "codex-rs/hepta-memory": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 2,
+      "example_source": 1,
+      "other_data_or_unclassified": 16,
+      "implementation_candidate": 51,
+      "test_or_test_support_source": 38
+    },
+    "codex-rs/hepta-memory-federation": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 3,
+      "test_or_test_support_source": 2
+    },
+    "codex-rs/hepta-memory-retrieval": {
+      "build_configuration_or_interface_definition": 2,
+      "example_source": 1,
+      "implementation_candidate": 8,
+      "test_or_test_support_source": 8
+    },
+    "codex-rs/hepta-native-gateway": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 1,
+      "test_or_test_support_source": 1
+    },
+    "codex-rs/hepta-ndu": {
+      "documentation_or_license": 2
+    },
+    "codex-rs/hepta-neuron": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 3,
+      "example_source": 4,
+      "data_fixture_or_saved_output": 24,
+      "test_or_test_support_source": 51
+    },
+    "codex-rs/hepta-objective": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 16,
+      "test_or_test_support_source": 7
+    },
+    "codex-rs/hepta-operations": {
+      "build_configuration_or_interface_definition": 2,
+      "other_data_or_unclassified": 2,
+      "implementation_candidate": 12,
+      "test_or_test_support_source": 8
+    },
+    "codex-rs/hepta-operator-acceptance": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "implementation_candidate": 20,
+      "test_or_test_support_source": 9,
+      "other_data_or_unclassified": 1
+    },
+    "codex-rs/hepta-paths": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 2,
+      "test_or_test_support_source": 2
+    },
+    "codex-rs/hepta-plasticity": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 11,
+      "test_or_test_support_source": 5
+    },
+    "codex-rs/hepta-prompt-optimizer": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 19,
+      "test_or_test_support_source": 5
+    },
+    "codex-rs/hepta-prompt-registry": {
+      "build_configuration_or_interface_definition": 2,
+      "implementation_candidate": 8,
+      "test_or_test_support_source": 4
+    },
+    "codex-rs/hepta-runtime": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 2,
+      "implementation_candidate": 5,
+      "test_or_test_support_source": 2
+    },
+    "codex-rs/hepta-shadow-qualification": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "data_fixture_or_saved_output": 1,
+      "implementation_candidate": 22,
+      "test_or_test_support_source": 25
+    },
+    "codex-rs/hepta-supervisor": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 1,
+      "example_source": 1,
+      "data_fixture_or_saved_output": 5,
+      "implementation_candidate": 49,
+      "test_or_test_support_source": 26
+    },
+    "codex-rs/hepta-types": {
+      "build_configuration_or_interface_definition": 2,
+      "documentation_or_license": 2,
+      "other_data_or_unclassified": 2,
+      "implementation_candidate": 29,
+      "path_marked_generated": 3,
+      "test_or_test_support_source": 16
+    },
+    "codex-rs/hepta-wire": {
+      "build_configuration_or_interface_definition": 3,
+      "implementation_candidate": 8,
+      "test_or_test_support_source": 7
+    }
+  },
+  "execution": {
+    "repository_code": false,
+    "tests": false,
+    "ast": false,
+    "model": false,
+    "solver": false,
+    "h": false,
+    "hia": false,
+    "refs": false,
+    "pure_data_identity_reader_permitted": true,
+    "this_metadata_reader": true
+  },
+  "scope": "Full source text and semantics only; inline test text is included, separately located tests remain unread. Metadata inventory and functional validation are not equated."
+}

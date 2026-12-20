@@ -1,0 +1,16 @@
+# Replay adapter reuse v1 — frozen execution contract
+
+1. This is a new saved-data compiler/replay preparation. ROOT is the sole launcher and ref writer. No prepared source was imported, AST-checked or executed by the author.
+2. The canonical operative identities are the complete SOURCE, replay source, INPUT and PROCESS in this directory; all five other modules retain their prepared-reuse v1 bytes. The original compiler, all 25 data files, 22 graph ordering and original source/data before-and-after checks remain unchanged.
+3. One C preparation and four catalogue compilations retain the two visibility profiles and p64/all-A physical laws. Private flow remains independent of these probabilities; public flow and recursive values are separately recomputed for every law.
+4. Exactly eight replay adapter keys are permitted: complete preparation identity × visibility × catalogue ID × domain × probability mode × all-A ID/null. The driver passes each binding explicitly; it cannot silently use the compatibility constructor-per-column path.
+5. Each replay has fresh begin/native/PromiseState and fresh states/records. Every original graph read and all 127 event/whitelist/alias/physical transition checks remain. The full menu is 88 replays / 11,176 events, not 8 episodes.
+6. Before/after snapshots verify the complete fixed plan, controller roots and adapter binding. The legacy tables remain mutable Python objects with reviewed read-only consumers; the contract does not claim Python deep immutability or protection against arbitrary unreviewed code.
+7. Catalogue/replay bulk schemas and original net reward/fee semantics are unchanged. Four original hidden bulk byte comparisons are predeclared expectations, not actual results for this new source.
+8. Physical gzip level 1, mtime 0, single-member full bounded roundtrip, per-file 4 MiB, per-bulk decoded 12 MiB and joint physical 28 MiB remain. Exactly 20 files are required for successful completion. No output cap is widened.
+9. The absolute PROCESS argv uses CPython 3.12.16 with -I -S -B -u, the new source/input identities and a new fresh output. It does not execute through cloud main, claim a Colab outcome, or touch model/T/codec/exp/log/optimizer/random/network.
+10. Work uses one shared 35 CPU / 45 wall window, publication 39/54 from the same start; RLIMIT_CPU40/41, alarm58, AS1GiB, FSIZE4MiB, NOFILE48, CORE0, affinity1 and nice15 are unchanged. One application process, no children or cgroup/external-watchdog guarantee.
+11. Eight phase CPU/wall ledgers are diagnostics only, include failure-unwound calls and grant no new budget. Their sum is not the full process cost.
+12. Constructor/check reduction concerns repeated deterministic plan admission only. It does not reduce any scientific event/promise/reward/alias gate. Runtime savings and completion are unknown until the unique normal execution.
+13. A failure publishes only available complete members and verified adapter postimages. Returned replay counters do not imply a completed replay bulk. No missing catalogue/replay is inferred successful.
+14. Success requires normal exit 0, final namespace confirmation and a complete exact 20-file manifest; receipt.complete alone is insufficient. Original fee-wire and prepared-reuse CPU-limited failures stay separate and immutable.

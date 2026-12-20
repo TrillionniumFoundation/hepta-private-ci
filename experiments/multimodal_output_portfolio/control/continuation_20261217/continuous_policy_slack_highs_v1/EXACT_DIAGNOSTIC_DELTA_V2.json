@@ -1,0 +1,37 @@
+{
+  "after": {
+    "bytes": 34773,
+    "git_blob": "7b0fbe3a3f88a1e7bc95e4584fa3bd6baf88fd8f",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/solve_slack_proposals_v2.py",
+    "sha256": "b143005746fc2d12dd5d3849425ba9ff55e5fdc56ee93ffc0a1ec955b02394e6"
+  },
+  "before": {
+    "bytes": 34447,
+    "git_blob": "070efc1e0e8807b53da7db6c2058b779a31c3b9b",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_slack_highs_v1/solve_slack_proposals.py",
+    "sha256": "9f51ee75b2f4585f46bafa54b286be7ae39d78b52da9ec54229b82db6f2019b9"
+  },
+  "executed_by_author": false,
+  "replacements": [
+    {
+      "after": "    primary_status, primary_reason, primary_exit_code = status, reason, exit_code\n    primary_counts = dict(COUNTS)\n    publication_complete = False\n    try:\n",
+      "before": "    publication_complete = False\n    try:\n",
+      "occurrences": 1
+    },
+    {
+      "after": "    print(json.dumps({\"status\": status, \"reason\": reason, \"publication_complete\": publication_complete,\n                      \"primary_status\": primary_status, \"primary_reason\": primary_reason,\n                      \"primary_exit_code\": primary_exit_code, \"primary_counts\": primary_counts, \"counts\": dict(COUNTS),\n                      \"files\": len(FILES), \"bytes\": sum(p[\"bytes\"] for p in FILES), \"exit_code\": exit_code}, sort_keys=True))\n",
+      "before": "    print(json.dumps({\"status\": status, \"reason\": reason, \"publication_complete\": publication_complete,\n                      \"files\": len(FILES), \"bytes\": sum(p[\"bytes\"] for p in FILES), \"exit_code\": exit_code}, sort_keys=True))\n",
+      "occurrences": 1
+    }
+  ],
+  "reverse_identical": true,
+  "schema": "hepta.exact-text-delta.v1",
+  "scientific_algorithm_or_caps_changed": false,
+  "v1_actual_failure": {
+    "files": 0,
+    "primary_reason_was_not_observable": true,
+    "reported_reason": "Limited:publication_not_sealable",
+    "reported_status": "UNKNOWN_PUBLICATION_PREFIX",
+    "root_normal_terminal": "bfe59f exit1"
+  }
+}
