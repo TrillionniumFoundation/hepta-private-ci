@@ -1,0 +1,266 @@
+{
+  "arithmetic": "fractions.Fraction exact rational",
+  "center": {
+    "basis_derivative": "3/4",
+    "constraint_correction": "1/4",
+    "epsilon": "1/64",
+    "frozen_mix_derivative": "1/2",
+    "frozen_mix_left": {
+      "quality": "95/128",
+      "value": "47/128",
+      "weight_a": "1/2"
+    },
+    "left_secant": "8/11",
+    "right_secant": "24/31",
+    "theta": "1/2",
+    "true_left": {
+      "optimal_weights_a": [
+        "16/33"
+      ],
+      "theta": "31/64",
+      "value": "4/11",
+      "vertices": [
+        {
+          "quality": "1",
+          "value": "1/4",
+          "weight_a": "0"
+        },
+        {
+          "quality": "3/4",
+          "value": "4/11",
+          "weight_a": "16/33"
+        }
+      ]
+    }
+  },
+  "cpu_seconds": 0.005030118,
+  "derivative_scope": "exact differentiation of the proved branch/basis formula; secants are finite exact identities",
+  "execution_finished_utc": "2026-12-20T14:15:22.759400+00:00",
+  "execution_started_utc": "2026-12-20T14:15:22.754362+00:00",
+  "kink": {
+    "dual_certificate_samples": [
+      {
+        "lagrangian_parameter_partial": "1",
+        "lambda": "0",
+        "nu": "3/4",
+        "value": "3/4"
+      },
+      {
+        "lagrangian_parameter_partial": "2",
+        "lambda": "1",
+        "nu": "3/2",
+        "value": "3/4"
+      },
+      {
+        "lagrangian_parameter_partial": "3",
+        "lambda": "2",
+        "nu": "9/4",
+        "value": "3/4"
+      }
+    ],
+    "epsilon": "1/64",
+    "left": {
+      "optimal_weights_a": [
+        "16/17"
+      ],
+      "theta": "47/64",
+      "value": "12/17",
+      "vertices": [
+        {
+          "quality": "1",
+          "value": "1/4",
+          "weight_a": "0"
+        },
+        {
+          "quality": "3/4",
+          "value": "12/17",
+          "weight_a": "16/17"
+        }
+      ]
+    },
+    "left_secant": "48/17",
+    "oracle": {
+      "optimal_weights_a": [
+        "1"
+      ],
+      "theta": "3/4",
+      "value": "3/4",
+      "vertices": [
+        {
+          "quality": "1",
+          "value": "1/4",
+          "weight_a": "0"
+        },
+        {
+          "quality": "3/4",
+          "value": "3/4",
+          "weight_a": "1"
+        }
+      ]
+    },
+    "ordinary_derivative_exists": false,
+    "proved_branch_left_derivative": "3",
+    "proved_branch_right_derivative": "1",
+    "right": {
+      "optimal_weights_a": [
+        "1"
+      ],
+      "theta": "49/64",
+      "value": "49/64",
+      "vertices": [
+        {
+          "quality": "1",
+          "value": "1/4",
+          "weight_a": "0"
+        },
+        {
+          "quality": "49/64",
+          "value": "49/64",
+          "weight_a": "1"
+        }
+      ]
+    },
+    "right_secant": "1"
+  },
+  "limits": [
+    "stable nondegenerate basis is a sufficient local condition, not necessary",
+    "unique primal at the kink does not imply differentiability",
+    "physical hard menus and observable strategy class must remain valid in the parameter neighborhood",
+    "outer encoder and generator optimization is still generally nonconvex",
+    "quality calibration and deployment cost caps are not established by this arithmetic example"
+  ],
+  "no_model_calls_or_network_operations_by_checker": true,
+  "no_native_commands_or_scientific_dataset_access": true,
+  "regular_points": [
+    {
+      "basis_derivative": "256/363",
+      "constraint_correction": "80/363",
+      "dual_value": "4/11",
+      "frozen_mix_derivative": "16/33",
+      "lambda": "5/11",
+      "nu": "31/44",
+      "oracle": {
+        "optimal_weights_a": [
+          "16/33"
+        ],
+        "theta": "31/64",
+        "value": "4/11",
+        "vertices": [
+          {
+            "quality": "1",
+            "value": "1/4",
+            "weight_a": "0"
+          },
+          {
+            "quality": "3/4",
+            "value": "4/11",
+            "weight_a": "16/33"
+          }
+        ]
+      },
+      "quality": "3/4",
+      "slack_reduced_cost": "-5/11",
+      "theta": "31/64",
+      "value": "4/11",
+      "weight_a": "16/33",
+      "weight_a_derivative": "1024/1089",
+      "weight_b": "17/33"
+    },
+    {
+      "basis_derivative": "3/4",
+      "constraint_correction": "1/4",
+      "dual_value": "3/8",
+      "frozen_mix_derivative": "1/2",
+      "lambda": "1/2",
+      "nu": "3/4",
+      "oracle": {
+        "optimal_weights_a": [
+          "1/2"
+        ],
+        "theta": "1/2",
+        "value": "3/8",
+        "vertices": [
+          {
+            "quality": "1",
+            "value": "1/4",
+            "weight_a": "0"
+          },
+          {
+            "quality": "3/4",
+            "value": "3/8",
+            "weight_a": "1/2"
+          }
+        ]
+      },
+      "quality": "3/4",
+      "slack_reduced_cost": "-1/2",
+      "theta": "1/2",
+      "value": "3/8",
+      "weight_a": "1/2",
+      "weight_a_derivative": "1",
+      "weight_b": "1/2"
+    },
+    {
+      "basis_derivative": "768/961",
+      "constraint_correction": "272/961",
+      "dual_value": "12/31",
+      "frozen_mix_derivative": "16/31",
+      "lambda": "17/31",
+      "nu": "99/124",
+      "oracle": {
+        "optimal_weights_a": [
+          "16/31"
+        ],
+        "theta": "33/64",
+        "value": "12/31",
+        "vertices": [
+          {
+            "quality": "1",
+            "value": "1/4",
+            "weight_a": "0"
+          },
+          {
+            "quality": "3/4",
+            "value": "12/31",
+            "weight_a": "16/31"
+          }
+        ]
+      },
+      "quality": "3/4",
+      "slack_reduced_cost": "-17/31",
+      "theta": "33/64",
+      "value": "12/31",
+      "weight_a": "16/31",
+      "weight_a_derivative": "1024/961",
+      "weight_b": "15/31"
+    }
+  ],
+  "review_base_commit": "eefdb087e328615601e7b72511fd7147be9905c0",
+  "review_base_is_not_execution_source_commit": true,
+  "source_files": [
+    {
+      "bytes": 14819,
+      "path": "../AFFINE_QUALITY_CONSTRAINED_TRAINING_ZH.md",
+      "sha256": "424323b0118ccffed007faad16762734ba64127a1d01b0fa85ddb7bd434cc06d"
+    },
+    {
+      "bytes": 3409,
+      "path": "PLAN.json",
+      "sha256": "0f6a107e99836744ad34ef0e23b9a187d0d4aeb790ef3a08ec7a7b2d3892ddd2"
+    },
+    {
+      "bytes": 12903,
+      "path": "check_quality_envelope.py",
+      "sha256": "fbf57881dbd1a7188b522dc6dfd12ead2edb85e6953415203232f1aada7b564c"
+    },
+    {
+      "bytes": 3853,
+      "path": "REVIEWED_SOURCES.json",
+      "sha256": "a5330adbd04d62d0a8b5ba66da43358c24f503a700e5fac1467969b00d3af23e"
+    }
+  ],
+  "source_files_changed": [],
+  "status": "PASS",
+  "timing_scope": "source identities, plan decode, exact arithmetic and final identity checks; excludes startup and result write",
+  "wall_seconds": 0.005031008999139885
+}

@@ -199,7 +199,7 @@ y=\sum_i p_i v_i+h(r-\delta y)
 
 生成器和 encoder 更新还会改变每个完整策略的外部期望质量，因此即使物理动作菜单固定，满足质量下界的最优混合可行域也会移动。新增[质量约束推导](main_integration_20261220/AFFINE_QUALITY_CONSTRAINED_TRAINING_ZH.md)将原 affine 净值写为有限策略混合 LP，在可逆基、严格正基变量和严格负非基约化成本下完整证明局部导数为 `sum(w_i dJ_i) + sum(lambda_m w_i dQ_mi)`。这里质量阈值与评分规则固定，物理逐路径预算仍由独立责任合同保证。
 
-新的两策略例在参数 1/2 的正确导数为 3/4，其中固定当前组合的净值导数只有 1/2；余下 1/4 来自移动质量约束。参数 3/4 处最优组合唯一，但左右导数分别为 3 与 1，任意最优对偶的偏导不能称为同一个普通梯度。四份执行输入已完成静态审阅，当前尚未执行该例检查器；此前真实 affine 训练也没有施加此约束或训练 encoder。有限 LP 的全局内层最优不提供神经参数外层全局最优。
+新的两策略例在参数 1/2 的正确导数为 3/4，其中固定当前组合的净值导数只有 1/2；余下 1/4 来自移动质量约束。参数 3/4 处最优组合唯一，但左右导数分别为 3 与 1，任意最优对偶的偏导不能称为同一个普通梯度。四份执行输入先发布于 f51fff008，随后一次 Fraction 检查实际 exit 0/PASS，全部预定参数点保留，原输入身份不变；checker 内部 wall 0.005031009 秒包含在子进程 0.282924930 秒内。见[精确结果与原件](main_integration_20261220/affine_quality_constrained_20261220/EXECUTION_REPORT_ZH.md)。此前真实 affine 训练仍没有施加此约束或训练 encoder。有限 LP 的全局内层最优不提供神经参数外层全局最优。
 
 ### 原仿射控制的真实硬预算条件
 
@@ -499,7 +499,7 @@ capture 用例前两次 fixture 构造分别为 24.655121 秒和 22.609667 秒�
 
 准备程序 V2 的唯一运行真实 exit 1：旧 helper 路径在最初身份读取时返回不存在，程序尚未执行 import、checkout、fmt、fix 或 helper build。完整 traceback、原退出回执和 0 字节逻辑 stdout 均保留，缺失原因未知；见[V2 原始失败](main_integration_20261220/native_gate_20261220/evidence_preparation_v2_failure_20261220/REPORT_ZH.md)。V3 只区分旧 helper 的真实缺失与不可读取/悬空链接，不把缺失视为新 helper 已取得资格。
 
-固定发布的 V3 随后实际 exit 0：严格 import、固定 930 检出、初次 fmt、evidence scoped fix、末次 fmt 和差异检查均返回 0。两个 fmt 分别为 0.379725、0.373247 秒，scoped fix 为 176.167390 秒；实际补丁 0 字节，549 项前后清单逐字节相同，并逐项匹配已发布 930 Git blobs。该准备运行没有构建 helper 或执行测试；后继正常 helper 和必要测试的实际结果另记。
+固定发布的 V3 随后实际 exit 0：严格 import、固定 930 检出、初次 fmt、evidence scoped fix、末次 fmt 和差异检查均返回 0。两个 fmt 分别为 0.379725、0.373247 秒，scoped fix 为 176.167390 秒；实际补丁 0 字节，549 项前后清单逐字节相同，并逐项匹配已发布 930 Git blobs。该准备运行没有构建 helper 或执行测试；完整前后来源、原件投影与步骤回执见[V3 准备结果](main_integration_20261220/native_gate_20261220/evidence_preparation_v3_930_20261220/REPORT_ZH.md)，后继正常 helper 和必要测试的实际结果另记。
 
 ### 原 v4 神经训练仍需对账
 
