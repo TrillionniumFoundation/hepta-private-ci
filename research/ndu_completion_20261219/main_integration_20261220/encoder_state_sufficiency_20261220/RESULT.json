@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "kind": "exact_Fraction_mathematical_check",
+  "source_sha256": "13f95ebd21f7606ae5a2144bec2bed0b79828d8a7cd56d17700ddf44ced1fd2f",
+  "source_bytes": 8815,
+  "source_context_commit": "67a852a00fc7f1f20013af98e1e28895737d4ae0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "case_groups": 5,
+  "cases": {
+    "exact_affine_operator_under_different_joint_laws": {
+      "discounted_pushforward": {
+        "good": "1/4",
+        "bad": "1/4"
+      },
+      "joint_probability_tv": "1",
+      "next_state_marginal_tv": "1/4",
+      "continuation_vectors_checked": 9,
+      "refine_value": "3/8",
+      "stop_value": "5/16",
+      "optimal_action_in_both_states": "refine"
+    },
+    "same_marginals_different_clock_continuation_correlation": {
+      "discount_marginal_tv": "0",
+      "next_state_marginal_tv": "0",
+      "joint_probability_tv": "1",
+      "discounted_pushforward_l1": "1/6",
+      "left_refine_value": "1/4",
+      "right_refine_value": "1/6",
+      "stop_value": "5/24",
+      "incorrect_product_of_marginals": "5/24",
+      "opposite_optimal_actions": [
+        "refine",
+        "stop"
+      ],
+      "exponential_discount_delta": "1",
+      "holding_time_labels_not_numerically_evaluated": [
+        "ln(2)",
+        "ln(3)"
+      ]
+    },
+    "signed_tv_bound_and_lifted_policy_loss": {
+      "gamma": "3/4",
+      "absolute_terminal_bound": "2",
+      "joint_tv": "1/8",
+      "measure_l1": "3/16",
+      "reference_action_values": {
+        "better": "0",
+        "worse": "0"
+      },
+      "true_action_values": {
+        "better": "3/8",
+        "worse": "-3/8"
+      },
+      "one_step_error": "3/8",
+      "chosen_exact_reference_tie_action": "worse",
+      "lifted_policy_loss": "3/4",
+      "two_e_bound": "3/4",
+      "signed_tv_constant_and_policy_factor_attained": true
+    },
+    "unequal_mass_measure_convention": {
+      "left_discounted_mass": "3/4",
+      "right_discounted_mass": "1/2",
+      "measure_l1": "1/4",
+      "sup_event_measure_difference": "1/4",
+      "half_l1_is_not_sup_event_for_unequal_masses": "1/8",
+      "constant_continuation_span": "0",
+      "actual_continuation_error": "1/4"
+    },
+    "two_step_reward_discount_terminal_error": {
+      "true_value_by_closed_path_sum": "237/256",
+      "reference_value_by_closed_path_sum": "7/16",
+      "reward_error": "1/16",
+      "discount_error": "1/4",
+      "joint_tv": "0",
+      "terminal_error": "1/16",
+      "e1": "23/64",
+      "true_value_error": "125/256",
+      "e0_with_exact_reference_value_bound": "125/256",
+      "e0_with_uniform_reward_geometric_bound": "141/256"
+    }
+  },
+  "math_check_wall_seconds": 0.0007296070000393229,
+  "math_check_cpu_seconds": 0.0007276030000000072,
+  "timing_scope": "Five arithmetic groups only; excludes process startup and result serialization/write.",
+  "model_calls": 0,
+  "training_steps": 0,
+  "gpu_or_cloud_jobs": 0,
+  "scientific_dataset_or_checkpoint_reads": 0,
+  "inputs": "Only rational constants embedded in this source; no random sampling.",
+  "publication_scope": "Local source written before one execution; no prior external registration claimed."
+}
