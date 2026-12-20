@@ -93,8 +93,13 @@ struct DispatchBoundaryClaim {
 }
 
 enum AckObservationWrite {
-    Append,
+    Append { known_acknowledgement: bool },
     Replay { seq: i64 },
+}
+
+struct AckAppendDispositions {
+    acknowledgement: AppendDisposition,
+    observation: AppendDisposition,
 }
 
 impl StoredProviderEffect {
@@ -404,10 +409,12 @@ impl HeptaEvidenceStore {
             .await
     }
 
-    /// Appends an ACK with explicit local provenance.  Callers handling a
-    /// provider status lookup must use `StatusLookup`; the compatibility
-    /// wrapper above deliberately defaults to the conservative dispatch
-    /// response source.
+    /// Appends an ACK with explicit local provenance. Callers handling a
+    /// provider status lookup must use `StatusLookup`. The returned disposition
+    /// retains the receipt-content contract: a known ACK is AlreadyPresent,
+    /// even when its new provenance or post-quarantine observation is durably
+    /// appended. Use `append_provider_effect_ack_observation` to distinguish
+    /// newly appended observations from exact latest-observation retries.
     pub async fn append_provider_effect_ack_from_source(
         &self,
         ack: &ProviderEffectAck,
@@ -417,6 +424,24 @@ impl HeptaEvidenceStore {
             ack, source, /*boundary_claim*/ None,
         )
         .await
+        .map(|dispositions| dispositions.acknowledgement)
+    }
+
+    /// Append an ACK observation with its source and causal ordering intact.
+    /// Unlike the receipt-content compatibility entry, Inserted means a new
+    /// durable observation, including a known ACK after a source change or
+    /// intervening uncertainty. Only an exact latest-observation retry is
+    /// AlreadyPresent. All intent, transition and late-dispatch fences apply.
+    pub async fn append_provider_effect_ack_observation(
+        &self,
+        ack: &ProviderEffectAck,
+        source: ProviderEffectAckSource,
+    ) -> Result<AppendDisposition, EvidenceError> {
+        self.append_provider_effect_ack_with_boundary_claim(
+            ack, source, /*boundary_claim*/ None,
+        )
+        .await
+        .map(|dispositions| dispositions.observation)
     }
 
     /// Appends a provider-owned status observation as a durable qualification
@@ -429,7 +454,7 @@ impl HeptaEvidenceStore {
         observation: &ProviderEffectStatusObservation,
     ) -> Result<AppendDisposition, EvidenceError> {
         observation.validate().map_err(binding_invalid)?;
-        self.append_provider_effect_ack_from_source(
+        self.append_provider_effect_ack_observation(
             &observation.to_ack(),
             ProviderEffectAckSource::StatusLookup,
         )
@@ -441,7 +466,7 @@ impl HeptaEvidenceStore {
         ack: &ProviderEffectAck,
         source: ProviderEffectAckSource,
         boundary_claim: Option<&DispatchBoundaryClaim>,
-    ) -> Result<AppendDisposition, EvidenceError> {
+    ) -> Result<AckAppendDispositions, EvidenceError> {
         let payload = canonical_json(ack)?;
         let payload_json = String::from_utf8(payload.clone())
             .map_err(|error| EvidenceError::Serialization(error.to_string()))?;
@@ -467,9 +492,12 @@ impl HeptaEvidenceStore {
             boundary_claim,
         )
         .await?;
-        let (seq, disposition) = match write {
-            AckObservationWrite::Replay { seq } => (seq, AppendDisposition::AlreadyPresent),
-            AckObservationWrite::Append => {
+        let (seq, dispositions) = match write {
+            AckObservationWrite::Replay { seq } => (seq, AckAppendDispositions {
+                acknowledgement: AppendDisposition::AlreadyPresent,
+                observation: AppendDisposition::AlreadyPresent,
+            }),
+            AckObservationWrite::Append { known_acknowledgement } => {
                 let recorded_at_ms = next_effect_recorded_at_ms(&mut transaction, &ack.key).await?;
                 let insert = sqlx::query(
                     "INSERT INTO provider_effect_acknowledgements (
@@ -489,7 +517,14 @@ impl HeptaEvidenceStore {
                 .execute(&mut *transaction)
                 .await
                 .map_err(classify_sqlx_error)?;
-                (insert.last_insert_rowid(), AppendDisposition::Inserted)
+                (insert.last_insert_rowid(), AckAppendDispositions {
+                    acknowledgement: if known_acknowledgement {
+                        AppendDisposition::AlreadyPresent
+                    } else {
+                        AppendDisposition::Inserted
+                    },
+                    observation: AppendDisposition::Inserted,
+                })
             }
         };
         verify_effect_ack(
@@ -502,7 +537,7 @@ impl HeptaEvidenceStore {
         )
         .await?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
-        Ok(disposition)
+        Ok(dispositions)
     }
 
     /// Appends a durable quarantine marker for an unknown provider outcome.
@@ -731,11 +766,22 @@ impl HeptaEvidenceStore {
             if let ProviderEffectLookup::Ack(ack) = &lookup {
                 ack.validate_for(&stored.intent.intent)
                     .map_err(binding_invalid)?;
-                self.append_provider_effect_ack_from_source(
-                    ack,
-                    ProviderEffectAckSource::StatusLookup,
-                )
-                .await?;
+                if capability == ProviderEffectIdempotencyCapability::Unsupported {
+                    // No status-lookup capability exists here. Validate the
+                    // already durable terminal receipt without inventing a
+                    // new authoritative lookup observation.
+                    if !stored.acknowledgements.last().is_some_and(|retained| retained.ack == *ack) {
+                        return Err(EvidenceError::IdempotencyConflict {
+                            record_id: key.as_str().to_string(),
+                        });
+                    }
+                } else {
+                    self.append_provider_effect_ack_observation(
+                        ack,
+                        ProviderEffectAckSource::StatusLookup,
+                    )
+                    .await?;
+                }
             }
             return Ok(stored.state());
         }
@@ -1275,7 +1321,7 @@ async fn validate_ack_transition_in_transaction(
             return Ok(if previous.source == source && !later_uncertainty {
                 AckObservationWrite::Replay { seq: previous.seq }
             } else {
-                AckObservationWrite::Append
+                AckObservationWrite::Append { known_acknowledgement: true }
             });
         }
         return Err(EvidenceError::IdempotencyConflict {
@@ -1304,7 +1350,7 @@ async fn validate_ack_transition_in_transaction(
         });
     }
     let Some(previous) = previous else {
-        return Ok(AckObservationWrite::Append);
+        return Ok(AckObservationWrite::Append { known_acknowledgement: false });
     };
     if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
         return Err(EvidenceError::IdempotencyConflict {
@@ -1337,7 +1383,7 @@ async fn validate_ack_transition_in_transaction(
             )
         );
         if source == ProviderEffectAckSource::StatusLookup && legal_after_uncertainty {
-            return Ok(AckObservationWrite::Append);
+            return Ok(AckObservationWrite::Append { known_acknowledgement: false });
         }
         return Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),
@@ -1354,7 +1400,7 @@ async fn validate_ack_transition_in_transaction(
         )
     );
     if legal {
-        Ok(AckObservationWrite::Append)
+        Ok(AckObservationWrite::Append { known_acknowledgement: false })
     } else {
         Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),

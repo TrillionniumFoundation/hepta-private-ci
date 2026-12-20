@@ -2,6 +2,16 @@ use super::*;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
+fn private_metrics_dir() -> std::io::Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt as _;
+        builder.permissions(std::fs::Permissions::from_mode(0o700));
+    }
+    builder.tempdir()
+}
+
 fn sample(phase: PhaseMetricKindV1) -> PhaseMetricEventV1 {
     PhaseMetricEventV1 {
         scope_digest: Digest32::of_bytes(b"scope"),
@@ -14,7 +24,7 @@ fn sample(phase: PhaseMetricKindV1) -> PhaseMetricEventV1 {
 
 #[test]
 fn producer_records_and_worker_durably_commits_group() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("group.log");
     {
         let sink = DurablePhaseMetricSinkV1::open(&path, 64, 3, 1000).unwrap();
@@ -33,7 +43,7 @@ fn producer_records_and_worker_durably_commits_group() {
 
 #[test]
 fn refuses_missing_identity_and_stale_writer_lock() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics.log");
     let first = DurablePhaseMetricSinkV1::open(&path, 2, 2, 25).unwrap();
     assert!(DurablePhaseMetricSinkV1::open(&path, 2, 2, 25).is_err());
@@ -50,7 +60,7 @@ fn refuses_missing_identity_and_stale_writer_lock() {
 
 #[test]
 fn metrics_flush_barrier_and_restart_preserve_exact_committed_sample_counts() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics.log");
     {
         let sink = DurablePhaseMetricSinkV1::open(&path, 8, 3, 60_000).unwrap();
@@ -104,7 +114,7 @@ fn metrics_abrupt_exit_fixture() {
 
 #[test]
 fn metrics_abrupt_process_exit_recovers_committed_prefix_and_exposes_loss_window() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics.log");
     let status = std::process::Command::new(std::env::current_exe().unwrap())
         .arg("--exact")
@@ -122,7 +132,7 @@ fn metrics_abrupt_process_exit_recovers_committed_prefix_and_exposes_loss_window
 
 #[test]
 fn durable_sink_records_wal_and_reopens_without_corrupting_journal() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("wal-metrics.log");
     {
         let sink = DurablePhaseMetricSinkV1::open(&path, 64, 2, 1000).unwrap();
@@ -136,7 +146,7 @@ fn durable_sink_records_wal_and_reopens_without_corrupting_journal() {
 
 #[test]
 fn signed_neuron_phase_writer_round_trips_actual_group_commit() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("neuron-phase-metrics.log");
     {
         let sink = DurablePhaseMetricSinkV1::open(&path, 16, 2, 1000).unwrap();
@@ -239,7 +249,7 @@ fn evidence_writer_flush_refuses_ack_after_original_wal_inode_replacement() {
     use std::fs;
     use std::os::unix::fs::PermissionsExt as _;
 
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let removed = dir.path().join("old-journal");
     let sink = DurablePhaseMetricSinkV1::open(&path, 8, 2, 60_000).expect("live writer");
@@ -265,7 +275,7 @@ fn evidence_writer_flush_refuses_ack_after_original_wal_inode_replacement() {
 fn restarted_evidence_sink_cannot_claim_a_new_history_after_wal_loss() {
     use std::fs;
 
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("metrics.log");
     let retired = dir.path().join("retired-metrics.log");
     {
@@ -286,7 +296,7 @@ fn restarted_evidence_sink_cannot_claim_a_new_history_after_wal_loss() {
 
 #[test]
 fn evidence_stop_ack_hands_off_original_wal_and_marker_lock_before_reopen() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("stop-handoff.log");
     for round in 0..24_u64 {
         let sink =
@@ -306,7 +316,7 @@ fn evidence_stop_ack_hands_off_original_wal_and_marker_lock_before_reopen() {
 
 #[test]
 fn graceful_evidence_stop_persists_pending_sample_before_owner_lock_release() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("stop-unflushed.log");
     for round in 0..12_u64 {
         let sink =
@@ -325,7 +335,7 @@ fn graceful_evidence_stop_persists_pending_sample_before_owner_lock_release() {
 #[cfg(unix)]
 #[test]
 fn evidence_actor_returns_read_only_original_frontier_without_flushing_pending() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("observer.log");
     let marker = dir.path().join("observer.log.owner-lock");
     let sink =
@@ -357,7 +367,7 @@ fn evidence_actor_returns_read_only_original_frontier_without_flushing_pending()
 #[cfg(unix)]
 #[test]
 fn actor_observer_rejects_corrupt_prior_marker_with_intact_last_row() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("observer.log");
     let marker = dir.path().join("observer.log.owner-lock");
     let sink =
@@ -412,7 +422,7 @@ fn bounded_observer_timeout_poisoned_when_writer_never_replies() {
 
 #[test]
 fn poisoned_evidence_writer_drops_prequeued_events_without_flush_ack() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("queued-after-observer-timeout.log");
     let writer = MetricsGroupCommitV1::open(&path).expect("original writer");
     let (tx, rx) = sync_channel(2);
@@ -459,7 +469,7 @@ fn poisoned_evidence_writer_drops_prequeued_events_without_flush_ack() {
 #[cfg(unix)]
 #[test]
 fn actor_bound_sample_readback_is_committed_only_and_never_publishes_a_grant() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("exact-bound.log");
     let marker = dir.path().join("exact-bound.log.owner-lock");
     let sink = DurablePhaseMetricSinkV1::open(&path, 8, 8, 60_000).expect("one original WAL owner");

@@ -1,6 +1,16 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+fn private_metrics_dir() -> std::io::Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt as _;
+        builder.permissions(std::fs::Permissions::from_mode(0o700));
+    }
+    builder.tempdir()
+}
+
 fn sample(phase: MetricPhaseV1) -> MetricSampleV1 {
     MetricSampleV1 {
         scope_digest: Digest32::of_bytes(b"scope"),
@@ -12,7 +22,7 @@ fn sample(phase: MetricPhaseV1) -> MetricSampleV1 {
 }
 #[test]
 fn one_fsync_for_group_replay_and_next_sequence() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics");
     let previous;
     {
@@ -35,7 +45,7 @@ fn one_fsync_for_group_replay_and_next_sequence() {
 
 #[test]
 fn tampered_group_is_rejected_and_phase_times_failures() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics");
     {
         let mut writer = MetricsGroupCommitV1::open(&path).unwrap();
@@ -64,7 +74,7 @@ fn tampered_group_is_rejected_and_phase_times_failures() {
 
 #[test]
 fn replay_exposes_exact_committed_count_without_counting_unsynced_staging() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics");
     let first_head;
     {
@@ -100,7 +110,7 @@ fn replay_exposes_exact_committed_count_without_counting_unsynced_staging() {
 
 #[test]
 fn owner_releases_writer_lock_before_each_reopen() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("lock-release.log");
     for expected_groups in 1..=8_u64 {
         let mut writer = MetricsGroupCommitV1::open(&path).unwrap();
@@ -123,7 +133,7 @@ fn owner_releases_writer_lock_before_each_reopen() {
 
 #[test]
 fn replay_rejects_modified_committed_payload_without_skipping_corruption() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("metrics");
     {
         let mut writer = MetricsGroupCommitV1::open(&path).unwrap();
@@ -141,7 +151,7 @@ fn replay_rejects_modified_committed_payload_without_skipping_corruption() {
 
 #[test]
 fn wal_metric_phase_survives_group_commit_and_reopen() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = private_metrics_dir().unwrap();
     let path = dir.path().join("wal-metrics");
     {
         let mut writer = MetricsGroupCommitV1::open(&path).unwrap();
@@ -154,7 +164,7 @@ fn wal_metric_phase_survives_group_commit_and_reopen() {
 
 #[test]
 fn independently_signed_ndu_and_final_use_metrics_survive_replay() {
-    let dir = tempfile::tempdir().expect("temp");
+    let dir = private_metrics_dir().expect("temp");
     let path = dir.path().join("neuron-metrics");
     {
         let mut writer = MetricsGroupCommitV1::open(&path).expect("open");
@@ -177,7 +187,7 @@ fn existing_insecure_metrics_file_and_symlink_are_denied() {
     use std::os::unix::fs::PermissionsExt;
     use std::os::unix::fs::symlink;
 
-    let dir = tempfile::tempdir().expect("private dir");
+    let dir = private_metrics_dir().expect("private dir");
     let path = dir.path().join("metrics");
     {
         let mut writer = MetricsGroupCommitV1::open(&path).expect("owner writer");
@@ -205,7 +215,7 @@ fn existing_insecure_metrics_file_and_symlink_are_denied() {
 fn writable_metrics_directory_is_not_accepted_as_production_writer() {
     use std::os::unix::fs::PermissionsExt;
 
-    let dir = tempfile::tempdir().expect("private root");
+    let dir = private_metrics_dir().expect("private root");
     let exposed = dir.path().join("exposed");
     fs::create_dir(&exposed).expect("directory");
     fs::set_permissions(&exposed, fs::Permissions::from_mode(0o777)).expect("expose directory");
@@ -218,7 +228,7 @@ fn writable_metrics_directory_is_not_accepted_as_production_writer() {
 #[cfg(unix)]
 #[test]
 fn existing_hardlink_alias_cannot_become_a_second_metrics_writer() {
-    let dir = tempfile::tempdir().expect("private metrics directory");
+    let dir = private_metrics_dir().expect("private metrics directory");
     let path = dir.path().join("metrics");
     {
         let mut first = MetricsGroupCommitV1::open(&path).expect("create journal");
@@ -244,7 +254,7 @@ fn existing_hardlink_alias_cannot_become_a_second_metrics_writer() {
 
 #[test]
 fn journal_open_does_not_create_an_unprovisioned_storage_directory() {
-    let dir = tempfile::tempdir().expect("fixture root");
+    let dir = private_metrics_dir().expect("fixture root");
     let unknown_parent = dir.path().join("not-owned-by-metrics");
     let journal = unknown_parent.join("metrics");
     assert!(!unknown_parent.exists());
@@ -259,7 +269,7 @@ fn live_evidence_wal_rejects_same_inode_truncate_and_equal_length_tail_rewrite()
     use std::os::unix::fs::MetadataExt as _;
 
     for fault in ["truncate", "equal_length_rewrite"] {
-        let dir = tempfile::tempdir().expect("private Evidence directory");
+        let dir = private_metrics_dir().expect("private Evidence directory");
         let path = dir.path().join("journal");
         let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
         owner
@@ -318,7 +328,7 @@ fn original_evidence_wal_replacement_invalidates_even_empty_flush_barrier() {
     use std::os::unix::fs::MetadataExt as _;
     use std::os::unix::fs::PermissionsExt as _;
 
-    let dir = tempfile::tempdir().expect("private Evidence directory");
+    let dir = private_metrics_dir().expect("private Evidence directory");
     let path = dir.path().join("journal");
     let removed = dir.path().join("displaced-original-journal");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
@@ -350,9 +360,12 @@ fn original_evidence_wal_replacement_invalidates_even_empty_flush_barrier() {
 fn evidence_wal_rejects_symlink_parent_replacement_with_unchanged_file_inode() {
     use std::os::unix::fs::symlink;
 
-    let root = tempfile::tempdir().expect("private root");
+    let root = private_metrics_dir().expect("private root");
     let parent = root.path().join("live");
-    fs::create_dir(&parent).expect("private live parent");
+    {
+        use std::os::unix::fs::DirBuilderExt as _;
+        fs::DirBuilder::new().mode(0o700).create(&parent).expect("private live parent");
+    }
     let path = parent.join("journal");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
     owner
@@ -383,9 +396,12 @@ fn evidence_wal_rejects_symlink_parent_replacement_with_unchanged_file_inode() {
 fn moved_same_evidence_wal_into_new_private_parent_cannot_earn_flush_ack() {
     use std::os::unix::fs::MetadataExt as _;
 
-    let root = tempfile::tempdir().expect("private Evidence root");
+    let root = private_metrics_dir().expect("private Evidence root");
     let parent = root.path().join("live");
-    fs::create_dir(&parent).expect("original parent");
+    {
+        use std::os::unix::fs::DirBuilderExt as _;
+        fs::DirBuilder::new().mode(0o700).create(&parent).expect("original parent");
+    }
     let path = parent.join("journal");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
     owner.stage(sample(MetricPhaseV1::Cas)).expect("stage");
@@ -394,7 +410,10 @@ fn moved_same_evidence_wal_into_new_private_parent_cannot_earn_flush_ack() {
 
     let moved = root.path().join("original-parent-moved");
     fs::rename(&parent, &moved).expect("move original directory");
-    fs::create_dir(&parent).expect("inject new private directory");
+    {
+        use std::os::unix::fs::DirBuilderExt as _;
+        fs::DirBuilder::new().mode(0o700).create(&parent).expect("inject new private directory");
+    }
     fs::rename(moved.join("journal"), &path).expect("preserve original WAL inode");
     assert_eq!(
         fs::metadata(&path).expect("same original WAL inode").ino(),
@@ -415,7 +434,7 @@ fn moved_same_evidence_wal_into_new_private_parent_cannot_earn_flush_ack() {
 #[cfg(unix)]
 #[test]
 fn lost_evidence_wal_with_persistent_marker_never_bootstraps_new_history() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let missing = dir.path().join("displaced-original-journal");
     {
@@ -439,7 +458,7 @@ fn lost_evidence_wal_with_persistent_marker_never_bootstraps_new_history() {
 #[cfg(unix)]
 #[test]
 fn missing_owner_marker_revokes_live_empty_flush_and_denies_reopen() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
@@ -469,7 +488,7 @@ fn missing_owner_marker_revokes_live_empty_flush_and_denies_reopen() {
 fn replacement_owner_marker_inode_with_same_bytes_revokes_live_writer() {
     use std::os::unix::fs::PermissionsExt as _;
 
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let removed = dir.path().join("previous-owner-marker");
@@ -496,7 +515,7 @@ fn replacement_owner_marker_inode_with_same_bytes_revokes_live_writer() {
 #[cfg(unix)]
 #[test]
 fn same_inode_marker_content_corruption_denies_live_and_recovered_owner() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
@@ -538,7 +557,7 @@ fn partial_or_legacy_evidence_owner_cannot_be_adopted_as_new_genesis() {
     use std::os::unix::fs::PermissionsExt as _;
 
     for state in ["marker_only", "wal_only"] {
-        let dir = tempfile::tempdir().expect("private Evidence root");
+        let dir = private_metrics_dir().expect("private Evidence root");
         let path = dir.path().join("journal");
         let marker = dir.path().join("journal.owner-lock");
         let missing = match state {
@@ -570,7 +589,7 @@ fn partial_or_legacy_evidence_owner_cannot_be_adopted_as_new_genesis() {
 #[cfg(unix)]
 #[test]
 fn evidence_wal_highwater_survives_cold_reopen_and_original_owner_append() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     {
@@ -626,7 +645,7 @@ fn evidence_wal_highwater_survives_cold_reopen_and_original_owner_append() {
 fn valid_older_wal_prefix_cannot_be_adopted_after_cold_same_inode_truncate() {
     use std::os::unix::fs::MetadataExt as _;
 
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let earlier;
     {
@@ -661,7 +680,7 @@ fn valid_older_wal_prefix_cannot_be_adopted_after_cold_same_inode_truncate() {
 #[cfg(unix)]
 #[test]
 fn marker_highwater_truncation_is_not_accepted_after_restart() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     {
@@ -691,7 +710,7 @@ fn marker_highwater_truncation_is_not_accepted_after_restart() {
 #[cfg(unix)]
 #[test]
 fn valid_wal_group_fsynced_without_marker_highwater_remains_quarantined() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let old_head;
     {
@@ -722,7 +741,7 @@ fn valid_wal_group_fsynced_without_marker_highwater_remains_quarantined() {
 #[cfg(unix)]
 #[test]
 fn tampered_same_inode_marker_last_frontier_denies_live_empty_flush() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let mut writer = MetricsGroupCommitV1::open(&path).expect("writer");
@@ -750,7 +769,7 @@ fn tampered_same_inode_marker_last_frontier_denies_live_empty_flush() {
 #[cfg(unix)]
 #[test]
 fn pre_highwater_marker_cannot_claim_old_nonempty_wal_without_migration() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let old_header_len;
@@ -777,7 +796,7 @@ fn pre_highwater_marker_cannot_claim_old_nonempty_wal_without_migration() {
 #[cfg(unix)]
 #[test]
 fn cold_replay_rejects_tampered_first_marker_row_with_valid_last_frontier() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let identity_len;
@@ -814,7 +833,7 @@ fn cold_replay_rejects_tampered_first_marker_row_with_valid_last_frontier() {
 #[cfg(unix)]
 #[test]
 fn live_local_observer_rechecks_entire_marker_history_and_poisons_on_drift() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
@@ -853,7 +872,7 @@ fn live_local_observer_rechecks_entire_marker_history_and_poisons_on_drift() {
 #[cfg(unix)]
 #[test]
 fn local_observer_frontier_is_read_only_and_never_counts_unflushed_staging() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("journal");
     let marker = dir.path().join("journal.owner-lock");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original owner");
@@ -881,7 +900,7 @@ fn observer_replay_does_not_mutate_original_writer_file_offset() {
     use std::io::Seek as _;
     use std::io::SeekFrom;
 
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("offset.log");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original WAL owner");
     for phase in [MetricPhaseV1::Cas, MetricPhaseV1::Signature] {
@@ -930,7 +949,7 @@ fn observer_replay_does_not_mutate_original_writer_file_offset() {
 #[cfg(unix)]
 #[test]
 fn bound_committed_metric_query_requires_exact_scope_operation_phase_and_success() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("bound-metrics.log");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
     let query = MetricsCommittedSampleQueryV1 {
@@ -989,7 +1008,7 @@ fn bound_committed_metric_query_requires_exact_scope_operation_phase_and_success
 #[cfg(unix)]
 #[test]
 fn bound_metric_readback_counts_exact_repeated_durable_rows_and_ignores_staging() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("repeated-metric.log");
     let query = MetricsCommittedSampleQueryV1 {
         scope_digest: Digest32::of_bytes(b"scope"),
@@ -1022,7 +1041,7 @@ fn bound_metric_readback_counts_exact_repeated_durable_rows_and_ignores_staging(
 #[cfg(unix)]
 #[test]
 fn bound_metric_corrupt_old_frontier_cannot_claim_latest_matching_sample() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("tampered-metric.log");
     let marker = dir.path().join("tampered-metric.log.owner-lock");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
@@ -1056,7 +1075,7 @@ fn bound_metric_corrupt_old_frontier_cannot_claim_latest_matching_sample() {
 #[cfg(unix)]
 #[test]
 fn invalid_bound_sample_query_never_disables_original_evidence_owner() {
-    let dir = tempfile::tempdir().expect("private Evidence root");
+    let dir = private_metrics_dir().expect("private Evidence root");
     let path = dir.path().join("invalid-bound-query.log");
     let mut owner = MetricsGroupCommitV1::open(&path).expect("original writer");
     assert!(matches!(
