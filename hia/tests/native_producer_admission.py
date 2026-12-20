@@ -56,7 +56,7 @@ def admit(directory, build, source_root=HIA):
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     native_launcher = build["object_naming"] == NAMING_MODE
-    fixed = {"schema": "codex.hia.native-source-producer.v4" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
+    fixed = {"schema": "codex.hia.native-source-producer.v5" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
              "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
              "budget_profile": PROFILE, "limits": LIMITS, "returncode": 0,
              "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
@@ -124,6 +124,10 @@ def admit(directory, build, source_root=HIA):
                 raw == results[name + ".hepta.bin"] and len(raw) == receipt["objects"][name]["bytes"],
                 "actual native batch source/object differs: " + name)
     if native_launcher:
+        require(receipt.get("startup_object_backend") == "native-hia-elf-remainders-v1"
+                and receipt.get("runtime_startup_assembler") is False
+                and receipt.get("startup_commands") == [],
+                "native startup object backend or assembler route differs")
         require(receipt.get("entry_packing_backend") == "native-hia-producer-entry-window-v1" and
                 type(receipt.get("entry_packing_recipe_sha256")) is str and
                 len(receipt["entry_packing_recipe_sha256"]) == 64 and
@@ -134,7 +138,8 @@ def admit(directory, build, source_root=HIA):
         primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
         inputs.update(admit_remainders(directory, build, parent, primary, source_root))
     else:
-        require(all(key not in receipt for key in ("startup_text_backend", "launcher_text_recipe_sha256",
+        require(all(key not in receipt for key in ("startup_object_backend", "budget_object_recipe_sha256", "budget_object_sha256", "runtime_startup_assembler",
+                                                   "startup_text_backend", "launcher_text_recipe_sha256",
                                                    "entry_packing_backend", "entry_packing_recipe_sha256")),
                 "legacy producer claims native launcher evidence")
     return inputs

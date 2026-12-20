@@ -118,13 +118,17 @@ def main():
                 "actual native FD object differs from the fresh GNU oracle")
         fd_request = oracle / "fd-profile.bin"
         fd_request.write_bytes(b"\x01" + bytes(15))
+        budget_request = oracle / "budget-profile.bin"
+        budget_request.write_bytes(b"\x01" + bytes(15))
         for kernel, source_path, options, expected_size in (
+            ("budget_object", budget_request, None, 960),
             ("fd_object", fd_request, None, 1168),
             ("fd_rename", fd_input, ["--redefine-sym=hia_fd_transfer_v1=codex_hia_fd_transfer",
              "--redefine-sym=hia_fd_transfer_policy_v1=codex_hia_fd_transfer_policy_v1"], 1176),
             ("launcher_text", launcher_input, ["-O", "binary", "--only-section=.text"], 244),
         ):
-            target = fd_oracle if options is None else oracle / (kernel + ".expected")
+            target = ((launcher_input if kernel == "budget_object" else fd_oracle)
+                      if options is None else oracle / (kernel + ".expected"))
             if options is not None:
                 command = ["/usr/bin/objcopy", *options, str(source_path), str(target)]
                 subprocess.run(command, check=True, capture_output=True, timeout=20)
@@ -158,7 +162,7 @@ def main():
         if build["build_mode"] == "native-selfhost-source-bundle-v1":
             producer = directory / "native-producer"
             require((producer / "budget.o").read_bytes() == launcher_input.read_bytes(),
-                    "fresh launcher assembly differs from actual production input")
+                    "fresh GNU launcher oracle differs from the actual native startup object")
             image = (producer / "execution.elf").read_bytes()
             wire = (producer / "sources.hiapack").read_bytes()
             expected = (producer / "result.hiapack").read_bytes()

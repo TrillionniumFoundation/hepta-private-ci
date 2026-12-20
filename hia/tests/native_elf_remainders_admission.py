@@ -90,16 +90,16 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     require(build["build_mode"] in ("native-selfhost", "native-selfhost-source-bundle-v1"),
             "ELF remainder build mode differs")
     cli = build["build_mode"] == "native-selfhost-source-bundle-v1"
-    operations = ["launcher_text", "producer_entry_packing", "fd_object", "fd_adapter"] if cli else ["fd_object", "fd_adapter"]
+    operations = ["budget_object", "launcher_text", "producer_entry_packing", "fd_object", "fd_adapter"] if cli else ["fd_object", "fd_adapter"]
     parent = directory / "native-elf-remainders"
     backend = decode(bind(parent / "backend.json", naming_backend["remainder_backend_receipt_sha256"]))
     expected = {
-        "schema": "codex.hia.native-elf-remainders-backend.v4", "status": "built", "backend": MODE,
+        "schema": "codex.hia.native-elf-remainders-backend.v5", "status": "built", "backend": MODE,
         "revision": build["toolchain"]["revision"], "compiler_sha256": build["compiler_sha256"],
         "phase": PHASE, "compile_mode": "native-selfhost", "source_cli_selected": cli,
         "kernels": list(KERNELS), "kernel_count": len(KERNELS), "operations": operations,
         "operation_count": len(operations), "inputs_unchanged": True, "runtime_python": True,
-        "runtime_objcopy": False, "runtime_fd_assembler": False, "whole_native_delivery_qualified": False,
+        "runtime_objcopy": False, "runtime_fd_assembler": False, "runtime_budget_assembler": False, "whole_native_delivery_qualified": False,
     }
     expected.update({"budget_" + key: value for key, value in LIMITS.items()})
     fixed(backend, expected, "ELF remainder auxiliary phase/inventory/custody/budget differs")
@@ -114,7 +114,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     fields.update(name + "_" + kind + "_sha256" for name in KERNELS
                   for kind in ("source", "contract", "object", "image"))
     require(set(selection) == fields, "ELF remainder selection inventory differs")
-    fixed(selection, {"schema": "codex.hia.native-elf-remainders-selection.v4", "backend": MODE, "image_format": "flat-x86-64",
+    fixed(selection, {"schema": "codex.hia.native-elf-remainders-selection.v5", "backend": MODE, "image_format": "flat-x86-64",
                       "revision": build["toolchain"]["revision"], "compiler_sha256": build["compiler_sha256"]},
           "ELF remainder selected pin differs")
     for key in ("packing_observer_sha256", "packing_observer_driver_sha256"):
@@ -134,7 +134,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         digest = backend["kernel_" + name + "_sha256"]
         kernel = decode(bind(child / "kernel.json", digest))
         expected = {
-            "schema": "codex.hia.native-elf-remainder-kernel.v4", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-kernel.v5", "status": "built", "backend": MODE,
             "image_format": "flat-x86-64", "ld_invoked": False, "image_custody": "Python copies the admitted pinned object's .text unchanged",
             "kernel": name, "auxiliary": label, "phase": PHASE, "compile_mode": "native-selfhost",
             "compiler_sha256": build["compiler_sha256"], "source_sha256": selection[name + "_source_sha256"],
@@ -182,7 +182,12 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
                               selection["fd_object_contract_sha256"]))
     require(sha(bind(source_root / "fd_transfer_syscalls.S")) == fd_contract["adapter_source_sha256"],
             "fixed FD object emitter assembly source differs")
+    budget_contract = decode(bind(source_root / INPUTS["budget_object_contract_sha256"],
+                                  selection["budget_object_contract_sha256"]))
+    require(sha(bind(source_root / "native_producer_budget.S")) == budget_contract["adapter_source_sha256"],
+            "fixed startup-budget emitter assembly source differs")
     roles = {
+        "budget_object": ("budget_object", "native-producer/budget.request.bin", "native-producer/budget.o"),
         "fd_object": ("fd_object", "fd_transfer.adapter.request.bin", "fd_transfer.adapter.raw.o"),
         "fd_adapter": ("fd_rename", "fd_transfer.adapter.raw.o", "fd_transfer.adapter.o"),
         "launcher_text": ("launcher_text", "native-producer/budget.o", "native-producer/budget.bin"),
@@ -199,7 +204,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         product = bind(directory / output_path, recipe["product_sha256"])
         capacity = output_bytes + 23
         fixed(recipe, {
-            "schema": "codex.hia.native-elf-remainder-emission.v4", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-emission.v5", "status": "built", "backend": MODE,
             "operation": operation, "kernel": name, "kernel_receipt_sha256": backend["kernel_" + name + "_sha256"],
             "image_sha256": selection[name + "_image_sha256"],
             "relative_input": input_path, "relative_output": output_path,
@@ -231,7 +236,19 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
             "limits": {"cpu_seconds": 10, "address_bytes": 256 << 20, "stack_bytes": 8 << 20,
                        "core_dumpable": False, "output_capacity": capacity, "workspace_bytes": 0},
         }, "ELF remainder actual invocation/custody/budget differs")
-        if operation == "fd_object":
+        if operation == "budget_object":
+            fixed(recipe, {"assembler_invoked": False}, "startup-budget emitter invoked an assembler")
+            require(original == b"\x01" + bytes(15)
+                    and sha(product) == budget_contract["original_object_sha256"],
+                    "startup-budget request or fixed original object differs")
+            producer = decode(bind(directory / "native-producer/producer-receipt.json",
+                                   build["native_producer_receipt_sha256"]))
+            fixed(producer, {"schema": "codex.hia.native-source-producer.v5",
+                             "startup_object_backend": MODE, "budget_object_recipe_sha256": digest,
+                             "runtime_startup_assembler": False, "startup_commands": [],
+                             "budget_object_sha256": sha(product)},
+                  "source producer did not consume the exact native startup object")
+        elif operation == "fd_object":
             row = build["platform_components"]["fd_transfer"]
             fixed(recipe, {"assembler_invoked": False}, "FD emitter invoked an assembler")
             require(original == b"\x01" + bytes(15)
@@ -252,7 +269,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
             require(product == original[64:308], "native launcher text differs from its input section")
             receipt = decode(bind(directory / "native-producer/producer-receipt.json",
                                   build["native_producer_receipt_sha256"]))
-            fixed(receipt, {"schema": "codex.hia.native-source-producer.v4",
+            fixed(receipt, {"schema": "codex.hia.native-source-producer.v5",
                             "startup_text_backend": MODE, "launcher_text_recipe_sha256": digest},
                   "source producer did not use the selected native launcher extraction")
             image = bind(directory / "native-producer/producer.elf", receipt["producer_sha256"])
@@ -276,7 +293,7 @@ def admit_entry_packing(directory, build, backend, selection, bind):
     total, width = len(product), CAPACITY - 240 - 1024
     windows = (total + width - 1) // width
     fixed(recipe, {
-        "schema": "codex.hia.native-elf-remainder-emission.v4", "status": "built", "backend": MODE,
+        "schema": "codex.hia.native-elf-remainder-emission.v5", "status": "built", "backend": MODE,
         "operation": name, "kernel": name, "kernel_receipt_sha256": backend["kernel_" + name + "_sha256"],
         "image_sha256": selection[name + "_image_sha256"],
         "relative_input": "native-producer/producer.elf", "relative_stub": "native-producer/budget.bin",
@@ -410,7 +427,7 @@ def admit_entry_packing(directory, build, backend, selection, bind):
     require(driver["runtime_job_id"] is None or type(driver["runtime_job_id"]) is str,
             "entry packing runtime job identity differs")
     producer = decode(bind(directory / "native-producer/producer-receipt.json", build["native_producer_receipt_sha256"]))
-    fixed(producer, {"schema": "codex.hia.native-source-producer.v4",
+    fixed(producer, {"schema": "codex.hia.native-source-producer.v5",
                     "entry_packing_backend": "native-hia-producer-entry-window-v1",
                     "entry_packing_recipe_sha256": recipe_hash, "producer_sha256": sha(image),
                     "execution_image_sha256": sha(product)}, "producer did not consume the exact packed image")
@@ -436,12 +453,13 @@ def fixture_inputs(artifacts, source, native, selected):
     operations = [("fd_object", "fd_object"), ("fd_adapter", "fd_rename")]
     if build["build_mode"] == "native-selfhost-source-bundle-v1":
         operations.insert(0, ("launcher_text", "launcher_text"))
+        operations.insert(0, ("budget_object", "budget_object"))
         relative.append(parent / "producer_entry_packing.json")
         packing = parent / "producer_entry_packing/calls/producer_entry_packing"
         relative.extend(packing / name for name in ("driver.json", "invocation.json", "observer.py", "output.partial.bin",
                                                    "request.json", "source.elf", "stderr", "stub.bin"))
         relative.extend(Path("native-producer") / name for name in (
-            "budget.o", "budget.bin", "producer.elf", "execution.elf", "producer-receipt.json"))
+            "budget.request.bin", "budget.o", "budget.bin", "producer.elf", "execution.elf", "producer-receipt.json"))
     for operation, kernel in operations:
         relative.append(parent / (operation + ".json"))
         relative.extend(parent / kernel / "calls" / (operation + suffix)
