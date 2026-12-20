@@ -24,6 +24,7 @@ mod cell_inference;
 mod cell_journal;
 mod cell_journal_codec;
 mod cell_owner;
+mod cell_ridge_update;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -86,6 +87,9 @@ pub use cell_journal::CellOwnerJournalV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_journal::CellWitnessedHistoryV1;
 pub use cell_owner::CellPartitionOwnerV1;
+pub use cell_ridge_update::CellHeadRidgeLearnerV1;
+pub use cell_ridge_update::CellRidgeCandidateV1;
+pub use cell_ridge_update::CellRidgeInputBindingV1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;
