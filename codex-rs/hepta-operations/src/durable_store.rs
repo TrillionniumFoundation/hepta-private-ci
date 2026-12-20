@@ -59,8 +59,6 @@ WHERE destination = ? AND scope_id = ? AND operation_id = ?
 
 const RECOVERY_UNKNOWN_DIGEST_DOMAIN: &[u8] =
     b"hepta.kernel.operations.recovery-unknown-effect.v1\0";
-const AUTHORITY_REJECTED_DIGEST_DOMAIN: &[u8] =
-    b"hepta.kernel.operations.final-use-rejected-before-effect.v1\0";
 const ACK_LOST_DIGEST_DOMAIN: &[u8] = b"hepta.kernel.operations.ack-lost.v1\0";
 const OWNER_HANDOFF_UNKNOWN_DIGEST_DOMAIN: &[u8] =
     b"hepta.kernel.operations.owner-handoff-unknown-effect.v1\0";
@@ -470,70 +468,103 @@ impl DurableOperationStore {
         })
     }
 
-    /// Execute one synchronous adapter entry under the live final-use token and
-    /// persist its classified outcome. Async adapters should make their actual
-    /// side-effect entry synchronous (for example enqueue to an owner runtime)
-    /// and reconcile any later uncertainty through `observe_terminal`.
+    /// Validate both the durable owner lease and live final-use authority
+    /// before entering a bounded synchronous effect. Keep the write
+    /// transaction through classification so owner handoff cannot interleave
+    /// an earlier owner's effect with a newer owner's settlement.
+    ///
+    /// Async providers must make their entry synchronous (such as enqueuing
+    /// to an owner runtime) and reconcile later uncertainty via terminal proof.
     pub async fn execute_authorized<T>(
         &self,
         authorized: AuthorizedDispatch,
         effect: impl FnOnce(&OperationIntentV1) -> DispatchEffect<T>,
     ) -> Result<T, DurableOperationError> {
         let claim = authorized.claim.clone();
-        let observation = match authorized.enter(effect) {
-            Ok(observation) => observation,
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sqlx_error)?;
+        let entry_now = now_millis()?;
+        ensure_clock_not_behind(&mut tx, entry_now).await?;
+        require_current_lease(&mut tx, &claim, entry_now).await?;
+        let operation =
+            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
+                .await?
+                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+        if operation.state != DurableOperationState::Dispatching {
+            return Err(DurableOperationError::InvalidTransition {
+                from: operation.state,
+                to: "effect_entry",
+            });
+        }
+
+        let entered = authorized.enter(effect);
+        let settled_at = now_millis()?;
+        if settled_at < entry_now {
+            return Err(DurableOperationError::ClockRollback);
+        }
+        let result = match entered {
             Err(error) => {
-                self.release_not_dispatched(
-                    &claim,
-                    Digest32::of_bytes(AUTHORITY_REJECTED_DIGEST_DOMAIN),
-                    Duration::ZERO,
-                )
-                .await?;
-                return Err(error);
+                release_not_dispatched_tx(&mut tx, &claim, 0, settled_at).await?;
+                Err(error)
             }
-        };
-        match observation {
-            DispatchEffect::Dispatched {
+            Ok(DispatchEffect::Dispatched {
                 value,
                 dispatch_digest,
                 acknowledgement_digest,
-            } => {
+            }) => {
                 if dispatch_digest.is_zero()
                     || acknowledgement_digest.is_some_and(Digest32::is_zero)
                 {
-                    self.mark_indeterminate(&claim, Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN))
+                    mark_indeterminate_tx(
+                        &mut tx,
+                        &claim,
+                        operation,
+                        Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN),
+                        settled_at,
+                    )
+                    .await?;
+                    Err(DurableOperationError::Invalid("dispatch evidence digest"))
+                } else {
+                    let dispatched =
+                        record_dispatch_tx(&mut tx, &claim, dispatch_digest, settled_at).await?;
+                    if let Some(acknowledgement) = acknowledgement_digest {
+                        acknowledge_outbox_tx(&mut tx, &claim, acknowledgement, settled_at).await?;
+                    } else {
+                        mark_indeterminate_tx(
+                            &mut tx,
+                            &claim,
+                            dispatched,
+                            Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN),
+                            settled_at,
+                        )
                         .await?;
-                    return Err(DurableOperationError::Invalid("dispatch evidence digest"));
-                }
-                self.record_dispatch(&claim, dispatch_digest).await?;
-                match acknowledgement_digest {
-                    Some(acknowledgement) => {
-                        self.acknowledge_outbox(&claim, acknowledgement).await?;
                     }
-                    None => {
-                        self.mark_indeterminate(&claim, Digest32::of_bytes(ACK_LOST_DIGEST_DOMAIN))
-                            .await?;
-                    }
+                    Ok(value)
                 }
-                Ok(value)
             }
-            DispatchEffect::NotDispatched {
+            Ok(DispatchEffect::NotDispatched {
                 value,
                 reason_digest,
                 retry_after,
-            } => {
-                self.release_not_dispatched(&claim, reason_digest, retry_after)
+            }) => {
+                let retry_ms = validated_retry_ms(reason_digest, retry_after)?;
+                release_not_dispatched_tx(&mut tx, &claim, retry_ms, settled_at).await?;
+                Ok(value)
+            }
+            Ok(DispatchEffect::Indeterminate {
+                value,
+                reason_digest,
+            }) => {
+                mark_indeterminate_tx(&mut tx, &claim, operation, reason_digest, settled_at)
                     .await?;
                 Ok(value)
             }
-            DispatchEffect::Indeterminate {
-                value,
-                reason_digest,
-            } => {
-                self.mark_indeterminate(&claim, reason_digest).await?;
-                Ok(value)
-            }
-        }
+        };
+        tx.commit().await.map_err(sqlx_error)?;
+        result
     }
 
     pub async fn record_dispatch(
@@ -551,41 +582,9 @@ impl DurableOperationStore {
             .map_err(sqlx_error)?;
         let now = now_millis()?;
         require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state == DurableOperationState::Dispatched
-            && operation.dispatch_digest == Some(dispatch_digest)
-        {
-            tx.commit().await.map_err(sqlx_error)?;
-            return Ok(operation);
-        }
-        if operation.state != DurableOperationState::Dispatching {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "dispatched",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'dispatched', dispatch_digest = ?,
-             revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(dispatch_digest.as_array().as_slice())
-        .bind(to_i64(revision)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+        let result = record_dispatch_tx(&mut tx, claim, dispatch_digest, now).await?;
         tx.commit().await.map_err(sqlx_error)?;
-        Ok(operation)
+        Ok(result)
     }
 
     pub async fn acknowledge_outbox(
@@ -620,37 +619,8 @@ impl DurableOperationStore {
             ));
         }
         require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state != DurableOperationState::Dispatched {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "outbox_acknowledged",
-            });
-        }
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'acked', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, acknowledgement_digest = ?, updated_at_ms = ?, terminal_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(acknowledgement_digest.as_array().as_slice())
-        .bind(now)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        tx.commit().await.map_err(sqlx_error)?;
-        Ok(())
+        acknowledge_outbox_tx(&mut tx, claim, acknowledgement_digest, now).await?;
+        tx.commit().await.map_err(sqlx_error)
     }
 
     pub async fn mark_indeterminate(
@@ -678,60 +648,9 @@ impl DurableOperationStore {
             return Ok(operation);
         }
         require_current_lease(&mut tx, claim, now).await?;
-        if !matches!(
-            operation.state,
-            DurableOperationState::Dispatching | DurableOperationState::Dispatched
-        ) {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "indeterminate",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        let status = load_outbox_tx(
-            &mut tx,
-            &claim.intent.destination,
-            &claim.intent.scope_id,
-            &claim.intent.operation_id,
-        )
-        .await?
-        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
-             revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(reason_digest.as_array().as_slice())
-        .bind(to_i64(revision)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(now)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+        let result = mark_indeterminate_tx(&mut tx, claim, operation, reason_digest, now).await?;
         tx.commit().await.map_err(sqlx_error)?;
-        Ok(operation)
+        Ok(result)
     }
 
     pub async fn release_not_dispatched(
@@ -740,79 +659,16 @@ impl DurableOperationStore {
         reason_digest: Digest32,
         retry_after: Duration,
     ) -> Result<(), DurableOperationError> {
-        if reason_digest.is_zero() {
-            return Err(DurableOperationError::Invalid(
-                "not-dispatched reason digest",
-            ));
-        }
-        let retry_ms = u64::try_from(retry_after.as_millis())
-            .map_err(|_| DurableOperationError::Invalid("retry duration"))?;
-        if retry_ms > MAX_DURABLE_LEASE_MS {
-            return Err(DurableOperationError::Invalid("retry duration"));
-        }
+        let retry_ms = validated_retry_ms(reason_digest, retry_after)?;
         let mut tx = self
             .pool
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sqlx_error)?;
         let now = now_millis()?;
-        let next_eligible = now
-            .checked_add(i64::try_from(retry_ms).map_err(|_| DurableOperationError::Capacity)?)
-            .ok_or(DurableOperationError::Capacity)?;
         require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state != DurableOperationState::Dispatching {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "prepared",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        let status = load_outbox_tx(
-            &mut tx,
-            &claim.intent.destination,
-            &claim.intent.scope_id,
-            &claim.intent.operation_id,
-        )
-        .await?
-        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'prepared', authority_epoch = NULL,
-             authority_digest = NULL, dispatch_digest = NULL, indeterminate_digest = NULL,
-             revision = ?, writer_fence = ?, updated_at_ms = ?
-             WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(revision)?)
-        .bind(to_i64(fence)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'queued', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, next_eligible_at_ms = ?, updated_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(next_eligible)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        tx.commit().await.map_err(sqlx_error)?;
-        Ok(())
+        release_not_dispatched_tx(&mut tx, claim, retry_ms, now).await?;
+        tx.commit().await.map_err(sqlx_error)
     }
 
     /// Settle a dispatched or unknown operation only from independently supplied
@@ -1285,9 +1141,212 @@ impl AuthorizedDispatch {
             "final-use token already consumed".to_owned(),
         ))?;
         self.authority
-            .with_verified_use(token, &self.binding, || effect(&self.claim.intent))
+            .with_verified_effect(token, &self.binding, || effect(&self.claim.intent))
             .map_err(DurableOperationError::Authority)
     }
+}
+
+async fn record_dispatch_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    claim: &DispatchClaim,
+    dispatch_digest: Digest32,
+    now: i64,
+) -> Result<DurableOperationRecord, DurableOperationError> {
+    let operation = load_operation_tx(tx, &claim.intent.scope_id, &claim.intent.operation_id)
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    if operation.state == DurableOperationState::Dispatched
+        && operation.dispatch_digest == Some(dispatch_digest)
+    {
+        return Ok(operation);
+    }
+    if operation.state != DurableOperationState::Dispatching {
+        return Err(DurableOperationError::InvalidTransition {
+            from: operation.state,
+            to: "dispatched",
+        });
+    }
+    let revision = next_revision(operation.revision)?;
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'dispatched', dispatch_digest = ?,
+         revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(dispatch_digest.as_array().as_slice())
+    .bind(to_i64(revision)?)
+    .bind(now)
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    let operation = load_operation_tx(tx, &claim.intent.scope_id, &claim.intent.operation_id)
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    Ok(operation)
+}
+
+async fn acknowledge_outbox_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    claim: &DispatchClaim,
+    acknowledgement_digest: Digest32,
+    now: i64,
+) -> Result<(), DurableOperationError> {
+    let operation = load_operation_tx(tx, &claim.intent.scope_id, &claim.intent.operation_id)
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    if operation.state != DurableOperationState::Dispatched {
+        return Err(DurableOperationError::InvalidTransition {
+            from: operation.state,
+            to: "outbox_acknowledged",
+        });
+    }
+    let fence = claim
+        .fence
+        .checked_add(1)
+        .ok_or(DurableOperationError::Capacity)?;
+    sqlx::query(
+        "UPDATE cross_owner_outbox SET state = 'acked', fence = ?, worker_id = NULL,
+         lease_until_ms = NULL, acknowledgement_digest = ?, updated_at_ms = ?, terminal_at_ms = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(to_i64(fence)?)
+    .bind(acknowledgement_digest.as_array().as_slice())
+    .bind(now)
+    .bind(now)
+    .bind(claim.intent.destination.as_str())
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    Ok(())
+}
+
+async fn mark_indeterminate_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    claim: &DispatchClaim,
+    operation: DurableOperationRecord,
+    reason_digest: Digest32,
+    now: i64,
+) -> Result<DurableOperationRecord, DurableOperationError> {
+    if reason_digest.is_zero() {
+        return Err(DurableOperationError::Invalid("indeterminate digest"));
+    }
+    if !matches!(
+        operation.state,
+        DurableOperationState::Dispatching | DurableOperationState::Dispatched
+    ) {
+        return Err(DurableOperationError::InvalidTransition {
+            from: operation.state,
+            to: "indeterminate",
+        });
+    }
+    let revision = next_revision(operation.revision)?;
+    let fence = claim
+        .fence
+        .checked_add(1)
+        .ok_or(DurableOperationError::Capacity)?;
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
+         revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(reason_digest.as_array().as_slice())
+    .bind(to_i64(revision)?)
+    .bind(now)
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    sqlx::query(
+        "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = ?, worker_id = NULL,
+         lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(to_i64(fence)?)
+    .bind(now)
+    .bind(now)
+    .bind(claim.intent.destination.as_str())
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    let operation = load_operation_tx(tx, &claim.intent.scope_id, &claim.intent.operation_id)
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    Ok(operation)
+}
+
+fn validated_retry_ms(
+    reason_digest: Digest32,
+    retry_after: Duration,
+) -> Result<u64, DurableOperationError> {
+    if reason_digest.is_zero() {
+        return Err(DurableOperationError::Invalid(
+            "not-dispatched reason digest",
+        ));
+    }
+    let retry_ms = u64::try_from(retry_after.as_millis())
+        .map_err(|_| DurableOperationError::Invalid("retry duration"))?;
+    if retry_ms > MAX_DURABLE_LEASE_MS {
+        return Err(DurableOperationError::Invalid("retry duration"));
+    }
+    Ok(retry_ms)
+}
+
+async fn release_not_dispatched_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    claim: &DispatchClaim,
+    retry_ms: u64,
+    now: i64,
+) -> Result<(), DurableOperationError> {
+    let next_eligible = now
+        .checked_add(i64::try_from(retry_ms).map_err(|_| DurableOperationError::Capacity)?)
+        .ok_or(DurableOperationError::Capacity)?;
+    let operation = load_operation_tx(tx, &claim.intent.scope_id, &claim.intent.operation_id)
+        .await?
+        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+    if operation.state != DurableOperationState::Dispatching {
+        return Err(DurableOperationError::InvalidTransition {
+            from: operation.state,
+            to: "prepared",
+        });
+    }
+    let revision = next_revision(operation.revision)?;
+    let fence = claim
+        .fence
+        .checked_add(1)
+        .ok_or(DurableOperationError::Capacity)?;
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'prepared', authority_epoch = NULL,
+         authority_digest = NULL, dispatch_digest = NULL, indeterminate_digest = NULL,
+         revision = ?, writer_fence = ?, updated_at_ms = ?
+         WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(to_i64(revision)?)
+    .bind(to_i64(fence)?)
+    .bind(now)
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    sqlx::query(
+        "UPDATE cross_owner_outbox SET state = 'queued', fence = ?, worker_id = NULL,
+         lease_until_ms = NULL, next_eligible_at_ms = ?, updated_at_ms = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(to_i64(fence)?)
+    .bind(next_eligible)
+    .bind(now)
+    .bind(claim.intent.destination.as_str())
+    .bind(claim.intent.scope_id.as_str())
+    .bind(claim.intent.operation_id.as_str())
+    .execute(&mut **tx)
+    .await
+    .map_err(sqlx_error)?;
+    Ok(())
 }
 
 async fn require_current_lease(
