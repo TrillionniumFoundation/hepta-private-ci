@@ -41,11 +41,17 @@ an **ABI foundation**, not a production cutover or a closed Phase 2-5.
 
 ## Memory and durability limits
 
-Each serialized execution record is limited to 32 KiB. The in-memory journal
-stores accepted records in a `Vec` and enforces no aggregate event-count or byte
-budget. Consumers must bound the admitted workload independently; the record
-limit is not a total journal memory bound. Accepted events also require durable
-owner storage before they can support real execution or recovery.
+Each serialized execution record is limited to 32 KiB. A single operation's
+in-memory journal accepts at most 128 output chunks and 1 MiB of declared stream
+bytes. An over-limit output chunk returns `ExecutionError::Oversized` without
+changing accepted records or the output budget; a subsequent valid terminal
+record and independent effect reconciliation remain possible.
+
+These limits constrain the output records admitted to this volatile journal.
+Declared stream bytes are not serialized journal memory usage or proof of
+observed output. Consumers must report exhaustion explicitly, without silently
+truncating evidence, and durably store accepted events before real execution or
+recovery. External durable owner storage still needs its own capacity policy.
 
 ## Shadow native Agent Loop cursor (P4 staging)
 
