@@ -1,0 +1,59 @@
+{
+  "schema": "codex.hia.inference-journal-budget-buffer-contract.v1",
+  "semantic_reference_revision": "fa398d463920751aa34b047ad62700586f7c3b95",
+  "semantic_reference_tree": "255846138575e4007948e1a96e6ddc2aa8cd1916",
+  "source_bytes": 4528,
+  "source_sha256": "4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "request": {
+    "bytes": 80,
+    "encoding": "ten little-endian u64 words",
+    "words": [
+      "schema=1",
+      "journal_bytes",
+      "encoded_bytes",
+      "capture_reserved_bytes",
+      "neuron_reserved_bytes",
+      "new_response_reserved_bytes",
+      "dispatch_output_headroom_bytes",
+      "maximum_line_bytes",
+      "maximum_journal_bytes",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "bytes": 112,
+    "prefix": [
+      "schema=1",
+      "status=0..2"
+    ],
+    "source_echo": {
+      "offset": 16,
+      "bytes": 80
+    },
+    "reserved_zero": {
+      "offset": 96,
+      "bytes": 16
+    },
+    "tail": "Bytes after the exact reply remain untouched."
+  },
+  "workspace_bytes": 0,
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": 112,
+    "precedence": "Exact source/workspace extents, schema/reserved header, output capacity, semantics. Invalid/short never writes output."
+  },
+  "statuses": {
+    "0": "Ok",
+    "1": "ArithmeticOverflow",
+    "2": "CapacityExceeded"
+  },
+  "semantic_order": [
+    "Sum request words 1 through 6 in u64, rejecting any overflow.",
+    "Reject encoded_bytes above maximum_line_bytes or total above maximum_journal_bytes."
+  ],
+  "numeric_domain": "Every quantity retains the full u64 domain. Independent test reference sums in u128.",
+  "host_scope": "Fixed array framing and strict reply length/schema/status/full echo/reserved admission only; ABI failure has no Rust semantic fallback.",
+  "caller_scope": "Candidate pure budget component. The following caller change replaces existing capture preflight and append arithmetic in place; durable write/flush/sync, poisoning, recovery and ownership remain with their existing writer."
+}
