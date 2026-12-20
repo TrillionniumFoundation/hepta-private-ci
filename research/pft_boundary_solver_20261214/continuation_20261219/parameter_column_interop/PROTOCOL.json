@@ -1,0 +1,250 @@
+{
+  "schema": "pft.parameter-column-interop.proposed-protocol.v1",
+  "id": "pft-parameter-column-interop-20261219-v1",
+  "status": "preregistered-design-and-synthetic-reference-only-no-provider-entrypoint",
+  "scientific_question": "Can fresh physical parameter-column Gram contributions and local pullbacks reproduce all 256 previously validated RN32 head words?",
+  "run_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_run_v1",
+  "reference_run": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_run_v1",
+  "reference_result_sha256": "19982508a8154f933959bd72b3d0849d33525ac17ca0479586c6ebfe7a5ab212",
+  "reference_core_sha256": "c393b7cf34ac43dbc66239dfd9dc6e982d47e5ff68ab95f8a7c71a83ade20f63",
+  "input_archives": {
+    "construction": {
+      "filename": "protected_boundary/CONSTRUCTION.npz",
+      "file_bytes": 860422,
+      "sha256": "eca854628e418e105e72cddbb235546172aed9e4fbc4dcc50d39b7df6c2a9524"
+    },
+    "installation": {
+      "filename": "protected_boundary/HEAD_INSTALLATION.npz",
+      "file_bytes": 10370,
+      "sha256": "ad42394bffb81b3ca9a000068efce584e2c285e3e26fe1400ceb34556980163d"
+    }
+  },
+  "allowed_initial_array_fields": {
+    "H": {
+      "bytes": 2048,
+      "dtype": "float64",
+      "raw_bytes_sha256": "567f83eecce93f3bf7af3148ab416d8b64cc74d8c2ca69b6d323bf969428129f",
+      "shape": [
+        2,
+        128
+      ]
+    },
+    "P": {
+      "bytes": 16384,
+      "dtype": "float64",
+      "raw_bytes_sha256": "53e265401df379b1371cebaeec2dc059290338c231f7318acbbe48c6abf30085",
+      "shape": [
+        16,
+        128
+      ]
+    },
+    "C": {
+      "bytes": 32,
+      "dtype": "float64",
+      "raw_bytes_sha256": "e6e73db69cf83f898fb1e24d0ab68042c5ab517a3aa785275c75a5174e859bcc",
+      "shape": [
+        2,
+        2
+      ]
+    }
+  },
+  "allowed_initial_installation_field": {
+    "parent_two_rows": {
+      "bytes": 1024,
+      "dtype": "float32",
+      "raw_bytes_sha256": "bc9be2f8440fcc39982f83c1529799a89a25aced19846277ae3cedcea4850969",
+      "shape": [
+        2,
+        128
+      ]
+    }
+  },
+  "delayed_comparison_field": {
+    "installed_two_rows": {
+      "bytes": 1024,
+      "dtype": "float32",
+      "raw_bytes_sha256": "32eee9635cb670b859c92ad39cbd617ef20ee6fe882061aabf2b4fcbaed2be2e",
+      "shape": [
+        2,
+        128
+      ]
+    }
+  },
+  "forbidden_initial_fields": [
+    "A",
+    "B",
+    "gram",
+    "dual",
+    "proposal_delta",
+    "effective_delta",
+    "installed_two_rows",
+    "equality_residual",
+    "effective_equality_residual"
+  ],
+  "source_rule": "Only H/P/C/parent_two_rows are materialized before the candidate seal. A and B are freshly assembled. Archive-byte SHA reads are allowed; lazy np.load indexing must enforce field allowlists.",
+  "dimensions": {
+    "A": [
+      18,
+      128
+    ],
+    "B": [
+      18,
+      2
+    ],
+    "C": [
+      2,
+      2
+    ],
+    "parent_two_rows": [
+      2,
+      128
+    ],
+    "writable_head_rows": [
+      0,
+      285
+    ],
+    "target_tokens": [
+      285,
+      0
+    ]
+  },
+  "owners": [
+    {
+      "id": 0,
+      "placement": "ROG CPU",
+      "columns": [
+        0,
+        64
+      ]
+    },
+    {
+      "id": 1,
+      "placement": "existing cloud-v3 Colab CPU",
+      "columns": [
+        64,
+        128
+      ]
+    }
+  ],
+  "arithmetic": {
+    "dtype": "IEEE binary64, little-endian C-order arrays",
+    "Q": "identity",
+    "stage1": "K_j=A_j @ A_j.T, each owner computes only its 64 columns",
+    "merge_order": [
+      0,
+      1
+    ],
+    "global_gram": "K=RN64(K_0+K_1), no symmetrization or reassociation",
+    "global_solver": "one numpy.linalg.solve(K,B) with two right-hand sides",
+    "global_solve_limit": 1,
+    "stage2": "U_j=A_j.T @ dual; parent block promoted to F64, RN64 addition, RN32 storage",
+    "row_assembly": "U=concatenate(U_0,U_1,axis=0); installed_rows=concatenate(rows_0,rows_1,axis=1)",
+    "numerical_gram_gate": "finite eigenvalues of eigvalsh(K), positive minimum, max/min<=1e8; record skew without modifying K",
+    "proposal_gate": "norm(A@U-B,F)<=1e-8*max(1,norm(B,F)); 18x2 residual retained",
+    "installed_diagnostic": "A@(installed_rows-parent_rows).T-B, F64; full 18x2 retained, no new installed-equality gate",
+    "candidate_selection_or_refinement": false
+  },
+  "phase_barriers": [
+    "Admit immutable v7 terminal evidence and original bound CPU identity; no active original work and no unknown state.",
+    "Extract only allowed inputs, construct both packets and fresh C/B, seal source/input identity before any owner command.",
+    "Obtain two fresh stage1 responses; bind owner id, columns, source, request hash and physical receipt. Neither owner Gram must be invertible.",
+    "Merge in fixed order and perform at most one admitted global solve. Persist exact K/B/dual and costs.",
+    "Obtain two fresh stage2 responses bound to the same dual bytes and matching original owner packet hashes.",
+    "Assemble full new U and all 256 new installed words, compute residuals, persist CANDIDATE_SEALED with all hashes and fsync.",
+    "Only after that seal materialize old installed_two_rows and compare every uint32 word. No reuse, repair, changed gates or second candidate."
+  ],
+  "acceptance": {
+    "transport_and_source_identity": true,
+    "all_new_responses_from_registered_owners": true,
+    "proposal_gate_must_pass": true,
+    "installed_uint32_unequal_count": 0,
+    "expected_compared_words": 256,
+    "actual_model_forward_calls": 0,
+    "actual_model_mutations": 0,
+    "failure_rule": "Retain every nonzero mismatch, partial response, residual and cost; no threshold relaxation or numerical retry.",
+    "evidence_scope": "Exact installed-word interoperability only. No new forward, fresh quality test, historical-weight recovery or acceleration claim."
+  },
+  "resource_reuse": {
+    "v7_scientific_output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v7",
+    "v7_chain_output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_continuous_chain_run_v1",
+    "account_alias": "qiqian",
+    "provision_key": "pft-ce-ray-53fa14228509-cloud-v3",
+    "binding_fields": [
+      "profile_hash",
+      "endpoint",
+      "kernel_id",
+      "session_id"
+    ],
+    "binding_values": "Must equal the immutable finalized v7 registration. Not guessed or reacquired from a new create/bind.",
+    "requires_completed_v7_and_stopped_original_pid": true,
+    "requires_no_unknown_or_active_v7_cloud_job": true,
+    "new_management_operations_allowed": [],
+    "cloud_job_keys": [
+      "pft-pblock18-53fa-v1-gram-colab",
+      "pft-pblock18-53fa-v1-update-colab"
+    ],
+    "each_job_requires_fresh_absence": true,
+    "automatic_replay": false,
+    "unknown_rule": "Persist exact key/job/binding and STOPPED. Do not create, rebind, replace, reconcile, resubmit or silently use local computation."
+  },
+  "transport_inheritance": {
+    "directory": "../physical_ce_transport",
+    "static_freeze_sha256": "b274f34f223f8629f0e569b286ec055e823abd6646f6323e696a8832cde9726e",
+    "supervise_sha256": "1e9052d9824727fd308b2675984ff78e1795ebafbd8ca7ddf8c21dbe823880ba",
+    "shared_mechanisms": [
+      "CommandRunner bounded owned group and wait4 receipts",
+      "original wrapper/interpreter/dispatcher pins",
+      "read-only make_plan then original isolated argv",
+      "exact binding and fresh inspect-key",
+      "payload SHA recomputation",
+      "fresh successful run+stop+manifest",
+      "fetch exact bytes"
+    ],
+    "new_scope_does_not_call_v7_main_or_continuous_chain": true,
+    "integration_still_requires_reviewed_adapter_and_complete_source_freeze_before_real_input_read": true
+  },
+  "bounds": {
+    "whole_attempt_wall_seconds": 900,
+    "cleanup_reserve_seconds": 6,
+    "owner_wall_seconds": 120,
+    "owner_cpu_seconds": 120,
+    "owner_address_space_bytes": 1073741824,
+    "owner_BLAS_threads": 1,
+    "cli_address_space_bytes": 2147483648,
+    "cli_metadata_wall_seconds": 60,
+    "cli_run_wall_seconds": 180,
+    "response_artifact_bytes": 16384,
+    "new_local_output_bytes": 33554432
+  },
+  "numerical_payload_bytes_per_owner": {
+    "stage1_A_block": 9216,
+    "stage1_parent_rows": 512,
+    "stage1_gram_return": 2592,
+    "stage2_repeated_A_block": 9216,
+    "stage2_repeated_parent_rows": 512,
+    "stage2_dual": 288,
+    "stage2_U_return": 1024,
+    "stage2_installed_rows_return": 512,
+    "actual_reference_sum": 23872,
+    "hypothetical_resident_packet_sum_not_used": 14144
+  },
+  "communication_scope": "47,744 logical numerical bytes across both owner boundaries under stateless re-transmission of input bytes, without replaying computations. The Colab cross-host leg accounts for 23,872 bytes. Actual source/archive/JSON/base64/CLI/fetch bytes are separate; not TCP bytes. The hypothetical resident-packet minimum 14,144 per owner is not assumed.",
+  "cost_ledger": [
+    "predecessor and binding admission",
+    "source/archive hashing and extraction",
+    "packet serialization and source build",
+    "each CLI inspection/submit/run/fetch, failures included",
+    "per-owner imports/CPU/RSS/wall/kernel calls",
+    "global spectral diagnostics and one solve",
+    "stage2 word rounding",
+    "assembly/full residuals/seal/late comparison",
+    "whole attempt and cleanup; nested intervals not summed"
+  ],
+  "feature_cost_scope": "H/P came from the already billed protected model forwards. This reuse is explicit and is not free feature generation or independently owned data.",
+  "privacy_claim": false,
+  "training_speedup_claim": false,
+  "new_model_executed_during_design": false,
+  "real_H_P_materialized_during_design": false,
+  "synthetic_validation_only": true,
+  "owner_packet_lifetime": "Stateless per-stage jobs. Re-send identical A_block and parent_rows in stage2, hash-bound to stage1. No assumed persistent cache or shared process memory."
+}
