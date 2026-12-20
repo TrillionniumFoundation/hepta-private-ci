@@ -1,0 +1,220 @@
+{
+  "schema": "hepta.known-noise-identification.v1",
+  "scope": "Finite observed 2D backward-Euler identification; no owner admission, global NDU, new task learning or RSI claim",
+  "namespace": "hepta.native-known-noise.20261220.v1",
+  "seed_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "amplitudes_q24": [
+    0,
+    83886,
+    838861,
+    3355443
+  ],
+  "case_count": 32,
+  "source_q8": [
+    64,
+    0
+  ],
+  "teacher_q8": [
+    192,
+    128
+  ],
+  "rounding": "nearest; exact half ties toward positive infinity; floor(ratio+1/2)",
+  "parameter_box_q8": {
+    "lambda": [
+      64,
+      512
+    ],
+    "omega": [
+      -768,
+      768
+    ]
+  },
+  "scales": {
+    "state": 16777216,
+    "time": 256,
+    "drive": 4096,
+    "coefficient": 256
+  },
+  "training": {
+    "triples_per_seed": 128,
+    "h_coordinate_q24": [
+      -16777216,
+      16777216
+    ],
+    "time_q8": [
+      64,
+      512
+    ],
+    "drive_coordinate_q12": [
+      -4096,
+      4096
+    ],
+    "noise": "four independent equiprobable signs times A, conditional on clean inputs",
+    "pairing": "same H/T/U, clean Fraction Z and signs across A within seed",
+    "no_clipping_or_resampling": true,
+    "teacher": "physical-unit Fraction backward-Euler followed by one Q24 nearest-half-up rounding",
+    "fitter_inputs": "observed H,Z,T,U only; known-noise arm additionally receives preset A; no clean H/Z or true coefficients"
+  },
+  "mapping": {
+    "keys": [
+      "namespace",
+      "seed",
+      "role",
+      "episode",
+      "step",
+      "coordinate"
+    ],
+    "encoding": "UTF-8 JSON sort_keys=true compact separators ensure_ascii=true",
+    "word": "SHA256 first 8 digest bytes, little-endian unsigned",
+    "closed_integer": "lo + word % (hi-lo+1)",
+    "sign": "-1 if word even else +1",
+    "training_roles": [
+      "train-input-h",
+      "train-input-time",
+      "train-input-drive",
+      "train-noise-hx",
+      "train-noise-hy",
+      "train-noise-zx",
+      "train-noise-zy"
+    ],
+    "evaluation_roles": [
+      "evaluation-time",
+      "evaluation-drive"
+    ],
+    "amplitude_excluded": true,
+    "limit": "Fixed finite hash streams do not prove ideal IID noise or generalization"
+  },
+  "arms": [
+    "ordinary_native_ls",
+    "known_noise_host_correction",
+    "instrument_u_host",
+    "old_source",
+    "zero_output"
+  ],
+  "algorithms": {
+    "ordinary_native_ls": "Use coefficients and D/N returned by one actual pinned native wide LS call per noisy frame",
+    "known_noise_host_correction": "Dcor=D-2*A^2*sum(T^2); NLcor=NL+131072*A^2*sum(T); NOcor=NO; Dcor<=0 HOLD to source; else exact round and clip",
+    "instrument_u_host": "Python arbitrary-precision A=sum T^2 U.Z; B=sum T^2 (JU).Z; C=-65536 sum T U.R; E=65536 sum T (JU).R; det=A^2+B^2; L=(AC-BE)/det; O=(BC+AE)/det; det=0 HOLD to source; no A input",
+    "native_hold": "NoUpdate using source; never decode unwritten output; host IV is still computed independently",
+    "reject_or_exception": "Retain failure and completed costs; no automatic retry, omitted case, replacement seed or confirmation after incomplete fit",
+    "clipping": "Record unclipped integer grid point and clamped coordinates",
+    "weakness": "Report every determinant, signed moment, instrument energy and normalized squared moment gain; no post-hoc exclusion or threshold",
+    "qualifications": "Only ordinary LS statistic fold and BE prediction are native; correction and IV are host prototypes; IV widths are not covered by the 128-bit OLS proof"
+  },
+  "evaluation": {
+    "episodes_per_seed": 8,
+    "steps_per_episode": 16,
+    "initial_q24": [
+      0,
+      0
+    ],
+    "same_panel_across_amplitudes": true,
+    "measurements": "clean external Fraction/Q24 teacher targets, no observation noise",
+    "prediction": "each parameter model free-rolls its own actual native hidden state; common resets and drives, no teacher forcing",
+    "mse_denominator": "72057594037927936",
+    "primary": "corrected-minus-ordinary physical MSE; equal mean of the three A>0 within each seed, then mean and signs across eight seeds",
+    "secondary": [
+      "instrument-minus-ordinary same nonzero-A seed aggregation",
+      "instrument-minus-corrected same nonzero-A seed aggregation",
+      "all arms vs old_source and zero_output",
+      "each A and A=0 functional control",
+      "parameter errors, all HOLDs/clamps, weak-instrument moments"
+    ],
+    "statistical_unit": "8 seeds; amplitudes and time steps are paired repeated measurements, not additional independent samples",
+    "a0_control": "ordinary and corrected must have identical coefficients and predictions",
+    "owner_admission": false
+  },
+  "stages": [
+    "init from externally pinned source and native build records",
+    "eight predetermined fit shards, one seed with all four A per shard",
+    "seal only after restoring every one of 32 candidates and all eight successful run receipts",
+    "root supplies external fit-seal SHA",
+    "fresh evaluate restores all sealed candidates before any evaluation input or target generation",
+    "root pins result, then independent offline audit"
+  ],
+  "caching": {
+    "enabled": true,
+    "key": [
+      "forward_library_sha256",
+      "coefficients_q8",
+      "evaluation_inputs_sha256",
+      "initial_state_q24"
+    ],
+    "aliases_retained": true,
+    "teacher_cache": "once per seed",
+    "shared_work_counted_once": true
+  },
+  "costs": {
+    "native_fit_calls_upper_bound": 32,
+    "native_input_rows_upper_bound": 4096,
+    "unique_training_teacher_steps": 1024,
+    "unique_evaluation_teacher_steps": 1024,
+    "native_prediction_calls_upper_bound": 12288,
+    "description": "At most 12 distinct parameter sets per seed after guaranteed A0 ordinary/corrected alias; 8 seeds x 128 steps. Actual calls are counted without padding.",
+    "record": [
+      "host row visits by purpose",
+      "actual native fit/prediction calls and coordinates",
+      "native nanoseconds",
+      "teacher steps",
+      "stage CPU/wall/argv/UTC/versions",
+      "all partial failure cost",
+      "artifact bytes"
+    ],
+    "not_claimed": [
+      "equal compute across algorithms",
+      "dense MAC equivalence for wide integer arithmetic",
+      "zero cost for reference/data/validation",
+      "independent extra samples from deterministic repeats"
+    ]
+  },
+  "libraries": {
+    "ols": {
+      "library_name": "libtemporal_identification_q8.so",
+      "library_sha256": "7e89c44cc7610a9b27398a2e395bf06cb3e80efa32be7bffc9362e2805501356",
+      "build_sha256": "b240cfef9e8af5bcc01396734ac78e7877a9fd0f0a89845ca921fe0b5bf97a99",
+      "source_manifest_sha256": "9434eecae867f22ae043eff3b5829d9bd1dbc2ed58f6fe0f3140c4d98a3f12ac",
+      "runtime_sha256": "2a2fde0fcd32f496b76ca97b430fd1e71828b43040ce1604c48855d64af0fa81"
+    },
+    "forward": {
+      "library_name": "libtemporal_be_q24.so",
+      "library_sha256": "d3147671163fc34e17f01646d11fc86b1c4702577c0654951e647fa52ef5d9e3",
+      "build_sha256": "f63c23d0f07144559730853f084514f938f333da9a687a4a8cf6b0c6ce0b89af"
+    }
+  },
+  "dependencies": {
+    "deps/component_types.py": {
+      "repo_path": "scripts/hepta_cells/component_types.py",
+      "sha256": "4f606328fa372704e0024126de685afd3f0ef6d87359e2d38422e793a4c91939"
+    },
+    "deps/native_temporal_runtime.py": {
+      "repo_path": "scripts/hepta_cells/native_temporal_runtime.py",
+      "sha256": "888b4cc11e0f8a88c207962bde44b61a62dd4af54d752748fad109c5001850a6"
+    },
+    "deps/native_wide_ls.py": {
+      "repo_path": "research/seven_cell_audit_20261220_continuation/hia_temporal_identification_native/native_runtime.py",
+      "sha256": "2a2fde0fcd32f496b76ca97b430fd1e71828b43040ce1604c48855d64af0fa81"
+    }
+  },
+  "fixtures": {
+    "execution": "only after source publication/authorization; no formal hash streams",
+    "items": [
+      "positive/negative nearest-half ties and clipping",
+      "Dcor<=0 and native HOLD without output decode",
+      "known-noise expectation over all 16 sign patterns of a fixed clean row",
+      "A=0 exact ordinary/corrected identity",
+      "IV exact 2x2 moment inversion, signed A/B and det=0",
+      "IV products wider than 128 bits remain exact Python integers",
+      "source/fit external pin rejection before evaluation generator",
+      "injected native/host failure retains completed counters"
+    ]
+  }
+}
