@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.shared90-endpoint-repair.v1.work-budget",
+  "state": "FROZEN_NOT_EXECUTED",
+  "root_is_sole_launcher": true,
+  "work_CPU_seconds": 25,
+  "work_wall_seconds": 40,
+  "sealing_CPU_seconds": 28,
+  "sealing_wall_seconds": 43,
+  "RLIMIT_CPU": [
+    30,
+    31
+  ],
+  "RLIMIT_AS": 536870912,
+  "RLIMIT_FSIZE": 1048576,
+  "RLIMIT_NOFILE": 64,
+  "RLIMIT_CORE": 0,
+  "alarm_seconds": 45,
+  "affinity_count": 1,
+  "nice_minimum": 15,
+  "maximum_joint_pinned_inputs": 6291456,
+  "maximum_single_input": 2097152,
+  "maximum_single_output": 1048576,
+  "maximum_total_output": 4194304,
+  "source_and_inputs": {
+    "input_count": 23,
+    "input_bytes": 2524042,
+    "source_bytes": 81272,
+    "own_INPUT_bytes": 9191,
+    "all_read_pin_roles": 25
+  },
+  "original_v2_training": {
+    "new_reruns": 0,
+    "both_same_720byte_initial": true,
+    "actual_iterations_each": 80,
+    "original_ftol": 1e-12,
+    "both_original_status": 9,
+    "normal_session": 29963,
+    "normal_terminal": "92d0bd",
+    "inherited_all27_candidates": true
+  },
+  "additional_repair_menu": {
+    "kind": "symmetric_fixed_full_endpoint_postprocessing",
+    "original_training_reruns": 0,
+    "original_training_initial_equal": true,
+    "origin_full_head_indices": [
+      1,
+      14
+    ],
+    "order": [
+      "mean",
+      "implicit_cubic_q8over9"
+    ],
+    "rounds_each": 3,
+    "QP_each": {
+      "method": "SLSQP",
+      "maxiter": 64,
+      "ftol": 1e-14,
+      "initial": "zero_correction90",
+      "objective": "0.5*sum(d_j^2)",
+      "quality_derivative_profile": "mean_for_both",
+      "objective_wrapper_cap": 256,
+      "constraint_wrapper_cap": 512,
+      "callback_cap": 64
+    },
+    "eta": [
+      "1",
+      "1048576"
+    ],
+    "domain_reserve": [
+      "1",
+      "68719476736"
+    ],
+    "step_inf": [
+      "1",
+      "8"
+    ],
+    "origin_radius_inf": [
+      "1",
+      "4"
+    ],
+    "origin_inner_radius_inf": [
+      "16383",
+      "65536"
+    ],
+    "trial_step_fractions": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        64
+      ]
+    ],
+    "trial_arithmetic": "exact Fraction(current90)+lambda*Fraction.from_float(correction90)",
+    "all_trials_evaluated_including_duplicate_or_failed_QP_zero_steps": true,
+    "carry": "minimum post-RNE guard deficit; tied deficit maximum own objective; exact ties retain earlier/current",
+    "carry_Armijo_factor": "1-lambda/4; if current deficit zero require trial deficit zero",
+    "each_objective_CPU_seconds": 8,
+    "each_objective_wall_seconds": 12,
+    "profiles": [
+      "mean",
+      "recursive_mean_variance",
+      "implicit_cubic_q8over9"
+    ],
+    "families": "A/B: original mean+21mean repairs+seed; C: original NDU+21NDU repairs+seed",
+    "acceptance": "original32 kappa and24 delta+gamma, no tolerance relaxation",
+    "strict_state": "pending independent final F32 real-law certification"
+  },
+  "per_objective_time_scope": "original endpoint recheck, three analytic quality Jacobians, three QPs and all21 final-F32 exports; excludes shared admission/reference/gradient and sealing",
+  "complete_comparison_requires_both_campaigns_complete": true,
+  "numeric_reference_menu": {
+    "points": 2,
+    "profiles": 3,
+    "pairs": 6,
+    "cohorts": 12,
+    "scalar_cohorts": 6,
+    "batch_cohorts": 6,
+    "scalar_local_values": 384,
+    "batch_local_values": 384,
+    "local_values_checked_per_pair": 64,
+    "gradient_entries_checked_per_pair": 90,
+    "constraint_values_checked_per_pair": 54,
+    "constraint_Jacobian_entries_checked_per_pair": 4860,
+    "second_point": "seed_j + (((7*j+3)%11)-5)/4096, j=0..89",
+    "value_absolute_tolerance": 2e-12,
+    "constraint_scaled_tolerance": 2e-12,
+    "gradient_and_jacobian_scaled_tolerance": 2e-11
+  },
+  "fixed_new_work": {
+    "reference_pairs": 6,
+    "reference_cohorts": 12,
+    "gradient_records": 8,
+    "gradient_cohorts": 18,
+    "original_full_endpoint_checks": 2,
+    "origin_postF32_cohorts": 6,
+    "quality_Jacobians": 6,
+    "quality_Jacobian_cohorts": 6,
+    "QP_calls": 6,
+    "QP_maxiter_each": 64,
+    "trial_slots": 42,
+    "new_final_F32_heads": 42,
+    "new_HEADS_bytes": 19320,
+    "postF32_trial_cohorts": 126,
+    "profiles_per_new_head": 3,
+    "cohorts": 168,
+    "local_float_calls": 10752,
+    "head_forward_calls": 80,
+    "head_node_evaluations": 5760,
+    "batch_local_calls": 324,
+    "scalar_reference_cohorts": 6,
+    "scalar_local_value_elements": 384,
+    "RNE32_calls": 4830,
+    "exact_lift_action_checks": 210,
+    "F32_domain_checks": 4830,
+    "original_seed_ray_menu_cases": 0,
+    "original_candidates_retained": 27,
+    "all_family_union_records": 69,
+    "each_objective_family_size": 35,
+    "output_files": 11
+  },
+  "work_caps": {
+    "cohorts": 900,
+    "local_float_calls": 57600,
+    "objective_wrapper_calls": 1536,
+    "constraint_wrapper_calls": 3072,
+    "callbacks": 384,
+    "head_forward_calls": 900,
+    "head_node_evaluations": 64800,
+    "reference_pairs": 6,
+    "scalar_reference_cohorts": 6,
+    "scalar_local_value_elements": 384,
+    "batch_local_calls": 1800,
+    "batch_local_value_elements": 57600,
+    "batch_bisection_sweeps": 172800,
+    "batch_midpoint_polynomial_elements": 5529600,
+    "batch_active_midpoint_tests": 5529600,
+    "SLSQP_entered": 6,
+    "SLSQP_returned": 6,
+    "exported_heads": 42,
+    "RNE32_calls": 4830,
+    "exact_lift_action_checks": 210,
+    "F32_domain_checks": 4830,
+    "endpoint_menu_cases": 0,
+    "origin_head_checks": 2,
+    "repair_rounds": 6,
+    "repair_trial_slots": 42
+  },
+  "complete_run_identities": [
+    "cohorts = 12 + 18 + 6 + 6 + 126 = 168",
+    "head_forward_calls = 12 + 18 + 2 + 6 + 42 = 80 = cohorts - 88",
+    "local_float_calls = 64 * cohorts = 10752",
+    "head_node_evaluations = 72 * head_forward_calls = 5760",
+    "batch_local_calls = 2 * (cohorts - 6) = 324",
+    "batch_local_value_elements + scalar_local_value_elements = local_float_calls",
+    "RNE32_calls = F32_domain_checks = 42 * 115 = 4830"
+  ],
+  "original_exact_R_calls": 0,
+  "actual_Torch_calls": 0,
+  "encoder_decoder_backbone_calls": 0,
+  "project_module_imports": 0,
+  "random_sampling_calls": 0,
+  "no_AST_compile_import_or_science_by_preparing_agent": true,
+  "accepted_current_strict_lower_unchanged": true,
+  "partial_run_not_complete_comparison": true,
+  "output_size_cap_failure_is_explicit_incomplete": true
+}

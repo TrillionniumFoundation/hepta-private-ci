@@ -1,0 +1,19 @@
+# 560 TV producer 静态审阅
+
+当前source为616行42941字节，SHA256 c1890165eaaf85d1b1dc693d70ceea750b8d016b0d2f609a267094c05d466b76，Git 56db8b829128bb9b12224a5cc9f1029967a75448。0d1c92完整本地文本读回与准备字符串相等，随后不可变Git全文读回相等。未执行、compile、AST、import、H或ref写入。
+
+数学核心逐项静态核对：原128F32字精确dyadic解释、28对×16距离项、同33/16系数、所有280旧singleton和160alias保留；560双子集方向追加，原424unit upper索引仍3200+j；变量/等式不增。profile objective仍仅implicit，context prior1/8，三profile不混均值。
+
+原32quality从全部584leaf的真实payload重建，九flow求和验证完整terminal mass，span0的text scale为1。精确预条件到原尺度：z/=scale、九flow y+=kappa*z；全部424列与目标恒等式重核。对全部4184F重新转置，所有424列epsilon修复和sum epsilon目标变化完整保存；没有把HiGHS fun当证明。
+
+numeric/propose/certify主体源自已实际正常的 tangent producer（SHA0044dd0444474db20ad14360197f779b0a308be9b05c9bb05c9bcc2a865eb0d8），数值方法/容差/时间/线程不改，只把inequality向量长度从3624扩为4184，并明确certificate覆盖Vnu。catalogue重建来自已正常dual transport源（SHAffdfadde20230f34e68c4066425eb35b157d0dd7a0005ffc39fcfdc3c20a7d00），新增固定计数及两个root feature字段。原源完全未改；SOURCE_FROM_TANGENT.patch供全文对照，不表示覆盖原实现。
+
+旧八rho仅重复精确加和并核Droot=(2/75)sum rho与旧正常凭据完全一致，不重算旧3600case。新B覆盖Vnu后只减原Droot一次，不再减inner D，也不加17/221184。新strict lower来自已完整接收ROOT_NORMAL/RESULT；所有A/B/C和27项旧reference比较保留。无参数路径、Torch算子、Hamilton16部署或global optimum新声明。
+
+所有输入/源码postimage只有完整通过才可正常exit0。stage输出逐步写入，缺失阶段是明确PARTIAL记录；只有完整正常终态和ROOT全字节接收后可采纳新bound。没有输出完整public history字符串，避免此前sibling320 v1的1MiB帽错误；原history字节仍全部验证。
+
+peer promise_finalize_v3只核过subset梯度常数、560计数和一般P21非蕴含例；它正在执行ROOT的Batch16源码审阅，明确未审本616行producer，因此不计作独立源码通过。ROOT将负责本包完整源码审查和唯一真实执行。
+
+根AGENTS.md已通过Git fetch_file完整读取，blob faa57cc0db48123e1011f1eb47692cd3bbbcfc3a；Python无__future__要求已遵守。当前代码是明确Linux资源受限科研runner，不修改Codex产品或Rust模块。未运行Rust格式/测试或任何科学源码。
+
+已知限制：560行可能对当前完整E/F已被隐含或在本objective不活跃，不能从一般反例推断实际upper下降。新的正常dual若更差，只取旧upper并报告未改善。任意失败保留原完整/部分原件，不自动重试或加预算。独立checker实际pins等待ROOT正常结果后另行冻结。

@@ -1,0 +1,11 @@
+--- v1/check_redundancy.py
++++ v2/check_redundancy.py
+@@ -208,7 +208,7 @@
+             records.append({"context": c, "parent_action": j, "nodes": [n, m],
+                             "feature_hex": feature[n], "feature_bytes": 88,
+                             "state_hex": states[n].hex(), "budget_mask_hex": (half+half+one*4).hex(),
+-                            "public_keys": [public[n], public[m]], "same_public_key": j == 0,
++                            "public_key_byte_pins": [{"bytes": len(bytes.fromhex(key)), "sha256": sha(bytes.fromhex(key))} for key in (public[n], public[m])], "same_public_key": j == 0,
+                             "D_exact": ["0", "1"], "L_q_exact": ["0", "1"],
+                             "reason": "all88 feature bytes equal; finite F32 words represent equal real values"})
+     OBSERVED["features"] = {"all32": records, "physical_nodes": 72,

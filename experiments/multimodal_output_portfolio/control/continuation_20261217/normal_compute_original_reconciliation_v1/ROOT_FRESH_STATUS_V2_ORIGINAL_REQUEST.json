@@ -1,0 +1,29 @@
+{
+  "request": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "args": [
+      "sunfo",
+      "--provision-key",
+      "hc-aa42f71f55c589f1036d031d48a9890dc35832e7",
+      "run",
+      "status",
+      "--job-id",
+      "d49efbb8-9350-4a08-a9d5-4756bb240227"
+    ],
+    "idempotency_key": "ndu-route-audit-colab-fresh-status-v2"
+  },
+  "effects": {
+    "new_scientific_execution": false,
+    "provider_refresh": true,
+    "local_receipt_cache_and_ledger_writes": true,
+    "may_deliver_existing_recorded_cancel_intent": true,
+    "may_cache_all_terminal_manifest_entries": true
+  },
+  "parent_request_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/normal_compute_original_reconciliation_v1/ROOT_FRESH_STATUS_ORIGINAL_REQUEST.json"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.shared90-endpoint-repair.v1.process",
+  "status": "READY_FOR_ROOT_FULL_SOURCE_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "root_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/repair_shared90.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/repair_shared90.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/repair_shared90.py",
+    "bytes": 81272,
+    "sha256": "5b0a7de3b6db2a99489461b963001e51e31737a32e9f1e11c2b8633d0543eebb"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/INPUT.json",
+    "bytes": 9191,
+    "sha256": "9f17f9bb4ae1f7b8b9342b1afb14c7b41d06740c572a06357a1fd326187066a7"
+  },
+  "runtime_versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "same_global_resource_limits_as_original_v2": true,
+  "additional_equal_per_objective_repair_caps": {
+    "CPU_seconds": 8,
+    "wall_seconds": 12
+  },
+  "normal_success_status": "COMPLETE_EQUAL_BUDGET_ENDPOINT_REPAIR_NUMERIC_MENU_PENDING_STRICT",
+  "required_outputs": [
+    "ADMISSION.json",
+    "GRADIENT_CHECK.json",
+    "TRACE.json",
+    "CANDIDATES.json",
+    "HEADS.f32le",
+    "NODE_LAWS.json",
+    "LIFT_CHECK.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "STRICT_FOLLOWUP.json",
+    "MANIFEST.json"
+  ],
+  "expected_new_HEADS_bytes": 19320,
+  "strict_lower_acceptance": false,
+  "actual_Torch_law_executed": false,
+  "not_a_Torch_recovery_or_unknown_job_relaunch": true,
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/WORK_BUDGET.json",
+  "sealing_requires_both_campaigns_and_fixed_counts": true,
+  "no_auto_retry_after_unknown_or_partial": true
+}

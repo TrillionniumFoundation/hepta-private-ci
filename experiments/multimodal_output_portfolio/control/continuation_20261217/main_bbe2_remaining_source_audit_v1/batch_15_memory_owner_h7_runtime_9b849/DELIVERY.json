@@ -1,0 +1,1031 @@
+{
+  "schema": "hepta-static-source-audit-batch15-delivery-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "status": "FROZEN_STATIC_DELIVERY_PENDING_ROOT_FULL_REVIEW",
+  "local_directory": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849",
+  "local_directory_status": "25 payload files and 50 exact original source copies. Every payload has normal immutable create_blob then full fetch equality; originals have their own normal full fetch proof. Final DELIVERY is additionally created/fetched after this content freezes.",
+  "suggested_publication_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/",
+  "baseline": {
+    "prior_coverage_git_blob": "91109490259367ae454f6370f2f5554f75e09038",
+    "prior_path_count": 693,
+    "prior_root_review_git_blob": "8f04293cc36ee0c528d64a1e891d69ca924bb310",
+    "selection_git_blob": "8cd0d0f8b7b7cf613b037ad0e0a9c5fe2ed615fc",
+    "complete_tree_metadata_git_blob": "dd2065c4d76fe919e0f649046336ae1fd76b380a",
+    "inherited_paths_preserved_and_tree_reverified": true
+  },
+  "successor": {
+    "new_full_read_count": 50,
+    "new_full_read_bytes": 1554765,
+    "new_full_read_lines": 40439,
+    "accepted_complete_read_segments": 192,
+    "rejected_zero_credit_segments": [
+      "b15r013",
+      "b15r089",
+      "b15r167"
+    ],
+    "candidate_cumulative_paths": 743,
+    "root_acceptance_pending": true,
+    "new_class_counts": {
+      "implementation_candidate": 45,
+      "test_or_test_support_source": 5
+    },
+    "new_hepta_class_counts": {
+      "implementation_candidate": 45,
+      "test_or_test_support_source": 5
+    },
+    "remaining_repository_class_counts": {
+      "other_data_or_unclassified": 1124,
+      "build_configuration_or_interface_definition": 497,
+      "documentation_or_license": 890,
+      "implementation_candidate": 3673,
+      "test_or_test_support_source": 1988,
+      "workflow": 61,
+      "data_fixture_or_saved_output": 1027,
+      "example_source": 57,
+      "archived_source_copy_or_reference": 42,
+      "path_marked_generated": 27,
+      "external_or_vendor": 2373,
+      "qualification_source": 134
+    },
+    "remaining_hepta_class_counts": {
+      "build_configuration_or_interface_definition": 96,
+      "implementation_candidate": 412,
+      "test_or_test_support_source": 559,
+      "documentation_or_license": 50,
+      "example_source": 24,
+      "other_data_or_unclassified": 75,
+      "data_fixture_or_saved_output": 43,
+      "path_marked_generated": 3
+    }
+  },
+  "primary_report": {
+    "file": "REPORT_ZH.md",
+    "bytes": 17322,
+    "sha256": "cc538c159eb12d09eed2a11f4f109fc12cd68b0cded1820628f191a7172118df",
+    "git_blob": "f5c843a75f556e90c86034cb0ab72dee155c14db",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+  },
+  "primary_coverage": {
+    "file": "CURRENT_COVERAGE.json",
+    "bytes": 673542,
+    "sha256": "4a0e31cc6cc337026e2681d22a542406bfa61a806d4cfa186b9addfc91dbeb50",
+    "git_blob": "f8560a87ce9420bbf382b88f7c98e8ec5554af25",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+  },
+  "source_identity_manifest": {
+    "file": "SOURCE_IDENTITIES.json",
+    "bytes": 24486,
+    "sha256": "7ec6c5324827aaeab0ea806f79f83b5799032db3fc613f272bb1f35cfc989144",
+    "git_blob": "bdea5f6a51f7c7ea89fbc51b2815040e0fc63eee",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+  },
+  "source_read_notes": {
+    "file": "SOURCE_READ_NOTES.json",
+    "bytes": 50875,
+    "sha256": "b86b498ee278a061d9fdc6d433ced473ebb4e52fe20293315efb9c72cf65fe85",
+    "git_blob": "d77759c7c4c8cdc5451f283ef20736457e6d635a",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+  },
+  "pure_metadata_validation": {
+    "file": "METADATA_VALIDATION.json",
+    "bytes": 858,
+    "sha256": "072c5297d17bae820efe388a5a057f6bb72abd7c2735de5785998335386da99d",
+    "git_blob": "d400b4bd29e252b07ded76e2b20edbc1b710b76a",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices",
+    "check_count": 2550,
+    "normal_execution_chunk": "cc3404",
+    "exit_code": 0,
+    "execution_observation": {
+      "file": "METADATA_EXECUTION.json",
+      "bytes": 538,
+      "sha256": "2bf3effe18272909ece35a00fe8462ecab9c2bdbdb150fc679b0248904a496e8",
+      "git_blob": "01f7ee4ca639ea61b016ec69a198531e71060c00",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "repository_code_executed": false
+  },
+  "findings": [
+    {
+      "id": "F15-01",
+      "status": "CONFIRMED_STATIC_FUNCTIONAL_DEFECT_NOT_REPRODUCED",
+      "finding": "Cross-generation inherited recovery may settle normally but ordinary release/rollback filters out predecessor admission before replay, misclassifying successor outcome as before-admission. Production wrapper and two existing handoff tests reached; missing final release assertions supplied as static proposal."
+    },
+    {
+      "id": "F15-02",
+      "status": "CONFIRMED_STATIC_INTEGRATION_MISMATCH_RUNTIME_IMPACT_NOT_OBSERVED",
+      "finding": "Recovery publishes a new active generation while federation opens fixed cognitive_1.sqlite3 and retains its pool. Consumer-generation invalidation/reacquisition contract remains to be integrated."
+    },
+    {
+      "id": "F15-03",
+      "status": "NEGATIVE_TERMINALITY_PRECONDITION_NOT_ESTABLISHED_IN_OBSERVER",
+      "finding": "Source-target observation maps empty current source identity to terminal NotApplied without independent durable negative/quiescence witness in that function. Kept separate from synchronous target CAS rejection; no actual concurrent failure claimed or reproduced."
+    },
+    {
+      "id": "F15-04",
+      "status": "EXPLICIT_QUALIFICATION_BOUNDARY_NOT_A_TRAINING_CLOSURE",
+      "finding": "Durable H7 trajectory deliberately rejects Feedback/propensity/support/nonzero reward; in-memory H7 statistics and signed qualification artifact metadata are not actual NDU model training."
+    },
+    {
+      "id": "F15-FOLLOWUPS",
+      "status": "UNCONFIRMED_FOLLOWUPS_RETAINED",
+      "finding": "Claim-history verification, read-vs-write caps pending migration review, local compact ambiguous-error classification and operation replay complexity remain scoped questions; no exploit/reproduction or unmeasured performance conclusion."
+    }
+  ],
+  "static_product_changes": {
+    "status": "STATIC_ONLY_NOT_APPLIED_COMPILED_OR_TESTED",
+    "changed_path_count": 2,
+    "patch": {
+      "file": "PROPOSED_LEASE_TERMINALIZATION.patch",
+      "bytes": 3455,
+      "sha256": "1e68fb4f0e4668b23166a76d814ee66c8b6af6f3d53a530223ed706c7d5e5eac",
+      "git_blob": "77c7594a086e0908b441e630967a765ec7e50584",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "manifest": {
+      "file": "PROPOSED_PATCH_MANIFEST.json",
+      "bytes": 2120,
+      "sha256": "bb2405527cccedb19b6a4f4f067d5133e7876b27862c4a6f3caabc45bb4f3245",
+      "git_blob": "e14e8dcac800e541223449cf3606e03e6e12b710",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "review_and_validation": {
+      "file": "LEASE_TERMINALIZATION_REVIEW_ZH.md",
+      "bytes": 7294,
+      "sha256": "0a0656878fdf46ff05d64fe86b2545a1b286ceb3cf066a66d0340525794d7bc1",
+      "git_blob": "4cf096e4b19c3604024ef318697cf4307d97aa1a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "changes": [
+      "One private guard replays complete verified event history and then limits unresolved outcomes to occurrences touched by current generation/token",
+      "Extend two existing production handoff tests: retained Indeterminate blocks release; settled inherited outcomes permit release"
+    ],
+    "no_dependency_changes": true,
+    "no_migrations": true,
+    "admission_authority_fence_expiry_final_use_checks_unchanged": true,
+    "unknown_outcome_guard_preserved": true,
+    "root_integration_and_execution_only": true,
+    "required_test_entrypoint": "just test according to current AGENTS and actual justfile; not direct cargo test",
+    "rust_build_receipt_available": false
+  },
+  "payload_files": [
+    {
+      "file": "CURRENT_COVERAGE.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/CURRENT_COVERAGE.json",
+      "bytes": 673542,
+      "sha256": "4a0e31cc6cc337026e2681d22a542406bfa61a806d4cfa186b9addfc91dbeb50",
+      "git_blob": "f8560a87ce9420bbf382b88f7c98e8ec5554af25",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "LEASE_TERMINALIZATION_REVIEW_ZH.md",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/LEASE_TERMINALIZATION_REVIEW_ZH.md",
+      "bytes": 7294,
+      "sha256": "0a0656878fdf46ff05d64fe86b2545a1b286ceb3cf066a66d0340525794d7bc1",
+      "git_blob": "4cf096e4b19c3604024ef318697cf4307d97aa1a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "METADATA_EXECUTION.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/METADATA_EXECUTION.json",
+      "bytes": 538,
+      "sha256": "2bf3effe18272909ece35a00fe8462ecab9c2bdbdb150fc679b0248904a496e8",
+      "git_blob": "01f7ee4ca639ea61b016ec69a198531e71060c00",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "METADATA_TRANSFER_HISTORY.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/METADATA_TRANSFER_HISTORY.json",
+      "bytes": 280,
+      "sha256": "c7393b41e5c75fc4e9c2727e93ad4775b2ab526c97cd7a9111457d14df80885d",
+      "git_blob": "933337bda9e2e13508870b3f394b8f20369fd646",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "METADATA_VALIDATION.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/METADATA_VALIDATION.json",
+      "bytes": 858,
+      "sha256": "072c5297d17bae820efe388a5a057f6bb72abd7c2735de5785998335386da99d",
+      "git_blob": "d400b4bd29e252b07ded76e2b20edbc1b710b76a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "NEXT_SCOPE_PLAN.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/NEXT_SCOPE_PLAN.json",
+      "bytes": 10683,
+      "sha256": "5c396bc180cc4b0a0ee4db7f23fdbf0c91b292be70489baf7618b1d9935ba678",
+      "git_blob": "6b395e73b01c085fb633f64130fee98a23c443ab",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PARENT_REVIEW_PRIOR_COVERAGE.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PARENT_REVIEW_PRIOR_COVERAGE.json",
+      "bytes": 354,
+      "sha256": "3b4564f77b30465a1eadc6edbeb5e9ae17fff82bfdbb375013ede75dcefdeeae",
+      "git_blob": "5d144a9d0d2422d6ec40dff24384861b283b54ea",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSAL_MATERIALIZATION_HISTORY.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSAL_MATERIALIZATION_HISTORY.json",
+      "bytes": 240,
+      "sha256": "ee81daef9f452cef122e725622d410d49a2028e103f4469e9d03f2744f427f86",
+      "git_blob": "a6e53cc546c76168047305cb194b53e7af6ae702",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSED/codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSED/codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "bytes": 207827,
+      "sha256": "5fe2696af642098352b2ab64fc13ebc6ce298166e5a61fc1b1420874378a5312",
+      "git_blob": "c294158504e7ae33ec79efba899c7f926c7e6637",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSED/codex-rs/hepta-memory/src/production_writer.rs",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSED/codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 159213,
+      "sha256": "2e6b7b887788c36fcaf7eae8d1d2980dc8d049f7c43dec77fad4a931202dd323",
+      "git_blob": "7d73516d26dd080814d52a31e724ac6417fea1c5",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSED_LEASE_TERMINALIZATION.patch",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSED_LEASE_TERMINALIZATION.patch",
+      "bytes": 3455,
+      "sha256": "1e68fb4f0e4668b23166a76d814ee66c8b6af6f3d53a530223ed706c7d5e5eac",
+      "git_blob": "77c7594a086e0908b441e630967a765ec7e50584",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSED_PATCH_IMAGES.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSED_PATCH_IMAGES.json",
+      "bytes": 799,
+      "sha256": "60c8ecff9bc691ec3c32a680ad1a937890ddc1ef5120d993992f2a4184fa05fd",
+      "git_blob": "0d3ec450c0e2310882a84e47ece94ef65770dcda",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "PROPOSED_PATCH_MANIFEST.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PROPOSED_PATCH_MANIFEST.json",
+      "bytes": 2120,
+      "sha256": "bb2405527cccedb19b6a4f4f067d5133e7876b27862c4a6f3caabc45bb4f3245",
+      "git_blob": "e14e8dcac800e541223449cf3606e03e6e12b710",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "RAW_SOURCE_REFERENCES.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/RAW_SOURCE_REFERENCES.json",
+      "bytes": 23985,
+      "sha256": "106503abd0ed0b386f5d7ab93fd4f8db1f800c4e0aa452a8a6917592c5dde52a",
+      "git_blob": "b1c2634b86771926888440bb2387f82471b6ed0b",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "READ_SEGMENTS.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/READ_SEGMENTS.json",
+      "bytes": 60828,
+      "sha256": "6bef44b6ad0cb1de25d82a0129a00ee93c30068472da2217cd877f02d35f5560",
+      "git_blob": "08cd29fa712c2759e5a0ba0e72f602fe525fa3d3",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "REJECTED_READ_SEGMENTS.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/REJECTED_READ_SEGMENTS.json",
+      "bytes": 1332,
+      "sha256": "9aec7f1ecbf9a2ce8cf15e92f9d93b9134c66255edd980ec6ec38f3ac20433d5",
+      "git_blob": "32d98a9e4e870cdd3abd820a0e9d06156dad23fa",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "REPORT_ZH.md",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/REPORT_ZH.md",
+      "bytes": 17322,
+      "sha256": "cc538c159eb12d09eed2a11f4f109fc12cd68b0cded1820628f191a7172118df",
+      "git_blob": "f5c843a75f556e90c86034cb0ab72dee155c14db",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "SCOPE_AND_HISTORY_ZH.md",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/SCOPE_AND_HISTORY_ZH.md",
+      "bytes": 2813,
+      "sha256": "3ed181bd0d57e5c2bda358ca428720171e114014e57623dc30531358df90919c",
+      "git_blob": "64fe7f743a0ebca736fa3f1bfef14f2866acb38b",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "SELECTION.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/SELECTION.json",
+      "bytes": 10191,
+      "sha256": "05bed54298a16e322c76266f5fd84386e406c717e9ec5fa33cc92382980fa195",
+      "git_blob": "8cd0d0f8b7b7cf613b037ad0e0a9c5fe2ed615fc",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "SOURCE_FETCH_PROOF.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/SOURCE_FETCH_PROOF.json",
+      "bytes": 22766,
+      "sha256": "4ef422c7eb2b8694afce81d18407c377828340ff6401f6cc7e0b9c77cf4aca04",
+      "git_blob": "f25b7bcc9a23692e375c7a5e693f8e8f695f1615",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "SOURCE_IDENTITIES.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/SOURCE_IDENTITIES.json",
+      "bytes": 24486,
+      "sha256": "7ec6c5324827aaeab0ea806f79f83b5799032db3fc613f272bb1f35cfc989144",
+      "git_blob": "bdea5f6a51f7c7ea89fbc51b2815040e0fc63eee",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "SOURCE_READ_NOTES.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/SOURCE_READ_NOTES.json",
+      "bytes": 50875,
+      "sha256": "b86b498ee278a061d9fdc6d433ced473ebb4e52fe20293315efb9c72cf65fe85",
+      "git_blob": "d77759c7c4c8cdc5451f283ef20736457e6d635a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "finalize_metadata.py",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/finalize_metadata.py",
+      "bytes": 13831,
+      "sha256": "bdf1841e202d8c799cf44aece49ee61174384159daee1489d5e5bd565cc68267",
+      "git_blob": "06b6366588646be3243f83cb977907d6eb2ae6c1",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    {
+      "file": "GIT_READBACK_EVIDENCE.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/GIT_READBACK_EVIDENCE.json",
+      "bytes": 21719,
+      "sha256": "005f72bf13ab2ea1693ffb0a950a89f1da4005d0e82feb4206aff36e5a5d0187",
+      "git_blob": "aa1af64149a64b8d3b266b65d32cb2aecbade0cc",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob + full fetch_blob equals exact generated local content"
+    },
+    {
+      "file": "PAYLOAD_MANIFEST.json",
+      "local_path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/main_bbe2_remaining_source_audit_v1/batch_15_memory_owner_h7_runtime_9b849/PAYLOAD_MANIFEST.json",
+      "bytes": 15952,
+      "sha256": "9e7f8b5eceddc569ff91490276ae9fac46e46dc0e8d0a7098fb8792411ffb0ad",
+      "git_blob": "8496523c0d69449d3fa89e4ae353cfa4dae6fe48",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob + full fetch_blob equals exact generated local content"
+    }
+  ],
+  "payload_count": 25,
+  "payload_total_bytes": 1333303,
+  "raw_source_files": [
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_canonical_identity_memo.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_canonical_identity_memo.rs",
+      "bytes": 7282,
+      "sha256": "885b7f6dfcb32bffec149afce14fffe2774a4b65bf54e4cad3187e9c4c173cf1",
+      "git_blob": "87c1e652f05666727b6703ac642da6c02f4851e0",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_compact.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_compact.rs",
+      "bytes": 16710,
+      "sha256": "22f98c2bfe33a5d762ec6cbc514f3a1898b5b87dbe9a775ee9343c3daa490863",
+      "git_blob": "b1bcf14d67071b2cea9cad0a9e92fa0d98c71ad5",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_fact_digest_batch.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_fact_digest_batch.rs",
+      "bytes": 10242,
+      "sha256": "5f7a3ae37b496fc468ad8442a2adea878dd738170992768ad336337f28ba4d21",
+      "git_blob": "a388c3c5cdacfbab070e071d976c445619be1b34",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_fact_set_digest.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_fact_set_digest.rs",
+      "bytes": 3051,
+      "sha256": "c4388b18edffbd3f8f992b53e1ca2cfed28de86282fc507d222d3a596caa570f",
+      "git_blob": "0abb9e4bf5f75d29b993677c3878ad0c4c6d3039",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+      "bytes": 44558,
+      "sha256": "fb272150996effa2f7374a0f90f814fd445859fae368c3735c55e62068440b5f",
+      "git_blob": "d0206ac0170cb3a17fd769f5e734983d596c5788",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "bytes": 32087,
+      "sha256": "510501eee3b1d7914d0259930a43c23c96930c294c6f8d815b4e4058cf421a9e",
+      "git_blob": "446ae90247160bae6f0179be5d01d6070b5724e7",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+      "bytes": 50775,
+      "sha256": "5f8c8547320da0bb2cf80a462b9000fc9bc26317122a42229fef08eed107270f",
+      "git_blob": "4504ee3dea914b558a262df110342ac76bd88f53",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+      "bytes": 19781,
+      "sha256": "044655a505465211c9ecad9cb0231a061097b0126523396583d98eee86a7b99d",
+      "git_blob": "3232f892002d51b80a2dd18b080129bc68ad7e0d",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_path.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_path.rs",
+      "bytes": 2134,
+      "sha256": "cf9e8bed3cfe7d8f8169fa6f8f0563973efc1844870cbafa798c240b58c493be",
+      "git_blob": "b084411f8d0fd6352669e8ca8c67bf4bf9f9f2b8",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "bytes": 46086,
+      "sha256": "b9bf621afe42bc5e3d92e16c6b6dd8cb2f99aa81806994a66b7ec4de28b8fb32",
+      "git_blob": "1daace7420ef08e8b28a44a273df104e6d6a4a00",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+      "bytes": 12598,
+      "sha256": "0f0d74cce32ee15f5cfa97c7f57e0dac958179077cc7a410be468635365205d2",
+      "git_blob": "f4c89cc5e6d2728585a9aca6fa24c8a1662213b0",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_store.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 72763,
+      "sha256": "0634ee931e0fa6d61d5ff55be9cd3dc5ba22b3f419583df4a8a9cc68d77651a1",
+      "git_blob": "c37247fd02ca80a048bc735d1e92709f26b5c836",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "bytes": 26555,
+      "sha256": "2e67b829daa050c0f8d0594290380a95d0b12495c44124e4a2a8e3f56355e60d",
+      "git_blob": "f246bcc9df6cf2beeeace5f0f332d68018e75c71",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_store_recovery_read_only.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_store_recovery_read_only.rs",
+      "bytes": 5689,
+      "sha256": "37fe257232ef6a516ffc1cdb994f0a1feb5d89f6f78376807a0bf89150c8abc9",
+      "git_blob": "12eb6b1b2cb8da1d87892df0d4563b1b5486ff6b",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/compact_persistence.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/compact_persistence.rs",
+      "bytes": 30128,
+      "sha256": "3bd7b105258367520344b7ce158621a094fa03a6a51a184740d2623463d66eaf",
+      "git_blob": "fbd8d823566143effbf05979641a4fc1dba7fbc3",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/framing.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/framing.rs",
+      "bytes": 1280,
+      "sha256": "95af3ea198d77dfd1012d43d65159ccfedd1d4c668aec738772c4044c3d14483",
+      "git_blob": "cab115c3246c0dfc2f0f262e0cf536c38b0f9878",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/h7_feedback.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/h7_feedback.rs",
+      "bytes": 48530,
+      "sha256": "a81824705a30b9320fe55a95a44668bfe5ab17f0a4dde6705d980eb1bed97c74",
+      "git_blob": "815661fd62581c823afee92a8f5f9c1c516211ba",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/h7_runtime.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/h7_runtime.rs",
+      "bytes": 40682,
+      "sha256": "15c80194435c4a5423cd5f4a6f51aa5a53e0fb8d4752cb5965af6ab937e141c2",
+      "git_blob": "89731f31ffb7556f920dbe31c169d13608e3a734",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/h7_signed_artifact.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/h7_signed_artifact.rs",
+      "bytes": 30451,
+      "sha256": "9aff2c0cf3f9ee2dc215834e860539bccd2636f0b69627747dbb1fb34a941ffc",
+      "git_blob": "f847e1f8b7bf943a890de140587b93e120bb99ce",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/h7_trajectory_store.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/h7_trajectory_store.rs",
+      "bytes": 61196,
+      "sha256": "d6df9e1f2a181a90d7099799400044c9af518f4815482005d56afbc53a4a4f14",
+      "git_blob": "4d543103a9156f84f5b34744af8b06a7b5d52f20",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/intuition_shadow.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/intuition_shadow.rs",
+      "bytes": 22784,
+      "sha256": "aff82e99fb5ae75e34394a575f4e407d5ce38e080b4ca515f2a56e7d408936f3",
+      "git_blob": "319d541afbe17c314e5f7544031f57dc717d78d9",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+      "bytes": 41182,
+      "sha256": "c1089b0325c604d7686d0f5c23deca69c53d179cad9fb819fa25f17673db462b",
+      "git_blob": "af66a5195f8a65635abe6c2abaf7b8e265bb6e9d",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/lib.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/lib.rs",
+      "bytes": 24568,
+      "sha256": "116849af2a2003e8b5c75ea472cfc7a1f2fb6013107560a54e16ccd6b253c8a1",
+      "git_blob": "90196c958df2b4c9480f02bfb7cfa643e4e3956e",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_atomic_witness.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_atomic_witness.rs",
+      "bytes": 15155,
+      "sha256": "a5d2c52222aa450d94ff55fc88933e85d4482f8c01d43a0b81a5cac303cf810e",
+      "git_blob": "a6b3e43c0450c5930ee35b45dcd0049c9e03caa9",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+      "bytes": 49057,
+      "sha256": "fbc5a729fba82faf5e35c61c27d86e2291cb53efcd81edf8342193099358a100",
+      "git_blob": "d1df7666558cd87e21bd7ad75adddb5f508671aa",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_compact_hooks.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_compact_hooks.rs",
+      "bytes": 19324,
+      "sha256": "baa066074a6bbfd9eefba5d8960846527353259f7ba659e15c447d994ce5ec82",
+      "git_blob": "82be9a0aba9093d6639ebb3b068ad9f1a69e2eee",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "bytes": 207567,
+      "sha256": "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e",
+      "git_blob": "d03eba4c798aca46e143877ec2888d616b86f0d7",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_lease_outbox_readback.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_lease_outbox_readback.rs",
+      "bytes": 3338,
+      "sha256": "6d7bb7ef9509308e5c3a70f0f8c2247b7720bd87f72c05c14935f3e58175c5aa",
+      "git_blob": "4314c6f617f289666ef4124573555a9ad0b944d9",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_memory_saga.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_memory_saga.rs",
+      "bytes": 51555,
+      "sha256": "d35106315800cdd087bf8c6c4d626e7b98fb7462a797e3c5a971b1b43c199bff",
+      "git_blob": "4cad3ce027a7fe122021c1937f7e6b3c068878e5",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_policy.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_policy.rs",
+      "bytes": 7490,
+      "sha256": "87ede548832c9d5824b838ceb46b141330c8ce7c1712f8d7ad0bbba841410e8e",
+      "git_blob": "86036b8c4cefef03a61f0ec79a32f9cf86c1184a",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/local_turn_binding.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/local_turn_binding.rs",
+      "bytes": 18235,
+      "sha256": "0794bf1a554508c56795b5b70184a8e1b0c2543a7c94e00dccca32827c9e7a95",
+      "git_blob": "090ca350ac2089e0a610b39914400abeb1d593fe",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/logical_turn_registry.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+      "bytes": 74742,
+      "sha256": "7324dc06d12bf28e0e12734ef59cb4ef05f452ba593e26ac5763d8ecf2148a15",
+      "git_blob": "b57ffd9f857228656f0a196dae55800f63c7a3ce",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/memory_admission.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/memory_admission.rs",
+      "bytes": 17909,
+      "sha256": "3639b8bb940d16082454e61f354f411109d1f061f7893eb889a4da5bfde5b23e",
+      "git_blob": "dce27e02122951e0f3f07c5b41643fb192fcfcfb",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/neuron_proposal.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/neuron_proposal.rs",
+      "bytes": 18048,
+      "sha256": "f07f50b52b421155a16c69e95e153bec488c767ee5bbb7081a0ac99ac4031a25",
+      "git_blob": "c79ec2e5ec4c9778b6e89b26440d00ea74fa0aa3",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/operation_claims.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/operation_claims.rs",
+      "bytes": 21430,
+      "sha256": "bfd74ed21dcf3276d5eb4327ff7e0d9b37f87256764df356b3625b36afbff556",
+      "git_blob": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+      "bytes": 4258,
+      "sha256": "f9489b71fa381b4d2bcc3301c8b92d09b4080b8ffe26000a4911ec0cface218f",
+      "git_blob": "a68da3c62ea2c9851391dc853a56135a214a9719",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+      "bytes": 15649,
+      "sha256": "40921dd7ee2b16751990eded221a5538a2a6b3825d7915f82c2393c93f1b264a",
+      "git_blob": "7ebbbf6c4e3ce693245ff8286cf83687f240e85d",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+      "bytes": 18523,
+      "sha256": "54434e9790087a92968a50ebc36fde5364e349bfa604b913ca2a25c0aae9c7e3",
+      "git_blob": "d32961e6bddbd020658f3b60fb1d66d15c0f2e37",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_reconciliation_cursor.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_reconciliation_cursor.rs",
+      "bytes": 11267,
+      "sha256": "ef1bda4fc6fd6e38ea1d37fc44e4d63ccba3b9dd93efade9d68202a2929f8c9c",
+      "git_blob": "a8292f3be4f508d07399f59f52f0977cf00a0f9d",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_terminal_journal.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+      "bytes": 3496,
+      "sha256": "d6b8bbc55ad86453699fcf8a564530aeba3c9d0316ae54667f524613cab311bd",
+      "git_blob": "79cb42ae0624695a87f7c5770adfdfcb327eaeb4",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_writer.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 158411,
+      "sha256": "de0ee572ffe173db402bac7856b77966fa688a3fc40f82bf5314f0285aba3299",
+      "git_blob": "589d2106f2706c6e9f1f23e624838c9396f63e95",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/recall.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/recall.rs",
+      "bytes": 47494,
+      "sha256": "325d2c32764b20f85b4c939df07028f4ae4479c0f399511b0447751ff5eef2ed",
+      "git_blob": "542fbfcd48870922471c52cf0081f3d958cb9ba8",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/shadow_advisory.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/shadow_advisory.rs",
+      "bytes": 18668,
+      "sha256": "4a3913026ba923934cb346f3a5b5cc480b50e4e015f7561024509c3efdba5a10",
+      "git_blob": "93374fdf10aa9f2567fc939b89e6174035f4d56e",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/shared_experience.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/shared_experience.rs",
+      "bytes": 17846,
+      "sha256": "90aee709189d5a707e417e09b093fd3dc0b04f3218bdd18209fa87ad3dfb60d5",
+      "git_blob": "8d30cdf47f2b6ba3da4c707705f01526221e8521",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/shared_experience_control.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/shared_experience_control.rs",
+      "bytes": 4098,
+      "sha256": "effd882b60973e47ffcdc20dc5514a632b416fb2fcce958146bb66db2629903f",
+      "git_blob": "629acae7d4c4d0351cb2deb5a3267f3e70c44048",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "bytes": 43641,
+      "sha256": "a0607cfa75d8eda0f65c4117156d030075048282ac622fb97c4605b888d48857",
+      "git_blob": "97ee5e63a5e382f515a00515fc1f4fb0380a6384",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_store_bootstrap_crash_tests.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_store_bootstrap_crash_tests.rs",
+      "bytes": 13319,
+      "sha256": "4e428fb4876ad2f833713558cad601a9ac73a9e871824528d27b3b8158f8b88e",
+      "git_blob": "0d5a1e68eae7241cf0187a1f6bb29bc0a36b0bb1",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+      "bytes": 14603,
+      "sha256": "616c8c1cea2ea7e7cb9969ab7a4479e4bd6f0b662072dfdace22485ee7026618",
+      "git_blob": "d37bbdf0a293a9cb4b8c1f3929de0eca64d518e5",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs",
+      "bytes": 15080,
+      "sha256": "a6e4d1aa92920b0bfd6aa08ab7caf4d58c57727be714f519340001a0dcfa15d1",
+      "git_blob": "69c76a3fe8bed05d9e898f1ee8db62dd6d3ccf16",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    },
+    {
+      "file": "sources/codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+      "repo_source_path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+      "bytes": 13450,
+      "sha256": "433125809dd7a9d0c3d0c24c75f92927944f27f46839d462fd757dd1205f6e57",
+      "git_blob": "36826c6d2397af4f2c87ca94ecfdaa0dcafe33eb",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "SOURCE_FETCH_PROOF.json + local full bytes/hash check"
+    }
+  ],
+  "raw_source_count": 50,
+  "raw_source_total_bytes": 1554765,
+  "raw_source_publication_note": "Already-existing original blobs in fixed source commit. Local exact copies retained for review; publication can reference pins without duplicating all originals into continuation.",
+  "git_readback_evidence": {
+    "file": "GIT_READBACK_EVIDENCE.json",
+    "bytes": 21719,
+    "sha256": "005f72bf13ab2ea1693ffb0a950a89f1da4005d0e82feb4206aff36e5a5d0187",
+    "git_blob": "aa1af64149a64b8d3b266b65d32cb2aecbade0cc",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob + full fetch_blob equals exact generated local content"
+  },
+  "payload_manifest": {
+    "file": "PAYLOAD_MANIFEST.json",
+    "bytes": 15952,
+    "sha256": "9e7f8b5eceddc569ff91490276ae9fac46e46dc0e8d0a7098fb8792411ffb0ad",
+    "git_blob": "8496523c0d69449d3fa89e4ae353cfa4dae6fe48",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob + full fetch_blob equals exact generated local content"
+  },
+  "history": {
+    "file": "SCOPE_AND_HISTORY_ZH.md",
+    "bytes": 2813,
+    "sha256": "3ed181bd0d57e5c2bda358ca428720171e114014e57623dc30531358df90919c",
+    "git_blob": "64fe7f743a0ebca736fa3f1bfef14f2866acb38b",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+  },
+  "metadata_preparation_errors": {
+    "initial_byte_verification_failure": {
+      "stage": "local original byte verification",
+      "error": "Path('.') parent resolved as '.' so prior CURRENT_COVERAGE lookup failed; no SOURCE_IDENTITIES written",
+      "source_executed": false,
+      "fix": "resolve metadata root absolute before taking parent"
+    },
+    "proposal_materialization": {
+      "file": "PROPOSAL_MATERIALIZATION_HISTORY.json",
+      "bytes": 240,
+      "sha256": "ee81daef9f452cef122e725622d410d49a2028e103f4469e9d03f2744f427f86",
+      "git_blob": "a6e53cc546c76168047305cb194b53e7af6ae702",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "oversized_payload_transfer": {
+      "file": "METADATA_TRANSFER_HISTORY.json",
+      "bytes": 280,
+      "sha256": "c7393b41e5c75fc4e9c2727e93ad4775b2ab526c97cd7a9111457d14df80885d",
+      "git_blob": "933337bda9e2e13508870b3f394b8f20369fd646",
+      "normal_full_fetch": true,
+      "full_content_equal": true,
+      "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices"
+    },
+    "bounded_followup_read_chunks": 39,
+    "all_final_chunks_complete": true
+  },
+  "next_scope": {
+    "file": "NEXT_SCOPE_PLAN.json",
+    "bytes": 10683,
+    "sha256": "5c396bc180cc4b0a0ee4db7f23fdbf0c91b292be70489baf7618b1d9935ba678",
+    "git_blob": "6b395e73b01c085fb633f64130fee98a23c443ab",
+    "normal_full_fetch": true,
+    "full_content_equal": true,
+    "proof": "Normal immutable create_blob SHA equals local Git identity; normal fetch_blob structured full content equals complete local bytes transferred in bounded verified JSON slices",
+    "proposed_unread_paths": 50,
+    "proposed_unread_bytes": 696936,
+    "composition": "16 memory SQL migrations + 33 remaining memory test/support sources + TERMINAL_RECONCILIATION.md",
+    "semantic_credit": 0
+  },
+  "scope": {
+    "static_source_review": true,
+    "metadata_only_execution": true,
+    "repository_imports": false,
+    "ast_or_compilation": false,
+    "project_tests": false,
+    "science": false,
+    "h_or_cloud": false,
+    "git_ref_updated": false,
+    "published_commit": null,
+    "whole_repository_complete": false,
+    "all_scientific_blockers_closed": false,
+    "production_qualified": false
+  }
+}

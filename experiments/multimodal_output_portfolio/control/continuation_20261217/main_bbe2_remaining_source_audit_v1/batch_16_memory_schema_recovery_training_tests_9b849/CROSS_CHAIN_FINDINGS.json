@@ -1,0 +1,210 @@
+[
+  {
+    "id": "F16-01",
+    "status": "static functional withdrawal-boundary defect; no execution or reproduction",
+    "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "claim": "Federation active grant revision1024 is admitted by Rust but its revocation needs1025 and is rejected both in code and in schema. All16 migrations read; no later federation terminal slot added. Separate shared-experience explicitly reserves1025 for revoked only.",
+    "references": [
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+        "git_blob": "d0206ac0170cb3a17fd769f5e734983d596c5788",
+        "ranges": [
+          [
+            319,
+            418
+          ],
+          [
+            421,
+            440
+          ]
+        ],
+        "previously_full_read_in": "batch15",
+        "bytes": 44558,
+        "sha256": "fb272150996effa2f7374a0f90f814fd445859fae368c3735c55e62068440b5f",
+        "source_lines": 1241
+      },
+      {
+        "path": "codex-rs/hepta-memory/migrations/0002_memory_federation.sql",
+        "ranges": [
+          [
+            1,
+            42
+          ]
+        ],
+        "git_blob": "6d1ea6616147946a906ff99ce7a15ea311ab9d49",
+        "bytes": 2020,
+        "sha256": "f66233bd93449442a484b0a64b85755b80b9a6dfbaf6382bbca615d48ca6d325",
+        "source_lines": 45
+      },
+      {
+        "path": "codex-rs/hepta-memory/migrations/0015_shared_experience_use.sql",
+        "ranges": [
+          [
+            1,
+            22
+          ]
+        ],
+        "git_blob": "7aba239af63d28dc9c357d1a16e7f34fdb2b5dcc",
+        "bytes": 1875,
+        "sha256": "315941f36c22815c3fd8874783e90cc7d0e104ff988b973462353e53e22bb59b",
+        "source_lines": 30
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_federation_tests.rs",
+        "ranges": [
+          [
+            1,
+            536
+          ]
+        ],
+        "note": "No revision-boundary or recovered-generation case",
+        "git_blob": "c9488e979b089f27bec79da150477a2367709473",
+        "bytes": 18338,
+        "sha256": "c1051a6438f6bf5ef7431ca85692d2f143be012b1f071105893b1d8b7fc9e0e5",
+        "source_lines": 536
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/shared_experience_tests.rs",
+        "git_blob": "301fd1e8f94d29f8cf661cd192be4c737f85fd5b",
+        "ranges": [
+          [
+            273,
+            365
+          ]
+        ],
+        "note": "Separate shared-experience policy has an explicit last-active→reserved-terminal regression test; this does not cover federation",
+        "bytes": 17328,
+        "sha256": "4fd1ecd1599bbac36c8872309c56db5abb0bac23a4cce83b7a89e553d32b6882",
+        "source_lines": 512
+      }
+    ],
+    "repair_boundary": "Keep ordinary grants bounded and preserve exact owner/scope/CAS. Add explicit terminal capacity through a forward migration and decoder/readback compatibility for already-existing revision1024 grants; do not edit applied migration002 or guess terminal success. No implementation written in Batch16 yet."
+  },
+  {
+    "id": "F16-02",
+    "status": "static functional read/write capacity mismatch; no execution or reproduction",
+    "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "claim": "Three persistent journals have accepted-read limits without matching write preflight: lease4096, compact4096 and logical-turn registry16384. Normal append may commit above the accepted read limit then later read/reopen reports Corrupt. Compact/registry fetch_all also materializes before testing the bound; lease reader uses one sentinel row.",
+    "references": [
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "git_blob": "d03eba4c798aca46e143877ec2888d616b86f0d7",
+        "ranges": [
+          [
+            591,
+            615
+          ],
+          [
+            3412,
+            3484
+          ],
+          [
+            3503,
+            3527
+          ]
+        ],
+        "previously_full_read_in": "batch15",
+        "bytes": 207567,
+        "sha256": "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e",
+        "source_lines": 5505
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+        "ranges": [
+          [
+            2653,
+            2700
+          ],
+          [
+            2879,
+            2953
+          ]
+        ],
+        "note": "event/outbox writer test; lease fixture itself commits4097/4098 before checking read rejection",
+        "git_blob": "38195d147db10f80c5f8cda1914c58df3b6c52a1",
+        "bytes": 102753,
+        "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+        "source_lines": 2953
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+        "git_blob": "d1df7666558cd87e21bd7ad75adddb5f508671aa",
+        "ranges": [
+          [
+            440,
+            507
+          ]
+        ],
+        "previously_full_read_in": "batch15",
+        "bytes": 49057,
+        "sha256": "fbc5a729fba82faf5e35c61c27d86e2291cb53efcd81edf8342193099358a100",
+        "source_lines": 1221
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/compact_persistence.rs",
+        "git_blob": "fbd8d823566143effbf05979641a4fc1dba7fbc3",
+        "ranges": [
+          [
+            442,
+            466
+          ]
+        ],
+        "previously_full_read_in": "batch15",
+        "bytes": 30128,
+        "sha256": "3bd7b105258367520344b7ce158621a094fa03a6a51a184740d2623463d66eaf",
+        "source_lines": 792
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_compact_executor_tests.rs",
+        "ranges": [
+          [
+            1024,
+            1306
+          ],
+          [
+            1514,
+            1645
+          ]
+        ],
+        "note": "ignored stress stays <=4000/3000; not boundary write coverage",
+        "git_blob": "ea45275a1032ab046bd1298c864008c00ede04a0",
+        "bytes": 77704,
+        "sha256": "7c2f82651f2386ada60282779d3b42b6061bcc4e06f5f7d2a62701cb804b1d50",
+        "source_lines": 2115
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+        "git_blob": "b57ffd9f857228656f0a196dae55800f63c7a3ce",
+        "ranges": [
+          [
+            595,
+            655
+          ],
+          [
+            1254,
+            1393
+          ]
+        ],
+        "previously_full_read_in": "batch15",
+        "bytes": 74742,
+        "sha256": "7324dc06d12bf28e0e12734ef59cb4ef05f452ba593e26ac5763d8ecf2148a15",
+        "source_lines": 1923
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/logical_turn_registry_tests.rs",
+        "ranges": [
+          [
+            1,
+            776
+          ]
+        ],
+        "note": "No16384-row admission boundary test",
+        "git_blob": "5239e62b8a6e5d6d598787d09b9359b277c66e31",
+        "bytes": 27289,
+        "sha256": "d7f861d81b4a2d9c2807a82a1cd9c7250f69e94631dde97445c43726a5b8fb75",
+        "source_lines": 776
+      }
+    ],
+    "repair_boundary": "Check projected writes within the existing transaction before inserting any row; reserve complete next transition/terminal capacity (registry takeover adds two rows; compact operations can need later settlement/rehydration). Keep read rejection for invalid/oversized history; return explicit capacity exhaustion for normal writes without changing head/unknown/fence. Existing over-limit stored history requires separately specified verified recovery/migration; no deleting evidence or silently raising limits. New explicit journal generation must preserve old history and authorization. No patch or test executed."
+  }
+]

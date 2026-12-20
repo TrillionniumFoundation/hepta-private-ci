@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.root.endpoint-repair-v1.metadata-failure",
+  "original_tool_result": {
+    "chunk_id": "b24aaa",
+    "wall_time_seconds": 0.158765473,
+    "exit_code": 1,
+    "original_token_count": 41,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 11, in check\nAssertionError: 36 unchanged entire function blocks\n"
+  },
+  "science_started": false,
+  "scientific_source_modified": false,
+  "diagnosis": "Function-splitting metadata checker included different trailing separator blank lines in gradient_check/export_head; fixed metadata comparison only."
+}

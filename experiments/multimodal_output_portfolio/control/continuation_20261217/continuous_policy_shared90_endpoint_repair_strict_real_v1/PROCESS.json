@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.shared90-endpoint-repair-strict-real.v1.process",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-I' '-B' '-u' '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/certify_repair_heads.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/certify_repair_heads.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/INPUT.json",
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/certify_repair_heads.py",
+    "bytes": 85666,
+    "sha256": "cc2ce02542a74c24b98bf799ae2e8b859023b4184303bf9baabcb0328cb40a2b",
+    "git_blob": "a968e99058132a075f02f94044e90758c4712e31"
+  },
+  "input": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/INPUT.json",
+    "bytes": 3238,
+    "sha256": "947e0794f5646193e568d0775030c752cf2466a6ff109bd74f53002eca44fe52",
+    "git_blob": "d21ee7f96562d5c413576e3b50e4df9e10f12873"
+  },
+  "input_index": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/INPUT_FILES.json",
+    "bytes": 17195,
+    "sha256": "6f67070b962065ac900c4d1e897b81bcd50f5786897e3fc5425cc53202f167e4",
+    "git_blob": "9645a95353763169db949242f9fc16b7906ee282"
+  },
+  "kernel": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_rational_interval_kernel_v1/interval_kernel.py",
+    "bytes": 22994,
+    "sha256": "4d99b028963a3be3fa3b4618c036770d6e104c338300b83607328dd631e3da02",
+    "git_blob": "23acc5a0836c30f120d49f42b137cc8a1a41783b"
+  },
+  "repair_root_normal": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/ROOT_NORMAL.json",
+    "bytes": 53424,
+    "sha256": "3436576b29e4a1ba6666c911221fda340dc6b724898d786518e02ca3fecd07f2",
+    "git_blob": "9e922d09e1b4ce12ea17de238d3b698af1d2b397"
+  },
+  "latest_strict_root_normal": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/ROOT_NORMAL.json",
+    "bytes": 10497,
+    "sha256": "5012bdfcc9ec413773de718760466143449d08c0599c6caaa0d7b85e92b1bd38",
+    "git_blob": "46c215bbd53079c7181d83bd4373553871f81e18"
+  },
+  "actual_roles": [
+    {
+      "role": "A",
+      "meaning": "A_mean_recommendation",
+      "origin": "repair_v1",
+      "head_index": 3,
+      "offset": 1380,
+      "bytes": 460,
+      "sha256": "940257de0136ed147af3959d99518aef3b72c14eb39627803a3eda7751036c31"
+    },
+    {
+      "role": "B",
+      "meaning": "B_best_NDU_among_mean_full_menu",
+      "origin": "repair_v1",
+      "head_index": 3,
+      "offset": 1380,
+      "bytes": 460,
+      "sha256": "940257de0136ed147af3959d99518aef3b72c14eb39627803a3eda7751036c31"
+    },
+    {
+      "role": "C",
+      "meaning": "C_NDU_recommendation",
+      "origin": "repair_v1",
+      "head_index": 21,
+      "offset": 9660,
+      "bytes": 460,
+      "sha256": "e74b9c8637ea55f527c4a56596e6f2db00a2a13315009fdb386757bb7f8afde0"
+    }
+  ],
+  "input_role_count": 49,
+  "pinned_input_bytes": 4897033,
+  "source_input_index_and_all_inputs_bytes": 5003132,
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/actual_one",
+  "runtime_python": "3.12.16",
+  "normal_success_status": "COMPLETE_ENDPOINT_REPAIR_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT",
+  "required_outputs": [
+    "ADMISSION.json",
+    "ROLE_A.json",
+    "ROLE_B.json",
+    "ROLE_C.json",
+    "COMPARISONS.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "all_roles_all_profiles_even_if_quality_fails": true,
+  "only_quality_eligible_roles_can_improve_lower": true,
+  "latest_three_profile_bounds_never_reset_to_ancestral_bounds": true,
+  "all69_original_and_repaired_candidates_retained": true,
+  "all35_mean_and35_NDU_family_memberships_retained": true,
+  "all8_output_bytes_and_actual_normal_exit0_required": true,
+  "no_new_solver_Torch_H_or_original_project_imports": true,
+  "no_automatic_replay": true,
+  "no_menu_or_precision_extension": true,
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1/WORK_BUDGET.json",
+  "exact_parameters_are_not_original_Torch_execution_words": true,
+  "current_process_or_new_proof_not_claimed": true
+}

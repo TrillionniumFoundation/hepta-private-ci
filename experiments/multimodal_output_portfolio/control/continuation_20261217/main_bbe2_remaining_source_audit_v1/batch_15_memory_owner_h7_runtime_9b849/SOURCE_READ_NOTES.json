@@ -1,0 +1,607 @@
+[
+  {
+    "path": "codex-rs/hepta-memory/src/lib.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Actual crate root includes cognitive SQLite/read/write/adapter/runtime, H7 feedback/artifact/trajectory, local outbox/compact/saga, production_writer and source target modules; exposes the durable error/store/lease/verifier/writer types that Batch14 facade delegates to. Explicit qualification/local/shadow authority markers and existing test module wiring are exported; names alone do not establish runtime availability or production qualification. Unlike the orphan cognitive-store facade, this backend module tree does include production_writer.",
+    "references": [
+      "13–49",
+      "123–159",
+      "175–240",
+      "258–450",
+      "452–533"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_canonical_identity_memo.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Per-historical-verification memo caches only pure expected canonical entity/relation identities using full owner/scope/ordered input strings; every supplied stored identity is compared on every row. Caps1024 entries,1024 key payload bytes,256KiB retained payload; misses recompute and never relax acceptance. Cache does not retain trust decisions or successful verification. Payload cap explicitly excludes allocator/process RSS. Functional integrity optimization only, no cryptographic hardness or cryptanalysis assessment.",
+    "references": [
+      "1–12",
+      "25–38",
+      "51–181",
+      "183–215"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_compact.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Local-development validation-only compact handshake constructs digest-bound parent/fence/lease, protected refs, summary/loss and checkpoint; validate_against compares exact current fence/range/revision/state then returns a read-only decision, while rehydration is separate NotStarted plan. It neither acquires lease/CAS nor admits summary as fact. Deserialized payload validation here rechecks schema/lease identity/no-fact/no-protected-loss but does not repeat every constructor constraint (e.g. loss report reconstruction and all field bounds); downstream durable admission must be traced before asserting any accepted-product gap. No model summary computation or NDU optimization.",
+    "references": [
+      "10–15",
+      "123–167",
+      "196–274",
+      "289–399",
+      "433–485"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_fact_digest_batch.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Bounded SQLite fact-history transport owns one verification transaction, keyset-pages32 fact-set headers, groups batches toward4096 declared rows while preserving legitimate single historical sets up to10000 entities/50000 relations. Queries retain original exact rows and extra-row count mismatch detection, then caller performs original digest/identity/citation checks. Legacy empty sets retain their special path. No successful trust decision is cached and this is not KG extraction or model computation.",
+    "references": [
+      "1–32",
+      "35–150",
+      "152–186",
+      "194–287"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_fact_set_digest.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Generic borrowed-field fact-set framing preserves complete domain/memory revision/content/extractor/source/count/entity/relation field order before SHA256 digest output. It removes ownership copies without changing wire payload semantics; caller must provide canonical fact ordering. Functional digest compatibility only, not source authentication, scientific quality or cryptographic analysis.",
+    "references": [
+      "10–55",
+      "58–104"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_path.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Legacy store helper canonicalizes existing path and requires exact OS component identity; Windows additionally rejects any ancestor reparse point while accepting equivalent drive/UNC verbatim namespace spellings. Explicitly not descriptor-bound recovery guard; no lifetime/current owner guarantee follows from a path-spelling check alone.",
+    "references": [
+      "1–60"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Durable SQLite owner backend is wired from lib. Ordinary open explicitly lacks independent current-cut witness; recovery requires separate authority path. Opens shared lifetime lock, validates migrations/exact schema lineage, owner and scope, declared fact sets, citations/validity, current projection receipts, immutable fact/FTS content and V2 graph semantics. bounded_limit deliberately adds one to detect cap overflow; legacy projections with all V2 fields absent are retained but cannot drive digest-bound expansion; partial V2 receipt rejected. Close consumes a handle and awaits shared pool close before recovery handoff, with other handles required dropped. Source append binds exact idempotent content, observed time and owner/scope. Atomic active DB pointer publication uses sync and rename; these integrity checks are not independent rollback proof or learned semantic truth.",
+    "references": [
+      "315–365",
+      "383–487",
+      "564–831",
+      "833–934",
+      "967–1488",
+      "1505–1512",
+      "1547–1689"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Recovery is an exact CURRENT logical cut with independent host retention/authentication; capture on a suspect backup cannot establish trust. External authority verifier and lease are checked, revoked disposition rejects before filesystem work. Writable recovery retains exclusive guard, copies retained-descriptor SQLite bytes into fresh generation, checks schema/cut/integrity, checkpoints/reopens and rechecks, then publishes pointer. Failed ambiguous pointer publication remains Indeterminate and retains possibly-active generation. Logical caps (262144 rows,128MiB,2MiB row,1MiB schema) do not imply physical integrity-scan latency. No auto witness save, grant, repair, migration or unanchored fallback; this module supplies persistence/recovery primitives, not a learned memory or NDU objective.",
+    "references": [
+      "1–11",
+      "54–75",
+      "95–281",
+      "284–349",
+      "362–438",
+      "444–619"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_read_only.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Read-only cold-image recovery exposes only anchor and bounded Lane C projection, with no writer conversion or pool escape. Host must independently authenticate a CURRENT cut and discard historical handle after live revocation. Requires cold source without WAL/SHM/journal, bounded retained-descriptor copy and exact full logical cut plus integrity check; current backend Unix only. Reads designated original cognitive.sqlite3 cold image, not a live active-generation resolver; this is historical admission rather than live authorization or model execution.",
+    "references": [
+      "8–37",
+      "40–61",
+      "62–120"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_memory_store.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Memory create/revise/forget are real SQLite BEGIN IMMEDIATE transactions with scope authorization, append-only revisions, exact expected-head CAS and no resurrection of tombstoned memory. Every revision requires 1..32 unique existing source revision-1 citations with same owner/scope. Legacy path explicitly publishes an empty KG fact-set and refreshes projection in the same transaction, not extracted semantic facts. remember/correct require caller-supplied Verified+Active enum, while actual user intent/truth must be established upstream; no model or fact-verification inference here. Decode rechecks content digest and preserves history/citations. Forget writes a tombstone, not deletion of historical evidence.",
+    "references": [
+      "31–95",
+      "97–235",
+      "271–291",
+      "301–430",
+      "433–531"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Atomic structured-memory writer appends exactly bound source, creates/CAS-revises/tombstones memory, persists canonical caller-supplied KG fact set and refreshes scope projection in one transaction. New facts limited 64 entities/128 relations with canonical tokens, unique keys and declared endpoints; nonempty facts require Verified+Active state. No entity/relationship inference or model invocation despite intelligence name. All-history reopen independently recomputes canonical IDs and fact digest using bounded memo/batched reader; current active supports with same entity ID must agree in type/label. Legacy-pre-G3 empty branch is explicit, distinct from no writer execution; exact source and single writer-owned citation binding are enforced.",
+    "references": [
+      "30–49",
+      "83–299",
+      "301–499",
+      "502–690",
+      "693–769",
+      "772–863"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "KG backend builds complete exact-scope graph from verified active heads, retaining source support and immutable revision history. Historical generation reconstructed from last trigger per memory at/before generation, avoiding whole-graph duplication. Canonical supports must agree on node shape; edge confidence is unconditionally ProbabilityQ32::ONE, hence a structural adapter value rather than estimated truth/quality/transition probability. Source vector includes cited-source frontier only; standalone uncited append deliberately does not invalidate graph cut, while Lane C separately fences all sources. Writes bounded 10000 heads/nodes,50000 edges and10000 scopes, canonical V2 publication receipts/storage mode then exact-generation CAS inside transaction. No neural embedding, graph learning or NDU optimizer. Test-only crash rendezvous is cfg(test), not production stall.",
+    "references": [
+      "50–90",
+      "133–255",
+      "258–532",
+      "534–709",
+      "731–1110",
+      "1113–1210"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Lane C acquires one SQL read transaction with immutable revision ancestry, citations, scope frontiers and current verified/valid heads while retaining tombstones. SQLite schema lacks kind discriminator, so every admitted record projects as Fact; richer MemoryKind contracts do not imply persisted kind support. Whole snapshot caps16384 revisions/65536 citations/65536 sources. Paged path allows512 heads and16384 ancestry/65536 citations per page; continuation binds global frontiers, ordered full head digest and observation timestamp. It rescans every scope head in1024-row batches per page, so bounded page payload is not constant total work/latency. Pages are DENY_ALL; digest-only historical snapshots need current revalidation and host-clock/context lease(positive≤300s) binding, not fresh authorization on their own. No source payload or model encoding leaves this module.",
+    "references": [
+      "1–53",
+      "66–172",
+      "187–256",
+      "259–431",
+      "433–661",
+      "663–870",
+      "873–971"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Retrieval runs SQL snapshot-bound lexical BM25, entity, generic one-hop, recency, and typed causes/procedure/contradiction channels, at most32 per channel and4 final owner results. Integer reciprocal-rank fusion uses sum floor(1e6/(60+rank)), not trained utility or probabilistic optimal portfolio. Typed graph channels select persisted relation labels; names do not establish causal identification. Legacy graph without V2 canonical receipt remains lexical/entity-only. Revalidation of attachment set happens in one transaction across heads, content, verification/lifecycle/validity, citation sets and KG generation/digest, avoiding cross-generation physical-send attachment. Source hashes recomputed when content read; retrieval itself does not attach to model request or call encoders. Owner exhaustion includes channel exhaustion and discarded candidate count, supporting honest federation completeness.",
+    "references": [
+      "41–88",
+      "198–386",
+      "414–611",
+      "614–779",
+      "781–1009",
+      "1061–1136",
+      "1159–1195"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Optional observation API resolves up to7*32 generator outputs in one owner snapshot before preserving original top4; records exact top4 omissions and per-channel conservative exhaustion. rows>=limit means LimitReached without asserting extra rows; graph exhaustion is only relative to bounded entity seeds. Digest-only observations are not registered wire/ModulePort contract, authority, external completeness or delivery proof. Seven channel sequence and RRF tie-breaking are deterministic; eligibility/head match checked after ranked generation. No additional search expansion or learned scoring.",
+    "references": [
+      "1–25",
+      "41–163",
+      "166–298",
+      "301–343"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_federation.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Federation has persistent grant/revoke events, exact owner/consumer/workspace binding, generation+revision CAS and bounded lifetimes31days/128 capabilities/1024 revisions/16 sources. Retrieval validates capability before/after owner read and revalidates attachment batch in one memory snapshot; recall-set convenience API skips unavailable readers, truncates top4 and does not itself provide external completeness. Dynamic discovery timeout2s and128 owner layout cap remain heuristic coverage boundaries. CONFIRMED STATIC RECOVERY INTEGRATION MISMATCH: discovery hardcodes cognitive_1.sqlite3 (38,575), capability revalidation reads retained pool (762–812), while cognitive_store_recovery publishes a new recovered generation and leaves predecessor untouched. No current active-generation check/refresh in this file, so recovery+live federation compatibility is unproven and requires coordinated owner-generation handling; no runtime reproduction, deployment assertion, or exploit attempted. Legacy static readers cloned into current_readers are likewise retained. Recovery default feature disabled per Batch14, not grounds to claim live impact.",
+    "references": [
+      "31–38",
+      "278–558",
+      "566–619",
+      "636–813",
+      "823–983",
+      "1137–1222",
+      "cross:cognitive_store_recovery.rs161–269",
+      "cross:cognitive_store.rs1547–1689"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/compact_persistence.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "CompactPersistenceJournal is a contract-only in-memory append-only state machine; no file I/O or KG/production authority. v2 events bind full authority/owner/generation/token epoch, exact checkpoint and parent identity; reopen replays contiguous states/digests. Pending→Committed or Indeterminate→reconciled terminal is enforced; rehydration is idempotent metadata bound to committed checkpoint, not semantic reconstruction. Intent calls CompactCheckpoint.validate_against; checkpoint_digest calls rehydration_plan, so constructor-vs-deserialized payload admissibility still depends on same lower-level validators, to be checked with actual executor. No automatic model summarization or utility-constrained compaction.",
+    "references": [
+      "1–31",
+      "151–279",
+      "281–440",
+      "465–595",
+      "597–759"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_compact_executor.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "LocalCompactExecutor persists actual compact journal metadata in shared cognitive SQLite BEGIN IMMEDIATE with full replay and optional live lease revalidation in same write transaction. Bound lease identity/head/epochs/expiry checked every mutation; historical rows remain auditable after lease release. Unbound compatibility path is explicitly local/shadow, no production authority. Rehydrate only persists acknowledgement and returns a plan; it never reconstructs KG, calls provider, schedules or compresses content. Store-wide reopen audits all journal rows independent of owner predicate. Potential boundary to validate with migration constraints: MAX_JOURNAL_EVENTS4096 checked after load, while mutate/insert_event show no post-mutation event-count guard; cannot conclude persisted over-limit acceptance until schema/other call paths reviewed. Deserialized checkpoint constructor-vs-validator checks remain lower-level contract issue, not a demonstrated production exploit.",
+    "references": [
+      "1–8",
+      "43–95",
+      "98–224",
+      "230–426",
+      "439–483",
+      "485–751",
+      "804–1091",
+      "1093–1221"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_compact_hooks.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Opt-in qualification-only bridge persists pre hook local Applied intent, then post Pending→compact intent/commit→rehydration witness→local Applied; no automatic registration, production promotion, scheduler or outbox dispatch. Uses bound local store/fence/lease, exact checkpoint identity, explicit existing-Indeterminate refusal and replay detection. Included test reads confirm intended three compact events and changed-payload rejection but was not executed. Failure-semantics review needed: post target performs several separate durable mutations then maps any LocalCompactExecutorError to TargetRejected and attempts lease.reject; this source has no explicit differentiation of ambiguous commit vs pre-commit rejection, despite unknown-outcome prose. Do not treat that as proven external effect corruption; scope is local metadata and other reconciliation consumers still to audit.",
+    "references": [
+      "1–31",
+      "101–167",
+      "169–289",
+      "293–326",
+      "338–470"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_policy.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Typed closed-world policy permits only explicit local qualification witness write: schema/namespace, qualification_only/caller_zero/writer enabled required; all automatic lifecycle/production/provider/KG/routing/effect flags rejected. Public fields are diagnostic contract and callers must invoke validate; not itself production authority. Included tests assert each denied flag, not executed.",
+    "references": [
+      "1–12",
+      "52–132",
+      "134–174"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/memory_admission.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Model/summary/tool candidates persist Provisional with empty KG facts; promotion requires active provisional head, unchanged content, expected revision CAS and explicit-memory-directive source. Evidence only binds exact content bytes and is explicitly neither signer nor external authority/truth verification. origin is a supplied receipt label, not independently inferred. Functional API size mismatch: candidate accepts64KiB while MemoryAdmissionEvidence::from_bytes accepts1..256 bytes and verification expects content digest; normal from_bytes(content) constructor cannot promote longer candidate content, though public evidence fields permit separately supplied digest. basis constructor checked but verification only compares digest and basis is not persisted by this module. Tests cover short candidate/provisional→verified and repeat rejection, not long evidence range; tests read only.",
+    "references": [
+      "1–7",
+      "27–100",
+      "115–233",
+      "235–314",
+      "316–465"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/neuron_proposal.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "H5 neuron proposal is a pure deterministic shadow seam over caller-supplied bounded bps features, not neuronal forward/backprop or base-model training. At most32 features, integer mean minus supplied baseline clipped±500bps; zero means explicit abstain. confidence=min(10000,abs(raw_delta)+50*min(sample_count,100)) is a heuristic, not calibrated probability/statistical confidence. Only six enumerated parameters at three existing positions; no topology/model-weight/authority/effect change. Digest binds sorted feature input and proposal; validation forbids execution/production flags. Tests cover order invariance/clipping/abstain/enum boundary, not actual learned quality; read not executed.",
+    "references": [
+      "1–24",
+      "26–195",
+      "215–294",
+      "306–395",
+      "397–504"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/h7_runtime.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Normally compiled H7 runtime remains local_qualification_only in-memory registry. Trajectories require contiguous same-fence events and reject external effects; reward and safety flag are supplied observations. Evaluation simply averages integer event reward and ANDs safety flags, no counterfactual policy learning or NDU recursion. Artifact contains trajectory/evaluation identities, generation and boundary flags, no model parameter payload; reload/rollback advances registry state under approval/CAS, not live model reload. Signed path delegates independent verifier and OPE binding; legacy approval is qualification-only. Rehydrate validates all linked digests and active generation provenance; further trajectory mutation requires corresponding evaluation/linked artifact treatment, not automatically re-training. Tests exercise registry lifecycle, not full multimodal model.",
+    "references": [
+      "1–10",
+      "29–184",
+      "186–268",
+      "270–440",
+      "463–620",
+      "622–827",
+      "898–1073"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/h7_feedback.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Pure qualification feedback oracle validates exact supplied attempt/lease/action bindings, contiguous predecessor chain after first external parent, idempotent records and credit sum conservation with staged atomic in-memory append. Propensities/support/reward/safety are caller-supplied; bounds/digests do not independently establish real sampling probabilities, causal identification or full support. evaluate computes floor-scaled target/behavior, caps per-record weights, then signed integer Σwr/Σw (truncation toward zero), i.e. clipped self-normalized IS; ips_reward_bps alias is not unnormalized IPS. Every retained record must have in_support=true so supported_count=sample_count and coverage_bps=10000 on success; not population/action coverage. No trajectory product weights, variance/ESS/confidence interval, NDU recursion or optimizer; no standalone validation recomputation from original record data once only H7OfflineEvaluation supplied. Max1024 records and100x cap; cap introduces estimator bias rather than global optimality evidence.",
+    "references": [
+      "1–46",
+      "94–267",
+      "269–336",
+      "392–540",
+      "542–683",
+      "725–937",
+      "944–1024",
+      "1085–1185"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/h7_signed_artifact.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Existing Ed25519 library used for functional artifact signature verification with independently supplied signer/key/epoch, canonical envelope, bounded≤86400s validity, expected runtime generation and predecessor identity. Qualification/effect flags remain denied even when signature succeeds. Full verify binds artifact/evaluation/optional OPE digests; detached signature API intentionally has no bodies and requires caller-owned semantic checks. OPE is optional and verifier has no reward-improvement, NDU, safety-floor or statistical qualification gate; authenticity of envelope is distinct from correctness of reported policy estimate. Tests cover ordinary signature validity, malformed input/expiry/identity/CAS lifecycle but were not run; no cryptanalytic assessment or weakness search performed.",
+    "references": [
+      "1–36",
+      "91–217",
+      "220–373",
+      "395–509",
+      "583–832"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/h7_trajectory_store.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Actual SQLite H7 writer records only qualification lifecycle turn_start/terminal under exact bound local lease+compact fence; validates durable causal predecessor, idempotent last-event replay, immutable payload/projected fields, historical lease and no-after-terminal. Key training integration limit: validator explicitly rejects Feedback, any propensity/support and nonzero reward (252–265); append_bound always invokes it (416). Thus current durable producer cannot supply the general nonzero-reward/propensity records accepted by pure h7_feedback oracle. No provider/model weights/KG/policy action or production authority. Recovery read permits active-expired lease solely for observation; expired terminal witness crosschecks lease/event/outbox/compact/trajectory within transaction and grants no successor/dispatch. Capacity16384 row guard exists but admissible lifecycle shape is at most2 rows, so not the compact4096 boundary issue.",
+    "references": [
+      "1–47",
+      "82–294",
+      "321–378",
+      "406–542",
+      "565–693",
+      "695–1018",
+      "1079–1353",
+      "1355–1580"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/intuition_shadow.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Pure H6 shadow helper over at most 16 caller-provided candidates. Filters allowed mode, risk and evidence-ready boolean before descending supplied score and ascending candidate-id tie break; suggested confidence_bps equals supplied score_bps, not calibrated model confidence. Snapshot/policy are bound digests, not fetched or validated semantic state. validate_against recomputes deterministic decision; validate alone checks envelope/binding digest/negative authority but not candidate derivation. No model, training, NDU objective, live routing or effect capability. Tests statically read, not executed.",
+    "references": [
+      "1–220",
+      "264–333",
+      "350–414",
+      "477–613"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/framing.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Shared length-prefixed SHA256 framing and platform-aware workspace path identity. Unix raw OS bytes, Windows UTF-16 LE, fallback lossy text. workspace_binding_digest feeds the finalized inner hash to Sha256Digest::for_bytes; preserve exact existing wire identity. The helper itself does not canonicalize paths or establish current filesystem authority. Review is functional interoperability only; no cryptanalytic work.",
+    "references": [
+      "1–44"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_atomic_witness.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Explicit local-development atomic Rehydrated compact witness writer. Validates same store, exact lease/generation/fence/head/epoch/expiry, rechecks live lease and both journals under BEGIN IMMEDIATE, appends at most one witness, commits, and returns bound receipt. Leaves lease release to host. Fault API is local transaction rollback qualification. No actual rehydration, KG writes, external effects, provider invocation or lifecycle registration; does not close an external execution/learning path.",
+    "references": [
+      "1–59",
+      "165–304",
+      "306–356"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_turn_binding.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Local qualification identity envelope only. from_handles checks exact store/lease/fence/head/epoch/expiry identities without I/O; validate reconstructs identities, verify_current additionally reads current lease. Rejects legacy unbound handles and process-local auto-compact turn IDs. No contributor registration, lease acquisition, event append or production authority. Physical mutations must independently recheck in their transaction; this preflight alone is not atomic with arbitrary later use. Inline tests read only.",
+    "references": [
+      "1–31",
+      "77–233",
+      "236–301",
+      "308–444"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/logical_turn_registry.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real local-qualification logical-turn identity/physical-attempt registry under BEGIN IMMEDIATE. Full identity/attempt/lease chains, exact replay retaining durable expiry, first reservation plus bound lease, and one-winner expired-zero-evidence takeover with fresh physical identities and atomic old rollback/new winner. Current terminal lease conflicts; read-only inspection is explicitly not dispatch/takeover authority. Zero local rows and expired TTL are not process death proof. No scheduler/provider/KG or production authority. MAX_REGISTRY_ROWS=16384 is checked after full fetch in load_attempt_chain; append_attempt and takeover do not visibly enforce post-append cap in this file. Treat append/read capacity coherence as an unresolved integration review until schema/constraints are read, not a reproduced incident. No NDU/training.",
+    "references": [
+      "1–52",
+      "372–699",
+      "701–861",
+      "961–1235",
+      "1253–1573",
+      "1591–1642",
+      "1817–1923"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_memory_saga.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real qualification-only Pending/Applied/Rejected/Revoked local saga; outbox transaction and provisional CognitiveStore target transaction are deliberately separate, not 2PC. Retries adopt only exact current provisional candidate or exact tombstone/revision/citation/source bytes; failed Applied append can recover concurrent committed outcome. Queued tombstone retries re-admit immutable payload before target. Payload omits a separate source-content digest, but this is NOT an independent content-binding defect: target memory_admission.rs 252–255 requires source.content exactly equals reason bytes, and reason_sha256 is bound. Revocation only changes pending local outcome and is not target rollback/removal; no promotion, shared KG, external dispatch, training or NDU. Inline crash-window/replay/source-drift tests read, not run.",
+    "references": [
+      "1–43",
+      "148–404",
+      "406–704",
+      "732–835",
+      "837–1333",
+      "cross:memory_admission.rs252–255"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real append-only local lease/event/outbox/OperationIntent SQLite seam. Distinguishes legacy local/bound/strict host epochs; exact head CAS, current expiry guards, original immutable paired admission; one-shot dispatch claim makes Indeterminate before target, unknown only reconciled. Successor can inherit queued predecessor or reconcile unknown after exact old fence terminal. These records alone never prove external effects; production target lives elsewhere. CONFIRMED INTERNAL FUNCTIONAL MISMATCH: ensure_no_unresolved_outcomes_except filters old-generation events before replaying per-occurrence state, so successor-only indeterminate/reconcile has no admission and advance_outcome_state rejects it, blocking ordinary release after a legal cross-generation recovery. Producer/consumer impact still follows in production_writer full read. Cold verify_operation_ledger does two linear Vec finds per operation plus a SQL lease lookup, O(O*(E+B)) worst-case; 100k capacity is not measured recovery throughput. Event/outbox/operation writes have explicit upper-cap checks; lease append lacks visible MAX_LEASE_ROWS preappend guard while read rejects beyond4096—capacity coherence deferred until schema review. No source/test executed.",
+    "references": [
+      "1–54",
+      "140–189",
+      "464–834",
+      "963–1187",
+      "1197–1351",
+      "1483–1711",
+      "1811–2226",
+      "2338–2537",
+      "2933–3040",
+      "3411–3646",
+      "3751–3925",
+      "4093–4355",
+      "4813–4864",
+      "5424–5505"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/local_lease_outbox_readback.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Crate-private transaction-scoped semantic readback through active original lease owner. Verifies exact event/outbox pair, readable inherited identity, expected topic, current Committed outcome; requires terminal marker same generation/token, exactly admission sequence+1 and previous digest. Explicitly does not itself prove atomic domain mutation; private same-transaction marker checked by production semantic reader. No dispatch, effects or inference.",
+    "references": [
+      "1–96"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_writer.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Genuine production wrapper over local durable journal: independently supplied authority verifier/token, WAL/FULL checks, lifetime file lock, exact active replay or expired predecessor terminalization and successor CAS. Retained live verifier required for sealed cognitive capability; source/memory/KG/projection+intent/commit+private same-tx marker atomic under BEGIN IMMEDIATE. External dispatch requires attached FinalUse target, complete immutable OperationIntent, retryable preclaim then one-shot Indeterminate before target; unknown never resent, target observer default Unavailable. No actual multimodal encoder/model/training or NDU objective. CONFIRMED successor-release integration mismatch from local_lease_outbox guard is reachable through public release1125–1133 after recover_inherited_queued/dispatch/reconcile. Existing takeover test3560–3643 and queued handoff4072–4229 stop at Committed/status/counts without release. Minimal functional repair will preserve full historical state replay and separately filter current-fence touched occurrences; no new authority or weakening of unknown boundary. Tests full static only, including mock AllowVerifier/targets; they are not deployed credentials or runtime quality evidence.",
+    "references": [
+      "1–9",
+      "119–299",
+      "365–515",
+      "528–703",
+      "742–934",
+      "955–1156",
+      "1255–1588",
+      "1591–1918",
+      "2152–2346",
+      "2550–2567",
+      "2603–4230"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Durable per-operation pre-dispatch claim owner: BEGIN IMMEDIATE verifies current active owner fence/ledger, same-live-owner replay, renewable claim, strictly-newer-generation takeover after expiry+bounded exponential backoff, max64 attempts and60s per lease. Entered/Settled cannot be claimed for resend; outer production path independently persists Indeterminate before target. Claim record is coordination metadata, not an effect receipt or scheduler. latest_claim reads and parses only latest row; no complete claim-chain replay validator appears in this file, and reviewed local_lease_outbox store audit validates operation ledger but not this claim table—do not count whole claim-chain semantic audit as implemented without further schema/consumer evidence. No execution.",
+    "references": [
+      "1–181",
+      "183–359",
+      "361–467",
+      "469–630",
+      "cross:production_writer.rs1318–1439",
+      "cross:local_lease_outbox.rs5424–5505"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Private module within production_writer, not missing top-level lib module. Same-transaction marker only inserted by finish_prepared_mutation after source/memory/KG/projection and terminal event before shared commit; readback checks every original receipt field. Explicit API-level provenance, not attestation against arbitrary database-file mutation. Missing marker yields UnprovenHistoricalCommit; generic local journal annotations cannot establish atomic domain commit through these APIs. No model/NDU.",
+    "references": [
+      "1–91",
+      "cross:production_writer.rs69–70,1863–1917"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Nested production writer module serializes destination terminal observation with exact operation/destination/payload bindings into original immutable reconciliation event. Revalidates live authority after awaited target response. Full escaped JSON must still fit existing64KiB event cap; failure leaves unknown state rather than committing unrecorded receipt. Quarantined/NotApplied/Rejected retain distinct typed details but map local state to Rejected. Receipt retention alone is not independent target verification, retirement permission or redispatch authority.",
+    "references": [
+      "1–85"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_reconciliation_cursor.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Nested volatile reconciliation discovery cursor; mutex snapshot Arc identity CAS, weak owner-incarnation+destination scope, finite frozen-upper cycle and at most one wrap per reservation. No mutex across SQL/observer awaits; CAS loser returns no progress, not backlog empty. Shared dispatcher clones retain cursor fairness; direct ProductionDurableWriter::reconcile_target_batch constructs a new default cursor per call (production_writer939–952), so retained-progress guarantees belong to dispatcher/cursor use. SQL reads one operation identity but may scan candidates; no exact runtime bound claimed. Not durable operation authority or scheduler. Tests static only.",
+    "references": [
+      "1–171",
+      "173–310",
+      "cross:production_writer.rs939–952,2279–2346"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Nested exact historical remember commit readback. Prepared serializable query is untrusted coordinates, requires retained live writer, exact owner/same lease and legal generation. Reconstructs original operation/intent, immutable revision1 source+memory, unique per-generation KG receipt and original write digest; demands private same-tx marker. Returned acknowledgement has no source text/current eligibility or retry authority. None means only observed cut, not no in-flight commit. Legal later correction/tombstone does not erase historical acknowledgement. Cold recovery still needs independently authenticated cut. No model/NDU.",
+    "references": [
+      "1–89",
+      "91–196",
+      "197–335",
+      "338–356"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Genuine final-use target appends existing create-only source ledger, not model or memory/KG generation. Reconstructs full OperationIntent semantic identity, scope and owner; exact idempotency/event key; under BEGIN IMMEDIATE checks existing exact row or mismatched identity, predecessor expectation for absent row, append and commit. Target error/commit ambiguity returns Indeterminate. Observer exact byte match yields Applied; different identity Quarantined; unavailable remains unavailable. IMPORTANT TERMINALITY BOUNDARY: observer243–291 maps absence at a read cut to NotApplied, then418–442 exposes it as terminal NotApplied although no operation-specific negative/tombstone witness or in-flight quiescence proof is present in this source. Under an independently quiescent target this is an absence observation; without that assumption the terminal interpretation requires review. Follow exact tests before claiming coverage; do not conflate source append with multimodal output/NDU.",
+    "references": [
+      "1–87",
+      "113–241",
+      "243–291",
+      "294–450"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Unix-only real SQLite destination plus qualification AllowVerifier/fixed test signing fixtures. Three tests statically cover exact duplicate source delivery and semantic mismatch, synchronous predecessor mismatch then absent observation, and actual source commit with simulated lost ACK followed observer-only reconciliation and retained terminal bytes/reopen. They do not exercise absence while a destination call can still finish, nor convert mock verifier into deployed authority. Nested terminal_journal_tests referenced but not credited by this file. Tests not executed.",
+    "references": [
+      "1–262",
+      "264–321",
+      "323–409"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real SQLite tests use authored verifier credentials, not an installed issuer or observed teacher. They cover prepared commit response loss/reopen, historical read after tombstone, same-lease successor historical read without reauthorization, current authority/scope/query mismatch rejection, and rejection of a generic terminal marker lacking the private domain marker. The successor test releases an already-settled predecessor and a successor that has no inherited outcome events; it does not cover the cross-generation inherited-indeterminate/reconcile/release chain. Nested marker_tests is a separate unread file.",
+    "references": [
+      "1–109 authored fixtures",
+      "112–211 committed readback and later tombstone",
+      "213–279 settled-predecessor successor read/release",
+      "281–377 query/scope/live-authority rejection",
+      "379–436 generic marker cannot substitute; nested module"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/recall.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Pure deterministic shadow recall, not embedding inference. It filters typed lifecycle/scope/content binding and lexical Unicode word overlap, scores exact integer overlap/query-token count, then applies item/source/caller-supplied token budgets. max_context_window_ppm is explicitly deferred to the attachment seam and token_count is not a tokenizer result proven here. Raw query/summary text is excluded from observation serialization; secret-like filtering is a heuristic. Candidate semantic framing skips hashing oversize summary bytes and binds their size. Included tests cover stable ordering, limits, typed bindings, serialization omission and existing single/double digest wire identities; tests were read only.",
+    "references": [
+      "25–50 borrowed inputs",
+      "132–205 no-I/O contract and admission",
+      "218–374 deterministic selection",
+      "376–421 lexical/secret-like heuristic",
+      "448–577 bounded summary framing",
+      "640–1381 embedded tests; 1001–1033 context-window deferral"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/shadow_advisory.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Explicit local-development-only, read-only H5/H6 composition. Inputs bind one state/snapshot/policy epoch; standalone receipt validation checks both nested authority boundaries, while validate_against recomputes both deterministic decisions. No runtime consumer, route change, model update, KG write or executor authority is created. is_shadow_only is a flag predicate, not a substitute for validate/validate_against. Embedded tests cover binding and nested authority validation, without execution in this audit.",
+    "references": [
+      "1–6 stated seam",
+      "42–91 input validation/digest",
+      "116–190 receipt validation and flag predicate",
+      "211–309 evaluation and nested validation",
+      "311–463 embedded tests"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/shared_experience.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Native in-process owner API for exact memory revision and consumer/workspace, with purpose-separated Recall and Replay(parameter_scope, artifact_consumer). It stores bounded grant revisions under BEGIN IMMEDIATE, compares predecessor, and retains a reserved terminal revocation slot. Reads check policy+current Verified/Active memory in one transaction and recheck the observed time window after awaits; receipt reuse requires owner-backed revalidation. Revocation is a future-use gate, explicitly not parameter unlearning. No actual training/replay/remote enrollment/model update occurs. Grant returns an observation produced under its earlier time value; documented consumers must revalidate immediately before use rather than treating cloned receipts as live authority.",
+    "references": [
+      "1–5 purpose boundary",
+      "28–135 purpose/use/support identities and time window",
+      "177–269 grant transaction and capacities",
+      "271–371 read/current binding/revalidation",
+      "373–425 reserved revocation slot",
+      "428–433 nested control/tests"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/shared_experience_control.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Explicit owner-controlled cold Replay withdrawal, independent of source activity/expiry. Uses one BEGIN IMMEDIATE transaction to verify actual memory scope and purpose, exact predecessor revision, and a reserved successor terminal slot; idempotent repeated withdrawal returns the same revision. The result acknowledges durable revocation only, not source text access, live use, model unlearning or execution. This is a nested module declared by shared_experience.rs; nested control tests are a separate file.",
+    "references": [
+      "14–27 contract",
+      "28–60 input/owner/scope/purpose",
+      "61–82 predecessor/idempotence/reserved successor",
+      "86–88 nested test declaration"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Tests exercise real SQLite owner/scope isolation, source idempotence and concurrent conflicts, WAL lost-ack/reopen, atomic correction rollback and projection failure rollback. H7 schema test deliberately rejects feedback rows and enforces append-only typed turn provenance, confirming the feedback-store limitation is intentional. KG child-process crash probes and their matrix are #[ignore] qualification tests, so ordinary test presence is not proof they ran. Cold reopen tests validate stored projections/FTS/schema identities; legacy migration preserves memory/citations but revokes legacy graph projection and installs explicit empty fact headers. Migration16 expectation and the reserved shared-experience terminal slot are asserted. No test or crash process executed in this audit.",
+    "references": [
+      "33–264 isolation, concurrency and WAL",
+      "266–338 projection rollback",
+      "340–480 ignored qualification crash probes",
+      "482–588 H7 schema feedback rejection",
+      "654–915 reopen integrity/migration checks",
+      "917–1181 v2 migration, explicit empty KG, shared-use terminal slot"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_store_bootstrap_crash_tests.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Unix fresh-process initial/recovered generation crash tests use std::process::exit(73) without Drop after a committed WAL cut, then independently recover the retained cut to a new file and append/reopen. The parent asserts original DB/WAL/SHM bundle bytes and metadata are unchanged, private mode is retained, and new generation differs. Optional evidence directory retains command/exit/bytes. These tests are not marked ignored in this file; helper wait_with_output has no local deadline, so test runner timeout remains an external dependency. No test child was launched in this audit and source presence is not a successful crash receipt.",
+    "references": [
+      "36–52 two test entry points",
+      "54–170 explicit write/recover phases",
+      "174–235 parent source-bundle invariants",
+      "237–269 child process and unbounded local wait",
+      "271–333 evidence retention and source capture"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+    "scope": "full semantic source read; no execution",
+    "finding": "Real owner-store adapter tests distinguish pre-top-four channel observations from legacy top-four output, expecting seven generator batches and up to sixteen downstream recall selections. Typed Caused/Procedure/Contradiction relation labels route to their exact channels without relabelling generic edges; these are authored KG facts, not discovered causal relations. Tests also reject retrieval-profile drift and an observation from a later store cut. Encoder/model/tokenizer digests in the fixture are one authored placeholder digest; they do not establish a live encoder/model or training path. All tests read only.",
+    "references": [
+      "34–54 authored generation vector",
+      "68–102 profile drift",
+      "104–176 pre-top-four adapter",
+      "178–315 exact typed channels",
+      "317–370 snapshot-cut mismatch"
+    ]
+  }
+]

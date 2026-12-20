@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-cross-generation-lease-terminalization-static-proposal-v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "status": "NOT_APPLIED_OR_RUN",
+  "changed_path_count": 2,
+  "files": [
+    {
+      "repo_path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "proposal_path": "PROPOSED/codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "preimage_bytes": 207567,
+      "preimage_sha256": "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e",
+      "proposed_bytes": 207827,
+      "proposed_sha256": "5fe2696af642098352b2ab64fc13ebc6ce298166e5a61fc1b1420874378a5312",
+      "preimage_git_blob": "d03eba4c798aca46e143877ec2888d616b86f0d7",
+      "proposed_git_blob": "c294158504e7ae33ec79efba899c7f926c7e6637",
+      "status": "STATIC_ONLY_NOT_APPLIED_COMPILED_OR_TESTED",
+      "change_scope": "one private guard; replay complete history then filter current responsibilities"
+    },
+    {
+      "repo_path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "proposal_path": "PROPOSED/codex-rs/hepta-memory/src/production_writer.rs",
+      "preimage_bytes": 158411,
+      "preimage_sha256": "de0ee572ffe173db402bac7856b77966fa688a3fc40f82bf5314f0285aba3299",
+      "proposed_bytes": 159213,
+      "proposed_sha256": "2e6b7b887788c36fcaf7eae8d1d2980dc8d049f7c43dec77fad4a931202dd323",
+      "preimage_git_blob": "589d2106f2706c6e9f1f23e624838c9396f63e95",
+      "proposed_git_blob": "7d73516d26dd080814d52a31e724ac6417fea1c5",
+      "status": "STATIC_ONLY_NOT_APPLIED_COMPILED_OR_TESTED",
+      "change_scope": "extend two existing handoff tests; unknown still blocks and settled permits release"
+    }
+  ],
+  "patch": {
+    "file": "PROPOSED_LEASE_TERMINALIZATION.patch",
+    "bytes": 3455,
+    "sha256": "1e68fb4f0e4668b23166a76d814ee66c8b6af6f3d53a530223ed706c7d5e5eac",
+    "git_blob": "77c7594a086e0908b441e630967a765ec7e50584"
+  },
+  "no_dependency_or_migration_change": true,
+  "authority_and_admission_checks_unchanged": true,
+  "unknown_outcome_guard_preserved": true,
+  "just_test_required": true,
+  "root_only_integration_and_execution": true
+}

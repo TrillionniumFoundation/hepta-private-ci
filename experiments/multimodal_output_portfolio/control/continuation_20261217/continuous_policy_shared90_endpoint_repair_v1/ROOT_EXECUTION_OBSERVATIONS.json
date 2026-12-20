@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.root.endpoint-repair-v1.original-observations",
+  "request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/repair_shared90.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "launch": {
+    "chunk_id": "aac26f",
+    "wall_time_seconds": 1.000744,
+    "session_id": 46215,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "142ecd",
+    "wall_time_seconds": 0.000023566,
+    "exit_code": 0,
+    "original_token_count": 284,
+    "output": "{\"bytes\": 2051100, \"exit_code\": 0, \"files\": 11, \"primary\": {\"counts\": {\"F32_domain_checks\": 4830, \"RNE32_calls\": 4830, \"SLSQP_entered\": 6, \"SLSQP_returned\": 6, \"Torch_actual_forward_calls\": 0, \"batch_active_midpoint_tests\": 181319, \"batch_bisection_sweeps\": 5904, \"batch_local_calls\": 324, \"batch_local_value_elements\": 10368, \"batch_midpoint_polynomial_elements\": 189648, \"callbacks\": 8, \"checks\": 125831, \"cohorts\": 168, \"constraint_calls\": 26, \"encoder_decoder_backbone_calls\": 0, \"endpoint_menu_cases\": 0, \"exact_R_calls\": 0, \"exact_lift_action_checks\": 210, \"exported_heads\": 42, \"gradient_records\": 8, \"head_forward_calls\": 80, \"head_node_evaluations\": 5760, \"local_float_calls\": 10752, \"objective_calls\": 20, \"origin_head_checks\": 2, \"project_imports\": 0, \"reference_pairs\": 6, \"repair_rounds\": 6, \"repair_trial_slots\": 42, \"scalar_local_value_elements\": 384, \"scalar_reference_cohorts\": 6}, \"exit_code\": 0, \"reason\": null, \"status\": \"COMPLETE_EQUAL_BUDGET_ENDPOINT_REPAIR_NUMERIC_MENU_PENDING_STRICT\"}, \"publication_complete\": true, \"reason\": null, \"status\": \"COMPLETE_EQUAL_BUDGET_ENDPOINT_REPAIR_NUMERIC_MENU_PENDING_STRICT\"}\n"
+  },
+  "preflight": {
+    "chunk_id": "94658d",
+    "wall_time_seconds": 0.300782703,
+    "exit_code": 0,
+    "original_token_count": 49,
+    "output": "{\"normal\": true, \"checks\": 218, \"input_bytes\": 2524042, \"payload_bytes\": 284090, \"preflight_bytes\": 1252, \"preflight_sha256\": \"f413f39c710dd87cddadc468b42286cd8693c7d2ccabc8ea002b86513f4f7cd7\"}\n"
+  },
+  "earlier_metadata_failure": {
+    "chunk_id": "b24aaa",
+    "wall_time_seconds": 0.158765473,
+    "exit_code": 1,
+    "original_token_count": 41,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\n  File \"<string>\", line 11, in check\nAssertionError: 36 unchanged entire function blocks\n"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.root-subset-tv-upper.v1.budget",
+  "fixed_menu": {
+    "archive_members": 16,
+    "physical_nodes": 72,
+    "physical_leaves": 584,
+    "base_rows": 2344,
+    "retained_E": 232,
+    "retained_F": 2112,
+    "old_LP_rows": 3856,
+    "root_state_words": 128,
+    "root_pairs": 28,
+    "distance_terms": 448,
+    "existing_singleton_rows": 280,
+    "new_subset_rows": 560,
+    "flow_rows": 72,
+    "quality_rows": 32,
+    "unit_upper_rows": 424,
+    "reused_rho_values": 8,
+    "solver_entered": 1,
+    "solver_returned": 1,
+    "scale_columns": 424,
+    "repair_columns": 848,
+    "dual_certificates": 1,
+    "profile_links": 3,
+    "gap_cases": 9,
+    "new_R_calls": 0,
+    "new_inverse_calls": 0,
+    "new_variance_cases": 0,
+    "model_calls": 0,
+    "project_imports": 0
+  },
+  "max_checks": 1000000,
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "solver": {
+    "method": "highs-ds",
+    "maximum_calls": 1,
+    "options": {
+      "time_limit": 4,
+      "maxiter": 10000,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "threads": 1,
+      "parallel": false
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "isolated": true,
+    "no_bytecode": true
+  },
+  "outputs": {
+    "names": [
+      "ADMISSION.json",
+      "LP_SYSTEM.json",
+      "NUMERICAL.json",
+      "LOWER.json",
+      "CERTIFICATES.json",
+      "RESULT.json",
+      "RECEIPT.json",
+      "MANIFEST.json"
+    ],
+    "count": 8,
+    "single_file_limit": 1048576,
+    "full_public_history_strings_saved": false,
+    "complete_original_history_bytes_still_verified": true,
+    "incomplete_steps_are_explicit_partial_records": true
+  },
+  "complete_menu_required_for_exit0": true,
+  "all_actual_bytes_and_ROOT_normal_required_for_adoption": true,
+  "unknown_keeps_old_bounds": true,
+  "no_extra_retry_solver_or_profile_average": true,
+  "source_has_no_future_module": true
+}

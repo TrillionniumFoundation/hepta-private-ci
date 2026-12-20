@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.root.git-binary-read-limitation.v1",
+  "binary_create_normal": {
+    "git_blob": "f19d3f423c330c1ba2928b0cf16bc3b23ffadd15",
+    "bytes": 19320,
+    "sha256": "0653e4a4fb78f392138dd1b98c18785d4298dd1e743caea4db946afbf4761f52",
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "sha": "f19d3f423c330c1ba2928b0cf16bc3b23ffadd15"
+      },
+      "isError": false
+    }
+  },
+  "first_attempt": {
+    "cell": "571",
+    "observed_exception": "Error: binary fetch",
+    "raw_error_not_retained_before_throw": true
+  },
+  "read_only_followup": {
+    "content": [
+      {
+        "type": "text",
+        "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+      }
+    ],
+    "structuredContent": {
+      "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "new_evidence_rule": "Binary object creation is verified by Git's returned blob identity matching independently hashed input. The connector only returns UTF-8. Exact base64 companion bytes are stored as text and fully fetched separately; never claim original binary full-fetch."
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.sibling320-redundancy.v1.preparation",
+  "executed": false,
+  "compiled": false,
+  "AST": false,
+  "project_imported": false,
+  "H_calls": false,
+  "Git_ref_writes": false,
+  "source": {
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/check_redundancy.py",
+    "bytes": 26854,
+    "sha256": "690644342d7b580fccfeda31f8da2e7c50a466204c6ee3653c86a45fa07f3018",
+    "git_blob": "1b0543816bad9a628cb1ebac344934c54cad8762"
+  },
+  "original_pins": [
+    {
+      "role": "bundle",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/shared_policy_ndu_training_v1/original_inputs_v2.zip",
+      "bytes": 670503,
+      "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+    },
+    {
+      "role": "matrix",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_v1/actual_one/COUPLED_MATRIX.json",
+      "bytes": 378114,
+      "sha256": "1c751665ae30551104d09c1c29c5354f5a1de77b310c45a56adff5a3b7d4f8b7"
+    },
+    {
+      "role": "audit_report",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_audit_v1/actual_one/REPORT.json",
+      "bytes": 99403,
+      "sha256": "3a3fc5742c7f560c79825e328ec91fb744429e488b70753c1abf72b24e1960ab"
+    },
+    {
+      "role": "audit_final",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_audit_v1/actual_one/FINAL.json",
+      "bytes": 467,
+      "sha256": "3bed2f2ec4d0006ea7c5e8043e007d5441cab0f651aa88ec0d1f0ffd79479695"
+    },
+    {
+      "role": "transport_system",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_variance_dual_transport_v1/actual_one/LP_SYSTEM.json",
+      "bytes": 520628,
+      "sha256": "73166d9b485a0954e73d538d1ca389316e21da1642d20edee484b499023ad8c6"
+    },
+    {
+      "role": "upper_normal",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_root_variance_v1/ROOT_NORMAL.json",
+      "bytes": 11707,
+      "sha256": "d96a969ae5b3dd7b0ea414d736585eea81fc463eebd106b64129dce96a7a78fb"
+    },
+    {
+      "role": "upper_result",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_root_variance_v1/actual_one/RESULT.json",
+      "bytes": 66602,
+      "sha256": "c253c1f6f0567befa0845d8fafd3ccd7c3b111408fc31737178945b7a8e093d5"
+    },
+    {
+      "role": "strict_normal",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/ROOT_NORMAL.json",
+      "bytes": 10497,
+      "sha256": "5012bdfcc9ec413773de718760466143449d08c0599c6caaa0d7b85e92b1bd38"
+    },
+    {
+      "role": "strict_result",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/actual_one/RESULT.json",
+      "bytes": 26878,
+      "sha256": "6ad69ebb490b26580f4371c2dfe88fd3a0c146b4a6a387e5e5070485fb237464"
+    }
+  ],
+  "metadata_only_inspections": [
+    {
+      "chunk_id": "023067",
+      "meaning": "original32 feature byte equalities; no F32 numeric decode"
+    },
+    {
+      "chunk_id": "ab9439",
+      "meaning": "all160 original alias rows read as source JSON"
+    },
+    {
+      "chunk_id": "8989c4",
+      "meaning": "all9 complete inputs sizes and SHA read"
+    },
+    {
+      "chunk_id": "469c83",
+      "meaning": "source metadata, saved LP dimensions/objective, all280 original root labels"
+    }
+  ],
+  "source_immutable_fullread_equal": true,
+  "static_findings": [
+    "all32 physical sibling feature byte pairs are identical",
+    "all160 required equalities already appear at exact original E indices",
+    "all320 new directions are redundant",
+    "all280 root-coordinate Lipschitz rows already exist",
+    "prior accepted strict lower and original upper remain unchanged"
+  ],
+  "next_research_separate": "Different reach conditional-probability lift or nonduplicated root subset TV bounds; not part of this execution."
+}

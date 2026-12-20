@@ -1,0 +1,99 @@
+--- strict90/ROOT_RECEPTION.py
++++ repair_strict/ROOT_RECEPTION.py
+@@ -4,7 +4,7 @@
+ from decimal import Decimal, localcontext
+ from pathlib import Path
+ 
+-BASE=Path('/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1')
++BASE=Path('/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_endpoint_repair_strict_real_v1')
+ OUT=BASE/'actual_one'
+ CHECKS=0
+ def check(x,label):
+@@ -60,20 +60,23 @@
+  return result,total
+ 
+ obs=read(BASE/'ROOT_EXECUTION_OBSERVATIONS.json')
+-check(obs['original_launch']['session_id']==32288 and obs['original_terminal']['exit_code']==0,'original actual exit')
++check(obs['original_launch']['session_id']==52498 and obs['original_terminal']['exit_code']==0,'original actual exit')
+ terminal=json.loads(obs['original_terminal']['output'])
+-check(terminal['status']=='COMPLETE_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT' and terminal['publication_complete'] and terminal['files']==8 and terminal['bytes']==2349932,'whole terminal')
++check(terminal['status']=='COMPLETE_ENDPOINT_REPAIR_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT' and terminal['publication_complete'] and terminal['files']==8 and terminal['bytes']==2619212,'whole terminal')
+ names=['ADMISSION.json','ROLE_A.json','ROLE_B.json','ROLE_C.json','COMPARISONS.json','RESULT.json','RECEIPT.json','MANIFEST.json']
+ check({p.name for p in OUT.iterdir()}==set(names),'exact namespace')
+ pins=[rawpin(OUT/n) for n in names]
+-check(sum(p['bytes'] for p in pins)==2349932 and all(p['bytes']<=1048576 for p in pins),'all bytes bounded')
++check(sum(p['bytes'] for p in pins)==2619212 and all(p['bytes']<=1048576 for p in pins),'all bytes bounded')
+ manifest=read(OUT/'MANIFEST.json')
+ check(manifest['manifest_excludes_itself'] and len(manifest['files'])==7,'manifest')
+ byname={p['name']:p for p in pins}
+ for p in manifest['files']:
+  check(p=={k:byname[p['name']][k] for k in ('name','bytes','sha256')},'full artifact hash')
+ spec=read(BASE/'INPUT.json')
+-for role,p in [('source',spec['source'])]+list(spec['inputs'].items()):
++index=read(spec['input_index']['path']);spec['inputs']=index['inputs']
++process=read(BASE/'PROCESS.json')
++check(len(spec['inputs'])==49,'whole49 inputs')
++for role,p in [('source',spec['source']),('own_input',process['input']),('input_index',spec['input_index'])]+list(spec['inputs'].items()):
+  a=rawpin(p['path']);check(all(a[k]==p[k] for k in ('bytes','sha256','git_blob')),'input postimage '+role)
+ receipt=read(OUT/'RECEIPT.json');result=read(OUT/'RESULT.json');cmp=read(OUT/'COMPARISONS.json')['comparison'];admit=read(OUT/'ADMISSION.json')
+ check(result['exit_code']==receipt['exit_code']==0 and result['profile_bounds']==cmp['profiles'],'complete matching results')
+@@ -81,13 +84,25 @@
+ check({k:counts[k] for k in spec['expected_counts']}==spec['expected_counts'],'whole fixed kernel work')
+ check(set(counts)==set(spec['expected_counts'])|{'negative_reciprocals'} and 0<=counts['negative_reciprocals']<=2160,'observed reciprocal work')
+ check(receipt['auxiliary_counts']==spec['auxiliary_expected_counts']==receipt['auxiliary_expected'],'all auxiliary work')
++check(receipt['provenance_counts']==receipt['provenance_expected']==spec['provenance_expected_counts'],'all finite provenance work')
++check(receipt['CPU_seconds']<=28 and receipt['wall_seconds']<=43 and receipt['maxrss_bytes_linux']<=536870912,'original CPU/wall/memory budgets')
++check(receipt['runtime']['work_cpu_seconds']==25 and receipt['runtime']['work_wall_seconds']==40 and receipt['runtime']['single_file_bytes']==1048576 and receipt['runtime']['total_output_bytes']==4194304,'original runtime limits')
+ check(receipt['source_and_all_inputs_before_after_equal'] and receipt['new_solver_Torch_backbone_original_project_import_calls']==0,'source/no new model')
+ for key in ('actual_Torch_execution_law_certified','F32_deployment_closed','Hamilton16_or_fine64_class_covered','optimizer_convergence_or_global_optimality_proved','whole_parameter_ray_proved'):check(result[key] is False,'retained scope '+key)
+ with zipfile.ZipFile(io.BytesIO(Path(spec['inputs']['original_bundle']['path']).read_bytes())) as z:
+  mapping=json.loads(z.read('mapping.json'));controller=json.loads(z.read('controller.json'));trees=[json.loads(z.read('tree_%02d.json'%c)) for c in range(8)]
+ floors={(r['context'],r['modality']):f(r['rhs']) for r in mapping['greater_equal_inequalities'] if r['kind']=='quality'}
+-HEADS=Path(spec['inputs']['proposal_heads']['path']).read_bytes()
+-lifts=read(spec['inputs']['proposal_lift']['path'])['records']
++HEADS=Path(spec['inputs']['repair_heads']['path']).read_bytes()
++lifts=read(spec['inputs']['repair_lift']['path'])['records']
++check(len(HEADS)==19320 and len(lifts)==42,'all repaired heads retained')
++repair_normal=read(spec['inputs']['repair_root_normal']['path'])
++check(repair_normal['complete'] and repair_normal['original_session']==46215 and repair_normal['normal_terminal_chunk']=='142ecd','independently accepted numeric producer')
++check(len(admit['all69_saved_numeric_records'])==69,'all69 retained records')
++for label,seq in admit['both_complete35_family_identities'].items():
++ check(len(seq)==35 and len({(r['origin'],r['head_index']) for r in seq})==35,'whole35 candidate family')
++for r in spec['roles']:
++ accepted=repair_normal['numeric_roles'][r['role']]
++ check(r['origin']==accepted['origin']=='repair_v1' and r['head_index']==accepted['head_index'] and r['sha256']==accepted['policy_sha256'],'new role tied to independent full family selection')
+ delta=f(admit['delta_binary64_exact']);gamma=f(admit['gamma'])
+ profiles=['mean','recursive_mean_variance','implicit_cubic_q8over9']
+ roles=[]
+@@ -162,9 +177,16 @@
+  roles.append(rr)
+ check(roles[0]['enclosures']==roles[1]['enclosures'],'A/B full independent identical enclosures')
+ prior=read(spec['inputs']['prior_result']['path']);summaries=[]
++latest=read(spec['inputs']['current_strict_result']['path'])
++latest_normal=read(spec['inputs']['current_strict_normal']['path'])
++check(latest_normal['complete'] and latest_normal['original_session']==32288 and latest_normal['normal_terminal_chunk']=='de8dc1','previous accepted strict source')
++latest_profiles={r['profile']:r for r in latest['profile_bounds']}
+ for new,old in zip(result['profile_bounds'],prior['profile_gaps']):
+  profile=new['profile'];check(profile==old['profile'],'profile identity')
+- upper=f(old['selected_global_upper']);oldlower=f(old['largest_proven_lower']);lower=max([oldlower]+[iv(r['enclosures']['global_values'][profile])[0] for r in roles])
++ upper=f(old['selected_global_upper']);ancestral=f(old['largest_proven_lower']);accepted=latest_profiles[profile]
++ oldlower=f(accepted['new_strongest_rigorous_lower']);check(oldlower>=ancestral and f(accepted['previous_global_upper_unchanged'])==upper,'latest lower and original upper')
++ check(new['previous_accepted_profile_bounds_unchanged']==accepted and f(new['ancestral_global_lower_retained'])==ancestral and f(new['previous_global_lower'])==oldlower,'complete prior bound objects retained')
++ lower=max([oldlower]+[iv(r['enclosures']['global_values'][profile])[0] for r in roles])
+  check(f(new['previous_global_upper_unchanged'])==upper and f(new['new_strongest_rigorous_lower'])==lower,'strongest lower/upper')
+  eqiv(new['certified_optimality_gap_interval'],(F(),upper-lower),'optimality gap enclosure')
+  for r,nr in zip(roles,new['new_role_intervals']):
+@@ -174,8 +196,11 @@
+   eqiv(comp['difference_interval'],diff,'old/new interval comparison');check(comp['ordering']==ordering(diff),'comparison sign')
+  a=iv(roles[0]['enclosures']['global_values'][profile]);c=iv(roles[2]['enclosures']['global_values'][profile]);diff=c[0]-a[1],c[1]-a[0]
+  eqiv(new['C_minus_A_control_interval'],diff,'C minus A rigorous');check(diff[0]>0 and new['C_minus_A_ordering']=='strictly_positive','strict C superiority')
+- summaries.append({'profile':profile,'A_interval':packiv(a),'C_interval':packiv(c),'C_minus_A':packiv(diff),'previous_lower':packrat(oldlower),'new_lower':packrat(lower),'upper':packrat(upper),'gap':packiv((F(),upper-lower)),'display_decimal_not_outward_endpoints':{'A':dec(a[0]),'C':dec(c[0]),'C_minus_A':dec(diff[0]),'lower_gain':dec(lower-oldlower),'gap_upper':dec(upper-lower)}})
+-normal={'schema':'hepta.shared90-strict-real.ROOT-normal.v1','complete':True,'original_launch_chunk':'76c38e','original_session':32288,'normal_terminal_chunk':'de8dc1','normal_exit_code':0,'file_count':8,'total_bytes':2349932,'files':pins,'checks':CHECKS,'independent_saved_affine_RNE_probabilities_quality_recursive_arithmetic_and_comparisons':True,'nonlinear_Taylor_enclosure_validity_basis':'ROOT reviewed fixed kernel source plus prior45 functional normal cases; no additional exp/tanh or model evaluation during reception','all_source_and_input_postimages_equal':True,'all_three_roles_pass_original32_kappa_and24_guard':True,'all_three_C_minus_A_strict_positive':True,'all3_profiles_preserved':True,'all27_old_candidate_comparisons_preserved':True,'counts':counts,'auxiliary_counts':receipt['auxiliary_counts'],'CPU_seconds':receipt['CPU_seconds'],'wall_seconds':receipt['wall_seconds'],'CPU_and_wall_have_different_start_scopes':True,'kernel_checks':receipt['kernel']['verification_checks'],'runner_checks':receipt['runner_checks'],'profiles':summaries,'scope':'Fixed677d checkpoint and original72 saved feature nodes; real tanh/softmax law from final115 F32 coefficients; not actual Torch/fine64/Hamilton16/foundation encoder training','global_optimality_proved':False}
++ eqiv(new['C_minus_B_control_interval'],diff,'C minus B rigorous');check(new['C_minus_B_ordering']==ordering(diff),'C minus B sign')
++ prev=iv(next(r for r in accepted['new_role_intervals'] if r['role']=='C')['value_interval']);prev_diff=(c[0]-prev[1],c[1]-prev[0])
++ eqiv(new['C_minus_previous_strict_C_interval'],prev_diff,'C versus latest strict C');check(new['C_minus_previous_strict_C_ordering']==ordering(prev_diff) and prev_diff[0]>0,'strict improvement over previous accepted C')
++ summaries.append({'profile':profile,'A_interval':packiv(a),'C_interval':packiv(c),'C_minus_A':packiv(diff),'C_minus_B':packiv(diff),'C_minus_previous_strict_C':packiv(prev_diff),'previous_lower':packrat(oldlower),'new_lower':packrat(lower),'upper':packrat(upper),'gap':packiv((F(),upper-lower)),'display_decimal_not_outward_endpoints':{'A':dec(a[0]),'C':dec(c[0]),'C_minus_A':dec(diff[0]),'lower_gain':dec(lower-oldlower),'gap_upper':dec(upper-lower)}})
++normal={'schema':'hepta.shared90-endpoint-repair-strict-real.ROOT-normal.v1','complete':True,'original_launch_chunk':'db717f','original_session':52498,'normal_terminal_chunk':'98f6df','normal_exit_code':0,'file_count':8,'total_bytes':2619212,'files':pins,'checks':CHECKS,'independent_saved_affine_RNE_probabilities_quality_recursive_arithmetic_and_comparisons':True,'nonlinear_Taylor_enclosure_validity_basis':'ROOT reviewed fixed kernel source plus prior45 functional normal cases; no additional exp/tanh or model evaluation during reception','all_source_and_input_postimages_equal':True,'all_three_roles_pass_original32_kappa_and24_guard':True,'all_three_C_minus_A_strict_positive':True,'all3_profiles_preserved':True,'all27_old_candidate_comparisons_preserved':True,'counts':counts,'auxiliary_counts':receipt['auxiliary_counts'],'provenance_counts':receipt['provenance_counts'],'all69_numeric_candidates_and_both35_families_preserved':True,'all_three_C_improve_previous_strict_C':True,'CPU_seconds':receipt['CPU_seconds'],'wall_seconds':receipt['wall_seconds'],'CPU_and_wall_have_different_start_scopes':True,'kernel_checks':receipt['kernel']['verification_checks'],'runner_checks':receipt['runner_checks'],'profiles':summaries,'scope':'Fixed677d checkpoint and original72 saved feature nodes; real tanh/softmax law from final115 F32 coefficients; not actual Torch/fine64/Hamilton16/foundation encoder training','global_optimality_proved':False}
+ raw=(json.dumps(normal,ensure_ascii=False,indent=2)+'\n').encode()
+ (BASE/'ROOT_NORMAL.json').write_bytes(raw)
+ print(json.dumps({'checks':CHECKS,'normal_pin':rawpin(BASE/'ROOT_NORMAL.json'),'summary':[x['display_decimal_not_outward_endpoints']|{'profile':x['profile']} for x in summaries]},indent=2))

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.sibling320-redundancy.v1.process",
+  "state": "READY_FOR_ROOT_FULL_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/check_redundancy.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/check_redundancy.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/INPUT.json",
+  "source": {
+    "name": "check_redundancy.py",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/check_redundancy.py",
+    "bytes": 26854,
+    "sha256": "690644342d7b580fccfeda31f8da2e7c50a466204c6ee3653c86a45fa07f3018",
+    "git_blob": "1b0543816bad9a628cb1ebac344934c54cad8762"
+  },
+  "input": {
+    "name": "INPUT.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/INPUT.json",
+    "bytes": 4847,
+    "sha256": "cd9f862162a25ddc0953e15ff52601ac51abdcc7869527825a02eb8839125cd2",
+    "git_blob": "767b3c9cdfc490c710e5b878a4e4602bac05ea67"
+  },
+  "input_role_count": 9,
+  "source_plus_inputs_bytes": 1811653,
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/actual_one",
+  "runtime_python": "3.12.16",
+  "normal_success_status": "COMPLETE_SIBLING320_REDUNDANCY_AND_UNCHANGED_BOUND_LINK",
+  "required_outputs": [
+    "ADMISSION.json",
+    "FEATURES.json",
+    "REDUNDANCY.json",
+    "SYSTEM_CHECK.json",
+    "BOUND_CARRY.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "zero_LP": true,
+  "zero_new_R": true,
+  "zero_model_calls": true,
+  "all8_output_bytes_and_actual_exit0_required": true,
+  "new_upper_improvement": false,
+  "original_upper_lower_remain_valid_on_new_checker_failure": true,
+  "resource_budget_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_sibling320_redundancy_v1/WORK_BUDGET.json",
+  "no_retries_or_menu_extensions": true,
+  "no_H_calls_or_Git_refs": true
+}

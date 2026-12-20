@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-batch16-preparation-history-v1",
+  "source_read_complete": true,
+  "accepted_segments": 123,
+  "rejected_segments": [
+    {
+      "id": "b16r040",
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "git_blob": "38195d147db10f80c5f8cda1914c58df3b6c52a1",
+      "start_line": 381,
+      "end_line": 570,
+      "total_file_lines": 2953,
+      "source_bytes": 102753,
+      "display_complete": false,
+      "model_read_complete": false,
+      "read_credit": 0,
+      "reason": "The prior result was entirely truncated before any source lines were visible; re-read exact source in smaller slices."
+    }
+  ],
+  "metadata_only_errors": [
+    {
+      "operation": "prepare completed read flags and fetch proof",
+      "error": "ReferenceError: structuredClone is not defined",
+      "dispatch_state": "before any tool call or file mutation",
+      "recovery": "use JSON round-trip for serializable metadata"
+    }
+  ],
+  "metadata_retrieval_note": "One oversized combined metadata inspection output was truncated; reissued as small outputs fae5b6/2612b2. This was not a source reading attempt and carries no semantic credit.",
+  "normal_completed_read_flags_writes": [
+    "7a6e8f",
+    "9de5bc",
+    "be1d20",
+    "cae0c6",
+    "8d7cc5"
+  ],
+  "no_project_execution": true,
+  "no_ref_updates": true
+}

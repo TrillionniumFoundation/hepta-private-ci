@@ -1,0 +1,784 @@
+--- continuous_policy_shared90_strict_real_v1/certify_heads.py
++++ continuous_policy_shared90_endpoint_repair_strict_real_v1/certify_repair_heads.py
+@@ -1,7 +1,7 @@
+-"""Fixed three-role final-F32 to exact-real shared-head certification.
++"""Fixed repaired-family final-F32 to exact-real shared-head certification.
+ ROOT is the sole launcher. No solver, Torch, or original project import.
++All nonlinear interval arithmetic remains in the original pinned kernel.
+ """
+-from __future__ import annotations
+ 
+ import sys
+ sys.dont_write_bytecode = True
+@@ -21,7 +21,7 @@
+ import time
+ 
+ START = time.monotonic()
+-SCHEMA = "hepta.shared90-strict-real.v1"
++SCHEMA = "hepta.shared90-endpoint-repair-strict-real.v1"
+ EXPECTED = {
+     "head_evaluations": 3, "head_nodes": 216, "softmax_nodes": 216,
+     "tanh_calls": 1080, "exp_menus": 3240, "taylor_terms": 103680,
+@@ -48,11 +48,32 @@
+         593964737841224689782756287764842759987217091788800)
+ DELTA = F(7737125245533627, 77371252455336267181195264)
+ GAMMA = TAU / 16
+-ROLES = (
++ORIGINAL_ROLES = (
+     ("A", "A_mean_recommendation", 2, 920, "50a39d1f0b7b0027041b435026a26abb3e0d8f0270db1a810b9811dbc6c0dbda"),
+     ("B", "B_best_NDU_among_mean_full_menu", 2, 920, "50a39d1f0b7b0027041b435026a26abb3e0d8f0270db1a810b9811dbc6c0dbda"),
+     ("C", "C_NDU_recommendation", 15, 6900, "b2bf17cd52a8b8485a992f4dd801e64cfdde25cd020ac933c1aee6962091cb08"),
+ )
++ROLES = (
++    ("A", "A_mean_recommendation", 3, 1380, "940257de0136ed147af3959d99518aef3b72c14eb39627803a3eda7751036c31"),
++    ("B", "B_best_NDU_among_mean_full_menu", 3, 1380, "940257de0136ed147af3959d99518aef3b72c14eb39627803a3eda7751036c31"),
++    ("C", "C_NDU_recommendation", 21, 9660, "e74b9c8637ea55f527c4a56596e6f2db00a2a13315009fdb386757bb7f8afde0"),
++)
++ROLE_ORIGINS = {"A":"repair_v1", "B":"repair_v1", "C":"repair_v1"}
++ROLE_DEFINITIONS = {
++    "A":"mean objective maximum in complete mean family",
++    "B":"primary NDU maximum in complete mean family",
++    "C":"primary NDU maximum in complete NDU family",
++}
++PROVENANCE_EXPECTED = {
++    "inherited_family_records":27, "repair_head_chunks":42,
++    "complete_family_candidates":70, "repaired_trial_coefficients":3780,
++    "correction_binary64_words":540, "current_binary64_words":540,
++    "cached_F32_words":5060, "cached_final_projections":44,
++    "repair_selected_followup_roles":3, "current_strict_profile_bindings":3,
++    "current_certificate_comparisons":3,
++}
++PROVENANCE = {name:0 for name in PROVENANCE_EXPECTED}
++
+ PROPOSAL_OUTPUTS = ("ADMISSION.json", "GRADIENT_CHECK.json", "TRACE.json",
+     "CANDIDATES.json", "HEADS.f32le", "NODE_LAWS.json", "LIFT_CHECK.json",
+     "RESULT.json", "RECEIPT.json", "MANIFEST.json")
+@@ -303,7 +324,7 @@
+ 
+ 
+ 
+-INPUT_ROLES = (
++ORIGINAL_INPUT_ROLES = (
+     "kernel", "original_bundle", "shared90_theory", "strict_theory", "error_details",
+     "proposal_source", "proposal_input", "proposal_root_normal",
+     "proposal_admission", "proposal_gradient", "proposal_trace", "proposal_candidates",
+@@ -318,6 +339,35 @@
+     "proposal_result", "proposal_receipt", "proposal_manifest")
+ FUNCTIONAL_ROLES = ("functional_cases", "functional_counts", "functional_result",
+     "functional_receipt", "functional_manifest")
++
++REPAIR_OUTPUTS = PROPOSAL_OUTPUTS[:-1] + ("STRICT_FOLLOWUP.json", "MANIFEST.json")
++REPAIR_ROLES = ("repair_admission", "repair_gradient", "repair_trace",
++    "repair_candidates", "repair_heads", "repair_node_laws", "repair_lift",
++    "repair_result", "repair_receipt", "repair_followup", "repair_manifest")
++INPUT_ROLES = ORIGINAL_INPUT_ROLES + (
++    "repair_source", "repair_input", "repair_root_normal") + REPAIR_ROLES + (
++    "current_strict_source", "current_strict_input", "current_strict_normal",
++    "current_strict_result", "original_seed", "original_seed_constructor",
++    "original_independent_report", "original_independent_final")
++BASE_REPAIR_INPUT_KEYS = ("bundle","seed","independent_report","independent_final",
++                         "seed_constructor","accepted_root_normal","accepted_root_result","shared90_theory")
++ORIGINAL_FAMILY_INPUT_KEYS = ("prior_admission","prior_gradient","prior_trace","prior_candidates",
++    "prior_heads","prior_nodes","prior_lift","prior_result","prior_receipt","prior_manifest")
++REPAIR_INPUT_MAP = {
++    "bundle":"original_bundle", "seed":"original_seed",
++    "independent_report":"original_independent_report",
++    "independent_final":"original_independent_final",
++    "seed_constructor":"original_seed_constructor",
++    "accepted_root_normal":"prior_root_normal", "accepted_root_result":"prior_result",
++    "shared90_theory":"shared90_theory", "prior_source":"proposal_source",
++    "prior_input":"proposal_input", "prior_normal":"proposal_root_normal",
++    "prior_admission":"proposal_admission", "prior_gradient":"proposal_gradient",
++    "prior_trace":"proposal_trace", "prior_candidates":"proposal_candidates",
++    "prior_heads":"proposal_heads", "prior_nodes":"proposal_node_laws",
++    "prior_lift":"proposal_lift", "prior_result":"proposal_result",
++    "prior_receipt":"proposal_receipt", "prior_manifest":"proposal_manifest",
++    "strict_normal":"current_strict_normal", "strict_result":"current_strict_result",
++}
+ 
+ 
+ def normal_files(document, field, names, roles):
+@@ -372,19 +422,15 @@
+     return passed_raw and passed_guard
+ 
+ 
+-def admit(spec):
++def admit_original_history(spec):
+     require(set(spec["inputs"]) == set(INPUT_ROLES), "complete fixed input roles")
+     raw = {}
+     for role in INPUT_ROLES:
+         work()
+         raw[role] = read_pin(role, spec["inputs"][role])
+     require(spec["expected_counts"] == EXPECTED and
+-            spec["auxiliary_expected_counts"] == AUX_EXPECTED and
+-            spec["roles"] == [
+-                {"role":r, "meaning":meaning, "head_index":index,
+-                 "offset":offset, "bytes":460, "sha256":sha}
+-                for r,meaning,index,offset,sha in ROLES],
+-            "unchanged fixed three-role menu")
++            spec["auxiliary_expected_counts"] == AUX_EXPECTED,
++            "unchanged nonlinear interval and selected affine rounding counts")
+ 
+     functional = parse(raw["functional_root_normal"])
+     require(functional["complete"] is True and functional["normal_original_chunk"] == "4ac811"
+@@ -476,9 +522,9 @@
+                         key=lambda index: saved_score(candidates[index], PROFILES[2]))
+     require(menu[0]["numerically_selected_head_index"] == 2 and best_mean_NDU == 2 and
+             menu[1]["numerically_selected_head_index"] == 15,
+-            "exact frozen A2 B2 C15 role selection")
++            "historical original27 A2 B2 C15 selection retained")
+     require(len(normal["fixed_strict_followup_roles"]) == 3, "ROOT three role binding")
+-    for saved, (_, meaning, index, offset, sha) in zip(normal["fixed_strict_followup_roles"], ROLES):
++    for saved, (_, meaning, index, offset, sha) in zip(normal["fixed_strict_followup_roles"], ORIGINAL_ROLES):
+         require(saved["role"] == meaning and saved["head_index"] == index and
+                 saved["offset"] == offset and saved["bytes"] == 460 and saved["sha256"] == sha,
+                 "exact ROOT role pin")
+@@ -516,6 +562,412 @@
+             "functional_root": functional, "seed90":seed90, "endpoints":endpoints}
+ 
+ 
++def pin3(value):
++    require(type(value) is dict and {"path", "bytes", "sha256"} <= set(value),
++            "complete source identity")
++    return {key:value[key] for key in ("path", "bytes", "sha256")}
++
++
++def same_pin(value, role):
++    require(pin3(value) == pin3(READS[role]["pin"]), "linked original pin " + role)
++    if "git_blob" in value:
++        require(value["git_blob"] == READS[role]["pin"]["git_blob"],
++                "linked original Git object " + role)
++
++
++def point_ref(candidate):
++    return {"origin":candidate["origin"], "head_index":candidate["head_index"]}
++
++
++def packed90(text, count_key):
++    require(type(text) is str and len(text) == 1440, "complete ninety binary64 words")
++    raw = bytes.fromhex(text)
++    require(raw.hex() == text and len(raw) == 720, "canonical ninety binary64 words")
++    values = [decode64(int.from_bytes(raw[8*j:8*j+8], "little")) for j in range(90)]
++    PROVENANCE[count_key] += 90
++    return values
++
++
++def actual_point(data, identity):
++    require(type(identity) is dict and set(identity) == {"origin", "head_index"},
++            "whole candidate origin and index")
++    origin, index = identity["origin"], identity["head_index"]
++    require(origin in ("v2", "repair_v1") and type(index) is int and
++            0 <= index < (27 if origin == "v2" else 42), "candidate identity domain")
++    key = (origin, index)
++    if key in data["point_cache"]:
++        return data["point_cache"][key]
++    role, records, lifts = (
++        ("proposal_heads", data["candidates"], data["lifts"]) if origin == "v2" else
++        ("repair_heads", data["repair_candidates"], data["repair_lifts"]))
++    body = data["raw"][role][460*index:460*(index+1)]
++    candidate = records[index]
++    require(len(body) == 460 and hashlib.sha256(body).hexdigest() ==
++            candidate["policy_f32le_sha256"], "actual point whole final bytes")
++    final = [decode_word(int.from_bytes(body[4*j:4*j+4], "little")) for j in range(115)]
++    require(all(abs(value) <= 4 for value in final), "provenance final115 original box4")
++    theta = projected115(final)
++    domain90(theta)
++    require(theta == [rational(value) for value in lifts[index]["theta90_exact_from_final_F32"]],
++            "provenance ninety coordinates projected from all final115 words")
++    PROVENANCE["cached_F32_words"] += 115
++    PROVENANCE["cached_final_projections"] += 1
++    data["point_cache"][key] = theta
++    return theta
++
++
++def admit(spec):
++    data = admit_original_history(spec)
++    raw = data["raw"]
++    require(spec["roles"] == [
++        {"role":r, "meaning":meaning, "origin":ROLE_ORIGINS[r],
++         "head_index":index, "offset":offset, "bytes":460, "sha256":sha}
++        for r,meaning,index,offset,sha in ROLES] and
++        spec["provenance_expected_counts"] == PROVENANCE_EXPECTED,
++        "new repaired family admission and fixed three-role identities")
++
++    normal = parse(raw["repair_root_normal"])
++    require(normal["complete"] is True and normal["normal_exit_code"] == 0 and
++            normal["original_session"] == 46215 and
++            normal["original_launch_chunk"] == "aac26f" and
++            normal["normal_terminal_chunk"] == "142ecd" and
++            normal["total_bytes"] == 2051100 and
++            normal["all_source_and_input_postimages_equal"] is True and
++            normal["all69_candidates_retained"] is True and
++            normal["all42_lifts_and_RNE_independently_checked"] is True and
++            normal["all_three_roles_selected_from_full_correct_families"] is True and
++            normal["new_strict_lower_accepted"] is False and
++            normal["actual_Torch_law_checked"] is False,
++            "actual complete ROOT repaired producer normal, still numeric only")
++    same_pin(normal["source"], "repair_source")
++    same_pin(normal["input"], "repair_input")
++    normal_files(normal, "files", REPAIR_OUTPUTS, REPAIR_ROLES)
++    manifest_bytes("repair_manifest", REPAIR_OUTPUTS, REPAIR_ROLES)
++    repair_input, admission, result, receipt, follow = [
++        parse(raw[role]) for role in
++        ("repair_input", "repair_admission", "repair_result", "repair_receipt", "repair_followup")]
++    same_pin(repair_input["source"], "repair_source")
++    require(repair_input["selected_index"] == 3 and
++            repair_input["input_path"] == READS["repair_input"]["pin"]["path"] and
++            set(repair_input["files"]) == set(REPAIR_INPUT_MAP),
++            "actual repaired producer complete input namespace")
++    for old_role, current_role in REPAIR_INPUT_MAP.items():
++        same_pin(repair_input["files"][old_role], current_role)
++        same_pin(admission["input_pins"][old_role], current_role)
++    same_pin(admission["input_pins"]["source"], "repair_source")
++    same_pin(admission["input_pins"]["own_input"], "repair_input")
++    require(result["exit_code"] == receipt["exit_code"] == 0 and
++            result["status"] == receipt["status"] ==
++                "COMPLETE_EQUAL_BUDGET_ENDPOINT_REPAIR_NUMERIC_MENU_PENDING_STRICT" and
++            result["finite_menu_complete"] is True and
++            result["accepted_as_new_strict_lower"] is False and
++            result["whole_parameter_segment_certified"] is False and
++            result["original_shared_NDU_global_optimum_proved"] is False and
++            receipt["inputs_before_after_verified"] is True,
++            "complete numeric producer never pre-certifies real or Torch law")
++    require(result["counts"] == receipt["counts"] and
++            receipt["counts"]["SLSQP_entered"] == receipt["counts"]["SLSQP_returned"] == 6 and
++            receipt["counts"]["repair_rounds"] == 6 and
++            receipt["counts"]["repair_trial_slots"] == receipt["counts"]["exported_heads"] == 42 and
++            receipt["counts"]["cohorts"] == 168 and
++            receipt["counts"]["RNE32_calls"] == 4830 and
++            receipt["new_training_optimizations"] == 0 and receipt["new_exact_R_calls"] == 0 and
++            receipt["new_encoder_decoder_backbone_Torch_or_sampling_calls"] == 0,
++            "actual complete equal-budget repair counts and no backbone or Torch execution")
++    require(admission["all_original_32_kappa_unchanged"] is True and
++            admission["all24_delta_gamma_unchanged"] is True and
++            admission["checkpoint"] == CHECKPOINT and
++            rational(admission["tau"]) == TAU and
++            rational(admission["gamma"]) == GAMMA and
++            rational(admission["delta_binary64_exact"]) == DELTA and
++            admission["new_original_training_solver_calls"] == 0 and
++            admission["original_two_objectives_same_80_iteration_cap_and_80_actual_iterations"] is True and
++            admission["original_two_objectives_identical_training_seed_binary64_le_hex"] ==
++                parse(raw["proposal_admission"])["same_initial_binary64_le_hex"] and
++            admission["original_policy_layout"] == data["layout"],
++            "same original constraints, common training seed, layout and equal prior training")
++
++    current_normal, current_result, current_input = [
++        parse(raw[role]) for role in
++        ("current_strict_normal", "current_strict_result", "current_strict_input")]
++    require(current_normal["complete"] is True and current_normal["normal_exit_code"] == 0 and
++            current_normal["original_session"] == 32288 and
++            current_normal["normal_terminal_chunk"] == "de8dc1" and
++            current_normal["file_count"] == 8 and current_normal["total_bytes"] == 2349932 and
++            current_normal["all_source_and_input_postimages_equal"] is True and
++            current_normal["all_three_roles_pass_original32_kappa_and24_guard"] is True and
++            current_normal["all3_profiles_preserved"] is True and
++            current_normal["global_optimality_proved"] is False,
++            "latest already accepted strict three-profile certificate")
++    current_rows = [row for row in current_normal["files"] if row["name"] == "RESULT.json"]
++    require(len(current_rows) == 1 and
++            all(current_rows[0][key] == READS["current_strict_result"]["pin"][key]
++                for key in ("bytes", "sha256", "git_blob")),
++            "latest strict result complete normal byte binding")
++    same_pin(current_input["source"], "current_strict_source")
++    require(set(current_input["inputs"]) == set(ORIGINAL_INPUT_ROLES),
++            "unchanged full original strict input namespace")
++    for role in ORIGINAL_INPUT_ROLES:
++        require(current_input["inputs"][role] == spec["inputs"][role],
++                "latest strict input retains original source and catalogue " + role)
++    require(current_result["exit_code"] == 0 and
++            current_result["status"] == "COMPLETE_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT" and
++            current_result["all_three_roles_evaluated"] is True and
++            current_result["eligible_roles"] == ["A", "B", "C"] and
++            current_result["all_roles_original_quality_pass"] is True and
++            current_result["actual_Torch_execution_law_certified"] is False and
++            current_result["optimizer_convergence_or_global_optimality_proved"] is False and
++            [row["profile"] for row in current_result["profile_bounds"]] == list(PROFILES),
++            "latest accepted strict scope and all profile bounds")
++    require(normal["existing_profile_bounds_preserved"] ==
++            admission["current_accepted_bounds_unchanged"] ==
++            result["current_accepted_bounds_unchanged"] ==
++            follow["existing_profile_bounds_preserved"] == current_result["profile_bounds"],
++            "every current certified profile survives producer unchanged")
++    for saved, accepted in zip(current_result["profile_bounds"], current_normal["profiles"]):
++        require(saved["profile"] == accepted["profile"] and
++                saved["new_strongest_rigorous_lower"] == accepted["new_lower"] and
++                saved["previous_global_upper_unchanged"] == accepted["upper"] and
++                saved["certified_optimality_gap_interval"] == accepted["gap"] and
++                saved["strongest_lower_label"] == "C",
++                "latest accepted lower and upper linked to full normal result")
++        PROVENANCE["current_strict_profile_bindings"] += 1
++
++    document = parse(raw["repair_candidates"])
++    require(document["partial_records"] == [] and
++            document["all27_originals_inherited_by_whole_files"] == follow["all_original_family_files"],
++            "complete producer candidate document")
++    family = document["result"]
++    inherited, candidates = family["all27_inherited_heads"], family["all42_new_heads"]
++    require(len(inherited) == 27 and len(candidates) == 42 and
++            [row["head_index"] for row in candidates] == list(range(42)) and
++            len(raw["repair_heads"]) == 19320 and
++            family["all69_heads_retained"] is True and family["numerical_proposal_only"] is True and
++            family["new_strict_lower"] is None, "all original and repaired candidate bytes")
++    for original, entry in zip(data["candidates"], inherited):
++        require(entry == dict(original, origin="v2", inherited_saved_numeric_scores=True),
++                "all inherited numeric and family records unchanged")
++        PROVENANCE["inherited_family_records"] += 1
++    lifts = parse(raw["repair_lift"])["records"]
++    require(len(lifts) == 42 and [row["head_index"] for row in lifts] == list(range(42)),
++            "complete repaired lift witnesses")
++    data.update({"repair_candidates":candidates, "repair_lifts":lifts, "point_cache":{}})
++    for index, entry in enumerate(candidates):
++        work()
++        profile = PROFILES[0] if index < 21 else PROFILES[2]
++        round_index, trial = (index % 21) // 7, index % 7
++        require(entry["origin"] == "repair_v1" and entry["training_profile"] == profile and
++                entry["repair_round"] == round_index and entry["repair_trial"] == trial and
++                entry["QP_trace_index"] == index // 7 and entry["offset"] == index*460 and
++                entry["bytes"] == 460 and entry["ray_index"] is None and entry["lambda"] is None and
++                rational(entry["local_step_fraction"]) == F(1,1<<trial) and
++                entry["not_an_interpolation_from_original_seed"] is True and
++                entry["accepted_as_new_lower"] is False and
++                entry["whole_parameter_ray_feasibility_certified"] is False and
++                hashlib.sha256(raw["repair_heads"][460*index:460*(index+1)]).hexdigest() ==
++                    entry["policy_f32le_sha256"],
++                "every fixed repaired head identity and original local parameter menu")
++        require(entry["numeric_original_feasible"] is saved_feasible(entry),
++                "repaired saved feasibility flags independently checked")
++        require(lifts[index]["policy_offset_in_HEADS_f32le"] == 460*index and
++                lifts[index]["policy_bytes"] == 460 and
++                lifts[index]["policy_f32le_sha256"] == entry["policy_f32le_sha256"],
++                "every repaired lift bound to whole origin HEADS")
++        PROVENANCE["repair_head_chunks"] += 1
++
++    families = {}
++    for profile, indices in ((PROFILES[0],range(1,14)), (PROFILES[2],range(14,27))):
++        entries = [inherited[i] for i in [0]+list(indices)] + [
++            row for row in candidates if row["training_profile"] == profile]
++        require(len(entries) == 35 and len([row for row in entries
++                if row["origin"] == "repair_v1"]) == 21, "complete symmetric families including shared seed")
++        PROVENANCE["complete_family_candidates"] += len(entries)
++        for row in entries:
++            require(set(row["numeric_scores"]["profiles"]) == set(PROFILES),
++                    "all three saved profiles retained for every family member")
++            for objective in PROFILES:
++                saved_score(row, objective)
++                context_values = row["numeric_scores"]["profiles"][objective]["contexts"]
++                require(len(context_values) == 8 and
++                        all(type(v) in (int,float) and math.isfinite(v) for v in context_values),
++                        "all eight saved contexts for every family profile")
++        families[profile] = [row for row in entries if saved_feasible(row)]
++        require(bool(families[profile]), "complete feasible family contains original seed")
++    selected = {
++        "A":max(families[PROFILES[0]],key=lambda row:saved_score(row,PROFILES[0])),
++        "B":max(families[PROFILES[0]],key=lambda row:saved_score(row,PROFILES[2])),
++        "C":max(families[PROFILES[2]],key=lambda row:saved_score(row,PROFILES[2]))}
++    require(selected == family["roles"], "A/B/C independently selected from complete correct families")
++
++    trace = parse(raw["repair_trace"])
++    menu = repair_input["repair_menu"]
++    require(trace["fixed_menu"] == admission["equal_additional_repair_menu"] == menu and
++            menu["origin_full_head_indices"] == [1,14] and
++            menu["rounds_each"] == 3 and menu["order"] == [PROFILES[0],PROFILES[2]] and
++            menu["trial_step_fractions"] == [[1,1<<j] for j in range(7)] and
++            menu["QP_each"]["maxiter"] == 64 and menu["QP_each"]["initial"] == "zero_correction90" and
++            menu["each_objective_CPU_seconds"] == 8 and menu["each_objective_wall_seconds"] == 12 and
++            rational(menu["eta"]) == F(1,1<<20) and
++            rational(menu["domain_reserve"]) == F(1,1<<36) and
++            rational(menu["step_inf"]) == F(1,8) and
++            rational(menu["origin_radius_inf"]) == F(1,4) and
++            rational(menu["origin_inner_radius_inf"]) == F(16383,65536),
++            "complete identical local repair menus and budgets for both objectives")
++    qps, phases = trace["QP_records"], trace["campaigns"]
++    require(len(qps) == 6 and len(phases) == 2 and
++            trace["each_QP_starts_zero_correction"] is True and
++            trace["all_raw_solver_results_and_unusable_primal_reasons_retained"] is True and
++            trace["postprocessor_does_not_claim_optimizer_convergence"] is True,
++            "all six raw QP results retained without convergence inference")
++    for objective_index, (phase, profile, origin_index) in enumerate(
++            zip(phases,(PROFILES[0],PROFILES[2]),(1,14))):
++        require(phase["profile"] == profile and phase["entered"] is True and
++                phase["complete"] is True and phase["origin_head_index"] == origin_index and
++                phase["CPU_cap"] == 8 and phase["wall_cap"] == 12 and
++                0 <= phase["CPU_seconds"] <= 8 and 0 <= phase["wall_seconds"] <= 12 and
++                len(phase["rounds"]) == 3, "both actual bounded repair phases complete")
++        origin = {"origin":"v2", "head_index":origin_index}
++        center = actual_point(data, origin)
++        carried = origin
++        for round_index in range(3):
++            work()
++            qi = 3*objective_index+round_index
++            q = qps[qi]
++            require(q["profile"] == profile and q["round"] == round_index and
++                    q["origin"] == origin and q["current"] == carried and
++                    q["entered"] is True and q["returned"] is True and
++                    0 <= q["nit"] <= 64 and q["zero_initial90_binary64_le_hex"] == bytes(720).hex() and
++                    q["same_quality_derivative_profile_for_both_objectives"] == "mean" and
++                    q["strict_linear_or_nonlinear_feasibility_certificate"] is False and
++                    q["success_flag_is_not_feasibility"] is True and
++                    q["all7_evaluated_without_early_break"] is True and len(q["all7_trials"]) == 7,
++                    "actual complete QP source, zero initial correction and seven retained trials")
++            require(len(q["quality_Jacobian24x90"]) == 24 and
++                    all(len(row) == 90 and all(type(v) in (int,float) and math.isfinite(v) for v in row)
++                        for row in q["quality_Jacobian24x90"]) and
++                    len(q["all24_current_guards"]) == 24 and
++                    len(q["all30_current_hexagon_rows"]) == 30 and len(q["bounds90"]) == 90 and
++                    q["wrapper_counts"]["objective"] <= 256 and
++                    q["wrapper_counts"]["constraint"] <= 512 and
++                    q["wrapper_counts"]["callbacks"] <= 64,
++                    "complete fixed derivative metadata and unchanged callback allowances")
++            current = actual_point(data, carried)
++            require(current == [rational(value) for value in q["current90_exact"]] ==
++                    packed90(q["current90_binary64_le_hex"], "current_binary64_words"),
++                    "actual current F32 projection equals exact binary64 QP input")
++            correction = packed90(q["raw_correction90_binary64_le_hex"], "correction_binary64_words")
++            target = [a+b for a,b in zip(current,correction)]
++            require(target == [rational(value) for value in q["raw_exact_target90"]],
++                    "returned finite QP target retained exactly")
++            require(type(q["raw_primal_accepted"]) is bool and
++                    q["fallback_zero_correction"] is (not q["raw_primal_accepted"]) and
++                    (not q["rejection_reasons"]) is q["raw_primal_accepted"],
++                    "accepted primal or explicit zero fallback provenance")
++            used = correction if q["raw_primal_accepted"] else [F(0)]*90
++            require(used == [rational(value) for value in q["used_correction90_exact"]],
++                    "actual used correction equals retained raw finite words or declared zero fallback")
++            if q["raw_primal_accepted"]:
++                domain90(target)
++                require(max(abs(value) for value in correction) <= F(1,8) and
++                        max(abs(a-b) for a,b in zip(target,center)) <= F(16383,65536),
++                        "accepted local proposal remains in exact original domain and local radii")
++            for trial in range(7):
++                index = 21*objective_index+7*round_index+trial
++                entry, lift, saved_trial = candidates[index], lifts[index], q["all7_trials"][trial]
++                fraction = F(1,1<<trial)
++                require(entry["carried_point"] == carried and entry["origin_full_endpoint"] == origin and
++                        saved_trial["candidate"] == point_ref(entry) and
++                        rational(saved_trial["lambda"]) == fraction and
++                        saved_trial["policy_sha256"] == entry["policy_f32le_sha256"] and
++                        saved_trial["deficit"] == entry["internal_guard_deficit"] and
++                        saved_trial["eligible"] is entry["carry_Armijo_eligible"],
++                        "trial record linked to actual current point, origin and QP")
++                theta = [rational(value) for value in lift["theta90_exact_before_lift"]]
++                require(len(theta) == 90, "whole exact pre-RNE trial")
++                domain90(theta)
++                for value, now, delta in zip(theta,current,used):
++                    require(value == now+fraction*delta, "exact local parameter-space trial equation")
++                    PROVENANCE["repaired_trial_coefficients"] += 1
++                final_theta = actual_point(data, point_ref(entry))
++                origin_distance = max(abs(a-b) for a,b in zip(final_theta,center))
++                require(origin_distance == rational(entry["post_F32_distance_from_full_endpoint_inf"]) and
++                        origin_distance <= F(1,4) and
++                        max(abs(a-b) for a,b in zip(theta,current)) ==
++                            rational(entry["pre_RNE_step_distance_from_carry_inf"]) and
++                        max(abs(a-b) for a,b in zip(final_theta,current)) ==
++                            rational(entry["post_F32_step_distance_from_carry_inf"]),
++                        "three distinct exact parameter distances and final original local radius")
++            allowed = [carried] + [row["candidate"] for row in q["all7_trials"] if row["eligible"]]
++            require(q["chosen_carry"] in allowed and phase["rounds"][round_index] ==
++                    {"round":round_index,"trace_index":qi,"before":carried,"after":q["chosen_carry"]},
++                    "declared carry belongs to current or eligible trials and next phase link")
++            carried = q["chosen_carry"]
++        require(phase["final_carry"] == carried, "complete phase final carry link")
++
++    same_pin(follow["producer_source"], "repair_source")
++    same_pin(follow["producer_input"], "repair_input")
++    require(len(follow["producer_first9_output_pins"]) == 9, "whole strict-followup first nine artifacts")
++    for pin, role in zip(follow["producer_first9_output_pins"],REPAIR_ROLES[:9]):
++        same_pin(pin, role)
++    for old_role, pin in follow["all_original_family_files"].items():
++        same_pin(pin, REPAIR_INPUT_MAP[old_role])
++    require(set(follow["all_original_family_files"]) == set(ORIGINAL_FAMILY_INPUT_KEYS),
++            "all original family files retained in strict-followup")
++    for old_role, pin in follow["original_source_input_normal"].items():
++        same_pin(pin, REPAIR_INPUT_MAP[old_role])
++    require(set(follow["original_source_input_normal"]) == {"prior_source","prior_input","prior_normal"},
++            "complete original source/input/normal provenance")
++    for old_role, pin in follow["fixed_catalogue_inputs"].items():
++        same_pin(pin, REPAIR_INPUT_MAP[old_role])
++    require(set(follow["fixed_catalogue_inputs"]) == set(BASE_REPAIR_INPUT_KEYS),
++            "complete original fixed catalogue and feature sources")
++    same_pin(follow["existing_accepted_strict_normal"], "current_strict_normal")
++    same_pin(follow["existing_accepted_strict_result"], "current_strict_result")
++    require(follow["checkpoint"] == CHECKPOINT and follow["selected_original_index"] == 3 and
++            rational(follow["tau"]) == TAU and rational(follow["gamma"]) == GAMMA and
++            rational(follow["delta_binary64_exact"]) == DELTA and
++            follow["original_layout"] == data["layout"] and
++            follow["all32_original_kappa_and24_guard_unchanged"] is True and
++            follow["whole_nonlinear_path_feasibility"] is False and
++            follow["q_quadratic_prefix_used"] is False and follow["new_accepted_lower"] is None and
++            set(follow["three_roles_no_deduplication"]) == {"A","B","C"},
++            "new strict-followup finite scope, original constraints and three separate roles")
++    for short, meaning, index, offset, digest in ROLES:
++        entry, linked = selected[short], follow["three_roles_no_deduplication"][short]
++        identity = {"origin":ROLE_ORIGINS[short],"head_index":index}
++        require(point_ref(entry) == identity and entry["offset"] == offset and
++                entry["policy_f32le_sha256"] == digest and linked["candidate_identity"] == identity and
++                linked["offset"] == offset and linked["bytes"] == 460 and
++                linked["policy_sha256"] == digest and
++                linked["role_definition"] == ROLE_DEFINITIONS[short],
++                "new role fixed to actual full-family selection")
++        head_role = "proposal_heads" if identity["origin"] == "v2" else "repair_heads"
++        lift_role = "proposal_lift" if identity["origin"] == "v2" else "repair_lift"
++        role_lift = data["lifts"][index] if identity["origin"] == "v2" else lifts[index]
++        same_pin(linked["whole_HEADS"], head_role)
++        same_pin(linked["lift_whole_file"], lift_role)
++        require(linked["lift_record_index"] == index and linked["final115_f32le_hex"] ==
++                raw[head_role][offset:offset+460].hex(), "role entire original HEADS slice and lift index")
++        for key in ("theta90_exact_before_lift","theta90_exact_from_final_F32",
++                    "exact115_before_RNE","action_lift"):
++            require(linked[key] == role_lift[key], "whole selected lift interface " + key)
++        selected_summary = {"origin":identity["origin"],"head_index":index,
++                            "policy_sha256":digest,"numeric_scores":entry["numeric_scores"]}
++        require(linked["all_numeric_profiles_and_quality"] == entry["numeric_scores"] and
++                result["numerically_selected_roles"][short] ==
++                    normal["numeric_roles"][short] == selected_summary,
++                "all numeric role evidence linked, never used as strict enclosures")
++        PROVENANCE["repair_selected_followup_roles"] += 1
++    data.update({"role_candidates":selected, "repair_root":normal, "repair_trace":trace,
++                 "repair_menu":menu, "all69_candidates":inherited+candidates,
++                 "complete_family_identities":{profile:[point_ref(row) for row in
++                     ([inherited[i] for i in [0]+list(indices)] +
++                      [r for r in candidates if r["training_profile"] == profile])]
++                     for profile,indices in ((PROFILES[0],range(1,14)),(PROFILES[2],range(14,27)))},
++                 "current_strict_result":current_result, "current_strict_normal":current_normal})
++    return data
++
++
+ def decode64(word):
+     require(type(word) is int and 0 <= word < (1 << 64), "binary64 word")
+     exponent, fraction = (word >> 52) & 2047, word & ((1 << 52) - 1)
+@@ -552,7 +1004,9 @@
+ 
+ def selected_parameters(data, role):
+     short, meaning, index, offset, digest = role
+-    raw = data["raw"]["proposal_heads"][offset:offset+460]
++    origin = ROLE_ORIGINS[short]
++    head_role = "proposal_heads" if origin == "v2" else "repair_heads"
++    raw = data["raw"][head_role][offset:offset+460]
+     require(len(raw) == 460 and hashlib.sha256(raw).hexdigest() == digest,
+             "selected final head whole bytes")
+     words = [int.from_bytes(raw[4*j:4*j+4], "little") for j in range(115)]
+@@ -562,13 +1016,13 @@
+         require(abs(value) <= 4, "every final F32 coefficient in original box4")
+         final.append(value)
+         AUX["parameter_words"] += 1
+-    candidate = data["candidates"][index]
++    candidate = data["role_candidates"][short]
+     profile = PROFILES[0] if short in ("A", "B") else PROFILES[2]
+-    require(candidate["training_profile"] == profile and candidate["ray_index"] == 1
+-            and rational(candidate["lambda"]) == F(1,2)
+-            and candidate["policy_f32le_sha256"] == digest,
+-            "original selected endpoint provenance")
+-    lift = data["lifts"][index]
++    require(candidate["training_profile"] == profile and origin == "repair_v1" and
++            candidate["head_index"] == index and candidate["origin"] == origin and
++            candidate["policy_f32le_sha256"] == digest,
++            "new selected complete-family endpoint provenance")
++    lift = data["repair_lifts"][index]
+     require(lift["policy_offset_in_HEADS_f32le"] == offset and
+             lift["policy_bytes"] == 460 and lift["policy_f32le_sha256"] == digest,
+             "selected lift exact word binding")
+@@ -577,10 +1031,14 @@
+     require(len(theta) == 90 and len(original) == 115 and
+             all(abs(value) <= 4 for value in original), "whole pre-rounding head domain")
+     domain90(theta)
+-    target = data["endpoints"][profile]
+-    for value, seed, endpoint in zip(theta, data["seed90"], target):
+-        require(value == seed + (endpoint-seed)/2,
+-                "same exact one-half parameter endpoint")
++    trace = data["repair_trace"]["QP_records"][candidate["QP_trace_index"]]
++    current = actual_point(data, candidate["carried_point"])
++    correction = [rational(value) for value in trace["used_correction90_exact"]]
++    fraction = rational(candidate["local_step_fraction"])
++    require(trace["current"] == candidate["carried_point"] and len(correction) == 90,
++            "selected exact local repair origin")
++    for value, now, delta in zip(theta, current, correction):
++        require(value == now+fraction*delta, "selected exact local parameter correction")
+         AUX["selected_endpoint_coefficients"] += 1
+     require(projected115(original) == theta, "pre-rounding lift exact algebra")
+     require(len(lift["action_lift"]) == 5, "all five lift action witnesses")
+@@ -629,7 +1087,8 @@
+     require(state_count == candidate["nonzero_final_state_weight_count"],
+             "actual full state-weight capacity recorded")
+     AUX["selected_roles"] += 1
+-    return {"role":short, "meaning":meaning, "head_index":index, "offset":offset,
++    return {"role":short, "meaning":meaning, "origin":origin,
++            "origin_HEADS":READS[head_role]["pin"], "head_index":index, "offset":offset,
+             "sha256":digest, "final_f32le_hex":raw.hex(), "final115_exact":final,
+             "final90_projection":projection, "preactivation72":tuple(preactivations),
+             "max_rounding_error":error, "nonzero_state_weights":state_count,
+@@ -657,7 +1116,7 @@
+     require(len(aliases) == 64, "complete shared public-key identities")
+     original_pass = all(status == "pass" for row in bounds.quality for status in row.raw_status)
+     guards_pass = all(status == "pass" for row in bounds.quality for status in row.guard_status)
+-    saved = data["candidates"][parameters["head_index"]]
++    saved = data["role_candidates"][parameters["role"]]
+     saved_differences = {}
+     for profile in PROFILES:
+         value = bounds.global_values[profile]
+@@ -696,6 +1155,7 @@
+     profiles = []
+     labels = ("index3_exact_real", "mean:exact_prefix_boundary",
+               "implicit_cubic_q8over9:exact_prefix_boundary")
++    latest = {row["profile"]:row for row in data["current_strict_result"]["profile_bounds"]}
+     for old in data["prior"]["profile_gaps"]:
+         profile = old["profile"]
+         upper = rational(old["selected_global_upper"])
+@@ -703,20 +1163,38 @@
+                 old["original_shared_NDU_global_optimum_proved"] is False,
+                 "original real-class scope retained")
+         previous = old["all_three_real_lower_choices"]
+-        require(tuple(row["label"] for row in previous) == labels, "all three old real references")
++        require(tuple(row["label"] for row in previous) == labels, "all three ancestral real references")
+         old_intervals = []
+         for row in previous:
+-            require(len(row["value_interval"]) == 2, "old interval endpoint pair")
++            require(len(row["value_interval"]) == 2, "ancestral interval endpoint pair")
+             value = kernel.Interval(*(rational(endpoint) for endpoint in row["value_interval"]))
+-            require(0 <= value.lo <= value.hi <= 1, "old exact interval domain")
++            require(0 <= value.lo <= value.hi <= 1, "ancestral exact interval domain")
+             old_intervals.append((row["label"], value))
+-        old_lower = rational(old["largest_proven_lower"])
+-        require(old_lower == max(value.lo for label,value in old_intervals) and
+-                old_lower <= upper <= 1, "old largest rigorous lower and upper")
++        ancestral_lower = rational(old["largest_proven_lower"])
++        require(ancestral_lower == max(value.lo for label,value in old_intervals) and
++                ancestral_lower <= upper <= 1, "ancestral largest rigorous lower and upper")
++        accepted = latest[profile]
++        require(rational(accepted["previous_global_lower"]) == ancestral_lower and
++                rational(accepted["previous_global_upper_unchanged"]) == upper and
++                [row["role"] for row in accepted["new_role_intervals"]] == ["A","B","C"],
++                "current certificate extends exactly the same ancestral problem")
++        current_intervals = []
++        for row in accepted["new_role_intervals"]:
++            pair = row["value_interval"]
++            value = kernel.Interval(rational(pair["lo"]),rational(pair["hi"]))
++            require(row["eligible_exact_real_head"] is True and 0 <= value.lo <= value.hi <= 1,
++                    "already accepted feasible original role enclosure")
++            current_intervals.append((row["role"],value))
++        old_lower = rational(accepted["new_strongest_rigorous_lower"])
++        require(old_lower == max([ancestral_lower]+[value.lo for label,value in current_intervals]) and
++                old_lower <= upper and accepted["strongest_lower_label"] == "C",
++                "latest accepted lower, never reset to older ancestral lower")
++        previous_best = dict(current_intervals)["C"]
++        require(previous_best.lo == old_lower, "latest selected certified interval attains lower")
+ 
+         comparisons = []
+         candidates = []
+-        best_label, best_lower = "previous_accepted:" + old["largest_proven_lower_label"], old_lower
++        best_label, best_lower = "previous_strict:C", old_lower
+         for record in records:
+             value = record["enclosures"].global_values[profile]
+             for label, previous_value in old_intervals:
+@@ -742,12 +1220,20 @@
+         AUX["duplicate_role_profile_checks"] += 1
+         control_delta = difference(c, a, kernel)
+         AUX["control_comparisons"] += 1
++        previous_delta = difference(c, previous_best, kernel)
++        PROVENANCE["current_certificate_comparisons"] += 1
+         require(0 <= best_lower <= upper, "nonnegative certified gap upper")
+         profiles.append({
+             "profile":profile, "previous_global_lower":old_lower,
++            "ancestral_global_lower_retained":ancestral_lower,
+             "previous_global_upper_unchanged":upper,
++            "previous_accepted_profile_bounds_unchanged":accepted,
+             "new_role_intervals":candidates, "all9_role_vs_old_reference_comparisons":comparisons,
+             "C_minus_A_control_interval":control_delta, "C_minus_A_ordering":ordering(control_delta),
++            "C_minus_B_control_interval":control_delta, "C_minus_B_ordering":ordering(control_delta),
++            "C_minus_B_equals_C_minus_A_by_independently_checked_A_B_identity":True,
++            "C_minus_previous_strict_C_interval":previous_delta,
++            "C_minus_previous_strict_C_ordering":ordering(previous_delta),
+             "mean_control_strictly_stronger":control_delta.hi < 0,
+             "new_strongest_rigorous_lower":best_lower, "strongest_lower_label":best_label,
+             "lower_improved":best_lower > old_lower,
+@@ -758,7 +1244,12 @@
+         AUX["profile_gap_updates"] += 1
+     return {"profiles":profiles, "all_three_profiles_separate":True,
+             "all_prior_bounds_preserved":True, "duplicate_A_B_not_skipped":True,
+-            "SLSQP_status9_iteration_limit_not_convergence":data["solver_results"],
++            "all69_saved_candidates_and_both35_families_preserved":True,
++            "original_SLSQP_status9_iteration_limit_not_convergence":data["solver_results"],
++            "repair_QP_statuses_are_not_optimality_or_nonlinear_feasibility_proofs":[
++                {"profile":row["profile"],"round":row["round"],"status":row["status"],
++                 "success_flag":row["success_flag"],"nit":row["nit"]}
++                for row in data["repair_trace"]["QP_records"]],
+             "normal_exit0_complete_artifact_acceptance_required":True,
+             "actual_Torch_execution_law_closed":False}
+ 
+@@ -808,18 +1299,28 @@
+         request = sys.stdin.buffer.read(16385)
+         require(len(request) <= 16384, "bounded strict three-role request")
+         spec = parse(request)
+-        require(set(spec) == {"schema","source","inputs","roles","expected_counts",
+-                              "auxiliary_expected_counts","output"} and spec["schema"] == SCHEMA,
+-                "exact strict request")
++        require(set(spec) == {"schema","source","input_path","input_index","roles","expected_counts",
++                              "auxiliary_expected_counts","provenance_expected_counts","output"} and
++                spec["schema"] == SCHEMA, "exact repaired strict request")
+         require(spec["source"]["path"] == str(Path(__file__).resolve()), "own source path")
+         read_pin("source", spec["source"])
++        require(spec["input_path"] == str(Path(spec["source"]["path"]).parent / "INPUT.json"),
++                "own fixed INPUT path")
++        own_input = {"path":spec["input_path"],"bytes":len(request),
++                     "sha256":hashlib.sha256(request).hexdigest(),
++                     "git_blob":hashlib.sha1(b"blob "+str(len(request)).encode()+b"\0"+request).hexdigest()}
++        require(read_pin("own_input",own_input) == request, "stdin equals complete pinned INPUT bytes")
+         directory = Path(spec["output"])
+         require(directory.is_absolute() and not directory.exists() and not directory.is_symlink(),
+                 "fresh strict output namespace")
+         directory.mkdir(mode=0o700)
+         owned = True
++        index = parse(read_pin("input_index",spec["input_index"]))
++        require(set(index) == {"schema","inputs"} and index["schema"] == SCHEMA+".input-files",
++                "complete separately pinned input index, unchanged stdin cap")
++        spec["inputs"] = index["inputs"]
+         data = admit(spec)
+-        name = "hepta_rational_interval_kernel_strict_three_role_v1"
++        name = "hepta_rational_interval_kernel_endpoint_repair_strict_v1"
+         require(name not in sys.modules, "unloaded exact kernel")
+         descriptor = importlib.util.spec_from_file_location(name, spec["inputs"]["kernel"]["path"])
+         require(descriptor is not None and descriptor.loader is not None, "normal exact kernel loader")
+@@ -838,6 +1339,23 @@
+             "original_public_groups_and_full_leaf_support_retained":True,
+             "same_actual_seed90":data["seed90"], "same_seed_is_original_index3_not_prior_v3":True,
+             "solver_results":data["solver_results"], "optimizer_convergence_claimed":False,
++            "repair_actual_normal_session":46215, "repair_actual_normal_terminal":"142ecd",
++            "repair_original_launch_chunk":"aac26f",
++            "repair_whole_producer_normal":READS["repair_root_normal"]["pin"],
++            "current_accepted_strict_normal":READS["current_strict_normal"]["pin"],
++            "current_accepted_strict_result":READS["current_strict_result"]["pin"],
++            "all69_saved_numeric_records":data["all69_candidates"],
++            "both_complete35_family_identities":data["complete_family_identities"],
++            "repair_equal_menu":data["repair_menu"],
++            "all_repair_QP_outcomes":[{"profile":row["profile"],"round":row["round"],
++                "status":row["status"],"success_flag":row["success_flag"],"nit":row["nit"],
++                "raw_primal_accepted":row["raw_primal_accepted"],
++                "rejection_reasons":row["rejection_reasons"],
++                "current":row["current"],"chosen_carry":row["chosen_carry"]}
++                for row in data["repair_trace"]["QP_records"]],
++            "full42_trial_provenance_checked_without_new_nonlinear_candidate_evaluation":True,
++            "saved_numeric_values_select_roles_but_never_certify_strict_feasibility":True,
++            "old_fixed_A2_B2_C15_admission_reused_for_new_roles":False,
+             "functionally_verified_kernel_normal_chunk":"4ac811",
+             "proposal_actual_normal_session":29963, "proposal_actual_normal_terminal":"92d0bd",
+             "prior_proofs_reused_by_exact_normal_pins_not_reexecuted":True,
+@@ -859,10 +1377,11 @@
+                 0 <= ledger.counts["negative_reciprocals"] <= 2160,
+                 "complete three-role fixed nonlinear menu")
+         require(AUX == AUX_EXPECTED, "complete fixed affine rounding and comparison menu")
++        require(PROVENANCE == PROVENANCE_EXPECTED, "complete fixed repaired provenance metadata menu")
+         for entry in READS.values():
+             require(Path(entry["pin"]["path"]).read_bytes() == entry["raw"],
+                     "every fixed input full bytes unchanged")
+-        status, exit_code = "COMPLETE_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT", 0
++        status, exit_code = "COMPLETE_ENDPOINT_REPAIR_THREE_ROLE_EXACT_REAL_INTERVAL_ASSESSMENT", 0
+     except Exception as error:
+         if isinstance(error, (Limited, MemoryError, TimeoutError)) or (
+                 module is not None and isinstance(error, getattr(module, "KernelLimit", ()))):
+@@ -897,6 +1416,7 @@
+             "schema":SCHEMA+".receipt", **primary, "runtime":runtime,
+             "kernel":None if ledger is None else ledger.snapshot(),
+             "auxiliary_counts":dict(AUX), "auxiliary_expected":AUX_EXPECTED,
++            "provenance_counts":dict(PROVENANCE), "provenance_expected":PROVENANCE_EXPECTED,
+             "runner_checks":CHECKS, "CPU_seconds":time.process_time(),
+             "wall_seconds":time.monotonic()-START,
+             "maxrss_bytes_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,

@@ -1,0 +1,6 @@
+{
+  "peer": "/root/torch_finalize_v3",
+  "scope": "limited independent static review, not full-source coverage and not execution",
+  "finding": "No logic/borrow-scope issue observed in frozen Batch15 patch and targeted contexts. H is the set of occurrence keys having persisted events under current fence, not every reconcile invocation. Existing StillIndeterminate replay can return prior receipt without current event. finalize_replayed_occurrence excluded path accepts non-Queued including Indeterminate; do not describe it as all-terminal.",
+  "root_informed": true
+}

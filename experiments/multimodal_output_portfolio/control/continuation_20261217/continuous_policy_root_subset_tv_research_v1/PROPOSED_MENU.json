@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.root-subset-tv.research.v1.proposed-menu",
+  "state": "STATIC_PROOF_AND_ADAPTER_ONLY_NO_EXECUTION_PROCESS",
+  "scientific_source_executed": false,
+  "compiled_AST_or_imported": false,
+  "original_class": "fixed catalog box4 shared115/90 exact-real law",
+  "objective": "implicit_cubic_q8over9 only; all three profiles still reported",
+  "matrix": {
+    "variables": 424,
+    "equalities": 232,
+    "old_inequalities": 3624,
+    "additional_inequalities": 560,
+    "total_inequalities": 4184,
+    "new_variables": 0,
+    "new_equalities": 0,
+    "old_singleton_root_rows_retained": 280,
+    "old_alias_equalities_retained": 160,
+    "original_quality_rows_retained": 32,
+    "unit_upper_row_first": 3200,
+    "unit_upper_rows": 424,
+    "dual_multipliers": 4416
+  },
+  "fixed_generation": {
+    "original_root_F32_words": 128,
+    "root_pairs": 28,
+    "absolute_difference_terms": 448,
+    "action_pairs_per_root_pair": 10,
+    "signs_per_action_pair": 2,
+    "new_row_nonzeros": 2240,
+    "sibling_new_rows": 0,
+    "different_reach_new_rows": 0,
+    "new_variance_cases": 0,
+    "new_R_calls": 0,
+    "new_inverse_calls": 0,
+    "new_model_calls": 0
+  },
+  "proposed_solver": {
+    "calls": 1,
+    "method": "highs-ds",
+    "minimize": "negative unchanged implicit upper objective",
+    "options": {
+      "time_limit": 4,
+      "maxiter": 10000,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "threads": 1,
+      "parallel": false
+    },
+    "finite_marginals_all_columns_and_original_scale_exact_dual_required": true
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "limits": {
+    "all_inputs_must_be_fully_pinned_before_any_execution": true,
+    "single_output_bytes": 1048576,
+    "if_system_needs_shards": "fixed before launch; do not omit rows after output size is observed",
+    "actual_PROCESS": null,
+    "no_scientific_launch_from_research_package": true
+  },
+  "proof_scope": {
+    "subset_Lipschitz_universal_over_original_shared_class": true,
+    "generic_simplex_P21_singleton_nonimplication_proved": true,
+    "nonimplication_over_whole_original_catalog_E_F_proved": false,
+    "strict_upper_improvement_proved": false,
+    "global_NDU_optimality_proved": false
+  },
+  "bound_rule": "min(previous accepted U, new exact dual bound covering Vnu minus previous uniform Droot)",
+  "subtract_Dinner_again": false,
+  "prior_lower_unchanged": "6101950862283476080337319/9671406556917033397649408",
+  "reference_input_pins": [
+    {
+      "role": "bundle",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/shared_policy_ndu_training_v1/original_inputs_v2.zip",
+      "bytes": 670503,
+      "sha256": "74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"
+    },
+    {
+      "role": "matrix",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_v1/actual_one/COUPLED_MATRIX.json",
+      "bytes": 378114,
+      "sha256": "1c751665ae30551104d09c1c29c5354f5a1de77b310c45a56adff5a3b7d4f8b7"
+    },
+    {
+      "role": "audit_report",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_audit_v1/actual_one/REPORT.json",
+      "bytes": 99403,
+      "sha256": "3a3fc5742c7f560c79825e328ec91fb744429e488b70753c1abf72b24e1960ab"
+    },
+    {
+      "role": "audit_final",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_coupling_audit_v1/actual_one/FINAL.json",
+      "bytes": 467,
+      "sha256": "3bed2f2ec4d0006ea7c5e8043e007d5441cab0f651aa88ec0d1f0ffd79479695"
+    },
+    {
+      "role": "transport_system",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_variance_dual_transport_v1/actual_one/LP_SYSTEM.json",
+      "bytes": 520628,
+      "sha256": "73166d9b485a0954e73d538d1ca389316e21da1642d20edee484b499023ad8c6"
+    },
+    {
+      "role": "upper_normal",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_root_variance_v1/ROOT_NORMAL.json",
+      "bytes": 11707,
+      "sha256": "d96a969ae5b3dd7b0ea414d736585eea81fc463eebd106b64129dce96a7a78fb"
+    },
+    {
+      "role": "upper_result",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_exact_root_variance_v1/actual_one/RESULT.json",
+      "bytes": 66602,
+      "sha256": "c253c1f6f0567befa0845d8fafd3ccd7c3b111408fc31737178945b7a8e093d5"
+    },
+    {
+      "role": "strict_normal",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/ROOT_NORMAL.json",
+      "bytes": 10497,
+      "sha256": "5012bdfcc9ec413773de718760466143449d08c0599c6caaa0d7b85e92b1bd38"
+    },
+    {
+      "role": "strict_result",
+      "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_shared90_strict_real_v1/actual_one/RESULT.json",
+      "bytes": 26878,
+      "sha256": "6ad69ebb490b26580f4371c2dfe88fd3a0c146b4a6a387e5e5070485fb237464"
+    }
+  ],
+  "sole_launcher": "ROOT after a separately frozen whole producer/input/process and full review",
+  "new_scientific_results": []
+}

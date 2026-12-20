@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.root.production-runtime-access-after69.v1",
+  "toolchain": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/which",
+      "args": [
+        "git",
+        "cargo",
+        "rustc",
+        "just",
+        "bazel"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "timeout_seconds": 15,
+      "memory_max_bytes": 134217728,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-cognitive-facade-rog-toolchain-presence-v1"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"git\",\n      \"cargo\",\n      \"rustc\",\n      \"just\",\n      \"bazel\"\n    ],\n    \"created_unix_ms\": 1797778650251,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/which\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a293f5348b-774e-caa9\",\n    \"idempotency_key\": \"ndu-cognitive-facade-rog-toolchain-presence-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a293f5348b-774e-caa9\",\n    \"request_digest\": \"38e05b9c800514b8b9fe6dad979763b7e4de3e18c3b0afdf1670986edf04270e\",\n    \"request_fingerprint\": 4098376388627993784,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a293f5348b-774e-caa9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a293f5348b-774e-caa9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797778652059,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a293f5348b-774e-caa9\",\n  \"launch_nonce\": \"c130d34436fb738fbba8a369f0c1a735\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 105,\n      \"stored\": 105\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "initial_read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "reconciled_read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a293f5348b-774e-caa9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"2f7573722f62696e2f6769740a2f686f6d652f7169616e2d71692f2e636172676f2f62696e2f636172676f0a2f686f6d652f7169616e2d71692f2e636172676f2f62696e2f72757374630a2f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a7573740a\",\n    \"eof\": true,\n    \"next_offset\": 105,\n    \"offset\": 0,\n    \"size\": 105,\n    \"text\": \"/usr/bin/git\\n/home/qian-qi/.cargo/bin/cargo\\n/home/qian-qi/.cargo/bin/rustc\\n/home/qian-qi/.cargo/bin/just\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "search": {
+    "request": {
+      "host": "rog",
+      "root": "/home/qian-qi",
+      "kind": "files",
+      "query": "Cargo.toml",
+      "query_mode": "literal",
+      "include_hidden": false,
+      "file_pattern": "**/hepta-private-ci/**/Cargo.toml|**/hepta-private-ci/Cargo.toml|**/hepta-private-ci-*/**/Cargo.toml",
+      "exclude_patterns": [
+        "**/.cache/**",
+        "**/.local/**",
+        "**/.cargo/**",
+        "**/HeptaRuntimeTasks/**",
+        "**/.git/**",
+        "**/target/**",
+        "**/node_modules/**"
+      ],
+      "max_entries": 10000,
+      "max_bytes": 1048576,
+      "max_results": 32,
+      "timeout_seconds": 15
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"committed_progressive_pages\":true,\"credential_metadata_resume\":true,\"effect_confirmed\":true,\"effect_outcome\":\"start_acknowledged\",\"limits\":{\"bytes\":1048576,\"entries\":10000,\"results\":32,\"seconds\":15},\"metadata_durability_confirmed\":true,\"metadata_resume_after_restart\":true,\"native\":{\"action\":\"start\",\"backend\":\"native_search_worker\",\"search_id\":\"65b6700c559815f0d9b6b5b2319f49c0fc884c8490f5017f66b4579b539353b3\",\"snapshot_ready\":false,\"state\":\"running\"},\"observed_state\":\"running\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"reconcile_via\":\"search_results or search_list using this existing search_id; never relaunch automatically\",\"search\":{\"created_unix_ms\":1797778901470,\"host\":\"rog\",\"kind\":\"files\",\"reason\":null,\"root\":\"/home/qian-qi\",\"search_id\":\"65b6700c559815f0d9b6b5b2319f49c0fc884c8490f5017f66b4579b539353b3\",\"state\":\"running\"},\"session_resume_after_restart\":false,\"terminal_pages_only\":false,\"unfinished_search_after_controller_restart\":\"interrupted_without_relaunch\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "results": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "native search helper unavailable or refused; receipt retained, do not relaunch uncertain starts"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  },
+  "directory_view": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.view`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "inventory": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import os,json\nroot='/home/qian-qi'\nrows=[]\nwith os.scandir(root) as entries:\n for ent in entries:\n  if not ent.name.startswith('.') and ent.is_dir(follow_symlinks=False): rows.append(ent.name)\nprint(json.dumps({'root':root,'nonhidden_directories':sorted(rows),'metadata_only':True}))"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+      "timeout_seconds": 15,
+      "memory_max_bytes": 134217728,
+      "cpu_quota_percent": 100,
+      "nice": 15,
+      "idempotency_key": "ndu-production-readonly-root-directory-inventory-v1"
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import os,json\\nroot='/home/qian-qi'\\nrows=[]\\nwith os.scandir(root) as entries:\\n for ent in entries:\\n  if not ent.name.startswith('.') and ent.is_dir(follow_symlinks=False): rows.append(ent.name)\\nprint(json.dumps({'root':root,'nonhidden_directories':sorted(rows),'metadata_only':True}))\"\n    ],\n    \"created_unix_ms\": 1797779654396,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2940486fc-774e-cb48\",\n    \"idempotency_key\": \"ndu-production-readonly-root-directory-inventory-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2940486fc-774e-cb48\",\n    \"request_digest\": \"89f21ef7be9ab196f9a46e1002313d839335b507d0f0c28ee6ef136798aa2431\",\n    \"request_fingerprint\": 9940041376963670422,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2940486fc-774e-cb48\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2940486fc-774e-cb48\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    "read": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  },
+  "conclusions": {
+    "rog_tools_observed": [
+      "/usr/bin/git",
+      "/home/qian-qi/.cargo/bin/cargo",
+      "/home/qian-qi/.cargo/bin/rustc",
+      "/home/qian-qi/.cargo/bin/just"
+    ],
+    "bazel_not_observed_on_which_PATH": true,
+    "checkout_not_located": true,
+    "native_tests_started": false,
+    "unknown_launch_not_replayed": true
+  }
+}

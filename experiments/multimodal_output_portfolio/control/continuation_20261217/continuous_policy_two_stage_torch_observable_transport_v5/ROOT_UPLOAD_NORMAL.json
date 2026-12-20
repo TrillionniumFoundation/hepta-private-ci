@@ -1,0 +1,449 @@
+{
+  "schema": "hepta.root.observable-v5.upload-normal.v1",
+  "verified": true,
+  "science_started": false,
+  "stage_started": false,
+  "first_original_failure": {
+    "schema": "hepta.root.observable-transport-v5.upload-attempt.v1",
+    "plan_blob": "d2b2b5fab9e0db80b152e7446012d9a4b93b56ab",
+    "wire_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json",
+    "wire_size": 1046422,
+    "wire_sha256": "65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988",
+    "upload_id": "ndu-two-stage-index3-torch-observable-wire-v5",
+    "phase": "stopped_after_error",
+    "verified": false,
+    "responses": [
+      {
+        "action": "chunk",
+        "index": 0,
+        "offset": 0,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":65536,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 1,
+        "offset": 65536,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":131072,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 2,
+        "offset": 131072,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":196608,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 3,
+        "offset": 196608,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Broken pipe (os error 32)"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    ],
+    "automatic_retry": false,
+    "automatic_abort": false,
+    "pending": {
+      "index": 3,
+      "offset": 196608,
+      "request_blob": "15bb4a2344037a22967431bb0f8df0e8a0b3ab9a"
+    },
+    "error": "Error: Upload/read returned an abnormal tool result; original response retained."
+  },
+  "chunk3_reviewed_same_identity": {
+    "phase": "normal_tool_response",
+    "request_blob": "15bb4a2344037a22967431bb0f8df0e8a0b3ab9a",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"next_offset\":262144,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "second_original_failure": {
+    "schema": "hepta.root.observable-transport-v5.upload-attempt.v1",
+    "plan_blob": "d2b2b5fab9e0db80b152e7446012d9a4b93b56ab",
+    "wire_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json",
+    "wire_size": 1046422,
+    "wire_sha256": "65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988",
+    "upload_id": "ndu-two-stage-index3-torch-observable-wire-v5",
+    "phase": "stopped_after_error",
+    "verified": false,
+    "responses": [
+      {
+        "action": "chunk",
+        "index": 0,
+        "offset": 0,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":65536,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 1,
+        "offset": 65536,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":131072,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 2,
+        "offset": 131072,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":196608,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 3,
+        "offset": 196608,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Broken pipe (os error 32)"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      },
+      {
+        "action": "chunk_reviewed_recovery",
+        "index": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":262144,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 4,
+        "offset": 262144,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":327680,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 5,
+        "offset": 327680,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":393216,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 6,
+        "offset": 393216,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":458752,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 7,
+        "offset": 458752,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":524288,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 8,
+        "offset": 524288,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Broken pipe (os error 32)"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    ],
+    "automatic_retry": false,
+    "automatic_abort": false,
+    "pending": {
+      "index": 8,
+      "offset": 524288,
+      "request_blob": "f46d16ed6892da8e7cdcb42f60c7875fa6e25e3b"
+    },
+    "error": "Error: Remaining original chunk failed",
+    "original_error_preserved_in": "ROOT_UPLOAD_ORIGINAL_FAILURE.json",
+    "reviewed_same_identity_recovery": true
+  },
+  "chunk8_reviewed_same_identity": {
+    "phase": "original_response",
+    "request_blob": "f46d16ed6892da8e7cdcb42f60c7875fa6e25e3b",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"next_offset\":589824,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "final_original_segment": {
+    "schema": "hepta.root.observable-v5.final-upload-segment.v1",
+    "first_index": 9,
+    "original_two_failures_retained": true,
+    "phase": "uploaded_file_verified",
+    "responses": [
+      {
+        "action": "chunk",
+        "index": 9,
+        "offset": 589824,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":655360,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 10,
+        "offset": 655360,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":720896,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 11,
+        "offset": 720896,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":786432,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 12,
+        "offset": 786432,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":851968,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 13,
+        "offset": 851968,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":917504,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 14,
+        "offset": 917504,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":983040,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "chunk",
+        "index": 15,
+        "offset": 983040,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"next_offset\":1046422,\"upload_id\":\"ndu-two-stage-index3-torch-observable-wire-v5\",\"visible\":false}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "commit",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"committed\":true,\"mode\":384,\"reused\":false,\"sha256\":\"65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988\",\"size\":1046422,\"version\":\"2050:56757345:1046422:1797777808316565444:1797777817796269021\"}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "action": "file_info",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json\",\"sha256\":\"65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988\",\"size\":1046422,\"version\":\"2050:56757345:1046422:1797777808316565444:1797777817796269021\"}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    ],
+    "automatic_retry": false,
+    "file_info": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-two-stage-index3-torch-observable-20261218-v5.STAGE_INPUT.json",
+      "sha256": "65ef760a300a9faf3f4f4583f7d5b12847f33a657e7532428e07a483e6fc2988",
+      "size": 1046422,
+      "version": "2050:56757345:1046422:1797777808316565444:1797777817796269021"
+    },
+    "verified": true
+  }
+}

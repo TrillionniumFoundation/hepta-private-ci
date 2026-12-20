@@ -1,0 +1,275 @@
+{
+  "schema": "hepta.root.lease-terminalization-integration.v1",
+  "parent": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "parent_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "branch": "fix/ndu-inherited-lease-release-722d2987",
+  "commit": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+  "tree": "4850f73f97406a3165f62a365f113d976d94c85d",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "sha": "c294158504e7ae33ec79efba899c7f926c7e6637",
+      "size": 207827
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "sha": "7d73516d26dd080814d52a31e724ac6417fea1c5",
+      "size": 159213
+    }
+  ],
+  "main_ref_before": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOTrgxoK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/main\",\"object\":{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\"}}",
+        "title": "main",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/main",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/main",
+        "display_title": "main",
+        "structuredContent": {
+          "title": "main",
+          "content": "{\"ref\":\"refs/heads/main\",\"node_id\":\"REF_kwDOTrgxoK9yZWZzL2hlYWRzL21haW4\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/main\",\"object\":{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\"}}",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/main"
+        }
+      },
+      "isError": false
+    }
+  },
+  "parent_commit": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"node_id\":\"C_kwDOTrgxoNoAKDliODQ5YWI2MGNiMjY2Nzc4MzFiM2ZjYWM0MDkzMTcwOTNlOTU4NWU\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9b849ab60cb26677831b3fcac409317093e9585e\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T09:47:50Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T09:47:50Z\"},\"tree\":{\"sha\":\"87bc796d1993c52fb13ebd1a45edd7b0cc446af2\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/87bc796d1993c52fb13ebd1a45edd7b0cc446af2\"},\"message\":\"Verify Cell sequence timing, cancellation and recovery behavior\\n\\nPart 6/6 of the staged Cell/Sequence Reader integration. The complete final tree is validated by the two scoped behavior suites and unchanged final cleanup; intermediate commits are not individually qualified.\",\"parents\":[{\"sha\":\"0ddd56694cfe10d275c5ff3ce1549395c4629f0c\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/0ddd56694cfe10d275c5ff3ce1549395c4629f0c\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0ddd56694cfe10d275c5ff3ce1549395c4629f0c\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+        "title": "9b849ab60cb26677831b3fcac409317093e9585e",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e",
+        "display_title": "9b849ab60cb26677831b3fcac409317093e9585e",
+        "structuredContent": {
+          "title": "9b849ab60cb26677831b3fcac409317093e9585e",
+          "content": "{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"node_id\":\"C_kwDOTrgxoNoAKDliODQ5YWI2MGNiMjY2Nzc4MzFiM2ZjYWM0MDkzMTcwOTNlOTU4NWU\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9b849ab60cb26677831b3fcac409317093e9585e\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T09:47:50Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T09:47:50Z\"},\"tree\":{\"sha\":\"87bc796d1993c52fb13ebd1a45edd7b0cc446af2\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/87bc796d1993c52fb13ebd1a45edd7b0cc446af2\"},\"message\":\"Verify Cell sequence timing, cancellation and recovery behavior\\n\\nPart 6/6 of the staged Cell/Sequence Reader integration. The complete final tree is validated by the two scoped behavior suites and unchanged final cleanup; intermediate commits are not individually qualified.\",\"parents\":[{\"sha\":\"0ddd56694cfe10d275c5ff3ce1549395c4629f0c\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/0ddd56694cfe10d275c5ff3ce1549395c4629f0c\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0ddd56694cfe10d275c5ff3ce1549395c4629f0c\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e"
+        }
+      },
+      "isError": false
+    }
+  },
+  "created_tree": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "4850f73f97406a3165f62a365f113d976d94c85d"
+    },
+    "isError": false
+  },
+  "created_commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "c8739e4d38d5223645dd7383d8ce9154791250b7"
+    },
+    "isError": false
+  },
+  "canonical_commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"sha\":\"c8739e4d38d5223645dd7383d8ce9154791250b7\",\"node_id\":\"C_kwDOTrgxoNoAKGM4NzM5ZTRkMzhkNTIyMzY0NWRkNzM4M2Q4Y2U5MTU0NzkxMjUwYjc\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T15:21:38Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T15:21:38Z\"},\"tree\":{\"sha\":\"4850f73f97406a3165f62a365f113d976d94c85d\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4850f73f97406a3165f62a365f113d976d94c85d\"},\"message\":\"fix(memory): replay inherited admission before lease terminalization\\n\\nReplay the complete verified occurrence history before selecting the current fence's responsibilities. Extend existing takeover and queued replay tests through ordinary release, including the unresolved outcome guard.\\n\\nNo dependency or migration changes. Native validation remains pending the repository's existing CI.\",\"parents\":[{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9b849ab60cb26677831b3fcac409317093e9585e\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+      "title": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "display_title": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "structuredContent": {
+        "title": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+        "content": "{\"sha\":\"c8739e4d38d5223645dd7383d8ce9154791250b7\",\"node_id\":\"C_kwDOTrgxoNoAKGM4NzM5ZTRkMzhkNTIyMzY0NWRkNzM4M2Q4Y2U5MTU0NzkxMjUwYjc\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7\",\"author\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T15:21:38Z\"},\"committer\":{\"name\":\"Qian QI\",\"email\":\"102159240+ProfHepta@users.noreply.github.com\",\"date\":\"2026-12-20T15:21:38Z\"},\"tree\":{\"sha\":\"4850f73f97406a3165f62a365f113d976d94c85d\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4850f73f97406a3165f62a365f113d976d94c85d\"},\"message\":\"fix(memory): replay inherited admission before lease terminalization\\n\\nReplay the complete verified occurrence history before selecting the current fence's responsibilities. Extend existing takeover and queued replay tests through ordinary release, including the unresolved outcome guard.\\n\\nNo dependency or migration changes. Native validation remains pending the repository's existing CI.\",\"parents\":[{\"sha\":\"9b849ab60cb26677831b3fcac409317093e9585e\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9b849ab60cb26677831b3fcac409317093e9585e\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7"
+      }
+    },
+    "isError": false
+  },
+  "complete_diff_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "commit": {
+        "sha": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+        "message": "fix(memory): replay inherited admission before lease terminalization\n\nReplay the complete verified occurrence history before selecting the current fence's responsibilities. Extend existing takeover and queued replay tests through ordinary release, including the unresolved outcome guard.\n\nNo dependency or migration changes. Native validation remains pending the repository's existing CI.",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/c8739e4d38d5223645dd7383d8ce9154791250b7",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7",
+        "diff": "@@ -4315,26 +4315,30 @@ fn ensure_no_unresolved_outcomes_except(\n ) -> Result<(), LocalLeaseOutboxError> {\n     let mut states = BTreeMap::new();\n     let mut seen_kinds = BTreeSet::new();\n+    let mut current_occurrences = BTreeSet::new();\n     for event in events {\n-        // Historical generations remain part of the verified append-only\n-        // chain, but their unresolved outcomes are no longer writable by a\n-        // successor (the exact generation/fence is required for every\n-        // outcome append).  Only the handle's current generation may block a\n-        // normal release/rollback; expiry is the explicit quarantine path\n-        // for an older generation.\n-        if event.generation != generation || event.fencing_token != fencing_token {\n-            continue;\n-        }\n+        // A successor outcome still depends on its predecessor admission.\n+        // Replay the complete verified history before selecting the current\n+        // generation's responsibilities; filtering first loses that admission.\n         advance_outcome_state(\n             &mut states,\n             &mut seen_kinds,\n             &event.occurrence_key,\n             &event.kind,\n         )?;\n+        if event.generation == generation && event.fencing_token == fencing_token {\n+            current_occurrences.insert(event.occurrence_key.as_str());\n+        }\n     }\n     let unresolved = states\n         .iter()\n         .filter_map(|(occurrence_key, state)| {\n+            // Untouched predecessor outcomes retain the existing quarantine\n+            // boundary. An inherited occurrence touched by this fence must\n+            // still be terminal before ordinary release or rollback.\n+            if !current_occurrences.contains(occurrence_key.as_str()) {\n+                return None;\n+            }\n             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {\n                 return None;\n             }\n@@ -3626,6 +3626,18 @@ mod takeover_regression_tests {\n                 LocalOutcomeState::Indeterminate\n             );\n \n+            let retained = successor\n+                .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::StillIndeterminate)\n+                .await\n+                .expect(\"successor retains unknown outcome\");\n+            assert_eq!(retained.state, LocalOutcomeState::Indeterminate);\n+            assert!(matches!(\n+                successor.release().await,\n+                Err(ProductionWriterError::Local(\n+                    LocalLeaseOutboxError::IllegalTransition(_)\n+                ))\n+            ));\n+\n             let settled = successor\n                 .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::Committed)\n                 .await\n@@ -3638,6 +3650,10 @@ mod takeover_regression_tests {\n                     .expect(\"terminal status\"),\n                 LocalOutcomeState::Committed\n             );\n+            successor\n+                .release()\n+                .await\n+                .expect(\"settled inherited occurrence permits ordinary release\");\n         })\n         .await;\n     }\n@@ -4225,6 +4241,10 @@ mod final_use_dispatch_tests {\n             ),\n             (2, expected)\n         );\n+        successor\n+            .release()\n+            .await\n+            .expect(\"settled inherited dispatch permits ordinary release\");\n         Ok(())\n     }\n }",
+        "files": [
+          {
+            "filename": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+            "patch": "@@ -4315,26 +4315,30 @@ fn ensure_no_unresolved_outcomes_except(\n ) -> Result<(), LocalLeaseOutboxError> {\n     let mut states = BTreeMap::new();\n     let mut seen_kinds = BTreeSet::new();\n+    let mut current_occurrences = BTreeSet::new();\n     for event in events {\n-        // Historical generations remain part of the verified append-only\n-        // chain, but their unresolved outcomes are no longer writable by a\n-        // successor (the exact generation/fence is required for every\n-        // outcome append).  Only the handle's current generation may block a\n-        // normal release/rollback; expiry is the explicit quarantine path\n-        // for an older generation.\n-        if event.generation != generation || event.fencing_token != fencing_token {\n-            continue;\n-        }\n+        // A successor outcome still depends on its predecessor admission.\n+        // Replay the complete verified history before selecting the current\n+        // generation's responsibilities; filtering first loses that admission.\n         advance_outcome_state(\n             &mut states,\n             &mut seen_kinds,\n             &event.occurrence_key,\n             &event.kind,\n         )?;\n+        if event.generation == generation && event.fencing_token == fencing_token {\n+            current_occurrences.insert(event.occurrence_key.as_str());\n+        }\n     }\n     let unresolved = states\n         .iter()\n         .filter_map(|(occurrence_key, state)| {\n+            // Untouched predecessor outcomes retain the existing quarantine\n+            // boundary. An inherited occurrence touched by this fence must\n+            // still be terminal before ordinary release or rollback.\n+            if !current_occurrences.contains(occurrence_key.as_str()) {\n+                return None;\n+            }\n             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {\n                 return None;\n             }"
+          },
+          {
+            "filename": "codex-rs/hepta-memory/src/production_writer.rs",
+            "patch": "@@ -3626,6 +3626,18 @@ mod takeover_regression_tests {\n                 LocalOutcomeState::Indeterminate\n             );\n \n+            let retained = successor\n+                .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::StillIndeterminate)\n+                .await\n+                .expect(\"successor retains unknown outcome\");\n+            assert_eq!(retained.state, LocalOutcomeState::Indeterminate);\n+            assert!(matches!(\n+                successor.release().await,\n+                Err(ProductionWriterError::Local(\n+                    LocalLeaseOutboxError::IllegalTransition(_)\n+                ))\n+            ));\n+\n             let settled = successor\n                 .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::Committed)\n                 .await\n@@ -3638,6 +3650,10 @@ mod takeover_regression_tests {\n                     .expect(\"terminal status\"),\n                 LocalOutcomeState::Committed\n             );\n+            successor\n+                .release()\n+                .await\n+                .expect(\"settled inherited occurrence permits ordinary release\");\n         })\n         .await;\n     }\n@@ -4225,6 +4241,10 @@ mod final_use_dispatch_tests {\n             ),\n             (2, expected)\n         );\n+        successor\n+            .release()\n+            .await\n+            .expect(\"settled inherited dispatch permits ordinary release\");\n         Ok(())\n     }\n }"
+          }
+        ],
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "comments": null,
+        "author": {
+          "login": "ProfHepta",
+          "name": null,
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+          "id": 102159240
+        },
+        "committer": {
+          "login": "ProfHepta",
+          "name": null,
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+          "id": 102159240
+        },
+        "created_at": "2026-12-20T15:21:38Z",
+        "git_author_email": null,
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7",
+        "display_title": "fix(memory): replay inherited admission before lease terminalization"
+      },
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "title": "fix(memory): replay inherited admission before lease terminalization\n\nReplay the complete verified occurrence history before selecting the current fence's responsibilities. Extend existing takeover and queued replay tests through ordinary release, including the unresolved outcome guard.\n\nNo dependency or migration changes. Native validation remains pending the repository's existing CI.",
+      "diff": "@@ -4315,26 +4315,30 @@ fn ensure_no_unresolved_outcomes_except(\n ) -> Result<(), LocalLeaseOutboxError> {\n     let mut states = BTreeMap::new();\n     let mut seen_kinds = BTreeSet::new();\n+    let mut current_occurrences = BTreeSet::new();\n     for event in events {\n-        // Historical generations remain part of the verified append-only\n-        // chain, but their unresolved outcomes are no longer writable by a\n-        // successor (the exact generation/fence is required for every\n-        // outcome append).  Only the handle's current generation may block a\n-        // normal release/rollback; expiry is the explicit quarantine path\n-        // for an older generation.\n-        if event.generation != generation || event.fencing_token != fencing_token {\n-            continue;\n-        }\n+        // A successor outcome still depends on its predecessor admission.\n+        // Replay the complete verified history before selecting the current\n+        // generation's responsibilities; filtering first loses that admission.\n         advance_outcome_state(\n             &mut states,\n             &mut seen_kinds,\n             &event.occurrence_key,\n             &event.kind,\n         )?;\n+        if event.generation == generation && event.fencing_token == fencing_token {\n+            current_occurrences.insert(event.occurrence_key.as_str());\n+        }\n     }\n     let unresolved = states\n         .iter()\n         .filter_map(|(occurrence_key, state)| {\n+            // Untouched predecessor outcomes retain the existing quarantine\n+            // boundary. An inherited occurrence touched by this fence must\n+            // still be terminal before ordinary release or rollback.\n+            if !current_occurrences.contains(occurrence_key.as_str()) {\n+                return None;\n+            }\n             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {\n                 return None;\n             }\n@@ -3626,6 +3626,18 @@ mod takeover_regression_tests {\n                 LocalOutcomeState::Indeterminate\n             );\n \n+            let retained = successor\n+                .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::StillIndeterminate)\n+                .await\n+                .expect(\"successor retains unknown outcome\");\n+            assert_eq!(retained.state, LocalOutcomeState::Indeterminate);\n+            assert!(matches!(\n+                successor.release().await,\n+                Err(ProductionWriterError::Local(\n+                    LocalLeaseOutboxError::IllegalTransition(_)\n+                ))\n+            ));\n+\n             let settled = successor\n                 .reconcile(\"occurrence:takeover\", LocalReconcileOutcome::Committed)\n                 .await\n@@ -3638,6 +3650,10 @@ mod takeover_regression_tests {\n                     .expect(\"terminal status\"),\n                 LocalOutcomeState::Committed\n             );\n+            successor\n+                .release()\n+                .await\n+                .expect(\"settled inherited occurrence permits ordinary release\");\n         })\n         .await;\n     }\n@@ -4225,6 +4241,10 @@ mod final_use_dispatch_tests {\n             ),\n             (2, expected)\n         );\n+        successor\n+            .release()\n+            .await\n+            .expect(\"settled inherited dispatch permits ordinary release\");\n         Ok(())\n     }\n }",
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "display_title": "fix(memory): replay inherited admission before lease terminalization\n\nReplay the complete verified occurrence history before selecting the current fence's responsibilities. Extend existing takeover and queued replay tests through ordinary release, including the unresolved outcome guard.\n\nNo dependency or migration changes. Native validation remains pending the repository's existing CI."
+    },
+    "isError": false
+  },
+  "branch_absence": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+          "status": "404"
+        }
+      },
+      "isError": true
+    }
+  },
+  "branch_create": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "branch": "fix/ndu-inherited-lease-release-722d2987"
+    },
+    "isError": false
+  },
+  "branch_postref": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"ref\":\"refs/heads/fix/ndu-inherited-lease-release-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoAM3JlZnMvaGVhZHMvZml4L25kdS1pbmhlcml0ZWQtbGVhc2UtcmVsZWFzZS03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/ndu-inherited-lease-release-722d2987\",\"object\":{\"sha\":\"c8739e4d38d5223645dd7383d8ce9154791250b7\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7\"}}",
+      "title": "ndu-inherited-lease-release-722d2987",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/ndu-inherited-lease-release-722d2987",
+      "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/ndu-inherited-lease-release-722d2987",
+      "display_title": "ndu-inherited-lease-release-722d2987",
+      "structuredContent": {
+        "title": "ndu-inherited-lease-release-722d2987",
+        "content": "{\"ref\":\"refs/heads/fix/ndu-inherited-lease-release-722d2987\",\"node_id\":\"REF_kwDOTrgxoNoAM3JlZnMvaGVhZHMvZml4L25kdS1pbmhlcml0ZWQtbGVhc2UtcmVsZWFzZS03MjJkMjk4Nw\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/ndu-inherited-lease-release-722d2987\",\"object\":{\"sha\":\"c8739e4d38d5223645dd7383d8ce9154791250b7\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/c8739e4d38d5223645dd7383d8ce9154791250b7\"}}",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/fix/ndu-inherited-lease-release-722d2987"
+      }
+    },
+    "isError": false
+  },
+  "pull_request": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8686",
+      "number": 8686,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "draft": true,
+      "body": "## Problem\n\nAfter lease takeover, a successor can append an outcome for an occurrence admitted by its predecessor. The release/rollback guard currently filters the history to the current generation before replaying it, losing the predecessor admission required to interpret the successor outcome. Ordinary release can then fail after the inherited work has settled.\n\n## Change\n\nReplay the complete already-verified occurrence history, then select occurrences with a durable event written by the current generation and fencing token. Preserve the existing quarantine boundary for untouched predecessor work and the explicit excluded-occurrence behavior.\n\nExtend the existing takeover and queued replay tests through release. The takeover case also checks that a still-indeterminate inherited outcome continues to block ordinary release before reconciliation to committed.\n\n## Validation\n\nThe two source files and their complete diff were reviewed against main at `9b849ab60cb26677831b3fcac409317093e9585e`; immutable preimages and postimages were checked. This change adds no dependencies or migrations.\n\nNative validation is pending. The local execution environment has no Rust toolchain; the ROG toolchain probe succeeded, but follow-up host access timed out. This draft is submitted to the repository's existing CI for validation of commit `c8739e4d38d5223645dd7383d8ce9154791250b7`. The repository's required `just test` and formatting gates remain required before acceptance.",
+      "title": "fix(memory): retain predecessor admission during lease release checks",
+      "base": "main",
+      "base_sha": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "head": "fix/ndu-inherited-lease-release-722d2987",
+      "head_sha": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+      "head_repo_id": 1320694176,
+      "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "merge_commit_sha": null,
+      "user": {
+        "login": "ProfHepta",
+        "name": "ProfHepta",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "id": 102159240
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-20T15:22:06Z",
+      "updated_at": "2026-12-20T15:22:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 1,
+      "changed_files": 2,
+      "additions": 33,
+      "deletions": 9,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8686",
+      "display_title": "fix(memory): retain predecessor admission during lease release checks"
+    },
+    "isError": false
+  },
+  "native_validation": "PENDING_EXISTING_REPOSITORY_CI",
+  "dependencies_or_migrations_changed": false,
+  "original_proposal_retained": true,
+  "source_changes": 2
+}

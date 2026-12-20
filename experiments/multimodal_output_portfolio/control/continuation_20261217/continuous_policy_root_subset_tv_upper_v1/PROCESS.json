@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.root-subset-tv-upper.v1.process",
+  "status": "READY_FOR_ROOT_FULL_SOURCE_REVIEW_NOT_EXECUTED",
+  "executed": false,
+  "ROOT_is_sole_launcher": true,
+  "exec_command_request": {
+    "cmd": "'/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' -I -B -u '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/certify_root_subset_tv.py' < '/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/INPUT.json'",
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "future_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/certify_root_subset_tv.py"
+  ],
+  "future_stdin_file": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/INPUT.json",
+  "source": {
+    "name": "certify_root_subset_tv.py",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/certify_root_subset_tv.py",
+    "bytes": 42941,
+    "sha256": "c1890165eaaf85d1b1dc693d70ceea750b8d016b0d2f609a267094c05d466b76",
+    "git_blob": "56db8b829128bb9b12224a5cc9f1029967a75448"
+  },
+  "input": {
+    "name": "INPUT.json",
+    "path": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/INPUT.json",
+    "bytes": 6889,
+    "sha256": "aa9143d65c431c912dcedcca315c63feb4931ef886665c7daffa0394c602a3de",
+    "git_blob": "b45fd05aaad69c669405b3e525c57537d79c1147"
+  },
+  "input_role_count": 13,
+  "source_plus_input_data_bytes": 1856880,
+  "metadata_byte_preflight": {
+    "chunk": "d22296",
+    "exit_code": 0,
+    "files": 14,
+    "total_bytes": 1856880,
+    "science_executed": false
+  },
+  "output": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/actual_one",
+  "normal_success_status": "COMPLETE_ROOT_SUBSET_TV_SINGLE_LP_AND_EXACT_DUAL",
+  "required_outputs": [
+    "ADMISSION.json",
+    "LP_SYSTEM.json",
+    "NUMERICAL.json",
+    "LOWER.json",
+    "CERTIFICATES.json",
+    "RESULT.json",
+    "RECEIPT.json",
+    "MANIFEST.json"
+  ],
+  "solver": {
+    "calls": 1,
+    "method": "highs-ds",
+    "options": {
+      "time_limit": 4,
+      "maxiter": 10000,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "threads": 1,
+      "parallel": false
+    }
+  },
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "all8_whole_outputs_and_actual_normal_exit0_required": true,
+  "no_adoption_on_unknown_or_publication_failure": true,
+  "no_replay_or_extra_science_menu": true,
+  "only_new_objective": "implicit_cubic_q8over9",
+  "original_three_profiles_all_reported": true,
+  "new_rows": 560,
+  "new_variables": 0,
+  "new_equalities": 0,
+  "whole_upper_system": [
+    424,
+    232,
+    4184
+  ],
+  "old_Droot_applied_at_most_once_to_new_bound": true,
+  "inner_D_applied_again": false,
+  "Python_future_module": false,
+  "no_H_calls_or_ref_writes": true,
+  "resource_contract": "/workspace/library-files/.scratch/hepta-private-ci-722d298732ac/continuous_policy_root_subset_tv_upper_v1/WORK_BUDGET.json"
+}

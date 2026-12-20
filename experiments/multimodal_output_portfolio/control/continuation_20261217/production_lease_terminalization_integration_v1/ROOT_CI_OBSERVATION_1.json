@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.root.existing-ci-observation.v1",
+  "head": "c8739e4d38d5223645dd7383d8ce9154791250b7",
+  "pull_request": 8686,
+  "runs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 50643250863,
+            "name": "Hepta architecture convergence",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 31157,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250863/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250863/logs",
+            "workflow_id": 344551465
+          },
+          {
+            "id": 50643250880,
+            "name": "blocking-ci",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 44480,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250880/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250880/logs",
+            "workflow_id": 336746106
+          },
+          {
+            "id": 50643250817,
+            "name": "v8-canary",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 44157,
+            "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250817/jobs",
+            "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50643250817/logs",
+            "workflow_id": 336746138
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  "blocking_jobs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 156268009783,
+            "name": "Select blocking CI scope",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50643250880,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 156268010174,
+            "name": "Codespell / Check for spelling errors",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50643250880,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 156268010227,
+            "name": "Blob size policy / Blob size policy",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50643250880,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  "native_validation_complete": false
+}

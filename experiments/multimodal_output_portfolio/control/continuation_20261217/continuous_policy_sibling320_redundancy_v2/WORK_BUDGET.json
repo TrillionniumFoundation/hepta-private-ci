@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.sibling320-redundancy.v1.budget",
+  "fixed_menu": {
+    "archive_members": 16,
+    "physical_nodes": 72,
+    "sibling_pairs": 32,
+    "base_rows": 2344,
+    "LP_rows": 3856,
+    "retained_E": 232,
+    "retained_F": 2112,
+    "existing_root_lipschitz": 280,
+    "reach_rows": 64,
+    "alias_equalities": 160,
+    "signed_directions": 320,
+    "profile_links": 3,
+    "new_LP_calls": 0,
+    "new_model_calls": 0,
+    "new_R_calls": 0,
+    "new_exp_calls": 0,
+    "F32_numeric_decodes": 0,
+    "project_imports": 0
+  },
+  "check_cap": 600000,
+  "resources": {
+    "work_CPU_seconds": 25,
+    "work_wall_seconds": 40,
+    "sealing_CPU_seconds": 28,
+    "sealing_wall_seconds": 43,
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": 536870912,
+    "RLIMIT_FSIZE": 1048576,
+    "RLIMIT_NOFILE": 64,
+    "RLIMIT_CORE": 0,
+    "alarm_seconds": 45,
+    "affinity_count": 1,
+    "nice_minimum": 15,
+    "cgroup": false,
+    "external_watchdog": false
+  },
+  "solver_calls": 0,
+  "scientific_candidate_evaluations": 0,
+  "float_norm_or_F32_value_decodes": 0,
+  "network_calls": 0,
+  "root_is_only_launcher": true,
+  "output_count": 8,
+  "max_single_output_bytes": 1048576,
+  "no_adaptive_retry": true,
+  "proof": "Each of320 directions is checked as +1 or -1 times a pinned original equality; all232E and2112F are retained by the actual saved upper LP.",
+  "publication": "Success needs all8 whole files, normal process exit0 and ROOT independent reception; zero-LP verification never updates bound values."
+}

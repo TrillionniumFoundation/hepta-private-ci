@@ -1,0 +1,579 @@
+--- original_v2/propose_shared90.py
++++ endpoint_repair_v1/repair_shared90.py
+@@ -147,10 +147,10 @@
+ import resource, signal, stat, struct, sys, time, zipfile
+ from fractions import Fraction as F
+ START=time.monotonic()
+-SCHEMA="hepta.full-shared90-proposals.v2"
++SCHEMA="hepta.shared90-endpoint-repair.v1"
+ CHECKPOINT="677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8"
+ FLOOR="95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2"
+-FIXED={"bundle":[670503,"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"],"seed":[209280,"44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0"],"independent_report":[22377,"160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91"],"independent_final":[471,"11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c"],"seed_constructor":[7553,"4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c"],"accepted_root_normal":[11707,"d96a969ae5b3dd7b0ea414d736585eea81fc463eebd106b64129dce96a7a78fb"],"accepted_root_result":[66602,"c253c1f6f0567befa0845d8fafd3ccd7c3b111408fc31737178945b7a8e093d5"],"shared90_theory":[9024,"6dd266c9dc721937fd7040e2db328eb1d1d26454a23fd6f58801ca3848bcaf91"]}
++FIXED={"bundle":[670503,"74b542c371f1ad3b367ecf6a993ad31f0dea77da588ce4361e94298ad9cef88d"],"seed":[209280,"44b0108d7d47f8b6e39765926ba87043f003f3cd4ca09c35e33d0e3848770bb0"],"independent_report":[22377,"160584df5ea1b0cc8cb3751e5775198a2aa6026c422ba422574e4005bdd31e91"],"independent_final":[471,"11063a6149bdf9790c0db082d4e17883b394532a7bb302cc6e14a9b55dad9d8c"],"seed_constructor":[7553,"4ca899ca19e1b60262e8ae6a46c2cb5cbcc6654412566fb0e08a57622bf9025c"],"accepted_root_normal":[11707,"d96a969ae5b3dd7b0ea414d736585eea81fc463eebd106b64129dce96a7a78fb"],"accepted_root_result":[66602,"c253c1f6f0567befa0845d8fafd3ccd7c3b111408fc31737178945b7a8e093d5"],"shared90_theory":[9024,"6dd266c9dc721937fd7040e2db328eb1d1d26454a23fd6f58801ca3848bcaf91"],"prior_source":[57897,"9f089a016a70e0a3dfba2e010ebb9612a6dd8aef5e48ad7126315bf0bf90702c"],"prior_input":[2848,"2fb1cbcedc6208ad9fa02be98fdd7f3082906cd0a533f309d361d75b8c9bf80f"],"prior_normal":[8308,"bb2ba01384401614bd00e65d64392fa63d2dc7ca514fccf41f0a8f4c53a901b9"],"prior_admission":[7100,"be43c95b22a2aefd72060ef9106804431d80b882c5cf09a788322ff47b5205a8"],"prior_gradient":[96049,"71a7e237cad936246dd438691ba6e8de952632d24cc635db58402f5927913db9"],"prior_trace":[299209,"15674a2454a3b78d9531792721e97ef656e1bece226c5915ea8d449a0e07834a"],"prior_candidates":[79724,"f05aec08afb29ae7270e571ef7323fe79a20fedd552ee9bcbfc71c581b55c1fb"],"prior_heads":[12420,"851c54499a4f94058f3624672fa49e20799000da82a03514597caab6f2da7600"],"prior_nodes":[411025,"22e4f431ab548b69cf77965444147506243f6cb4bf599eaf6569cd86a97d7193"],"prior_lift":[496357,"aa1ad750e839c242c964304ac47c2d08ff5cd0ab013fc62fa9b6ed5ac1c9b2f1"],"prior_result":[14275,"6cf9b948de062ef50a674dbb92d42795bd7695b82a6fee5c72cd8a99264d8ce7"],"prior_receipt":[2315,"395eabc09437686ce4af16d037ba13d90f48ac540855ff850531e4e9870b3182"],"prior_manifest":[1623,"bfcdd39a5b2a91b6b0c85fadab748adf9de489059009f95ae576ea838ce8593f"],"strict_normal":[10497,"5012bdfcc9ec413773de718760466143449d08c0599c6caaa0d7b85e92b1bd38"],"strict_result":[26878,"6ad69ebb490b26580f4371c2dfe88fd3a0c146b4a6a387e5e5070485fb237464"]}
+ Q=1<<32
+ MODES=("text","image","audio","video")
+ PROFILES={"mean":Profile(),"recursive_mean_variance":Profile(alpha=.25),
+@@ -158,7 +158,7 @@
+ TRAIN=("mean","implicit_cubic_q8over9")
+ THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","BLIS_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS")
+ OUTPUTS=("ADMISSION.json","GRADIENT_CHECK.json","TRACE.json","CANDIDATES.json","HEADS.f32le",
+- "NODE_LAWS.json","LIFT_CHECK.json","RESULT.json","RECEIPT.json","MANIFEST.json")
++ "NODE_LAWS.json","LIFT_CHECK.json","RESULT.json","RECEIPT.json","STRICT_FOLLOWUP.json","MANIFEST.json")
+ COUNTS={"checks":0,"cohorts":0,"local_float_calls":0,"SLSQP_entered":0,"SLSQP_returned":0,
+  "objective_calls":0,"constraint_calls":0,"callbacks":0,"gradient_records":0,
+  "head_forward_calls":0,"head_node_evaluations":0,"exported_heads":0,"RNE32_calls":0,
+@@ -169,8 +169,22 @@
+  "Torch_actual_forward_calls":0,"encoder_decoder_backbone_calls":0,"exact_R_calls":0,"project_imports":0}
+ READS,FILES,TRACES,CANDIDATES,NODE_RECORDS,LIFT_RECORDS,HEAD_BODIES={},[],[],[],[],[],[]
+ OBSERVED={}
++ACTIVE_PHASE=None
++CAMPAIGNS=[]
++COUNTS.update({"origin_head_checks":0,"repair_rounds":0,"repair_trial_slots":0})
+ SCALAR_LOCAL_ROWS=[]
+ UNSEALED=False
++
++BASE_ROLES=["bundle","seed","independent_report","independent_final","seed_constructor","accepted_root_normal","accepted_root_result","shared90_theory"]
++PRIOR_OUTPUTS=["ADMISSION.json","GRADIENT_CHECK.json","TRACE.json","CANDIDATES.json","HEADS.f32le","NODE_LAWS.json","LIFT_CHECK.json","RESULT.json","RECEIPT.json","MANIFEST.json"]
++PRIOR_ROLES=["prior_admission","prior_gradient","prior_trace","prior_candidates","prior_heads","prior_nodes","prior_lift","prior_result","prior_receipt","prior_manifest"]
++ORIGIN_HEADS={"mean":[1,"0d444db2300daead73c0b10c98e0d48ad6726da479e3ec2eafa6e8ec05555442"],"implicit_cubic_q8over9":[14,"2956eba92d32f657e3115d11195dfe1c939a8fc6d53c8d4a765489f8c77fdfb5"]}
++ETA=F(1,1<<20)
++DOMAIN_RESERVE=F(1,1<<36)
++STEP=F(1,8)
++RADIUS=F(1,4)
++INNER_RADIUS=RADIUS-F(1,1<<16)
++MENU=json.loads("{\"kind\":\"symmetric_fixed_full_endpoint_postprocessing\",\"original_training_reruns\":0,\"original_training_initial_equal\":true,\"origin_full_head_indices\":[1,14],\"order\":[\"mean\",\"implicit_cubic_q8over9\"],\"rounds_each\":3,\"QP_each\":{\"method\":\"SLSQP\",\"maxiter\":64,\"ftol\":1e-14,\"initial\":\"zero_correction90\",\"objective\":\"0.5*sum(d_j^2)\",\"quality_derivative_profile\":\"mean_for_both\",\"objective_wrapper_cap\":256,\"constraint_wrapper_cap\":512,\"callback_cap\":64},\"eta\":[\"1\",\"1048576\"],\"domain_reserve\":[\"1\",\"68719476736\"],\"step_inf\":[\"1\",\"8\"],\"origin_radius_inf\":[\"1\",\"4\"],\"origin_inner_radius_inf\":[\"16383\",\"65536\"],\"trial_step_fractions\":[[1,1],[1,2],[1,4],[1,8],[1,16],[1,32],[1,64]],\"trial_arithmetic\":\"exact Fraction(current90)+lambda*Fraction.from_float(correction90)\",\"all_trials_evaluated_including_duplicate_or_failed_QP_zero_steps\":true,\"carry\":\"minimum post-RNE guard deficit; tied deficit maximum own objective; exact ties retain earlier/current\",\"carry_Armijo_factor\":\"1-lambda/4; if current deficit zero require trial deficit zero\",\"each_objective_CPU_seconds\":8,\"each_objective_wall_seconds\":12,\"profiles\":[\"mean\",\"recursive_mean_variance\",\"implicit_cubic_q8over9\"],\"families\":\"A/B: original mean+21mean repairs+seed; C: original NDU+21NDU repairs+seed\",\"acceptance\":\"original32 kappa and24 delta+gamma, no tolerance relaxation\",\"strict_state\":\"pending independent final F32 real-law certification\"}")
+ 
+ class Invalid(Exception):pass
+ class Limited(Exception):pass
+@@ -181,10 +195,12 @@
+ 
+ def work(seal=False):
+  if time.process_time()>(28 if seal else 25) or time.monotonic()-START>(43 if seal else 40):raise Limited("time")
+- caps={"SLSQP_entered":2,"SLSQP_returned":2,"cohorts":900,"local_float_calls":57600,"objective_calls":1200,"constraint_calls":2400,
+-       "callbacks":160,"head_forward_calls":900,"head_node_evaluations":64800,
+-       "exported_heads":27,"RNE32_calls":3105,"exact_lift_action_checks":135,
+-       "F32_domain_checks":3105,"endpoint_menu_cases":26,"gradient_records":8,
++ if ACTIVE_PHASE is not None and not seal:
++  if time.process_time()-ACTIVE_PHASE["cpu0"]>8 or time.monotonic()-ACTIVE_PHASE["wall0"]>12:raise Limited("equal_per_objective_budget")
++ caps={"SLSQP_entered":6,"SLSQP_returned":6,"cohorts":900,"local_float_calls":57600,"objective_calls":1536,"constraint_calls":3072,
++       "callbacks":384,"head_forward_calls":900,"head_node_evaluations":64800,
++       "exported_heads":42,"RNE32_calls":4830,"exact_lift_action_checks":210,
++       "F32_domain_checks":4830,"endpoint_menu_cases":0,"origin_head_checks":2,"repair_rounds":6,"repair_trial_slots":42,"gradient_records":8,
+        "reference_pairs":6,"scalar_reference_cohorts":6,"scalar_local_value_elements":384,
+        "batch_local_calls":1800,"batch_local_value_elements":57600,"batch_bisection_sweeps":172800,
+        "batch_midpoint_polynomial_elements":5529600,"batch_active_midpoint_tests":5529600}
+@@ -666,35 +682,239 @@
+     COUNTS["gradient_records"]+=1
+  return rows
+ 
+-def optimize(initial,problem,np,minimize):
+- proposals=[]
+- bounds=[b for a in range(5) for b in ([(-4.0,4.0)]*16+[(-24.0,24.0)]*2)]
+- initial_words=struct.pack("<90d",*initial).hex()
+- for name in TRAIN:
+-  trace={"profile":name,"initial_binary64_le_hex":initial_words,"iterations":[],"entered":True,"returned":False}
+-  TRACES.append(trace);last=[None,None]
+-  def cached(x):
+-   key=tuple(float(v) for v in x)
+-   if last[0]!=key:last[:]=[key,evaluate_theta(key,name,problem,np)]
+-   return last[1]
+-  def fun(x):COUNTS["objective_calls"]+=1;work();return -cached(x)["value"]
+-  def jac(x):COUNTS["objective_calls"]+=1;work();return -np.array(cached(x)["gradient"])
+-  def cons(x):COUNTS["constraint_calls"]+=1;work();return np.array(cached(x)["constraints"])
+-  def cj(x):COUNTS["constraint_calls"]+=1;work();return np.array(cached(x)["jac"])
+-  def callback(x):
+-   COUNTS["callbacks"]+=1;work();trace["iterations"].append([float(v) for v in x])
+-  COUNTS["SLSQP_entered"]+=1
+-  result=minimize(fun,np.array(initial,dtype=np.float64),jac=jac,method="SLSQP",bounds=bounds,
+-      constraints={"type":"ineq","fun":cons,"jac":cj},callback=callback,
+-      options={"maxiter":80,"ftol":1e-12,"disp":False})
+-  COUNTS["SLSQP_returned"]+=1;x=[float(v) for v in result.x]
+-  need(len(x)==90 and all(math.isfinite(v) for v in x) and int(result.nit)<=80,"returned shared90 menu")
+-  trace.update({"returned":True,"success_flag":bool(result.success),"status":int(result.status),"message":str(result.message)[:512],
+-       "nit":int(result.nit),"nfev":int(result.nfev),"njev":int(result.njev),"theta90":x,
+-       "objective":float(-result.fun),"success_flag_is_not_feasibility":True,"global_optimum":None})
+-  repaired,scale=radial_domain_repair(x);proposals.append((name,repaired,scale))
+- need(len({t["initial_binary64_le_hex"] for t in TRACES})==1,"identical seed words for both objectives")
+- return proposals
++
++def saved_feasible(record):
++ score=record["numeric_scores"]
++ raw=score["all32_original_margins"];guard=score["all24_guard_margins"]
++ need(len(raw)==8 and all(len(r)==4 for r in raw) and len(guard)==8 and all(len(r)==3 for r in guard),"complete saved quality rows")
++ flat=[v for row in raw+guard for v in row]
++ need(all(type(v) in (float,int) and math.isfinite(v) for v in flat),"finite saved margins")
++ a=all(v>=0 for row in raw for v in row);b=all(v>=0 for row in guard for v in row)
++ need(score["numeric_all32_pass"] is a and score["numeric_all24_guard_pass"] is b,"saved flags recomputed")
++ need(set(score["profiles"])==set(PROFILES),"all original profiles")
++ for item in score["profiles"].values():
++  need(len(item["contexts"])==8 and all(type(v) in (float,int) and math.isfinite(v) for v in item["contexts"]+[item["global_mean"]]),"finite full scores")
++ return a and b
++
++def prior_admission(problem):
++ raw={k:v["raw"] for k,v in READS.items()}
++ normal=parse(raw["prior_normal"]);manifest=parse(raw["prior_manifest"]);result=parse(raw["prior_result"])
++ need(normal["complete"] is True and normal["input_postimages_equal"] is True and normal["original_session"]==29963 and
++      normal["normal_terminal_chunk"]=="92d0bd" and normal["total_bytes"]==1420097,"actual normal v2 origin")
++ rows={r["name"]:r for r in normal["files"]};mr={r["name"]:r for r in manifest["files"]}
++ need(len(normal["files"])==10 and set(rows)==set(PRIOR_OUTPUTS) and len(manifest["files"])==9 and
++      set(mr)==set(PRIOR_OUTPUTS)-{"MANIFEST.json"} and manifest["manifest_excludes_itself"] is True,"prior exact namespace")
++ for name,role in zip(PRIOR_OUTPUTS,PRIOR_ROLES):
++  pin=READS[role]["pin"];body=raw[role]
++  need(rows[name]["bytes"]==len(body)==pin["bytes"] and rows[name]["sha256"]==pin["sha256"],"prior ROOT file binding "+name)
++  need(rows[name]["git_blob"]==hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest(),"prior Git whole bytes "+name)
++  if name!="MANIFEST.json":need(mr[name]["bytes"]==len(body) and mr[name]["sha256"]==pin["sha256"],"prior manifest binding "+name)
++ old_input=parse(raw["prior_input"]);admission=parse(raw["prior_admission"])
++ need(old_input["source"]==READS["prior_source"]["pin"] and result["exit_code"]==0 and
++      result["finite_menu_complete"] is True and result["status"]=="COMPLETE_FULL_SHARED90_BATCHED_NUMERIC_PROPOSALS_PENDING_STRICT_CERTIFICATION" and
++      result["accepted_as_new_strict_lower"] is False,"prior exact source and normal proposal")
++ for role in BASE_ROLES:
++  need(old_input["files"][role]["bytes"]==READS[role]["pin"]["bytes"] and old_input["files"][role]["sha256"]==READS[role]["pin"]["sha256"],"same original input "+role)
++ need(rat(admission["tau"])==problem["tau"] and rat(admission["gamma"])==problem["gamma"] and
++      rat(admission["delta_binary64_exact"])==problem["delta"] and admission["checkpoint"]==CHECKPOINT and
++      admission["all_original_32_kappa_unchanged"] is True and admission["all24_delta_gamma_unchanged"] is True,"same quality contract")
++ trace=parse(raw["prior_trace"]);initial=struct.pack("<90d",*problem["initial"]).hex()
++ need(trace["maxiter"]==80 and trace["ftol"]==1e-12 and len(trace["records"])==2,"original symmetric solver menu")
++ for row,name in zip(trace["records"],TRAIN):
++  need(row["profile"]==name and row["initial_binary64_le_hex"]==initial==admission["same_initial_binary64_le_hex"] and
++       row["entered"] is True and row["returned"] is True and row["nit"]==80 and row["status"]==9 and
++       row["success_flag"] is False and len(row["iterations"])==80,"same original initial and finite budget")
++ document=parse(raw["prior_candidates"]);candidates=document["result"]["all27_exported_heads"];menu=document["result"]["records"]
++ lifts=parse(raw["prior_lift"])["records"]
++ need(document["partial_records"]==[] and len(candidates)==len(lifts)==27 and len(menu)==2 and len(raw["prior_heads"])==12420,"complete original27 family")
++ for index,(record,lift) in enumerate(zip(candidates,lifts)):
++  body=raw["prior_heads"][460*index:460*(index+1)];sha=hashlib.sha256(body).hexdigest()
++  need(record["head_index"]==lift["head_index"]==index and record["offset"]==lift["policy_offset_in_HEADS_f32le"]==460*index and
++       record["bytes"]==lift["policy_bytes"]==460 and record["policy_f32le_sha256"]==lift["policy_f32le_sha256"]==sha,"all27 original chunk pins")
++  saved_feasible(record)
++ for row,name,indices in zip(menu,TRAIN,(list(range(1,14)),list(range(14,27)))):
++  need(row["training_profile"]==name and row["all13_head_indices"]==indices and row["same_seed_head_index"]==0,"both complete prior families")
++  eligible=[i for i in [0]+indices if saved_feasible(candidates[i])]
++  need(bool(eligible) and row["numerically_selected_head_index"]==max(eligible,key=lambda i:candidates[i]["numeric_scores"]["profiles"][name]["global_mean"]),"prior full menu recommendation")
++ strict=parse(raw["strict_normal"]);strict_result=parse(raw["strict_result"])
++ need(strict["complete"] is True and strict["original_session"]==32288 and strict["normal_terminal_chunk"]=="de8dc1" and
++      strict["normal_exit_code"]==0 and strict["all_three_roles_pass_original32_kappa_and24_guard"] is True and
++      strict["all_source_and_input_postimages_equal"] is True,"existing accepted strict normal preserved")
++ sr=[x for x in strict["files"] if x["name"]=="RESULT.json"]
++ need(len(sr)==1 and sr[0]["bytes"]==len(raw["strict_result"]) and sr[0]["sha256"]==READS["strict_result"]["pin"]["sha256"] and
++      strict_result["exit_code"]==0 and strict_result["all_roles_original_quality_pass"] is True,"existing strict result whole binding")
++ need([r["profile"] for r in strict["profiles"]]==[r["profile"] for r in strict_result["profile_bounds"]]==list(PROFILES) and
++      all(a["new_lower"]==b["new_strongest_rigorous_lower"] for a,b in zip(strict["profiles"],strict_result["profile_bounds"])),"all3 accepted bounds preserved")
++ return {"candidates":candidates,"lifts":lifts,"heads":raw["prior_heads"],"menu":menu,
++         "normal":normal,"strict_normal":strict,"strict_result":strict_result,"common_initial_hex":initial}
++
++def original_endpoint(data,index,name,problem,np):
++ record=data["candidates"][index];lift=data["lifts"][index];raw=data["heads"][460*index:460*(index+1)]
++ need(record["training_profile"]==name and record["ray_index"]==0 and rat(record["lambda"])==1 and
++      hashlib.sha256(raw).hexdigest()==ORIGIN_HEADS[name][1],"fixed complete endpoint origin")
++ decoded=[decode_word(int.from_bytes(raw[4*j:4*j+4],"little")) for j in range(115)]
++ need(all(abs(x)<=4 for x in decoded),"original endpoint115 box4")
++ theta=project115(decoded)
++ need(theta==[rat(x) for x in lift["theta90_exact_from_final_F32"]] and domain_exact(theta),"original full F32 projected90")
++ need(all(F.from_float(float(x))==x for x in theta),"original full endpoint90 exactly representable in binary64")
++ head=numeric_head(None,problem,np,full115=[float(x) for x in decoded]);scores=numeric_score_all(head,problem,np)
++ old=record["numeric_scores"]
++ for profile in PROFILES:
++  need(abs(scores["profiles"][profile]["global_mean"]-old["profiles"][profile]["global_mean"])<=2e-12 and
++       all(abs(a-b)<=2e-12 for a,b in zip(scores["profiles"][profile]["contexts"],old["profiles"][profile]["contexts"])),"full endpoint observed scores match prior")
++ for key in ("all32_original_margins","all24_guard_margins"):
++  need(all(abs(a-b)<=2e-12 for ar,br in zip(scores[key],old[key]) for a,b in zip(ar,br)),"full endpoint observed quality matches prior")
++ COUNTS["origin_head_checks"]+=1
++ return {"origin":"v2","head_index":index,"theta":theta,"scores":scores,"body":raw,"record":record}
++
++def deficit(scores):
++ return max(0.0,float(ETA)-min(v for row in scores["all24_guard_margins"] for v in row))
++
++def ref(point):
++ return {"origin":point["origin"],"head_index":point["head_index"]}
++
++def repair_qp(current,origin,name,round_index,problem,np,minimize):
++ theta=current["theta"];center=origin["theta"];x=np.array([float(v) for v in theta],dtype=np.float64)
++ need(all(F.from_float(float(v))==v for v in theta),"carried final F32 projected90 exact binary64")
++ evaluation=evaluate_theta(x.tolist(),"mean",problem,np)
++ old_guard=[v for row in current["scores"]["all24_guard_margins"] for v in row]
++ need(max(abs(a-b) for a,b in zip(evaluation["constraints"][:24],old_guard))<=2e-12 and
++      abs(evaluation["value"]-current["scores"]["profiles"]["mean"]["global_mean"])<=2e-12,"90 and final115 numerical evaluation consistency")
++ # Quality rows are independent of the utility profile. Both objectives use this same Jacobian routine.
++ A=np.array(evaluation["jac"],dtype=np.float64)
++ b=np.array(evaluation["constraints"],dtype=np.float64)
++ b[:24]-=float(ETA);b[24:]-=float(DOMAIN_RESERVE)
++ bounds=[]
++ for j,(v,o) in enumerate(zip(theta,center)):
++  limit=F(4) if j%18<16 else F(24)
++  lo=max(-STEP,o-INNER_RADIUS-v,-limit+DOMAIN_RESERVE-v)
++  hi=min(STEP,o+INNER_RADIUS-v,limit-DOMAIN_RESERVE-v)
++  need(lo<=hi,"nonempty fixed trust and original box bounds")
++  bounds.append((float(lo),float(hi)))
++ row={"kind":"local_convex_QP","profile":name,"round":round_index,"entered":False,"returned":False,
++      "current":ref(current),"origin":ref(origin),"current90_exact":[pair(v) for v in theta],
++      "current90_binary64_le_hex":struct.pack("<90d",*x).hex(),"zero_initial90_binary64_le_hex":bytes(720).hex(),
++      "all24_current_guards":evaluation["constraints"][:24],"all30_current_hexagon_rows":evaluation["constraints"][24:],
++      "quality_Jacobian24x90":evaluation["jac"][:24],
++      "same_quality_derivative_profile_for_both_objectives":"mean","bounds90":bounds,
++      "eta":pair(ETA),"domain_reserve":pair(DOMAIN_RESERVE),"iterations":[],
++      "wrapper_counts":{"objective":0,"constraint":0,"callbacks":0}}
++ TRACES.append(row);counts=row["wrapper_counts"]
++ def charge(kind):
++  counts[kind]+=1
++  COUNTS[{"objective":"objective_calls","constraint":"constraint_calls","callbacks":"callbacks"}[kind]]+=1
++  if counts[kind]>{"objective":256,"constraint":512,"callbacks":64}[kind]:raise Limited("per_QP_"+kind)
++  work()
++ def fun(d):charge("objective");return .5*float(np.dot(d,d))
++ def jac(d):charge("objective");return np.array(d,dtype=np.float64)
++ def cons(d):charge("constraint");return b+A@d
++ def cj(d):charge("constraint");return A
++ def callback(d):
++  charge("callbacks")
++  row["iterations"].append(struct.pack("<90d",*[float(v) for v in d]).hex())
++ COUNTS["SLSQP_entered"]+=1;row["entered"]=True;work()
++ result=minimize(fun,np.zeros(90,dtype=np.float64),jac=jac,method="SLSQP",bounds=bounds,
++       constraints={"type":"ineq","fun":cons,"jac":cj},callback=callback,
++       options={"maxiter":64,"ftol":1e-14,"disp":False})
++ COUNTS["SLSQP_returned"]+=1
++ returned=[float(v) for v in result.x]
++ need(len(returned)==90 and 0<=int(result.nit)<=64,"fixed QP returned shape and iteration bound")
++ row.update({"returned":True,"success_flag":bool(result.success),"status":int(result.status),
++      "message":str(result.message)[:512],"nit":int(result.nit),"nfev":int(result.nfev),"njev":int(result.njev),
++      "raw_correction90_binary64_le_hex":struct.pack("<90d",*returned).hex(),
++      "raw_objective_hex":float(result.fun).hex(),"success_flag_is_not_feasibility":True})
++ rejection=[];finite=all(math.isfinite(v) for v in returned)
++ if not finite:rejection.append("nonfinite_correction")
++ d=[F.from_float(v) for v in returned] if finite else [F(0)]*90
++ target=[bound(v+w) for v,w in zip(theta,d)]
++ predicted=None
++ if finite:
++  predicted=np.array(evaluation["constraints"][:24],dtype=np.float64)+A[:24]@np.array(returned)
++  if not bool(np.isfinite(predicted).all()) or float(np.min(predicted))<float(ETA)/2:rejection.append("predicted_guard_below_half_internal_margin")
++  if max(abs(v) for v in d)>STEP:rejection.append("exact_step_radius")
++  if max(abs(v-o) for v,o in zip(target,center))>INNER_RADIUS:rejection.append("exact_origin_inner_radius")
++  if not domain_exact(target):rejection.append("exact_original_parameter_domain")
++ accepted=not rejection
++ used=d if accepted else [F(0)]*90
++ row.update({"raw_exact_target90":[pair(v) for v in target] if finite else None,
++     "predicted_guard_minimum":None if predicted is None or not bool(np.isfinite(predicted).all()) else float(np.min(predicted)),
++     "raw_primal_accepted":accepted,"rejection_reasons":rejection,"fallback_zero_correction":not accepted,
++     "used_correction90_exact":[pair(v) for v in used],"strict_linear_or_nonlinear_feasibility_certificate":False})
++ return used,row
++
++def repair_campaign(data,name,problem,np,minimize):
++ global ACTIVE_PHASE
++ phase={"profile":name,"entered":True,"complete":False,"origin_head_index":ORIGIN_HEADS[name][0],
++        "count_start":dict(COUNTS),"rounds":[]}
++ CAMPAIGNS.append(phase);cpu0=time.process_time();wall0=time.monotonic()
++ ACTIVE_PHASE={"cpu0":cpu0,"wall0":wall0,"profile":name}
++ try:
++  origin=original_endpoint(data,ORIGIN_HEADS[name][0],name,problem,np);current=origin
++  for round_index in range(3):
++   work();COUNTS["repair_rounds"]+=1
++   correction,trace=repair_qp(current,origin,name,round_index,problem,np,minimize)
++   before=deficit(current["scores"]);choices=[];trial_rows=[]
++   for k in range(7):
++    work();COUNTS["repair_trial_slots"]+=1;lam=F(1,1<<k)
++    theta=[bound(v+lam*d) for v,d in zip(current["theta"],correction)]
++    need(domain_exact(theta),"exact convex original-domain trial")
++    record=export_head(name+":full_endpoint_repair_round_"+str(round_index)+"_trial_"+str(k),
++                       theta,problem,np,name)
++    record.update({"origin":"repair_v1","repair_round":round_index,"repair_trial":k,
++                   "local_step_fraction":pair(lam),"origin_full_endpoint":ref(origin),
++                   "carried_point":ref(current),"QP_trace_index":len(TRACES)-1,
++                   "not_an_interpolation_from_original_seed":True})
++    lift=LIFT_RECORDS[-1];projected=[rat(v) for v in lift["theta90_exact_from_final_F32"]]
++    distance=max(abs(v-o) for v,o in zip(projected,origin["theta"]))
++    need(distance<=RADIUS,"actual final F32 remains local to original full endpoint")
++    score=record["numeric_scores"];after=deficit(score)
++    eligible=(after==0) if before==0 else after<=(1-float(lam)/4)*before
++    record.update({"post_F32_distance_from_full_endpoint_inf":pair(distance),
++                   "pre_RNE_step_distance_from_carry_inf":pair(max(abs(v-w) for v,w in zip(theta,current["theta"]))),
++                   "post_F32_step_distance_from_carry_inf":pair(max(abs(v-w) for v,w in zip(projected,current["theta"]))),
++                   "internal_guard_deficit":after,"carry_Armijo_eligible":eligible,
++                   "numeric_original_feasible":saved_feasible(record)})
++    point={"origin":"repair_v1","head_index":record["head_index"],"theta":projected,
++           "scores":score,"body":HEAD_BODIES[-1],"record":record}
++    trial_rows.append({"candidate":ref(point),"lambda":pair(lam),"deficit":after,"eligible":eligible,
++                       "policy_sha256":record["policy_f32le_sha256"]})
++    if eligible:choices.append(point)
++   # Carry is retained: deficit cannot increase, and tied deficits use the objective score.
++   chosen=min([current]+choices,key=lambda p:(deficit(p["scores"]),
++               -p["scores"]["profiles"][name]["global_mean"]))
++   trace.update({"all7_trials":trial_rows,"before_deficit":before,"after_deficit":deficit(chosen["scores"]),
++                 "chosen_carry":ref(chosen),"all7_evaluated_without_early_break":True})
++   phase["rounds"].append({"round":round_index,"trace_index":len(TRACES)-1,
++                           "before":ref(current),"after":ref(chosen)})
++   current=chosen
++  work()
++  phase.update({"complete":True,"final_carry":ref(current),"final_guard_deficit":deficit(current["scores"])})
++  return phase
++ finally:
++  ACTIVE_PHASE=None
++  phase.update({"CPU_seconds":time.process_time()-cpu0,"wall_seconds":time.monotonic()-wall0,
++                "count_end":dict(COUNTS),"CPU_cap":8,"wall_cap":12})
++
++def combined_selection(data):
++ inherited=[dict(record,origin="v2",inherited_saved_numeric_scores=True) for record in data["candidates"]]
++ families={}
++ for name,indices in zip(TRAIN,(list(range(1,14)),list(range(14,27)))):
++  family=[inherited[i] for i in [0]+indices]+[r for r in CANDIDATES if r["training_profile"]==name]
++  need(len(family)==35 and len([r for r in family if r["origin"]=="repair_v1"])==21,"complete balanced family35")
++  families[name]=[r for r in family if saved_feasible(r)]
++  need(bool(families[name]),"at least original known feasible seed in family")
++ A=max(families[TRAIN[0]],key=lambda r:r["numeric_scores"]["profiles"][TRAIN[0]]["global_mean"])
++ B=max(families[TRAIN[0]],key=lambda r:r["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"])
++ C=max(families[TRAIN[1]],key=lambda r:r["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"])
++ roles={"A":A,"B":B,"C":C}
++ return {"all27_inherited_heads":inherited,"all42_new_heads":CANDIDATES,
++   "family_policy":"each full original seed+13 endpoints plus all21 equally budgeted repair trials; retain duplicates",
++   "roles":roles,"A_B_same_policy":A["policy_f32le_sha256"]==B["policy_f32le_sha256"],
++   "numeric_primary_C_minus_A":C["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"]-A["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"],
++   "numeric_primary_C_minus_B":C["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"]-B["numeric_scores"]["profiles"][TRAIN[1]]["global_mean"],
++   "repaired_full_endpoint_chosen_for_A":A["origin"]=="repair_v1",
++   "repaired_full_endpoint_chosen_for_C":C["origin"]=="repair_v1",
++   "all69_heads_retained":True,"numerical_proposal_only":True,"new_strict_lower":None}
+ 
+ def nearest_integer_even(n,d):
+  need(n>=0 and d>0,"nonnegative rounding ratio");q,r=divmod(n,d)
+@@ -764,36 +984,59 @@
+   "accepted_as_new_lower":False,"whole_parameter_ray_feasibility_certified":False}
+  CANDIDATES.append(record);return record
+ 
+-def endpoint_menu(proposals,problem,np):
+- seed=[F.from_float(x) for x in problem["initial"]]
+- baseline=export_head("same_index3_binary64_preactivation_seed_F32_lift",seed,problem,np)
+- menu=[]
+- for name,target,repair_scale in proposals:
+-  choices=[baseline]
+-  for k in range(13):
+-   work();COUNTS["endpoint_menu_cases"]+=1;lam=F(1,1<<k)
+-   theta=[bound(a+lam*(b-a)) for a,b in zip(seed,target)]
+-   choices.append(export_head(name+":parameter_endpoint_"+str(k),theta,problem,np,name,k,lam))
+-  feasible=[x for x in choices if x["numeric_scores"]["numeric_all32_pass"] and x["numeric_scores"]["numeric_all24_guard_pass"]]
+-  best=max(feasible,key=lambda x:x["numeric_scores"]["profiles"][name]["global_mean"]) if feasible else None
+-  menu.append({"training_profile":name,"exact_domain_repair_scale":pair(repair_scale),
+-               "raw_repaired_endpoint90":[pair(x) for x in target],
+-               "all13_head_indices":[x["head_index"] for x in choices[1:]],
+-               "same_seed_head_index":0,"numerically_selected_head_index":None if best is None else best["head_index"],
+-               "selection_only_a_proposal":True,"new_strict_lower":None})
+- need(len(CANDIDATES)==27 and COUNTS["endpoint_menu_cases"]==26,"seed plus full symmetric26 menu")
+- chosen=[]
+- for row in menu:
+-  i=row["numerically_selected_head_index"];chosen.append(None if i is None else CANDIDATES[i])
+- comparison=None
+- if all(x is not None for x in chosen):
+-  m=chosen[0]["numeric_scores"]["profiles"]["implicit_cubic_q8over9"]["global_mean"]
+-  n=chosen[1]["numeric_scores"]["profiles"]["implicit_cubic_q8over9"]["global_mean"]
+-  comparison={"mean_trained_numeric_primary":m,"NDU_trained_numeric_primary":n,"NDU_minus_mean_numeric":n-m,
+-              "mean_control_is_stronger_numerically":m>n,"not_a_certified_improvement":True}
+- return {"records":menu,"all27_exported_heads":CANDIDATES,"mean_vs_primary":comparison,
+-         "prior_v3_certified_lower_unchanged":True,"global_optimum":None,
+-         "endpoint_menu_is_not_a_whole_segment_proof":True}
++
++def strict_followup(data,menu,problem,directory):
++ need(menu is not None and len(CANDIDATES)==42,"complete producer menu before strict handoff")
++ files={row["name"]:row for row in FILES}
++ def output_pin(name):
++  row=files[name];return {"path":str(directory/name),"bytes":row["bytes"],"sha256":row["sha256"],"git_blob":row["git_blob"]}
++ records={}
++ for role,record in menu["roles"].items():
++  old=record["origin"]=="v2";index=record["head_index"]
++  raw=(data["heads"][460*index:460*(index+1)] if old else HEAD_BODIES[index])
++  lift=data["lifts"][index] if old else LIFT_RECORDS[index]
++  whole=dict(READS["prior_heads"]["pin"]) if old else output_pin("HEADS.f32le")
++  lift_pin=dict(READS["prior_lift"]["pin"]) if old else output_pin("LIFT_CHECK.json")
++  if old:
++   whole["git_blob"]=next(r["git_blob"] for r in data["normal"]["files"] if r["name"]=="HEADS.f32le")
++   lift_pin["git_blob"]=next(r["git_blob"] for r in data["normal"]["files"] if r["name"]=="LIFT_CHECK.json")
++  need(hashlib.sha256(raw).hexdigest()==record["policy_f32le_sha256"],"selected whole and chunk binding")
++  records[role]={"role_definition":{"A":"mean objective maximum in complete mean family",
++                 "B":"primary NDU maximum in complete mean family","C":"primary NDU maximum in complete NDU family"}[role],
++     "candidate_identity":{"origin":record["origin"],"head_index":index},
++     "whole_HEADS":whole,"offset":460*index,"bytes":460,"policy_sha256":record["policy_f32le_sha256"],
++     "final115_f32le_hex":raw.hex(),"lift_whole_file":lift_pin,"lift_record_index":index,
++     "theta90_exact_before_lift":lift["theta90_exact_before_lift"],
++     "theta90_exact_from_final_F32":lift["theta90_exact_from_final_F32"],
++     "exact115_before_RNE":lift["exact115_before_RNE"],"action_lift":lift["action_lift"],
++     "all_numeric_profiles_and_quality":record["numeric_scores"]}
++ return {"schema":SCHEMA+".strict-followup","state":"NUMERIC_PROPOSAL_PENDING_INDEPENDENT_STRICT_ADMISSION",
++   "producer_source":READS["source"]["pin"],"producer_input":READS["own_input"]["pin"],
++   "producer_first9_output_pins":[output_pin(name) for name in OUTPUTS[:9]],
++   "required_future_ROOT_normal":{"normal_exit":0,"complete_manifest_and_all11_files":True,
++          "original_operation_identity_and_terminal_receipt":True,"all_source_input_postimages_equal":True,
++          "not_yet_available_in_this_producer":True},
++   "all_original_family_files":{role:READS[role]["pin"] for role in PRIOR_ROLES},
++   "fixed_catalogue_inputs":{role:READS[role]["pin"] for role in BASE_ROLES},
++   "original_source_input_normal":{role:READS[role]["pin"] for role in ("prior_source","prior_input","prior_normal")},
++   "three_roles_no_deduplication":records,"preserve_all27_and_all42_family_comparisons":True,
++   "checkpoint":CHECKPOINT,"selected_original_index":3,"catalogue":OBSERVED["catalogue"],
++   "original_layout":problem["layout"],"tau":pair(problem["tau"]),"gamma":pair(problem["gamma"]),
++   "delta_binary64_exact":pair(problem["delta"]),"all32_original_kappa_and24_guard_unchanged":True,
++   "existing_accepted_strict_normal":READS["strict_normal"]["pin"],
++   "existing_accepted_strict_result":READS["strict_result"]["pin"],
++   "existing_profile_bounds_preserved":data["strict_result"]["profile_bounds"],
++   "strict_admission_must_be_new_version":"old strict_real_v1 fixes27/half-ray/A2B2C15 and cannot admit this menu",
++   "independent_checks_required":["entire producer normal identity and final source/input bytes",
++       "complete inherited and repair families, A/B/C definitions and no discarded strong mean controls",
++       "full origin115 words and correction trace, exact90 fractions, exact lift S/u/v and all115 pre-RNE values",
++       "independent ties-even F32 derivation and exact real law from all115 final F32 coefficients",
++       "all32 kappa, all24 original delta+gamma, all3 recursive profiles and original upper bounds"],
++   "reuse_interval_kernel_only_after_new_admission":"no change to precision or A/B/C evaluation counts implied",
++   "exact90_pre_RNE_law":"proposal coordinates; no strict feasibility claim",
++   "F32_parameter_real_law":"target of a new independent certificate; not yet certified",
++   "actual_Torch_operation_law":"not executed or certified here",
++   "whole_nonlinear_path_feasibility":False,"q_quadratic_prefix_used":False,"new_accepted_lower":None}
+ 
+ def limits():
+  need(sys.platform=="linux" and sys.version_info[:3]==(3,12,16) and sys.flags.isolated and sys.dont_write_bytecode,"frozen_python")
+@@ -811,56 +1054,57 @@
+    "affinity":sorted(os.sched_getaffinity(0)),"nice":os.getpriority(os.PRIO_PROCESS,0),
+    "thread_env_before":before,"thread_env_after":{k:os.environ[k] for k in THREADS},"alarm_seconds":45,
+    "work_CPU_seconds":25,"work_wall_seconds":40,"sealing_CPU_seconds":28,"sealing_wall_seconds":43,
+-   "one_budget_shared_by_both_optimizations_and_all_exports":True,"cgroup":False,"external_watchdog":False}
++   "one_global_budget_shared_by_both_repairs_and_all_exports":True,"cgroup":False,"external_watchdog":False}
+ 
+ def main():
+- directory=None;owned=False;runtime=None;problem=None;result_menu=None;status,reason,exit_code="UNKNOWN_PREFIX",None,1
++ directory=None;owned=False;runtime=None;problem=None;data=None;result_menu=None
++ status,reason,exit_code="UNKNOWN_PREFIX",None,1
+  try:
+   runtime=limits();request=sys.stdin.buffer.read(32769);need(len(request)<=32768,"request_bound");spec=parse(request)
+   need(spec["source"]["path"]==str(Path(__file__).resolve()),"own_source");read_pin("source",spec["source"])
++  own_pin={"path":spec["input_path"],"bytes":len(request),"sha256":hashlib.sha256(request).hexdigest()}
++  need(read_pin("own_input",own_pin)==request and spec["repair_menu"]==MENU,"exact stdin input and fixed independent repair budget")
+   directory=Path(spec["output"]);need(directory.is_absolute() and not directory.exists() and not directory.is_symlink(),"fresh_output")
+-  directory.mkdir(mode=0o700);owned=True;problem=admit(spec)
++  directory.mkdir(mode=0o700);owned=True;problem=admit(spec);data=prior_admission(problem)
+   publish(directory,"ADMISSION.json",{"schema":SCHEMA+".admission","input_pins":{k:v["pin"] for k,v in READS.items()},
+-   "catalogue":OBSERVED["catalogue"],"selected_original_index":3,"seed_label":problem["original_seed_label"],
+-   "seed_NDU_numeric_reference":problem["original_seed_main_numeric_reference"],
+-   "prior_v3_NDU_lower_numeric_reference":problem["prior_v3_main_numeric_reference"],
+-   "Hamilton16_reference_numeric":problem["Hamilton16_numeric_reference"],
+-   "these_three_reference_policies_are_distinct":True,
+-   "tau":pair(problem["tau"]),"gamma":pair(problem["gamma"]),"delta_binary64_exact":pair(problem["delta"]),
+-   "all_original_32_kappa_unchanged":True,"all24_delta_gamma_unchanged":True,
+-   "full_original_115_box4_class_on_fixed_all_mask_catalogue":True,"no_P15_restriction_on_trained_heads":True,
+-   "same_initial_binary64_le_hex":struct.pack("<90d",*problem["initial"]).hex(),
+-   "parameter_order":"five row-major actions, each 16 state weights then root offset then child offset",
+-   "original_policy_layout":problem["layout"],"checkpoint":CHECKPOINT,"nonpolicy_checkpoint_bytes_not_read_or_modified":True,
+-   "primary":TRAIN[1],"control":TRAIN[0],"three_profiles_reported_separately":True,
+-   "prior_accepted_root_summary":problem["accepted_root_summary"],
+-   "prior_summary_is_bound_provenance_not_a_reexecution_of_ancestral_proofs":True,
+-   "runtime":runtime,"exact_real_F32_parameter_and_actual_Torch_laws_are_distinct":True,
+-   "numeric_kernel":"batch56groups8roots_original96round_inverse_and_sparse_leaf_J",
+-   "six_fixed_scalar_reference_pairs_precede_same_original_gradient_check":True})
++    "catalogue":OBSERVED["catalogue"],"selected_original_index":3,
++    "tau":pair(problem["tau"]),"gamma":pair(problem["gamma"]),"delta_binary64_exact":pair(problem["delta"]),
++    "all_original_32_kappa_unchanged":True,"all24_delta_gamma_unchanged":True,
++    "full_original_115_box4_class_on_fixed_all_mask_catalogue":True,"no_P15_restriction_on_trained_heads":True,
++    "original_two_objectives_identical_training_seed_binary64_le_hex":data["common_initial_hex"],
++    "original_two_objectives_same_80_iteration_cap_and_80_actual_iterations":True,
++    "repair_starts_are_the_two_distinct_actual_full_F32_endpoints":ORIGIN_HEADS,
++    "new_original_training_solver_calls":0,"equal_additional_repair_menu":MENU,
++    "parameter_order":"five row-major actions, each 16 state weights then root offset then child offset",
++    "original_policy_layout":problem["layout"],"checkpoint":CHECKPOINT,"nonpolicy_checkpoint_bytes_not_read_or_modified":True,
++    "primary":TRAIN[1],"control":TRAIN[0],"three_profiles_reported_separately":True,
++    "current_accepted_bounds_unchanged":data["strict_result"]["profile_bounds"],
++    "runtime":runtime,"exact90_pre_RNE_F32_real_and_actual_Torch_laws_are_distinct":True,
++    "numeric_kernel":"unchanged v2 batch56groups8roots_original96round_inverse_and_sparse_leaf_J",
++    "six_fixed_scalar_reference_pairs_and_original_gradient_check_preserved":True})
+   import numpy as np
+   from scipy.optimize import minimize
+   prepare_numeric(problem,np);prepare_batch(problem,np)
+   references=fixed_scalar_batch_reference(problem["initial"],problem,np)
+   gradients=gradient_check(problem["initial"],problem,np)
+   publish(directory,"GRADIENT_CHECK.json",{"schema":SCHEMA+".gradient","records":gradients,"complete":len(gradients)==8,
+-       "directions":2,"steps":[1e-4,2e-5],"all54_constraints_checked_in_each_record":True,
+-       "fixed_scalar_batch_reference":references,"six_reference_pairs_complete":len(references)==6,
+-       "float_reduction_order_changed":True,
+-       "includes_outer_group_weight_and_inner_conditional_value":True})
+-  proposals=optimize(problem["initial"],problem,np,minimize)
+-  result_menu=endpoint_menu(proposals,problem,np)
+-  need(COUNTS["SLSQP_entered"]==COUNTS["SLSQP_returned"]==2 and COUNTS["exported_heads"]==27 and
+-       COUNTS["RNE32_calls"]==COUNTS["F32_domain_checks"]==3105 and COUNTS["exact_lift_action_checks"]==135,"full fixed menu")
+-  need(COUNTS["gradient_records"]==8 and COUNTS["local_float_calls"]==64*COUNTS["cohorts"] and
+-       COUNTS["head_forward_calls"]==COUNTS["cohorts"]-54 and
+-       COUNTS["head_node_evaluations"]==72*COUNTS["head_forward_calls"],"complete numeric evaluation accounting")
++    "directions":2,"steps":[1e-4,2e-5],"all54_constraints_checked_in_each_record":True,
++    "fixed_scalar_batch_reference":references,"six_reference_pairs_complete":len(references)==6,
++    "includes_outer_group_weight_and_inner_conditional_value":True,"same_original_v2_reference_menu":True})
++  for name in TRAIN:repair_campaign(data,name,problem,np,minimize)
++  result_menu=combined_selection(data)
++  need(COUNTS["SLSQP_entered"]==COUNTS["SLSQP_returned"]==COUNTS["repair_rounds"]==6 and
++       COUNTS["repair_trial_slots"]==COUNTS["exported_heads"]==42 and COUNTS["origin_head_checks"]==2 and
++       COUNTS["RNE32_calls"]==COUNTS["F32_domain_checks"]==4830 and COUNTS["exact_lift_action_checks"]==210,"complete fixed repair menu")
++  need(COUNTS["gradient_records"]==8 and COUNTS["cohorts"]==168 and COUNTS["local_float_calls"]==10752 and
++       COUNTS["head_forward_calls"]==80 and COUNTS["head_node_evaluations"]==5760,"exact complete evaluation accounting")
+   need(COUNTS["reference_pairs"]==COUNTS["scalar_reference_cohorts"]==6 and
+        COUNTS["scalar_local_value_elements"]==384 and
+        COUNTS["batch_local_value_elements"]+COUNTS["scalar_local_value_elements"]==COUNTS["local_float_calls"] and
+-       COUNTS["batch_local_calls"]==2*(COUNTS["cohorts"]-6),"scalar batch reference and full menu accounting")
+-  for entry in READS.values():need(Path(entry["pin"]["path"]).read_bytes()==entry["raw"],"all inputs after unchanged")
+-  status,exit_code="COMPLETE_FULL_SHARED90_BATCHED_NUMERIC_PROPOSALS_PENDING_STRICT_CERTIFICATION",0
++       COUNTS["batch_local_calls"]==324 and COUNTS["endpoint_menu_cases"]==0,"unchanged kernel and complete post-F32 accounting")
++  need(len(CAMPAIGNS)==2 and all(p["complete"] for p in CAMPAIGNS) and len(TRACES)==6,"both equal campaigns complete")
++  for entry in READS.values():need(Path(entry["pin"]["path"]).read_bytes()==entry["raw"],"all source and inputs after unchanged")
++  status,exit_code="COMPLETE_EQUAL_BUDGET_ENDPOINT_REPAIR_NUMERIC_MENU_PENDING_STRICT",0
+  except Invalid as e:status,reason="REJECTED_INPUT_OR_INVARIANT",str(e)
+  except (Limited,MemoryError,TimeoutError) as e:status,reason="UNKNOWN_RESOURCE_LIMIT",type(e).__name__+":"+str(e)
+  except OSError as e:status,reason="UNKNOWN_IO",type(e).__name__+":"+str(e)
+@@ -868,36 +1112,48 @@
+  primary={"status":status,"reason":reason,"exit_code":exit_code,"counts":dict(COUNTS)};complete=False
+  try:
+   if not owned or UNSEALED:raise Limited("publication_not_sealable")
+-  publish(directory,"TRACE.json",{"schema":SCHEMA+".trace","records":TRACES,"maxiter":80,"ftol":1e-12,
+-    "same_full_parameter_class_seed_limits_and_menu":True,"CPU_budget_is_shared_not_per_objective":True})
+-  publish(directory,"CANDIDATES.json",{"schema":SCHEMA+".candidates","result":result_menu,"partial_records":CANDIDATES if result_menu is None else []})
++  publish(directory,"TRACE.json",{"schema":SCHEMA+".trace","QP_records":TRACES,"campaigns":CAMPAIGNS,
++    "fixed_menu":MENU,"all_raw_solver_results_and_unusable_primal_reasons_retained":True,
++    "each_QP_starts_zero_correction":True,"postprocessor_does_not_claim_optimizer_convergence":True})
++  publish(directory,"CANDIDATES.json",{"schema":SCHEMA+".candidates","result":result_menu,
++    "partial_records":CANDIDATES if result_menu is None else [],
++    "all27_originals_inherited_by_whole_files":{role:READS[role]["pin"] for role in PRIOR_ROLES if role in READS}})
+   publish(directory,"HEADS.f32le",b"".join(HEAD_BODIES),True)
+   publish(directory,"NODE_LAWS.json",{"schema":SCHEMA+".numeric-predictions","records":NODE_RECORDS,
+-    "all_rows_recomputed_from_exported_final115_F32":True,"actual_Torch_forward_calls":0,
++    "all_new_rows_recomputed_from_exported_final115_F32":True,"actual_Torch_forward_calls":0,
+     "original_F32_linear_tanh_softmax_validation_still_required":True})
+   publish(directory,"LIFT_CHECK.json",{"schema":SCHEMA+".lift","records":LIFT_RECORDS,
+     "real_class_projection_proved_both_directions":True,"RNE_uses_exact_rational_ties_even":True,
+     "F32_rounding_can_change_law_and_quality":True,"full_checkpoint_created":False,
+-    "word_order":"each 460-byte chunk is policy_w row-major 5x22 then policy_b[5]"})
++    "word_order":"each 460-byte chunk is policy_w row-major 5x22 then policy_b[5]",
++    "these_indices_refer_only_to_new_HEADS":True})
+   publish(directory,"RESULT.json",{"schema":SCHEMA+".result",**primary,"finite_menu_complete":exit_code==0,
+-    "numerically_selected":None if result_menu is None else result_menu["records"],
+-    "mean_vs_primary":None if result_menu is None else result_menu["mean_vs_primary"],
+-    "prior_accepted_bounds_unchanged":None if problem is None else problem["accepted_root_summary"],
++    "numerically_selected_roles":None if result_menu is None else {k:{"origin":v["origin"],"head_index":v["head_index"],
++        "policy_sha256":v["policy_f32le_sha256"],"numeric_scores":v["numeric_scores"]} for k,v in result_menu["roles"].items()},
++    "numeric_primary_C_minus_A":None if result_menu is None else result_menu["numeric_primary_C_minus_A"],
++    "numeric_primary_C_minus_B":None if result_menu is None else result_menu["numeric_primary_C_minus_B"],
++    "full_endpoint_repair_numerically_chosen_for_A_and_C":None if result_menu is None else
++       [result_menu["repaired_full_endpoint_chosen_for_A"],result_menu["repaired_full_endpoint_chosen_for_C"]],
++    "current_accepted_bounds_unchanged":None if data is None else data["strict_result"]["profile_bounds"],
+     "accepted_as_new_strict_lower":False,"global_optimum":None,"original_shared_NDU_global_optimum_proved":False,
+     "all32_original_constraints_and24_delta_gamma_retained":True,"whole_parameter_segment_certified":False,
+     "actual_F32_Torch_and_fine64_or_Hamilton16_law_passed":None,
+-    "F32_deployment_blocker_closed":False,"normal_exit0_ten_files_required":True})
+-  publish(directory,"RECEIPT.json",{"schema":SCHEMA+".receipt",**primary,"runtime":runtime,"CPU_seconds":time.process_time(),
+-    "wall_seconds":time.monotonic()-START,"maxrss_bytes_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+-    "local_float_calls_counts_logical_node_values_not_Python_batch_invocations":True,
+-    "batch_Python_calls":COUNTS["batch_local_calls"],"scalar_reference_local_value_elements":COUNTS["scalar_local_value_elements"],
+-    "new_SLSQP_calls":COUNTS["SLSQP_entered"],"shared_policy_head_numeric_calls":COUNTS["head_forward_calls"],
++    "F32_deployment_blocker_closed":False,"normal_exit0_all11_files_required":True})
++  publish(directory,"RECEIPT.json",{"schema":SCHEMA+".receipt",**primary,"runtime":runtime,
++    "CPU_seconds":time.process_time(),"wall_seconds":time.monotonic()-START,
++    "maxrss_bytes_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
++    "new_training_optimizations":0,"new_local_QPs":COUNTS["SLSQP_entered"],
++    "complete_comparison_requires_both_equal_repair_budgets_and_full69_family":True,
++    "shared_policy_head_numeric_calls":COUNTS["head_forward_calls"],
+     "policy_node_numeric_evaluations":COUNTS["head_node_evaluations"],
+     "new_encoder_decoder_backbone_Torch_or_sampling_calls":0,"new_exact_R_calls":0,
+     "no_new_lower_before_actual_final_parameters_and_strict_law_admission":True,"inputs_before_after_verified":exit_code==0})
++  follow=({"schema":SCHEMA+".strict-followup","state":"INCOMPLETE_PRODUCER_NO_STRICT_ADMISSION","primary":primary}
++          if exit_code else strict_followup(data,result_menu,problem,directory))
++  publish(directory,"STRICT_FOLLOWUP.json",follow)
+   publish(directory,"MANIFEST.json",{"schema":SCHEMA+".manifest","files":list(FILES),"manifest_excludes_itself":True})
+   need({p.name for p in directory.iterdir()}=={x["name"] for x in FILES},"exact output namespace")
+-  need(exit_code!=0 or len(FILES)==10,"ten complete normal success files");complete=True
++  need(exit_code!=0 or len(FILES)==11,"eleven complete normal success files");complete=True
+  except Exception as e:status,reason,exit_code="UNKNOWN_PUBLICATION_PREFIX",type(e).__name__+":"+str(e),1
+  signal.alarm(0)
+  print(json.dumps({"status":status,"reason":reason,"exit_code":exit_code,"primary":primary,"publication_complete":complete,
