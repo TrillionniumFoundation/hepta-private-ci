@@ -34,6 +34,10 @@ use crate::PinnedCognitiveRanker;
 
 #[path = "cognitive_context_core.rs"]
 mod core;
+#[path = "cognitive_context_material.rs"]
+mod material;
+
+pub(crate) use material::CognitiveContextMaterialV1;
 
 pub(crate) use core::CognitiveContextError;
 
@@ -42,7 +46,7 @@ const CONTEXT_PLAN_LEASE_DURATION: Duration = Duration::from_secs(1);
 const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v2\0";
 const PLAN_LEASE_KEY_DOMAIN: &[u8] = b"hepta.agentd.context-plan-lease-key.v1\0";
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 struct ContextPlanLeaseV1 {
     wire_receipt_digest: String,
     authenticated_receipt_digest: Digest32,
@@ -56,7 +60,7 @@ struct ContextPlanLeaseV1 {
 /// process restart or grants a capability to perform effects.
 #[derive(Debug)]
 pub(crate) struct ContextPlanningHostV1 {
-    leases: Mutex<BTreeMap<String, ContextPlanLeaseV1>>,
+    leases: Mutex<BTreeMap<String, Arc<ContextPlanLeaseV1>>>,
     started: Instant,
 }
 
@@ -137,6 +141,36 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+    read_material_with_retrieval_context_and_learning(
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        current_retrieval,
+        learning_sink,
+        request_id,
+    )
+    .await
+    .map(CognitiveContextMaterialV1::into_snapshot)
+}
+
+/// Retain host-only provenance from this actual read; no DTO admission path.
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn read_material_with_retrieval_context_and_learning<'host>(
+    context_plans: &'host ContextPlanningHostV1,
+    store: &'host CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&Arc<PinnedCognitiveRanker>>,
+    current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+) -> Result<CognitiveContextMaterialV1<'host>, CognitiveContextError> {
     let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
@@ -209,23 +243,25 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     // The wrapper awaits live authorities after the core read. Retain and
     // recheck the original owner cut before registering a publication lease.
     core::revalidate_owner_cut(store, owner, &cut).await?;
-    register_plan_lease(
+    let lease = ContextPlanLeaseV1 {
+        wire_receipt_digest: plan.plan_receipt_digest.clone(),
+        authenticated_receipt_digest: authenticated.evaluation.plan.receipt_digest(),
+        request_binding_digest,
+        retrieval_context_digest,
+        ranker_policy_digest,
+        expires_at: Instant::now()
+            .checked_add(CONTEXT_PLAN_LEASE_DURATION)
+            .ok_or_else(|| conflict("context plan lease expiry overflow"))?,
+    };
+    let lease = register_plan_lease(context_plans, owner, body_generation, &response, lease)?;
+    Ok(CognitiveContextMaterialV1::from_registered_read(
         context_plans,
+        store,
         owner,
         body_generation,
-        &response,
-        ContextPlanLeaseV1 {
-            wire_receipt_digest: plan.plan_receipt_digest.clone(),
-            authenticated_receipt_digest: authenticated.evaluation.plan.receipt_digest(),
-            request_binding_digest,
-            retrieval_context_digest,
-            ranker_policy_digest,
-            expires_at: Instant::now()
-                .checked_add(CONTEXT_PLAN_LEASE_DURATION)
-                .ok_or_else(|| conflict("context plan lease expiry overflow"))?,
-        },
-    )?;
-    Ok(response)
+        response,
+        lease,
+    ))
 }
 
 #[cfg(test)]
@@ -383,7 +419,7 @@ fn register_plan_lease(
     body_generation: u64,
     response: &CognitiveContextSnapshot,
     lease: ContextPlanLeaseV1,
-) -> Result<(), CognitiveContextError> {
+) -> Result<Arc<ContextPlanLeaseV1>, CognitiveContextError> {
     if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
         return Err(conflict(
             "authenticated context plan lease contains an empty digest",
@@ -415,8 +451,11 @@ fn register_plan_lease(
     {
         leases.remove(&oldest);
     }
-    leases.insert(key, lease);
-    Ok(())
+    // Each successful registration has a distinct host-only identity even if
+    // its fields match an earlier lease. Material retains this same allocation.
+    let lease = Arc::new(lease);
+    leases.insert(key, Arc::clone(&lease));
+    Ok(lease)
 }
 
 #[allow(clippy::too_many_arguments)]
