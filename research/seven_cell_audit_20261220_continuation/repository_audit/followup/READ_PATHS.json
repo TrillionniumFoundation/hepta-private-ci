@@ -1,0 +1,1062 @@
+{
+  "schema": "hepta.fixed-main.architecture-read-paths.v1",
+  "head": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "manual_read_scope": "Only listed ranges; full-corpus scanning is not manual line-by-line review.",
+  "manual_file_count": 56,
+  "complete_target_hit_file_count": 20,
+  "complete_target_hit_coverage": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "hit_lines": [
+        244
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "hit_lines": [
+        19,
+        28
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+      "hit_lines": [
+        9,
+        40,
+        41
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+      "hit_lines": [
+        11,
+        12,
+        41,
+        45
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "hit_lines": [
+        5,
+        6,
+        169,
+        173
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "hit_lines": [
+        5,
+        6,
+        18,
+        22
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "hit_lines": [
+        144,
+        148
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "hit_lines": [
+        427,
+        459,
+        471,
+        483
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "hit_lines": [
+        61,
+        68,
+        71
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "hit_lines": [
+        118,
+        120,
+        252,
+        253
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "hit_lines": [
+        98,
+        104,
+        110,
+        129,
+        140,
+        141,
+        148,
+        152,
+        164
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "hit_lines": [
+        10,
+        14,
+        111,
+        115,
+        144,
+        148
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "hit_lines": [
+        445
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+      "hit_lines": [
+        175,
+        202
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+      "hit_lines": [
+        185,
+        213,
+        281
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "hit_lines": [
+        11,
+        12,
+        91,
+        95
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+      "hit_lines": [
+        255,
+        259
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "qualification/lane-b/LANE_B_NATIVE_CLOSURE.md",
+      "hit_lines": [
+        76,
+        85
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+      "hit_lines": [
+        1985,
+        2009
+      ],
+      "all_hit_lines_manually_read": true
+    },
+    {
+      "path": "qualification/module-execution-dossiers/detail/neuron.runtime.md",
+      "hit_lines": [
+        58
+      ],
+      "all_hit_lines_manually_read": true
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "git_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+      "total_lines": 70,
+      "read_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "owner implementation; delegated tick and recovery; test parent",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/neuron_runtime.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs",
+      "git_blob": "c7f7d080ac94724ad8625d0e5d9287df94af2abe",
+      "sha256": "621a4079501ddb32216854e0055191e1b5c0e1c08dd6ef0bba2fa15be731f25f",
+      "total_lines": 42,
+      "read_ranges": [
+        [
+          1,
+          42
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "all owner literal references; type-name-only assertion",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/neuron_runtime_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b",
+      "total_lines": 314,
+      "read_ranges": [
+        [
+          1,
+          270
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "module inclusion and public export",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "total_lines": 126,
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "library, binary, features, dependency parents",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "total_lines": 203,
+      "read_ranges": [
+        [
+          1,
+          203
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "daemon executable and configuration entry",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/main.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "total_lines": 574,
+      "read_ranges": [
+        [
+          1,
+          310
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "startup composition, state attach and tasks",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/runtime.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "git_blob": "3f95e32841ce326f80be77dac9e0279d1602351b",
+      "sha256": "a36d499822e8edf47564377fe8aae148c4ae77df628985621848de0d479a5704",
+      "total_lines": 932,
+      "read_ranges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "real owner fields and run coordinator",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/state.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "git_blob": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8",
+      "sha256": "3cc232103354a4166b5cc11557cd11c314cd185dfa2aaafe4a213cd4a2556b88",
+      "total_lines": 1411,
+      "read_ranges": [
+        [
+          425,
+          510
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "RunStart, attach, dispatch and cancellation control edges",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/state_control.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "git_blob": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+      "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+      "total_lines": 745,
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "run coordinator scope and admission contract",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/lane_b_runtime.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "git_blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "total_lines": 541,
+      "read_ranges": [
+        [
+          1,
+          165
+        ],
+        [
+          198,
+          272
+        ],
+        [
+          430,
+          500
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "existing bounded training, artifact and inference path",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-agentd/src/shared_terminal_cell.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "git_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a",
+      "total_lines": 148,
+      "read_ranges": [
+        [
+          1,
+          148
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "proposal trait, bound validation and owner immutability",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_update.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "git_blob": "d37d24f5ea99b60cf07cd32aca91870665fc26f1",
+      "sha256": "2e6df96cbb58169e9e2d2a4bf8ad7bf257de121ce6904076aecee4a059bd60d6",
+      "total_lines": 845,
+      "read_ranges": [
+        [
+          370,
+          550
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "sole explicit learner implementation and all three proposal calls",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "total_lines": 311,
+      "read_ranges": [
+        [
+          300,
+          311
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "cell_tests cfg parent",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "833bb5df9806311b591454f68d9612ceff8d728d",
+      "sha256": "9cc3074d613046f785ef90eebf45692c89fa6592a4de5b34fb22ca5135ce1247",
+      "total_lines": 456,
+      "read_ranges": [
+        [
+          1,
+          285
+        ],
+        [
+          454,
+          456
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "module cfg, trait/function reexports, shared-encoder reexports",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "total_lines": 376,
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "runtime CellDefinitionV1 versus role metadata V2",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_types.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+      "total_lines": 361,
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "driver and owner semantics, sharing and validation",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/shared_encoder.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "git_blob": "552ec9130c3202a8ad8b6d531449ddafbd9590f9",
+      "sha256": "3a0c986bc1f56852817c9c261212312bc81f2eb32b283977955a6122b76ba81f",
+      "total_lines": 284,
+      "read_ranges": [
+        [
+          1,
+          284
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "all three test driver definitions and parents",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/shared_encoder_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "git_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+      "sha256": "e6e3c30ce9245ed4b61ebb9cfffee3d2ca1f5d59ad974655508a9232fe5fc39a",
+      "total_lines": 279,
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "head-test driver and finite feature fixture",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_head_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "total_lines": 362,
+      "read_ranges": [
+        [
+          360,
+          362
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "head-test cfg parent; literal parent lines",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_head.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "git_blob": "3362baee5a0c4e9ac743993146cc38d229654c61",
+      "sha256": "76a3d3129a6958ddc7c98f9387a54d51023e6cbf819dcfebd80f4a4d261c2a8d",
+      "total_lines": 427,
+      "read_ranges": [
+        [
+          115,
+          215
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "test IdentityEncoder and native head receipt adapter",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_population_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "git_blob": "a1a10837c47ce5a7dcd9bbeffdcd35d5faeb8de6",
+      "sha256": "7748c18c925050ec5a658ece7c95a636994fa352709ed000656d101c50a1fbe3",
+      "total_lines": 193,
+      "read_ranges": [
+        [
+          180,
+          193
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "population test cfg and staged module parent",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_population.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs",
+      "git_blob": "a2a5186c2a4fc03a3f6c7e979c0031f9e2773905",
+      "sha256": "fb0e7ef17f39753c0c44213d4b6c31e76e43b8c87f8426eaa5611c85e35ebdb6",
+      "total_lines": 73,
+      "read_ranges": [
+        [
+          1,
+          73
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "real standalone CLI command entry and scope",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "git_blob": "f8ccc8057eb200f8be88d5607e53005ccb2312cd",
+      "sha256": "78ba455f0890a698eee813446b9d8c04f059513b37c6f223d66cf961dcdc6e4e",
+      "total_lines": 183,
+      "read_ranges": [
+        [
+          1,
+          183
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "concrete IdentityEncoder, cohort validation, actual Q24 head execution",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs",
+      "git_blob": "5aa52e4aea72ee2d660841d832ec1a32351415ca",
+      "sha256": "82d242d33fbd3b537943344b90d2f0083850fb787fe29a7d5fb4ceb53cda1513",
+      "total_lines": 325,
+      "read_ranges": [
+        [
+          1,
+          325
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "install/open/evaluate, selected versions and durable journal",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "total_lines": 23,
+      "read_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "Cargo auto-bin eligibility and ordinary dependencies",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "git_blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5",
+      "total_lines": 128,
+      "read_ranges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "synchronous feature-port adapter and checked receipt semantics",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/inference_control.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "git_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+      "total_lines": 248,
+      "read_ranges": [
+        [
+          170,
+          248
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "readback-only ReceiptPort and original pending-state checks",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-neuron/src/cell_inference.rs"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+      "git_blob": "168102c901d183f2485810f7f2c22bf02a38d55d",
+      "sha256": "719b817ff06b58b85bdfd5d975787e08ef52819ccd4c91f046331a7fd018eff0",
+      "total_lines": 376,
+      "read_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "integration-test TypedPort and actual finite head/route fixture",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "git_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+      "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168",
+      "total_lines": 40,
+      "read_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "Cargo integration-test parent and crate dependencies",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-intelligence/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+      "git_blob": "d8ec317e73cf73b8e971654d977ca436053a018f",
+      "sha256": "1b7ee7702f17127f2a374f6427e34e03f9e03b336d20d4bb6b70b36b8d230089",
+      "total_lines": 29,
+      "read_ranges": [
+        [
+          1,
+          29
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "typed wrapper and test cfg parent",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-intelligence/src/neuron_runtime.rs"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs",
+      "git_blob": "fde4f1da35b01f75af6b1b0a876249b94b906e8d",
+      "sha256": "62ed31eab4fa2e16614d0641116089e8a368300f288c59925a376e1189fb78f0",
+      "total_lines": 246,
+      "read_ranges": [
+        [
+          225,
+          246
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "only in-repository wrapper call; real finite fixture",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8",
+      "total_lines": 361,
+      "read_ranges": [
+        [
+          53,
+          53
+        ],
+        [
+          130,
+          142
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "module inclusion and typed wrapper reexport",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-intelligence/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "git_blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "sha256": "928eea38bc41288f259503bc4183c24ff32158fdc446fee9cdb900eaa66e0362",
+      "total_lines": 275,
+      "read_ranges": [
+        [
+          1,
+          230
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "durable feature admission, worker receipt and recovery boundary",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "git_blob": "6ffa7664bf85da25822008c4afbe92d12e38bc7d",
+      "sha256": "dc04f61f74b83d17895adc41dd9aa7eaec2d13ef339b1796ec8e72166823c2e3",
+      "total_lines": 220,
+      "read_ranges": [
+        [
+          1,
+          200
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "actual staged CellPopulation dispatch/readback bridge",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "git_blob": "a9e2eea9894ddc5b2218e4ac9d106c8aed5cc026",
+      "sha256": "122549f16a789df912d6a1eb148a20a2edfdc38a2fb28986460dcb814c938274",
+      "total_lines": 309,
+      "read_ranges": [
+        [
+          205,
+          309
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "non-test sequence numerical backend and measured resources",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "1c90897d59610f53276786936da4c0470ba8f7b8",
+      "sha256": "6cf13b25b93d203d82bb8cce28a69ab70681c81e26f07b07ece876e1fbfcc1bb",
+      "total_lines": 300,
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "provider exports and non-test inclusion",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/lib.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "git_blob": "e974530a68185bbf689bb3ca3b861a487254c27f",
+      "sha256": "6a227afce29084c1cca7b57503200cacdb7de0539c07e483a1441c55f57ee880",
+      "total_lines": 603,
+      "read_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "feature control and sequence host module parents",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs",
+      "git_blob": "b9f7b6c39e0fbb4ba7743a6b0c245a178f64d41a",
+      "sha256": "8814ccaeae497afa5a7bf3af8eadb6030234db79346e37973a639fd9267919c6",
+      "total_lines": 218,
+      "read_ranges": [
+        [
+          195,
+          218
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "real material dispatch and cell bridge module parent",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2.rs"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+      "sha256": "2f9378c1211a14c4f52aee8944374d27f7231ef77e4f7de35500dcc5ba594ae6",
+      "total_lines": 632,
+      "read_ranges": [
+        [
+          1,
+          315
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "eleven roles, authority-free metadata, capability profile and DefinitionV2",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-types/src/cell_role.rs"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates.rs",
+      "git_blob": "0975d6140e558e8a8ba49f7c93726876831b724a",
+      "sha256": "28a95e597ee7f0566685b8eebf05edd2d208ad1b37499d2867cae27d52031677",
+      "total_lines": 252,
+      "read_ranges": [
+        [
+          1,
+          85
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "role metrics and explicit state-transform scope",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-types/src/cell_role_gates.rs"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+      "git_blob": "d149c7690b505884f50baa2c1823c328c65c684d",
+      "sha256": "41f11797fbdf480f0ca75dbbf646330d0f3b3836a6a4fa83caea83e2f4c1085f",
+      "total_lines": 330,
+      "read_ranges": [
+        [
+          225,
+          310
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "all standard per-role metric requirements",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+      "git_blob": "da5ff8751f3d9fc5e109378593eae4ba92fc3bf9",
+      "sha256": "2d8468d76b990ec7cce88299db2fcaf8db4349e48b64bd927ef2ba5070b28a26",
+      "total_lines": 808,
+      "read_ranges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "seven engram populations and plasticity classes",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-cognitive-types/src/hnmf_learning.rs"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_cell_values.rs",
+      "git_blob": "ddb89eb4301860feea242f6871cf9f60b44ed825",
+      "sha256": "12b6b418ecfba10484d151fd089baa690ffa11743f8e78d46254403b591e0fe2",
+      "total_lines": 98,
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "three typed memory-cell values and bounded procedure profile",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-cognitive-types/src/memory_cell_values.rs"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/memory_inventory_values.rs",
+      "git_blob": "d2947bcc69c8c16ce00d320137f2ad4990e8bed8",
+      "sha256": "4a698b0e878aafc6deae081a59319e156703b45de130af352a33a0b93570f2c4",
+      "total_lines": 208,
+      "read_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "inventory kinds including Hold; distinct finite profile",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-cognitive-types/src/memory_inventory_values.rs"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/src/lib.rs",
+      "git_blob": "eeeb8d4e48d50f4f2238d24ef63791c9a79b0edf",
+      "sha256": "578facd2e691672bee553e62825b9ab09b6b81df3ffe33a68cd3b5c436c52432",
+      "total_lines": 282,
+      "read_ranges": [
+        [
+          1,
+          190
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "HNMF module and legacy MemoryKind taxonomy",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_core_source/codex-rs/hepta-cognitive-types/src/lib.rs"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "git_blob": "5305246590f1b171cd9820de32d2543aff62d9ee",
+      "sha256": "06e7849fee3dd34138a0401a9e5c786a87a0fd8adb74e7f14175c7e593d3176b",
+      "total_lines": 282,
+      "read_ranges": [
+        [
+          1,
+          282
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "all RecordedFeaturePort hits, retained-feature-only semantics",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/cell_circuit_route_20261208/native_profile.rs"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_driver.rs",
+      "git_blob": "ae59d9947f79eefc1ebe8099a15f39f90c6b8da9",
+      "sha256": "05a9b8636ccabee18ca8d9f79f1279f7b2d38f87aa77168f8fa805244f823d84",
+      "total_lines": 304,
+      "read_ranges": [
+        [
+          1,
+          100
+        ],
+        [
+          280,
+          304
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "module parent, actual profile use and separate executable entry",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/cell_circuit_route_20261208/native_driver.rs"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/build_native.py",
+      "git_blob": "c2e1c84a915ec694d93c7b534d8237b7d696cdd2",
+      "sha256": "82d4601bc3c27ebb0c854b05d00682a24ddf81a749229fd4d28b28ff2da9cb45",
+      "total_lines": 92,
+      "read_ranges": [
+        [
+          1,
+          92
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "manual qualification link/build parent, not product startup",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/cell_circuit_route_20261208/build_native.py"
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+      "git_blob": "240f9215c2e74603bbb99a59452a43a7849ec61b",
+      "sha256": "5ddfd3fd020cff7a5f93351b0c5ccc17aa1d8da4db3057879a24c13d95506afa",
+      "total_lines": 454,
+      "read_ranges": [
+        [
+          1,
+          95
+        ],
+        [
+          230,
+          454
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "all ProvidedFeatures hits, explicit research caller and cold-load consumer",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/head_learning_contract_20261208/native_owner_probe.rs"
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/build_probe.py",
+      "git_blob": "dacc78e937ab4ef9f5e85b59959a87d0b67d8771",
+      "sha256": "9aa4bec548792119b414db390b7a740d0c9e9a1564e8eb375a40e245eb075607",
+      "total_lines": 54,
+      "read_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "separate probe and test binaries built from source",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/head_learning_contract_20261208/build_probe.py"
+    },
+    {
+      "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+      "git_blob": "b16127b40caa2fc687c85c5822f7b5d5703c94f0",
+      "sha256": "2613eed2649d9b8225f4a8d3282914fe060f0b0d3f8533926649564ab68b096b",
+      "total_lines": 312,
+      "read_ranges": [
+        [
+          145,
+          218
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "explicit remaining daemon integration and product claim boundary",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json"
+    },
+    {
+      "path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+      "git_blob": "601dcbe24504a29587e7f9ced2be289d3b1d2e14",
+      "sha256": "1662ca4db81b6a134653a0ce5ade70654315289390d132e218270e8e4e259d81",
+      "total_lines": 410,
+      "read_ranges": [
+        [
+          170,
+          225
+        ],
+        [
+          268,
+          292
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "owner entry mapping, daemon and external evidence gaps",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json"
+    },
+    {
+      "path": "qualification/lane-b/LANE_B_NATIVE_CLOSURE.md",
+      "git_blob": "dc120b453769327bb4765d448fcb03b59ce2594e",
+      "sha256": "aa131ff18bcd40a76015c1e7269e0dc4cfde0db1411f0b455a3a69a1b4590b6f",
+      "total_lines": 268,
+      "read_ranges": [
+        [
+          50,
+          95
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "all AgentdNeuronOwner hits and run-lifecycle integration gap",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/lane-b/LANE_B_NATIVE_CLOSURE.md"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+      "git_blob": "5e0514dd7b105c5644b6c2f02b4ec7447e438738",
+      "sha256": "280cf369cd59d35fe43ea870514acafcba81f8f0b4203c05e9ab942e49b7dcb4",
+      "total_lines": 2378,
+      "read_ranges": [
+        [
+          1958,
+          2015
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "named owner and explicit remaining-work statements",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json"
+    },
+    {
+      "path": "qualification/module-execution-dossiers/detail/neuron.runtime.md",
+      "git_blob": "bb522b61844f93a52baf0a0aeb020120eaedafeb",
+      "sha256": "250b1c1a570f9e9aeee6636f17caf5eb3fc910032475a672e457d08f945ad202",
+      "total_lines": 59,
+      "read_ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "whole_file_read": true,
+      "purpose": "owner scope, compatibility and explicit unactivated claim",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/qualification/module-execution-dossiers/detail/neuron.runtime.md"
+    },
+    {
+      "path": "docs/learning/NEURAL_BIOMIMICRY_SPEC.md",
+      "git_blob": "edd13a6bfe240b93fb2a7836c7f98de68a34660d",
+      "sha256": "3107a1374626fc2f321f9ef571d3a18f15ba53783be6fd3f20352eecaf94dfed",
+      "total_lines": 611,
+      "read_ranges": [
+        [
+          420,
+          465
+        ]
+      ],
+      "whole_file_read": false,
+      "purpose": "proposal target contract and stale non-exported-symbol wording",
+      "materialized_path": "/tmp/hepta-cell-continuation-1d6dbe589671/main_architecture_followup/supplementary_sources/docs/learning/NEURAL_BIOMIMICRY_SPEC.md"
+    }
+  ]
+}

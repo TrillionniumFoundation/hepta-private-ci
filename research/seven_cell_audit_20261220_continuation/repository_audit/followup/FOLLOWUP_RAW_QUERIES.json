@@ -1,0 +1,72 @@
+{
+  "additional_native_port_implementations": {
+    "argv": [
+      "git",
+      "--git-dir=/tmp/hepta-cell-continuation-1d6dbe589671/main_full_audit/git",
+      "grep",
+      "-n",
+      "-I",
+      "-e",
+      "NeuronInferenceControlPort for",
+      "9b849ab60cb26677831b3fcac409317093e9585e",
+      "--"
+    ],
+    "returncode": 0,
+    "stdout": "9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-agentd/src/neuron_runtime_tests.rs:29:impl NeuronInferenceControlPort for StubInferenceControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs:66:impl NeuronInferenceControlPort for Control {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_inference.rs:223:impl NeuronInferenceControlPort for ReceiptPort {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:101:impl NeuronInferenceControlPort for Control {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_inference_tests.rs:348:impl NeuronInferenceControlPort for BorrowedControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:9:impl NeuronInferenceControlPort for WideModel {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_population_tests.rs:185:impl NeuronInferenceControlPort for Control {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_test_support.rs:180:impl NeuronInferenceControlPort for Model {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_test_support.rs:263:impl NeuronInferenceControlPort for RecordedControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_tests.rs:560:impl NeuronInferenceControlPort for WrongRequestControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/cell_tests.rs:602:impl NeuronInferenceControlPort for WrongModelControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/inference_control_tests.rs:26:impl NeuronInferenceControlPort for Control {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/inference_control_tests.rs:135:impl NeuronInferenceControlPort for BorrowOnlyControl {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-neuron/src/runtime_prepared_tests.rs:21:impl NeuronInferenceControlPort for FeatureControl {\n9b849ab60cb26677831b3fcac409317093e9585e:research/rrsnn_v4/hepta/native_owner/src/model.rs:80:impl NeuronInferenceControlPort for Projection {\n9b849ab60cb26677831b3fcac409317093e9585e:research/rrsnn_v4/hepta/rr_bridge_native/src/main.rs:414:impl NeuronInferenceControlPort for Backend {\n",
+    "stderr": ""
+  },
+  "role_v2_consumers": {
+    "argv": [
+      "git",
+      "--git-dir=/tmp/hepta-cell-continuation-1d6dbe589671/main_full_audit/git",
+      "grep",
+      "-n",
+      "-I",
+      "-e",
+      "CellDefinitionV2",
+      "-e",
+      "CellCapabilityProfileV1",
+      "9b849ab60cb26677831b3fcac409317093e9585e",
+      "--",
+      ":(glob)**/*.rs"
+    ],
+    "returncode": 0,
+    "stdout": "9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:146:pub struct CellCapabilityProfileV1 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:165:impl CellCapabilityProfileV1 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:255:pub struct CellDefinitionV2 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:261:    pub capability_profile: CellCapabilityProfileV1,\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:272:impl CellDefinitionV2 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:510:    fn profile(role: CellRoleV1) -> CellCapabilityProfileV1 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:511:        CellCapabilityProfileV1 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:534:        let definition = CellDefinitionV2 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/cell_role.rs:567:        let mut definition = CellDefinitionV2 {\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/lib.rs:41:pub use cell_role::CellCapabilityProfileV1;\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-types/src/lib.rs:42:pub use cell_role::CellDefinitionV2;\n",
+    "stderr": ""
+  },
+  "intelligence_neuron_callers": {
+    "argv": [
+      "git",
+      "--git-dir=/tmp/hepta-cell-continuation-1d6dbe589671/main_full_audit/git",
+      "grep",
+      "-n",
+      "-I",
+      "-e",
+      "run_neuron_tick_v1",
+      "9b849ab60cb26677831b3fcac409317093e9585e",
+      "--",
+      ":(glob)**/*.rs"
+    ],
+    "returncode": 0,
+    "stdout": "9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-intelligence/src/lib.rs:139:pub use neuron_runtime::run_neuron_tick_v1;\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-intelligence/src/neuron_runtime.rs:15:pub fn run_neuron_tick_v1<W, P>(\n9b849ab60cb26677831b3fcac409317093e9585e:codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs:241:    let output = checked(run_neuron_tick_v1(&mut runtime, &mut adapter, tick()));\n",
+    "stderr": ""
+  },
+  "qualification_entry": {
+    "argv": [
+      "git",
+      "--git-dir=/tmp/hepta-cell-continuation-1d6dbe589671/main_full_audit/git",
+      "grep",
+      "-n",
+      "-I",
+      "-e",
+      "mod native_profile",
+      "-e",
+      "native_owner_probe.rs",
+      "9b849ab60cb26677831b3fcac409317093e9585e",
+      "--"
+    ],
+    "returncode": 0,
+    "stdout": "9b849ab60cb26677831b3fcac409317093e9585e:qualification/cell_circuit_route_20261208/native_driver.rs:4:mod native_profile;\n9b849ab60cb26677831b3fcac409317093e9585e:qualification/head_learning_contract_20261208/build_probe.py:44:    (\"native_owner_probe.rs\", \"native_owner_probe\", []),\n9b849ab60cb26677831b3fcac409317093e9585e:qualification/head_learning_contract_20261208/build_probe.py:45:    (\"native_owner_probe.rs\", \"final_use_forward_tests\", [\"--test\"]),\n9b849ab60cb26677831b3fcac409317093e9585e:qualification/head_learning_contract_20261208/scope.json:103:    \"native_owner_probe.rs\": \"2d219da3bb2acd0577da58eaa034b975985ee74f74162e4f95510ae5a4eaeca1\",\n",
+    "stderr": ""
+  }
+}

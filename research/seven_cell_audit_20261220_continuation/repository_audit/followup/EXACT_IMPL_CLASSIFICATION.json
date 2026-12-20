@@ -1,0 +1,145 @@
+{
+  "head": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "method": "Exact trait-name AST extraction cross-checked against full raw blob matches and manual parent-module/Cargo/entry reads; no macro expansion.",
+  "shared_encoder_classes": {
+    "standalone_native_cli": 1,
+    "tests": 6,
+    "qualification_programs": 2
+  },
+  "cell_update_classes": {
+    "tests": 1,
+    "other_explicit_impls_observed": 0
+  },
+  "declarations": [
+    {
+      "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+      "sha256": "719b817ff06b58b85bdfd5d975787e08ef52819ccd4c91f046331a7fd018eff0",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 41,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "TypedPort"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+      "sha256": "78ba455f0890a698eee813446b9d8c04f059513b37c6f223d66cf961dcdc6e4e",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 169,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "IdentityEncoder"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "sha256": "e6e3c30ce9245ed4b61ebb9cfffee3d2ca1f5d59ad974655508a9232fe5fc39a",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 18,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "FakeDriver"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+      "sha256": "76a3d3129a6958ddc7c98f9387a54d51023e6cbf819dcfebd80f4a4d261c2a8d",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 144,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "IdentityEncoder"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "sha256": "2e6df96cbb58169e9e2d2a4bf8ad7bf257de121ce6904076aecee4a059bd60d6",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 427,
+      "name": null,
+      "trait": "CellUpdatePortV1",
+      "type": "Learner"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "sha256": "3a0c986bc1f56852817c9c261212312bc81f2eb32b283977955a6122b76ba81f",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 10,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "FakeDriver"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "sha256": "3a0c986bc1f56852817c9c261212312bc81f2eb32b283977955a6122b76ba81f",
+      "ancestry": [
+        {
+          "attributes": [
+            "#[test]"
+          ],
+          "kind": "function_item",
+          "name": "duplicate_cells_and_bad_output_are_rejected_before_sharing",
+          "trait": null,
+          "type": null
+        }
+      ],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 111,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "BadDriver"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "sha256": "3a0c986bc1f56852817c9c261212312bc81f2eb32b283977955a6122b76ba81f",
+      "ancestry": [
+        {
+          "attributes": [
+            "#[test]"
+          ],
+          "kind": "function_item",
+          "name": "stale_driver_request_or_generation_cannot_be_shared",
+          "trait": null,
+          "type": null
+        }
+      ],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 144,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "MisboundDriver"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "sha256": "06e7849fee3dd34138a0401a9e5c786a87a0fd8adb74e7f14175c7e593d3176b",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 91,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "RecordedFeaturePort"
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+      "sha256": "5ddfd3fd020cff7a5f93351b0c5ccc17aa1d8da4db3057879a24c13d95506afa",
+      "ancestry": [],
+      "attributes": [],
+      "kind": "impl_item",
+      "line": 255,
+      "name": null,
+      "trait": "SharedEncoderDriver",
+      "type": "ProvidedFeatures"
+    }
+  ]
+}
