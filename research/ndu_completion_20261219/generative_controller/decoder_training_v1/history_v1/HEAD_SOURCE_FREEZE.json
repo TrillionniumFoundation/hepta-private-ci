@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    "ndu_head_tensor_v1/SOURCE_ORIGINALS.json",
+    "ndu_head_tensor_v1/SOURCE_MANIFEST.json",
+    "ndu_head_tensor_v1/HEAD_CHECK_RESULT.json",
+    "ndu_head_tensor_v1/RUN_MANIFEST.json",
+    "ndu_head_tensor_v1/stdout.log",
+    "ndu_head_tensor_v1/stderr.log"
+  ],
+  "executed": false,
+  "files": [
+    {
+      "bytes": 7195,
+      "name": "head_objective.py",
+      "sha256": "aa3c590d74ba829f21d226a470160fd615b4e213b972e81f2a574c4abf8a5319"
+    },
+    {
+      "bytes": 5307,
+      "name": "verify_head.py",
+      "sha256": "31656b91f1e9720de2bb80fe24a8a9cc3e5bc8fbc03b5aafc57aaa5e54b8106e"
+    },
+    {
+      "bytes": 2913,
+      "name": "run_cloud_check.py",
+      "sha256": "aa932e09a74b1d52f911e0339c7a33a7da5e46f3d225f71b76735687d51d74dc"
+    },
+    {
+      "bytes": 1881,
+      "name": "build_check_bundle.py",
+      "sha256": "efd35e519ccaa1a3e36d417df5600ab316e5f9138541ebd57df2d31401351f6f"
+    },
+    {
+      "bytes": 16232,
+      "name": "cloud_check_bundle.py",
+      "sha256": "91ab6311297632990fb821e4cdbe11e45f7ebe6751e9820eebc2aa8275973b07"
+    }
+  ],
+  "foundation_models_loaded": 0,
+  "real_labels_read": false,
+  "requested_accelerator": "cpu",
+  "schema": "hepta.ndu.head-check-source-freeze.v1",
+  "verification_thresholds": {
+    "head_central_difference_absolute": 0.002,
+    "paired_autograd_absolute": 3e-06
+  }
+}
