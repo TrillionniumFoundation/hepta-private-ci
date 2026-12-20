@@ -647,3 +647,31 @@ fn revoke_registry(
         )
         .expect("final-use revocation");
 }
+
+#[test]
+fn bounded_portfolio_query_preserves_existing_query_error_representation() {
+    let priced = priced(vec![
+        ("factor:a", "realization:a", 1, 100),
+        ("factor:a", "realization:other", 1, 90),
+    ]);
+    let graph = graph(&["factor:a"], Vec::new());
+    let error = select_portfolio_v1(
+        &priced,
+        &graph,
+        Vec::new(),
+        &verifier(),
+        PromptPortfolioRequestV1 {
+            portfolio_id: id("portfolio:duplicate-query"),
+            graph_query_id: id("query:duplicate-query"),
+            token_budget: 2,
+            maximum_selected_factors: 2,
+            requested_valid_until_unix_ms: 5_000,
+        },
+        100,
+    )
+    .expect_err("duplicate factor identities remain invalid");
+    assert_eq!(
+        error,
+        CanonicalPromptError::KnowledgeGraph("DuplicateDeltaIdentity".to_owned())
+    );
+}
