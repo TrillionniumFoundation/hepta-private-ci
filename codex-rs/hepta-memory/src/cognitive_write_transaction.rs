@@ -85,20 +85,19 @@ impl CognitiveWriteTransaction {
     /// Return a domain result only after SQLite confirms its commit or rollback.
     pub(crate) async fn finish<T, E>(self, result: Result<T, E>) -> Result<T, E>
     where
-        E: From<CognitiveStoreError>,
+        E: From<CognitiveStoreError> + std::fmt::Display,
     {
         match result {
             Ok(value) => {
                 self.commit().await.map_err(unavailable).map_err(E::from)?;
                 Ok(value)
             }
-            Err(error) => {
-                self.rollback()
-                    .await
-                    .map_err(unavailable)
-                    .map_err(E::from)?;
-                Err(error)
-            }
+            Err(error) => match self.rollback().await {
+                Ok(()) => Err(error),
+                Err(rollback_error) => Err(E::from(CognitiveStoreError::Unavailable(format!(
+                    "SQLite rollback was not acknowledged after operation error ({error}): {rollback_error}"
+                )))),
+            },
         }
     }
 

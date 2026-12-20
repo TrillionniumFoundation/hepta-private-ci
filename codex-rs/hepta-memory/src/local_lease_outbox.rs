@@ -1451,27 +1451,18 @@ impl LocalLeaseOutbox {
         operation: Option<OperationIntentV1>,
         fault: Option<LocalAdmissionFault>,
     ) -> Result<LocalAdmission, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let admission = self
             .admit_in_transaction_inner(
-                &mut transaction,
+                transaction.transaction(),
                 occurrence_key,
                 topic,
                 payload_json,
                 operation,
                 fault,
             )
-            .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(admission)
+            .await;
+        transaction.finish(admission).await
     }
 
     /// Append one admission/outbox pair inside a caller-owned durable
@@ -2602,15 +2593,10 @@ impl LocalLeaseOutbox {
         resulting_state: LocalOutcomeState,
         allow_exact_replay: bool,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let outcome = self
             .append_outcome_in_transaction(
-                &mut transaction,
+                transaction.transaction(),
                 occurrence_key,
                 payload,
                 OutcomeTransition {
@@ -2620,12 +2606,8 @@ impl LocalLeaseOutbox {
                     allow_exact_replay,
                 },
             )
-            .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(outcome)
+            .await;
+        transaction.finish(outcome).await
     }
 
     /// Append a committed semantic-mutation receipt inside a caller-owned
@@ -2964,95 +2946,91 @@ impl LocalLeaseOutbox {
     ) -> Result<LocalReplayFinalization, LocalLeaseOutboxError> {
         let occurrence_key = occurrence_key.into();
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
-        ensure_current_active(&lease, self)?;
-        let events =
-            verify_event_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        let outbox_rows =
-            verify_outbox_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
-        verify_event_outbox_pairing(&events, &outbox_rows)?;
-        let admission = find_admission(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?;
-        let Some(admission) = admission else {
-            // `acquire` and `admit` are intentionally separate local
-            // transactions.  A process can therefore die after the lease
-            // row commits but before the first event/outbox pair.  This is a
-            // recoverable replay, not journal corruption: the caller keeps
-            // the verified active handle and retries the original admit.
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(LocalReplayFinalization::NotAdmitted);
-        };
-        let outbox = find_outbox(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
-        let queued = queued_receipt(self, &admission, &outbox)?;
-        let outcome = current_outcome(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?;
-        if outcome == LocalOutcomeState::Queued {
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(LocalReplayFinalization::Queued(queued));
+        let mut transaction = self.store.begin_write_transaction().await?;
+        let result: Result<_, LocalLeaseOutboxError> = async {
+            let lease = self.current_lease(transaction.transaction()).await?;
+            ensure_current_active(&lease, self)?;
+            let events = verify_event_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            let outbox_rows = verify_outbox_chain(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+            )
+            .await?;
+            verify_event_outbox_pairing(&events, &outbox_rows)?;
+            let admission = find_admission(
+                transaction.transaction(),
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?;
+            let Some(admission) = admission else {
+                // `acquire` and `admit` are intentionally separate local
+                // transactions.  A process can therefore die after the lease
+                // row commits but before the first event/outbox pair.  This is a
+                // recoverable replay, not journal corruption: the caller keeps
+                // the verified active handle and retries the original admit.
+                return Ok(LocalReplayFinalization::NotAdmitted);
+            };
+            let outbox = find_outbox(
+                transaction.transaction(),
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
+            let queued = queued_receipt(self, &admission, &outbox)?;
+            let outcome = current_outcome(
+                transaction.transaction(),
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?;
+            if outcome == LocalOutcomeState::Queued {
+                return Ok(LocalReplayFinalization::Queued(queued));
+            }
+            // Recovery of one occurrence must not close the lease while another
+            // current-generation occurrence still needs dispatch or
+            // reconciliation.  Keep this check in the same transaction as the
+            // terminal append so a concurrent outcome transition cannot race the
+            // decision.  The occurrence being finalized is deliberately excluded
+            // because its non-queued state is the reason this replay can settle.
+            ensure_no_unresolved_outcomes_except(
+                &events,
+                self.generation,
+                &self.fencing_token,
+                Some(&occurrence_key),
+            )?;
+            self.verify_bound_compact_journals(transaction.transaction())
+                .await?;
+            let binding = self.binding();
+            let released = append_lease(
+                transaction.transaction(),
+                &self.lease_id,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                LocalLeaseState::Released,
+                Some(&lease),
+                binding.as_ref(),
+            )
+            .await?;
+            Ok(LocalReplayFinalization::Released {
+                outcome,
+                lease: released,
+                external_effect: false,
+            })
         }
-        // Recovery of one occurrence must not close the lease while another
-        // current-generation occurrence still needs dispatch or
-        // reconciliation.  Keep this check in the same transaction as the
-        // terminal append so a concurrent outcome transition cannot race the
-        // decision.  The occurrence being finalized is deliberately excluded
-        // because its non-queued state is the reason this replay can settle.
-        ensure_no_unresolved_outcomes_except(
-            &events,
-            self.generation,
-            &self.fencing_token,
-            Some(&occurrence_key),
-        )?;
-        self.verify_bound_compact_journals(&mut transaction).await?;
-        let binding = self.binding();
-        let released = append_lease(
-            &mut transaction,
-            &self.lease_id,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            LocalLeaseState::Released,
-            Some(&lease),
-            binding.as_ref(),
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(LocalReplayFinalization::Released {
-            outcome,
-            lease: released,
-            external_effect: false,
-        })
+        .await;
+        transaction.finish(result).await
     }
 
     pub async fn snapshot_counts(&self) -> Result<LocalLeaseOutboxCounts, LocalLeaseOutboxError> {
