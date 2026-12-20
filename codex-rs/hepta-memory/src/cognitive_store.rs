@@ -1743,3 +1743,7 @@ mod schema_tests;
 #[cfg(test)]
 #[path = "cognitive_store_gate_tests.rs"]
 mod gate_tests;
+
+#[cfg(test)]
+#[path = "cognitive_domain_write_cancellation_tests.rs"]
+mod domain_write_cancellation_tests;
