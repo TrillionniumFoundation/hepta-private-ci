@@ -250,10 +250,10 @@ impl CognitiveTestHost {
                         .take()
                         .expect("registered App Server task")
                         .await?;
-                    return Err(
-                        format!("Agentd test App Server exited before readiness: {outcome:?}")
-                            .into(),
-                    );
+                    return Err(format!(
+                        "Agentd test App Server exited before readiness: {outcome:?}"
+                    )
+                    .into());
                 }
                 if Instant::now() >= deadline {
                     return Err("timed out waiting for Agentd test App Server socket".into());
@@ -262,8 +262,7 @@ impl CognitiveTestHost {
             }
             state.mark_app_server_ready()?;
 
-            let client =
-                AgentdClient::new(identity.control_socket.clone(), agent_id.clone(), 1)?;
+            let client = AgentdClient::new(identity.control_socket.clone(), agent_id.clone(), 1)?;
             let deadline = Instant::now() + READY_TIMEOUT;
             loop {
                 match client.health().await {

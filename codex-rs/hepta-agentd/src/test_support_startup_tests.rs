@@ -26,7 +26,10 @@ use super::observe_startup_task;
 use crate::AgentdError;
 
 async fn unstarted_host(temp: &TempDir) -> CognitiveTestHost {
-    let root = temp.path().canonicalize().expect("canonical temporary root");
+    let root = temp
+        .path()
+        .canonicalize()
+        .expect("canonical temporary root");
     let fleet_path = root.join("fleet");
     std::fs::create_dir_all(&fleet_path).expect("create fleet root");
     let owner = AgentId::parse("00000000-0000-4000-8000-0000000000f1").expect("fixture owner");
@@ -34,7 +37,11 @@ async fn unstarted_host(temp: &TempDir) -> CognitiveTestHost {
         .expect("fleet path")
         .layout()
         .agent(&owner);
-    let store = Arc::new(CognitiveStore::open(&layout).await.expect("open fixture store"));
+    let store = Arc::new(
+        CognitiveStore::open(&layout)
+            .await
+            .expect("open fixture store"),
+    );
     CognitiveTestHost {
         _root: root,
         agent_id: owner,
@@ -218,8 +225,16 @@ async fn successful_startup_transfers_live_owner_until_shutdown() {
         .await
         .expect("readiness success transfers the same owner");
     assert!(!cancellation.is_cancelled());
-    assert!(host.control_task.as_ref().is_some_and(|task| !task.is_finished()));
-    assert!(host.app_server_task.as_ref().is_some_and(|task| !task.is_finished()));
+    assert!(
+        host.control_task
+            .as_ref()
+            .is_some_and(|task| !task.is_finished())
+    );
+    assert!(
+        host.app_server_task
+            .as_ref()
+            .is_some_and(|task| !task.is_finished())
+    );
     let accepted = host;
     accepted.shutdown().await;
     assert!(cancellation.is_cancelled());
@@ -237,8 +252,7 @@ async fn elapsed_observation_keeps_the_unobserved_handle_owned() {
 
     // Exercise the observer on a cooperative pending fixture with an already
     // elapsed deadline. This creates no blocking task or wall-clock delay.
-    let outcome =
-        observe_startup_task(&mut host.control_task, tokio::time::Instant::now()).await;
+    let outcome = observe_startup_task(&mut host.control_task, tokio::time::Instant::now()).await;
     assert!(matches!(outcome, StartupTaskOutcome::TimedOut));
     assert!(host.control_task.is_some());
     assert!(!host.cancellation.is_cancelled());
