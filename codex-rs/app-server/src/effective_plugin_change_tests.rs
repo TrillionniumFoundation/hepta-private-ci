@@ -7,6 +7,7 @@ use codex_config::LoaderOverrides;
 use codex_core::config::ConfigBuilder;
 use codex_core::config::edit::ConfigEditsBuilder;
 use codex_exec_server::EnvironmentManager;
+use codex_exec_server::ExecServerRuntimePaths;
 use codex_home::CodexHomeUserInstructionsProvider;
 use codex_plugin::PluginId;
 use codex_protocol::protocol::SessionSource;
@@ -105,9 +106,26 @@ impl RuntimeFixture {
             outgoing_tx,
             analytics_events_client.clone(),
         ));
-        let runtime_paths = None;
+        #[cfg(target_os = "linux")]
+        let codex_linux_sandbox_exe = Some(core_test_support::find_codex_linux_sandbox_exe()?);
+        #[cfg(not(target_os = "linux"))]
+        let codex_linux_sandbox_exe = None;
+        // core_test_support installs real arg0 dispatch for this test executable.
+        let arg0_paths = Arg0DispatchPaths {
+            codex_self_exe: Some(std::env::current_exe()?),
+            codex_linux_sandbox_exe,
+            ..Arg0DispatchPaths::default()
+        };
+        let runtime_paths = ExecServerRuntimePaths::from_optional_paths(
+            arg0_paths.codex_self_exe.clone(),
+            arg0_paths.codex_linux_sandbox_exe.clone(),
+        )?;
         let environment_manager = Arc::new(
-            EnvironmentManager::create_for_tests(/*exec_server_url*/ None, runtime_paths).await,
+            EnvironmentManager::create_for_tests(
+                /*exec_server_url*/ None,
+                Some(runtime_paths),
+            )
+            .await,
         );
         let thread_manager = Arc::new(ThreadManager::new(
             &config,
@@ -133,7 +151,7 @@ impl RuntimeFixture {
             LoaderOverrides::default(),
             /*strict_config*/ false,
             CloudConfigBundleLoader::default(),
-            Arg0DispatchPaths::default(),
+            arg0_paths,
             Arc::new(codex_config::NoopThreadConfigLoader),
         );
         Ok(Self {
