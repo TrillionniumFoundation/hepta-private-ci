@@ -850,3 +850,6 @@ async fn owner_engram_projection_retains_actual_contradiction_abstention() {
         anchor
     );
 }
+
+#[path = "cognitive_engram_settlement_tests.rs"]
+mod settlement_tests;
