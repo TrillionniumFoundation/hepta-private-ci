@@ -40,6 +40,14 @@ applicable; unknown physical GPU effects remain unknown. Completed-call handles
 are cleared before final marker construction so a global finalization error does
 not relabel the preceding retained call. The v1 snapshot remains in `history_v1`.
 
+Revision v3 corrects the observed pinned NFC normalizer contract. The prior v2
+request stopped before weights and model dispatch; all four call counts were
+zero. Its complete source snapshot remains in `history_v2` and its original
+failure artifacts remain in the runtime evidence directory. Production admission
+now requires exact NFC and actual ASCII fixed-point observations, while keeping
+the complete ByteLevel and whole-decode checks. The new CPU gate remains pending
+at source freeze. Inputs, prompt, model, seeds and sampling are unchanged.
+
 The exact twelve provider paths are in `PLAN.runtime.provider_artifacts`. Eight
 fixed archives, including valid empty archives, avoid undeclared collection globs.
 The lossless index and manifests bind every original. Capacity is reserved before

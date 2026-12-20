@@ -4,7 +4,7 @@
     "mask_constrained_initial_generation",
     "mask_constrained_initial_then_refinement"
   ],
-  "actor_revision": "v2-ledger-failure-boundaries",
+  "actor_revision": "v3-exact-nfc-admission",
   "artifact_storage": {
     "checkpointing": "Atomic metadata and archive refresh before dispatch, after synchronization and after each complete record; no model cache recursion",
     "empty_archives_written": true,
@@ -97,6 +97,7 @@
     "maximum_calls": 192,
     "maximum_generated_tokens_including_eos": 12288,
     "maximum_generated_tokens_per_call_including_eos": 64,
+    "nfc_admission_delta_manifest_sha256": "13098ba7a7bba2736c08990cc697d61d0d013fe7dde6901ebc010e284cbd8785",
     "original_model_globally_conditioned_distribution_claimed": false,
     "projection_repairs": false,
     "raw_output_only": true,
@@ -138,9 +139,9 @@
       "source_path": "research/ndu_completion_20261219/generative_controller/ascii_mask_decoder/mask_fsa.py"
     },
     {
-      "bytes": 10089,
+      "bytes": 11619,
       "name": "tokenizer_admission.py",
-      "sha256": "0d8a02f1363a8b6f492bdb2a82330b4921108de35d7776d02c13cd5b4fd79133",
+      "sha256": "3499cac8e80b72f6b5295da9e7eb2c6ea9a1f8b0e118df07a163d0e7a3897f1d",
       "source_path": "research/ndu_completion_20261219/generative_controller/ascii_mask_decoder/tokenizer_admission.py"
     },
     {
@@ -243,6 +244,15 @@
     "Identity: retain exact validated raw ASCII bytes"
   ],
   "preflight": {
+    "actual_ascii_normalizer_observations": {
+      "ascii_ordered_pair_checks": 16384,
+      "ascii_singleton_checks": 128,
+      "bounded_ascii_sequence_checks": 4,
+      "domain": "U+0000..U+007F",
+      "empty_string_checks": 1,
+      "general_unicode_concatenation_claim": false,
+      "maximum_observed_sequence_length": 128
+    },
     "actual_fixed_tokenizer_admission_status_before_execution": "pending",
     "actual_generation_config_merge_positive_and_isolation_controls": true,
     "actual_torch_transformers_processor_chain_on_cpu": true,
@@ -252,9 +262,28 @@
     "fixed_tokenizer_files_and_pinned_versions": true,
     "max_length_eos_boundary_and_nonfinite_rejection_cases": true,
     "on_failure": "Zero model.generate dispatches; persist failure manifest and exact original task artifacts; no fallback or replacement task",
+    "pinned_original_and_live_normalizer": {
+      "type": "NFC"
+    },
+    "previous_v2_failure": {
+      "dispatch_intents": 0,
+      "observed_original_normalizer": {
+        "type": "NFC"
+      },
+      "old_failure_preserved": true,
+      "original_evidence_directory": "../../../continuation_runtime/generative_constrained_cohort_v1",
+      "output_retained_calls": 0,
+      "reason": "the fixed no-normalizer BPE contract is required",
+      "request_id": "ndu-constrained96-ec2b-20261219-v1",
+      "source_snapshot": "history_v2",
+      "stage": "tokenizer_admission",
+      "synchronized_completed_calls": 0,
+      "uncertain_physical_call_count": 0
+    },
     "required_before_weight_load_or_any_model_generate": true
   },
   "prior_actor_v1_manifest_sha256": "cf0dfea2589e3124e58c5dabdcacf7c58d869b8308d4cef18d4fc27dc26ec3b2",
+  "prior_actor_v2_manifest_sha256": "2bb135e1ba0194f91a5d5aeed44aea7c55370bff1871e39197a988c7ea099c80",
   "quality_metrics_after_retention": [
     "predeclared legacy text edit quality",
     "missing-character accuracy",
