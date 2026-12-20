@@ -110,6 +110,7 @@ QUALIFICATION_PATHS = (
     'hia/tests/cognitive_learned_order_original.py',
     'hia/tests/fixtures/cognitive_learned_order/cognitive_ranker.rs.txt',
     'hia/tests/test_cognitive_learned_order_abi.py',
+    'codex-rs/hepta-agentd/src/cognitive_context.rs',
 )
 
 
