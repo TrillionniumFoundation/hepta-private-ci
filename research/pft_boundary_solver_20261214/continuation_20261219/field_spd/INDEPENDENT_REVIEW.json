@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.pft.field_spd.independent_review.v1",
+  "audit_date": "2026-12-19",
+  "timezone": "America/New_York",
+  "disposition": "ready_for_frozen_archive_confirmation_with_stated_scope",
+  "reviewer": "theory_review_subagent",
+  "implementation_modified_by_reviewer": false,
+  "reviewed_files": [
+    {
+      "name": "field_spd.py",
+      "bytes": 9940,
+      "sha256": "8560bc632667061bf0fcd309a0179568d7c5809496a7f33def31f46a1c8a7bcc"
+    },
+    {
+      "name": "run_archive.py",
+      "bytes": 8351,
+      "sha256": "4be7e03c8970d2de649b2a48726aa6552b1102346e606413e72dc1bb431a5aa4"
+    },
+    {
+      "name": "test_field_spd.py",
+      "bytes": 6257,
+      "sha256": "31862f91665a0df03b565d78d3f033368d72462a5ffd01c3ebb91e21a8e8e6f4"
+    }
+  ],
+  "mathematical_findings": [
+    "D-range SPD formula correct for arbitrary affine term and singular PSD curvature",
+    "Original untruncated KKT per-RHS check handles rank removal",
+    "Relative action bound normalized by candidate norm",
+    "Closed-loop value recursion retains drift, affine and covariance trace terms",
+    "Canonical orthonormal B lift to 116 parameter actions preserves full quadratic policy and value"
+  ],
+  "issues": [
+    {
+      "id": "R1",
+      "severity": "material_numerical_correctness",
+      "description": "Finite inputs could return nonfinite terminal/backward value while stage accepted.",
+      "status": "fixed_and_independently_retested",
+      "cases": [
+        {
+          "F": 0,
+          "target": 1e+308,
+          "rejection": "nonfinite terminal value"
+        },
+        {
+          "F": 1e+155,
+          "target": 0,
+          "rejection": "nonfinite backward value at step 0"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "severity": "reproducibility",
+      "description": "Runner needed protocol and new solver source identities.",
+      "status": "fixed_source_reviewed"
+    },
+    {
+      "id": "R3",
+      "severity": "comparison_correctness",
+      "description": "Difference comparison needed exact shape equality before subtraction.",
+      "status": "fixed_source_reviewed"
+    }
+  ],
+  "independent_runtime_checks": [
+    {
+      "name": "zero_curvature_arbitrary_affine",
+      "action": [
+        -20
+      ],
+      "passed": true
+    },
+    {
+      "name": "singular_curvature_affine_in_nullspace",
+      "action": [
+        -2
+      ],
+      "passed": true
+    },
+    {
+      "name": "important_truncated_direction",
+      "rejected": true
+    },
+    {
+      "name": "terminal_overflow",
+      "rejected": true
+    },
+    {
+      "name": "backward_curvature_overflow",
+      "rejected": true
+    },
+    {
+      "name": "stable_column_norm_zero_small_large",
+      "passed": true,
+      "values": [
+        0,
+        1.414213562373095e-200,
+        1e+308
+      ]
+    }
+  ],
+  "scope": {
+    "quadratic_tracking_observed_selector": "identity",
+    "target": "constant",
+    "native_hia": false,
+    "physical_multi_peer": false,
+    "new_model_training": false,
+    "new_quality_measurement": false,
+    "cloud_confirmation_executed_by_reviewer": false,
+    "full_suite_reexecuted_by_reviewer": false
+  },
+  "parent_reported_tests": {
+    "count": 9,
+    "passed": true,
+    "attribution": "parent execution, not independently repeated by reviewer"
+  }
+}
