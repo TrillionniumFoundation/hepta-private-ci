@@ -970,6 +970,9 @@ async fn inject_plaintext_credentials_if_enabled(
 
 #[cfg(any(target_os = "macos", test))]
 fn unix_socket_request_target(uri: &rama_net::uri::Uri) -> String {
+    if uri.is_asterisk() {
+        return "*".to_owned();
+    }
     let path = uri.path_or_root();
     match uri.query() {
         Some(query) => format!("{path}?{query}"),
@@ -1215,7 +1218,13 @@ mod tests {
     #[test]
     fn unix_socket_request_target_preserves_path_and_query() {
         for (input, expected) in [
+            ("*", "*"),
             ("http://example.com", "/"),
+            (
+                "http://example.com/path%2Fpart?token=a%2Bb",
+                "/path%2Fpart?token=a%2Bb",
+            ),
+            ("http://example.com/path?", "/path?"),
             ("http://example.com/v1/notes", "/v1/notes"),
             (
                 "http://example.com/v1/a%2Fb?key=x%2By&empty=",
@@ -1224,6 +1233,10 @@ mod tests {
         ] {
             let uri = input.parse().expect("valid URI");
             assert_eq!(unix_socket_request_target(&uri), expected);
+            let origin = unix_socket_request_target(&uri)
+                .parse::<rama_net::uri::Uri>()
+                .expect("valid origin form");
+            assert_eq!(origin.request_target(), expected);
         }
     }
 
