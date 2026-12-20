@@ -58,7 +58,7 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
             == 0o600
     );
 
-    let second = Command::new(env!("CARGO_BIN_EXE_hepta-supervisord"))
+    let second = Command::new(codex_utils_cargo_bin::cargo_bin("hepta-supervisord")?)
         .arg("--fleet-root")
         .arg(fleet_root.as_path())
         .output()?;
@@ -130,6 +130,19 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
 fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("hsup-product-");
+
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from) {
+        ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory"
+        );
+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
+        let root = candidate.path().canonicalize()?;
+        let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
+        std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket())
+            .context("select a shorter HEPTA_TEST_SOCKET_TMPDIR for the Supervisor socket")?;
+        return Ok((candidate, root));
+    }
 
     // Keep Darwin's short root. Elsewhere prefer caller storage only when the
     // real daemon socket fits after resolving any parent symlinks.
@@ -208,7 +221,7 @@ struct DaemonChild(Child);
 
 impl DaemonChild {
     fn spawn(fleet_root: &std::path::Path) -> Result<Self> {
-        let child = Command::new(env!("CARGO_BIN_EXE_hepta-supervisord"))
+        let child = Command::new(codex_utils_cargo_bin::cargo_bin("hepta-supervisord")?)
             .arg("--fleet-root")
             .arg(fleet_root)
             .stdin(Stdio::null())

@@ -35,6 +35,10 @@ pub use history::CellHistoricalCheckpointQueryV1;
 pub use history::CellHistoricalCheckpointV1;
 pub use history::CellWitnessedHistoryV1;
 
+#[path = "cell_journal_readback.rs"]
+mod readback;
+pub use readback::CellOwnerJournalReadbackV1;
+
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -69,9 +73,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         specs: Vec<CellJournalPartitionV1>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
-        if specs.is_empty() || specs.len() > 1024 || !(1..=65_536).contains(&max_records) {
-            return Err(CellExecutionError::CapacityExceeded);
-        }
+        check_journal_limits(&specs, max_records)?;
         let owner = initial_owner(&specs)?;
         let header = header(&specs)?;
         let mut file =
@@ -121,85 +123,32 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             .witness
             .current()
             .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let length = self
-            .file
-            .metadata()
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?
-            .len();
-        if length < HEADER_BYTES as u64 || length > MAX_JOURNAL_BYTES {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        self.file
-            .seek(SeekFrom::Start(0))
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        let mut bytes = vec![0; length as usize];
-        self.file
-            .read_exact(&mut bytes)
-            .map_err(|_| CellExecutionError::OwnerUnavailable)?;
-        if bytes[..HEADER_BYTES] != self.header {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
-        let mut owner = initial_owner(&self.specs)?;
-        let mut offset = HEADER_BYTES;
-        let mut head = None;
-        let mut count = 0;
-        let mut witnessed = expected.is_none();
-        while offset < bytes.len() {
-            if bytes.len() - offset < 4 {
-                break;
-            }
-            let size = u32::from_be_bytes(
-                bytes[offset..offset + 4]
-                    .try_into()
-                    .map_err(|_| CellExecutionError::JournalCorrupt)?,
-            ) as usize;
-            if size == 0 || size > MAX_FRAME_BYTES {
-                return Err(CellExecutionError::JournalCorrupt);
-            }
-            let end = offset
-                .checked_add(4 + size + 32)
-                .ok_or(CellExecutionError::JournalCorrupt)?;
-            if end > bytes.len() {
-                break;
-            }
-            count += 1;
-            if count > self.max_records {
-                return Err(CellExecutionError::CapacityExceeded);
-            }
-            let payload = &bytes[offset + 4..end - 32];
-            let anchor = next_anchor(&self.header, head, payload)?;
-            if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
-                return Err(CellExecutionError::JournalCorrupt);
-            }
-            apply_record(payload, &self.specs, &mut owner)?;
-            if expected == Some(anchor) {
-                witnessed = true;
-            }
-            head = Some(anchor);
-            offset = end;
-        }
-        if !witnessed {
-            return Err(CellExecutionError::AcknowledgedHistoryMissing);
-        }
+        let replayed = replay_journal(
+            &mut self.file,
+            &self.header,
+            &self.specs,
+            self.max_records,
+            expected,
+        )?;
         // Validate the independent anchor before any file repair.
-        if offset < bytes.len() {
+        if !replayed.complete {
             self.file
-                .set_len(offset as u64)
+                .set_len(replayed.length)
                 .map_err(|_| CellExecutionError::CommitUncertain)?;
         }
         self.file
             .sync_all()
             .map_err(|_| CellExecutionError::CommitUncertain)?;
-        if let Some(next) = head
+        if let Some(next) = replayed.head
             && expected != Some(next)
         {
             self.witness
                 .compare_and_swap(expected, next)
                 .map_err(|_| CellExecutionError::CommitUncertain)?;
         }
-        self.owner = owner;
-        self.head = head;
-        self.length = offset as u64;
+        self.owner = replayed.owner;
+        self.head = replayed.head;
+        self.length = replayed.length;
         self.healthy = true;
         Ok(())
     }
@@ -300,6 +249,95 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         self.healthy = true;
         Ok(())
     }
+}
+
+fn check_journal_limits(
+    specs: &[CellJournalPartitionV1],
+    max_records: usize,
+) -> Result<(), CellExecutionError> {
+    if specs.is_empty() || specs.len() > 1024 || !(1..=65_536).contains(&max_records) {
+        return Err(CellExecutionError::CapacityExceeded);
+    }
+    Ok(())
+}
+
+struct ReplayedJournal {
+    owner: CellPartitionOwnerV1,
+    head: Option<JournalAnchor>,
+    length: u64,
+    complete: bool,
+}
+
+fn replay_journal(
+    file: &mut File,
+    header: &[u8],
+    specs: &[CellJournalPartitionV1],
+    max_records: usize,
+    expected: Option<JournalAnchor>,
+) -> Result<ReplayedJournal, CellExecutionError> {
+    let length = file
+        .metadata()
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?
+        .len();
+    if length < HEADER_BYTES as u64 || length > MAX_JOURNAL_BYTES {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    file.seek(SeekFrom::Start(0))
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    let mut bytes = vec![0; length as usize];
+    file.read_exact(&mut bytes)
+        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
+    if bytes[..HEADER_BYTES] != *header {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    let mut owner = initial_owner(specs)?;
+    let mut offset = HEADER_BYTES;
+    let mut head = None;
+    let mut count = 0;
+    let mut witnessed = expected.is_none();
+    while offset < bytes.len() {
+        if bytes.len() - offset < 4 {
+            break;
+        }
+        let size = u32::from_be_bytes(
+            bytes[offset..offset + 4]
+                .try_into()
+                .map_err(|_| CellExecutionError::JournalCorrupt)?,
+        ) as usize;
+        if size == 0 || size > MAX_FRAME_BYTES {
+            return Err(CellExecutionError::JournalCorrupt);
+        }
+        let end = offset
+            .checked_add(4 + size + 32)
+            .ok_or(CellExecutionError::JournalCorrupt)?;
+        if end > bytes.len() {
+            break;
+        }
+        count += 1;
+        if count > max_records {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let payload = &bytes[offset + 4..end - 32];
+        let anchor = next_anchor(header, head, payload)?;
+        if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
+            return Err(CellExecutionError::JournalCorrupt);
+        }
+        apply_record(payload, specs, &mut owner)?;
+        if expected == Some(anchor) {
+            witnessed = true;
+        }
+        head = Some(anchor);
+        offset = end;
+    }
+    if !witnessed {
+        return Err(CellExecutionError::AcknowledgedHistoryMissing);
+    }
+    Ok(ReplayedJournal {
+        owner,
+        head,
+        length: offset as u64,
+        complete: offset == bytes.len(),
+    })
 }
 
 impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {

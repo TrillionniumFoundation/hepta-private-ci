@@ -24,6 +24,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if self.defer_agent_action_for_matrix(
             agent_id,
             slot,
@@ -72,6 +73,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         slot.restart_pending = false;
         if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
             return Ok(());
@@ -101,6 +103,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.restart_pending = false;
         slot.deferred_agent_action = None;
         self.kill_matrix_now(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         self.prepare_termination(agent_id, slot)?;
         let generation = {
             let runtime = active_runtime(agent_id, slot)?;
@@ -121,6 +124,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some() {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }

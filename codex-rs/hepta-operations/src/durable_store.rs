@@ -1669,7 +1669,7 @@ async fn verify_quick_check(pool: &SqlitePool) -> Result<(), DurableOperationErr
     Ok(())
 }
 
-async fn ensure_clock_not_behind(
+pub(super) async fn ensure_clock_not_behind(
     tx: &mut Transaction<'_, Sqlite>,
     now: i64,
 ) -> Result<(), DurableOperationError> {
@@ -1693,7 +1693,7 @@ async fn count_outbox(pool: &SqlitePool, state: &str) -> Result<i64, DurableOper
         .map_err(sqlx_error)
 }
 
-fn validate_lease(lease: Duration) -> Result<u64, DurableOperationError> {
+pub(super) fn validate_lease(lease: Duration) -> Result<u64, DurableOperationError> {
     let millis = u64::try_from(lease.as_millis())
         .map_err(|_| DurableOperationError::Invalid("lease duration"))?;
     if !(1..=MAX_DURABLE_LEASE_MS).contains(&millis) {
@@ -1708,7 +1708,7 @@ fn next_revision(revision: u64) -> Result<u64, DurableOperationError> {
         .ok_or(DurableOperationError::Capacity)
 }
 
-fn now_millis() -> Result<i64, DurableOperationError> {
+pub(super) fn now_millis() -> Result<i64, DurableOperationError> {
     let millis = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|error| DurableOperationError::Unavailable(error.to_string()))?

@@ -88,6 +88,7 @@ async fn current_clock_still_rejects_a_future_durable_frontier() {
         .await
         .expect("open");
     let operation = intent(b"actual clock rollback");
+    let worker = stable_id("worker:rolled-back-clock");
     store.prepare_intent(&operation).await.expect("prepare");
     sqlx::query("UPDATE operation_ledger SET updated_at_ms = ?")
         .bind(now_millis().expect("current clock") + 60_000)
@@ -98,7 +99,19 @@ async fn current_clock_still_rejects_a_future_durable_frontier() {
         store
             .claim_next(
                 &operation.destination,
-                &stable_id("worker:rolled-back-clock"),
+                &worker,
+                generation(1),
+                Duration::from_secs(30),
+            )
+            .await,
+        Err(DurableOperationError::ClockRollback)
+    ));
+    assert!(matches!(
+        store
+            .claim_operation(
+                &operation.scope_id,
+                &operation.operation_id,
+                &worker,
                 generation(1),
                 Duration::from_secs(30),
             )
