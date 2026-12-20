@@ -1,0 +1,78 @@
+{
+  "scope": "static checks and formatting only; no import/test/fixture/native execution",
+  "commands": [
+    {
+      "label": "import-fix",
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "check",
+        "--fix",
+        "scripts/hepta_cells/native_temporal_parameters.py",
+        "scripts/hepta_cells/parameterized_native_temporal.py",
+        "scripts/hepta_cells/test_native_temporal_parameters.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.04913762400065025
+    },
+    {
+      "label": "format",
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "format",
+        "scripts/hepta_cells/native_temporal_parameters.py",
+        "scripts/hepta_cells/parameterized_native_temporal.py",
+        "scripts/hepta_cells/test_native_temporal_parameters.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.10633445100029348
+    },
+    {
+      "label": "final-check",
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "check",
+        "scripts/hepta_cells/native_temporal_parameters.py",
+        "scripts/hepta_cells/parameterized_native_temporal.py",
+        "scripts/hepta_cells/test_native_temporal_parameters.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.09530812699995295
+    },
+    {
+      "label": "final-format",
+      "argv": [
+        "/tmp/hepta-cell-continuation-1d6dbe589671/.tooling/ruff/bin/ruff",
+        "format",
+        "--check",
+        "scripts/hepta_cells/native_temporal_parameters.py",
+        "scripts/hepta_cells/parameterized_native_temporal.py",
+        "scripts/hepta_cells/test_native_temporal_parameters.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.07166901399978087
+    }
+  ],
+  "files": {
+    "scripts/hepta_cells/native_temporal_parameters.py": {
+      "sha256": "0bdb5b56615e5de0b9f372e800625074c8c621cb876546f51d1440d71a7e5773",
+      "bytes": 8782,
+      "lines": 246,
+      "ast_parsed": true,
+      "test_method_count": 0
+    },
+    "scripts/hepta_cells/parameterized_native_temporal.py": {
+      "sha256": "7875ee973909dd2818bea28aefd2739dfd856497518775e687ac5ad64a3938bc",
+      "bytes": 3040,
+      "lines": 75,
+      "ast_parsed": true,
+      "test_method_count": 0
+    },
+    "scripts/hepta_cells/test_native_temporal_parameters.py": {
+      "sha256": "b2567e5f8bf466853ded06a5b9e85222ef0ea1b4ef90c816be6d0026abd56569",
+      "bytes": 10047,
+      "lines": 261,
+      "ast_parsed": true,
+      "test_method_count": 9
+    }
+  }
+}
