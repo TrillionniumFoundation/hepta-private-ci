@@ -2,7 +2,23 @@
 
 2026-12-19（America/New_York）。主线审计固定于45f4d808197b04a6a68ba4b2ac3d6f0c80944573，候选分支为research/ndu-completion-control-20261219-ec2b，[PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660)。
 
-## 一、判断和本轮交付
+## 当前接续状态（2026-12-19）
+
+后续证据与已修复状态如下；下文早期批次的记录继续保留其发生时的范围。
+
+- completion owner 已接上同步 model worker、真实异步 App Server 驱动和原生 CLI。最终语义候选通过同源 CLI 构建和 **166/166 包测试，0 skipped**；scoped fix、fmt、实际 Bazel lock update 均通过。机械修改已逐文件审阅，22 个发布文件的 Git blob 身份全部核对。原仓 GitHub CI 仍独立等待，不以包测试替代。
+- 12 个强凸读出臂及 3 个对照的原始文本均为 0/8 精确匹配；NDU 在 6 组配对中仅 2 组提高解码后的联合 CE。独立环境重跑有 71/960 文件出现 1 个数值单位的差异；固定原始 dual 后逐项解释，全部 960 原始载荷身份的重建及 7,800 项评分/汇总复核通过。
+- 已知输入边界投影保留所有缺失数值坐标，修复全部已知数值坐标；文本仅 centered-direct-MSE 达到 1/8，全部 NDU 臂仍为 0/8。保留所有原始与投影臂，没有按结果筛选赢家。
+- 新增有限时域生成/精修/停止的全局熵 NDU 推导、critic 一致误差界和 11 个冻结策略/终端变体。64 项控制器功能检查通过，12 类无效账本被拒绝；256 个有限模型、6,912 个完整策略值的独立枚举与 Bellman 结果一致。
+- Colab 第一轮因权重文件写入大小限制失败，原件和失败记录完整保留。第二轮使用同一固定模型和有界内存载入，实际完成 Tesla T4 上的 32 次生成，全部响应/成本已回收，runtime 已释放。任务墙钟 64.094911 秒、生成调用合计 15.898104 秒。历史评估 8 条上所有策略 0/8 精确恢复；投影后 missing-character accuracy 为零；refine 未提高质量。完整结果见 [真实生成第二轮](continuation_runtime/generative_text_pilot_v2/RESULTS_ZH.md)。
+- HIA 已有两部分同一原生小型质量核的编译及完成评估回执；本地独立复核已覆盖第一部分 256 个 native 输入，完整测量与费用账本仍在回收。其状态不能再描述为完全未执行 workload，也不能扩展为完整模型或任意输入机器语义证明。
+
+- 原始证据回收已闭合：读出 1,001 个计算成员（含全部 12 个 NPZ checkpoint）、投影 1,953 个成员（含 1,920 个媒体文件）、原生门禁完整包，以及独立队列的官方 CSV/选择结果均逐项核验并保存 Library；见 [当前原件索引](continuation_runtime/CURRENT_ORIGINAL_RETENTION.json)。
+- 独立 96 条 caption 队列已按下载前协议选出 12 位新参与者，train/calibration/sealed_test 各 32 条，参与者互斥。192 次成对生成源及审查在 `4e64578318ccb55bbe2b5f2a1a1d719148a93ae3` 冻结；当前运行证据另记。条件指数矩 critic 的训练目标、7 特征、λ/η 菜单及先冻结测试决策再评分的流程已在 `041f5b5d6e18459fc515b83c17459416317e2202` 冻结。
+
+详见 [读出与边界结果](convex_readout/RESULTS_ZH.md)、[生成组合理论](continuation_theory/GENERATIVE_PORTFOLIO_PROTOCOL_ZH.md)、[控制器复现](generative_controller/README.md)及 [原生门禁原件](continuation_runtime/native_capacity_v1/LIBRARY_RECEIPT.json)。16 个旧上下文均按开发数据报告；新的 participant 隔离文本集合已在下载前冻结选样协议。
+
+## 一、最初审计批次的判断与交付（保留当时范围）
 
 **这个思想可以形成训练与推理框架：encoder建立初始信息状态，各模态生成器形成受控联合过程，NDU评价整项任务的continuation value，控制器选择生成、修订、分配与停止。** Merton提供动态组合控制的方法；实际生成动态、任务完成、跨模态关系和预算消耗需要重新建模。
 
