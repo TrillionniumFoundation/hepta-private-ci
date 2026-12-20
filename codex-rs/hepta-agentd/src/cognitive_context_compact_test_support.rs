@@ -609,3 +609,337 @@ pub(super) struct Fixture {
     trust: ProductTrustFixture,
     observer: SqlitePool,
 }
+
+impl Fixture {
+    pub(super) async fn new(publish: bool) -> Self {
+        let temp = TempDir::new().expect("temporary real owner");
+        let root = temp
+            .path()
+            .canonicalize()
+            .expect("canonical temporary root");
+        let fleet_path = root.join("fleet");
+        let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).expect("fleet root");
+        let registry = FleetRegistry::initialize(fleet_root.clone()).expect("fleet registry");
+        let workspace = root.join("workspace");
+        fs::create_dir(&workspace).expect("workspace");
+        let owner = AgentId::parse("00000000-0000-4000-8000-00000000ca11")
+            .expect("actual fixture Agent id");
+        let binding =
+            WorkspaceBinding::new(workspace.clone(), &fleet_root).expect("workspace binding");
+        let manifest = AgentManifest::new(owner.clone(), binding, ResourceBudget::local_default())
+            .expect("Agent manifest");
+        let record = registry.register(manifest).expect("register Agent");
+        registry
+            .compare_and_transition(&owner, 0, AgentLifecycle::Starting)
+            .expect("starting generation");
+        let config = AgentdConfig::load(
+            fleet_path,
+            owner.clone(),
+            1,
+            record.layout.home_root().to_path_buf(),
+            record.layout.run_root().to_path_buf(),
+            record.layout.home_root().to_path_buf(),
+            workspace,
+        )
+        .expect("real Agentd configuration");
+        let store = DurableCognitiveStore::open(&config.identity().layout)
+            .await
+            .expect("initial real cognitive owner");
+        let now = actual_now();
+        let authority = ProductionAuthorityLease::from_verified_parts(
+            owner.clone(),
+            Sha256Digest::for_bytes(b"compact-current-test-authority"),
+            13,
+            17,
+            now + 300,
+            ProductionAuthorityToken::from_verified_bytes(b"compact-current-test-fence".to_vec())
+                .expect("external fixture authority token"),
+        )
+        .expect("fixture authority lease");
+        let authority_live = Arc::new(AtomicBool::new(true));
+        let live = Arc::clone(&authority_live);
+        let verifier: Arc<dyn ProductionAuthorityVerifier> = Arc::new(
+            move |lease: &ProductionAuthorityLease, expected: &AgentId| -> Result<(), String> {
+                if !live.load(Ordering::SeqCst) {
+                    return Err("fixture production authority revoked".to_string());
+                }
+                if lease.agent_id != *expected
+                    || lease.grant_digest
+                        != Sha256Digest::for_bytes(b"compact-current-test-authority")
+                {
+                    return Err("fixture production authority mismatch".to_string());
+                }
+                Ok(())
+            },
+        );
+        let predecessor = ProductionDurableWriter::open_with_live_verifier(
+            store.clone(),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "compact-current:writer",
+            1,
+        )
+        .await
+        .expect("original production writer");
+        let retained = predecessor
+            .recovery_anchor()
+            .await
+            .expect("independent exact cut");
+        drop(predecessor);
+        store.close().await;
+        let writer = Arc::new(
+            AgentdProductionWriterHost::open_with_recovery(
+                &config,
+                CognitiveRecoveryRequirement::ExactCurrentCut(&retained),
+                authority,
+                verifier,
+                "compact-current:writer",
+                1,
+            )
+            .await
+            .expect("real exact-cut production host"),
+        );
+        assert_eq!(
+            writer
+                .writer()
+                .recovery_anchor()
+                .await
+                .expect("current cut"),
+            retained
+        );
+        let store = match writer.cognitive_runtime() {
+            CognitiveRuntime::Available(store) => store,
+            _ => panic!("the recovered runtime must be available"),
+        };
+        let trust = ProductTrustFixture::new(&id(owner.as_str()), now);
+        let database_url = format!("sqlite://{}", root.join("compact.db").display());
+        let compact = Arc::new(
+            AgentdCompactionCheckpointHostV1::open(
+                Arc::clone(&writer),
+                &database_url,
+                trust.root.verifying_key().to_bytes(),
+                std::slice::from_ref(&trust.manifest_bytes),
+                "compact-current:owner",
+                1,
+                now + 240,
+                now,
+            )
+            .await
+            .expect("real existing Compact owner"),
+        );
+        let first = sealed_publication(&trust, &["memory:async-current"], 1, 1, None, "first");
+        if publish {
+            compact
+                .publish_checkpoint("first", &first, now + 500, now)
+                .await
+                .expect("real committed publication");
+        }
+        let external = Arc::new(ExternalFixture {
+            owner: owner.clone(),
+            context: Mutex::new(context_from_publication(&first, true)),
+            threads: Mutex::new(Vec::new()),
+        });
+        let observer = SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(
+                database_url
+                    .parse::<SqliteConnectOptions>()
+                    .expect("SQLite observation URL")
+                    .read_only(true),
+            )
+            .await
+            .expect("read-only original owner observer");
+        Self {
+            _temp: temp,
+            config: Some(config),
+            owner,
+            writer,
+            store,
+            compact,
+            external,
+            authority_live,
+            first,
+            trust,
+            observer,
+        }
+    }
+
+    pub(super) fn external_provider(&self) -> Arc<dyn CurrentMemoryRetrievalContext> {
+        self.external.clone()
+    }
+
+    pub(super) fn prompt_owner(&self) -> Arc<AgentdPromptPipelineOwner> {
+        let registry_path = self._temp.path().join("prompt-registry");
+        let runtime_path = self._temp.path().join("prompt-runtime");
+        let target = self
+            .first
+            .candidate()
+            .source_snapshot()
+            .vector
+            .prompt_registry_revision;
+        let mut registry = DurablePromptRegistry::open_state_dir(&registry_path, 64)
+            .expect("actual durable Prompt registry");
+        // Advance only through its real registration API before handing the
+        // sole owner to the product pipeline. No manifest is relabelled.
+        for index in 0..target.get() {
+            if registry.registry().expect("Prompt state").revision() == target {
+                break;
+            }
+            registry
+                .register_factor(PromptFactor {
+                    factor_id: id(&format!("factor:compact-current:{index}")),
+                    proposer_id: id("proposer:compact-current"),
+                    semantic_version: id("v1"),
+                    semantic_purpose: "compose actual CURRENT owners".to_string(),
+                    authority_class: "registered_prompt_factor".to_string(),
+                    eligible_objective_dimensions: vec![id("dimension:truth")],
+                    content_digest: digest(&format!("prompt:compact-current:{index}")),
+                    source: FactorSource::GovernedInternal,
+                    lifecycle: Lifecycle::Draft,
+                })
+                .expect("actual Prompt registration");
+        }
+        assert_eq!(
+            registry.registry().expect("Prompt state").revision(),
+            target
+        );
+        drop(registry);
+        let pipeline =
+            AgentdPromptPipelineOwner::open_state_dirs(&registry_path, &runtime_path, 64)
+                .expect("retain that exact original Prompt owner");
+        assert_eq!(
+            pipeline
+                .current_registry()
+                .expect("Prompt CURRENT")
+                .revision,
+            target
+        );
+        Arc::new(pipeline)
+    }
+
+    pub(super) async fn provider(&self) -> Arc<dyn CurrentMemoryRetrievalContext> {
+        Arc::new(
+            OwnerCompactRetrievalContext::new(
+                self.external_provider(),
+                Arc::clone(&self.compact),
+                &self.owner,
+                1,
+            )
+            .await
+            .expect("actual async Compact composition"),
+        )
+    }
+
+    pub(super) async fn publish_second(&self) -> VerifiedCompactionPublicationV1 {
+        let publication = sealed_publication(
+            &self.trust,
+            &["memory:async-successor"],
+            1,
+            2,
+            Some(self.first.candidate().checkpoint().checkpoint_digest),
+            "second",
+        );
+        self.compact
+            .publish_checkpoint("second", &publication, self.trust.now + 500, actual_now())
+            .await
+            .expect("real successor publication");
+        publication
+    }
+
+    pub(super) async fn revoke_evaluator(&self) {
+        let now = actual_now();
+        let mut manifest = self.trust.registry.manifest().clone();
+        manifest.sequence = 2;
+        manifest.predecessor_manifest_digest = Some(self.trust.registry.manifest_digest());
+        manifest
+            .entries
+            .iter_mut()
+            .find(|entry| entry.enrollment.role == CompactionTrustRoleV1::Evaluator)
+            .expect("original evaluator")
+            .enrollment
+            .revoked_at_unix_seconds = Some(now);
+        manifest.signature = self
+            .trust
+            .root
+            .sign(&manifest.signing_bytes().expect("manifest bytes"))
+            .to_bytes();
+        self.compact
+            .install_successor_manifest(&manifest.encode().expect("canonical manifest"), now)
+            .await
+            .expect("actual signed revocation");
+    }
+
+    pub(super) async fn snapshot(&self) -> OwnerSnapshot {
+        snapshot(&self.observer).await
+    }
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct OwnerSnapshot {
+    schema: Vec<(String, String, String, Option<String>)>,
+    tables: Vec<(String, Vec<String>, Vec<Vec<String>>)>,
+}
+
+fn sql_identifier(name: &str) -> String {
+    format!("\"{}\"", name.replace('"', "\"\""))
+}
+
+// Capture every application table and each exact SQLite value, including the
+// complete outbox, admissions, lease, manifest, nonce and source-retention rows.
+// No DDL, DML or schema/trigger disablement is used by this observer.
+async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
+    let schema = sqlx::query_as(
+        "SELECT type, name, tbl_name, sql FROM sqlite_schema
+         WHERE name NOT LIKE 'sqlite_%' ORDER BY type, name",
+    )
+    .fetch_all(pool)
+    .await
+    .expect("complete application schema");
+    let names: Vec<String> = sqlx::query_scalar(
+        "SELECT name FROM sqlite_schema
+         WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    )
+    .fetch_all(pool)
+    .await
+    .expect("application tables");
+    let mut tables = Vec::with_capacity(names.len());
+    for name in names {
+        let mut column_query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("PRAGMA table_info(");
+        column_query.push(sql_identifier(&name)).push(")");
+        let columns: Vec<String> = column_query
+            .build()
+            .fetch_all(pool)
+            .await
+            .expect("application columns")
+            .into_iter()
+            .map(|row| row.try_get("name").expect("column name"))
+            .collect();
+        assert!(!columns.is_empty());
+        let mut row_query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("SELECT ");
+        for (index, column) in columns.iter().enumerate() {
+            if index != 0 {
+                row_query.push(", ");
+            }
+            row_query
+                .push("quote(")
+                .push(sql_identifier(column))
+                .push(")");
+        }
+        row_query.push(" FROM ").push(sql_identifier(&name));
+        let mut rows: Vec<Vec<String>> = row_query
+            .build()
+            .fetch_all(pool)
+            .await
+            .expect("complete application rows")
+            .into_iter()
+            .map(|row| {
+                (0..columns.len())
+                    .map(|index| row.try_get(index).expect("exact SQLite value"))
+                    .collect()
+            })
+            .collect();
+        rows.sort();
+        tables.push((name, columns, rows));
+    }
+    OwnerSnapshot { schema, tables }
+}
