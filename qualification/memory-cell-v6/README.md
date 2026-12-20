@@ -4,6 +4,17 @@ V6 提供可运行的类型化记忆实验和本地 CLI：写入自己的事件�
 
 完整原始证据的解包、离线复算、源码身份和补充核验见 [DELIVERY.md](DELIVERY.md)。它们可以在不重新训练模型的情况下审查本轮结论。
 
+已有完整归档时，可直接从本地文件校验恢复：
+
+```sh
+python qualification/memory-cell-v6/tools/evidence_archive.py unpack \
+  --index qualification/memory-cell-v6/evidence/ARCHIVE.json \
+  --archive /path/to/v6-evidence.tar.xz \
+  --output work/memory-v6-evidence
+```
+
+省略 `--archive` 时仍读取索引中的分片。显式指定的文件必须通过原索引的长度、摘要和逐文件校验，失败时不会改用分片。目标目录必须不存在；全部校验完成后才一次性发布结果，失败会清理临时恢复内容，已有目标保持不动。不支持排他原子发布的文件系统会报错，不能自动降为覆盖操作。
+
 **生产 organ／TaskFlow 尚未接通这些 cell。** 当前实现包含 Python qualification、Rust 类型与检索验证边界，以及调用现有 context compiler 的 qualification bridge。接入真实 cognitive owner、产品权限、运行生命周期和 provider delivery 仍需生产适配。具体已完成与待接线项见 [native/INTEGRATION.md](native/INTEGRATION.md)，native 复现入口见 [native/README.md](native/README.md)。
 
 ## 1. 环境与已固定版本的 encoder
@@ -62,16 +73,76 @@ V6_SCOPE=personal:memory-demo
 
 ```json
 [
-  {"entity":"meter-orion","kind":"event","effective_at":10,"value":7,"origin_id":"manual:orion:event:10"},
-  {"entity":"meter-orion","kind":"event","effective_at":20,"value":11,"origin_id":"manual:orion:event:20"},
-  {"entity":"meter-orion","kind":"semantic","effective_at":20,"value":{"factor":3,"label":"orion-calibration"},"origin_id":"manual:orion:semantic:20"},
-  {"entity":"meter-orion","kind":"procedure","effective_at":20,"value":{"opcode":"affine","bias":2,"limit":1000},"origin_id":"manual:orion:procedure:20"},
-  {"entity":"meter-vega","kind":"event","effective_at":20,"value":19,"origin_id":"manual:vega:event:20"},
-  {"entity":"meter-vega","kind":"semantic","effective_at":20,"value":{"factor":5,"label":"vega-calibration"},"origin_id":"manual:vega:semantic:20"},
-  {"entity":"meter-vega","kind":"procedure","effective_at":20,"value":{"opcode":"clamp","bias":-1,"limit":80},"origin_id":"manual:vega:procedure:20"},
-  {"entity":"meter-lyra","kind":"event","effective_at":20,"value":4,"origin_id":"manual:lyra:event:20"},
-  {"entity":"meter-lyra","kind":"semantic","effective_at":20,"value":{"factor":2,"label":"lyra-calibration"},"origin_id":"manual:lyra:semantic:20"},
-  {"entity":"meter-lyra","kind":"procedure","effective_at":20,"value":{"opcode":"identity","bias":0,"limit":1000},"origin_id":"manual:lyra:procedure:20"}
+  {
+    "entity": "meter-orion",
+    "kind": "event",
+    "effective_at": 10,
+    "value": 7,
+    "origin_id": "manual:orion:event:10"
+  },
+  {
+    "entity": "meter-orion",
+    "kind": "event",
+    "effective_at": 20,
+    "value": 11,
+    "origin_id": "manual:orion:event:20"
+  },
+  {
+    "entity": "meter-orion",
+    "kind": "semantic",
+    "effective_at": 20,
+    "value": { "factor": 3, "label": "orion-calibration" },
+    "origin_id": "manual:orion:semantic:20"
+  },
+  {
+    "entity": "meter-orion",
+    "kind": "procedure",
+    "effective_at": 20,
+    "value": { "opcode": "affine", "bias": 2, "limit": 1000 },
+    "origin_id": "manual:orion:procedure:20"
+  },
+  {
+    "entity": "meter-vega",
+    "kind": "event",
+    "effective_at": 20,
+    "value": 19,
+    "origin_id": "manual:vega:event:20"
+  },
+  {
+    "entity": "meter-vega",
+    "kind": "semantic",
+    "effective_at": 20,
+    "value": { "factor": 5, "label": "vega-calibration" },
+    "origin_id": "manual:vega:semantic:20"
+  },
+  {
+    "entity": "meter-vega",
+    "kind": "procedure",
+    "effective_at": 20,
+    "value": { "opcode": "clamp", "bias": -1, "limit": 80 },
+    "origin_id": "manual:vega:procedure:20"
+  },
+  {
+    "entity": "meter-lyra",
+    "kind": "event",
+    "effective_at": 20,
+    "value": 4,
+    "origin_id": "manual:lyra:event:20"
+  },
+  {
+    "entity": "meter-lyra",
+    "kind": "semantic",
+    "effective_at": 20,
+    "value": { "factor": 2, "label": "lyra-calibration" },
+    "origin_id": "manual:lyra:semantic:20"
+  },
+  {
+    "entity": "meter-lyra",
+    "kind": "procedure",
+    "effective_at": 20,
+    "value": { "opcode": "identity", "bias": 0, "limit": 1000 },
+    "origin_id": "manual:lyra:procedure:20"
+  }
 ]
 ```
 
@@ -136,14 +207,14 @@ python "$V6_ROOT/memory_cli.py" read \
 
 当前语言接口覆盖六种操作：
 
-| 操作 | 运行行为 |
-|---|---|
-| `current` | 最新事件值 |
-| `history` | 不晚于 `at` 的事件值 |
-| `semantic` | 当前 semantic 参数 cell 的属性预测 |
-| `procedure` | 当前 procedure 参数 cell 的程序选择预测 |
-| `change` | 最新事件值减去不晚于 `since` 的事件值 |
-| `apply` | 最新事件、当前语义属性和当前程序的三类组合执行 |
+| 操作        | 运行行为                                       |
+| ----------- | ---------------------------------------------- |
+| `current`   | 最新事件值                                     |
+| `history`   | 不晚于 `at` 的事件值                           |
+| `semantic`  | 当前 semantic 参数 cell 的属性预测             |
+| `procedure` | 当前 procedure 参数 cell 的程序选择预测        |
+| `change`    | 最新事件值减去不晚于 `since` 的事件值          |
+| `apply`     | 最新事件、当前语义属性和当前程序的三类组合执行 |
 
 `read` 没有 operation override、gold 或 expected-answer 输入。传入 contract 之外的字段会被拒绝。预测、任意聚合、解释等新增意图不能因为“听起来接近”而自动获得新的操作定义。
 
@@ -186,11 +257,11 @@ python "$V6_ROOT/memory_cli.py" inspect \
 
 ## 3. 三类 cell 实际存储了什么
 
-| 类型 | 当前表示与读取 | 当前 payload |
-|---|---|---|
-| event | SQLite source owner 中的不可变事件；按 scope、entity、时间和 cut 精确解析 | 一个整数 |
-| semantic | 用实际优化得到的小型 tanh MLP 学习地址到属性类别的关联 | `{"factor":整数,"label":字符串}` |
-| procedure | 用独立 MLP 学习地址到有限程序 catalog 的关联；选择后交给唯一解释器 | `{"opcode":字符串,"bias":整数,"limit":整数}` |
+| 类型      | 当前表示与读取                                                            | 当前 payload                                 |
+| --------- | ------------------------------------------------------------------------- | -------------------------------------------- |
+| event     | SQLite source owner 中的不可变事件；按 scope、entity、时间和 cut 精确解析 | 一个整数                                     |
+| semantic  | 用实际优化得到的小型 tanh MLP 学习地址到属性类别的关联                    | `{"factor":整数,"label":字符串}`             |
+| procedure | 用独立 MLP 学习地址到有限程序 catalog 的关联；选择后交给唯一解释器        | `{"opcode":字符串,"bias":整数,"limit":整数}` |
 
 semantic 和 procedure **仍显式保存完整 value／program catalog**，模型预测类别索引。读取过程中不会从训练映射或原始 semantic／procedure payload 查答案；来源校验读取元数据并检查依赖。catalog、参数、支持集、旧版本、回放数据、基座和所有候选都必须纳入成本。当前实现是关联学习，不是已经证明的自由文本压缩，也没有微调 MiniLM 基座。
 
@@ -198,13 +269,13 @@ semantic 和 procedure **仍显式保存完整 value／program catalog**，模�
 
 设事件值为 `e`、语义因子为 `f`、程序偏置为 `b`、上限为 `L`，固定程序只有以下五种：
 
-| `opcode` | 执行语义 |
-|---|---|
-| `identity` | `e` |
-| `add_bias` | `e + b` |
-| `multiply` | `e * f` |
-| `affine` | `e * f + b` |
-| `clamp` | `min(max(e * f + b, -L), L)` |
+| `opcode`   | 执行语义                     |
+| ---------- | ---------------------------- |
+| `identity` | `e`                          |
+| `add_bias` | `e + b`                      |
+| `multiply` | `e * f`                      |
+| `affine`   | `e * f + b`                  |
+| `clamp`    | `min(max(e * f + b, -L), L)` |
 
 即使某算子不用 `bias` 或 `limit`，其字段也要完整提供。程序是有限的、已注册的 typed arithmetic DSL；训练只学习选择，没有发明新程序原语。参数预测保留 `model_prediction` 或 `mixed` 身份，来源依赖校验不把预测提升成独立证明的事实或可信指令。
 
@@ -295,15 +366,15 @@ general／current／archive／revision 专家的能力范围预先声明；其 s
 
 ## 6. 能力与现有 owner 的接入位置
 
-| 能力 | 当前可运行实现 | 现有 Hepta owner／生产接线位置 |
-|---|---|---|
-| 类型化请求与读回 | `v6/contracts.py`、语言 router、`MemoryRuntime` | `hepta-cognitive-types` 和 `hepta-memory-retrieval` 已有 native 边界；产品请求生命周期还需调用它们 |
-| 事件与来源权限 | qualification `EventStore`；校验 scope、entity、kind、cut 和撤销 | 真实 `CognitiveStore`／`hepta-memory::cognitive_retrieval_adapter` 需绑定当前 owner、身份与最终使用时验证 |
-| 参数记忆与推理组合 | `v6/cells.py`、`v6/values.py`、`v6/runtime.py` | 对应 neuron runtime、inference control、cognitive read/store 的生产调用与能力边界尚待接线 |
-| 训练、回放和发布 | `LearningSession`、不可变 artifact、SQLite CAS bundle | learning operator／ledger／artifacts 需接管训练授权、完整资产和 release／rollback 生命周期 |
-| 分裂、合并、休眠和竞争 | `EvolutionController` 的离线 successor proposal | learning plasticity／eval 需消费评估与预算证据；服务中不会直接突变 topology |
-| 多节点读取与迁移 | `v6/network.py`、`v6/lifecycle.py` 的 qualification 进程与节点目录 | organ／TaskFlow 的调度边、租约、网络认证及生产一致性尚未接通 |
-| 进入上下文 | native bridge 调用现有 context compiler，并保留 `UntrustedEvidence` | 仍需真实 owner adapter、V2 admission、实际 tokenization 与 provider delivery |
+| 能力                   | 当前可运行实现                                                      | 现有 Hepta owner／生产接线位置                                                                            |
+| ---------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 类型化请求与读回       | `v6/contracts.py`、语言 router、`MemoryRuntime`                     | `hepta-cognitive-types` 和 `hepta-memory-retrieval` 已有 native 边界；产品请求生命周期还需调用它们        |
+| 事件与来源权限         | qualification `EventStore`；校验 scope、entity、kind、cut 和撤销    | 真实 `CognitiveStore`／`hepta-memory::cognitive_retrieval_adapter` 需绑定当前 owner、身份与最终使用时验证 |
+| 参数记忆与推理组合     | `v6/cells.py`、`v6/values.py`、`v6/runtime.py`                      | 对应 neuron runtime、inference control、cognitive read/store 的生产调用与能力边界尚待接线                 |
+| 训练、回放和发布       | `LearningSession`、不可变 artifact、SQLite CAS bundle               | learning operator／ledger／artifacts 需接管训练授权、完整资产和 release／rollback 生命周期                |
+| 分裂、合并、休眠和竞争 | `EvolutionController` 的离线 successor proposal                     | learning plasticity／eval 需消费评估与预算证据；服务中不会直接突变 topology                               |
+| 多节点读取与迁移       | `v6/network.py`、`v6/lifecycle.py` 的 qualification 进程与节点目录  | organ／TaskFlow 的调度边、租约、网络认证及生产一致性尚未接通                                              |
+| 进入上下文             | native bridge 调用现有 context compiler，并保留 `UntrustedEvidence` | 仍需真实 owner adapter、V2 admission、实际 tokenization 与 provider delivery                              |
 
 native 库契约、qualification 调用者与完整产品调用链应分别验收。参数预测及其依赖摘要不能替代真实 owner 的权限与新鲜度证明。生产接线的准确边界以 [native/INTEGRATION.md](native/INTEGRATION.md) 为准。
 
