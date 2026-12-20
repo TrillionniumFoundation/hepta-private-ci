@@ -114,8 +114,10 @@ environment.
 
 The manifest's `base_commit` records the pre-publication checkout provenance.
 It is not the identity of the patched scientific source. Preserve the historical
-values below to rebuild the original embedded payload bytes. The per-file SHA-256
-manifest, together with the published source commit, identifies what actually ran.
+values below to rebuild the original embedded payload bytes. The package files
+come from each scientific source commit; the exact plan is supplied by the audit
+tooling revision. The per-file SHA-256 manifest binds both parts. The commands
+below copy that plan and the runner templates into each detached source checkout.
 
 ```bash
 git clone --branch research/seven-cell-numerics-20261213-3f9c \

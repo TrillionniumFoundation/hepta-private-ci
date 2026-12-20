@@ -1,0 +1,248 @@
+{
+  "schema": "hepta.seven-cell-published-results.v1",
+  "audit_date": "2026-12-19",
+  "repository": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+  "scope": "Two frozen Python reference runs on synthetic numeric tasks. v1 includes finite meta-optimization; v2 reruns owner and differentiation checks after the joint-adoption change.",
+  "units": {
+    "mse": "Mean squared error in squared synthetic target units; unbounded and not clipped.",
+    "nll": "Mean logistic negative log-likelihood in natural-log units (nats) per cue.",
+    "dense_mac": "Reported dense multiply-accumulate count; excludes scalar arithmetic and I/O and is not a full physical cost.",
+    "wall_seconds": "Measured elapsed seconds; includes only the enclosing recorded run or stage.",
+    "cpu_seconds": "Reported process CPU seconds; child and parent coverage are stated separately.",
+    "nanoseconds": "Integer nanoseconds; 1 second = 1000000000 nanoseconds.",
+    "work_units": "Research-owner accounting units; not FLOPs, energy, or elapsed time.",
+    "pid": "Ephemeral operating-system process identifier; process distinction does not establish independent authority."
+  },
+  "audit_tooling": {"commit": "a553cfa0b26df47ea7c45a5ca402dec0ac77497a", "readme": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a553cfa0b26df47ea7c45a5ca402dec0ac77497a/research/seven_cell_audit_20261219/README.md"},
+  "source_mapping_rule": "The unchanged SOURCE_MANIFEST base_commit records pre-freeze ancestry, not patched source identity. Package files under scripts/ map to published_package_source_commit; the one frozen plan maps to published_plan_commit. The assembled files must match the original per-file SHA-256 map.",
+  "runs": {
+    "v1": {
+      "status": "COMPLETED",
+      "suite": "full",
+      "source": {
+        "manifest_file": "v1-source-manifest.json",
+        "bytes": 6811,
+        "sha256": "9c233e3b83635ad595d6867e324356dd510ccd3256aac2435d8b320403b94964",
+        "file_count": 58,
+        "recorded_base_commit": "b98332e42a15986c576b7adbdaf6bd53a10c4d65",
+        "published_package_source_commit": "69201f6c53a6d7dd4940a613779fee4079c590a1",
+        "package_file_count": 57,
+        "plan_path": "research/seven_cell_audit_20261219/improvement_plan.json",
+        "published_plan_commit": "a553cfa0b26df47ea7c45a5ca402dec0ac77497a",
+        "frozen_payload_sha256": "39e6fcf4eaee98a9f277c930c3d3dd8e4e89b604c4a2caf2d499df8cc025264b"
+      },
+      "original_archive": {"name": "evidence.tar.gz", "bytes": 8252793, "sha256": "7060b7cfa7d36d10c9d810f40a6457543997a12cc9efd064ba755d35a6777146"},
+      "original_archive_hash_evidence": "Completed runner receipt; original gzip is not the locally preserved v1 xz.",
+      "environment": {
+        "parent": {"python": "3.13.18", "numpy": "2.3.5", "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"},
+        "children": {"evaluate": null, "resume": null},
+        "child_environment_recorded": false
+      },
+      "wall_seconds": 74.46943894000015,
+      "unit_tests": {"passed": 36, "failed": 0, "reported_seconds": 7.664},
+      "stages": [
+        {"stage": "install_numpy", "exit_code": 0, "timed_out": false, "wall_seconds": 5.599766609999961},
+        {"stage": "environment", "exit_code": 0, "timed_out": false, "wall_seconds": 0.22386134199996377},
+        {"stage": "unit_tests", "exit_code": 0, "timed_out": false, "wall_seconds": 7.998170210000126},
+        {"stage": "population", "exit_code": 0, "timed_out": false, "wall_seconds": 2.3745363860000452},
+        {"stage": "differentiation", "exit_code": 0, "timed_out": false, "wall_seconds": 2.1713671159998285},
+        {"stage": "improvement", "exit_code": 0, "timed_out": false, "wall_seconds": 55.84904332499991}
+      ],
+      "population": {
+        "plastic_cells": ["mem", "pred"],
+        "max_plastic_cells": 2,
+        "population_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+        "processes": {"owner_pid": 6474, "evaluator_pid": 6483, "resume_pid": 6484},
+        "local_qualification": {
+          "mem": {"accepted": true, "parent_nll": 0.6931471805599453, "candidate_nll": 0.1640689840064376},
+          "pred": {"accepted": true, "parent_nll": 0.763306085722319, "candidate_nll": 0.0002753657476533223}
+        },
+        "fresh_use_scope": "new cue and run of the same frozen numeric task; not a new task family",
+        "receipt_replays_without_new_tool_invocation": 3,
+        "tool_invocations": {"act": 1, "learn": 2},
+        "external_effects": 0,
+        "elapsed_wall_s": 1.9788547210000615,
+        "parent_cpu_s": 0.591191075,
+        "child_cpu_s": 0.6399999999999999,
+        "adoption_scope": "Individual qualification and sequential adoption; no atomic group adoption in this run."
+      },
+      "differentiation": {"status": "REFERENCE_EQUIVALENT", "decision": "NoUpdate", "scientific_acceptance": "HOLD", "fits": 12, "optimizer_steps": 288, "interpretation": "equivalent task-conditioned layout control, no evidence that splitting improves quality", "independent_real_tasks": 0, "full_physical_cost_known": false, "total_physical_compute_matched": false, "adoption_authorized": false},
+      "raw_files": {
+        "evidence/run.json": {"bytes": 10579, "sha256": "352a29e42ac074def966da40327390b7fd77dfc96a9f94247bdfe529fb00a2eb"},
+        "evidence/MANIFEST.json": {"bytes": 479285, "sha256": "ef6b84936746f887d19212eaaa1c33f0618c70ba01bb82d57a7c950b2c810972"},
+        "source/SOURCE_MANIFEST.json": {"bytes": 6811, "sha256": "9c233e3b83635ad595d6867e324356dd510ccd3256aac2435d8b320403b94964"},
+        "evidence/environment.stdout.log": {"bytes": 1831, "sha256": "ac36d8b2f880141b7deeb7e297210604b8690de8094b58931ea34cbe05a031f9"},
+        "evidence/unit_tests.stderr.log": {"bytes": 6593, "sha256": "655edfe29e89a3f32cf088f551550d5cb08ee19ddd48e7112c41a705bdf543d5"},
+        "evidence/population/report.json": {"bytes": 19448, "sha256": "1be81f98a2f15b2af7c21c60f1b7bf8493b1a1add35c659604e06852b225106f"},
+        "evidence/differentiation/RESULT.json": {"bytes": 357520, "sha256": "9afc9e25b9d18af0bb40175b223039614fcb10ad81693c8228c764897d65cbe2"},
+        "evidence/improvement/RESULT.json": {"bytes": 499723, "sha256": "8a4ffdc370ad75e1169721209a13a80757d79e18b263e469e8f8916edfaee966"},
+        "evidence/improvement/PROTOCOL.json": {"bytes": 5849, "sha256": "f0d5d67e5d9e281fc4ed216d760f122898d6a11e95437bc2af547ed90856a29b"},
+        "evidence/improvement/SEALED_PROGRAMS.json": {"bytes": 7564, "sha256": "eb40b545d046c366eef2112bdb46eba50cc1f2d5cf7c5ff834bb36d28afb7fea"},
+        "evidence/improvement/SEALED_MODELS.json": {"bytes": 238044, "sha256": "d507b9ef410d1e3ce93be5e27fe795769b65c9c9113184604b0bd50ee7c5bb40"},
+        "evidence/improvement/OUTER_SEARCH.json": {"bytes": 1235413, "sha256": "402fde806d3970ce8cb9b8dab5ecee35c526b617cb12653aaa756849a6825a0a"}
+      },
+      "preserved_archive": {"name": "Hepta_Seven_Cell_Colab_20261219_v1.tar.xz", "bytes": 6459756, "sha256": "ca78503d50799116a67f263d4808c76f7bb21872e8eaa685016abe3f05d3ee72", "uncompressed_tar_bytes": 32030720, "uncompressed_tar_sha256": "3506b32a1d8872880366f6f4ab6fd4f75753b14a47d8032dc41938232734095a"},
+      "integrity": {"evidence_files": 2962, "source_files": 58, "manifest_failures": 0, "archive_chunks_verified": 99},
+      "improvement": {
+        "status": "COMPLETED_FINITE_META_OPTIMIZATION",
+        "confirmation_status": "DESCRIPTIVE_ONLY",
+        "primary_comparison": {"candidate_arm": "generation2", "candidate_program_digest": "58dcac6d852adadfeb4f365823b8f17ec823ac0ed989d0090243423b3409b8d3", "frozen_before_confirmation": true, "reference_arm": "parent", "reference_program_digest": "47b13e9834402a4fda7768f57c727365817b9a3b1930cc0ffa24d19163e37c73", "selection_source": "meta_validation"},
+        "sampling_unit": "seed",
+        "family_weighting": "equal_within_seed",
+        "seed_weighting": "equal",
+        "seed_groups": 8,
+        "family_cases": 24,
+        "arm_case_records": 96,
+        "plan": {
+          "case_noninferiority": 0.05,
+          "confirmation_families": ["correlated_gaussian", "student_t5", "rademacher"],
+          "confirmation_residuals": [0.0, 0.35, 0.7, 1.0],
+          "confirmation_seeds": [375821, 375822, 375823, 375824, 375825, 375826, 375827, 375828],
+          "development_rows": 128,
+          "fitness_rows": 128,
+          "inner_mac_cap": 2000000,
+          "mean_noninferiority": 0.02,
+          "meta_residuals": [0.0, 0.35, 1.0],
+          "meta_training_seeds": [375801, 375802, 375803],
+          "meta_validation_seeds": [375811, 375812],
+          "new_rows": 16,
+          "noise": 0.05,
+          "old_rows": 64,
+          "parameter_price": 0.001,
+          "schema": "hepta.finite-improvement-study.v1",
+          "width": 24
+        },
+        "plan_sha256": "476551ce1e80bddfc2e7ec804c118c5cce51726e6a9c998e6e90485edee48fff",
+        "promoted_arm": "generation2",
+        "promoted_program": {"development_rows": 16, "private_rows": 16, "private_scale": 1.0, "residual_threshold": 0.2, "shared_rows": 16},
+        "arm_means": {
+          "parent": {"cases": 24, "mean_clean_mse": 0.17390572731218823, "mean_observed_mse": 0.17576123766188786, "mean_adaptation_dense_mac": 17915, "total_adaptation_dense_mac": 429960},
+          "generation1": {"cases": 24, "mean_clean_mse": 0.17390572731218823, "mean_observed_mse": 0.17576123766188786, "mean_adaptation_dense_mac": 10191, "total_adaptation_dense_mac": 244584},
+          "generation2": {"cases": 24, "mean_clean_mse": 0.17390572731218823, "mean_observed_mse": 0.17576123766188786, "mean_adaptation_dense_mac": 5991, "total_adaptation_dense_mac": 143784},
+          "ordinary_search": {"cases": 24, "mean_clean_mse": 0.17390572731218823, "mean_observed_mse": 0.17576123766188786, "mean_adaptation_dense_mac": 5991, "total_adaptation_dense_mac": 143784}
+        },
+        "mean_seed_raw_mse_delta": 0.0,
+        "all_case_raw_mse_deltas_zero": true,
+        "parent_promoted_same_selected_model_every_case": true,
+        "mean_seed_saved_dense_mac": 11924.0,
+        "total_paired_saved_dense_mac": 286176,
+        "adaptation_dense_mac_reduction_fraction": 0.6655874965113033,
+        "search_dense_mac": 6223436,
+        "illustrative_mac_break_even_tasks": 522,
+        "ordinary_control": {"equivalent_on_recorded_confirmation": true, "same_candidate_models": true, "same_case_dense_mac": true, "same_case_mse": true, "same_program": true},
+        "ordinary_same_proposals_same_costs_same_losses": true,
+        "all_recorded_old_functions_preserved": true,
+        "all_recorded_fresh_predictions_equal": true,
+        "all_recorded_replay_receipts_equal": true,
+        "fresh_encoder_calls_per_record": [3],
+        "cold_replay_encoder_calls_per_record": [0],
+        "wall_ns": 55166045761,
+        "parent_cpu_ns": 5996817489,
+        "cost_scope": "all proposals, rejected fits, gates, checkpoint IO and evaluation in wall/CPU; dense MAC excludes scalar arithmetic and IO; initial systems physically fitted once per case and equally shared by controls; parent CPU excludes cold-child CPU; ordinary control actual costs in OUTER_SEARCH; energy not measured",
+        "inferential_claims": false,
+        "generic_recursive_self_improvement_demonstrated": false,
+        "native_runtime_adoption": false
+      }
+    },
+    "v2": {
+      "status": "COMPLETED",
+      "suite": "owner",
+      "source": {
+        "manifest_file": "v2-source-manifest.json",
+        "bytes": 7154,
+        "sha256": "cc0df90cb5b78554f619fb4f469e7ed5eb6d6544c41515988139877f666204fa",
+        "file_count": 61,
+        "recorded_base_commit": "69201f6c53a6d7dd4940a613779fee4079c590a1",
+        "published_package_source_commit": "54c089bdb1d7e2bc3307b1321e80c587386e6584",
+        "package_file_count": 60,
+        "plan_path": "research/seven_cell_audit_20261219/improvement_plan.json",
+        "published_plan_commit": "a553cfa0b26df47ea7c45a5ca402dec0ac77497a",
+        "frozen_payload_sha256": "15e2b1d14c6c83240cd2ceed72f62a551f47826d3896910d7b344bebbff8f602"
+      },
+      "original_archive": {"name": "evidence.tar.gz", "bytes": 400592, "sha256": "2dd51d1fbe3d16fb5039eb670447163b4c6036f8cb7becc0eddbfd16bb87a125"},
+      "original_archive_hash_evidence": "Locally verified gzip bytes.",
+      "environment": {
+        "parent": {"python": "3.13.18", "numpy": "2.3.5", "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"},
+        "children": {
+          "evaluate": {"stage": "evaluate", "python": "3.13.18", "numpy": "2.3.5"},
+          "resume": {"stage": "resume", "python": "3.13.18", "numpy": "2.3.5"}
+        },
+        "child_environment_recorded": true
+      },
+      "wall_seconds": 20.873925592999967,
+      "unit_tests": {"passed": 42, "failed": 0, "reported_seconds": 10.529},
+      "stages": [
+        {"stage": "install_numpy", "exit_code": 0, "timed_out": false, "wall_seconds": 4.732692702999998},
+        {"stage": "environment", "exit_code": 0, "timed_out": false, "wall_seconds": 0.2664593639999566},
+        {"stage": "unit_tests", "exit_code": 0, "timed_out": false, "wall_seconds": 10.864073564000023},
+        {"stage": "population", "exit_code": 0, "timed_out": false, "wall_seconds": 3.0722683930000585},
+        {"stage": "differentiation", "exit_code": 0, "timed_out": false, "wall_seconds": 1.7733482079999021}
+      ],
+      "population": {
+        "plastic_cells": ["mem", "pred"],
+        "max_plastic_cells": 2,
+        "population_digest": "b4bf1158c144661ec3a93194997ded7d0911315a6dad83a6c1a5ce44bc16f622",
+        "processes": {"owner_pid": 3115, "evaluator_pid": 3120, "resume_pid": 3129},
+        "local_qualification": {
+          "mem": {"accepted": true, "parent_nll": 0.6931471805599453, "candidate_nll": 0.1640689840064376},
+          "pred": {"accepted": true, "parent_nll": 0.763306085722319, "candidate_nll": 0.0002753657476533223}
+        },
+        "fresh_use_scope": "new cue and run of the same frozen numeric task; not a new task family",
+        "receipt_replays_without_new_tool_invocation": 3,
+        "tool_invocations": {"act": 1, "learn": 2},
+        "external_effects": 0,
+        "elapsed_wall_s": 2.7897720779999418,
+        "parent_cpu_s": 0.465002017,
+        "child_cpu_s": 1.02,
+        "joint": {
+          "accepted": true,
+          "cue_count": 6,
+          "parent_mean_nll": 0.763306085722319,
+          "candidate_mean_nll": 7.566185991748826e-05,
+          "parent_action_errors": 5,
+          "candidate_action_errors": 0,
+          "parent_work_units": 2454,
+          "candidate_work_units": 2454,
+          "evaluation_rows_sha256": "8ea09fde45e61024f2cccecc08bc78fd6a8812816d391275e11fbb1e0a7885de",
+          "source_population_snapshot_digest": "dc7e8c6deb33bbc144edd3b816b1a57bb14f3f45662504ce3f98bfb617061698",
+          "group_adoption_digest": "876e530b7473630fefe05ebb5ebc3e43a6c8f56eab903983cbbeb8605c76a7c2",
+          "receipt_schema": "hepta.cell.group-adoption.v1"
+        },
+        "adoption_scope": "Joint cue qualification and one retained SQLite group-adoption receipt. Later serving calls are not automatically pinned to a group snapshot; group rollback is not provided."
+      },
+      "differentiation": {"status": "REFERENCE_EQUIVALENT", "decision": "NoUpdate", "scientific_acceptance": "HOLD", "fits": 12, "optimizer_steps": 288, "interpretation": "equivalent task-conditioned layout control, no evidence that splitting improves quality", "independent_real_tasks": 0, "full_physical_cost_known": false, "total_physical_compute_matched": false, "adoption_authorized": false},
+      "raw_files": {
+        "evidence/run.json": {"bytes": 10366, "sha256": "8099a17680da2ecc1f43ededc52a8d87c6546b55089c9360038f7447eb40a0aa"},
+        "evidence/MANIFEST.json": {"bytes": 8384, "sha256": "d9d1786abdb04ea4cdfc695fd20d7d0ddd6bd7a73d033089772dcec90cd9790c"},
+        "source/SOURCE_MANIFEST.json": {"bytes": 7154, "sha256": "cc0df90cb5b78554f619fb4f469e7ed5eb6d6544c41515988139877f666204fa"},
+        "evidence/environment.stdout.log": {"bytes": 1831, "sha256": "ac36d8b2f880141b7deeb7e297210604b8690de8094b58931ea34cbe05a031f9"},
+        "evidence/unit_tests.stderr.log": {"bytes": 7776, "sha256": "b490113b77a89a8a29452fa21b560f65ff60ef623fc4fd83d308ce4083047b8c"},
+        "evidence/population/report.json": {"bytes": 29629, "sha256": "2b9e08a35bab4936e688ee96e74bab354fed65b6789f40d27001d7048fb3935c"},
+        "evidence/differentiation/RESULT.json": {"bytes": 357531, "sha256": "d8b22da66f3eed2e819dc62846d61aacefe47798952ad5e1fb042a294e394d2b"}
+      },
+      "improvement": {"executed": false, "reason": "owner suite: no second finite-improvement confirmation run"}
+    }
+  },
+  "confirmation_rows": {
+    "file": "CONFIRMATION_ROWS.csv",
+    "version": "v1",
+    "records": 96,
+    "bytes": 27995,
+    "sha256": "9299646635c05ac29106b7ae3e69cca27bc74a11fdf2875a475fa94244bf9291",
+    "ordering": "seed, family, then parent/generation1/generation2/ordinary_search",
+    "mapping": "One row per original RESULT.models record; MSE columns are metrics.B, adaptation_dense_mac is fit.dense_mac_used, selected_model_digest is fit.selected_digest. Shared initialization and outer evaluation are separate raw accounting fields."
+  },
+  "limitations": [
+    "DESCRIPTIVE_ONLY: raw MSE is unbounded; no significance, confidence bound, or population-level superiority is inferred.",
+    "Eight seed groups contain three family cases each. Cases sharing a seed are not counted as independent; distinct seed numbers alone do not establish IID sampling.",
+    "All 24 parent/promoted confirmation cases have identical selected-model digests and identical MSE. Ordinary search is equivalent on the recorded candidate, program, loss and cost comparisons.",
+    "The 66.56% reduction concerns adaptation dense MAC only. It is not total-system compute, latency, CPU or energy reduction; the 522-task break-even is illustrative.",
+    "v1 child Python/NumPy versions were not recorded. v2 evaluate/resume records close that logging gap only for v2.",
+    "Joint improvement in v2 is on six frozen numeric cues with MEM/PRED updates, not seven independently learned competencies or new-task-family generalization.",
+    "The Python/SQLite owner and evaluator share a trusted principal. Distinct PIDs are not independent authorization or cryptographic role isolation.",
+    "Atomic SQLite group adoption does not provide atomic external effects, atomic group rollback or a serving session pinned to one population version.",
+    "The differentiation experiment is a layout-equivalence control with NoUpdate/HOLD; it does not establish quality benefits from cell splitting or physically matched total cost.",
+    "Neither run demonstrates HIA/native daemon adoption, global NDU improvement, generic recursive self-improvement, superiority to existing agent systems, or continuous 20-hour optimization.",
+    "Wall times and PIDs are observations of these runs, not reproducibility targets. Re-execution can produce different timings, process IDs and archive bytes."
+  ]
+}
