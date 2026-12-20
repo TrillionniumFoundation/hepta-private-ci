@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.ndu.actor-law-oracle.local-process.v1",
+  "task_id": "actor-law-oracle-local-first-ed4fb6ebd1772ea3b099700479475b39537b336e",
+  "scientific_freeze_commit": "ed4fb6ebd1772ea3b099700479475b39537b336e",
+  "launcher_freeze_commit": "ed4fb6ebd1772ea3b099700479475b39537b336e",
+  "launcher_sha256": "9544b32eabdb4ba06a0e8420b1394933065d965b1e6af86f44426fd8889c90cf",
+  "started_utc": "2026-12-20T01:33:26.913716+00:00",
+  "state": "completed",
+  "execution_site": "current local workspace",
+  "cloud_execution_claimed": false,
+  "scientific_timeout_seconds": 300,
+  "outer_alarm_seconds": 330,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_THREAD_LIMIT": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "cgroup_quota_modified": false,
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "training_updates": 0,
+  "production_adoption": false,
+  "scientific_launches": 1,
+  "inherited_cgroup_files_at_mount_root": {
+    "cpu.max": "unavailable",
+    "memory.max": "unavailable",
+    "cpuset.cpus.effective": "unavailable"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261219/actor_law_oracle_v1/run_oracle.py",
+    "--freeze-commit",
+    "ed4fb6ebd1772ea3b099700479475b39537b336e",
+    "--assets",
+    "/workspace/scratch/3179aefbacba/recovered_evidence/actor_budget_boundary_v1_assets"
+  ],
+  "pid": 17,
+  "child_started_utc": "2026-12-20T01:33:27.149997+00:00",
+  "exit_code": 0,
+  "scientific_child_wall_seconds": 5.431779845001074,
+  "wall_seconds": 5.661071935999644,
+  "resource_observation_count": 54,
+  "maximum_observed_threads": 1,
+  "observed_cpu_affinities": [
+    [
+      0
+    ]
+  ],
+  "thread_peak_claim": "maximum of periodic observations; not a continuous peak proof",
+  "all_launcher_children_maxrss_kib": 89444,
+  "source_after_unchanged": true,
+  "launcher_after_unchanged": true,
+  "artifacts": {
+    "actor_law_oracle_v1/actual_local_v1/ATTEMPT.json": {
+      "bytes": 484,
+      "sha256": "81ff5d3274b0db646c0b9c39a7abc60457dec7fb92d0932adddf37c479766de7"
+    },
+    "actor_law_oracle_v1/actual_local_v1/COMPLETION.json": {
+      "bytes": 88,
+      "sha256": "d2fb7f2739a1bd4ced65cee5b8cc4a24b7f35db14fff9857abea41887e59fca1"
+    },
+    "actor_law_oracle_v1/actual_local_v1/CONTINUOUS_WITNESS.json": {
+      "bytes": 29583,
+      "sha256": "1b5cde7dd237d254d62c29f9ee644c00d9d816472a0408ff7aeeb4ddadf42325"
+    },
+    "actor_law_oracle_v1/actual_local_v1/D16_WITNESS_REJECTED.json": {
+      "bytes": 66,
+      "sha256": "57426253c5e965a636d8f819a123d68ea8338a6412f71cb3769b83f75ecab96f"
+    },
+    "actor_law_oracle_v1/actual_local_v1/INDEPENDENT_CONTROLS.json": {
+      "bytes": 368,
+      "sha256": "e77bd5fe6f552cf2a42b627c0d9f1c5c583e316ea506edc9669302f7f6380ae2"
+    },
+    "actor_law_oracle_v1/actual_local_v1/INPUT_BINDING.json": {
+      "bytes": 4627,
+      "sha256": "ea7617325e8554939c59936ce1dca9d7ae8d95b89acdb2ea1be2ac38bd09b78e"
+    },
+    "actor_law_oracle_v1/actual_local_v1/OBJECTIVE.json": {
+      "bytes": 165984,
+      "sha256": "73a6d3dd91266e8324e4d91ff6a0d53805ac689c05b2f0cb0d3e67d68e1e1d35"
+    },
+    "actor_law_oracle_v1/actual_local_v1/PROBLEM.json": {
+      "bytes": 72107,
+      "sha256": "dbcbabb1ee635ee423c09ff853ffd3ffecab0f790389b895164634c12a5c287d"
+    },
+    "actor_law_oracle_v1/actual_local_v1/RESULT.json": {
+      "bytes": 5151,
+      "sha256": "60b9960a62916e1a8f66c1dd035a7416dabf1ed92d57abfcfde2c737ce204f40"
+    },
+    "actor_law_oracle_v1/actual_local_v1/fixed_root_actor_input_DUAL_BOUND.json": {
+      "bytes": 99424,
+      "sha256": "726b9cf579c784b7768f8b0313635ddc63af98a22ecf0cc65ace6416994d4330"
+    },
+    "actor_law_oracle_v1/actual_local_v1/fixed_root_actor_input_PROPOSAL.json": {
+      "bytes": 54834,
+      "sha256": "fd18d382e0c4e2ca45e2048bf89eb6df5a55ccf0a8f99e51dfcbfa45eed6152b"
+    },
+    "actor_law_oracle_v1/actual_local_v1/fixed_root_public_history_DUAL_BOUND.json": {
+      "bytes": 94407,
+      "sha256": "eb8f0ffda283e16ac35355ff82bbfbd3ec134e2be198c7c20665187a1b80fab8"
+    },
+    "actor_law_oracle_v1/actual_local_v1/fixed_root_public_history_PROPOSAL.json": {
+      "bytes": 52753,
+      "sha256": "3c1326b4ef46d3a50f8756256e93e8ae8de6e6bb1840832610b67e2e638e1d8c"
+    },
+    "actor_law_oracle_v1/actual_local_v1/free_root_public_history_DUAL_BOUND.json": {
+      "bytes": 92397,
+      "sha256": "84404955ead4ffd1f66fd228f7b1bcbb2eef61392281065bf66c771a0c588ea2"
+    },
+    "actor_law_oracle_v1/actual_local_v1/free_root_public_history_PROPOSAL.json": {
+      "bytes": 52150,
+      "sha256": "96bedbd9e5c8b7f92a8912fbb1b79c044d72d092bfee98bc4d851f8f238a7f96"
+    },
+    "runtime_observations/actor_law_oracle/STDOUT.log": {
+      "bytes": 2663,
+      "sha256": "9b83370ec4dda95d6d47263679e830910b4c34ad9afbb6cc60c587fad243ae51"
+    },
+    "runtime_observations/actor_law_oracle/STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime_observations/actor_law_oracle/CHILD_LIMITS.json": {
+      "bytes": 289,
+      "sha256": "be0332199cc5c5a32f53c0838bd6355600916453241142af46b4df7a3dc5b5f3"
+    },
+    "runtime_observations/actor_law_oracle/SOURCE_BINDING.json": {
+      "bytes": 3187,
+      "sha256": "7664e72ac8083f51626a8cadd9b737b657cc6612d264adc2f11bb590719801fb"
+    },
+    "runtime_observations/actor_law_oracle/RESOURCE_OBSERVATIONS.jsonl": {
+      "bytes": 10790,
+      "sha256": "233aaad6658713ac3bd4fac68cf5f9ce70500ee35b9faad63ce15285b64640ad"
+    }
+  },
+  "launcher_success": true
+}
