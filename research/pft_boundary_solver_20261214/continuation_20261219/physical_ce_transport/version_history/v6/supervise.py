@@ -1298,3 +1298,229 @@ class Supervisor:
     def ingest(self, index, owner, response, evidence, transport):
         return self.science_call("controller_ingest_%d" % owner, "coordinator.py",
             ["ingest", "--root", self.root / "controller", "--round", index, "--owner", owner,
+             "--response", response, "--evidence", evidence, "--transport", transport,
+             "--source-freeze-sha256", SCIENCE_SHA], {"round": index, "owner": owner})[0]
+
+    def local_owner(self, folder, request_path, request_raw, index):
+        started = time.monotonic()
+        owner_folder = folder / "owner_0"
+        owner_folder.mkdir(mode=0o700)
+        response_path = owner_folder / "OWNER_RESPONSE.json"
+        self.current_identity = {"round": index, "owner": 0, "request_sha256": sha(request_raw)}
+        result, execution = self.science_call("rog_owner", "owner_worker.py",
+            ["--packet", self.root / "problem" / "owner_0.npz", "--request", request_path,
+             "--request-sha256", sha(request_raw), "--source-freeze-sha256", SCIENCE_SHA,
+             "--out", response_path], self.current_identity)
+        raw = regular_bytes(response_path, self.protocol["bounds"]["owner_response_bytes"])
+        need(result.get("complete") is True and result.get("owner") == 0 and result.get("round") == index
+             and result.get("response_sha256") == sha(raw), "local_owner_completion_mismatch")
+        source = file_record(self.science_root / "owner_worker.py", 262144)
+        evidence = {"request_call": {"kind": "new_local_subprocess", "argv": execution["argv"],
+                     "pid": execution["pid"], "request_sha256": sha(request_raw),
+                     "packet": self.problem["packets"]["0"], "source": source,
+                     "verified_entry_sha256": self.transport_manifest["files"]["verified_entry.py"]},
+                    "status_result": execution,
+                    "read_result": {**file_record(response_path, 16384), "parsed_stdout": result}}
+        evidence_path, receipt_path = self.transport_records(owner_folder, 0, request_raw, raw,
+            source["sha256"], source["bytes"], "rog-pid-%d-call-%s" % (execution["pid"], execution["call_id"]),
+            evidence, time.monotonic() - started)
+        return self.ingest(index, 0, response_path, evidence_path, receipt_path)
+
+    def cloud_owner(self, folder, request_path, request_raw, index):
+        started = time.monotonic()
+        owner_folder = folder / "owner_1"
+        owner_folder.mkdir(mode=0o700)
+        base_path, code_path = owner_folder / "BASE_TASK.py", owner_folder / "COLAB_TASK.py"
+        built, build_receipt = self.science_call("colab_source_build", "build_colab_task.py",
+            ["--owner", 1, "--packet", self.root / "problem" / "owner_1.npz", "--request", request_path,
+             "--request-sha256", sha(request_raw), "--source-freeze-sha256", SCIENCE_SHA, "--out", base_path],
+            {"round": index, "owner": 1})
+        base = regular_bytes(base_path, 262144)
+        need(built.get("source_sha256") == sha(base) and built.get("execution_performed") is False,
+             "generated_source_mismatch")
+        code = colab_resource_wrapper(base, self.protocol["bounds"]["colab_source_bytes"])
+        write_new(code_path, code)
+        wrapper = {"base_source": built, "wrapped_source_sha256": sha(code),
+                   "wrapped_source_bytes": len(code), "wrapper_prefix_bytes": len(code) - len(base),
+                   "address_space_bytes": 1073741824, "cpu_seconds": 120,
+                   "source_build_outer_cost": build_receipt["cost"]}
+        write_new(owner_folder / "WRAPPER.json", canonical(wrapper))
+        key = "pft-ce-" + self.nonce + "-r%03d-o1" % index
+        need(key not in self.original_keys, "round_key_reuse")
+        self.original_keys.append(key)
+        self.current_identity = {"round": index, "owner": 1, "request_sha256": sha(request_raw),
+            "idempotency_key": key, "provision_key": self.protocol["provision_key"], "job_id": None}
+        self.ledger.event("colab_round_source", {**self.current_identity, **wrapper,
+            "packet": self.problem["packets"]["1"], "code_path": str(code_path)})
+        absent, inspect_call = self.cloud_call("colab_inspect_key", ["inspect-key", "--key", key])
+        binding = verify_absence(absent, key, self.binding or self.registered_binding)
+        if self.binding is None:
+            self.binding = binding
+            write_new(self.root / "COLAB_BINDING.json", canonical(binding))
+        self.ledger.event("colab_key_absent", {"key": key, "binding": binding, "call_id": inspect_call["call_id"]})
+        submitted_raw, submit_call = self.cloud_call("colab_submit", ["submit", "--key", key,
+            "--code-file", str(code_path), "--wall-seconds", "120", "--artifact", "OWNER_RESPONSE.json"])
+        write_new(owner_folder / "SUBMISSION_OBSERVED.json", canonical(submitted_raw))
+        # Persist a returned identity even when subsequent validation rejects it.
+        self.current_identity["observed_job_id"] = submitted_raw.get("job_id")
+        submitted = verify_submit(submitted_raw, binding, code,
+                                  self.protocol["runtime_source_sha256"]["remote_runner.py"])
+        self.current_identity.update({k: submitted[k] for k in IDENTITY_FIELDS})
+        write_new(owner_folder / "ORIGINAL_JOB.json", canonical({**self.current_identity,
+                                                               "submission": submitted}))
+        self.ledger.event("colab_job_identity", {**self.current_identity, "submission": submitted})
+        observed, run_call = self.cloud_call("colab_run", ["run", "--job-id", submitted["job_id"]])
+        entry = verify_success(observed, submitted)
+        self.cloud_receipts.append(observed)
+        self.ledger.event("colab_success_observed", {"job": observed,
+            "remote_process_wall_seconds": observed["cloud_receipt"]["finished_at"] - observed["cloud_receipt"]["started_at"],
+            "remote_full_process_cpu_seconds": None,
+            "cpu_missing_reason": "adapter does not expose remote process rusage"})
+        response_path = owner_folder / "OWNER_RESPONSE.json"
+        need(not response_path.exists(), "fetch_destination_already_exists")
+        fetched, fetch_call = self.cloud_call("colab_fetch", ["fetch", "--job-id", submitted["job_id"],
+            "--artifact", "OWNER_RESPONSE.json", "--destination", str(response_path)])
+        raw = regular_bytes(response_path, self.protocol["bounds"]["owner_response_bytes"])
+        verify_fetch(fetched, submitted, entry, response_path, raw)
+        evidence = {"request_call": {"kind": "original_colab_submission", "key": key,
+                        "inspect_key": absent, "submit_argv": submit_call["argv"],
+                        "submit": submitted_raw, "source": wrapper, "request_sha256": sha(request_raw)},
+                    "status_result": {"provider": observed, "cli_execution": run_call},
+                    "read_result": {"provider": fetched, "cli_execution": fetch_call,
+                                    "local_file": file_record(response_path, 16384)}}
+        evidence_path, receipt_path = self.transport_records(owner_folder, 1, request_raw, raw,
+            sha(code), len(code), submitted["job_id"], evidence, time.monotonic() - started)
+        return self.ingest(index, 1, response_path, evidence_path, receipt_path)
+
+    def drive(self, decision):
+        for index in range(67):
+            require_running()
+            need(isinstance(decision, dict) and type(decision.get("complete")) is bool, "controller_state_malformed")
+            if decision["complete"]:
+                solution = decision.get("next")
+                need(isinstance(solution, dict) and solution.get("numerical_converged") is True,
+                     "controller_terminal_without_convergence")
+                result = file_record(self.root / "controller" / "RESULT.json", 4194304)
+                self.ledger.event("controller_complete", {"solution": solution, "result": result})
+                return {"solution": solution, "scientific_result": result}
+            pending = decision.get("next")
+            need(isinstance(pending, dict) and pending.get("round") == index and pending.get("waiting_owner") == 0,
+                 "controller_prefix_not_fresh_round")
+            request_path = self.root / "controller" / ("round_%03d_request.json" % index)
+            request_raw = regular_bytes(request_path, 32768)
+            request = parse_json(request_raw)
+            need(sha(request_raw) == pending.get("request_sha256")
+                 and request.get("round") == index and request.get("run_id") == self.run_id
+                 and request.get("alpha_hex") == pending.get("alpha_hex")
+                 and request.get("problem_sha256") == self.problem_sha
+                 and request.get("packets") == self.problem["packets"], "controller_request_mismatch")
+            folder = self.root / ("round_%03d" % index)
+            folder.mkdir(mode=0o700)
+            write_new(folder / "REQUEST.json", request_raw)
+            self.ledger.event("round_request", {"round": index, "request": request,
+                "request_sha256": sha(request_raw), "request_bytes": len(request_raw)})
+            local = self.local_owner(folder, request_path, request_raw, index)
+            need(local.get("complete") is False and local.get("next", {}).get("round") == index
+                 and local["next"].get("waiting_owner") == 1
+                 and local["next"].get("request_sha256") == sha(request_raw), "controller_advanced_before_second_owner")
+            decision = self.cloud_owner(folder, request_path, request_raw, index)
+        raise Stopped("controller_round_bound")
+
+    def totals(self):
+        receipts = self.runner.receipts
+        return {"supervisor_session_wall_seconds": time.monotonic() - self.started,
+            "supervisor_cpu_seconds": time.process_time() - MODULE_CPU,
+            "sum_local_command_wall_seconds": sum(r["cost"]["wall_seconds"] for r in receipts),
+            "sum_local_command_cpu_seconds": sum((r["cost"]["cpu_user_seconds"] or 0)
+                                                  + (r["cost"]["cpu_system_seconds"] or 0) for r in receipts),
+            "local_commands": len(receipts),
+            "local_command_stdout_bytes": sum(r["stdout"]["bytes"] for r in receipts),
+            "local_command_stderr_bytes": sum(r["stderr"]["bytes"] for r in receipts),
+            "known_successful_cloud_jobs": len(self.cloud_receipts),
+            "sum_known_cloud_process_wall_seconds": sum(r["cloud_receipt"]["finished_at"] - r["cloud_receipt"]["started_at"]
+                                                        for r in self.cloud_receipts),
+            "full_remote_process_cpu_seconds": None, "initial_deployment_receipt": self.external_deployment,
+            "initial_deployment_included": self.external_deployment is not None,
+            "cost_scope_complete_for_all_cloud_process_cpu": False,
+            "network_wire_bytes_measured": False,
+            "scope": "ledger begins in this supervisor; root PTY startup and prior staging remain separate; do not sum overlapping wall intervals"}
+
+    def execute(self):
+        try:
+            require_running()
+            completion = self.drive(self.prepare())
+            require_running()
+            result = {"schema": "pft.physical-ce.transport-completion.v1", "status": "completed",
+                "run_id": self.run_id, **completion, "cost": self.totals(),
+                "science_freeze_sha256": SCIENCE_SHA, "transport_freeze_sha256": self.freeze_sha,
+                "unknown_replayed": False, "new_runtime_allocated": False,
+                "known_alpha_supplied": False, "decentralized_speedup_claim": False}
+            self.ledger.event("session_completed", result)
+            result["last_ledger_event_sha256"] = self.ledger.previous
+            write_new(self.root / "COMPLETED.json", canonical(result))
+            return 0
+        except BaseException as exc:
+            stopped = {"schema": "pft.physical-ce.transport-stop.v1", "status": "stopped",
+                "run_id": self.run_id, "error_type": type(exc).__name__,
+                "reason": str(exc) if isinstance(exc, Stopped) else "unexpected_exception_retained_without_retry",
+                "original_identity": self.current_identity, "original_keys": self.original_keys,
+                "pending_signal": PENDING_SIGNAL, "signal_handler_observations": PENDING_SIGNAL_COUNT,
+                "last_command_receipt": self.runner.last_receipt,
+                "cost": self.totals(), "automatic_retry": False, "automatic_cancellation": False,
+                "instruction": "Inspect this original identity read-only. Do not restart this output or invent a replacement job."}
+            self.ledger.event("session_stopped", stopped)
+            stopped["last_ledger_event_sha256"] = self.ledger.previous
+            write_new(self.root / "STOPPED.json", canonical(stopped))
+            return 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--science-root", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--transport-freeze-sha256", required=True)
+    parser.add_argument("--initial-deployment-receipt")
+    parser.add_argument("--initial-deployment-sha256")
+    args = parser.parse_args()
+    os.umask(0o077)
+    for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(signum, request_stop)
+    need(re.fullmatch("[A-Za-z0-9_-]{1,80}", args.run_id), "invalid_run_id")
+    root = safe_path(args.out)
+    # No existing output directory can be reused, including a crashed STARTED.
+    root.mkdir(mode=0o700, parents=False, exist_ok=False)
+    write_new(root / "STARTED.json", canonical({"schema": "pft.physical-ce.transport-start.v1",
+        "run_id": args.run_id, "pid": os.getpid(), "argv": sys.argv,
+        "unix_seconds": time.time(), "source_check_complete": False,
+        "transport_freeze_sha256": args.transport_freeze_sha256}))
+    try:
+        manifest = verify_manifest(HERE, args.transport_freeze_sha256, "TRANSPORT_SOURCE_FREEZE.json",
+                                   TRANSPORT_FILES, "pft.physical-ce.transport-source-freeze.v1")
+        protocol = parse_json(regular_bytes(HERE / "PROTOCOL.json", 32768))
+        need(protocol["scientific_freeze_sha256"] == SCIENCE_SHA
+             and Path(protocol["task_root"]) in root.parents, "unregistered_transport_output_or_science")
+        supervisor = Supervisor(root, safe_path(args.science_root), protocol, manifest,
+                                args.transport_freeze_sha256, args.run_id)
+        if args.initial_deployment_receipt or args.initial_deployment_sha256:
+            need(args.initial_deployment_receipt and args.initial_deployment_sha256, "deployment_pin_pair_required")
+            raw = regular_bytes(args.initial_deployment_receipt, 4194304)
+            need(sha(raw) == pin(args.initial_deployment_sha256), "deployment_receipt_hash_mismatch")
+            parse_json(raw)
+            write_new(root / "INITIAL_DEPLOYMENT.json", raw)
+            supervisor.external_deployment = {"path": str(root / "INITIAL_DEPLOYMENT.json"), "sha256": sha(raw),
+                                              "bytes": len(raw), "totals_not_automatically_combined": True}
+            supervisor.ledger.event("initial_deployment_attached", supervisor.external_deployment)
+        status = supervisor.execute()
+    except BaseException as exc:
+        if not (root / "STOPPED.json").exists():
+            write_new(root / "STOPPED.json", canonical({"status": "stopped_before_execution",
+                "error_type": type(exc).__name__, "reason": str(exc) if isinstance(exc, Stopped) else "startup_exception",
+                "automatic_retry": False, "out": str(root)}))
+        status = 2
+    print(json.dumps({"status": "completed" if status == 0 else "stopped", "out": str(root)}, sort_keys=True))
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
