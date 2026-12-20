@@ -6,6 +6,7 @@ case only. Neither pathway modifies old experiments or authorizes native serving
 
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -38,16 +39,19 @@ def select(gate, old, anchor, arm, order, p):
 def fit_case(p, seed, rho, root):
     root.mkdir()
     warm_start, warm_cpu = time.perf_counter(), time.process_time()
+    warm_thread = time.thread_time()
     common = defaultdict(int)
     warm = panel(p, seed, rho, 0, 0, "warmup", p["warmup_rows"])
     initial, receipt = propose(initial_pair(p, seed), warm, p, "warmup", common, warmup=True)
     old = panel(p, seed, rho, 0, 0, "old", p["gate_rows"])
     anchor = losses(sum(margins(initial, old, p, common, "initial_gate")), old["labels"])["nll"]
-    warm_cost = dict(common, wall_seconds=time.perf_counter() - warm_start, parent_cpu_seconds=time.process_time() - warm_cpu)
+    warm_cost = dict(common, wall_seconds=time.perf_counter() - warm_start, parent_cpu_seconds=time.process_time() - warm_cpu,
+                     thread_cpu_seconds=time.thread_time() - warm_thread)
     stream = [task for task in p["phases"] for _ in range(p["batches_per_phase"])]
     arms, sealed, traces = {}, [save_pair(root / "models", "initial", initial)], {}
     for arm in p["arms"]:
         start, cpu = time.perf_counter(), time.process_time()
+        thread_cpu = time.thread_time()
         owner = None if arm == "frozen" else StudyOwner(root / (arm + ".sqlite"), initial, p)
         meter = defaultdict(int) if owner is None else owner.meter
         current, history, rounds, online, events = initial, [], [], [], []
@@ -85,11 +89,28 @@ def fit_case(p, seed, rho, root):
                 owner.owner.close()
         traces[arm] = dict(events=events, pre_feedback_margins=online, costs=dict(meter),
                            retained_owner_rows=retained,
-                           wall_seconds=time.perf_counter() - start, parent_cpu_seconds=time.process_time() - cpu)
+                           wall_seconds=time.perf_counter() - start, parent_cpu_seconds=time.process_time() - cpu,
+                           thread_cpu_seconds=time.thread_time() - thread_cpu)
         arms[arm] = dict(history=history, rounds=rounds, online=online, meter=meter)
     write_json(root / "TRAINING_TRACE.json", dict(seed=seed, correlation=p["correlations"][rho],
                old_anchor=anchor, common_warmup_cost=warm_cost, warmup_receipt=receipt, arms=traces))
     return dict(seed=seed, rho=rho, initial=initial, arms=arms, models=sealed, root=root)
+
+
+def fit_cases(p, seeds, correlations, root, workers):
+    """Parallelize independent cases only; all cases return before confirmation."""
+    if type(workers) is not int or workers not in (1, 2):
+        raise ValueError("execution workers must be one or two")
+    keys = [(seed, rho) for seed in seeds for rho in correlations]
+    if len(set(keys)) != len(keys):
+        raise ValueError("duplicate case identities")
+    def fit(key):
+        seed, rho = key
+        return fit_case(p, seed, rho, root / f"{seed}-{rho}")
+    if workers == 1:
+        return [fit(key) for key in keys]
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        return list(executor.map(fit, keys))
 
 
 def confirm_case(case, p, seal_path):
@@ -147,7 +168,7 @@ def confirm_case(case, p, seal_path):
     return report
 
 
-def run(protocol, output, partition, smoke=False):
+def run(protocol, output, partition, smoke=False, workers=1):
     p = json.loads(protocol.read_text())
     if p["schema"] != "hepta.joint-continual-protocol.v1" or p["arms"] != ["frozen", "sequential", "joint"]:
         raise ValueError("unsupported frozen design")
@@ -175,10 +196,11 @@ def run(protocol, output, partition, smoke=False):
     correlations = [1] if smoke else list(range(len(p["correlations"])))
     write_json(root / "PROTOCOL.json", dict(protocol=p, protocol_sha256=hashlib.sha256(protocol.read_bytes()).hexdigest(),
                source_sha256=source, partition=partition, smoke=smoke, python=platform.python_version(), numpy=np.__version__,
-               confirmation_generated=False, seeds=selected_seeds, correlation_indices=correlations))
+               confirmation_generated=False, seeds=selected_seeds, correlation_indices=correlations,
+               execution_workers=workers))
     start, cpu = time.perf_counter(), time.process_time()
     try:
-        cases = [fit_case(p, seed, rho, root / f"{seed}-{rho}") for seed in selected_seeds for rho in correlations]
+        cases = fit_cases(p, selected_seeds, correlations, root, workers)
         seal = root / "SEALED_MODELS.json"
         write_json(seal, dict(cases=[dict(seed=c["seed"], rho=c["rho"], models=c["models"]) for c in cases], confirmation_generated=False))
         reports = [confirm_case(case, p, seal) for case in cases]
@@ -194,6 +216,8 @@ def run(protocol, output, partition, smoke=False):
                       seed_aggregates=aggregate, primary_mean_delta=float(np.mean([r["joint_minus_sequential"] for r in aggregate])),
                       inferential_claims=False, rsi_claim=False, native_adoption=False,
                       wall_seconds=time.perf_counter() - start, parent_cpu_seconds=time.process_time() - cpu,
+                      execution_workers=workers,
+                      cpu_accounting="top-level process CPU is aggregate; per-case/arm process-clock spans overlap when workers=2; thread CPU is separate",
                       cost_scope=p["cost_scope"], scope=p["scope"])
         write_json(root / "RESULT.json", result)
         return result
@@ -209,8 +233,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--partition", choices=("development", "confirmation"), required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
-    print(json.dumps(run(args.protocol, args.output, args.partition, args.smoke), allow_nan=False))
+    print(json.dumps(run(args.protocol, args.output, args.partition, args.smoke, args.workers), allow_nan=False))
 
 
 if __name__ == "__main__":

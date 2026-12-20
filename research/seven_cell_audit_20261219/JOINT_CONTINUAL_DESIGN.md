@@ -46,3 +46,21 @@ For batch size `n`, episode length `T`, GRU input/hidden/action/output widths `d
 At the frozen settings, each adapting arm executes 10 released-batch proposals, 80 MEM and 80 GRU update calls, 240 training examples per cell, 6,214,080 training dense MAC and 1,617,920 gate dense MAC per case. The primary denominator is the mean across phase boundaries, with introduced tasks and the two input families equally weighted within each phase; three correlation conditions are then equally weighted within each seed, and the eight confirmation seeds equally weighted. Neither the 24 conditions nor their repeated panels are 24 independent seed replications.
 
 The implemented study exercises existing numeric operators and research-owner transitions. It does not test learned routing, physical CellSplit, serving-session migration, HIA execution, general agent tasks, or RSI. Separate-process or hidden-custodian evaluation is not claimed.
+
+## Execution-only parallelism
+
+The optional `--workers 2` runs independent `(seed, correlation)` cases on two
+threads with one BLAS thread. Each case has its own random generators, models,
+SQLite owners and output directory. Within a case the original delayed-feedback
+order and every owner operation remain sequential. All training futures return
+before the combined seal is written or any confirmation labels are generated.
+The protocol, seeds, candidate budgets and statistical weights are unchanged.
+
+An actual two-case regression compares serial and parallel model identities,
+optimizer identities, gate decisions, pre-feedback margins, dense costs and
+retained owner counts. The regression uses development seeds and generates no
+confirmation panel. Per-case process-clock CPU spans overlap under concurrency;
+they must not be added or treated as isolated arm CPU. Thread CPU is reported
+separately, and top-level process CPU measures the aggregate process interval.
+The bounded cloud runner reserves time to archive partial evidence on a timeout;
+an incomplete case set cannot produce a completed scientific result.

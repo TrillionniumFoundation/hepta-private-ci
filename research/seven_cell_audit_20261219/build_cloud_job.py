@@ -11,17 +11,20 @@ import zipfile
 
 
 def build(output, suite, base_commit, runner_version="v2"):
-    if runner_version == "v1" and suite != "full":
-        raise ValueError("the historical v1 runner supports only the full suite")
-    if (runner_version == "v3") != (suite in ("continuation-owner", "continuation-development", "continuation-study")):
-        raise ValueError("the v3 runner requires a continuation suite")
+    allowed = {
+        "v1": ("full",), "v2": ("full", "owner"),
+        "v3": ("continuation-owner", "continuation-development", "continuation-study"),
+        "v4": ("parallel-development", "parallel-confirmation"),
+    }
+    if runner_version not in allowed or suite not in allowed[runner_version]:
+        raise ValueError("suite does not belong to the selected frozen runner")
     here = Path(__file__).resolve().parent
     root = here.parent.parent
     paths = [p for package in ("hepta_cells", "hepta_pred1")
              for p in (root / "scripts" / package).iterdir()
              if p.is_file() and not p.is_symlink()]
     paths += [here / "improvement_plan.json"]
-    if runner_version == "v3":
+    if runner_version in ("v3", "v4"):
         paths += [here / "joint_continual_protocol.json"]
     contents = {str(p.relative_to(root)): p.read_bytes() for p in sorted(paths)}
     manifest = dict(
@@ -40,7 +43,7 @@ def build(output, suite, base_commit, runner_version="v2"):
             archive.writestr(info, data)
     payload = lzma.compress(buffer.getvalue(), preset=9)
     digest = hashlib.sha256(payload).hexdigest()
-    runner_name = {"v1": "cloud_runner_v1.py", "v2": "cloud_runner.py", "v3": "cloud_runner_v3.py"}[runner_version]
+    runner_name = {"v1": "cloud_runner_v1.py", "v2": "cloud_runner.py", "v3": "cloud_runner_v3.py", "v4": "cloud_runner_v4.py"}[runner_version]
     runner = (here / runner_name).read_text()
     runner = runner.replace("__FROZEN_SOURCE_BASE64__", base64.b64encode(payload).decode())
     runner = runner.replace("__FROZEN_SOURCE_SHA256__", digest)
@@ -61,8 +64,8 @@ def build(output, suite, base_commit, runner_version="v2"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", choices=("full", "owner", "continuation-owner", "continuation-development", "continuation-study"), default="full")
-    parser.add_argument("--runner-version", choices=("v1", "v2", "v3"), default="v2")
+    parser.add_argument("--suite", choices=("full", "owner", "continuation-owner", "continuation-development", "continuation-study", "parallel-development", "parallel-confirmation"), default="full")
+    parser.add_argument("--runner-version", choices=("v1", "v2", "v3", "v4"), default="v2")
     parser.add_argument("--base-commit", default="b98332e42a15986c576b7adbdaf6bd53a10c4d65")
     args = parser.parse_args()
     build(args.output, args.suite, args.base_commit, args.runner_version)
