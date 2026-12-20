@@ -58,6 +58,12 @@ def main():
     adapter, policy = reference / "fd_transfer.adapter.o", reference / "fd_transfer.namespaced.o"
     exercise("pure", "pure", [pure], expected=(reference / "libcodex_hia_token_budget.a").read_bytes())
     exercise("fd", "fd", [adapter, policy], expected=(reference / "libcodex_hia_fd_transfer.a").read_bytes())
+    if "fd_sync" in json.loads((reference / "build.json").read_bytes())["platform_components"]:
+        sync_adapter, sync_policy = reference / "fd_sync.adapter.o", reference / "fd_sync.namespaced.o"
+        exercise("fd-sync", "fd", [sync_adapter, sync_policy],
+                 expected=(reference / "libcodex_hia_fd_sync.a").read_bytes())
+        exercise("fd-sync-mixed-policy", "fd", [adapter, sync_policy])
+        exercise("fd-sync-mixed-adapter", "fd", [sync_adapter, policy])
     bad_policy = args.output / "bad-policy.o"
     bad_policy.write_bytes(policy.read_bytes()[:-1])
     exercise("late-second-object-rejected", "fd", [adapter, bad_policy])

@@ -178,6 +178,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
     }
+    if std::env::var_os("CARGO_FEATURE_FD_SYNC").is_some() {
+        link_native_fd("fd_sync");
+    }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_EVENT").is_some() {
         link_native("learning_ledger_event");
     }
