@@ -221,6 +221,8 @@ pub use cognitive_ranker::cognitive_rank_context_digest_v1;
 pub use cognitive_ranker::cognitive_rank_evaluation_semantics_v1;
 pub use cognitive_ranker::cognitive_sensor_id;
 pub use cognitive_retrieval_context::CurrentMemoryRetrievalContext;
+pub use cognitive_retrieval_context::MemoryRetrievalEngramSource;
+pub use cognitive_retrieval_context::OwnerEngramRetrievalContext;
 pub use cognitive_retrieval_learning::CognitiveRetrievalLearningSink;
 pub use config::AgentdConfig;
 pub use config::AgentdIdentity;

@@ -62,6 +62,7 @@ pub(super) fn lease(expires_at: Instant) -> ContextPlanLeaseV1 {
         authenticated_receipt_digest: Digest32::of_bytes(b"authenticated"),
         request_binding_digest: Digest32::of_bytes(b"request"),
         retrieval_context_digest: Some(Digest32::of_bytes(b"retrieval")),
+        owner_engram_binding: None,
         ranker_policy_digest: Some(Digest32::of_bytes(b"ranker")),
         expires_at,
     }

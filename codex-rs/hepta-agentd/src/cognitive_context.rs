@@ -43,6 +43,8 @@ mod core;
 #[cfg(feature = "hia-native")]
 #[path = "cognitive_context_lease_native.rs"]
 mod lease_native;
+#[path = "cognitive_context_source.rs"]
+mod source;
 
 pub(crate) use core::CognitiveContextError;
 
@@ -172,6 +174,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         mut response,
         cut,
         retrieval_context_digest: prepared_retrieval_digest,
+        owner_engram_binding,
         learning,
     } = core::prepare_read(
         store,
@@ -185,11 +188,13 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     )
     .await?;
 
-    let retrieval_context_digest =
-        current_retrieval_digest(current_retrieval, owner, body_generation).await?;
-    if retrieval_context_digest != prepared_retrieval_digest {
-        return Err(CognitiveContextError::RetrievalContextUnavailable);
-    }
+    let current_retrieval_binding =
+        source::current_binding(current_retrieval, store, owner, body_generation).await?;
+    current_retrieval_binding.revalidate(source::RetrievalBinding {
+        digest: prepared_retrieval_digest,
+        owner_engram: owner_engram_binding,
+    })?;
+    let retrieval_context_digest = current_retrieval_binding.digest;
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
     // Request numbers restart in every AgentdClient. Only the serving owner
     // allocates the distinct observation identity shared by this read and ACK.
@@ -309,6 +314,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
             authenticated_receipt_digest,
             request_binding_digest,
             retrieval_context_digest,
+            owner_engram_binding,
             ranker_policy_digest,
             expires_at: context_plans
                 .clock
@@ -399,8 +405,9 @@ pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
 ) -> Result<PreparedCognitiveContextAcknowledgment<'host>, CognitiveContextError> {
     let plan = plan.ok_or_else(|| conflict("cognitive context final use requires a plan"))?;
-    let retrieval_context_digest =
-        current_retrieval_digest(current_retrieval, owner, body_generation).await?;
+    let current_retrieval_binding =
+        source::current_binding(current_retrieval, store, owner, body_generation).await?;
+    let retrieval_context_digest = current_retrieval_binding.digest;
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
     let registration = validate_plan_lease(
         context_plans,
@@ -414,6 +421,10 @@ pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
+    source::revalidate_owner_binding(
+        registration.owner_engram_binding,
+        current_retrieval_binding.owner_engram,
+    )?;
     let response = core::revalidate_with_retrieval_context(
         store,
         owner,
@@ -425,6 +436,7 @@ pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
         ranker,
         body_generation,
         current_retrieval,
+        registration.owner_engram_binding,
     )
     .await?;
     require_current_registration(context_plans, &registration)?;
@@ -498,26 +510,6 @@ fn request_binding_digest(
     push_optional_digest(&mut bytes, retrieval_context_digest);
     push_optional_digest(&mut bytes, ranker_policy_digest);
     Digest32::of_bytes(&bytes)
-}
-
-async fn current_retrieval_digest(
-    current: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
-    owner: &AgentId,
-    body_generation: u64,
-) -> Result<Option<Digest32>, CognitiveContextError> {
-    let Some(current) = current else {
-        return Ok(None);
-    };
-    let current = Arc::clone(current);
-    let owner = owner.clone();
-    let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    context
-        .validate()
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
-    Ok(Some(context.binding_digest()))
 }
 
 async fn current_ranker_policy_digest(
@@ -596,6 +588,7 @@ mod integrity_tests {
                 authenticated_receipt_digest: original.plan_receipt_digest.parse().unwrap(),
                 request_binding_digest: Digest32::of_bytes(b"request"),
                 retrieval_context_digest: None,
+                owner_engram_binding: None,
                 ranker_policy_digest: None,
                 expires_at: Instant::now() + Duration::from_secs(1),
             },

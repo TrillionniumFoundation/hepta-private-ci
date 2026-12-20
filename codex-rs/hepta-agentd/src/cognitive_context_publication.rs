@@ -47,6 +47,7 @@ pub(super) struct ContextPlanLeaseV1 {
     pub(super) authenticated_receipt_digest: Digest32,
     pub(super) request_binding_digest: Digest32,
     pub(super) retrieval_context_digest: Option<Digest32>,
+    pub(super) owner_engram_binding: Option<super::source::OwnerEngramBinding>,
     pub(super) ranker_policy_digest: Option<Digest32>,
     pub(super) expires_at: Instant,
 }
@@ -156,6 +157,7 @@ impl PreparedCognitiveContextPublication<'_> {
 
 #[derive(Debug)]
 pub(super) struct ValidatedContextPlanLease {
+    pub(super) owner_engram_binding: Option<super::source::OwnerEngramBinding>,
     pub(super) key: String,
     pub(super) publication: Arc<ContextPublication>,
     pub(super) expires_at: Instant,
@@ -664,6 +666,7 @@ pub(super) fn validate_plan_lease(
         }
     }
     Ok(ValidatedContextPlanLease {
+        owner_engram_binding: lease.owner_engram_binding,
         key,
         publication: Arc::clone(&registered.publication),
         expires_at: lease.expires_at,
