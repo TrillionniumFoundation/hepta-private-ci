@@ -2981,7 +2981,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "ExecServer descriptor forwarding, Inference capture-journal encoded append, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, and run-start journal reads and writes call the strict inherited-fd-transfer-v1 HIA implementation. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization, poisoning, publication and lifecycle; feature-gated nonce reservation I/O remains separate migration work.",
+      "production_entry": "ExecServer descriptor forwarding, Inference capture-journal encoded append, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, run-start journal reads and writes, and Supervisor bounded restart-journal staging writes after the existing file_write fault point call the strict inherited-fd-transfer-v1 HIA implementation. Rust retains descriptor admission and lifetime, locking, leases, seek, serialization, replay validation, synchronization, poisoning, publication and lifecycle; feature-gated nonce reservation I/O remains separate migration work.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
@@ -2996,6 +2996,11 @@
         {
           "package": "codex-hepta-learning-ledger",
           "path": "codex-rs/hepta-learning-ledger",
+          "link_feature": "fd-transfer"
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
           "link_feature": "fd-transfer"
         }
       ],
