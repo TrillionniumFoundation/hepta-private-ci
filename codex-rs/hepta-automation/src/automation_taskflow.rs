@@ -134,7 +134,7 @@ impl AutomationStore {
                     .is_none_or(|expires| expires <= now_ms)
                     && run
                         .generation
-                        .is_some_and(|generation| lease.lease_generation > generation) =>
+                        .is_some_and(|generation| current_fence.generation > generation) =>
             {
                 run = self
                     .claim_taskflow_run(&run.run_id, &current_fence, now_ms, lease_duration_ms)
