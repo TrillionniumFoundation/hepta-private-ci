@@ -163,7 +163,9 @@ async fn prepared_entry(fixture: &ManagedFixture) -> PreparedEntry {
 
 #[tokio::test]
 async fn managed_effect_entry_never_dispatches_before_bound_entered_cut_ack() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     fixture
         .peer
@@ -189,7 +191,9 @@ async fn managed_effect_entry_never_dispatches_before_bound_entered_cut_ack() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn managed_effect_entry_holds_exact_entered_cut_through_synchronous_channel_entry() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     let channel = entry.channel.clone();
     let (release, receive) = std::sync::mpsc::channel();
@@ -309,7 +313,9 @@ async fn managed_effect_entry_holds_exact_entered_cut_through_synchronous_channe
 
 #[tokio::test]
 async fn managed_effect_entry_cancelled_publication_never_replays_or_mints_rejection_proof() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     let channel = entry.channel.clone();
     let retained_queued = entry.queued.clone();
@@ -356,7 +362,9 @@ async fn managed_effect_entry_cancelled_publication_never_replays_or_mints_rejec
 
 #[tokio::test]
 async fn managed_effect_entry_revoked_after_current_ack_never_calls_channel() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     fixture
         .peer
@@ -386,7 +394,9 @@ async fn managed_effect_entry_known_final_use_rejections_release_lock_before_ori
     // The first clock read rejects claim; the third rejects verified use after
     // claim persisted. Both are original FinalUse pre-entry rejections.
     for expires_on_read in [1, 3] {
-        let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+        let fixture = ManagedFixture::new()
+            .await
+            .expect("original fixture initialization");
         let entry = prepared_entry(&fixture).await;
         let operation = entry.queued.occurrence_key.clone();
         entry.clock.reads.store(0, Ordering::SeqCst);
@@ -414,7 +424,9 @@ async fn managed_effect_entry_known_final_use_rejections_release_lock_before_ori
 
 #[tokio::test]
 async fn managed_effect_entry_rechecks_real_claim_expiry_after_synchronous_final_use_cost() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     let operation = entry.queued.occurrence_key.clone();
     let claim = fixture
@@ -453,7 +465,9 @@ async fn managed_effect_entry_rechecks_real_claim_expiry_after_synchronous_final
 
 #[tokio::test]
 async fn managed_effect_entry_revalidates_original_claim_chain_and_current_dispatch_event() {
-    let fixture = ManagedFixture::new().await.expect("original fixture initialization");
+    let fixture = ManagedFixture::new()
+        .await
+        .expect("original fixture initialization");
     let entry = prepared_entry(&fixture).await;
     let claim = fixture
         .writer
