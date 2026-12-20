@@ -41,6 +41,17 @@ class DependencyIntegrationTests(unittest.TestCase):
             root = Path(directory) / "closure"
             report = run(root)
             resumed = report["resume"]
+            joint = report["evaluation"]["joint"]
+            group = report["adoption"]["joint_adoption"]
+            self.assertTrue(joint["accepted"])
+            self.assertLess(joint["candidate"]["mean_nll"], joint["parent"]["mean_nll"])
+            self.assertLessEqual(joint["candidate"]["action_errors"], joint["parent"]["action_errors"])
+            self.assertEqual(group["qualification"]["evaluation_digest"], digest(joint))
+            self.assertEqual(joint["local_evaluation_digests"],
+                             {name: digest(report["evaluation"][name]) for name in ("mem", "pred")})
+            self.assertEqual(group["qualification"]["source_population_digest"], joint["source_snapshot"]["digest"])
+            self.assertEqual(set(group["checkpoints"]), {partition("mem").digest, partition("pred").digest})
+            self.assertEqual({row["population"]["logical_epoch"] for row in group["checkpoints"].values()}, {1})
             self.assertEqual(
                 (report["max_plastic_cells"], report["plastic_cells"]),
                 (2, ["mem", "pred"]),
@@ -102,6 +113,8 @@ class DependencyIntegrationTests(unittest.TestCase):
                 int(PROTOCOL["fresh_cue"] > 0),
             )
             with sqlite3.connect(root / "owner.sqlite") as db:
+                saved_groups = db.execute("SELECT receipt FROM group_adoptions").fetchall()
+                self.assertEqual([json.loads(row[0]) for row in saved_groups], [group])
                 self.assertEqual(
                     db.execute(
                         "SELECT count(*) FROM intents WHERE status='pending'"

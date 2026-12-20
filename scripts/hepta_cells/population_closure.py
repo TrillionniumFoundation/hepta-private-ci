@@ -30,6 +30,7 @@ from .component_types import (
 )
 from .deterministic import NumericAlgorithm, RuleVerifier, ToolCell, ToolReply
 from .lifecycle import CellOwner
+from .joint_closure import adopt_joint, evaluate_joint
 from .population import CellSpec, LINEAGES, PopulationPlan
 from .semantic import (
     CallableFeatureBackend,
@@ -498,6 +499,7 @@ def evaluation(root):
             "scope": "separate computation under same trusted host; not independent credentials or native authorization",
         }
         write_json(root / f"{cell_id}-evaluation.json", report)
+    evaluate_joint(root)
 
 
 def qualification(root, cell_id):
@@ -528,7 +530,9 @@ def evaluator_callback(root):
 def subprocess_stage(root, stage):
     env = {
         **os.environ,
-        "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
+        "PYTHONPATH": os.pathsep.join(filter(None, (
+            str(Path(__file__).resolve().parents[1]), os.environ.get("PYTHONPATH", ""),
+        ))),
         "OPENBLAS_NUM_THREADS": "1",
         "OMP_NUM_THREADS": "1",
     }
@@ -558,6 +562,9 @@ def subprocess_stage(root, stage):
     )
     if result.returncode:
         raise RuntimeError(result.stderr)
+    runtime = json.loads(result.stdout)
+    if runtime["numpy"] != np.__version__ or runtime["stage"] != stage:
+        raise RuntimeError("child stage dependency or execution identity differs")
 
 
 def run(root):
@@ -683,8 +690,8 @@ def run(root):
                 raise CellError(
                     "learning workflow did not settle within its original reservation"
                 )
+        write_json(root / "joint-source.json", owner.population_snapshot())
         subprocess_stage(root, "evaluate")
-        owner.qualify = evaluator_callback(root)
         negative, adoptions = {}, {}
         for name in ("mem", "pred"):
             candidate, approved = (
@@ -705,7 +712,14 @@ def run(root):
                 negative[name + ":unbound_qualification"] = True
             else:
                 raise AssertionError("unbound qualification was accepted")
-            adoptions[name] = owner.adopt(partition(name), candidate, approved)
+        joint_adoption = adopt_joint(root, owner)
+        adoptions = {name: joint_adoption["checkpoints"][partition(name).digest]
+                     for name in ("mem", "pred")}
+        # Separate single-cell authorization is used only for the existing
+        # explicit stale-run and rollback negative controls below.
+        owner.qualify = evaluator_callback(root)
+        for name in ("mem", "pred"):
+            approved = qualification(root, name)
             try:
                 owner.adopt(
                     partition(name, "stale:one"),
@@ -742,6 +756,7 @@ def run(root):
             root / "adoptions.json",
             {
                 "adoptions": adoptions,
+                "joint_adoption": joint_adoption,
                 "negative_controls": negative,
                 "learn_attempts": {
                     name: owner.attempts(partition("learn"), "propose:" + name)
@@ -762,8 +777,11 @@ def run(root):
         "resume": json.loads((root / "resume.json").read_text()),
         "adoption": json.loads((root / "adoptions.json").read_text()),
         "evaluation": {
-            name: json.loads((root / f"{name}-evaluation.json").read_text())
-            for name in ("mem", "pred")
+            "joint": json.loads((root / "joint-evaluation.json").read_text()),
+            **{
+                name: json.loads((root / f"{name}-evaluation.json").read_text())
+                for name in ("mem", "pred")
+            },
         },
         "elapsed_wall_s": time.perf_counter() - started,
         "parent_cpu_s": time.process_time() - cpu,
@@ -784,7 +802,8 @@ def run(root):
             "same-principal evaluator process is not cryptographic role isolation",
             "synthetic numeric task, not seven learned competencies",
             "no native daemon activation, physical CellSplit, or RSI",
-            "individual qualification and sequential adoption do not prove joint NDU benefit or provide atomic group adoption",
+            "joint held-out cue qualification and atomic SQLite adoption do not prove global NDU benefit or provide atomic group rollback",
+            "subsequent serving calls are not automatically pinned to one group version snapshot",
             "fresh same-task cue is not new-task-family generalization",
             "work units are not complete physical costs",
             "post-commit ACK exception is not arbitrary process-kill recovery",
@@ -917,3 +936,5 @@ if __name__ == "__main__":
     parser.add_argument("--stage", choices=("run", "evaluate", "resume"), default="run")
     args = parser.parse_args()
     {"run": run, "evaluate": evaluation, "resume": resume}[args.stage](args.output)
+    print(json.dumps({"stage": args.stage, "python": sys.version.split()[0],
+                      "numpy": np.__version__}, allow_nan=False))
