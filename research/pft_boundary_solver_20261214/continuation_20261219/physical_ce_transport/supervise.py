@@ -21,7 +21,7 @@ MODULE_CPU = time.process_time()
 PENDING_SIGNAL = None
 PENDING_SIGNAL_COUNT = 0
 HERE = Path(__file__).resolve().parent
-SCIENCE_SHA = "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd"
+SCIENCE_SHA = "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6"
 SCIENCE_FILES = {"PROTOCOL.json", "build_colab_task.py", "coordinator.py",
                  "owner_worker.py", "prepare_problem.py", "wire.py"}
 TRANSPORT_FILES = {"supervise.py", "verified_entry.py", "PROTOCOL.json"}
@@ -153,6 +153,26 @@ def verify_manifest(root, expected, name, files, schema):
 def bootstrap_argv(python, script, expected, args):
     return [str(python), "-I", "-B", "-X", "pycache_prefix=/dev/null",
             "-c", BOOTSTRAP, str(script), pin(expected), *map(str, args)]
+
+
+def verify_science_owner_registration(raw, expected_sha, protocol):
+    """Check the actual provision origin against frozen science before work."""
+    need(sha(raw) == pin(expected_sha), "scientific_protocol_hash_mismatch")
+    science = parse_json(raw)
+    key = protocol.get("provision_key")
+    need(isinstance(key, str) and bool(key), "missing_registered_provision_key")
+    owners = ["rog", "colab:" + key]
+    pairs = science.get("owner_pairs")
+    need(isinstance(pairs, list) and all(isinstance(pair, list) and len(pair) == 2
+         and all(isinstance(item, str) for item in pair) and len(set(pair)) == 2 for pair in pairs),
+         "scientific_owner_pair_schema")
+    need(set(owners) in [set(pair) for pair in pairs]
+         and science.get("colab_provision_key") == key,
+         "scientific_transport_owner_pair_mismatch")
+    return {"owner0": owners[0], "owner1": owners[1], "provision_key": key,
+            "scientific_protocol_sha256": sha(raw), "scientific_freeze_sha256": SCIENCE_SHA,
+            "logical_origin_equals_actual_provision": True,
+            "no_origin_alias_or_runtime_creation": True}
 
 
 def verify_zero_command_predecessor(stop_raw, ledger_raw, predecessor):
@@ -350,9 +370,9 @@ def verify_retired_queued_predecessor(raw, prior, protocol):
         get("PREDECESSOR_PREPARATION_STDERR.bin"), protocol["predecessor_failed_preparation_stop"])
     need(events[0].get("run_id") == prior["run_id"]
          and events[0].get("transport_freeze_sha256") == prior["transport_freeze_sha256"]
-         and events[0].get("scientific_freeze_sha256") == SCIENCE_SHA
+         and events[0].get("scientific_freeze_sha256") == pin(prior["scientific_freeze_sha256"])
          and events[1] == cost.get("initial_deployment_receipt") and events[2] == ancestor
-         and sha(canonical(events[3].get("science"))) == SCIENCE_SHA
+         and sha(canonical(events[3].get("science"))) == prior["scientific_freeze_sha256"]
          and sha(canonical(events[3].get("transport"))) == prior["transport_freeze_sha256"]
          and events[4] == protocol["predecessor_failed_preparation_stop"]["training_record"],
          "retired_predecessor_source_or_history_binding")
@@ -491,6 +511,154 @@ def verify_retired_queued_predecessor(raw, prior, protocol):
         "cancellation_sha256": sha(raw[prior["cancellation_file"]]),
         "scope": "fixed original queued zero-attempt job retired locally before claim/dispatch; "
                  "not a claim that an unknown remote process was killed; no old scientific response reused"}
+
+
+def verify_failed_controller_predecessor(raw, prior, protocol, retirement, registered):
+    """Admit only stopped v5 preparation/init, with no owner or cloud dispatch."""
+    need(set(raw) == set(prior["files"]), "failed_controller_evidence_set")
+    for name, spec in prior["files"].items():
+        need(len(raw[name]) == spec["bytes"] and sha(raw[name]) == pin(spec["sha256"]),
+             "failed_controller_evidence_hash_mismatch")
+    get = lambda name: raw[prior["relative_run"] + "/" + name]
+    stopped, started = parse_json(get("STOPPED.json")), parse_json(get("STARTED.json"))
+    lines = get("LEDGER.jsonl").splitlines(keepends=True)
+    kinds = ("supervisor_started", "initial_deployment_attached",
+        "predecessor_undispatched_job_retirement_verified", "registered_cpu_binding_verified",
+        "source_admission", "training_admission", "command_intent", "command_pid",
+        "command_result", "command_json", "prepared_problem", "command_intent",
+        "command_pid", "command_result", "session_stopped")
+    need(len(lines) == len(kinds), "failed_controller_ledger_extent")
+    previous, events = None, []
+    for index, line in enumerate(lines):
+        event = parse_json(line)
+        need(line == canonical(event) and event.get("schema") == "pft.physical-ce.transport-event.v1"
+             and event.get("sequence") == index and event.get("previous_sha256") == previous
+             and event.get("kind") == kinds[index], "failed_controller_ledger_chain")
+        previous = sha(line)
+        events.append(event["data"])
+    cost = stopped.get("cost", {})
+    need(stopped.get("schema") == "pft.physical-ce.transport-stop.v1"
+         and stopped.get("status") == "stopped" and stopped.get("error_type") == "Stopped"
+         and stopped.get("reason") == "command_failed" and stopped.get("run_id") == prior["run_id"]
+         and stopped.get("original_identity") == {} and stopped.get("original_keys") == []
+         and stopped.get("automatic_retry") is False and stopped.get("automatic_cancellation") is False
+         and stopped.get("pending_signal") is None and stopped.get("signal_handler_observations") == 0
+         and cost.get("local_commands") == 2 and cost.get("known_successful_cloud_jobs") == 0
+         and cost.get("sum_known_cloud_process_wall_seconds") == 0
+         and stopped.get("last_ledger_event_sha256") == previous
+         and events[-1] == {key: value for key, value in stopped.items() if key != "last_ledger_event_sha256"},
+         "failed_controller_known_stop_or_absence_not_proven")
+    need(started.get("schema") == "pft.physical-ce.transport-start.v1"
+         and started.get("run_id") == prior["run_id"]
+         and started.get("transport_freeze_sha256") == prior["transport_freeze_sha256"]
+         and started.get("source_check_complete") is False
+         and sha(canonical(started.get("argv"))) == prior["started_argv_sha256"]
+         and type(started.get("pid")) is int and started["pid"] > 0
+         and events[0].get("run_id") == prior["run_id"]
+         and events[0].get("transport_freeze_sha256") == pin(prior["transport_freeze_sha256"])
+         and events[0].get("scientific_freeze_sha256") == pin(prior["scientific_freeze_sha256"])
+         and events[1] == cost.get("initial_deployment_receipt")
+         and events[2] == retirement and events[3] == registered
+         and sha(canonical(events[4].get("science"))) == prior["scientific_freeze_sha256"]
+         and sha(canonical(events[4].get("transport"))) == prior["transport_freeze_sha256"]
+         and events[5] == protocol["predecessor_failed_preparation_stop"]["training_record"],
+         "failed_controller_source_or_ancestor_binding")
+    need(all(events[4].get("bootstrap_chain", {}).get(name, {}).get("sha256") == item["sha256"]
+             for name, item in protocol["runtime_bootstrap"].items()),
+         "failed_controller_runtime_source_binding")
+    results = []
+    for index, (start, stage) in enumerate(((6, "preparation"), (11, "controller_init"))):
+        call_id = "%04d_%s" % (index, stage)
+        intent, launched, result = events[start:start + 3]
+        folder = "commands/" + call_id
+        need(get(folder + "/RECEIPT.json") == canonical(result)
+             and get(folder + "/INTENT.json") == canonical(intent)
+             and result.get("call_id") == call_id and result.get("stage") == stage
+             and result.get("context") == {} and result.get("shell") is False
+             and result.get("cwd") == prior["run_path"] + "/" + folder
+             and result.get("limits") == prior["limits"]
+             and sha(canonical(result.get("argv"))) == prior["command_argv_sha256"][call_id]
+             and intent == {key: result.get(key) for key in
+                 ("argv", "call_id", "context", "cwd", "limits", "shell", "stage")}
+             and type(result.get("pid")) is int and result["pid"] > 0
+             and launched == {"argv": result["argv"], "call_id": call_id, "context": {},
+                              "pid": result["pid"], "process_group": result["pid"]},
+             "failed_controller_command_binding")
+        life = result.get("lifecycle", {})
+        group = life.get("group_before_reap", {})
+        need(result.get("state") == ("succeeded" if index == 0 else "failed")
+             and result.get("returncode") == index and result.get("reason") is None
+             and result.get("local_process_group_stopped") is True
+             and result.get("pending_signal") is None and result.get("signal_handler_observations") == 0
+             and life.get("returncode") == index and life.get("local_process_group_stopped") is True
+             and life.get("leader_reaped") is True and life.get("leader_held") is False
+             and life.get("errors") == [] and life.get("signals_sent") == []
+             and group.get("method") == "proc_scan_while_leader_unreaped"
+             and group.get("scan_complete") is True and group.get("running") is False
+             and group.get("members") == [{"pid": result["pid"], "state": "Z"}],
+             "failed_controller_known_command_stop_not_proven")
+        for stream in ("stdout", "stderr"):
+            payload = get(folder + "/" + stream + ".bin")
+            need(result.get(stream) == {"path": prior["run_path"] + "/" + folder + "/" + stream + ".bin",
+                 "bytes": len(payload), "sha256": sha(payload)}, "failed_controller_raw_stream_binding")
+        if index == 0:
+            need(get(folder + "/stderr.bin") == b"", "failed_controller_preparation_stderr")
+            value = parse_json(get(folder + "/stdout.bin"))
+            need(events[start + 3] == {"call_id": call_id, "value": value},
+                 "failed_controller_preparation_json_binding")
+        else:
+            need(get(folder + "/stdout.bin") == b""
+                 and get(folder + "/stderr.bin").endswith(b"ValueError: unregistered owner pair\n"),
+                 "failed_controller_error_not_exact")
+        results.append(result)
+    need(stopped.get("last_command_receipt") == results[-1]
+         and cost.get("sum_local_command_wall_seconds") == sum(r["cost"]["wall_seconds"] for r in results)
+         and cost.get("sum_local_command_cpu_seconds") == sum(
+             r["cost"]["cpu_user_seconds"] + r["cost"]["cpu_system_seconds"] for r in results)
+         and cost.get("local_command_stdout_bytes") == sum(r["stdout"]["bytes"] for r in results)
+         and cost.get("local_command_stderr_bytes") == sum(r["stderr"]["bytes"] for r in results),
+         "failed_controller_cost_binding")
+    problem_raw = get("problem/PROBLEM.json")
+    problem, preparation = parse_json(problem_raw), parse_json(get("problem/PREPARATION.json"))
+    core, proposal_raw = problem.get("context", {}), get("problem/Q_PROPOSAL.json")
+    proposal = parse_json(proposal_raw)
+    need(problem.get("schema") == "pft.physical-ce.problem.v1"
+         and problem.get("context_sha256") == sha(canonical(core))
+         and core.get("source_freeze_sha256") == prior["scientific_freeze_sha256"]
+         and core.get("source_training_sha256") == protocol["training_sha256"]
+         and core.get("calibration_loaded") is False and core.get("final_data_loaded") is False
+         and core.get("profile") == "distinct-prefix-train64-protection32-writable16"
+         and [core.get(key) for key in ("training_rows", "protection_rows", "classes", "features", "vocabulary")]
+             == [64, 32, 16, 128, 50304]
+         and value.get("problem_sha256") == sha(problem_raw) and value.get("alpha_solution_computed") is False
+         and preparation.get("problem_sha256") == sha(problem_raw)
+         and preparation.get("alpha_solution_computed") is False
+         and preparation.get("Q_proposal_artifact") == {"filename": "Q_PROPOSAL.json",
+             "bytes": len(proposal_raw), "sha256": sha(proposal_raw)}
+         and events[10].get("problem_sha256") == sha(problem_raw)
+         and events[10].get("inner_preparation") == preparation
+         and events[10].get("outer_process_cost") == results[0]["cost"],
+         "failed_controller_prepared_problem_binding")
+    need(proposal.get("schema") == "pft.physical-ce.q-proposal.v2"
+         and proposal.get("source_freeze_sha256") == prior["scientific_freeze_sha256"]
+         and proposal.get("source_training_sha256") == protocol["training_sha256"]
+         and proposal.get("status") == "accepted_refinement" and proposal.get("accepted_iteration") == 1
+         and proposal.get("quality_based_selection") is False and proposal.get("alpha_solution_computed") is False
+         and [item.get("passes_original_dense_F64_absolute_gate") for item in proposal.get("trace", [])]
+             == [False, True], "failed_controller_proposal_record_binding")
+    for owner in ("0", "1"):
+        packet = events[10].get("packets", {}).get(owner, {})
+        need({key: packet.get(key) for key in ("sha256", "bytes")} == problem.get("packets", {}).get(owner)
+             and packet.get("path") == prior["run_path"] + "/problem/owner_" + owner + ".npz",
+             "failed_controller_packet_identity_binding")
+    return {"run_id": prior["run_id"], "stop_sha256": sha(get("STOPPED.json")),
+        "ledger_sha256": sha(get("LEDGER.jsonl")), "ledger_events": len(kinds), "local_commands": 2,
+        "original_identity": {}, "original_keys": [], "known_successful_cloud_jobs": 0,
+        "owner_evaluations": 0, "known_exit_codes": [0, 1], "all_local_process_groups_stopped": True,
+        "prepared_problem_sha256": sha(problem_raw), "prepared_problem_or_packets_reused": False,
+        "prior_cost": cost, "prior_cost_is_separate_from_new_run": True, "registered_binding_unchanged": True,
+        "scope": "fixed v5 preparation success followed by known init registration failure; no round, owner, cloud key or job was dispatched; new version does not replay or resume it"}
+
 
 
 def verify_registered_cpu_binding(create_raw, bind_raw, spec, protocol, predecessor_admission):
@@ -1022,9 +1190,11 @@ class Supervisor:
         require_running()
         self.sources()
         prior = self.protocol["retired_queued_predecessor"]
+        failed = self.protocol["failed_controller_predecessor"]
         need(self.run_id == self.protocol["registered_run_id"]
              and str(self.root) == self.protocol["registered_output"]
-             and self.run_id != prior["run_id"] and str(self.root) != prior["run_path"],
+             and self.run_id not in (prior["run_id"], failed["run_id"])
+             and str(self.root) not in (prior["run_path"], failed["run_path"]),
              "predecessor_run_or_output_reuse")
         evidence_root = safe_path(prior["evidence_root"])
         raw = {}
@@ -1039,15 +1209,33 @@ class Supervisor:
         bind_raw = regular_bytes(Path(registered["bind"]["path"]), 32768)
         registered_admission = verify_registered_cpu_binding(create_raw, bind_raw,
             registered, self.protocol, admission)
+        failed_root = safe_path(failed["evidence_root"])
+        failed_raw = {}
+        for filename in failed["files"]:
+            relative = Path(filename)
+            need(not relative.is_absolute() and ".." not in relative.parts,
+                 "failed_controller_evidence_path_unsafe")
+            failed_raw[filename] = regular_bytes(failed_root / relative, 1048576)
+        failed_admission = verify_failed_controller_predecessor(failed_raw, failed,
+            self.protocol, admission, registered_admission)
+        owner_registration = verify_science_owner_registration(
+            regular_bytes(self.science_root / "PROTOCOL.json", 262144),
+            self.science["files"]["PROTOCOL.json"], self.protocol)
         self.registered_binding = registered_admission["binding"]
         for filename, payload in raw.items():
             target = self.root / "PREDECESSOR_V4_EVIDENCE" / filename
+            target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            write_new(target, payload)
+        for filename, payload in failed_raw.items():
+            target = self.root / "PREDECESSOR_V5_EVIDENCE" / filename
             target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             write_new(target, payload)
         write_new(self.root / "REGISTERED_CPU_CREATE.json", create_raw)
         write_new(self.root / "REGISTERED_CPU_BIND.json", bind_raw)
         self.ledger.event("predecessor_undispatched_job_retirement_verified", admission)
         self.ledger.event("registered_cpu_binding_verified", registered_admission)
+        self.ledger.event("predecessor_failed_controller_stop_verified", failed_admission)
+        self.ledger.event("science_owner_registration_verified", owner_registration)
         self.ledger.event("source_admission", {"science": self.science, "transport": self.transport_manifest,
             "bootstrap_chain": self.cli_source(), "local_interpreter": file_record(Path(self.local_python), 134217728)})
         training = file_record(Path(self.protocol["training_path"]), 9389444)

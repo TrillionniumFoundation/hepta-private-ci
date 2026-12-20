@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import types
 
-SCIENCE_FREEZE = "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd"
+SCIENCE_FREEZE = "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6"
 SOURCE_NAMES = {"PROTOCOL.json", "build_colab_task.py", "coordinator.py",
                 "owner_worker.py", "prepare_problem.py", "wire.py"}
 
