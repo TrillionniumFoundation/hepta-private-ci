@@ -1,0 +1,104 @@
+{
+  "all_participants_and_splits_reported": true,
+  "all_six_pairs": true,
+  "arms": [
+    "warm_frozen",
+    "conditional_nll",
+    "ndu_self_normalized",
+    "ndu_unbiased_m"
+  ],
+  "comparison_scope": "Previously scored public development cohort. Old train/calibration/sealed_test target names retain their historical labels; none is a new blind or untouched test.",
+  "cost_reporting": [
+    "train/eval actor final wall separately; both allocations/setup included",
+    "sampled input/output tokens and frozen-backbone forward calls/input tokens",
+    "teacher feature cache physical cost once, reused adapter exposure and backward/update cost separately",
+    "shared prep, dependency/model load, parameter hashes, checkpoint/archive/journal overhead retained",
+    "nested subsets not added twice; final archive included in final actor wall",
+    "unrecorded process CPU/currency/GPU-active/release-queue time null; no zero imputation"
+  ],
+  "empirical_ce": "-log(mean(exp(-2*(Q-eta*T))))/2 across actual outputs, not exact Qwen-law CE and not average of per-context CEs.",
+  "eval_outputs": 384,
+  "failure_policy": "Fail admission on identity mismatch or incomplete phase, retain explicit failure without selecting complete cases or imputing missing outputs. No model rerun, resampling, new checkpoint selection, retuning or target-dependent changes.",
+  "freeze_policy": "Freeze scoring source and this plan externally before new training if feasible. Preserve actual timestamps/commit and do not infer first-output precedence from a local file time. Execute only after all eval outputs are externally retained.",
+  "identity_admission": [
+    "frozen source bundle and all scorer source identities",
+    "external train/eval artifact-manifest and output-seal hashes",
+    "all 22 train and 20 eval original artifacts",
+    "same public input selection and cohort order",
+    "same fixed base-model bytes before/after each phase",
+    "all four exact final adapter files and independent tensor-state digests",
+    "phase2 binding to externally retained phase1 commit and deterministic materialized source",
+    "640 actual raw token-byte reconstructions, FSA support hashes, EOS, counts, seeds and step-logq observations",
+    "full cost ledger and exact final actor stdout identities before opening evaluation labels"
+  ],
+  "inputs_per_arm": 96,
+  "interpretation_limits": [
+    "single initialization, fixed short training schedule, one actual eval draw per input/arm",
+    "raw preclip M estimator unbiased under ideal stated on-policy group law; clipping/Adam update not unbiased",
+    "same update/context schedule is not equal compute",
+    "fixed arm order is not randomized speed comparison",
+    "no direct v2/v3 superiority comparison because sampling law differs",
+    "output adapter training only, no encoder/backbone/multimodal/dynamic-portfolio optimality claim"
+  ],
+  "metric_verification": "Independent full-matrix and two-row byte edit dynamic programs, direct missing-position counts, 80-digit Decimal CE checked against float64 formula.",
+  "per_split_inputs": 32,
+  "primary_contrasts": [
+    [
+      "ndu_self_normalized",
+      "conditional_nll"
+    ],
+    [
+      "ndu_unbiased_m",
+      "conditional_nll"
+    ]
+  ],
+  "primary_quality": [
+    "raw-mask validity",
+    "missing-character accuracy",
+    "exact-caption accuracy",
+    "rho=2 empirical CE of missing accuracy with fee=0"
+  ],
+  "public_reference_labels": "Existing EPIC public annotations with original source hashes and CC BY-NC attribution in conditional_bridge_20261219/reproduction; no reference target text exported in score tables.",
+  "schema": "hepta.ndu.neural384-independent-scoring-plan.v1",
+  "secondary_quality": [
+    "byte edit distance",
+    "1-byte_edit/max(1,output_bytes,target_bytes)",
+    "visible-character accuracy",
+    "exact raw/token identity across arms"
+  ],
+  "teacher_feature_paths": 32,
+  "training_audit": [
+    "only original 32 train labels",
+    "exact 4-context-with-replacement schedules and fresh 2 paths per group per NDU step",
+    "128 paths per NDU arm; no update within any eight-path batch",
+    "independently reconstruct all rewards and SN/LOO-M coefficients; M uses direct leave-one-out expression",
+    "complete path logq includes EOS; compare logged sample logq and surrogate",
+    "initial-to-warm and warm-to-last checkpoint digest chains",
+    "56 Adam steps and four fresh-state creation events",
+    "raw gradient norms, clipping, zero-gradient and unchanged-parameter events all retained"
+  ],
+  "training_audit_limits": "No neural model or backward is reexecuted. Full logits are not exported, so normalizer numerical values and actual gradient tensors are not independently recomputed. Source, support, coefficients, score observations, hashes and logs are audited; this is not a convergence proof.",
+  "training_rollouts": 256,
+  "training_updates": 56,
+  "utility_sensitivity": {
+    "quality": [
+      "missing_accuracy",
+      "byte_edit_quality"
+    ],
+    "rho": [
+      2
+    ],
+    "token_basis": [
+      "output_tokens_including_EOS",
+      "input_plus_output_tokens_including_EOS"
+    ],
+    "token_fee": [
+      "0",
+      "1/256",
+      "1/64"
+    ],
+    "token_fee_is_money_or_seconds": false,
+    "training_cost_amortized_into_rewards": false
+  },
+  "warm_baseline": "warm_frozen has shared 8 NLL warmup updates; not raw pretrained Qwen. Continuations each start from the same warm tensors with fresh Adam and 16 fixed updates."
+}
