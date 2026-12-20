@@ -180,12 +180,22 @@ fn parse_frontmatter(
         if key.is_empty() {
             continue;
         }
-        frontmatter.insert(
-            key.to_string(),
-            value
-                .map(FrontmatterValue::Scalar)
-                .unwrap_or(FrontmatterValue::Other),
-        );
+        // Distinct YAML keys can become the same application key after trim.
+        // Reject the whole document rather than choose a name or permission.
+        if frontmatter
+            .insert(
+                key.to_string(),
+                value
+                    .map(FrontmatterValue::Scalar)
+                    .unwrap_or(FrontmatterValue::Other),
+            )
+            .is_some()
+        {
+            return (
+                BTreeMap::new(),
+                Some(format!("duplicate normalized frontmatter key: {key}")),
+            );
+        }
     }
 
     (frontmatter, None)
