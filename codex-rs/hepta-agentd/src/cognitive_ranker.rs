@@ -53,6 +53,23 @@ pub trait CurrentCognitiveRegistry: Send + Sync {
     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String>;
 }
 
+/// The existing artifact owner's read-only store supplies the real registry.
+/// Construction retains its independently admitted head floor and trust; each
+/// call reacquires signed CURRENT without opening another writer. Agentd uses
+/// the original Ledger millisecond clock on both sides of that read.
+impl CurrentCognitiveRegistry for codex_hepta_learning_artifacts::ArtifactOwnerCurrentReaderV1 {
+    fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+        self.current_registry_view_with_clock(|| {
+            codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+                std::time::SystemTime::now(),
+            )
+            .map(codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::ledger_unix_millis)
+            .map_err(|_| codex_hepta_learning_artifacts::ArtifactOwnerHostError::CurrentHeadContext)
+        })
+        .map_err(|error| error.to_string())
+    }
+}
+
 #[cfg(test)]
 pub(crate) fn verified_fixture_current_view(
     snapshot: File,
@@ -640,3 +657,7 @@ mod metric_tests {
 #[cfg(test)]
 #[path = "cognitive_ranker_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_registry_owner_tests.rs"]
+mod current_owner_tests;
