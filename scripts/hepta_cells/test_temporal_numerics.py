@@ -104,9 +104,7 @@ class TemporalNumericsTests(unittest.TestCase):
                 for key in original[1]:
                     np.testing.assert_array_equal(original[1][key], shifted[1][key])
                 gradient = original[1]["by"]
-                self.assertLessEqual(
-                    abs(gradient.sum()), np.max(abs(gradient)) * 1e-15
-                )
+                self.assertLessEqual(abs(gradient.sum()), np.max(abs(gradient)) * 1e-15)
 
     def test_weighted_partial_labels_and_zero_weight_row_match_oracle(self):
         for kind in (*KINDS, "cfc"):
@@ -135,9 +133,7 @@ class TemporalNumericsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "logit range"):
                     coarsened_nll_and_gradient([[1e308, -1e308]], allowed)
         # A large common offset is harmless when its differences are finite.
-        loss, gradient = coarsened_nll_and_gradient(
-            [[1e308, 1e308]], [[True, False]]
-        )
+        loss, gradient = coarsened_nll_and_gradient([[1e308, 1e308]], [[True, False]])
         self.assertEqual(loss, float(np.log(2.0)))
         np.testing.assert_array_equal(gradient, [[-0.5, 0.5]])
 
@@ -164,9 +160,7 @@ class TemporalNumericsTests(unittest.TestCase):
                 self.assertEqual(model.steps, steps)
                 for group, arrays in before.items():
                     for key, value in arrays.items():
-                        np.testing.assert_array_equal(
-                            getattr(model, group)[key], value
-                        )
+                        np.testing.assert_array_equal(getattr(model, group)[key], value)
 
     def test_real_temporal_proposal_keeps_parent_and_updates_both_tail_logits(self):
         for kind in ("gru", "diag_ssm", "cfc"):

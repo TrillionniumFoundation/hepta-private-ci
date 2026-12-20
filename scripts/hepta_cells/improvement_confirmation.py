@@ -49,8 +49,9 @@ class ConfirmationDesign:
 
 def freeze_confirmation_design(plan, arms, promoted_program_digest):
     """Bind the actual validation-selected program before confirmation exists."""
-    seeds, families = tuple(plan["confirmation_seeds"]), tuple(
-        plan["confirmation_families"]
+    seeds, families = (
+        tuple(plan["confirmation_seeds"]),
+        tuple(plan["confirmation_families"]),
     )
     residuals = tuple(plan["confirmation_residuals"])
     if (
@@ -136,7 +137,9 @@ def summarize_confirmation(results, design):
             ):
                 raise ValueError("finite raw MSE and bounded recorded cost required")
             identity = (
-                row["directory"], row["initial_digest"], row["initial_checkpoint_sha256"]
+                row["directory"],
+                row["initial_digest"],
+                row["initial_checkpoint_sha256"],
             )
             if any(type(value) is not str or not value for value in identity):
                 raise ValueError("confirmation case identity is incomplete")
@@ -163,7 +166,8 @@ def summarize_confirmation(results, design):
         for family in design.families:
             key = seed, family
             old, new, plain = (
-                rows[key, arm] for arm in ("parent", design.primary_arm, "ordinary_search")
+                rows[key, arm]
+                for arm in ("parent", design.primary_arm, "ordinary_search")
             )
             member = dict(
                 seed=seed,

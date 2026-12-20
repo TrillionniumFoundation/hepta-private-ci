@@ -530,9 +530,15 @@ def evaluator_callback(root):
 def subprocess_stage(root, stage):
     env = {
         **os.environ,
-        "PYTHONPATH": os.pathsep.join(filter(None, (
-            str(Path(__file__).resolve().parents[1]), os.environ.get("PYTHONPATH", ""),
-        ))),
+        "PYTHONPATH": os.pathsep.join(
+            filter(
+                None,
+                (
+                    str(Path(__file__).resolve().parents[1]),
+                    os.environ.get("PYTHONPATH", ""),
+                ),
+            )
+        ),
         "OPENBLAS_NUM_THREADS": "1",
         "OMP_NUM_THREADS": "1",
     }
@@ -713,8 +719,10 @@ def run(root):
             else:
                 raise AssertionError("unbound qualification was accepted")
         joint_adoption = adopt_joint(root, owner)
-        adoptions = {name: joint_adoption["checkpoints"][partition(name).digest]
-                     for name in ("mem", "pred")}
+        adoptions = {
+            name: joint_adoption["checkpoints"][partition(name).digest]
+            for name in ("mem", "pred")
+        }
         # Separate single-cell authorization is used only for the existing
         # explicit stale-run and rollback negative controls below.
         owner.qualify = evaluator_callback(root)
@@ -936,5 +944,13 @@ if __name__ == "__main__":
     parser.add_argument("--stage", choices=("run", "evaluate", "resume"), default="run")
     args = parser.parse_args()
     {"run": run, "evaluate": evaluation, "resume": resume}[args.stage](args.output)
-    print(json.dumps({"stage": args.stage, "python": sys.version.split()[0],
-                      "numpy": np.__version__}, allow_nan=False))
+    print(
+        json.dumps(
+            {
+                "stage": args.stage,
+                "python": sys.version.split()[0],
+                "numpy": np.__version__,
+            },
+            allow_nan=False,
+        )
+    )

@@ -18,8 +18,12 @@ def fixture(seeds=(41,)):
         confirmation_residuals=[0.25, 0.75],
         inner_mac_cap=2000,
     )
-    pins = dict(parent="parent-program", generation1="first-program",
-                generation2="second-program", ordinary_search="first-program")
+    pins = dict(
+        parent="parent-program",
+        generation1="first-program",
+        generation2="second-program",
+        ordinary_search="first-program",
+    )
     arms = {arm: dict(program_digest=pins[arm]) for arm in ARMS}
     rows = []
     for index, seed in enumerate(seeds):
@@ -28,23 +32,30 @@ def fixture(seeds=(41,)):
             for arm in ARMS:
                 selected = arm in ("generation1", "ordinary_search")
                 # Seed one has mean delta -2; seed two has mean delta +2.
-                delta = (family_index * 2 if index else -family_index - 1)
-                rows.append(dict(
-                    seed=seed, family=family,
-                    residual=plan["confirmation_residuals"][index % 2],
-                    partition="confirmation", directory=case,
-                    initial_digest=f"initial:{case}",
-                    initial_checkpoint_sha256=f"checkpoint:{case}",
-                    fit=dict(
-                        label=arm, program_digest=pins[arm],
+                delta = family_index * 2 if index else -family_index - 1
+                rows.append(
+                    dict(
+                        seed=seed,
+                        family=family,
+                        residual=plan["confirmation_residuals"][index % 2],
+                        partition="confirmation",
+                        directory=case,
                         initial_digest=f"initial:{case}",
-                        selected_digest=f"{pins[arm]}:{case}",
-                        dense_mac_used=1000 - 100 * (family_index + 1)
-                        if selected else 1000,
-                    ),
-                    metrics={"B": {"observed_mse": 10.0 + delta
-                                   if selected else 10.0}},
-                ))
+                        initial_checkpoint_sha256=f"checkpoint:{case}",
+                        fit=dict(
+                            label=arm,
+                            program_digest=pins[arm],
+                            initial_digest=f"initial:{case}",
+                            selected_digest=f"{pins[arm]}:{case}",
+                            dense_mac_used=1000 - 100 * (family_index + 1)
+                            if selected
+                            else 1000,
+                        ),
+                        metrics={
+                            "B": {"observed_mse": 10.0 + delta if selected else 10.0}
+                        },
+                    )
+                )
     return plan, arms, rows
 
 
@@ -54,10 +65,17 @@ class ConfirmationTests(unittest.TestCase):
         design = freeze_confirmation_design(plan, arms, "first-program")
         paired, summary = summarize_confirmation(rows, design)
         self.assertEqual([r["mse_delta"] for r in paired], [-1.0, -2.0, -3.0])
-        self.assertEqual(summary["seed_aggregates"], [dict(
-            seed=41, family_count=3, mean_raw_mse_delta=-2.0,
-            mean_saved_dense_mac=200.0,
-        )])
+        self.assertEqual(
+            summary["seed_aggregates"],
+            [
+                dict(
+                    seed=41,
+                    family_count=3,
+                    mean_raw_mse_delta=-2.0,
+                    mean_saved_dense_mac=200.0,
+                )
+            ],
+        )
         self.assertEqual(summary["independent_seed_groups"], 1)
         self.assertEqual(summary["paired_family_cases"], 3)
         self.assertEqual(summary["status"], "DESCRIPTIVE_ONLY")
@@ -70,15 +88,23 @@ class ConfirmationTests(unittest.TestCase):
         self.assertEqual(summary["mean_seed_raw_mse_delta"], 0.0)
         self.assertEqual(summary["mean_seed_saved_dense_mac"], 200.0)
         self.assertEqual(summary["independent_seed_groups"], 2)
-        self.assertEqual(summary["ordinary_control"], dict(
-            same_program=True, same_candidate_models=True, same_case_mse=True,
-            same_case_dense_mac=True, equivalent_on_recorded_confirmation=True,
-        ))
+        self.assertEqual(
+            summary["ordinary_control"],
+            dict(
+                same_program=True,
+                same_candidate_models=True,
+                same_case_mse=True,
+                same_case_dense_mac=True,
+                equivalent_on_recorded_confirmation=True,
+            ),
+        )
         changed = deepcopy(rows)
         changed[3]["metrics"]["B"]["observed_mse"] += 1.0
         _, summary = summarize_confirmation(changed, design)
         self.assertFalse(summary["ordinary_control"]["same_case_mse"])
-        self.assertFalse(summary["ordinary_control"]["equivalent_on_recorded_confirmation"])
+        self.assertFalse(
+            summary["ordinary_control"]["equivalent_on_recorded_confirmation"]
+        )
 
     def test_missing_arm_missing_family_and_duplicate_case_are_rejected(self):
         plan, arms, rows = fixture()
@@ -98,11 +124,17 @@ class ConfirmationTests(unittest.TestCase):
         with self.assertRaises(FrozenInstanceError):
             design.primary_arm = "generation2"
         _, summary = summarize_confirmation(rows, design)
-        self.assertEqual(summary["design"]["primary_comparison"], dict(
-            candidate_arm="generation1", candidate_program_digest="first-program",
-            reference_arm="parent", reference_program_digest="parent-program",
-            selection_source="meta_validation", frozen_before_confirmation=True,
-        ))
+        self.assertEqual(
+            summary["design"]["primary_comparison"],
+            dict(
+                candidate_arm="generation1",
+                candidate_program_digest="first-program",
+                reference_arm="parent",
+                reference_program_digest="parent-program",
+                selection_source="meta_validation",
+                frozen_before_confirmation=True,
+            ),
+        )
         self.assertEqual(summary["mean_seed_raw_mse_delta"], -2.0)
 
     def test_different_program_initial_state_or_recorded_budget_is_rejected(self):

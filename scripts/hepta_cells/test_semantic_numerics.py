@@ -237,13 +237,14 @@ class SemanticNumericsTests(unittest.TestCase):
             )
         )
         cell = SemanticCell(
-            "mem", binding, LocalHead([[1e160]], [0.0]), LocalObjective("mse", 1, "value")
+            "mem",
+            binding,
+            LocalHead([[1e160]], [0.0]),
+            LocalObjective("mse", 1, "value"),
         )
         before = cell.digest
         with self.assertRaises(SemanticTrainingError) as raised:
-            pool.train_candidate(
-                cell, [np.asarray([1.0])], [[0.0]], learning_rate=0.25
-            )
+            pool.train_candidate(cell, [np.asarray([1.0])], [[0.0]], learning_rate=0.25)
         receipt = raised.exception.receipt
         self.assertEqual(receipt["status"], "failed")
         self.assertEqual(receipt["completed_steps"], 0)
@@ -262,7 +263,10 @@ class SemanticNumericsTests(unittest.TestCase):
             )
         )
         cell = SemanticCell(
-            "mem", binding, LocalHead([[1e154]], [0.0]), LocalObjective("mse", 1, "value")
+            "mem",
+            binding,
+            LocalHead([[1e154]], [0.0]),
+            LocalObjective("mse", 1, "value"),
         )
         before = cell.digest
         candidate = pool.train_candidate(

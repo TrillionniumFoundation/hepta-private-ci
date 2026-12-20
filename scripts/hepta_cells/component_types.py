@@ -219,7 +219,9 @@ class GroupQualification:
             raise CellError("group qualification requires two or three members")
         for member in self.members:
             if type(member) is not tuple or len(member) != 3:
-                raise CellError("group member must bind partition, source and candidate")
+                raise CellError(
+                    "group member must bind partition, source and candidate"
+                )
             for value in member:
                 _hex(value)
         if self.members != tuple(sorted(self.members)) or len(

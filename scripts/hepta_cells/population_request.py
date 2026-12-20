@@ -24,6 +24,7 @@ class PopulationRequestPort:
 
     def __init__(self, owner, load_component):
         from .population_session import PopulationSessions
+
         self.sessions = PopulationSessions(owner, load_component)
 
     def handle(self, request):
@@ -38,7 +39,11 @@ class PopulationRequestPort:
             "step": {"cell_id", "step_id", "payload"},
             "reconcile": {"cell_id", "step_id"},
         }
-        if type(operation) is not str or operation not in extra or set(request) != common | extra[operation]:
+        if (
+            type(operation) is not str
+            or operation not in extra
+            or set(request) != common | extra[operation]
+        ):
             raise CellError("population request fields differ from the operation")
         if operation in ("step", "reconcile"):
             _token(request["cell_id"])
@@ -51,12 +56,17 @@ class PopulationRequestPort:
             )
         else:
             session = self.sessions.resume(request["request_id"])
-        if (type(session.payload) is not dict or set(session.payload) != {"schema", "input"}
-                or session.payload["schema"] != INPUT_SCHEMA):
+        if (
+            type(session.payload) is not dict
+            or set(session.payload) != {"schema", "input"}
+            or session.payload["schema"] != INPUT_SCHEMA
+        ):
             raise CellError("session belongs to a different request protocol")
         reply = dict(
-            schema="hepta.population-request-reply.v1", request_id=request["request_id"],
-            operation=operation, session_digest=session.snapshot["session_digest"],
+            schema="hepta.population-request-reply.v1",
+            request_id=request["request_id"],
+            operation=operation,
+            session_digest=session.snapshot["session_digest"],
         )
         if operation in ("open", "resume"):
             reply.update(snapshot=session.snapshot, input=session.payload)
@@ -99,19 +109,32 @@ class NumericReferenceArtifacts:
         if name == "perc":
             return semantic("perc", np.eye(2), np.zeros(2))
         if name == "ctrl":
-            return NumericAlgorithm("dot", digest("frozen sum of MEM/PRED logit margins"))
+            return NumericAlgorithm(
+                "dot", digest("frozen sum of MEM/PRED logit margins")
+            )
         if name == "verify":
-            return RuleVerifier([
-                {"field": "action", "op": "member", "values": [0, 1]},
-                {"field": "action_partition", "op": "required"},
-                {"field": "action_request", "op": "required"},
-            ], digest("bounded binary local action bound to one operation"))
+            return RuleVerifier(
+                [
+                    {"field": "action", "op": "member", "values": [0, 1]},
+                    {"field": "action_partition", "op": "required"},
+                    {"field": "action_request", "op": "required"},
+                ],
+                digest("bounded binary local action bound to one operation"),
+            )
         if name == "act":
-            return ToolCell("closure:act", digest("local verified action ledger"),
-                            WorkflowPort(self.root, "act"), digest("act-v1"))
+            return ToolCell(
+                "closure:act",
+                digest("local verified action ledger"),
+                WorkflowPort(self.root, "act"),
+                digest("act-v1"),
+            )
         if name == "learn":
-            return ToolCell("closure:learn", digest(["candidate-only-workflow", PROTOCOL]),
-                            WorkflowPort(self.root, "learn"), digest("learn-v1"))
+            return ToolCell(
+                "closure:learn",
+                digest(["candidate-only-workflow", PROTOCOL]),
+                WorkflowPort(self.root, "learn"),
+                digest("learn-v1"),
+            )
         raise CellError("cell is not part of the numeric reference profile")
 
 
@@ -144,7 +167,9 @@ def main(argv=None):
                 request = json.loads(raw, object_pairs_hook=_unique_object)
                 reply = dict(ok=True, result=port.handle(request))
             except (CellError, ValueError, OSError) as error:
-                reply = dict(ok=False, error=dict(type=type(error).__name__, message=str(error)))
+                reply = dict(
+                    ok=False, error=dict(type=type(error).__name__, message=str(error))
+                )
             sys.stdout.write(_bounded_json(reply, 4194304) + "\n")
             sys.stdout.flush()
             if len(raw) > 262144:

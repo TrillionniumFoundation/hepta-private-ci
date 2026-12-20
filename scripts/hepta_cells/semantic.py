@@ -196,7 +196,9 @@ class LocalObjective:
             else:
                 shifted = logits - np.max(logits, axis=1, keepdims=True)
                 if not np.isfinite(shifted).all():
-                    raise ValueError("logit differences exceed the finite numeric range")
+                    raise ValueError(
+                        "logit differences exceed the finite numeric range"
+                    )
                 exp = np.exp(shifted)
                 total = np.sum(exp, axis=1, keepdims=True)
                 rows = np.arange(len(targets))
