@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.discrete_recursive.exact_qualification_plan.v1",
+  "scope": "A declared finite-event recursive utility and finite text/image portfolio controller; no cloud, model training, continuous-BSDE equivalence, or global neural optimum.",
+  "operator": {
+    "f": "alpha*tanh(y)+beta*tanh(z)+c",
+    "z": "sqrt(p*(1-p)/h)*(v_plus-v_minus)",
+    "implicit_equation": "y=p*v_plus+(1-p)*v_minus+h*f(y,z)",
+    "uniform_admission": "0<p<1; h>0; h*abs(alpha)<1; h*abs(beta)*sqrt(p*(1-p)/h)<min(p,1-p)"
+  },
+  "operator_cases": [
+    [
+      -0.4,
+      0.9,
+      0.2,
+      0.3,
+      0.25,
+      0.08,
+      0.02
+    ],
+    [
+      1.1,
+      0.2,
+      0.75,
+      0.5,
+      0.2,
+      -0.07,
+      -0.01
+    ],
+    [
+      0,
+      0,
+      0.5,
+      0.4,
+      0.3,
+      0.12,
+      0.01
+    ],
+    [
+      0.7,
+      -0.3,
+      0.4,
+      0.2,
+      -0.2,
+      0.09,
+      -0.02
+    ],
+    [
+      2,
+      -1,
+      0.15,
+      0.5,
+      0.28,
+      0.1,
+      0
+    ]
+  ],
+  "operator_coordinate_order": [
+    "v_plus",
+    "v_minus",
+    "p",
+    "h",
+    "alpha",
+    "beta",
+    "c"
+  ],
+  "portfolio": {
+    "budget": 3,
+    "action_costs": {
+      "text": 1,
+      "image": 2
+    },
+    "durations": {
+      "text": 0.3,
+      "image": 0.5
+    },
+    "probability_floor": 0.15,
+    "parameter_order": [
+      "encoder_phi",
+      "text_logit",
+      "image_logit",
+      "feedback_strength",
+      "alpha_raw",
+      "beta_raw",
+      "c_raw"
+    ],
+    "parameter_cases": [
+      [
+        0.35,
+        0.1,
+        -0.15,
+        0.4,
+        0.2,
+        0.5,
+        -0.1
+      ],
+      [
+        -0.25,
+        -0.4,
+        0.35,
+        -0.3,
+        -0.2,
+        -0.45,
+        0.2
+      ],
+      [
+        0.7,
+        0.5,
+        0.2,
+        0.65,
+        0.4,
+        0.8,
+        -0.3
+      ]
+    ],
+    "candidate_contract": "Only explicitly generated candidates and initial seed may be delivered; maximum one candidate per modality.",
+    "terminal_resource_penalty_per_spent_unit": 0.1,
+    "scope_of_optimality": "Finite deterministic history-dependent action/delivery policies within the declared budget and transition tree."
+  },
+  "checks": [
+    "implicit equation and Bernoulli martingale reconstruction",
+    "all seven operator partial derivatives by independent central finite differences",
+    "reverse value adjoint plus forward state sensitivities vs finite differences",
+    "hard action feasibility and current-candidate delivery",
+    "DP vs complete enumeration including all stopping portfolios",
+    "mixture before versus after recursion under one common binary event",
+    "unique-root but nonmonotone driver counterexample",
+    "multiple-root driver counterexample",
+    "explicit omitted-normalization and omitted-feedback-chain diagnostics"
+  ],
+  "finite_difference_step": 0.00001,
+  "gradient_absolute_tolerance": 2e-7,
+  "enumeration_absolute_tolerance": 2e-11
+}
