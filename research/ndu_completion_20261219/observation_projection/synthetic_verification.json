@@ -1,0 +1,48 @@
+{
+  "coordinate_checks": {
+    "numeric_domains": 3,
+    "passed": true,
+    "scientific_targets_used": false,
+    "text_cases": 4
+  },
+  "integer_roundtrips": [
+    {
+      "canonical_roundtrip_exact": true,
+      "contains_negative_pcm_endpoint": null,
+      "coordinates": 3072,
+      "modality": "image",
+      "observed_coordinates": 2304
+    },
+    {
+      "canonical_roundtrip_exact": true,
+      "contains_negative_pcm_endpoint": true,
+      "coordinates": 16000,
+      "modality": "audio",
+      "observed_coordinates": 8000
+    },
+    {
+      "canonical_roundtrip_exact": true,
+      "contains_negative_pcm_endpoint": null,
+      "coordinates": 12288,
+      "modality": "video",
+      "observed_coordinates": 6144
+    }
+  ],
+  "passed": true,
+  "schema": "hepta.ndu.projection-synthetic-verification.v1",
+  "scientific_bank_or_models_opened": false,
+  "text_edit_distance_counterexample": {
+    "candidate": "bcd",
+    "damaged": "a_c_",
+    "projected": "acc_",
+    "quality_after": [
+      "1",
+      "2"
+    ],
+    "quality_before": [
+      "3",
+      "4"
+    ],
+    "target": "abcd"
+  }
+}
