@@ -208,6 +208,25 @@ fn paired_product_tempdir() -> Result<tempfile::TempDir> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("hsup-pairs-");
 
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from) {
+        anyhow::ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory"
+        );
+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
+        let fleet = HeptaFleetRoot::parse(candidate.path().canonicalize()?.join("fleet"))?;
+        let first = AgentId::parse(IDS[0])?;
+        let layout = fleet.layout().agent(&first);
+        for socket in [
+            layout.agentd_control_socket(),
+            layout.matrixd_control_socket(),
+        ] {
+            std::os::unix::net::SocketAddr::from_pathname(socket)
+                .context("select a shorter HEPTA_TEST_SOCKET_TMPDIR for the paired sockets")?;
+        }
+        return Ok(candidate);
+    }
+
     // Preserve Darwin's established short root. On other Unix platforms,
     // prefer the caller's temporary filesystem for the executable copies
     // when the production control socket still fits.

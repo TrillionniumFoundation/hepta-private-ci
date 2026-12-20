@@ -22,6 +22,8 @@ mod history;
 mod inference_clock;
 #[path = "cell_queue_cost_journal_tests.rs"]
 mod queue_cost;
+#[path = "cell_journal_readback_tests.rs"]
+mod readback;
 #[path = "cell_representation_journal_tests.rs"]
 mod representation;
 

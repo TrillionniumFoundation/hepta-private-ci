@@ -309,6 +309,7 @@ fn healthy_forty_first_component_add_replace_retire_preserves_core() {
 
     replace(&registry, &mut host, 4, false, "reverse").expect("retire healthy component");
     assert_eq!(host.statuses().len(), 40);
+    assert!(host.statuses().iter().all(|row| row.id != id("feature.41")));
     assert_fenced(&mut host, generation(3));
     core_still_serves(&mut host);
     assert!(matches!(
@@ -329,6 +330,9 @@ fn repeated_healthy_add_and_retire_fences_each_previous_generation() {
         assert_eq!(host.statuses().len(), if feature { 41 } else { 40 });
         assert_fenced(&mut host, previous);
         core_still_serves(&mut host);
+        if feature {
+            assert_eq!(feature_output(&mut host, b"12345"), b"54321");
+        }
     }
     host.stop_all().expect("final drain");
     assert!(

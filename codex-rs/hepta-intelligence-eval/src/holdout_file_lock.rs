@@ -1,14 +1,36 @@
 use std::fs::File;
 use std::fs::TryLockError;
+use std::io;
 use std::ops::Deref;
 use std::ops::DerefMut;
 
-pub(crate) struct HoldoutFileLock(File);
+#[cfg(unix)]
+#[path = "holdout_file_lock_unix.rs"]
+mod unix;
+
+pub(crate) struct HoldoutFileLock {
+    file: File,
+    #[cfg(unix)]
+    lease: unix::Lease,
+}
 
 impl HoldoutFileLock {
     pub(crate) fn acquire(file: File) -> Result<Self, TryLockError> {
+        #[cfg(unix)]
+        let lease = unix::Lease::acquire(&file)?;
+        #[cfg(not(unix))]
         file.try_lock()?;
-        Ok(Self(file))
+        Ok(Self {
+            file,
+            #[cfg(unix)]
+            lease,
+        })
+    }
+
+    pub(crate) fn check_process(&self) -> io::Result<()> {
+        #[cfg(unix)]
+        self.lease.check_process()?;
+        Ok(())
     }
 }
 
@@ -16,20 +38,21 @@ impl Deref for HoldoutFileLock {
     type Target = File;
 
     fn deref(&self) -> &File {
-        &self.0
+        &self.file
     }
 }
 
 impl DerefMut for HoldoutFileLock {
     fn deref_mut(&mut self) -> &mut File {
-        &mut self.0
+        &mut self.file
     }
 }
 
 impl Drop for HoldoutFileLock {
     fn drop(&mut self) {
-        // A fork can retain the open file description briefly after its owner
-        // closes the handle. Release the lock at the end of the owner's scope.
-        let _ = self.0.unlock();
+        #[cfg(unix)]
+        self.lease.release(&self.file);
+        #[cfg(not(unix))]
+        let _ = self.file.unlock();
     }
 }

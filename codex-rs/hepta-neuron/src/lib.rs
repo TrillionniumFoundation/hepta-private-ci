@@ -24,6 +24,7 @@ mod cell_inference;
 mod cell_journal;
 mod cell_journal_codec;
 mod cell_owner;
+mod cell_population;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -80,10 +81,16 @@ pub use cell_inference::recover_cell_inference;
 pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
 pub use cell_journal::CellJournalPartitionV1;
+pub use cell_journal::CellOwnerJournalReadbackV1;
 pub use cell_journal::CellOwnerJournalV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_journal::CellWitnessedHistoryV1;
 pub use cell_owner::CellPartitionOwnerV1;
+pub use cell_population::CellDeferredPreparationV1;
+pub use cell_population::CellDispatchTimingV1;
+pub use cell_population::CellPendingDispatchV1;
+pub use cell_population::CellPopulationRunV1;
+pub use cell_population::CellPreparedDispatchV1;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;
@@ -148,6 +155,7 @@ pub use metrics::NeuronBatchMetricV1;
 pub use metrics::NeuronMetricsCommitV1;
 pub use metrics::NeuronMetricsErrorV1;
 pub use metrics::NeuronMetricsGroupCommitWriterV1;
+pub use metrics::NeuronRecordedExecutionV1;
 pub use multimodal_stem::MAX_MULTIMODAL_FEATURES_V1;
 pub use multimodal_stem::MAX_MULTIMODAL_INPUT_WIDTH_V1;
 pub use multimodal_stem::MAX_MULTIMODAL_MODALITIES_V1;
@@ -272,6 +280,16 @@ pub use weight_edit::WeightOutputGroupV1;
 pub use weight_edit::WeightTargetV1;
 pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
+
+// Pure state split planning is independent of worker and journal ownership.
+mod cell_split;
+pub use cell_split::CellStateSplitChildV1;
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
 
 const MAX_FEATURES: usize = 4_096;
 
