@@ -21,7 +21,7 @@ MODULE_CPU = time.process_time()
 PENDING_SIGNAL = None
 PENDING_SIGNAL_COUNT = 0
 HERE = Path(__file__).resolve().parent
-SCIENCE_SHA = "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4"
+SCIENCE_SHA = "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd"
 SCIENCE_FILES = {"PROTOCOL.json", "build_colab_task.py", "coordinator.py",
                  "owner_worker.py", "prepare_problem.py", "wire.py"}
 TRANSPORT_FILES = {"supervise.py", "verified_entry.py", "PROTOCOL.json"}
@@ -66,277 +66,7 @@ def canonical(value):
 
 def runtime_canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True,
-                      separators=(",", ":"), allow_nan=False).encode()
-
-
-def unique_pairs(pairs):
-    value = {}
-    for key, item in pairs:
-        need(key not in value, "duplicate_json_key")
-        value[key] = item
-    return value
-
-
-def parse_json(raw):
-    def bad_constant(_):
-        raise Stopped("nonfinite_json_number")
-    value = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs,
-                       parse_constant=bad_constant)
-    need(isinstance(value, dict), "json_object_required")
-    return value
-
-
-def pin(value):
-    need(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "invalid_sha256")
-    return value
-
-
-def safe_path(path):
-    path = Path(path)
-    need(path.is_absolute() and ".." not in path.parts
-         and not any(p.is_symlink() for p in (path, *path.parents)), "unsafe_path")
-    return path
-
-
-def regular_bytes(path, limit):
-    path = safe_path(path)
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
-    try:
-        before = os.fstat(fd)
-        need(stat.S_ISREG(before.st_mode) and before.st_size <= limit, "file_extent_or_type")
-        with os.fdopen(fd, "rb", closefd=False) as stream:
-            raw = stream.read(limit + 1)
-        after = os.fstat(fd)
-        current = path.stat()
-        identity = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
-        need(len(raw) <= limit and identity(before) == identity(after) == identity(current),
-             "file_changed_during_read")
-        return raw
-    finally:
-        os.close(fd)
-
-
-def fsync_directory(path):
-    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
-
-
-def write_new(path, raw):
-    path = safe_path(path)
-    with path.open("xb") as stream:
-        stream.write(raw)
-        stream.flush()
-        os.fsync(stream.fileno())
-    fsync_directory(path.parent)
-
-
-def file_record(path, limit):
-    raw = regular_bytes(path, limit)
-    return {"path": str(path), "bytes": len(raw), "sha256": sha(raw)}
-
-
-def verify_manifest(root, expected, name, files, schema):
-    raw = regular_bytes(root / name, 32768)
-    need(sha(raw) == pin(expected), "source_manifest_hash_mismatch")
-    manifest = parse_json(raw)
-    need(manifest.get("schema") == schema and set(manifest.get("files", {})) == files,
-         "source_manifest_schema_mismatch")
-    for filename, expected_file in manifest["files"].items():
-        need(sha(regular_bytes(root / filename, 262144)) == pin(expected_file),
-             "source_bytes_changed")
-    return manifest
-
-
-def bootstrap_argv(python, script, expected, args):
-    return [str(python), "-I", "-B", "-X", "pycache_prefix=/dev/null",
-            "-c", BOOTSTRAP, str(script), pin(expected), *map(str, args)]
-
-
-def verify_zero_command_predecessor(stop_raw, ledger_raw, predecessor):
-    need(sha(stop_raw) == pin(predecessor["stop_sha256"])
-         and sha(ledger_raw) == pin(predecessor["ledger_sha256"]),
-         "predecessor_evidence_hash_mismatch")
-    stopped = parse_json(stop_raw)
-    need(stopped.get("status") == "stopped"
-         and stopped.get("run_id") == predecessor["run_id"]
-         and stopped.get("reason") == "installed_dispatcher_differs_from_reviewed_contract"
-         and stopped.get("original_identity") == {} and stopped.get("original_keys") == []
-         and stopped.get("last_command_receipt") is None
-         and stopped.get("cost", {}).get("local_commands") == 0
-         and stopped["cost"].get("known_successful_cloud_jobs") == 0,
-         "predecessor_execution_absence_not_proven")
-    lines = ledger_raw.splitlines(keepends=True)
-    need(len(lines) == 3, "predecessor_ledger_extent")
-    expected_kinds = ("supervisor_started", "initial_deployment_attached", "session_stopped")
-    previous, events = None, []
-    for index, raw in enumerate(lines):
-        event = parse_json(raw)
-        need(raw == canonical(event) and event.get("sequence") == index
-             and event.get("previous_sha256") == previous
-             and event.get("kind") == expected_kinds[index], "predecessor_ledger_chain_mismatch")
-        previous = sha(raw)
-        events.append(event)
-    initial = events[0]["data"]
-    need(initial.get("run_id") == predecessor["run_id"]
-         and initial.get("transport_freeze_sha256") == predecessor["transport_freeze_sha256"]
-         and initial.get("scientific_freeze_sha256") == SCIENCE_SHA
-         and stopped.get("last_ledger_event_sha256") == previous
-         and events[-1]["data"] == {k: v for k, v in stopped.items() if k != "last_ledger_event_sha256"},
-         "predecessor_ledger_stop_binding_mismatch")
-    return {"run_id": predecessor["run_id"], "stop_sha256": sha(stop_raw),
-            "ledger_sha256": sha(ledger_raw), "local_commands": 0,
-            "original_keys": [], "original_identity": {},
-            "scope": "this fixed predecessor stopped before any local command or cloud key/job"}
-
-
-def verify_absence(observed, key, previous_binding=None):
-    need(observed.get("idempotency_key") == key
-         and observed.get("found") is False
-         and observed.get("ledger_present") is True
-         and observed.get("absence_verified") is True and observed.get("job") is None,
-         "fresh_key_absence_not_verified")
-    binding = {k: observed.get(k) for k in BINDING_FIELDS}
-    pin(binding["profile_hash"])
-    need(all(isinstance(binding[k], str) and binding[k] for k in BINDING_FIELDS),
-         "provision_binding_missing")
-    if previous_binding is not None:
-        need(binding == previous_binding, "provision_binding_changed")
-    return binding
-
-
-def expected_payload(binding, code, runner_sha):
-    return sha(runtime_canonical({"profile_hash": binding["profile_hash"],
-        "code": code.decode("utf-8"), "artifacts": ["OWNER_RESPONSE.json"],
-        "wall_seconds": 120, "runner_sha256": runner_sha, "adapter_schema": 1}))
-
-
-def verify_submit(observed, binding, code, runner_sha):
-    need("private_inputs" in observed and observed["private_inputs"] is None,
-         "unexpected_private_input_branch")
-    need(observed.get("state") == "queued" and type(observed.get("submit_attempts")) is int
-         and observed["submit_attempts"] == 0 and observed.get("cloud_receipt") is None
-         and observed.get("cloud_execution_stopped") is False
-         and observed.get("error_code") is None and observed.get("cancel_requested_at") is None,
-         "submit_not_new_queued_job")
-    need(all(observed.get(k) == binding[k] for k in ("endpoint", "kernel_id", "session_id")),
-         "submit_provision_identity_mismatch")
-    job_id = observed.get("job_id")
-    need(isinstance(job_id, str) and str(uuid.UUID(job_id)) == job_id, "invalid_job_id")
-    remote = observed.get("remote_dir")
-    need(isinstance(remote, str) and remote.startswith("/")
-         and ".." not in Path(remote).parts and Path(remote).name == job_id, "invalid_remote_job_directory")
-    need(observed.get("code_sha256") == sha(code)
-         and observed.get("payload_sha256") == expected_payload(binding, code, runner_sha),
-         "submit_source_or_payload_mismatch")
-    return {k: observed[k] for k in (*IDENTITY_FIELDS, "code_sha256", "remote_dir")}
-
-
-def verify_success(observed, submitted, response_limit=16384):
-    need("private_inputs" in observed and observed["private_inputs"] is None,
-         "unexpected_private_input_branch")
-    need(observed.get("state") == "succeeded" and observed.get("cloud_observation") == "fresh"
-         and observed.get("refresh_error") is None and observed.get("error_code") is None
-         and type(observed.get("submit_attempts")) is int and observed["submit_attempts"] == 1
-         and observed.get("cloud_execution_stopped") is True
-         and observed.get("cancel_requested_at") is None, "cloud_success_not_proven")
-    need(all(observed.get(k) == v for k, v in submitted.items()), "run_identity_mismatch")
-    receipt = observed.get("cloud_receipt")
-    need(isinstance(receipt, dict)
-         and all(receipt.get(k) == submitted[k] for k in IDENTITY_FIELDS),
-         "cloud_receipt_identity_mismatch")
-    need(receipt.get("state") == "succeeded" and receipt.get("execution_started") is True
-         and type(receipt.get("exit_code")) is int and receipt["exit_code"] == 0
-         and receipt.get("cloud_execution_stopped") is True
-         and receipt.get("cloud_process_group_alive") is False
-         and type(receipt.get("cloud_pid")) is int and receipt["cloud_pid"] > 0
-         and receipt.get("cloud_process_group") == receipt["cloud_pid"],
-         "cloud_zero_exit_and_stop_not_proven")
-    times = [receipt.get(k) for k in ("started_at", "finished_at")]
-    need(all(type(x) in (float, int) and math.isfinite(x) for x in times)
-         and times[1] >= times[0], "cloud_clock_receipt_invalid")
-    entries = observed.get("artifacts")
-    need(isinstance(entries, dict) and set(entries) == {"stdout", "stderr", "OWNER_RESPONSE.json"},
-         "cloud_artifact_set_mismatch")
-    for name, item in entries.items():
-        need(isinstance(item, dict), "cloud_artifact_entry_invalid")
-        suffix = {"stdout": "/stdout.bin", "stderr": "/stderr.bin"}.get(name, "/work/" + name)
-        need(item.get("remote_path") == submitted["remote_dir"] + suffix, "cloud_artifact_path_mismatch")
-        limit = response_limit if name == "OWNER_RESPONSE.json" else 1048576
-        need(type(item.get("size")) is int and 0 <= item["size"] <= limit, "cloud_artifact_extent")
-        pin(item.get("sha256"))
-    need(entries["OWNER_RESPONSE.json"]["size"] > 0, "empty_owner_response")
-    manifest = {**{k: submitted[k] for k in IDENTITY_FIELDS}, "entries": entries, "errors": []}
-    raw = runtime_canonical(manifest)
-    need(receipt.get("artifact_manifest_sha256") == sha(raw)
-         and receipt.get("artifact_manifest_size") == len(raw), "cloud_manifest_binding_mismatch")
-    return entries["OWNER_RESPONSE.json"]
-
-
-def verify_fetch(observed, submitted, entry, destination, raw):
-    need(observed.get("verified") is True and observed.get("job_id") == submitted["job_id"]
-         and observed.get("artifact") == "OWNER_RESPONSE.json"
-         and observed.get("path") == str(destination)
-         and observed.get("sha256") == entry["sha256"]
-         and observed.get("size") == entry["size"]
-         and len(raw) == entry["size"] and sha(raw) == entry["sha256"],
-         "fetched_owner_response_mismatch")
-
-
-def colab_resource_wrapper(base, source_limit=262144):
-    prefix = ("import resource as _transport_resource\n"
-              "_transport_resource.setrlimit(_transport_resource.RLIMIT_AS,(1073741824,1073741824))\n"
-              "_transport_resource.setrlimit(_transport_resource.RLIMIT_CPU,(120,120))\n")
-    raw = prefix.encode() + base
-    need(len(raw) <= source_limit, "wrapped_colab_source_exceeds_cap")
-    return raw
-
-
-class Ledger:
-    def __init__(self, root, started):
-        self.root, self.started, self.sequence, self.previous = root, started, 0, None
-        self.path = root / "LEDGER.jsonl"
-        write_new(self.path, b"")
-        (root / "events").mkdir(mode=0o700)
-
-    def event(self, kind, data):
-        event = {"schema": "pft.physical-ce.transport-event.v1", "sequence": self.sequence,
-            "previous_sha256": self.previous, "kind": kind,
-            "elapsed_wall_seconds": time.monotonic() - self.started,
-            "supervisor_cpu_seconds": time.process_time() - MODULE_CPU, "data": data}
-        raw = canonical(event)
-        write_new(self.root / "events" / ("%05d_%s.json" % (self.sequence, kind)), raw)
-        with self.path.open("ab") as stream:
-            stream.write(raw)
-            stream.flush()
-            os.fsync(stream.fileno())
-        self.previous, self.sequence = sha(raw), self.sequence + 1
-        return {"sequence": event["sequence"], "sha256": self.previous}
-
-
-def group_observation_while_leader_held(pid):
-    """Observe only a group whose leader has not been reaped by this parent."""
-    try:
-        os.killpg(pid, 0)
-    except ProcessLookupError:
-        return {"running": False, "method": "group_absent", "members": []}
-    except PermissionError:
-        return {"running": None, "method": "group_permission_unavailable", "members": []}
-    try:
-        if int(Path("/proc/self").resolve().name) != os.getpid():
-            return {"running": None, "method": "proc_namespace_unverified", "members": []}
-        members, incomplete, running, count = [], False, False, 0
-        for item in Path("/proc").iterdir():
-            if not item.name.isdigit():
-                continue
-            count += 1
-            if count > 65536:
-                incomplete = True
-                break
-            try:
-                with (item / "stat").open("r") as stream:
+                      separators=("…4991 tokens truncated…open("r") as stream:
                     raw = stream.read(8193)
                 if len(raw) > 8192:
                     incomplete = True
@@ -669,13 +399,17 @@ class Supervisor:
     def prepare(self):
         require_running()
         self.sources()
-        prior = self.protocol["predecessor_zero_command_stop"]
+        prior = self.protocol["predecessor_failed_preparation_stop"]
         stop_raw = regular_bytes(Path(prior["stop_path"]), 32768)
-        ledger_raw = regular_bytes(Path(prior["ledger_path"]), 32768)
-        admission = verify_zero_command_predecessor(stop_raw, ledger_raw, prior)
+        ledger_raw = regular_bytes(Path(prior["ledger_path"]), 65536)
+        stderr_raw = regular_bytes(Path(prior["stderr_path"]), 32768)
+        need(self.run_id != prior["run_id"] and self.root != Path(prior["stop_path"]).parent,
+             "predecessor_run_or_output_reuse")
+        admission = verify_failed_preparation_predecessor(stop_raw, ledger_raw, stderr_raw, prior)
         write_new(self.root / "PREDECESSOR_STOPPED.json", stop_raw)
         write_new(self.root / "PREDECESSOR_LEDGER.jsonl", ledger_raw)
-        self.ledger.event("predecessor_zero_command_stop_verified", admission)
+        write_new(self.root / "PREDECESSOR_PREPARATION_STDERR.bin", stderr_raw)
+        self.ledger.event("predecessor_failed_preparation_stop_verified", admission)
         self.ledger.event("source_admission", {"science": self.science, "transport": self.transport_manifest,
             "bootstrap_chain": self.cli_source(), "local_interpreter": file_record(Path(self.local_python), 134217728)})
         training = file_record(Path(self.protocol["training_path"]), 9389444)

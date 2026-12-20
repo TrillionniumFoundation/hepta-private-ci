@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import types
 
-SCIENCE_FREEZE = "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4"
+SCIENCE_FREEZE = "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd"
 SOURCE_NAMES = {"PROTOCOL.json", "build_colab_task.py", "coordinator.py",
                 "owner_worker.py", "prepare_problem.py", "wire.py"}
 
@@ -53,8 +53,8 @@ def main():
     args = parser.parse_args()
     root = Path(args.source_root)
     parts = verified_parts(root, args.source_freeze_sha256)
-    # No scientific module is imported from a path or a .pyc file. NumPy remains
-    # the existing installed dependency, whose observed version is in responses.
+    # No scientific module is imported from a path or a .pyc file. Installed
+    # NumPy is required; only central refinement conditionally imports SciPy.
     module = types.ModuleType("wire")
     module.__file__ = str(root / "wire.py")
     sys.modules["wire"] = module
