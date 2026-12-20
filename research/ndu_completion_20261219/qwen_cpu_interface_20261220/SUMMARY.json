@@ -1,0 +1,167 @@
+{
+  "actual_tokenizer_model_composition_qualified": false,
+  "dtype_checks": [
+    {
+      "comparison_count": 126,
+      "dtype": "float32",
+      "fixed_paths": 4,
+      "frozen_buffers_unchanged": true,
+      "frozen_parameter_unchanged": true,
+      "maximum_absolute_comparison_error": 4.76837158203125e-07,
+      "maximum_gradient_relative_l2_error": 1.4502858178902023e-07,
+      "maximum_same_cached_replay_score_error": 0.0,
+      "maximum_same_logits_error": 0.0,
+      "maximum_tolerance_ratio": 0.06600277188019851,
+      "parameter_count_with_adapter": 5216,
+      "passed": true,
+      "qwen_forward_calls": 84,
+      "qwen_forward_calls_by_source": {
+        "attention_backbone_no_cache": 3,
+        "full_backbone_cache": 3,
+        "full_causal_no_cache": 30,
+        "production_canonical_features": 30,
+        "production_frozen_feature": 4,
+        "production_rollout": 14
+      },
+      "sampled_paths": 4,
+      "sampled_token_paths": [
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          4,
+          7,
+          9
+        ],
+        [
+          0,
+          1,
+          7,
+          9
+        ],
+        [
+          0,
+          1,
+          5,
+          9
+        ]
+      ]
+    },
+    {
+      "comparison_count": 126,
+      "dtype": "float16",
+      "fixed_paths": 4,
+      "frozen_buffers_unchanged": true,
+      "frozen_parameter_unchanged": true,
+      "maximum_absolute_comparison_error": 4.656612873077393e-10,
+      "maximum_gradient_relative_l2_error": 0.0,
+      "maximum_same_cached_replay_score_error": 0.0,
+      "maximum_same_logits_error": 0.0,
+      "maximum_tolerance_ratio": 1.1346702246064005e-06,
+      "parameter_count_with_adapter": 5216,
+      "passed": true,
+      "qwen_forward_calls": 84,
+      "qwen_forward_calls_by_source": {
+        "attention_backbone_no_cache": 3,
+        "full_backbone_cache": 3,
+        "full_causal_no_cache": 30,
+        "production_canonical_features": 30,
+        "production_frozen_feature": 4,
+        "production_rollout": 14
+      },
+      "sampled_paths": 4,
+      "sampled_token_paths": [
+        [
+          4,
+          7,
+          10
+        ],
+        [
+          4,
+          7,
+          9
+        ],
+        [
+          0,
+          1,
+          7,
+          9
+        ],
+        [
+          0,
+          1,
+          5,
+          9
+        ]
+      ]
+    }
+  ],
+  "maximum_child_RSS_bytes": 365187072,
+  "new_model_calls_during_derived_readback": 0,
+  "original_cloud_gate_passed": false,
+  "original_cloud_request_touched": false,
+  "original_tensor_checks_cpu": {
+    "M_LOO_coefficients_agree": true,
+    "actual_torch": true,
+    "all_legal_normalizer_gradients": true,
+    "fresh_adam_constant_reward_gates": [
+      {
+        "arm": "ndu_self_normalized",
+        "constant_reward_zero_gradient_and_update": true
+      },
+      {
+        "arm": "ndu_unbiased_m",
+        "constant_reward_zero_gradient_and_update": true
+      }
+    ],
+    "nonzero_teacher_gradient_update": true,
+    "only_A_B_trainable": true,
+    "passed": true,
+    "pinned_Qwen_incremental_cache_and_score_gate": true,
+    "preclip_gradient_estimator_is_distinct_from_clipped_adam_update": true,
+    "public_checkpoint_model_calls": 0,
+    "tiny_random_Qwen_backbone_forward_calls": 3,
+    "tiny_random_Qwen_model_paths": 1,
+    "zero_B_random_A_initialization": true
+  },
+  "passed": true,
+  "path_redacted_artifacts": [],
+  "process_wall_seconds": 42.17919670500123,
+  "production_metadata_note": "Unchanged rollout policy.base_logits_dtype is a static float16_then_float32 label inherited from the original deployment. For the explicit float32 comparison model it is not an observed dtype; actual per-case dtype and actual cache dtype are recorded separately.",
+  "public_result_packaging": {
+    "bytes": 66382,
+    "compresslevel": 9,
+    "filename": "RESULT.json.gz",
+    "mtime": 0,
+    "original_filename_header": "",
+    "receipt": "execution_v1/RESULT_PACKAGING.json",
+    "sha256": "90d17b94216502763038c3dc5529b3cb7996d4589c31d171d6acc7769bcd0356"
+  },
+  "public_weights_loaded": false,
+  "raw_artifact_identities": {
+    "RESULT.json": {
+      "bytes": 540055,
+      "sha256": "99aeac781a563719b281986aea3e3155b282996c422100c3cfad76e16cc3f743"
+    },
+    "RESULT.json.events.jsonl": {
+      "bytes": 666,
+      "sha256": "32b4939785180be2161cd5a3a84eafd337045eaee16b386169ca02ad8af6b7a9"
+    },
+    "stderr.log": {
+      "bytes": 107,
+      "sha256": "590a1a2479537a360e17d5d10c2ce9dcad90bd5fdb19e3f81dc24be6fe5a0736"
+    },
+    "stdout.log": {
+      "bytes": 814,
+      "sha256": "cd8e7a6c22df5a8859964dc8af52c359b5ff2186ad4ea844956027f4139ffee5"
+    }
+  },
+  "schema": "hepta.ndu.real-qwen3-cpu-derived-summary.v1",
+  "source_bytes_unchanged": true,
+  "source_publication_commit": "284a3f3a1845e7b03062aab2bdc3801dcfb31c7e",
+  "stderr_note": "Original tensor_checks default small Qwen emitted the installed sdpa/sliding-window warning; full warning retained. Additional explicit eager configurations set sliding_window=null. No warning was suppressed or gate changed.",
+  "total_actual_Qwen_forward_calls": 171,
+  "wall_seconds": 38.397621441999945
+}

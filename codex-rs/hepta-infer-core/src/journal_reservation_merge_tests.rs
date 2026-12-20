@@ -239,10 +239,7 @@ impl Mixed {
         checked(control.begin_neuron_feature(/*now_ms*/ 10, feature.clone(), runtime.clone()));
         let feature_begin_bytes = control.journal_bytes - before;
 
-        checked(control.reserve_native(
-            native_request("mixed-native"),
-            /*maximum_in_flight*/ 1,
-        ));
+        checked(control.reserve_native(native_request("mixed-native"), /*maximum_in_flight*/ 1));
         checked(control.dispatch_native("mixed-native", native_dispatch()));
         checked(control.native_started("mixed-native", "mixed-turn".into()));
         let physical = checked(control.settle_native(
@@ -444,7 +441,9 @@ fn mixed_reservations_bound_admission_but_allow_all_three_terminal_writes() {
         assert_eq!(snapshot(&control), expected);
         assert_eq!(checked(fs::read(&fixture.0)), bytes);
         finish(&mut control, &mixed, completion);
-        assert!(control.journal_bytes + reservations(&control).iter().sum::<u64>() <= MAX_JOURNAL_BYTES);
+        assert!(
+            control.journal_bytes + reservations(&control).iter().sum::<u64>() <= MAX_JOURNAL_BYTES
+        );
         assert!(!control.poisoned);
     }
     assert_eq!(reservations(&control), [0; 3]);

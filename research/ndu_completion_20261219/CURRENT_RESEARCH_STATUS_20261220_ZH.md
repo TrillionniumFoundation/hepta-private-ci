@@ -17,10 +17,15 @@
 | [da3f05d4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da3f05d402d6946f52cc1aab73c442e5a0a50633) | 合并 adaptive-generation 的 45 个后续提交，包含生成、递归理论、HIA 和候选本地完成接口 |
 | [0e7efa3b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0e7efa3b065d373d460e8558f753dafd0a2a0b27) | 新增生成机会、可用信息与 critic 误判损失分解，精确核对 35,638 个策略 |
 | [e45bf2d8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e45bf2d8372dd80fb203b633173da53d42a91e5a) | 新增完整 N 分支递归离散化核对、真实 tokenizer / processor 与冻结生产函数 CPU 自动微分验证 |
+| [a0775d24](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a0775d24d484d5da9463324b5dbc9feeac4047aa) | 发布独立全树与跨分支审计、评分核对、最终研究源 285 passed / 1 skipped 的完整日志和前后身份 |
+| [284a3f3a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/284a3f3a1845e7b03062aab2bdc3801dcfb31c7e) | 在执行前冻结真实小随机 Qwen3 的 CPU 接口协议及检查源 |
+| [2b55a58b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2b55a58b305c3ade03786d8e1d0f8602ba96d284) | 正常双亲合并 main e833fb6 的 13 个提交，统一三类 journal 的恢复预留，补组合回归并修正 CLI fixture 顺序 |
 
 两条后续分支相对 aa7 分别改变 343 和 502 个路径，彼此无重叠。合并快照 da3f05d4 有 14,147 个 Git 文件；更早基线有 13,294 个文件、239 个 Cargo manifests。全树盘点、关键调用链与执行证据审阅，不等于逐行证明所有文件正确。
 
 成果位于[研究分支](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/ndu-completion-control-20261219-ec2b)，由既有 [PR #8660](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8660) 承接。研究分支推送与保护主线合并分别核对。
+
+主线新增完整 Cell 参数表固定、Sequence Reader 的 Q24 score、feature grant 与双 journal 恢复入口。它们已整合进研究分支，可以承接参数版本和执行身份；具体 encoder、联合生成与普通产品调用仍须装配。见[主线研究关联审阅](main_integration_20261220/MAIN_FEATURE_REVIEW_ZH.md)和[持久化整合](main_integration_20261220/INTEGRATION_ZH.md)。
 
 ## 2. Encoder 应形成可更新的控制初态
 
@@ -221,6 +226,8 @@ v3 有 20,079 个输入 token、2,804 个输出 token；生成 129.2414 秒、�
 
 第一次 tokenizer 检查的临时原件随 executor 重连丢失；第二次是单独命名的新执行并完整保留。恢复观察与新结果分别记录，见[CPU 检查目录](tokenizer_cpu_validation_20261220/)。
 
+随后在先发布的固定协议下，原 `tensor_checks.verify()` 与真实 Qwen3 库的小随机模型接口检查一次通过。扩展两层模型的 float32 / float16 共 252 组数值对照；连原门共 171 次 Qwen 前向。实际 DynamicCache、attention、完整前缀、same-logits 和 A/B 梯度均达到冻结门槛。表格精度指 backbone/cache，adapter 为 float32、路径 log-softmax 为 float64。原门的 SDPA / sliding-window 警告原样保留；扩展模型使用显式 eager、无 sliding window。此结果不涉及公有 checkpoint 训练或原云请求重试，见[真实 Qwen CPU 接口](qwen_cpu_interface_20261220/README_ZH.md)。
+
 ### 最终研究源码的实际 Rust 验证
 
 固定最终研究版的 7 个 Rust 文件，在 Desktop 的既有隔离 checkout 实际执行 core 与 worker-host 两包的必要 scoped suite：**285 项运行并通过，1 项 skipped，nextest 61.389 秒**。测试前后 7 个源码及 Cargo.lock 的字节身份相同，断言、watchdog、重试和默认跳过设置均未改变；完整日志的 285 条 PASS 序号和汇总一致。该结果覆盖 aa7 基础与最终研究源码，随后 main e833fb6 的 feature-grant 增量需要合并后另验。
@@ -253,7 +260,7 @@ HIA 适合边界明确的预算检查、候选可行性、定点效用比较、�
 | 动态精修收益 | 旧 gate 停止，guide 增益不等于 refine 策略收益 | 独立新批次、同一初始候选的动作比较、冻结费用和特征 |
 | v4 原请求 | 历史效果、checkpoint、费用和释放未决 | 原身份权威终态、原件及历史效果核对 |
 | 普通产品入口 | 本地完成为 opt-in，普通入口未统一 | 相同状态、候选、权限、预算和 owner 的完整调用与恢复 |
-| 原生最终源码与主线整合 | 最终研究源两包已 285 passed / 1 skipped；main e833fb6 的 feature-grant 增量尚待整合验证 | 同时保留 capture、neuron feature 与 local candidate journal 及共享容量预留，固定合并源码后验证 |
+| 原生最终源码与主线整合 | 最终研究源两包已 285 passed / 1 skipped；main e833fb6 已正常合并，合并源码另行验证中 | 三包必要 scoped suite、两个组合回归与四个真实 CLI 子进程用例均须有固定源码实测 |
 | 实际费用 | guide、验证、控制、IO、准备和未知成本未统一 | 明确包含关系和部署分布，不重复加总 |
 | 泛化及性能 | 新参与者规模小、Qwen cohort 已复用、无 HIA 加速证据 | 独立数据、足够独立任务单位及匹配成本对照 |
 

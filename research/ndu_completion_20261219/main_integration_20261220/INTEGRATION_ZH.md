@@ -42,3 +42,9 @@ J+\lvert e\rvert+C+L+N\le M.
 新增组合回归覆盖同一 owner 上三种未决记录、交错完成、重复完成的幂等性和冷启动 readback；容量边界 fixture 检查无关追加不能消费别类预留，以及各类终态写入可以消费自己的已预留空间。
 
 已完成的旧最终研究源两包测试为 285 passed / 1 skipped，它不包含本文主线增量。合并后需在另一隔离 checkout 以固定源码执行 core、worker-host、neuron 的必要 scoped 测试，先后记录源码及锁文件身份，保留全部失败和跳过项。未取得这一结果前，不将旧成功移作新源码的通过证明。
+
+## 发布原件与仓库大小规则
+
+在固定合并提交对 main 运行现有 blob-size checker，检查了 1,638 个改动路径，首次退出 1；六份历史实验原件或完整逐项数值结果超过 512,000 字节。这些原件的既有清单、admission 和冻结读者绑定了精确路径与字节。本轮按仓库已有“intentional large checked-in assets”机制登记这六个精确路径及 SHA-256，保留其内容与复现接口，规则的全局大小上限保持原值。完整资产清单及原大小见 [LARGE_EVIDENCE_ASSETS.json](LARGE_EVIDENCE_ASSETS.json)。
+
+本轮新 Qwen 结果在发布时采用无损 gzip，解压后与运行原件逐字节一致；其原件和压缩件身份均保留。规则修正后的实际检查结果另外记录。
