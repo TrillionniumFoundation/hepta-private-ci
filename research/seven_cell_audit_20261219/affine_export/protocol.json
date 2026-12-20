@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.affine-export-qualification.protocol.v1",
+  "status": "PRE_EXECUTION_REVIEW",
+  "construction": "identity-hidden-h-equals-n",
+  "scientific_scope": "fixed functional and numerical qualification, no efficacy study",
+  "source_files": ["exporter.py", "check.py", "protocol.json", "PROOF_AND_PROTOCOL.md"],
+  "input_sha256": {
+    "initial-mem-2026121941-rho0.npz": "0297ee377b4691a302c87d7c421d15b231441e5b640f42f210a7d2b3fa99564e",
+    "original-weight-selection.json": "7704903505f49d7eadd968c96bb4e3340ffc7edc6a69943845fa6414316d2009",
+    "semantic.py": "f29de91a1e030a2e029cf94ddda5508f666b756d32866911e5e637abd807486c",
+    "semantic-source-readback.json": "124ac7d2ceb8fe306cced478173d2507c61dd3bd7cf47ae9ec3521b3d7b39c90"
+  },
+  "repository_dependencies_sha256": {
+    "scripts/hepta_cells/semantic.py": "f29de91a1e030a2e029cf94ddda5508f666b756d32866911e5e637abd807486c",
+    "scripts/hepta_cells/__init__.py": "471b32b04b9cdd19a98294318d7e6be23c4737e0dc27ab646b5dc2fffe6cd2d1",
+    "research/seven_cell_audit_20261219/hia_gate_numeric_check.py": "ada9dd83d1cf43d18b83b55f9b09188951c5be63d379a81f812219aa267adcbe"
+  },
+  "native_target": "linux-x86_64, existing pinned dot/clip/logits shared objects",
+  "Q": 4096,
+  "shape_limits": {"n": [1, 512], "h": "n", "b": [1, 32]},
+  "inputs_and_radii": "finite binary64, interpreted as exact rational numbers",
+  "rounding": "exact floor(t+1/2); negative half ties go toward positive infinity",
+  "coefficient_overflow": "reject before artifact return; never saturate",
+  "outside_box": "reject before any native invocation",
+  "fixtures": [
+    {"name": "zero", "shape": [1, 1], "rows": 3},
+    {"name": "identity", "shape": [2, 2], "rows": 9},
+    {"name": "signed_parameter_ties", "shape": [2, 4], "rows": 5},
+    {"name": "mixed_radii", "shape": [3, 3], "rows": 5},
+    {"name": "subnormal_radius", "shape": [1, 2], "rows": 3},
+    {"name": "small_radius_large_coefficient", "shape": [1, 1], "rows": 5},
+    {"name": "all_i16_0", "shape": [512, 32], "rows": 4},
+    {"name": "all_i16_1", "shape": [512, 32], "rows": 4},
+    {"name": "all_i16_2", "shape": [512, 32], "rows": 4},
+    {"name": "all_i16_3", "shape": [512, 32], "rows": 4},
+    {"name": "original_postwarmup", "shape": [11, 2], "rows": 2093}
+  ],
+  "planned_input_rows": 2139,
+  "planned_native_calls_per_phase": 2139,
+  "planned_total_native_calls": 6417,
+  "original_checkpoint_domain": {
+    "radii": "eleven exact 1.0 values",
+    "corner_rows": "all 2^11 vectors in {-1,+1}^11, lexicographic order",
+    "axis_rows": "zero, then each axis at -1,-1/2,+1/2,+1",
+    "original_unbounded_task_distribution_covered": false
+  },
+  "signed_i16_coverage": "four consecutive 16384-value V blocks cover -32768..32767 once",
+  "native_acceptance": [
+    "complete artifact/header/matrix/row-order checks",
+    "exact Q24-to-Q12 identity and H=F after actual dot/clip",
+    "actual raw logits and >=0 output bit order match integer reference",
+    "rational affine error is <= the declared exact bound",
+    "same +/-8 clip error is <= min(E,16)",
+    "source weights, inputs, pinned files and native input buffers remain unchanged",
+    "out-of-domain, unsupported and corrupted inputs reject without native calls"
+  ],
+  "machine_float_comparison": "observed binary64 BLAS differences only; no universal bound",
+  "process_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "limits": {"cpu_seconds": 120, "address_space_bytes": 805306368, "core_bytes": 0},
+  "training_calls": 0,
+  "confirmation_labels_read": false,
+  "production_manifest_integrated": false,
+  "ordinary_owner_or_issuer_changed": false,
+  "new_compiler_or_native_build": false,
+  "cost_scope": "dense arithmetic counts plus actual qualification wall/CPU, not total energy"
+}
