@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.joint-continual-protocol.v2",
+  "development_seeds": [
+    2026121931,
+    2026121932
+  ],
+  "confirmation_seeds": [
+    2026121941,
+    2026121942,
+    2026121943,
+    2026121944,
+    2026121945,
+    2026121946,
+    2026121947,
+    2026121948
+  ],
+  "correlations": [
+    -0.6,
+    0.0,
+    0.6
+  ],
+  "confirmation_families": [
+    "source_gaussian",
+    "shifted_laplace"
+  ],
+  "phases": [
+    0,
+    1,
+    2,
+    0
+  ],
+  "batches_per_phase": 3,
+  "feedback_delay_batches": 2,
+  "flush_pending_feedback": false,
+  "episode_length": 6,
+  "hidden_dim": 6,
+  "warmup_rows": 64,
+  "train_rows": 24,
+  "gate_rows": 32,
+  "confirmation_rows": 64,
+  "warmup_steps": 64,
+  "mem_steps": 8,
+  "pred_steps": 8,
+  "mem_learning_rate": 0.1,
+  "pred_learning_rate": 0.01,
+  "gradient_clip": 5.0,
+  "old_task_tolerance_nll": 0.02,
+  "minimum_gate_improvement": 1e-12,
+  "arms": [
+    "frozen",
+    "sequential",
+    "joint",
+    "enumeration"
+  ],
+  "sequential_order": "alternate MEM-first/PRED-first by seed+correlation_index+release_batch parity; both candidates trained from the same pre-adoption snapshot",
+  "joint_policy": "all-or-none; the same two proposals, same four-combination evaluation and same old-task guard as sequential",
+  "old_task_guard": "fixed independent task-0 panel and fixed initial-model NLL anchor; tasks 1/2 retention is measured but is not gated",
+  "gate_objective": "equal mean of current released task-panel NLL and fixed old task-0-panel NLL; every accepted sequential step and joint combination must improve it",
+  "primary_comparison": "joint_minus_enumeration",
+  "primary_metric": "seed-equal confirmation mean NLL: equal correlations, phase boundaries, introduced tasks within phase, and the two declared input families",
+  "secondary_metrics": [
+    "frozen-control NLL",
+    "binary action error",
+    "task-0 retention gap to initial model",
+    "delayed prequential NLL",
+    "four-combination interaction and its analytic bound",
+    "dense MAC by actual operation category",
+    "wall and parent CPU time",
+    "actual owner observation consumption",
+    "joint-minus-sequential and enumeration-minus-sequential confirmation NLL (descriptive secondary contrasts)",
+    "common-source finite gate set-inclusion and argmin dominance witnesses"
+  ],
+  "candidate_budget": "one MEM SGD candidate and one GRU Adam candidate per released batch per adapting arm; no retraining between sequential decisions; all four combinations are evaluated using cached component logits",
+  "owner_observation_storage": "one MEM and one PRED partition per released batch; each PRED episode after the first uses a retained owner.reset boundary; every event is journaled, no evidence eviction or capacity override",
+  "teacher": "seed/task-specific independent unit directions a,b; logit=1.2*x_first.a + 1.2*alternating_history.b/sqrt(T-1); sample Bernoulli(sigmoid(logit)); probabilities never supplied to training or selection",
+  "source_inputs": "two-dimensional stationary AR(1), Gaussian innovations; task one-hot accompanies every event; MEM sees first event and its task interactions, PRED sees all events",
+  "shifted_inputs": "same teacher; Laplace innovations/sqrt(2), axis scales [1.5,0.65], means [0.35,-0.35]; never used for training or gates",
+  "data_separation": "independent SeedSequence roles for warmup, fixed old guard, stream-training, stream-gate and confirmation; current labels are generated only after their release deadline; confirmation inputs/labels only after all candidates and trajectories are sealed",
+  "sampling_unit": "seed; correlations, phases, task panels and input families within a seed are not independent replications",
+  "inference": "descriptive_only_raw_unbounded_nll; no confidence bound or significance claim",
+  "cost_scope": "count executed dense products in the frozen linear head and GRU forward/BPTT code; report observed wall/CPU separately; exclude scalar arithmetic, optimizer elementwise work, I/O from dense MAC; energy and physical peak memory unmeasured",
+  "scope": "synthetic mechanism/owner study with four real trajectories; no general held-out or long-term dominance, real agent efficacy, native HIA deployment, global NDU, seven learned competencies, or RSI claim",
+  "base_protocol_sha256": "50ea4363fcfb9e059dfb97b38608e7b234e1615d89547257a9aec09e0ea423d4",
+  "enumeration_policy": "ordinary argmin over source 00 and all masks passing the same minimum improvement from source and the same absolute old-task guard; cached four-combination scores; no additional candidate training within a decision",
+  "enumeration_tie_break": [
+    "gate_nll",
+    "changed_component_count",
+    "mask_integer"
+  ],
+  "adoption_modes": {
+    "frozen": "none",
+    "sequential": "one or two ordered single-cell commits after each intermediate gate passes",
+    "joint": "mask 11 uses one real adopt_group transaction",
+    "enumeration": "mask 00 none; masks 10/01 one single-cell adoption; mask 11 one real adopt_group transaction"
+  },
+  "source_guard_violation": "HOLD and fail the case before adoption; source 00 is feasible only when its measured fixed-old-panel NLL passes the absolute guard",
+  "panel_retention": "retain warmup, fixed old, all hidden stream inputs, released train and gate arrays with raw SHA and logical release clock before use; pending labels are saved for prequential scoring only after all trajectories seal; all confirmation panels remain retained",
+  "clock_provenance": "logical batch clock controls feedback access; perf_counter_ns is monotonic elapsed time; process_time_ns is total process CPU; thread_time_ns is current thread CPU; process and per-arm spans can overlap with two workers and must not be summed"
+}
