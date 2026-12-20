@@ -106,6 +106,8 @@ Python LocalHead.predict 是 float64 线性/低秩仿射头；本批 HMCELL3 是
 
 四个 Python 资格验证/适配脚本的实测原字节保存在包的 source/ 中。公开复现脚本位于本目录的 `native/`，在上述 Rust commit 之后独立发布：以 Ruff 0.15.13 格式化，四个文件与对应实测原件的 Python AST 全部相等。`NATIVE_QUALIFICATION_SOURCE_MANIFEST.json` 记录原始实测身份，`NATIVE_VALIDATION_FORMAT_MANIFEST.json` 同时记录公开格式化身份。没有用格式化后的摘要改写历史运行身份，也没有为格式变化重复训练或原生测试门。
 
+adapter 在运行时读取自身文件并绑定 adapter_sha256，因此格式化也是可观察的版本变化。旧版摘要 a45dd1… 对应的已有 store 必须使用归档中的原 adapter 字节恢复，不能直接换成 5436f7d 中摘要 3debeea… 的格式化版本。公开版本用于新的 init 与新身份；原 22 进程恢复证据仍属于原字节。3debeea… 另有七类 population bridge v4 的 11 冷进程验证，两组实验身份分别保留，不能互相替代。
+
 完成前述两个 profile 构建后，可在新输出目录运行：
 
 ```sh
