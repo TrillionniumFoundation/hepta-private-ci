@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.shared-audio-fixed55-source-budget.v1",
+  "status": "science source/input frozen for review; outer carrier mechanical cascade pending",
+  "scope": "one fixed saved-word candidate, no repeated inverse search",
+  "input_roles": 68,
+  "input_role_bytes": 20294471,
+  "prior_roles_unchanged": 64,
+  "added_roles": 4,
+  "new_inverse_calls": 0,
+  "new_inverse_head_calls": 0,
+  "prior5320_record_read_only": true,
+  "candidate_bias_words": 110,
+  "selected_pairs": 55,
+  "rejected_pairs": 9,
+  "current_checkpoint": "677ddee8fdf8751826202bf153a4b5ddf69e395777c13c0f4832d80aef360cb8",
+  "candidate_bytepatch_sha256": "583913b24b215bbd8e1ddf2d618f58926f23b46d60dfb6ff3b0f85ff276496d5",
+  "fresh_trees": {
+    "train_baseline": 8,
+    "train_candidate": 8,
+    "postdecision_dev": 8
+  },
+  "actual_complete_PCM_comparisons_required": 2432000,
+  "canonical_head_decode_calls": 1824,
+  "policy_calls": 216,
+  "advance_calls": 192,
+  "initial_calls": 24,
+  "strict_interval_batches": 3,
+  "scientific_process": {
+    "one_process": true,
+    "threads": 1,
+    "work_wall_s": 576,
+    "alarm_s": 590,
+    "systemd_RuntimeMaxSec": 595,
+    "systemd_TimeoutStopSec": 5,
+    "cpu_rlimit_s": [
+      480,
+      481
+    ],
+    "memory_cgroup_max_bytes": 1073741824,
+    "memory_swap_max_bytes": 0,
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "nice": 15,
+    "affinity_cpus": 1
+  },
+  "outputs": {
+    "success_files": 87,
+    "full_checkpoints": 3,
+    "full_bundles": 24,
+    "payloads": 1824,
+    "max_per_payload": 32768,
+    "caps_total": 77898596,
+    "reserve": 524288,
+    "success_caps_with_reserve": 78422884,
+    "overall_bytes_limit": 100663296,
+    "per_file_limit": 4194304
+  },
+  "gates_unchanged": [
+    "fresh677d full baseline reproduction before installation",
+    "full8 candidate tree/152audio/456non-audio/complete law",
+    "original32 floors from95899",
+    "strict CE relative current677d",
+    "[-4,4] full parameters",
+    "complete checkpoint HOLD rollback",
+    "development only after durable decision"
+  ],
+  "parameter_R8_enforced": false,
+  "source_executed": false,
+  "scientific_success_or_CE_result": null,
+  "output_cap_scope": "successful complete publication; partial failures retain prefixes and never count as acceptance"
+}
