@@ -375,7 +375,11 @@ impl CognitiveStore {
     /// handing the database to exact-cut recovery must await this method and
     /// drop its other handles before opening the recovered generation.
     pub async fn close(self) {
+        self.commit_gate.close_owned_tasks().await;
         self.pool.close().await;
+        // A transaction already checked out before close can settle while the
+        // pool is waiting for its connection to return.
+        self.commit_gate.close_owned_tasks().await;
     }
 
     pub fn path(&self) -> &Path {
@@ -1747,3 +1751,7 @@ mod gate_tests;
 #[cfg(test)]
 #[path = "cognitive_domain_write_cancellation_tests.rs"]
 mod domain_write_cancellation_tests;
+
+#[cfg(test)]
+#[path = "cognitive_write_task_tests.rs"]
+mod owned_task_tests;

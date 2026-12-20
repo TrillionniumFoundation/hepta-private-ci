@@ -1,7 +1,11 @@
 //! One cancellation owner for acquisition, mutation and SQLite settlement.
 
+use std::sync::Arc;
+
+use super::CognitiveCommitGate;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
+use super::CognitiveStoreOpenGuard;
 use super::gate::TransactionAttempt;
 use super::unavailable;
 use sqlx::Sqlite;
@@ -12,6 +16,8 @@ pub(crate) struct CognitiveWriteTransaction {
     // Fields drop in declaration order: fence before SQLx queues rollback.
     attempt: TransactionAttempt,
     transaction: Transaction<'static, Sqlite>,
+    gate: CognitiveCommitGate,
+    open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
 }
 
 enum Settlement {
@@ -45,20 +51,39 @@ impl CognitiveStore {
         begin: WriteBegin,
     ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
         self.commit_gate.require_open()?;
-        let attempt = self.commit_gate.transition_attempt();
-        let mut acquisition = Box::pin(async {
-            match begin {
-                WriteBegin::Immediate => self.pool.begin_with("BEGIN IMMEDIATE").await,
-                WriteBegin::Deferred => self.pool.begin().await,
+        let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
+        let pool = self.pool.clone();
+        let open_guard = self._open_guard.clone();
+        let (reply, acquisition) = tokio::sync::oneshot::channel();
+        let mut acquisition = Box::pin(acquisition);
+        drop(tokio::spawn(async move {
+            let _task = task;
+            let _open_guard = open_guard;
+            let result = match begin {
+                WriteBegin::Immediate => pool.begin_with("BEGIN IMMEDIATE").await,
+                WriteBegin::Deferred => pool.begin().await,
+            };
+            if let Err(Ok(transaction)) = reply.send(result) {
+                // A cancelled caller stops waiting; this owner keeps the
+                // acquired transaction until rollback has completed.
+                let _ = transaction.rollback().await;
             }
-        });
-        // Also fence first if the acquisition future itself is cancelled.
-        let acquisition_attempt = attempt;
-        let transaction = acquisition.as_mut().await.map_err(unavailable)?;
-        drop(acquisition);
+        }));
+        let attempt = self.commit_gate.transition_attempt();
+        let transaction = match acquisition.as_mut().await.map_err(unavailable)? {
+            Ok(transaction) => transaction,
+            Err(error) => {
+                if matches!(&error, sqlx::Error::PoolClosed) {
+                    attempt.acknowledge();
+                }
+                return Err(unavailable(error));
+            }
+        };
         let transaction = CognitiveWriteTransaction {
-            attempt: acquisition_attempt,
+            attempt,
             transaction,
+            gate: self.commit_gate.clone(),
+            open_guard: self._open_guard.clone(),
         };
         self.commit_gate.require_open()?;
         Ok(transaction)
@@ -103,15 +128,25 @@ impl CognitiveWriteTransaction {
 
     async fn settle(self, settlement: Settlement) -> Result<(), sqlx::Error> {
         let transaction = self.transaction;
-        let mut pending = Box::pin(async move {
-            match settlement {
+        let task = self.gate.track_task();
+        let open_guard = self.open_guard;
+        let (reply, pending) = tokio::sync::oneshot::channel();
+        let mut pending = Box::pin(pending);
+        drop(tokio::spawn(async move {
+            let _task = task;
+            let _open_guard = open_guard;
+            let result = match settlement {
                 Settlement::Commit => transaction.commit().await,
                 Settlement::Rollback => transaction.rollback().await,
-            }
-        });
-        // Locals drop in reverse order, including while awaiting SQLite's ACK.
+            };
+            let _ = reply.send(result);
+        }));
+        // Fence before dropping the receiver. The owner task keeps waiting for
+        // SQLite even if its caller no longer wants the result.
         let attempt = self.attempt;
-        pending.as_mut().await?;
+        pending.as_mut().await.map_err(|error| {
+            sqlx::Error::Protocol(format!("owned SQLite settlement task ended: {error}"))
+        })??;
         attempt.acknowledge();
         Ok(())
     }
