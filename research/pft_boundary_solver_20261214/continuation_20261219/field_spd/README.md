@@ -91,3 +91,27 @@ passes 22 local mock tests and preserves monotone no-replay state. The earlier
 live inspection binds an older source and plan. The new source is not live
 qualified, and correctly rejects the old plan's source hash. Source repair and
 actual resource release are separate outcomes.
+
+## Observed states and time-varying targets
+
+`observed_riccati.py` extends the cost contract to supplied rectangular,
+time-varying observation matrices and targets, with per-step effort, drift
+and noise. In a four-state loss/momentum model, `E=[I,0]` charges only the loss
+coordinates while retaining optimizer-state dynamics. It explicitly rejects
+complex inputs and nonfinite or underflowed effort products. The original
+`field_spd.py` remains byte-identical to the frozen cloud/owner source.
+
+Nine adapter tests pass. An independent full-horizon equality-constrained
+oracle checked 80 policy/value components; a correlated-noise finite tree
+checked the complete noise constant. A separately frozen check constructed
+four-state linear models from the original archive using the manuscript's
+augmentation formula. Two datasets, two declared target trajectories, and
+1/2/4/8 owners give 80 stage solves and 400 RHS. All complete policy/value
+components match the original full 116-dimensional dense reference, with
+maximum gain absolute difference 7.105427357601002e-15.
+
+See [independent review](OBSERVED_RICCATI_REVIEW.md),
+[frozen protocol](OBSERVED_RICCATI_CHECK_PROTOCOL.json), and
+[complete aggregate results](OBSERVED_RICCATI_CHECK_RESULT.json).
+These are newly constructed linear models from previously observed arrays,
+not a replay of original nonlinear field4 training or a new quality test.
