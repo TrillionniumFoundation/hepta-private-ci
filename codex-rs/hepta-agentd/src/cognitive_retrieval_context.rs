@@ -30,6 +30,13 @@ pub trait CurrentMemoryRetrievalContext: Send + Sync {
         None
     }
 
+    /// A stable, explicitly attached production owner, never a fabricated epoch.
+    /// Wrappers must forward this handle unchanged. Agentd performs live
+    /// verification asynchronously; returning a handle grants no read permission.
+    fn production_authority(&self) -> Option<std::sync::Arc<crate::AgentdProductionWriterHost>> {
+        None
+    }
+
     /// A stable source choice. Existing providers retain their original graph.
     /// Selecting the attached owner does not authenticate external generations.
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
@@ -70,6 +77,10 @@ impl CurrentMemoryRetrievalContext for OwnerEngramRetrievalContext {
 
     fn engram_source(&self) -> MemoryRetrievalEngramSource {
         MemoryRetrievalEngramSource::CognitiveStore
+    }
+
+    fn production_authority(&self) -> Option<std::sync::Arc<crate::AgentdProductionWriterHost>> {
+        self.external.production_authority()
     }
 
     fn compact_source(

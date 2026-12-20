@@ -463,6 +463,16 @@ impl AgentdConfig {
                 "cognitive retrieval context already configured".to_string(),
             ));
         }
+        if let Some(authority) = current.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
+            ));
+        }
         let context = current
             .current(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(AgentdError::Invalid)?;
@@ -486,6 +496,16 @@ impl AgentdConfig {
         if self.cognitive_retrieval_context.is_some() {
             return Err(AgentdError::Invalid(
                 "cognitive retrieval context already configured".to_string(),
+            ));
+        }
+        if let Some(authority) = external.production_authority()
+            && !self
+                .production_writer_host
+                .as_ref()
+                .is_some_and(|attached| std::sync::Arc::ptr_eq(attached, &authority))
+        {
+            return Err(AgentdError::Invalid(
+                "retrieval authority must reuse the attached production owner".to_string(),
             ));
         }
         let current = crate::OwnerCompactRetrievalContext::new(

@@ -35,7 +35,7 @@ async fn existing_sync_provider_keeps_original_binding_and_blocking_pool() {
     let before_calls = fixture.external.threads().len();
     let runtime_thread = std::thread::current().id();
     let before = fixture.snapshot().await;
-    let loaded = source::load(&current, &fixture.owner, 1)
+    let loaded = source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1)
         .await
         .expect("unchanged async loader for a synchronous provider");
     assert_eq!(loaded.context.binding_digest(), original.binding_digest());
@@ -90,7 +90,7 @@ async fn async_compact_config_preserves_claimed_outbox_and_owner_cut() {
         .compact_source()
         .expect("same existing Compact host");
     assert!(Arc::ptr_eq(&compact, &fixture.compact));
-    let loaded = source::load(&current, &fixture.owner, 1)
+    let loaded = source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1)
         .await
         .expect("actual CURRENT loaded");
     assert_eq!(loaded.context.binding_digest(), original.binding_digest());
@@ -148,7 +148,7 @@ async fn compact_current_uses_resulting_generation_without_rewriting_external_cu
     let predecessor_context = context_from_publication(&successor, false);
     let predecessor_digest = predecessor_context.binding_digest();
     fixture.external.replace(predecessor_context);
-    assert!(source::load(&current, &fixture.owner, 1).await.is_err());
+    assert!(source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1).await.is_err());
     assert_eq!(
         fixture.external.context().binding_digest(),
         predecessor_digest
@@ -156,7 +156,7 @@ async fn compact_current_uses_resulting_generation_without_rewriting_external_cu
     let resulting_context = context_from_publication(&successor, true);
     let resulting_digest = resulting_context.binding_digest();
     fixture.external.replace(resulting_context);
-    let loaded = source::load(&current, &fixture.owner, 1)
+    let loaded = source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1)
         .await
         .expect("provider explicitly names the published checkpoint generation");
     assert_eq!(loaded.context.binding_digest(), resulting_digest);
@@ -204,7 +204,7 @@ async fn compact_current_signed_revocation_fails_closed_without_owner_writes() {
     let current = fixture.provider().await;
     fixture.revoke_evaluator().await;
     let before = fixture.snapshot().await;
-    assert!(source::load(&current, &fixture.owner, 1).await.is_err());
+    assert!(source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1).await.is_err());
     assert!(
         source::current_binding(Some(&current), &fixture.store, &fixture.owner, 1)
             .await
@@ -219,7 +219,7 @@ async fn compact_current_writer_authority_revocation_fails_closed_without_owner_
     let current = fixture.provider().await;
     let before = fixture.snapshot().await;
     fixture.authority_live.store(false, Ordering::SeqCst);
-    assert!(source::load(&current, &fixture.owner, 1).await.is_err());
+    assert!(source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1).await.is_err());
     assert_eq!(fixture.snapshot().await, before);
 }
 
@@ -254,7 +254,7 @@ async fn compact_and_engram_adapters_preserve_both_authorities_in_either_order()
                 .expect("Compact authority retained"),
             &fixture.compact,
         ));
-        let loaded = source::load(current, &fixture.owner, 1)
+        let loaded = source::load(current, &fixture.store, &fixture.owner, /*body_generation*/ 1)
             .await
             .expect("actual Compact read with the SQLite source selection preserved");
         assert_eq!(loaded.source, MemoryRetrievalEngramSource::CognitiveStore);
@@ -267,7 +267,7 @@ async fn compact_and_engram_adapters_preserve_both_authorities_in_either_order()
     fixture.revoke_evaluator().await;
     let revoked = fixture.snapshot().await;
     for current in [&engram_outside, &compact_outside] {
-        assert!(source::load(current, &fixture.owner, 1).await.is_err());
+        assert!(source::load(current, &fixture.store, &fixture.owner, /*body_generation*/ 1).await.is_err());
     }
     assert_eq!(fixture.snapshot().await, revoked);
 }
@@ -346,7 +346,7 @@ async fn compact_current_rejects_incoherent_external_generation_without_overwrit
     let original_digest = context.binding_digest();
     fixture.external.replace(context);
     let before = fixture.snapshot().await;
-    assert!(source::load(&current, &fixture.owner, 1).await.is_err());
+    assert!(source::load(&current, &fixture.store, &fixture.owner, /*body_generation*/ 1).await.is_err());
     assert_eq!(fixture.external.context().binding_digest(), original_digest);
     assert_eq!(fixture.snapshot().await, before);
 }

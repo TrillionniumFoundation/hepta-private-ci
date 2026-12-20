@@ -51,6 +51,7 @@ pub(crate) enum CognitiveContextError {
     RankerUnavailable,
     ReadUnavailable(String),
     RetrievalContextUnavailable,
+    ProductionAuthority(codex_hepta_memory::ProductionWriterError),
     RetrievalLearningUnavailable,
 }
 
@@ -147,7 +148,7 @@ pub(super) async fn prepare_read(
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
     let retrieval_context = match current_retrieval {
-        Some(current) => Some(source::load(current, owner, body_generation).await?),
+        Some(current) => Some(source::load(current, store, owner, body_generation).await?),
         None => None,
     };
     if learning_requested && retrieval_context.is_none() {
@@ -621,7 +622,10 @@ pub(crate) async fn revalidate_with_retrieval_context(
     let retrieval_binding = match current_retrieval {
         Some(current) => {
             owner_cut
-                .bind(source::load(current, owner, body_generation).await?, now)?
+                .bind(
+                    source::load(current, store, owner, body_generation).await?,
+                    now,
+                )?
                 .binding
         }
         None => source::RetrievalBinding::default(),

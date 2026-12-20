@@ -268,9 +268,14 @@ async fn owner_engram_context_uses_same_cut_and_delivers_v2_recall() {
     )
     .await
     .expect("real owner cut");
-    let loaded = source::load(&current, &fixture.owner, /*body_generation*/ 1)
-        .await
-        .expect("external context");
+    let loaded = source::load(
+        &current,
+        &fixture.store,
+        &fixture.owner,
+        /*body_generation*/ 1,
+    )
+    .await
+    .expect("external context");
     let bound = owner_cut
         .bind(loaded, fixture.now)
         .expect("same-cut binding");
@@ -448,9 +453,14 @@ async fn owner_engram_context_rejects_observation_clock_rollback() {
     .expect("later actual cut");
     let expected = later
         .bind(
-            source::load(&current, &fixture.owner, /*body_generation*/ 1)
-                .await
-                .expect("external"),
+            source::load(
+                &current,
+                &fixture.store,
+                &fixture.owner,
+                /*body_generation*/ 1,
+            )
+            .await
+            .expect("external"),
             fixture.now + 1,
         )
         .expect("bound later")
@@ -465,9 +475,14 @@ async fn owner_engram_context_rejects_observation_clock_rollback() {
     .expect("earlier identical durable cut");
     let actual = earlier
         .bind(
-            source::load(&current, &fixture.owner, /*body_generation*/ 1)
-                .await
-                .expect("external"),
+            source::load(
+                &current,
+                &fixture.store,
+                &fixture.owner,
+                /*body_generation*/ 1,
+            )
+            .await
+            .expect("external"),
             fixture.now,
         )
         .expect("bound earlier")
