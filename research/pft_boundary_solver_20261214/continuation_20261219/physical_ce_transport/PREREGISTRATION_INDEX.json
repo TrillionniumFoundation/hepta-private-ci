@@ -1,56 +1,12 @@
 {
-  "schema": "pft.physical-ce.v6.preregistration-index.v1",
-  "fixed_comparison_base": "f0680c8beb900e3456a586760edafe43c32f1bf4",
-  "science_freeze": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
-  "transport_freeze": "12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702",
-  "groups": [
-    {
-      "id": "01_science_registration",
-      "changed_lines": 123,
-      "mechanical": false
-    },
-    {
-      "id": "02_transport_gates",
-      "changed_lines": 511,
-      "mechanical": false
-    },
-    {
-      "id": "03_mechanical_history_and_v5_evidence",
-      "files": 33,
-      "mechanical": true
-    },
-    {
-      "id": "04_validation_and_review",
-      "changed_lines": 358,
-      "mechanical": false
-    },
-    {
-      "id": "05_generated_byte_indices",
-      "mechanical": true
-    }
-  ],
-  "new_gate_locations": {
-    "supervise.py": {
-      "verify_science_owner_registration": 158,
-      "verify_retired_queued_predecessor": 325,
-      "verify_failed_controller_predecessor": 516,
-      "Supervisor.prepare": 1189
-    },
-    "verified_entry.py": {
-      "SCIENCE_FREEZE": 10
-    }
-  },
-  "real_controller_init_test_locations": {
-    "test_owner_registration.py": [
-      61,
-      75,
-      84
-    ]
-  },
-  "launch_template_zip_member_exact": true,
-  "only_operator_replaced_template_markers": [
-    "__TRANSPORT_DIRECTORY__",
-    "__SCIENTIFIC_SOURCE_DIRECTORY__"
-  ],
-  "no_remote_launch_in_this_preparation": true
+  "schema": "pft.physical-ce.v7-preregistration.v1",
+  "science_freeze_sha256": "9461236022f28011553490237d133b4f1e342e062c7bc1176f2687f175e95a63",
+  "transport_static_freeze_sha256": "b274f34f223f8629f0e569b286ec055e823abd6646f6323e696a8832cde9726e",
+  "zip_sha256": "eafb1a2a349c4b935f4db14171ee32e40b222634547a1b0aa9e32852747328f8",
+  "runtime_sources_frozen_before_provider_mutation": true,
+  "final_eight_field_registration_waits_for_actual_receipts": true,
+  "provider_execution_performed": false,
+  "prior_v6_preserved": "version_history/v6",
+  "local_transport_tests": 13,
+  "local_science_registration_tests": 3
 }
