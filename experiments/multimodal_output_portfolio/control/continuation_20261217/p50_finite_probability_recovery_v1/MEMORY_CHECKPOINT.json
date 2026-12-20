@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.p50.u64-memory-checkpoint.v1",
+  "status": "completed_saved_arithmetic; immutable theory export while local executor offline",
+  "local_directory": ".audit_tmp/p50_finite_probability_bridge_v1/",
+  "primary_pins": {
+    "catalog": "ef1c745680997e0a0c9cd32179e5259553114438",
+    "certificates": "9c3dcc03c7bd31a8dee4a325813ad8c383f2c5bc",
+    "controller_actual_audit": "774065ddba5940e3f8d9421e685e135869d20758",
+    "CE_translation": "6c8ade090003d9966731698a58fbc388c0144566",
+    "baseline_interval": "ea858d5db9ee87d40e69c72cdadef427bd39c784"
+  },
+  "local_files_not_yet_uploaded": [
+    {
+      "name": "REPORT.json",
+      "bytes": 89872,
+      "sha256": "853dbbd6f9e851e6b94d8029f0785e9b50f16e5efa4231923e5f81435f65e011"
+    },
+    {
+      "name": "CHECKS.json",
+      "bytes": 27021,
+      "sha256": "f200f22269bb3c3e4e9e839945259f648d450fa994c53c2641b246e6f5107a59"
+    },
+    {
+      "name": "SAFE_ROUNDING_REPORT.json",
+      "bytes": 50986,
+      "sha256": "757a91949c958383c0d85a31e890dbb99775c9429c37da4b4b35ef40c5076594"
+    },
+    {
+      "name": "SAFE_ROUNDING_CHECKS.json",
+      "bytes": 8225,
+      "sha256": "90682a239f92f94793826c6812bb57ceb726d0cfbefc6d2be93803352aafa162"
+    },
+    {
+      "name": "U64_PLAN.json",
+      "bytes": 63513,
+      "sha256": "e97d3a0664222d72de04dc7ed90c75f47194d40f3b66d038d1b3ae67d3f4dec3"
+    },
+    {
+      "name": "U64_PLAN_FINAL.json",
+      "bytes": 63763,
+      "sha256": "51b421d2faa13455fddb1e6db401ec2ffd09c2dfe0ddad343a12696509af2d14"
+    },
+    {
+      "name": "U64_PLAN_CHECKS.json",
+      "bytes": 8614,
+      "sha256": "da25102244b214d6564fadd0feef06e2806c68dff7f5f7519d8b2732ead363ab"
+    },
+    {
+      "name": "analyze_saved.py",
+      "bytes": 14590,
+      "sha256": "32fe9509b30823e43af8857eb68573b4857ceac27ed170fbab6e4e284489b09e"
+    },
+    {
+      "name": "analyze_safe_rounding.py",
+      "bytes": 7395,
+      "sha256": "e7a4a7eae4750e763ec4baa710873512604c204cf8c57bf2fb1c3f3a1d7a2232"
+    },
+    {
+      "name": "render_u64_plan.py",
+      "bytes": 7034,
+      "sha256": "2a6028e3b2f57281d0e985fee4f4dcd0d9d4dd444d696c980ad1cf35607a11fe"
+    }
+  ],
+  "completed_saved_data_runs": [
+    {
+      "phase": "saved_fraction_algebra",
+      "checks": 304,
+      "normal": {
+        "chunk_id": "f0f331",
+        "wall_time_seconds": 0.082596327,
+        "exit_code": 0,
+        "original_token_count": 152,
+        "output": "{\"checks\": 304, \"gains\": {\"actor_feature\": {\"arbitrary_root_source_error_cost_enclosure\": [\"0.021780004850858399\", \"0.021780004850858400\"], \"finite_word_cost\": [\"0.034325614729949157\", \"0.034325614729949158\"], \"fixed_selection_cost\": [\"0.021780004850858399\", \"0.021780004850858400\"]}, \"public_history\": {\"arbitrary_root_source_error_cost_enclosure\": [\"0.021780007290099536\", \"0.021780007290099537\"], \"finite_word_cost\": [\"0.034490790332290759\", \"0.034490790332290760\"], \"fixed_selection_cost\": [\"0.021780007290099536\", \"0.021780007290099537\"]}}, \"odd_obstructions\": 6, \"status\": \"SAVED_ALGEBRA_COMPLETE\"}\n"
+      }
+    },
+    {
+      "phase": "safe_rounding",
+      "checks": 91,
+      "normal": {
+        "chunk_id": "a905e5",
+        "wall_time_seconds": 0.037300655,
+        "exit_code": 0,
+        "original_token_count": 100,
+        "output": "{\"checks\": 91, \"gains\": {\"actor_feature\": {\"all_source_errors_first_cost_interval\": [\"0.034273858493441801\", \"0.034273858493441802\"], \"rounded_cost_interval\": [\"0.034325614729949167\", \"0.034325614729949168\"]}, \"public_history\": {\"all_source_errors_first_cost_interval\": [\"0.034290462002799900\", \"0.034290462002799901\"], \"rounded_cost_interval\": [\"0.034490790332290771\", \"0.034490790332290772\"]}}}\n"
+      }
+    },
+    {
+      "phase": "final_plan_data_render",
+      "checks": 95,
+      "start": {
+        "chunk_id": "1cbc13",
+        "wall_time_seconds": 1.001544342,
+        "session_id": 21006,
+        "original_token_count": 113,
+        "output": "{\"checks\": 95, \"gain_bounds\": {\"actor_feature\": {\"arbitrary_preaction_reported_errors\": [\"0.034874980931612642750902\", \"0.034874980931612642750903\"], \"successful_uniform_word\": [\"0.034928576882066368822160\", \"0.034928576882066368822161\"]}, \"public_history\": {\"arbitrary_preaction_reported_errors\": [\"0.034892153765653448898957\", \"0.034892153765653448898958\"], \"successful_uniform_word\": [\"0.035099638404313516127845\", \"0.035099638404313516127846\"]}}}\n"
+      },
+      "terminal": {
+        "chunk_id": "b8cb73",
+        "wall_time_seconds": 0.000017736,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "phase": "one_string_contract_strengthening",
+      "normal": {
+        "chunk_id": "79592f",
+        "wall_time_seconds": 0.653331942,
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "{'final_bytes': 63763, 'sha256': '51b421d2faa13455fddb1e6db401ec2ffd09c2dfe0ddad343a12696509af2d14'}\n"
+      }
+    }
+  ],
+  "negative_history": [
+    {
+      "phase": "metadata_print",
+      "observed": "oversized list-valued FACES print; truncated output; separate exit status not retained; no artifact written"
+    },
+    {
+      "phase": "own_reader_v0",
+      "normal": {
+        "chunk_id": "314562",
+        "wall_time_seconds": 0.302934471,
+        "exit_code": 1,
+        "original_token_count": 138,
+        "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 240, in <module>\n    main()\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 95, in main\n    check(\"prior_one_eighth\", data[\"face_result\"][\"global_prior\"] == [\"1\", \"8\"])\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 26, in check\n    raise ValueError(name)\nValueError: prior_one_eighth\n"
+      },
+      "cause": "global_prior is actual string \"1/8\", not the assumed pair; no output report; v0 source preserved locally"
+    },
+    {
+      "phase": "own_reader_v1",
+      "normal": {
+        "chunk_id": "520e5f",
+        "wall_time_seconds": 0.389040898,
+        "exit_code": 1,
+        "original_token_count": 177,
+        "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 240, in <module>\n    main()\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 95, in main\n    check(\"prior_one_eighth\", frac(data[\"face_result\"][\"global_prior\"]) == F(1, 8))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/p50_finite_probability_bridge_v1/analyze_saved.py\", line 32, in frac\n    return F(int(value[0]), int(value[1]))\n                            ^^^^^^^^^^^^^\nValueError: invalid literal for int() with base 10: '/'\n"
+      },
+      "cause": "passing the same string into a pair parser; no output report; v1 source preserved locally"
+    },
+    {
+      "phase": "final_local_reference_and_runlog_write",
+      "observed": "functions cell g4:283 failed before exec process creation: exec-server transport disconnected; recovery timed out after 45s. No retry; no claim those final local edits ran."
+    }
+  ],
+  "actual_random_source_or_controller_execution": false,
+  "new_LP_DP_exp_log_model_codec_sampling_calls": 0,
+  "prior_8627_checks_repeated": false,
+  "refs_written": false,
+  "export_note": "This object records retained tool memory. Full local 490-check tables are not claimed Git-uploaded. The companion proof is newly reconstructed text from completed derivations, not falsely asserted to be the offline file's byte-for-byte upload."
+}

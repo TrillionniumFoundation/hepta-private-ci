@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.p50.u64-recovery-normal.v1",
+  "command": "python3 -I -S -B .audit_tmp/p50_finite_probability_recovery_v1/recover_plan.py",
+  "normal_result": {
+    "chunk_id": "6e7f4c",
+    "wall_time_seconds": 0.064643737,
+    "exit_code": 0,
+    "original_token_count": 41,
+    "output": "{\"status\": \"BYTE_IDENTICAL_SAVED_DATA_RECONSTRUCTION\", \"bytes\": 63763, \"sha256\": \"51b421d2faa13455fddb1e6db401ec2ffd09c2dfe0ddad343a12696509af2d14\", \"checks\": 96}\n"
+  },
+  "purpose": "byte-identical saved-data recovery after offline/tmpfs loss",
+  "old_completed_math_checks": 490,
+  "new_recovery_checks": 96,
+  "scientific_calls": 0,
+  "sampler_calls": 0,
+  "controller_run": false
+}

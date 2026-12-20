@@ -23,6 +23,8 @@
 
 P50量化CE改善空间上界为public0.035099638404313517、feature0.034928576882066369。这不是已取得的新模型增益；共享115参数actor未实现LP策略，整个旧无guard F32类未被追认属于P50。
 
+[本批理论与训练/推理接线报告](continuation_20261217/finite_control_theory_integration_v1/ROOT_REPORT_ZH.md)解释完整失败law、质量promise、一般NDU信息时点及HIA的实际用途。
+
 ## 模型定义
 
 encoder产生持久输入c；动态状态还含已生成内容、公共历史、解码状态、预算、时间及必要记忆/信念。可用输入模态与请求输出模态分离。控制包含生成动作、资源比例、停止和独立验收后的参数候选；单次运行内已提交参数固定。
@@ -53,10 +55,10 @@ main47601b7增量、integration4e3记忆消费链、三固定源producer/ranker�
 
 ## 当前推进
 
-1. **策略表示：** [回合级控制器实际结果](continuation_20261217/p50_episode_mixture_controller_v1/ROOT_REPORT_ZH.md)闭合保存数据编译与功能验收。完整列J保持至回合结束；有限拒绝UNKNOWN不能删除。固定64位上舍入、预动作错误选可行A列的数学方案已完成，正在独审并准备有限实现；真实随机源与费用尚未验证。
+1. **策略表示：** [回合级控制器实际结果](continuation_20261217/p50_episode_mixture_controller_v1/ROOT_REPORT_ZH.md)闭合保存数据编译与功能验收。完整列J保持至回合结束；有限拒绝UNKNOWN不能删除。[固定64位上舍入及错误选A](continuation_20261217/p50_finite_probability_recovery_v1/MATH_AND_DEPLOYMENT_FINAL_ZH.md)已完成独审：原32floor/1÷8保留，495保存有理核通过；两域任意预动作错误率下附加效用费≤1/32是保守充分条件，实际源与费用尚未验证。新有限profile正在准备。
 2. **生成器：** 原desktop任务仍为HOLD。[完整接收的45文本和部分接收账](continuation_20261217/shared_audio_exact_f32_desktop_v1/actual_partial/DELIVERY.json)已入Git；全部105原件尚未核闭。新固定55对方案保持原有32个κ：保存整数代入的8音频floor通过，19/152 occurrence仍有负SSE收益并保留。它是新冻结候选，完整PCM与严格CE尚未运行；不重分类原64对实验，不重复5320逆搜索。
 3. **云：** [续接准备及ROOT状态](continuation_20261217/colab_private_release_completion_v1/ROOT_READINESS.json)完成。一次新source发布遇SSH255，后续正常观察未确认存在或缺失；当前ROG原路由不可达。source状态UNKNOWN，未发续接process_start，未改三live入口。原failed/124及九文件前缀原样保留。只有恢复正常路径并核定字节后才继续原计划。
-4. **递归NDU：** 有限树质量promise与原条件均值floor的等价、可观察后继拼接条件、共享NN上界及信息时点反例已完成作者证明，正在独审。一般R的调用与完整失败效用仍需明确；旧entropic CE未被改名为一般NDU。
+4. **递归NDU：** [有限树质量promise证明](continuation_20261217/recursive_ndu_quality_promise_bridge_v1/FINITE_TREE_PROMISE_BRIDGE_ZH.md)及独审完成：236作者有理核、14独立字面/有理核和11手推分列。质量承诺与原条件floor等价；精确Bellman须共同核、可观察后继拼接及闭合值域连续性。共享NN仍为受限类，同终端law不代表同一般递归值。实际observe/一般R接线继续。
 5. **工作区恢复：** 共享磁盘耗尽后，原任务RAM临时副本在环境离线重连后丢失；未冒称所有本地报告恢复。现已从固定Git对象恢复旧59件、共享16件、P50十个文本与完整CONTROLLER，逐bytes/SHA/Git身份核同。记录见[本批ROOT报告](continuation_20261217/recovery_and_fixed55_checkpoint_v1/ROOT_REPORT_ZH.md)。新工作目录在持久workspace磁盘，恢复不是科学重跑。
 
 主线继续接真实生成器、独立新数据、实测费用和可训练条件动态，按原NDU/底线比较收益、质量和成本。固定支持调度不能创造生成器不存在的能力。HeptaRuntime Colab解析LP已有COLLECTED/release confirmed；旧v13私有输入拒绝、原安装failed/124和本次source发布UNKNOWN各自保留。Kaggle认证失败为原观察，不推永久不可用。未创建小时续研任务，未按20小时填充实验。

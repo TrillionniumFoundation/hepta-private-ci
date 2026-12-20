@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.p50.u64-theory-publication-status-delta.v1",
+  "old_blob": "0ffed88a03100b70d8e0219795369c17f52fc325",
+  "new_blob": "35403d6c85fd124eaed77bce463d99c51e39ff4b",
+  "changes": [
+    {
+      "before": "本稿重建于工具内存；完整本地 490 核/计划目前因环境 offline 未上传，字节、SHA、正常运行与两条 reader 负记录由单独 MEMORY_CHECKPOINT 保存，不伪称原字上传完成。",
+      "after": "原稿在环境 offline 时从工具内存封存；原490项逐条表仍未恢复，真实运行与两条reader负记录保留在 MEMORY_CHECKPOINT 685ae1e49501c67f0bd4ee01251e372f02278ab8。关键完整计划现已由五个正常Git原件作明确保存数据恢复，字节及原SHA完全相同并正常Git全字回读；这与原490核分开记账。"
+    },
+    {
+      "before": "完整有理数在未上传的 U64_PLAN_FINAL 中，SHA已封 checkpoint。",
+      "after": "完整有理数在已恢复并全字回读的 U64_PLAN_RECONSTRUCTED 8d7eb7de1ba76f7600fb67fafcd3ad5ceb3c04de 中，原SHA未变。"
+    },
+    {
+      "before": "完整 U64_PLAN_FINAL.json 已本地生成63763B，SHA256 51b421d2faa13455fddb1e6db401ec2ffd09c2dfe0ddad343a12696509af2d14，含全部16根公开键/阈值/原κ/成功与错误均值/c±/有理费用界。其后环境offline且tmpfs实体丢失；本稿不冒称该表已上传。MEMORY_CHECKPOINT保存原SHA、正常终态和所有界限，后续只允许明确的纯保存数据恢复并匹配原SHA，不是模型重跑。",
+      "after": "完整原计划63763B/SHA256 51b421d2faa13455fddb1e6db401ec2ffd09c2dfe0ddad343a12696509af2d14 含16根公开键、阈值、原κ、成功/错误均值、c±和有理费用界。环境offline且tmpfs实体丢失后，ROOT授权纯保存数据恢复；新 stdlib reader e2bbe96adc629ba9a3968dd9c8eb50767b37d5ca 仅从五个已发表小JSON重建，96项恢复核通过，输出与原bytes/SHA全同。恢复原件8d7eb7de1ba76f7600fb67fafcd3ad5ceb3c04de、回执f0398dc24ea02c911570d537723dc998449adaed均正常Git全字回读。恢复终态chunk6e7f4c/exit0，与原490核及任何科学运行分列；没有重做LP、模型、log或采样。"
+    }
+  ],
+  "forward_full_text_same": true,
+  "reverse_full_text_same": true,
+  "mathematics_and_probability_contract_unchanged": true
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.promise-state.bridge.independent-static-checks.v1",
+  "proof": "d1078c32e8c511cdf62fc4807628fad6fcc26297",
+  "old_proof": "50a1d0b1fa8a171b0a2b09f6e81762616df0c17d",
+  "delta": "4ed62f2b9cbc3770348eb23ad492a3a71cd1f2a5",
+  "scope": "Full 221-line proof read; exact text replay and fixed rational identities only. No external literature verification or author-236-data audit claimed.",
+  "automatic_checks": [
+    {
+      "name": "one_unique_preimage",
+      "passed": true,
+      "detail": "Old 50a1 text contains the replaced domain sentence once."
+    },
+    {
+      "name": "one_unique_postimage",
+      "passed": true,
+      "detail": "Final d107 text contains the replacement once."
+    },
+    {
+      "name": "full_forward",
+      "passed": true,
+      "detail": "Exact whole-document forward replay."
+    },
+    {
+      "name": "full_reverse",
+      "passed": true,
+      "detail": "Exact whole-document reverse replay."
+    },
+    {
+      "name": "line_count_221",
+      "passed": true,
+      "detail": "No added or deleted mathematical section."
+    },
+    {
+      "name": "late_value",
+      "passed": true,
+      "detail": [
+        "7",
+        "16"
+      ]
+    },
+    {
+      "name": "early_value",
+      "passed": true,
+      "detail": "Each revealed singleton has zero conditional variance."
+    },
+    {
+      "name": "information_gap",
+      "passed": true,
+      "detail": "Same terminal Bernoulli law; fixed nested information structures differ."
+    },
+    {
+      "name": "monotonicity_identity_0",
+      "passed": true,
+      "detail": [
+        "157",
+        "256"
+      ]
+    },
+    {
+      "name": "monotonicity_half_mean_0",
+      "passed": true,
+      "detail": "Fixed rational illustration; general inequality separately hand proved."
+    },
+    {
+      "name": "monotonicity_identity_1",
+      "passed": true,
+      "detail": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "monotonicity_half_mean_1",
+      "passed": true,
+      "detail": "Fixed rational illustration; general inequality separately hand proved."
+    },
+    {
+      "name": "monotonicity_identity_2",
+      "passed": true,
+      "detail": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "monotonicity_half_mean_2",
+      "passed": true,
+      "detail": "Fixed rational illustration; general inequality separately hand proved."
+    }
+  ],
+  "automatic_count": 14,
+  "hand_derivations": [
+    {
+      "name": "Theorem 1 sufficiency",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "Tower iteration of B_T<=Q and E[B_next|F]>=B gives E[Q|F0]>=B0. Physical probability throughout."
+    },
+    {
+      "name": "Theorem 1 necessity",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "M_t=E[Q|F_t]; B0=kappa, B_t=M_t for t>=1. Initial inequality uses the actual F0-conditioned floor."
+    },
+    {
+      "name": "Coarser initial constraints",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "Use E[B0|I]>=kappa, not a pointwise kappa on finer F0 atoms. Hidden labels need signed coordinates or conditional counterparts."
+    },
+    {
+      "name": "Hidden quality",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "Replace terminal bound by E[Q|F_T] under the true law, or nonacting audit enlargement. No extra nonlinear utility layer is inserted."
+    },
+    {
+      "name": "Bellman upper direction",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "The candidate's actual child conditional quality means are feasible promises; monotonicity bounds its continuation values by child suprema."
+    },
+    {
+      "name": "Bellman lower direction",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "Finite positive successors permit simultaneous epsilon-optimal choices; legal pasting and continuity on the final closed domain justify passage to the supremum."
+    },
+    {
+      "name": "Reachability and attainment",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "D_t is the actual reachable promise set. Max attainment is conditional on the stated compact/closed/continuous policy assumptions, not inferred from a merely bounded domain."
+    },
+    {
+      "name": "Alias and shared parameters",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "One observable successor has one promise and continuation. Parameter sharing may violate pasting; the rectangular DP is only a contained-class upper bound."
+    },
+    {
+      "name": "Seed and failure obligations",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "A root expectation floor does not imply a seed-conditional floor. UNKNOWN and source failures retain their full law and evaluator semantics."
+    },
+    {
+      "name": "General monotonicity formula",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "For 0<=X<=Y<=1 the bracket in (14) is at least 1/2; constants are fixed, so monotonicity gives invariance of [0,1]."
+    },
+    {
+      "name": "No current implementation claim",
+      "verified_by_independent_hand_derivation": true,
+      "reason": "No R/observe implementation, model error bound, continuous-domain optimizer or deployment guarantee is supplied by this theorem."
+    }
+  ],
+  "forbidden_calls": {
+    "model": 0,
+    "LP_DP": 0,
+    "exp_log": 0,
+    "prepared_controller": 0,
+    "sampling": 0,
+    "AST": 0,
+    "H": 0,
+    "ref_write": 0
+  }
+}
