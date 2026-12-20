@@ -44,3 +44,9 @@ SELECT data FROM jobs WHERE request_id = ?
 其他独立原生任务恢复了连接与读回，这只是再次限定观察的理由，不是原 v4 业务状态的证据。2026-12-20 **09:41:39.681 UTC**，仅对同一个 `rog/1a292899d7e-774e-bd35` 各执行一次 status/read。status 于 **09:41:54.737 UTC** 返回原 SSH 截止时间耗尽；read 于 **09:41:58.164 UTC** 返回绑定 observer 的 job 目录缺失。未取得原业务行或 observer 权威终态，本次查询至此停止。
 
 脱敏记录见 [FOLLOWUP_SAME_OBSERVER_20261220T094139Z.json](FOLLOWUP_SAME_OBSERVER_20261220T094139Z.json)。两份完整新工具表示分别保留，并以 SHA-256/字节数绑定；旧表示和旧脱敏观察均保留。没有重建 observer、重发训练或执行 provision/submit/reconcile/release。observer 与原训练的当前状态继续为 unknown；最后可引用的原业务历史状态仍是此前的 `RECONCILIATION_REQUIRED`，不能将此次回读失败或其他任务成功改写成原训练的成功、失败、未运行或资源已释放。
+
+## 第四次同身份限定回读
+
+2026-12-20 **10:31:12.499 UTC**，仅对同一个 observer 各执行一次 status/read。两项分别于 **10:31:37.783 / 10:31:37.751 UTC** 返回 `INVALID_ARGUMENT` / `connection_closed`。完整原工具表示已独立保存，派生身份与错误类别见 [第四次回读](FOLLOWUP_SAME_OBSERVER_20261220T103112Z.json)。
+
+仍未获得原业务行或权威终态。原训练的实际执行、checkpoint、费用与释放继续未知；本次没有启动 observer 或任何 provision、submit、reconcile、release。连接关闭不改变原业务历史状态，后续回读已停止。

@@ -1,0 +1,179 @@
+{
+  "authoritative_terminal": {
+    "at_unix_ms": 1797761453728,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 101,
+    "job_id": "1a292eeba65-774e-c151",
+    "launch_nonce": "924dda8f503c6236ad19c0f405aea3d6",
+    "log_bytes": {
+      "stderr": {
+        "seen": 317,
+        "stored": 317
+      },
+      "stdout": {
+        "seen": 3110,
+        "stored": 3110
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "initial_invocation_result": {
+    "binary": null,
+    "binding": {
+      "fixed_input_manifest_sha256": "365ace2d23591aa9adee0e793c2c1b8a94fa2b295ff4bb9ef0308e68ac541e46",
+      "git_status": "",
+      "input_bytes_match_before_and_after_checkout": true,
+      "observer": {
+        "bytes": 4130,
+        "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+      },
+      "old_original_checkout_mutated": false,
+      "only_exact_owned_patch_reversed": true,
+      "owned_patch_sha256": "6fdc7c62308433da5a3a6561dd796ba4535ee6f5ff56b244944041acf5b43dcf",
+      "runtime_diff_to_published_before_checkout_empty": true,
+      "schema": "hepta.ndu.final-published-source-binding.v1",
+      "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+      "source_files_checked": 482,
+      "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab",
+      "versions": {
+        "cargo_nextest": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu",
+        "just": "just 1.51.0",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+      }
+    },
+    "new_test_suite_executed": false,
+    "postflight": {
+      "cargo_lock_sha256": "6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997",
+      "changed_paths": [],
+      "git_status": "",
+      "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+      "source_files_checked": 482,
+      "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab"
+    },
+    "schema": "hepta.ndu.final-required-codex-build.v1",
+    "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+    "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab",
+    "step": {
+      "exit_code": 101,
+      "stage": "required-current-source-codex-helper-build",
+      "wall_seconds": 0.027354388032108545
+    }
+  },
+  "interpretation": {
+    "cargo_helper_invocation_failed_before_compilation": true,
+    "cause": "Task driver invoked cargo from repository root; Cargo.toml is in codex-rs. Complete stderr explicitly reports Cargo.toml not found.",
+    "correction": "A separate approved helper build uses the verified codex-rs working directory; this file makes no claim about that build or final tests.",
+    "fault_scope": "Orchestration working directory, not business Rust source",
+    "new_test_suite_executed": false,
+    "original_failure_preserved": true,
+    "source_binding_succeeded": true
+  },
+  "job": {
+    "args": [
+      "-c",
+      "import hashlib,json,os,pathlib,subprocess,time\nB=pathlib.Path(\"<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55\");R=B/\"worktree\"\nT=pathlib.Path(\"<DESKTOP_HOME>/hepta-candidate-seal-cbdf-20261220/target\")\nC=\"33136ec68171a7a074135ac307884652deda8ee6\";TREE=\"f13a41c519659c42c23bb6c3d8a63e71a83776ab\"\ndef out(a):return subprocess.check_output(a,cwd=R,text=True).strip()\ndef h(p):\n with p.open(\"rb\") as f:\n  a=os.fstat(f.fileno());d=hashlib.sha256()\n  while z:=f.read(1048576):d.update(z)\n  b=os.fstat(f.fileno())\n assert (a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_ino,b.st_size,b.st_mtime_ns),str(p)\n return {\"bytes\":b.st_size,\"sha256\":d.hexdigest()}\nmr=(B/\"unified_fixed_source_manifest_c2cb2f3c.json\").read_bytes()\nassert hashlib.sha256(mr).hexdigest()==\"365ace2d23591aa9adee0e793c2c1b8a94fa2b295ff4bb9ef0308e68ac541e46\"\nM=json.loads(mr)\ndef check_inputs():\n for row in M[\"files\"]:assert h(R/row[\"path\"])=={\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]},row[\"path\"]\nassert out([\"git\",\"rev-parse\",\"HEAD\"])==\"c2cb2f3cecef6e9ef91f349057b08fb6248559a3\"\nassert out([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==\"cddd1ee0353adea22751cc7306e0565073f9dbce\"\ncheck_inputs()\nassert out([\"git\",\"diff\",\"--name-only\"]).splitlines()==M[\"changed_paths\"]\nassert not out([\"git\",\"diff\",\"--cached\",\"--name-only\"]) and not out([\"git\",\"ls-files\",\"--others\",\"--exclude-standard\"])\npatch=(B/\"c2cb2f3c.required_fix_and_format.patch\").read_bytes()\nassert len(patch)==1801 and hashlib.sha256(patch).hexdigest()==\"6fdc7c62308433da5a3a6561dd796ba4535ee6f5ff56b244944041acf5b43dcf\"\nassert subprocess.check_output([\"git\",\"diff\",\"--binary\",\"--no-ext-diff\",\"HEAD\"],cwd=R)==patch\npack=(B/\"source_33136ec6_from_c2cb2f3c_exact.pack\").read_bytes()\nassert len(pack)==50868 and hashlib.sha256(pack).hexdigest()==\"07dfd8a6b1bfdc2e1264a24921fcdcf3806c4c6016c1c323fcb0236a450f5912\"\np=subprocess.run([\"git\",\"index-pack\",\"--strict\",\"--stdin\"],input=pack,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nprint(json.dumps({\"stage\":\"published-source-object-import\",\"exit_code\":p.returncode,\"stdout\":p.stdout.decode(),\"stderr\":p.stderr.decode()},sort_keys=True),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nassert out([\"git\",\"rev-parse\",C+\"^{tree}\"])==TREE\nsubprocess.run([\"git\",\"diff\",\"--exit-code\",\"--no-ext-diff\",C,\"--\",\"codex-rs\",\"scripts\",\"justfile\"],cwd=R,check=True)\nsubprocess.run([\"git\",\"apply\",\"--reverse\",\"--check\",\"-\"],input=patch,cwd=R,check=True)\nsubprocess.run([\"git\",\"apply\",\"--reverse\",\"-\"],input=patch,cwd=R,check=True)\nassert not out([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\nsubprocess.run([\"git\",\"checkout\",\"--detach\",C],cwd=R,check=True)\nassert out([\"git\",\"rev-parse\",\"HEAD\"])==C and out([\"git\",\"rev-parse\",\"HEAD^{tree}\"])==TREE\nassert not out([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"])\ncheck_inputs()\nobserver=h(B/\"observe_nextest_child_ab3ff2d6.py\")\nassert observer=={\"bytes\":4130,\"sha256\":\"ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b\"}\nassert h(R/\"scripts/run-nextest.py\")[\"sha256\"]==\"45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127\"\nversions={\"rustc\":out([\"<DESKTOP_HOME>/.cargo/bin/rustc\",\"--version\"]),\"cargo_nextest\":out([\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"nextest\",\"--version\"]),\"just\":out([\"<DESKTOP_HOME>/.cargo/bin/just\",\"--version\"])}\nbinding={\"schema\":\"hepta.ndu.final-published-source-binding.v1\",\"source_commit\":C,\"source_tree\":TREE,\"fixed_input_manifest_sha256\":hashlib.sha256(mr).hexdigest(),\"source_files_checked\":len(M[\"files\"]),\"input_bytes_match_before_and_after_checkout\":True,\"runtime_diff_to_published_before_checkout_empty\":True,\"only_exact_owned_patch_reversed\":True,\"owned_patch_sha256\":hashlib.sha256(patch).hexdigest(),\"observer\":observer,\"versions\":versions,\"git_status\":\"\",\"old_original_checkout_mutated\":False}\n(B/\"final_source_binding_33136ec6.json\").write_text(json.dumps(binding,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(binding,sort_keys=True),flush=True)\ncommand=[\"<DESKTOP_HOME>/.cargo/bin/cargo\",\"build\",\"--locked\",\"-p\",\"codex-cli\",\"--bin\",\"codex\"]\nprint(json.dumps({\"stage\":\"required-current-source-codex-helper-build-begin\",\"source_commit\":C,\"command\":command},sort_keys=True),flush=True)\nbegan=time.monotonic();p=subprocess.run(command,cwd=R)\nstep={\"stage\":\"required-current-source-codex-helper-build\",\"exit_code\":p.returncode,\"wall_seconds\":time.monotonic()-began}\nprint(json.dumps(step,sort_keys=True),flush=True)\nbinary={\"name\":\"codex\",\"built_from_source_commit\":C,**h(T/\"debug/codex\")} if p.returncode==0 else None\nchanged=[r[\"path\"] for r in M[\"files\"] if h(R/r[\"path\"])!={\"bytes\":r[\"bytes\"],\"sha256\":r[\"sha256\"]}]\npost={\"source_commit\":out([\"git\",\"rev-parse\",\"HEAD\"]),\"source_tree\":out([\"git\",\"rev-parse\",\"HEAD^{tree}\"]),\"source_files_checked\":len(M[\"files\"]),\"changed_paths\":changed,\"git_status\":out([\"git\",\"status\",\"--porcelain=v1\",\"--untracked-files=normal\"]),\"cargo_lock_sha256\":h(R/\"codex-rs/Cargo.lock\")[\"sha256\"]}\nresult={\"schema\":\"hepta.ndu.final-required-codex-build.v1\",\"source_commit\":C,\"source_tree\":TREE,\"binding\":binding,\"step\":step,\"binary\":binary,\"postflight\":post,\"new_test_suite_executed\":False}\n(B/\"final_build_result_33136ec6.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True),flush=True)\nif changed or post[\"source_commit\"]!=C or post[\"source_tree\"]!=TREE or post[\"git_status\"] or post[\"cargo_lock_sha256\"]!=\"6b84e0ff635464845fe5ce1fd95cedc72f3837bfbc3cd98c2210b3a706392997\":raise SystemExit(3)\nraise SystemExit(p.returncode)\n"
+    ],
+    "created_unix_ms": 1797761448549,
+    "cwd": "<DESKTOP_HOME>/hepta-main-integration-42f4-20261220-2b55/worktree",
+    "env_keys": [
+      "CARGO_BUILD_JOBS",
+      "CARGO_PROFILE_DEV_DEBUG",
+      "CARGO_TARGET_DIR",
+      "GCM_INTERACTIVE",
+      "GIT_TERMINAL_PROMPT",
+      "PATH",
+      "RUSTUP_TOOLCHAIN"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a292eeba65-774e-c151",
+    "idempotency_key": "hepta-42f4deba94c4-final-source-bind-helper-33136ec6-20261220-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "<DESKTOP_HOME>/.local/state/hepta-runtime-mac-worker/jobs/1a292eeba65-774e-c151",
+    "request_digest": "e9cc9cc20bbb77f492359ba3b5578c7d83d8a68cd8828bc9e9bb2e376ee52d0b",
+    "request_fingerprint": 16847012663320606708,
+    "ssh_target": "<CONFIGURED_DESKTOP_TARGET>",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a292eeba65-774e-c151"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a292eeba65-774e-c151"
+  },
+  "logs": [
+    {
+      "complete": true,
+      "derived_bytes": 3111,
+      "derived_sha256": "26837657bcd3b91a0065f400b4fe75cf38c2d27f18a903e9a9cffd0190e520ac",
+      "gzip_bytes": 978,
+      "gzip_sha256": "de38cc264d9e81017469650fedca1d692e8b6465c020e9a829c7786af1c00a83",
+      "original_bytes": 3110,
+      "original_sha256": "718b49ae9142972c2b995cac6b91c71eceac4fabd86584b793e80267c7662797",
+      "published": "NATIVE_331_INITIAL_BIND.stdout.redacted.log.gz",
+      "stream": "stdout"
+    },
+    {
+      "complete": true,
+      "derived_bytes": 318,
+      "derived_sha256": "4362628584a10a180cfb5b410c9132fba527b4b75818d16bafffb5124b7d0df6",
+      "gzip_bytes": 281,
+      "gzip_sha256": "2e5e9c44128219c39728e1a8ac10308931484e9c2bf1f03638c8648b934ce0b1",
+      "original_bytes": 317,
+      "original_sha256": "f8fd2cfa7d0659bb5c8295d99e3ebe1d9eeb7a132a09ed892d73597957125a90",
+      "published": "NATIVE_331_INITIAL_BIND.stderr.redacted.log.gz",
+      "stream": "stderr"
+    }
+  ],
+  "private_original_bundle": {
+    "bytes": 99583,
+    "filename": "FINAL_331_BIND_HELPER_START_ORIGINALS.json",
+    "sha256": "50b54434db52882089197c48af04590e4fad3a59e45d0e8e1e0e2ffbcc16cd35"
+  },
+  "representation": "Derived parsed native stdout and JSON receipts with private host paths redacted; exact original tool strings and complete raw logs retained privately.",
+  "schema": "hepta.ndu.final-source-binding-and-initial-helper-invocation.v1",
+  "source_binding": {
+    "fixed_input_manifest_sha256": "365ace2d23591aa9adee0e793c2c1b8a94fa2b295ff4bb9ef0308e68ac541e46",
+    "git_status": "",
+    "input_bytes_match_before_and_after_checkout": true,
+    "observer": {
+      "bytes": 4130,
+      "sha256": "ab3ff2d60217b415151d9054d45da0ac299a38ff118a6e717f3bc6bdfe3aa92b"
+    },
+    "old_original_checkout_mutated": false,
+    "only_exact_owned_patch_reversed": true,
+    "owned_patch_sha256": "6fdc7c62308433da5a3a6561dd796ba4535ee6f5ff56b244944041acf5b43dcf",
+    "runtime_diff_to_published_before_checkout_empty": true,
+    "schema": "hepta.ndu.final-published-source-binding.v1",
+    "source_commit": "33136ec68171a7a074135ac307884652deda8ee6",
+    "source_files_checked": 482,
+    "source_tree": "f13a41c519659c42c23bb6c3d8a63e71a83776ab",
+    "versions": {
+      "cargo_nextest": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu",
+      "just": "just 1.51.0",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+    }
+  }
+}
