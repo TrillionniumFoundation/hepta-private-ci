@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use std::fmt;
 
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
@@ -175,6 +176,30 @@ impl HeadStatisticsV1 {
 
     pub fn rhs_q48(&self) -> &[i128] {
         &self.rhs_q48
+    }
+
+    /// Bind the exact solver input, including sorted sample identities. This is
+    /// a numeric dataset identity, not evidence of source permission or utility.
+    pub fn snapshot_binding(&self) -> Result<(Digest32, u64), HeadLearningErrorV1> {
+        let mut digest = Digest32Builder::default();
+        let mut byte_count = 0_u64;
+        let mut append = |bytes: &[u8]| {
+            digest.update(bytes);
+            byte_count += bytes.len() as u64;
+        };
+        append(b"hepta.head-statistics.q48.v1\0");
+        append(self.contract.digest()?.as_array());
+        append(&(self.samples.len() as u64).to_be_bytes());
+        for sample in &self.samples {
+            append(sample.as_array());
+        }
+        for values in [&self.gram_q48, &self.rhs_q48] {
+            append(&(values.len() as u64).to_be_bytes());
+            for value in values {
+                append(&value.to_be_bytes());
+            }
+        }
+        Ok((digest.finish(), byte_count))
     }
 
     pub fn merge_exact(&self, source: &Self) -> Result<Self, HeadLearningErrorV1> {

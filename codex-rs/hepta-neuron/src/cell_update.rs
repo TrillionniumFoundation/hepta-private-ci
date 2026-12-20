@@ -59,6 +59,13 @@ pub enum CellUpdateOutcomeV1 {
 /// The learning owner consumes admitted immutable datasets and training budgets.
 /// It returns a bounded next-generation proposal, not a publication capability.
 pub trait CellUpdatePortV1 {
+    /// Production learners with fixed semantic inputs must return their captured
+    /// Cell definition identity. The legacy `None` default makes no claim that
+    /// prepared inputs are bound; it is not evidence of source admission.
+    fn prepared_definition_digest(&self) -> Option<Digest32> {
+        None
+    }
+
     fn propose(
         &mut self,
         request: &CellUpdateRequestV1,
@@ -77,6 +84,9 @@ pub fn propose_cell_update(
         return Err(CellExecutionError::ScopeMismatch);
     }
     if before.definition_digest != definition_digest
+        || learner
+            .prepared_definition_digest()
+            .is_some_and(|prepared| prepared != definition_digest)
         || request.base_bundle_digest != definition.bundle_digest
         || request.from_generation != definition.runtime.generation
         || request.from_generation.get().checked_add(1) != Some(request.candidate_generation.get())
