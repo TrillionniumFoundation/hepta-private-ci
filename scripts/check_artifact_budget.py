@@ -40,8 +40,10 @@ def tree_blobs(revision: str) -> dict[str, str]:
     return blobs
 
 
-def load_exceptions(path: Path) -> dict[str, dict]:
-    records = json.loads(path.read_text(encoding="utf-8"))
+def load_exceptions(path: Path, *, content: bytes | None = None) -> dict[str, dict]:
+    records = json.loads(
+        path.read_text(encoding="utf-8") if content is None else content
+    )
     if not isinstance(records, list):
         raise ValueError("Artifact exceptions must be a JSON array.")
     exceptions = {}
@@ -72,13 +74,26 @@ def load_exceptions(path: Path) -> dict[str, dict]:
     return exceptions
 
 
+def artifact_family(path: str) -> str:
+    stem = re.sub(
+        rf"{CHUNK_SUFFIX}(?:\.(?:gz|bz2|xz|zst))?$", "", path, flags=re.IGNORECASE
+    )
+    if stem != path and PurePosixPath(stem).name.isdecimal():
+        return str(PurePosixPath(stem).parent / "[numbered parts]")
+    return stem
+
+
 def inspect_artifacts(
     base: str,
     head: str,
     exceptions: dict[str, dict],
-) -> list[dict]:
+    exception_file: Path | None = None,
+) -> tuple[list[dict], list[dict]]:
     base_blobs, head_blobs = tree_blobs(base), tree_blobs(head)
     base_objects = set(base_blobs.values())
+    base_artifacts = {
+        p: oid for p, oid in base_blobs.items() if ARTIFACT_SUFFIX.search(p)
+    }
     head_artifacts = {
         p: oid for p, oid in head_blobs.items() if ARTIFACT_SUFFIX.search(p)
     }
@@ -87,9 +102,27 @@ def inspect_artifacts(
         if object_id not in base_objects:
             new_objects[object_id].append(path)
     if not new_objects:
-        return []
+        return [], []
 
-    object_ids = sorted(set(head_artifacts.values()))
+    base_exceptions = exceptions
+    if exception_file is not None:
+        try:
+            root = Path(os.fsdecode(git("rev-parse", "--show-toplevel")).rstrip("\n"))
+            relative = exception_file.resolve().relative_to(root.resolve()).as_posix()
+        except (ValueError, subprocess.CalledProcessError):
+            # An external policy file has no corresponding tracked base version.
+            relative = None
+        if relative is not None:
+            base_policy = base_blobs.get(relative)
+            base_exceptions = (
+                load_exceptions(
+                    exception_file, content=git("cat-file", "blob", base_policy)
+                )
+                if base_policy is not None
+                else {}
+            )
+
+    object_ids = sorted(set(base_artifacts.values()) | set(head_artifacts.values()))
     metadata = git(
         "cat-file",
         "--batch-check=%(objectname) %(objecttype) %(objectsize)",
@@ -105,21 +138,29 @@ def inspect_artifacts(
             raise ValueError(f"Unavailable artifact blob: {object_id}")
         sizes[object_id] = int(fields[2])
 
-    approved_paths = set()
+    approved_paths = {"base": set(), "head": set()}
     digests = {}
-    for path in sorted(exceptions.keys() & head_artifacts.keys()):
-        object_id = head_artifacts[path]
-        if object_id not in digests:
-            digests[object_id] = hashlib.sha256(
-                git("cat-file", "blob", object_id)
-            ).hexdigest()
-        expected = exceptions[path]
-        if (
-            expected["bytes"] != sizes[object_id]
-            or expected["sha256"] != digests[object_id]
-        ):
-            raise ValueError(f"Artifact exception does not match its bytes: {path!r}")
-        approved_paths.add(path)
+    for revision, blobs, records in (
+        ("head", head_artifacts, exceptions),
+        ("base", base_artifacts, base_exceptions),
+    ):
+        for path in sorted(records.keys() & blobs.keys()):
+            object_id = blobs[path]
+            if object_id not in digests:
+                digests[object_id] = hashlib.sha256(
+                    git("cat-file", "blob", object_id)
+                ).hexdigest()
+            expected = records[path]
+            matches = (
+                expected["bytes"] == sizes[object_id]
+                and expected["sha256"] == digests[object_id]
+            )
+            if not matches and revision == "head":
+                raise ValueError(
+                    f"Artifact exception does not match its bytes: {path!r}"
+                )
+            if matches:
+                approved_paths[revision].add(path)
 
     artifacts = []
     for object_id in sorted(new_objects):
@@ -129,10 +170,39 @@ def inspect_artifacts(
                 "blob": object_id,
                 "paths": paths,
                 "bytes": sizes[object_id],
-                "exception_paths": [p for p in paths if p in approved_paths],
+                "exception_paths": [p for p in paths if p in approved_paths["head"]],
             }
         )
-    return artifacts
+    families = defaultdict(
+        lambda: {
+            "base_bytes": 0,
+            "base_exception_bytes": 0,
+            "head_bytes": 0,
+            "inherited_bytes": 0,
+            "inherited_exception_bytes": 0,
+            "exception_bytes": 0,
+        }
+    )
+    for path, object_id in base_artifacts.items():
+        family = families[artifact_family(path)]
+        family["base_bytes"] += sizes[object_id]
+        if path in approved_paths["base"]:
+            family["base_exception_bytes"] += sizes[object_id]
+    for path, object_id in head_artifacts.items():
+        family = families[artifact_family(path)]
+        family["head_bytes"] += sizes[object_id]
+        if object_id in base_objects:
+            family["inherited_bytes"] += sizes[object_id]
+            if path in approved_paths["head"]:
+                family["inherited_exception_bytes"] += sizes[object_id]
+        if path in approved_paths["head"]:
+            family["exception_bytes"] += sizes[object_id]
+    changed_families = {
+        artifact_family(p) for paths in new_objects.values() for p in paths
+    }
+    return artifacts, [
+        {"family": key, **families[key]} for key in sorted(changed_families)
+    ]
 
 
 def main() -> int:
@@ -146,8 +216,8 @@ def main() -> int:
         parser.error("--max-bytes must be nonnegative")
 
     try:
-        artifacts = inspect_artifacts(
-            args.base, args.head, load_exceptions(args.exceptions)
+        artifacts, families = inspect_artifacts(
+            args.base, args.head, load_exceptions(args.exceptions), args.exceptions
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Artifact budget could not be checked: {error}", file=sys.stderr)
@@ -156,7 +226,17 @@ def main() -> int:
     total = sum(item["bytes"] for item in artifacts)
     exempt = sum(item["bytes"] for item in artifacts if item["exception_paths"])
     charged = total - exempt
-    blocked = charged > args.max_bytes
+    for family in families:
+        family["budget_bytes"] = (
+            max(
+                args.max_bytes,
+                family["base_bytes"] - family["base_exception_bytes"],
+                family["inherited_bytes"] - family["inherited_exception_bytes"],
+            )
+            + family["exception_bytes"]
+        )
+    family_violations = [f for f in families if f["head_bytes"] > f["budget_bytes"]]
+    blocked = charged > args.max_bytes or bool(family_violations)
     report = {
         "base": args.base,
         "head": args.head,
@@ -168,6 +248,8 @@ def main() -> int:
         "charged_bytes": charged,
         "status": "blocked" if blocked else "passed",
         "artifacts": artifacts,
+        "families": families,
+        "family_violations": family_violations,
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -178,6 +260,7 @@ def main() -> int:
                 f"New artifact content: `{total}` bytes in `{len(artifacts)}` blobs.\n\n"
                 f"Exact-byte exceptions: `{exempt}` bytes. "
                 f"Charged: `{charged}` / `{args.max_bytes}` bytes.\n\n"
+                f"Growing split-archive families over budget: `{len(family_violations)}`.\n\n"
                 f"Result: **{report['status']}**. "
                 "Existing base-tree content and byte-identical moves are not charged.\n"
             )
