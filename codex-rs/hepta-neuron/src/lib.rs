@@ -280,7 +280,11 @@ pub use cell_journal::CellWitnessedHistoryV1;
 #[cfg(target_os = "linux")]
 pub use cell_journal::observe_original_guarded_cell_v1;
 pub use cell_owner::CellPartitionOwnerV1;
+pub use cell_population::CellDeferredPreparationV1;
+pub use cell_population::CellDispatchTimingV1;
+pub use cell_population::CellPendingDispatchV1;
 pub use cell_population::CellPopulationRunV1;
+pub use cell_population::CellPreparedDispatchV1;
 pub use cell_readout::CellReadoutArtifactV1;
 pub use cell_readout::CellReadoutDatasetV1;
 pub use cell_readout::CellReadoutLineageV1;

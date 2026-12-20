@@ -1,6 +1,8 @@
 //! Actual Unix cancellation/acquisition and the existing Q24 provider. All
 //! authority/source/reservation selections here are fixtures, not deployment.
 use super::*;
+#[path = "cell_sequence_bridge_tests.rs"]
+mod cell_bridge;
 use crate::NeuronFeatureAcquisitionFenceErrorV2;
 use crate::SequenceReaderHostErrorV2;
 use crate::SequenceReaderHostOutcomeV2;
