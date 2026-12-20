@@ -1,0 +1,122 @@
+name: Rust consolidation Windows failure evidence
+
+on:
+  push:
+    branches:
+      - integration/rust-consolidation-log-20261220-ae9f
+    paths:
+      - .github/workflows/rust-consolidation-log-20261220-ae9f.yml
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: rust-consolidation-log-156259754536
+  cancel-in-progress: false
+
+jobs:
+  collect-original-failure:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the original job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: TrillionniumFoundation/hepta-private-ci
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rust-merge-evidence"
+          if timeout 120s gh api repos/TrillionniumFoundation/hepta-private-ci/actions/jobs/156259754536/logs > "$RUNNER_TEMP/rust-merge-original-job.log"; then
+            printf '%s' '0' > "$RUNNER_TEMP/rust-merge-download-exit"
+          else
+            printf '%s' "$?" > "$RUNNER_TEMP/rust-merge-download-exit"
+          fi
+      - name: Retain only the two failed target outputs
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          destination = root / "rust-merge-evidence"
+          destination.mkdir(exist_ok=True)
+          source = root / "rust-merge-original-job.log"
+          exit_file = root / "rust-merge-download-exit"
+          download_exit = int(exit_file.read_text()) if exit_file.exists() else None
+          raw = source.read_bytes() if source.exists() else b""
+          targets = {
+              "//codex-rs/hepta-infer-core:hepta-infer-core-unit-tests",
+              "//codex-rs/hepta-neuron:hepta-neuron-unit-tests",
+          }
+          selected = []
+          blocks = {target: 0 for target in sorted(targets)}
+          active = None
+          pending = []
+          incomplete_blocks = []
+          ansi = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+          header = re.compile(r"^={10,}\s*Test output for (?P<label>(?://)?codex-rs/[^\s]+):\s*$")
+          for original in raw.decode("utf-8", errors="replace").splitlines():
+              plain = ansi.sub("", original)
+              line = re.sub(r"^\d{4}-\d\d-\d\dT\S+\s+", "", plain)
+              if "Test output for " in line:
+                  if active:
+                      incomplete_blocks.append(active)
+                  active = None
+                  pending = []
+                  match = header.fullmatch(line)
+                  label = match.group("label") if match else None
+                  if label and not label.startswith("//"):
+                      label = "//" + label
+                  if label in targets:
+                      active = label
+                      pending = [original]
+                  continue
+              if active:
+                  pending.append(original)
+                  if re.fullmatch(r"={20,}\s*", line):
+                      selected.extend(pending)
+                      blocks[active] += 1
+                      active = None
+                      pending = []
+              elif any(line.startswith(target + " ") for target in targets) and re.search(r"\b(?:FAILED|FAIL|failed|PASSED)\b", line):
+                  selected.append(original)
+          if active:
+              incomplete_blocks.append(active)
+          output = ("\n".join(selected) + "\n").encode()
+          (destination / "selected-job-log.txt").write_bytes(output)
+          receipt = {
+              "repository": "TrillionniumFoundation/hepta-private-ci",
+              "source_job_id": 156259754536,
+              "source_run_id": 50631406725,
+              "source_head": "b0fb61680cc5c3a140311555bc7e28a8d192b168",
+              "download_exit": download_exit,
+              "raw_bytes": len(raw),
+              "raw_sha256": hashlib.sha256(raw).hexdigest(),
+              "selected_bytes": len(output),
+              "selected_sha256": hashlib.sha256(output).hexdigest(),
+              "selected_blocks": blocks,
+              "incomplete_blocks": incomplete_blocks,
+              "collector_run_id": os.environ["GITHUB_RUN_ID"],
+              "collector_sha": os.environ["GITHUB_SHA"],
+              "original_job_replayed": False,
+          }
+          (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          if download_exit != 0 or not all(blocks.values()) or incomplete_blocks:
+              raise SystemExit("Original log retrieval or required target-output selection failed")
+          PY
+      - name: Preserve original failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rust-merge-windows-failures-156259754536
+          path: ${{ runner.temp }}/rust-merge-evidence/
+          if-no-files-found: error
+          retention-days: 7
