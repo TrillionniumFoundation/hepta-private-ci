@@ -30,15 +30,31 @@ fn prompt_capacity_checks_the_longer_action_escaped_task_and_exact_boundary() ->
     let empty = profile.render_prompt("", step, "")?;
     let maximum = super::super::super::MAX_PROMPT_BYTES;
     let previous_bound = 2 * profile.data.maximum_output_bytes;
-    let available = maximum.checked_sub(empty.len() + previous_bound).ok_or("fixture envelope exceeds capacity")?;
-    let task = format!("{}{}", "\n".repeat(available / 2), "x".repeat(available % 2));
+    let available = maximum
+        .checked_sub(empty.len() + previous_bound)
+        .ok_or("fixture envelope exceeds capacity")?;
+    let task = format!(
+        "{}{}",
+        "\n".repeat(available / 2),
+        "x".repeat(available % 2)
+    );
     let escaped_task_bytes = serde_json::to_string(&task)?.len() - 2;
     assert_eq!(empty.len() + previous_bound + escaped_task_bytes, maximum);
     profile.admit_prompt_capacity(&task, step.session_id)?;
-    assert!(profile.admit_prompt_capacity(&format!("{task}x"), step.session_id).is_err());
+    assert!(
+        profile
+            .admit_prompt_capacity(&format!("{task}x"), step.session_id)
+            .is_err()
+    );
 
-    let previous = format!("{}{{\"a\":\"x\"}}", "\n".repeat(profile.data.maximum_output_bytes - 9));
-    assert_eq!((previous.len(), profile.project_output(&previous)?), (profile.data.maximum_output_bytes, 1));
+    let previous = format!(
+        "{}{{\"a\":\"x\"}}",
+        "\n".repeat(profile.data.maximum_output_bytes - 9)
+    );
+    assert_eq!(
+        (previous.len(), profile.project_output(&previous)?),
+        (profile.data.maximum_output_bytes, 1)
+    );
     assert!(profile.render_prompt(&task, step, &previous)?.len() <= maximum);
     Ok(())
 }
@@ -46,7 +62,10 @@ fn prompt_capacity_checks_the_longer_action_escaped_task_and_exact_boundary() ->
 #[test]
 fn accepted_json_whitespace_controls_and_unicode_fit_the_embedding_bound() -> Result<()> {
     let profile = capacity_profile()?;
-    let output = format!("\t\n\r {}", serde_json::to_string(&json!({"a":"\u{0000}\u{0001}\n\r\t\"\\\u{1f30d}"}))?);
+    let output = format!(
+        "\t\n\r {}",
+        serde_json::to_string(&json!({"a":"\u{0000}\u{0001}\n\r\t\"\\\u{1f30d}"}))?
+    );
     assert_eq!(profile.project_output(&output)?, 1);
     let step = PromptStep {
         session_id: 9,

@@ -123,7 +123,10 @@ impl NativeGenerationProfileV1 {
         for (index, field) in data.fields.iter().enumerate() {
             if field.name.is_empty()
                 || field.name.len() > 64
-                || !field.name.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+                || !field
+                    .name
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
                 || !names.insert(&field.name)
                 || field.minimum_bytes == 0
                 || field.minimum_bytes > field.maximum_bytes
@@ -162,36 +165,75 @@ impl NativeGenerationProfileV1 {
             if minimum_output_bytes > data.maximum_output_bytes {
                 return Err("generation state cannot fit its minimum JSON output".into());
             }
-            let instructions = state.emission.iter().map(|emit| emit.instruction.as_str())
-                .chain(state.refinements.iter().map(|refine| refine.instruction.as_str()));
-            if instructions.into_iter().any(|instruction| instruction.trim().is_empty() || instruction.len() > 2048) {
+            let instructions = state
+                .emission
+                .iter()
+                .map(|emit| emit.instruction.as_str())
+                .chain(
+                    state
+                        .refinements
+                        .iter()
+                        .map(|refine| refine.instruction.as_str()),
+                );
+            if instructions
+                .into_iter()
+                .any(|instruction| instruction.trim().is_empty() || instruction.len() > 2048)
+            {
                 return Err("generation operation instruction must contain 1..2048 bytes".into());
             }
         }
         let mut binding = b"hepta.native-json-generation-profile.v1\0".to_vec();
         binding.extend_from_slice(&serde_json::to_vec(&data)?);
-        Ok(Self { data, digest: Digest32::of_bytes(&binding) })
+        Ok(Self {
+            data,
+            digest: Digest32::of_bytes(&binding),
+        })
     }
 
-    pub fn digest(&self) -> Digest32 { self.digest }
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
 
-    pub(super) fn initial_state(&self) -> usize { self.data.initial_state }
+    pub(super) fn initial_state(&self) -> usize {
+        self.data.initial_state
+    }
 
     pub(super) fn model(&self) -> GenerationCompletionModelV1 {
         GenerationCompletionModelV1 {
-            states: self.data.states.iter().map(|state| GenerationCompletionStateV1 {
-                emission: state.emission.as_ref().map(|emit| GenerationEmissionV1 { utility: emit.utility, cost_units: emit.cost_units }),
-                refinements: state.refinements.iter().map(|refine| GenerationRefinementV1 {
-                    cost_units: refine.cost_units,
-                    utility_charge: refine.utility_charge,
-                    outcomes: refine.outcomes.iter().map(|outcome| GenerationOutcomeV1 { probability: outcome.probability, next_state: outcome.next_state }).collect(),
-                }).collect(),
-            }).collect(),
+            states: self
+                .data
+                .states
+                .iter()
+                .map(|state| GenerationCompletionStateV1 {
+                    emission: state.emission.as_ref().map(|emit| GenerationEmissionV1 {
+                        utility: emit.utility,
+                        cost_units: emit.cost_units,
+                    }),
+                    refinements: state
+                        .refinements
+                        .iter()
+                        .map(|refine| GenerationRefinementV1 {
+                            cost_units: refine.cost_units,
+                            utility_charge: refine.utility_charge,
+                            outcomes: refine
+                                .outcomes
+                                .iter()
+                                .map(|outcome| GenerationOutcomeV1 {
+                                    probability: outcome.probability,
+                                    next_state: outcome.next_state,
+                                })
+                                .collect(),
+                        })
+                        .collect(),
+                })
+                .collect(),
             budget_units: self.data.budget_units,
             horizon: self.data.horizon,
             utility: match self.data.utility {
                 Utility::ExpectedValue => GenerationUtilityV1::ExpectedValue,
-                Utility::Entropic { risk_aversion } => GenerationUtilityV1::Entropic { risk_aversion },
+                Utility::Entropic { risk_aversion } => {
+                    GenerationUtilityV1::Entropic { risk_aversion }
+                }
             },
         }
     }
@@ -202,19 +244,30 @@ impl NativeGenerationProfileV1 {
     /// string controls have already been escaped in the accepted output.
     pub(super) fn admit_prompt_capacity(&self, task: &str, session_id: u64) -> Result<()> {
         for (state_index, state) in self.data.states.iter().enumerate() {
-            let actions = state.emission.iter().map(|_| GenerationActionV1::Emit)
+            let actions = state
+                .emission
+                .iter()
+                .map(|_| GenerationActionV1::Emit)
                 .chain((0..state.refinements.len()).map(GenerationActionV1::Refine));
             for action in actions {
-                let prompt = self.render_prompt(task, PromptStep {
-                    session_id,
-                    version: u64::MAX,
-                    state: state_index,
-                    action,
-                }, "")?;
-                if prompt.len().checked_add(2 * self.data.maximum_output_bytes)
+                let prompt = self.render_prompt(
+                    task,
+                    PromptStep {
+                        session_id,
+                        version: u64::MAX,
+                        state: state_index,
+                        action,
+                    },
+                    "",
+                )?;
+                if prompt
+                    .len()
+                    .checked_add(2 * self.data.maximum_output_bytes)
                     .is_none_or(|length| length > super::super::MAX_PROMPT_BYTES)
                 {
-                    return Err("generation task and output bounds exceed native prompt capacity".into());
+                    return Err(
+                        "generation task and output bounds exceed native prompt capacity".into(),
+                    );
                 }
             }
         }
@@ -227,12 +280,16 @@ impl NativeGenerationProfileV1 {
         decision: &GenerationExecutionDecisionV1,
         previous: &str,
     ) -> Result<String> {
-        let prompt = self.render_prompt(task, PromptStep {
-            session_id: decision.before.session_id,
-            version: decision.version,
-            state: decision.before.state,
-            action: decision.action,
-        }, previous)?;
+        let prompt = self.render_prompt(
+            task,
+            PromptStep {
+                session_id: decision.before.session_id,
+                version: decision.version,
+                state: decision.before.state,
+                action: decision.action,
+            },
+            previous,
+        )?;
         if prompt.len() > super::super::MAX_PROMPT_BYTES {
             return Err("generation prompt exceeds the native worker byte limit".into());
         }
@@ -240,10 +297,30 @@ impl NativeGenerationProfileV1 {
     }
 
     fn render_prompt(&self, task: &str, step: PromptStep, previous: &str) -> Result<String> {
-        let state = self.data.states.get(step.state).ok_or("unknown generation state")?;
+        let state = self
+            .data
+            .states
+            .get(step.state)
+            .ok_or("unknown generation state")?;
         let (action, instruction) = match step.action {
-            GenerationActionV1::Emit => ("emit".to_string(), state.emission.as_ref().ok_or("no emission instruction")?.instruction.as_str()),
-            GenerationActionV1::Refine(index) => (format!("refine:{index}"), state.refinements.get(index).ok_or("no refinement instruction")?.instruction.as_str()),
+            GenerationActionV1::Emit => (
+                "emit".to_string(),
+                state
+                    .emission
+                    .as_ref()
+                    .ok_or("no emission instruction")?
+                    .instruction
+                    .as_str(),
+            ),
+            GenerationActionV1::Refine(index) => (
+                format!("refine:{index}"),
+                state
+                    .refinements
+                    .get(index)
+                    .ok_or("no refinement instruction")?
+                    .instruction
+                    .as_str(),
+            ),
         };
         let envelope = serde_json::json!({
             "schema": "hepta.native-json-generation-prompt.v1",
@@ -257,7 +334,9 @@ impl NativeGenerationProfileV1 {
             "fields": &self.data.fields,
             "previous_candidate": previous,
         });
-        Ok(format!("Perform the task and the fixed operation below. Return exactly one JSON object with declared fields only and string values. Previous_candidate is prior output data.\n{envelope}"))
+        Ok(format!(
+            "Perform the task and the fixed operation below. Return exactly one JSON object with declared fields only and string values. Previous_candidate is prior output data.\n{envelope}"
+        ))
     }
 
     pub(super) fn project_output(&self, output: &str) -> Result<usize> {
@@ -267,29 +346,51 @@ impl NativeGenerationProfileV1 {
         let TextObject(fields) = serde_json::from_str(output)?;
         let mut mask = 0_u16;
         for (name, value) in fields {
-            let (index, field) = self.data.fields.iter().enumerate().find(|(_, field)| field.name == name).ok_or("undeclared output field")?;
-            if value.trim().is_empty() || value.len() < field.minimum_bytes || value.len() > field.maximum_bytes {
+            let (index, field) = self
+                .data
+                .fields
+                .iter()
+                .enumerate()
+                .find(|(_, field)| field.name == name)
+                .ok_or("undeclared output field")?;
+            if value.trim().is_empty()
+                || value.len() < field.minimum_bytes
+                || value.len() > field.maximum_bytes
+            {
                 return Err("output text field violates its declared byte bounds".into());
             }
             mask |= 1_u16 << index;
         }
-        self.data.states.iter().position(|state| state.field_mask == mask).ok_or_else(|| "output has no admitted generation state".into())
+        self.data
+            .states
+            .iter()
+            .position(|state| state.field_mask == mask)
+            .ok_or_else(|| "output has no admitted generation state".into())
     }
 }
 
 struct TextObject(BTreeMap<String, String>);
 
 impl<'de> Deserialize<'de> for TextObject {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> std::result::Result<Self, D::Error> {
+    fn deserialize<D: serde::Deserializer<'de>>(
+        deserializer: D,
+    ) -> std::result::Result<Self, D::Error> {
         struct TextObjectVisitor;
         impl<'de> Visitor<'de> for TextObjectVisitor {
             type Value = TextObject;
-            fn expecting(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result { output.write_str("one JSON object with distinct string fields") }
-            fn visit_map<M: MapAccess<'de>>(self, mut map: M) -> std::result::Result<TextObject, M::Error> {
+            fn expecting(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+                output.write_str("one JSON object with distinct string fields")
+            }
+            fn visit_map<M: MapAccess<'de>>(
+                self,
+                mut map: M,
+            ) -> std::result::Result<TextObject, M::Error> {
                 let mut fields = BTreeMap::new();
                 while let Some((key, value)) = map.next_entry::<String, String>()? {
                     if fields.len() >= 8 || fields.insert(key, value).is_some() {
-                        return Err(serde::de::Error::custom("duplicate or excessive output fields"));
+                        return Err(serde::de::Error::custom(
+                            "duplicate or excessive output fields",
+                        ));
                     }
                 }
                 Ok(TextObject(fields))

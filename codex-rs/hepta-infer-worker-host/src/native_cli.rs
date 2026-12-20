@@ -130,12 +130,27 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         (None, None) => None,
         (Some(profile), Some(session_id)) if profile.is_absolute() && session_id != 0 => {
             if intelligence.is_some() || context_query.is_some() {
-                return Err("output generation requires separate per-step intelligence/context bindings".into());
+                return Err(
+                    "output generation requires separate per-step intelligence/context bindings"
+                        .into(),
+                );
             }
-            Some(OutputGenerationCliOptions { profile, session_id })
+            Some(OutputGenerationCliOptions {
+                profile,
+                session_id,
+            })
         }
-        (Some(_), Some(_)) => return Err("output generation requires an absolute profile path and nonzero session ID".into()),
-        _ => return Err("both --output-generation-profile and --output-generation-session-id are required".into()),
+        (Some(_), Some(_)) => {
+            return Err(
+                "output generation requires an absolute profile path and nonzero session ID".into(),
+            );
+        }
+        _ => {
+            return Err(
+                "both --output-generation-profile and --output-generation-session-id are required"
+                    .into(),
+            );
+        }
     };
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {

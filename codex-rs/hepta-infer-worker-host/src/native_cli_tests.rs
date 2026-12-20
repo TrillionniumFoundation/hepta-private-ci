@@ -3,8 +3,8 @@ use super::Invocation;
 use super::NativeCliOptions;
 use super::OutputGenerationCliOptions;
 use super::parse;
-use std::path::PathBuf;
 use pretty_assertions::assert_eq;
+use std::path::PathBuf;
 
 // A rooted drive-less path is not absolute on Windows.
 const ABSOLUTE_JOURNAL_PATH: &str = if cfg!(windows) {
@@ -83,16 +83,43 @@ fn complete_invocation_is_parsed_before_external_io() {
 }
 
 #[test]
-fn output_generation_requires_a_complete_local_profile_group() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+fn output_generation_requires_a_complete_local_profile_group()
+-> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let mut arguments = required_arguments();
-    arguments.extend(["--output-generation-profile", ABSOLUTE_JOURNAL_PATH, "--output-generation-session-id", "9"].into_iter().map(str::to_string));
-    let Invocation::Run(options) = parse(arguments.clone())? else { return Err("expected run invocation".into()); };
-    assert_eq!(options.output_generation, Some(OutputGenerationCliOptions { profile: PathBuf::from(ABSOLUTE_JOURNAL_PATH), session_id: 9 }));
+    arguments.extend(
+        [
+            "--output-generation-profile",
+            ABSOLUTE_JOURNAL_PATH,
+            "--output-generation-session-id",
+            "9",
+        ]
+        .into_iter()
+        .map(str::to_string),
+    );
+    let Invocation::Run(options) = parse(arguments.clone())? else {
+        return Err("expected run invocation".into());
+    };
+    assert_eq!(
+        options.output_generation,
+        Some(OutputGenerationCliOptions {
+            profile: PathBuf::from(ABSOLUTE_JOURNAL_PATH),
+            session_id: 9
+        })
+    );
     for additional in [
         vec!["--context-query", "query"],
         vec!["--output-generation-session-id", "10"],
         vec!["--output-generation-profile", ABSOLUTE_JOURNAL_PATH],
-        vec!["--intelligence-run-id", "run", "--intelligence-revision", "1", "--intelligence-context-digest", "context", "--intelligence-envelope-digest", "envelope"],
+        vec![
+            "--intelligence-run-id",
+            "run",
+            "--intelligence-revision",
+            "1",
+            "--intelligence-context-digest",
+            "context",
+            "--intelligence-envelope-digest",
+            "envelope",
+        ],
     ] {
         let mut incompatible = arguments.clone();
         incompatible.extend(additional.into_iter().map(str::to_string));
@@ -101,8 +128,18 @@ fn output_generation_requires_a_complete_local_profile_group() -> Result<(), Box
     for additional in [
         vec!["--output-generation-profile", ABSOLUTE_JOURNAL_PATH],
         vec!["--output-generation-session-id", "9"],
-        vec!["--output-generation-profile", "relative.json", "--output-generation-session-id", "9"],
-        vec!["--output-generation-profile", ABSOLUTE_JOURNAL_PATH, "--output-generation-session-id", "0"],
+        vec![
+            "--output-generation-profile",
+            "relative.json",
+            "--output-generation-session-id",
+            "9",
+        ],
+        vec![
+            "--output-generation-profile",
+            ABSOLUTE_JOURNAL_PATH,
+            "--output-generation-session-id",
+            "0",
+        ],
     ] {
         let mut invalid = required_arguments();
         invalid.extend(additional.into_iter().map(str::to_string));
