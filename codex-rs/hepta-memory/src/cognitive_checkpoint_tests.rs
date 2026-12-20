@@ -447,3 +447,7 @@ mod notes_fence_tests;
 
 #[path = "cognitive_checkpoint_gate_interleaving_tests.rs"]
 mod gate_interleaving_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_effect_entry_tests.rs"]
+mod effect_entry_tests;

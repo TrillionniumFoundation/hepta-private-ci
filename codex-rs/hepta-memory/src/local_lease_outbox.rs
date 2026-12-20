@@ -35,6 +35,9 @@ use crate::framing::frame_part;
 use crate::production_hos2::Hos2ProtocolConflict;
 use crate::production_hos2::Hos2TerminalReceipt;
 
+#[path = "local_effect_entry.rs"]
+mod effect_entry;
+
 #[path = "local_retirement_ack.rs"]
 mod retirement_ack;
 
