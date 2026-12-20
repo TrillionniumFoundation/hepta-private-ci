@@ -1,0 +1,6 @@
+# Run from the extracted isolated workspace. Product sources stay byte-identical.
+fmt:
+    rustfmt --edition 2024 --config skip_children=true candidate/*.rs
+
+test:
+    cargo test --offline --locked -p codex-hepta-head-candidate-research --lib -- --nocapture --test-threads=1

@@ -1,0 +1,16 @@
+[package]
+name = "codex-hepta-head-candidate-research"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+doctest = false
+
+[dependencies]
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
+
+[dev-dependencies]
+pretty_assertions.workspace = true
