@@ -6,7 +6,15 @@ pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    sign_fixture(fixture())
+}
+
+fn sign_fixture(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
@@ -37,6 +45,211 @@ pub(super) fn signed_fixture() -> (
     let (trust, signed) = evidence_fixture(&binding, wall_clock_ms().expect("clock"));
     value.inputs.signed_evaluation = Some(signed);
     (value, trust)
+}
+
+fn bind_utility_inputs(value: &mut Fixture) -> NduEvaluationReceiptV2 {
+    let utility = evaluate_candidates_with_policy(
+        value.inputs.utility_contributions.clone(),
+        value.inputs.utility_profile.clone(),
+        value.inputs.utility_scalarization.clone(),
+        value.inputs.utility_policy.clone(),
+    )
+    .expect("actual utility evaluation");
+    value.inputs.neural_tick.ndu_digest = utility.evaluation_digest_v2;
+    let (_, neural) = sparse_tick(
+        &value.inputs.neural_config,
+        &value.inputs.neural_tick,
+        value.inputs.neural_previous.as_ref(),
+    )
+    .expect("neural input bound to actual utility");
+    value.inputs.intuition_request.state_digest = neural.checkpoint_after;
+    utility
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn infeasible_ndu_rejects_preparation_before_later_owners() {
+    let (mut value, trust) = signed_fixture();
+    for contribution in &mut value.inputs.utility_contributions.contributions {
+        if contribution.candidate_id.as_str() != "abstain" {
+            contribution.feasibility = FeasibilityPosture::HardConstraintViolation;
+        }
+    }
+    let utility = bind_utility_inputs(&mut value);
+    assert_eq!(
+        utility.base.disposition,
+        EvaluationDisposition::InfeasibleExplicitAbstain
+    );
+    let intuition = decide_calibrated_v2(value.inputs.intuition_request.clone())
+        .expect("unchanged intuition inputs remain valid");
+    assert_eq!(
+        intuition.disposition,
+        CalibratedDispositionV1::Selected(id("action.read"))
+    );
+
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let run_id = value.request.run_id.clone();
+    let result = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await;
+    assert!(matches!(
+        result,
+        Err(AgentdIntelligenceProductError::Canonical(
+            CanonicalIntelligenceError::PortFailure {
+                stage: CanonicalStageV1::UtilityEvaluated,
+                class: CanonicalPortFailureClassV1::Rejected,
+                ..
+            }
+        ))
+    ));
+    assert!(coordinator.run(run_id.as_str()).is_none());
+    assert_eq!(coordinator.active_run_count(), 0);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn intuition_cannot_select_an_ndu_rejected_candidate() {
+    let mut value = fixture();
+    let mut other = value.inputs.utility_contributions.contributions[0].clone();
+    other.candidate_id = id("action.other");
+    other.support_digest = digest("other-utility-support");
+    value.inputs.utility_contributions.contributions.push(other);
+    value
+        .inputs
+        .utility_contributions
+        .contributions
+        .iter_mut()
+        .find(|contribution| contribution.candidate_id.as_str() == "action.read")
+        .expect("read contribution")
+        .feasibility = FeasibilityPosture::HardConstraintViolation;
+    value
+        .request
+        .legal_candidates
+        .candidates
+        .push(LegalActionCandidateV1 {
+            candidate_id: id("action.other"),
+            support_digest: digest("other-action-support"),
+        });
+    let intuition = &mut value.inputs.intuition_request;
+    let mut other = intuition
+        .candidates
+        .iter()
+        .find(|candidate| candidate.candidate_id.as_str() == "action.read")
+        .expect("read intuition candidate")
+        .clone();
+    other.candidate_id = id("action.other");
+    other.utility = FixedQ32::ZERO;
+    other.support_digest = digest("other-action-support");
+    intuition.candidates.push(other);
+    intuition.completeness.candidate_set_digest =
+        canonical_candidate_set_digest_v1(&intuition.candidates).expect("candidate set");
+    intuition.completeness.canonical_order_digest =
+        canonical_candidate_order_digest_v1(&intuition.candidates).expect("candidate order");
+    intuition.completeness.candidate_count =
+        u32::try_from(intuition.candidates.len()).expect("candidate count");
+    let (mut value, trust) = sign_fixture(value);
+    let utility = bind_utility_inputs(&mut value);
+    assert_eq!(
+        utility.base.advisory_recommendation,
+        Some(id("action.other"))
+    );
+    assert!(
+        utility
+            .base
+            .rejected_candidates
+            .iter()
+            .any(|candidate| candidate.candidate_id.as_str() == "action.read")
+    );
+    let intuition = decide_calibrated_v2(value.inputs.intuition_request.clone())
+        .expect("valid external intuition request");
+    assert_eq!(
+        intuition.disposition,
+        CalibratedDispositionV1::Selected(id("action.read"))
+    );
+
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let mut coordinator = product_test_coordinator();
+    let run_id = value.request.run_id.clone();
+    let result = runner
+        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
+        .await;
+    assert!(matches!(
+        result,
+        Err(AgentdIntelligenceProductError::Canonical(
+            CanonicalIntelligenceError::PortFailure {
+                stage: CanonicalStageV1::IntuitionDecided,
+                class: CanonicalPortFailureClassV1::Rejected,
+                ..
+            }
+        ))
+    ));
+    assert!(coordinator.run(run_id.as_str()).is_none());
+    assert_eq!(coordinator.active_run_count(), 0);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn feasible_intuition_choice_need_not_match_ndu_advisory() {
+    let (mut value, trust) = signed_fixture();
+    for contribution in &mut value.inputs.utility_contributions.contributions {
+        contribution.utility[0].value = if contribution.candidate_id.as_str() == "abstain" {
+            FixedQ32::ONE
+        } else {
+            FixedQ32::ZERO
+        };
+    }
+    let utility = bind_utility_inputs(&mut value);
+    assert_eq!(
+        (utility.base.disposition, utility.base.advisory_recommendation),
+        (
+            EvaluationDisposition::UniqueParetoRecommendation,
+            Some(id("abstain"))
+        )
+    );
+    let intuition = decide_calibrated_v2(value.inputs.intuition_request.clone())
+        .expect("valid feasible intuition choice");
+    assert_eq!(
+        intuition.disposition,
+        CalibratedDispositionV1::Selected(id("action.read"))
+    );
+
+    let directory = tempfile::tempdir().expect("directory");
+    let path = directory.path().join("authority.json");
+    write_authority_file(
+        &path,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
+    );
+    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("host-root trust");
+    let outcome = runner
+        .prepare_and_admit(&mut product_test_coordinator(), value.request, value.inputs)
+        .await
+        .expect("feasible non-advisory choice reaches the original owner flow");
+    let AgentdIntelligenceAdmittedOutcomeV1::Ready { run_receipt, .. } = outcome else {
+        panic!("feasible non-advisory choice must reach ready");
+    };
+    assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

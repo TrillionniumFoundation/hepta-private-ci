@@ -36,6 +36,8 @@
 
 本轮继续审阅了数值决策与普通产品入口，新增三项功能修复。SNGR 在完整图结构预检之后只对正概率后继求值，零质量不再触发无关决策失败，最小正 subnormal 仍必须有合法后继。通用 evaluator 在聚合前拒绝负的 risk、resource、uncertainty，保留有号 utility 和注册单位，不额外施加数值 1 上界。canonical runner 在任何 owner 工作前核对 ContributionSet 的 generation 与当前 body generation，以及贡献覆盖与合法候选集合；保留原 intuition 顺序要求和同一候选多个 organ 的贡献。九个新回归函数已随固定源码发布，是否实际通过由后续原生门单独记录。
 
+随后确认并修复 utility 回执只传摘要、硬可行性未约束后续选择的问题。Agentd 现在保留同次真实 NDU receipt；全部非 abstain 候选不可行时在 utility 阶段拒绝准备；部分候选被排除时，实际 intuition 选择必须属于本次可行集合。可行但不同于 NDU advisory 的选择仍按原 policy 执行。新增三项 signed composition 回归分别覆盖这三种行为，原生运行仍待固定源验证。普通入口、真实 encoder、异步 Cell 适配与完成同一候选的具体装配位置见[产品调用链审阅](main_integration_20261220/PRODUCT_CALL_CHAIN_AUDIT_ZH.md)；数值审阅和两项数值修复见[数值链审阅](main_integration_20261220/NUMERIC_AUDIT_AND_FIXES_ZH.md)。
+
 ## 2. Encoder 应形成可更新的控制初态
 
 输入可用模态与要求输出的模态需要分别表示：

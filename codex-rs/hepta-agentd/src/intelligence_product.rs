@@ -73,7 +73,9 @@ use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::DurableLedgerError;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_ndu::ContributionSet;
+use codex_hepta_ndu::EvaluationDisposition;
 use codex_hepta_ndu::EvaluationPolicyV1;
+use codex_hepta_ndu::NduEvaluationReceiptV2;
 use codex_hepta_ndu::ScalarizationProfile;
 use codex_hepta_ndu::UtilityProfile;
 use codex_hepta_ndu::evaluate_candidates_with_policy;
@@ -238,6 +240,7 @@ struct AgentdOwnerPortsV1 {
     utility_profile: Option<UtilityProfile>,
     utility_scalarization: Option<Option<ScalarizationProfile>>,
     utility_policy: Option<EvaluationPolicyV1>,
+    utility_evaluation: Option<NduEvaluationReceiptV2>,
     neural_config: Option<SparseConfig>,
     neural_tick: Option<SparseTick>,
     neural_previous: Option<Option<SparseCheckpoint>>,
@@ -262,6 +265,7 @@ impl AgentdOwnerPortsV1 {
             utility_profile: Some(value.utility_profile),
             utility_scalarization: Some(value.utility_scalarization),
             utility_policy: Some(value.utility_policy),
+            utility_evaluation: None,
             neural_config: Some(value.neural_config),
             neural_tick: Some(value.neural_tick),
             neural_previous: Some(value.neural_previous),
@@ -402,10 +406,20 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if receipt.base.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "utility receipt objective"));
         }
+        // Non-intuition stages cannot publish an abstention. Fail preparation
+        // rather than continue when no effectful candidate remains feasible.
+        if receipt.base.disposition == EvaluationDisposition::InfeasibleExplicitAbstain {
+            return Err(Self::reject(
+                input.stage,
+                "utility has no feasible non-abstain candidate",
+            ));
+        }
+        let output_digest = receipt.evaluation_digest_v2;
+        self.utility_evaluation = Some(receipt);
         Self::receipt(
             input,
             "utility.ndu",
-            receipt.evaluation_digest_v2,
+            output_digest,
             CanonicalPortDecisionV1::Continue,
         )
     }
@@ -472,6 +486,11 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if request.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "intuition objective"));
         }
+        let utility = Self::take(
+            &mut self.utility_evaluation,
+            input.stage,
+            "utility evaluation",
+        )?;
         let started = Instant::now();
         let receipt = decide_calibrated_v2(request)
             .map_err(|_| Self::reject(input.stage, "intuition decision"))?;
@@ -481,6 +500,22 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         }
         let decision = match &receipt.disposition {
             CalibratedDispositionV1::Selected(candidate_id) => {
+                if !utility
+                    .base
+                    .evaluated_candidates
+                    .iter()
+                    .any(|candidate| &candidate.candidate_id == candidate_id)
+                    || utility
+                        .base
+                        .rejected_candidates
+                        .iter()
+                        .any(|candidate| &candidate.candidate_id == candidate_id)
+                {
+                    return Err(Self::reject(
+                        input.stage,
+                        "intuition selected NDU-infeasible candidate",
+                    ));
+                }
                 let probability = receipt
                     .propensities
                     .iter()
