@@ -18,6 +18,10 @@ This package does not start or relabel those formal fits.
 
 ## Entry points
 
+The [request-session contract](REQUEST_SESSIONS.md) adds an actual JSON consumer,
+atomic population version pinning and group rollback. Old requests retain their
+original artifacts after adoption; new requests use the current complete vector.
+
 All components expose `identity`, `initial_state()` and
 `step(payload, state, context) -> StepResult`. `CellOwner` supplies the explicit
 principal/agent/cell/run partition, retrieval view and budget. `SemanticComponent`
