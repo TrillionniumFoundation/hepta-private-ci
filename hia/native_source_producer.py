@@ -129,14 +129,21 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
             image, commands = budget.wrap(values["producer"], directory)
         else:
             receipt.update(
-                schema="codex.hia.native-source-producer.v4",
+                schema="codex.hia.native-source-producer.v5",
                 entry_packing_backend="native-hia-producer-entry-window-v1",
                 startup_text_backend="native-hia-elf-remainders-v1",
-                host_owner="Python selection, Core precheck, packing transport, custody and receipts; GNU as for fixed startup adapter",
-                native_owner="HIA launcher .text extraction, producer entry packing, source package admission and object compilation")
+                startup_object_backend="native-hia-elf-remainders-v1",
+                runtime_startup_assembler=False,
+                startup_adapter_owner="HIA fixed Linux startup-budget object emitter",
+                host_owner="Python selection, Core precheck, packing transport, custody and receipts",
+                native_owner="HIA startup-budget object emission, launcher .text extraction, producer entry packing, source package admission and object compilation")
             image, commands = budget.wrap(values["producer"], directory, text_builder=text_builder,
                                           entry_packer=text_builder)
+            receipt["budget_object_recipe_sha256"] = text_builder.rows["budget_object"]
+            receipt["budget_object_sha256"] = sha((directory / "budget.o").read_bytes())
             receipt["launcher_text_recipe_sha256"] = text_builder.rows["launcher_text"]
+            if commands:
+                raise ValueError("selected native startup object used a host assembler")
             receipt["entry_packing_recipe_sha256"] = text_builder.rows["producer_entry_packing"]
             captured.update(text_builder.inputs)
         (directory / "execution.elf").write_bytes(image)

@@ -23,13 +23,15 @@ def wrap(image, output, *, text_builder=None, entry_packer=None):
     source = Path(__file__).with_suffix(".S")
     captured = source.read_bytes()
     obj, binary = output / "budget.o", output / "budget.bin"
-    commands = [["as", "--64", "-o", str(obj), str(source)]]
-    subprocess.run(commands[0], check=True, capture_output=True, timeout=60)
+    commands = []
     if text_builder is None:
+        commands.append(["as", "--64", "-o", str(obj), str(source)])
+        subprocess.run(commands[0], check=True, capture_output=True, timeout=60)
         command = ["objcopy", "-O", "binary", "-j", ".text", str(obj), str(binary)]
         subprocess.run(command, check=True, capture_output=True, timeout=60)
         commands.append(command)
     else:
+        text_builder.emit_launcher_object(obj)
         text_builder.emit_launcher_text(obj, binary)
     stub = bytearray(binary.read_bytes())
     if not 0 < len(stub) <= 1024 or stub[-8:] != b"\0" * 8:

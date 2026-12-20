@@ -107,7 +107,7 @@ fn hia_admit_producer(
         (
             "schema",
             if native_launcher {
-                "\"codex.hia.native-source-producer.v4\""
+                "\"codex.hia.native-source-producer.v5\""
             } else {
                 "\"codex.hia.native-source-producer.v2\""
             },
@@ -141,6 +141,36 @@ fn hia_admit_producer(
     if native_launcher {
         hia_archive_expect(
             receipt,
+            "startup_object_backend",
+            "\"native-hia-elf-remainders-v1\"",
+        );
+        hia_archive_expect(receipt, "runtime_startup_assembler", "false");
+        hia_archive_expect(receipt, "startup_commands", "[]");
+        let budget_object = hia_checked(
+            &directory.join("budget.o"),
+            &hia_json_hash(receipt, "budget_object_sha256"),
+        );
+        assert_eq!(budget_object.len(), 960, "native startup object extent");
+        let budget_recipe = hia_archive_json(
+            &dir.join("native-elf-remainders/budget_object.json"),
+            &hia_json_hash(receipt, "budget_object_recipe_sha256"),
+        );
+        for (key, expected) in [
+            ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
+            ("operation", "\"budget_object\""),
+            ("backend", "\"native-hia-elf-remainders-v1\""),
+            ("relative_output", "\"native-producer/budget.o\""),
+            ("assembler_invoked", "false"),
+        ] {
+            hia_archive_expect(&budget_recipe, key, expected);
+        }
+        assert_eq!(
+            hia_json_hash(&budget_recipe, "product_sha256"),
+            hia_sha256(&budget_object),
+            "producer startup object differs from its native recipe"
+        );
+        hia_archive_expect(
+            receipt,
             "startup_text_backend",
             "\"native-hia-elf-remainders-v1\"",
         );
@@ -156,6 +186,10 @@ fn hia_admit_producer(
             !receipt
                 .lines()
                 .any(|line| line.starts_with("  \"startup_text_backend\":")
+                    || line.starts_with("  \"startup_object_backend\":")
+                    || line.starts_with("  \"budget_object_recipe_sha256\":")
+                    || line.starts_with("  \"budget_object_sha256\":")
+                    || line.starts_with("  \"runtime_startup_assembler\":")
                     || line.starts_with("  \"launcher_text_recipe_sha256\":")
                     || line.starts_with("  \"entry_packing_")),
             "legacy producer claims native launcher evidence"

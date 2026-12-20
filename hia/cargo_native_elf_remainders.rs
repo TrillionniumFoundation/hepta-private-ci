@@ -16,18 +16,19 @@ fn hia_admit_elf_remainders(
     );
     let cli = link.mode == HIA_PRODUCER_MODE;
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainders-backend.v4\""),
+        ("schema", "\"codex.hia.native-elf-remainders-backend.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
         ("compile_mode", "\"native-selfhost\""),
-        ("kernel_count", "4"),
+        ("kernel_count", "5"),
         ("source_cli_selected", if cli { "true" } else { "false" }),
-        ("operation_count", if cli { "4" } else { "2" }),
+        ("operation_count", if cli { "5" } else { "2" }),
         ("inputs_unchanged", "true"),
         ("runtime_python", "true"),
         ("runtime_objcopy", "false"),
         ("runtime_fd_assembler", "false"),
+        ("runtime_budget_assembler", "false"),
         ("whole_native_delivery_qualified", "false"),
         ("budget_cpu_seconds", "10"),
         ("budget_address_bytes", "268435456"),
@@ -58,11 +59,13 @@ fn hia_admit_elf_remainders(
             "fd_rename",
             "launcher_text",
             "producer_entry_packing",
-            "fd_object"
+            "fd_object",
+            "budget_object"
         ]
     );
     let operations = if cli {
         vec![
+            "budget_object",
             "launcher_text",
             "producer_entry_packing",
             "fd_object",
@@ -84,7 +87,7 @@ fn hia_admit_elf_remainders(
             .lines()
             .filter(|line| line.starts_with("  \"kernel_") && line.contains("_sha256\""))
             .count(),
-        4
+        5
     );
     for (key, path) in [
         (
@@ -108,6 +111,15 @@ fn hia_admit_elf_remainders(
             "experimental/native_fd_adapter/adapter.contract.json",
         ),
         ("fd_adapter_assembly_sha256", "fd_transfer_syscalls.S"),
+        (
+            "budget_object_source_sha256",
+            "experimental/native_budget_adapter/emit_adapter.hepta",
+        ),
+        (
+            "budget_object_contract_sha256",
+            "experimental/native_budget_adapter/adapter.contract.json",
+        ),
+        ("budget_adapter_assembly_sha256", "native_producer_budget.S"),
         (
             "fd_rename_source_sha256",
             "experimental/native_elf_remainders/fd_rename.hepta",
@@ -160,11 +172,11 @@ fn hia_admit_elf_remainders(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-remainders-selection.v4\"",
+        "\"codex.hia.native-elf-remainders-selection.v5\"",
     );
     assert_eq!(
         hia_shared_fields(selection),
-        25,
+        29,
         "ELF remainder selection fields"
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-remainders-v1\"");
@@ -200,6 +212,16 @@ fn hia_admit_elf_remainders(
         &root.join("fd_transfer_syscalls.S"),
         &hia_json_hash(&fd_contract, "adapter_source_sha256"),
     );
+    let budget_contract = hia_archive_json(
+        &root.join("experimental/native_budget_adapter/adapter.contract.json"),
+        &hia_json_hash(selection, "budget_object_contract_sha256"),
+    );
+    hia_archive_expect(&budget_contract, "input_bytes", "16");
+    hia_archive_expect(&budget_contract, "output_bytes", "960");
+    hia_checked(
+        &root.join("native_producer_budget.S"),
+        &hia_json_hash(&budget_contract, "adapter_source_sha256"),
+    );
     for (name, module) in [
         ("fd_rename", "codex_native_fd_elf_naming"),
         ("fd_object", "codex_native_fd_adapter_object"),
@@ -208,6 +230,7 @@ fn hia_admit_elf_remainders(
             "producer_entry_packing",
             "codex_native_producer_entry_packing",
         ),
+        ("budget_object", "codex_native_budget_adapter_object"),
     ] {
         hia_remainder_kernel(root, dir, link, &backend, selection, name, module);
     }
@@ -236,7 +259,7 @@ fn hia_remainder_kernel(
         &hia_json_hash(backend, &format!("kernel_{name}_sha256")),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-kernel.v4\""),
+        ("schema", "\"codex.hia.native-elf-remainder-kernel.v5\""),
         ("image_format", "\"flat-x86-64\""),
         ("ld_invoked", "false"),
         ("status", "\"built\""),
@@ -276,6 +299,8 @@ fn hia_remainder_kernel(
         root.join("experimental/native_producer_entry_packing/pack_entry_window.hepta")
     } else if name == "fd_object" {
         root.join("experimental/native_fd_adapter/emit_adapter.hepta")
+    } else if name == "budget_object" {
+        root.join("experimental/native_budget_adapter/emit_adapter.hepta")
     } else {
         root.join(format!("experimental/native_elf_remainders/{name}.hepta"))
     };
@@ -387,6 +412,13 @@ fn hia_remainder_operation(
     operation: &str,
 ) {
     let (name, input_file, output_file, input_bytes, output_bytes) = match operation {
+        "budget_object" => (
+            "budget_object",
+            "native-producer/budget.request.bin",
+            "native-producer/budget.o",
+            16usize,
+            960usize,
+        ),
         "fd_object" => (
             "fd_object",
             "fd_transfer.adapter.request.bin",
@@ -414,7 +446,7 @@ fn hia_remainder_operation(
     let digest = hia_json_hash(backend, &format!("recipe_{operation}_sha256"));
     let recipe = hia_archive_json(&parent.join(format!("{operation}.json")), &digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v4\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("workspace_bytes", "0"),
@@ -517,7 +549,38 @@ fn hia_remainder_operation(
         hia_sha256(&buffer)
     );
     hia_archive_limits(&invocation, capacity, 0);
-    if operation == "fd_object" {
+    if operation == "budget_object" {
+        let contract = hia_archive_json(
+            &root.join("experimental/native_budget_adapter/adapter.contract.json"),
+            &hia_json_hash(selection, "budget_object_contract_sha256"),
+        );
+        assert_eq!(original.as_slice(), b"\x01\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0");
+        assert_eq!(
+            hia_sha256(&product),
+            hia_json_hash(&contract, "original_object_sha256")
+        );
+        hia_archive_expect(&recipe, "assembler_invoked", "false");
+        let producer = hia_archive_json(
+            &dir.join("native-producer/producer-receipt.json"),
+            &hia_json_hash(report, "native_producer_receipt_sha256"),
+        );
+        for (key, expected) in [
+            ("schema", "\"codex.hia.native-source-producer.v5\""),
+            ("startup_object_backend", "\"native-hia-elf-remainders-v1\""),
+            ("runtime_startup_assembler", "false"),
+            ("startup_commands", "[]"),
+        ] {
+            hia_archive_expect(&producer, key, expected);
+        }
+        assert_eq!(
+            hia_json_hash(&producer, "budget_object_recipe_sha256"),
+            digest
+        );
+        assert_eq!(
+            hia_json_hash(&producer, "budget_object_sha256"),
+            hia_sha256(&product)
+        );
+    } else if operation == "fd_object" {
         let contract = hia_archive_json(
             &root.join("experimental/native_fd_adapter/adapter.contract.json"),
             &hia_json_hash(selection, "fd_object_contract_sha256"),
@@ -578,7 +641,7 @@ fn hia_remainder_operation(
         hia_archive_expect(
             &producer,
             "schema",
-            "\"codex.hia.native-source-producer.v4\"",
+            "\"codex.hia.native-source-producer.v5\"",
         );
         hia_archive_expect(
             &producer,
@@ -726,7 +789,7 @@ fn hia_remainder_entry_packing(
     let output_hash = hia_sha256(&product);
     let observer_hash = hia_json_hash(selection, "packing_observer_sha256");
     for (key, value) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v4\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("operation", "\"producer_entry_packing\""),
@@ -1081,7 +1144,7 @@ fn hia_remainder_entry_packing(
     hia_archive_expect(
         &producer,
         "schema",
-        "\"codex.hia.native-source-producer.v4\"",
+        "\"codex.hia.native-source-producer.v5\"",
     );
     hia_archive_expect(
         &producer,
