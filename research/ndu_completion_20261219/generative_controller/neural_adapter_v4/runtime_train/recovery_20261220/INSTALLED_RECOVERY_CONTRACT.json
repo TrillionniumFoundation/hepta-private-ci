@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.ndu.v4.installed_recovery_contract.v1",
+  "scope": "Read-only source verification of ordinary supported management. No installed file, account configuration, ledger, whitelist or credential was modified.",
+  "files": [
+    {
+      "source_key": "v4_installed_release_dispatcher",
+      "operator_path": "<operator-home>/.hepta-colab-releases/20261201-manage-control-dispatch-v2/release_dispatcher.py",
+      "bytes": 25558,
+      "sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+      "original_bytes_locally_verified": true
+    },
+    {
+      "source_key": "v4_installed_manage_source",
+      "operator_path": "<operator-home>/.hepta-colab-releases/wsp-owned-bound-absence-v5-typed-20261216-5177-v2/manage_colab.py",
+      "bytes": 64212,
+      "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+      "original_bytes_locally_verified": true
+    },
+    {
+      "source_key": "v4_colab_launcher_source",
+      "operator_path": "<operator-home>/.local/bin/hepta-colab-account",
+      "bytes": 1026,
+      "sha256": "86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8",
+      "original_bytes_locally_verified": true
+    }
+  ],
+  "findings": [
+    "For action=manage the installed dispatcher selects the verified management control closure, separately from run job-ledger routing. Release-closure checks remain enabled.",
+    "Ordinary manage reconcile queries assignments and the original kernel and saves observations; it does not allocate another resource or dispatch a model.",
+    "_assignment raises FIXED_RUNTIME_NOT_FOUND whenever the number of original-endpoint matches is not exactly one; the error alone does not establish absence.",
+    "Normal close-unstarted requires original ownership, the original ledger, no dispatched/active jobs, and only owned idle kernels before a single release attempt. No successful close-unstarted receipt was obtained.",
+    "The installed scoped stale-bound reconciliation applies only to its predeclared keys. The experiment key was not added or passed to it."
+  ]
+}
