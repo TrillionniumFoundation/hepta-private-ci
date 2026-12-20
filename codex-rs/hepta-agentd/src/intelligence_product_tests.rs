@@ -1111,3 +1111,6 @@ mod intuition_assignment_tests;
 
 #[path = "intelligence_intuition_distribution_tests.rs"]
 mod intuition_distribution_tests;
+
+#[path = "intelligence_intuition_request_admission_tests.rs"]
+mod intuition_request_admission_tests;

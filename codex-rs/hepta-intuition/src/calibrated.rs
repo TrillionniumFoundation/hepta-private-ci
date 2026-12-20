@@ -6,6 +6,7 @@
 //! measurements and supply a correctly generated random draw; nonzero digests
 //! alone establish neither fact. It grants no dispatch or effect authority.
 
+#[cfg(not(feature = "hia-native"))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -30,6 +31,10 @@ mod assignment;
 #[cfg(any(feature = "hia-native", test))]
 #[path = "calibrated_distribution.rs"]
 mod distribution;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_request_admission.rs"]
+mod request_admission;
 
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
@@ -277,6 +282,12 @@ pub(crate) fn decide_calibrated_with_routing(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
+    request_admission::validate_request(request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
     validate_candidate_count(request.candidates.len())?;
     for (name, digest) in [

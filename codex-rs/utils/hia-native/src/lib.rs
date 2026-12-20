@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "intuition-request-admission",
     feature = "intuition-distribution",
     feature = "intuition-selection",
     feature = "intuition-assignment",
@@ -384,3 +385,8 @@ pub use intuition_assignment::intuition_assignment;
 mod intuition_distribution;
 #[cfg(feature = "intuition-distribution")]
 pub use intuition_distribution::intuition_distribution;
+
+#[cfg(feature = "intuition-request-admission")]
+mod intuition_request_admission;
+#[cfg(feature = "intuition-request-admission")]
+pub use intuition_request_admission::intuition_request_admission;

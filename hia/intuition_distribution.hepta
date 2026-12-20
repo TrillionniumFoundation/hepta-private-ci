@@ -355,7 +355,6 @@ block entry(octet:u8,mode:u64)
   accepted:bool = select(is_stable,stable,strict)
   ret(accepted)
 end
-
 fn ascii_alnum(octet:u8) -> (bool) effects() entry(entry)
 block entry(octet:u8)
   lower_a:u8 = const() {"value":97}

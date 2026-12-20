@@ -2685,8 +2685,55 @@
       "source_revision": null,
       "authored_from_revision": "f17cc3907ca5c059cfe6311326e08b9b87607048",
       "abi_contract": "hia/intuition_distribution.buffer_contract.json",
-      "source_sha256": "4ffefb3cc53d86e384fc4810c8529749b6d55484b6cd91b3d0f6f0d7745d35c8",
-      "source_git_blob": "078ac86d9b6d4759d7a0fcee56768aacbc4060af"
+      "source_sha256": "5b458065bfce049f4da0ec7b3768c45b17c222fb932e07b4f8ab75bb67b75c41",
+      "source_git_blob": "48406aaa41ff5813cfa2401559abd607b8902212"
+    },
+    {
+      "module": "intuition_request_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_request_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::validate_request call before eligible filtering, assignment, risk routing, selection, distribution and receipt assembly. HIA preserves original candidate order, full SHA-256 candidate bindings, inclusive artifact windows and original error priority. The host transports bounded typed values and checks the complete reply. Existing Intuition, Agentd and Intelligence consumers retain their guards, owners and authority; no persistent writes are introduced.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-request-admission"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-request-admission"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-request-admission"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_request_admission_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "7fd203071f8741bfce762c69fe76654c706ec722",
+      "abi_contract": "hia/intuition_request_admission.buffer_contract.json",
+      "source_sha256": "027eef8f1631715b17b87c6ac4f76cf3bc792db4bb8f06f9a3b4dabe40c98838",
+      "source_git_blob": "d0e0d12bcf0ddaf5a494265d34bc0f374f13560c"
     }
   ],
   "platform_components": [
