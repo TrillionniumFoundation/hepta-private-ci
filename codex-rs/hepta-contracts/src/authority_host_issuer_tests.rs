@@ -28,14 +28,13 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> TestResult<Self> {
-        // These timing/binding tests use real Linux clock and fsync syscalls
-        // on tmpfs so unrelated disk load cannot exhaust the fixed 1000 ms
-        // observation window before their tested boundary is reached. Durable
-        // CAS/crash tests and explicit root peer qualification retain their
-        // separately selected real filesystem; this is no power-loss proof.
+        // Use the runner's standard temporary filesystem. A hard-coded tmpfs
+        // can have an independent user quota even when the disk has free space.
+        // Keep the real Linux clock, fsyncs and fixed 1000 ms observation window;
+        // this fixture is not a power-loss proof.
         let directory = tempfile::Builder::new()
             .prefix("hepta-issuer-fixture-")
-            .tempdir_in("/dev/shm")?;
+            .tempdir()?;
         let root = test_directory(directory.path())?;
         Self::with_directory(directory, root)
     }

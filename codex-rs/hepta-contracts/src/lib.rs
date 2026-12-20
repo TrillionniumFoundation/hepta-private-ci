@@ -26,12 +26,14 @@ pub mod authority_lease;
 #[cfg(target_os = "linux")]
 mod authority_root_frontier;
 pub mod authority_trust;
+pub mod authority_trust_unix;
 #[cfg(test)]
 mod callers_manifest_tests;
 mod canonical;
 mod final_use;
 mod final_use_control;
 mod identity;
+mod learning_authentication;
 mod memory;
 pub mod pq_auth;
 mod provider;
@@ -296,6 +298,10 @@ pub use authbus_b5::LocalB5Wal;
 pub use identity::ActionId;
 pub use identity::DecisionId;
 pub use identity::ReceiptId;
+pub use learning_authentication::LearningAuthenticationProfile;
+pub use learning_authentication::LearningSignature;
+pub use learning_authentication::LearningTrustFrontier;
+pub use learning_authentication::LearningVerificationKey;
 pub use memory::AttachmentTrust;
 pub use memory::CrossThreadScope;
 pub use memory::MEMORY_CONTRACT_SCHEMA_VERSION;

@@ -11,6 +11,7 @@ use std::fmt;
 use std::net::IpAddr;
 use std::time::Duration;
 
+use codex_hepta_contracts::FinalUseAuthenticationProfile;
 use codex_hepta_contracts::ProviderEffectAck;
 use codex_hepta_contracts::ProviderEffectAckStatus;
 use codex_hepta_contracts::ProviderEffectAdapter;
@@ -35,6 +36,13 @@ use http::HeaderName;
 use http::HeaderValue;
 use serde::Deserialize;
 use url::Url;
+
+#[path = "provider_effect_pq.rs"]
+mod pq;
+
+#[cfg(test)]
+#[path = "provider_effect_pq_tests.rs"]
+mod pq_tests;
 
 /// Header carrying the stable occurrence identity to a provider adapter.
 pub const PROVIDER_EFFECT_IDEMPOTENCY_KEY_HEADER: &str = "idempotency-key";
@@ -175,13 +183,15 @@ impl HttpProviderEffectConfig {
 ///
 /// The fields are private on purpose: callers cannot construct an attestation
 /// by filling in a digest/epoch and thereby make an adapter claim support.
-/// Use [`Self::verify_signed`] with a pinned external Ed25519 key.
+/// Use [`Self::verify_signed`] or [`Self::verify_pq_signed`] with the matching
+/// independently pinned external authority profile.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct HttpProviderEffectContractAttestation {
     contract_id: String,
     contract_sha256: Sha256Digest,
     authority_epoch: u64,
     verified: bool,
+    authentication_profile: FinalUseAuthenticationProfile,
 }
 
 impl HttpProviderEffectContractAttestation {
@@ -236,6 +246,7 @@ impl HttpProviderEffectContractAttestation {
             contract_sha256,
             authority_epoch,
             verified: true,
+            authentication_profile: FinalUseAuthenticationProfile::ClassicalV1,
         })
     }
 
