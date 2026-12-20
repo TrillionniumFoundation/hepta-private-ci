@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.memory-resolution.plot.v1",
+  "status": "PASS",
+  "source_sha256": "b2548ea79861a4397c7f8c1caf24cb87daad429008a9c6a9e95a01cb473b7d8c",
+  "result_sha256": "1ccf22649fb3f1aa369ffa2327a5750c3f7cf0605231e3e6ad92eaa2f4bae7a6",
+  "review_sha256": "86d41662aac39da0f4a15d1317c473c38d3e3107562806dd0243bf98a72587cb",
+  "cases": [
+    {
+      "case": "rotation-0-ticks-16",
+      "retained_points": 512,
+      "csv_sha256": "2525c6f0bb74d1b3c0ab7b18e34f194b26414e3d8d5d22164a72d6a522f0f9c6",
+      "first_collision_step": null,
+      "first_fixed_point_step": 447,
+      "final_distance": 1.9073486328125e-06
+    },
+    {
+      "case": "rotation-0-ticks-64",
+      "retained_points": 128,
+      "csv_sha256": "45ec95896a5d059de6024675d3cdbc8ea6b71bb243eec3acb2a04fd556365e5f",
+      "first_collision_step": null,
+      "first_fixed_point_step": null,
+      "final_distance": 4.76837158203125e-07
+    },
+    {
+      "case": "rotation-0-ticks-256",
+      "retained_points": 32,
+      "csv_sha256": "5878a8c618ac127c16b9081eb40cc87146de1c479c582b3b6887c163568c2961",
+      "first_collision_step": null,
+      "first_fixed_point_step": null,
+      "final_distance": 4.649162292480469e-06
+    },
+    {
+      "case": "rotation-0-ticks-512",
+      "retained_points": 16,
+      "csv_sha256": "ac8c7389e91a59221d7bcf2860a04e16ae8deaeebc839fa37827939f45bcfb07",
+      "first_collision_step": null,
+      "first_fixed_point_step": null,
+      "final_distance": 3.0517578125e-05
+    },
+    {
+      "case": "rotation-768-ticks-16",
+      "retained_points": 512,
+      "csv_sha256": "020e8c1115710b559fe363b7fd0b09bc8bdfe1d435b9160bec48697e46bba37b",
+      "first_collision_step": null,
+      "first_fixed_point_step": 331,
+      "final_distance": 3.769728732309794e-07
+    },
+    {
+      "case": "rotation-768-ticks-64",
+      "retained_points": 128,
+      "csv_sha256": "d3062922b6cba0ddebcf7defed30290c759e4abdd1ec0ab9c787a379b85a143b",
+      "first_collision_step": null,
+      "first_fixed_point_step": 56,
+      "final_distance": 1.1920928955078125e-07
+    },
+    {
+      "case": "rotation-768-ticks-256",
+      "retained_points": 32,
+      "csv_sha256": "0c7dfd4b318190d31c7556624facfe0b7bec25aeac2a69e2f020102047ee88a3",
+      "first_collision_step": 15,
+      "first_fixed_point_step": 16,
+      "final_distance": 0.0
+    },
+    {
+      "case": "rotation-768-ticks-512",
+      "retained_points": 16,
+      "csv_sha256": "3559468759f6426d6b3677da2ab1749edbb518ed1985178a45c66c32d36fef19",
+      "first_collision_step": 10,
+      "first_fixed_point_step": 11,
+      "final_distance": 0.0
+    }
+  ],
+  "outputs": [
+    {
+      "path": "Hepta_Memory_Resolution_20261220.png",
+      "bytes": 282210,
+      "sha256": "922d76f2af959fedf8d857348acabb86e4562266e9cd436516ad41e286b12940"
+    },
+    {
+      "path": "Hepta_Memory_Resolution_20261220.svg",
+      "bytes": 53428,
+      "sha256": "94c917a462d1557679407564dfe6693ba4dfeb0cede53e496ee2ddde337b98b0"
+    }
+  ],
+  "new_native_calls": 0,
+  "new_targets": 0,
+  "new_trajectories": 0,
+  "plot_transform": "sqrt(saved gap_squared_q48)/2^24; saved radii times2",
+  "wall_ns": 1913856006,
+  "cpu_ns": 1907505710,
+  "matplotlib_version": "3.10.8"
+}
