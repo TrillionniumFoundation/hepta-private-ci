@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 import unittest
 from unittest.mock import patch
 import uuid
@@ -30,7 +31,8 @@ def cloud_fixture(code=b"print('synthetic')\n"):
         "endpoint": binding["endpoint"], "kernel_id": binding["kernel_id"],
         "session_id": binding["session_id"], "remote_dir": "/synthetic/jobs/" + job,
         "state": "queued", "submit_attempts": 0, "cloud_receipt": None,
-        "cloud_execution_stopped": False, "error_code": None, "cancel_requested_at": None}
+        "cloud_execution_stopped": False, "error_code": None, "cancel_requested_at": None,
+        "private_inputs": None}
     submitted = t.verify_submit(submitted_raw, binding, code,
                                 PROTOCOL["runtime_source_sha256"]["remote_runner.py"])
     raw = b'{"synthetic_only":true}\n'
@@ -49,13 +51,27 @@ def cloud_fixture(code=b"print('synthetic')\n"):
     success = {**submitted, "state": "succeeded", "submit_attempts": 1,
                "cloud_observation": "fresh", "refresh_error": None, "error_code": None,
                "cancel_requested_at": None, "cloud_execution_stopped": True,
-               "cloud_receipt": receipt, "artifacts": entries}
+               "cloud_receipt": receipt, "artifacts": entries, "private_inputs": None}
     absent = {**binding, "idempotency_key": "SYNTHETIC_NEW_KEY", "found": False,
               "ledger_present": True, "absence_verified": True, "job": None}
     return binding, submitted_raw, submitted, success, raw, absent
 
 
 class ContractTests(unittest.TestCase):
+    def test_nonprivate_adapter_branch_is_explicit_and_required(self):
+        binding, submitted_raw, submitted, success, raw, absent = cloud_fixture()
+        for value in ({}, {"schema": "PRIVATE_UNREGISTERED"}):
+            with self.subTest(value=value), self.assertRaisesRegex(t.Stopped, "private_input_branch"):
+                t.verify_submit({**submitted_raw, "private_inputs": value}, binding,
+                    b"print('synthetic')\n", PROTOCOL["runtime_source_sha256"]["remote_runner.py"])
+            with self.subTest(value=value), self.assertRaisesRegex(t.Stopped, "private_input_branch"):
+                t.verify_success({**success, "private_inputs": value}, submitted)
+        missing = dict(submitted_raw)
+        missing.pop("private_inputs")
+        with self.assertRaisesRegex(t.Stopped, "private_input_branch"):
+            t.verify_submit(missing, binding, b"print('synthetic')\n",
+                            PROTOCOL["runtime_source_sha256"]["remote_runner.py"])
+
     def test_exact_runtime_payload_normalization_and_absence(self):
         binding, submitted_raw, submitted, success, raw, absent = cloud_fixture()
         self.assertEqual(t.verify_absence(absent, "SYNTHETIC_NEW_KEY"), binding)
@@ -475,6 +491,140 @@ class FlowSupervisor(t.Supervisor):
         self.history.append({"alpha_hex": alpha.hex(), "value": (alpha - self.optimum) ** 2 / 2,
                              "derivative": alpha - self.optimum, "curvature_lower": 1.0})
         return self.emit()
+
+
+class BootstrapAndPredecessorTests(unittest.TestCase):
+    def synthetic_supervisor(self, root):
+        protocol = copy.deepcopy(PROTOCOL)
+        release = root / "release"
+        release.mkdir()
+        for name in ("account_launcher.py", "hepta_colab.py", "remote_runner.py",
+                     "resource_profiles.py", "colab_private_protocol.py"):
+            body = ("# synthetic fixture only: " + name + "\n").encode()
+            (release / name).write_bytes(body)
+            protocol["runtime_source_sha256"][name] = t.sha(body)
+        wrapper, interpreter, dispatcher = root / "original-wrapper", root / "system-python", root / "dispatcher.py"
+        wrapper.write_bytes(b"#!/bin/sh\n# SYNTHETIC NEVER EXECUTED\nexit 99\n")
+        interpreter.write_bytes(b"SYNTHETIC EXECUTABLE IDENTITY ONLY")
+        wrapper.chmod(0o700)
+        interpreter.chmod(0o700)
+        sdk_python = str(root / "sdk-python")
+        dispatcher.write_text(
+            "import types\nclass DispatchError(Exception): pass\n"
+            "def make_plan(args):\n"
+            "    return types.SimpleNamespace(home=" + repr(os.environ.get("HOME")) +
+            ", release='synthetic-release', reason='verified_key_absent', command=[" +
+            repr(sdk_python) + ", '-I', '-B', '-X', 'pycache_prefix=/dev/null', " +
+            repr(str(release / "account_launcher.py")) + ", *args])\n")
+        protocol["runtime_bootstrap"] = {
+            name: {"path": str(path), "sha256": t.sha(path.read_bytes())}
+            for name, path in (("wrapper", wrapper), ("interpreter", interpreter), ("dispatcher", dispatcher))}
+        protocol["runtime_source_sha256"]["release_dispatcher.py"] = t.sha(dispatcher.read_bytes())
+        protocol.update(colab_cli=str(wrapper), local_python=str(interpreter),
+                        runtime_release="synthetic-release", runtime_release_root=str(release))
+        class FakeRunner:
+            def __init__(self):
+                self.calls, self.receipts, self.last_receipt = [], [], None
+                self.after = None
+            def run(self, *args):
+                self.calls.append(args)
+                if self.after:
+                    self.after()
+                return {"synthetic_only": True}, {"synthetic_only": True}
+        runner = FakeRunner()
+        supervisor = t.Supervisor(root, SCIENCE, protocol, {}, "a" * 64, "SYNTHETIC_ONLY", runner)
+        supervisor.sources = lambda: {}
+        return supervisor, runner
+
+    def test_pinned_shell_wrapper_is_executed_and_plan_is_only_admission(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            supervisor, runner = self.synthetic_supervisor(Path(temporary))
+            value, receipt = supervisor.cloud_call("colab_inspect_key", ["inspect-key", "--key", "SYNTHETIC_NEW"])
+            self.assertTrue(value["synthetic_only"])
+            self.assertEqual(len(runner.calls), 1)
+            call = runner.calls[0]
+            self.assertEqual(call[1][0], supervisor.protocol["colab_cli"])
+            self.assertNotEqual(call[1][0], call[2]["planned_effective_argv"][0])
+            self.assertEqual(set(call[2]["bootstrap_chain"]), {"wrapper", "interpreter", "dispatcher"})
+            self.assertEqual(len(call[2]["reviewed_contract_sources"]), 5)
+            self.assertEqual(call[1][-3:], ["inspect-key", "--key", "SYNTHETIC_NEW"])
+
+    def test_each_bootstrap_identity_is_checked_before_a_command(self):
+        for identity in ("wrapper", "interpreter", "dispatcher"):
+            with self.subTest(identity=identity), tempfile.TemporaryDirectory() as temporary:
+                supervisor, runner = self.synthetic_supervisor(Path(temporary))
+                path = Path(supervisor.protocol["runtime_bootstrap"][identity]["path"])
+                path.write_bytes(path.read_bytes() + b"\nchanged")
+                with self.assertRaisesRegex(t.Stopped, "bootstrap_" + identity + "_hash_mismatch"):
+                    supervisor.cloud_call("colab_inspect_key", ["inspect-key", "--key", "SYNTHETIC_NEW"])
+                self.assertEqual(runner.calls, [])
+
+    def test_bootstrap_symlink_is_not_resolved_around_the_gate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            supervisor, runner = self.synthetic_supervisor(Path(temporary))
+            path = Path(supervisor.protocol["colab_cli"])
+            original = path.with_suffix(".saved")
+            path.rename(original)
+            path.symlink_to(original)
+            with self.assertRaisesRegex(t.Stopped, "unsafe_path"):
+                supervisor.cli_source()
+            self.assertEqual(runner.calls, [])
+
+    def test_wrong_release_or_new_dependency_fails_without_command(self):
+        for change in ("release", "dependency"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary:
+                supervisor, runner = self.synthetic_supervisor(Path(temporary))
+                if change == "release":
+                    supervisor.protocol["runtime_release"] = "WRONG_RELEASE"
+                else:
+                    Path(supervisor.protocol["runtime_release_root"], "resource_profiles.py").write_bytes(b"changed")
+                with self.assertRaises(t.Stopped):
+                    supervisor.cloud_call("colab_inspect_key", ["inspect-key", "--key", "SYNTHETIC_NEW"])
+                self.assertEqual(runner.calls, [])
+
+    def test_private_flags_are_rejected_and_after_command_drift_is_not_retried(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            supervisor, runner = self.synthetic_supervisor(Path(temporary))
+            with self.assertRaisesRegex(t.Stopped, "unregistered_colab_command_branch"):
+                supervisor.cloud_call("colab_submit", ["submit", "--private-input-context=/unregistered"])
+            self.assertEqual(runner.calls, [])
+            path = Path(supervisor.protocol["colab_cli"])
+            runner.after = lambda: path.write_bytes(path.read_bytes() + b"# changed\n")
+            with self.assertRaisesRegex(t.Stopped, "bootstrap_wrapper_hash_mismatch"):
+                supervisor.cloud_call("colab_inspect_key", ["inspect-key", "--key", "SYNTHETIC_NEW"])
+            self.assertEqual(len(runner.calls), 1)
+
+    def predecessor(self, local_commands=0, original_keys=None):
+        stopped = {"status": "stopped", "run_id": "SYNTHETIC_PRIOR",
+                   "reason": "installed_dispatcher_differs_from_reviewed_contract",
+                   "original_identity": {}, "original_keys": original_keys or [],
+                   "last_command_receipt": None,
+                   "cost": {"local_commands": local_commands, "known_successful_cloud_jobs": 0}}
+        data = [{"run_id": "SYNTHETIC_PRIOR", "transport_freeze_sha256": "b" * 64,
+                 "scientific_freeze_sha256": t.SCIENCE_SHA}, {}, stopped]
+        previous, lines = None, []
+        for index, kind in enumerate(("supervisor_started", "initial_deployment_attached", "session_stopped")):
+            raw = t.canonical({"sequence": index, "kind": kind, "data": data[index],
+                               "previous_sha256": previous})
+            lines.append(raw)
+            previous = t.sha(raw)
+        stop_raw = t.canonical({**stopped, "last_ledger_event_sha256": previous})
+        ledger_raw = b"".join(lines)
+        pin = {"run_id": "SYNTHETIC_PRIOR", "transport_freeze_sha256": "b" * 64,
+               "stop_sha256": t.sha(stop_raw), "ledger_sha256": t.sha(ledger_raw)}
+        return stop_raw, ledger_raw, pin
+
+    def test_predecessor_hash_chain_and_zero_execution_are_required(self):
+        stop_raw, ledger_raw, pin = self.predecessor()
+        self.assertEqual(t.verify_zero_command_predecessor(stop_raw, ledger_raw, pin)["local_commands"], 0)
+        for cost, keys in ((1, []), (0, ["ORIGINAL_UNKNOWN_KEY"])):
+            with self.subTest(cost=cost, keys=keys), self.assertRaisesRegex(t.Stopped, "absence_not_proven"):
+                t.verify_zero_command_predecessor(*self.predecessor(cost, keys))
+        with self.assertRaisesRegex(t.Stopped, "hash_mismatch"):
+            t.verify_zero_command_predecessor(stop_raw + b" ", ledger_raw, pin)
+        altered = ledger_raw.replace(b'"sequence":1', b'"sequence":9')
+        with self.assertRaisesRegex(t.Stopped, "chain_mismatch"):
+            t.verify_zero_command_predecessor(stop_raw, altered, {**pin, "ledger_sha256": t.sha(altered)})
 
 
 class FlowTests(unittest.TestCase):
